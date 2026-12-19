@@ -1326,16 +1326,7 @@ def public(family_rerun):
     reading_followups = json.loads((PUBLIC / "colab-benchmark-gaps-20261129.json").read_text())
     newspaper_crop = PUBLIC / "paddleocr-newspaper-crop-pilot.json"
     extension = extension_manifest.read(PUBLIC / extension_manifest.NAME, manifest, complete=True)
-    counts = Counter(row["stratum"] for row in extension)
-    scores = []
-    for path in sorted(PUBLIC.glob("ext-*.json")):
-        for row in json.loads(path.read_text())["rows"]:
-            if row.get("eligibility") == "recall-diagnostic":
-                continue
-            sid = row["stratum"]
-            if sid not in counts or row["pages"] != counts[sid]:
-                raise ValueError(f"{path.name}: score outside active extension draw {sid}")
-            scores.append(row)
+    scores = extension_manifest.read_scores(PUBLIC, extension)
     return {"rows": rows, "farmshare": farmshare_rows,
             "paired": json.loads((PUBLIC / "routes-paired.json").read_text()),
             "strata": {k: {**v, "sources": sorted(v["sources"])} for k, v in sorted(strata.items())},
@@ -2562,6 +2553,7 @@ def build_world_era(built: dict) -> dict:
         "L46": ("west_europe_americas", "1500_1750", "18th c.", "Latin (German Kurrent)", "German", "Handwritten archival manuscript", "extension", "Forty full single-page camera scans of the first-half 18th-century German Kurrent manuscript Ausführlich Musicalisches Protocoll (Luzerner Bibliothek) from FoNDUE-HTR/FONDUE-DE-MSS-18 (CC BY 2.0). Track 2 depth stratum."),
         "L47": ("oceania", "1750_1900", "ca. 1864–1868", "Latin", "Ngarla / Italian", "Handwritten bilingual vocabulary", "extension", "Twenty-three manuscript vocabulary pages (NewNorcia38c-4004..4043, ca. 1864–1868) from Pietro Ferrara’s Italian–Ngarla manuscript held in the New Norcia Benedictine Mission Archives (Pilbara WA, AIATSIS W40) via the Nyingarn Repository. NFC-normalized diplomatic transcription; modern English glosses excluded. Not in CHURRO-DS."),
         "L48": ("west_europe_americas", "1750_1900", "1869", "Latin", "Nahuatl / Spanish", "Printed bilingual Indigenous grammar and exercise primer", "extension", "Twenty-nine secular printed pages (leaves 5, 7, and 9–35; 31,948 chars) of Faustino Galicia Chimalpopoca's Epítome ó modo fácil de aprender el idioma nahuatl ó lengua mexicana (México: Tip. de la V. de Murguía é hijos, 1869; IA epitomemodofcild00gali), paired with pinned q3/q4 ProofreadPage revisions on Spanish Wikisource (es.wikisource.org). Tier 2 (13 q4 double-validated, 16 q3 proofread). Covers title page, Advertencia, alphabet, accents, nouns, pronouns, vocabulary exercises, dialogues, and verb conjugation tables. Not in CHURRO-DS."),
+        "L49": ("central_eastern_europe", "1900_present", "1990–1991", "Latin", "Polish", "Daily newspapers", "extension", "Twenty full-page broadsheets from four issues. The reference uses validated transcriptions."),
         "L27": ("northern_europe", "1900_present", "1923", "Latin", "Swedish", "Printed literary essays", "extension", "Forty pages of Carl David Marcus’s Nordiska essayer, published in Helsinki. Tier 2 reference (single-proofreader level-3 Swedish Wikisource transcriptions)."),
         "L31": ("west_africa", "1750_1900", "1702–1865", "Latin", "Dutch", "Handwritten colonial archival manuscripts", "extension", "Forty manuscript pages from the Dutch Gold Coast (Elmina, Accra, Axim, Shama, Butre, Sekondi, Kumasi, and Cape Coast, present-day Ghana) across Nationaal Archief inventories 1.05.14, 1.05.01.02, and 2.10.01. Nationaal Archief’s human-transcribed PAGE XML supplies the diplomatic references; Dutch HTR models trained on those Zenodo releases are excluded from scoring."),
         "N7": ("east_asia", "1900_present", "1905", "Japanese (kanji and kana)", "Japanese", "Printed vertical book text", "extension", "Twenty-three pages of Endō Ryūkichi’s Kokkaron, a 1905 Tokyo treatise on the state. Tier 2 reference (mixed 10 validated and 13 proofread Japanese Wikisource page revisions)."),
@@ -2883,6 +2875,7 @@ def build_world_era(built: dict) -> dict:
         "L46": ["CH"],
         "L47": ["AU"],
         "L48": ["MX"],
+        "L49": ["PL"],
         "N7": ["JP"],
         "N8": ["IR"],
         "N9": ["KR", "KP"],
@@ -2995,7 +2988,7 @@ def build_world_era(built: dict) -> dict:
         "E19": "handwriting", "E20": "typescript", "E21": "handwriting", "E24": "typescript", "E25": "typescript", "E26": "print", "E27": "print",
         "L10": "print", "L12": "handwriting", "L13": "print", "L14": "print", "L15": "handwriting", "L16": "handwriting",
         "L17": "newspaper", "L19": "handwriting", "L20": "print", "L21": "handwriting", "L22": "print",
-        "L23": "handwriting", "L24": "print", "L26": "print", "L27": "print", "L31": "handwriting", "L33": "handwriting", "L34": "handwriting", "L35": "print", "L36": "print", "L37": "typescript", "L38": "typescript", "L39": "typescript", "L40": "typescript", "L41": "handwriting", "L42": "handwriting", "L43": "print", "L44": "handwriting", "L45": "print", "L46": "handwriting", "L47": "handwriting", "L48": "print",
+        "L23": "handwriting", "L24": "print", "L26": "print", "L27": "print", "L31": "handwriting", "L33": "handwriting", "L34": "handwriting", "L35": "print", "L36": "print", "L37": "typescript", "L38": "typescript", "L39": "typescript", "L40": "typescript", "L41": "handwriting", "L42": "handwriting", "L43": "print", "L44": "handwriting", "L45": "print", "L46": "handwriting", "L47": "handwriting", "L48": "print", "L49": "newspaper",
         "N7": "print", "N8": "newspaper", "N9": "print",
         "N10": "print", "N11": "print", "N12": "print", "N13": "handwriting", "N14": "handwriting", "N15": "handwriting",
         "N16": "print", "N20": "print", "N21": "print", "N22": "print", "N23": "print", "N24": "print", "N25": "print", "N26": "print",

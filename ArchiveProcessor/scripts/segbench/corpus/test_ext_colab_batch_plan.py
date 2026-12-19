@@ -1,15 +1,54 @@
 """Unit tests for coverage-aware Colab batch planning in ext_colab_batch.py."""
 from __future__ import annotations
 
+import argparse
+import io
+import json
 import sys
+import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ext_colab_batch as ecb  # noqa: E402
 
 
 class ExtColabBatchPlanTests(unittest.TestCase):
+    def test_plan_reads_score_sources_before_site_regeneration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            results = Path(tmp)
+            manifest = results / 'manifest-ext-v1.jsonl'
+            manifest.write_text('{"stratum": "N75", "script": "Newa"}\n')
+            (results / 'ext-recent.json').write_text(json.dumps({'rows': [
+                {'stratum': 'N75', 'reader': 'LightOnOCR-3-4B (Colab L4)', 'pages': 1, 'nes': 0.1},
+                {'stratum': 'N75', 'reader': 'PaddleOCR-VL-1.6 (Colab T4)', 'pages': 1, 'nes': 0.2},
+                {'stratum': 'N75', 'reader': 'OvisOCR3 (Colab T4)', 'pages': 1, 'nes': 0.3,
+                 'eligibility': 'recall-diagnostic'},
+            ]}))
+            args = argparse.Namespace(no_queue=True, gpu=None, limit=0, json=True)
+            output = io.StringIO()
+            with patch.object(ecb, 'MANIFEST', manifest), redirect_stdout(output):
+                self.assertEqual(ecb.plan(args), 0)
+
+        planned = json.loads(output.getvalue())
+        self.assertEqual(planned['summary']['two_local'], 1)
+        self.assertEqual(
+            [(job['stratum'], job['reader'], job['rank']) for job in planned['items']],
+            [('N75', 'ovisocr3', ecb.RANK_TWO_LOCAL)],
+        )
+
+    def test_queued_specialists_use_candidate_keys(self):
+        manifest = [{'stratum': 'N8', 'script': 'Arab'}, {'stratum': 'N11', 'script': 'Beng'}]
+        batch_dir = Path(ecb.__file__).parent / 'ext-batches'
+        qari, = json.loads((batch_dir / 'b6-spec-qari.candidates.json').read_text())
+        indic, = json.loads((batch_dir / 'b6-spec-indic.candidates.json').read_text())
+        inflight = {('N8', qari['key']), ('N11', indic['key'])}
+
+        _, proposed = ecb.compute_plan(manifest, [], inflight)
+        self.assertEqual([job for job in proposed if job['rank'] == ecb.RANK_SPECIALIST], [])
+
     def test_rank_ordering_zero_specialist_one_two_and_inflight_dedup(self):
         manifest = [
             {'stratum': 'N41', 'language': 'Amharic', 'script': 'Ethi', 'kind': 'print'},

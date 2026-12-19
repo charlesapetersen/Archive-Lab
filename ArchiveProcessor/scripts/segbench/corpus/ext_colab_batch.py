@@ -30,9 +30,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
+
+import extension_manifest
+
 REPO = HERE.parents[3]
 MANIFEST = REPO / 'ArchiveProcessor/segbench-results/bench-corpus/manifest-ext-v1.jsonl'
-GLOBAL_HTML = REPO / 'ArchiveOCRBench/public/global.html'
 COLAB_JOB_BIN = Path.home() / 'Claude/Agent Manager/bin/colab-job'
 CACHE = Path.home() / 'Library/Caches/ArchiveSuiteRehearsal'
 IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.tif', '.tiff', '.webp'}
@@ -53,17 +55,17 @@ CORE_COLAB_READERS = (
 
 # Verified GPU/Mac specialists by ISO-15924 script code (from script-specialist-catalog.md)
 SCRIPT_SPECIALISTS: dict[str, tuple[str, str]] = {
-    'Arab': ('qari-ocr-v0.3-vl-2b', 'T4-hm'),
+    'Arab': ('qari-ocr-v03-2b', 'T4-hm'),
     'Aran': ('urdu-nastaliq-qwen3vl-2b', 'L4'),
-    'Beng': ('indic-ocr-0.9b', 'T4-std'),
-    'Deva': ('indic-ocr-0.9b', 'T4-std'),
-    'Taml': ('indic-ocr-0.9b', 'T4-std'),
-    'Mlym': ('indic-ocr-0.9b', 'T4-std'),
-    'Telu': ('indic-ocr-0.9b', 'T4-std'),
-    'Knda': ('indic-ocr-0.9b', 'T4-std'),
-    'Orya': ('indic-ocr-0.9b', 'T4-std'),
-    'Guru': ('indic-ocr-0.9b', 'T4-std'),
-    'Gujr': ('indic-ocr-0.9b', 'T4-std'),
+    'Beng': ('indic-ocr-09b', 'T4-std'),
+    'Deva': ('indic-ocr-09b', 'T4-std'),
+    'Taml': ('indic-ocr-09b', 'T4-std'),
+    'Mlym': ('indic-ocr-09b', 'T4-std'),
+    'Telu': ('indic-ocr-09b', 'T4-std'),
+    'Knda': ('indic-ocr-09b', 'T4-std'),
+    'Orya': ('indic-ocr-09b', 'T4-std'),
+    'Guru': ('indic-ocr-09b', 'T4-std'),
+    'Gujr': ('indic-ocr-09b', 'T4-std'),
     'Ethi': ('surya-fidel-hhd-ethiopic', 'L4'),
     'Tibt': ('bdrc-tibetan-ocr', 'L4'),
     'Sinh': ('sinhala-pali-lightonocr-1b', 'L4'),
@@ -90,8 +92,7 @@ def slug(row: dict) -> str:
 
 
 def default_search() -> list[Path]:
-    import extension_manifest as EM
-    kept = EM.kept_root()
+    kept = extension_manifest.kept_root()
     dirs = [kept]
     legacy = CACHE / 'bench-corpus/extension-v1/kept'
     if legacy.resolve() != kept.resolve():
@@ -244,17 +245,6 @@ def _classify_reader(reader_name: str) -> tuple[str, str]:
     if any(k in rl for k in _CHALL_KEYS):
         return ('challenger', rl)
     return ('specialist', rl)
-
-
-def _load_extension_scores(global_html: Path = GLOBAL_HTML) -> list[dict]:
-    if not global_html.exists():
-        return []
-    html = global_html.read_text(encoding='utf-8', errors='replace')
-    m = re.search(r'<script[^>]*id="public-data"[^>]*>(.*?)</script>', html, re.S)
-    if not m:
-        return []
-    data = json.loads(m.group(1))
-    return data.get('public_corpus', {}).get('extension_scores', [])
 
 
 def _load_inflight_pairs(cache_dir: Path = CACHE, colab_bin: Path = COLAB_JOB_BIN) -> set[tuple[str, str]]:
@@ -443,7 +433,7 @@ def compute_plan(
 
 def plan(args: argparse.Namespace) -> int:
     rows = [json.loads(line) for line in MANIFEST.read_bytes().splitlines() if line.strip()]
-    scores = _load_extension_scores()
+    scores = extension_manifest.read_scores(MANIFEST.parent, rows)
     inflight = set() if args.no_queue else _load_inflight_pairs()
     summary, items = compute_plan(rows, scores, inflight)
     if args.gpu:

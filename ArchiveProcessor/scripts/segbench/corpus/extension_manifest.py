@@ -1,6 +1,7 @@
 """The versioned public OCR extension, alongside the frozen 895-page benchmark."""
 from collections import Counter
 from hashlib import sha256
+import json
 import os
 from pathlib import Path
 import re
@@ -102,6 +103,21 @@ def read(path: Path, baseline, *, complete=False):
 def coverage(rows):
     counts = Counter(tuple(row[field] for field in AXES) for row in rows)
     return [{**dict(zip(AXES, labels)), 'pages': count} for labels, count in sorted(counts.items())]
+
+
+def read_scores(results_dir, manifest_rows):
+    """Read aggregate scores for complete, active extension draws."""
+    counts = Counter(row['stratum'] for row in manifest_rows)
+    scores = []
+    for path in sorted(results_dir.glob('ext-*.json')):
+        for row in json.loads(path.read_text(encoding='utf-8'))['rows']:
+            if row.get('eligibility') == 'recall-diagnostic':
+                continue
+            stratum = row['stratum']
+            if stratum not in counts or row['pages'] != counts[stratum]:
+                raise ValueError(f'{path.name}: score outside active extension draw {stratum}')
+            scores.append(row)
+    return scores
 
 
 # --- shared freeze steps (W52.bench-corpus-shared-helpers) -------------------------------------------

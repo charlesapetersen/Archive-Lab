@@ -250,6 +250,10 @@ leader dots even when OCR reads the same leader as a mixture of periods and elli
 
 - The Advisor's free-reader shortcut bypassed the accuracy ranking for typewritten and printed pages. The Advisor now ranks eligible local readers using the batch's budget and time limit. With 1,000 pages and 40 hours on a 16 GB Mac, the bundled figures recommend Qwen3.5 9B at $0. (accepted: fixed by W50.beta2-proc-solver-free-local-best)
 
+## FIXED (2026-12-19) — Colab planning offered duplicate OCR runs and the map build omitted L49
+
+- The planner reads full-draw scores from the benchmark's source records and matches queued specialists by their candidate IDs. The World/Eras catalogue includes the frozen Polish newspaper draw so its existing scores can render. (accepted: fixed by W52.bench-lang-script-expand-20261219k)
+
 ## FIXED (2026-12-14) — One Swahili edition appeared under two places in ArchiveOCRBench
 
 - The two draws used different leaves from Bell & Daldy’s 1870 edition of *Swahili Tales*. The corpus and map now carry E17 in London, the city of publication. A manifest check rejects shared sources and page hashes across placements. (accepted: fixed by W52.bench-lang-script-expand-20261214-swahili-dedupe)
