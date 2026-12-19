@@ -968,9 +968,17 @@
       "host": "zenodo.org",
       "sha256": "5de41aa2c2ed7126b60e4ec8532033717d1e682c51c483f782cc9a02acb05d6c",
       "review_evidence": "40 evenly spaced strictly clean single-page landscape pothi folio sides (out of 195 qualifying of 213 MS B Vetala 6414-* folios; 240 lines, 13,780 chars, 998-999x320-324 px) of Staatsbibliothek zu Berlin MS HS. Or. 6414 (Vetālapañcaviṃśati, Newar, 1675 CE), drawn from Zenodo 6967421 (DOI 10.5281/zenodo.6967421, CC BY 4.0 per Zenodo metadata; export_job_3435367.zip, 503,947,549 bytes, MD5 76d464a6b656482b7c0594c0cb37fb18; publish_image=false). Filter requires TranskribusMetadata status=GT, single TextRegion, exact 6 lines, 0 unclear tags, and 100% pure Pracalit/Newa Unicode (U+11400-U+1147F) plus whitespace (0 Devanagari, 0 Latin, 0 digits, 0 PUA). Scriptio continua; marginal folio numerals outside the main TextRegion excluded. Byte-for-byte reproducible across two staging runs (draw_sha256 c3170678a40bcd162d7c88e4123ffe2d2a1294b5efa33ef4c66fecff3223c8a9). Visual alignment and watermark-free scan quality checked on folios 0016, 0115, and 0220. Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, peak RSS 3306.34 MB, --require-heldout-perceptual): 286 metadata identifier hits (228 train, 28 dev, 30 test), 351 text identifier hits, 118 script-regex records, 13/40 exact image SHA-256 hits (10 train, 1 dev, 2 test), 3/3 heldout dev/test perceptual matches (0 borderline), 0/338 passage hits, 0/780 intra-draw matches (0 borderline), 0 manifest duplicates. Drawn strictly from the original Zenodo 6967421 deposit. Exclude CHURRO-3B, CHURRO-DS-trained models, Alexander O'Neill's Transkribus PyLaia model (model_id=41561), and any model trained on Zenodo 6967421 / HS. Or. 6414."
+    },
+    "L48": {
+      "gt_origin": "external-human-unreviewed",
+      "publisher": "Spanish Wikisource (es.wikisource.org) ProofreadPage contributors over Wikimedia Commons File:Epitome_ó_modo_fácil_de_aprender_el_idioma_nahuatl_ó_lengua_mexicana.djvu (Faustino Galicia Chimalpopoca, México, 1869; IA epitomemodofcild00gali)",
+      "url_field": "reference_url",
+      "host": "es.wikisource.org",
+      "sha256": "07481407a975754b20544739f02fb1ecdede1624e091a5380c8e213e51bc4c3c",
+      "review_evidence": "All 29 secular proofread/validated pages (leaves 5, 7, and 9–35; 31,948 chars) of Faustino Galicia Chimalpopoca's Epítome ó modo fácil de aprender el idioma nahuatl ó lengua mexicana (México: Tip. de la V. de Murguía é hijos, 1869; IA epitomemodofcild00gali), paired with pinned q3/q4 ProofreadPage revisions on es.wikisource.org (13 q4 double-validated, 16 q3 proofread, CC BY-SA 4.0) and rendered from Wikimedia Commons DjVu (SHA-256 a8c547519d65e5e2646351518fc009c243f152e5c8b5dad1b890d6ec3ab4fba2, publish_image=false). Deterministic extraction with zero residual markup, inline {| table opens handled, NFC-normalized; byte-for-byte reproducible (stage-1 == stage-2). Visual spot-check verified pages 5, 7, 9, 13, 26, 33, and 35; minor Wikisource typos observed (Chimpalpopoca on p05, castellanos/stray 5 on p09, Oui/Etseme/SUBUJNTIVO/Ti es on p33) retained verbatim as published (Caballaros. on p13 matches the 1869 print). Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 0 Nahuatl language records, 67,860 heldout dev/test perceptual pairs, peak RSS 3152.19 MB): 0 metadata hits, 3 unrelated text_identifier_hits, 0/1,164 passage hits, 0/99,491 exact image SHA-256 hits, 0/406 intra-draw matches (17 borderline), 0 manifest duplicates, 0/67,860 heldout matches (0 borderline)."
     }
   },
-  "readme_sha256": "4f48c396d6563a55b72d881927df98b7549af64d84debbd7724f5cd39e40debb",
+  "readme_sha256": "94f46265f21ace5468dae2f922b0823585e9d242c1dddf437924ef2e32a5eefa",
   "modules": {
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
     "cells_l4_sheet.py": "62430355c03bbc7376babeae93a84fa65c149fde5dca8e69998f83722811508d",
@@ -1177,6 +1185,7 @@
     "n72_hr_wikisource_print.py": "b892919d15f35f0c2af883e2918ab6bc2f5570887c34391675c1df5645834b4b",
     "n74_hausa_ajami_nana_asmaau.py": "7119255bf341cf4f6cdbb92c013527dd32bbf3c04fc564df7d920deff1354364",
     "n73_cpgr23_anthology.py": "abd0a7889e61e29f75b4f2d1f8682df5cfb667d15afc64e24c36256350f95bbd",
-    "n75_newar_vetala.py": "31a48a9b7c99aca64388717065f870a19bea34cc9539bd3995492d33010de9ba"
+    "n75_newar_vetala.py": "31a48a9b7c99aca64388717065f870a19bea34cc9539bd3995492d33010de9ba",
+    "l48_nahuatl_epitome.py": "22b48cf6605cb9d989bdb7e93066a48566e2c7232323136340740eec96e26eff"
   }
 }

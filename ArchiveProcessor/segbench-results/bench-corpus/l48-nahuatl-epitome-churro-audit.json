@@ -1,0 +1,64 @@
+{
+  "stratum": "L48",
+  "draw_sha256": "07481407a975754b20544739f02fb1ecdede1624e091a5380c8e213e51bc4c3c",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1164,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 3,
+  "text_identifier_samples": [
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_vorwort_1858_page_5"
+    ],
+    [
+      "train-00036-of-00101",
+      "fondue-cat",
+      "fondue-cat/Expositions_Universelles_Cat_Mexique_Paris_1889_1889_-_Exposition_Universelle_Internationale_de_Paris_1889_catalogue_officiel_MQH0ZQN.pdf_page_36"
+    ],
+    [
+      "train-00071-of-00101",
+      "impact",
+      "impact/00436079"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 406,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 17,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 67860,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 3152.19,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "nahuatl_language_records": 0
+}

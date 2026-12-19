@@ -3728,3 +3728,19 @@ Forty single-page landscape pothi folio sides of **Staatsbibliothek zu Berlin, M
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n75_newar_vetala.py --archive <export_job_3435367.zip> --stage <stage_dir>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-asia-mena-n75-newar-freeze.md).
+
+## L48 — *Epítome ó modo fácil de aprender el idioma nahuatl ó lengua mexicana* (1869, Mexico City)
+
+Twenty-nine secular printed bilingual Nahuatl–Spanish grammar and exercise pages (**31,948** reference characters, draw digest `07481407a975754b20544739f02fb1ecdede1624e091a5380c8e213e51bc4c3c`) from Faustino Galicia Chimalpopoca's *Epítome ó modo fácil de aprender el idioma nahuatl ó lengua mexicana* (México: Tip. de la V. de Murguía é hijos, Portal del Águila de Oro, 1869; Internet Archive `epitomemodofcild00gali`), rendered from Wikimedia Commons `File:Epitome_ó_modo_fácil_de_aprender_el_idioma_nahuatl_ó_lengua_mexicana.djvu` (SHA-256 `a8c547519d65e5e2646351518fc009c243f152e5c8b5dad1b890d6ec3ab4fba2`, SHA-1 `80ccb8ec21a5e81fcc22dbe8b4dfe0c80eea34bb`, public domain, `publish_image: false`) and paired with pinned Spanish Wikisource (`es.wikisource.org`) ProofreadPage revisions (CC BY-SA 4.0).
+
+- **Selection (29 leaves: `5, 7, 9–35`):** Title page (`5`, `q4`), *Advertencia* (`7`, `q4`), and all 27 consecutive proofread grammar/exercise/conjugation pages (`9–19` `q4`, `20–35` `q3`). Total: **13 `q4`** double-validated + **16 `q3`** proofread.
+- **Script / language / medium:** `Latn` (Latin script with 19th-century grave/acute diacritics and ditto marks `,,`), **Nahuatl / Spanish** (`nah` / `spa`), letterpress **print** with bilingual two-column vocabulary tables and four-column verb conjugation grids.
+- **Tier:** Tier 2 (`external-human-unreviewed`, mixed `q3`/`q4` Wikisource ProofreadPage revisions, matching `L43`/`N71` per `P25-12`).
+- **Deterministic extraction:** Zero residual markup, inline `{|` table opens handled cleanly, NFC-normalized; two independent staging runs produced byte-identical `source-pairs.jsonl` (`stage-1 == stage-2`). Visual spot-check verified pages `5, 7, 9, 13, 26, 33, 35`; minor Wikisource typos observed (`Chimpalpopoca` for printed `Chimalpopoca` on `p05`; `castellanos`/stray `5` on `p09`; `Oui`/`Etseme`/`SUBUJNTIVO`/`Ti es` on `p33`) are retained verbatim as published in the pinned revisions (while `Caballaros.` on `p13` matches the 1869 print verbatim).
+- **Geography & cap:** Mexico City, Mexico (`MX`, `19.4326° N, 99.1332° W`, GeoNames `3530597`). North America outside U.S. East Coast / Mesoamerica, non-European Indigenous language; leaves South America (`3/3`) and Caribbean (`2/2`) European-language caps untouched.
+- **CHURRO-DS `cbeaba69` audit (`l48-nahuatl-epitome-churro-audit.json`):** Full streaming audit across all **107 shards / 99,491 rows** (`0` `Nahuatl` language records, `67,860` held-out dev/test perceptual pairs, peak RSS `3,152.19` MB): **0** `metadata_identifier_hits`, **3** unrelated `text_identifier_hits` (`dta/humboldt_vorwort_1858_page_5`, `fondue-cat/Expositions_Universelles_Cat_Mexique_Paris_1889`, `impact/00436079`), **0/1,164** `passage_hits`, **0/99,491** exact `image_byte_sha256_hits`, **0/406** `intradraw_matches` (`17` borderline), **0** `manifest_duplicates`, and **0/67,860** `heldout_matches` (`0` borderline).
+- **Local & backup storage:** Kept 29 verified PNG/TXT pairs + `source-pairs.jsonl` in `~/Library/Caches/ArchiveSuiteRehearsal/bench-corpus/extension-v1/kept/L48/` (`74 MB`) and mirrored byte-for-byte to `/Volumes/Archive Test/L48/`.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l48_nahuatl_epitome.py --djvu <epitome_nahuatl_1869.djvu> --revisions <revisions.json> --out <stage_dir>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-americas-oceania-l48-nahuatl-epitome-freeze.md).
