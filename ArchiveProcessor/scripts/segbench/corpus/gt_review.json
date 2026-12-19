@@ -976,6 +976,15 @@
       "host": "es.wikisource.org",
       "sha256": "07481407a975754b20544739f02fb1ecdede1624e091a5380c8e213e51bc4c3c",
       "review_evidence": "All 29 secular proofread/validated pages (leaves 5, 7, and 9–35; 31,948 chars) of Faustino Galicia Chimalpopoca's Epítome ó modo fácil de aprender el idioma nahuatl ó lengua mexicana (México: Tip. de la V. de Murguía é hijos, 1869; IA epitomemodofcild00gali), paired with pinned q3/q4 ProofreadPage revisions on es.wikisource.org (13 q4 double-validated, 16 q3 proofread, CC BY-SA 4.0) and rendered from Wikimedia Commons DjVu (SHA-256 a8c547519d65e5e2646351518fc009c243f152e5c8b5dad1b890d6ec3ab4fba2, publish_image=false). Deterministic extraction with zero residual markup, inline {| table opens handled, NFC-normalized; byte-for-byte reproducible (stage-1 == stage-2). Visual spot-check verified pages 5, 7, 9, 13, 26, 33, and 35; minor Wikisource typos observed (Chimpalpopoca on p05, castellanos/stray 5 on p09, Oui/Etseme/SUBUJNTIVO/Ti es on p33) retained verbatim as published (Caballaros. on p13 matches the 1869 print). Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 0 Nahuatl language records, 67,860 heldout dev/test perceptual pairs, peak RSS 3152.19 MB): 0 metadata hits, 3 unrelated text_identifier_hits, 0/1,164 passage hits, 0/99,491 exact image SHA-256 hits, 0/406 intra-draw matches (17 borderline), 0 manifest duplicates, 0/67,860 heldout matches (0 borderline)."
+    },
+    "L49": {
+      "gt_origin": "external-human-verified",
+      "track": "depth",
+      "publisher": "Polish Wikisource (ProofreadPage level 4, Uwierzytelniona)",
+      "url_field": "reference_url",
+      "host": "pl.wikisource.org",
+      "sha256": "d7c3c29caa46bde8a884a6b65b730743a3a2448263161679929cb6428e625bd4",
+      "review_evidence": "Twenty uniform portrait single-page broadsheets (1600x2111-2134 px, 180,473 chars, 1,309 lines) across four issues of the post-communist Polish daily newspaper Dziennik Dolnośląski (Wrocław, 1990-1991; 1990 nr 0 [3 pp.], 1990 nr 1 [7 pp.], 1991 nr 79A [2 pp.], 1991 nr 114 [8 pp.]), from pl.wikisource.org Category:Uwierzytelniona (ProofreadPage quality level 4, 3-6 distinct human contributors verified per page; pinned Special:PermanentLink revisions; CC BY-SA 4.0) and Wikimedia Commons DjVu scans (CC BY-SA 3.0). Excluded 7 pages of 1990 nr 0 with illegible-text markers and 1 landscape double-page centerfold spread (1991 nr 79A p. 2). Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 2,781 Polish records, 46,800 held-out dev/test perceptual pairs): 0 metadata/passage/image-SHA/intra-draw/manifest/perceptual hits; 15 generic text_identifier_hits in unrelated impact rows matching Wrocław/wroclaw."
     }
   },
   "readme_sha256": "94f46265f21ace5468dae2f922b0823585e9d242c1dddf437924ef2e32a5eefa",
@@ -1186,6 +1195,7 @@
     "n74_hausa_ajami_nana_asmaau.py": "7119255bf341cf4f6cdbb92c013527dd32bbf3c04fc564df7d920deff1354364",
     "n73_cpgr23_anthology.py": "abd0a7889e61e29f75b4f2d1f8682df5cfb667d15afc64e24c36256350f95bbd",
     "n75_newar_vetala.py": "31a48a9b7c99aca64388717065f870a19bea34cc9539bd3995492d33010de9ba",
-    "l48_nahuatl_epitome.py": "22b48cf6605cb9d989bdb7e93066a48566e2c7232323136340740eec96e26eff"
+    "l48_nahuatl_epitome.py": "22b48cf6605cb9d989bdb7e93066a48566e2c7232323136340740eec96e26eff",
+    "l49_pl_newspaper.py": "24aefabf252a689dd9651427ccb4ca7455b3ff48ea4fe246c0f5d4700fd8073b"
   }
 }
