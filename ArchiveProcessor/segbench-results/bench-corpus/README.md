@@ -3759,3 +3759,17 @@ Twenty-six printed bilingual Victorian Aboriginal language pages (**55,852** ref
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l50_victoria_languages.py --djvu <Aboriginesofvictoria02.djvu> --out <stage_dir>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-oceania-pacific-l50-victoria-languages-freeze.md).
+
+## L51 — *Svenska Akademiens handlingar ifrån år 1786*, Första delen (1786, Stockholm)
+
+Forty double-validated Swedish 18th-century early/special print body pages (**53,574** reference characters, **1,273** lines, `source-pairs.jsonl` SHA-256 `50c0ea2e435bfda7035de702a8fcb02cef144b50dd7d76327506d7ba7a02dec3`, `draw_digest` `c9764efcf1ed788e2d9b69b6d79021f70804061925410340deb9f4e148742457`) from *Svenska Akademiens handlingar ifrån år 1786, Första delen* (Stockholm, 1786), rendered uniformly at `1200×1897` px JPEG (`quality=92`, `publish_image: false`) from Wikimedia Commons `File:Svenska Akademiens handlingar 1786 1.djvu` (SHA-256 `d61e6c05ea067083ade04d24eebf0caeb923dc625ae29ee519a2ccffb76b6da8`, Public domain) and paired with pinned Swedish Wikisource (`sv.wikisource.org`) `Kategori:Validerat` (ProofreadPage `q4`) revisions (CC BY-SA 4.0). Track 2 (`"track": "depth"`).
+
+- **Script / language / medium:** `Latn` (18th-century Antiqua letterpress with long `ſ` normalized to modern `s` per `sv.wikisource` convention; intra-page hyphenated line wraps rejoined; page-boundary fragments deferred to the next page), **Swedish** (`swe`), **early/special print** (`1750_1900`). Distinct from `L27` (1923 standard print, Helsingfors).
+- **Tier:** Tier 1 (`Validerat` / `q4`, **2–4 distinct human contributors** verified per page across 6 contributors: `Gottfried Multe`, `Jaxner`, `LA2`, `Marcus.linneberg`, `Thuresson`, `Thurs`; bots excluded).
+- **CHURRO-DS `cbeaba69` audit (`l51-sv-handlingar-churro-audit.json`):** Full streaming audit across all **107 shards / 99,491 rows** (`822` Swedish records; `93,600` held-out dev/test perceptual pairs via `torch-env/bin/python3`, peak RSS `3,017.42` MB): **0** `metadata_identifier_hits`, **3** generic `text_identifier_hits` (unrelated `newseye-swe` 1856/1858/1865 newspaper rows citing the title), **0/946** `passage_hits` (48-char anchors, stride 45), **0/99,491** exact `image_byte_sha256_hits`, **0/780** `intradraw_matches` (`1` borderline), **0** `manifest_duplicates`, and **0/93,600** `heldout_matches` (`0` borderline).
+- **Local cache:** `~/Library/Caches/ArchiveSuiteRehearsal/W52.bench-expand-depth-l51-sv-handlingar/` (`raw/`, `pages/`, `truth/`, `draw.jsonl`, `source-pairs.jsonl`, `gt_review.json`, `churro_audit.json`).
+- **Exclusions:** Exclude models trained on *Svenska Akademiens handlingar 1786* or Swedish Wikisource from independent `L51` comparisons. General model training exposure is unknown.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l51_sv_handlingar.py`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-depth-l51-sv-handlingar-freeze.md).
