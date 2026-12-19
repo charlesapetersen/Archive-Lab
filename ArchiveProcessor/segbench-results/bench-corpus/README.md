@@ -3744,3 +3744,18 @@ Twenty-nine secular printed bilingual Nahuatl–Spanish grammar and exercise pag
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l48_nahuatl_epitome.py --djvu <epitome_nahuatl_1869.djvu> --revisions <revisions.json> --out <stage_dir>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-americas-oceania-l48-nahuatl-epitome-freeze.md).
+
+## L50 — *The Aborigines of Victoria*, Vol. II — Language Section (1878, Melbourne)
+
+Twenty-six printed bilingual Victorian Aboriginal language pages (**55,852** reference characters, `source-pairs.jsonl` SHA-256 `2fc071492ed159a353586d5ac3cb0a902be7be9392996cd73ad6b046aac01167`; pre-audit staging digest `39ebba99ada298fd0f7e13f8dc4f64d5a5349aa4394dbbc0f78d47ff51d23162`) from Robert Brough Smyth's *The Aborigines of Victoria: with notes relating to the habits of the natives of other parts of Australia and Tasmania*, Vol. II (Melbourne: John Ferres, Government Printer, 1878), rendered from Wikimedia Commons `File:Aboriginesofvictoria02.djvu` (SHA-1 `fa0f0b76d488b7f04e497d6b832e58f086c5a6a3`, public domain, `publish_image: false`) and paired with pinned English Wikisource (`en.wikisource.org`) ProofreadPage revisions (CC BY-SA 4.0).
+**First printed Australian Aboriginal language stratum** in ArchiveOCRBench (`oceania`, `1750_1900`, Victoria, Australia).
+
+- **Selection (26 `q3` leaves: `24–26, 28–30, 32–33, 35–37, 41–44, 46–47, 53–54, 57–59, 61–64`):** Comparative dialect vocabulary tables (Wimmera, Western District, Murray, Gippsland, Loddon, Yarra Yarra, Lake Hindmarsh), numerals, pronouns, verb conjugations, flora/fauna wordlists, dialect prose/interjections, and two-column Aboriginal–English vocabularies (`61–64`, linearized column-by-column). Excluded: `p. 52` (`Mam bawja` Wikisource typo for printed `Mam banya`), `p. 55` (`Haqenauer` typo for printed `Hagenauer`), `p. 68` (running-header typo `TASMANIA`), and pages with `<ref>` footnotes, `[[File:` images, or editorial brackets.
+- **Script / language / medium:** `Latn` (original 19th-century orthography and diacritics preserved verbatim), **Victorian Aboriginal languages / English**, letterpress **print**.
+- **Tier:** Tier 2 (`external-human-unreviewed`, `q3` Wikisource ProofreadPage revisions, matching `L43`/`N71`/`L48` per `P25-12`).
+- **CHURRO-DS `cbeaba69` audit (`l50-victoria-languages-churro-audit.json`):** Full streaming audit across all **107 shards / 99,491 rows** (`60,840` held-out dev/test perceptual pairs via `torch-env/bin/python`, peak RSS `3,056.12` MB): **0** `metadata_identifier_hits`, **119** generic `text_identifier_hits`, **0/2,154** `passage_hits` (48-char anchors, stride 20), **0/99,491** exact `image_byte_sha256_hits`, **0/325** `intradraw_matches` (`1` borderline), **0** `manifest_duplicates`, and **0/60,840** `heldout_matches` (`2` borderline).
+- **Local & backup storage:** Kept 26 verified PNG/TXT pairs + `source-pairs.jsonl` in `~/Library/Caches/ArchiveSuiteRehearsal/bench-corpus/extension-v1/kept/L50/` and mirrored byte-for-byte to `/Volumes/Archive Test/L50/` (53 files).
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l50_victoria_languages.py --djvu <Aboriginesofvictoria02.djvu> --out <stage_dir>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-oceania-pacific-l50-victoria-languages-freeze.md).
