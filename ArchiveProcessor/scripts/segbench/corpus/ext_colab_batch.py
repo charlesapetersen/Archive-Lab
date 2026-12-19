@@ -97,6 +97,9 @@ def default_search() -> list[Path]:
     if legacy.resolve() != kept.resolve():
         print(f"[storage-audit] note: legacy fallback search dir added: {legacy}", file=sys.stderr)
         dirs.append(legacy)
+    ext_kept = CACHE / 'extension-v1/kept'
+    if ext_kept.is_dir() and ext_kept.resolve() != kept.resolve():
+        dirs.append(ext_kept)
     dirs += sorted(p for p in CACHE.glob('W52.bench-lang-script-expand-*') if p.is_dir())
     dirs += sorted(p for p in CACHE.glob('W52.bench-expand-depth*') if p.is_dir())
     dirs += sorted(p for p in CACHE.glob('W52.bench-expand-strata-*') if p.is_dir())
