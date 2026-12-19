@@ -985,9 +985,17 @@
       "host": "pl.wikisource.org",
       "sha256": "d7c3c29caa46bde8a884a6b65b730743a3a2448263161679929cb6428e625bd4",
       "review_evidence": "Twenty uniform portrait single-page broadsheets (1600x2111-2134 px, 180,473 chars, 1,309 lines) across four issues of the post-communist Polish daily newspaper Dziennik Dolnośląski (Wrocław, 1990-1991; 1990 nr 0 [3 pp.], 1990 nr 1 [7 pp.], 1991 nr 79A [2 pp.], 1991 nr 114 [8 pp.]), from pl.wikisource.org Category:Uwierzytelniona (ProofreadPage quality level 4, 3-6 distinct human contributors verified per page; pinned Special:PermanentLink revisions; CC BY-SA 4.0) and Wikimedia Commons DjVu scans (CC BY-SA 3.0). Excluded 7 pages of 1990 nr 0 with illegible-text markers and 1 landscape double-page centerfold spread (1991 nr 79A p. 2). Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 2,781 Polish records, 46,800 held-out dev/test perceptual pairs): 0 metadata/passage/image-SHA/intra-draw/manifest/perceptual hits; 15 generic text_identifier_hits in unrelated impact rows matching Wrocław/wroclaw."
+    },
+    "N76": {
+      "gt_origin": "external-human-verified",
+      "publisher": "Belarusian Wikisource (be.wikisource.org ProofreadPage Катэгорыя:Правераная, quality level 4) + Wikimedia Commons public-domain scans",
+      "url_field": "reference_url",
+      "host": "be.wikisource.org",
+      "sha256": "ecb0245832b93b460fab640712d31f593f0ec764514c23d379f6430a893541af",
+      "review_evidence": "20 double-validated (ProofreadPage quality level 4 / Катэгорыя:Правераная) pages across 5 pre-1950 public-domain Cyrillic Belarusian printed books (1921–1938; 38,614 chars, 960–1280 px wide: Harecki 1921 Vilnius; Kolas 1928, Ihnatouski 1930, Wells tr. Zarečny 1931, Dickens 1938 Minsk). Excludes the 1992 reprint Karotki narys and 20 pages capped at 500 px by Wikimedia's thumbnail scaler. Strict template allowlist, NFC-normalized, 4 accidental Latin e-diaeresis homoglyphs (U+00EB) on gist-lit-1921-p075 normalized deterministically to Cyrillic yo (U+0451); 0 Latin chars remain across all 20 pages. Running headers excluded via <noinclude>. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 87.19 MB): 0 Belarusian language records, 0 metadata ID hits, 79 unrelated text ID hits, 0/1,509 passage hits, 0/99,491 exact image SHA-256 hits, 0/190 intradraw matches (13 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual). Visual spot-checks verified upright alignment and verbatim text match on gist-lit-1921-p075 (1921), 1863-hod-1930-p099 (1930), and dombi-i-syn-1938-p069 (1938)."
     }
   },
-  "readme_sha256": "94f46265f21ace5468dae2f922b0823585e9d242c1dddf437924ef2e32a5eefa",
+  "readme_sha256": "f5308d24908d04e6c2647af565037849227b12d0a4862e54ba7a78d404fc1cca",
   "modules": {
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
     "cells_l4_sheet.py": "62430355c03bbc7376babeae93a84fa65c149fde5dca8e69998f83722811508d",
@@ -1196,6 +1204,7 @@
     "n73_cpgr23_anthology.py": "abd0a7889e61e29f75b4f2d1f8682df5cfb667d15afc64e24c36256350f95bbd",
     "n75_newar_vetala.py": "31a48a9b7c99aca64388717065f870a19bea34cc9539bd3995492d33010de9ba",
     "l48_nahuatl_epitome.py": "22b48cf6605cb9d989bdb7e93066a48566e2c7232323136340740eec96e26eff",
-    "l49_pl_newspaper.py": "24aefabf252a689dd9651427ccb4ca7455b3ff48ea4fe246c0f5d4700fd8073b"
+    "l49_pl_newspaper.py": "24aefabf252a689dd9651427ccb4ca7455b3ff48ea4fe246c0f5d4700fd8073b",
+    "n76_be_wikisource_print.py": "ae9b7ea2fb5cfd1258e9b6cbcfe062a3e3ec6ce4c2c355349e7c4a8fd1cfea56"
   }
 }

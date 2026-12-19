@@ -3773,3 +3773,18 @@ Forty double-validated Swedish 18th-century early/special print body pages (**53
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l51_sv_handlingar.py`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-depth-l51-sv-handlingar-freeze.md).
+## N76 — Historical Belarusian printed books (`be.wikisource.org` `Правераная`, 1921–1938)
+
+Twenty double-validated (ProofreadPage quality level 4 / `Катэгорыя:Правераная`) single-page printed book scans (**38,614** reference characters, `source-pairs.jsonl` SHA-256 `a93a115615c9754fd72beb102c3bb4c443fe8789a6489c7036653c49b643c324`, canonical `gt_integrity.draw_digest` `ecb0245832b93b460fab640712d31f593f0ec764514c23d379f6430a893541af`) across five pre-1950 public-domain Cyrillic Belarusian books published in Vilnius (1921) and Minsk (1928–1938), paired with pinned `be.wikisource.org` `Special:PermanentLink` revisions (CC BY-SA 4.0) and Wikimedia Commons PDF page renders (`960–1280` px wide, `publish_image: false`).
+**First Belarusian stratum** in ArchiveOCRBench (`central_eastern_europe`, `1900_present`, Minsk / Vilnius).
+
+- **Selection (20 `q4` pages across 5 books):** Maksim Harecki, *Гісторыя беларускае літэратуры* (1921, 1 p., Taraškievica); Jakub Kolas, *У палескай глушы* (1928, 2 pp.); Usevalad Ihnatouski, *1863 год на Беларусі* (1930, 2 pp.); H. G. Wells tr. Cimoh Zarečny, *Першыя людзі на Месяцы* (1931, 8 pp.); Charles Dickens, *Домбі і сын* (1938, 7 pp.). Round-robin draw across 10 pre-1950 books yielded 40 candidate pages; excluding 20 pages capped below 800 px (500 px) by Wikimedia's thumbnail scaler left 20 high-resolution pages (`960–1280` px wide).
+- **Script / language / medium:** `Cyrl` (original historical orthography incl. Taraškievica forms and Belarusian `і`, `ў`, `ё`; 4 accidental Latin `ë` `U+00EB` homoglyphs on `gist-lit-1921-p075` normalized deterministically to Cyrillic `ё` `U+0451`; 0 remaining Latin characters), **Belarusian**, letterpress **print**.
+- **Tier:** Tier 1 (`external-human-verified`, double-validated `q4` ProofreadPage revisions).
+- **CHURRO-DS `cbeaba69` audit (`n76-be-wikisource-churro-audit.json`):** Streamed all **107 shards / 99,491 rows** (peak RSS `87.19` MB): **0** Belarusian language records, **0** `metadata_identifier_hits`, **79** unrelated `text_identifier_hits`, **0/1,509** `passage_hits` (48-char anchors, stride 20), **0/99,491** exact `image_byte_sha256_hits`, **0/190** `intradraw_matches` (`13` borderline), and **0** `manifest_duplicates`. Held-out dev/test perceptual skipped (`--skip-heldout-perceptual`; plain `python3` lacks `pyarrow`).
+- **Visual spot-checks:** Upright alignment, legibility, and verbatim transcription confirmed on `gist-lit-1921-p075` (1921), `1863-hod-1930-p099` (1930), and `dombi-i-syn-1938-p069` (1938).
+- **Local storage:** Kept 20 verified JPG/TXT pairs in `~/Library/Caches/ArchiveSuiteRehearsal/bench-corpus/extension-v1/kept/N76/`.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n76_be_wikisource_print.py <meta_dir> <out_dir> [--keep]`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-europe-diaspora-n76-be-wikisource-freeze.md).
