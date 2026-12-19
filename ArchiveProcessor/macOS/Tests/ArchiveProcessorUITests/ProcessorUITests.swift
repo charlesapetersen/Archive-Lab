@@ -1800,6 +1800,49 @@ final class ProcessorUITests: XCTestCase {
         attachScreenshot("processor-independent-dating-settings")
     }
 
+    func testSetupWizardSavesHydrogenForRegisters() {
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader"])
+        app.advanceAdvisor(to: "measure")
+        let sheet = app.sheets.firstMatch
+        let content = sheet.scrollViews.firstMatch
+        let registers = element("ap.advisor.kind.registers")
+        revealWizardControl(registers, in: content)
+        registers.click()
+        app.advanceAdvisor(to: "hours")
+        let hours = element("ap.advisor.hours")
+        revealWizardControl(hours, in: content)
+        hours.click()
+        hours.typeKey("a", modifierFlags: .command)
+        hours.typeText("24")
+        app.advanceAdvisor(to: "summary")
+
+        let subscription = element("ap.quickStart.choice.subscription")
+        scrollUntilHittable(subscription, in: sheet)
+        subscription.click()
+        element("ap.advisor.next").click()
+        let picker = sheet.popUpButtons["ap.quickStart.subscription"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        revealWizardControl(picker, in: content)
+        picker.click()
+        let antigravity = app.menuItems["Antigravity CLI"]
+        XCTAssertTrue(antigravity.waitForExistence(timeout: 5))
+        antigravity.click()
+        element("ap.advisor.next").click()
+
+        let skip = element("ap.features.skip")
+        XCTAssertTrue(skip.waitForExistence(timeout: 8))
+        skip.click()
+        XCTAssertTrue(skip.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(renderedText(of: element("ap.ocr.readerSummary")).contains("Antigravity"))
+        openSettings("Advanced")
+        let settings = app.settingsWindow
+        let model = settings.textFields["CLI model"]
+        XCTAssertTrue(model.waitForExistence(timeout: 5))
+        scrollUntilHittable(model, in: settings)
+        attachScreenshot("setup-wizard-registers-cli-model")
+        XCTAssertEqual(model.value as? String, "gemini-4-hydrogen-low")
+    }
+
     func testSetupWizardDetectsAndVerifiesAllThreeSubscriptionCLIs() throws {
         relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader"],
                  environment: try subscriptionCLIFixtureEnvironment())

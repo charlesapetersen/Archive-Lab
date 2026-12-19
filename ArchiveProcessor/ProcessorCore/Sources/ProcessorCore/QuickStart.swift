@@ -64,8 +64,10 @@ public struct WritingProfile: Equatable, Sendable {
     /// Choose the default Gemini model on Antigravity subscription (`agy`) from the user's chosen language/script
     /// and material mix: route Hebrew, multi-column tabular handwriting, and hard low-resource non-Latin scripts
     /// to `gemini-4-hydrogen-low`; otherwise default to `gemini-helium-low`.
+    /// Pass `hasRegisters` when the mix already groups registers with forms for scoring.
     public func geminiSubscriptionRoute(mix: [String: Double] = [:],
-                                        strata: [String: Double] = [:]) -> GeminiSubscriptionRoute {
+                                        strata: [String: Double] = [:],
+                                        hasRegisters: Bool = false) -> GeminiSubscriptionRoute {
         let lowerLangs = Set(languages.map { $0.lowercased() })
         let effectiveScripts = scripts.union(WritingCatalog.typicalScripts(for: languages))
 
@@ -75,10 +77,9 @@ public struct WritingProfile: Equatable, Sendable {
             return .hydrogen
         }
 
-        let hasRegisters = (mix["registers"] ?? 0) > 0
         let hasFormsOrTables = (mix["forms"] ?? 0) > 0 || (strata["L4"] ?? 0) > 0
         let hasHandwriting = (mix["handwritten"] ?? 0) > 0 || (mix["mixed"] ?? 0) > 0 || !handSamples.isEmpty
-        if hasRegisters || (hasFormsOrTables && hasHandwriting) {
+        if hasRegisters || (mix["registers"] ?? 0) > 0 || (hasFormsOrTables && hasHandwriting) {
             return .hydrogen
         }
 

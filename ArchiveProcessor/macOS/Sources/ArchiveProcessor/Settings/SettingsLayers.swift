@@ -608,8 +608,11 @@ struct SettingsResolver: Sendable {
         // When script-specific samples account for the whole collection, an empty
         // remainder must not add a second, default collection to the comparison.
         if let mix = resolve(.mix).value.numbers, !mix.isEmpty || !a.strata.isEmpty { a.mix = mix }
-        // Registers are asked apart (they are not measured) and read as forms and tables (the public set L4).
-        if let r = a.mix.removeValue(forKey: "registers") { a.mix["forms", default: 0] += r }
+        // Use forms and tables figures (public set L4) when scoring registers.
+        if let registerShare = a.mix.removeValue(forKey: "registers") {
+            a.mix["forms", default: 0] += registerShare
+            a.hasRegisters = registerShare > 0
+        }
         let ceiling = ceilingUSD(spentThisMonthUSD: spentThisMonthUSD)
         a.ceilingUSD = ceiling.isFinite ? ceiling : nil
         if let limit = resolve(.weeklyPlanLimit).value.double, (0...100).contains(limit) {

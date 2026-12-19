@@ -4452,9 +4452,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/QuickStart.swift` `WritingProfile.geminiSubscriptionRoute` (~L67–90); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsLayers.swift` `SettingsResolver.answers` (~L612); `Views/Settings/SettingsAdvisorSheet.swift` `readingRecommendations` (~L175, L187–202); `Views/GeneralInterviewView.swift` `SetupReader.subscriptionRoute` (~L131–143). Introduced by `e2a1bd2db` (`W52.proc-gemini-helium-language-routing`).
 - **Would confirm it:** construct `CollectionInterviewAnswers` with `unmeasuredShares = ["registers": 100]` (no `handwritten` or `handSamples`), resolve `SettingsAnswers` via `SettingsResolver.answers(pages: 100)`, pass both to `SetupReader.subscriptionRoute(.gemini, profile: answers.writingProfile, answers: resolvedAnswers)`, and observe `.helium` (`gemini-helium-app`) instead of `.hydrogen` (`gemini4-hydrogen-app`).
 - **Would clear it:** preserve register presence across `SettingsResolver.answers` (e.g., carry `hasRegisters: Bool` on `WritingProfile` or `SettingsAnswers` from `CollectionInterviewAnswers` / raw `resolve(.mix)`) and add an end-to-end `SettingsResolver.answers` -> `SetupReader.subscriptionRoute` regression test.
-- **Status:** `open` · queued `W49.proc-s373-verify` `(agent: !gemini)`.
+- **Status:** `fixed` · verified and fixed by `W49.proc-s373-verify` (2026-12-19).
 - **History:**
   - 2026-12-19 W49.proc-arch-review — raised.
+  - 2026-12-19 W49.proc-s373-verify (Codex gpt-6.2-sol) — The off-screen Setup Wizard saved Helium Low on the unpatched build. Resolved answers now carry register presence to model selection. [Evidence](evidence/processor/W49.proc-s373-verify.md).
 
 ### S-374 · `LocalAgentDiscovery.Observer` (S-355) was omitted from `SettingsProcessingTab`, `SettingsAdvisorSheet`, and `SettingsAdvancedTab`, leaving CLI detection stale after Finder launch
 

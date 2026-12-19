@@ -2,6 +2,10 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-19) — Setup Wizard chose Helium Low for registers
+
+- Choosing Registers and ledgers now selects Gemini 4 Hydrogen Low when the reader is Antigravity CLI. The wizard still uses the forms and tables benchmark figures when estimating the batch (accepted: fixed by W49.proc-s373-verify, S-373).
+
 ## FIXED (2026-12-19) — OCR language hints, retries and mixed-PDF recovery
 
 - A language hint alone keeps image post-correction active when the run enables it. A custom OCR instruction still disables correction for a fresh run.

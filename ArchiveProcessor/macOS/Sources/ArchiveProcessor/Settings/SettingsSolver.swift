@@ -92,6 +92,8 @@ struct SettingsAnswers: Sendable {
     /// The document mix as shares by kind (`typewritten`, `printed`, `handwritten`, `forms`, `newspapers`, …),
     /// the owner's 96 unless measured.
     var mix: [String: Double] = ["typewritten": 50, "printed": 28, "handwritten": 16]
+    /// Whether the forms share includes registers, which have their own subscription routing rule.
+    var hasRegisters = false
     /// Public strata the period, languages and scripts select (`L5` … `N6`), each read by its own leader, with its
     /// share of the pages on the mix's scale.
     var strata: [String: Double] = [:]

@@ -137,7 +137,8 @@ struct SetupReader {
         // The model is saved as the CLI's `--model` (`agy models` id): Hebrew, tabular handwriting, and hard low-resource
         // non-Latin scripts route to `gemini-4-hydrogen-low`; otherwise default to `gemini-helium-low`.
         case .gemini:
-            let pick = profile.geminiSubscriptionRoute(mix: answers.mix, strata: answers.strata)
+            let pick = profile.geminiSubscriptionRoute(mix: answers.mix, strata: answers.strata,
+                                                       hasRegisters: answers.hasRegisters)
             return (pick.routeID, pick.modelID)
         }
     }
