@@ -4464,9 +4464,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/Settings/SettingsProcessingTab.swift` (~L39, L63–74); `Views/Settings/SettingsAdvisorSheet.swift` (~L49, L74–89, L323); `Views/Settings/SettingsAdvancedTab.swift` `breakConnection` (~L94–100). Introduced by `75afdf756` (`W49.proc-s355-verify`).
 - **Would confirm it:** mount `SettingsProcessingTab`, `SettingsAdvisorSheet`, or `SettingsAdvancedTab.breakConnection` before `LocalAgentDiscovery.setCachedDirectories` populates a login-shell directory containing `claude`/`codex`, then bump `LocalAgentDiscovery.Observer.shared.generation` and observe stale `segmentationRoutes` / `inventory.claudePath` / `routes.hasCodexCLI`.
 - **Would clear it:** observe `@ObservedObject private var cliDiscovery = LocalAgentDiscovery.Observer.shared` and refresh `reloadKeys()` / `refreshKeys()` / `routes.hasCodexCLI` on `onChange(of: cliDiscovery.generation)` in all three views.
-- **Status:** `open` · queued `W49.proc-s374-verify` `(agent: !gemini)`.
+- **Status:** `fixed` · verified and fixed by `W49.proc-s374-verify` (2026-12-19).
 - **History:**
   - 2026-12-19 W49.proc-arch-review — raised.
+  - 2026-12-19 W49.proc-s374-verify (Codex gpt-6.2-sol) — The three Settings snapshots now follow the discovery generation. [Evidence](evidence/processor/W49.proc-s374-verify.md).
 
 ### S-375 · `SettingsAdvancedTab` displays Gemini-specific thinking guidance (and low-contrast `.orange` caption) for non-Gemini providers and for backends that ignore `selectedThinking`
 
@@ -4475,6 +4476,7 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/Settings/SettingsAdvancedTab.swift` `tuningSection` (~L67, L451–469); `Models/LocalAgentSpec.swift` `geminiThinkingGuidance` (~L24–25). Introduced by `e2a1bd2db` (`W52.proc-gemini-helium-language-routing`).
 - **Would confirm it:** inspect `SettingsAdvancedTab.tuningSection` with active reader set to Apple Vision, Local Agent (`agy`), or direct Anthropic/OpenAI (`supportsThinking == true`) and verify `geminiThinkingGuidance` renders (and uses `.orange` foreground text when `selectedThinking == .high`).
 - **Would clear it:** gate `"Thinking level"` applicability on direct API backends (`!useAppleVision && !useGateway && !useLocalAgent && selectedModel.supportsThinking`), scope `geminiThinkingGuidance` strictly to `selectedProvider == .gemini` (direct API) or direct Gemini models, and use accessible `.primary` text (with a warning icon/tint if emphasized) instead of `.orange` caption text.
-- **Status:** `open` · queued `W49.proc-s374-verify` `(agent: !gemini)`.
+- **Status:** `fixed` · verified and fixed by `W49.proc-s374-verify` (2026-12-19).
 - **History:**
   - 2026-12-19 W49.proc-arch-review — raised.
+  - 2026-12-19 W49.proc-s374-verify (Codex gpt-6.2-sol) — Off-screen Apple Vision Settings showed the picker and Gemini caption before the patch. Gemini guidance now uses primary foreground text and appears only for direct Gemini readers. [Evidence](evidence/processor/W49.proc-s374-verify.md).

@@ -34,6 +34,7 @@ struct SettingsProcessingTab: View {
         overrideConnection ? breakRoute : (useLocalAgent && localAgentTool == .codex ? .codexCLI : .apiKey)
     }
     @ObservedObject private var modelStore = ModelSelectionStore.shared
+    @ObservedObject private var agentDiscovery = LocalAgentDiscovery.Observer.shared
 
     @State private var keyed: Set<LLMProvider> = []
     @State private var segmentationRoutes = SegmentationRoutes.none
@@ -61,6 +62,7 @@ struct SettingsProcessingTab: View {
             SettingsEstimateFooter()
         }
         .onAppear { reloadKeys() }
+        .onChange(of: agentDiscovery.generation) { _, _ in reloadKeys() }
         .onChange(of: chatGPTRoute) { _, _ in reloadKeys() }
         .onReceive(NotificationCenter.default.publisher(for: .apiKeyChanged)) { _ in reloadKeys() }
         // The Advanced groups' keys are plain defaults another tab writes: count them again on any change.

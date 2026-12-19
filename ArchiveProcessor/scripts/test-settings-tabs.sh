@@ -174,6 +174,24 @@ if stacked:
     print('FAIL stacked: a choice has more than one picker'); print('\n'.join(stacked)); sys.exit(1)
 print('PASS stacked: one reader picker and one document-break picker in the Settings window')
 
+# A login-shell scan can finish after Settings has taken its initial CLI snapshot.
+cli_snapshots = {
+    'SettingsProcessingTab': 'reloadKeys()',
+    'SettingsAdvisorSheet': 'refreshKeys()',
+    'SettingsAdvancedTab': 'routes.hasCodexCLI = CodexWindowTransport.binaryPath() != nil',
+}
+stale_cli = []
+for surface, refresh in cli_snapshots.items():
+    view = open(f'{src}/Views/Settings/{surface}.swift').read()
+    observer = re.search(r'@ObservedObject private var (\w+) = LocalAgentDiscovery\.Observer\.shared', view)
+    if not observer or not re.search(
+        rf'\.onChange\(of: {observer[1]}\.generation\)\s*\{{[^}}]*{re.escape(refresh)}', view
+    ):
+        stale_cli.append(surface)
+if stale_cli:
+    sys.exit('FAIL late CLI discovery: stale snapshots in ' + ', '.join(stale_cli))
+print('PASS late CLI discovery: Processing, Advisor and Advanced refresh their CLI snapshots')
+
 # The long methodology lives in REFERENCE.md §"Settings Handbook", not in the window, and every `?` link lands on a
 # heading there (GitHub's anchor: lower case, punctuation dropped, spaces to hyphens).
 reference = open(f'{src}/../../../REFERENCE.md').read()

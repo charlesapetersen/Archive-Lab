@@ -22,7 +22,7 @@ struct LocalAgentSpec: Identifiable, Sendable {
 
     /// Concise thinking-effort guidance for Settings › Advanced (`W52.proc-gemini-helium-language-routing`).
     static let geminiThinkingGuidance =
-        "Keep Low as the default. Avoid High thinking on Gemini (~33–35× output tokens, 6–13× slower, lower strict accuracy on most hard scripts). For hard paleography on Antigravity CLI, use Medium (gemini-4-hydrogen-medium or gemini-helium-medium)."
+        "Keep Low as the default. In Gemini tests through Antigravity, High used about 33–35× as many output tokens, took 6–13× as long, and read most hard scripts less accurately."
 
     // MARK: - Specs
 

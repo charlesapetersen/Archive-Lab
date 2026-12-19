@@ -162,6 +162,14 @@ enum SettingsTabsTestDriver {
         d.set(ThinkingLevel.high.rawValue, forKey: DefaultsKeys.selectedThinking)
         let active = SettingsAdvanced.activeGroups(in: d, resolver: general).map(\.id)
         check("4 a changed value is in use", active == ["thinking", "workers"], active.joined(separator: ", "))
+        d.set(true, forKey: DefaultsKeys.useAppleVision)
+        check("S-375 a saved High level is inactive for Apple Vision alone",
+              SettingsAdvanced.activeGroups(in: d, resolver: general).map(\.id) == ["workers"])
+        d.set(true, forKey: DefaultsKeys.visionUseLLMJudgment)
+        check("S-375 the cloud text model makes the saved level active again",
+              SettingsAdvanced.activeGroups(in: d, resolver: general).map(\.id) == ["thinking", "workers"])
+        d.removeObject(forKey: DefaultsKeys.visionUseLLMJudgment)
+        d.removeObject(forKey: DefaultsKeys.useAppleVision)
         var layer = SettingsLayer(kind: .collection, name: "Letters")
         layer.set(.lowConfidenceNames, .bool(true), source: .setByUser(Date()))
         let collection = SettingsResolver(general: general.general, project: nil, collection: layer)

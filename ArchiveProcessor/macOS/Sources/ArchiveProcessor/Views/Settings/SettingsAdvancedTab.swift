@@ -14,6 +14,7 @@ struct SettingsAdvancedTab: View {
     @AppStorage(DefaultsKeys.selectedProvider) private var selectedProvider: LLMProvider = .gemini
     @AppStorage(DefaultsKeys.selectedThinking) private var selectedThinking: ThinkingLevel = .low
     @AppStorage(DefaultsKeys.useAppleVision) private var useAppleVision = false
+    @AppStorage(DefaultsKeys.visionUseLLMJudgment) private var visionUseLLMJudgment = false
     @AppStorage(DefaultsKeys.useGateway) private var useGateway = false
     @AppStorage(DefaultsKeys.useLocalAgent) private var useLocalAgent = false
     @AppStorage(DefaultsKeys.gatewayBaseURL) private var gatewayBaseURL = ""
@@ -41,6 +42,7 @@ struct SettingsAdvancedTab: View {
     @AppStorage(DefaultsKeys.ocrWorkerCount) private var ocrWorkerCount: Int = 4
     @AppStorage(DefaultsKeys.writeLogFile) private var writeLogEnabled = false
     @ObservedObject private var modelStore = ModelSelectionStore.shared
+    @ObservedObject private var agentDiscovery = LocalAgentDiscovery.Observer.shared
     @State private var keyed: Set<LLMProvider> = []
     @State private var showManageModels = false
     @State private var processingOptions: AdvisorWizard.AdvancedTab?
@@ -97,6 +99,9 @@ struct SettingsAdvancedTab: View {
                             routes.hasCodexCLI = CodexWindowTransport.binaryPath() != nil
                             routes.chatGPTRoute = ChatGPTRoute.stored()
                             inspectSignIn = KeychainHelper.exists(account: KeychainChatGPTCredentialStore.account)
+                        }
+                        .onChange(of: agentDiscovery.generation) { _, _ in
+                            routes.hasCodexCLI = CodexWindowTransport.binaryPath() != nil
                         }
                 }
             }
@@ -450,23 +455,7 @@ struct SettingsAdvancedTab: View {
 
     @ViewBuilder private var tuningSection: some View {
         Section("Pipeline tuning and diagnostics") {
-            Picker(selection: $selectedThinking) {
-                ForEach(ThinkingLevel.allCases) { Text($0.rawValue).tag($0) }
-            } label: {
-                HelpLabel("Thinking level", help: whyHelp("thinking"))
-            }
-            .accessibilityIdentifier("ap.settings.thinking")
-            .id(SettingsSearchDestination.tuning)
-            if !selectedModel.supportsThinking {
-                Text("The Reader's model has no thinking level; this applies to the models that support it.")
-                    .font(.caption2).foregroundStyle(.secondary)
-            } else {
-                Text(LocalAgentSpec.geminiThinkingGuidance)
-                    .font(.caption2)
-                    .foregroundStyle(selectedThinking == .high ? .orange : .secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("ap.settings.thinkingGuidance")
-            }
+            thinkingRows
             cascadeRows
             FormDisclosure(title: "Apple Vision tuning", identifier: "ap.settings.visionTuning.disclosure",
                            help: whyHelp("vision-tuning"), scrollID: SettingsSearchDestination.visionTuning,
@@ -534,6 +523,36 @@ struct SettingsAdvancedTab: View {
             }
             .accessibilityIdentifier("ap.settings.logFile")
             .id(SettingsSearchDestination.log)
+        }
+    }
+
+    @ViewBuilder private var thinkingRows: some View {
+        let directAPIReader = !useAppleVision && !useGateway && !useLocalAgent
+        let visionTextModel = useAppleVision && visionUseLLMJudgment
+        if SettingsAdvanced.usesThinking(model: selectedModel, useAppleVision: useAppleVision,
+                                         visionUseLLMJudgment: visionUseLLMJudgment,
+                                         useGateway: useGateway, useLocalAgent: useLocalAgent) {
+            Picker(selection: $selectedThinking) {
+                ForEach(ThinkingLevel.allCases) { Text($0.rawValue).tag($0) }
+            } label: {
+                HelpLabel(visionTextModel ? "Text model thinking level" : "Thinking level",
+                          help: whyHelp("thinking"))
+            }
+            .accessibilityIdentifier("ap.settings.thinking")
+            .id(SettingsSearchDestination.tuning)
+            if directAPIReader && selectedProvider == .gemini {
+                Text(LocalAgentSpec.geminiThinkingGuidance)
+                    .font(.caption2)
+                    .foregroundStyle(.primary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("ap.settings.thinkingGuidance")
+            }
+        } else {
+            Text("There is no thinking level to set for this reader.")
+                .font(.caption2)
+                .foregroundStyle(.primary)
+                .accessibilityIdentifier("ap.settings.thinkingUnavailable")
+                .id(SettingsSearchDestination.tuning)
         }
     }
 

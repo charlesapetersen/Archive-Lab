@@ -18,6 +18,7 @@ struct SettingsAdvisorSheet: View {
     @ObservedObject private var store = SettingsLayerStore.shared
     @ObservedObject private var modelStore = ModelSelectionStore.shared
     @ObservedObject private var claudeUsage = ClaudeCLIUsage.shared
+    @ObservedObject private var agentDiscovery = LocalAgentDiscovery.Observer.shared
     @AppStorage(DefaultsKeys.segmentationApproach) private var segmentationRaw = SegmentationApproach.defaultApproach.rawValue
     @AppStorage(DefaultsKeys.selectedProvider) private var selectedProvider: LLMProvider = .gemini
     @AppStorage(DefaultsKeys.useAppleVision) private var useAppleVision = false
@@ -282,6 +283,7 @@ struct SettingsAdvisorSheet: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("ap.advisor")
         .onAppear(perform: load)
+        .onChange(of: agentDiscovery.generation) { _, _ in refreshKeys() }
         .task(id: pickedFiles) {
             guard let urls = pickedFiles else { return }
             defer { pickedFiles = nil }

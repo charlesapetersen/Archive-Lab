@@ -148,7 +148,7 @@ enum SettingsAdvanced {
         Group("place-hand", "Place handwritten text on the page image", layered: [.placeHandOnImage],
               why: "about 7.5 seconds a handwritten page and up to 8.5 GB of memory, for a layer kept on 9 of 20 test pages"),
         Group("thinking", "Thinking level", keys: [DefaultsKeys.selectedThinking],
-              why: "Low is the default; on Gemini, High burns ~33–35× output tokens and 6–13× wall time while lowering strict accuracy on most hard scripts"),
+              why: "Low is the default, and High can increase processing time and cost"),
         Group("cascade", "Escalate failed pages", keys: [DefaultsKeys.ocrCascadeRoute, DefaultsKeys.ocrCascadeOnDisagreement],
               why: "a second paid model for the pages the first one fails"),
         Group("vision-tuning", "Apple Vision tuning",
@@ -230,9 +230,27 @@ enum SettingsAdvanced {
     /// The Output tab's "One searchable page where possible": every format, every kind.
     static let searchableEverywhere = ["*/*"]
 
+    static func usesThinking(model: LLMModel, useAppleVision: Bool, visionUseLLMJudgment: Bool,
+                             useGateway: Bool, useLocalAgent: Bool) -> Bool {
+        model.supportsThinking && (useAppleVision ? visionUseLLMJudgment : !useGateway && !useLocalAgent)
+    }
+
+    private static func usesThinking(in defaults: UserDefaults) -> Bool {
+        let provider = LLMProvider(rawValue: defaults.string(forKey: DefaultsKeys.selectedProvider) ?? "") ?? .gemini
+        let modelID = defaults.string(forKey: ModelSelectionStore.modelKey(for: provider))
+        let models = provider.models
+        return usesThinking(model: models.first { $0.id == modelID } ?? models[0],
+                            useAppleVision: defaults.bool(forKey: DefaultsKeys.useAppleVision),
+                            visionUseLLMJudgment: defaults.bool(forKey: DefaultsKeys.visionUseLLMJudgment),
+                            useGateway: defaults.bool(forKey: DefaultsKeys.useGateway),
+                            useLocalAgent: defaults.bool(forKey: DefaultsKeys.useLocalAgent))
+    }
+
     /// The groups in use, for the Processing tab's "N Advanced settings in use" line.
     static func activeGroups(in defaults: UserDefaults = .standard, resolver: SettingsResolver?) -> [Group] {
-        groups.filter { changed($0, in: defaults, resolver: resolver) }
+        groups.filter {
+            changed($0, in: defaults, resolver: resolver) && ($0.id != "thinking" || usesThinking(in: defaults))
+        }
     }
 
     /// Puts a group's stored keys back to their built-in values (the layered keys are cleared by the caller, which

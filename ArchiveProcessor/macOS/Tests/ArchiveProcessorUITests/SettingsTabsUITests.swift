@@ -74,6 +74,52 @@ final class SettingsTabsUITests: XCTestCase {
         try tour(appearance: "dark")
     }
 
+    func testAppleVisionDoesNotShowGeminiThinkingGuidance() throws {
+        let settings = try showThinkingSettings(["-useAppleVision", "YES", "-visionUseLLMJudgment", "NO"])
+        XCTAssertTrue(settings.staticTexts["ap.settings.thinkingUnavailable"].waitForExistence(timeout: 5))
+        XCTAssertFalse(settings.staticTexts["ap.settings.thinkingGuidance"].exists)
+        XCTAssertFalse(settings.descendants(matching: .any)["ap.settings.thinking"].firstMatch.exists)
+    }
+
+    func testDirectGeminiShowsThinkingGuidance() throws {
+        let settings = try showThinkingSettings(["-useAppleVision", "NO", "-archiveAppearance", "light"])
+        XCTAssertTrue(settings.descendants(matching: .any)["ap.settings.thinking"].firstMatch.exists)
+        let guidance = settings.staticTexts["ap.settings.thinkingGuidance"].firstMatch
+        XCTAssertTrue(guidance.waitForExistence(timeout: 5))
+        shoot(settings, "gemini-thinking-guidance-light")
+    }
+
+    func testDirectAnthropicKeepsThinkingControlWithoutGeminiAdvice() throws {
+        let settings = try showThinkingSettings(["-useAppleVision", "NO"], provider: "Anthropic")
+        XCTAssertTrue(settings.descendants(matching: .any)["ap.settings.thinking"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(settings.staticTexts["ap.settings.thinkingGuidance"].exists)
+    }
+
+    func testAppleVisionCloudTextModelKeepsItsThinkingControl() throws {
+        let settings = try showThinkingSettings(["-useAppleVision", "YES", "-visionUseLLMJudgment", "YES"])
+        XCTAssertTrue(settings.descendants(matching: .any)["ap.settings.thinking"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(settings.staticTexts["ap.settings.thinkingGuidance"].exists)
+    }
+
+    private func showThinkingSettings(_ extra: [String], provider: String = "Gemini") throws -> XCUIElement {
+        let state = scratchRoot.appendingPathComponent("state")
+        try FileManager.default.createDirectory(at: state, withIntermediateDirectories: false)
+        app.launchEnvironment["ARCHIVEPROC_TEST_STATE_ROOT"] = state.path
+        let settings = try XCTUnwrap(launch([
+            "-selectedProvider", provider, "-useGateway", "NO", "-useLocalAgent", "NO",
+            "-selectedThinking", "High",
+        ] + extra))
+        let search = settings.textFields["ap.settings.search"].firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.click()
+        search.typeText("Thinking level")
+        let result = settings.buttons["ap.settings.search.result.advanced.Pipeline tuning"].firstMatch
+        XCTAssertTrue(result.waitForExistence(timeout: 5))
+        result.click()
+        XCTAssertTrue(settings.descendants(matching: .any)["ap.settings.panel.advanced"].firstMatch.waitForExistence(timeout: 5))
+        return settings
+    }
+
     func testColdSettingsJourneyUsesEveryTabInBothAppearances() throws {
         continueAfterFailure = false
         app.launchEnvironment["APUITEST_KEYCHAIN_READ_LOG"] = keychainReadLog.path
