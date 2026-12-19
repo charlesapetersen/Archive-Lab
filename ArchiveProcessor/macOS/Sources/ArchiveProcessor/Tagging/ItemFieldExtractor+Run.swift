@@ -11,7 +11,7 @@ extension ItemFieldExtractor {
     static let macImageModel = LocalModelRoute.qwen3VL8B4.modelID(for: .mlxVLM)
     static let macTextModel = "lmstudio-community/Qwen3.5-4B-MLX-4bit"
     static let macRoute = FieldStatusPolicy.macItemFieldsRoute
-    static let macCost = "Item fields on this Mac: 8B images ~15.5 s/document, 9.0 GB peak; 4B text ~5.0 s/document, 4.8 GB peak"
+    static let macCost = "Item fields on this Mac: 8B images ~15.5 s/document, 9.4 GB peak; 4B text ~5.0 s/document, 4.8 GB peak"
     static let macSetup = "Reads page images with Qwen3-VL 8B and text with Qwen3.5 4B (both 4-bit), downloaded in "
         + "Settings › Models or served by mlx-vlm on this Mac (port 8080)."
     static let macTimingNote = "Times are for model inference. Vision reading and model loading add time."

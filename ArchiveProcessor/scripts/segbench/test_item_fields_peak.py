@@ -48,6 +48,20 @@ class Arms(unittest.TestCase):
         opening = M.IMAGE_OPENING.replace("first 8", "first 4")
         self.assertEqual(s.split("{")[0], IR.PROMPT.replace(M.IMAGE_OPENING, opening).split("{")[0])
 
+    def test_pages6_4b_prompt_uses_text_opening_and_six_pages(self):
+        d = doc(11)
+        self.assertFalse(P.changes(doc(6), "pages6_4b"))
+        self.assertTrue(P.changes(doc(7), "pages6_4b"))
+        self.assertEqual(P.arm_model_and_input("pages6_4b"), ("qwen3.5-4b", "vision"))
+        with mock.patch.object(IR, "page_text", side_effect=lambda p: p):
+            s = P.prompt_of(d, "pages6_4b")
+        self.assertIn("the first 4 and the last 2", s)
+        self.assertIn("No images are given: read the text.", s)
+        self.assertNotIn("the first 8 and the last 2", s)
+        self.assertEqual(s.count("[page "), 6)
+        self.assertIn("[page 11 of 11]\np10.pdf", s)
+        self.assertNotIn("[page 5 of 11]", s)
+
 
 class Readings(unittest.TestCase):
     def test_unchanged_document_takes_the_shipped_reading(self):

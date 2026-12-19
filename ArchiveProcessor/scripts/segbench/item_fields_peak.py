@@ -32,10 +32,16 @@ import item_fields_mac as IFM  # noqa: E402
 import item_fields_retruth as IR  # noqa: E402
 
 MODEL = "qwen3-vl-8b"
+TEXT_MODEL = "qwen3.5-4b"
 ARMS = {"side1024": (1024, IR.HEAD_PAGES, IR.TAIL_PAGES), "pages6": (IFM.IMAGE_SIDE, 4, 2)}
+TEXT_ARMS = {"pages6_4b": (None, 4, 2)}
 SHIPPED = (IFM.IMAGE_SIDE, IR.HEAD_PAGES, IR.TAIL_PAGES)
 OUT = os.path.join(IFM.CACHE, "peak-tradeoff")
-RUNS = {**ARMS, "repro": SHIPPED}   # repro: the shipped request again on remade images, compared with its readings
+RUNS = {**ARMS, **TEXT_ARMS, "repro": SHIPPED}   # repro: the shipped request again on remade images, compared with its readings
+
+
+def arm_model_and_input(arm):
+    return (TEXT_MODEL, "vision") if arm in TEXT_ARMS else (MODEL, "image")
 
 
 def capped(pages, head, tail):
@@ -49,15 +55,17 @@ def changes(d, arm):
 
 def prompt_of(d, arm):
     side, head, tail = RUNS[arm]
+    is_text = arm in TEXT_ARMS
     if (head, tail) == SHIPPED[1:]:
-        return IFM.prompt_of(d, "image")
+        return IFM.prompt_of(d, "vision" if is_text else "image")
     ps = capped(d["pages"], head, tail)
     n = len(d["pages"])
     idx = {p: i + 1 for i, p in enumerate(d["pages"])}
     text = "\n\n".join(f"[page {idx[p]} of {n}]\n{IR.page_text(p).strip()}" for p in ps)
-    opening = IFM.IMAGE_OPENING.replace(f"the first {IR.HEAD_PAGES} and the last {IR.TAIL_PAGES}",
-                                        f"the first {head} and the last {tail}")
-    assert opening != IFM.IMAGE_OPENING
+    base_opening = IFM.TEXT_OPENING if is_text else IFM.IMAGE_OPENING
+    opening = base_opening.replace(f"the first {IR.HEAD_PAGES} and the last {IR.TAIL_PAGES}",
+                                   f"the first {head} and the last {tail}")
+    assert opening != base_opening
     return IR.PROMPT.replace(IFM.IMAGE_OPENING, opening).replace("{text}", text[:IR.TEXT_CAP])
 
 
@@ -124,20 +132,25 @@ def cmd_run(a):
     model_store.use()
     os.environ["HF_HUB_OFFLINE"] = "1"
     side, head, tail = RUNS[a.arm]
+    model_key, _inp = arm_model_and_input(a.arm)
+    is_text = a.arm in TEXT_ARMS
     docs = [d for d in IR.load_docs() if changes(d, a.arm)]
     todo = [d for d in docs if not os.path.exists(reading_path(a.arm, d["id"]))]
-    assert all(IR.ready(d) for d in todo)
+    if is_text:
+        assert all(all(IR.page_text(p) is not None for p in capped(d["pages"], head, tail)) for d in todo)
+    else:
+        assert all(IR.ready(d) for d in todo)
     todo = todo[: a.limit or None]
-    print(f"{a.arm}: {len(todo)} of {len(docs)} documents to read", flush=True)
+    print(f"{a.arm}: {len(todo)} of {len(docs)} documents to read ({model_key})", flush=True)
     if not todo:
         return
     import mlx.core as mx
     from mlx_vlm import load, stream_generate
     from mlx_vlm.prompt_utils import apply_chat_template
     mx.set_cache_limit(256 * 2**20)
-    model, processor = load(IF.local_snapshot(IFM.MODELS[MODEL][0]))
+    model, processor = load(IF.local_snapshot(IFM.MODELS[model_key][0]))
     for k, d in enumerate(todo, 1):
-        imgs = [image_at(p, side) for p in capped(d["pages"], head, tail)]
+        imgs = [] if is_text else [image_at(p, side) for p in capped(d["pages"], head, tail)]
         prompt = prompt_of(d, a.arm)
         try:
             chat = apply_chat_template(processor, model.config, prompt, num_images=len(imgs), enable_thinking=False)
@@ -145,12 +158,13 @@ def cmd_run(a):
             chat = apply_chat_template(processor, model.config, prompt, num_images=len(imgs))
         mx.reset_peak_memory()
         start, text, last = time.time(), [], None
-        for r in stream_generate(model, processor, chat, max_tokens=IFM.MAX_TOKENS, temperature=0.0, image=imgs):
+        kw = {"image": imgs} if imgs else {}
+        for r in stream_generate(model, processor, chat, max_tokens=IFM.MAX_TOKENS, temperature=0.0, **kw):
             text.append(r.text)
             last = r
         rec = {"id": d["id"], "raw": "".join(text), "wall_s": round(time.time() - start, 2), "images": len(imgs),
                "tokens": [getattr(last, "prompt_tokens", 0), getattr(last, "generation_tokens", 0)],
-               "peak_gb": round(mx.get_peak_memory() / 2**30, 2), "model": IFM.MODELS[MODEL][0],
+               "peak_gb": round(mx.get_peak_memory() / 2**30, 2), "model": IFM.MODELS[model_key][0],
                "image_side": side, "pages": [head, tail], "max_tokens": IFM.MAX_TOKENS}
         IFM.save(reading_path(a.arm, d["id"]), rec)
         print(f"[{k}/{len(todo)}] {d['id']} {rec['wall_s']}s {len(imgs)} img {rec['tokens']} "
@@ -160,13 +174,20 @@ def cmd_run(a):
 
 def arm_readings(arm, ids):
     """{doc id: parsed reading or None}: the arm's own reading where it changes the request, else the shipped one."""
+    if arm == "shipped":
+        model_key, inp = MODEL, "image"
+    elif arm == "shipped_4b":
+        model_key, inp = TEXT_MODEL, "vision"
+    else:
+        model_key, inp = arm_model_and_input(arm)
     out = {}
     for i in ids:
-        p = reading_path(arm, i) if arm != "shipped" else None
+        p = reading_path(arm, i) if arm not in ("shipped", "shipped_4b") else None
         if p is None or not os.path.exists(p):
-            out[i] = IFM.reading(MODEL, "image", i)
+            out[i] = IFM.reading(model_key, inp, i)
             continue
-        r, _how = IFM.parse_reply(json.load(open(p, encoding="utf-8"))["raw"])
+        with open(p, encoding="utf-8") as fh:
+            r, _how = IFM.parse_reply(json.load(fh)["raw"])
         out[i] = r if r is not None else {f: None for f in IF.FIELDS}
     return out
 
@@ -178,8 +199,9 @@ def cmd_score(a):
     skip = {x["doc"] for x in json.load(open(S.RETRUTH_JSON, encoding="utf-8"))["counts"]["sideways"]}
     ids = [r["id"] for r in rows]
     by_doc = {d["id"]: d for d in IR.load_docs()}
+    all_arms = {**ARMS, **TEXT_ARMS}
     P = {}
-    for arm in ("shipped", *ARMS):
+    for arm in ("shipped", "shipped_4b", *all_arms):
         P[arm] = {i: ({f: S.norm(f, v.get(f)) for f in IF.FIELDS} if v else v)
                   for i, v in arm_readings(arm, ids).items()}
     out = {"fields": {}, "runs": {}, "paired": {}}
@@ -188,7 +210,9 @@ def cmd_score(a):
             for f in IF.FIELDS:
                 s = IF.score(S.pairs(arm, False, P[arm], frows, f, which, skip), f)
                 out["fields"][f"{arm}|{which}|{f}"] = s
-    for arm in ARMS:
+    for arm in all_arms:
+        base_arm = "shipped_4b" if arm in TEXT_ARMS else "shipped"
+        model_key, inp = arm_model_and_input(arm)
         changed = {i for i in ids if i in by_doc and changes(by_doc[i], arm)}
         for which in ("owner", "drafted"):
             for f in IF.FIELDS:
@@ -197,7 +221,7 @@ def cmd_score(a):
                     i = t["id"]
                     if i not in changed or i in skip or f in t["unknown"]:
                         continue
-                    if P["shipped"].get(i) is None or P[arm].get(i) is None:
+                    if P[base_arm].get(i) is None or P[arm].get(i) is None:
                         continue
                     ks = IF.SCOPE[f]
                     if ks is not None and t["label"]["kind"] not in ks:
@@ -212,12 +236,19 @@ def cmd_score(a):
                         if not IF.filled(f, pv):
                             return not IF.filled(f, tv)
                         return IF.filled(f, tv) and IF.field_match(f, pv, tv, "ed2")
-                    ra, rb = right(P["shipped"][i]), right(P[arm][i])
+                    ra, rb = right(P[base_arm][i]), right(P[arm][i])
                     c["both" if ra and rb else "only shipped" if ra else "only arm" if rb else "neither"] += 1
                 out["paired"][f"{arm}|{which}|{f}"] = dict(c)
-        got = [json.load(open(reading_path(arm, i), encoding="utf-8")) for i in sorted(changed)
-               if os.path.exists(reading_path(arm, i))]
-        base = [json.load(open(IFM.reading_path(MODEL, "image", r["id"]), encoding="utf-8")) for r in got]
+        got = []
+        for i in sorted(changed):
+            rp = reading_path(arm, i)
+            if os.path.exists(rp):
+                with open(rp, encoding="utf-8") as fh:
+                    got.append(json.load(fh))
+        base = []
+        for r in got:
+            with open(IFM.reading_path(model_key, inp, r["id"]), encoding="utf-8") as fh:
+                base.append(json.load(fh))
         out["runs"][arm] = {
             "docs": len(got), "of": len(changed),
             "unparsed": sum(IFM.parse_reply(r["raw"])[1] == "unparsed" for r in got),
