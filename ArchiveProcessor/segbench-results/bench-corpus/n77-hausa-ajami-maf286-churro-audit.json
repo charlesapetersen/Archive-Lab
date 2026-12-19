@@ -1,0 +1,149 @@
+{
+  "stratum": "N77",
+  "draw_sha256": "aec00085346fb11d1bf9174ddc3af511e9b6605849b371f341907c9701ea2eec",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 652,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 111,
+  "text_identifier_samples": [
+    [
+      "test-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/576467_0002_23676352"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00674588"
+    ],
+    [
+      "train-00000-of-00101",
+      "ahisto",
+      "ahisto/795_381"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/beatus_amphitheatrum_1614_page_652"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon04_1913_page_392"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon07_1913_page_439"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/fontane_tweed_1860_page_33"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/keller_sinngedicht_1882_page_140"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/krane_reitpferd_1856_page_185"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/krieger_lebenserinnerungen_1907_page_16"
+    ],
+    [
+      "train-00016-of-00101",
+      "dta",
+      "dta/kurz_tubus_1910_page_35"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/martens_voelkerrecht_1796_page_410"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/marx_kapital0302_1894_page_123"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/mueller_kunst_1830_page_368"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_auswanderer24_1847_page_6"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_badener025_1908_page_10"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_badener027_1908_page_8"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_badener066_1916_page_4"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_marburger6_1913_page_8"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz012013_1848_page_3"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 3158.27,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "hausa_language_records": 0
+}

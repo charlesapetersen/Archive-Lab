@@ -3788,3 +3788,39 @@ Twenty double-validated (ProofreadPage quality level 4 / `Катэгорыя:П�
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n76_be_wikisource_print.py <meta_dir> <out_dir> [--keep]`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-europe-diaspora-n76-be-wikisource-freeze.md).
+## N77 — Arewa House AH/MSS/MAF 286 Hausa Ajami manuscript (Kaduna, Nigeria)
+
+N77 uses twenty full portrait handwritten manuscript pages (`pp. 1–20`; `382` lines, `28,494` chars,
+`~2070×2750 px`, Arabic/Ajami script ratio `1.000`) from **Arewa House** (Ahmadu Bello University,
+Kaduna, Nigeria), **Modibbo Ahmadu Fufure Collection `AH/MSS/MAF 286`**: *Qaṣīdat Madḥ al-Nabī /
+Karāmat Mahdī al-Muntaẓar* (undated colophon completed Wednesday 26 Muḥarram, year not stated). The
+pin marks Kaduna, Nigeria ([GeoNames 2335727](https://www.geonames.org/2335727/kaduna.html)).
+Authentic handwritten Nigerian Ajami manuscript (rubricated verse dividers, catchword cartouche on
+`p. 10`, illuminated colophon and scribal marginalia on `p. 20`), completely disjoint from `N15`
+(Aliyu Namangi, *Infiraji 4*, 20th c., Zaria) and `N74` (Nana Asmāʾu Sokoto History Bureau offset
+edition).
+
+Oreen Yousuf and colleagues released the original page PNGs and manually transcribed diplomatic ALTO
+XML files in the *Ajami Handwritten Text Recognition Dataset* v2 (CC BY 4.0;
+[Zenodo 20392539](https://zenodo.org/records/20392539#description); protocol
+[LREC 2026](https://aclanthology.org/2026.lrec-1.253/)). The benchmark preserves the original Arabic
+script, extended Hausa Ajami Unicode letters and vocalization (e.g. `U+069F`, `U+06A2`, `U+06A7`,
+`U+0752`, `U+08BD`, `U+08F8`), verse dividers, and catchwords in manual ALTO line order (including
+the framed colophon and scribal marginalia on `p. 20`), NFC-normalized. Model-scoped exclusion:
+exclude Hausa/Ajami HTR models trained on Zenodo `20392539` or `15691686`.
+
+- **Tier:** Tier 1 (`external-human-verified`).
+- **Source archive:** `Hausa.zip` (MD5 `16a4453e6a8192c88b6a071bcb79e2d9`, `14,230,555,034` bytes).
+  The `manual/` directory was extracted directly via HTTP Range requests with ZIP CRC32 validation
+  without downloading the full 14.23 GB archive.
+
+Pinned CHURRO-DS `cbeaba69` audit (`n77-hausa-ajami-maf286-churro-audit.json`; 107 shards / 99,491
+rows, **0** `Hausa` language records, **46,800** heldout dev/test perceptual pairs, peak RSS
+`3158.27` MB): **0** `metadata_identifier_hits`, **0** `passage_hits` across 652 48-char anchors
+(stride 20), **0/99,491** exact `image_byte_sha256_hits`, **0/190** `intradraw_matches` (`0`
+borderline), **0** `manifest_duplicates`, **0/46,800** `heldout_matches` (`0` borderline), and 111
+unrelated `text_identifier_hits` (sampled: `newseye-fin`, `europeana`, `ahisto`, German `dta/*`).
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n77_hausa_ajami_maf286.py <source_dir> <out_dir>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-africa-n77-maf286-freeze.md).

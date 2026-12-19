@@ -993,9 +993,17 @@
       "host": "be.wikisource.org",
       "sha256": "ecb0245832b93b460fab640712d31f593f0ec764514c23d379f6430a893541af",
       "review_evidence": "20 double-validated (ProofreadPage quality level 4 / Катэгорыя:Правераная) pages across 5 pre-1950 public-domain Cyrillic Belarusian printed books (1921–1938; 38,614 chars, 960–1280 px wide: Harecki 1921 Vilnius; Kolas 1928, Ihnatouski 1930, Wells tr. Zarečny 1931, Dickens 1938 Minsk). Excludes the 1992 reprint Karotki narys and 20 pages capped at 500 px by Wikimedia's thumbnail scaler. Strict template allowlist, NFC-normalized, 4 accidental Latin e-diaeresis homoglyphs (U+00EB) on gist-lit-1921-p075 normalized deterministically to Cyrillic yo (U+0451); 0 Latin chars remain across all 20 pages. Running headers excluded via <noinclude>. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 87.19 MB): 0 Belarusian language records, 0 metadata ID hits, 79 unrelated text ID hits, 0/1,509 passage hits, 0/99,491 exact image SHA-256 hits, 0/190 intradraw matches (13 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual). Visual spot-checks verified upright alignment and verbatim text match on gist-lit-1921-p075 (1921), 1863-hod-1930-p099 (1930), and dombi-i-syn-1938-p069 (1938)."
+    },
+    "N77": {
+      "gt_origin": "external-human-verified",
+      "publisher": "Yousuf et al., Ajami Handwritten Text Recognition Dataset v2 (Zenodo 20392539, CC BY 4.0) / Arewa House (AH/MSS/MAF 286)",
+      "url_field": "reference_url",
+      "host": "zenodo.org",
+      "sha256": "aec00085346fb11d1bf9174ddc3af511e9b6605849b371f341907c9701ea2eec",
+      "review_evidence": "20 full handwritten manuscript pages (pp. 1-20; 382 lines, 28,494 chars, ~2070x2750 px, Arabic/Ajami script ratio 1.000) of Arewa House AH/MSS/MAF 286 (Modibbo Ahmadu Fufure Collection, Ahmadu Bello University, Kaduna, Nigeria): Qasidat Madh al-Nabi / Karamat Mahdi al-Muntazar in Hausa Ajami, extracted via HTTP Range + ZIP CRC32 validation from Hausa.zip (MD5 16a4453e6a8192c88b6a071bcb79e2d9) in Zenodo 20392539 (CC BY 4.0). Original PNGs byte-for-byte, NFC-normalized diplomatic manual ALTO XML preserving extended Hausa Ajami Unicode (e.g. U+069F, U+06A2, U+06A7, U+0752, U+08BD, U+08F8). On colophon page 20 (64 lines, 1,503 chars), all annotated lines incl. framed colophon and marginalia are preserved. Disjoint from N15 (Infiraji 4, 20th c.) and N74 (Nana Asma'u Sokoto offset edition). Visual inspection confirmed p01, p05, p10, p15, p20. Pinned CHURRO-DS cbeaba69 audit: 0 Hausa records, 0 metadata ID hits, 111 unrelated text ID hits, 0/652 passage hits, 0/99,491 exact image SHA-256 hits, 0/190 intradraw matches (0 borderline), 0 manifest duplicates, 0/46,800 heldout dev/test perceptual matches (0 borderline). Exclude Hausa/Ajami HTR models trained on Zenodo 20392539 or 15691686."
     }
   },
-  "readme_sha256": "f5308d24908d04e6c2647af565037849227b12d0a4862e54ba7a78d404fc1cca",
+  "readme_sha256": "4ceec7975a0952a6ec3cf875a3df3f7073e924cd6fa778c5b7c540eaf2fb140b",
   "modules": {
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
     "cells_l4_sheet.py": "62430355c03bbc7376babeae93a84fa65c149fde5dca8e69998f83722811508d",
@@ -1205,6 +1213,7 @@
     "n75_newar_vetala.py": "31a48a9b7c99aca64388717065f870a19bea34cc9539bd3995492d33010de9ba",
     "l48_nahuatl_epitome.py": "22b48cf6605cb9d989bdb7e93066a48566e2c7232323136340740eec96e26eff",
     "l49_pl_newspaper.py": "24aefabf252a689dd9651427ccb4ca7455b3ff48ea4fe246c0f5d4700fd8073b",
-    "n76_be_wikisource_print.py": "ae9b7ea2fb5cfd1258e9b6cbcfe062a3e3ec6ce4c2c355349e7c4a8fd1cfea56"
+    "n76_be_wikisource_print.py": "ae9b7ea2fb5cfd1258e9b6cbcfe062a3e3ec6ce4c2c355349e7c4a8fd1cfea56",
+    "n77_hausa_ajami_maf286.py": "aac958865dbc046b5ce5b8b3f9641c5045b2e7af913461765e74af127a0f57c0"
   }
 }
