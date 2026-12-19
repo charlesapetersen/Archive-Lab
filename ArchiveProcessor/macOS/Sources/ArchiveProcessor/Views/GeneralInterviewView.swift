@@ -9,6 +9,7 @@ struct SetupReader {
     var provider = LLMProvider.gemini
 
     var suggestedModelID: String?
+    var suggestedThinkingLevel: ThinkingLevel?
     var selectedPlanID: String?
 
     static func unknownFigures(for mode: QuickStartChoice) -> String {
@@ -83,6 +84,7 @@ struct SetupReader {
         var local: ManagedOCRModel?
         var provider: LLMProvider?
         var modelID: String?
+        var thinkingLevel: ThinkingLevel? = nil
         let withinLimits: Bool
         let weeklyPercent: Double?
         var subscriptionName: String?
@@ -113,7 +115,11 @@ struct SetupReader {
         var name: String {
             if let subscriptionName { return subscriptionName }
             if let local { return local.pick.displayName }
-            return provider?.models.first { $0.id == modelID }?.displayName ?? candidate.route.name
+            let base = provider?.models.first { $0.id == modelID }?.displayName ?? candidate.route.name
+            if let thinkingLevel, provider == .gemini {
+                return "\(base) (\(thinkingLevel.rawValue) thinking)"
+            }
+            return base
         }
 
         var figures: String {
@@ -122,25 +128,38 @@ struct SetupReader {
             let duration = SettingsSheetWords.hours(candidate.hours)
             let time = candidate.hours < 1.0 / 60 ? "Under a minute" : "About " + duration
             // An uncalibrated weekly share rests on SubscriptionTier's assumed page allowances, which have no provider source.
-            return "\(time) (\(seconds) s/page) · \(SettingsSolver.money(candidate.usd)) · "
+            let base = "\(time) (\(seconds) s/page) · \(SettingsSolver.money(candidate.usd)) · "
                 + (roughWeeklyUse && weeklyPercent != nil
                     ? "roughly " + SettingsSheetWords.weeklyFigure(weeklyPercent) + " (assumed allowance)"
                     : SettingsSheetWords.weeklyFigure(weeklyPercent))
+            if thinkingLevel == .medium {
+                return "Unmeasured at Medium effort (Low baseline: \(base))"
+            }
+            return base
         }
     }
 
     private static func subscriptionRoute(_ tool: LocalAgentTool, profile: WritingProfile,
-                                          answers: SettingsAnswers) -> (route: String, model: String) {
+                                          answers: SettingsAnswers) -> (route: String, model: String, effort: GeminiEffort?, displayDetail: String?) {
         switch tool {
-        case .claude: return ("claude-sonnet5.5", "claude-sonnet-5-5")
-        case .codex: return ("gpt-6.2-astra-chatgpt", "gpt-6.2-astra")
-        // Routes measured through `agy` with the app's request (`helium-app-request-96.md`, `hydrogen-app-request-96.md`).
-        // The model is saved as the CLI's `--model` (`agy models` id): Hebrew, tabular handwriting, and hard low-resource
-        // non-Latin scripts route to `gemini-4-hydrogen-low`; otherwise default to `gemini-helium-low`.
+        case .claude:
+            // Audited 2026-12-19: claude-sonnet-5-5 is the only measured Claude subscription route;
+            // no measured CLI effort/model tier differences exist in settings-routes.json.
+            return ("claude-sonnet5.5", "claude-sonnet-5-5", nil, nil)
+        case .codex:
+            // Audited 2026-12-19: gpt-6.2-astra (low effort) is the only Codex subscription route in
+            // settings-routes-app.json; no measured Medium/High effort tier exists.
+            return ("gpt-6.2-astra-chatgpt", "gpt-6.2-astra", nil, nil)
+        // Routes measured through `agy` with the app's request (`hydrogen-app-request-96.md`, `helium-app-request-96.md`).
+        // The model and effort (Low vs Medium; never High) follow user preference, era, and script/material mix.
         case .gemini:
-            let pick = profile.geminiSubscriptionRoute(mix: answers.mix, strata: answers.strata,
-                                                       hasRegisters: answers.hasRegisters)
-            return (pick.routeID, pick.modelID)
+            let pick = profile.geminiSubscriptionRoute(
+                preference: answers.preference.geminiRoutingPreference,
+                mix: answers.mix,
+                strata: answers.strata,
+                hasRegisters: answers.hasRegisters
+            )
+            return (pick.routeID, pick.modelID, pick.effort, pick.displayName)
         }
     }
 
@@ -168,23 +187,40 @@ struct SetupReader {
         let pages = Double(answers.pages)
         let tools = tool.map { [$0] } ?? LocalAgentSpec.onboardable.map(\.tool)
         let estimates = tools.compactMap { tool -> Suggestion? in
+            func makeSuggestion(routeID: String, modelID: String, effort: GeminiEffort?, displayDetail: String?) -> Suggestion? {
+                guard let route = table.stage("reading")?.route(routeID), !route.lowerScoring,
+                      let seconds = route.secondsPerUnit, seconds > 0,
+                      let overall = route.strict("overall") ?? route.figure("overall") else { return nil }
+                let score = effort == .medium ? nil : readingScore(route, overall: overall, answers: answers)
+                var resources = inputResources
+                resources.keys = []
+                resources.plans = Set(route.needs.plan)
+                let solver = SettingsSolver(table: table, pairs: nil, resources: resources, answers: answers)
+                var candidate = solver.cand(route, stage: "reading", value: score ?? 0, units: pages)
+                guard candidate.blockers.isEmpty, let weekly = solver.weeklyPercent(route, units: pages) else { return nil }
+                candidate.hours = timing.hours(readerHours: candidate.hours, mode: .subscription,
+                                               tool: tool, answers: answers, table: table, models: [])
+                let thinkingLevel: ThinkingLevel? = effort.map { $0 == .medium ? .medium : .low }
+                let displayName = displayDetail.map { "\(tool.displayName) · \($0)" } ?? tool.displayName
+                return Suggestion(mode: .subscription, candidate: candidate, accuracy: score,
+                                  pages: answers.pages, modelID: modelID, thinkingLevel: thinkingLevel,
+                                  withinLimits: state.fits(candidate), weeklyPercent: weekly,
+                                  subscriptionName: displayName, roughWeeklyUse: solver.calibratedWeeklyRate(route) == nil)
+            }
             let spec = subscriptionRoute(tool, profile: profile, answers: answers)
-            guard let route = table.stage("reading")?.route(spec.route), !route.lowerScoring,
-                  let seconds = route.secondsPerUnit, seconds > 0,
-                  let overall = route.strict("overall") ?? route.figure("overall") else { return nil }
-            let score = readingScore(route, overall: overall, answers: answers)
-            var resources = inputResources
-            resources.keys = []
-            resources.plans = Set(route.needs.plan)
-            let solver = SettingsSolver(table: table, pairs: nil, resources: resources, answers: answers)
-            var candidate = solver.cand(route, stage: "reading", value: score ?? 0, units: pages)
-            guard candidate.blockers.isEmpty, let weekly = solver.weeklyPercent(route, units: pages) else { return nil }
-            candidate.hours = timing.hours(readerHours: candidate.hours, mode: .subscription,
-                                           tool: tool, answers: answers, table: table, models: [])
-            return Suggestion(mode: .subscription, candidate: candidate, accuracy: score,
-                              pages: answers.pages, modelID: spec.model,
-                              withinLimits: state.fits(candidate), weeklyPercent: weekly,
-                              subscriptionName: tool.displayName, roughWeeklyUse: solver.calibratedWeeklyRate(route) == nil)
+            guard let primary = makeSuggestion(routeID: spec.route, modelID: spec.model,
+                                               effort: spec.effort, displayDetail: spec.displayDetail) else { return nil }
+            // Lower Cost prefers Helium Low when eligible, but Helium (29.71 s/p) can exceed an 8-hour cap on
+            // 1,000-page batches where Hydrogen Low (11.47 s/p) fits. Fall back to Hydrogen Low so a feasible plan isn't missed.
+            if tool == .gemini, spec.route == WritingProfile.GeminiSubscriptionRoute.helium.routeID, !primary.withinLimits {
+                let hydrogen = WritingProfile.GeminiSubscriptionRoute.hydrogen
+                if let fallback = makeSuggestion(routeID: hydrogen.routeID, modelID: hydrogen.modelID,
+                                                 effort: hydrogen.effort, displayDetail: hydrogen.displayName),
+                   fallback.withinLimits {
+                    return fallback
+                }
+            }
+            return primary
         }
         guard let first = estimates.first else { return nil }
         if tool != nil { return first }
@@ -269,11 +305,22 @@ struct SetupReader {
             // reader in preference to a specialist when both occupy the same tier.
             if (profile.vertical || profile.nonLatin), !hasPublicStrata, local == .lightOnOCR3_4B,
                available.contains(.qwenVL) || available.contains(.qwen9) { continue }
+            let thinkingLevel: ThinkingLevel?
+            if mode == .cloudAPI, provider == .gemini,
+               let direct, provider?.models.first(where: { $0.id == direct })?.supportsThinking == true {
+                let effort = profile.geminiEffort(preference: answers.preference.geminiRoutingPreference,
+                                                  mix: answers.mix, strata: answers.strata,
+                                                  hasRegisters: answers.hasRegisters)
+                thinkingLevel = effort == .medium ? .medium : .low
+            } else {
+                thinkingLevel = nil
+            }
             let score = readingScore(route, overall: overall, answers: answers)
             let candidate = solver.cand(route, stage: "reading", value: score ?? 0, units: Double(answers.pages))
             guard candidate.blockers.isEmpty else { continue }
             prototypes.append(Suggestion(mode: mode, candidate: candidate, accuracy: score, pages: answers.pages, local: local,
-                                         provider: provider, modelID: direct, withinLimits: true, weeklyPercent: 0))
+                                         provider: provider, modelID: direct, thinkingLevel: thinkingLevel,
+                                         withinLimits: true, weeklyPercent: 0))
         }
 
         let byID = Dictionary(uniqueKeysWithValues: prototypes.map { ($0.candidate.id, $0) })
@@ -319,9 +366,11 @@ struct SetupReader {
                 if reader.mode == .fastFree { return LLMModel.appleVisionModels[0].id }
                 return reader.local?.rawValue ?? reader.modelID
             }
-            return Suggestion(mode: template.mode, candidate: candidate, accuracy: plan.accuracy,
+            let accuracy = template.thinkingLevel == .medium ? nil : plan.accuracy
+            return Suggestion(mode: template.mode, candidate: candidate, accuracy: accuracy,
                               pages: answers.pages, local: template.local,
-                              provider: template.provider, modelID: template.modelID, withinLimits: plan.fits(state),
+                              provider: template.provider, modelID: template.modelID,
+                              thinkingLevel: template.thinkingLevel, withinLimits: plan.fits(state),
                               weeklyPercent: 0, plan: plan, readers: readers)
         }
         let frontier = SettingsSolver.readingFrontier(plans.filter { $0.fits(state) })
@@ -348,10 +397,12 @@ struct SetupReader {
     mutating func select(_ mode: QuickStartChoice, suggestion: Suggestion?, pinPlan: Bool = false) {
         choice = mode
         suggestedModelID = nil
+        suggestedThinkingLevel = nil
         selectedPlanID = nil
         unsupportedSubscription = false
         guard suggestion?.mode == mode else { return }
         suggestedModelID = suggestion?.modelID
+        suggestedThinkingLevel = suggestion?.thinkingLevel
         if pinPlan { selectedPlanID = suggestion?.planID }
         if mode == .cloudAPI, let provider = suggestion?.provider { self.provider = provider }
     }
@@ -406,7 +457,14 @@ struct SetupReader {
             d.set(false, forKey: DefaultsKeys.batchMode)
             ReaderChoice.localAgent.apply(d)
         case .cloudAPI:
-            ReaderChoice.direct(provider, suggestedModelID ?? ModelSelectionStore.shared.model(for: provider).id).apply(d)
+            let modelID = suggestedModelID ?? ModelSelectionStore.shared.model(for: provider).id
+            let model = provider.models.first { $0.id == modelID }
+            ReaderChoice.direct(provider, modelID).apply(d)
+            if let thinking = suggestedThinkingLevel, model?.supportsThinking == true {
+                d.set(thinking.rawValue, forKey: DefaultsKeys.selectedThinking)
+            } else if provider == .gemini {
+                d.set(ThinkingLevel.low.rawValue, forKey: DefaultsKeys.selectedThinking)
+            }
         }
     }
 }
@@ -471,6 +529,7 @@ struct SetupReaderChoices: View {
                 reader.unsupportedSubscription = $0 == nil
                 if let tool = $0 { reader.tool = tool }
                 reader.suggestedModelID = nil
+                reader.suggestedThinkingLevel = nil
                 connectionEdited()
             })) {
                 ForEach(LocalAgentSpec.onboardable) { spec in
@@ -510,6 +569,7 @@ struct SetupReaderChoices: View {
             Picker("Provider", selection: Binding(get: { reader.provider }, set: {
                 reader.provider = $0
                 reader.suggestedModelID = nil
+                reader.suggestedThinkingLevel = nil
                 connectionEdited()
             })) {
                 ForEach(LLMProvider.allCases.filter { $0 != .appleVision }, id: \.self) { provider in

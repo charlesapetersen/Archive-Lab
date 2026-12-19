@@ -519,8 +519,8 @@ extension OpenAICompatibleClient {
     /// reasons reads at the user's level, and with none sends no reasoning field (the model's default).
     static func openRouter(model: LLMModel, apiKey: String, thinkingLevel: ThinkingLevel? = nil) -> OpenAICompatibleClient? {
         guard var route = OpenRouterRoute.route(for: model) else { return nil }
-        if route.maker != nil, route.model.supportsThinking, thinkingLevel == .high {
-            route = route.with(reasoning: .effort(ThinkingLevel.high.openAIReasoningEffort))
+        if route.maker != nil, route.model.supportsThinking, let thinkingLevel, thinkingLevel != .low {
+            route = route.with(reasoning: .effort(thinkingLevel.openAIReasoningEffort))
         }
         if !route.pinned, route.model.supportsThinking, let thinkingLevel {
             route = route.with(reasoning: .effort(thinkingLevel.openAIReasoningEffort))
@@ -604,6 +604,8 @@ extension OpenAICompatibleClient {
         // An unpinned model gets the open models' room at Low and the makers' High budget at High.
         if effort == ThinkingLevel.high.openAIReasoningEffort, route.maker != nil || !route.pinned, limit >= 8192 {
             body["max_tokens"] = limit + ThinkingLevel.high.budgetTokens(for: .documentOCR)
+        } else if effort == ThinkingLevel.medium.openAIReasoningEffort, route.maker != nil || !route.pinned, limit >= 8192 {
+            body["max_tokens"] = limit + ThinkingLevel.medium.budgetTokens(for: .documentOCR)
         } else if route.maker == nil || limit < 8192 {
             body["max_tokens"] = limit + Self.openRouterReasoningAllowance
         }

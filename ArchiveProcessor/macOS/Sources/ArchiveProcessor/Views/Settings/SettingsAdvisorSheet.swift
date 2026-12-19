@@ -1094,7 +1094,24 @@ struct SettingsAdvisorSheet: View {
             doc = out.doc
             guard out.ok else { return out.problem ?? "Setup could not be saved." }
             var appliedReader = reader
-            if let estimate { appliedReader.suggestedModelID = estimate.modelID }
+            if let estimate {
+                appliedReader.suggestedModelID = estimate.modelID
+                appliedReader.suggestedThinkingLevel = estimate.thinkingLevel
+            } else if appliedReader.choice == .cloudAPI, appliedReader.provider == .gemini {
+                let modelID = appliedReader.suggestedModelID ?? ModelSelectionStore.shared.model(for: .gemini).id
+                let supportsThinking = LLMProvider.gemini.models.first { $0.id == modelID }?.supportsThinking == true
+                if supportsThinking {
+                    let (mix, strata) = draft.answers.mixAndStrata()
+                    let effort = draft.answers.writingProfile.geminiEffort(
+                        preference: draft.answers.preference.geminiRoutingPreference,
+                        mix: mix, strata: strata,
+                        hasRegisters: (draft.answers.documentKindShares["registers"] ?? 0) > 0
+                    )
+                    appliedReader.suggestedThinkingLevel = effort == .medium ? .medium : .low
+                } else {
+                    appliedReader.suggestedThinkingLevel = nil
+                }
+            }
             appliedReader.apply(
                 local: local,
                 features: skipFeatures ? nil : features,

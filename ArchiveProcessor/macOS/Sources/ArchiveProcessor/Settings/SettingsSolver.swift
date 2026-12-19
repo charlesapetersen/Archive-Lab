@@ -1,4 +1,5 @@
 import Foundation
+import ProcessorCore
 
 // MARK: - The settings solver (W46.settings-solver)
 
@@ -50,6 +51,14 @@ enum SettingsPreference: String, CaseIterable, Sendable {
     /// Keep the stored preference values for existing collections.
     case lowerCost = "cheapestWithinPoint"
     case lessTime = "fastestWithinPoint"
+
+    var geminiRoutingPreference: GeminiRoutingPreference {
+        switch self {
+        case .bestMeasured: return .bestMeasured
+        case .lowerCost: return .lowerCost
+        case .lessTime: return .lessTime
+        }
+    }
 }
 
 /// Whether the user can run the training kit (the general interview).

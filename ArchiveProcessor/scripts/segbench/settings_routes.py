@@ -476,7 +476,7 @@ def reading_rows():
             ["Read through agy on the Google subscription with the app's OCR request, upload size and parser (hydrogen-app-request-96.md).",
              "96 only: no public reading with the app's request.",
              "The 96's truth was drafted by Gemini 3.8 Flash, a relative of the scored model (OCR-1; the report's measurement card).",
-             "The Setup Wizard pins `--model gemini-4-hydrogen-low` on agy as the default (W46.p25-helium-quota-and-default reversed the Helium default: no verified 2–3.5x quota discount, and Hydrogen stays inside the 1,000p/8h wizard budget)."],
+             "The Setup Wizard pins `--model gemini-4-hydrogen-low` on agy as the default (`gemini-4-hydrogen-medium` for Best quality + hard historical handwriting/paleography, never High; W46.p25-helium-quota-and-default reversed the Helium default: no verified 2–3.5x quota discount, and Hydrogen stays inside the 1,000p/8h wizard budget)."],
             conditions=("setup preview only",))
     # W52.proc-gemini-helium-language-routing / W46.p25-helium-quota-and-default: Helium Low through `agy` with the app's
     # OCR request (tie vs hydrogen-app on Owner 96, p=0.214; ~1.22x less weekly quota in quietest paired 4.00x E11 window,
@@ -504,7 +504,7 @@ def reading_rows():
             ["Read through agy on the Google subscription with the app's OCR request, upload size and parser (helium-app-request-96.md).",
              "96 only: no public reading with the app's request.",
              "The 96's truth was drafted by Gemini 3.8 Flash, a relative of the scored model (OCR-1; the report's measurement card).",
-             "Optional on agy for clean print/modern archives; NOT the default after W46.p25-helium-quota-and-default (29.71 s/p exceeds default 1,000p/8h budget; no verified 2–3.5x quota discount)."],
+             "Selected on agy under Lower cost for clean/modern Latin and paired-measured print-only non-Latin scripts; NOT the default after W46.p25-helium-quota-and-default (29.71 s/p exceeds default 1,000p/8h budget; no verified 2–3.5x quota discount)."],
             conditions=("setup preview only",))
 
     # ---- cluster (R7)

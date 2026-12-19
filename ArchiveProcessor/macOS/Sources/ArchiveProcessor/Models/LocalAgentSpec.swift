@@ -20,9 +20,9 @@ struct LocalAgentSpec: Identifiable, Sendable {
     static let geminiModelGuidance =
         "Gemini models on Antigravity CLI: keep gemini-4-hydrogen-low as the default (faster on the app's request, stays inside default 1,000-page / 8-hour batches, and stronger on Hebrew, multi-column tabular handwriting, and hard non-Latin scripts); gemini-helium-low is an optional alternative for clean print, typescripts, modern archives, and East/SE Asian print (no verified 2–3.5× weekly quota discount — ~1.22× in the quietest paired 4.00× window); Medium (gemini-4-hydrogen-medium or gemini-helium-medium) for hard paleography only. Avoid High thinking — it uses ~33–35× output tokens, runs 6–13× slower, and lowers strict accuracy on most hard scripts."
 
-    /// Concise thinking-effort guidance for Settings › Advanced (`W52.proc-gemini-helium-language-routing`).
+    /// Concise thinking-effort guidance for Settings › Advanced (`W52.proc-gemini-helium-language-routing`, updated by `W52.proc-wizard-preference-effort-routing`).
     static let geminiThinkingGuidance =
-        "Keep Low as the default. In Gemini tests through Antigravity, High used about 33–35× as many output tokens, took 6–13× as long, and read most hard scripts less accurately."
+        "Keep Low as the default, and use Medium for hard historical handwriting or paleography. In Gemini tests through Antigravity, High used about 33–35× as many output tokens, took 6–13× as long, and read most hard scripts less accurately."
 
     // MARK: - Specs
 

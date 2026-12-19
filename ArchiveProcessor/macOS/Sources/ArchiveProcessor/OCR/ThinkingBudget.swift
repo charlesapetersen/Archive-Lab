@@ -12,10 +12,13 @@ extension ThinkingLevel {
     func budgetTokens(for purpose: ThinkingBudgetPurpose) -> Int {
         switch (purpose, self) {
         case (.documentOCR, .low): return 1024
+        case (.documentOCR, .medium): return 4096
         case (.documentOCR, .high): return 8000
         case (.textCompletion, .low): return 1024
+        case (.textCompletion, .medium): return 2048
         case (.textCompletion, .high): return 4000
         case (.classification, .low): return 512
+        case (.classification, .medium): return 1024
         case (.classification, .high): return 2000
         }
     }
@@ -40,6 +43,7 @@ extension ThinkingLevel {
         let effort: String
         switch self {
         case .low: effort = "low"
+        case .medium: effort = "medium"
         case .high: effort = "high"
         }
         return ["thinking": ["type": "adaptive"], "output_config": ["effort": effort]]

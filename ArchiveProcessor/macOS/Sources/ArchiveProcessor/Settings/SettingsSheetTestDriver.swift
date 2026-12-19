@@ -308,48 +308,169 @@ enum SettingsSheetTestDriver {
               estimates.count == 3 && abs((generic?.candidate.value ?? 0) - meanScore) < 0.001)
         check("Codex and Gemini remain feasible with a 50% limit and supply distinct model estimates",
               estimates.allSatisfy { $0.withinLimits && $0.roughWeeklyUse }
-                && Set(estimates.compactMap(\.modelID)) == ["claude-sonnet-5-5", "gpt-6.2-astra", "gemini-helium-low"]
+                && Set(estimates.compactMap(\.modelID)) == ["claude-sonnet-5-5", "gpt-6.2-astra", "gemini-4-hydrogen-low"]
                 && plan(.subscription, tool: .codex)?.weeklyPercent != plan(.subscription, tool: .gemini)?.weeklyPercent)
-        // W52.proc-gemini-helium-language-routing: default modern Latin/English routes agy to measured gemini-helium-app,
-        // while Hebrew, multi-column tabular handwriting, and hard low-resource non-Latin route to gemini4-hydrogen-app;
-        // Gemini is never a fixed Setup Wizard default (`SetupReader().tool == .claude`), and refusal fallback stays on both.
+        // W52.proc-wizard-preference-effort-routing: default/bestMeasured routine modern Latin routes agy to
+        // gemini4-hydrogen-app (`gemini-4-hydrogen-low`, staying inside the default 1,000p/8h wizard batch);
+        // bestMeasured + hard historical handwriting/paleography steps up to `gemini-4-hydrogen-medium` (never High);
+        // lowerCost routes clean/modern Latin and paired-measured print-only non-Latin to `gemini-helium-low`, while
+        // keeping Hebrew, tabular/registers, low-resource non-Latin, and unmeasured handwritten non-Latin on Hydrogen Low.
         let gemini = plan(.subscription, tool: .gemini)
-        check("The Antigravity default estimate reads the measured gemini-helium-app row on modern Latin/English",
-              gemini?.candidate.route.id == "gemini-helium-app"
-                && gemini?.modelID == "gemini-helium-low"
+        check("The Antigravity default estimate reads the measured gemini4-hydrogen-app row on modern Latin/English",
+              gemini?.candidate.route.id == "gemini4-hydrogen-app"
+                && gemini?.modelID == "gemini-4-hydrogen-low"
+                && gemini?.thinkingLevel == .low
+                && gemini?.name == "Antigravity CLI · Gemini 4 Hydrogen (Low)"
                 && table.stage("reading")?.route("gemini-helium-app")?.needs.plan == ["gemini-cli"]
                 && table.stage("reading")?.route("gemini4-hydrogen-app")?.needs.plan == ["gemini-cli"]
                 && table.stage("reading")?.route("gemini3.5-flash")?.needs.plan.isEmpty == true)
         var hebrewInterview = CollectionInterviewAnswers()
         hebrewInterview.toggleLanguage("he")
-        let geminiHebrew = SetupReader.suggestion(table: table, resources: noAccounts, answers: subscriptionBatch,
-                                                  profile: hebrewInterview.writingProfile, available: [], localOnly: false,
-                                                  mode: .subscription, tool: .gemini)
-        var tabularBatch = subscriptionBatch
+        var handwrittenBatch = subscriptionBatch
+        handwrittenBatch.mix = ["handwritten": 100]
+        handwrittenBatch.preference = .bestMeasured
+        let geminiHebrewHand = SetupReader.suggestion(table: table, resources: noAccounts, answers: handwrittenBatch,
+                                                      profile: hebrewInterview.writingProfile, available: [], localOnly: false,
+                                                      mode: .subscription, tool: .gemini)
+        var printedBatch = subscriptionBatch
+        printedBatch.mix = ["printed": 100]
+        printedBatch.preference = .bestMeasured
+        let geminiHebrewPrint = SetupReader.suggestion(table: table, resources: noAccounts, answers: printedBatch,
+                                                       profile: hebrewInterview.writingProfile, available: [], localOnly: false,
+                                                       mode: .subscription, tool: .gemini)
+        var pre1850Interview = CollectionInterviewAnswers()
+        pre1850Interview.periodFrom = 1750
+        pre1850Interview.periodTo = 1820
+        let geminiPre1850Hand = SetupReader.suggestion(table: table, resources: noAccounts, answers: handwrittenBatch,
+                                                       profile: pre1850Interview.writingProfile, available: [], localOnly: false,
+                                                       mode: .subscription, tool: .gemini)
+        var ethiopicInterview = CollectionInterviewAnswers()
+        ethiopicInterview.toggleLanguage("am")
+        let geminiEthiopicHand = SetupReader.suggestion(table: table, resources: noAccounts, answers: handwrittenBatch,
+                                                        profile: ethiopicInterview.writingProfile, available: [], localOnly: false,
+                                                        mode: .subscription, tool: .gemini)
+        check("Best quality + hard historical handwriting routes agy to Hydrogen Medium (never High), marks Medium accuracy/figures unmeasured, and keeps print Low",
+              geminiHebrewHand?.candidate.route.id == "gemini4-hydrogen-app"
+                && geminiHebrewHand?.modelID == "gemini-4-hydrogen-medium"
+                && geminiHebrewHand?.thinkingLevel == .medium
+                && geminiHebrewHand?.accuracy == nil
+                && geminiHebrewHand?.figures.contains("Unmeasured at Medium effort") == true
+                && geminiHebrewHand?.name == "Antigravity CLI · Gemini 4 Hydrogen (Medium)"
+                && geminiHebrewPrint?.modelID == "gemini-4-hydrogen-low"
+                && geminiPre1850Hand?.modelID == "gemini-4-hydrogen-medium"
+                && geminiEthiopicHand?.modelID == "gemini-4-hydrogen-medium")
+
+        var lowerCostBatch = subscriptionBatch
+        lowerCostBatch.preference = .lowerCost
+        var tightLowerCost = lowerCostBatch
+        tightLowerCost.pages = 1000
+        tightLowerCost.hours = 8
+        tightLowerCost.subscriptionTier = .high
+        let geminiTightLowerCost = SetupReader.suggestion(table: table, resources: noAccounts, answers: tightLowerCost,
+                                                          profile: profile, available: [], localOnly: false,
+                                                          mode: .subscription, tool: .gemini)
+        check("Lower cost falls back from Helium Low to Hydrogen Low when Helium exceeds the user's hour limit",
+              geminiTightLowerCost?.candidate.route.id == "gemini4-hydrogen-app"
+                && geminiTightLowerCost?.modelID == "gemini-4-hydrogen-low"
+                && geminiTightLowerCost?.withinLimits == true)
+        let geminiLowerCostLatin = SetupReader.suggestion(table: table, resources: noAccounts, answers: lowerCostBatch,
+                                                          profile: profile, available: [], localOnly: false,
+                                                          mode: .subscription, tool: .gemini)
+        var lowerCostPrintedBatch = lowerCostBatch
+        lowerCostPrintedBatch.mix = ["printed": 100]
+        var japaneseInterview = CollectionInterviewAnswers()
+        japaneseInterview.toggleLanguage("ja")
+        let geminiLowerCostJapanesePrint = SetupReader.suggestion(table: table, resources: noAccounts, answers: lowerCostPrintedBatch,
+                                                                  profile: japaneseInterview.writingProfile, available: [], localOnly: false,
+                                                                  mode: .subscription, tool: .gemini)
+        var lowerCostHandBatch = lowerCostBatch
+        lowerCostHandBatch.mix = ["handwritten": 100]
+        var cyrillicInterview = CollectionInterviewAnswers()
+        cyrillicInterview.toggleLanguage("ru")
+        let geminiLowerCostCyrillicHand = SetupReader.suggestion(table: table, resources: noAccounts, answers: lowerCostHandBatch,
+                                                                 profile: cyrillicInterview.writingProfile, available: [], localOnly: false,
+                                                                 mode: .subscription, tool: .gemini)
+        var tabularBatch = lowerCostBatch
         tabularBatch.mix = ["registers": 50, "handwritten": 50]
         let geminiTabular = SetupReader.suggestion(table: table, resources: noAccounts, answers: tabularBatch,
                                                    profile: profile, available: [], localOnly: false,
                                                    mode: .subscription, tool: .gemini)
-        var ethiopicInterview = CollectionInterviewAnswers()
-        ethiopicInterview.toggleLanguage("am")
-        let geminiEthiopic = SetupReader.suggestion(table: table, resources: noAccounts, answers: subscriptionBatch,
-                                                    profile: ethiopicInterview.writingProfile, available: [], localOnly: false,
-                                                    mode: .subscription, tool: .gemini)
-        var japaneseInterview = CollectionInterviewAnswers()
-        japaneseInterview.toggleLanguage("ja")
-        let geminiJapanese = SetupReader.suggestion(table: table, resources: noAccounts, answers: subscriptionBatch,
-                                                    profile: japaneseInterview.writingProfile, available: [], localOnly: false,
-                                                    mode: .subscription, tool: .gemini)
-        check("Gemini subscription routing switches to Hydrogen on Hebrew, tabular handwriting, and low-resource non-Latin",
-              geminiHebrew?.candidate.route.id == "gemini4-hydrogen-app" && geminiHebrew?.modelID == "gemini-4-hydrogen-low"
+        let geminiLowerCostHebrew = SetupReader.suggestion(table: table, resources: noAccounts, answers: lowerCostHandBatch,
+                                                           profile: hebrewInterview.writingProfile, available: [], localOnly: false,
+                                                           mode: .subscription, tool: .gemini)
+        let geminiLowerCostEthiopic = SetupReader.suggestion(table: table, resources: noAccounts, answers: lowerCostPrintedBatch,
+                                                             profile: ethiopicInterview.writingProfile, available: [], localOnly: false,
+                                                             mode: .subscription, tool: .gemini)
+        var lessTimeBatch = handwrittenBatch
+        lessTimeBatch.preference = .lessTime
+        let geminiLessTimeHebrew = SetupReader.suggestion(table: table, resources: noAccounts, answers: lessTimeBatch,
+                                                          profile: hebrewInterview.writingProfile, available: [], localOnly: false,
+                                                          mode: .subscription, tool: .gemini)
+        check("Lower cost routes clean Latin & measured print to Helium Low, keeping Hebrew/tabular/non-Latin/unmeasured hands on Hydrogen Low, and Less time stays Hydrogen Low",
+              geminiLowerCostLatin?.candidate.route.id == "gemini-helium-app" && geminiLowerCostLatin?.modelID == "gemini-helium-low"
+                && geminiLowerCostJapanesePrint?.candidate.route.id == "gemini-helium-app" && geminiLowerCostJapanesePrint?.modelID == "gemini-helium-low"
+                && geminiLowerCostCyrillicHand?.candidate.route.id == "gemini4-hydrogen-app" && geminiLowerCostCyrillicHand?.modelID == "gemini-4-hydrogen-low"
                 && geminiTabular?.candidate.route.id == "gemini4-hydrogen-app" && geminiTabular?.modelID == "gemini-4-hydrogen-low"
-                && geminiEthiopic?.candidate.route.id == "gemini4-hydrogen-app" && geminiEthiopic?.modelID == "gemini-4-hydrogen-low"
-                && geminiJapanese?.candidate.route.id == "gemini-helium-app" && geminiJapanese?.modelID == "gemini-helium-low")
+                && geminiLowerCostHebrew?.candidate.route.id == "gemini4-hydrogen-app" && geminiLowerCostHebrew?.modelID == "gemini-4-hydrogen-low"
+                && geminiLowerCostEthiopic?.candidate.route.id == "gemini4-hydrogen-app" && geminiLowerCostEthiopic?.modelID == "gemini-4-hydrogen-low"
+                && geminiLessTimeHebrew?.candidate.route.id == "gemini4-hydrogen-app" && geminiLessTimeHebrew?.modelID == "gemini-4-hydrogen-low")
+
+        // Direct Gemini API carries the same preference + era + difficulty thinking level and persists it into Settings/ResolvedRunConfig.
+        var geminiAPIResources = noAccounts
+        geminiAPIResources.keys = ["gemini"]
+        var apiHandBatch = SettingsAnswers()
+        apiHandBatch.pages = 200
+        apiHandBatch.mix = ["handwritten": 100]
+        apiHandBatch.preference = .bestMeasured
+        let apiPre1850 = SetupReader.suggestion(table: table, resources: geminiAPIResources, answers: apiHandBatch,
+                                                profile: pre1850Interview.writingProfile, available: [], localOnly: false,
+                                                mode: .cloudAPI, provider: .gemini)
+        var apiLowBatch = apiHandBatch
+        apiLowBatch.preference = .lowerCost
+        let apiLowerCost = SetupReader.suggestion(table: table, resources: geminiAPIResources, answers: apiLowBatch,
+                                                  profile: pre1850Interview.writingProfile, available: [], localOnly: false,
+                                                  mode: .cloudAPI, provider: .gemini)
+        let suiteName = "SettingsSheetTestDriver.wizardEffort.\(UUID().uuidString)"
+        if let testDefaults = UserDefaults(suiteName: suiteName) {
+            defer { testDefaults.removePersistentDomain(forName: suiteName) }
+            testDefaults.set(ThinkingLevel.high.rawValue, forKey: DefaultsKeys.selectedThinking)
+            var apiReader = SetupReader()
+            apiReader.select(.cloudAPI, suggestion: apiPre1850)
+            apiReader.apply(local: nil, defaults: testDefaults)
+            let mediumResolved = ResolvedRunConfig.fromDefaults(testDefaults)
+            apiReader.select(.cloudAPI, suggestion: apiLowerCost)
+            apiReader.apply(local: nil, defaults: testDefaults)
+            let lowResolved = ResolvedRunConfig.fromDefaults(testDefaults)
+            var subReader = SetupReader()
+            subReader.tool = .gemini
+            subReader.select(.subscription, suggestion: geminiHebrewHand)
+            subReader.apply(local: nil, defaults: testDefaults)
+            let subResolved = ResolvedRunConfig.fromDefaults(testDefaults)
+            check("Wizard persists chosen Gemini thinking level and agy model+effort cleanly into Settings and ResolvedRunConfig",
+                  apiPre1850?.thinkingLevel == .medium
+                    && apiPre1850?.accuracy == nil
+                    && apiPre1850?.figures.contains("Unmeasured at Medium effort") == true
+                    && mediumResolved.thinkingLevel == .medium
+                    && lowResolved.thinkingLevel == .low
+                    && subResolved.localAgent?.tool == .gemini
+                    && subResolved.localAgent?.modelOverride == "gemini-4-hydrogen-medium")
+            var nonThinkingReader = SetupReader()
+            nonThinkingReader.choice = .cloudAPI
+            nonThinkingReader.provider = .gemini
+            nonThinkingReader.suggestedModelID = "gemini-3.5-flash-lite"
+            nonThinkingReader.suggestedThinkingLevel = .medium
+            nonThinkingReader.apply(local: nil, defaults: testDefaults)
+            check("Non-thinking Gemini models never persist Medium thinking",
+                  ResolvedRunConfig.fromDefaults(testDefaults).thinkingLevel == .low)
+        } else {
+            check("Wizard effort persistence scratch defaults created", false)
+        }
         let refusedResult = OCRResult(text: nil, classification: nil, errorMessage: "copyright refusal",
                                       errorCode: LocalAgentVerification.recitationCode)
         check("OCRRefusalFallback stays active for both Helium Low and Hydrogen Low on agy, and Gemini is not a fixed default",
               OCRRefusalFallback.isAgentRefusal(refusedResult, agent: LocalAgentConfig(tool: .gemini, modelOverride: "gemini-helium-low"))
                 && OCRRefusalFallback.isAgentRefusal(refusedResult, agent: LocalAgentConfig(tool: .gemini, modelOverride: "gemini-4-hydrogen-low"))
+                && OCRRefusalFallback.isAgentRefusal(refusedResult, agent: LocalAgentConfig(tool: .gemini, modelOverride: "gemini-4-hydrogen-medium"))
                 && SetupReader().tool == .claude
                 && LocalAgentSpec.geminiModelGuidance.contains("gemini-helium-low")
                 && LocalAgentSpec.geminiModelGuidance.contains("gemini-4-hydrogen-low")
