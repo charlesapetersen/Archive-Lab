@@ -78,6 +78,7 @@ struct SetupReader {
     struct Suggestion {
         let mode: QuickStartChoice
         let candidate: SettingsSolver.Cand
+        let accuracy: Double?
         let pages: Int
         var local: ManagedOCRModel?
         var provider: LLMProvider?
@@ -143,16 +144,15 @@ struct SetupReader {
         }
     }
 
-    private static func readingScore(_ route: SettingsRouteTable.Route, answers: SettingsAnswers) -> Double? {
-        guard let overall = route.strict("overall") ?? route.figure("overall") else { return nil }
-        var scores = answers.mix.sorted(by: { $0.key < $1.key }).map { kind, share in
-            (route.figure(kind == "handwritten" ? "hands16" : kind) ?? overall, share)
+    private static func readingScore(_ route: SettingsRouteTable.Route, overall: Double,
+                                     answers: SettingsAnswers) -> Double? {
+        guard let publicScores = answers.publicReadingScores(for: route) else { return nil }
+        let kindScores = answers.mix.filter { $0.value > 0 }.sorted(by: { $0.key < $1.key }).map { kind, share in
+            (score: route.figure(kind == "handwritten" ? "hands16" : kind) ?? overall, share: share)
         }
-        scores += answers.strata.sorted(by: { $0.key < $1.key }).map { stratum, share in
-            (route.publicStrict(stratum) ?? overall, share)
-        }
-        let total = scores.reduce(0) { $0 + $1.1 }
-        return total > 0 ? scores.reduce(0) { $0 + $1.0 * $1.1 } / total : overall
+        let scores = kindScores + publicScores
+        let total = scores.reduce(0) { $0 + $1.share }
+        return total > 0 ? scores.reduce(0) { $0 + $1.score * $1.share } / total : overall
     }
 
     private static func subscriptionSuggestion(table: SettingsRouteTable, resources inputResources: SettingsResources,
@@ -171,16 +171,18 @@ struct SetupReader {
             let spec = subscriptionRoute(tool, profile: profile, answers: answers)
             guard let route = table.stage("reading")?.route(spec.route), !route.lowerScoring,
                   let seconds = route.secondsPerUnit, seconds > 0,
-                  let score = readingScore(route, answers: answers) else { return nil }
+                  let overall = route.strict("overall") ?? route.figure("overall") else { return nil }
+            let score = readingScore(route, overall: overall, answers: answers)
             var resources = inputResources
             resources.keys = []
             resources.plans = Set(route.needs.plan)
             let solver = SettingsSolver(table: table, pairs: nil, resources: resources, answers: answers)
-            var candidate = solver.cand(route, stage: "reading", value: score, units: pages)
+            var candidate = solver.cand(route, stage: "reading", value: score ?? 0, units: pages)
             guard candidate.blockers.isEmpty, let weekly = solver.weeklyPercent(route, units: pages) else { return nil }
             candidate.hours = timing.hours(readerHours: candidate.hours, mode: .subscription,
                                            tool: tool, answers: answers, table: table, models: [])
-            return Suggestion(mode: .subscription, candidate: candidate, pages: answers.pages, modelID: spec.model,
+            return Suggestion(mode: .subscription, candidate: candidate, accuracy: score,
+                              pages: answers.pages, modelID: spec.model,
                               withinLimits: state.fits(candidate), weeklyPercent: weekly,
                               subscriptionName: tool.displayName, roughWeeklyUse: solver.calibratedWeeklyRate(route) == nil)
         }
@@ -188,11 +190,14 @@ struct SetupReader {
         if tool != nil { return first }
         let count = Double(estimates.count)
         let weekly = pages * 100 / Double(tier.averageCapacity)
+        let scores = estimates.compactMap(\.accuracy)
+        let accuracy = scores.count == estimates.count ? scores.reduce(0, +) / count : nil
         let candidate = SettingsSolver.Cand(route: first.candidate.route,
-            value: estimates.reduce(0) { $0 + $1.candidate.value } / count, usdPer1000: 0, usd: 0,
+            value: accuracy ?? 0, usdPer1000: 0, usd: 0,
             hours: estimates.reduce(0) { $0 + $1.candidate.hours } / count, bucket: .net,
             blockers: [], weeklyPoints: weekly, comparisonID: "subscription-estimate")
-        return Suggestion(mode: .subscription, candidate: candidate, pages: answers.pages, withinLimits: state.fits(candidate),
+        return Suggestion(mode: .subscription, candidate: candidate, accuracy: accuracy,
+                          pages: answers.pages, withinLimits: state.fits(candidate),
                           weeklyPercent: weekly, subscriptionName: "AI subscription (rough estimate)", roughWeeklyUse: true)
     }
 
@@ -219,6 +224,7 @@ struct SetupReader {
         answers.onlyRoutes = [:]
         answers.staysOnMac = localOnly
         answers.interactiveReadingPrices = true
+        let hasPublicStrata = answers.strata.values.contains { $0 > 0 }
         let state = SettingsSolver.SolveState(ceiling: answers.ceilingUSD ?? .infinity,
                                              hours: answers.hours, weeklyPlanLimit: input.weeklyPlanLimit ?? .infinity)
         if requested == .subscription {
@@ -243,7 +249,7 @@ struct SetupReader {
         var prototypes: [Suggestion] = []
         for route in routes where route.offered && !route.lowerScoring && route.stages == nil {
             guard let seconds = route.secondsPerUnit, seconds > 0,
-                  let score = readingScore(route, answers: answers) else { continue }
+                  let overall = route.strict("overall") ?? route.figure("overall") else { continue }
             let local = readers[route.id]
             let parts = route.appRoute(keys: resources.keys)?.split(separator: "|", maxSplits: 1).map(String.init) ?? []
             let provider = parts.count == 2 ? LLMProvider.allCases.first { $0.rawValue.lowercased() == parts[0] } : nil
@@ -261,11 +267,12 @@ struct SetupReader {
 
             // If this material has no comparable script sample, keep the broad-coverage
             // reader in preference to a specialist when both occupy the same tier.
-            if (profile.vertical || profile.nonLatin), answers.strata.isEmpty, local == .lightOnOCR3_4B,
+            if (profile.vertical || profile.nonLatin), !hasPublicStrata, local == .lightOnOCR3_4B,
                available.contains(.qwenVL) || available.contains(.qwen9) { continue }
-            let candidate = solver.cand(route, stage: "reading", value: score, units: Double(answers.pages))
+            let score = readingScore(route, overall: overall, answers: answers)
+            let candidate = solver.cand(route, stage: "reading", value: score ?? 0, units: Double(answers.pages))
             guard candidate.blockers.isEmpty else { continue }
-            prototypes.append(Suggestion(mode: mode, candidate: candidate, pages: answers.pages, local: local,
+            prototypes.append(Suggestion(mode: mode, candidate: candidate, accuracy: score, pages: answers.pages, local: local,
                                          provider: provider, modelID: direct, withinLimits: true, weeklyPercent: 0))
         }
 
@@ -278,7 +285,7 @@ struct SetupReader {
         }
         var plans: [SettingsSolver.ReadingPlan] = []
         let routeByKind: Bool
-        if #available(macOS 26, *) { routeByKind = answers.strata.isEmpty }
+        if #available(macOS 26, *) { routeByKind = !hasPublicStrata }
         else { routeByKind = false }
         for defaults in groups where !defaults.isEmpty {
             let mode = defaults[0].mode
@@ -288,29 +295,32 @@ struct SetupReader {
                 guard let provider = option.provider, let modelID = option.modelID else { return true }
                 return PageKindRouting.model(.init(provider: provider, modelID: modelID)) != nil
             }.map(\.candidate)
+            // The declared strata apply to the batch even if its PDFs were not classified by page kind.
             plans += solver.readingPlans(readers: readers, defaults: defaults.map(\.candidate),
-                                         defaultShare: defaultShare, routeByKind: routeByKind) { _, readHours, visionShare in
+                                         defaultShare: hasPublicStrata ? 0 : defaultShare,
+                                         routeByKind: routeByKind) { _, readHours, visionShare in
                 timing.hours(readerHours: readHours, mode: mode, answers: answers, table: table,
                              models: available, visionShare: visionShare)
             }
         }
         if let proxy {
             let c = proxy.candidate
-            plans.append(.init(fallback: c, byKind: [:], accuracy: c.value, hours: c.hours,
+            plans.append(.init(fallback: c, byKind: [:], accuracy: proxy.accuracy, hours: c.hours,
                                usd: c.usd, weeklyPoints: c.weeklyPoints))
         }
         func suggestion(_ plan: SettingsSolver.ReadingPlan) -> Suggestion? {
             if plan.fallback.id == proxy?.candidate.id { return proxy }
             guard let template = byID[plan.fallback.id] else { return nil }
             let base = template.candidate
-            let candidate = SettingsSolver.Cand(route: base.route, value: plan.accuracy, usdPer1000: base.usdPer1000,
+            let candidate = SettingsSolver.Cand(route: base.route, value: plan.accuracy ?? 0, usdPer1000: base.usdPer1000,
                 usd: plan.usd, hours: plan.hours, bucket: base.bucket, blockers: [], weeklyPoints: plan.weeklyPoints)
             let readers = plan.byKind.compactMapValues { c -> String? in
                 guard c.id != base.id, let reader = byID[c.id] else { return nil }
                 if reader.mode == .fastFree { return LLMModel.appleVisionModels[0].id }
                 return reader.local?.rawValue ?? reader.modelID
             }
-            return Suggestion(mode: template.mode, candidate: candidate, pages: answers.pages, local: template.local,
+            return Suggestion(mode: template.mode, candidate: candidate, accuracy: plan.accuracy,
+                              pages: answers.pages, local: template.local,
                               provider: template.provider, modelID: template.modelID, withinLimits: plan.fits(state),
                               weeklyPercent: 0, plan: plan, readers: readers)
         }
@@ -318,13 +328,13 @@ struct SetupReader {
         let preferred = SettingsSolver.preferredReadingPlan(frontier, preference: input.preference)
         let balanced = SettingsSolver.preferredReadingPlan(frontier, preference: .lessTime)
         let cheapest = SettingsSolver.preferredReadingPlan(frontier, preference: .lowerCost)
-        let fastest = frontier.min { ($0.hours, -$0.accuracy, $0.usd) < ($1.hours, -$1.accuracy, $1.usd) }
+        let fastest = frontier.min { ($0.hours, -$0.accuracyForRanking, $0.usd) < ($1.hours, -$1.accuracyForRanking, $1.usd) }
         if frontier.isEmpty {
             if let selectedPlanID, let selected = plans.first(where: { $0.id == selectedPlanID }),
                let estimate = suggestion(selected) { return [estimate] }
             let over = requested == .higherAccuracyMac && input.preference == .bestMeasured
                 ? SettingsSolver.readingFrontier(plans).first
-                : plans.min { ($0.usd, $0.hours, -$0.accuracy) < ($1.usd, $1.hours, -$1.accuracy) }
+                : plans.min { ($0.usd, $0.hours, -$0.accuracyForRanking) < ($1.usd, $1.hours, -$1.accuracyForRanking) }
             return over.flatMap(suggestion).map { [$0] } ?? []
         }
         var displayed: Set<String> = []

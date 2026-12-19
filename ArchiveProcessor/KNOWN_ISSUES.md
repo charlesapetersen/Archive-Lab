@@ -2,6 +2,10 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-19) — Setup Wizard overstated reading accuracy for unmeasured material
+
+- The Wizard uses public benchmark scores for the requested historical or non-Latin material. When a reader lacks evidence for any requested stratum, the Wizard shows its estimated time and cost with accuracy marked unmeasured. A reader with measured accuracy leads the accuracy comparison ([measurement review, finding 7](../execution-plans/processing-review/measure-reviews/2026-12-19.md)). (accepted: fixed by W46.p25-wizard-public-strata-fallback)
+
 ## FIXED (2026-12-19) — Settings stayed stale after CLI discovery and showed Gemini advice for other readers
 
 - Processing, the Advisor and Advanced refresh their command-line agent availability when the login-shell search finishes. Advanced shows Low/High when the selected model uses it, including an optional Apple Vision cloud text model. The Gemini reading advice appears only for direct Gemini readers and uses the standard foreground color ([verification](../verification/evidence/processor/W49.proc-s374-verify.md)). (accepted: fixed by W49.proc-s374-verify)

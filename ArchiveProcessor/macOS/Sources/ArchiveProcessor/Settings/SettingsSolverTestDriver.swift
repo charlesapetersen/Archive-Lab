@@ -128,10 +128,12 @@ enum SettingsSolverTestDriver {
                 && $0.byKind[.handwritten]?.id == ids[2]
         }
         check("R6 the measured Vision, Qwen and LightOn mix is on the zero-cost frontier",
-              point.map { $0.accuracy > 92 && $0.accuracy < 93 && $0.hours > 7 && $0.hours < 9 && $0.usd == 0 } == true,
+              point.map { (92..<93).contains($0.accuracyForRanking) && $0.hours > 7 && $0.hours < 9 && $0.usd == 0 } == true,
               "\(String(describing: point.map { ($0.accuracy, $0.hours) }))")
         check("R6 the zero-cost frontier is ordered from highest accuracy to fastest",
-              zip(frontier, frontier.dropFirst()).allSatisfy { a, b in a.accuracy >= b.accuracy && a.hours > b.hours })
+              zip(frontier, frontier.dropFirst()).allSatisfy { a, b in
+                  a.accuracyForRanking >= b.accuracyForRanking && a.hours > b.hours
+              })
         let timingPoint = SettingsSolver.preferredReadingPlan(frontier, preference: .lessTime)
         check("R6 Less time chooses an intermediate point",
               timingPoint?.id != frontier.first?.id && timingPoint?.id != frontier.last?.id)

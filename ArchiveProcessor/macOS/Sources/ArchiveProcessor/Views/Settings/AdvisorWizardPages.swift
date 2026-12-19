@@ -150,10 +150,11 @@ struct AdvisorReadingPlans: View {
 
     var body: some View {
         let ordered = options.sorted {
-            ($0.candidate.hours, -$0.candidate.value, $0.candidate.usd, $0.planID)
-                < ($1.candidate.hours, -$1.candidate.value, $1.candidate.usd, $1.planID)
+            ($0.candidate.hours, -($0.accuracy ?? -.infinity), $0.candidate.usd, $0.planID)
+                < ($1.candidate.hours, -($1.accuracy ?? -.infinity), $1.candidate.usd, $1.planID)
         }
-        let best = ordered.max { $0.candidate.value < $1.candidate.value }?.planID
+        let best = ordered.filter { $0.accuracy != nil }
+            .max { ($0.accuracy ?? -.infinity) < ($1.accuracy ?? -.infinity) }?.planID
         let lowest = ordered.min { $0.candidate.usd < $1.candidate.usd }?.planID
         VStack(alignment: .leading, spacing: 8) {
             Text("Reading plans").font(.headline).accessibilityAddTraits(.isHeader)
@@ -186,7 +187,8 @@ struct AdvisorReadingPlans: View {
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 3) {
                             Text(title).fontWeight(.semibold)
-                            Text("\(SettingsSolver.num(option.candidate.value))% estimated accuracy · " + option.figures)
+                            let accuracy = option.accuracy.map { "\(SettingsSolver.num($0))% estimated accuracy" }
+                            Text((accuracy ?? "Accuracy unmeasured for this material") + " · " + option.figures)
                                 .monospacedDigit()
                             Text(option.kindSummary ?? "All pages — " + option.name)
                                 .foregroundStyle(.secondary)
@@ -214,12 +216,15 @@ struct AdvisorReadingPlans: View {
         if id == recommended { labels.append("Recommended") }
         if options.count > 1 {
             if id == fastest { labels.append("Fastest") }
-            if id == best { labels.append("Most accurate") }
+            if id == best { labels.append("Highest measured accuracy") }
             if id == lowest, options.contains(where: { $0.candidate.usd > option.candidate.usd }) {
                 labels.append("Lowest cost")
             }
         }
-        return labels.isEmpty ? "Speed and accuracy trade-off" : labels.joined(separator: " · ")
+        if labels.isEmpty {
+            return option.accuracy == nil ? "Time and cost estimate" : "Speed and accuracy trade-off"
+        }
+        return labels.joined(separator: " · ")
     }
 }
 
@@ -254,9 +259,8 @@ struct AdvisorRecommendation: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            if let suggestion {
-                let candidate = suggestion.candidate
-                let accuracy = min(100, max(0, candidate.value))
+            if let score = suggestion?.accuracy {
+                let accuracy = min(100, max(0, score))
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Estimated reading accuracy").font(.caption).foregroundStyle(.secondary)
                     HStack(spacing: 8) {
@@ -271,6 +275,8 @@ struct AdvisorRecommendation: View {
                             .monospacedDigit()
                     }
                 }
+            } else if suggestion != nil {
+                Text("Accuracy unmeasured for this material").font(.caption)
             }
             VStack(alignment: .leading, spacing: 4) {
                 Text("Estimated processing time & cost").font(.caption).foregroundStyle(.secondary)

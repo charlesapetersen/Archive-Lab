@@ -800,6 +800,7 @@ enum SettingsSheetTestDriver {
         let dark = renderedInk(SettingsAdvisorPage(model: free, tab: .advisor), saveAs: "free-advisor-dark", dark: true)
         check("7 dark appearance renders (\(dark) light px)", dark > 20_000)
         checkSetup()
+        publicReadingChecks(table: table)
         let material = AdvisorMaterialChoices(draft: .constant(.init(answers: CollectionInterviewAnswers(), pages: 1000)))
         check("7 the wizard's material choices render", renderedInk(material, saveAs: "wizard-material") > 2_000)
         let choices = SetupReaderChoices(reader: .constant(SetupReader()), recommended: bestLocal?.mode,
@@ -858,6 +859,56 @@ enum SettingsSheetTestDriver {
             let dark = renderedInk(review, saveAs: "wizard-\(name)-dark", dark: true)
             check("7 \(name) wizard recommendation renders in both appearances", min(light, dark) > 500)
         }
+    }
+
+    private static func publicReadingChecks(table: SettingsRouteTable) {
+        let profile = CollectionInterviewAnswers().writingProfile
+        let timing = SetupProcessEstimate(features: .off, visionWorkers: 6, chip: "Apple M3 Pro")
+        let resources = SettingsResources(macMemoryGB: 18, keys: ["gemini", "openai"], plans: ["claude"])
+        let models: Set<LocalAIPlan.Model> = [.qwen9, .qwenVL, .lightOn]
+        var answers = SettingsAnswers()
+        answers.mix = [:]
+        answers.hours = 72
+
+        answers.strata = ["L7": 100]
+        let charter = SetupReader.suggestion(table: table, resources: resources, answers: answers, profile: profile,
+                                            available: models, localOnly: true, timing: timing)
+        check("P25-7 Best measured favors the Mac reader with charter evidence",
+              charter?.candidate.id == "apple-vision"
+                && charter?.accuracy.map { abs($0 - 14.31) < 1e-9 } == true)
+
+        answers.strata = ["N4": 100]
+        let hebrew = SetupReader.readingOptions(table: table, resources: resources, answers: answers, profile: profile,
+                                               available: models, localOnly: false, timing: timing, defaultShare: 1)
+        check("P25-7 Hebrew PDFs retain their measured N4 score, ahead of routes with no Hebrew score",
+              hebrew.first?.candidate.id == "gemini3.8-flash"
+                && hebrew.first?.accuracy.map { abs($0 - 46.14) < 1e-9 } == true)
+
+        let paid = SetupReader.suggestion(table: table, resources: resources, answers: answers, profile: profile,
+                                         available: models, localOnly: false, mode: .cloudAPI, provider: .openai, timing: timing)
+        let plan = SetupReader.suggestion(table: table, resources: resources, answers: answers, profile: profile,
+                                         available: models, localOnly: false, mode: .subscription, tool: .claude, timing: timing)
+        let mac = SetupReader.suggestion(table: table, resources: resources, answers: answers, profile: profile,
+                                        available: models, localOnly: true, mode: .higherAccuracyMac, timing: timing)
+        check("P25-7 unmeasured paid, local and subscription choices retain time and cost estimates",
+              [paid, mac, plan].allSatisfy { choice in
+                  choice.map { $0.accuracy == nil && $0.candidate.hours > 0 && $0.withinLimits } == true
+              })
+        let comparison = AdvisorReadingPlans(options: hebrew, recommended: hebrew.first?.planID,
+                                             selected: nil, select: { _ in })
+        check("P25-7 measured and unmeasured options render together",
+              hebrew.contains { $0.accuracy == nil } && renderedInk(comparison, saveAs: "wizard-public-reading-plans") > 2_000)
+
+        answers.strata["fixture-unmeasured"] = 10
+        let mixed = SetupReader.suggestion(table: table, resources: resources, answers: answers, profile: profile,
+                                          available: [], localOnly: false, mode: .cloudAPI, provider: .gemini, timing: timing)
+        check("P25-7 a missing stratum leaves the batch accuracy unmeasured",
+              mixed.map { $0.accuracy == nil && $0.withinLimits } == true)
+
+        answers.strata = ["N4": 0]
+        let modern = SetupReader.suggestion(table: table, resources: resources, answers: answers, profile: profile,
+                                           available: [], localOnly: true, mode: .fastFree, timing: timing)
+        check("P25-7 a zero-share stratum preserves the modern reading estimate", modern?.accuracy == 83.76)
     }
 
     private static func writes(table: SettingsRouteTable, pairs: OCRPairMatrix?) {

@@ -1,16 +1,30 @@
 import Foundation
 import ProcessorCore
 
+extension SettingsAnswers {
+    /// A whole-batch accuracy estimate needs evidence for every public stratum with pages in the batch.
+    func publicReadingScores(for route: SettingsRouteTable.Route) -> [(score: Double, share: Double)]? {
+        var scores: [(Double, Double)] = []
+        for (stratum, share) in strata.sorted(by: { $0.key < $1.key }) where share > 0 {
+            guard let score = route.publicStrict(stratum) else { return nil }
+            scores.append((score, share))
+        }
+        return scores
+    }
+}
+
 extension SettingsSolver {
     static let routedKinds: [PageKindName] = [.typewritten, .printed, .handwritten]
 
     struct ReadingPlan {
         let fallback: Cand
         let byKind: [PageKindName: Cand]
-        let accuracy: Double
+        let accuracy: Double?
         let hours: Double
         let usd: Double
         let weeklyPoints: Double
+
+        var accuracyForRanking: Double { accuracy ?? -.infinity }
 
         var id: String {
             ([fallback.id] + SettingsSolver.routedKinds.map { byKind[$0]?.id ?? "" }).joined(separator: "|")
@@ -44,18 +58,20 @@ extension SettingsSolver {
         var plans: [ReadingPlan] = []
         for fallback in defaults where fallback.blockers.isEmpty {
             let fallbackScore = fallback.route.strict("overall") ?? fallback.route.figure("overall") ?? fallback.value
+            let publicScores = answers.publicReadingScores(for: fallback.route)
             var baseAccuracy = fallbackScore * fallbackWeight
             for (kind, share) in extraMix {
                 baseAccuracy += ((score(fallback, kind: kind) ?? fallbackScore) - fallbackScore) * share * classified
             }
-            for (stratum, share) in strata {
-                baseAccuracy += ((fallback.route.publicStrict(stratum) ?? fallbackScore) - fallbackScore) * share * classified
+            for (score, share) in publicScores ?? [] {
+                baseAccuracy += (score - fallbackScore) * share * classified
             }
             let options = usable.contains(where: { $0.id == fallback.id }) ? usable : usable + [fallback]
             func visit(_ index: Int, byKind: [PageKindName: Cand], accuracy: Double, readHours: Double,
                        visionShare: Double, usd: Double, weekly: Double) {
                 guard index < parts.count else {
-                    plans.append(ReadingPlan(fallback: fallback, byKind: byKind, accuracy: accuracy,
+                    plans.append(ReadingPlan(fallback: fallback, byKind: byKind,
+                                             accuracy: publicScores == nil ? nil : accuracy,
                                              hours: hours(fallback, readHours, visionShare), usd: usd, weeklyPoints: weekly))
                     return
                 }
@@ -83,8 +99,8 @@ extension SettingsSolver {
     /// A frontier point cannot improve time or cost without giving up accuracy or another resource.
     static func readingFrontier(_ plans: [ReadingPlan]) -> [ReadingPlan] {
         let ordered = plans.sorted {
-            (-$0.accuracy, $0.hours, $0.usd, $0.weeklyPoints, -$0.fallback.value, $0.id)
-                < (-$1.accuracy, $1.hours, $1.usd, $1.weeklyPoints, -$1.fallback.value, $1.id)
+            (-$0.accuracyForRanking, $0.hours, $0.usd, $0.weeklyPoints, -$0.fallback.value, $0.id)
+                < (-$1.accuracyForRanking, $1.hours, $1.usd, $1.weeklyPoints, -$1.fallback.value, $1.id)
         }
         var frontier: [ReadingPlan] = []
         for plan in ordered {
@@ -101,7 +117,7 @@ extension SettingsSolver {
         switch preference {
         case .bestMeasured: return best
         case .lowerCost:
-            return frontier.min { ($0.usd, -$0.accuracy, $0.hours) < ($1.usd, -$1.accuracy, $1.hours) }
+            return frontier.min { ($0.usd, -$0.accuracyForRanking, $0.hours) < ($1.usd, -$1.accuracyForRanking, $1.hours) }
         case .lessTime:
             // Keep the best measured accuracy achievable in the faster half of the available time range.
             let fastest = frontier.map(\.hours).min() ?? best.hours
