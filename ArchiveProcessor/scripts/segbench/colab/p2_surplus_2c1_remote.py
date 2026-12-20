@@ -265,7 +265,41 @@ try:
     rec_pred = RecognitionPredictor(manager)
 
     pages = [json.loads(l) for l in (pack_dir / "pages.jsonl").read_text().splitlines() if l.strip()]
-    for split in ("pilot", "screen"):
+    splits = cfg.get("splits") or ["pilot", "screen"]
+    batch_size = max(1, int(cfg.get("batch_size", 1)))
+
+    def _extract_result(pred):
+        blocks = getattr(pred, "blocks", None) or getattr(pred, "text_lines", None) or []
+        blocks = [b for b in blocks if not getattr(b, "skipped", False)]
+        blocks.sort(key=lambda b: getattr(b, "reading_order", 0))
+        chunks = []
+        for blk in blocks:
+            h = getattr(blk, "html", None)
+            t = getattr(blk, "text", None)
+            if h:
+                chunks.append(html_to_text(h))
+            elif t:
+                chunks.append(str(t).strip())
+        text = "\n".join(c for c in chunks if c).strip()
+        return text, len(blocks)
+
+    def _write_rec(fh, split, p, status, text, elapsed, blocks_n, err):
+        rec = {
+            "id": p["id"],
+            "split": split,
+            "stratum": p["stratum"],
+            "image_sha256": p["image_sha256"],
+            "status": status,
+            "text": text,
+            "seconds": round(elapsed, 3),
+            "blocks": blocks_n,
+            "error": err,
+        }
+        fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        fh.flush()
+        print(f"[surya25] {split} {p['id']} ({p['stratum']}): {status} {elapsed:.1f}s blocks={blocks_n}", flush=True)
+
+    for split in splits:
         split_pages = [p for p in pages if p["split"] == split]
         jpath = out_dir / f"{split}.jsonl"
         done = set()
@@ -273,58 +307,54 @@ try:
             for l in jpath.read_text().splitlines():
                 if l.strip():
                     done.add(json.loads(l)["id"])
+        pending = [p for p in split_pages if p["id"] not in done]
+        if not pending:
+            continue
         with jpath.open("a", encoding="utf-8") as fh:
-            for p in split_pages:
-                if p["id"] in done:
+            for start in range(0, len(pending), batch_size):
+                batch = pending[start:start + batch_size]
+                if len(batch) == 1:
+                    p = batch[0]
+                    t1 = time.time()
+                    try:
+                        with Image.open(pack_dir / p["image_rel"]) as im:
+                            rgb = im.convert("RGB")
+                            preds = rec_pred([rgb])
+                        text, blocks_n = _extract_result(preds[0])
+                        _write_rec(fh, split, p, "ok" if text else "empty", text, time.time() - t1, blocks_n, None)
+                    except Exception as exc:
+                        _write_rec(fh, split, p, "error", "", time.time() - t1, 0, f"{type(exc).__name__}: {exc}")
                     continue
                 t1 = time.time()
-                status = "ok"
-                text = ""
-                blocks_n = 0
-                err = None
                 try:
-                    with Image.open(pack_dir / p["image_rel"]) as im:
-                        rgb = im.convert("RGB")
-                        preds = rec_pred([rgb])
-                    pred = preds[0]
-                    blocks = getattr(pred, "blocks", None) or getattr(pred, "text_lines", None) or []
-                    blocks = [b for b in blocks if not getattr(b, "skipped", False)]
-                    blocks.sort(key=lambda b: getattr(b, "reading_order", 0))
-                    blocks_n = len(blocks)
-                    chunks = []
-                    for blk in blocks:
-                        h = getattr(blk, "html", None)
-                        t = getattr(blk, "text", None)
-                        if h:
-                            chunks.append(html_to_text(h))
-                        elif t:
-                            chunks.append(str(t).strip())
-                    text = "\n".join(c for c in chunks if c).strip()
-                    if not text:
-                        status = "empty"
-                except Exception as exc:
-                    status = "error"
-                    err = f"{type(exc).__name__}: {exc}"
-                elapsed = round(time.time() - t1, 3)
-                rec = {
-                    "id": p["id"],
-                    "split": split,
-                    "stratum": p["stratum"],
-                    "image_sha256": p["image_sha256"],
-                    "status": status,
-                    "text": text,
-                    "seconds": elapsed,
-                    "blocks": blocks_n,
-                    "error": err,
-                }
-                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                fh.flush()
-                print(f"[surya25] {split} {p['id']} ({p['stratum']}): {status} {elapsed:.1f}s blocks={blocks_n}", flush=True)
+                    imgs = []
+                    for p in batch:
+                        with Image.open(pack_dir / p["image_rel"]) as im:
+                            imgs.append(im.convert("RGB"))
+                    preds = rec_pred(imgs)
+                    if len(preds) != len(batch):
+                        raise RuntimeError(f"Expected {len(batch)} predictions, got {len(preds)}")
+                    per_s = (time.time() - t1) / len(batch)
+                    for p, pred in zip(batch, preds):
+                        text, blocks_n = _extract_result(pred)
+                        _write_rec(fh, split, p, "ok" if text else "empty", text, per_s, blocks_n, None)
+                except Exception as batch_exc:
+                    print(f"[surya25] batch of {len(batch)} failed ({type(batch_exc).__name__}: {batch_exc}); retrying singly", flush=True)
+                    for p in batch:
+                        ts = time.time()
+                        try:
+                            with Image.open(pack_dir / p["image_rel"]) as im:
+                                rgb = im.convert("RGB")
+                                preds = rec_pred([rgb])
+                            text, blocks_n = _extract_result(preds[0])
+                            _write_rec(fh, split, p, "ok" if text else "empty", text, time.time() - ts, blocks_n, None)
+                        except Exception as exc:
+                            _write_rec(fh, split, p, "error", "", time.time() - ts, 0, f"{type(exc).__name__}: {exc}")
         if split == "pilot":
             pilot_recs = [json.loads(l) for l in jpath.read_text().splitlines() if l.strip()]
             ok_n = sum(1 for r in pilot_recs if r["status"] == "ok")
             if ok_n == 0:
-                print("[surya25] 0/6 pilot pages succeeded; skipping screen.", flush=True)
+                print("[surya25] 0/6 pilot pages succeeded; skipping remaining splits.", flush=True)
                 break
     (out_dir / "worker_done.json").write_text(json.dumps({"load_s": load_s, "ok": True}, indent=2) + "\n")
 finally:
