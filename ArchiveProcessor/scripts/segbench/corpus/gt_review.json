@@ -1019,9 +1019,18 @@
       "host": "fr.wikisource.org",
       "sha256": "66476e0c301ed583813f73d0437e48ad2890bc15b72bd6e48eec034d47fd2afe",
       "review_evidence": "Forty single-column newsprint clipping scans (1000 px wide, 2159–2746 px tall, 73,224 chars, 1,670 lines) from the Parisian daily newspaper Le Matin (24 October – 6 December 1912; Antoine Wylm / Joseph Maxwell, L'Amant de la momie; RetroNews / BnF Gallica bpt6k570319c), from fr.wikisource.org Catégorie:Page validée (ProofreadPage quality level 4, 2–4 distinct human contributors verified per page across 7 contributors, bots excluded; pinned Special:PermanentLink revisions; CC BY-SA 4.0) and Wikimedia Commons DjVu scans (Public domain). Intra-page line-wrap hyphens rejoined per fr.wikisource convention; NFC-normalized; 0 templates/wikilinks/HTML/italics; visual spot-checks verified p022, p101, and p245 scans and texts. Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 18,275 French records, 93,600 held-out dev/test perceptual pairs): 0/2,800 passage hits, 0/99,491 image SHA-256 hits, 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 0/93,600 held-out perceptual matches (0 borderline). 5 metadata_identifier_hits in newseye-fre and 1,804 text_identifier_hits refer to other issues of Le Matin in CHURRO-DS; exclude CHURRO-3B/CHURRO-DS-trained, newseye-fre/Le Matin-trained, and French Wikisource-trained models."
+    },
+    "N79": {
+      "gt_origin": "external-human-verified",
+      "track": "depth",
+      "publisher": "Ukrainian Wikisource (uk.wikisource.org ProofreadPage Категорія:Перевірені сторінки, quality level 4) + Wikimedia Commons public-domain DjVu scan",
+      "url_field": "reference_url",
+      "host": "uk.wikisource.org",
+      "sha256": "bc8a372bcd840b02aa2f4b41ccf576ecc355a582b6fd1ea758240f36dc7fb808",
+      "review_evidence": "Forty double-validated body pages (p012–p094, printed pp. 8–90; 1200×1541–1616 px JPEG rendered from 2243×3160 DjVu, 65,633 chars, 362 lines) from Antin Kravs, За українську справу. Спомини про III. корпус У.Г.А. після переходу за Збруч (Lviv: Chervona Kalyna, 1937; pre-Soviet Western Ukrainian orthography), from uk.wikisource.org Категорія:Перевірені сторінки (ProofreadPage quality level 4, 2–3 distinct human contributors verified per page across 5 contributors, bots excluded; pinned Special:PermanentLink revisions; CC BY-SA 4.0) and Wikimedia Commons DjVu scan (Public domain). Intra-page line-wrap hyphens rejoined per uk.wikisource convention; NFC-normalized; 0 PUA/control/replacement chars; single &nbsp; on p013 unescaped to U+00A0; visual spot-checks verified p012, p050, and p094 scans and texts. Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 0 Ukrainian language records, 93,600 held-out dev/test perceptual pairs): 0 metadata_identifier_hits, 0/2,596 passage hits, 0/99,491 image SHA-256 hits, 0/780 intra-draw matches (7 borderline), 0 manifest duplicates, 0/93,600 held-out perceptual matches (1 borderline, corr -0.072), and 8 unrelated text_identifier_hits (slovensky, germany/Koelnische_Zeitung_1866, fcr/Kokkolan_1867, impact/00422424). Exclude CHURRO-3B/CHURRO-DS-trained and Ukrainian Wikisource-trained models."
     }
   },
-  "readme_sha256": "3c73012209552b0baf573c711be00d816cadf359bc53ca0eae21d82cfe3506c4",
+  "readme_sha256": "5a3eeb66daa519849ff2be61883f87568207d7223a20d5ffc919b09fcc4bbde4",
   "modules": {
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
     "cells_l4_sheet.py": "62430355c03bbc7376babeae93a84fa65c149fde5dca8e69998f83722811508d",
@@ -1234,6 +1243,7 @@
     "n76_be_wikisource_print.py": "ae9b7ea2fb5cfd1258e9b6cbcfe062a3e3ec6ce4c2c355349e7c4a8fd1cfea56",
     "n77_hausa_ajami_maf286.py": "aac958865dbc046b5ce5b8b3f9641c5045b2e7af913461765e74af127a0f57c0",
     "n78_onb2160_collatio.py": "c778f2ea6ef7c9131b6654acb07ce09b28db05aae3d6d723b6197788e1b748b9",
-    "e28_fr_lematin.py": "c8a8ee6f175e18890b9b86574fdc9d6f81f78f2a4c2f9ae24f6650360982c1cb"
+    "e28_fr_lematin.py": "c8a8ee6f175e18890b9b86574fdc9d6f81f78f2a4c2f9ae24f6650360982c1cb",
+    "n79_uk_kravs.py": "325cc5f563585e636c911235209c2ae891fd18d74ce3342aed592570241ce6c3"
   }
 }

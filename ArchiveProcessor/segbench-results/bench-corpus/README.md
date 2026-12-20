@@ -3840,3 +3840,18 @@ Pinned CHURRO-DS `cbeaba69` audit (`n78-onb2160-churro-audit.json`; 107 shards /
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n78_onb2160_collatio.py --archive <Wien_ONB_Cod_2160_version2.zip> --out <out_dir>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-ancient-n78-onb2160-freeze.md).
+
+## N79 — 1937 Ukrainian printed memoir (*За українську справу*, Lviv, Track 2)
+
+- **Pages:** 40 double-validated body pages (`p012`–`p094`, printed pp. `8`–`90`; 362 lines/paragraphs, 65,633 chars, min `1,394`, max `1,754`, avg `1,641.0`; `1200×1541–1616 px` JPEG rendered from `2243×3160` DjVu with `ddjvu`).
+- **Work:** Antin Kravs (Антін Кравс), *За українську справу. Спомини про III. корпус У.Г.А. після переходу за Збруч* (Lviv: Видавнича кооператива «Червона калина», 1937; pre-Soviet Western Ukrainian orthography).
+- **Source:** Ukrainian Wikisource (`uk.wikisource.org`, `Категорія:Перевірені сторінки`, ProofreadPage quality level 4; 2–3 distinct human contributors per page across `Artem.komisarenko`, `Arxivist`, `Erik tavr`, `Leh Palych`, `Mahnka`; bots excluded; **CC BY-SA 4.0**) + Wikimedia Commons DjVu (`38,773,334` bytes, SHA-256 `3ab674623543465c0c74d0d1f3cc657c85ef7d5947875b0ba20f989272325b97`, 104 pp., **Public domain**; `publish_image: false`).
+- **Selection & convention:** Standard printed body prose in reading order; preserves authentic 1937 Western Ukrainian orthography (`ґ`, `лє`, `ль`, genitive `-и` e.g. `приявности`), Ukrainian quotes (`« »`), em-dashes, and occasional Latin Roman numerals (`I`, `V`, `X`) / `pro forma` (`p071`). Centred bottom printed page numbers omitted per `uk.wikisource` convention; `&nbsp;` entity on `p013` unescaped to `\u00a0`. NFC-normalized, 0 PUA/control/replacement chars, 40 unique `page_id` / `image_sha256` / `truth_sha256`. Visual spot-checks passed on `p012`, `p050`, and `p094`.
+- **Tier & track:** Tier 1 (`external-human-verified`), `"track": "depth"` (`Ukrainian` × `1900_present` × `standard print`).
+- **Draw digest (`draw.jsonl` SHA-256):** `c3a0d0dcb40ee0a45872c226d6aee9626208ce2986a4175bae2f69690ff108b9`.
+
+Pinned CHURRO-DS `cbeaba69` audit (`n79-uk-kravs-churro-audit.json`; 107 shards / 99,491 rows, **0** `Ukrainian` language records, **93,600** held-out dev/test perceptual pairs, peak RSS `2803.84` MB): **0** `metadata_identifier_hits`, **0/2,596** `passage_hits` (48-char anchors, stride 20), **0/99,491** exact `image_byte_sha256_hits`, **0/780** `intradraw_matches` (`7` borderline), **0** `manifest_duplicates`, **0/93,600** `heldout_matches` (`1` borderline, corr `-0.072`), and 8 unrelated `text_identifier_hits` (`slovensky`, `germany/Koelnische_Zeitung_1866`, `fcr/Kokkolan_1867`, `impact/00422424`). Exclude `CHURRO-3B`/CHURRO-DS-trained and Ukrainian Wikisource-trained models from independent `N79` comparisons.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n79_uk_kravs.py --out <out_dir>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-depth-n79-uk-kravs-freeze.md).
