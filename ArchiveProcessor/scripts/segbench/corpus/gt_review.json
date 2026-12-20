@@ -170,9 +170,10 @@
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n100_sk_wikisource_print.py": "55530caae28e30d2f272b29c4700834649e0922ba2cf002ab45fe9003ce88a5d"
+    "n100_sk_wikisource_print.py": "55530caae28e30d2f272b29c4700834649e0922ba2cf002ab45fe9003ce88a5d",
+    "n101_berlpap_late_antique_greek_papyri.py": "8006cc8920ae5531cad2a7b57deedc6d4f509d582baac8df3fba8491408b9362"
   },
-  "readme_sha256": "0bbb8bd08ea0f3f1e16665febd7a6012fac8ca5a0a09301a8ba0c39f4c6741df",
+  "readme_sha256": "6ff5a1fc3109950a8f929e89c9887678d42a8930854c47e15619e256de511663",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1503,6 +1504,15 @@
       "host": "sk.wikisource.org",
       "sha256": "6fadb425e2c9d6afc53a48583f7e39e0e2591709dfa422a519d0d48bcbe3b5e7",
       "review_evidence": "40 single-reader proofread (ProofreadPage quality level 3 / Kategória:Korektúra:Skontrolované; human editor Martin Fundárek) single-page printed book scans (960×1362 px, 82,886 chars, 185 lines; source-pairs.jsonl SHA-256 84aef298ccf1f48f19fdea860c51d2edd3d57a0fa6d1c12c68936bf7ec75b027) from Ľudovít Štúr, Nárečja Slovenskuo; alebo, Potreba písaňja v tomto nárečí (Prešporok/Bratislava: K. F. Wigand, 1846; Public domain — author died 1856) in authentic 1846 Štúr Slovak Latin orthography. Fills the uncovered Slovak (sk, Latn) UN National Tier 2 language gap. Tier 2 external-human-unreviewed (single-reader Proofread level 3). Explicitly excludes all 30 Slovak pages in kgeorgii/wikisource-slavic-ocr test/items.jsonl (absent from sft/train and sft/val.jsonl), frontmatter (pp. 1–10), <ref>/<br>/disallowed markup, Cyrillic homoglyphs, long-s, and <400-char pages. Visual spot-checks verified crisp upright grayscale letterpress scans on p012, p020, p036, p055, and p073. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 50.75 MB): 42 disjoint Slovak records, 6 unrelated dta/sturza and dta/sturm metadata substring hits, 0/3,229 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/780 intradraw matches (3 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual)."
+    },
+    "N101": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Duke Databank of Documentary Papyri (DDbDP) via papyri/idp.data (CC BY 3.0), paired with Staatliche Museen zu Berlin — Berliner Papyrusdatenbank (Berlpap) museum photographs",
+      "publisher_work": "https://berlpap.smb.museum/",
+      "review_evidence": "Twenty-one dated 4th–5th century CE (302–492 CE, strictly n.Chr.) Late Antique documentary Greek papyri (431 lines, 16,116 chars; 1,921–8,057 × 2,521–8,572 px full-res museum photographs from Hermupolis, Antinoupolis, Philadelpheia, Arsinoiton Polis, Ptolemais Euergetis, Karanis, Arsinoites, and Askalon) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC verified all 31 passing candidates and excluded 4 modern Wilcken lithograph copies of burnt papyri (tm20083, tm20091, tm20085, tm20090), 5 masked/conservation-overlayed papyri (tm47245, tm219282, tm47243, tm47242, tm219280), and 1 ambiguous 'v.Chr.' date entry (tm33056). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,091.58 MB): 0/99,491 exact image SHA-256 hits, 0/633 passage hits, 0/49,140 heldout dev/test perceptual matches (0 borderline), 0/210 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 81 generic text hits.",
+      "sha256": "6a0684357ccc45fe9ee2833fa82ef4c982622aedc9b81b44c90ba3996f525677",
+      "url_field": "reference_url"
     }
   }
 }
