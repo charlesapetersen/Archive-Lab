@@ -3987,3 +3987,15 @@ Pinned CHURRO-DS `cbeaba69` audit (`bdrc-tibetan-uchen-churro-audit.json`; 107 s
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/bdrc_tibetan_uchen.py --parquet <test-00000-of-00001.parquet> --stage <stage> --stratum N85`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-asia-mena-n85-bdrc-tibetan-freeze.md).
+
+## L54 — Romanian 1945 Historical Monograph (*Sub trei dictaturi*, Track 2)
+
+Forty evenly spaced double-validated (`ProofreadPage` quality level 4 / `Category:Validat`, 2 distinct human contributors per page: `Mishuletz` and `TiberiuFr25`, bots excluded) body pages (`p007`–`p211`, selected from 109 clean `q4` body pages; `1344×1941`–`1347×1944` px JPEG rendered at 220 dpi from PDF, `77,922` chars, `379` lines; `draw.jsonl` SHA-256 `6078222f3d20a766867c577c6fd254923221f880dc222d546d4ee4903acc3754`, `source-pairs.jsonl` SHA-256 `11944671a580086d201c5c8efa7408a1bff1e33b684cd10e9b823816be7ac609`, source PDF SHA-256 `02bbfd522c6d9b052ae75b767bf1ee8829ddd2bdfc3f8d3c62853df278d7b093`) from Lucrețiu Pătrășcanu, *Sub trei dictaturi* (Bucharest: Editura Forum, 1945). Fills the **Romanian** 0-strata language gap (`track: "depth"`, `1900_present` × `standard_print`, pre-1953 orthography with comma-below `ș`/`ț` Unicode diacritics).
+
+Page scans from Wikimedia Commons (Public domain; `publish_image: false`); transcriptions from Romanian Wikisource (`ro.wikisource.org`, CC BY-SA 4.0). Strict pre-freeze hygiene rejected 10 short pages, 1 Cyrillic homoglyph (`p064`), and 2 wiki-table markup pages (`p072`, `p073`). Visual spot-checks confirmed `p007`, `p074` (printed p. 72), and `p211` (printed p. 209).
+
+Pinned CHURRO-DS `cbeaba69` audit (`l54-ro-patrascanu-churro-audit.json`; 107 shards / 99,491 rows, `154` Romanian records, peak RSS `2,826.78` MB, `heldout_perceptual_skipped: false`): **0** metadata hits, **0** text identifier hits, **0/3,117** passage anchor hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/93,600** held-out dev/test perceptual matches (`1` borderline), **0/780** intra-draw matches (`21` borderline), and **0** manifest duplicates. Exclude `CHURRO-3B`/CHURRO-DS and Romanian Wikisource-trained models from independent `L54` comparisons.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l54_ro_patrascanu.py`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-depth-l54-ro-patrascanu-freeze.md).
