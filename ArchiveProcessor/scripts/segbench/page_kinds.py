@@ -334,7 +334,8 @@ def cmd_report():
           'widest lines reach from 0.15 to under 0.31. That last edge also takes narrow-column magazine pages and '
           'clippings: the other and clipping pages it calls newspapers are a listed tolerance, measured in '
           '`newspaper-shape-false-positives.md` (read in regions with Vision they keep the same words in column order, '
-          'about 4 s a page slower).', '',
+          'about 4 s a page slower; with local LightOnOCR-3-4B-MLX, 1.25× wall time / +15 s a page and 1.17× tokens '
+          'across a median of 18 crop requests).', '',
           '| Truth | Pages | Right | Called |', '|---|---:|---:|---|']
     for k, v in n['per_kind'].items():
         lo, hi = wilson(v['right'], v['n'])
