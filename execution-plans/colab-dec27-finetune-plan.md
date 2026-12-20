@@ -16,9 +16,9 @@ items:
   - 1A-0: DONE (note-link-v3-1a0-gate2.md, 0.42 CU; B13 rescored PASS 5ec61b626)
   - 1A-1: DONE (non-symbol 0.975 F1 MLX-4bit; symbol stratum dropped by owner 2026-12-19)
   - 1A-2: SKIPPED (owner 2026-12-19, symbols dropped; saves up to 19.50 CU)
-  - 1A-3: W52.note-link-vlm-v3-confirm (OPEN, conditional on 0 CU Mac 1A-1 vs v2 head-to-head)
+  - 1A-3: SKIPPED (W52.note-link-vlm-v3-confirm; 0.00 CU, saves up to 19.50 CU — mac-eval 08e83b37a showed 1A-1 does not beat frozen v2 on non-symbol val268/diag-7 backmatter_endnotes)
   - 1A-4: SKIPPED (owner 2026-12-19, symbols dropped; saves up to 13.50 CU)
-  - 1A-eval: W52.note-link-vlm-v3-mac-eval (OPEN, 0 CU Mac non-symbol head-to-head runs before 1A-3)
+  - 1A-eval: DONE (W52.note-link-vlm-v3-mac-eval, 08e83b37a; recommended frozen v2 4-bit MLX)
   - 1B-gate: DONE (TRIGGER)
   - 1B-0: DONE (archival dry-run passed)
   - 1B-1: W52.note-link-colab-1a1-and-1b (TRAINED 500/500, awaiting W52.note-link-colab-1a1-and-1b-owner-ok)
@@ -46,8 +46,8 @@ items:
 | M0 / P0 / 1A-diag / 1A-data / 1A-0 / 1B-gate | DONE | `677bc0362`, `1539386a9`, `2ea3206c2`, `5ec61b626` | 0.00 CU |
 | 1A-1, 1B-0, 1B-1 | 1A-1 & 1B-0 DONE; 1B-1 trained (owner gate open) | `W52.note-link-colab-1a1-and-1b` | 0.00 CU |
 | 1A-2 & 1A-4 *(conditional)* | SKIPPED *(owner 2026-12-19, symbols dropped)* | `W52.note-link-vlm-v3-ablate-polish` | 0.00 CU |
-| 1A-eval *(0 CU Mac 1A-1 vs v2 non-symbol head-to-head)* | QUEUED *(runs before 1A-3)* | `W52.note-link-vlm-v3-mac-eval` | 0.00 CU |
-| 1A-3 *(conditional seed 137 + non-symbol Gate 6)* | QUEUED *(only if 1A-1 beats v2)* | `W52.note-link-vlm-v3-confirm` | ≤19.50 CU |
+| 1A-eval *(0 CU Mac 1A-1 vs v2 non-symbol head-to-head)* | DONE (`08e83b37a`) | `W52.note-link-vlm-v3-mac-eval` | 0.00 CU |
+| 1A-3 *(conditional seed 137 + non-symbol Gate 6)* | SKIPPED *(1A-1 did not beat frozen v2; saves ≤19.50 CU)* | `W52.note-link-vlm-v3-confirm` | 0.00 CU |
 | 1B-2 & 1B-3 *(dual-prompt + seed)* | QUEUED | `W52.note-link-def-reader-1b2-1b3` | ≤29.00 CU |
 | 1C-1 Arm A / Arm B | DONE *(failed)* / SUPERSEDED | `W52.seg-1c1-mlx-convert-and-gate` (`8b3a65f5c`) | 0.00 CU |
 | 1C-2 *(non-Lincoln continuation)* | DONE *(NO-GO)* | `W46.seg-adapt-second-material-colab-pilot` (`1365ddd1a`) | 0.00 CU |
