@@ -218,12 +218,12 @@ final class ScannedPDFCheckpointStore: @unchecked Sendable {
         lock.withLock { activeSources[folder.lastPathComponent] = nil }
     }
 
-    /// Every journal with at least one page read, newest first.
+    /// Inactive journals with at least one page read, newest first.
     func unfinished() -> [Summary] {
         lock.lock()
         defer { lock.unlock() }
         return manifests().compactMap { folder, manifest -> Summary? in
-            guard let manifest else { return nil }
+            guard activeSources[folder.lastPathComponent] == nil, let manifest else { return nil }
             let read = ScannedPDFCheckpoint.pageNumbers(in: folder).count
             guard read > 0 else { return nil }
             return Summary(source: URL(fileURLWithPath: manifest.sourcePath), pagesRead: read,

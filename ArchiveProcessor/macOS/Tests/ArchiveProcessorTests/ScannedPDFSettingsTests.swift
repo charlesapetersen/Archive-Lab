@@ -72,6 +72,22 @@ final class ScannedPDFSettingsTests: XCTestCase {
         XCTAssertNil(defaults.object(forKey: ScannedPDFSettingsStore.key), "loading writes nothing")
     }
 
+    func testBrowsingWizardReadersKeepsPageKindOverrides() {
+        let cloudReader = "direct|Gemini|gemini-2.5-flash"
+        var draft = ScannedPDFSettings(readerTag: "localAgent")
+        draft.setPageKindReaderTag(cloudReader, for: .handwritten)
+        draft.setPageKindReaderTag("appleVision", for: .forms)
+
+        draft.readerTag = cloudReader
+        draft.readerTag = "appleVision"
+        draft.readerTag = "localAgent"
+
+        XCTAssertTrue(draft.readsAnyPageBuiltIn)
+        ScannedPDFSettingsStore.save(&draft, to: defaults)
+        XCTAssertEqual(draft.activePageKindReaderTags, [.handwritten: cloudReader, .forms: "appleVision"])
+        XCTAssertEqual(ScannedPDFSettingsStore.load(defaults) { "appleVision" }, draft)
+    }
+
     func testMakingAnOverrideTheDefaultDoesNotBringItBackWhenChangingReadersAgain() {
         var settings = ScannedPDFSettings(readerTag: "appleVision")
         let cloudReader = "direct|Gemini|gemini-2.5-flash"
@@ -80,8 +96,9 @@ final class ScannedPDFSettingsTests: XCTestCase {
         settings.setPageKindReaderTag("localAgent", for: .forms)
 
         settings.readerTag = cloudReader
-        ScannedPDFSettingsStore.save(settings, to: defaults)
-        settings = ScannedPDFSettingsStore.load(defaults) { "appleVision" }
+        ScannedPDFSettingsStore.save(&settings, to: defaults)
+        XCTAssertEqual(settings.pageKindReaderTags, ["forms": "localAgent"])
+        XCTAssertEqual(ScannedPDFSettingsStore.load(defaults) { "appleVision" }, settings)
         settings.readerTag = "appleVision"
 
         XCTAssertEqual(settings.activePageKindReaderTags, [.forms: "localAgent"])
@@ -98,8 +115,8 @@ final class ScannedPDFSettingsTests: XCTestCase {
     }
 
     func testRoundTripKeepsEveryField() {
-        let s = everyFieldChanged()
-        ScannedPDFSettingsStore.save(s, to: defaults)
+        var s = everyFieldChanged()
+        ScannedPDFSettingsStore.save(&s, to: defaults)
         let loaded = ScannedPDFSettingsStore.load(defaults) { XCTFail("a saved value needs no fresh reader"); return "" }
         XCTAssertEqual(loaded, s)
     }
@@ -192,7 +209,7 @@ final class ScannedPDFSettingsTests: XCTestCase {
         var s = ScannedPDFSettingsStore.load(defaults) { "appleVision" }
         s.apply(.photographs)
         s.useJBIG2 = true
-        ScannedPDFSettingsStore.save(s, to: defaults)
+        ScannedPDFSettingsStore.save(&s, to: defaults)
         _ = ScannedPDFSettingsStore.load(defaults) { "" }
 
         var after = try XCTUnwrap(defaults.persistentDomain(forName: suiteName))

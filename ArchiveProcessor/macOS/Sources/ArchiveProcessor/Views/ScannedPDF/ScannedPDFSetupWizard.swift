@@ -109,7 +109,7 @@ struct ScannedPDFSetupWizard: View {
 
     private func finish() {
         draft.hasCompletedSetup = true
-        ScannedPDFSettingsStore.save(draft, to: defaults)
+        ScannedPDFSettingsStore.save(&draft, to: defaults)
         onFinish(draft)
     }
 

@@ -19,14 +19,7 @@ struct ScannedPDFSettings: Equatable, Sendable {
     }
 
     /// The reader for every page, as a `ReaderChoice` tag.
-    var readerTag: String {
-        didSet {
-            guard readerTag != oldValue else { return }
-            // Becoming the default clears an override. Clear matches to the previous default as well,
-            // since earlier versions saved those redundant entries.
-            pageKindReaderTags = pageKindReaderTags.filter { $0.value != readerTag && $0.value != oldValue }
-        }
-    }
+    var readerTag: String
     /// Optional readers for particular kinds of page (page-kind raw value → `ReaderChoice` tag); empty means the reader
     /// above reads everything (W52.proc-pdf-page-kind-readers).
     var pageKindReaderTags: [String: String] = [:]
@@ -56,6 +49,11 @@ struct ScannedPDFSettings: Equatable, Sendable {
 
     init(readerTag: String) {
         self.readerTag = readerTag
+    }
+
+    /// Clear overrides that match the committed default. Browsing readers in the wizard edits only the draft tag.
+    fileprivate mutating func removeRedundantPageKindReaders() {
+        pageKindReaderTags = pageKindReaderTags.filter { $0.value != readerTag }
     }
 
     /// The built-in reader's `ReaderChoice` tag (Apple Vision, read inside the engine).
@@ -172,6 +170,7 @@ extension ScannedPDFSettings: Codable {
         }
         self.init(readerTag: tag)
         pageKindReaderTags = value(.pageKindReaderTags, pageKindReaderTags)
+        removeRedundantPageKindReaders()
         outputMode = raw(.outputMode, outputMode)
         textFormat = raw(.textFormat, textFormat)
         besideOriginal = value(.besideOriginal, besideOriginal)
@@ -236,7 +235,8 @@ enum ScannedPDFSettingsStore {
         return ScannedPDFSettings(readerTag: freshReaderTag())
     }
 
-    static func save(_ settings: ScannedPDFSettings, to d: UserDefaults = .standard) {
+    static func save(_ settings: inout ScannedPDFSettings, to d: UserDefaults = .standard) {
+        settings.removeRedundantPageKindReaders()
         guard let data = try? JSONEncoder().encode(settings) else { return }
         d.set(data, forKey: key)
     }

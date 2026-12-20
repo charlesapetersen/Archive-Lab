@@ -546,7 +546,7 @@ final class ScannedPDFCloseoutE2ETests: XCTestCase {
         s.readerTag = "direct|OpenRouter|qwen/qwen3.6-27b"
         s.warnDigitalText = false
         s.hasCompletedSetup = true
-        ScannedPDFSettingsStore.save(s, to: defaults)
+        ScannedPDFSettingsStore.save(&s, to: defaults)
 
         let source = try scannedPDF("non-vision.pdf")
         let processor = ScannedPDFProcessor(

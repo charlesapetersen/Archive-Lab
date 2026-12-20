@@ -185,7 +185,9 @@ struct ScannedPDFView: View {
             keyed = ScannedPDFReaderSection.keyedProviders()
         }
         .onChange(of: settings) { _, updated in
-            ScannedPDFSettingsStore.save(updated)
+            var committed = updated
+            ScannedPDFSettingsStore.save(&committed)
+            if committed != updated { settings = committed }
         }
         .onChange(of: isActive) { _, active in
             attentionGate.setActive(active)

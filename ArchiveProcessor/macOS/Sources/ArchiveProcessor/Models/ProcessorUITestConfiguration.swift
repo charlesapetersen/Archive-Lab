@@ -469,7 +469,7 @@ enum ProcessorUITestConfiguration {
                 settings.readerTag = ReaderChoice.direct(.openrouter, Self.modelID).tag
             }
             settings.hasCompletedSetup = true
-            ScannedPDFSettingsStore.save(settings, to: defaults)
+            ScannedPDFSettingsStore.save(&settings, to: defaults)
         }
 
         @MainActor func changeReaderAvailability() {

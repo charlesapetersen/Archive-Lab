@@ -4488,9 +4488,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFCheckpoint.swift` `unfinished` (`L222–232`, compare `open` `L175` and `prune` `L239`); `OCR/ScannedPDF/ScannedPDFEngine.swift` `run` (`L355–360`); `Views/ScannedPDF/ScannedPDFView.swift` `refreshUnfinished` / `resumeUnfinishedRuns` (`L692–714`). Introduced by `1a3b24211` (`W49.proc-s361-verify`).
 - **Would confirm it:** open a checkpoint with `var active: ScannedPDFCheckpoint? = try store.open(key, source: pdf, pageCount: 4)`, save page 1 to `active`, and assert `store.unfinished().isEmpty` while `active` is still retained — fails on unpatched code because `unfinished()` returns the active journal.
 - **Would clear it:** filter `manifests()` in `ScannedPDFCheckpointStore.unfinished()` on `activeSources[folder.lastPathComponent] == nil` (matching `open()` and `prune()`), and update any test (`ScannedPDFSpreadsResumeTests.swift`) that queried `unfinished()` before releasing `active`.
-- **Status:** `open` · queued as `W49.proc-s376-verify`.
+- **Status:** `fixed` · verified and fixed by `W49.proc-s376-verify` (2026-12-19).
 - **History:**
   - 2026-12-19 W49.proc-arch-review — raised.
+  - 2026-12-19 W49.proc-s376-verify (Codex gpt-6.2-sol) — The journal listing now checks the lease under the store lock. The regression also checks the moved file appears after release and becomes eligible for pruning. [Evidence](evidence/processor/W49.proc-s376-verify.md).
 
 ### S-377 · `ScannedPDFSettings.readerTag.didSet` erases page-kind overrides while browsing readers in `ScannedPDFSetupWizard`
 
@@ -4499,9 +4500,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/ScannedPDFSettings.swift` `readerTag.didSet` (`L22–28`); `Views/ScannedPDF/ScannedPDFSetupWizard.swift` `readerStep` (`L128`) and `finish` (`L110–114`). Introduced by `bdf6636a3` (`W49.proc-s370-verify`).
 - **Would confirm it:** starting from `ScannedPDFSettings(readerTag: "appleVision")` with `.handwritten` override `cloudReader`, simulate a wizard draft selecting `cloudReader` then `"appleVision"` (or a third reader) and committing via `finish()`, and observe `pageKindReaderTags` is now empty.
 - **Would clear it:** move override pruning out of `readerTag.didSet` (or prune against the committed previous `readerTag` on save / in live-settings binding rather than on intermediate wizard draft picks) so browsing choices in `ScannedPDFSetupWizard` preserves overrides while committing a reader that matches an override still clears it and prevents S-371 resurrection.
-- **Status:** `open` · queued as `W49.proc-s376-verify`.
+- **Status:** `fixed` · verified and fixed by `W49.proc-s376-verify` (2026-12-19).
 - **History:**
   - 2026-12-19 W49.proc-arch-review — raised.
+  - 2026-12-19 W49.proc-s376-verify (Codex gpt-6.2-sol) — The wizard now keeps overrides during browsing. Saving removes an override that matches the committed default, and the saved and in-memory settings agree so it cannot return on the next reader change. [Evidence](evidence/processor/W49.proc-s376-verify.md).
 
 ### S-378 · `ImproveOCRController.run()` drops `VisionOCRSettings`, hardcoding Apple Vision to `en-US` without collection languages
 

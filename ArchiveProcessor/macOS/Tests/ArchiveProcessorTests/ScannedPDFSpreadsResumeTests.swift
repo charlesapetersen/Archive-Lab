@@ -474,13 +474,14 @@ final class ScannedPDFSpreadsResumeTests: XCTestCase {
 
         var active: ScannedPDFCheckpoint? = try store.open(key, source: moved, pageCount: 1, now: created)
         XCTAssertEqual(active?.recognised(1)?.recognition, Data([1]))
-        XCTAssertEqual(store.unfinished().map(\.source), [moved])
+        XCTAssertTrue(store.unfinished().isEmpty, "a leased journal is not available to resume")
         let otherReader = ScannedPDFCheckpointKey(sourceSHA256: hashed.sha256, sourceBytes: hashed.bytes,
                                                    fingerprint: "changed reader")
         XCTAssertThrowsError(try store.open(otherReader, source: moved, pageCount: 1))
         store.prune()
         XCTAssertEqual(active?.recognised(1)?.recognition, Data([1]))
         active = nil
+        XCTAssertEqual(store.unfinished().map(\.source), [moved])
         store.prune()
         XCTAssertTrue(journals().isEmpty)
     }
