@@ -1296,9 +1296,17 @@
       "sha256": "f12dfcec67bc1abd1ec944b8ac9c24bebf406dc5b73e0d7c9da1929376c44ba1",
       "review_evidence": "Forty dated 1st–2nd century CE (33–197 CE) Roman-period documentary Greek ink-on-pottery ostraca (265 lines, 5,895 chars; 1,294-3,762 x 1,575-3,704 px full-res museum photographs) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm77250, tm77093, tm77288, tm77335, and tm77503 (severe encrustation or faint ink). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 2857.89 MB): 0/99,491 exact image SHA-256 hits, 0/157 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 27 unrelated metadata hits (26 Zenon papyri + 1 reichenau/7776855).",
       "publisher_work": "https://berlpap.smb.museum/"
+    },
+    "N98": {
+      "gt_origin": "external-human-verified",
+      "publisher": "Icelandic Wikisource (is.wikisource.org ProofreadPage Flokkur:Prófarkalesin, quality level 3) + Wikimedia Commons public-domain DjVu scan",
+      "url_field": "reference_url",
+      "host": "is.wikisource.org",
+      "sha256": "781651de9f657f9973a70955762171d7917a353d90a0b54fd8c7160beedf97e5",
+      "review_evidence": "40 single-reader proofread (ProofreadPage quality level 3 / Flokkur:Prófarkalesin; human editor Skroggur) single-page printed book scans (960×1530–1605 px, 30,185 chars, 1,238 lines; source-pairs.jsonl SHA-256 4bfd52f92ae9464bfaa3e38e145c0c14df67dd0dabc9a6cf2b569b71b22ac734) from Jóhann Sigurjónsson, Galdra-Loftur: leikrit í þremur þáttum (Reykjavík: Þorsteinn Gíslason, 1915; Public domain — author died 1919) in authentic 1915 Icelandic Latin orthography. Fills the uncovered Icelandic (is, Latn) UN National Tier 2 language gap. Excludes cover/frontmatter/cast list (pp. 1–11), end matter (pp. 140–142), disallowed markup, and <400-char pages. Strict template allowlist (center, sp, smaller, nop), definition-list colons stripped, NFC-normalized, running page numbers excluded. Visual spot-checks verified upright grayscale letterpress scans, crisp legibility, and character-faithful transcription on p012, p020, p032, p051, p060, and p100. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 69.75 MB): 0 Icelandic language records, 0 metadata identifier hits, 1 unrelated text identifier substring hit, 0/1,097 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/780 intradraw matches (0 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual)."
     }
   },
-  "readme_sha256": "31b24976965d7d4211c3093cd53b766fef6cf51f4f9d137dd2139c50b1a149e6",
+  "readme_sha256": "49684f4339d51897d7f6eb62ef2cf4198211bfe22f621b077f5d34b81f09fac3",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "f3a227503ec76ac872bf6715f01668cf061f2324d237011e2f3b48d45e582e46",
@@ -1466,6 +1474,7 @@
     "src_si.py": "9cad3ae5f015274a20d4ef7092c80769175de3a7679ce300beee6f6a58dfd8f1",
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n98_is_wikisource_print.py": "d38e2541fbdbc8a10fc2ace5dfcb3f66d0bdfe64e02ab7e14a2cd8730d30065a"
   }
 }

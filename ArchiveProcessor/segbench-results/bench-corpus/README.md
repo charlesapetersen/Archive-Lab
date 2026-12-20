@@ -4231,3 +4231,15 @@ Pinned CHURRO-DS `cbeaba69` audit ([`l64-pt-traprinq-churro-audit.json`](l64-pt-
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l64_pt_traprinq.py --raw <raw_dir> --selection <selected-40.json> --stage <stage_dir>`.
 
 [Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-depth-l64-pt-traprinq.md).
+
+## N98 — Icelandic historical print (is.wikisource Prófarkalesin, 1915)
+
+Forty single-reader proofread (ProofreadPage quality level 3 / `Flokkur:Prófarkalesin`; human editor `Skroggur`) single-page printed book scans (`960×1530–1605` px, `30,185` chars, `1,238` lines; `source-pairs.jsonl` SHA-256 `4bfd52f92ae9464bfaa3e38e145c0c14df67dd0dabc9a6cf2b569b71b22ac734`, canonical `gt_integrity.draw_digest` `781651de9f657f9973a70955762171d7917a353d90a0b54fd8c7160beedf97e5`) from **Jóhann Sigurjónsson**, *Galdra-Loftur: leikrit í þremur þáttum* (Reykjavík: Þorsteinn Gíslason, **1915**; Public domain — author died 1919) in authentic 1915 Icelandic Latin orthography (`jeg`/`mjer`/`þjer`/`sje` and `þ`, `ð`, `æ`, `ö`, accented vowels). Fills the uncovered **Icelandic** (`is`, `Latn`) UN National Tier 2 language gap.
+
+Scans from Wikimedia Commons (`File:Galdra-Loftur_(1915).djvu`, Public domain; `publish_image: false`). Transcriptions from Icelandic Wikisource (`is.wikisource.org`, `CC BY-SA 4.0`, pinned `Special:PermanentLink` revisions). Deterministic extraction selects the first 40 eligible body pages (DjVu pp. 12–51), excluding cover/frontmatter/cast list (pp. 1–11), end matter (pp. 140–142), disallowed markup (`<ref>`, `<table>`, `<poem>`, `<div>`, wikitables, media links), and `< 400`-char pages. Strict template allowlist (`center`, `sp`, `smaller`, `nop`), MediaWiki definition-list colons stripped, NFC-normalized, running page numbers excluded (`<noinclude>`). Visual spot-checks verified upright grayscale letterpress scans, crisp legibility, and character-faithful transcription on `p012`, `p020`, `p032`, `p051`, `p060`, and `p100`.
+
+Pinned CHURRO-DS `cbeaba69` audit (`n98-is-wikisource-churro-audit.json`; 107 shards / 99,491 rows, `0` Icelandic language records, peak RSS `69.75` MB): **0** metadata identifier hits, `1` unrelated text identifier substring hit, **0/1,097** passage anchor hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/780** intra-draw matches (`0` borderline), **0** manifest duplicates; held-out dev/test perceptual skipped (`--skip-heldout-perceptual`, plain `python3` lacks `pyarrow`).
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n98_is_wikisource_print.py <meta_dir> <out_dir> [--keep]`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-europe-diaspora-n98-is-wikisource-freeze.md).
