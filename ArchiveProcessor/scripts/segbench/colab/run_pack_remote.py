@@ -138,6 +138,9 @@ def install_deps(selected_packs: list[str]) -> None:
         elif ptype == "note-link-vlm-v2":
             # Installed per-pack inside run_note_link_vlm_v2_pack() with pinned versions + torchao uninstall.
             pass
+        elif ptype == "surya-ocr-ext":
+            # Installed per-pack inside run_surya_ocr_ext_pack() (no vLLM needed).
+            pass
 
     if need_note_vlm:
         _ensure_pip(["transformers>=4.49", "peft", "accelerate", "qwen-vl-utils", "pillow"])
@@ -284,6 +287,41 @@ def validate_vllm_ocr_ext_pack(pack_dir: Path) -> dict[str, Any]:
         "sha_checked": sha_checked,
         "candidates": [c.get("key") for c in cands],
     }
+
+
+def run_surya_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
+    """Self-contained Surya line-level OCR runner (`surya-ocr-ext`) without vLLM."""
+    meta_path = pack_dir / "pack-type.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
+    cands = json.loads((pack_dir / "candidates.json").read_text(encoding="utf-8"))
+    pip_specs: list[str] = []
+    for raw in list(meta.get("extra_pip") or []) + [p for c in cands for p in (c.get("pip") or [])]:
+        s = str(raw).strip()
+        if s and s not in pip_specs:
+            pip_specs.append(s)
+    if not pip_specs:
+        pip_specs = ["surya-ocr==0.13.1", "transformers==4.48.3", "huggingface_hub", "pillow"]
+    _ensure_pip(pip_specs)
+
+    runner = pack_dir / "surya_ocr_ext_run.py"
+    if not runner.is_file():
+        raise RuntimeError(f"Missing surya_ocr_ext_run.py in {pack_dir}")
+    rc = subprocess.call([sys.executable, "-u", str(runner), "--pack", str(pack_dir), "--out", str(res_dir)])
+    status_path = res_dir / "run_status.json"
+    status_path.write_text(
+        json.dumps(
+            {
+                "state": "COMPLETED" if rc == 0 else "FAILED",
+                "mode": "surya-ocr-ext",
+                "rc": rc,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    if rc != 0:
+        raise RuntimeError(f"surya_ocr_ext_run.py failed with rc={rc}")
 
 
 def run_vllm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
@@ -1062,6 +1100,8 @@ def main() -> int:
             run_vllm_ocr_pack(pdir, rdir)
         elif ptype == "vllm-ocr-ext":
             run_vllm_ocr_ext_pack(pdir, rdir)
+        elif ptype == "surya-ocr-ext":
+            run_surya_ocr_ext_pack(pdir, rdir)
         elif ptype == "vllm-seg":
             run_vllm_seg_pack(pdir, rdir)
         elif ptype in ("seg-train", "seg-1c1"):

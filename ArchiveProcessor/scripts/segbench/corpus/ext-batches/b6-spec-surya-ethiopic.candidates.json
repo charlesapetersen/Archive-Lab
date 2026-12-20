@@ -1,0 +1,22 @@
+[
+  {
+    "key": "surya-fidel-hhd-ethiopic",
+    "model": "kiyam/surya-fidel-hhd-ethiopic",
+    "ref": "8aecf271d7083c5c4011c7399707036821eb84a8",
+    "expected_sha": "8aecf271d7083c5c4011c7399707036821eb84a8",
+    "licence": "CC BY-NC-SA 4.0",
+    "adapter": "surya",
+    "mode": "lines",
+    "langs": ["am"],
+    "reduce": "surya-lines",
+    "card": "https://huggingface.co/kiyam/surya-fidel-hhd-ethiopic (470.2M Surya line-level recognizer, CC BY-NC-SA 4.0; Ethiopic/Ge'ez/Amharic manuscript specialist from script-specialist-catalog.md. Overlap note: trained on OCR-Ethiopic/HHD-Ethiopic and upanzi/fidel-dataset; audit N14/N67/N41 library/manuscript IDs before treating scores as strictly disjoint.)",
+    "pip": [
+      "surya-ocr==0.13.1",
+      "transformers==4.48.3",
+      "huggingface_hub",
+      "pillow"
+    ],
+    "weight_limit_bytes": 2500000000,
+    "pilot_min_ok": 1
+  }
+]
