@@ -3974,3 +3974,16 @@ Pinned CHURRO-DS `cbeaba69` audit (`n84-helldate-ddbdp-churro-audit.json`; 107 s
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n84_helldate_ddbdp_papyri.py --helldate-zip <Hell-Date.zip> --xml-dir <xml> --img-dir <imgs> --out <stage> --exclude-tm 131`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-ancient-n84-helldate-freeze.md).
+
+## N85 — Tibetan Uchen Manuscripts (BDRC/tibetan-ocr-benchmark, CC0-1.0)
+
+Thirty strictly pure handwritten Tibetan Uchen *pecha* manuscript leaves (`191` lines, `22,212` chars; `2000–4320×380–1140` px; 26 JPEG RGB, 3 PNG mode-1, 1 PNG mode-L; legibility strictly `3 - Good` or `4 - Excellent`; `gt.draw_digest` `980f25093d33087fb71c3b64a52b97526c4536accf198406871960a4ecd52cf7`, builder `draw_sha256` `692bbd9f61985ff9ba2744fc8088bd3ccb6895ce90338c67864ee19dc0ef7eeb`, `source-pairs.jsonl` SHA-256 `e666a2ddaeb66bc8452905dbee1ea436451a3d286ce7d1c0eb84a31459890e66`). Fills the open `himalayas_tibetan_plateau` Tibetan Uchen coverage gap left by the retired `N21` Old Zhol facsimile draw (which came from the public `ALL-BDRC-alignments` training split).
+[BDRC/tibetan-ocr-benchmark](https://huggingface.co/datasets/BDRC/tibetan-ocr-benchmark).
+
+Drawn from the open-access test evaluation benchmark `BDRC/tibetan-ocr-benchmark` (ungated, **CC0-1.0**, pinned commit `a85ca425ba9fcb9c93e3e9fc934ae5bfad118e0f`; `data/test-00000-of-00001.parquet`, `121,619,456` bytes, SHA-256 `989bc9658825a9d648ccbbeb9fd69d34dbb37df40ba26af2ef6b14ec110b6de6`). Original embedded JPEG/PNG bytes preserved without re-encoding; images stay outside the published bench (`publish_image: false`, `licence_permits_images: false`) per BDRC's image-rights disclaimer. Fixed non-text filter: `technology == "manuscripts"`, `script == "Uchen"`, `script_4 == "Uchen"`, `period == "Medieval (15)-present"`, NFC-normalized transcription `>= 200` chars, 100% pure Tibetan Unicode (`U+0F00–U+0FFF`) plus whitespace (0 Latin placeholders `I/B/S/D/K/O`, 0 digits, 0 ASCII punctuation). Visual inspection confirmed `bdrc-tib-0041`, `bdrc-tib-0390`, and `bdrc-tib-1034`.
+
+Pinned CHURRO-DS `cbeaba69` audit (`bdrc-tibetan-uchen-churro-audit.json`; 107 shards / 99,491 rows, peak RSS `2991.81` MB, `--require-heldout-perceptual`): **0** Tibetan language records, **2** script-regex chars (`[\u0f00-\u0fff]`), **4** unrelated German `dta/raabe_stopfkuchen_1891` metadata hits (substring `uchen`), **0/473** passage hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/435** intra-draw matches (`0` borderline), **0** manifest duplicates, and **0/70,200** heldout dev/test perceptual matches (`2` borderline). Note: `"stratum"` in the saved audit JSON reads `"N78"` because the audit ran before `255f61187` froze ÖNB Cod. 2160 as `N78`; all content/digest checks bind to `draw_sha256` `692bbd9f61985ff9ba2744fc8088bd3ccb6895ce90338c67864ee19dc0ef7eeb`. Exclude `BDRC/tibetan-ocr` checkpoints or any model trained or tuned on `BDRC/tibetan-ocr-benchmark`.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/bdrc_tibetan_uchen.py --parquet <test-00000-of-00001.parquet> --stage <stage> --stratum N85`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-asia-mena-n85-bdrc-tibetan-freeze.md).

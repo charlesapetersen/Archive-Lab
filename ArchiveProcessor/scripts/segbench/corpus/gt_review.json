@@ -1103,9 +1103,18 @@
       "sha256": "4ccad2792f2ad4b3b66bca041ba96308f859f9c27bd497406c9e71495db80068",
       "review_evidence": "32 precisely dated 3rd-1st c. BCE Hellenistic documentary Greek papyri (310-3 BCE; 839 lines, 29,341 chars; full-res 1,252-11,161 px photographs, incl. P.Eleph. 1 [310 BCE] and P.Bingen 45 [33 BCE]), strictly disjoint from N57 (excludes P.Cair.Zen.*, P.Lond.7.*, P.Mich.1.*). Index: Hell-Date.zip (MD5 7d9c30d73dc0c00ae78476ada440e68a, SHA-256 ce8240fb9f1b49934e7e86fb6f946446a43d2efee1f5a04df6ee26cd6c677a9e). Transcriptions: DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping (drops <supplied>, <ex>, <reg>, <corr>, <rdg>, <del>, <gap>, <space>, <note>, <head>, etc.; keeps attested <unclear>, <orig>, <sic>, <lem>, <abbr>, <num>, <add>, <surplus>, <hi>, <subst>), NFC-normalized, 0 PUA, zero LLM edits. Visual inspection confirmed 13 spread/multi-column pages (tm5836, tm7883, tm44722, tm56, tm78025, tm18503, tm749316, tm144, tm242, tm243, tm127, tm128, tm3997); tm131 (P.Batav.6 Plate A only) excluded. Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, peak RSS 2667.86 MB) over 33-page superset: 0/99,491 exact image SHA-256 hits, 0/1,226 passage hits, 0/77,220 heldout dev/test perceptual matches (1 borderline), 0/528 intra-draw matches (0 borderline), 0 manifest duplicates, 1 unrelated metadata hit (jcsr/B0020101120135003).",
       "publisher_work": "https://zenodo.org/records/24825907"
+    },
+    "N85": {
+      "gt_origin": "external-human-verified",
+      "publisher": "BDRC & Dharmaduta (Hugging Face BDRC/tibetan-ocr-benchmark, CC0-1.0)",
+      "url_field": "reference_url",
+      "host": "huggingface.co",
+      "sha256": "980f25093d33087fb71c3b64a52b97526c4536accf198406871960a4ecd52cf7",
+      "review_evidence": "30 strictly pure handwritten Tibetan Uchen pecha manuscript leaves (191 lines, 22,212 chars, 2000-4320x380-1140 px; 26 JPEG RGB, 3 PNG mode-1, 1 PNG mode-L; legibility 3-Good or 4-Excellent) from BDRC/tibetan-ocr-benchmark (ungated, CC0-1.0, pinned commit a85ca425ba9fcb9c93e3e9fc934ae5bfad118e0f; data/test-00000-of-00001.parquet, 121,619,456 bytes, SHA-256 989bc9658825a9d648ccbbeb9fd69d34dbb37df40ba26af2ef6b14ec110b6de6). Original embedded image bytes preserved (publish_image=false, licence_permits_images=false per BDRC disclaimer). Fixed filter: technology='manuscripts', script='Uchen', script_4='Uchen', period='Medieval (15)-present', NFC-normalized >=200 chars, 100% Tibetan Unicode (U+0F00-U+0FFF) plus whitespace (0 Latin placeholders/digits/ASCII punctuation). Fills open himalayas_tibetan_plateau Uchen gap left by retired N21 (ALL-BDRC training split). Visual inspection confirmed bdrc-tib-0041, bdrc-tib-0390, bdrc-tib-1034. Pinned CHURRO-DS cbeaba69 audit (bdrc-tibetan-uchen-churro-audit.json; 107 shards / 99,491 rows, peak RSS 2991.81 MB, --require-heldout-perceptual): 0 Tibetan language records, 2 script-regex chars, 4 unrelated German dta/raabe_stopfkuchen_1891 metadata hits (substring 'uchen'), 0/473 passage hits, 0/99,491 exact image SHA-256 hits, 0/435 intradraw matches (0 borderline), 0 manifest duplicates, 0/70,200 heldout dev/test perceptual matches (2 borderline). Exclude BDRC/tibetan-ocr checkpoints or models trained/tuned on BDRC/tibetan-ocr-benchmark.",
+      "publisher_work": "https://huggingface.co/datasets/BDRC/tibetan-ocr-benchmark"
     }
   },
-  "readme_sha256": "3714674cdee121e2be1588c70807010abba71babe886e6681790dd51cac33b17",
+  "readme_sha256": "17dbe5cb89b616a0782b03d731fdf811df81cb95f0663f306d0b32181434987d",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
