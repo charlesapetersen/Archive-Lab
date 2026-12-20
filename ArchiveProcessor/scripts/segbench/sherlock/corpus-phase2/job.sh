@@ -18,6 +18,7 @@ case "$PRESET" in
   qwen3.5-9b) OUT="$ROOT/out-9b" ;;
   *) echo "unknown preset $PRESET"; exit 2 ;;
 esac
+mkdir -p "$OUT"
 IC_GPU_MEMORY_GB=48 source "$ROOT/code/institutional-compute/models.sh"
 IC_GPU_MEMORY_GB=48 preset "$PRESET"
 cache="$HF_HOME/hub/models--${IC_MODEL//\//--}"

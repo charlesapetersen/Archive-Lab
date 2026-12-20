@@ -399,6 +399,26 @@ class TestBatchAsk(BatchFixture):
         self.assertIsNone(cr.batch_ask_text([], [("W9.x", "2026-10-31")], "2026-10-31"))
         self.assertIn("waited 1 day to be collected", cr.batch_ask_text([], [("W9.x", "2026-10-31")], "2026-11-01"))
 
+    def test_colab_item_enters_sherlock_batch_on_hold(self):
+        tag = "W9.colab"
+        item = f"- [ ] **{tag} — cross-cluster pack** (lane: colab) (cluster: colab)\n\n"
+        self.write(self.plan, PLAN.replace("## HOLD QUEUE", item + "## HOLD QUEUE"))
+        self.make_pack(tag, "colab-1", "import json\n")
+        cr = self.cr()
+        editor = ["/bin/bash", os.path.join(self.repo, "ops/autonomous/plan-edit.sh"), self.plan]
+        refused = subprocess.run(editor + ["hold", tag, "still building", "--sherlock"], env=self.env,
+                                 capture_output=True, text=True)
+        self.assertEqual(refused.returncode, 2)
+        with open(self.plan) as plan:
+            self.assertIn(item, plan.read())
+        subprocess.run(editor + ["hold", tag, "ready to submit: owner stages the tarballs", "--sherlock"],
+                       env=self.env, check=True)
+        with open(self.plan) as plan:
+            text = plan.read()
+        self.assertIn("(lane: colab) (cluster: sherlock) (needs: owner)", text)
+        ready, _ = cr.sherlock_state(text)
+        self.assertEqual([manifest["pack"] for item_tag, _, manifest in ready if item_tag == tag], ["colab-1"])
+
     def test_asks_once_per_batch(self):
         cr = self.cr()
         with open(self.plan) as f:

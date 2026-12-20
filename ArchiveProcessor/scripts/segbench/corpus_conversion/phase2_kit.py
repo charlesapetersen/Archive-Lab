@@ -13,7 +13,7 @@ Resumable by shard: a shard is written as `.partial`, then its page rows (`pages
 final; a restart skips the pages of finished shards and discards a partial one. Sources are read-only.
 
     python3 phase2_kit.py build --out KIT [--shard-bytes 10000000000] [--workers 3] [--allow-unresolved]
-    python3 phase2_kit.py verify --out KIT      # re-hash every member against the page rows
+    python3 phase2_kit.py verify --out KIT      # verify a full kit against the Stage 1 manifest
 """
 
 from __future__ import annotations
@@ -161,6 +161,7 @@ def build(manifest_file: Path, state: Path, kit: Path, *, shard_bytes: int, work
         (kit / f"{name}.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows_out),
                                            encoding="utf-8")
         os.replace(kit / f"{name}.tar.partial", kit / f"{name}.tar")
+        print(f"Finished {name}: {len(rows_out)} page rows", file=sys.stderr, flush=True)
         index += 1
         tar = rows_out = None
 
@@ -228,12 +229,15 @@ PACK_CODE = {  # what cluster_ocr.py bulk imports, at the paths it expects (it p
 }
 
 
-def assemble_pack(kit: Path, pack: Path) -> dict:
+def assemble_pack(kit: Path, pack: Path, manifest_file: Path) -> dict:
     """The small Sherlock pack folder: support scripts, the reader code, kit.json and the page rows (no images;
     the owner uploads the tar shards through the DTN)."""
     import shutil
 
     summary = json.loads((kit / "kit.json").read_text(encoding="utf-8"))
+    expected_pages = len(page_documents(json.loads(manifest_file.read_bytes())))
+    if summary["pages"] != expected_pages:
+        raise SystemExit(f"kit has {summary['pages']} page rows, expected {expected_pages}; finish building first")
     if not summary["shards"] or any(not s.get("sha256") for s in summary["shards"]):
         raise SystemExit("every finished shard needs its SHA-256 (rebuild with this version)")
     missing = [s["tar"] for s in summary["shards"]
@@ -257,26 +261,86 @@ def assemble_pack(kit: Path, pack: Path) -> dict:
             "members": summary["members"], "upload": [s["tar"] for s in summary["shards"]]}
 
 
-def verify(kit: Path) -> dict:
-    """Re-hash every tar member against its page rows; every row with a packed SHA must be stored somewhere."""
-    stored: dict[str, str] = {}
-    bad = []
-    for tar_path in finished_shards(kit):
-        with tarfile.open(tar_path) as tar:
-            for member in tar:
-                data = tar.extractfile(member).read()
-                digest = hashlib.sha256(data).hexdigest()
-                if member.name != f"{digest}.jpg":
-                    bad.append(member.name)
-                stored[digest] = tar_path.name
-    missing = []
-    for tar_path in finished_shards(kit):
-        for line in tar_path.with_suffix(".jsonl").read_text(encoding="utf-8").splitlines():
-            row = json.loads(line)
-            if "packedSHA256" in row and row["packedSHA256"] not in stored:
-                missing.append(row["packedSHA256"])
-    return {"members": len(stored), "badMembers": len(bad), "rowsWithoutMember": len(missing),
-            "ok": not bad and not missing}
+class HashingReader:
+    """Read a tar shard once while checking the archive and its members."""
+
+    def __init__(self, stream):
+        self.stream = stream
+        self.digest = hashlib.sha256()
+
+    def read(self, size):
+        data = self.stream.read(size)
+        self.digest.update(data)
+        return data
+
+
+def verify(kit: Path, manifest_file: Path) -> dict:
+    """Check complete source-page coverage, document mappings and uploaded tar checksums."""
+    manifest = json.loads(manifest_file.read_bytes())
+    expected = page_documents(manifest)
+    expected_pages = len(expected)
+    summary = json.loads((kit / "kit.json").read_text(encoding="utf-8"))
+    tar_paths = finished_shards(kit)
+    if [path.name for path in tar_paths] != [shard["tar"] for shard in summary["shards"]]:
+        raise SystemExit("kit.json does not list exactly the finished tar shards")
+    stored: dict[str, tuple[str, int]] = {}
+    bad_members = bad_shards = 0
+    for tar_path, shard in zip(tar_paths, summary["shards"], strict=True):
+        with tar_path.open("rb") as source:
+            reader = HashingReader(source)
+            members_before = len(stored)
+            with tarfile.open(fileobj=reader, mode="r|", bufsize=1024 * 1024) as tar:
+                for member in tar:
+                    if not member.isfile():
+                        bad_members += 1
+                        continue
+                    with tar.extractfile(member) as payload:
+                        digest = hashlib.sha256(payload.read()).hexdigest()
+                    if member.name != f"{digest}.jpg" or digest in stored:
+                        bad_members += 1
+                    stored[digest] = (tar_path.name, member.size)
+            while reader.read(1024 * 1024):  # include the tar's terminating blocks in the shard digest
+                pass
+        checksum = reader.digest.hexdigest()
+        sidecar = tar_path.with_suffix(".tar.sha256").read_text(encoding="ascii").split()
+        if (sidecar != [checksum, tar_path.name] or shard["sha256"] != checksum
+                or shard["bytes"] != tar_path.stat().st_size or shard["members"] != len(stored) - members_before):
+            bad_shards += 1
+        print(f"Checked archive {tar_path.name}", file=sys.stderr, flush=True)
+
+    referenced = set()
+    rows = known_render_errors = bad_rows = missing_members = 0
+    for tar_path, shard in zip(tar_paths, summary["shards"], strict=True):
+        rows_before = rows
+        with tar_path.with_suffix(".jsonl").open(encoding="utf-8") as page_rows:
+            for line in page_rows:
+                rows += 1
+                row = json.loads(line)
+                key = (row["sourceSHA256"], row["page"])
+                if expected.pop(key, None) != row["documents"] or row["rotationRoute"] == "unresolved":
+                    bad_rows += 1
+                digest = row.get("packedSHA256")
+                if "error" in row:
+                    if (digest is None and row["rotationRoute"] == "rotation-render-error"
+                            and row["error"].startswith(PERMANENT_RENDER_ERRORS)):
+                        known_render_errors += 1
+                    else:
+                        bad_rows += 1
+                elif digest is None or stored.get(digest) != (row.get("shard"), row.get("bytes")):
+                    missing_members += 1
+                else:
+                    referenced.add(digest)
+        if rows - rows_before != shard["pages"]:
+            bad_shards += 1
+
+    unreferenced_members = len(stored) - len(referenced)
+    summary_ok = (rows == expected_pages == summary["pages"] and len(stored) == summary["members"]
+                  and known_render_errors == summary["errors"])
+    ok = summary_ok and not (expected or bad_rows or bad_shards or bad_members or missing_members or unreferenced_members)
+    return {"pages": rows, "expectedPages": expected_pages, "missingPages": len(expected), "badRows": bad_rows,
+            "knownRenderErrors": known_render_errors, "members": len(stored), "badShards": bad_shards,
+            "badMembers": bad_members, "rowsWithoutMember": missing_members,
+            "membersWithoutRows": unreferenced_members, "summaryOK": summary_ok, "ok": ok}
 
 
 def main() -> None:
@@ -301,9 +365,13 @@ def main() -> None:
     elif args.command == "pack":
         if args.pack is None:
             raise SystemExit("pack needs --pack DIR")
-        print(json.dumps(assemble_pack(kit, args.pack), indent=2))
+        pack_dir = private_destination(args.pack, *roots)
+        print(json.dumps(assemble_pack(kit, pack_dir, manifest), indent=2))
     else:
-        print(json.dumps(verify(kit), indent=2))
+        result = verify(kit, manifest)
+        print(json.dumps(result, indent=2))
+        if not result["ok"]:
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":

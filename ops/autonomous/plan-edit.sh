@@ -9,7 +9,8 @@
 # or plan-edit.sh PLAN approve GATE NOTE: tick a HOLD QUEUE gate the owner answered, which unblocks its items.
 # or plan-edit.sh PLAN depend TAG PREREQUISITE NOTE: make a queue item or HOLD gate TAG wait on an existing item or gate (no new gate).
 # or plan-edit.sh PLAN undepend TAG PREREQUISITE NOTE: drop one prerequisite from TAG (the others stay).
-# or plan-edit.sh PLAN hold TAG NOTE: hand an open item to the owner (appends `(needs: owner)` and the note).
+# or plan-edit.sh PLAN hold TAG NOTE [--sherlock]: hand an open item to the owner (adds `(needs: owner)` and the note).
+#   --sherlock switches a Colab item to Sherlock for a `ready to submit` handoff in the same locked edit.
 # or plan-edit.sh PLAN release TAG NOTE: lift that hold once the owner's part is done (removes `(needs: owner)`).
 # or plan-edit.sh PLAN due|rearm GATE NOTE: tick or untick a machine gate in `## RECURRING` (W40.token-pass's W40.token-fix-due).
 # or plan-edit.sh PLAN archive-answered: archive answered HOLD details, keeping completed tags and mandatory read pointers.

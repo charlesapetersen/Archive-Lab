@@ -1,8 +1,11 @@
 """Unit tests for the Phase 2 Sherlock kit builder."""
 
 import json
+import os
 from pathlib import Path
+import shutil
 import sqlite3
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -53,12 +56,17 @@ class Phase2KitTest(unittest.TestCase):
                 db.execute("INSERT INTO resolved VALUES ('s1', 0, 180, 'llmSingle:test', 0)")
             first = K.build(mfile, state, kit, shard_bytes=1, workers=1, allow_unresolved=False, limit=1)
             self.assertEqual(first["pages"], 1)
+            partial = K.verify(kit, mfile)
+            self.assertFalse(partial["ok"])
+            self.assertEqual(partial["missingPages"], 2)
+            with self.assertRaisesRegex(SystemExit, "expected 3"):
+                K.assemble_pack(kit, tmp / "partial-pack", mfile)
             result = K.build(mfile, state, kit, shard_bytes=1, workers=1, allow_unresolved=False)
             self.assertEqual(result["pages"], 3)
             self.assertEqual(len(result["shards"]), 3)
             self.assertEqual(result["byRotationRoute"], {"vision+lcnet": 2, "llmSingle:test": 1})
             self.assertEqual(result["turned"], 2)
-            self.assertTrue(K.verify(kit)["ok"])
+            self.assertTrue(K.verify(kit, mfile)["ok"])
             import hashlib
             for shard in result["shards"]:
                 self.assertEqual(shard["sha256"], hashlib.sha256((kit / shard["tar"]).read_bytes()).hexdigest())
@@ -72,9 +80,8 @@ class Phase2KitTest(unittest.TestCase):
             self.assertEqual(list(kit.glob("*.partial")), [])
 
             # The small Sherlock pack, and its submit script's dry run (the engine's only mode).
-            import os, subprocess
             pack = tmp / "w49-pack"
-            made = K.assemble_pack(kit, pack)
+            made = K.assemble_pack(kit, pack, mfile)
             self.assertEqual(made["pages"], 3)
             self.assertTrue((pack / "code/institutional-compute/cluster_ocr.py").is_file())
             env = {**os.environ, "ARCHIVE_UNATTENDED": "1", "W49_SHARDS": "4"}
@@ -89,7 +96,53 @@ class Phase2KitTest(unittest.TestCase):
             self.assertIn("qwen3.5-9b", dry.stderr)
             self.assertIn("afterany", dry.stderr)
             with self.assertRaises(SystemExit):
-                K.assemble_pack(kit, pack)
+                K.assemble_pack(kit, pack, mfile)
+
+            # A tar can still unpack correctly after damage to its padding. Its upload checksum must fail.
+            tar_path = kit / result["shards"][0]["tar"]
+            with tar_path.open("rb+") as wounded:
+                wounded.seek(-1, os.SEEK_END)
+                wounded.write(b"X")
+            report = K.verify(kit, mfile)
+            self.assertFalse(report["ok"])
+            self.assertEqual(report["badShards"], 1)
+
+            rows_path = tar_path.with_suffix(".jsonl")
+            row = json.loads(rows_path.read_text())
+            row["documents"][0]["documentUUID"] = "wrong-id"
+            rows_path.write_text(json.dumps(row) + "\n")
+            report = K.verify(kit, mfile)
+            self.assertFalse(report["ok"])
+            self.assertEqual(report["badRows"], 1)
+
+    def test_sherlock_pilot_starts_with_no_output_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            code = root / "code/institutional-compute"
+            code.mkdir(parents=True)
+            shutil.copy2(K.SEGBENCH / "institutional-compute/models.sh", code / "models.sh")
+            (code / "cluster_ocr.py").write_text(
+                "from pathlib import Path\nimport sys\n"
+                "out = Path(sys.argv[sys.argv.index('--out') + 1])\n"
+                "(out / 'page.jpg.txt').write_text('transcribed')\n"
+            )
+            cache = root / "hf/hub/models--Qwen--Qwen3.6-35B-A3B-FP8/snapshots/fixture"
+            cache.mkdir(parents=True)
+            (cache / "config.json").write_text("{}")
+            for name, command in {"curl": "exit 0", "fake-vllm": "exec /bin/sleep 2"}.items():
+                tool = root / name
+                tool.write_text(f"#!/bin/sh\n{command}\n")
+                tool.chmod(0o700)
+            config = root / "sh.env"
+            config.write_text("")
+            env = {**os.environ, "FS_ENV": str(config), "FS_VLLM": str(root / "fake-vllm"),
+                   "FS_PY": sys.executable, "HF_HOME": str(root / "hf"), "SLURM_JOB_ID": "1",
+                   "SLURM_ARRAY_TASK_ID": "0", "PATH": str(root) + os.pathsep + os.environ["PATH"]}
+            job = K.SEGBENCH / "sherlock/corpus-phase2/job.sh"
+            result = subprocess.run(["bash", job, root, "qwen3.6-35b-a3b", "1", "90", "200"],
+                                    env=env, capture_output=True, text=True, timeout=15)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("shard 0/1: 0 -> 1 readings", result.stdout)
 
     def test_build_records_render_error_but_refuses_detector_stall(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -137,7 +190,9 @@ class Phase2KitTest(unittest.TestCase):
             self.assertEqual(result["members"], 1)
             self.assertEqual(result["errors"], 1)
             self.assertEqual(result["byRotationRoute"], {"vision+lcnet": 1, "rotation-render-error": 1})
-            self.assertTrue(K.verify(kit)["ok"])
+            report = K.verify(kit, mfile)
+            self.assertTrue(report["ok"])
+            self.assertEqual(report["knownRenderErrors"], 1)
 
             # A transient I/O render error must block immediately even if rotation recorded it.
             kit2 = tmp / "kit2"

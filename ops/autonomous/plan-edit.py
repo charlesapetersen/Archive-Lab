@@ -625,7 +625,8 @@ def edit(plan, action, values):
         elif action == "hold":
             # Hand an item to the owner: append `(needs: owner)` (hooks.py HOLD_MARK) and a dated note, so the queue stops
             # offering it. A Sherlock item's preparing session ends this way (execution-plans/sherlock-access.md).
-            tag, note = values
+            hand_off_to_sherlock = len(values) == 3 and values[2] == "--sherlock"
+            tag, note = values[:2] if hand_off_to_sherlock else values
             if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", tag):
                 raise ValueError("invalid tag")
             if "\n" in note or not note.strip():
@@ -641,6 +642,13 @@ def edit(plan, action, values):
                 raise ValueError("item is already held for the owner")
             if MARKERS.search(note):
                 raise ValueError("note must not carry a queue marker such as (blocked-on: ...)")
+            if hand_off_to_sherlock:
+                clusters = re.findall(r"\(cluster:\s*([^)]*)\)", line, flags=re.I)
+                if [name.strip().lower() for name in clusters] != ["colab"]:
+                    raise ValueError("--sherlock needs exactly one Colab cluster marker")
+                if not note.strip().startswith("ready to submit"):
+                    raise ValueError("--sherlock needs a ready to submit note")
+                line = re.sub(r"\(cluster:\s*colab\s*\)", "(cluster: sherlock)", line, count=1, flags=re.I)
             line += " (needs: owner) — HELD " + time.strftime("%Y-%m-%d") + ": " + note.strip()
             body = body[:lo] + line + "\n" + body[hi:]
             text = text[:start] + body + text[end:]
