@@ -1138,9 +1138,17 @@
       "host": "en.wikisource.org",
       "sha256": "067ff7576beb89a0b8fa62061a1c675eb436a9a1c3a4780a7e550a5b5e5beaac",
       "review_evidence": "40 clean single-column Maori-English vocabulary pages (PDF leaves 153-244, printed pp. 136-227; 51,349 chars; 8 q4 Validated + 32 q3 Proofread) from Thomas Kendall & Samuel Lee, A Grammar and Vocabulary of the Language of New Zealand (London: CMS / R. Watts, 1820; Google Books e9ANAAAAQAAJ / Wikimedia Commons PDF SHA-1 2752d69b5cf918da56fcf47f5de8ce1c3c3c7e31, public domain, publish_image=false) paired with pinned en.wikisource.org ProofreadPage revisions (CC BY-SA 4.0). Native 600 DPI 1-bit PNG scans extracted via pdfimages (image 0, omitting Google footer overlay). Deterministic extraction via l55_maori_kendall.py; NFC-normalized, zero LLM edits. Excluded catechism (p. 146-148), gutter bleed (p. 150), unclosed {{outdent| template (p. 213), pencil gloss (p. 245), and Oxford stamp (p. 247). Full pinned CHURRO-DS cbeaba69 audit: 0 Maori records, 0 metadata hits, 105 generic text hits, 0/1,739 passage hits, 0/99,491 image-byte hits (incl. full PDF SHA-256), 0/780 intradraw (1 borderline), 0/93,600 heldout perceptual matches (0 borderline), 0 manifest duplicates. Audited 2026-12-19."
+    },
+    "N87": {
+      "gt_origin": "external-human-verified",
+      "publisher": "The Arabic Papyrology Database (APD, LMU München, www.naher-osten.lmu.de/apd; scholarly editions by Diem, Frantz-Murphy, Grohmann, Jahn, Karabacek, Khan, Khoury, Rāġib, Thung) + ONB Vienna & Cambridge CUDL IIIF",
+      "url_field": "reference_url",
+      "host": "www.apd.gwi.uni-muenchen.de",
+      "sha256": "8f74c715999a23cd1722336aa9ee3ecd996f53a4c3f14fb880eed20849ff5262",
+      "review_evidence": "Twenty-one single-side, visually verified Egyptian Arabic documentary leaves (701–1000 CE, 0_1000): 12 papyri and 9 early paper documents (176 lines, 5,320 chars); 18 ONB Vienna (P.Vind.inv. A.P./A.Ch., IIIF v3 /full/max/0/default.jpg) and 3 Cambridge CUDL (P.Michael.inv., IIIF /full/2000,/0/default.jpg; publish_image=false). Transcriptions from published scholarly editions in APD in original-script Arabic Unicode (NFC-normalized, bidi/line-number stripped, 0 lacunae *, 0 brackets/punctuation, 0 sigla ÷/ø/θ, 0 Latin, 0 non-Arabic chars; >=4 lines, >=100 chars). Excluded canonical/scriptural protocols (CPR III 278/325) and side-by-side two-side scans. Contact-sheet visual inspection confirmed every recto/verso canvas match. Byte-for-byte reproducible (stage-1 == stage-2). Full pinned CHURRO-DS cbeaba69 audit (n87-apd-egypt-arabic-churro-audit.json; 107 shards / 99,491 rows, 2,367 Arabic-language / 3,166 Arabic-script records, 49,140 held-out dev/test perceptual pairs, peak RSS 3,007.3 MB): 0 real ONB/CUDL/APD/Arabic-papyrus metadata hits (26 raw hits are unrelated Greek Zenon papyri matching 'papyr'), 0/173 passage hits, 0/99,491 exact image SHA-256 hits, 0/210 intra-draw matches (0 borderline), 0 manifest duplicates, 0/49,140 held-out perceptual matches (0 borderline). Audited originally as N86 (263399ab...) before N86 was claimed; identical 21 image/truth byte pairs. Exclude models trained on ONB/CUDL APD pairs."
     }
   },
-  "readme_sha256": "5302eb91fdc36e81e77f3978b3912fa95d45f6107572e5a9c4c07c1a4736dae8",
+  "readme_sha256": "be1163e57fc4ae305e3aadb4cf68c548dfbd1c15fd771e6d37e0282ece19639b",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
@@ -1367,6 +1375,7 @@
     "n84_helldate_ddbdp_papyri.py": "d6cc2c02d5110f0965c2fb2059e2e1679163a1c7a26632f7617e043a8de2f218",
     "l54_ro_patrascanu.py": "111ac3193f2e04de5bd6df051cf0f5c5f522de71b0e266d1148941cb83b54b63",
     "n86_hy_tantikin.py": "a39582cb0bb801ae28aefb30960bc677b12075222412f956f3c0069a679ba243",
-    "l55_maori_kendall.py": "57010440bfc976e7752b2e5413802a62a92cca47427ea02cabae91ed92729f51"
+    "l55_maori_kendall.py": "57010440bfc976e7752b2e5413802a62a92cca47427ea02cabae91ed92729f51",
+    "n87_apd_egypt_arabic_papyri.py": "2e94f5bf045ebca4d8c7ca25fb8bc3a8c28aff3fcfd43c520c9b3cb1ae444b4e"
   }
 }
