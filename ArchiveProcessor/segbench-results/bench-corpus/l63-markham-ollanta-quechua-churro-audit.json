@@ -1,0 +1,240 @@
+{
+  "stratum": "L62",
+  "draw_sha256": "b0a6e6763ac1873281203ffde67d4b8fcea5b494b62643126fd2d0a449a90f46",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1530,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 72,
+  "text_identifier_samples": [
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon07_1913_page_430"
+    ],
+    [
+      "train-00011-of-00101",
+      "dta",
+      "dta/glueck_pandecten02_1791_page_572"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_gesetz_1806_page_4"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos04_1858_page_289"
+    ],
+    [
+      "train-00023-of-00101",
+      "fraktur",
+      "fraktur/litrdsch_1875_0105"
+    ],
+    [
+      "train-00023-of-00101",
+      "fraktur",
+      "fraktur/litrdsch_1875_0261"
+    ],
+    [
+      "train-00023-of-00101",
+      "fraktur",
+      "fraktur/litrdsch_1875_0260"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0241"
+    ],
+    [
+      "train-00024-of-00101",
+      "nzz",
+      "nzz/19030503_0_0_b1_p1_1"
+    ],
+    [
+      "train-00030-of-00101",
+      "castilian",
+      "castilian/calila_2"
+    ],
+    [
+      "train-00035-of-00101",
+      "expositions",
+      "expositions/Donnees_Article_De_la_classification_des_races_humaines_ESTEBAN_classification-races-humaines_163"
+    ],
+    [
+      "train-00035-of-00101",
+      "expositions",
+      "expositions/Donnees_Article_De_lesthetique_chez_les_anciens_americains_KELLY_esthetique-anciens-americains_163"
+    ],
+    [
+      "train-00035-of-00101",
+      "expositions",
+      "expositions/Donnees_Article_De_lesthetique_chez_les_anciens_americains_KELLY_esthetique-anciens-americains_167"
+    ],
+    [
+      "train-00035-of-00101",
+      "expositions",
+      "expositions/Donnees_Article_De_lesthetique_chez_les_anciens_americains_KELLY_esthetique-anciens-americains_168"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_423"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2456"
+    ],
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/19040115_1-0005"
+    ],
+    [
+      "train-00058-of-00101",
+      "bln",
+      "bln/3200810284"
+    ],
+    [
+      "train-00059-of-00101",
+      "finlam",
+      "finlam/test_0"
+    ],
+    [
+      "train-00062-of-00101",
+      "lidi",
+      "lidi/PirroLigorio_Ja_III_3_070a"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 780,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 125,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 93600,
+  "heldout_matches": [],
+  "heldout_borderline_count": 10,
+  "heldout_borderline_top": [
+    [
+      "test-00001-of-00003.parquet",
+      524,
+      "p057",
+      "borderline",
+      6,
+      74,
+      0.521
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      131,
+      "p057",
+      "borderline",
+      5,
+      59,
+      0.4553
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      666,
+      "p033",
+      "borderline",
+      6,
+      89,
+      0.4004
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      280,
+      "p028",
+      "borderline",
+      6,
+      91,
+      0.312
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      502,
+      "p054",
+      "borderline",
+      6,
+      122,
+      0.3067
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      280,
+      "p052",
+      "borderline",
+      6,
+      95,
+      0.3003
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      280,
+      "p034",
+      "borderline",
+      5,
+      83,
+      0.2943
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      280,
+      "p056",
+      "borderline",
+      6,
+      95,
+      0.2841
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      280,
+      "p044",
+      "borderline",
+      6,
+      108,
+      0.2753
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      280,
+      "p058",
+      "borderline",
+      6,
+      103,
+      0.2685
+    ]
+  ],
+  "peak_rss_mb": 2677.72,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "english_language_records": 5943
+}

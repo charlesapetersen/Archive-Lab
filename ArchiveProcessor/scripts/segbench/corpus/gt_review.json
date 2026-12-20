@@ -1280,9 +1280,17 @@
       "host": "en.wikisource.org",
       "sha256": "f15e3573e025119a289a8558080bdc5b3c309cf26a3ab9c1918388f33b666c7f",
       "review_evidence": "22 clean q4-validated Māori/English pages (DjVu leaves 10, 24, 39, 41, 42, 45, 46, 48, 49, 50, 52, 53, 58, 73, 91, 120, 121, 122, 123, 124, 125, 126; 27,900 chars; all q4 Validated last edited by Maile66) from Edward Shortland, Maori Religion and Mythology (London: Longmans, Green & Co., 1882; Wikimedia Commons DjVu SHA-1 128d6e40ade74e4fab845e048c852529008c9c2c, SHA-256 5b108aad1b73b75306c94b881e4db9e968a60adda364d2c8d8d01221d0975e40, public domain, publish_image=false) paired with pinned en.wikisource.org ProofreadPage revisions (CC BY-SA 4.0). Deterministic extraction via l62_maori_shortland.py; NFC-normalized, wst-gap rendered as space, zero <ref>/{{SIC}}/tables, zero LLM edits. Minor verbatim q4 typos retained: p. 10 missing period after 'Christian', p. 49 'spell.' (scan: 'spell,'), p. 124 'ninga' (scan: 'runga'), p. 126 'Whakaro' (scan: 'Whakāro'). Full pinned CHURRO-DS cbeaba69 audit: 0 Maori records, 0 metadata hits, 4 generic text hits, 0/1,049 passage hits, 0/99,491 image-byte hits (incl. full DjVu SHA-256), 0/231 intradraw (1 borderline), 0/51,480 heldout perceptual matches (0 borderline), 0 manifest duplicates. Audited 2026-12-20."
+    },
+    "L63": {
+      "gt_origin": "external-human-unreviewed",
+      "publisher": "English Wikisource (en.wikisource.org) ProofreadPage q4-validated contributors over Wikimedia Commons File:Ollanta_An_Ancient_Ynca_Drama.pdf (ed./trans. Clements R. Markham, London: Trübner & Co., 1871)",
+      "url_field": "reference_url",
+      "host": "en.wikisource.org",
+      "sha256": "c79929d059c7da44e45d22a844f0bd62944a60772c8f7ddbc79b3daa500f3910",
+      "review_evidence": "All 40 consecutive ProofreadPage q4-validated pages on en.wikisource.org as of 2026-12-20 (leaves 26–65: Dramatis Personæ and complete Act I; 39,469 chars) from Ollanta: An Ancient Ynca Drama (ed./trans. Clements R. Markham, London: Trübner & Co., 1871; Google Books scan Wk9KAAAAcAAJ), rendered at 200 DPI from Wikimedia Commons PDF (SHA-256 77b6906cc619cafcd2ed87b783b4d6d20473a7c70f1dd7dddc956c65ed34acd1, SHA-1 5e2d17bfcadb8068d5af041e58a585965cbbdb7d, public domain, publish_image=false) and paired with pinned q4 ProofreadPage revisions (CC BY-SA 4.0). Deterministic extraction via l63_markham_ollanta_quechua.py with zero residual markup, {{SIC}} retaining printed reading, {{ditto}} stripped (visual indent), {{sup}} preserving printed note numbers, <ref> footnotes appended in source order, each speaker block linearized in table source order (speaker header, left column Quechua verse, right column English verse), NFC-normalized; byte-for-byte reproducible (stage-1 == stage-2). Visual spot-checks verified p026, p027, p035, p042, and p065 (1:1 alignment). Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 5,943 English records, 93,600 held-out dev/test perceptual pairs, peak RSS 2,677.72 MB; pre-renumber L62 audit digest b0a6e6763ac1873281203ffde67d4b8fcea5b494b62643126fd2d0a449a90f46): 0 metadata hits, 72 unrelated text_identifier_hits (dta, fraktur, germany/Koelnische_Zeitung, nzz, castilian, expositions), 0/1,530 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF), 0/780 intra-draw matches (125 borderline), 0 manifest duplicates, 0/93,600 held-out matches (10 borderline, top correlation 0.521). Renumbered from L62 to avoid colliding with in-flight Oceania L62 Shortland Māori 1882 staging dir on /Volumes/Archive Test/L62/."
     }
   },
-  "readme_sha256": "4861d3e01c75bf2dfc4a7186c8d38917c790a05f8162028932bce65441c5adb0",
+  "readme_sha256": "52f488380ef8cc4d57fbf9832b190a91ba401089ab6ea057091413c79c7b1aa1",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "f3a227503ec76ac872bf6715f01668cf061f2324d237011e2f3b48d45e582e46",
@@ -1448,6 +1456,7 @@
     "l61_mota_codrington.py": "98901c91a5fd47f504484b70ae158b3c39210019846134be05774c5be48c6a0e",
     "n97_berlpap_roman_greek_ostraca.py": "cc0143e9dcf5ab5498d43b22d16abf85beb311349c3797123d7c45f1cce95116",
     "n96_berlpap_byzantine_greek_papyri.py": "2e4230030980cdd2c381e9f39057768be3ba8497791a5616d358f35e5825a01a",
-    "l62_maori_shortland.py": "ce7c2842e49d5aa0de44c3889736f5ecc07c76263b638d53264337f1331c1ab0"
+    "l62_maori_shortland.py": "ce7c2842e49d5aa0de44c3889736f5ecc07c76263b638d53264337f1331c1ab0",
+    "l63_markham_ollanta_quechua.py": "4e69812bfd72a110bcc657c16392c2952e10681eee7882e8e928f3260140e393"
   }
 }
