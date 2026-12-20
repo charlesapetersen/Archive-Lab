@@ -920,6 +920,104 @@ elif cmd == "exec":
             colab_cli_run.prune_stale_remote_packs("colab", "sess", "/content/drive/MyDrive/ArchiveSuite-Colab", "p1")
         mock_exec.assert_not_called()
 
+    def test_parallel_pack_upload_preserves_chunk_order_and_uses_threads(self) -> None:
+        import threading
+        import time as _time
+
+        pack = self.dest / "packs" / "demo-pack"
+        pack.mkdir(parents=True, exist_ok=True)
+        (pack / "blob.bin").write_bytes(b"A" * 24_000)
+
+        lock = threading.Lock()
+        active = 0
+        max_active = 0
+        uploaded: list[str] = []
+        extracted: list[list[str]] = []
+
+        def fake_contents(_bin, _sess, chunk_path: Path) -> bool:
+            nonlocal active, max_active
+            with lock:
+                active += 1
+                max_active = max(max_active, active)
+            _time.sleep(0.02)
+            with lock:
+                uploaded.append(chunk_path.name)
+                active -= 1
+            return True
+
+        def fake_extract(_bin, _sess, chunk_names, *_args, **_kwargs):
+            extracted.append(list(chunk_names))
+
+        with patch.object(colab_cli_run, "CHUNK_BYTES", 2048), \
+             patch.object(colab_cli_run, "upload_chunk_via_contents", side_effect=fake_contents), \
+             patch.object(colab_cli_run, "extract_uploaded_chunks", side_effect=fake_extract):
+            colab_cli_run.upload_pack_to_session("colab", "sess", self.dest, "demo-pack", colab_cli_run.DEFAULT_LOCAL_ROOT)
+
+        self.assertGreaterEqual(max_active, 2, "chunks 1..N must actually upload concurrently")
+        self.assertEqual(len(extracted), 1)
+        self.assertGreaterEqual(len(extracted[0]), 10)
+        self.assertEqual(sorted(uploaded), extracted[0])
+        expected = [f"_up_pk-demo-pack_{i:04d}.part" for i in range(len(extracted[0]))]
+        self.assertEqual(extracted[0], expected)
+
+        # Mid-stream 404 fallback: chunk 0 succeeds via Contents, chunk 2 returns 404 -> remaining use exec cleanly
+        exec_chunks: list[str] = []
+        contents_chunks: list[str] = []
+        extracted.clear()
+
+        def mid_404(_bin, _sess, chunk_path: Path) -> bool:
+            if chunk_path.name.endswith("_0002.part"):
+                return False
+            with lock:
+                contents_chunks.append(chunk_path.name)
+            return True
+
+        def fake_exec(_bin, _sess, chunk_name: str, _data: bytes) -> None:
+            with lock:
+                exec_chunks.append(chunk_name)
+
+        with patch.object(colab_cli_run, "CHUNK_BYTES", 2048), \
+             patch.object(colab_cli_run, "upload_chunk_via_contents", side_effect=mid_404), \
+             patch.object(colab_cli_run, "upload_chunk_via_exec", side_effect=fake_exec), \
+             patch.object(colab_cli_run, "extract_uploaded_chunks", side_effect=fake_extract):
+            colab_cli_run.upload_pack_to_session("colab", "sess", self.dest, "demo-pack", colab_cli_run.DEFAULT_LOCAL_ROOT)
+
+        self.assertIn("_up_pk-demo-pack_0002.part", exec_chunks)
+        self.assertEqual(sorted(contents_chunks + exec_chunks), extracted[0])
+
+    def test_run_pack_remote_ensure_pip_skips_satisfied_deps(self) -> None:
+        import run_pack_remote  # noqa: PLC0415
+
+        versions = {
+            "vllm": "0.31.0+cu126",
+            "huggingface_hub": "0.30.0",
+            "pillow": "11.0.0",
+            "transformers": "4.49",
+            "rcpkg": "5.0.0rc1",
+        }
+
+        def fake_version(name: str) -> str:
+            if name not in versions:
+                raise run_pack_remote.importlib.metadata.PackageNotFoundError(name)
+            return versions[name]
+
+        with patch.object(run_pack_remote.importlib.metadata, "version", side_effect=fake_version), \
+             patch.object(run_pack_remote.subprocess, "check_call") as mock_pip:
+            self.assertTrue(run_pack_remote._pkg_satisfied("vllm==0.31.0"))
+            self.assertFalse(run_pack_remote._pkg_satisfied("vllm==0.32.0"))
+            self.assertTrue(run_pack_remote._pkg_satisfied("transformers>=4.49.0"))
+            self.assertFalse(run_pack_remote._pkg_satisfied("transformers>=6.0"))
+            self.assertFalse(run_pack_remote._pkg_satisfied("rcpkg>=5.0.0"))
+            self.assertTrue(run_pack_remote._pkg_satisfied("pillow"))
+            self.assertFalse(run_pack_remote._pkg_satisfied("vllm[audio]==0.31.0"))
+
+            run_pack_remote._ensure_pip(["vllm==0.31.0", "huggingface_hub", "pillow"])
+            mock_pip.assert_not_called()
+
+            run_pack_remote._ensure_pip(["vllm==0.31.0", "mineru-vl-utils"])
+            mock_pip.assert_called_once()
+            self.assertEqual(mock_pip.call_args[0][0][-1], "mineru-vl-utils")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -104,6 +104,35 @@ class Run(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.main()
 
+    def test_batch_adapter_uses_chunk_size_and_preserves_manifest_order(self):
+        seen_batches = []
+
+        class BatchFake:
+            kind = 'batch-fake'
+            chunk_size = 2
+
+            def __init__(self, cfg):
+                self.cfg = cfg
+
+            def settings(self):
+                return {'fake': True}
+
+            def read_many(self, paths):
+                seen_batches.append([p.name for p in paths])
+                return [('raw', 'text', [], (10, 10), {'prompt_tokens': 1, 'completion_tokens': 1}, 'stop')
+                        for _ in paths]
+
+        cfg = json.loads((self.root / 'prepared.json').read_text())
+        cfg['adapter'] = 'batch-fake'
+        (self.root / 'prepared.json').write_text(json.dumps(cfg))
+        R.ADAPTERS['batch-fake'] = BatchFake
+        try:
+            self.main()
+        finally:
+            del R.ADAPTERS['batch-fake']
+        # Pilot ran first (3 rows, chunk_size=2 -> [2, 1]), then remaining p3/p4/p5 in manifest order -> [p3, p4], [p5]
+        self.assertEqual(seen_batches[-2:], [['p3.jpg', 'p4.jpg'], ['p5.jpg']])
+
 
 if __name__ == '__main__':
     unittest.main()

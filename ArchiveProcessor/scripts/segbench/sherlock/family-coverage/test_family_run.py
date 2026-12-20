@@ -259,6 +259,91 @@ class EndToEnd(unittest.TestCase):
             self.assertEqual(contract['settings']['family_parse_sha256'],
                              hashlib.sha256(Path(F.P.__file__).read_bytes()).hexdigest())
 
+    def test_gpu_vram_auto_scaling_and_contract_preservation(self):
+        # T4 (16 GB): keeps card conservative max_num_seqs and 0.85 util
+        ov_cfg = {'snapshot': '/nonexistent', 'weight_limit_bytes': 2_000_000_000,
+                  'vllm': {'gdn_prefill_backend': 'triton', 'max_num_seqs': 3}}
+        e_t4 = F.engine_kwargs(ov_cfg, vram_gb=15.0)
+        self.assertEqual((e_t4['max_num_seqs'], e_t4['gpu_memory_utilization']), (3, 0.85))
+
+        # L4 (24 GB): GDN 2 GB -> 16, standard 2 GB -> 24, util -> 0.90
+        e_l4_ov = F.engine_kwargs(ov_cfg, vram_gb=22.5)
+        self.assertEqual((e_l4_ov['max_num_seqs'], e_l4_ov['gpu_memory_utilization']), (16, 0.90))
+        pad_cfg = {'snapshot': '/nonexistent', 'weight_limit_bytes': 3_000_000_000, 'vllm': {'max_num_seqs': 8}}
+        e_l4_pad = F.engine_kwargs(pad_cfg, vram_gb=22.5)
+        self.assertEqual((e_l4_pad['max_num_seqs'], e_l4_pad['gpu_memory_utilization']), (24, 0.90))
+
+        # L40S (48 GB): conservative mid-tier bucket (32 standard / 24 GDN)
+        e_48_pad = F.engine_kwargs(pad_cfg, vram_gb=45.0)
+        self.assertEqual((e_48_pad['max_num_seqs'], e_48_pad['gpu_memory_utilization']), (32, 0.90))
+        e_48_ov = F.engine_kwargs(ov_cfg, vram_gb=45.0)
+        self.assertEqual((e_48_ov['max_num_seqs'], e_48_ov['gpu_memory_utilization']), (24, 0.90))
+
+        # A100 (80 GB) / G4 (96 GB): standard <= 10.5 GB -> 64, GDN <= 10.5 GB -> 32
+        e_a100_pad = F.engine_kwargs(pad_cfg, vram_gb=80.0)
+        self.assertEqual((e_a100_pad['max_num_seqs'], e_a100_pad['gpu_memory_utilization']), (64, 0.90))
+        e_g4_ov = F.engine_kwargs(ov_cfg, vram_gb=96.0)
+        self.assertEqual((e_g4_ov['max_num_seqs'], e_g4_ov['gpu_memory_utilization']), (32, 0.90))
+
+        # Explicit gpu_memory_utilization and max_num_seqs_fixed are honored
+        fixed_cfg = {'snapshot': '/nonexistent', 'weight_limit_bytes': 2_000_000_000,
+                     'vllm': {'max_num_seqs': 4, 'max_num_seqs_fixed': True, 'gpu_memory_utilization': 0.77}}
+        e_fixed = F.engine_kwargs(fixed_cfg, vram_gb=80.0)
+        self.assertEqual((e_fixed['max_num_seqs'], e_fixed['gpu_memory_utilization']), (4, 0.77))
+        self.assertNotIn('max_num_seqs_fixed', e_fixed)
+
+        # Contract binding via Vllm.__init__: adopts bound values when they fit current GPU,
+        # and refuses to force an A100 64-seq contract onto a 15 GB T4 (fail closed in boxes_run).
+        from unittest.mock import patch
+        import types
+        fake_vllm_mod = types.SimpleNamespace(LLM=lambda **kw: FakeLLM(), SamplingParams=lambda **kw: kw)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            full_cfg = {'key': 'ov', 'model': 'm', 'revision': 'r', 'snapshot': '/nonexistent',
+                        'adapter': 'vllm', 'mode': 'chat', 'prompt': 'p', 'reduce': 'plain',
+                        'weight_limit_bytes': 2_000_000_000,
+                        'vllm': {'gdn_prefill_backend': 'triton', 'max_num_seqs': 3}}
+            (root / 'cache-contract.json').write_text(json.dumps({
+                'settings': {'engine': {'max_num_seqs': 16, 'gpu_memory_utilization': 0.90}}
+            }))
+            old = os.environ.get('SESSION_ROOT')
+            os.environ['SESSION_ROOT'] = str(root)
+            try:
+                with patch.dict(sys.modules, {'vllm': fake_vllm_mod}):
+                    # Resuming 16-seq L4 contract on 80 GB A100 safely adopts 16 (<= 32)
+                    with patch.object(F, '_detect_gpu_vram_gb', return_value=80.0):
+                        v_ok = F.Vllm(full_cfg)
+                    self.assertEqual((v_ok.engine['max_num_seqs'], v_ok.engine['gpu_memory_utilization']), (16, 0.90))
+                    self.assertEqual(v_ok.chunk_size, 32)
+
+                    # Resuming 16-seq contract on 15 GB T4 MUST NOT force 16 onto T4 (stays at 3)
+                    with patch.object(F, '_detect_gpu_vram_gb', return_value=15.0):
+                        v_t4 = F.Vllm(full_cfg)
+                    self.assertEqual((v_t4.engine['max_num_seqs'], v_t4.engine['gpu_memory_utilization']), (3, 0.85))
+                    self.assertLessEqual(v_t4.chunk_size, 64)
+
+                # Fresh A100 run caps chunk_size at 64
+                (root / 'cache-contract.json').unlink()
+                with patch.dict(sys.modules, {'vllm': fake_vllm_mod}), \
+                     patch.object(F, '_detect_gpu_vram_gb', return_value=80.0):
+                    v_fresh = F.Vllm(full_cfg)
+                self.assertEqual((v_fresh.engine['max_num_seqs'], v_fresh.chunk_size), (32, 64))
+            finally:
+                if old is None:
+                    os.environ.pop('SESSION_ROOT', None)
+                else:
+                    os.environ['SESSION_ROOT'] = old
+
+        # load_image(keep_image=False) drops PIL bitmap while preserving data URL and size
+        with tempfile.TemporaryDirectory() as td:
+            from PIL import Image
+            img_p = Path(td) / 'p.jpg'
+            Image.new('RGB', (40, 20), (10, 20, 30)).save(img_p, format='JPEG')
+            im, url, sz = F.load_image(img_p, keep_image=False)
+            self.assertIsNone(im)
+            self.assertTrue(url.startswith('data:image/jpeg;base64,'))
+            self.assertEqual(sz, (40, 20))
+
 
 if __name__ == '__main__':
     unittest.main()

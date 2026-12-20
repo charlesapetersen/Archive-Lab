@@ -13,6 +13,7 @@ Environment variables:
 from __future__ import annotations
 
 import hashlib
+import importlib.metadata
 import json
 import os
 import re
@@ -63,6 +64,58 @@ def pack_type(pdir: Path) -> tuple[str, dict]:
     return ptype, meta
 
 
+_SIMPLE_PIP_RE = re.compile(r"^([A-Za-z0-9_.-]+)(?:(==|>=)([0-9]+(?:\.[0-9]+)*))?$")
+
+
+def _parse_ver_cmp(installed: str, op: str, want: str) -> bool:
+    """Compare installed version against exact/lower-bound spec safely (handles pre-releases, mixed lengths, +local)."""
+    try:
+        from packaging.version import Version  # noqa: PLC0415
+
+        vi = Version(installed)
+        vw = Version(want)
+        if op == "==":
+            # Treat local build tags (e.g. 0.31.0+cu126) as matching 0.31.0 when want has no local tag.
+            return vi == vw or (vw.local is None and vi.public == vw.public)
+        return vi >= vw
+    except Exception:  # noqa: BLE001
+        pass
+    # Conservative fallback without packaging: reject pre-releases (a/b/rc/dev) on >=
+    base_inst = installed.strip().split("+", 1)[0]
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)*", base_inst):
+        return op == "==" and installed.strip() == want.strip()
+    ti = [int(x) for x in base_inst.split(".")]
+    tw = [int(x) for x in want.strip().split(".")]
+    n = max(len(ti), len(tw))
+    ti.extend([0] * (n - len(ti)))
+    tw.extend([0] * (n - len(tw)))
+    return ti == tw if op == "==" else ti >= tw
+
+
+def _pkg_satisfied(spec: str) -> bool:
+    """Return True if a simple pip requirement (pkg, pkg==X, pkg>=X) is already satisfied."""
+    m = _SIMPLE_PIP_RE.match(spec.strip())
+    if not m:
+        return False
+    name, op, want = m.groups()
+    try:
+        installed = importlib.metadata.version(name)
+    except importlib.metadata.PackageNotFoundError:
+        return False
+    if op is None:
+        return True
+    return _parse_ver_cmp(installed, op, want)
+
+
+def _ensure_pip(specs: list[str]) -> None:
+    """Install only pip requirements not already satisfied in this Python environment (fast on warm VMs)."""
+    missing = [s for s in specs if not _pkg_satisfied(s)]
+    if not missing:
+        print(f"Deps already installed (skipping pip): {', '.join(specs)}", flush=True)
+        return
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", *missing])
+
+
 def install_deps(selected_packs: list[str]) -> None:
     need_vllm = False
     need_mineru = False
@@ -87,26 +140,22 @@ def install_deps(selected_packs: list[str]) -> None:
             pass
 
     if need_note_vlm:
-        subprocess.check_call(
-            [sys.executable, "-m", "pip", "install", "-q", "transformers>=4.49", "peft", "accelerate", "qwen-vl-utils", "pillow"]
-        )
+        _ensure_pip(["transformers>=4.49", "peft", "accelerate", "qwen-vl-utils", "pillow"])
         print("note-link-vlm deps ready.", flush=True)
 
     if need_vllm:
-        subprocess.check_call(
-            [sys.executable, "-m", "pip", "install", "-q", f"vllm=={VLLM_VERSION}", "huggingface_hub", "pillow"]
-        )
+        _ensure_pip([f"vllm=={VLLM_VERSION}", "huggingface_hub", "pillow"])
         if need_peft:
-            subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "peft", "accelerate"])
+            _ensure_pip(["peft", "accelerate"])
         if need_mineru:
-            subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "mineru-vl-utils"])
+            _ensure_pip(["mineru-vl-utils"])
         import torch  # noqa: PLC0415
         import vllm  # noqa: PLC0415
 
         print("vLLM ready:", vllm.__version__, "torch:", torch.__version__, "cuda:", torch.cuda.is_available(), flush=True)
 
     if need_yolo:
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "ultralytics", "pillow"])
+        _ensure_pip(["ultralytics", "pillow"])
         import ultralytics  # noqa: PLC0415
 
         print("Ultralytics ready:", ultralytics.__version__, flush=True)
@@ -243,8 +292,9 @@ def run_vllm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
     print(f"Validated vllm-ocr-ext pack: {summary}", flush=True)
 
     meta = json.loads((pack_dir / "pack-type.json").read_text(encoding="utf-8")) if (pack_dir / "pack-type.json").is_file() else {}
-    for pkg in meta.get("extra_pip") or []:
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", str(pkg)])
+    extra_pip = [str(pkg) for pkg in (meta.get("extra_pip") or []) if str(pkg).strip()]
+    if extra_pip:
+        _ensure_pip(extra_pip)
 
     runners = Path("/content/runners") / pack_dir.name
     if runners.exists():

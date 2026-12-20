@@ -223,7 +223,7 @@ def run_rows(adapter, rows, root, out, cfg, label):
         if hashlib.sha256(image_path(r, root).read_bytes()).hexdigest() != r['sha256']:
             raise ValueError('image changed: ' + r['id'])
     statuses = []
-    chunk = 32 if hasattr(adapter, 'read_many') else 1
+    chunk = max(1, int(getattr(adapter, 'chunk_size', 32))) if hasattr(adapter, 'read_many') else 1
     for i in range(0, len(todo), chunk):
         part = todo[i:i + chunk]
         t = time.time()

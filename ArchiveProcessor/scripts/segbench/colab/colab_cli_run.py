@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import contextmanager
 from contextvars import ContextVar
 import fcntl
@@ -56,6 +57,7 @@ DEFAULT_DRIVE_ROOT = "/content/drive/MyDrive/ArchiveSuite-Colab"
 VALID_GPUS = ("L4", "A100", "H100", "T4", "G4", "none")
 SINGLE_SHAPE_GPUS = {"L4", "G4"}
 CHUNK_BYTES = 4 * 1024 * 1024  # 4 MiB chunks keep base64 JSON Contents API uploads/downloads reliable.
+UPLOAD_MAX_WORKERS = 3         # Concurrent Contents-API chunk uploads (gentle on proxy, ~12 MiB peak disk).
 EXEC_UPLOAD_BYTES = 4 * 1024 * 1024  # Bound each base64-encoded kernel message.
 EXEC_ERROR_TAIL_CHARS = 4096  # Per output stream.
 UPLOAD_SETTLE_S = 5
@@ -585,71 +587,145 @@ print({success_marker!r}, target, flush=True)
         raise RuntimeError(f"Remote extraction to {destination / pack_name} failed:\n{proc.stdout}\n{proc.stderr}")
 
 
+def _stream_tar_upload(
+    colab_bin: str,
+    session: str,
+    src_dir: Path,
+    arcname: str,
+    prefix: str,
+    slug: str,
+    tar_mode: str,
+    dest_parent: Path,
+    ok_marker: str,
+    *,
+    label: str,
+    tar_filter=None,
+    max_workers: int = UPLOAD_MAX_WORKERS,
+) -> None:
+    """Stream a tar archive into 4 MiB chunks and upload them to a Colab session.
+
+    Probes chunk 0 synchronously to verify Contents-API upload support; if supported,
+    uploads remaining chunks concurrently (up to `max_workers` in flight, bounded memory/disk).
+    Falls back cleanly to serialized kernel-exec upload if Contents API returns 404.
+    """
+    tar_ext = ".tar.gz" if "gz" in tar_mode else ".tar"
+    with tempfile.TemporaryDirectory(prefix=f"colab-upload-{prefix}-") as tmpdir:
+        chunk_names: list[str] = []
+        total_bytes = 0
+        buf = bytearray()
+        state_lock = threading.Lock()
+        exec_lock = threading.Lock()
+        use_contents_api = True
+        warned_404 = False
+        upload_failed = False
+        in_flight: list[Future[None]] = []
+        workers = max(1, int(max_workers))
+
+        def upload_one(chunk_name: str, data: bytes) -> None:
+            nonlocal use_contents_api, warned_404, upload_failed
+            chunk_local = Path(tmpdir) / chunk_name
+            try:
+                for attempt in range(4):
+                    try:
+                        with state_lock:
+                            try_contents = use_contents_api
+                        if try_contents:
+                            chunk_local.write_bytes(data)
+                            ok = upload_chunk_via_contents(colab_bin, session, chunk_local)
+                            if not ok:
+                                with state_lock:
+                                    use_contents_api = False
+                                    if not warned_404:
+                                        warned_404 = True
+                                        print(
+                                            "Colab Contents upload returned 404. Sending remaining chunks through the kernel.",
+                                            flush=True,
+                                        )
+                                try_contents = False
+                        if not try_contents:
+                            with exec_lock:
+                                upload_chunk_via_exec(colab_bin, session, chunk_name, data)
+                        return
+                    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                        if attempt == 3:
+                            with state_lock:
+                                upload_failed = True
+                            raise
+                        time.sleep(5 * (attempt + 1))
+            finally:
+                chunk_local.unlink(missing_ok=True)
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            def drain_oldest() -> None:
+                if in_flight:
+                    in_flight.pop(0).result()
+
+            def flush_chunk(data: bytes) -> None:
+                nonlocal total_bytes
+                idx = len(chunk_names)
+                chunk_name = f"_{prefix}_{slug}_{idx:04d}.part"
+                chunk_names.append(chunk_name)
+                total_bytes += len(data)
+                with state_lock:
+                    contents_ok = use_contents_api
+                # Probe chunk 0 synchronously (and keep kernel-exec fallback serialized).
+                if idx == 0 or not contents_ok or workers == 1:
+                    while in_flight:
+                        drain_oldest()
+                    upload_one(chunk_name, data)
+                else:
+                    while len(in_flight) >= workers:
+                        drain_oldest()
+                    in_flight.append(pool.submit(upload_one, chunk_name, data))
+
+            class _ChunkStream:
+                def write(self, b: bytes) -> int:
+                    with state_lock:
+                        failed = upload_failed
+                    if failed:
+                        return len(b)
+                    buf.extend(b)
+                    while len(buf) >= CHUNK_BYTES:
+                        flush_chunk(bytes(buf[:CHUNK_BYTES]))
+                        del buf[:CHUNK_BYTES]
+                    return len(b)
+
+            try:
+                with tarfile.open(fileobj=_ChunkStream(), mode=tar_mode) as tf:
+                    if tar_filter is not None:
+                        tf.add(src_dir, arcname=arcname, filter=tar_filter)
+                    else:
+                        tf.add(src_dir, arcname=arcname)
+                with state_lock:
+                    failed = upload_failed
+                if not failed and (buf or not chunk_names):
+                    flush_chunk(bytes(buf))
+                    buf.clear()
+                while in_flight:
+                    drain_oldest()
+            except BaseException:
+                for fut in in_flight:
+                    fut.cancel()
+                raise
+
+        print(f"Uploaded {label}{total_bytes / 1e6:.1f} MB in {len(chunk_names)} chunk(s)", flush=True)
+        extract_uploaded_chunks(
+            colab_bin, session, chunk_names, f"{Path(tmpdir).name}{tar_ext}",
+            dest_parent, arcname, ok_marker,
+        )
+
+
 def upload_pack_to_session(colab_bin: str, session: str, dest: Path, pack_name: str, drive_root: str) -> None:
     local_pack = dest / "packs" / pack_name
     if not local_pack.is_dir():
         raise SystemExit(f"ERROR: Staged pack folder not found: {local_pack}")
 
     slug = sanitize_session(pack_name, "pk")
-    with tempfile.TemporaryDirectory(prefix="colab-upload-") as tmpdir:
-        chunk_names: list[str] = []
-        total_bytes = 0
-        buf = bytearray()
-        use_contents_api = True
-        upload_failed = False
-
-        def flush_chunk(data: bytes) -> None:
-            nonlocal total_bytes, use_contents_api, upload_failed
-            idx = len(chunk_names)
-            chunk_name = f"_up_{slug}_{idx:04d}.part"
-            chunk_local = Path(tmpdir) / chunk_name
-            if use_contents_api:
-                chunk_local.write_bytes(data)
-            try:
-                for attempt in range(4):
-                    try:
-                        if use_contents_api:
-                            use_contents_api = upload_chunk_via_contents(colab_bin, session, chunk_local)
-                            if not use_contents_api:
-                                # The CLI uses server-relative Contents paths. exec starts the kernel
-                                # and writes to the absolute /content path the extractor reads.
-                                print("Colab Contents upload returned 404. Sending remaining chunks through the kernel.",
-                                      flush=True)
-                        if not use_contents_api:
-                            upload_chunk_via_exec(colab_bin, session, chunk_name, data)
-                        break
-                    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
-                        if attempt == 3:
-                            upload_failed = True
-                            raise
-                        time.sleep(5 * (attempt + 1))
-            finally:
-                chunk_local.unlink(missing_ok=True)
-            chunk_names.append(chunk_name)
-            total_bytes += len(data)
-
-        class _ChunkStream:
-            def write(self, b: bytes) -> int:
-                if upload_failed:
-                    return len(b)
-                buf.extend(b)
-                while len(buf) >= CHUNK_BYTES:
-                    flush_chunk(bytes(buf[:CHUNK_BYTES]))
-                    del buf[:CHUNK_BYTES]
-                return len(b)
-
-        # Stream an uncompressed tar directly into 4 MiB chunks (peak temp disk = 4 MiB, fast for JPEGs).
-        with tarfile.open(fileobj=_ChunkStream(), mode="w|") as tf:
-            tf.add(local_pack, arcname=pack_name)
-        if not upload_failed and (buf or not chunk_names):
-            flush_chunk(bytes(buf))
-            buf.clear()
-        print(f"Uploaded {total_bytes / 1e6:.1f} MB in {len(chunk_names)} chunk(s)", flush=True)
-
-        extract_uploaded_chunks(
-            colab_bin, session, chunk_names, f"{Path(tmpdir).name}.tar",
-            Path(drive_root) / "packs", pack_name, "UPLOAD_EXTRACT_OK",
-        )
+    # Stream an uncompressed tar directly into 4 MiB chunks (fast for JPEGs; parallel Contents-API uploads).
+    _stream_tar_upload(
+        colab_bin, session, local_pack, pack_name, "up", slug, "w|",
+        Path(drive_root) / "packs", "UPLOAD_EXTRACT_OK", label="",
+    )
 
 
 def upload_results_to_session(colab_bin: str, session: str, dest: Path, pack_name: str, drive_root: str) -> None:
@@ -658,66 +734,18 @@ def upload_results_to_session(colab_bin: str, session: str, dest: Path, pack_nam
     if not local_results.is_dir():
         return
 
+    def _upload_filter(ti: tarfile.TarInfo) -> tarfile.TarInfo | None:
+        base = Path(ti.name).name
+        if base.endswith((".snap.tmp", ".part")):
+            return None
+        return ti
+
     slug = sanitize_session(pack_name, "ur")
-    with tempfile.TemporaryDirectory(prefix="colab-upload-res-") as tmpdir:
-        chunk_names: list[str] = []
-        total_bytes = 0
-        buf = bytearray()
-        use_contents_api = True
-        upload_failed = False
-
-        def flush_chunk(data: bytes) -> None:
-            nonlocal total_bytes, use_contents_api, upload_failed
-            idx = len(chunk_names)
-            chunk_name = f"_ur_{slug}_{idx:04d}.part"
-            chunk_local = Path(tmpdir) / chunk_name
-            if use_contents_api:
-                chunk_local.write_bytes(data)
-            try:
-                for attempt in range(4):
-                    try:
-                        if use_contents_api:
-                            use_contents_api = upload_chunk_via_contents(colab_bin, session, chunk_local)
-                        if not use_contents_api:
-                            upload_chunk_via_exec(colab_bin, session, chunk_name, data)
-                        break
-                    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
-                        if attempt == 3:
-                            upload_failed = True
-                            raise
-                        time.sleep(5 * (attempt + 1))
-            finally:
-                chunk_local.unlink(missing_ok=True)
-            chunk_names.append(chunk_name)
-            total_bytes += len(data)
-
-        class _ChunkStream:
-            def write(self, b: bytes) -> int:
-                if upload_failed:
-                    return len(b)
-                buf.extend(b)
-                while len(buf) >= CHUNK_BYTES:
-                    flush_chunk(bytes(buf[:CHUNK_BYTES]))
-                    del buf[:CHUNK_BYTES]
-                return len(b)
-
-        def _upload_filter(ti: tarfile.TarInfo) -> tarfile.TarInfo | None:
-            base = Path(ti.name).name
-            if base.endswith((".snap.tmp", ".part")):
-                return None
-            return ti
-
-        with tarfile.open(fileobj=_ChunkStream(), mode="w|gz") as tf:
-            tf.add(local_results, arcname=pack_name, filter=_upload_filter)
-        if not upload_failed and (buf or not chunk_names):
-            flush_chunk(bytes(buf))
-            buf.clear()
-        print(f"Uploaded resume results {total_bytes / 1e6:.1f} MB in {len(chunk_names)} chunk(s)", flush=True)
-
-        extract_uploaded_chunks(
-            colab_bin, session, chunk_names, f"{Path(tmpdir).name}.tar.gz",
-            Path(drive_root) / "results", pack_name, "UPLOAD_RESULTS_OK",
-        )
+    _stream_tar_upload(
+        colab_bin, session, local_results, pack_name, "ur", slug, "w|gz",
+        Path(drive_root) / "results", "UPLOAD_RESULTS_OK",
+        label="resume results ", tar_filter=_upload_filter,
+    )
 
 
 def download_results_from_session(

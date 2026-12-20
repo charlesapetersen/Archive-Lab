@@ -22,6 +22,7 @@ written. A batch that raises is read again page by page; a page that still raise
 scores 0, and the run goes on (one bad page does not cost the model its set), unless the engine itself failed
 (one_by_one): then the run stops, and a resubmitted run reads those pages again.
 """
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import base64
 import hashlib
@@ -29,6 +30,7 @@ import importlib
 import io
 import json
 import os
+import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -60,21 +62,28 @@ def model_len(snapshot):
     return min([MAX_MODEL_LEN] + found)
 
 
-def load_image(path, max_side=None, upscale=False):
-    """The page as PIL RGB and as the URL the chat message carries: the file's own bytes, or a PNG of the image
-    scaled so its longest side is max_side (down only, unless upscale: olmOCR renders every page to 1,288 px)."""
+def load_image(path, max_side=None, upscale=False, *, keep_image=True):
+    """The page as PIL RGB (or None when keep_image=False) and as the URL the chat message carries: the file's own
+    bytes, or a PNG of the image scaled so its longest side is max_side (down only, unless upscale: olmOCR renders
+    every page to 1,288 px)."""
     from PIL import Image
     data = Path(path).read_bytes()
     with Image.open(io.BytesIO(data)) as source:
         mime = Image.MIME.get(source.format, 'image/jpeg')
-        im = source.convert('RGB')
-    size = im.size
-    if max_side and (max(size) > max_side or (upscale and max(size) < max_side)):
+        size = source.size
+        needs_resize = bool(max_side and (max(size) > max_side or (upscale and max(size) < max_side)))
+        if needs_resize or keep_image:
+            im = source.convert('RGB')
+        else:
+            im = None
+    if needs_resize:
         k = max_side / max(size)
         im = im.resize((max(1, round(size[0] * k)), max(1, round(size[1] * k))), Image.LANCZOS)
         buf = io.BytesIO()
         im.save(buf, format='PNG')
         url = 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
+        if not keep_image:
+            im = None
     else:
         url = f'data:{mime};base64,' + base64.b64encode(data).decode()
     return im, url, size
@@ -98,14 +107,109 @@ def messages(cfg, url):
     return [user]
 
 
-def engine_kwargs(cfg):
-    """LLM() arguments: the open sweep's limits, then the card's own (`vllm`). A logits processor is named
-    'module:Class' and imported here."""
+def _detect_gpu_vram_gb():
+    """Return total VRAM in GiB of GPU 0 via nvidia-smi (avoids initializing a CUDA context in the parent process)."""
+    try:
+        out = subprocess.check_output(
+            ['nvidia-smi', '--query-gpu=memory.total', '--format=csv,noheader,nounits'],
+            text=True, stderr=subprocess.DEVNULL, timeout=10,
+        ).strip()
+        first = out.splitlines()[0].strip() if out else ''
+        if first:
+            return float(first) / 1024.0
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def _snapshot_weight_gb(cfg):
+    """Estimate model weight footprint in GB from snapshot files (prefers .safetensors to avoid double-counting .bin)."""
+    snap = cfg.get('snapshot')
+    if snap:
+        p = Path(snap)
+        if p.is_dir():
+            st = [f for f in p.rglob('*.safetensors') if f.is_file()]
+            files = st if st else [f for f in p.rglob('*') if f.is_file() and f.suffix.lower() in ('.bin', '.pt', '.pth')]
+            total = sum(f.stat().st_size for f in files)
+            if total > 0:
+                return total / 1e9
+    limit = cfg.get('weight_limit_bytes')
+    if isinstance(limit, (int, float)) and limit > 0:
+        return float(limit) / 1e9
+    return 0.0
+
+
+def _existing_contract_engine():
+    """Return recorded engine dict from sweep-contract.json or cache-contract.json in SESSION_ROOT, if present."""
+    sr = os.environ.get('SESSION_ROOT')
+    if not sr:
+        return None
+    root = Path(sr)
+    for name in ('sweep-contract.json', 'cache-contract.json'):
+        p = root / name
+        if p.is_file():
+            try:
+                data = json.loads(p.read_text())
+                eng = (data.get('settings') or {}).get('engine')
+                if isinstance(eng, dict):
+                    return eng
+            except (OSError, ValueError):
+                pass
+    return None
+
+
+def _scaled_engine_tuning(cfg, base_max_seqs, base_util, vram_gb, *, explicit_util=False, is_gdn=False):
+    """Auto-scale max_num_seqs and gpu_memory_utilization upward on L4/L40S/A100/G4/H100 while keeping T4 safe."""
+    if vram_gb is None or vram_gb < 20.0:
+        return base_max_seqs, base_util
+    wt_gb = _snapshot_weight_gb(cfg)
+    util = base_util if explicit_util else max(base_util, 0.90)
+    if vram_gb >= 70.0:  # A100 80 GB / G4 96 GB / H100 80 GB
+        if is_gdn:
+            target = 32 if (0 < wt_gb <= 10.5) else 16
+        elif 0 < wt_gb <= 10.5:
+            target = 64
+        elif 0 < wt_gb <= 25.0:
+            target = 32
+        else:
+            target = 16
+    elif vram_gb >= 40.0:  # L40S 48 GB / A6000 48 GB
+        if is_gdn:
+            target = 24 if (0 < wt_gb <= 10.5) else base_max_seqs
+        elif 0 < wt_gb <= 10.5:
+            target = 32
+        elif 0 < wt_gb <= 25.0:
+            target = 16
+        else:
+            target = base_max_seqs
+    else:  # 20–40 GiB (L4 24 GB)
+        if is_gdn:
+            target = 16 if (0 < wt_gb <= 10.5) else base_max_seqs
+        elif 0 < wt_gb <= 5.5:
+            target = 24
+        elif 0 < wt_gb <= 10.5:
+            target = 16
+        else:
+            target = base_max_seqs
+    return max(base_max_seqs, target), util
+
+
+def engine_kwargs(cfg, *, vram_gb=None):
+    """LLM() arguments: the open sweep's limits, then the card's own (`vllm`), optionally scaled up for high-VRAM GPUs.
+    A logits processor is named 'module:Class' and imported here."""
     v = dict(cfg.get('vllm') or {})
+    explicit_util = 'gpu_memory_utilization' in v
+    is_gdn = bool(v.get('gdn_prefill_backend'))
     kw = {'model': cfg['snapshot'], 'limit_mm_per_prompt': {'image': 1}, 'seed': 0, 'max_num_seqs': 16,
           'max_model_len': model_len(cfg['snapshot']), 'gpu_memory_utilization': 0.85}
     procs = v.pop('logits_processors', None)
     kw.update(v)
+    if vram_gb is not None and not v.get('max_num_seqs_fixed'):
+        kw['max_num_seqs'], kw['gpu_memory_utilization'] = _scaled_engine_tuning(
+            cfg, int(kw['max_num_seqs']), float(kw['gpu_memory_utilization']), vram_gb,
+            explicit_util=explicit_util, is_gdn=is_gdn,
+        )
+    kw.pop('max_num_seqs_fixed', None)
     if procs:
         kw['logits_processors'] = [getattr(importlib.import_module(p.split(':')[0]), p.split(':')[1]) for p in procs]
     return kw
@@ -161,7 +265,20 @@ class Vllm:
         # Spawned, not forked: a forked engine deadlocked in boxes_run's granite route (job 50536486).
         os.environ.setdefault('VLLM_WORKER_MULTIPROC_METHOD', 'spawn')
         self.cfg, self.reduce = cfg, P.REDUCE[cfg['reduce']]
-        self.engine = engine_kwargs(cfg)
+        vram_gb = None if llm is not None else _detect_gpu_vram_gb()
+        self.engine = engine_kwargs(cfg, vram_gb=vram_gb)
+        bound_engine = None if llm is not None else _existing_contract_engine()
+        if bound_engine is not None:
+            # Only adopt bound max_num_seqs / util when they fit within this GPU's safe ceiling
+            # (prevents forcing A100's 64 seqs onto a 16 GB T4; mismatch then fails closed in boxes_run).
+            b_seqs = bound_engine.get('max_num_seqs')
+            b_util = bound_engine.get('gpu_memory_utilization')
+            if (isinstance(b_seqs, int) and b_seqs <= int(self.engine['max_num_seqs'])
+                    and isinstance(b_util, (int, float)) and float(b_util) <= float(self.engine['gpu_memory_utilization'])):
+                self.engine['max_num_seqs'] = b_seqs
+                self.engine['gpu_memory_utilization'] = float(b_util)
+        # Cap chunk_size at 64 so host RAM and disconnect blast radius stay bounded.
+        self.chunk_size = min(64, max(32, int(self.engine.get('max_num_seqs', 16)) * 2))
         self.sampling = sampling_kwargs(cfg)
         if self.engine.get('logits_processors'):
             v1_runner()
@@ -208,7 +325,14 @@ class Vllm:
         return c.text, text, boxes, size, usage, finish
 
     def read_many(self, paths):
-        pages = [load_image(p, self.cfg.get('max_side'), self.cfg.get('upscale')) for p in paths]
+        max_side, upscale = self.cfg.get('max_side'), self.cfg.get('upscale')
+        # In chat mode _generate() only sends the data URL, so drop the decoded PIL bitmap to keep host RAM low.
+        keep_image = self.cfg.get('mode') != 'chat'
+        if len(paths) > 1:
+            with ThreadPoolExecutor(max_workers=min(8, len(paths))) as pool:
+                pages = list(pool.map(lambda p: load_image(p, max_side, upscale, keep_image=keep_image), paths))
+        else:
+            pages = [load_image(p, max_side, upscale, keep_image=keep_image) for p in paths]
         try:  # every record built before any is yielded, so a failure part-way never repeats a page
             done = [self._record(out, size) for out, (_, _, size) in zip(self._generate(pages), pages, strict=True)]
         except Exception:  # noqa: BLE001  read again one at a time, so only the page that fails is lost
