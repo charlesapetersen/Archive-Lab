@@ -187,7 +187,15 @@ def build(args: argparse.Namespace) -> int:
     if not isinstance(cands, list) or not cands:
         raise SystemExit('candidates must be a non-empty list')
     shutil.copyfile(args.candidates, source / 'candidates.json')
-    (source / 'pack-type.json').write_text('{"pack_type":"vllm-ocr-ext"}\n', encoding='utf-8')
+    pack_type = getattr(args, 'pack_type', 'vllm-ocr-ext') or 'vllm-ocr-ext'
+    (source / 'pack-type.json').write_text(json.dumps({'pack_type': pack_type}) + '\n', encoding='utf-8')
+    ext_runners = {
+        'surya-ocr-ext': 'surya_ocr_ext_run.py',
+        'peft-vlm-ocr-ext': 'peft_vlm_ocr_ext_run.py',
+    }
+    if pack_type in ext_runners:
+        rname = ext_runners[pack_type]
+        shutil.copyfile(HERE.parent / 'colab' / rname, source / rname)
     jsonl(source / 'ext_manifest.jsonl', remote)
     jsonl(source / 'pilot3.jsonl', pilot)
     (work / MANIFEST.name).write_bytes(b''.join(line for line, _ in selected))
@@ -545,6 +553,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument('name')
     b.add_argument('--strata', required=True)
     b.add_argument('--candidates', required=True)
+    b.add_argument('--pack-type', default='vllm-ocr-ext', choices=['vllm-ocr-ext', 'surya-ocr-ext', 'peft-vlm-ocr-ext'])
     b.add_argument('--pilot', action='append')
     b.add_argument('--search', action='append')
     b.add_argument('--work')
