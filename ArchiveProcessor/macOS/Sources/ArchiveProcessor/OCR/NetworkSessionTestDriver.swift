@@ -1,7 +1,12 @@
 #if DEBUG // W40.a5: a test driver/contract, compiled out of Release
 import ArchiveCore
+import CoreGraphics
+import CoreText
 import Darwin
 import Foundation
+import PDFKit
+import ProcessorCore
+import VisionOCRKit
 
 /// Headless, no-network regression for request retry/cancellation safety. Every response is injected;
 /// no URLSession request is made. Gated by `NETWORKSESSION_TEST=1` and writes a plain-text report to
@@ -165,6 +170,7 @@ enum NetworkSessionTestDriver {
         }
         await loopbackRefusedFailsFast(check)
         await tagsControllerWriteFailureSurvivesNextEdit(check)
+        await scannedPDFSpending(check)
         let passed = results.allSatisfy { $0.hasPrefix("PASS") }
         let report = (passed ? "ALL PASS\n" : "SOME FAILED\n") + results.joined(separator: "\n") + "\n"
         let outPath = ProcessInfo.processInfo.environment["NETWORKSESSION_TEST_OUT"]
@@ -454,6 +460,206 @@ enum NetworkSessionTestDriver {
             await clean.waitForPendingWrites()
         }
         check("S-062 successful tag-change write leaves controller.note nil", clean.note == nil)
+    }
+
+    private static func makeScratchScanPDF(at url: URL) throws {
+        var box = CGRect(x: 0, y: 0, width: 360, height: 288)
+        guard let pdf = CGContext(url as CFURL, mediaBox: &box, nil),
+              let imgCtx = CGContext(data: nil, width: 900, height: 720, bitsPerComponent: 8, bytesPerRow: 0,
+                                     space: CGColorSpaceCreateDeviceGray(),
+                                     bitmapInfo: CGImageAlphaInfo.none.rawValue) else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        imgCtx.setFillColor(gray: 1, alpha: 1)
+        imgCtx.fill(CGRect(x: 0, y: 0, width: 900, height: 720))
+        let font = CTFontCreateWithName("Times New Roman" as CFString, 48, nil)
+        let attr = NSAttributedString(string: "Annual report of the committee.", attributes: [
+            NSAttributedString.Key(kCTFontAttributeName as String): font,
+            NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(gray: 0, alpha: 1)
+        ])
+        imgCtx.textPosition = CGPoint(x: 60, y: 400)
+        CTLineDraw(CTLineCreateWithAttributedString(attr), imgCtx)
+        guard let image = imgCtx.makeImage() else { throw CocoaError(.fileWriteUnknown) }
+        pdf.beginPDFPage(nil)
+        pdf.draw(image, in: box)
+        pdf.endPDFPage()
+        pdf.closePDF()
+    }
+
+    /// S-384 (`W50.beta3-h-scan-spending`): Scanned PDFs must honor monthly spending approval and paid-request
+    /// accounting across Start, Retry Failed, paid page-kind overrides, and offline readers.
+    private static func scannedPDFSpending(_ check: (String, Bool) -> Void) async {
+        let scratch = FileManager.default.temporaryDirectory
+            .appendingPathComponent("APScannedPDFSpend-\(UUID().uuidString)", isDirectory: true)
+        try? FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: scratch) }
+
+        let storeDir = scratch.appendingPathComponent("settings", isDirectory: true)
+        let pdfDefault = scratch.appendingPathComponent("default.pdf")
+        let pdfOverride = scratch.appendingPathComponent("override.pdf")
+        let pdfOffline = scratch.appendingPathComponent("offline.pdf")
+        do {
+            try FileManager.default.createDirectory(at: storeDir, withIntermediateDirectories: true)
+            try makeScratchScanPDF(at: pdfDefault)
+            try makeScratchScanPDF(at: pdfOverride)
+            try makeScratchScanPDF(at: pdfOffline)
+        } catch {
+            check("S-384 scratch PDFs created", false)
+            return
+        }
+
+        // Configure a scratch SettingsLayerStore with a $1.00 monthly limit that is already exhausted ($1.00 spent).
+        let store = SettingsLayerStore(directory: storeDir)
+        var general = store.general
+        let source = SettingsSource.setByUser(Date())
+        general.set(.moneyHabit, .string(MoneyHabit.perMonth.rawValue), source: source)
+        general.set(.monthCeilingUSD, .double(1.0), source: source)
+        _ = store.replaceGeneral(general)
+        let seedRecord = PaidRequestRecord(id: UUID(), provider: .anthropic, count: 1, estimate: 1.0, basis: .reported)
+        do {
+            try store.beginPaidRequest(seedRecord, runID: UUID(), outputDirectory: scratch, limit: nil)
+        } catch {
+            check("S-384 seeded exhausted monthly balance", false)
+            return
+        }
+        let baselineSpent = store.spentThisMonthUSD()
+        let baselineCount = store.paidRequestsThisMonth().count
+
+        let posts = AttemptCounter()
+        NetworkSession.testTransport = { req in
+            _ = await posts.next()
+            let body = #"{"content":[{"type":"text","text":"Annual report of the committee."}],"stop_reason":"end_turn","usage":{"input_tokens":500,"output_tokens":50}}"#
+            return (Data(body.utf8), response(req, status: 200))
+        }
+        defer { NetworkSession.testTransport = nil }
+
+        let suiteName = ThrowawayDefaults.name("NetworkSessionTestDriver.S384")
+        guard let defaults = UserDefaults(suiteName: suiteName) else { return }
+        defer { ThrowawayDefaults.discard(suiteName) }
+
+        let modelID = LLMModel.anthropicModels.first?.id ?? "claude-sonnet-4-6"
+        let paidTag = ReaderChoice.direct(.anthropic, modelID).tag
+        let standInKey: @MainActor (LLMProvider) -> String? = { provider in
+            provider == .anthropic ? "stand-in-anthropic-key" : nil
+        }
+
+        // 1. Default paid route: Cancel at spending prompt sends 0 POSTs and leaves job queued.
+        var paidSettings = ScannedPDFSettings(readerTag: paidTag)
+        paidSettings.outputMode = .extractText
+        paidSettings.warnDigitalText = false
+        paidSettings.besideOriginal = true
+
+        let proc = ScannedPDFProcessor(defaults: defaults, store: store, apiKeyLookup: standInKey, checkpoints: nil)
+        var sawPrompt: ScannedPDFProcessor.SpendingLimitPrompt?
+        proc.spendingLimitPrompt = { prompt in
+            sawPrompt = prompt
+            return .cancel
+        }
+        proc.add([pdfDefault])
+        proc.start(settings: paidSettings)
+        await proc.waitUntilFinished()
+        let postsAfterCancel = await posts.count()
+        check("S-384 Start with exhausted budget asks before sending and sends 0 POSTs on Cancel",
+              sawPrompt?.isExhausted == true && postsAfterCancel == 0
+              && store.paidRequestsThisMonth().count == baselineCount
+              && proc.jobs.first?.status == .queued)
+
+        // 2. Default paid route without over-limit approval (withinLimit): PaidRequests blocks before wire.
+        proc.spendingLimitPrompt = { _ in .withinLimit }
+        proc.start(settings: paidSettings)
+        await proc.waitUntilFinished()
+        let postsAfterWithin = await posts.count()
+        check("S-384 Start without over-limit approval sends 0 POSTs and stops at monthly spending limit",
+              postsAfterWithin == 0 && store.paidRequestsThisMonth().count == baselineCount
+              && proc.jobs.first?.status == .failed
+              && proc.spendingStopMessage?.contains("monthly spending limit") == true)
+
+        // 3. Retry Failed: Cancel restores failed state with 0 POSTs; Allow Over Limit sends 1 accounted POST.
+        var retryPromptCount = 0
+        proc.spendingLimitPrompt = { _ in
+            retryPromptCount += 1
+            return .cancel
+        }
+        proc.retryFailed(settings: paidSettings)
+        await proc.waitUntilFinished()
+        let postsAfterRetryCancel = await posts.count()
+        check("S-384 Retry Failed asks before sending and restores failed status on Cancel",
+              retryPromptCount == 1 && postsAfterRetryCancel == 0
+              && proc.jobs.first?.status == .failed)
+
+        proc.spendingLimitPrompt = { _ in
+            retryPromptCount += 1
+            return .allowOverLimit
+        }
+        proc.retryFailed(settings: paidSettings)
+        await proc.waitUntilFinished()
+        let postsAfterApproval = await posts.count()
+        let countAfterDefault = store.paidRequestsThisMonth().count
+        let spentAfterDefault = store.spentThisMonthUSD()
+        check("S-384 Retry Failed after approval sends 1 POST and accounts it in the monthly ledger",
+              retryPromptCount == 2 && postsAfterApproval == 1
+              && proc.jobs.first?.status == .succeeded
+              && countAfterDefault == baselineCount + 1
+              && spentAfterDefault > baselineSpent)
+
+        // 4. Paid page-kind override (offline Apple Vision default + paid Sonnet for handwritten).
+        var overrideSettings = ScannedPDFSettings(readerTag: ScannedPDFSettings.builtInReaderTag)
+        overrideSettings.setPageKindReaderTag(paidTag, for: .handwritten)
+        overrideSettings.outputMode = .extractText
+        overrideSettings.warnDigitalText = false
+        overrideSettings.besideOriginal = true
+
+        let overrideProc = ScannedPDFProcessor(
+            defaults: defaults,
+            store: store,
+            apiKeyLookup: standInKey,
+            classifyPage: { _ in .handwritten },
+            checkpoints: nil
+        )
+        var overridePrompt: ScannedPDFProcessor.SpendingLimitPrompt?
+        overrideProc.spendingLimitPrompt = { prompt in
+            overridePrompt = prompt
+            return .withinLimit
+        }
+        overrideProc.add([pdfOverride])
+        overrideProc.start(settings: overrideSettings)
+        await overrideProc.waitUntilFinished()
+        let postsOverrideBlocked = await posts.count()
+        check("S-384 paid page-kind override prompts and sends 0 POSTs without approval",
+              overridePrompt?.hasPaidOverride == true && postsOverrideBlocked == postsAfterApproval
+              && overrideProc.jobs.first?.status == .failed
+              && store.paidRequestsThisMonth().count == countAfterDefault)
+
+        overrideProc.spendingLimitPrompt = { _ in .allowOverLimit }
+        overrideProc.retryFailed(settings: overrideSettings)
+        await overrideProc.waitUntilFinished()
+        let postsOverrideApproved = await posts.count()
+        check("S-384 paid page-kind override sends 1 accounted POST after approval",
+              postsOverrideApproved == postsAfterApproval + 1
+              && overrideProc.jobs.first?.status == .succeeded
+              && store.paidRequestsThisMonth().count == countAfterDefault + 1
+              && store.spentThisMonthUSD() > spentAfterDefault)
+
+        // 5. Offline reader (Apple Vision, no paid overrides) runs freely without prompt or ledger entry.
+        var offlineSettings = ScannedPDFSettings(readerTag: ScannedPDFSettings.builtInReaderTag)
+        offlineSettings.outputMode = .extractText
+        offlineSettings.warnDigitalText = false
+        offlineSettings.besideOriginal = true
+
+        let offlineProc = ScannedPDFProcessor(defaults: defaults, store: store, apiKeyLookup: standInKey, checkpoints: nil)
+        var offlinePrompted = false
+        offlineProc.spendingLimitPrompt = { _ in
+            offlinePrompted = true
+            return .cancel
+        }
+        offlineProc.add([pdfOffline])
+        offlineProc.start(settings: offlineSettings)
+        await offlineProc.waitUntilFinished()
+        let postsAfterOffline = await posts.count()
+        check("S-384 offline Apple Vision reader succeeds with exhausted budget, no prompt, and 0 POSTs",
+              !offlinePrompted && postsAfterOffline == postsOverrideApproved
+              && offlineProc.jobs.first?.status == .succeeded
+              && store.paidRequestsThisMonth().count == countAfterDefault + 1)
     }
 }
 

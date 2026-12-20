@@ -4584,7 +4584,7 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Suspected behaviour:** The APIs settings say runs ask before exceeding the spending limit. Scanned PDFs resolves and invokes direct OCR routes without establishing `PaidRequests.context`. The network layer sends a POST without admission or settlement when that context is absent. The direct paid default and paid kind overrides take the same path.
 - **Observed:** A generated PDF through the real direct Sonnet route sent one intercepted POST and recorded no paid request. The same run sent zero POSTs when the probe explicitly attached a zero-limit spending context.
 - **Verify:** With a scratch settings store and an exhausted monthly balance, process a generated PDF through the actual Scanned PDFs route with a stand-in key and intercepted provider requests. Compare the Start and Retry Failed paths, a paid kind override, and the offline reader. Assert no over-limit request before approval and an accounted request after approval. Use no real credentials or requests.
-- **Status:** Open · W50.beta3-h-scan-spending.
+- **Status:** Fixed · W50.beta3-h-scan-spending (2026-12-19, Gemini Neon Medium; cross-family Codex gpt-6.2-sol review). `ScannedPDFProcessor` now runs pre-run monthly spending checks with approval (`Start Within Limit` / `Allow Over Limit` / `Cancel`) and binds `PaidRequests` + `OpenRouterDataPolicy.denyDataCollection` for every run (Start, Retry Failed, paid page-kind overrides), rechecking "Keep pages on this Mac" before remote dispatch. Covered by 7 new S-384 checks in `NetworkSessionTestDriver` (`scripts/test-network-session.sh`, all 29 PASS).
 
 ### S-385 · Scanned PDFs repeats spread review on resume and can discard completed readings
 

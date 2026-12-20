@@ -11,19 +11,26 @@ import VisionOCRKit
 /// downloaded local model resident through `LocalModelSupervisor.serving.withInstalledStage`, runs optional
 /// `PDFNoteLinkWriter.linkedCandidate`, and reveals outputs in Finder.
 extension ScannedPDFProcessor {
-    convenience init(defaults: UserDefaults = .standard) {
+    convenience init(
+        defaults: UserDefaults = .standard,
+        store: SettingsLayerStore = .shared,
+        apiKeyLookup: @escaping @MainActor (LLMProvider) -> String? = { KeychainHelper.load(account: $0.rawValue) },
+        classifyPage: @escaping PageClassifier = { image in
+            guard let kind = await PageKindClassifier.classify(image),
+                  kind.confidence >= PageKindRouting.minimumConfidence else { return nil }
+            return kind.routingKind
+        },
+        checkpoints: ScannedPDFCheckpointStore? = .standard
+    ) {
         self.init(
             resolveRoute: { tag in
 #if DEBUG
                 if let route = ProcessorUITestConfiguration.scannedPDFSlowReaderRoute { return route }
 #endif
-                return try ScannedPDFReaderRoute.resolve(tag, defaults: defaults).asRunRoute()
+                return try ScannedPDFReaderRoute.resolve(tag, defaults: defaults,
+                                                         apiKeyLookup: apiKeyLookup).asRunRoute()
             },
-            classifyPage: { image in
-                guard let kind = await PageKindClassifier.classify(image),
-                      kind.confidence >= PageKindRouting.minimumConfidence else { return nil }
-                return kind.routingKind
-            },
+            classifyPage: classifyPage,
             pageKindVersion: "\(PageKindModel.bundled?.measured ?? "none")|\(PageKindRouting.minimumConfidence)",
             makeLinker: { settings, control in
                 { staged in
@@ -37,7 +44,10 @@ extension ScannedPDFProcessor {
                 }
             },
             reveal: { NSWorkspace.shared.activateFileViewerSelecting($0) },
-            splitWorkRoot: FileManager.default.temporaryDirectory
+            checkpoints: checkpoints,
+            splitWorkRoot: FileManager.default.temporaryDirectory,
+            checkSpending: ScannedPDFReaderRoute.spendingCheck(defaults: defaults, store: store),
+            withPaidScope: ScannedPDFReaderRoute.paidScope(store: store)
         )
     }
 }
@@ -71,19 +81,33 @@ struct ScannedPDFReaderRoute: Sendable {
         )
     }
 
+    private static let staysOnMacMessage =
+        "Keep pages on this Mac is on in Settings › General, so a reader that sends pages "
+        + "away cannot read them. Choose a reader on this Mac in Setup, or turn it off."
+
     /// `pagesStayOnMac`: Settings › General › "Keep pages on this Mac" refuses a reader that sends pages away, the main
     /// reader or one for a page kind, as the Setup menu grays it (S-343).
-    @MainActor static func resolve(_ tag: String, defaults d: UserDefaults = .standard,
-                                   pagesStayOnMac: Bool = ScannedPDFReaderSection.pagesStayOnMac()) throws -> ScannedPDFReaderRoute {
+    @MainActor static func resolve(
+        _ tag: String,
+        defaults d: UserDefaults = .standard,
+        pagesStayOnMac: Bool = ScannedPDFReaderSection.pagesStayOnMac(),
+        checkPagesStayOnMac: @escaping @MainActor @Sendable () -> Bool = { ScannedPDFReaderSection.pagesStayOnMac() },
+        apiKeyLookup: (LLMProvider) -> String? = { KeychainHelper.load(account: $0.rawValue) }
+    ) throws -> ScannedPDFReaderRoute {
         guard let choice = ReaderChoice(tag: tag) else {
             throw Failure.unavailable("The reader chosen in Setup is no longer offered. Choose another in Setup.")
         }
         let gatewayLocal = GatewayConfig.customReadsOnThisMac(localModel: d.bool(forKey: DefaultsKeys.gatewayLocalModel),
                                                               baseURL: d.string(forKey: DefaultsKeys.gatewayBaseURL) ?? "")
-        if pagesStayOnMac && !choice.readsOnThisMac(gatewayLocal: gatewayLocal) {
-            throw Failure.unavailable("Keep pages on this Mac is on in Settings › General, so a reader that sends pages "
-                                      + "away cannot read them. Choose a reader on this Mac in Setup, or turn it off.")
+        let sendsOffMac = !choice.readsOnThisMac(gatewayLocal: gatewayLocal)
+        if pagesStayOnMac && sendsOffMac {
+            throw Failure.unavailable(staysOnMacMessage)
         }
+        let remoteGuard: (@Sendable () async throws -> Void)? = sendsOffMac ? { @Sendable in
+            if await checkPagesStayOnMac() {
+                throw Failure.unavailable(staysOnMacMessage)
+            }
+        } : nil
         let vision = LLMProvider.appleVision.models[0]
         let prompt = languagePrompt(defaults: d)
         switch choice {
@@ -105,15 +129,16 @@ struct ScannedPDFReaderRoute: Sendable {
             // so read the configured subscription CLI directly, just as `.gateway` reads `customFromDefaults`.
             let agent = LocalAgentConfig.configured(d)
             return try route(agent.tool.displayName, provider: .appleVision, model: vision, apiKey: "", worker: nil,
-                             localAgent: agent,
-                             customPrompt: prompt, identity: "cli|\(agent.tool.binaryName)|\(agent.binaryPath)|\(agent.modelOverride ?? "")")
+                             localAgent: agent, customPrompt: prompt, remoteGuard: remoteGuard,
+                             identity: "cli|\(agent.tool.binaryName)|\(agent.binaryPath)|\(agent.modelOverride ?? "")")
         case .gateway:
             guard let gateway = GatewayConfig.customFromDefaults(d) else {
                 throw Failure.unavailable("The gateway is not set up. Set it up in Settings › Advanced.")
             }
             return try route(gateway.displayName, provider: .appleVision, model: vision,
                              apiKey: "", worker: nil, gateway: gateway,
-                             customPrompt: prompt, identity: "gateway|\(gateway.baseURL)|\(gateway.modelID)")
+                             customPrompt: prompt, remoteGuard: remoteGuard,
+                             identity: "gateway|\(gateway.baseURL)|\(gateway.modelID)")
         case .managed(let m):
             guard m.canBeDefaultReader else {
                 throw Failure.unavailable("\(m.pick.displayName) is not offered as a page reader. Choose another reader in Setup.")
@@ -129,11 +154,134 @@ struct ScannedPDFReaderRoute: Sendable {
             guard provider != .appleVision, let model = provider.models.first(where: { $0.id == id }) else {
                 throw Failure.unavailable("The reader chosen in Setup is no longer offered. Choose another in Setup.")
             }
-            guard let key = KeychainHelper.load(account: provider.rawValue), !key.isEmpty else {
+            guard let key = apiKeyLookup(provider), !key.isEmpty else {
                 throw Failure.unavailable("No \(provider.rawValue) key is saved. Add it in Settings › APIs.")
             }
             return try route("\(provider.rawValue) · \(model.displayName)", provider: provider, model: model,
-                             apiKey: key, worker: nil, customPrompt: prompt, identity: "direct|\(provider.rawValue)|\(model.id)")
+                             apiKey: key, worker: nil, customPrompt: prompt, remoteGuard: remoteGuard,
+                             identity: "direct|\(provider.rawValue)|\(model.id)")
+        }
+    }
+
+    /// S-384: pre-run monthly spending check covering both the default reader and active paid page-kind overrides.
+    /// Free/offline routes never prompt; a paid route whose estimated run total does not fit within the remaining
+    /// monthly budget (or whose price is unknown while a limit is set) returns a prompt for approval before any POST.
+    @MainActor static func spendingCheck(
+        defaults d: UserDefaults = .standard,
+        store: SettingsLayerStore = .shared
+    ) -> ScannedPDFProcessor.SpendingCheck {
+        { settings, jobs, outputFolder in
+            guard let limit = store.resolver(at: outputFolder).monthlyLimitUSD else { return nil }
+            let defaultCost = perPageCost(for: settings.readerTag, defaults: d)
+            let overrideCosts = settings.activePageKindReaderTags.values.map { perPageCost(for: $0, defaults: d) }
+            let allCosts = [defaultCost] + overrideCosts
+            guard allCosts.contains(where: { $0.isPaid }) else { return nil }
+            let hasPaidOverride = overrideCosts.contains(where: { $0.isPaid })
+            let sources = jobs.map(\.source)
+            let rawPages = (try? await ScannedPDFEngine.blocking {
+                sources.reduce(0) { sum, url in
+                    if Task.isCancelled { return sum }
+                    return sum + max(1, PDFDocument(url: url)?.pageCount ?? 1)
+                }
+            }) ?? max(1, sources.count)
+            guard !Task.isCancelled else { return nil }
+            let totalPages = max(1, rawPages) * (settings.splitFacingSpreads ? 2 : 1)
+            let remaining = ProcessFilesMonthlySpend.remaining(limit: limit, spent: store.spentThisMonthUSD())
+            let estimatedUSD: Double?
+            if allCosts.contains(where: { $0 == .unpricedPaid }) {
+                estimatedUSD = nil
+            } else {
+                let maxPerPage = allCosts.compactMap(\.perPageUSD).max() ?? 0
+                estimatedUSD = max(0, maxPerPage * Double(totalPages))
+            }
+            if let estimatedUSD, ProcessFilesMonthlySpend.fits(estimatedUSD, remaining: remaining) {
+                return nil
+            }
+            return ScannedPDFProcessor.SpendingLimitPrompt(
+                estimatedUSD: estimatedUSD,
+                remainingUSD: remaining,
+                limitUSD: limit,
+                pageCount: totalPages,
+                hasPaidOverride: hasPaidOverride,
+                isUpperBound: hasPaidOverride || settings.splitFacingSpreads
+            )
+        }
+    }
+
+    /// S-384: establishes `PaidRequests.context` and `OpenRouterDataPolicy.denyDataCollection` for a Scanned PDFs run
+    /// so every paid API/gateway request is admitted against the monthly limit (unless explicitly approved over-limit)
+    /// and settled into the shared paid-request ledger.
+    @MainActor static func paidScope(store: SettingsLayerStore = .shared) -> ScannedPDFProcessor.PaidScope {
+        { outputDirectory, allowOverLimit, onDeclined, body in
+            let resolver = store.resolver(at: outputDirectory)
+            let monthlyLimit = resolver.monthlyLimitUSD
+            let enforcedLimit = allowOverLimit ? nil : monthlyLimit
+            let denyDataCollection = resolver.resolve(.noTraining).value.bool ?? false
+            let scope = PaidRequests(
+                runID: UUID(),
+                outputDirectory: outputDirectory,
+                limit: enforcedLimit,
+                store: store
+            ) { estimate in
+                let remaining = ProcessFilesMonthlySpend.remaining(
+                    limit: monthlyLimit ?? 0,
+                    spent: store.spentThisMonthUSD()
+                )
+                let message: String
+                if let estimate, estimate.isFinite {
+                    message = "Stopped at the monthly spending limit. There is about \(CostEstimate.money(remaining)) left, and the next page needs about \(CostEstimate.money(estimate))."
+                } else {
+                    message = "Stopped at the monthly spending limit. The price of the next page is unknown."
+                }
+                onDeclined(message)
+            }
+            await scope.run(denyDataCollection: denyDataCollection, operation: body)
+        }
+    }
+
+    private enum RouteCost: Equatable {
+        case free
+        case priced(Double)
+        case unpricedPaid
+
+        var isPaid: Bool { self != .free }
+        var perPageUSD: Double? {
+            if case .priced(let usd) = self { return usd }
+            return nil
+        }
+    }
+
+    @MainActor private static func perPageCost(for tag: String, defaults d: UserDefaults) -> RouteCost {
+        guard let choice = ReaderChoice(tag: tag) else { return .free }
+        switch choice {
+        case .appleVision, .onDevice, .managed:
+            return .free
+        case .localAgent:
+            let agent = LocalAgentConfig.configured(d)
+            if agent.tool != .claude { return .free }
+            let billing = ClaudeCLIUsage.shared.billing(for: agent.binaryPath)
+            return billing == .subscription ? .free : .unpricedPaid
+        case .gateway:
+            guard let gateway = GatewayConfig.customFromDefaults(d) else { return .free }
+            if gateway.isLocalModel { return .free }
+            guard ProcessFilesMonthlySpend.hasPrice(model: gateway.asLLMModel(), gateway: gateway, localAgent: nil) else {
+                return .unpricedPaid
+            }
+            let est = CostEstimator.estimate(
+                fileCount: 1, model: gateway.asLLMModel(), enableTagging: false,
+                sendPreviousImage: false, contextCharCount: 0, imageScale: 1.0,
+                useGateway: true, imageTokenProvider: OCRProcessor.gatewayUpstreamProviderFromDefaults()
+            )
+            return .priced(max(0, est.ocrCost))
+        case .direct(let provider, let id):
+            guard provider != .appleVision,
+                  let model = provider.models.first(where: { $0.id == id }) else { return .free }
+            if OpenRouterRoute.isUnpriced(model) { return .unpricedPaid }
+            let est = CostEstimator.estimate(
+                fileCount: 1, model: model, enableTagging: false,
+                sendPreviousImage: false, contextCharCount: 0, imageScale: 1.0
+            )
+            return .priced(max(0, est.ocrCost))
         }
     }
 
@@ -148,6 +296,7 @@ struct ScannedPDFReaderRoute: Sendable {
     private static func route(_ name: String, provider: LLMProvider, model: LLMModel, apiKey: String,
                               worker: LocalModelSupervisor.Model?, gateway: GatewayConfig? = nil,
                               localAgent: LocalAgentConfig? = nil, customPrompt: String? = nil,
+                              remoteGuard: (@Sendable () async throws -> Void)? = nil,
                               identity: String) throws -> ScannedPDFReaderRoute {
         // Scanned PDFs never shows the read-poorly flag, so its Vision comparison passes are skipped (S-344).
         let reader = try ReadQualityDisagreement.$enabled.withValue(false) {
@@ -156,7 +305,8 @@ struct ScannedPDFReaderRoute: Sendable {
         }
         return ScannedPDFReaderRoute(name: name, builtIn: false, worker: worker,
                                      pageReader: { image, number in
-                                         try await read(image, page: number, with: reader, customPrompt: customPrompt)
+                                         if let remoteGuard { try await remoteGuard() }
+                                         return try await read(image, page: number, with: reader, customPrompt: customPrompt)
                                      },
                                      // Include an empty marker as well: older identities did not record whether a
                                      // language hint was used, so they cannot establish a match even for nil.

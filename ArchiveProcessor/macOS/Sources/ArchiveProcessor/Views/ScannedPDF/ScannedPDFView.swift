@@ -33,6 +33,8 @@ struct ScannedPDFView: View {
         ScannedPDFPromptSlot<ScannedPDFJob, ScannedPDFProcessor.DigitalTextChoice>(fallback: .skip)
     @StateObject private var spreadPrompt =
         ScannedPDFPromptSlot<FacingSpreadProposal, FacingSpreadProposal.Choice>(fallback: .keepWhole)
+    @StateObject private var spendingPrompt =
+        ScannedPDFPromptSlot<ScannedPDFProcessor.SpendingLimitPrompt, ScannedPDFProcessor.SpendingLimitChoice>(fallback: .cancel)
     @StateObject private var attentionGate = ScannedPDFAttentionGate()
 
     // Observed so the reader summary updates if the user installs a model or changes Settings meanwhile.
@@ -179,6 +181,7 @@ struct ScannedPDFView: View {
             processor.cancel()
             digitalTextPrompt.cancel()
             spreadPrompt.cancel()
+            spendingPrompt.cancel()
             attentionGate.clear()
         }
         .onReceive(NotificationCenter.default.publisher(for: .apiKeyChanged)) { _ in
@@ -218,6 +221,11 @@ struct ScannedPDFView: View {
             FacingSpreadReviewView(proposal: proposal) { choice in
                 spreadPrompt.choose(choice)
             }
+        }
+        .sheet(item: shownWhileActive($spendingPrompt.item), onDismiss: {
+            if spendingPrompt.item == nil { spendingPrompt.didDismiss() }
+        }) { prompt in
+            spendingLimitSheet(for: prompt)
         }
     }
 
@@ -477,6 +485,12 @@ struct ScannedPDFView: View {
                 Label("Choose an output folder or save beside each original.", systemImage: "folder.badge.questionmark")
                     .font(.caption)
                     .foregroundStyle(.orange)
+            } else if let stopMessage = processor.spendingStopMessage {
+                Label(stopMessage, systemImage: "exclamationmark.triangle")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .lineLimit(2)
+                    .accessibilityIdentifier("ap.scannedPDF.spendingStopMessage")
             } else if let progressSummary {
                 Text(progressSummary)
                     .font(.caption)
@@ -553,6 +567,44 @@ struct ScannedPDFView: View {
         .frame(width: 460)
     }
 
+    private func spendingLimitSheet(for prompt: ScannedPDFProcessor.SpendingLimitPrompt) -> some View {
+        let title = prompt.isExhausted
+            ? "Monthly spending limit reached"
+            : "This run may reach the monthly spending limit"
+        let estimateLine: String
+        if let est = prompt.estimatedUSD {
+            let prefix = prompt.isUpperBound ? "Up to about" : "Estimated at about"
+            estimateLine = "\(prefix) \(CostEstimate.money(est)) for \(prompt.pageCount) \(prompt.pageCount == 1 ? "page" : "pages")."
+        } else {
+            estimateLine = "At least one selected reader has no price estimate."
+        }
+        let balanceLine = "About \(CostEstimate.money(prompt.remainingUSD)) remains of this month's \(CostEstimate.money(prompt.limitUSD)) limit."
+        let detailLine = "Start Within Limit stops before any paid request that would exceed the limit and saves completed pages to resume. Allowing this run over the limit records its requests in your monthly total."
+        return VStack(alignment: .leading, spacing: 14) {
+            Text(title)
+                .font(.headline)
+            Text("\(estimateLine) \(balanceLine) \(detailLine)")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Button("Cancel", role: .cancel) { spendingPrompt.choose(.cancel) }
+                    .keyboardShortcut(.cancelAction)
+                    .accessibilityIdentifier("ap.scannedPDF.spending.cancel")
+                Spacer()
+                Button("Start Within Limit") { spendingPrompt.choose(.withinLimit) }
+                    .accessibilityIdentifier("ap.scannedPDF.spending.withinLimit")
+                Button("Allow Over Limit") { spendingPrompt.choose(.allowOverLimit) }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("ap.scannedPDF.spending.allowOverLimit")
+            }
+        }
+        .padding(20)
+        .frame(width: 480)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("ap.scannedPDF.spendingPrompt")
+    }
+
     /// `item` while this mode is on screen, else nil; a nil set (the sheet's Escape) still reaches `item`.
     private func shownWhileActive<Item>(_ item: Binding<Item?>) -> Binding<Item?> {
         // Hidden, a nil written back as SwiftUI closes the sheet is not the user's Escape, so it does not reach `item`.
@@ -570,10 +622,13 @@ struct ScannedPDFView: View {
         let processor = processor
         let digitalTextPrompt = digitalTextPrompt
         let spreadPrompt = spreadPrompt
+        let spendingPrompt = spendingPrompt
         let onNeedsAttention = onNeedsAttention
         attentionGate.scheduleRetry(
             sheetIsUp: { attentionGate.isHostWindowBlocked(fallbackSheetIsUp: SheetGuard.sheetIsUp) },
-            hasWaitingPrompt: { processor.isRunning && (digitalTextPrompt.isWaiting || spreadPrompt.isWaiting) },
+            hasWaitingPrompt: {
+                processor.isRunning && (digitalTextPrompt.isWaiting || spreadPrompt.isWaiting || spendingPrompt.isWaiting)
+            },
             activate: onNeedsAttention
         )
     }
@@ -581,8 +636,16 @@ struct ScannedPDFView: View {
     private func wireCallbacks() {
         let digitalTextPrompt = digitalTextPrompt
         let spreadPrompt = spreadPrompt
+        let spendingPrompt = spendingPrompt
         let attentionGate = attentionGate
         let onNeedsAttention = onNeedsAttention
+        processor.spendingLimitPrompt = { prompt in
+            attentionGate.requestAttention(
+                sheetIsUp: attentionGate.isHostWindowBlocked(fallbackSheetIsUp: SheetGuard.sheetIsUp),
+                activate: onNeedsAttention
+            )
+            return await spendingPrompt.ask(prompt)
+        }
         processor.digitalTextPrompt = { job in
             attentionGate.requestAttention(
                 sheetIsUp: attentionGate.isHostWindowBlocked(fallbackSheetIsUp: SheetGuard.sheetIsUp),

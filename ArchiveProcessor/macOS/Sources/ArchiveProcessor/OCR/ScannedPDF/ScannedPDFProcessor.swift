@@ -41,6 +41,27 @@ final class ScannedPDFProcessor: ObservableObject {
         case proceedAll, skipAll
     }
 
+    struct SpendingLimitPrompt: Identifiable, Equatable, Sendable {
+        let id = UUID()
+        let estimatedUSD: Double?
+        let remainingUSD: Double
+        let limitUSD: Double
+        let pageCount: Int
+        let hasPaidOverride: Bool
+        let isUpperBound: Bool
+
+        var isExhausted: Bool { remainingUSD <= 1e-12 }
+    }
+
+    enum SpendingLimitChoice: Equatable, Sendable {
+        /// Do not start the run.
+        case cancel
+        /// Start and stop before any request that would exceed the remaining monthly limit.
+        case withinLimit
+        /// Approve exceeding the monthly spending limit for this run (still accounted in the ledger).
+        case allowOverLimit
+    }
+
     typealias RouteResolver = @MainActor (String) throws -> ScannedPDFRunRoute
     /// Returns the page's confident routing kind (one of `ScannedPDFSettings.overridablePageKinds`), or nil when
     /// unclassified or below `PageKindRouting.minimumConfidence`.
@@ -50,17 +71,31 @@ final class ScannedPDFProcessor: ObservableObject {
         ScannedPDFEngine.Request, RunControl, ScannedPDFEngine.PageReader?, ScannedPDFEngine.Linker?,
         @escaping @Sendable (Double) -> Void
     ) async -> ScannedPDFEngine.Outcome
+    typealias SpendingCheck = @MainActor (
+        _ settings: ScannedPDFSettings, _ jobs: [ScannedPDFJob], _ outputFolder: URL?
+    ) async -> SpendingLimitPrompt?
+    typealias PaidScope = @MainActor (
+        _ outputDirectory: URL?,
+        _ allowOverLimit: Bool,
+        _ onDeclined: @escaping @MainActor @Sendable (String) -> Void,
+        _ body: @escaping @MainActor () async -> Void
+    ) async -> Void
 
     @Published private(set) var jobs: [ScannedPDFJob] = []
     /// Files from the last drop that were not PDFs.
     @Published private(set) var ignored: [URL] = []
     @Published private(set) var isRunning = false
+    /// Set when the monthly spending limit declines a paid request during the run; cleared at the next run.
+    @Published private(set) var spendingStopMessage: String?
 
     /// Asked before a file that already has selectable text when `warnDigitalText` is on; nil proceeds.
     var digitalTextPrompt: ((ScannedPDFJob) async -> DigitalTextChoice)?
     /// Shown the facing-page spreads found in a file when `splitFacingSpreads` is on (the mode's review sheet); returns
     /// the zero-based pages to split, the rest kept whole. Nil splits every spread found.
     var spreadReview: ((ScannedPDFJob, ScannedPDFSpreadPlan) async -> Set<Int>)?
+    /// Asked before a run whose estimated paid API cost exceeds the remaining monthly spending limit.
+    /// Nil enforces the monthly limit without approving over-limit requests.
+    var spendingLimitPrompt: ((SpendingLimitPrompt) async -> SpendingLimitChoice)?
 
     private var passwords: [UUID: String] = [:]
     /// Bumped by `clear()` and `cancel()`, so an `addCollecting` walk that started before either adds nothing.
@@ -75,6 +110,8 @@ final class ScannedPDFProcessor: ObservableObject {
     private let helperAvailable: () -> Bool
     private let splitWorkRoot: URL?
     private let reveal: ([URL]) -> Void
+    private let checkSpending: SpendingCheck
+    private let withPaidScope: PaidScope
     /// Where page readings are journalled for crash-resume; nil keeps no journal.
     let checkpoints: ScannedPDFCheckpointStore?
 
@@ -88,7 +125,9 @@ final class ScannedPDFProcessor: ObservableObject {
          helperAvailable: @escaping () -> Bool = { CompressedDocument.isHelperAvailable },
          reveal: @escaping ([URL]) -> Void = { _ in },
          checkpoints: ScannedPDFCheckpointStore? = .standard,
-         splitWorkRoot: URL? = nil) {
+         splitWorkRoot: URL? = nil,
+         checkSpending: @escaping SpendingCheck = { _, _, _ in nil },
+         withPaidScope: @escaping PaidScope = { _, _, _, body in await body() }) {
         self.resolveRoute = resolveRoute
         self.classifyPage = classifyPage
         self.pageKindVersion = pageKindVersion
@@ -98,6 +137,8 @@ final class ScannedPDFProcessor: ObservableObject {
         self.reveal = reveal
         self.checkpoints = checkpoints
         self.splitWorkRoot = splitWorkRoot
+        self.checkSpending = checkSpending
+        self.withPaidScope = withPaidScope
         Self.lists.append(WeakList(self))
     }
 
@@ -226,6 +267,10 @@ final class ScannedPDFProcessor: ObservableObject {
 
     /// Processes every queued file with `settings`.
     func start(settings: ScannedPDFSettings) {
+        start(settings: settings, restoreOnSpendingCancel: {})
+    }
+
+    private func start(settings: ScannedPDFSettings, restoreOnSpendingCancel: @escaping @MainActor () -> Void) {
         guard !isRunning, jobs.contains(where: { $0.status == .queued }) else { return }
         if Self.running.isEmpty, let splitWorkRoot {
             // A window can close during the sweep, before its run has retained it.
@@ -241,7 +286,7 @@ final class ScannedPDFProcessor: ObservableObject {
         isRunning = true
         runTask = Task { [weak self] in
             await cleanup?.value
-            await self?.run(settings: settings, control: control)
+            await self?.run(settings: settings, control: control, restoreOnSpendingCancel: restoreOnSpendingCancel)
             self?.finish(control: control)
         }
     }
@@ -256,13 +301,25 @@ final class ScannedPDFProcessor: ObservableObject {
     /// Puts every failed, cancelled or locked file back in the queue and starts again.
     func retryFailed(settings: ScannedPDFSettings) {
         guard !isRunning else { return }
+        var prior: [(id: UUID, status: ScannedPDFJob.Status, fraction: Double, message: String, notes: [String])] = []
         for i in jobs.indices where jobs[i].status.isRetryable {
+            prior.append((jobs[i].id, jobs[i].status, jobs[i].fraction, jobs[i].message, jobs[i].notes))
             jobs[i].status = .queued
             jobs[i].fraction = 0
             jobs[i].message = ""
             jobs[i].notes = []
         }
-        start(settings: settings)
+        start(settings: settings) { [weak self] in
+            guard let self else { return }
+            for saved in prior {
+                self.update(saved.id) {
+                    $0.status = saved.status
+                    $0.fraction = saved.fraction
+                    $0.message = saved.message
+                    $0.notes = saved.notes
+                }
+            }
+        }
     }
 
     /// Waits for the current run (if any) to finish; useful in tests and clean teardown.
@@ -287,7 +344,9 @@ final class ScannedPDFProcessor: ObservableObject {
         isRunning = false
     }
 
-    private func run(settings: ScannedPDFSettings, control: RunControl) async {
+    private func run(settings: ScannedPDFSettings, control: RunControl,
+                     restoreOnSpendingCancel: @escaping @MainActor () -> Void) async {
+        spendingStopMessage = nil
         let queued = jobs.filter { $0.status == .queued }.map(\.id)
         let defaultRoute: ScannedPDFRunRoute
         var overrideRoutes: [PageKindName: ScannedPDFRunRoute] = [:]
@@ -325,6 +384,26 @@ final class ScannedPDFProcessor: ObservableObject {
             }
             folder = opened
         }
+        let folderURL = folder?.url
+        let queuedSet = Set(queued)
+        let queuedJobs = jobs.filter { queuedSet.contains($0.id) }
+        var allowOverLimit = false
+        if let prompt = await checkSpending(settings, queuedJobs, folderURL) {
+            if control.isCancelled || Task.isCancelled {
+                restoreOnSpendingCancel()
+                withExtendedLifetime(folder) {}
+                return
+            }
+            if let ask = spendingLimitPrompt {
+                let choice = await ask(prompt)
+                if control.isCancelled || Task.isCancelled || choice == .cancel {
+                    restoreOnSpendingCancel()
+                    withExtendedLifetime(folder) {}
+                    return
+                }
+                allowOverLimit = (choice == .allowOverLimit)
+            }
+        }
         let hasOverrides = !overrideRoutes.isEmpty
         let route: ScannedPDFRunRoute
         if hasOverrides {
@@ -344,14 +423,17 @@ final class ScannedPDFProcessor: ObservableObject {
         let builtInSearchable = route.builtIn && settings.outputMode == .searchablePDF
         let useHelper = builtInSearchable && queued.count > 1 && settings.concurrency > 1 && helperAvailable()
         let width = (builtInSearchable && (useHelper || checkpoints == nil)) ? settings.concurrency : 1
-        let folderURL = folder?.url
         let sink = PublishedSink()
         if let store = checkpoints { _ = try? await ScannedPDFEngine.blocking { store.prune() } }
         let frozenPageKindReaders = pageKindReaders
-        await route.withStage {
-            await self.drainQueue(queued, settings: settings, folderURL: folderURL, width: width,
-                                  useHelper: useHelper, route: route, pageKindReaders: frozenPageKindReaders,
-                                  control: control, sink: sink)
+        await withPaidScope(folderURL, allowOverLimit, { [weak self] message in
+            self?.spendingStopMessage = message
+        }) {
+            await route.withStage {
+                await self.drainQueue(queued, settings: settings, folderURL: folderURL, width: width,
+                                      useHelper: useHelper, route: route, pageKindReaders: frozenPageKindReaders,
+                                      control: control, sink: sink)
+            }
         }
         if settings.openWhenDone, !sink.urls.isEmpty, !control.isCancelled, !Task.isCancelled {
             reveal(sink.urls)
@@ -438,18 +520,18 @@ final class ScannedPDFProcessor: ObservableObject {
         await withTaskGroup(of: URL?.self) { group in
             var running = 0
             for id in queued {
-                if control.isCancelled || Task.isCancelled { break }
+                if control.isCancelled || Task.isCancelled || spendingStopMessage != nil { break }
                 if running >= width, let done = await group.next() {
                     running -= 1
                     if let done { sink.urls.append(done) }
                 }
-                if control.isCancelled || Task.isCancelled { break }
+                if control.isCancelled || Task.isCancelled || spendingStopMessage != nil { break }
                 guard let request = await self.prepare(id, settings: settings, folder: folderURL,
                                                        reserved: &reserved, route: route, useHelper: useHelper,
                                                        pageKindReaders: pageKindReaders,
                                                        rememberedDigitalText: &rememberedDigitalText,
                                                        control: control) else { continue }
-                if control.isCancelled || Task.isCancelled { break }
+                if control.isCancelled || Task.isCancelled || spendingStopMessage != nil { break }
                 running += 1
                 group.addTask { await self.process(id, request: request, route: route, control: control) }
             }
@@ -543,13 +625,14 @@ final class ScannedPDFProcessor: ObservableObject {
         // Not detached, so Cancel's task cancellation reaches a reader waiting on a reply; the engine is nonisolated
         // and runs off the main actor.
         let outcome = await runFile(request, control, route.pageReader, linker, progress)
+        let stopMessage = spendingStopMessage
         update(id) {
             $0.status = outcome.status
             $0.output = outcome.output
             $0.pageCount = outcome.pageCount
             $0.beforeBytes = outcome.beforeBytes
             $0.afterBytes = outcome.afterBytes
-            $0.message = outcome.message
+            $0.message = (outcome.status == .failed && stopMessage != nil) ? stopMessage! : outcome.message
             $0.notes = outcome.notes
             if outcome.status == .succeeded { $0.fraction = 1 }
         }
