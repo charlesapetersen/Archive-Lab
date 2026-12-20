@@ -298,6 +298,41 @@ def validate_vllm_ocr_ext_pack(pack_dir: Path) -> dict[str, Any]:
     }
 
 
+def _run_logged_runner(runner: Path, pack_dir: Path, res_dir: Path, mode: str) -> None:
+    """Run a self-contained pack runner, streaming output to Colab stdout and `runner.log`."""
+    res_dir.mkdir(parents=True, exist_ok=True)
+    log_path = res_dir / "runner.log"
+    tail: list[str] = []
+    cmd = [sys.executable, "-u", str(runner), "--pack", str(pack_dir), "--out", str(res_dir)]
+    with log_path.open("w", encoding="utf-8") as log_fh:
+        proc = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            bufsize=1,
+        )
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            log_fh.write(line)
+            log_fh.flush()
+            print(line, end="", flush=True)
+            tail.append(line.rstrip("\n"))
+            if len(tail) > 40:
+                tail.pop(0)
+        rc = proc.wait()
+    payload: dict[str, Any] = {
+        "state": "COMPLETED" if rc == 0 else "FAILED",
+        "mode": mode,
+        "rc": rc,
+    }
+    if rc != 0 and tail:
+        payload["error_tail"] = tail[-20:]
+    (res_dir / "run_status.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    if rc != 0:
+        raise RuntimeError(f"{runner.name} failed with rc={rc}: " + " | ".join(tail[-5:]))
+
+
 def run_surya_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
     """Self-contained Surya line-level OCR runner (`surya-ocr-ext`) without vLLM."""
     meta_path = pack_dir / "pack-type.json"
@@ -315,22 +350,7 @@ def run_surya_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
     runner = pack_dir / "surya_ocr_ext_run.py"
     if not runner.is_file():
         raise RuntimeError(f"Missing surya_ocr_ext_run.py in {pack_dir}")
-    rc = subprocess.call([sys.executable, "-u", str(runner), "--pack", str(pack_dir), "--out", str(res_dir)])
-    status_path = res_dir / "run_status.json"
-    status_path.write_text(
-        json.dumps(
-            {
-                "state": "COMPLETED" if rc == 0 else "FAILED",
-                "mode": "surya-ocr-ext",
-                "rc": rc,
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-    if rc != 0:
-        raise RuntimeError(f"surya_ocr_ext_run.py failed with rc={rc}")
+    _run_logged_runner(runner, pack_dir, res_dir, "surya-ocr-ext")
 
 
 def run_peft_vlm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
@@ -350,22 +370,7 @@ def run_peft_vlm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
     runner = pack_dir / "peft_vlm_ocr_ext_run.py"
     if not runner.is_file():
         raise RuntimeError(f"Missing peft_vlm_ocr_ext_run.py in {pack_dir}")
-    rc = subprocess.call([sys.executable, "-u", str(runner), "--pack", str(pack_dir), "--out", str(res_dir)])
-    status_path = res_dir / "run_status.json"
-    status_path.write_text(
-        json.dumps(
-            {
-                "state": "COMPLETED" if rc == 0 else "FAILED",
-                "mode": "peft-vlm-ocr-ext",
-                "rc": rc,
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-    if rc != 0:
-        raise RuntimeError(f"peft_vlm_ocr_ext_run.py failed with rc={rc}")
+    _run_logged_runner(runner, pack_dir, res_dir, "peft-vlm-ocr-ext")
 
 
 def run_honkoku_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
@@ -385,22 +390,7 @@ def run_honkoku_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
     runner = pack_dir / "honkoku_ocr_ext_run.py"
     if not runner.is_file():
         raise RuntimeError(f"Missing honkoku_ocr_ext_run.py in {pack_dir}")
-    rc = subprocess.call([sys.executable, "-u", str(runner), "--pack", str(pack_dir), "--out", str(res_dir)])
-    status_path = res_dir / "run_status.json"
-    status_path.write_text(
-        json.dumps(
-            {
-                "state": "COMPLETED" if rc == 0 else "FAILED",
-                "mode": "honkoku-ocr-ext",
-                "rc": rc,
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-    if rc != 0:
-        raise RuntimeError(f"honkoku_ocr_ext_run.py failed with rc={rc}")
+    _run_logged_runner(runner, pack_dir, res_dir, "honkoku-ocr-ext")
 
 
 def run_calamari_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
@@ -408,22 +398,7 @@ def run_calamari_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
     runner = pack_dir / "calamari_ocr_ext_run.py"
     if not runner.is_file():
         raise RuntimeError(f"Missing calamari_ocr_ext_run.py in {pack_dir}")
-    rc = subprocess.call([sys.executable, "-u", str(runner), "--pack", str(pack_dir), "--out", str(res_dir)])
-    status_path = res_dir / "run_status.json"
-    status_path.write_text(
-        json.dumps(
-            {
-                "state": "COMPLETED" if rc == 0 else "FAILED",
-                "mode": "calamari-ocr-ext",
-                "rc": rc,
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-    if rc != 0:
-        raise RuntimeError(f"calamari_ocr_ext_run.py failed with rc={rc}")
+    _run_logged_runner(runner, pack_dir, res_dir, "calamari-ocr-ext")
 
 
 def run_vllm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:

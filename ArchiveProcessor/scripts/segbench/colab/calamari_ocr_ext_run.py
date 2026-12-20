@@ -130,14 +130,34 @@ def ensure_calamari_venv(entry: dict[str, Any]) -> Path:
 
     venv_dir.parent.mkdir(parents=True, exist_ok=True)
     uv = shutil.which("uv")
+    if not uv:
+        print("[calamari] uv not found; installing uv to provision Python 3.11 for TF<2.16", flush=True)
+        subprocess.call([sys.executable, "-m", "pip", "install", "-q", "uv"])
+        uv = shutil.which("uv")
+    errors: list[str] = []
     if uv:
         for pyver in ("3.11", "3.10", "3.9"):
-            rc = subprocess.call([uv, "venv", "--python", pyver, str(venv_dir)])
-            if rc == 0:
-                subprocess.check_call([uv, "pip", "install", "--python", str(venv_dir / "bin" / "python"), *pip_specs])
-                if predict_bin.is_file():
-                    return predict_bin
-                break
+            if venv_dir.exists():
+                shutil.rmtree(venv_dir, ignore_errors=True)
+            vproc = subprocess.run(
+                [uv, "venv", "--python", pyver, str(venv_dir)],
+                capture_output=True,
+                text=True,
+            )
+            if vproc.returncode != 0:
+                errors.append(f"uv venv {pyver} rc={vproc.returncode}: {(vproc.stderr or vproc.stdout).strip()[-300:]}")
+                continue
+            iproc = subprocess.run(
+                [uv, "pip", "install", "--python", str(venv_dir / "bin" / "python"), *pip_specs],
+                capture_output=True,
+                text=True,
+            )
+            if iproc.returncode == 0 and predict_bin.is_file():
+                print(f"[calamari] Provisioned venv with uv python {pyver}: {venv_dir}", flush=True)
+                return predict_bin
+            errors.append(f"uv pip {pyver} rc={iproc.returncode}: {(iproc.stderr or iproc.stdout).strip()[-500:]}")
+            if venv_dir.exists():
+                shutil.rmtree(venv_dir, ignore_errors=True)
 
     py_bin = None
     for cand in ("python3.11", "python3.10", "python3.9"):
@@ -146,8 +166,13 @@ def ensure_calamari_venv(entry: dict[str, Any]) -> Path:
             py_bin = found
             break
     if py_bin is None:
-        py_bin = sys.executable
+        raise RuntimeError(
+            "Unable to provision Python 3.9–3.11 venv for calamari-ocr/tensorflow<2.16. "
+            f"Host python={sys.version.split()[0]}. Errors: {' ; '.join(errors)}"
+        )
 
+    if venv_dir.exists():
+        shutil.rmtree(venv_dir, ignore_errors=True)
     subprocess.check_call([py_bin, "-m", "venv", str(venv_dir)])
     venv_py = venv_dir / "bin" / "python"
     subprocess.check_call([str(venv_py), "-m", "pip", "install", "-q", "--upgrade", "pip"])
@@ -426,8 +451,32 @@ def run_candidate(
     t_load = time.monotonic()
     if predict_fn is None:
         model_dir = Path(os.environ.get("CALAMARI_MODEL_DIR") or "/content/cache/calamari") / key / resolved_rev[:12]
-        ckpts = download_pinned_ensemble(entry, model_dir)
-        predict_bin = ensure_calamari_venv(entry)
+        try:
+            print(f"[{key}] Downloading pinned ensemble to {model_dir}...", flush=True)
+            ckpts = download_pinned_ensemble(entry, model_dir)
+            print(f"[{key}] Ensuring isolated Calamari venv...", flush=True)
+            predict_bin = ensure_calamari_venv(entry)
+        except Exception as exc:  # noqa: BLE001
+            detail = f"{type(exc).__name__}: {exc}"
+            print(f"[{key}] Setup failed: {detail}", flush=True)
+            status_path.write_text(
+                json.dumps(
+                    _build_status(
+                        entry,
+                        resolved_rev,
+                        "failed",
+                        load_s=time.monotonic() - t_load,
+                        wall_s=0.0,
+                        counts={"ok": 0, "cap": 0, "error": 0},
+                        terminal=1,
+                        detail=detail,
+                    ),
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            raise
 
         def _real_predict(crops: list[Any]) -> list[str]:
             return predict_crops_calamari(predict_bin, ckpts, crops)
