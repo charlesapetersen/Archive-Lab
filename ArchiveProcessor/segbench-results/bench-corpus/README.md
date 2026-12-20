@@ -3960,3 +3960,17 @@ perceptual matches (`0` borderline). Exclude Wolof/Ajami HTR models trained on Z
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n83_wolof_ajami_maam_jaara.py <manual-folder> <stage>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-africa-n83-maam-jaara-freeze.md).
+
+## N84 — Hellenistic Dated Documentary Greek Papyri (310–3 BCE, Hell-Date + DDbDP)
+
+Thirty-two precisely dated `3rd–1st century BCE` (`310–3 BCE`, `pre0`) documentary Greek papyri (`839` lines, `29,341` chars; `1,252–11,161` px full-res museum photographs; `gt.draw_digest` `4ccad2792f2ad4b3b66bca041ba96308f859f9c27bd497406c9e71495db80068`, `source-pairs.jsonl` SHA-256 `496bba6597b252869d9789f529f5ae8c689315ffd43b5934460ebc93cde2e75e`), including `P.Eleph. 1` (310 BCE, oldest dated Greek documentary papyrus) and `P.Bingen 45` (33 BCE, Cleopatra VII royal ordinance). Second `Pre-0 BCE` stratum, strictly disjoint from `N57` (Zenon `P.Cair.Zen.*`; excludes `P.Cair.Zen.*`, `P.Lond.7.*`, and `P.Mich.1.*`).
+[Hell-Date dataset](https://zenodo.org/records/24825907) ·
+[papyri/idp.data (DDbDP)](https://github.com/papyri/idp.data).
+
+Image index and dating metadata from Ferretti, Serbaeva Saraogi, De Gregorio & Marthot-Santaniello, *Hell-Date. EGRAPSA Hellenistic Dated Papyri Dataset* (Zenodo `24825907`, `Hell-Date.zip` MD5 `7d9c30d73dc0c00ae78476ada440e68a`, SHA-256 `ce8240fb9f1b49934e7e86fb6f946446a43d2efee1f5a04df6ee26cd6c677a9e`, CC BY-NC 4.0). Original image bytes from Staatliche Museen zu Berlin (`Berlpap`, study/research terms), University of Michigan Papyrus Collection (CC Public Domain 1.0), and Heidelberg Institute for Papyrology (`publish_image=false`). Diplomatic original-script Ancient Greek Unicode extracted deterministically from DDbDP EpiDoc XML (`DDbDP/<tm//1000>/<tm>.xml`, CC BY 3.0) with Leiden stripping (drops `<supplied>`, `<ex>`, `<reg>`, `<corr>`, `<rdg>`, `<del>`, `<gap>`, `<space>`, `<note>`, `<head>`, etc.; keeps attested `<unclear>`, `<orig>`, `<sic>`, `<lem>`, `<abbr>`, `<num>`, `<add>`, `<surplus>`, `<hi>`, `<subst>`). Visual inspection confirmed `tm5836`, `tm7883`, `tm44722`, `tm56`, `tm78025`, `tm18503`, `tm749316`, `tm144`, `tm242`, `tm243`, `tm127`, `tm128`, and `tm3997`; `tm131` (`P.Batav.6` Plate A only) was excluded.
+
+Pinned CHURRO-DS `cbeaba69` audit (`n84-helldate-ddbdp-churro-audit.json`; 107 shards / 99,491 rows, `434` Greek records, peak RSS `2667.86` MB): **0/99,491** exact image-byte SHA-256 hits, **0/1,226** passage hits (48-char anchors, stride 20), **0/77,220** heldout dev/test perceptual matches (`1` borderline; `1,170 dev + 1,170 test`), **0/528** intra-draw matches (`0` borderline), **0** manifest duplicates, **1** unrelated metadata substring hit (`jcsr/B0020101120135003` matching `13500`), and **1,550** generic short-token text hits.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n84_helldate_ddbdp_papyri.py --helldate-zip <Hell-Date.zip> --xml-dir <xml> --img-dir <imgs> --out <stage> --exclude-tm 131`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-ancient-n84-helldate-freeze.md).

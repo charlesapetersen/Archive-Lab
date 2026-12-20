@@ -1,0 +1,166 @@
+{
+  "stratum": "N84",
+  "draw_sha256": "",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1226,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00091-of-00101",
+      "jcsr",
+      "jcsr/B0020101120135003"
+    ]
+  ],
+  "text_identifier_hits": 1550,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "nzz",
+      "nzz/19120818_0_0_a1_p1_1"
+    ],
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00674234"
+    ],
+    [
+      "dev-00000-of-00003",
+      "scribble",
+      "scribble/tasman_4"
+    ],
+    [
+      "dev-00000-of-00003",
+      "gado",
+      "gado/Mani_0012"
+    ],
+    [
+      "dev-00000-of-00003",
+      "finlam",
+      "finlam/train_443"
+    ],
+    [
+      "dev-00001-of-00003",
+      "gado",
+      "gado/Realisten_0040"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673665"
+    ],
+    [
+      "dev-00001-of-00003",
+      "gado",
+      "gado/Realisten_0980"
+    ],
+    [
+      "dev-00001-of-00003",
+      "gado",
+      "gado/00000011"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673349"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673470"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673304"
+    ],
+    [
+      "dev-00002-of-00003",
+      "reid2017",
+      "reid2017/00787332"
+    ],
+    [
+      "test-00000-of-00003",
+      "nzz",
+      "nzz/19430929_0_0_a1_p1_1"
+    ],
+    [
+      "test-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1870_244_0431"
+    ],
+    [
+      "test-00000-of-00003",
+      "newseye-aus",
+      "newseye-aus/ONB_nfp_18950706_016"
+    ],
+    [
+      "test-00000-of-00003",
+      "reichenau",
+      "reichenau/7491965"
+    ],
+    [
+      "test-00000-of-00003",
+      "finlam",
+      "finlam/train_27"
+    ],
+    [
+      "test-00000-of-00003",
+      "gado",
+      "gado/Mani_0013"
+    ],
+    [
+      "test-00000-of-00003",
+      "finlam",
+      "finlam/train_382"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 528,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 77220,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      607,
+      "tm5836",
+      "borderline",
+      6,
+      114,
+      0.064
+    ]
+  ],
+  "peak_rss_mb": 2667.86,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "greek_language_records": 434,
+  "script_regex_records": 1917
+}
