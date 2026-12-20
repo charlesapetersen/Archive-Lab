@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-mc35c-paddle-n96-l62-20261220.md",
+  "pack_name": "mc35c-paddle-n96-l62-20261220",
+  "candidate": "paddle-vl16",
+  "model": "PaddlePaddle/PaddleOCR-VL-1.6",
+  "revision": "c5630abae1d940eafe0697512a0325494b02ab42",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "d715a33c90db45b3c55e06be0210b87cbc9d97c0b84dc5d30edc331f8e65e2ff"
+  },
+  "input_manifest_sha256": "a93397e3950067ee2897e6ddf1646f13617c20bd8890c68e90bad22e7772e347",
+  "timing": {
+    "pages": 46,
+    "load_seconds": 150.9,
+    "wall_seconds": 140.6,
+    "counts": {
+      "ok": 44,
+      "cap": 2,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "L62",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192, max_model_len=16384",
+      "pages": 22,
+      "with_text": 22,
+      "nes": 0.9884703515668004,
+      "word_f1": 0.9882856006591549,
+      "chars_read": 22814,
+      "truth_chars": 22822,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9824143648233051,
+        0.9933697843707349
+      ],
+      "word_f1_ci95": [
+        0.982418115955025,
+        0.9934562460936956
+      ],
+      "median_nes": 0.9953650057937428,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9884703515668004,
+      "non_cap_word_f1": 0.9882856006591549,
+      "wall_seconds": 56.92,
+      "report": "bench-corpus/ext-mc35c-paddle-n96-l62-20261220.md"
+    },
+    {
+      "stratum": "N96",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192, max_model_len=16384",
+      "pages": 24,
+      "with_text": 24,
+      "nes": 0.04052595417667585,
+      "word_f1": 0.0,
+      "chars_read": 25543,
+      "truth_chars": 5752,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.029662743834748633,
+        0.05098502145430584
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_nes": 0.054216867469879526,
+      "cap_pages": 2,
+      "error_pages": 0,
+      "non_cap_nes": 0.04391591079480997,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 89.39,
+      "report": "bench-corpus/ext-mc35c-paddle-n96-l62-20261220.md"
+    }
+  ]
+}
