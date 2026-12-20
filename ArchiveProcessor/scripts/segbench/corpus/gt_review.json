@@ -1263,9 +1263,18 @@
       "sha256": "f12dfcec67bc1abd1ec944b8ac9c24bebf406dc5b73e0d7c9da1929376c44ba1",
       "review_evidence": "Forty dated 1st–2nd century CE (33–197 CE) Roman-period documentary Greek ink-on-pottery ostraca (265 lines, 5,895 chars; 1,294-3,762 x 1,575-3,704 px full-res museum photographs) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm77250, tm77093, tm77288, tm77335, and tm77503 (severe encrustation or faint ink). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 2857.89 MB): 0/99,491 exact image SHA-256 hits, 0/157 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 27 unrelated metadata hits (26 Zenon papyri + 1 reichenau/7776855).",
       "publisher_work": "https://berlpap.smb.museum/"
+    },
+    "N96": {
+      "gt_origin": "external-human-verified",
+      "publisher": "Duke Databank of Documentary Papyri (DDbDP) via papyri/idp.data (CC BY 3.0), paired with Staatliche Museen zu Berlin — Berliner Papyrusdatenbank (Berlpap) museum photographs",
+      "url_field": "reference_url",
+      "host": "raw.githubusercontent.com",
+      "sha256": "cb2411abfaf0d8796751db385bbdad378ee2a9d88ce9a1b44e116f0fd824d758",
+      "review_evidence": "Twenty-four single-side, visually verified 6th–7th century CE Byzantine/Late Antique Egyptian documentary Greek papyri (24 documentary sides across 23 physical sheets; 218 lines, 6,974 chars) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm37087 and tm43017; exact-date audit excluded tm30792, tm28107, tm28246, tm28106, tm30948, and tm34036. Byte-for-byte reproducible (stage-1 == stage-2). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 2704.73 MB): 0 metadata identifier hits, 0/238 passage hits, 0/99,491 exact image SHA-256 hits, 0/276 intra-draw matches (0 borderline), 0 manifest duplicates, 0/56,160 held-out dev/test perceptual matches (0 borderline), and 100 unrelated generic text hits.",
+      "publisher_work": "https://berlpap.smb.museum/"
     }
   },
-  "readme_sha256": "2d6c6a45510debef57c3340a08e6fcc5d1927b84542f5c6f4a8fd772608bb390",
+  "readme_sha256": "4861d3e01c75bf2dfc4a7186c8d38917c790a05f8162028932bce65441c5adb0",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "f3a227503ec76ac872bf6715f01668cf061f2324d237011e2f3b48d45e582e46",
@@ -1429,6 +1438,7 @@
     "n95_apd_egypt_arabic_paper.py": "9f628a496f942c568c4b253ef1c6fb04018a5c4508e86b5ca631d32ad03ea5a7",
     "l60_mamiani_kariri.py": "55790e2dae081bb8e06daaed046f91937235bdb293c458c5db685719b6d04023",
     "l61_mota_codrington.py": "98901c91a5fd47f504484b70ae158b3c39210019846134be05774c5be48c6a0e",
-    "n97_berlpap_roman_greek_ostraca.py": "cc0143e9dcf5ab5498d43b22d16abf85beb311349c3797123d7c45f1cce95116"
+    "n97_berlpap_roman_greek_ostraca.py": "cc0143e9dcf5ab5498d43b22d16abf85beb311349c3797123d7c45f1cce95116",
+    "n96_berlpap_byzantine_greek_papyri.py": "2e4230030980cdd2c381e9f39057768be3ba8497791a5616d358f35e5825a01a"
   }
 }

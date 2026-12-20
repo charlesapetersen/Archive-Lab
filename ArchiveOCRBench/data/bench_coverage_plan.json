@@ -1117,6 +1117,20 @@
             "status_hint": "open",
             "lead": "ELIA / General State Archives of Greece / Zenodo",
             "notes": "Modern Greek everyday cursive (Katharevousa and Demotic)."
+          },
+          {
+            "slot_id": "el-hw-papyri-byzantine",
+            "title": "6c–7c CE Byzantine / Late Antique Egyptian documentary Greek papyri",
+            "modality": "handwriting",
+            "format_note": "papyrus documentary sheet",
+            "script": "Grek",
+            "period": "500–700 CE",
+            "strata": [
+              "N96"
+            ],
+            "status_hint": "covered",
+            "lead": "Berlpap + papyri/idp.data (DDbDP)",
+            "notes": "Byzantine cursive documentary papyri from Egypt, distinct from Ptolemaic papyri (N57, N84), Hellenistic/Roman ostraca (N93, N97), and Late Antique uncial codex (el-hw-majuscule-late-ant)."
           }
         ],
         "headroom_note": "Documentary Greek papyri (N57 0.112, N84 0.093) and Byzantine minuscule (N73 0.404) show major headroom; polytonic modern print (E8 0.974) is saturated."
@@ -6541,6 +6555,12 @@
       "script": "Latn",
       "region": "Oceania",
       "country": "Vanuatu"
+    },
+    "N96": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-hw-papyri-byzantine"
     }
   },
   "updated_date": "2026-12-20"

@@ -1,0 +1,150 @@
+{
+  "stratum": "N96",
+  "draw_sha256": "b5babe5621f6ea8a19c78607604384d35239565211982b18b93dd1fa109eb325",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 238,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 100,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "stavronikita",
+      "stavronikita/15_01_0114_0047_f_19v_res"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/509379_page_7"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/511318_page_21"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/chamberlain_grundlagen01_1899_page_6"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/dannhauer_catechismus08_1666_page_219"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/geise_corpus_1703_page_246"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/geise_corpus_1703_page_321"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/geise_corpus_1703_page_344"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/geise_corpus_1703_page_492"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/geise_corpus_1703_page_495"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/geise_corpus_1703_page_554"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/geise_corpus_1703_page_586"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/geise_corpus_1703_page_782"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/geise_corpus_1703_page_788"
+    ],
+    [
+      "train-00011-of-00101",
+      "dta",
+      "dta/gottfried_historia_1631_page_9"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/gryphius_rechtsgelehrter_1659_page_10"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_1290106_1832_page_6"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos02_1847_page_19"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/keller_heinrich04_1855_page_211"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/keller_sinngedicht_1882_page_140"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 276,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 56160,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 2704.73,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "greek_language_records": 434,
+  "script_regex_records": 1964
+}
