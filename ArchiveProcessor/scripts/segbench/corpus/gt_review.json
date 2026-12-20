@@ -1163,9 +1163,17 @@
       "host": "mr.wikisource.org",
       "sha256": "e1febb317afd18cf729331c35f0fb1fde42385fe9778fde8ef395f4d42f10518",
       "review_evidence": "Forty double-validated body pages (p014–p227; 1200 px wide JPEG rendered from PDF via pdftoppm, 73,697 chars, 288 lines) from Govind Chimnaji Bhate, अर्थशास्त्राचीं मूलतत्वें (Arthashastrachi Mulatatwe / Principles of Economics, 1910; historical Marathi Devanagari letterpress with final anusvara conventions and Devanagari digits), from mr.wikisource.org वर्ग:प्रमाणित (ProofreadPage quality level 4, 3–6 distinct human contributors verified per page across 23 contributors, bots excluded; pinned Special:PermanentLink revisions; CC BY-SA 4.0) and Wikimedia Commons PDF scan (Public domain in India, author d. 1946; publish_image=false). Deterministic extraction via n89_mr_arthashastra.py; NFC-normalized, strips <noinclude>, {{gap}}, BOM, ZWSP, and display-only markup; rejected 3 complex-markup pages. Visual spot-checks on p014, p060, and p216 confirmed authentic 1910 Devanagari letterpress matching line-for-line, with a few minor student-project proofreading typos noted (यत्कीस on p014; वj smudge, खेटें, शतकी on p060; वेंटनें/शुक्तीनें/केोर्ट on p216). Full pinned CHURRO-DS cbeaba69 audit (n89-mr-arthashastra-churro-audit.json; 107 shards / 99,491 rows, 0 Marathi records, 93,600 held-out dev/test perceptual pairs, peak RSS 2,726.08 MB): 0 metadata hits, 0 text identifier hits, 0/1,733 passage hits, 0/99,491 image SHA-256 hits, 0/780 intra-draw matches (2 borderline), 0 manifest duplicates, 0/93,600 held-out perceptual matches (0 borderline). Exclude CHURRO-3B/CHURRO-DS-trained and Marathi Wikisource-trained models."
+    },
+    "L57": {
+      "gt_origin": "external-human-verified",
+      "publisher": "Five Hundred Year Archive (FHYA) EMANDULO (University of Cape Town) / Sizakele Gumede (2022)",
+      "url_field": "reference_url",
+      "host": "emandulo.apc.uct.ac.za",
+      "sha256": "5bde7bc7adb47be7cda3136a29f106fd9c64e2cb01aac783a077ab8fbd7fadee",
+      "review_evidence": "20 single-column 19th-century isiZulu newspaper letters by Magema Magwaza Fuze from Inkanyiso yase Natal (Pietermaritzburg, Sept 1890 - June 1893; 30,655 chars), paired 1-to-1 with diplomatic human transcriptions by Sizakele Gumede (MA in Historical Studies, UCT, 2022) via FHYA EMANDULO (CC BY-NC-ND 4.0, internal noncommercial evaluation; licence_permits_images=false, publish_image=false). First isiZulu stratum; disjoint from L17 (Imvo Zabantsundu isiXhosa). Builder crops each article from its 220-dpi page scan using visually verified normalized boxes and strips FHYA metadata headers/footers, preserving original 19th-century isiZulu orthography (NFC-normalized). Visual inspection verified all 20 crops via contact sheets plus targeted full-res checks on 1891-12-24-p5-c2 and 1893-04-28-p3-c4. Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, peak RSS 3,132.42 MB): 0 Zulu records, 0 metadata ID hits, 9 unrelated text ID hits, 0/1,238 passage hits, 0/99,491 exact image SHA-256 hits, 0/190 intradraw matches (0 borderline), 0 manifest duplicates across 5,567 existing rows, 0/46,800 heldout dev/test perceptual matches (0 borderline)."
     }
   },
-  "readme_sha256": "6c031779732ebc5214f8fd5968c315c4ac32f5ac5c934c84c45d9f438044ca48",
+  "readme_sha256": "e22b439b622e113263606ac0a697a39e4fbcff5520c84e0a9555d17a4404265d",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "1699ef49c638d956f7863e31f21cebf3641716606870ef86c3fdbdcea7aa5510",
@@ -1318,6 +1326,7 @@
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l57_fr_nobility.py": "f63870da43608a95a565790f07f19e78c5805cec57b54215fbe07aa560b56ce0"
+    "l57_fr_nobility.py": "f63870da43608a95a565790f07f19e78c5805cec57b54215fbe07aa560b56ce0",
+    "l57_inkanyiso_zulu.py": "91806c06302d2d6a0d01729d373d4720a59ff9c6825f80f5e700836f1e73fcf5"
   }
 }

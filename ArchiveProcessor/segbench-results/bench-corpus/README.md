@@ -4061,3 +4061,16 @@ Pinned CHURRO-DS `cbeaba69` audit (`n89-mr-arthashastra-churro-audit.json`; 107 
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n89_mr_arthashastra.py`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-depth-n89-mr-arthashastra-freeze.md).
+
+
+## L57 — *Inkanyiso yase Natal* isiZulu letters (Magema Magwaza Fuze, 1890–1893)
+
+Twenty single-column 19th-century **isiZulu** newspaper letters (`1890-09-06` through `1893-06-09`; `30,655` chars; draw digest `b6ff0a558987f7b5fa0d2235f56fae72f0cad23d424f85070226f6b665fb30b9`) by **Magema Magwaza Fuze** from *Inkanyiso yase Natal* (Pietermaritzburg, edited by Solomon Khumalo; `southern_africa`, `1750_1900`, `Latn`, `Newspaper`). First **isiZulu** stratum in the benchmark; completely disjoint from `L17` (*Imvo Zabantsundu*, isiXhosa, 1884–1885).
+
+Scanned newspaper issues and 1-to-1 diplomatic human transcriptions (prepared by **Sizakele Gumede**, MA in Historical Studies, University of Cape Town, 2022) via **Five Hundred Year Archive (FHYA) EMANDULO** (`CC BY-NC-ND 4.0`, internal noncommercial evaluation; `licence_permits_images: false`, `publish_image: false`). Builder crops each single-column letter from its 220-dpi rendered page scan using visually verified normalized bounding boxes and deterministically strips FHYA metadata headers (`NEWSPAPER:`/`DATE:`/`OFFENSIVE WORDS/TERMS:`) and footers (`LEGEND:`/`TRANSCRIBER:`), preserving original 19th-century isiZulu orthography (NFC-normalized).
+
+Pinned CHURRO-DS `cbeaba69` audit (`l57-inkanyiso-zulu-churro-audit.json`; 107 shards / 99,491 rows, `0` Zulu language records, peak RSS `3,132.42` MB, `--require-heldout-perceptual` active): **0** metadata identifier hits, `9` unrelated text identifier substring hits, **0/1,238** passage anchor hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/190** intra-draw matches (`0` borderline), **0** manifest duplicates across `5,567` existing rows, and **0/46,800** held-out dev/test perceptual matches (`0` borderline).
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l57_inkanyiso_zulu.py --stage <stage_dir>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-africa-l57-inkanyiso-zulu-freeze.md).
