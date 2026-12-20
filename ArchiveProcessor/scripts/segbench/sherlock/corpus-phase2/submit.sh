@@ -62,3 +62,41 @@ record qwen3.5-9b "$small"
 results=$(run sbatch --parsable --output="$ROOT/logs/results-%j.out" --dependency="afterany:$small" \
   "$SUPPORT/results-job.sh" "$ROOT" "$SH_DIR")
 record results "$results"
+
+# Optional bundled G4/A100-only fallback jobs (W52.colab-sherlock-g4-a100-fallback):
+#   W46.seg-scale-96win-probe (seg-scale-96win-20261217)
+#   2C-2 in W52.colab-jan15-p2-surplus (seg-2c2-teacher-20261217)
+# Enabled automatically when $ROOT/kit/g4-fallback/g4-fallback.json is uploaded alongside the W49 kit,
+# or during --dry-run with W49_G4_FALLBACK=1. Never blocks or fails the corpus conversion chain.
+G4_FB_ENABLE=0
+if [ "${W49_G4_FALLBACK:-0}" = 1 ]; then
+  G4_FB_ENABLE=1
+elif [ "$DRY" != --dry-run ] && [ -s "$ROOT/kit/g4-fallback/g4-fallback.json" ]; then
+  G4_FB_ENABLE=1
+fi
+if [ "$G4_FB_ENABLE" -eq 1 ]; then
+  if [ "$DRY" != --dry-run ]; then
+    python3 - "$ROOT/kit/g4-fallback/g4-fallback.json" <<'PY'
+import json, sys
+manifest = json.load(open(sys.argv[1]))
+got = {p.get("name") for p in manifest.get("packs") or []}
+want = {"seg-scale-96win-20261217", "seg-2c2-teacher-20261217"}
+assert got == want, f"g4-fallback.json pack set {sorted(got)} != expected {sorted(want)}"
+PY
+  fi
+  g4_stage=$(run sbatch --parsable --output="$ROOT/logs/g4fb-stage-%j.out" --dependency="afterok:$stage" \
+    "$SUPPORT/g4-fallback-stage-job.sh" "$ROOT" "$SH_DIR")
+  record g4-fallback-stage "$g4_stage"
+  g4_scale=$(run sbatch --parsable "${gpu[@]}" --output="$ROOT/logs/g4fb-96win-%j.out" --time=02:00:00 \
+    --dependency="afterok:$g4_stage" --job-name=w52-g4fb-96win \
+    "$SUPPORT/g4-fallback-job.sh" "$ROOT" "$SH_DIR" seg-scale-96win-20261217)
+  record g4-fallback-seg-scale "$g4_scale"
+  g4_2c2=$(run sbatch --parsable "${gpu[@]}" --output="$ROOT/logs/g4fb-2c2-%j.out" --time=04:00:00 \
+    --dependency="afterok:$g4_stage" --job-name=w52-g4fb-2c2 \
+    "$SUPPORT/g4-fallback-job.sh" "$ROOT" "$SH_DIR" seg-2c2-teacher-20261217)
+  record g4-fallback-2c2 "$g4_2c2"
+  g4_results=$(run sbatch --parsable --output="$ROOT/logs/g4fb-results-%j.out" \
+    --dependency="afterany:$g4_scale:$g4_2c2" \
+    "$SUPPORT/g4-fallback-results-job.sh" "$ROOT" "$SH_DIR")
+  record g4-fallback-results "$g4_results"
+fi
