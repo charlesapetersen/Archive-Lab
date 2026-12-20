@@ -361,7 +361,18 @@ def preflight(pack: Path) -> dict:
                     raise ValueError("unreviewed definition crop")
         reserved = json.loads((pack / "reserved.json").read_text())
         historical = json.loads((pack / HISTORICAL_PROOF).read_text()) if HISTORICAL_PROOF in files else None
-        audit = dataset_audit(manifests, sources, reserved, historical)
+        if mode == "dual":
+            def_manifests = {
+                role: [r for r in manifests[role] if r["task_id"] == task.TASK]
+                for role in ("train", "val")
+            }
+            def_sources = {
+                role: {k: v for k, v in sources[role].items() if k in {r["work_key"] for r in def_manifests[role]}}
+                for role in ("train", "val")
+            }
+            audit = dataset_audit(def_manifests, def_sources, reserved, historical)
+        else:
+            audit = dataset_audit(manifests, sources, reserved, historical)
         if json.loads((pack / "admission.json").read_text()) != audit:
             raise ValueError("admission receipt drift")
         report["admission"] = audit
