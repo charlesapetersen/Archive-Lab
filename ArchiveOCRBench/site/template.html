@@ -2877,7 +2877,6 @@ if (PB?.coverage_progress) {
       tr.insertCell().append(cpBar(lang.covered_slots, lang.total_slots, 'orange'));
       const tdSt = tr.insertCell();
       tdSt.append(lang.complete ? cpTag('Complete', 'is-covered') : lang.covered_slots > 0 ? cpTag(`${lang.open_slots} open`, 'is-open') : cpTag('Not started', 'is-stop'));
-      if (lang.hard_script_stop_rule?.triggered) tdSt.append(cpTag('Hard-script stop', 'is-stop'));
       const c5 = tr.insertCell(); c5.className = 'num'; c5.textContent = `${lang.strata_count || 0} (${lang.pages_total || 0}p)`;
       const c6 = tr.insertCell(); c6.className = 'num'; c6.textContent = cpCloudTxt(lang);
       const c7 = tr.insertCell(); c7.className = 'num'; c7.textContent = cpLocalTxt(lang);
@@ -2887,8 +2886,8 @@ if (PB?.coverage_progress) {
         const box = cpEl('div', null, 'cp-drawer');
         box.append(cpEl('strong', `${lang.name} (Tier ${lang.tier}) · Scripts: ${(lang.scripts || []).join(', ')} · Regions: ${(lang.regions || []).join(', ')}`));
         if (lang.material_strategy) box.append(cpEl('p', lang.material_strategy, 'note'));
-        if (lang.hard_script_stop_rule?.note) {
-          const sb = cpEl('div', `${lang.hard_script_stop_rule.triggered ? 'Hard-script stop: ' : 'Saturation/headroom: '}${lang.hard_script_stop_rule.note}`, 'cp-drawer-stop' + (lang.hard_script_stop_rule.triggered ? ' is-triggered' : ''));
+        if (lang.headroom_note) {
+          const sb = cpEl('div', `Saturation/headroom: ${lang.headroom_note}`, 'cp-drawer-stop');
           box.append(sb);
         }
         const sub = cpEl('div', null, 'tbl');
@@ -2903,7 +2902,7 @@ if (PB?.coverage_progress) {
           r.insertCell().textContent = sl.script || '—';
           r.insertCell().textContent = sl.period || '—';
           const stc = r.insertCell();
-          stc.append(sl.status === 'covered' ? cpTag('Covered', 'is-covered') : sl.status === 'hard_stop' ? cpTag('Hard-script stop', 'is-stop') : cpTag('Open', 'is-open'));
+          stc.append(sl.status === 'covered' ? cpTag('Covered', 'is-covered') : cpTag('Open', 'is-open'));
           if (sl.saturated) stc.append(cpTag('Saturated', 'is-sat'));
           const stList = r.insertCell();
           if (sl.strata?.length) sl.strata.forEach(s => stList.append(cpEl('span', `${s.stratum}(${s.pages}p)`, 'cp-chip')));

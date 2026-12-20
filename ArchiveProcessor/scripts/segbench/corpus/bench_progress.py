@@ -155,7 +155,6 @@ def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path 
         slots_out = []
         open_slots = 0
         covered_slots = 0
-        hard_stop_slots = 0
         for sl in lang["slots"]:
             live_st = [s for s in sl.get("strata", []) if s in live_strata]
             st_details = []
@@ -174,11 +173,7 @@ def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path 
                     "claude_nes": sc["claude"]["nes"] if "claude" in sc else None,
                     "local_readers": local_reader_count(sc),
                 })
-            if sl.get("status_hint") == "hard_stop":
-                status = "hard_stop"
-                hard_stop_slots += 1
-                covered_slots += 1
-            elif live_st:
+            if live_st:
                 status = "covered"
                 covered_slots += 1
             else:
@@ -212,11 +207,10 @@ def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path 
             "subgroup": lang.get("subgroup", ""),
             "scripts": lang.get("scripts", []),
             "regions": lang.get("regions", []),
-            "hard_script_stop_rule": lang.get("hard_script_stop_rule", {}),
+            "headroom_note": lang.get("headroom_note", ""),
             "material_strategy": lang.get("material_strategy", ""),
             "covered_slots": covered_slots,
             "open_slots": open_slots,
-            "hard_stop_slots": hard_stop_slots,
             "total_slots": len(slots_out),
             "complete": is_complete,
             "slots": slots_out,
@@ -508,9 +502,8 @@ def format_language(state: dict[str, Any], query: str) -> str:
         f"  Scripts: {', '.join(lang['scripts'])} | Regions: {', '.join(lang['regions'])}",
         f"  Strategy: {lang['material_strategy']}",
     ]
-    hs = lang.get("hard_script_stop_rule") or {}
-    if hs.get("note"):
-        lines.append(f"  Hard-script stop: {'YES' if hs.get('triggered') else 'no'} — {hs['note']}")
+    if lang.get("headroom_note"):
+        lines.append(f"  Headroom: {lang['headroom_note']}")
     lines.append("  Slots:")
     for sl in lang["slots"]:
         st_str = ", ".join(

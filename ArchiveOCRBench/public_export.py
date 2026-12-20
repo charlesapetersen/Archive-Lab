@@ -531,7 +531,7 @@ def export_world_era(world_era):
 def export_coverage_progress(cp):
     """Export Coverage Progress state for public/, preserving Option A Sealed Extension Holdout.
 
-    Internal prose fields (`material_strategy`, `hard_script_stop_rule.note`, `slot.notes`,
+    Internal prose fields (`material_strategy`, `headroom_note`, `slot.notes`,
     `slot.lead`, `slot.format_note`, and Tier 2 `lead`) are strictly omitted on `public/`
     so no archive name, shelfmark, source title, or URL can leak through free-text notes.
     """
@@ -565,13 +565,13 @@ def export_coverage_progress(cp):
 
     def public_lang_summary(lang, slots):
         total = len(slots)
-        covered = sum(1 for sl in slots if sl["status"] in ("covered", "hard_stop"))
+        covered = sum(1 for sl in slots if sl["status"] == "covered")
         open_n = sum(1 for sl in slots if sl["status"] == "open")
         sat_n = sum(1 for sl in slots if sl["saturated"])
-        hard_n = sum(1 for sl in slots if sl["hard_flag"] or sl["status"] == "hard_stop")
-        hw_cov = sum(1 for sl in slots if sl["modality"] == "handwriting" and sl["status"] in ("covered", "hard_stop"))
+        hard_n = sum(1 for sl in slots if sl["hard_flag"])
+        hw_cov = sum(1 for sl in slots if sl["modality"] == "handwriting" and sl["status"] == "covered")
         hw_tot = sum(1 for sl in slots if sl["modality"] == "handwriting")
-        ty_cov = sum(1 for sl in slots if sl["modality"] != "handwriting" and sl["status"] in ("covered", "hard_stop"))
+        ty_cov = sum(1 for sl in slots if sl["modality"] != "handwriting" and sl["status"] == "covered")
         ty_tot = sum(1 for sl in slots if sl["modality"] != "handwriting")
         parts = [f"{covered} of {total} planned slots covered"]
         if ty_tot and hw_tot:
@@ -589,9 +589,7 @@ def export_coverage_progress(cp):
         return " · ".join(parts) + "."
 
     def clean_t1_lang(lang):
-        stop = lang.get("hard_script_stop_rule") or {}
         slots = [clean_slot(sl) for sl in lang.get("slots", [])]
-        triggered = bool(stop.get("triggered"))
         return {
             "id": lang["id"],
             "name": sanitize_text(lang["name"]),
@@ -599,12 +597,8 @@ def export_coverage_progress(cp):
             "subgroup": lang.get("subgroup") or "",
             "scripts": [sanitize_text(s) for s in lang.get("scripts", [])],
             "regions": [sanitize_text(r) for r in lang.get("regions", [])],
-            "hard_script_stop_rule": {
-                "triggered": triggered,
-                "note": "Hard-script stopping rule active: existing strata already demonstrate low accuracy on this script or hand, so additional strata are not queued merely to confirm difficulty." if triggered else "",
-            },
             "summary_note": public_lang_summary(lang, slots),
-            **select(lang, "covered_slots", "open_slots", "hard_stop_slots", "total_slots", "complete",
+            **select(lang, "covered_slots", "open_slots", "total_slots", "complete",
                      "strata_count", "pages_total", "gemini_scored", "codex_sol_scored", "claude_scored",
                      "cloud_scored", "local_scored", "best_gemini_nes", "best_cloud_nes", "best_local_nes"),
             "slots": slots,

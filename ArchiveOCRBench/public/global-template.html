@@ -2246,13 +2246,6 @@ function buildTier1Drawer(lang) {
   if (prose) {
     drawer.append(node("p", prose, "cp-drawer-prose"));
   }
-  const stop = lang.hard_script_stop_rule || {};
-  if (stop.note) {
-    const stopBox = node("div", null, "cp-drawer-stop" + (stop.triggered ? " is-triggered" : ""));
-    const prefix = node("strong", stop.triggered ? "Hard-script stop rule active: " : "Note: ");
-    stopBox.append(prefix, document.createTextNode(stop.note));
-    drawer.append(stopBox);
-  }
 
   const slotCols = [
     ["Planned Slot", sl => {
@@ -2267,7 +2260,6 @@ function buildTier1Drawer(lang) {
     ["Status", sl => {
       const wrap = node("div");
       if (sl.status === "covered") wrap.append(cpBadge("Covered", "is-covered"));
-      else if (sl.status === "hard_stop") wrap.append(cpBadge("Hard-script stop", "is-stop"));
       else wrap.append(cpBadge("Open", "is-open"));
       if (sl.saturated) wrap.append(cpBadge("Saturated", "is-sat"));
       if (sl.hard_flag) wrap.append(cpBadge("Hard", "is-stop"));
@@ -2387,7 +2379,6 @@ function renderTier1Section() {
     if (lang.complete) tdStatus.append(cpBadge("Complete", "is-covered"));
     else if (lang.covered_slots > 0) tdStatus.append(cpBadge(`${lang.open_slots} open`, "is-open"));
     else tdStatus.append(cpBadge("Not started", "is-stop"));
-    if ((lang.hard_script_stop_rule || {}).triggered) tdStatus.append(cpBadge("Hard-script stop", "is-stop"));
 
     const tdStrata = tr.insertCell();
     tdStrata.className = "num";
