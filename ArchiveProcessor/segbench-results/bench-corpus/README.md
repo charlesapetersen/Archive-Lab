@@ -3924,3 +3924,39 @@ Forty double-validated (`Kategooria:Heakskiidetud`, ProofreadPage quality level 
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n82_et_wikisource_print.py <meta_dir> <out_dir> [--keep]`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-europe-diaspora-n82-et-wikisource-freeze.md).
+
+## N83 — *Qasīdak Wolofalu Maam Jaaratul Laahi* Wolof Ajami poetry (Senegal)
+
+Twenty-three full handwritten portrait manuscript pages (PDF `pp. 2–24`, manuscript folios `1–23`;
+`264` lines, `10,533` chars, `~1778–1822×2526–2547 px`, Arabic/Ajami script ratio `1.000`, draw
+digest `2a5f9f882bdf9768d150f5f6cd6c79e061c7c51748d154960188924be4f9e5b0`) of
+***Qasīdak Wolofalu Maam Jaaratul Laahi*** (*A Wolof Poem Praising Maam Jaaratul Laahi*, honoring
+Soxna Maam Jaara Buso, c. 1833–1864), composed by **Serigne Muusaa Ka** (1889–1963) and copied by
+**Ibraahiima Jaakhaate Mookamool** (`إبراهيم جخاي موكمول`). Decorative cover (`p. 1`) and
+bleed-through verso (`p. 25`, numbered `24`) are excluded. Second Wolof Ajami stratum, disjoint
+from `N45` (*Yeneen mbindum Serigne Mor Kayre*, BL `EAP334/14/1`, 1903–1907).
+[Dataset and licence](https://zenodo.org/records/20392539) ·
+[Boston University NEH Ajami Project](https://sites.bu.edu/nehajami/) ·
+[GeoNames 2244322](https://www.geonames.org/2244322/touba.html).
+
+Extracted via HTTP Range + ZIP CRC32 verification from
+`Wolof/A Wolof Poem Praising Maam Jaaratul Laahi/manual/` inside `Wolof.zip` (MD5
+`94bead235f1ebf305699e89e7c7b1697`) in Yousuf et al., *Ajami Handwritten Text Recognition Dataset
+v2* (Zenodo `20392539`, CC BY 4.0). Original lossless PNGs are kept byte-for-byte; ground truth
+reads manually annotated lines in ALTO `TextBlock`/`TextLine` reading order (poem body lines top
+to bottom, followed by any left-margin gloss on `pp. 3`/`13`, catchword, and bottom page numeral),
+NFC-normalized, preserving extended Wolof Ajami Unicode (`U+068E`, `U+06A2`, `U+06A7`, `U+06A9`,
+`U+0751`, `U+0763`, `U+08BD`, `U+08C5`, `U+08F8`, `U+08FB`, `U+08FD`). Visual inspection confirmed
+`p01` (cover excluded), `p02`, `p08`, `p14`, `p19`, `p24`, and `p25` (bleed-through excluded).
+
+Pinned CHURRO-DS `cbeaba69` audit (`n83-wolof-ajami-maam-jaara-churro-audit.json`; 107 shards /
+99,491 rows, peak RSS `3055.53` MB): **0** `Wolof` language records, **0**
+`metadata_identifier_hits`, **14** unrelated `text_identifier_hits` (`laliberte/*`), **0/209**
+passage hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/253**
+intra-draw matches (`0` borderline), **0** manifest duplicates, and **0/53,820** heldout dev/test
+perceptual matches (`0` borderline). Exclude Wolof/Ajami HTR models trained on Zenodo `20392539` or
+`15691686`.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n83_wolof_ajami_maam_jaara.py <manual-folder> <stage>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-africa-n83-maam-jaara-freeze.md).

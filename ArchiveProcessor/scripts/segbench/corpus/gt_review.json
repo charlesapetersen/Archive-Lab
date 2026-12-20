@@ -1086,9 +1086,17 @@
       "host": "et.wikisource.org",
       "sha256": "b6cbbb9ae75c6898dcf1b2075d09a7a515aee86891b6892bdd22c6771ee5e62f",
       "review_evidence": "40 double-validated (ProofreadPage quality level 4 / Kategooria:Heakskiidetud) pages across 7 explicitly dated pre-1929 public-domain Estonian printed books (1879–1926; 51,388 chars, 39 at 1280 px wide, 1 at 960 px wide: Hurt 1879 Fraktur, Enno 1910, Luts 1913/1919, Eisen 1919/1926, Scott tr. Tammsaare 1926). Excludes post-1950 Dorian Gray portree (1957), undated Tammsaare scans, and low-res Libahunt/Mahtra sõda. Strict template allowlist, NFC-normalized, running headers/page numbers excluded via <noinclude>. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 131.33 MB): 47 disjoint Estonian language records, 0 real Estonian metadata hits (raw hits are German dta substrings on eisen/reisen), 7,515 unrelated German text ID hits, 0/1,979 passage hits, 0/99,491 exact image SHA-256 hits, 0/780 intradraw matches (1 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual). Visual spot-checks verified upright alignment and verbatim text match on pildid-isamaa-1879-p005 (1879 Fraktur), minu-sobrad-1910-p018 (1910 Antiqua), and eesti-vana-usk-1926-p048 (1926 Antiqua with inline Cyrillic citation)."
+    },
+    "N83": {
+      "gt_origin": "external-human-verified",
+      "publisher": "Yousuf et al., Ajami Handwritten Text Recognition Dataset v2 (Zenodo 20392539, CC BY 4.0) / Boston University NEH Ajami Project",
+      "url_field": "reference_url",
+      "host": "zenodo.org",
+      "sha256": "2a5f9f882bdf9768d150f5f6cd6c79e061c7c51748d154960188924be4f9e5b0",
+      "review_evidence": "23 full handwritten portrait manuscript pages (PDF pp. 2-24 / folios 1-23; 264 lines, 10,533 chars, ~1778-1822x2526-2547 px, Arabic/Ajami script ratio 1.000) of Qasidak Wolofalu Maam Jaaratul Laahi (A Wolof Poem Praising Maam Jaaratul Laahi) by Serigne Muusaa Ka (1889-1963), copied by Ibraahiima Jaakhaate Mookamool, extracted via HTTP Range + ZIP CRC32 verification from Wolof.zip (MD5 94bead235f1ebf305699e89e7c7b1697) in Zenodo 20392539 (CC BY 4.0; source scans via Boston University NEH Ajami Project). Cover p. 1 and bleed-through verso p. 25 excluded. Original lossless PNGs byte-for-byte, NFC-normalized diplomatic manual ALTO XML in TextBlock/TextLine reading order (preserving left-margin glosses on pp. 3/13 after the poem body, catchwords, and bottom page numerals) and extended Wolof Ajami Unicode (U+068E, U+06A2, U+06A7, U+06A9, U+0751, U+0763, U+08BD, U+08C5, U+08F8, U+08FB, U+08FD). Disjoint from N45 (Serigne Mor Kayre, BL EAP334/14/1, 1903-1907). Visual inspection confirmed p01, p02, p08, p14, p19, p24, p25. Pinned CHURRO-DS cbeaba69 audit: 0 Wolof records, 0 metadata ID hits, 14 unrelated text ID hits (laliberte/*), 0/209 passage hits, 0/99,491 exact image SHA-256 hits, 0/253 intradraw matches (0 borderline), 0 manifest duplicates, 0/53,820 heldout dev/test perceptual matches (0 borderline). Exclude Wolof/Ajami HTR models trained on Zenodo 20392539 or 15691686."
     }
   },
-  "readme_sha256": "0dcc48120b6b045b0518eabe38840e68d4c0ba7b8dc0ce6bdb670c30fd06762b",
+  "readme_sha256": "09d91be704f187fa7fefbc638b1e1ca7d70799f6dfe4d18f090043362c05cd4b",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
@@ -1310,6 +1318,7 @@
     "test_src_voc.py": "5e0314874a39e1e09c1a95de0575e6086d75bdf3a3284557327a14d95a3f8596",
     "trocr_lines.py": "6396f0f7fd99dbade707217e6e884fc6d5351b9a25a2cafdc3eb85e136b6d038",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n82_et_wikisource_print.py": "443ffad23acc250b487c4d1de10f180de67165cd1ad5bca6fbc530a886ea57f9"
+    "n82_et_wikisource_print.py": "443ffad23acc250b487c4d1de10f180de67165cd1ad5bca6fbc530a886ea57f9",
+    "n83_wolof_ajami_maam_jaara.py": "8df0266ef1319979540206bc618e6aaf93f38e89505a97e87696704c82ae20bb"
   }
 }
