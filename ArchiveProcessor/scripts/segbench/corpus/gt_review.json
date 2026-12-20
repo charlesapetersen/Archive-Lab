@@ -1230,9 +1230,17 @@
       "host": "github.com",
       "sha256": "08ba5ce9072390182b10dc25918acda4e3eaf7da4a003f1dbe68022c057ccda2",
       "review_evidence": "Forty full-page multi-column German Fraktur newspaper front pages (1870–1935, 779,219 chars; 0 TableRegion pages; nzz_18730927_0_0_a1_p1_1 swapped out for table-free nzz_18740624_0_0_a1_p1_1) evenly sampled from impresso/NZZ-black-letter-ground-truth pinned at commit ab3d1e696580a3fde620435c9ddc3f5ef3b11155 (DH2019, Ströbel & Clematide; human transcribers Isabelle Meraner, Camille Watter, Simon Clematide, Phillip Ströbel). Grayscale TIFFs verified pixel-for-pixel against PAGE-XML imageWidth/imageHeight and converted losslessly to PNG. Line-level PAGE-XML TextLine/TextEquiv/Unicode extracted in ReadingOrder (never word-level, per publisher README warning), NFC-normalized, preserving publisher conventions (long s as s, capital I/J modernized, line-break = as -, U+00AC end-of-line hyphenation mark kept verbatim, ß preserved, N° as Nr.). CC BY-NC 4.0; private storage, publish_image=false. Visual spot-checks on 1870, 1903, and 1935 confirmed exact line-for-line match. Pinned CHURRO-DS cbeaba69 audit (l59-de-nzz-fraktur-churro-audit.json; 107 shards / 99,491 rows, 23,382 German records, peak RSS 2,862.23 MB, --require-heldout-perceptual): 36/40 exact metadata matches in CHURRO-DS nzz (35 train-00024-of-00101, 1 dev-00000-of-00003 [nzz/19120818_0_0_a1_p1_1]; 157 total nzz rows across CHURRO-DS), 144 text_identifier_hits, 25/2,845 passage anchor hits (48-char, stride 225), 0/99,491 exact image SHA-256 hits (PNG vs CHURRO re-encoded images), 1/93,600 held-out perceptual match (dev-00000-of-00003 row 48, nzz_19120818_0_0_a1_p1_1, r=0.9999; 2 borderline), 0/780 intra-draw matches (2 borderline), 0 manifest duplicates. Rule 6: EXCLUDE CHURRO-3B, any CHURRO-DS-trained model, and any impresso/NZZ-black-letter-ground-truth or Transkribus NZZ model."
+    },
+    "N95": {
+      "gt_origin": "external-human-verified",
+      "publisher": "The Arabic Papyrology Database (APD, LMU München, www.naher-osten.lmu.de/apd; scholarly editions by Diem, Khan, Stern, and Thung) + ONB Vienna & Cambridge CUDL IIIF",
+      "url_field": "reference_url",
+      "host": "www.apd.gwi.uni-muenchen.de",
+      "sha256": "d35329c57abb22250f0c861d794424df7fdf209dc61383e0f6c00d0c09d4c23f",
+      "review_evidence": "Twenty-three single-side, visually verified medieval Egyptian Arabic documentary paper leaves (1032–1500 CE, 1000_1500): 205 lines, 8,471 chars; 15 ONB Vienna (P.Vind.inv. A.Ch.*, IIIF v3 /full/max/0/default.jpg) Fatimid/Ayyubid/Mamluk official letters, declarations, petitions, payment orders, receipts, and private/business letters (1095–1500 CE) and 8 Cambridge CUDL (MS-TS-*, IIIF /full/2000,/0/default.jpg; publish_image=false) Fatimid petitions (1032–1171 CE) disjoint from N51/N59/N64/N87. Transcriptions from published scholarly editions in APD (papyrustext.jsp) in original-script Arabic Unicode (NFC-normalized, bidi/line-number stripped, 0 lacunae *, 0 brackets/punctuation, 0 sigla ÷/ø/θ, 0 Latin, 0 non-Arabic chars; >=4 lines, >=100 chars). Contact-sheet visual inspection confirmed every recto/verso canvas match. Byte-for-byte reproducible (stage-1 == stage-2). Full pinned CHURRO-DS cbeaba69 audit (n95-apd-egypt-arabic-paper-churro-audit.json; 107 shards / 99,491 rows, 2,367 Arabic-language / 3,166 Arabic-script records, 53,820 held-out dev/test perceptual pairs, peak RSS 2,744.94 MB): 0 real ONB/CUDL/APD/A.Ch./MS-TS-/Geniza metadata hits (26 raw hits are unrelated Greek Zenon papyri matching 'papyr'), 0/297 passage hits, 0/99,491 exact image SHA-256 hits, 0/253 intra-draw matches (0 borderline), 0 manifest duplicates, 0/53,820 held-out perceptual matches (0 borderline). Exclude models trained on ONB/CUDL APD pairs."
     }
   },
-  "readme_sha256": "f3aabda7be03a3c846716ee92eda0331ef64cc03379dffbbef4e8578fcab3f51",
+  "readme_sha256": "7e0f62d429e1d5f2af5552badf075b78a20d0d1ef4deaff23482ddd9521e5dec",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "1699ef49c638d956f7863e31f21cebf3641716606870ef86c3fdbdcea7aa5510",
@@ -1392,6 +1400,7 @@
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
     "n92_sr_wikisource_print.py": "1b94187d8b3897926263a59e6d5cc31e966bdd1b0b6351f0b370f79b3492fd41",
-    "l59_de_nzz_fraktur.py": "945be1b5fdfc817226e5c8b72ff85ea05828c7125a1b8c9ee26df4ef907377c1"
+    "l59_de_nzz_fraktur.py": "945be1b5fdfc817226e5c8b72ff85ea05828c7125a1b8c9ee26df4ef907377c1",
+    "n95_apd_egypt_arabic_paper.py": "9f628a496f942c568c4b253ef1c6fb04018a5c4508e86b5ca631d32ad03ea5a7"
   }
 }

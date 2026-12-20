@@ -4160,3 +4160,12 @@ Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n92_sr_wikisource_pri
 - **Exclusions:** Exclude `CHURRO-3B`, any `CHURRO-DS`-trained model, and any `impresso/NZZ-black-letter-ground-truth` / Transkribus NZZ model from scoring on `L59`.
 - **Rebuild:** `ArchiveProcessor/scripts/segbench/corpus/l59_de_nzz_fraktur.py`.
 - **Kept:** 81 files in `~/Models/archive-suite/bench-corpus/extension-v1/kept/L59/` and `/Volumes/Archive Test/L59/` (SHA-256 verified identical).
+
+## N95 — Medieval Egyptian Arabic documentary paper documents, 1032–1500 CE (APD + ONB/CUDL IIIF)
+
+- **Stratum:** `N95` (`source`: `apd-onb-cudl-egypt-arabic-paper`), **23** single-side, visually verified documentary paper leaves dated **1032–1500 CE** (`1000_1500`), **205 lines, 8,471 characters**.
+- **Draw digest:** `d35329c57abb22250f0c861d794424df7fdf209dc61383e0f6c00d0c09d4c23f` (`n95_apd_egypt_arabic_paper.py`, byte-for-byte reproducible `stage-1 == stage-2`).
+- **Holdings:** **15** Austrian National Library (`P.Vind.inv. A.Ch.*`, ONB IIIF v3 `/full/max/0/default.jpg`, 1095–1500 CE Fatimid/Ayyubid/Mamluk official letters, declarations, petitions, receipts, payment orders, and business/private letters) and **8** Cambridge University Digital Library (`MS-TS-*`, CUDL IIIF `/full/2000,/0/default.jpg`, 1032–1171 CE Fatimid petitions, strictly disjoint from `N51`/`N59`/`N64`/`N87`). `publish_image: false`.
+- **Ground truth:** Tier 1 (`external-human-verified`), published scholarly editions in the Arabic Papyrology Database (APD, LMU München, `papyrustext.jsp`, editions by Diem, Khan, Stern, and Thung) in original-script Arabic Unicode (NFC-normalized, bidi/line-number stripped, 0 `*`, 0 editorial brackets/punctuation, 0 sigla `÷`/`ø`/`θ`, 0 Latin, 0 non-Arabic chars).
+- **CHURRO-DS `cbeaba69` audit:** [`n95-apd-egypt-arabic-paper-churro-audit.json`](n95-apd-egypt-arabic-paper-churro-audit.json) — 107 shards / 99,491 rows (`2,367` Arabic-language / `3,166` Arabic-script records), **0** real ONB/CUDL/APD/A.Ch./MS-TS-/Geniza metadata hits (26 raw hits are unrelated Greek Zenon papyri matching `papyr`), **0/297** passage hits, **0/99,491** exact image SHA-256 hits, **0/253** intra-draw matches (`0` borderline), **0** manifest duplicates, **0/53,820** held-out dev/test perceptual matches (`0` borderline), peak RSS `2,744.94 MB`.
+- **Contamination:** Exclude any Arabic papyrology HTR/VLM model trained on ONB `P.Vind.inv. A.Ch.` or CUDL `MS-TS-*` APD pairs.
