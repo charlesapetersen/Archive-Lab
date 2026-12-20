@@ -220,6 +220,67 @@ class ScratchRepoTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(hook.read_text(), "#!/bin/sh\nexit 0\n")
 
+    def test_gt_guard_refuses_unpinned_script_and_wrong_digest(self):
+        import json
+        from hashlib import sha256
+
+        run(self.root, *self.script, "--install", env=self.env)
+        corpus = self.root / "ArchiveProcessor/scripts/segbench/corpus"
+        results = self.root / "ArchiveProcessor/segbench-results/bench-corpus"
+        corpus.mkdir(parents=True)
+        results.mkdir(parents=True)
+        real_gt = HERE.parent / "ArchiveProcessor/scripts/segbench/corpus/gt_integrity.py"
+        (corpus / "gt_integrity.py").write_text(real_gt.read_text())
+        readme_text = "External published ground truth.\n"
+        (results / "README.md").write_text(readme_text)
+
+        rows = [
+            {"stratum": "E99", "page_id": f"p{i:02d}", "source": "s", "item_url": f"https://example.org/p{i}"}
+            for i in range(20)
+        ]
+        (results / "manifest-ext-v1.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+
+        sys.path.insert(0, str(corpus))
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("_test_gt", corpus / "gt_integrity.py")
+        gt_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gt_mod)
+
+        review = {
+            "readme_sha256": sha256(readme_text.encode()).hexdigest(),
+            "modules": {"gt_integrity.py": sha256((corpus / "gt_integrity.py").read_bytes()).hexdigest()},
+            "strata": {
+                "E99": {
+                    "gt_origin": "external-human-verified",
+                    "publisher": "Example",
+                    "url_field": "item_url",
+                    "host": "example.org",
+                    "sha256": "0" * 64,  # intentionally wrong (e.g. raw-JSONL hash)
+                }
+            },
+        }
+        (corpus / "gt_review.json").write_text(json.dumps(review, indent=2) + "\n")
+        self.git("add", "-A")
+        refused = self.git("commit", "-q", "-m", "bad digest", check=False)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("gt-guard", refused.stderr)
+        self.assertIn("verify_draws failed", refused.stderr)
+
+        # Fix digest, then add an unpinned script -> still refused
+        review["strata"]["E99"]["sha256"] = gt_mod.draw_digest(rows)
+        (corpus / "gt_review.json").write_text(json.dumps(review, indent=2) + "\n")
+        (corpus / "new_builder.py").write_text("X = 1\n")
+        self.git("add", "-A")
+        refused2 = self.git("commit", "-q", "-m", "unpinned script", check=False)
+        self.assertNotEqual(refused2.returncode, 0)
+        self.assertIn("new_builder.py", refused2.stderr)
+
+        # Pin the new script -> commit succeeds
+        review["modules"]["new_builder.py"] = sha256((corpus / "new_builder.py").read_bytes()).hexdigest()
+        (corpus / "gt_review.json").write_text(json.dumps(review, indent=2) + "\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "valid corpus commit")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -126,13 +126,161 @@ def staged_paths():
     return [p for p in out.split("\0") if p]
 
 
+CORPUS_DIR = "ArchiveProcessor/scripts/segbench/corpus/"
+EXT_MANIFEST = "ArchiveProcessor/segbench-results/bench-corpus/manifest-ext-v1.jsonl"
+BASE_MANIFEST = "ArchiveProcessor/segbench-results/bench-corpus/manifest.jsonl"
+CORPUS_README = "ArchiveProcessor/segbench-results/bench-corpus/README.md"
+GT_REVIEW = f"{CORPUS_DIR}gt_review.json"
+
+
+def is_corpus_guarded(path):
+    return path.startswith(CORPUS_DIR) or path in (EXT_MANIFEST, CORPUS_README)
+
+
+def _staged_blob(path, env, cwd=None):
+    res = subprocess.run(["git", "show", f":{path}"], capture_output=True, env=env, cwd=cwd)
+    return res.stdout if res.returncode == 0 else None
+
+
+def _staged_corpus_py_paths(env, cwd=None):
+    res = subprocess.run(
+        ["git", "ls-files", "--stage", "-z", "--", CORPUS_DIR],
+        capture_output=True, text=True, env=env, cwd=cwd,
+    )
+    if res.returncode != 0:
+        return []
+    paths = []
+    for entry in res.stdout.split("\0"):
+        if not entry or "\t" not in entry:
+            continue
+        path = entry.split("\t", 1)[1]
+        if path.endswith(".py"):
+            paths.append(path)
+    return sorted(paths)
+
+
+def gt_guard_verdict(paths, cwd=None, env=None):
+    """Refuse commits that touch corpus scripts/manifest/README while leaving gt_integrity or manifest validation broken."""
+    touched = sorted(p for p in paths if is_corpus_guarded(p))
+    if not touched:
+        return None
+    run_env = dict(os.environ) if env is None else env
+    top_res = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, env=run_env, cwd=cwd)
+    if top_res.returncode != 0:
+        return None
+    root = Path(top_res.stdout.strip())
+    corpus_root = root / CORPUS_DIR
+    if not (corpus_root / "gt_integrity.py").exists():
+        return None
+
+    import importlib.util
+    import json
+    from hashlib import sha256
+
+    def _load_mod(name, file_path):
+        spec = importlib.util.spec_from_file_location(name, file_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    if str(corpus_root) not in sys.path:
+        sys.path.insert(0, str(corpus_root))
+    gt = _load_mod("_guard_gt_integrity", corpus_root / "gt_integrity.py")
+
+    errors = []
+    gt_blob = _staged_blob(GT_REVIEW, run_env, cwd=cwd)
+    if gt_blob is None:
+        return f"ArchiveOCRBench gt-guard: {GT_REVIEW} is missing from the git index.\n"
+    try:
+        review = json.loads(gt_blob.decode("utf-8"))
+    except Exception as exc:
+        return f"ArchiveOCRBench gt-guard: invalid JSON in staged {GT_REVIEW}: {exc}\n"
+
+    # 1. Check staged corpus README
+    readme_blob = _staged_blob(CORPUS_README, run_env, cwd=cwd)
+    if readme_blob is not None:
+        orig_rr = gt.review_record
+        gt.review_record = lambda: review
+        try:
+            gt.verify_readme(readme_blob.decode("utf-8"))
+        except Exception as exc:
+            errors.append(f"README check failed: {exc}")
+        finally:
+            gt.review_record = orig_rr
+
+    # 2. Check all staged corpus *.py files against check_builder and gt_review.json['modules']
+    expected_mods = review.get("modules", {})
+    actual_mods = {}
+    for py_path in _staged_corpus_py_paths(run_env, cwd=cwd):
+        rel_name = py_path[len(CORPUS_DIR):]
+        src = _staged_blob(py_path, run_env, cwd=cwd)
+        if src is None:
+            continue
+        try:
+            gt.check_builder(src, rel_name)
+        except SyntaxError:
+            if sys.version_info >= (3, 12):
+                errors.append(f"builder syntax error ({rel_name})")
+        except Exception as exc:
+            errors.append(f"builder check failed ({rel_name}): {exc}")
+        actual_mods[rel_name] = sha256(src).hexdigest()
+    changed_mods = sorted(k for k in actual_mods.keys() | expected_mods.keys() if actual_mods.get(k) != expected_mods.get(k))
+    if changed_mods:
+        errors.append(f"unpinned or changed corpus scripts in {GT_REVIEW}: {changed_mods}")
+
+    # 3. Check staged manifest-ext-v1.jsonl draws and source placements
+    ext_blob = _staged_blob(EXT_MANIFEST, run_env, cwd=cwd)
+    if ext_blob is not None:
+        try:
+            ext_rows = [json.loads(line) for line in ext_blob.decode("utf-8").splitlines() if line.strip()]
+        except Exception as exc:
+            errors.append(f"invalid JSONL in staged {EXT_MANIFEST}: {exc}")
+            ext_rows = None
+        if ext_rows is not None:
+            orig_rr = gt.review_record
+            gt.review_record = lambda: review
+            try:
+                gt.verify_draws(ext_rows, complete=True)
+            except Exception as exc:
+                errors.append(f"verify_draws failed: {exc}")
+            finally:
+                gt.review_record = orig_rr
+
+            base_blob = _staged_blob(BASE_MANIFEST, run_env, cwd=cwd)
+            if base_blob is not None and (corpus_root / "extension_manifest.py").exists():
+                try:
+                    base_rows = [json.loads(line) for line in base_blob.decode("utf-8").splitlines() if line.strip()]
+                    em = _load_mod("_guard_extension_manifest", corpus_root / "extension_manifest.py")
+                    em.gt.review_record = lambda: review
+                    em.validate_source_placements(ext_rows, base_rows)
+                except Exception as exc:
+                    errors.append(f"source placement check failed: {exc}")
+
+    if not errors:
+        return None
+    return (
+        "ArchiveOCRBench gt-guard: staged corpus/manifest changes fail ground-truth integrity checks.\n"
+        "Staged corpus files:\n  " + "\n  ".join(touched) + "\n"
+        "Failures:\n  - " + "\n  - ".join(errors) + "\n"
+        "Fix before committing (after auditing provenance; never regenerate gt_review.json blindly):\n"
+        "  - Compute stratum sha256 with gt_integrity.draw_digest(rows) (NOT raw JSONL sha256).\n"
+        "  - Pin reviewed corpus/*.py modules and README.md sha256 in gt_review.json, and stage gt_review.json.\n"
+        "  - Verify with: PYTHONPATH=ArchiveProcessor/scripts/segbench/corpus python3 -m unittest test_gt_integrity\n"
+    )
+
+
 def cmd_guard():
     gitdir = Path(subprocess.run(["git", "rev-parse", "--git-dir"], capture_output=True, text=True).stdout.strip())
     if any((gitdir / marker).exists() for marker in IN_PROGRESS):
         return 0  # finishing a merge, cherry-pick, revert or rebase of commits made before the guard
-    verdict = guard_verdict(staged_paths())
+    paths = staged_paths()
+    verdict = guard_verdict(paths)
     if verdict:
         sys.stderr.write(verdict)
+        return 1
+    gt_verdict = gt_guard_verdict(paths)
+    if gt_verdict:
+        sys.stderr.write(gt_verdict)
         return 1
     return 0
 
