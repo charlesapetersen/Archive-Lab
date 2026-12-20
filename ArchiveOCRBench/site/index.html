@@ -53913,6 +53913,74 @@ true,
 "report":"bench-corpus/ext-l62-helium-20261220.md"
 },
 {
+"stratum":"L63",
+"reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
+"setting":"Panel prompt (matched to GPT-6.2 Sol), low effort",
+"pages":40,
+"with_text":40,
+"nes":0.8017084504791475,
+"nes_answered":0.8017084504791475,
+"median_nes":0.903043496034666,
+"word_f1":0.9619888451955996,
+"chrf":0.9342579289605041,
+"cer":0.20890788030378407,
+"nes_ci95":[
+0.7377101833278628,
+0.8607633534926722
+],
+"word_f1_ci95":[
+0.9573690403723383,
+0.9663835923895696
+],
+"chrf_ci95":[
+0.9130944930724414,
+0.9501230745681202
+],
+"chars_read":34848,
+"truth_chars":33425,
+"terms_found":0,
+"terms":0,
+"target_script_pages":40,
+"status_counts":{
+"ok":40
+},
+"report":"bench-corpus/ext-l63-hydrogen-20261220.md"
+},
+{
+"stratum":"L63",
+"reader":"Gemini Helium (Low, Antigravity subscription)",
+"setting":"Panel prompt (matched to GPT-6.2 Sol), low effort",
+"pages":40,
+"with_text":40,
+"nes":0.8936791821066011,
+"nes_answered":0.8936791821066011,
+"median_nes":0.9226657696045452,
+"word_f1":0.9629556192816159,
+"chrf":0.9388635634990354,
+"cer":0.11283375148539773,
+"nes_ci95":[
+0.8600198105275936,
+0.9209401343225703
+],
+"word_f1_ci95":[
+0.958250861114693,
+0.9673867237386946
+],
+"chrf_ci95":[
+0.9167951822227781,
+0.9550737169169462
+],
+"chars_read":34821,
+"truth_chars":33425,
+"terms_found":0,
+"terms":0,
+"target_script_pages":40,
+"status_counts":{
+"ok":40
+},
+"report":"bench-corpus/ext-l63-helium-20261220.md"
+},
+{
 "stratum":"N10",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -57492,6 +57560,34 @@ true,
 "ok":40
 },
 "report":"bench-corpus/ext-n40-helium-20261220.md"
+},
+{
+"stratum":"N40",
+"reader":"OvisOCR3 (Colab T4)",
+"setting":"OvisOCR3 vLLM T4, greedy, max_new_tokens 8192",
+"pages":40,
+"with_text":40,
+"nes":0.4135657009430328,
+"word_f1":0.08927162472863386,
+"chars_read":73950,
+"truth_chars":52754,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.36212140159736306,
+0.458998021155404
+],
+"word_f1_ci95":[
+0.07235890143302809,
+0.10720376059658976
+],
+"median_nes":0.48063492063492064,
+"cap_pages":4,
+"error_pages":0,
+"non_cap_nes":0.45163520841528093,
+"non_cap_word_f1":0.097542092259078,
+"wall_seconds":422.42,
+"report":"bench-corpus/ext-b179-ov-n40-20261220.md"
 },
 {
 "stratum":"N41",
@@ -100906,7 +101002,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-unreviewed",
 "gt_tier":"Tier 2",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"south_america",
 "region_label":"South America",
 "era":"1750_1900",
@@ -100928,17 +101024,53 @@ true,
 "lat":-13.5319,
 "x":293.49,
 "y":288.94,
-"best_cloud":null,
+"best_cloud":{
+"nes":89.37,
+"reader":"Gemini Helium (Low, Antigravity subscription)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":89.37,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"answered"
+},
 "best_local":null,
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
-"cloud":[],
+"cloud":[
+{
+"nes":89.37,
+"reader":"Gemini Helium (Low, Antigravity subscription)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":89.37,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"answered"
+},
+{
+"nes":80.17,
+"reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":80.17,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"answered"
+}
+],
 "local":[]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"awaiting_local",
 "note":"All 40 consecutive q4-validated pages (leaves 26\u201365: Dramatis Person\u00e6 and complete Act I; 39,469 chars) from Ollanta: An Ancient Ynca Drama (ed./trans. Clements R. Markham, London: Tr\u00fcbner & Co., 1871), bilingual parallel Quechua (left column) and English (right column) verse drama paired with pinned q4 ProofreadPage revisions on English Wikisource (en.wikisource.org). First Quechua stratum in ArchiveOCRBench. Tier 2 (40/40 q4 independently validated). Preserves original 19th-century spellings (including {{SIC}} printed readings), inline note markers, and italic variant readings verbatim; page footnotes appended in source order. Not in CHURRO-DS.",
 "source_links":[
 {
@@ -122400,8 +122532,18 @@ true,
 "completion":1.0,
 "metric":"answered"
 },
-"best_local":null,
-"best_app_local":null,
+"best_local":{
+"nes":41.36,
+"reader":"OvisOCR3 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null
+},
+"best_app_local":{
+"nes":41.36,
+"reader":"OvisOCR3 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -122436,11 +122578,18 @@ true,
 "metric":"answered"
 }
 ],
-"local":[]
+"local":[
+{
+"nes":41.36,
+"reader":"OvisOCR3 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null
+}
+]
 },
 "parent_stratum":null,
-"cloud_local_gap":null,
-"verdict":"awaiting_local",
+"cloud_local_gap":47.11,
+"verdict":"cloud_leads",
 "note":"Forty folio sides from a commentary on al-Akh\u1e0dar\u012b\u2019s poem about arithmetic and inheritance. The reviewed references cover the main column. The Biskra pin anchors the author\u2019s regional tradition.",
 "source_links":[
 {
@@ -123051,7 +123200,7 @@ true,
 "total_pages":6052,
 "local_ready":38,
 "open_ready":23,
-"cloud_leads":43,
+"cloud_leads":44,
 "both_struggle":43,
 "awaiting_local":21,
 "awaiting_cloud":0
@@ -123106,10 +123255,10 @@ true,
 "live_strata":167,
 "base_strata":15,
 "ext_strata":152,
-"gemini_scored":151,
+"gemini_scored":152,
 "codex_sol_scored":52,
 "claude_scored":0,
-"local_any_scored":116
+"local_any_scored":117
 },
 "tier1":{
 "summary":{
@@ -125427,12 +125576,12 @@ true,
 "gemini_nes":0.8794,
 "codex_sol_nes":0.7897,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":0.8847,
 "best_cloud_reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"awaiting_local"
+"best_local_nes":0.4136,
+"best_local_reader":"OvisOCR3 (Colab T4)",
+"verdict":"cloud_leads"
 },
 {
 "stratum":"N53",
@@ -125685,7 +125834,7 @@ true,
 "codex_sol_scored":3,
 "claude_scored":0,
 "cloud_scored":11,
-"local_scored":8,
+"local_scored":9,
 "best_gemini_nes":0.9888,
 "best_cloud_nes":0.9943,
 "best_local_nes":0.956
@@ -130227,7 +130376,7 @@ true,
 "codex_sol_scored":3,
 "claude_scored":0,
 "cloud_scored":11,
-"local_scored":8,
+"local_scored":9,
 "best_cloud_nes":0.9943,
 "best_local_nes":0.956
 },
