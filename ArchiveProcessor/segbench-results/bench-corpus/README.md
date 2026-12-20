@@ -3999,3 +3999,15 @@ Pinned CHURRO-DS `cbeaba69` audit (`l54-ro-patrascanu-churro-audit.json`; 107 sh
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l54_ro_patrascanu.py`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-depth-l54-ro-patrascanu-freeze.md).
+
+## N86 — Armenian 1889 Cookbook & Domestic Manual (*Տանտիկին և խոհանոց*, Track 2)
+
+Forty evenly spaced double-validated (`ProofreadPage` quality level 4 / `Կատեգորիա:Հաստատված`, `>=2` distinct human contributors per page: `GeoO`, `Lilitik22`, `Գաբրիելյան Աշոտ`, bots excluded) body pages (`p012`–`p165`, selected from 155 qualifying `q4` body pages; `1200×1706–1713` px JPEG rendered from DjVu via `ddjvu`, `54,192` chars, `587` lines; `draw.jsonl` SHA-256 `af20cc6112b2893a8e7882287470aaf84bac237852d016701fa5e9464c4a3359`, `source-pairs.jsonl` SHA-256 `e637fc436d6ad778915ca2611e1f04157548689c0376c31109fa49575156e115`, source DjVu SHA-256 `9a1c50debd553e4df6b79c36492dfce70764d56117b34a705d12612c58785556`) from Hakob Melik-Bakhtamyan, *Տանտիկին և խոհանոց* (*Housewife and Cuisine*, Part I; Tiflis / Tbilisi: H. Martirosyants Press, 1889). Fills the **Armenian `1750_1900`** period gap (previously only `N16`, 1907 poetry print; `track: "depth"`, `1750_1900` × `standard_print`, pre-reform classical orthography with Armenian punctuation, vulgar fractions, and occasional inline pre-reform Russian culinary glosses).
+
+Page scans from Wikimedia Commons (CC BY-SA 4.0; `publish_image: false`); transcriptions from Armenian Wikisource (`hy.wikisource.org`, CC BY-SA 4.0). Strict pre-freeze hygiene rejected 8 complex-markup pages and 14 template pages. Visual spot-checks confirmed `p012`, `p062` (printed p. 59), and `p165` (printed p. 162).
+
+Pinned CHURRO-DS `cbeaba69` audit (`n86-hy-tantikin-churro-audit.json`; 107 shards / 99,491 rows, `0` Armenian records, peak RSS `2,786.98` MB, `heldout_perceptual_skipped: false`): **0** metadata hits, **0** text identifier hits, **0/2,065** passage anchor hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/93,600** held-out dev/test perceptual matches (`0` borderline), **0/780** intra-draw matches (`0` borderline), and **0** manifest duplicates. Exclude `CHURRO-3B`/CHURRO-DS and Armenian Wikisource-trained models from independent `N86` comparisons.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n86_hy_tantikin.py`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-depth-n86-hy-tantikin-freeze.md).

@@ -1121,9 +1121,18 @@
       "host": "ro.wikisource.org",
       "sha256": "d28150d4461df566580a3d7a3ac6e52ee73a71a50bfc9df050e1aa7f9d4b8c86",
       "review_evidence": "Forty evenly spaced double-validated body pages (p007–p211; 1344x1941–1347x1944 px JPEG rendered at 220 dpi from PDF, 77,922 chars, 379 lines) from Lucrețiu Pătrășcanu, Sub trei dictaturi (Bucharest: Editura Forum, 1945; pre-1953 Romanian orthography with comma-below ș/ț Unicode diacritics), from ro.wikisource.org Category:Validat (ProofreadPage quality level 4, 2 distinct human contributors verified per page: Mishuletz and TiberiuFr25, bots excluded; pinned Special:PermanentLink revisions; CC BY-SA 4.0) and Wikimedia Commons PDF scan (Public domain, publish_image=false). Deterministic extraction via l54_ro_patrascanu.py; NFC-normalized, 100% Latin script, 0 legacy cedilla ş/ţ, 0 PUA/control/replacement chars, 0 leftover templates/wikilinks/table markup; visual spot-checks verified p007, p074 (printed p. 72), and p211 (printed p. 209); rejected p064 (Cyrillic homoglyph) and p072/p073 (MediaWiki table markup). Full pinned CHURRO-DS cbeaba69 audit (l54-ro-patrascanu-churro-audit.json; 107 shards / 99,491 rows, 154 Romanian records, 93,600 held-out dev/test perceptual pairs): 0 metadata hits, 0 text identifier hits, 0/3,117 passage hits, 0/99,491 image SHA-256 hits, 0/780 intra-draw matches (21 borderline), 0 manifest duplicates, 0/93,600 held-out perceptual matches (1 borderline). Exclude CHURRO-3B/CHURRO-DS-trained and Romanian Wikisource-trained models."
+    },
+    "N86": {
+      "gt_origin": "external-human-verified",
+      "track": "depth",
+      "publisher": "Armenian Wikisource (hy.wikisource.org ProofreadPage Կատեգորիա:Հաստատված, quality level 4) + Wikimedia Commons CC BY-SA 4.0 DjVu scan",
+      "url_field": "reference_url",
+      "host": "hy.wikisource.org",
+      "sha256": "740a27203c3274dac2cf6ce2fab274fa7fae531954721a10f920fa09515076fc",
+      "review_evidence": "Forty evenly spaced double-validated body pages (p012–p165; 1200x1706–1713 px JPEG rendered from DjVu via ddjvu, 54,192 chars, 587 lines) from Hakob Melik-Bakhtamyan, Տանտիկին և խոհանոց (Housewife and Cuisine, Part I; Tiflis / Tbilisi: H. Martirosyants Press, 1889; pre-reform classical Eastern Armenian orthography with Armenian punctuation, vulgar fractions, and inline pre-reform Russian culinary glosses), from hy.wikisource.org Կատեգորիա:Հաստատված (ProofreadPage quality level 4, >=2 distinct human contributors verified per page: GeoO, Lilitik22, Գաբրիելյան Աշոտ, bots excluded; pinned Special:PermanentLink revisions; CC BY-SA 4.0) and Wikimedia Commons DjVu scan (CC BY-SA 4.0, publish_image=false). Deterministic extraction via n86_hy_tantikin.py; NFC-normalized, unwraps only display-only center/big/bold/italic markup, 0 PUA/control/replacement chars, 0 leftover templates/wikilinks/HTML; rejected 8 complex-markup and 14 template pages. Visual spot-checks verified p012, p062 (printed p. 59), and p165 (printed p. 162) word-for-word. Full pinned CHURRO-DS cbeaba69 audit (n86-hy-tantikin-churro-audit.json; 107 shards / 99,491 rows, 0 Armenian records, 93,600 held-out dev/test perceptual pairs, peak RSS 2,786.98 MB): 0 metadata hits, 0 text identifier hits, 0/2,065 passage hits, 0/99,491 image SHA-256 hits, 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 0/93,600 held-out perceptual matches (0 borderline). Exclude CHURRO-3B/CHURRO-DS-trained and Armenian Wikisource-trained models."
     }
   },
-  "readme_sha256": "544aaa28988a1e4e936d6af5e29f3eeb6382076a05d5c5f14a6871a8224688a7",
+  "readme_sha256": "5302eb91fdc36e81e77f3978b3912fa95d45f6107572e5a9c4c07c1a4736dae8",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
@@ -1348,6 +1357,7 @@
     "n82_et_wikisource_print.py": "443ffad23acc250b487c4d1de10f180de67165cd1ad5bca6fbc530a886ea57f9",
     "n83_wolof_ajami_maam_jaara.py": "8df0266ef1319979540206bc618e6aaf93f38e89505a97e87696704c82ae20bb",
     "n84_helldate_ddbdp_papyri.py": "d6cc2c02d5110f0965c2fb2059e2e1679163a1c7a26632f7617e043a8de2f218",
-    "l54_ro_patrascanu.py": "111ac3193f2e04de5bd6df051cf0f5c5f522de71b0e266d1148941cb83b54b63"
+    "l54_ro_patrascanu.py": "111ac3193f2e04de5bd6df051cf0f5c5f522de71b0e266d1148941cb83b54b63",
+    "n86_hy_tantikin.py": "a39582cb0bb801ae28aefb30960bc677b12075222412f956f3c0069a679ba243"
   }
 }
