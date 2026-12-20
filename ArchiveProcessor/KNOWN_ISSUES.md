@@ -2,6 +2,12 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## OPEN (2026-12-19) — Beta 3 audit follow-ups
+
+- Scanned PDFs can re-read pages when Resume asks for a new spread decision. Resume can also start other PDFs already queued. W50.beta3-h-scan-resume covers both paths.
+- The audit found that Scanned PDFs bypasses the usual paid-request admission and recording, and offers page-kind reader overrides on macOS 14 and 15 even though classification is unavailable there. W50.beta3-h-scan-spending and W50.beta3-h-scan-kind-availability track verification.
+- A cloud wizard plan can carry over overnight batching or a previous Gemini Medium effort after the user picks a different measured plan. W50.beta3-h-wizard-runtime tracks the apply-to-run checks. See the [Beta 3 audit](../old/W50.beta3-h-proc-audit-2026-12-19.md).
+
 ## FIXED (2026-12-19) — Setup Wizard overstated reading accuracy for unmeasured material
 
 - The Wizard uses public benchmark scores for the requested historical or non-Latin material. When a reader lacks evidence for any requested stratum, the Wizard shows its estimated time and cost with accuracy marked unmeasured. A reader with measured accuracy leads the accuracy comparison ([measurement review, finding 7](../execution-plans/processing-review/measure-reviews/2026-12-19.md)). (accepted: fixed by W46.p25-wizard-public-strata-fallback)

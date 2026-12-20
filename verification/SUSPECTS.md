@@ -4568,3 +4568,55 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Status:** `open` · queued as `W49.proc-s382-verify`.
 - **History:**
   - 2026-12-19 W49.proc-arch-review — raised.
+
+### S-384 · Scanned PDFs sends paid OCR requests without spending admission or accounting
+
+- **Raised:** 2026-12-19 · W50.beta3-h-proc-audit · Codex (gpt-6.2-sol) at `50e22beaf` · S2.
+- **Where:** `ScannedPDFProcessor.start/run/drainQueue`, `ScannedPDFReaderRoute.resolve/route`, `NetworkSession.data(for:policy:)`, and `SettingsAPIsTab.spendingSection`.
+- **Suspected behaviour:** The APIs settings say runs ask before exceeding the spending limit. Scanned PDFs resolves and invokes direct OCR routes without establishing `PaidRequests.context`. The network layer sends a POST without admission or settlement when that context is absent. The direct paid default and paid kind overrides take the same path.
+- **Observed:** A generated PDF through the real direct Sonnet route sent one intercepted POST and recorded no paid request. The same run sent zero POSTs when the probe explicitly attached a zero-limit spending context.
+- **Verify:** With a scratch settings store and an exhausted monthly balance, process a generated PDF through the actual Scanned PDFs route with a stand-in key and intercepted provider requests. Compare the Start and Retry Failed paths, a paid kind override, and the offline reader. Assert no over-limit request before approval and an accounted request after approval. Use no real credentials or requests.
+- **Status:** Open · W50.beta3-h-scan-spending.
+
+### S-385 · Scanned PDFs repeats spread review on resume and can discard completed readings
+
+- **Raised:** 2026-12-19 · W50.beta3-h-proc-audit · Codex (gpt-6.2-sol) at `50e22beaf` · S2.
+- **Where:** `ScannedPDFProcessor.prepare`, `ScannedPDFCheckpointKey.fingerprint`, `ScannedPDFCheckpointStore.open`, and `ScannedPDFView.resumeUnfinishedRuns`.
+- **Observed:** The real coordinator and engine saved page 1 of a generated three-page book after Keep Whole. Resuming with the same options called spread review again. Choosing Split the second time read pages `[1, 2, 3, 4]` with the stand-in reader, including saved page 1. The spread choice affects the journal match, and the resume path reconstructs the plan from a fresh review.
+- **Verify:** On a fresh scratch journal, test both Split and Keep Whole through cancel/relaunch/Resume. Confirm previous decisions are carried, only unread pages reach the reader, and changed sources or explicit settings changes still invalidate incompatible progress. S-349 covers the separate Archival Photos pipeline.
+- **Status:** Open · W50.beta3-h-scan-resume.
+
+### S-386 · Resume unfinished starts unrelated queued Scanned PDFs
+
+- **Raised:** 2026-12-19 · W50.beta3-h-proc-audit · Codex (gpt-6.2-sol) at `50e22beaf` · S2.
+- **Where:** `ScannedPDFView.resumeUnfinishedRuns`, `ScannedPDFProcessor.resumeCollecting/start/run`.
+- **Suspected behaviour:** The notice supplies the unfinished URLs to intake, then calls normal Start, which drains every queued file. If a reader charges per page, a file outside the selected recovery operation can incur requests. S-369 made a skipped unfinished file eligible again, while this case starts an extra queued file even when the unfinished file is eligible.
+- **Observed:** A saved the first of two pages. After queuing the separate one-page PDF B, the real resume intake and coordinator finished both jobs. The new stand-in reads were page 2 of A and page 1 of B.
+- **Verify:** Save page 1 of scratch PDF A, queue independent PDF B, then invoke Resume unfinished. Assert that only A finishes and B remains queued until Start. Use a stand-in reader.
+- **Status:** Open · W50.beta3-h-scan-resume.
+
+### S-387 · Scanned PDFs offers per-kind reader overrides on systems that cannot classify pages
+
+- **Raised:** 2026-12-19 · W50.beta3-h-proc-audit · Codex (gpt-6.2-sol) at `50e22beaf` · S2.
+- **Where:** `ScannedPDFOptionsPopover` Reader by page kind, `ScannedPDFReaderRoute` classifier binding, `PageKindClassifier.classify` availability guard, and `ScannedPDFProcessor.routingPageReader`.
+- **Suspected behaviour:** macOS 14 and 15 offer and save per-kind choices, but the classifier returns nil for every page on both versions. The coordinator uses the default reader in that case. With a cloud default and a local handwritten override, a user can expect handwritten pages to go to the local reader while the run sends them to the cloud default. The global Keep pages on this Mac guard still blocks cloud choices when enabled.
+- **Verify:** On an older supported macOS guest, or by injecting unavailable classification on the current host, process a generated scratch PDF with local stand-ins for both routes. Verify the app explains that classification is unavailable before work, including for an override saved on a newer Mac. Keep a supported-classifier control and verify the older-macOS UI in W50.beta3-h-dmg-regression.
+- **Status:** Open · W50.beta3-h-scan-kind-availability. Source evidence only so far.
+
+### S-388 · A single-reader cloud wizard plan leaves overnight provider batching selected
+
+- **Raised:** 2026-12-19 · W50.beta3-h-proc-audit · Codex (gpt-6.2-sol) at `50e22beaf` · S2.
+- **Where:** `SetupReader.readingOptions/applyReader`, `SettingsAdvisorSheet.finish`, `ReaderChoice.apply`, `OCRView.effectiveBatchMode/runProcessing`.
+- **Suspected behaviour:** Setup estimates interactive cost and time. Applying a cloud model preserves the existing batch setting, and Finish clears it only for a plan with per-kind assignments. A single-reader Gemini or Claude plan can therefore submit an overnight provider batch despite the displayed interactive plan.
+- **Observed:** The headless wizard probe created a measured Sonnet plan with no per-kind assignments. Applying it left Batch enabled in the isolated app's preferences. The Finish and dispatch conditions above were traced in source.
+- **Verify:** Seed Batch pricing in scratch defaults, select a measured single-reader direct cloud plan, finish the wizard, and check that the actual submission path matches the plan quoted on Review. Use intercepted requests.
+- **Status:** Open · W50.beta3-h-wizard-runtime.
+
+### S-389 · A measured cloud wizard plan can inherit a previous Gemini Medium setting
+
+- **Raised:** 2026-12-19 · W50.beta3-h-proc-audit · Codex (gpt-6.2-sol) at `50e22beaf` · S2.
+- **Where:** `SetupReader.readingOptions/applyReader`, `ResolvedRunConfig.fromDefaults`, `OCRView.runProcessing`, and the thinking payload builders in `AnthropicClient` and `OpenAICompatibleClient`.
+- **Suspected behaviour:** A Gemini plan writes Medium to the shared effort setting. The estimates for a measured non-Gemini direct plan do not set an effort to apply. A subsequent Claude or OpenAI plan leaves Medium in place, and a thinking-capable model sends it even though the estimate describes the lower measured effort. S-381 covers comparison of Gemini Medium candidates before selection.
+- **Observed:** The same headless probe ran the real wizard apply and run-config resolver. Applying the measured Sonnet plan after Gemini Medium left the Sonnet configuration at Medium. The payload follows the cited builder.
+- **Verify:** Apply a historical Gemini Medium plan in scratch defaults, then apply a measured direct Sonnet plan and inspect the run config and intercepted request body. Cover an OpenAI model and a model without a thinking control.
+- **Status:** Open · W50.beta3-h-wizard-runtime.
