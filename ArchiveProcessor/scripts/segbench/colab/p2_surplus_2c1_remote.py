@@ -219,6 +219,10 @@ rev = cfg["revision"]
 port = 8125
 
 vllm_log = (out_dir / "vllm_surya25.log").open("w", encoding="utf-8")
+vllm_env = dict(os.environ)
+# Colab lacks ninja on PATH, which causes FlashInfer's sampling JIT build to fail
+# during vLLM warmup (FileNotFoundError: 'ninja' in e7cab4). Fall back to PyTorch sampling.
+vllm_env["VLLM_USE_FLASHINFER_SAMPLER"] = "0"
 t0 = time.time()
 srv = subprocess.Popen(
     [
@@ -234,6 +238,7 @@ srv = subprocess.Popen(
     ],
     stdout=vllm_log,
     stderr=subprocess.STDOUT,
+    env=vllm_env,
 )
 try:
     deadline = time.time() + 600
