@@ -4182,3 +4182,17 @@ Pinned CHURRO-DS `cbeaba69` audit (`l60-mamiani-kariri-churro-audit.json`; 107 s
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l60_mamiani_kariri.py --pdf <pdf> --revisions <revisions.json> --out <out_dir> [--keep <keep_dir>]`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-americas-oceania-l60-mamiani-kariri-freeze.md).
+
+## N97 — Roman-Period Greek Documentary Ostraca (1st–2nd c. CE, Berlpap + DDbDP)
+
+Forty dated `1st–2nd century CE` (`33–197 CE`, `0_1000`) documentary Greek ink-on-pottery ostraca (`265` lines, `5,895` chars; `1,294–3,762 × 1,575–3,704` px full-res museum photographs; `gt.draw_digest` `f12dfcec67bc1abd1ec944b8ac9c24bebf406dc5b73e0d7c9da1929376c44ba1`, `source-pairs.jsonl` SHA-256 `3e73b7edb41e3f38d93d4f6e26ce392611f215a40cfcd2988037c41630ef75da`), spanning Roman tax receipts, grain/wheat/poll/trade receipts, accounts, and records from Syene, Elephantine, and Thebes/Diospolis (11 sites/quarters, held in Berlin). First `0–1000 CE` Roman-period documentary Greek ostraca stratum in the benchmark, strictly disjoint from Pre-0 BCE Greek ostraca (`N93`), Pre-0 BCE Greek papyri (`N57`, `N84`), Roman Latin papyri (`N90`), and 10th c. Byzantine Greek codex (`N73`).
+[Berliner Papyrusdatenbank](https://berlpap.smb.museum/) ·
+[papyri/idp.data (DDbDP)](https://github.com/papyri/idp.data).
+
+Original image bytes and catalog metadata from Staatliche Museen zu Berlin — Berliner Papyrusdatenbank (`berlpap.smb.museum`, study/research terms; `publish_image=false`). Diplomatic original-script Greek Unicode extracted deterministically from DDbDP EpiDoc XML (`DDbDP/<tm//1000>/<tm>.xml`, CC BY 3.0) with Leiden stripping (drops `<supplied>`, `<ex>`, `<reg>`, `<corr>`, `<rdg>`, `<del>`, `<gap>`, `<space>`, `<note>`, `<head>`, etc.; keeps attested `<unclear>`, `<orig>`, `<sic>`, `<lem>`, `<abbr>`, `<num>`, `<add>`, `<surplus>`, `<hi>`, `<subst>`). Strictly single-image, single-textpart, `1st–4th c. CE` (`n.Chr.`, excluding `v.Chr.`), Greek-script-dominant (`>=70%` Greek vs Latin, `0` PUA, `>=100` chars, `>=4` lines). Visual contact-sheet QC verified all 45 downloaded candidates and excluded `tm77250`, `tm77093`, `tm77288`, `tm77335`, and `tm77503` due to severe encrustation or faint/illegible ink.
+
+Pinned CHURRO-DS `cbeaba69` audit (`n97-berlpap-roman-greek-ostraca-churro-audit.json`; 107 shards / 99,491 rows, `434` Greek records, `1,964` script-regex records, peak RSS `2,857.89` MB): **0/99,491** exact image-byte SHA-256 hits, **0/157** passage hits (48-char anchors, stride 20), **0/93,600** heldout dev/test perceptual matches (`0` borderline; `1,170 dev + 1,170 test`), **0/780** intra-draw matches (`0` borderline), **0** manifest duplicates, **27** unrelated metadata hits (`26` Zenon papyri `p_cair_zen_*` matching generic `papyri` regex + `1` `reichenau/7776855` matching numeric substring `76855`; `0` `berlpap`/`ostraca`/`ostrakon`/`wilcken`/`o.wilck`/`bgu`/`syene`/`elephantine`/`diospolis` hits), and `93` generic text hits.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n97_berlpap_roman_greek_ostraca.py --metadata <selected_45.json> --xml-dir <xml> --img-dir <img> --out <stage>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-ancient-n97-berlpap-roman-ostraca-freeze.md).

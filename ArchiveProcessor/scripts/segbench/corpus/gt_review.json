@@ -1254,9 +1254,18 @@
       "host": "en.wikisource.org",
       "sha256": "0a777f3f862de696ab71e760bd1c952cc6be8665bcd91d5350f2ff3a38f325ba",
       "review_evidence": "20 clean printed Mota-English grammar, dictionary & index pages (DjVu leaves 12-13, 14-23, 25, 36, 118, 130, 160, 297, 315, 319; 46,002 chars; 20 q3 Proofread pages by Slgrandson & Womtelo only) from Robert Henry Codrington & John Palmer, A Dictionary of the Language of Mota, Sugarloaf Island, Banks' Islands (London: SPCK, 1896; Wikimedia Commons DjVu SHA-1 0d794a262583171ce21129b5ac2410736c9daf91, SHA-256 6fc1c7a34161de55c869e889cdaaab7f57d9f9332b4ad7d883109a445a13a72a, public domain, publish_image=false) paired with pinned en.wikisource.org ProofreadPage revisions (CC BY-SA 4.0). Deterministic extraction via l61_mota_codrington.py; NFC-normalized, column-1-then-column-2 order on {{multicol}} pages, zero LLM edits. Excluded CharlesSpencer pages (p. 7, 8, 9, 11, 127) with OCR typos, p. 10 (<ref>), p. 24 ('vamei' for 'varuei'), and p. 27 ('mine'/'aha' typos). p. 18 retains verbatim Wikisource typo 'oieia' (scan: 'neia'). Full pinned CHURRO-DS cbeaba69 audit: 0 Mota records, 0 metadata hits, 209 generic text hits, 0/1,692 passage hits, 0/99,491 image-byte hits (incl. full DjVu SHA-256), 0/190 intradraw (2 borderline), 0/46,800 heldout perceptual matches (2 borderline), 0 manifest duplicates. Audited 2026-12-20."
+    },
+    "N97": {
+      "gt_origin": "external-human-verified",
+      "publisher": "Duke Databank of Documentary Papyri (DDbDP) via papyri/idp.data (CC BY 3.0), paired with Staatliche Museen zu Berlin — Berliner Papyrusdatenbank (Berlpap) museum photographs",
+      "url_field": "reference_url",
+      "host": "raw.githubusercontent.com",
+      "sha256": "f12dfcec67bc1abd1ec944b8ac9c24bebf406dc5b73e0d7c9da1929376c44ba1",
+      "review_evidence": "Forty dated 1st–2nd century CE (33–197 CE) Roman-period documentary Greek ink-on-pottery ostraca (265 lines, 5,895 chars; 1,294-3,762 x 1,575-3,704 px full-res museum photographs) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm77250, tm77093, tm77288, tm77335, and tm77503 (severe encrustation or faint ink). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 2857.89 MB): 0/99,491 exact image SHA-256 hits, 0/157 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 27 unrelated metadata hits (26 Zenon papyri + 1 reichenau/7776855).",
+      "publisher_work": "https://berlpap.smb.museum/"
     }
   },
-  "readme_sha256": "a942988b50fecd499cd03b3c5b432826f8f1e46e02a40e7b4a1c2cb688e0ea15",
+  "readme_sha256": "2d6c6a45510debef57c3340a08e6fcc5d1927b84542f5c6f4a8fd772608bb390",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "f3a227503ec76ac872bf6715f01668cf061f2324d237011e2f3b48d45e582e46",
@@ -1419,6 +1428,7 @@
     "l59_de_nzz_fraktur.py": "945be1b5fdfc817226e5c8b72ff85ea05828c7125a1b8c9ee26df4ef907377c1",
     "n95_apd_egypt_arabic_paper.py": "9f628a496f942c568c4b253ef1c6fb04018a5c4508e86b5ca631d32ad03ea5a7",
     "l60_mamiani_kariri.py": "55790e2dae081bb8e06daaed046f91937235bdb293c458c5db685719b6d04023",
-    "l61_mota_codrington.py": "98901c91a5fd47f504484b70ae158b3c39210019846134be05774c5be48c6a0e"
+    "l61_mota_codrington.py": "98901c91a5fd47f504484b70ae158b3c39210019846134be05774c5be48c6a0e",
+    "n97_berlpap_roman_greek_ostraca.py": "cc0143e9dcf5ab5498d43b22d16abf85beb311349c3797123d7c45f1cce95116"
   }
 }
