@@ -62,8 +62,9 @@ run_swift_pkg() {  # $1 = label, $2 = relative package path
   grep -E "^[[:space:]]*Executed [0-9]+ tests?|Test run with [0-9]+ tests?" "$tlog" | tail -2 | sed "s/^[[:space:]]*/[san] $label: /"
   log "$label: $n sanitizer report line(s), swift test exit $rc — $tlog"
   if [ "$n" -gt 0 ]; then verdict 1
-  elif ! grep -qE "Executed [0-9]+ tests?, with ([0-9]+ tests? skipped and )?0 failures|Test run with [0-9]+ tests? in [0-9]+ suites? passed" "$tlog"; then
-    [ "$rc" = 0 ] && verdict 2 || verdict 1
+  elif [ "$rc" != 0 ]; then verdict 1
+  elif ! grep -qE "Executed [0-9]+ tests?, with ([0-9]+ tests? skipped and )?0 failures|Test run with [1-9][0-9]* tests? in [1-9][0-9]* suites? passed" "$tlog"; then
+    verdict 2
   fi
 }
 
