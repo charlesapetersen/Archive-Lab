@@ -1,0 +1,84 @@
+{
+  "stratum": "N80",
+  "draw_sha256": "bb22d26be24e3357b056216e55b9ae32830f462a8e77ce2dfb313ec42f866f32",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 2484,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 7,
+  "text_identifier_samples": [
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662791"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/train_7492"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-6606_1890-04-16_43_2-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675808"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423439"
+    ],
+    [
+      "train-00096-of-00101",
+      "impact",
+      "impact/00542635"
+    ],
+    [
+      "train-00096-of-00101",
+      "impact",
+      "impact/00542877"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 378,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 1,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 65520,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 3390.02,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "russian_language_records": 11
+}
