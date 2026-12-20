@@ -43,7 +43,7 @@ SUPPORT = ("note_def_pack.py", "note_def_contract.py", "note_def_train.py",
 # recovered-crop cache is read internally, so this is a margin, not room the build fills (owner, Dec 16: lowered
 # from 45 GB, which had no recorded basis and held the item at 39.9 GB free).
 MIN_RESERVE = 10_000_000_000
-MODES = {"smoke": (20, 8), ARCHIVAL_DRY_RUN: (20, 8), "standalone": (2000, 250)}
+MODES = {"smoke": (20, 8), ARCHIVAL_DRY_RUN: (20, 8), "standalone": (2000, 250), "dual": (2000, 250)}
 SHIFT_OFFSETS = ((25, -17), (-25, 17))
 # The historical crops and reserved source-page sample are distinct proofs.
 RESERVED_POOL_NAMES = (
@@ -253,14 +253,18 @@ def preflight(pack: Path) -> dict:
     report = {"state": "PASS", "mode": mode, "input_id": task.sha256(pack / "freeze.json"), "splits": {}}
     manifests = {name: task.load_rows(pack / f"{name}.jsonl") for name in ("train", "val", "shifted")}
     seen = set()
+    allowed_tasks = {task.TASK, task.BODY_TASK} if mode == "dual" else {task.TASK}
     for name, rows in manifests.items():
         if f"{name}.jsonl" not in files:
             raise ValueError("unfrozen manifest")
         counts = Counter()
+        by_task = Counter()
+        neg_by_task = Counter()
         for row in rows:
-            if row["task_id"] != task.TASK or row["split"] != name or row["id"] in seen:
+            row_task = row["task_id"]
+            if row_task not in allowed_tasks or row["split"] != name or row["id"] in seen:
                 raise ValueError("wrong task or split, or duplicate row ID")
-            if row["prompt_sha256"] != task.PROMPT_HASHES[task.TASK]:
+            if row["prompt_sha256"] != task.PROMPT_HASHES[row_task]:
                 raise ValueError("row prompt differs")
             if row["id"] != canonical_sha({k: v for k, v in row.items() if k != "id"}):
                 raise ValueError("row lineage or label digest differs")
@@ -268,15 +272,27 @@ def preflight(pack: Path) -> dict:
             if row["image_rel"] not in files or row["image_sha256"] != files[row["image_rel"]]:
                 raise ValueError("image is missing from freeze")
             image = task.common.load_image_rgb(path)
-            target = task.normalized_targets(row["targets"], image.size)
+            if row_task == task.TASK:
+                target = task.normalized_targets(row["targets"], image.size)
+            else:
+                target = task.normalized_body_targets(row["targets"], image.size)
             if any(row[k] != v for k, v in fingerprints(path, image).items()):
                 raise ValueError("image fingerprint drift")
-            if target and task.parse(json.dumps(target), image)[1] != "accepted":
+            if row_task == task.TASK and target and task.parse(json.dumps(target), image)[1] != "accepted":
                 raise ValueError("definition target fails line geometry or ink check")
+            if row_task == task.BODY_TASK and target:
+                _, body_status, _ = task.common.parse_vlm_markers(
+                    json.dumps(target), coord_mode=task.COORD_MODE, proc_size=image.size,
+                )
+                if body_status != "accepted":
+                    raise ValueError("body target fails parse_vlm_markers check")
             counts["starts"] += len(target)
             counts["hard_negatives"] += not target
+            by_task[row_task] += 1
+            neg_by_task[row_task] += not target
             seen.add(row["id"])
-        report["splits"][name] = {"crops": len(rows), **counts}
+        report["splits"][name] = {"crops": len(rows), **counts, "by_task": dict(by_task),
+                                  "neg_by_task": dict(neg_by_task)}
     train, val, shifted = (manifests[name] for name in ("train", "val", "shifted"))
     train_works, val_works = ({r["work_key"] for r in rows} for rows in (train, val))
     if train_works & val_works:
@@ -284,12 +300,28 @@ def preflight(pack: Path) -> dict:
     if any(pixel_overlap(a, b) for a in map(signatures, train) for b in map(signatures, val)):
         raise ValueError("train/val crop overlap")
     min_train, min_val = MODES[mode]
-    if not min_train <= len(train) <= 2500 or not min_val <= len(val) <= 275:
+    max_train = 6000 if mode == "dual" else 2500
+    max_val = 700 if mode == "dual" else 275
+    if not min_train <= len(train) <= max_train or not min_val <= len(val) <= max_val:
         raise ValueError("crop counts outside the recipe")
-    for name in ("train", "val"):
-        stats = report["splits"][name]
-        if not 0.25 <= stats["hard_negatives"] / stats["crops"] <= 0.35:
-            raise ValueError("hard negatives must make up roughly 30% of each split")
+    if mode == "dual":
+        for name in ("train", "val"):
+            stats = report["splits"][name]
+            if not (stats["by_task"].get(task.TASK) and stats["by_task"].get(task.BODY_TASK)):
+                raise ValueError(f"dual pack {name} must contain both {task.TASK} and {task.BODY_TASK}")
+            def_ratio = stats["neg_by_task"][task.TASK] / stats["by_task"][task.TASK]
+            if not 0.25 <= def_ratio <= 0.35:
+                raise ValueError("definition hard negatives must make up roughly 30% of each split")
+            body_ratio = stats["neg_by_task"][task.BODY_TASK] / stats["by_task"][task.BODY_TASK]
+            if not 0.15 <= body_ratio <= 0.75:
+                raise ValueError("body hard-negative ratio out of range")
+        if not any(r.get("body_empty_control") and r["task_id"] == task.TASK and r["targets"] for r in val):
+            raise ValueError("dual pack needs at least one positive identical-crop validation control")
+    else:
+        for name in ("train", "val"):
+            stats = report["splits"][name]
+            if not 0.25 <= stats["hard_negatives"] / stats["crops"] <= 0.35:
+                raise ValueError("hard negatives must make up roughly 30% of each split")
     if mode in {"smoke", ARCHIVAL_DRY_RUN}:
         parents = {r["id"]: r for r in train}
         if len(shifted) != 12 or not any(r.get("body_empty_control") for r in val):
@@ -339,14 +371,19 @@ def preflight(pack: Path) -> dict:
 def recipe(mode: str, seed: int) -> dict:
     if mode not in MODES or type(seed) is not int:
         raise ValueError("invalid recipe")
-    return {
+    base_recipe = {
         "pack_type": PACK_TYPE, "mode": mode, "model": task.MODEL, "revision": task.REVISION,
-        "task_id": task.TASK, "coord_mode": task.COORD_MODE, "min_pixels": task.MIN_PIXELS,
+        "task_id": task.DUAL_TASK if mode == "dual" else task.TASK,
+        "coord_mode": task.COORD_MODE, "min_pixels": task.MIN_PIXELS,
         "max_pixels": task.MAX_PIXELS, "patch_size": task.PATCH_SIZE, "seed": seed,
-        "epochs": 2 if mode == "standalone" else 8, "rank": 16, "lora_alpha": 32,
-        "grad_accum": 8 if mode == "standalone" else 4, "save_every": 8,
+        "epochs": 2 if mode in {"standalone", "dual"} else 8, "rank": 16, "lora_alpha": 32,
+        "grad_accum": 8 if mode in {"standalone", "dual"} else 4, "save_every": 8,
         "learning_rate": 0.0001, "max_new_tokens": 512, "resume": True,
     }
+    if mode == "dual":
+        base_recipe["tasks"] = [task.TASK, task.BODY_TASK]
+        base_recipe["max_eval_per_bucket"] = 8
+    return base_recipe
 
 
 def add_image(pack: Path, image, row: dict) -> dict:
@@ -503,6 +540,7 @@ def main() -> None:
             "smoke": SMOKE_PACK,
             ARCHIVAL_DRY_RUN: f"w52-1b-0-definition-archival-seed-{a.seed}",
             "standalone": f"w52-1b-1-definition-seed-{a.seed}",
+            "dual": f"w52-1b-2-dual-seed-{a.seed}",
         }
         name = names[a.mode]
         report = freeze_pack(a.root, name, a.mode, a.seed, a.intake)

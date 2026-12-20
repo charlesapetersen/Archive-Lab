@@ -23,8 +23,8 @@ def prompt_inputs(processor, image, task_id):
     return prompt, processor(text=[prompt], images=[image], return_tensors="pt")
 
 
-def encode(processor, image, targets):
-    prompt, prefix = prompt_inputs(processor, image, task.TASK)
+def encode(processor, image, targets, task_id: str = task.TASK):
+    prompt, prefix = prompt_inputs(processor, image, task_id)
     reply = json.dumps(targets, ensure_ascii=False, separators=(",", ":"))
     eos = processor.tokenizer.eos_token
     if not eos:
@@ -47,10 +47,14 @@ def score_row(model, processor, image, row, task_id, max_tokens):
     output = model.generate(**inputs.to(model.device), **kwargs)[0, tokens:]
     raw = processor.tokenizer.decode(output, skip_special_tokens=True)
     capped = output.shape[-1] >= max_tokens
-    expected = task.normalized_targets(row["targets"], image.size) if task_id == task.TASK else []
     if task_id == task.TASK:
+        expected = task.normalized_targets(row["targets"], image.size)
         predictions, status = task.parse(raw, image, capped=capped)
     else:
+        if row.get("body_empty_control") and row.get("task_id") == task.TASK:
+            expected = []
+        else:
+            expected = task.normalized_body_targets(row["targets"], image.size)
         predictions, status, _ = task.common.parse_vlm_markers(
             raw, coord_mode=task.COORD_MODE, proc_size=image.size, capped=capped,
         )
@@ -141,9 +145,12 @@ def run(pack: Path, out: Path, input_id: str) -> None:
     total = recipe["epochs"] * per_epoch
     schedule = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: base.cosine_warmup_lr_multiplier(s, total))
     signature = {"input_id": input_id, "recipe": recipe, "torch": str(torch.__version__)}
-    cursor = {"step": 0, "loss_sum": 0.0, "examples": 0}
+    cursor = {"step": 0, "loss_sum": 0.0, "examples": 0,
+              "loss_by_task": {}, "examples_by_task": {}}
     if resume.is_file():
         cursor = base.load_resume(resume, model, opt, schedule, signature)
+        cursor.setdefault("loss_by_task", {})
+        cursor.setdefault("examples_by_task", {})
         if not 0 <= cursor["step"] <= total:
             raise ValueError("invalid resume cursor")
 
@@ -164,15 +171,21 @@ def run(pack: Path, out: Path, input_id: str) -> None:
             group = order[batch*accum:(batch+1)*accum]
             loss_sum = 0.0
             for row in group:
+                row_task = row.get("task_id", task.TASK)
                 image = task.common.load_image_rgb(pack_tools.resolve_image(pack, row))
-                targets = task.normalized_targets(row["targets"], image.size)
-                inputs, labels = encode(processor, image, targets)
+                if row_task == task.TASK:
+                    targets = task.normalized_targets(row["targets"], image.size)
+                else:
+                    targets = task.normalized_body_targets(row["targets"], image.size)
+                inputs, labels = encode(processor, image, targets, task_id=row_task)
                 loss, scalar = base.compute_reply_loss(model, inputs.to(model.device),
                                                        labels.to(model.device), weight=1/len(group))
                 if not math.isfinite(scalar):
                     raise RuntimeError("nonfinite definition loss")
                 loss.backward()
                 loss_sum += scalar
+                cursor["loss_by_task"][row_task] = cursor["loss_by_task"].get(row_task, 0.0) + scalar
+                cursor["examples_by_task"][row_task] = cursor["examples_by_task"].get(row_task, 0) + 1
             torch.nn.utils.clip_grad_norm_(trainable, 1.0, error_if_nonfinite=True)
             opt.step()
             schedule.step()
@@ -190,11 +203,29 @@ def run(pack: Path, out: Path, input_id: str) -> None:
     model.eval()
     sizes = {}
     buckets = defaultdict(list)
-    controls = [row for row in val if row.get("body_empty_control")]
+    max_eval = recipe.get("max_eval_per_bucket")
+    val_def = [row for row in val if row.get("task_id", task.TASK) == task.TASK]
+    val_body = [row for row in val if row.get("task_id", task.TASK) == task.BODY_TASK]
+    controls = [row for row in val_def if row.get("body_empty_control")]
+    if max_eval is not None:
+        # Ensure identical-crop controls are always scored under both Task B and Task A.
+        controls = controls[:max_eval]
+        control_ids = {r["id"] for r in controls}
+        val_def_eval = controls + [r for r in val_def if r["id"] not in control_ids][:max(0, max_eval - len(controls))]
+        val_body_eval = val_body[:max_eval]
+    else:
+        val_def_eval = val_def
+        val_body_eval = val_body
     parents = [row for row in train if row["id"] in {s["shift_parent_id"] for s in shifted}]
+    eval_plan = [
+        ("val", val_def_eval, task.TASK),
+        ("val_body", val_body_eval, task.BODY_TASK),
+        ("parents", parents, task.TASK),
+        ("shifted", shifted, task.TASK),
+        ("identical_crop_body", controls, task.BODY_TASK),
+    ]
     with torch.inference_mode():
-        for label, rows, task_id in (("val", val, task.TASK), ("parents", parents, task.TASK),
-                                     ("shifted", shifted, task.TASK), ("identical_crop_body", controls, task.BODY_TASK)):
+        for label, rows, task_id in eval_plan:
             for row in rows:
                 image = task.common.load_image_rgb(pack_tools.resolve_image(pack, row))
                 sizes[row["id"]] = image.size
@@ -208,15 +239,24 @@ def run(pack: Path, out: Path, input_id: str) -> None:
                     pack_tools.write_rows(temp, list(seen.values()))
                     os.replace(temp, eval_path)
                 buckets[label].append(seen[key])
-    result = {"task": task.TASK, "task_loss": cursor["loss_sum"] / cursor["examples"],
+    task_loss_by_task = {
+        tid: cursor["loss_by_task"][tid] / cursor["examples_by_task"][tid]
+        for tid in sorted(cursor["examples_by_task"])
+        if cursor["examples_by_task"][tid]
+    }
+    result = {"task": recipe["task_id"], "task_loss": cursor["loss_sum"] / cursor["examples"],
+              "task_loss_by_task": task_loss_by_task,
               "val": task.metrics(buckets["val"]),
+              "val_option_a": task.metrics_option_a(buckets["val"]),
               "shift": shift_metrics(shifted, buckets["shifted"], {r["id"]: r for r in buckets["parents"]}, sizes)}
+    if buckets["val_body"]:
+        result["val_body"] = task.metrics(buckets["val_body"])
     if controls:
         def_by_id = {r["id"]: r for r in buckets["val"]}
         result["identical_crop"] = {
             "crops": len(controls),
             "passed": sum(r["status"] == "none" and r["grid"] == def_by_id[r["id"]]["grid"]
-                          and task.metrics([def_by_id[r["id"]]])["recall"] == 1.0
+                          and task.metrics_option_a([def_by_id[r["id"]]])["recall"] == 1.0
                           for r in buckets["identical_crop_body"]),
         }
     base.write_json_atomic(out / "training-metrics.json", result)

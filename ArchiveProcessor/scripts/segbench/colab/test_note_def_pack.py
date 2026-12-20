@@ -249,6 +249,38 @@ class DefinitionReaderTests(unittest.TestCase):
                     cli.cmd_run(args)
             self.assertEqual(verify.call_args.args[0][0], sys.executable)
 
+    def test_normalized_body_targets_and_option_a_metrics(self):
+        out = task.normalized_body_targets(
+            [{"label": "†", "bbox_2d": [100, 50, 120, 70]},
+             {"label": "12", "box": [10, 10, 30, 30]}],
+            (1000, 500),
+        )
+        self.assertEqual(out, [
+            {"label": "12", "bbox_2d": [10, 20, 30, 60]},
+            {"label": "†", "bbox_2d": [100, 100, 120, 140]},
+        ])
+        with self.assertRaisesRegex(ValueError, "outside crop"):
+            task.normalized_body_targets([{"label": "1", "bbox_2d": [0, 0, 1001, 10]}], (1000, 500))
+
+        # Horizontal box-width mismatch: IoU = 0.25 (< 0.5 strict), vIoU = 1.0 (>= 0.5 Option A).
+        receipt = {
+            "expected": [{"label": "45", "bbox_2d": [100, 200, 500, 250]}],
+            "predicted": [{"label": "45", "bbox_2d": [100, 200, 200, 250]}],
+            "status": "accepted",
+        }
+        self.assertEqual(task.metrics([receipt])["recall"], 0.0)
+        self.assertEqual(task.metrics_option_a([receipt])["recall"], 1.0)
+        wrong = dict(receipt, predicted=[{"label": "95", "bbox_2d": [100, 200, 200, 250]}])
+        self.assertEqual(task.metrics_option_a([wrong])["wrong_relabels"], 1)
+
+    def test_dual_recipe_and_prompt_hash_isolation(self):
+        r = packs.recipe("dual", 42)
+        self.assertEqual(r["task_id"], task.DUAL_TASK)
+        self.assertEqual(r["tasks"], [task.TASK, task.BODY_TASK])
+        self.assertEqual(r["max_eval_per_bucket"], 8)
+        self.assertNotEqual(task.PROMPT_HASHES[task.TASK], task.PROMPT_HASHES[task.BODY_TASK])
+        self.assertEqual(packs.recipe("standalone", 42)["task_id"], task.TASK)
+
 
 if __name__ == "__main__":
     unittest.main()
