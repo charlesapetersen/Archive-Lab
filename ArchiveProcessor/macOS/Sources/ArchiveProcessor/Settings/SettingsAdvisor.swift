@@ -125,7 +125,8 @@ enum SettingsAdvisor {
         draft.answers.apply(to: &layer, now: now)
         for key in CollectionInterviewAnswers.keys + CollectionInterviewAnswers.mixGroup + [.weights] {
             if key == .batchCeilingUSD && draft.budgetEdited { continue }
-            if let old = before.entries[key.rawValue], layer.entries[key.rawValue]?.value == old.value {
+            if let old = before.entries[key.rawValue], let updated = layer.entries[key.rawValue],
+               updated.value == old.value, updated.documentKindShares == old.documentKindShares {
                 layer.entries[key.rawValue] = old
             }
         }

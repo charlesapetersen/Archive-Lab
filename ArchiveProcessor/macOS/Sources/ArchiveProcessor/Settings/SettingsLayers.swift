@@ -123,6 +123,8 @@ enum SettingsSource: Codable, Equatable, Sendable {
 struct SettingsEntry: Codable, Equatable, Sendable {
     var value: SettingsValue
     var source: SettingsSource
+    /// The mix entry's original document kinds, before pages move into public test sets.
+    var documentKindShares: [String: Double]?
 }
 
 enum SettingsLayerKind: String, Codable, Sendable {
@@ -168,6 +170,11 @@ struct SettingsLayer: Codable, Equatable, Identifiable, Sendable {
         guard key.allowed(in: kind), value.sameKind(as: key.defaultValue), value.isFinite else { return false }
         entries[key.rawValue] = SettingsEntry(value: value, source: source)
         return true
+    }
+
+    mutating func setDocumentMix(_ mix: [String: Double], kinds: [String: Double], source: SettingsSource) {
+        guard SettingsValue.numbers(kinds).isFinite, set(.mix, .numbers(mix), source: source) else { return }
+        entries[SettingsKey.mix.rawValue]?.documentKindShares = kinds
     }
 
     /// Remove this layer's own value; the inherited one shows again.
@@ -562,14 +569,21 @@ struct SettingsResolver: Sendable {
     var collection: SettingsLayer?
 
     func resolve(_ key: SettingsKey) -> ResolvedSetting {
-        for layer in [collection, project, general].compactMap({ $0 }) {
-            if let e = layer.entry(key) {
-                return ResolvedSetting(value: e.value, layer: layer.kind, source: e.source,
-                                       layerName: layer.kind == .project ? layer.name : nil)
-            }
+        guard let (layer, entry) = resolvedEntry(key) else {
+            return ResolvedSetting(value: key.defaultValue, layer: nil, source: nil, layerName: nil)
         }
-        return ResolvedSetting(value: key.defaultValue, layer: nil, source: nil, layerName: nil)
+        return ResolvedSetting(value: entry.value, layer: layer.kind, source: entry.source,
+                               layerName: layer.kind == .project ? layer.name : nil)
     }
+
+    private func resolvedEntry(_ key: SettingsKey) -> (SettingsLayer, SettingsEntry)? {
+        for layer in [collection, project, general].compactMap({ $0 }) {
+            if let entry = layer.entry(key) { return (layer, entry) }
+        }
+        return nil
+    }
+
+    var documentKindShares: [String: Double]? { resolvedEntry(.mix)?.1.documentKindShares }
 
     /// The overrides any layer holds, by stage card.
     var overrideKeys: [SettingsKey] {
@@ -608,6 +622,7 @@ struct SettingsResolver: Sendable {
         // When script-specific samples account for the whole collection, an empty
         // remainder must not add a second, default collection to the comparison.
         if let mix = resolve(.mix).value.numbers, !mix.isEmpty || !a.strata.isEmpty { a.mix = mix }
+        a.documentKindShares = documentKindShares
         // Use forms and tables figures (public set L4) when scoring registers.
         if let registerShare = a.mix.removeValue(forKey: "registers") {
             a.mix["forms", default: 0] += registerShare

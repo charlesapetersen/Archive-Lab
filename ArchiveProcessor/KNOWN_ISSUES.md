@@ -8,6 +8,10 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 - The audit found that Scanned PDFs bypasses the usual paid-request admission and recording, and offers page-kind reader overrides on macOS 14 and 15 even though classification is unavailable there. W50.beta3-h-scan-spending and W50.beta3-h-scan-kind-availability track verification.
 - A cloud wizard plan can carry over overnight batching or a previous Gemini Medium effort after the user picks a different measured plan. W50.beta3-h-wizard-runtime tracks the apply-to-run checks. See the [Beta 3 audit](../old/W50.beta3-h-proc-audit-2026-12-19.md).
 
+## FIXED (2026-12-19) — Setup Wizard document kinds and Gemini accuracy
+
+- The Setup Wizard keeps document kinds when all pages are assigned to public benchmarks, and a direct Gemini Medium plan enters the comparison with accuracy marked unmeasured. [Verification](../verification/evidence/processor/W49.proc-s380-verify.md).
+
 ## FIXED (2026-12-19) — Scanned PDFs resume and reader setup
 
 - Scanned PDFs offers only inactive journals for resume. Browsing default readers in Setup preserves page-kind overrides until the user commits a reader choice. [Verification](../verification/evidence/processor/W49.proc-s376-verify.md).

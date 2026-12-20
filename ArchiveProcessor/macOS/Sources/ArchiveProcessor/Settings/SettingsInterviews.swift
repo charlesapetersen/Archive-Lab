@@ -485,17 +485,20 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
             else if let share, share > 0 { scriptShares[script] = share }
         }
         if mix.layer != nil, let n = mix.value.numbers {
-            // Undo what `mixAndStrata` did, so answering again and saving unchanged writes the same mix: the hands
-            // and prints that went to a public set come back as handwriting and print, and every kind is put back on
-            // the Latin pages' scale.
-            let strata = group(.strata)?.numbers ?? [:]
-            let nonLatin = min(99.999, routedScriptTotal)
-            let unscale = 100 / (100 - nonLatin)
-            measuredShares = n.filter { Self.measuredKinds.contains($0.key) }.mapValues { $0 * unscale }
-            let hands = ["L5", "L6", "L7"].reduce(0) { $0 + (strata[$1] ?? 0) }
-            if hands > 0 { measuredShares["handwritten", default: 0] += hands * unscale }
-            if let print = strata["L8"], print > 0 { measuredShares["printed", default: 0] += print * unscale }
-            unmeasuredShares = n.filter { Self.unmeasuredKinds.contains($0.key) }.mapValues { $0 * unscale }
+            if let shares = r.documentKindShares {
+                measuredShares = shares.filter { Self.measuredKinds.contains($0.key) }
+                unmeasuredShares = shares.filter { Self.unmeasuredKinds.contains($0.key) }
+            } else {
+                // Recover the kinds and shares older interviews stored only as scoring weights.
+                let strata = group(.strata)?.numbers ?? [:]
+                let nonLatin = min(99.999, routedScriptTotal)
+                let unscale = 100 / (100 - nonLatin)
+                measuredShares = n.filter { Self.measuredKinds.contains($0.key) }.mapValues { $0 * unscale }
+                let hands = ["L5", "L6", "L7"].reduce(0) { $0 + (strata[$1] ?? 0) }
+                if hands > 0 { measuredShares["handwritten", default: 0] += hands * unscale }
+                if let print = strata["L8"], print > 0 { measuredShares["printed", default: 0] += print * unscale }
+                unmeasuredShares = n.filter { Self.unmeasuredKinds.contains($0.key) }.mapValues { $0 * unscale }
+            }
             if case .measured(let date, let sample)? = mix.source {
                 measurement = KindMeasurement(sample: sample, counts: [:], unsure: 0,
                                               unclassified: 0, unreadable: 0, date: date)
@@ -753,7 +756,7 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
                 // Nothing measured or given anywhere: the built-in mix, not an empty one.
                 layer.reset(.mix); layer.reset(.strata)
             } else {
-                layer.set(.mix, .numbers(mix), source: mixSource)
+                layer.setDocumentMix(mix, kinds: documentKindShares, source: mixSource)
                 layer.set(.strata, .numbers(strata), source: mixSource)
             }
             layer.set(.scripts, .strings(scriptsValue), source: .setByUser(now))

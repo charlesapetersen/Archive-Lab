@@ -422,9 +422,12 @@ enum SettingsSheetTestDriver {
         apiHandBatch.pages = 200
         apiHandBatch.mix = ["handwritten": 100]
         apiHandBatch.preference = .bestMeasured
-        let apiPre1850 = SetupReader.suggestion(table: table, resources: geminiAPIResources, answers: apiHandBatch,
-                                                profile: pre1850Interview.writingProfile, available: [], localOnly: false,
-                                                mode: .cloudAPI, provider: .gemini)
+        let mediumPlanID = "gemini3.8-flash|||"
+        let apiPre1850 = SetupReader.readingOptions(
+            table: table, resources: geminiAPIResources, answers: apiHandBatch, profile: pre1850Interview.writingProfile,
+            available: [], localOnly: false, mode: .cloudAPI, provider: .gemini,
+            timing: .init(), defaultShare: 1, selectedPlanID: mediumPlanID
+        ).first { $0.planID == mediumPlanID }
         var apiLowBatch = apiHandBatch
         apiLowBatch.preference = .lowerCost
         let apiLowerCost = SetupReader.suggestion(table: table, resources: geminiAPIResources, answers: apiLowBatch,
@@ -922,6 +925,7 @@ enum SettingsSheetTestDriver {
         check("7 dark appearance renders (\(dark) light px)", dark > 20_000)
         checkSetup()
         publicReadingChecks(table: table)
+        publicStrataRoutingChecks(table: table)
         let material = AdvisorMaterialChoices(draft: .constant(.init(answers: CollectionInterviewAnswers(), pages: 1000)))
         check("7 the wizard's material choices render", renderedInk(material, saveAs: "wizard-material") > 2_000)
         let choices = SetupReaderChoices(reader: .constant(SetupReader()), recommended: bestLocal?.mode,
@@ -980,6 +984,89 @@ enum SettingsSheetTestDriver {
             let dark = renderedInk(review, saveAs: "wizard-\(name)-dark", dark: true)
             check("7 \(name) wizard recommendation renders in both appearances", min(light, dark) > 500)
         }
+    }
+
+    private static func publicStrataRoutingChecks(table: SettingsRouteTable) {
+        let resources = SettingsResources(macMemoryGB: 18, keys: ["gemini", "anthropic", "openai"])
+        let timing = SetupProcessEstimate(features: .off, visionWorkers: 6, chip: "Apple M3 Pro")
+        let base = SettingsResolver(general: layer(.general, []))
+        let target = SettingsAdvisor.Target.collection(FileManager.default.temporaryDirectory)
+        func subscription(_ interview: CollectionInterviewAnswers, stratum: String) -> SetupReader.Suggestion? {
+            let draft = SettingsAdvisor.Draft(answers: interview, pages: 200)
+            let resolver = SettingsAdvisor.resolver(base, target: target, draft: draft)
+            let answers = resolver.answers(pages: draft.pages)
+            check("S-380 \(stratum) covers the whole scoring mix", answers.mix.isEmpty && answers.strata == [stratum: 100])
+            return SetupReader.suggestion(table: table, resources: resources, answers: answers,
+                                          profile: interview.writingProfile, available: [], localOnly: false,
+                                          mode: .subscription, tool: .gemini, timing: timing)
+        }
+
+        var hebrew = CollectionInterviewAnswers()
+        hebrew.toggleScript(.hebrew)
+        hebrew.measuredShares = ["handwritten": 100]
+        let hebrewHand = subscription(hebrew, stratum: "N4")
+        check("S-380 all-Hebrew handwriting keeps Hydrogen Medium",
+              hebrewHand?.modelID == "gemini-4-hydrogen-medium")
+
+        var cyrillic = CollectionInterviewAnswers()
+        cyrillic.toggleScript(.cyrillic)
+        cyrillic.preference = .lowerCost
+        cyrillic.touch(.preference)
+        cyrillic.measuredShares = ["handwritten": 100]
+        check("S-380 all-Cyrillic handwriting keeps Hydrogen Low",
+              subscription(cyrillic, stratum: "N2")?.modelID == "gemini-4-hydrogen-low")
+        cyrillic.measuredShares = [:]
+        cyrillic.unmeasuredShares = ["registers": 100]
+        check("S-380 all-Cyrillic registers keep Hydrogen Low",
+              subscription(cyrillic, stratum: "N2")?.modelID == "gemini-4-hydrogen-low")
+
+        var fraktur = CollectionInterviewAnswers()
+        fraktur.toggleScript(.fraktur)
+        fraktur.toggleLanguage("de")
+        fraktur.periodFrom = 1700
+        fraktur.periodTo = 1800
+        fraktur.measuredShares = ["printed": 100]
+        let printed = subscription(fraktur, stratum: "L8")
+        check("S-380 all-Fraktur print keeps Hydrogen Low and the available L8 estimate",
+              printed?.modelID == "gemini-4-hydrogen-low"
+                && printed?.accuracy == table.stage("reading")?.route("gemini4-hydrogen-app")?.publicStrict("L8"))
+
+        let hebrewDraft = SettingsAdvisor.Draft(answers: hebrew, pages: 200)
+        let saved = SettingsAdvisor.resolver(base, target: target, draft: hebrewDraft)
+        if let collection = saved.collection,
+           let json = try? JSONEncoder().encode(collection),
+           let decoded = try? JSONDecoder().decode(SettingsLayer.self, from: json) {
+            let reopened = SettingsResolver(general: base.general, collection: decoded)
+            check("S-380 reopening the interview restores the original document kinds",
+                  SettingsAdvisor.draft(target, base: reopened, pages: 200).answers.documentKindShares == ["handwritten": 100])
+            var edited = SettingsAdvisor.draft(target, base: reopened, pages: 200)
+            edited.answers.measuredShares = ["printed": 100]
+            let revised = SettingsAdvisor.resolver(reopened, target: target, draft: edited).answers(pages: 200)
+            check("S-380 changing the document kind keeps the same scoring strata",
+                  revised.mix.isEmpty && revised.strata == ["N4": 100] && revised.geminiRoutingMix == ["printed": 100])
+        } else {
+            check("S-380 collection mix round-trips", false)
+        }
+
+        var hands = SettingsAnswers()
+        hands.pages = 200
+        hands.hours = 8
+        hands.mix = ["handwritten": 100]
+        let profile = WritingProfile(languages: ["en"], midpoint: 1785, kurrent: false, fraktur: false,
+                                     vertical: false, nonLatin: false)
+        let mediumPlanID = "gemini3.8-flash|||"
+        let medium = SetupReader.readingOptions(
+            table: table, resources: resources, answers: hands, profile: profile, available: [], localOnly: false,
+            mode: .cloudAPI, timing: timing, defaultShare: 1, selectedPlanID: mediumPlanID
+        ).first { $0.planID == mediumPlanID }
+        check("S-381 Medium Gemini enters comparison with unmeasured accuracy",
+              medium?.thinkingLevel == .medium && medium?.plan != nil && medium?.plan?.accuracy == nil)
+        let options = SetupReader.readingOptions(table: table, resources: resources, answers: hands, profile: profile,
+                                                available: [], localOnly: false, mode: .cloudAPI, timing: timing,
+                                                defaultShare: 0)
+        check("S-381 Best accuracy retains a measured rival of Medium Gemini",
+              options.first?.accuracy != nil && options.first?.thinkingLevel != .medium,
+              options.map { "\($0.planID): \(String(describing: $0.accuracy))" }.joined(separator: ", "))
     }
 
     private static func publicReadingChecks(table: SettingsRouteTable) {

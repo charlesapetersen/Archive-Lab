@@ -4534,9 +4534,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsInterviews.swift` `mixAndStrata` (`L698–723`); `Settings/SettingsLayers.swift` `SettingsResolver.answers` (`L603–615`); `Views/Settings/SettingsAdvisorSheet.swift` `save` fallback (`L1104–1109`); `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/QuickStart.swift` `isHardHistoricalPaleography` (`L116–137`) and `geminiSubscriptionRoute` (`L158–190`). Introduced by `94f52ca7c` (`W52.proc-wizard-preference-effort-routing`), interacting with `1ab1efe03` (`W49.proc-s373-verify`).
 - **Would confirm it:** drive `CollectionInterviewAnswers` through `SettingsAdvisor.resolver(...)` (as `SettingsAdvisorSheet` does, rather than passing synthetic `mix`) and assert `SetupReader.suggestion(..., mode: .subscription, tool: .gemini)` returns `.hydrogenMedium` for Hebrew+Handwritten (Best), `.hydrogen` for Cyrillic+Handwritten (Lower Cost, 200p/8h), and `.hydrogen` with measured `L8` accuracy for German+Fraktur+Printed (Best) — all three fail on unpatched code.
 - **Would clear it:** carry explicit document-kind presence flags (or unscaled `documentKindShares`) into `SettingsAnswers` / `WritingProfile` routing so `isHardHistoricalPaleography` and `geminiSubscriptionRoute` know whether handwriting, registers, or print-only material was selected even when `mixAndStrata()` moves 100% of scoring weight into `strata`.
-- **Status:** `open` · queued as `W49.proc-s380-verify`.
+- **Status:** `fixed` · verified and fixed by `W49.proc-s380-verify` (2026-12-19).
 - **History:**
   - 2026-12-19 W49.proc-arch-review — raised.
+  - 2026-12-19 W49.proc-s380-verify (Codex gpt-6.2-sol) — The wizard now keeps the original document-kind shares alongside the scoring weights. Reopening the collection restores the kinds, and a kind-only edit keeps the same benchmark group. [Evidence](evidence/processor/W49.proc-s380-verify.md).
 
 ### S-381 · `SetupReader.readingOptions` ranks Medium-thinking direct Gemini plans with Low-effort scores before nulling accuracy, evicting measured rivals
 
@@ -4545,9 +4546,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/GeneralInterviewView.swift` `SetupReader.readingOptions` (`L308–324`, `L346–351`, `L369–377`); `Settings/SettingsSolver+ReadingPlans.swift` `readingPlans` / `readingFrontier` (`L60–76`, `L100–113`); `Views/Settings/AdvisorWizardPages.swift` `AdvisorReadingPlans` (`L156–157`, `L190–191`, `L216–220`). Introduced by `94f52ca7c` (`W52.proc-wizard-preference-effort-routing`), interacting with `87961f730` (`W46.p25-wizard-public-strata-fallback`).
 - **Would confirm it:** call `SetupReader.readingOptions` with `resources.keys = ["gemini", "anthropic", "openai"]`, `answers.mix = ["handwritten": 100]`, `answers.preference = .bestMeasured`, and `1750–1820` `WritingProfile`, and observe `options.first` is `gemini3.8-flash` with `accuracy == nil` while `claude-sonnet5.5` is evicted from `options`.
 - **Would clear it:** null `accuracy` (matching `subscriptionSuggestion` and `W46.p25-wizard-public-strata-fallback`) before `readingFrontier` / `preferredReadingPlan` whenever a direct Gemini plan uses `.medium` thinking, so unmeasured Medium plans cannot dominate or evict measured plans on Low-effort figures.
-- **Status:** `open` · queued as `W49.proc-s380-verify`.
+- **Status:** `fixed` · verified and fixed by `W49.proc-s380-verify` (2026-12-19).
 - **History:**
   - 2026-12-19 W49.proc-arch-review — raised.
+  - 2026-12-19 W49.proc-s380-verify (Codex gpt-6.2-sol) — Medium Gemini enters ranking with accuracy marked unmeasured. The time and cost figures remain estimates from the available route data. [Evidence](evidence/processor/W49.proc-s380-verify.md).
 
 ### S-382 · `SettingsAdvanced.usesThinking` exposes a no-op thinking picker for Apple Vision + OpenRouter text models
 

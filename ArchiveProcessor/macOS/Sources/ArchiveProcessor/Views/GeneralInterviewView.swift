@@ -155,7 +155,7 @@ struct SetupReader {
         case .gemini:
             let pick = profile.geminiSubscriptionRoute(
                 preference: answers.preference.geminiRoutingPreference,
-                mix: answers.mix,
+                mix: answers.geminiRoutingMix,
                 strata: answers.strata,
                 hasRegisters: answers.hasRegisters
             )
@@ -309,13 +309,13 @@ struct SetupReader {
             if mode == .cloudAPI, provider == .gemini,
                let direct, provider?.models.first(where: { $0.id == direct })?.supportsThinking == true {
                 let effort = profile.geminiEffort(preference: answers.preference.geminiRoutingPreference,
-                                                  mix: answers.mix, strata: answers.strata,
+                                                  mix: answers.geminiRoutingMix, strata: answers.strata,
                                                   hasRegisters: answers.hasRegisters)
                 thinkingLevel = effort == .medium ? .medium : .low
             } else {
                 thinkingLevel = nil
             }
-            let score = readingScore(route, overall: overall, answers: answers)
+            let score = thinkingLevel == .medium ? nil : readingScore(route, overall: overall, answers: answers)
             let candidate = solver.cand(route, stage: "reading", value: score ?? 0, units: Double(answers.pages))
             guard candidate.blockers.isEmpty else { continue }
             prototypes.append(Suggestion(mode: mode, candidate: candidate, accuracy: score, pages: answers.pages, local: local,
@@ -324,6 +324,7 @@ struct SetupReader {
         }
 
         let byID = Dictionary(uniqueKeysWithValues: prototypes.map { ($0.candidate.id, $0) })
+        let unmeasuredFallbackIDs = Set(prototypes.filter { $0.thinkingLevel == .medium }.map { $0.candidate.id })
         let builtIn = prototypes.filter { $0.mode == .fastFree }
         let local = prototypes.filter { $0.mode == .higherAccuracyMac }
         let cloud = Dictionary(grouping: prototypes.filter { $0.mode == .cloudAPI }, by: \.provider)
@@ -345,7 +346,7 @@ struct SetupReader {
             // The declared strata apply to the batch even if its PDFs were not classified by page kind.
             plans += solver.readingPlans(readers: readers, defaults: defaults.map(\.candidate),
                                          defaultShare: hasPublicStrata ? 0 : defaultShare,
-                                         routeByKind: routeByKind) { _, readHours, visionShare in
+                                         routeByKind: routeByKind, unmeasuredFallbackIDs: unmeasuredFallbackIDs) { _, readHours, visionShare in
                 timing.hours(readerHours: readHours, mode: mode, answers: answers, table: table,
                              models: available, visionShare: visionShare)
             }
@@ -366,8 +367,7 @@ struct SetupReader {
                 if reader.mode == .fastFree { return LLMModel.appleVisionModels[0].id }
                 return reader.local?.rawValue ?? reader.modelID
             }
-            let accuracy = template.thinkingLevel == .medium ? nil : plan.accuracy
-            return Suggestion(mode: template.mode, candidate: candidate, accuracy: accuracy,
+            return Suggestion(mode: template.mode, candidate: candidate, accuracy: plan.accuracy,
                               pages: answers.pages, local: template.local,
                               provider: template.provider, modelID: template.modelID,
                               thinkingLevel: template.thinkingLevel, withinLimits: plan.fits(state),

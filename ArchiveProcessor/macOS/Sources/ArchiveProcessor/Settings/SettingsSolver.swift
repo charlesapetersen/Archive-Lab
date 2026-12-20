@@ -103,6 +103,19 @@ struct SettingsAnswers: Sendable {
     var mix: [String: Double] = ["typewritten": 50, "printed": 28, "handwritten": 16]
     /// Whether the forms share includes registers, which have their own subscription routing rule.
     var hasRegisters = false
+    /// The interview's original kinds, before assigning pages to public test sets.
+    var documentKindShares: [String: Double]?
+
+    var geminiRoutingMix: [String: Double] {
+        if let documentKindShares { return documentKindShares }
+        // Older answers can still recover the kinds named by Latin test sets.
+        var kinds = mix
+        let hands = ["L5", "L6", "L7"].reduce(0) { $0 + (strata[$1] ?? 0) }
+        if hands > 0 { kinds["handwritten", default: 0] += hands }
+        if let print = strata["L8"], print > 0 { kinds["printed", default: 0] += print }
+        return kinds
+    }
+
     /// Public strata the period, languages and scripts select (`L5` … `N6`), each read by its own leader, with its
     /// share of the pages on the mix's scale.
     var strata: [String: Double] = [:]

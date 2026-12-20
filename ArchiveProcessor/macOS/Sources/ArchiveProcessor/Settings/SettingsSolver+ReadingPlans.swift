@@ -39,6 +39,7 @@ extension SettingsSolver {
     /// Each group shares a connection the runtime can use for the entire batch. Costs are accumulated by
     /// page share before timing the workflow once, so its per-document and output work is never counted twice.
     func readingPlans(readers: [Cand], defaults: [Cand], defaultShare: Double, routeByKind: Bool = true,
+                      unmeasuredFallbackIDs: Set<String> = [],
                       hours: (Cand, Double, Double) -> Double) -> [ReadingPlan] {
         let mix = answers.mix.filter { $0.value > 0 }.sorted { $0.key < $1.key }
         let strata = answers.strata.filter { $0.value > 0 }.sorted { $0.key < $1.key }
@@ -59,6 +60,8 @@ extension SettingsSolver {
         for fallback in defaults where fallback.blockers.isEmpty {
             let fallbackScore = fallback.route.strict("overall") ?? fallback.route.figure("overall") ?? fallback.value
             let publicScores = answers.publicReadingScores(for: fallback.route)
+            // The fallback sets the run's thinking level, including for its page-kind readers.
+            let hasMeasuredAccuracy = publicScores != nil && !unmeasuredFallbackIDs.contains(fallback.id)
             var baseAccuracy = fallbackScore * fallbackWeight
             for (kind, share) in extraMix {
                 baseAccuracy += ((score(fallback, kind: kind) ?? fallbackScore) - fallbackScore) * share * classified
@@ -71,7 +74,7 @@ extension SettingsSolver {
                        visionShare: Double, usd: Double, weekly: Double) {
                 guard index < parts.count else {
                     plans.append(ReadingPlan(fallback: fallback, byKind: byKind,
-                                             accuracy: publicScores == nil ? nil : accuracy,
+                                             accuracy: hasMeasuredAccuracy ? accuracy : nil,
                                              hours: hours(fallback, readHours, visionShare), usd: usd, weeklyPoints: weekly))
                     return
                 }

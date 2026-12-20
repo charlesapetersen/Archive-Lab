@@ -1101,11 +1101,9 @@ struct SettingsAdvisorSheet: View {
                 let modelID = appliedReader.suggestedModelID ?? ModelSelectionStore.shared.model(for: .gemini).id
                 let supportsThinking = LLMProvider.gemini.models.first { $0.id == modelID }?.supportsThinking == true
                 if supportsThinking {
-                    let (mix, strata) = draft.answers.mixAndStrata()
                     let effort = draft.answers.writingProfile.geminiEffort(
                         preference: draft.answers.preference.geminiRoutingPreference,
-                        mix: mix, strata: strata,
-                        hasRegisters: (draft.answers.documentKindShares["registers"] ?? 0) > 0
+                        mix: draft.answers.documentKindShares, strata: draft.answers.mixAndStrata().strata
                     )
                     appliedReader.suggestedThinkingLevel = effort == .medium ? .medium : .low
                 } else {
