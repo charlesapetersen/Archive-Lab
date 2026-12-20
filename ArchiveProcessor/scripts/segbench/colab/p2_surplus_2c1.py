@@ -239,7 +239,10 @@ def load_incumbent_scores(
     paddle18_path: Path = PADDLE18_RECEIPT,
 ) -> dict[str, dict[str, float]]:
     """Load exact per-page NES (0..100) for incumbent routes on the 30 screen pages."""
-    wanted_pages = {f"{r['source']}__{r['page_id']}": r["id"] for r in screen_rows}
+    wanted_pages = {r["id"]: r["id"] for r in screen_rows}
+    for r in screen_rows:
+        if r.get("source") and r.get("page_id"):
+            wanted_pages[f"{r['source']}__{r['page_id']}"] = r["id"]
     routes = ("lightonocr3-4b", "lightonocr3-0.8b", "churro-3b", "paddleocr-vl1.6")
     out: dict[str, dict[str, float]] = {rt: {} for rt in routes}
     if csv_path.is_file():

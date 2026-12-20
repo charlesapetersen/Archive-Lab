@@ -39,6 +39,21 @@ class P2Surplus2C1Tests(unittest.TestCase):
         self.assertLessEqual(lo, diff)
         self.assertGreaterEqual(hi, diff)
 
+    def test_load_incumbent_scores_matches_page_id(self):
+        with tempfile.TemporaryDirectory() as td:
+            csv_path = Path(td) / "pages.csv"
+            csv_path.write_text(
+                "set,route,page,nes\n"
+                "public895,lightonocr3-0.8b,btp__mss154040426-56,0.8016\n"
+                "public895,lightonocr3-4b,btp__mss154040426-56,0.8276\n",
+                encoding="utf-8",
+            )
+            missing_p18 = Path(td) / "missing.json"
+            screen_rows = [{"id": "btp__mss154040426-56", "source": "loc", "page_id": "123"}]
+            got = m.load_incumbent_scores(screen_rows, csv_path=csv_path, paddle18_path=missing_p18)
+            self.assertAlmostEqual(got["lightonocr3-0.8b"]["btp__mss154040426-56"], 80.16, places=4)
+            self.assertAlmostEqual(got["lightonocr3-4b"]["btp__mss154040426-56"], 82.76, places=4)
+
     def test_select_pages_and_stage_pack_on_frozen_corpus(self):
         if not (m.FROZEN_CORPUS / "index.jsonl").is_file():
             self.skipTest("bench-corpus-frozen not present")

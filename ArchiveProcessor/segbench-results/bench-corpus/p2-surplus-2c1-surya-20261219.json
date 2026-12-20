@@ -1,0 +1,584 @@
+{
+  "tag": "W52.colab-jan15-p2-surplus",
+  "scored_at": "2026-12-20T00:54:02",
+  "results_dir": "/Users/cp1/Library/Application Support/Archive Suite/ArchiveSuite-Colab/results/p2-surplus-2c1-surya-20261219",
+  "candidates": {
+    "surya-ocr-2.5": {
+      "candidate": {
+        "slug": "surya-ocr-2.5",
+        "name": "Surya OCR 2.5",
+        "repo": "datalab-to/surya-ocr-2.5",
+        "revision": "00c843e9cae45611dca0a6dc2c9bbbf2dadaaed3",
+        "license": "modified OpenRAIL-M",
+        "weights_gb": 1.38,
+        "runtime": "vllm-surya25",
+        "incumbent": "lightonocr3-0.8b",
+        "max_new_tokens": 8192
+      },
+      "remote_status": {
+        "state": "COMPLETED",
+        "candidate": "surya-ocr-2.5",
+        "done": 36,
+        "pilot_done": 6,
+        "screen_done": 30,
+        "wall_s": 870.59
+      },
+      "markup_stripped": false,
+      "splits": {
+        "pilot": {
+          "present": true,
+          "attempted": 6,
+          "expected": 6,
+          "ok": 6,
+          "status_counts": {
+            "ok": 6
+          },
+          "strict_nes": 86.47,
+          "answered_nes": 86.47,
+          "median_s": 5.87,
+          "by_stratum": {
+            "L1": {
+              "ok": 1,
+              "total": 1,
+              "strict_nes": 87.64
+            },
+            "L3": {
+              "ok": 1,
+              "total": 1,
+              "strict_nes": 98.0
+            },
+            "L4": {
+              "ok": 1,
+              "total": 1,
+              "strict_nes": 67.96
+            },
+            "L8": {
+              "ok": 1,
+              "total": 1,
+              "strict_nes": 83.76
+            },
+            "L9": {
+              "ok": 1,
+              "total": 1,
+              "strict_nes": 99.1
+            },
+            "N6": {
+              "ok": 1,
+              "total": 1,
+              "strict_nes": 82.37
+            }
+          },
+          "pages": [
+            {
+              "id": "btp__mss11049004-95",
+              "stratum": "L1",
+              "collection": "2020445591/Daybook and diaries",
+              "status": "ok",
+              "ok": true,
+              "nes": 87.6364,
+              "seconds": 4.644,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "si__NMAAHC-007630087_00342",
+              "stratum": "L4",
+              "collection": "63356",
+              "status": "ok",
+              "ok": true,
+              "nes": 67.9618,
+              "seconds": 5.637,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "ocrd__aepinus_bekentnis_1548_aepinus_bekentnis_1548_0007",
+              "stratum": "L8",
+              "collection": "aepinus_bekentnis_1548",
+              "status": "ok",
+              "ok": true,
+              "nes": 83.7571,
+              "seconds": 5.871,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "btp__afc1945001_ms01001-11",
+              "stratum": "L3",
+              "collection": "2022360466/Administrative Correspondence",
+              "status": "ok",
+              "ok": true,
+              "nes": 97.9972,
+              "seconds": 3.95,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "newsbench__mss3413200223-28",
+              "stratum": "L9",
+              "collection": "nawsa",
+              "status": "ok",
+              "ok": true,
+              "nes": 99.1023,
+              "seconds": 62.718,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "devanagari__dudhadasa1900_07",
+              "stratum": "N6",
+              "collection": "dudhadasa1900",
+              "status": "ok",
+              "ok": true,
+              "nes": 82.3711,
+              "seconds": 9.269,
+              "gen_tokens": null,
+              "peak_gib": null
+            }
+          ]
+        },
+        "screen": {
+          "present": true,
+          "attempted": 30,
+          "expected": 30,
+          "ok": 30,
+          "status_counts": {
+            "ok": 30
+          },
+          "strict_nes": 84.29,
+          "answered_nes": 84.29,
+          "median_s": 5.6,
+          "by_stratum": {
+            "L1": {
+              "ok": 5,
+              "total": 5,
+              "strict_nes": 88.86
+            },
+            "L3": {
+              "ok": 5,
+              "total": 5,
+              "strict_nes": 98.26
+            },
+            "L4": {
+              "ok": 5,
+              "total": 5,
+              "strict_nes": 67.33
+            },
+            "L8": {
+              "ok": 5,
+              "total": 5,
+              "strict_nes": 89.19
+            },
+            "L9": {
+              "ok": 5,
+              "total": 5,
+              "strict_nes": 89.05
+            },
+            "N6": {
+              "ok": 5,
+              "total": 5,
+              "strict_nes": 73.07
+            }
+          },
+          "pages": [
+            {
+              "id": "btp__mss154040426-56",
+              "stratum": "L1",
+              "collection": "2019667239/Speeches and articles",
+              "status": "ok",
+              "ok": true,
+              "nes": 86.9148,
+              "seconds": 4.278,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "btp__mss1288000692-17",
+              "stratum": "L1",
+              "collection": "2023527889/Alice Stone Blackwell: Subject File",
+              "status": "ok",
+              "ok": true,
+              "nes": 97.2644,
+              "seconds": 3.64,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "btp__mss184240341-70",
+              "stratum": "L1",
+              "collection": "2023527888/Speeches and writings",
+              "status": "ok",
+              "ok": true,
+              "nes": 81.6474,
+              "seconds": 5.31,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "btp__mss184240074-22",
+              "stratum": "L1",
+              "collection": "2023527888/Family correspondence",
+              "status": "ok",
+              "ok": true,
+              "nes": 80.3279,
+              "seconds": 4.646,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "btp__mss1288001172-3",
+              "stratum": "L1",
+              "collection": "2023527889/Elizabeth Blackwell: General Correspondence",
+              "status": "ok",
+              "ok": true,
+              "nes": 98.163,
+              "seconds": 4.005,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "btp__afc1945001_ms03040-6",
+              "stratum": "L3",
+              "collection": "2022360466/Community Rumors from Each State",
+              "status": "ok",
+              "ok": true,
+              "nes": 98.9333,
+              "seconds": 3.386,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "btp__afc1945001_ms04074-25",
+              "stratum": "L3",
+              "collection": "2022360466/Community Rumors Organized by Topic",
+              "status": "ok",
+              "ok": true,
+              "nes": 100.0,
+              "seconds": 3.051,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "btp__mss4602900303-722",
+              "stratum": "L3",
+              "collection": "2025474985/File 89, March 1913-April 1913",
+              "status": "ok",
+              "ok": true,
+              "nes": 95.679,
+              "seconds": 3.376,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "btp__mss4602900304-554",
+              "stratum": "L3",
+              "collection": "2025474985/File 89, April 1913-December 1915",
+              "status": "ok",
+              "ok": true,
+              "nes": 97.3423,
+              "seconds": 8.534,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "tapus__AN-96AP_1-dossier_1-pi\u00e8ces_1_\u00e0_202-d\u00e9but-du-journal-dactylographi\u00e9_FRAN_0150_0005_L-medium",
+              "stratum": "L3",
+              "collection": "AN-96AP_1-dossier_1-pi\u00e8ces_1_\u00e0_202-d\u00e9but-du-journal-dactylographi\u00e9",
+              "status": "ok",
+              "ok": true,
+              "nes": 99.3653,
+              "seconds": 5.602,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "si__NMAAHC-007630087_00377",
+              "stratum": "L4",
+              "collection": "63356",
+              "status": "ok",
+              "ok": true,
+              "nes": 94.235,
+              "seconds": 3.715,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "si__NMAAHC-007630087_00447",
+              "stratum": "L4",
+              "collection": "63359",
+              "status": "ok",
+              "ok": true,
+              "nes": 31.6017,
+              "seconds": 5.391,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "si__NMAAHC-007630088_00154",
+              "stratum": "L4",
+              "collection": "63442",
+              "status": "ok",
+              "ok": true,
+              "nes": 84.6512,
+              "seconds": 2.775,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "si__NMAAHC-007630088_00245",
+              "stratum": "L4",
+              "collection": "63444",
+              "status": "ok",
+              "ok": true,
+              "nes": 36.4964,
+              "seconds": 3.099,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "si__NMAAHC-007630087_00398",
+              "stratum": "L4",
+              "collection": "63356",
+              "status": "ok",
+              "ok": true,
+              "nes": 89.6641,
+              "seconds": 3.543,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "ocrd__praetorius_syntagma02_1619_teil1_praetorius_syntagma02_1619_0011",
+              "stratum": "L8",
+              "collection": "praetorius_syntagma02_1619_teil1",
+              "status": "ok",
+              "ok": true,
+              "nes": 85.4277,
+              "seconds": 7.653,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "ocrd__praetorius_syntagma02_1619_teil2_praetorius_syntagma02_1619_0133",
+              "stratum": "L8",
+              "collection": "praetorius_syntagma02_1619_teil2",
+              "status": "ok",
+              "ok": true,
+              "nes": 86.8136,
+              "seconds": 10.0,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "ocrd__benner_herrnhuterey04_1748_benner_herrnhuterey04_1748_0014",
+              "stratum": "L8",
+              "collection": "benner_herrnhuterey04_1748",
+              "status": "ok",
+              "ok": true,
+              "nes": 93.9442,
+              "seconds": 5.076,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "ocrd__silesius_seelenlust01_1657_silesius_seelenlust01_1657_0022",
+              "stratum": "L8",
+              "collection": "silesius_seelenlust01_1657",
+              "status": "ok",
+              "ok": true,
+              "nes": 90.4478,
+              "seconds": 3.178,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "ocrd__reinkingk_policey_1653_teil1_reinkingk_policey_1653_0017",
+              "stratum": "L8",
+              "collection": "reinkingk_policey_1653_teil1",
+              "status": "ok",
+              "ok": true,
+              "nes": 89.3036,
+              "seconds": 9.072,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "newsbench__mss3413201315-4",
+              "stratum": "L9",
+              "collection": "nawsa",
+              "status": "ok",
+              "ok": true,
+              "nes": 97.55,
+              "seconds": 31.752,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "newsbench__mss425490669-55",
+              "stratum": "L9",
+              "collection": "mary-church-terrell",
+              "status": "ok",
+              "ok": true,
+              "nes": 99.8421,
+              "seconds": 23.705,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "newsbench__mss3413201283-24",
+              "stratum": "L9",
+              "collection": "nawsa",
+              "status": "ok",
+              "ok": true,
+              "nes": 69.4405,
+              "seconds": 22.856,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "newsbench__mss3413201323-27",
+              "stratum": "L9",
+              "collection": "nawsa",
+              "status": "ok",
+              "ok": true,
+              "nes": 98.3425,
+              "seconds": 39.306,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "newsbench__mss3413201309-4",
+              "stratum": "L9",
+              "collection": "nawsa",
+              "status": "ok",
+              "ok": true,
+              "nes": 80.084,
+              "seconds": 88.63,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "devanagari__jnanadasa1895_03",
+              "stratum": "N6",
+              "collection": "jnanadasa1895",
+              "status": "ok",
+              "ok": true,
+              "nes": 73.6776,
+              "seconds": 10.236,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "devanagari__hajarilala1919_12",
+              "stratum": "N6",
+              "collection": "hajarilala1919",
+              "status": "ok",
+              "ok": true,
+              "nes": 66.6667,
+              "seconds": 6.471,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "devanagari__sriramastavarajah1898_11",
+              "stratum": "N6",
+              "collection": "sriramastavarajah1898",
+              "status": "ok",
+              "ok": true,
+              "nes": 64.1357,
+              "seconds": 8.327,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "devanagari__dudhadasa1900_16",
+              "stratum": "N6",
+              "collection": "dudhadasa1900",
+              "status": "ok",
+              "ok": true,
+              "nes": 83.2554,
+              "seconds": 11.465,
+              "gen_tokens": null,
+              "peak_gib": null
+            },
+            {
+              "id": "devanagari__giridharadasa1902_12",
+              "stratum": "N6",
+              "collection": "giridharadasa1902",
+              "status": "ok",
+              "ok": true,
+              "nes": 77.6301,
+              "seconds": 11.058,
+              "gen_tokens": null,
+              "peak_gib": null
+            }
+          ],
+          "paired_vs_incumbents": {
+            "lightonocr3-4b": {
+              "incumbent_nes": 82.76,
+              "diff_pp": 1.54,
+              "ci95": [
+                -0.24,
+                3.27
+              ]
+            },
+            "lightonocr3-0.8b": {
+              "incumbent_nes": 80.16,
+              "diff_pp": 4.13,
+              "ci95": [
+                1.68,
+                6.65
+              ]
+            },
+            "churro-3b": {
+              "incumbent_nes": 84.06,
+              "diff_pp": 0.23,
+              "ci95": [
+                -5.98,
+                8.71
+              ]
+            },
+            "paddleocr-vl1.6": {
+              "incumbent_nes": 58.96,
+              "diff_pp": 25.34,
+              "ci95": [
+                14.77,
+                37.21
+              ]
+            }
+          },
+          "promotion_gate": {
+            "incumbent": "lightonocr3-0.8b",
+            "diff_pp": 4.13,
+            "cap_or_fail_rate": 0.0,
+            "verdict": "PROMOTE"
+          }
+        }
+      }
+    },
+    "unlimited-ocr-2": {
+      "candidate": {
+        "slug": "unlimited-ocr-2",
+        "name": "Unlimited-OCR-2",
+        "repo": "baidu/Unlimited-OCR-2",
+        "revision": "cb16b920ec2249c4b280f3aa67942e00b5099122",
+        "license": "MIT",
+        "weights_gb": 6.69,
+        "runtime": "transformers-uocr2",
+        "incumbent": "lightonocr3-4b",
+        "max_new_tokens": 8192
+      },
+      "remote_status": {},
+      "markup_stripped": true,
+      "splits": {
+        "pilot": {
+          "present": false,
+          "attempted": 0
+        },
+        "screen": {
+          "present": false,
+          "attempted": 0
+        }
+      }
+    }
+  }
+}
