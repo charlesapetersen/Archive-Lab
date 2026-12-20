@@ -1,0 +1,190 @@
+{
+  "stratum": "N78",
+  "draw_sha256": "692bbd9f61985ff9ba2744fc8088bd3ccb6895ce90338c67864ee19dc0ef7eeb",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 473,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/raabe_stopfkuchen_1891_page_1"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/raabe_stopfkuchen_1891_page_10"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/raabe_stopfkuchen_1891_page_8"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/raabe_stopfkuchen_1891_page_6"
+    ]
+  ],
+  "text_identifier_hits": 4087,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "nzz",
+      "nzz/18990227_0_0_a1_p1_1"
+    ],
+    [
+      "dev-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0067"
+    ],
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00680335"
+    ],
+    [
+      "dev-00000-of-00003",
+      "nzz",
+      "nzz/19120818_0_0_a1_p1_1"
+    ],
+    [
+      "dev-00000-of-00003",
+      "slovensky",
+      "slovensky/2386879_0234_70958031"
+    ],
+    [
+      "dev-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0435"
+    ],
+    [
+      "dev-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1878_249_0450"
+    ],
+    [
+      "dev-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1885_5_0055"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762180"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762783"
+    ],
+    [
+      "test-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0111"
+    ],
+    [
+      "test-00000-of-00003",
+      "europeana",
+      "europeana/00675669"
+    ],
+    [
+      "test-00000-of-00003",
+      "nzz",
+      "nzz/19430929_0_0_a1_p1_1"
+    ],
+    [
+      "test-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0101"
+    ],
+    [
+      "test-00000-of-00003",
+      "europeana",
+      "europeana/00682601"
+    ],
+    [
+      "test-00000-of-00003",
+      "ahisto",
+      "ahisto/103_65"
+    ],
+    [
+      "test-00000-of-00003",
+      "newseye-aus",
+      "newseye-aus/ONB_nfp_18950706_016"
+    ],
+    [
+      "test-00000-of-00003",
+      "dta",
+      "dta/dannhauer_catechismus08_1666_page_131"
+    ],
+    [
+      "test-00000-of-00003",
+      "newseye-fre",
+      "newseye-fre/19160115_1-0001"
+    ],
+    [
+      "test-00000-of-00003",
+      "verard",
+      "verard/BnF_Res_Fol_BL_922_f12r_16v_Gyron_le_Courtoys_Verard_f47"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 435,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 70200,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "dev-00000-of-00003.parquet",
+      88,
+      "bdrc-tibbench-0623",
+      "borderline",
+      5,
+      87,
+      0.6615
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      221,
+      "bdrc-tibbench-0623",
+      "borderline",
+      4,
+      88,
+      0.159
+    ]
+  ],
+  "peak_rss_mb": 2991.81,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "tibetan_language_records": 0,
+  "script_regex_records": 2
+}
