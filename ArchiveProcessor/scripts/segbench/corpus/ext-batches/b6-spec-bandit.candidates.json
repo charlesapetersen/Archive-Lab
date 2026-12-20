@@ -1,0 +1,39 @@
+[
+  {
+    "key": "bandit-ocr",
+    "model": "dhchoi/bandit-ocr",
+    "ref": "576c6217c9a6363703dd49fdbfda934b6a663bbc",
+    "expected_sha": "576c6217c9a6363703dd49fdbfda934b6a663bbc",
+    "licence": "MIT + dots.mocr License",
+    "adapter": "vllm",
+    "mode": "chat",
+    "prompt": "Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.\n\n1. Bbox format: [x1, y1, x2, y2]\n\n2. Layout Categories: The possible categories are ['Caption', 'Footnote', 'Formula', 'List-item', 'Page-footer', 'Page-header', 'Picture', 'Section-header', 'Table', 'Text', 'Title'].\n\n3. Text Extraction & Formatting Rules:\n    - Picture: For the 'Picture' category, the text field should be omitted.\n    - Formula: Format its text as LaTeX.\n    - Table: Format its text as HTML.\n    - All Others (Text, Title, etc.): Format their text as Markdown.\n\n4. Constraints:\n    - The output text must be the original text from the image, with no translation.\n    - All layout elements must be sorted according to human reading order.\n\n5. Final Output: The entire output must be a single JSON object.\n",
+    "prompt_prefix": "<|img|><|imgpad|><|endofimg|>",
+    "vllm": {
+      "trust_remote_code": true,
+      "dtype": "bfloat16",
+      "max_model_len": 24576,
+      "mm_processor_kwargs": {
+        "max_pixels": 11289600,
+        "min_pixels": 3136
+      },
+      "max_num_seqs": 8
+    },
+    "chat_kwargs": {
+      "chat_template_content_format": "string"
+    },
+    "sampling": {
+      "max_tokens": 8192,
+      "stop_token_ids": [151673],
+      "logit_bias": {
+        "151643": -100,
+        "151672": -100
+      }
+    },
+    "reduce": "dots",
+    "card": "https://huggingface.co/dhchoi/bandit-ocr (1.7B merged dots.mocr LoRA fine-tune at scale 0.75, MIT + dots.mocr License; Korean/Hanja historical column specialist from script-specialist-catalog.md. Trained on Joseon Sillok/AI Hub woodblock prints & manuscripts; source-disjoint from N9 1923 Korean Wikisource novella.)",
+    "pip": [],
+    "weight_limit_bytes": 8000000000,
+    "pilot_min_ok": 1
+  }
+]

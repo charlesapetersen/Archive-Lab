@@ -1,0 +1,25 @@
+[
+  {
+    "key": "sinhala-pali-lightonocr-1b",
+    "model": "pathnirvana/sinhala-pali-ocr-lightonocr-1b",
+    "ref": "53e40dc61ca1b322039605bd27c195b1554a9ef3",
+    "expected_sha": "53e40dc61ca1b322039605bd27c195b1554a9ef3",
+    "licence": "Apache-2.0",
+    "adapter": "vllm",
+    "mode": "chat",
+    "prompt": "",
+    "reduce": "plain",
+    "card": "https://huggingface.co/pathnirvana/sinhala-pali-ocr-lightonocr-1b (1.006B LightOnOCRForConditionalGeneration, Apache-2.0; Sinhala/Pali print specialist from script-specialist-catalog.md. Note: trained on 289 pages from avishadilhara/sinhala-ocr-lk-acts-1010 train split; N38 uses test-00000-of-00001.parquet — same dataset family, held-out from train.)",
+    "pip": [],
+    "weight_limit_bytes": 3000000000,
+    "vllm": {
+      "max_model_len": 12288,
+      "max_num_seqs": 8
+    },
+    "sampling": {
+      "max_tokens": 6144,
+      "repetition_penalty": 1.05
+    },
+    "pilot_min_ok": 1
+  }
+]

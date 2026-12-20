@@ -220,6 +220,8 @@ def sampling_kwargs(cfg):
     extra = s.pop('extra_args', None)
     if extra and 'whitelist_token_ids' in extra:
         extra = {**extra, 'whitelist_token_ids': set(extra['whitelist_token_ids'])}  # the recipe passes a set
+    if 'logit_bias' in s and isinstance(s['logit_bias'], dict):
+        s['logit_bias'] = {int(k): float(v) for k, v in s['logit_bias'].items()}
     kw = {'temperature': 0.0, 'max_tokens': R.MAX_NEW, **s}
     if extra:
         kw['extra_args'] = extra

@@ -75,6 +75,12 @@ class Adapter(unittest.TestCase):
         self.assertEqual(F.describe(s)['extra_args']['whitelist_token_ids'], [7, 8])
         self.assertEqual(F.describe(e)['logits_processors'], ['JSONDecoder'])
 
+    def test_sampling_logit_bias_keys_coerced_to_int(self):
+        c = self.cfg(sampling={'stop_token_ids': [151673], 'logit_bias': {'151643': -100, '151672': -100}})
+        s = F.sampling_kwargs(c)
+        self.assertEqual(s['logit_bias'], {151643: -100.0, 151672: -100.0})
+        self.assertEqual(s['stop_token_ids'], [151673])
+
     def test_messages_user_and_system(self):
         self.assertEqual([m['role'] for m in F.messages(self.cfg(), 'u')], ['user'])
         self.assertEqual(F.messages(self.cfg(), 'u')[0]['content'][1], {'type': 'text', 'text': 'OCR this image to HTML.'})
