@@ -4643,7 +4643,7 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Observed:** Immediately after Start on a scratch folder with PDFs and images, Process Files showed `Reading pages…`, a completed row, and Cancel beside `Interrupted Mixed PDF Run` and an instruction to save an API key. [Frame 022](evidence/processor/W50.beta3-h-proc-vm-explore/impatient-022-active-recovery.png).
 - **Where:** `OCRView` displays the card when `pendingMixedPDFInfo` exists and always shows key guidance. `OCRProcessor.checkForPendingBatch` supplies the text from the mixed-PDF journal. `OCRProcessor.resumeMixedPDF` accepts an empty key for Apple Vision without cloud text judgment.
 - **Verify:** Show an active offline mixed run and a genuinely interrupted one on scratch data. Assert that recovery becomes available after interruption and that its guidance reflects the saved reader. Include a stand-in API reader and an unresolved billed-page control. Add the failing check before changing the view.
-- **Status:** `reproduced` · W40.fix-proc-active-mixed-pdf-recovery-card.
+- **Status:** Fixed · W40.fix-proc-active-mixed-pdf-recovery-card (2026-12-20, Codex gpt-6.2-sol). The off-screen Tart regressions reproduced the original active card and generic key copy. On the fixed view, Apple Vision stopped after saving the current scratch page and resumed offline, the OpenAI stand-in used its saved provider after relaunch, and an unresolved billed page kept Resume PDFs disabled. Gemini 4 Neon reviewed the diff and found no material defects.
 
 ### S-392 · Scanned PDFs cannot stop from the facing-page review sheet
 

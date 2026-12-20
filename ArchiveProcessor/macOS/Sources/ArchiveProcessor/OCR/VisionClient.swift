@@ -74,7 +74,8 @@ struct VisionClient: Sendable {
         _ = (previousText, previousImageURL, customPrompt, imageScale)
 #if DEBUG
         if let fixture = MoneyJourneyFixture.visionReading(for: imageURL) { return fixture }
-        if let fixture = MessageJourneyFixture.visionReading(for: imageURL) { return fixture }
+        if MessageJourneyFixture.isActive,
+           let fixture = try await MessageJourneyFixture.visionReading(for: imageURL) { return fixture }
         if let fixture = VisionPhotoRetryContract.firstReading(for: imageURL) { return fixture }
 #endif
         guard settings.isValid else {

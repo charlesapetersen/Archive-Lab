@@ -614,6 +614,77 @@ final class MessageJourneyUITests: XCTestCase {
         shot("processor-vertical-script-summary")
     }
 
+    func testMixedVisionRecoveryAppearsOnlyAfterStopAndResumesOffline() throws {
+        try prepareMixedPDFInputs()
+        let release = root.appendingPathComponent("state/release-vision")
+        defer { try? Data().write(to: release) }
+        launch("mixed-vision", loadPhotos: false, extra: visionArguments)
+        start()
+        XCTAssertTrue(text("Reading pages").waitForExistence(timeout: 20))
+        let cancel = app.buttons["ap.ocr.cancelRun"]
+        XCTAssertTrue(cancel.isEnabled)
+        shot("mixed-vision-active")
+        let resume = app.buttons["Resume PDFs"]
+        XCTAssertFalse(resume.exists, "A running mixed job should show progress without recovery controls.")
+
+        cancel.click()
+        let stopping = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == 'Stop Now'"), object: cancel)
+        XCTAssertEqual(XCTWaiter.wait(for: [stopping], timeout: 10), .completed)
+        XCTAssertFalse(resume.exists, "Recovery should stay hidden while the current page is being saved.")
+        try Data().write(to: release)
+        XCTAssertTrue(resume.waitForExistence(timeout: 20), app.debugDescription)
+        XCTAssertTrue(resume.isEnabled)
+        XCTAssertTrue(text("Continue with Apple Vision").exists)
+        XCTAssertFalse(text("API key").exists)
+        shot("mixed-vision-interrupted")
+
+        resume.click()
+        waitForDone(succeeded: 2)
+        XCTAssertFalse(resume.exists)
+        XCTAssertTrue(try calls().isEmpty)
+    }
+
+    func testMixedAPIRecoveryNamesTheSavedProviderAndResumesWithItsKey() throws {
+        try prepareMixedPDFInputs()
+        // The current reader is Apple Vision, while the saved run used direct OpenAI.
+        launch("mixed-api", loadPhotos: false, extra: visionArguments)
+        let resume = app.buttons["Resume PDFs"]
+        XCTAssertTrue(resume.waitForExistence(timeout: 10))
+        XCTAssertTrue(text("OpenAI API key").exists)
+        shot("mixed-api-interrupted")
+
+        app.terminate()
+        launch("mixed-api", loadPhotos: false, extra: visionArguments + ["-APUITestStandInKey", "OpenAI"])
+        XCTAssertTrue(resume.waitForExistence(timeout: 10))
+        XCTAssertTrue(text("Continue with OpenAI").exists)
+        resume.click()
+        waitForDone(succeeded: 2)
+        XCTAssertTrue(try calls().contains { $0["url"] as? String == "https://api.openai.com/v1/chat/completions" })
+    }
+
+    func testMixedAPIRecoveryHoldsAnUnresolvedBilledPage() throws {
+        try prepareMixedPDFInputs()
+        launch("mixed-api-held", loadPhotos: false, extra: ["-APUITestStandInKey", "OpenAI"])
+        let resume = app.buttons["Resume PDFs"]
+        XCTAssertTrue(resume.waitForExistence(timeout: 10))
+        XCTAssertTrue(text("Page 1 of scan.pdf may have been billed").exists)
+        XCTAssertFalse(resume.isEnabled)
+        XCTAssertFalse(text("Settings › APIs").exists)
+        XCTAssertTrue(try calls().isEmpty)
+        shot("mixed-api-billed-page-held")
+    }
+
+    private func prepareMixedPDFInputs() throws {
+        try prepare()
+        try makePhoto("in/image.jpg")
+        let image = try XCTUnwrap(NSImage(contentsOf: root.appendingPathComponent("in/image.jpg")))
+        let pdf = PDFDocument()
+        for index in 0..<2 {
+            pdf.insert(try XCTUnwrap(PDFPage(image: image)), at: index)
+        }
+        XCTAssertTrue(pdf.write(to: root.appendingPathComponent("in/scan.pdf")))
+    }
+
     func testCompletedPDFRunNamesAndShowsTheFlaggedSourcePage() throws {
         try prepare()
         try makePhoto("tall.jpg", width: 260, height: 450)

@@ -354,12 +354,15 @@ extension OCRProcessor {
         return pending.originalFiles
     }
 
-    var canResumePendingMixedPDF: Bool {
-        guard !mixedPDFCancellationUnwinding else { return false }
+    var resumablePendingMixedPDF: PendingMixedPDF? {
+        guard !mixedPDFCancellationUnwinding else { return nil }
         guard let pending = Self.loadPendingMixedPDF(),
-              Self.pendingMixedPDFIsSelfConsistent(pending) else { return false }
-        return pending.inFlightPage == nil
+              Self.pendingMixedPDFIsSelfConsistent(pending),
+              pending.inFlightPage == nil else { return nil }
+        return pending
     }
+
+    var canResumePendingMixedPDF: Bool { resumablePendingMixedPDF != nil }
 
     nonisolated static func mixedPDFOutputsMatchJournal(_ pending: PendingMixedPDF) -> Bool {
         pending.completedOutcomes.allSatisfy { outcome in

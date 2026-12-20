@@ -465,6 +465,28 @@ struct OCRView: View {
         }
     }
 
+    private func mixedPDFResumeCaption(for pending: OCRProcessor.PendingMixedPDF) -> String {
+        let reader: String
+        var keyGuidance = ""
+        if let agent = pending.localAgent {
+            reader = agent.tool.displayName
+        } else if let gateway = pending.gatewayConfig {
+            reader = gateway.isLocalModel ? "the saved model on this Mac" : "the saved gateway"
+            if !gateway.isLocalModel {
+                keyGuidance = " If prompted, save the gateway API key in Settings › APIs."
+            }
+        } else if pending.provider == .appleVision {
+            reader = pending.model.id == OnDeviceModelClient.modelID ? pending.model.displayName : "Apple Vision"
+        } else {
+            reader = pending.provider.rawValue
+            keyGuidance = " If prompted, save your \(reader) API key in Settings › APIs."
+        }
+        if let provider = pending.runtimeConfig.visionTextProvider {
+            keyGuidance += " If prompted, save the \(provider.rawValue) API key for text judgment in Settings › APIs."
+        }
+        return "Continue with \(reader)." + keyGuidance
+    }
+
     private var standInAPIKey: String? {
 #if DEBUG
         if MoneyJourneyFixture.isActive { return MoneyJourneyFixture.dummyKey }
@@ -702,6 +724,9 @@ struct OCRView: View {
                 }
             }
             processor.checkForPendingBatch()
+#if DEBUG
+            MessageJourneyFixture.seedMixedAPIRecovery(in: processor)
+#endif
             // Warm the system-tag suggestions if a manual tagging mode is already selected.
             if taggingMode.isManual { SystemTagsProvider.shared.warmUp() }
             // W49.proc-run-queue-verify (S-081): the queue is saved beside the interrupted-run journal.
@@ -1088,19 +1113,23 @@ struct OCRView: View {
                     }
                 }
 
-                if let info = processor.pendingMixedPDFInfo {
+                if !processor.isProcessing, !processor.mixedPDFCancellationUnwinding,
+                   let info = processor.pendingMixedPDFInfo {
+                    let pending = processor.resumablePendingMixedPDF
                     GroupBox("Interrupted Mixed PDF Run") {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(info).font(.caption)
-                            Text("Save the API key in Settings › APIs to resume saved PDF pages. If a page may have been billed without a saved result, review it before dismissing this record.")
-                                .font(.caption2).foregroundStyle(.primary)
+                            if let pending {
+                                Text(mixedPDFResumeCaption(for: pending))
+                                    .font(.caption2).foregroundStyle(.primary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
                             HStack {
                                 Button("Resume PDFs") { resumePendingMixedPDF() }
                                     .prominentButtonStyle()
-                                    .disabled(processor.isProcessing || !processor.canResumePendingMixedPDF)
+                                    .disabled(!processor.canScheduleProcessing || pending == nil)
                                 Button("Dismiss") { processor.dismissPendingMixedPDF() }
                                     .buttonStyle(.bordered)
-                                    .disabled(processor.isProcessing || processor.mixedPDFCancellationUnwinding)
                             }
                         }.padding(4)
                     }

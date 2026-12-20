@@ -37,7 +37,8 @@ enum MessageJourneyFixture {
     static var inputTree: URL? {
         guard isActive, let out = ProcessorUITestConfiguration.outputDirectory else { return nil }
         switch mode {
-        case "duplicates", "tree-levels": return out.deletingLastPathComponent().appendingPathComponent("in", isDirectory: true)
+        case "duplicates", "tree-levels", "mixed-vision":
+            return out.deletingLastPathComponent().appendingPathComponent("in", isDirectory: true)
         case "tree-depth": return out.deletingLastPathComponent().appendingPathComponent(".in", isDirectory: true)
         default: return nil
         }
@@ -49,11 +50,56 @@ enum MessageJourneyFixture {
         UserDefaults.standard.removeObject(forKey: "keySaveFailed_OpenAI")
     }
 
-    static func visionReading(for image: URL) -> OCRResult? {
+    /// Hold the actual mixed run in its PDF page pass until the UI test asks it to stop.
+    private static func waitForMixedVisionPage() async throws {
+        guard let stateDirectory else { return }
+        let release = stateDirectory.appendingPathComponent("release-vision")
+        while !FileManager.default.fileExists(atPath: release.path) {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+    }
+
+    /// Represent a direct-reader run stopped between pages, or with one unresolved request.
+    @MainActor static func seedMixedAPIRecovery(in processor: OCRProcessor) {
+        guard isActive, mode == "mixed-api" || mode == "mixed-api-held", let stateDirectory,
+              let output = ProcessorUITestConfiguration.outputDirectory,
+              !FileManager.default.fileExists(atPath: OCRProcessor.pendingMixedPDFURL.path),
+              processor.pendingMixedPDFInfo == nil else { return }
+        let input = stateDirectory.deletingLastPathComponent().appendingPathComponent("in", isDirectory: true)
+        let provider = LLMProvider.openai
+        let model = LLMModel.openaiModels[0]
+        var config = SessionProcessingConfig.fromProcessFilesRunStart()
+        config.provider = provider
+        config.model = model
+        config.gateway = nil
+        config.localAgent = nil
+        config.visionTextLLM = nil
+        config.datingEnabled = false
+        processor.taggingMode = .none
+        processor.rotationMode = .off
+        processor.mergeDocuments = false
+        guard processor.beginMixedPDFJournal(
+            originalFiles: [input.appendingPathComponent("image.jpg"), input.appendingPathComponent("scan.pdf")],
+            pdfIndices: [1], outputDirectory: output, provider: provider, model: model, thinkingLevel: nil,
+            batchMode: false, enableTagging: false, enableCollectionSegmentation: false,
+            confirmCollectionIDs: false, reviewDocumentSegmentation: false,
+            segmentationContext: .init(), gatewayConfig: nil, localAgent: nil, runConfig: config,
+            reviewWholeRun: false) else { return }
+        if mode == "mixed-api-held" {
+            guard processor.persistMixedPDFMutation({ $0.inFlightPage = "1:0" }) else { return }
+            processor.checkForPendingBatch()
+        }
+    }
+
+    static func visionReading(for image: URL) async throws -> OCRResult? {
         guard isActive else { return nil }
         let label: String
         let flagged: Bool
         switch mode {
+        case "mixed-vision":
+            try await waitForMixedVisionPage()
+            label = "a scratch mixed-run page"
+            flagged = false
         case "flagged-ocr":
             label = image.deletingPathExtension().lastPathComponent
             flagged = label.hasPrefix("review-")

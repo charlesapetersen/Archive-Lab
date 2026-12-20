@@ -2,10 +2,13 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
-## OPEN (2026-12-19–20) — Mixed-PDF recovery and Scanned PDFs Stop
+## OPEN (2026-12-20) — Scanned PDFs Stop
 
-- An active mixed-PDF Apple Vision run can show `Interrupted Mixed PDF Run` and ask for an API key. [VM evidence](../verification/evidence/processor/W50.beta3-h-proc-vm-explore.md#findings). (queued: W40.fix-proc-active-mixed-pdf-recovery-card)
 - In Scanned PDFs, Stop Processing does nothing while the facing-page sheet is open. Escape keeps the page whole and continues. W40.fix-proc-scanned-spread-stop tracks S-392. [VM evidence](../verification/evidence/processor/W50.beta3-h-proc-vm-explore.md#facing-page-stop-supplement).
+
+## FIXED (2026-12-20) — Mixed-PDF recovery
+
+- Process Files shows mixed-PDF recovery after a run stops and any page still being saved finishes. The card gives instructions for the saved reader and disables Resume PDFs if a page may have been billed without a saved result. [S-391 reproduction](../verification/evidence/processor/W50.beta3-h-proc-vm-explore.md#findings). (accepted: fixed by W40.fix-proc-active-mixed-pdf-recovery-card)
 
 ## FIXED (2026-12-20) — Process Files page-kind menus
 
