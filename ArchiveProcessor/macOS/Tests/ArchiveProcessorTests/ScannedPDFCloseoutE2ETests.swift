@@ -644,7 +644,12 @@ final class ScannedPDFCloseoutE2ETests: XCTestCase {
             private let lock = NSLock()
             private var action: (@MainActor @Sendable () -> Void)?
             func set(_ fn: @escaping @MainActor @Sendable () -> Void) { lock.lock(); action = fn; lock.unlock() }
-            private func take() -> (@MainActor @Sendable () -> Void)? { lock.lock(); defer { lock.unlock() }; return action }
+            private func take() -> (@MainActor @Sendable () -> Void)? {
+                lock.lock(); defer { lock.unlock() }
+                let fn = action
+                action = nil
+                return fn
+            }
             func fire() async {
                 if let fn = take() { await MainActor.run { fn() } }
             }
@@ -672,7 +677,7 @@ final class ScannedPDFCloseoutE2ETests: XCTestCase {
             },
             checkpoints: store
         )
-        cancelBox.set { firstProcessor.cancel() }
+        cancelBox.set { [weak firstProcessor] in firstProcessor?.cancel() }
         firstProcessor.add([source])
         firstProcessor.start(settings: s)
         await firstProcessor.waitUntilFinished()
