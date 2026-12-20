@@ -1001,9 +1001,18 @@
       "host": "zenodo.org",
       "sha256": "aec00085346fb11d1bf9174ddc3af511e9b6605849b371f341907c9701ea2eec",
       "review_evidence": "20 full handwritten manuscript pages (pp. 1-20; 382 lines, 28,494 chars, ~2070x2750 px, Arabic/Ajami script ratio 1.000) of Arewa House AH/MSS/MAF 286 (Modibbo Ahmadu Fufure Collection, Ahmadu Bello University, Kaduna, Nigeria): Qasidat Madh al-Nabi / Karamat Mahdi al-Muntazar in Hausa Ajami, extracted via HTTP Range + ZIP CRC32 validation from Hausa.zip (MD5 16a4453e6a8192c88b6a071bcb79e2d9) in Zenodo 20392539 (CC BY 4.0). Original PNGs byte-for-byte, NFC-normalized diplomatic manual ALTO XML preserving extended Hausa Ajami Unicode (e.g. U+069F, U+06A2, U+06A7, U+0752, U+08BD, U+08F8). On colophon page 20 (64 lines, 1,503 chars), all annotated lines incl. framed colophon and marginalia are preserved. Disjoint from N15 (Infiraji 4, 20th c.) and N74 (Nana Asma'u Sokoto offset edition). Visual inspection confirmed p01, p05, p10, p15, p20. Pinned CHURRO-DS cbeaba69 audit: 0 Hausa records, 0 metadata ID hits, 111 unrelated text ID hits, 0/652 passage hits, 0/99,491 exact image SHA-256 hits, 0/190 intradraw matches (0 borderline), 0 manifest duplicates, 0/46,800 heldout dev/test perceptual matches (0 borderline). Exclude Hausa/Ajami HTR models trained on Zenodo 20392539 or 15691686."
+    },
+    "N78": {
+      "gt_origin": "external-human-verified",
+      "publisher": "HTR Winter School 2022 (Tim Geelhaar, Sara D'Amico, Lara Hofmann, Alessandro Gnasso, Justine Audebrand, Jeremy Stitts, Mary Sweeney, Grace Atwood; Zenodo 7537204)",
+      "url_field": "reference_url",
+      "host": "zenodo.org",
+      "sha256": "764460019b3127c218c48ea5bdabb580c446d8278a5c61d9c423cc2388cc6a66",
+      "review_evidence": "40 consecutive two-column parchment pages (0326-0365, ff. 164v-184r; 2,485 lines, 70,470 chars; full-res 5166x6433-6774 px original JPEGs copied verbatim) of Wien, Osterreichische Nationalbibliothek, Cod. 2160 (Mosaicarum et Romanarum Legum Collatio / Lex Dei, 3rd quarter of the 9th century CE, c. 850-875 CE, North Italy / vicinity of Rome; non-scriptural comparative Roman law compilation). Source: Wien_ONB_Cod_2160_version2.zip (76,368,973 bytes, MD5 a7b17cfb9dbba32bb955a44494a198df, SHA-256 7f8ea65842a4df88ebb4c63338e0005fa9163bab347781292f149398782f83bd; Zenodo 7537204, CC BY 4.0). Excludes 0322 (3-line incipit), 0323-0325 (TOC), and 0366 (12-line stub). Deterministic Transkribus PAGE XML v2 extraction following two-column ReadingOrder left-to-right, top-to-bottom per column (0 order mismatches, 40/40 pixel-for-pixel XML-JPG size matches), whitespace/tabs collapsed, empty lines dropped, NFC-normalized, 0 PUA, preserving e-caudata 'ę' (U+0119), medial point '‧' (U+2027), line-end hyphen '¬' (U+00AC), '°' (U+00B0), and '∴' (U+2234). Visual alignment verified on 6 spread pages (0326/164v, 0334/168v, 0342/172v, 0350/176v, 0358/180v, 0365/184r). Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 6,754 Latin records, peak RSS 3214.5 MB): 37/40 exact image SHA-256 hits (33 train-00058-of-00101, 2 dev-00000-of-00003 [0336, 0364], 2 test-00000-of-00003 [0360, 0345]), 4/4 heldout matches (7 borderline), 44 metadata hits (41 wien/ONB_Cod_2160_* + 3 unrelated 2160 substring hits), 289 text_identifier_hits, 0/2,803 passage hits, 0/780 intra-draw (44 borderline), 0 manifest duplicates. Rule 6: EXCLUDE CHURRO-3B, any CHURRO-DS-trained model, and any HTR Winter School 2022 / Transkribus model trained on ONB Cod. 2160.",
+      "publisher_work": "https://zenodo.org/records/7537204"
     }
   },
-  "readme_sha256": "4ceec7975a0952a6ec3cf875a3df3f7073e924cd6fa778c5b7c540eaf2fb140b",
+  "readme_sha256": "3c73012209552b0baf573c711be00d816cadf359bc53ca0eae21d82cfe3506c4",
   "modules": {
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
     "cells_l4_sheet.py": "62430355c03bbc7376babeae93a84fa65c149fde5dca8e69998f83722811508d",
@@ -1214,6 +1223,7 @@
     "l48_nahuatl_epitome.py": "22b48cf6605cb9d989bdb7e93066a48566e2c7232323136340740eec96e26eff",
     "l49_pl_newspaper.py": "24aefabf252a689dd9651427ccb4ca7455b3ff48ea4fe246c0f5d4700fd8073b",
     "n76_be_wikisource_print.py": "ae9b7ea2fb5cfd1258e9b6cbcfe062a3e3ec6ce4c2c355349e7c4a8fd1cfea56",
-    "n77_hausa_ajami_maf286.py": "aac958865dbc046b5ce5b8b3f9641c5045b2e7af913461765e74af127a0f57c0"
+    "n77_hausa_ajami_maf286.py": "aac958865dbc046b5ce5b8b3f9641c5045b2e7af913461765e74af127a0f57c0",
+    "n78_onb2160_collatio.py": "c778f2ea6ef7c9131b6654acb07ce09b28db05aae3d6d723b6197788e1b748b9"
   }
 }

@@ -3824,3 +3824,19 @@ unrelated `text_identifier_hits` (sampled: `newseye-fin`, `europeana`, `ahisto`,
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n77_hausa_ajami_maf286.py <source_dir> <out_dir>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-africa-n77-maf286-freeze.md).
+
+## N78 — 9th-century CE Latin Roman law (*Wien ÖNB Cod. 2160*, *Mosaicarum et Romanarum Legum Collatio*)
+
+- **Pages:** 40 consecutive full two-column parchment pages (`0326`–`0365`, ff. `164v`–`184r`; 2,485 lines, 70,470 chars; `5166×6433`–`5166×6774 px` original JPEGs copied verbatim).
+- **Witness:** Wien, Österreichische Nationalbibliothek, Cod. 2160, ff. 164–184 (*Mosaicarum et Romanarum Legum Collatio* / *Lex Dei*, 3rd quarter of the 9th century CE, c. 850–875 CE, North Italy / vicinity of Rome; [`DTL_6648517`](https://digital.onb.ac.at/RepViewer/viewer.faces?doc=DTL_6648517&order=1&view=SINGLE)).
+- **Source:** *Wien ÖNB Cod. 2160 f. 164-184 Ground Truth from HTR Winter School 2022* (Tim Geelhaar, Sara D'Amico, Lara Hofmann, Alessandro Gnasso, Justine Audebrand, Jeremy Stitts, Mary Sweeney, Grace Atwood; [Zenodo 7537204](https://zenodo.org/records/7537204), DOI `10.5281/zenodo.7537204`, **CC BY 4.0**; `publish_image: false`).
+- **Source archive:** `Wien_ONB_Cod_2160_version2.zip` (`76,368,973` bytes, MD5 `a7b17cfb9dbba32bb955a44494a198df`, SHA-256 `7f8ea65842a4df88ebb4c63338e0005fa9163bab347781292f149398782f83bd`).
+- **Selection & convention:** Excludes `0322` (3-line incipit), `0323`–`0325` (table of contents), and `0366` (12-line end stub). Diplomatic Latin Caroline minuscule preserving uncorrected scribal errors, e-caudata `ę` (`U+0119`), medial punctuation/hyphenation point `‧` (`U+2027`), line-end hyphen `¬` (`U+00AC`), and rare glyphs `°` (`U+00B0`) / `∴` (`U+2234`). Extracted deterministically from Transkribus PAGE XML (`version 2`) following two-column `ReadingOrder` left-to-right, top-to-bottom per column (0 order mismatches, 40/40 pixel-for-pixel XML↔JPG size matches), collapsing whitespace/tabs to single spaces, dropping empty lines, NFC-normalized (0 PUA, zero LLM edits).
+- **Tier:** Tier 1 (`external-human-verified`).
+- **Draw digest (`source-pairs.jsonl` SHA-256):** `764460019b3127c218c48ea5bdabb580c446d8278a5c61d9c423cc2388cc6a66`.
+
+Pinned CHURRO-DS `cbeaba69` audit (`n78-onb2160-churro-audit.json`; 107 shards / 99,491 rows, 6,754 `Latin` records, peak RSS `3214.5` MB): **37/40** exact `image_byte_sha256_hits` (**33** `train-00058-of-00101`, **2** `dev-00000-of-00003` [`0336`, `0364`], **2** `test-00000-of-00003` [`0360`, `0345`]), **4/4** `heldout_matches` (`2 dev + 2 test`, `7` borderline), **44** `metadata_identifier_hits` (`41` `wien/ONB_Cod_2160_Sammelhandschrift_rom_Recht-*` + `3` unrelated `2160` substring hits), **289** `text_identifier_hits`, **0/2,803** `passage_hits` (48-char anchors, stride 20), **0/780** `intradraw_matches` (`44` borderline), and **0** `manifest_duplicates`. **Rule 6 hygiene:** uses original upstream Zenodo `7537204` deposit only; exclude `CHURRO-3B`, any CHURRO-DS-trained model, and any HTR Winter School 2022 / Transkribus model trained on ÖNB Cod. 2160 from scoring on `N78`.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n78_onb2160_collatio.py --archive <Wien_ONB_Cod_2160_version2.zip> --out <out_dir>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-ancient-n78-onb2160-freeze.md).
