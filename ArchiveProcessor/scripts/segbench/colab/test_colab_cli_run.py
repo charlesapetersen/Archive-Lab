@@ -869,6 +869,57 @@ elif cmd == "exec":
         self.assertEqual(colab_cli_run.read_remote_status(res), "COMPLETED")
         self.assertEqual(colab_cli_run._find_remote_status_path(res), seed_dir / "run_status.json")
 
+    def test_reuse_session_active_prunes_stale_content_packs(self) -> None:
+        args = colab_cli_run.build_parser().parse_args([
+            "run", "demo-pack", "--gpu", "L4", "--session", "warm-l4-abc",
+            "--reuse-session", "--keep-session", "--dest", str(self.dest),
+            "--snapshot-interval-s", "0",
+        ])
+        with patch.object(colab_cli_run, "find_colab_bin", return_value="colab"), \
+             patch.object(colab_cli_run, "colab_check", return_value=(True, "ok")), \
+             patch.object(colab_cli_run, "session_is_active", return_value=True) as mock_active, \
+             patch.object(colab_cli_run, "start_session") as mock_start, \
+             patch.object(colab_cli_run, "prune_stale_remote_packs") as mock_prune, \
+             patch.object(colab_cli_run, "upload_pack_to_session"), \
+             patch.object(colab_cli_run, "run_remote_pack"), \
+             patch.object(colab_cli_run, "download_results_from_session", return_value=self.dest / "results" / "demo-pack"), \
+             patch.object(colab_cli_run, "stop_session") as mock_stop, \
+             patch.object(colab_cli_run.time, "sleep"):
+            rc = colab_cli_run.run_session(args)
+        self.assertEqual(rc, 0)
+        mock_active.assert_called_once_with("colab", "warm-l4-abc")
+        mock_start.assert_not_called()
+        mock_prune.assert_called_once_with("colab", "warm-l4-abc", colab_cli_run.DEFAULT_LOCAL_ROOT, "demo-pack")
+        mock_stop.assert_not_called()
+
+    def test_reuse_session_inactive_falls_back_to_fresh_start(self) -> None:
+        args = colab_cli_run.build_parser().parse_args([
+            "run", "demo-pack", "--gpu", "L4", "--session", "warm-l4-gone",
+            "--reuse-session", "--dest", str(self.dest),
+            "--snapshot-interval-s", "0",
+        ])
+        with patch.object(colab_cli_run, "find_colab_bin", return_value="colab"), \
+             patch.object(colab_cli_run, "colab_check", return_value=(True, "ok")), \
+             patch.object(colab_cli_run, "session_is_active", return_value=False), \
+             patch.object(colab_cli_run, "start_session") as mock_start, \
+             patch.object(colab_cli_run, "prune_stale_remote_packs") as mock_prune, \
+             patch.object(colab_cli_run, "upload_pack_to_session"), \
+             patch.object(colab_cli_run, "run_remote_pack"), \
+             patch.object(colab_cli_run, "download_results_from_session", return_value=self.dest / "results" / "demo-pack"), \
+             patch.object(colab_cli_run, "stop_session", return_value=True) as mock_stop, \
+             patch.object(colab_cli_run.time, "sleep"):
+            rc = colab_cli_run.run_session(args)
+        self.assertEqual(rc, 0)
+        mock_start.assert_called_once()
+        mock_prune.assert_not_called()
+        # Called once before fallback start_session (best-effort remnant cleanup) and once in finally
+        self.assertEqual(mock_stop.call_count, 2)
+
+    def test_prune_stale_remote_packs_skips_google_drive(self) -> None:
+        with patch.object(colab_cli_run, "exec_code") as mock_exec:
+            colab_cli_run.prune_stale_remote_packs("colab", "sess", "/content/drive/MyDrive/ArchiveSuite-Colab", "p1")
+        mock_exec.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

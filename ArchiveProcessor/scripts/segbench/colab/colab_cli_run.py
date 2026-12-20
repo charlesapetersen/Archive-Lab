@@ -1071,6 +1071,37 @@ def arm_a_preflight(args, staged):
     return verify_download
 
 
+def prune_stale_remote_packs(colab_bin: str, session: str, drive_root: str, keep_pack: str) -> None:
+    """Remove other staged image packs on ephemeral /content when reusing a warm VM, keeping HF/vLLM caches and results intact."""
+    if drive_root.startswith("/content/drive"):
+        return
+    code = (
+        "import os, shutil\n"
+        f"root = {drive_root!r}\n"
+        f"keep = {keep_pack!r}\n"
+        "removed = 0\n"
+        "d = os.path.join(root, 'packs')\n"
+        "if os.path.isdir(d):\n"
+        "    for name in os.listdir(d):\n"
+        "        if name == keep:\n"
+        "            continue\n"
+        "        p = os.path.join(d, name)\n"
+        "        try:\n"
+        "            if os.path.isdir(p) and not os.path.islink(p):\n"
+        "                shutil.rmtree(p)\n"
+        "            else:\n"
+        "                os.unlink(p)\n"
+        "            removed += 1\n"
+        "        except OSError:\n"
+        "            pass\n"
+        "print(f'Pruned {removed} stale remote pack entries under {root}/packs')\n"
+    )
+    try:
+        exec_code(colab_bin, session, code, timeout=60)
+    except Exception as exc:
+        print(f"WARN: failed to prune stale remote packs on warm session {session}: {exc}", file=sys.stderr, flush=True)
+
+
 def run_session(args: argparse.Namespace, *, verify=None) -> int:
     staged = args.dest / "packs" / args.pack_name
     meta_path = staged / "colab-pack.json"
@@ -1157,7 +1188,25 @@ def run_session(args: argparse.Namespace, *, verify=None) -> int:
             )
             started = True
         else:
-            started = True
+            if session_is_active(colab_bin, session):
+                print(f"Reusing active Colab session '{session}'.", flush=True)
+                started = True
+                prune_stale_remote_packs(colab_bin, session, args.drive_root, args.pack_name)
+            else:
+                print(f"Warm session '{session}' is not active; stopping any remnant and allocating a fresh Colab session.", flush=True)
+                try:
+                    stop_session(colab_bin, session, verify_retries=1)
+                except Exception:
+                    pass
+                start_session(
+                    colab_bin,
+                    session,
+                    args.gpu,
+                    high_mem,
+                    args.drive_root,
+                    on_allocated=_mark_allocated,
+                )
+                started = True
         if verify is None and not args.no_upload:
             upload_pack_to_session(colab_bin, session, args.dest, args.pack_name, args.drive_root)
         if verify is None and should_upload_results:
