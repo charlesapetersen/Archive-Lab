@@ -1,0 +1,293 @@
+{
+  "report": "bench-corpus/ext-mc09-paddle-r300-20261219.md",
+  "pack_name": "mc09-paddle-r300-20261219",
+  "candidate": "paddle-vl16",
+  "model": "PaddlePaddle/PaddleOCR-VL-1.6",
+  "revision": "c5630abae1d940eafe0697512a0325494b02ab42",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "d715a33c90db45b3c55e06be0210b87cbc9d97c0b84dc5d30edc331f8e65e2ff"
+  },
+  "input_manifest_sha256": "6524a50adee293317fc6bf852c2387a6eaf23a1fe3d245b0d46ffd2e8ca02ea6",
+  "timing": {
+    "pages": 303,
+    "load_seconds": 152.1,
+    "wall_seconds": 609.6,
+    "counts": {
+      "ok": 299,
+      "cap": 4,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "E20",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "setting": "vLLM greedy, max_new_tokens=8192, max_model_len=16384",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.9650183070316098,
+      "word_f1": 0.9035538843256644,
+      "chars_read": 82179,
+      "truth_chars": 81989,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.957333138888543,
+        0.9718168081148632
+      ],
+      "word_f1_ci95": [
+        0.8909208384118189,
+        0.9149614461277065
+      ],
+      "median_nes": 0.9728793998845932,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9650183070316098,
+      "non_cap_word_f1": 0.9035538843256644,
+      "wall_seconds": 65.14,
+      "report": "bench-corpus/ext-mc09-paddle-r300-20261219.md"
+    },
+    {
+      "stratum": "E22",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "setting": "vLLM greedy, max_new_tokens=8192, max_model_len=16384",
+      "pages": 24,
+      "with_text": 24,
+      "nes": 0.899603316883225,
+      "word_f1": 0.9118445940500689,
+      "chars_read": 37634,
+      "truth_chars": 37634,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.8378541996345791,
+        0.9504131860101128
+      ],
+      "word_f1_ci95": [
+        0.8786955682216523,
+        0.9389246223104842
+      ],
+      "median_nes": 0.9602459016393443,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.899603316883225,
+      "non_cap_word_f1": 0.9118445940500689,
+      "wall_seconds": 42.23,
+      "report": "bench-corpus/ext-mc09-paddle-r300-20261219.md"
+    },
+    {
+      "stratum": "E23",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "setting": "vLLM greedy, max_new_tokens=8192, max_model_len=16384",
+      "pages": 31,
+      "with_text": 31,
+      "nes": 0.9528684061967871,
+      "word_f1": 0.8782298233503537,
+      "chars_read": 38894,
+      "truth_chars": 38968,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9448351524600411,
+        0.9602294143598447
+      ],
+      "word_f1_ci95": [
+        0.8637378147258205,
+        0.8915556794453142
+      ],
+      "median_nes": 0.9603550295857988,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9528684061967871,
+      "non_cap_word_f1": 0.8782298233503537,
+      "wall_seconds": 45.11,
+      "report": "bench-corpus/ext-mc09-paddle-r300-20261219.md"
+    },
+    {
+      "stratum": "E24",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "setting": "vLLM greedy, max_new_tokens=8192, max_model_len=16384",
+      "pages": 28,
+      "with_text": 28,
+      "nes": 0.8996371972964708,
+      "word_f1": 0.9162414226731659,
+      "chars_read": 35514,
+      "truth_chars": 20592,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.8224954304250252,
+        0.9508430622959
+      ],
+      "word_f1_ci95": [
+        0.8446030075623115,
+        0.9577191236903096
+      ],
+      "median_nes": 0.9695193434935522,
+      "cap_pages": 1,
+      "error_pages": 0,
+      "non_cap_nes": 0.9314104919460349,
+      "non_cap_word_f1": 0.9487487757085866,
+      "wall_seconds": 75.23,
+      "report": "bench-corpus/ext-mc09-paddle-r300-20261219.md"
+    },
+    {
+      "stratum": "E25",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "setting": "vLLM greedy, max_new_tokens=8192, max_model_len=16384",
+      "pages": 20,
+      "with_text": 20,
+      "nes": 0.9535576924091129,
+      "word_f1": 0.8609337584054613,
+      "chars_read": 46405,
+      "truth_chars": 47015,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.945062921896124,
+        0.9617920864959995
+      ],
+      "word_f1_ci95": [
+        0.8399456603892503,
+        0.8805806003136313
+      ],
+      "median_nes": 0.9564755838641189,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9535576924091129,
+      "non_cap_word_f1": 0.8609337584054613,
+      "wall_seconds": 44.46,
+      "report": "bench-corpus/ext-mc09-paddle-r300-20261219.md"
+    },
+    {
+      "stratum": "E26",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "setting": "vLLM greedy, max_new_tokens=8192, max_model_len=16384",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.9665763648491452,
+      "word_f1": 0.9300507978920965,
+      "chars_read": 37999,
+      "truth_chars": 37561,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9600363774101227,
+        0.9725490762489606
+      ],
+      "word_f1_ci95": [
+        0.9215507581696581,
+        0.9381304389577487
+      ],
+      "median_nes": 0.9735576923076923,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9665763648491452,
+      "non_cap_word_f1": 0.9300507978920965,
+      "wall_seconds": 55.0,
+      "report": "bench-corpus/ext-mc09-paddle-r300-20261219.md"
+    },
+    {
+      "stratum": "E27",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "setting": "vLLM greedy, max_new_tokens=8192, max_model_len=16384",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.9831303370807225,
+      "word_f1": 0.9653779995744051,
+      "chars_read": 51644,
+      "truth_chars": 51380,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.979622210307264,
+        0.9860663208099456
+      ],
+      "word_f1_ci95": [
+        0.9601479104109952,
+        0.970251552248777
+      ],
+      "median_nes": 0.9862825788751715,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9831303370807225,
+      "non_cap_word_f1": 0.9653779995744051,
+      "wall_seconds": 40.26,
+      "report": "bench-corpus/ext-mc09-paddle-r300-20261219.md"
+    },
+    {
+      "stratum": "E28",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "setting": "vLLM greedy, max_new_tokens=8192, max_model_len=16384",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.9841580921298364,
+      "word_f1": 0.9715675823029557,
+      "chars_read": 61078,
+      "truth_chars": 60499,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.973963318272238,
+        0.9922859497479426
+      ],
+      "word_f1_ci95": [
+        0.9659787687103287,
+        0.9765811121748182
+      ],
+      "median_nes": 0.9927657206455203,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9841580921298364,
+      "non_cap_word_f1": 0.9715675823029557,
+      "wall_seconds": 71.64,
+      "report": "bench-corpus/ext-mc09-paddle-r300-20261219.md"
+    },
+    {
+      "stratum": "L12",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "setting": "vLLM greedy, max_new_tokens=8192, max_model_len=16384",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.6254977159549443,
+      "word_f1": 0.43964746756364,
+      "chars_read": 66929,
+      "truth_chars": 26949,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.5548265484775677,
+        0.6841576102652592
+      ],
+      "word_f1_ci95": [
+        0.3915004549307568,
+        0.48160115727964803
+      ],
+      "median_nes": 0.6962025316455696,
+      "cap_pages": 3,
+      "error_pages": 0,
+      "non_cap_nes": 0.6732922282139226,
+      "non_cap_word_f1": 0.46953820319337747,
+      "wall_seconds": 176.1,
+      "report": "bench-corpus/ext-mc09-paddle-r300-20261219.md"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-mc21-indic-n20-n89-20261220.md",
+  "pack_name": "mc21-indic-n20-n89-20261220",
+  "candidate": "indic-ocr-09b",
+  "model": "altslate/indic-ocr-0.9b",
+  "revision": "a163620cbcf9e97a8cbc07f84e4b8ee50c82b401",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "d715a33c90db45b3c55e06be0210b87cbc9d97c0b84dc5d30edc331f8e65e2ff"
+  },
+  "input_manifest_sha256": "b8f8399fb328796e5206c6cafcbb958055863e71c241f5b5e102f1c017f6a0c5",
+  "timing": {
+    "pages": 76,
+    "load_seconds": 151.7,
+    "wall_seconds": 322.0,
+    "counts": {
+      "ok": 69,
+      "cap": 7,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N20",
+      "reader": "Indic-OCR-0.9B (Colab T4)",
+      "setting": "vLLM fp16, T4 Standard, greedy",
+      "pages": 36,
+      "with_text": 36,
+      "nes": 0.4464423653005088,
+      "word_f1": 0.6577092554409522,
+      "chars_read": 83742,
+      "truth_chars": 33989,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.3548456656711887,
+        0.5354101725196923
+      ],
+      "word_f1_ci95": [
+        0.5935238526196447,
+        0.7089512746548464
+      ],
+      "median_nes": 0.4531864673485445,
+      "cap_pages": 7,
+      "error_pages": 0,
+      "non_cap_nes": 0.5419306554553325,
+      "non_cap_word_f1": 0.7197486819172684,
+      "wall_seconds": 202.76,
+      "report": "bench-corpus/ext-mc21-indic-n20-n89-20261220.md"
+    },
+    {
+      "stratum": "N89",
+      "reader": "Indic-OCR-0.9B (Colab T4)",
+      "setting": "vLLM fp16, T4 Standard, greedy",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.8975875343019497,
+      "word_f1": 0.7067194870749139,
+      "chars_read": 63192,
+      "truth_chars": 63286,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.8928777181855343,
+        0.9025424534898105
+      ],
+      "word_f1_ci95": [
+        0.6946736791652482,
+        0.7184934493489844
+      ],
+      "median_nes": 0.8971698113207547,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.8975875343019497,
+      "non_cap_word_f1": 0.7067194870749139,
+      "wall_seconds": 128.21,
+      "report": "bench-corpus/ext-mc21-indic-n20-n89-20261220.md"
+    }
+  ]
+}
