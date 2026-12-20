@@ -169,9 +169,10 @@
     "src_si.py": "9cad3ae5f015274a20d4ef7092c80769175de3a7679ce300beee6f6a58dfd8f1",
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n100_sk_wikisource_print.py": "55530caae28e30d2f272b29c4700834649e0922ba2cf002ab45fe9003ce88a5d"
   },
-  "readme_sha256": "0d6a6d09b1fd4865d4844cd653d439372c2f2018d99b2978a372b35a79c5966f",
+  "readme_sha256": "0bbb8bd08ea0f3f1e16665febd7a6012fac8ca5a0a09301a8ba0c39f4c6741df",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1494,6 +1495,14 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
+    },
+    "N100": {
+      "gt_origin": "external-human-unreviewed",
+      "publisher": "Slovak Wikisource (sk.wikisource.org ProofreadPage Kategória:Korektúra:Skontrolované, quality level 3) + Wikimedia Commons public-domain DjVu scan",
+      "url_field": "reference_url",
+      "host": "sk.wikisource.org",
+      "sha256": "6fadb425e2c9d6afc53a48583f7e39e0e2591709dfa422a519d0d48bcbe3b5e7",
+      "review_evidence": "40 single-reader proofread (ProofreadPage quality level 3 / Kategória:Korektúra:Skontrolované; human editor Martin Fundárek) single-page printed book scans (960×1362 px, 82,886 chars, 185 lines; source-pairs.jsonl SHA-256 84aef298ccf1f48f19fdea860c51d2edd3d57a0fa6d1c12c68936bf7ec75b027) from Ľudovít Štúr, Nárečja Slovenskuo; alebo, Potreba písaňja v tomto nárečí (Prešporok/Bratislava: K. F. Wigand, 1846; Public domain — author died 1856) in authentic 1846 Štúr Slovak Latin orthography. Fills the uncovered Slovak (sk, Latn) UN National Tier 2 language gap. Tier 2 external-human-unreviewed (single-reader Proofread level 3). Explicitly excludes all 30 Slovak pages in kgeorgii/wikisource-slavic-ocr test/items.jsonl (absent from sft/train and sft/val.jsonl), frontmatter (pp. 1–10), <ref>/<br>/disallowed markup, Cyrillic homoglyphs, long-s, and <400-char pages. Visual spot-checks verified crisp upright grayscale letterpress scans on p012, p020, p036, p055, and p073. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 50.75 MB): 42 disjoint Slovak records, 6 unrelated dta/sturza and dta/sturm metadata substring hits, 0/3,229 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/780 intradraw matches (3 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual)."
     }
   }
 }

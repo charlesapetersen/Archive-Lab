@@ -4268,3 +4268,14 @@ Pinned CHURRO-DS `cbeaba69` audit ([`n99-berlpap-roman-greek-papyri-churro-audit
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n99_berlpap_roman_greek_papyri.py --metadata <selected_40_clean.json> --xml-dir <xml_dir> --img-dir <img_dir> --out <out_dir> [--keep]`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-ancient-n99-berlpap-roman-papyri-freeze.md).
+
+### N100 — Slovak historical print (sk.wikisource Korektúra:Skontrolované, 1846)
+
+- **Source:** Ľudovít Štúr, *Nárečja Slovenskuo; alebo, Potreba písaňja v tomto nárečí* (Prešporok / Bratislava: K. F. Wigand, **1846**). Public domain (author died 1856). Scans: Wikimedia Commons `File:Nárečja Slovenskuo.djvu` (960×1362 px crisp grayscale letterpress JPEG; `publish_image: false`). Transcriptions: Slovak Wikisource (`sk.wikisource.org`, ProofreadPage quality level 3 / `Kategória:Korektúra:Skontrolované`, human editor `Martin Fundárek`, CC BY-SA 4.0, pinned `Special:PermanentLink` revisions).
+- **Tier & origin:** Tier 2 (`external-human-unreviewed`) — single-reader ProofreadPage quality level 3 pages.
+- **Selection rule:** Fixed, non-text — first 40 eligible body pages (DjVu pp. 12–73, excluding frontmatter pp. 1–10, all 30 Slovak pages in `kgeorgii/wikisource-slavic-ocr` `test/items.jsonl`, pages with `<ref>`/`<br>` or disallowed markup, and `< 400`-char pages).
+- **Extraction:** `ArchiveProcessor/scripts/segbench/corpus/n100_sk_wikisource_print.py` (`55530caae28e30d2f272b29c4700834649e0922ba2cf002ab45fe9003ce88a5d`) — strips `<noinclude>` and navigation header, expands `{{hws|s|e}}` → `s-` and `{{hwe|s=s|e=e}}` → `e`, rejects Cyrillic homoglyphs/long-s/disallowed tags, NFC-normalizes, preserves authentic 1846 Štúr Slovak orthography verbatim.
+- **Size & digests:** 40 pages, 82,886 chars, 185 paragraph lines (`source-pairs.jsonl` SHA-256 `84aef298ccf1f48f19fdea860c51d2edd3d57a0fa6d1c12c68936bf7ec75b027`; canonical `gt_integrity.draw_digest` `6fadb425e2c9d6afc53a48583f7e39e0e2591709dfa422a519d0d48bcbe3b5e7`).
+- **Disjointness & CHURRO-DS `cbeaba69` audit (`n100-sk-wikisource-churro-audit.json`):** 107 shards / 99,491 rows, peak RSS 50.75 MB — 42 disjoint Slovak records, 6 unrelated `dta/sturza`/`dta/sturm` metadata substring hits, 0/3,229 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/780 intradraw matches (3 borderline from uniform letterpress layout), 0 manifest duplicates; held-out perceptual skipped (`--skip-heldout-perceptual`). Absent from `kgeorgii/wikisource-slavic-ocr` `sft/train` and `sft/val.jsonl`; all 30 `test/items.jsonl` Slovak pages explicitly excluded.
+- **Provenance:** Bratislava, Slovakia (GeoNames `3060972`, `lat=48.14816`, `lon=17.10674`, `precision=provenance`).
+- **Cache:** Kept 80 files (40 JPG/TXT pairs) in `~/Library/Caches/ArchiveSuiteRehearsal/bench-corpus/extension-v1/kept/N100/`.

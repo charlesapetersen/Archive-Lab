@@ -4928,8 +4928,10 @@
         ],
         "script": "Latn",
         "region": "Europe",
-        "strata": [],
-        "lead": "Open: Slovak Wikisource / Slovak Digital Library",
+        "strata": [
+          "N100"
+        ],
+        "lead": "",
         "priority": false
       },
       {
@@ -6588,6 +6590,15 @@
       "language_id": "de",
       "language_name": "German",
       "slot_id": "de-hw-early-modern-kanzlei"
+    },
+    "N100": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "sk",
+      "language_name": "Slovak",
+      "script": "Latn",
+      "region": "Europe",
+      "country": "Slovakia"
     }
   },
   "updated_date": "2026-12-20"

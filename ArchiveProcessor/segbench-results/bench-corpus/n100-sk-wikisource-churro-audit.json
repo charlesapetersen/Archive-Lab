@@ -1,0 +1,176 @@
+{
+  "stratum": "N100",
+  "draw_sha256": "6fadb425e2c9d6afc53a48583f7e39e0e2591709dfa422a519d0d48bcbe3b5e7",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 3229,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/sturza_geluebde_1905_page_1"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/sturza_geluebde_1905_page_10"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/sturm_kunst_1670_page_5"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/sturm_kunst_1670_page_10"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/sturza_geluebde_1905_page_5"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/sturm_kunst_1670_page_8"
+    ]
+  ],
+  "text_identifier_hits": 2808,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "slovensky",
+      "slovensky/2386879_0113_70957868"
+    ],
+    [
+      "dev-00000-of-00003",
+      "newseye-aus",
+      "newseye-aus/ONB_krz_19330701_010"
+    ],
+    [
+      "dev-00000-of-00003",
+      "slovensky",
+      "slovensky/2386879_0234_70958031"
+    ],
+    [
+      "dev-00000-of-00003",
+      "spain",
+      "spain/bnf-esp-65_fueros_navarre_1v_2r"
+    ],
+    [
+      "dev-00000-of-00003",
+      "stories",
+      "stories/0102"
+    ],
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00008336"
+    ],
+    [
+      "dev-00000-of-00003",
+      "finlam",
+      "finlam/train_443"
+    ],
+    [
+      "dev-00000-of-00003",
+      "stories",
+      "stories/0004"
+    ],
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00325451"
+    ],
+    [
+      "dev-00000-of-00003",
+      "faithful",
+      "faithful/UBL_Ms688_015r"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00675356"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00675351"
+    ],
+    [
+      "dev-00001-of-00003",
+      "ecpo",
+      "ecpo/jb_3801_1939-04-27_0006+0007"
+    ],
+    [
+      "dev-00001-of-00003",
+      "impact",
+      "impact/00435841"
+    ],
+    [
+      "dev-00001-of-00003",
+      "fondue-chapbooks",
+      "fondue-chapbooks/Moreno_023_8"
+    ],
+    [
+      "dev-00001-of-00003",
+      "fondue-chapbooks",
+      "fondue-chapbooks/Moreno_180_1"
+    ],
+    [
+      "dev-00002-of-00003",
+      "impact",
+      "impact/00422784"
+    ],
+    [
+      "dev-00002-of-00003",
+      "norhand",
+      "norhand/no-nb_digimanus_72702_0462"
+    ],
+    [
+      "test-00000-of-00003",
+      "slovensky",
+      "slovensky/2386879_0116_70957850"
+    ],
+    [
+      "test-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0111"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 780,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 3,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": true,
+  "heldout_perceptual": {
+    "checked": false,
+    "skipped": true,
+    "reason": "skipped by --skip-heldout-perceptual"
+  },
+  "heldout_pages": {},
+  "heldout_pairs": 0,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "peak_rss_mb": 50.75,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "slovak_language_records": 42
+}
