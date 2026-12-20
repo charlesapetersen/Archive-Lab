@@ -49,6 +49,34 @@ class ExtColabBatchPlanTests(unittest.TestCase):
         _, proposed = ecb.compute_plan(manifest, [], inflight)
         self.assertEqual([job for job in proposed if job['rank'] == ecb.RANK_SPECIALIST], [])
 
+    def test_staged_single_stratum_packs_are_not_offered_again(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            colab_bin = cache / 'colab-job'
+            colab_bin.touch()
+            packs = {
+                'first-reader': {'stratum': 'N79', 'candidate': 'ovisocr3'},
+                'second-reader': {'stratum': 'N79', 'candidate': 'lightonocr3-4b'},
+                'third-reader': {'strata': {'N79': 40}, 'candidates': ['paddle-vl16']},
+                'fallback-ov-l46': {'pages': 40},
+            }
+            for name, metadata in packs.items():
+                batch = cache / f'W52.bench-lang-script-expand-{name}'
+                batch.mkdir()
+                (batch / 'batch.json').write_text(json.dumps(metadata))
+            lane = {
+                'running': [{'argv': ['colab_cli_run.py', 'run', 'first-reader']}],
+                'queued': [{'argv': ['colab_cli_run.py', 'run', name]} for name in list(packs)[1:]],
+            }
+            with patch.object(ecb.subprocess, 'check_output', return_value=json.dumps(lane)):
+                inflight = ecb._load_inflight_pairs(cache, colab_bin)
+
+        self.assertEqual(inflight, {
+            ('N79', 'ovisocr3'), ('N79', 'lightonocr3-4b'), ('N79', 'paddle-vl16'), ('L46', 'ovisocr3'),
+        })
+        _, proposed = ecb.compute_plan([{'stratum': 'N79', 'script': 'Cyrl'}], [], inflight)
+        self.assertFalse(any(job['reader'] in dict(ecb.CORE_COLAB_READERS) for job in proposed))
+
     def test_rank_ordering_zero_specialist_one_two_and_inflight_dedup(self):
         manifest = [
             {'stratum': 'N41', 'language': 'Amharic', 'script': 'Ethi', 'kind': 'print'},

@@ -266,12 +266,22 @@ def _load_inflight_pairs(cache_dir: Path = CACHE, colab_bin: Path = COLAB_JOB_BI
                 if bj.exists():
                     try:
                         bd = json.loads(bj.read_text(encoding='utf-8'))
-                        for s in bd.get('strata', {}):
-                            for c in bd.get('candidates', []):
-                                pairs.add((s, c))
-                        continue
-                    except Exception:
+                    except (OSError, ValueError):
                         pass
+                    else:
+                        if isinstance(bd, dict):
+                            strata, candidates = bd.get('strata'), bd.get('candidates')
+                            if (
+                                isinstance(strata, dict) and strata
+                                and isinstance(candidates, list) and candidates
+                                and all(isinstance(c, str) and c for c in candidates)
+                            ):
+                                pairs.update((s, c) for s in strata for c in candidates)
+                                continue
+                            stratum, candidate = bd.get('stratum'), bd.get('candidate')
+                            if isinstance(stratum, str) and stratum and isinstance(candidate, str) and candidate:
+                                pairs.add((stratum, candidate))
+                                continue
             # Fallback: infer from run_name + note
             text = f"{run_name} {job.get('note', '')}"
             strata_found = set(re.findall(r'\b([ELN]\d+[a-z]?)\b', text.upper()))
