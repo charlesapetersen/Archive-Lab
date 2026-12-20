@@ -1238,9 +1238,17 @@
       "host": "www.apd.gwi.uni-muenchen.de",
       "sha256": "d35329c57abb22250f0c861d794424df7fdf209dc61383e0f6c00d0c09d4c23f",
       "review_evidence": "Twenty-three single-side, visually verified medieval Egyptian Arabic documentary paper leaves (1032–1500 CE, 1000_1500): 205 lines, 8,471 chars; 15 ONB Vienna (P.Vind.inv. A.Ch.*, IIIF v3 /full/max/0/default.jpg) Fatimid/Ayyubid/Mamluk official letters, declarations, petitions, payment orders, receipts, and private/business letters (1095–1500 CE) and 8 Cambridge CUDL (MS-TS-*, IIIF /full/2000,/0/default.jpg; publish_image=false) Fatimid petitions (1032–1171 CE) disjoint from N51/N59/N64/N87. Transcriptions from published scholarly editions in APD (papyrustext.jsp) in original-script Arabic Unicode (NFC-normalized, bidi/line-number stripped, 0 lacunae *, 0 brackets/punctuation, 0 sigla ÷/ø/θ, 0 Latin, 0 non-Arabic chars; >=4 lines, >=100 chars). Contact-sheet visual inspection confirmed every recto/verso canvas match. Byte-for-byte reproducible (stage-1 == stage-2). Full pinned CHURRO-DS cbeaba69 audit (n95-apd-egypt-arabic-paper-churro-audit.json; 107 shards / 99,491 rows, 2,367 Arabic-language / 3,166 Arabic-script records, 53,820 held-out dev/test perceptual pairs, peak RSS 2,744.94 MB): 0 real ONB/CUDL/APD/A.Ch./MS-TS-/Geniza metadata hits (26 raw hits are unrelated Greek Zenon papyri matching 'papyr'), 0/297 passage hits, 0/99,491 exact image SHA-256 hits, 0/253 intra-draw matches (0 borderline), 0 manifest duplicates, 0/53,820 held-out perceptual matches (0 borderline). Exclude models trained on ONB/CUDL APD pairs."
+    },
+    "L60": {
+      "gt_origin": "external-human-unreviewed",
+      "publisher": "Portuguese Wikisource (pt.wikisource.org) ProofreadPage contributors over Wikimedia Commons File:Arte_de_gramática_da_língua_brasílica_da_nação_quiriri_(Mindlin).pdf (Luís Vincêncio Mamiani, S.J., Lisbon, 1699)",
+      "url_field": "reference_url",
+      "host": "pt.wikisource.org",
+      "sha256": "284c7c1725c86e080180d1b3b55206cab9258d0411bf3faa7ce736cb0c2ecfc6",
+      "review_evidence": "All 28 ProofreadPage quality-3 and quality-4 pages on pt.wikisource.org as of 2026-12-20 (leaves 7–12 q4 validated Ao Leytor / Licenças, leaves 13–19 q3 Licenças, leaves 21–35 q3 grammar body: orthography, pronunciation, nouns, pronouns, and declensions; 18,830 chars) from Luís Vincêncio Mamiani, S.J.'s Arte de gramática da língua brasílica da nação quiriri (Lisbon: Miguel Deslandes, 1699; Biblioteca Brasiliana Guita e José Mindlin copy), rendered at 200 DPI from Wikimedia Commons PDF (SHA-256 9d30a4812f36bb5eafba303361066accc39372cf12fd83103a6f1930ff183c9b, SHA-1 fe956114b0e969a0d9800dad16b3c22ce1133423, publish_image=false) and paired with pinned q3/q4 ProofreadPage revisions (CC BY-SA 4.0). Deterministic extraction with zero residual markup, {{cph}}/{{tph}}/{{tooltip}} retain printed first argument, {{t2}}/{{t3}} emit heading above subtitle, leaf 35 rotated-90° broadside declension table linearized cell-by-cell, NFC-normalized; byte-for-byte reproducible (stage-1 == stage-2). Visual spot-checks verified p007, p012, p021, p026, and p035 (1:1 alignment; p035 confirmed rotated-90° broadside table). Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 86 Portuguese records, 65,520 held-out dev/test perceptual pairs, peak RSS 2,752.05 MB; pre-renumber L59 audit digest 2517c092aeb0b23c70569d5a7dd180b870b44b3a5a02844bf535c3b1bbfa06bd): 0 metadata hits, 47 unrelated text_identifier_hits (dta, germany/Koelnische_Zeitung, finlam), 0/677 passage hits, 0/99,491 exact image SHA-256 hits, 0/378 intra-draw matches (9 borderline), 0 manifest duplicates, 0/65,520 held-out matches (0 borderline). Renumbered from L59 after origin/main claimed L59 (Neue Zürcher Zeitung)."
     }
   },
-  "readme_sha256": "7e0f62d429e1d5f2af5552badf075b78a20d0d1ef4deaff23482ddd9521e5dec",
+  "readme_sha256": "a942988b50fecd499cd03b3c5b432826f8f1e46e02a40e7b4a1c2cb688e0ea15",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "1699ef49c638d956f7863e31f21cebf3641716606870ef86c3fdbdcea7aa5510",
@@ -1401,6 +1409,7 @@
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
     "n92_sr_wikisource_print.py": "1b94187d8b3897926263a59e6d5cc31e966bdd1b0b6351f0b370f79b3492fd41",
     "l59_de_nzz_fraktur.py": "945be1b5fdfc817226e5c8b72ff85ea05828c7125a1b8c9ee26df4ef907377c1",
-    "n95_apd_egypt_arabic_paper.py": "9f628a496f942c568c4b253ef1c6fb04018a5c4508e86b5ca631d32ad03ea5a7"
+    "n95_apd_egypt_arabic_paper.py": "9f628a496f942c568c4b253ef1c6fb04018a5c4508e86b5ca631d32ad03ea5a7",
+    "l60_mamiani_kariri.py": "55790e2dae081bb8e06daaed046f91937235bdb293c458c5db685719b6d04023"
   }
 }
