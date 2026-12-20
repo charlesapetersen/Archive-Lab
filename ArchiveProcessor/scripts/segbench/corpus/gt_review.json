@@ -1246,6 +1246,14 @@
       "host": "pt.wikisource.org",
       "sha256": "284c7c1725c86e080180d1b3b55206cab9258d0411bf3faa7ce736cb0c2ecfc6",
       "review_evidence": "All 28 ProofreadPage quality-3 and quality-4 pages on pt.wikisource.org as of 2026-12-20 (leaves 7–12 q4 validated Ao Leytor / Licenças, leaves 13–19 q3 Licenças, leaves 21–35 q3 grammar body: orthography, pronunciation, nouns, pronouns, and declensions; 18,830 chars) from Luís Vincêncio Mamiani, S.J.'s Arte de gramática da língua brasílica da nação quiriri (Lisbon: Miguel Deslandes, 1699; Biblioteca Brasiliana Guita e José Mindlin copy), rendered at 200 DPI from Wikimedia Commons PDF (SHA-256 9d30a4812f36bb5eafba303361066accc39372cf12fd83103a6f1930ff183c9b, SHA-1 fe956114b0e969a0d9800dad16b3c22ce1133423, publish_image=false) and paired with pinned q3/q4 ProofreadPage revisions (CC BY-SA 4.0). Deterministic extraction with zero residual markup, {{cph}}/{{tph}}/{{tooltip}} retain printed first argument, {{t2}}/{{t3}} emit heading above subtitle, leaf 35 rotated-90° broadside declension table linearized cell-by-cell, NFC-normalized; byte-for-byte reproducible (stage-1 == stage-2). Visual spot-checks verified p007, p012, p021, p026, and p035 (1:1 alignment; p035 confirmed rotated-90° broadside table). Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 86 Portuguese records, 65,520 held-out dev/test perceptual pairs, peak RSS 2,752.05 MB; pre-renumber L59 audit digest 2517c092aeb0b23c70569d5a7dd180b870b44b3a5a02844bf535c3b1bbfa06bd): 0 metadata hits, 47 unrelated text_identifier_hits (dta, germany/Koelnische_Zeitung, finlam), 0/677 passage hits, 0/99,491 exact image SHA-256 hits, 0/378 intra-draw matches (9 borderline), 0 manifest duplicates, 0/65,520 held-out matches (0 borderline). Renumbered from L59 after origin/main claimed L59 (Neue Zürcher Zeitung)."
+    },
+    "L61": {
+      "gt_origin": "external-human-unreviewed",
+      "publisher": "English Wikisource (en.wikisource.org ProofreadPage q3) + Wikimedia Commons DjVu (Robert Henry Codrington & John Palmer, A Dictionary of the Language of Mota, Sugarloaf Island, Banks' Islands, London: SPCK, 1896)",
+      "url_field": "item_url",
+      "host": "en.wikisource.org",
+      "sha256": "0a777f3f862de696ab71e760bd1c952cc6be8665bcd91d5350f2ff3a38f325ba",
+      "review_evidence": "20 clean printed Mota-English grammar, dictionary & index pages (DjVu leaves 12-13, 14-23, 25, 36, 118, 130, 160, 297, 315, 319; 46,002 chars; 20 q3 Proofread pages by Slgrandson & Womtelo only) from Robert Henry Codrington & John Palmer, A Dictionary of the Language of Mota, Sugarloaf Island, Banks' Islands (London: SPCK, 1896; Wikimedia Commons DjVu SHA-1 0d794a262583171ce21129b5ac2410736c9daf91, SHA-256 6fc1c7a34161de55c869e889cdaaab7f57d9f9332b4ad7d883109a445a13a72a, public domain, publish_image=false) paired with pinned en.wikisource.org ProofreadPage revisions (CC BY-SA 4.0). Deterministic extraction via l61_mota_codrington.py; NFC-normalized, column-1-then-column-2 order on {{multicol}} pages, zero LLM edits. Excluded CharlesSpencer pages (p. 7, 8, 9, 11, 127) with OCR typos, p. 10 (<ref>), p. 24 ('vamei' for 'varuei'), and p. 27 ('mine'/'aha' typos). p. 18 retains verbatim Wikisource typo 'oieia' (scan: 'neia'). Full pinned CHURRO-DS cbeaba69 audit: 0 Mota records, 0 metadata hits, 209 generic text hits, 0/1,692 passage hits, 0/99,491 image-byte hits (incl. full DjVu SHA-256), 0/190 intradraw (2 borderline), 0/46,800 heldout perceptual matches (2 borderline), 0 manifest duplicates. Audited 2026-12-20."
     }
   },
   "readme_sha256": "a942988b50fecd499cd03b3c5b432826f8f1e46e02a40e7b4a1c2cb688e0ea15",
@@ -1410,6 +1418,7 @@
     "n92_sr_wikisource_print.py": "1b94187d8b3897926263a59e6d5cc31e966bdd1b0b6351f0b370f79b3492fd41",
     "l59_de_nzz_fraktur.py": "945be1b5fdfc817226e5c8b72ff85ea05828c7125a1b8c9ee26df4ef907377c1",
     "n95_apd_egypt_arabic_paper.py": "9f628a496f942c568c4b253ef1c6fb04018a5c4508e86b5ca631d32ad03ea5a7",
-    "l60_mamiani_kariri.py": "55790e2dae081bb8e06daaed046f91937235bdb293c458c5db685719b6d04023"
+    "l60_mamiani_kariri.py": "55790e2dae081bb8e06daaed046f91937235bdb293c458c5db685719b6d04023",
+    "l61_mota_codrington.py": "98901c91a5fd47f504484b70ae158b3c39210019846134be05774c5be48c6a0e"
   }
 }

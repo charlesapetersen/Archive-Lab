@@ -1,0 +1,168 @@
+{
+  "stratum": "L61",
+  "draw_sha256": "0f927f1577130ec8ede092f7d31846107cee588c35b5bc647777357b154e6bb1",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1692,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 209,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "newseye-aus",
+      "newseye-aus/ONB_ibn_18640702_002"
+    ],
+    [
+      "dev-00000-of-00003",
+      "peraire",
+      "peraire/b_30_tdm_0023"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673349"
+    ],
+    [
+      "dev-00001-of-00003",
+      "hn-stanford-hw",
+      "hn-stanford-hw/by_pierrine_maurel_Page9-Lettre69_Lettre69"
+    ],
+    [
+      "test-00000-of-00003",
+      "finlam",
+      "finlam/train_27"
+    ],
+    [
+      "test-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/1236-9713_1863-06-01_11_7-gt2"
+    ],
+    [
+      "test-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/fk00255_1855-12-01_12_14-gt2"
+    ],
+    [
+      "test-00001-of-00003",
+      "hn-stanford-hw",
+      "hn-stanford-hw/by_ingrid_guimaraes_PageX-LettreX_SC0033B_s4_b01_f14_i087"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663056"
+    ],
+    [
+      "train-00003-of-00101",
+      "slovensky",
+      "slovensky/2386879_0246_70958037"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon04_1913_page_130"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon07_1913_page_125"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_1381306_1832_page_4"
+    ],
+    [
+      "train-00016-of-00101",
+      "dta",
+      "dta/lassalle_steuer_1863_page_126"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/marx_kapital0302_1894_page_105"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_augsburg64_1871_page_10"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische085_1850_page_4"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische131_1850_page_3"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische156_1850_page_4"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische190_1850_page_4"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 2,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "dev-00000-of-00003.parquet",
+      273,
+      "019",
+      "borderline",
+      6,
+      121,
+      0.3108
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      273,
+      "023",
+      "borderline",
+      6,
+      120,
+      0.2345
+    ]
+  ],
+  "peak_rss_mb": 2749.45,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "mota_language_records": 0
+}
