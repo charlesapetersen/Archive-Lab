@@ -308,19 +308,20 @@ enum SettingsSheetTestDriver {
               estimates.count == 3 && abs((generic?.candidate.value ?? 0) - meanScore) < 0.001)
         check("Codex and Gemini remain feasible with a 50% limit and supply distinct model estimates",
               estimates.allSatisfy { $0.withinLimits && $0.roughWeeklyUse }
-                && Set(estimates.compactMap(\.modelID)) == ["claude-sonnet-5-5", "gpt-6.2-astra", "gemini-4-hydrogen-low"]
+                && Set(estimates.compactMap(\.modelID)) == ["claude-sonnet-5-5", "gpt-6.2-astra", "gemini-helium-low"]
                 && plan(.subscription, tool: .codex)?.weeklyPercent != plan(.subscription, tool: .gemini)?.weeklyPercent)
-        // W52.proc-wizard-preference-effort-routing: default/bestMeasured routine modern Latin routes agy to
-        // gemini4-hydrogen-app (`gemini-4-hydrogen-low`, staying inside the default 1,000p/8h wizard batch);
-        // bestMeasured + hard historical handwriting/paleography steps up to `gemini-4-hydrogen-medium` (never High);
-        // lowerCost routes clean/modern Latin and paired-measured print-only non-Latin to `gemini-helium-low`, while
-        // keeping Hebrew, tabular/registers, low-resource non-Latin, and unmeasured handwritten non-Latin on Hydrogen Low.
+        // W52.proc-gemini-helium-no-default-routing / W52.proc-wizard-preference-effort-routing:
+        // No single fixed Gemini default — clean/modern Latin and paired-measured print-only non-Latin route agy
+        // to gemini-helium-app (`gemini-helium-low`, ~1.22x weekly quota savings, paired Owner-96 latency 17.11 s/p
+        // fitting the default 1,000p/8h wizard batch); bestMeasured + hard historical handwriting/paleography steps
+        // up to `gemini-4-hydrogen-medium` (never High); Hebrew, tabular/registers, low-resource non-Latin, and
+        // unmeasured handwritten non-Latin stay on Hydrogen Low.
         let gemini = plan(.subscription, tool: .gemini)
-        check("The Antigravity default estimate reads the measured gemini4-hydrogen-app row on modern Latin/English",
-              gemini?.candidate.route.id == "gemini4-hydrogen-app"
-                && gemini?.modelID == "gemini-4-hydrogen-low"
+        check("The Antigravity estimate on modern Latin/English routes to the measured gemini-helium-app row (no fixed Hydrogen default)",
+              gemini?.candidate.route.id == "gemini-helium-app"
+                && gemini?.modelID == "gemini-helium-low"
                 && gemini?.thinkingLevel == .low
-                && gemini?.name == "Antigravity CLI · Gemini 4 Hydrogen (Low)"
+                && gemini?.name == "Antigravity CLI · Gemini Helium (Low)"
                 && table.stage("reading")?.route("gemini-helium-app")?.needs.plan == ["gemini-cli"]
                 && table.stage("reading")?.route("gemini4-hydrogen-app")?.needs.plan == ["gemini-cli"]
                 && table.stage("reading")?.route("gemini3.5-flash")?.needs.plan.isEmpty == true)
@@ -362,14 +363,23 @@ enum SettingsSheetTestDriver {
 
         var lowerCostBatch = subscriptionBatch
         lowerCostBatch.preference = .lowerCost
-        var tightLowerCost = lowerCostBatch
-        tightLowerCost.pages = 1000
-        tightLowerCost.hours = 8
-        tightLowerCost.subscriptionTier = .high
+        var default8hBatch = lowerCostBatch
+        default8hBatch.pages = 1000
+        default8hBatch.hours = 8
+        default8hBatch.subscriptionTier = .high
+        let geminiDefault8h = SetupReader.suggestion(table: table, resources: noAccounts, answers: default8hBatch,
+                                                     profile: profile, available: [], localOnly: false,
+                                                     mode: .subscription, tool: .gemini)
+        check("Helium Low (paired 17.11 s/p) fits inside the default 1,000-page / 8-hour wizard batch without collapsing to Hydrogen",
+              geminiDefault8h?.candidate.route.id == "gemini-helium-app"
+                && geminiDefault8h?.modelID == "gemini-helium-low"
+                && geminiDefault8h?.withinLimits == true)
+        var tightLowerCost = default8hBatch
+        tightLowerCost.hours = 5
         let geminiTightLowerCost = SetupReader.suggestion(table: table, resources: noAccounts, answers: tightLowerCost,
                                                           profile: profile, available: [], localOnly: false,
                                                           mode: .subscription, tool: .gemini)
-        check("Lower cost falls back from Helium Low to Hydrogen Low when Helium exceeds the user's hour limit",
+        check("Tight hour caps fall back from Helium Low to Hydrogen Low when Helium exceeds the user's hour limit",
               geminiTightLowerCost?.candidate.route.id == "gemini4-hydrogen-app"
                 && geminiTightLowerCost?.modelID == "gemini-4-hydrogen-low"
                 && geminiTightLowerCost?.withinLimits == true)
@@ -1024,9 +1034,9 @@ enum SettingsSheetTestDriver {
         fraktur.periodTo = 1800
         fraktur.measuredShares = ["printed": 100]
         let printed = subscription(fraktur, stratum: "L8")
-        check("S-380 all-Fraktur print keeps Hydrogen Low and the available L8 estimate",
-              printed?.modelID == "gemini-4-hydrogen-low"
-                && printed?.accuracy == table.stage("reading")?.route("gemini4-hydrogen-app")?.publicStrict("L8"))
+        check("S-380 all-Fraktur print routes to Helium Low and keeps the available L8 estimate",
+              printed?.modelID == "gemini-helium-low"
+                && printed?.accuracy == table.stage("reading")?.route("gemini-helium-app")?.publicStrict("L8"))
 
         let hebrewDraft = SettingsAdvisor.Draft(answers: hebrew, pages: 200)
         let saved = SettingsAdvisor.resolver(base, target: target, draft: hebrewDraft)

@@ -147,13 +147,15 @@ public struct WritingProfile: Equatable, Sendable {
     }
 
     /// Choose the Gemini model and effort on Antigravity subscription (`agy`) from user preference, historical era,
-    /// language/script, and material mix:
+    /// language/script, and material mix (`W52.proc-gemini-helium-no-default-routing`,
+    /// `W52.proc-wizard-preference-effort-routing`) — no single fixed Gemini default:
     /// - Best quality + hard historical handwriting/paleography -> `gemini-4-hydrogen-medium` (never High).
-    /// - Default (`bestMeasured` routine/print/modern) and `lessTime` -> `gemini-4-hydrogen-low` (`W46.p25-helium-quota-and-default`:
-    ///   faster at 11.47 s/p vs Helium's 29.71 s/p, staying inside the default 1,000-page / 8-hour wizard batch).
-    /// - `lowerCost` -> `gemini-helium-low` on clean/modern Latin and positively identified paired-measured print-only
-    ///   non-Latin scripts; keeps `gemini-4-hydrogen-low` for Hebrew, registers/tabular handwriting, low-resource or
-    ///   unidentified non-Latin scripts, and unmeasured handwritten non-Latin scripts.
+    /// - Otherwise (Low effort across routine `bestMeasured`, `lowerCost`, and `lessTime`):
+    ///   - `gemini-helium-low` on clean/modern Latin and positively identified paired-measured print-only
+    ///     non-Latin scripts (ties Hydrogen with ~1.22x weekly quota savings and matched paired Owner-96 latency:
+    ///     17.11 s/p vs 17.17 s/p).
+    ///   - `gemini-4-hydrogen-low` for Hebrew, registers/tabular handwriting, low-resource or unidentified
+    ///     non-Latin scripts, and unmeasured handwritten non-Latin scripts.
     /// Pass `hasRegisters` when the mix already groups registers with forms for scoring.
     public func geminiSubscriptionRoute(preference: GeminiRoutingPreference = .bestMeasured,
                                         mix: [String: Double] = [:],
@@ -161,9 +163,6 @@ public struct WritingProfile: Equatable, Sendable {
                                         hasRegisters: Bool = false) -> GeminiSubscriptionRoute {
         if geminiEffort(preference: preference, mix: mix, strata: strata, hasRegisters: hasRegisters) == .medium {
             return .hydrogenMedium
-        }
-        guard preference == .lowerCost else {
-            return .hydrogen
         }
 
         let effectiveScripts = scripts.union(WritingCatalog.typicalScripts(for: languages))

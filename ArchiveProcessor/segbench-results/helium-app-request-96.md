@@ -30,6 +30,8 @@ Owner-requested `$0` subscription parity check (2026-12-18) running **`gemini-he
 The app's header parsed on **96/96** pages (document_continuation 50, document_start 46; rotations: {'0': 96}).
 Speed & tokens: Helium app median **29.7s/page** (41,379 thinking tokens, 92,188 output tokens) vs. Hydrogen app median **11.5s/page** (37,334 thinking tokens, 87,441 output tokens). Quota delta across the shared Antigravity bucket: weekly -0.3%, 5h -1.1%. Paid API spend: **$0.0000**.
 
+> **2026-12-20 paired latency re-check (`W52.proc-gemini-helium-no-default-routing`, [`helium-owner96-latency-recheck.md`](helium-owner96-latency-recheck.md)):** Re-running a stratified 12-page subset of Owner 96 interleaved AB/BA at `workers=1` measured **`17.11 s/p`** median for `gemini-helium-low` vs. **`17.17 s/p`** for `gemini-4-hydrogen-low` (`0.997×`; 5-worker Helium burst `17.09 s/p`). The Dec 19 `29.7 s/p` reading was a cross-date / transient `agy` server-latency artifact rather than an intrinsic Helium slowdown, so `settings_routes.py` uses `17.11 s/p` for `gemini-helium-app`.
+
 ## Original pages (96, excluding the agreement-only letters)
 
 | route | completed / attempted / 96 | NES % | chrF2 % | words missed % | words added % | cost / page |

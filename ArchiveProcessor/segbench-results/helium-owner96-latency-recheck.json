@@ -1,0 +1,613 @@
+{
+  "summary": {
+    "measured_at": "2026-12-20T14:42:50.873580+00:00",
+    "n_paired": 12,
+    "helium_w1_median_s": 17.113,
+    "helium_w1_mean_s": 17.704,
+    "hydrogen_w1_median_s": 17.172,
+    "hydrogen_w1_mean_s": 18.142,
+    "ratio_helium_to_hydrogen_median": 0.997,
+    "orig_helium_w5_subset_median_s": 27.925,
+    "orig_hydrogen_w3_subset_median_s": 10.893,
+    "recheck_helium_w5_burst_median_s": 17.094,
+    "recheck_helium_w5_burst_total_s": 18.015
+  },
+  "paired": [
+    {
+      "id": "p001-original",
+      "kind": "typewritten",
+      "order": [
+        "gemini-helium-low",
+        "gemini-4-hydrogen-low"
+      ],
+      "helium_w1": {
+        "model": "gemini-helium-low",
+        "model_reported": "gemini-helium-low",
+        "status": "SUCCESS",
+        "wall_s": 26.487,
+        "duration_s": 21.713122,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 17625,
+          "output_tokens": 876,
+          "thinking_tokens": 384,
+          "cache_read_tokens": 13856,
+          "total_tokens": 18501
+        },
+        "resp_chars": 1925
+      },
+      "hydrogen_w1": {
+        "model": "gemini-4-hydrogen-low",
+        "model_reported": "gemini-4-hydrogen-low",
+        "status": "SUCCESS",
+        "wall_s": 29.064,
+        "duration_s": 17.021003,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 18301,
+          "output_tokens": 601,
+          "thinking_tokens": 152,
+          "cache_read_tokens": 14563,
+          "total_tokens": 18902
+        },
+        "resp_chars": 1809
+      },
+      "orig_helium_w5_wall_s": 15.951,
+      "orig_hydrogen_w3_wall_s": 10.888780375011265
+    },
+    {
+      "id": "p017-original",
+      "kind": "typewritten",
+      "order": [
+        "gemini-4-hydrogen-low",
+        "gemini-helium-low"
+      ],
+      "helium_w1": {
+        "model": "gemini-helium-low",
+        "model_reported": "gemini-helium-low",
+        "status": "SUCCESS",
+        "wall_s": 20.454,
+        "duration_s": 11.598855,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 17598,
+          "output_tokens": 1048,
+          "thinking_tokens": 609,
+          "cache_read_tokens": 13849,
+          "total_tokens": 18646
+        },
+        "resp_chars": 1706
+      },
+      "hydrogen_w1": {
+        "model": "gemini-4-hydrogen-low",
+        "model_reported": "gemini-4-hydrogen-low",
+        "status": "SUCCESS",
+        "wall_s": 21.818,
+        "duration_s": 16.156444,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 18333,
+          "output_tokens": 1075,
+          "thinking_tokens": 648,
+          "cache_read_tokens": 14563,
+          "total_tokens": 19408
+        },
+        "resp_chars": 1505
+      },
+      "orig_helium_w5_wall_s": 22.975,
+      "orig_hydrogen_w3_wall_s": 10.132677917019464
+    },
+    {
+      "id": "p032-original",
+      "kind": "typewritten",
+      "order": [
+        "gemini-helium-low",
+        "gemini-4-hydrogen-low"
+      ],
+      "helium_w1": {
+        "model": "gemini-helium-low",
+        "model_reported": "gemini-helium-low",
+        "status": "SUCCESS",
+        "wall_s": 24.077,
+        "duration_s": 15.405509,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 17603,
+          "output_tokens": 1083,
+          "thinking_tokens": 568,
+          "cache_read_tokens": 13853,
+          "total_tokens": 18686
+        },
+        "resp_chars": 2141
+      },
+      "hydrogen_w1": {
+        "model": "gemini-4-hydrogen-low",
+        "model_reported": "gemini-4-hydrogen-low",
+        "status": "SUCCESS",
+        "wall_s": 16.091,
+        "duration_s": 11.891144,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 18326,
+          "output_tokens": 1177,
+          "thinking_tokens": 667,
+          "cache_read_tokens": 14559,
+          "total_tokens": 19503
+        },
+        "resp_chars": 2103
+      },
+      "orig_helium_w5_wall_s": 31.614,
+      "orig_hydrogen_w3_wall_s": 11.138058542041108
+    },
+    {
+      "id": "p064-original",
+      "kind": "typewritten",
+      "order": [
+        "gemini-4-hydrogen-low",
+        "gemini-helium-low"
+      ],
+      "helium_w1": {
+        "model": "gemini-helium-low",
+        "model_reported": "gemini-helium-low",
+        "status": "SUCCESS",
+        "wall_s": 15.811,
+        "duration_s": 10.752568,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 17592,
+          "output_tokens": 820,
+          "thinking_tokens": 492,
+          "cache_read_tokens": 13850,
+          "total_tokens": 18412
+        },
+        "resp_chars": 1239
+      },
+      "hydrogen_w1": {
+        "model": "gemini-4-hydrogen-low",
+        "model_reported": "gemini-4-hydrogen-low",
+        "status": "SUCCESS",
+        "wall_s": 14.542,
+        "duration_s": 10.846653,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 18318,
+          "output_tokens": 789,
+          "thinking_tokens": 464,
+          "cache_read_tokens": 14554,
+          "total_tokens": 19107
+        },
+        "resp_chars": 1217
+      },
+      "orig_helium_w5_wall_s": 26.459,
+      "orig_hydrogen_w3_wall_s": 11.29599195800256
+    },
+    {
+      "id": "p088-original",
+      "kind": "typewritten",
+      "order": [
+        "gemini-helium-low",
+        "gemini-4-hydrogen-low"
+      ],
+      "helium_w1": {
+        "model": "gemini-helium-low",
+        "model_reported": "gemini-helium-low",
+        "status": "SUCCESS",
+        "wall_s": 12.805,
+        "duration_s": 9.143456,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 17638,
+          "output_tokens": 968,
+          "thinking_tokens": 182,
+          "cache_read_tokens": 13858,
+          "total_tokens": 18606
+        },
+        "resp_chars": 3238
+      },
+      "hydrogen_w1": {
+        "model": "gemini-4-hydrogen-low",
+        "model_reported": "gemini-4-hydrogen-low",
+        "status": "SUCCESS",
+        "wall_s": 13.309,
+        "duration_s": 9.442915,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 18352,
+          "output_tokens": 978,
+          "thinking_tokens": 255,
+          "cache_read_tokens": 14565,
+          "total_tokens": 19330
+        },
+        "resp_chars": 2945
+      },
+      "orig_helium_w5_wall_s": 27.043,
+      "orig_hydrogen_w3_wall_s": 10.524386583012529
+    },
+    {
+      "id": "p100-original",
+      "kind": "typewritten",
+      "order": [
+        "gemini-4-hydrogen-low",
+        "gemini-helium-low"
+      ],
+      "helium_w1": {
+        "model": "gemini-helium-low",
+        "model_reported": "gemini-helium-low",
+        "status": "SUCCESS",
+        "wall_s": 15.219,
+        "duration_s": 11.377983,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 31474,
+          "output_tokens": 1084,
+          "thinking_tokens": 590,
+          "cache_read_tokens": 0,
+          "total_tokens": 32558
+        },
+        "resp_chars": 2334
+      },
+      "hydrogen_w1": {
+        "model": "gemini-4-hydrogen-low",
+        "model_reported": "gemini-4-hydrogen-low",
+        "status": "SUCCESS",
+        "wall_s": 17.712,
+        "duration_s": 13.093272,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 18327,
+          "output_tokens": 1115,
+          "thinking_tokens": 614,
+          "cache_read_tokens": 14565,
+          "total_tokens": 19442
+        },
+        "resp_chars": 2762
+      },
+      "orig_helium_w5_wall_s": 36.802,
+      "orig_hydrogen_w3_wall_s": 10.935741082997993
+    },
+    {
+      "id": "p003-original",
+      "kind": "printed",
+      "order": [
+        "gemini-helium-low",
+        "gemini-4-hydrogen-low"
+      ],
+      "helium_w1": {
+        "model": "gemini-helium-low",
+        "model_reported": "gemini-helium-low",
+        "status": "SUCCESS",
+        "wall_s": 17.527,
+        "duration_s": 13.274162,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 17590,
+          "output_tokens": 1023,
+          "thinking_tokens": 145,
+          "cache_read_tokens": 13848,
+          "total_tokens": 18613
+        },
+        "resp_chars": 3762
+      },
+      "hydrogen_w1": {
+        "model": "gemini-4-hydrogen-low",
+        "model_reported": "gemini-4-hydrogen-low",
+        "status": "SUCCESS",
+        "wall_s": 21.198,
+        "duration_s": 16.897745,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 18306,
+          "output_tokens": 1878,
+          "thinking_tokens": 996,
+          "cache_read_tokens": 14557,
+          "total_tokens": 20184
+        },
+        "resp_chars": 3762
+      },
+      "orig_helium_w5_wall_s": 25.835,
+      "orig_hydrogen_w3_wall_s": 13.278895457973704
+    },
+    {
+      "id": "p063-original",
+      "kind": "printed",
+      "order": [
+        "gemini-4-hydrogen-low",
+        "gemini-helium-low"
+      ],
+      "helium_w1": {
+        "model": "gemini-helium-low",
+        "model_reported": "gemini-helium-low",
+        "status": "SUCCESS",
+        "wall_s": 18.361,
+        "duration_s": 13.478792,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 17648,
+          "output_tokens": 1013,
+          "thinking_tokens": 152,
+          "cache_read_tokens": 13848,
+          "total_tokens": 18661
+        },
+        "resp_chars": 3740
+      },
+      "hydrogen_w1": {
+        "model": "gemini-4-hydrogen-low",
+        "model_reported": "gemini-4-hydrogen-low",
+        "status": "SUCCESS",
+        "wall_s": 17.787,
+        "duration_s": 13.28189,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 18377,
+          "output_tokens": 1077,
+          "thinking_tokens": 216,
+          "cache_read_tokens": 14567,
+          "total_tokens": 19454
+        },
+        "resp_chars": 3740
+      },
+      "orig_helium_w5_wall_s": 25.799,
+      "orig_hydrogen_w3_wall_s": 11.81797012500465
+    },
+    {
+      "id": "p085-original",
+      "kind": "printed",
+      "order": [
+        "gemini-helium-low",
+        "gemini-4-hydrogen-low"
+      ],
+      "helium_w1": {
+        "model": "gemini-helium-low",
+        "model_reported": "gemini-helium-low",
+        "status": "SUCCESS",
+        "wall_s": 16.946,
+        "duration_s": 11.302022000000001,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 17665,
+          "output_tokens": 1225,
+          "thinking_tokens": 649,
+          "cache_read_tokens": 13857,
+          "total_tokens": 18890
+        },
+        "resp_chars": 2094
+      },
+      "hydrogen_w1": {
+        "model": "gemini-4-hydrogen-low",
+        "model_reported": "gemini-4-hydrogen-low",
+        "status": "SUCCESS",
+        "wall_s": 14.161,
+        "duration_s": 10.328087,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 18354,
+          "output_tokens": 735,
+          "thinking_tokens": 161,
+          "cache_read_tokens": 14563,
+          "total_tokens": 19089
+        },
+        "resp_chars": 2094
+      },
+      "orig_helium_w5_wall_s": 32.417,
+      "orig_hydrogen_w3_wall_s": 9.64261262502987
+    },
+    {
+      "id": "p007-original",
+      "kind": "handwritten",
+      "order": [
+        "gemini-4-hydrogen-low",
+        "gemini-helium-low"
+      ],
+      "helium_w1": {
+        "model": "gemini-helium-low",
+        "model_reported": "gemini-helium-low",
+        "status": "SUCCESS",
+        "wall_s": 13.332,
+        "duration_s": 9.690278,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 17666,
+          "output_tokens": 641,
+          "thinking_tokens": 428,
+          "cache_read_tokens": 13853,
+          "total_tokens": 18307
+        },
+        "resp_chars": 473
+      },
+      "hydrogen_w1": {
+        "model": "gemini-4-hydrogen-low",
+        "model_reported": "gemini-4-hydrogen-low",
+        "status": "SUCCESS",
+        "wall_s": 14.268,
+        "duration_s": 10.80214,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 18358,
+          "output_tokens": 764,
+          "thinking_tokens": 556,
+          "cache_read_tokens": 14568,
+          "total_tokens": 19122
+        },
+        "resp_chars": 410
+      },
+      "orig_helium_w5_wall_s": 28.808,
+      "orig_hydrogen_w3_wall_s": 10.345985291991383
+    },
+    {
+      "id": "p056-original",
+      "kind": "handwritten",
+      "order": [
+        "gemini-helium-low",
+        "gemini-4-hydrogen-low"
+      ],
+      "helium_w1": {
+        "model": "gemini-helium-low",
+        "model_reported": "gemini-helium-low",
+        "status": "SUCCESS",
+        "wall_s": 17.279,
+        "duration_s": 13.406537,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 17625,
+          "output_tokens": 791,
+          "thinking_tokens": 500,
+          "cache_read_tokens": 13855,
+          "total_tokens": 18416
+        },
+        "resp_chars": 785
+      },
+      "hydrogen_w1": {
+        "model": "gemini-4-hydrogen-low",
+        "model_reported": "gemini-4-hydrogen-low",
+        "status": "SUCCESS",
+        "wall_s": 21.124,
+        "duration_s": 17.459883,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 18338,
+          "output_tokens": 959,
+          "thinking_tokens": 664,
+          "cache_read_tokens": 14565,
+          "total_tokens": 19297
+        },
+        "resp_chars": 798
+      },
+      "orig_helium_w5_wall_s": 29.67,
+      "orig_hydrogen_w3_wall_s": 10.753275374998339
+    },
+    {
+      "id": "p009-original",
+      "kind": "mixed",
+      "order": [
+        "gemini-4-hydrogen-low",
+        "gemini-helium-low"
+      ],
+      "helium_w1": {
+        "model": "gemini-helium-low",
+        "model_reported": "gemini-helium-low",
+        "status": "SUCCESS",
+        "wall_s": 14.149,
+        "duration_s": 10.328333,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 17605,
+          "output_tokens": 739,
+          "thinking_tokens": 151,
+          "cache_read_tokens": 13856,
+          "total_tokens": 18344
+        },
+        "resp_chars": 1445
+      },
+      "hydrogen_w1": {
+        "model": "gemini-4-hydrogen-low",
+        "model_reported": "gemini-4-hydrogen-low",
+        "status": "SUCCESS",
+        "wall_s": 16.631,
+        "duration_s": 12.857977,
+        "image_reads": 1,
+        "usage": {
+          "input_tokens": 18332,
+          "output_tokens": 1327,
+          "thinking_tokens": 849,
+          "cache_read_tokens": 14561,
+          "total_tokens": 19659
+        },
+        "resp_chars": 1091
+      },
+      "orig_helium_w5_wall_s": 30.164,
+      "orig_hydrogen_w3_wall_s": 10.897880458040163
+    }
+  ],
+  "burst_w5": [
+    {
+      "model": "gemini-helium-low",
+      "model_reported": "gemini-helium-low",
+      "status": "SUCCESS",
+      "wall_s": 17.302,
+      "duration_s": 12.458051,
+      "image_reads": 1,
+      "usage": {
+        "input_tokens": 17629,
+        "output_tokens": 633,
+        "thinking_tokens": 184,
+        "cache_read_tokens": 13859,
+        "total_tokens": 18262
+      },
+      "resp_chars": 1808,
+      "id": "p001-original",
+      "kind": "typewritten"
+    },
+    {
+      "model": "gemini-helium-low",
+      "model_reported": "gemini-helium-low",
+      "status": "SUCCESS",
+      "wall_s": 14.152,
+      "duration_s": 9.572218,
+      "image_reads": 1,
+      "usage": {
+        "input_tokens": 17634,
+        "output_tokens": 618,
+        "thinking_tokens": 215,
+        "cache_read_tokens": 13859,
+        "total_tokens": 18252
+      },
+      "resp_chars": 1505,
+      "id": "p017-original",
+      "kind": "typewritten"
+    },
+    {
+      "model": "gemini-helium-low",
+      "model_reported": "gemini-helium-low",
+      "status": "SUCCESS",
+      "wall_s": 17.094,
+      "duration_s": 12.219331,
+      "image_reads": 1,
+      "usage": {
+        "input_tokens": 17617,
+        "output_tokens": 1186,
+        "thinking_tokens": 676,
+        "cache_read_tokens": 13850,
+        "total_tokens": 18803
+      },
+      "resp_chars": 2103,
+      "id": "p032-original",
+      "kind": "typewritten"
+    },
+    {
+      "model": "gemini-helium-low",
+      "model_reported": "gemini-helium-low",
+      "status": "SUCCESS",
+      "wall_s": 18.012,
+      "duration_s": 11.321246,
+      "image_reads": 1,
+      "usage": {
+        "input_tokens": 17615,
+        "output_tokens": 496,
+        "thinking_tokens": 167,
+        "cache_read_tokens": 13850,
+        "total_tokens": 18111
+      },
+      "resp_chars": 1256,
+      "id": "p064-original",
+      "kind": "typewritten"
+    },
+    {
+      "model": "gemini-helium-low",
+      "model_reported": "gemini-helium-low",
+      "status": "SUCCESS",
+      "wall_s": 17.081,
+      "duration_s": 12.187934,
+      "image_reads": 1,
+      "usage": {
+        "input_tokens": 17648,
+        "output_tokens": 915,
+        "thinking_tokens": 199,
+        "cache_read_tokens": 13855,
+        "total_tokens": 18563
+      },
+      "resp_chars": 2940,
+      "id": "p088-original",
+      "kind": "typewritten"
+    }
+  ]
+}

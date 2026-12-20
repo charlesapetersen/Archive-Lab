@@ -10,13 +10,16 @@ final class QuickStartTests: XCTestCase {
     }
 
     func testGeminiSubscriptionPreferenceEraAndEffortRouting() {
-        // Default / Best Measured on routine/modern/clean print -> Hydrogen Low (W46.p25-helium-quota-and-default)
-        XCTAssertEqual(writing().geminiSubscriptionRoute(), .hydrogen)
-        XCTAssertEqual(writing(["en"]).geminiSubscriptionRoute(mix: ["handwritten": 16, "printed": 28, "typewritten": 50]), .hydrogen)
-        XCTAssertEqual(writing(["en"], year: 1920).geminiSubscriptionRoute(mix: ["handwritten": 100]), .hydrogen)
-        XCTAssertEqual(writing(["ja"], vertical: true, nonLatin: true, scripts: ["japanese"]).geminiSubscriptionRoute(mix: ["printed": 100]), .hydrogen)
+        // No single fixed Gemini default (W52.proc-gemini-helium-no-default-routing):
+        // Best Measured routes routine clean/modern Latin & paired-measured print-only non-Latin to Helium Low
+        // (~1.22x weekly quota savings, matched paired Owner-96 latency), while keeping Hebrew, registers/tabular,
+        // low-resource non-Latin, and unmeasured handwritten non-Latin on Hydrogen Low.
+        XCTAssertEqual(writing().geminiSubscriptionRoute(), .helium)
+        XCTAssertEqual(writing(["en"]).geminiSubscriptionRoute(mix: ["handwritten": 16, "printed": 28, "typewritten": 50]), .helium)
+        XCTAssertEqual(writing(["en"], year: 1920).geminiSubscriptionRoute(mix: ["handwritten": 100]), .helium)
+        XCTAssertEqual(writing(["ja"], vertical: true, nonLatin: true, scripts: ["japanese"]).geminiSubscriptionRoute(mix: ["printed": 100]), .helium)
         XCTAssertEqual(writing(["he"]).geminiSubscriptionRoute(mix: ["printed": 100]), .hydrogen)
-        XCTAssertEqual(writing(["en"], year: 1780).geminiSubscriptionRoute(mix: ["printed": 100]), .hydrogen)
+        XCTAssertEqual(writing(["en"], year: 1780).geminiSubscriptionRoute(mix: ["printed": 100]), .helium)
 
         // Best Measured + hard historical handwriting / paleography -> Hydrogen Medium (never High)
         XCTAssertEqual(writing(["he"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .hydrogenMedium)
@@ -67,10 +70,10 @@ final class QuickStartTests: XCTestCase {
         XCTAssertEqual(writing(nonLatin: true).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .hydrogen)
         XCTAssertEqual(writing().geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100], strata: ["N1": 100]), .hydrogen)
 
-        // Less Time always chooses Hydrogen Low (11.47 s/p vs Helium Low 29.71 s/p, and never Medium)
-        XCTAssertEqual(writing().geminiSubscriptionRoute(preference: .lessTime), .hydrogen)
+        // Less Time stays Low (never Medium) and preserves per-material Helium vs Hydrogen routing (paired 17.11 vs 17.17 s/p)
+        XCTAssertEqual(writing().geminiSubscriptionRoute(preference: .lessTime), .helium)
         XCTAssertEqual(writing(["he"]).geminiSubscriptionRoute(preference: .lessTime, mix: ["handwritten": 100]), .hydrogen)
-        XCTAssertEqual(writing(["en"], year: 1750).geminiSubscriptionRoute(preference: .lessTime, mix: ["handwritten": 100]), .hydrogen)
+        XCTAssertEqual(writing(["en"], year: 1750).geminiSubscriptionRoute(preference: .lessTime, mix: ["handwritten": 100]), .helium)
 
         // Direct API effort helper matches subscription effort cleanly (Low vs Medium, never High)
         XCTAssertEqual(writing(["he"]).geminiEffort(preference: .bestMeasured, mix: ["handwritten": 100]), .medium)

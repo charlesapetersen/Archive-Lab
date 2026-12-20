@@ -210,8 +210,8 @@ struct SetupReader {
             let spec = subscriptionRoute(tool, profile: profile, answers: answers)
             guard let primary = makeSuggestion(routeID: spec.route, modelID: spec.model,
                                                effort: spec.effort, displayDetail: spec.displayDetail) else { return nil }
-            // Lower Cost prefers Helium Low when eligible, but Helium (29.71 s/p) can exceed an 8-hour cap on
-            // 1,000-page batches where Hydrogen Low (11.47 s/p) fits. Fall back to Hydrogen Low so a feasible plan isn't missed.
+            // Helium Low (17.11 s/p paired re-check) fits default 1,000-page / 8-hour batches; if a tighter hour cap
+            // excludes Helium where Hydrogen Low (11.47 s/p) fits, fall back to Hydrogen Low so a feasible plan isn't missed.
             if tool == .gemini, spec.route == WritingProfile.GeminiSubscriptionRoute.helium.routeID, !primary.withinLimits {
                 let hydrogen = WritingProfile.GeminiSubscriptionRoute.hydrogen
                 if let fallback = makeSuggestion(routeID: hydrogen.routeID, modelID: hydrogen.modelID,

@@ -16,11 +16,13 @@ struct LocalAgentSpec: Identifiable, Sendable {
         tool == .claude ? "If Claude Code uses an API key, it bills that key." : nil
     }
 
-    /// Model and thinking choices shown during Antigravity setup.
+    /// Model and thinking choices shown during Antigravity setup (`W52.proc-gemini-helium-no-default-routing`).
     static let geminiModelGuidance =
-        "Start with Gemini Hydrogen for archive photos, especially Hebrew and handwritten ledgers. "
-        + "Try Gemini Helium for clear printed or typed pages. Use Low for most pages and Medium for difficult "
-        + "historical handwriting. Avoid High, which takes longer and can read some scripts less accurately."
+        "Choose between Gemini Helium and Gemini Hydrogen by material — there is no single fixed default. "
+        + "Use Gemini Helium for clear printed, typed, modern Latin, and East or Southeast Asian printed pages "
+        + "(saves weekly quota where it ties Hydrogen); use Gemini Hydrogen for Hebrew, handwritten ledgers, "
+        + "and harder non-Latin scripts. Use Low for most pages and Medium for difficult historical handwriting. "
+        + "Avoid High, which takes longer and can read some scripts less accurately."
 
     /// Concise thinking-effort guidance for Settings › Advanced (`W52.proc-gemini-helium-language-routing`, updated by `W52.proc-wizard-preference-effort-routing`).
     static let geminiThinkingGuidance =
