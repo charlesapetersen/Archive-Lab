@@ -99,6 +99,9 @@ def default_search() -> list[Path]:
     ext_kept = CACHE / 'extension-v1/kept'
     if ext_kept.is_dir() and ext_kept.resolve() != kept.resolve():
         dirs.append(ext_kept)
+    cache_kept = CACHE / 'kept'
+    if cache_kept.is_dir() and cache_kept.resolve() != kept.resolve():
+        dirs.append(cache_kept)
     dirs += sorted(p for p in CACHE.glob('W52.bench-lang-script-expand-*') if p.is_dir())
     dirs += sorted(p for p in CACHE.glob('W52.bench-expand-depth*') if p.is_dir())
     dirs += sorted(p for p in CACHE.glob('W52.bench-expand-strata-*') if p.is_dir())

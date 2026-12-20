@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-mc36c-ov-l63-n97-20261220.md",
+  "pack_name": "mc36c-ov-l63-n97-20261220",
+  "candidate": "ovisocr3",
+  "model": "ATH-MaaS/OvisOCR3",
+  "revision": "5b252386ba615bd464a5a26597560eaba87dae5c",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "e037cf0013a757e19eae6d4d701f3b90848449fbebe44d1f8fa7d8ca4a5af9a7"
+  },
+  "input_manifest_sha256": "6734db6171453704db5d5afe9fc79ea484252d500607c96833679313b13f2f9b",
+  "timing": {
+    "pages": 80,
+    "load_seconds": 635.1,
+    "wall_seconds": 365.1,
+    "counts": {
+      "ok": 79,
+      "cap": 1,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "L63",
+      "reader": "OvisOCR3 (Colab T4)",
+      "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.8107447294911634,
+      "word_f1": 0.9518447166698529,
+      "chars_read": 34608,
+      "truth_chars": 33425,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.7468299391050149,
+        0.8676172459105567
+      ],
+      "word_f1_ci95": [
+        0.9471289669254889,
+        0.9561950681700951
+      ],
+      "median_nes": 0.9128751210067764,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.8107447294911634,
+      "non_cap_word_f1": 0.9518447166698529,
+      "wall_seconds": 116.02,
+      "report": "bench-corpus/ext-mc36c-ov-l63-n97-20261220.md"
+    },
+    {
+      "stratum": "N97",
+      "reader": "OvisOCR3 (Colab T4)",
+      "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.04683089428190614,
+      "word_f1": 0.0,
+      "chars_read": 7213,
+      "truth_chars": 4775,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.037525705213113845,
+        0.056024742763763215
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_nes": 0.05590062111801242,
+      "cap_pages": 1,
+      "error_pages": 0,
+      "non_cap_nes": 0.04792526617054476,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 260.86,
+      "report": "bench-corpus/ext-mc36c-ov-l63-n97-20261220.md"
+    }
+  ]
+}
