@@ -127,6 +127,37 @@ class ExtColabBatchPlanTests(unittest.TestCase):
         ranks = [it['rank'] for it in items]
         self.assertEqual(ranks, sorted(ranks))
 
+    def test_contamination_excludes_specialist_and_core_counted_separately(self):
+        manifest = [
+            {
+                'stratum': 'N85',
+                'language': 'Tibetan',
+                'script': 'Tibt',
+                'kind': 'manuscript',
+                'contamination': 'Exclude BDRC/tibetan-ocr checkpoints or any model trained on BDRC/tibetan-ocr-benchmark.',
+            },
+            {'stratum': 'L20', 'language': 'Mauritian Creole', 'script': 'Latn', 'kind': 'print'},
+        ]
+        scores = [
+            # Non-Core-3 local reads must NOT suppress scheduling Colab Core-3 reads.
+            {'stratum': 'L20', 'reader': 'Apple Vision (Mac)', 'nes': 0.8},
+            {'stratum': 'L20', 'reader': 'CHURRO-3B (Cloud GPU)', 'nes': 0.7},
+        ]
+        summary, items = ecb.compute_plan(manifest, scores, set(), ready_strata={'L20'})
+        self.assertEqual(summary['core_zero'], 2)
+        self.assertFalse(any(it['stratum'] == 'N85' and it['reader'] == 'bdrc-tibetan-ocr' for it in items))
+        # L20 still receives a rank-100 Core-3 job and sorts ahead of uncached N85
+        l20_jobs = [it for it in items if it['stratum'] == 'L20' and it['rank'] == ecb.RANK_ZERO_LOCAL]
+        self.assertEqual(len(l20_jobs), 1)
+        self.assertEqual(items[0]['stratum'], 'L20')
+
+    def test_invalid_specialist_keys_removed(self):
+        for bad in ('Hebr', 'Armn', 'Cyrl'):
+            self.assertNotIn(bad, ecb.SCRIPT_SPECIALISTS)
+        for key, (reader, _) in ecb.SCRIPT_SPECIALISTS.items():
+            self.assertNotIn('/', reader, key)
+            self.assertNotIn('tesseract', reader.lower(), key)
+
 
 if __name__ == '__main__':
     unittest.main()

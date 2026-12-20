@@ -183,9 +183,23 @@ def gt_guard_verdict(paths, cwd=None, env=None):
         spec.loader.exec_module(mod)
         return mod
 
+    def _load_mod_from_bytes(name, data, file_path):
+        import types
+        mod = types.ModuleType(name)
+        mod.__file__ = str(file_path)
+        exec(compile(data, str(file_path), "exec"), mod.__dict__)
+        return mod
+
     if str(corpus_root) not in sys.path:
         sys.path.insert(0, str(corpus_root))
-    gt = _load_mod("_guard_gt_integrity", corpus_root / "gt_integrity.py")
+    gt_py_path = f"{CORPUS_DIR}gt_integrity.py"
+    gt_py_blob = _staged_blob(gt_py_path, run_env, cwd=cwd)
+    if gt_py_blob is None:
+        return f"ArchiveOCRBench gt-guard: {gt_py_path} is missing from the git index.\n"
+    try:
+        gt = _load_mod_from_bytes("_guard_gt_integrity", gt_py_blob, corpus_root / "gt_integrity.py")
+    except Exception as exc:
+        return f"ArchiveOCRBench gt-guard: failed to load staged {gt_py_path}: {exc}\n"
 
     errors = []
     gt_blob = _staged_blob(GT_REVIEW, run_env, cwd=cwd)
@@ -215,15 +229,17 @@ def gt_guard_verdict(paths, cwd=None, env=None):
         rel_name = py_path[len(CORPUS_DIR):]
         src = _staged_blob(py_path, run_env, cwd=cwd)
         if src is None:
+            errors.append(f"failed to read staged corpus script ({rel_name})")
             continue
         try:
             gt.check_builder(src, rel_name)
-        except SyntaxError:
-            if sys.version_info >= (3, 12):
-                errors.append(f"builder syntax error ({rel_name})")
+        except SyntaxError as exc:
+            if sys.version_info >= (3, 12) or not gt.is_pinned_script(rel_name):
+                errors.append(f"builder syntax error ({rel_name}): {exc}")
         except Exception as exc:
             errors.append(f"builder check failed ({rel_name}): {exc}")
-        actual_mods[rel_name] = sha256(src).hexdigest()
+        if gt.is_pinned_script(rel_name):
+            actual_mods[rel_name] = sha256(src).hexdigest()
     changed_mods = sorted(k for k in actual_mods.keys() | expected_mods.keys() if actual_mods.get(k) != expected_mods.get(k))
     if changed_mods:
         errors.append(f"unpinned or changed corpus scripts in {GT_REVIEW}: {changed_mods}")

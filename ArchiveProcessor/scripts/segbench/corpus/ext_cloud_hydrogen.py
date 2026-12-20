@@ -255,8 +255,8 @@ def best_known_nes(stratum: str, results_dir: Path, panel_data_path: Path | None
             if CLOUD_READER_RE.search(label) and isinstance(row.get("nes"), (int, float)):
                 scores.append(float(row["nes"]))
     if results_dir.exists():
-        pattern = f"ext-{stratum.lower()}-*.json"
-        for card_path in sorted(results_dir.glob(pattern)):
+        # Scan all ext-*.json cards (including Colab/wave JSONs, not just ext-{stratum}-*.json).
+        for card_path in sorted(results_dir.glob("ext-*.json")):
             try:
                 doc = json.loads(card_path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
@@ -407,13 +407,25 @@ def select_next_strata(
     """
     if count <= 0:
         return []
-    all_strata = sorted({r["stratum"] for r in manifest_rows}, key=_stratum_sort_key)
+    by_stratum: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in manifest_rows:
+        by_stratum[r["stratum"]].append(r)
+    all_strata = sorted(by_stratum, key=_stratum_sort_key)
     hydrogen_scored, any_cloud = scored_strata_index(results_dir, panel_data_path)
-    already_scored = (
-        hydrogen_scored | _gemini_scored_strata(results_dir, panel_data_path)
-        if include_helium
-        else hydrogen_scored
-    )
+    if include_helium:
+        helium_or_hydrogen = hydrogen_scored | _gemini_scored_strata(results_dir, panel_data_path)
+        already_scored: set[str] = set()
+        for sid in all_strata:
+            prior_nes = best_known_nes(sid, results_dir, panel_data_path)
+            rec_model, _ = recommended_model_for_stratum(by_stratum[sid], prior_nes=prior_nes)
+            if rec_model == HYDROGEN_MODEL:
+                # Never let a Helium score suppress a stratum that requires Hydrogen.
+                if sid in hydrogen_scored:
+                    already_scored.add(sid)
+            elif sid in helium_or_hydrogen:
+                already_scored.add(sid)
+    else:
+        already_scored = hydrogen_scored
     unscored = [s for s in all_strata if s not in already_scored]
     no_cloud = [s for s in unscored if s not in any_cloud]
     missing_comparator = [s for s in unscored if s in any_cloud]
@@ -571,7 +583,8 @@ def check_usage(
         f"Quota remaining: weekly {weekly['remaining']:.1%}, five-hour {session['remaining']:.1%}.",
         flush=True,
     )
-    weekly_floor = 0.12 if dispatch else 0.10
+    # Owner directive (2026-12-18/19): 100% weekly Gemini subscription utilization allowed (0.0 floor).
+    weekly_floor = 0.0
     session_floor = 0.14 if dispatch else 0.12
     if not (weekly_floor < weekly["remaining"] <= 1.0 and session_floor < session["remaining"] <= 1.0):
         raise HardQuotaError(
@@ -710,7 +723,17 @@ def load_cached_receipt(cache_dir: Path, row: dict, prompt_sha256: str, *, model
         return None
     rec = json.loads(path.read_text(encoding="utf-8"))
     expected = build_fingerprint(row, prompt_sha256, model=model)
-    if rec.get("fingerprint") != expected:
+    actual = rec.get("fingerprint") or {}
+    if actual != expected:
+        # Prompt/wrapper changes invalidate the cached reply cleanly (treat as miss, do not crash).
+        if (
+            actual.get("stratum") == expected.get("stratum")
+            and actual.get("page_id") == expected.get("page_id")
+            and actual.get("image_sha256") == expected.get("image_sha256")
+            and actual.get("truth_sha256") == expected.get("truth_sha256")
+            and actual.get("model") == expected.get("model")
+        ):
+            return None
         raise RuntimeError(f"Cached receipt fingerprint differs for {row['stratum']} {page_slug(row)}.")
     return rec
 
@@ -1305,10 +1328,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.strata:
         strata = [s.strip() for s in args.strata.split(",") if s.strip()]
         if not args.allow_rerun and not args.score_only and args.results_dir.exists():
-            wave_scored: dict[str, str] = {}
-            for wave_path in sorted(args.results_dir.glob("ext-wave*.json")):
+            # Scan all ext-*.json cards (including newer per-stratum cards, not just ext-wave*.json).
+            scored_cards: dict[str, str] = {}
+            target_tok = "helium" if (args.model and "helium" in args.model.lower()) else "hydrogen"
+            for card_path in sorted(args.results_dir.glob("ext-*.json")):
                 try:
-                    wdoc = json.loads(wave_path.read_text(encoding="utf-8"))
+                    wdoc = json.loads(card_path.read_text(encoding="utf-8"))
                 except (OSError, json.JSONDecodeError):
                     continue
                 for wrow in wdoc.get("rows") or []:
@@ -1316,13 +1341,13 @@ def main(argv: list[str] | None = None) -> int:
                         continue
                     wsid = wrow.get("stratum")
                     wreader = str(wrow.get("reader") or "").lower()
-                    if wsid and "hydrogen" in wreader:
-                        wave_scored[wsid] = wave_path.name
-            dup = [(s, wave_scored[s]) for s in strata if s in wave_scored]
+                    if wsid and target_tok in wreader:
+                        scored_cards[wsid] = card_path.name
+            dup = [(s, scored_cards[s]) for s in strata if s in scored_cards]
             if dup:
                 detail = ", ".join(f"{s} ({fn})" for s, fn in dup)
                 raise SystemExit(
-                    f"Refusing to re-run Hydrogen on strata already scored in ext-wave*: {detail}. "
+                    f"Refusing to re-run {target_tok.title()} on strata already scored in ext-*.json: {detail}. "
                     "Pass --allow-rerun only for an intentional rerun comparison."
                 )
     else:

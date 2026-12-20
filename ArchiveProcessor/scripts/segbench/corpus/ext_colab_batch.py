@@ -53,7 +53,8 @@ CORE_COLAB_READERS = (
     ('lightonocr3-4b', 'L4'),
 )
 
-# Verified GPU/Mac specialists by ISO-15924 script code (from script-specialist-catalog.md)
+# Verified single-key Colab GPU specialists by ISO-15924 script code (from script-specialist-catalog.md)
+# Invalid/compound/Mac-CPU keys (e.g. Hebr, Armn, Cyrl tesseract/ppocrv6 pairs) are intentionally excluded.
 SCRIPT_SPECIALISTS: dict[str, tuple[str, str]] = {
     'Arab': ('qari-ocr-v03-2b', 'T4-hm'),
     'Aran': ('urdu-nastaliq-qwen3vl-2b', 'L4'),
@@ -72,10 +73,7 @@ SCRIPT_SPECIALISTS: dict[str, tuple[str, str]] = {
     'Jpan': ('honkoku-ocr', 'L4'),
     'Hang': ('bandit-ocr', 'L4'),
     'Kore': ('bandit-ocr', 'L4'),
-    'Hebr': ('midrash-geniza / tesseract-heb', 'T4-std'),
     'Copt': ('coptic-all-calamari', 'T4-std'),
-    'Armn': ('hye-calfa-tesseract', 'T4-std'),
-    'Cyrl': ('ppocrv6-russian / old-cyrillic', 'T4-std'),
 }
 
 _CLOUD_KEYS = ('gpt-', 'gemini', 'claude', 'hydrogen', 'sol', 'sonnet', 'opus', '27b', '35b', '26b')
@@ -148,6 +146,8 @@ def jsonl(path: Path, rows: list[dict]) -> None:
 def build(args: argparse.Namespace) -> int:
     strata = [s.strip() for s in args.strata.split(',') if s.strip()]
     work = Path(args.work or CACHE / f'W52.bench-lang-script-expand-{args.name}')
+    if (work / MANIFEST.name).resolve() == MANIFEST.resolve():
+        raise SystemExit(f'--work cannot resolve to the canonical manifest directory ({MANIFEST.parent})')
     source = work / 'source'
     if source.exists():
         raise SystemExit(f'{source} exists; choose a new batch name')
@@ -163,7 +163,7 @@ def build(args: argparse.Namespace) -> int:
         if not (r['licence'] and r['contamination'] and r['convention']) or r['publish_image'] is not False:
             raise SystemExit(f"{slug(r)}: frozen row lacks licence/contamination/convention or allows publication")
 
-    dirs = [Path(d) for d in args.search] if args.search else default_search()
+    dirs = default_search() + [Path(d) for d in args.search] if args.search else default_search()
     names = index_names(dirs, {r['page_id'] for r in rows} | {slug(r) for r in rows})
     (source / 'images').mkdir(parents=True)
     remote = []
@@ -208,7 +208,7 @@ def scan(args: argparse.Namespace) -> int:
     if args.strata:
         keep = {s.strip() for s in args.strata.split(',')}
         rows = [r for r in rows if r['stratum'] in keep]
-    dirs = [Path(d) for d in args.search] if args.search else default_search()
+    dirs = default_search() + [Path(d) for d in args.search] if args.search else default_search()
     names = index_names(dirs, {r['page_id'] for r in rows} | {slug(r) for r in rows})
     tally: dict[str, list[int]] = collections.defaultdict(lambda: [0, 0])
     for r in rows:
@@ -222,14 +222,15 @@ def scan(args: argparse.Namespace) -> int:
 
 
 def _canonical_core_key(reader_name: str) -> str | None:
+    """Return the Colab Core-3 key only for cloud-GPU Core-3 reads (excludes Apple Vision and Mac MLX Paddle)."""
     rl = reader_name.lower()
     if 'apple vision' in rl:
-        return 'apple-vision'
+        return None
     if 'lightonocr' in rl:
         return 'lightonocr3-4b'
     if 'ovisocr' in rl:
         return 'ovisocr3'
-    if 'paddleocr-vl' in rl or 'paddle-vl16' in rl:
+    if ('paddleocr-vl' in rl or 'paddle-vl16' in rl) and 'mlx' not in rl and '(mac' not in rl:
         return 'paddle-vl16'
     return None
 
@@ -242,6 +243,10 @@ def _classify_reader(reader_name: str) -> tuple[str, str]:
     core = _canonical_core_key(reader_name)
     if core is not None:
         return ('core', core)
+    if 'apple vision' in rl:
+        return ('challenger', 'apple-vision')
+    if ('paddleocr-vl' in rl or 'paddle-vl16' in rl) and ('mlx' in rl or '(mac' in rl):
+        return ('challenger', 'paddle-vl16-mlx')
     if any(k in rl for k in _CHALL_KEYS):
         return ('challenger', rl)
     return ('specialist', rl)
@@ -293,16 +298,41 @@ def _load_inflight_pairs(cache_dir: Path = CACHE, colab_bin: Path = COLAB_JOB_BI
                 model_key = 'ovisocr3'
             elif 'paddle' in tl:
                 model_key = 'paddle-vl16'
+            else:
+                for _, (spec_key, _) in SCRIPT_SPECIALISTS.items():
+                    stem = spec_key.split('-')[0]
+                    if spec_key in tl or (len(stem) >= 4 and re.search(rf'\b{re.escape(stem)}\b', tl)):
+                        model_key = spec_key
+                        break
             if model_key:
                 for s in strata_found:
                     pairs.add((s, model_key))
     return pairs
 
 
+def _is_specialist_excluded(spec_reader: str, contamination: str) -> bool:
+    """Return True if a stratum's contamination note excludes the specialist model."""
+    cl = (contamination or '').lower()
+    if not cl or 'exclude' not in cl:
+        return False
+    # Only scan clauses starting from "exclude" to avoid false positives on neutral mentions.
+    excl = cl[cl.index('exclude'):]
+    key = spec_reader.lower()
+    if key in excl:
+        return True
+    # Match family prefix like "bdrc/tibetan-ocr" for "bdrc-tibetan-ocr"
+    tokens = [t for t in re.split(r'[-_/]+', key) if len(t) >= 4 and t not in ('qwen3vl', 'lightonocr', 'calamari')]
+    if len(tokens) >= 2 and all(t in excl for t in tokens[:2]):
+        return True
+    return False
+
+
 def compute_plan(
     manifest_rows: list[dict],
     scores: list[dict],
     inflight: set[tuple[str, str]],
+    *,
+    ready_strata: set[str] | None = None,
 ) -> tuple[dict[str, int], list[dict]]:
     """Compute coverage summary and prioritized next Colab jobs (rank 100..400)."""
     strata_meta: dict[str, dict] = {}
@@ -315,6 +345,7 @@ def compute_plan(
                 'language': r.get('language', ''),
                 'script': r.get('script', ''),
                 'kind': r.get('kind', ''),
+                'contamination': r.get('contamination', ''),
             }
         strata_meta[s]['pages'] += 1
 
@@ -346,21 +377,29 @@ def compute_plan(
         'one_local': sum(1 for s in cov if len(cov[s]['all_local']) == 1),
         'two_local': sum(1 for s in cov if len(cov[s]['all_local']) == 2),
         'three_plus_local': sum(1 for s in cov if len(cov[s]['all_local']) >= 3),
+        'core_zero': sum(1 for s in cov if len(cov[s]['core']) == 0),
+        'core_one': sum(1 for s in cov if len(cov[s]['core']) == 1),
+        'core_two': sum(1 for s in cov if len(cov[s]['core']) == 2),
+        'core_three': sum(1 for s in cov if len(cov[s]['core']) >= 3),
         'with_specialist': sum(1 for s in cov if cov[s]['specialist']),
     }
 
     items: list[dict] = []
-    # Rotate 1st-read GPU slot across 0-read strata so L4, T4-hm, and T4-std drain in parallel
+    core_keys = {k for k, _ in CORE_COLAB_READERS}
+    # Rotate GPU slots across 0-, 1-, and 2-core strata so L4, T4-hm, and T4-std drain in parallel.
     zero_idx = 0
+    one_idx = 0
+    two_idx = 0
     for s in sorted(strata_meta):
         meta = strata_meta[s]
         n_local = len(cov[s]['all_local'])
-        scored_core = cov[s]['core']
-        inflight_core = {c for st, c in inflight if st == s and c in {k for k, _ in CORE_COLAB_READERS}}
-        effective_local = n_local + len(inflight_core - scored_core)
+        scored_core = cov[s]['core'] & core_keys
+        inflight_core = {c for st, c in inflight if st == s and c in core_keys}
+        effective_core = len(scored_core | inflight_core)
+        is_ready = True if ready_strata is None else (s in ready_strata)
 
-        # Rank 100: 0 local reads -> schedule 1st core generalist
-        if effective_local == 0:
+        # Rank 100: 0 Colab Core-3 reads -> schedule 1st core generalist
+        if effective_core == 0:
             reader, gpu = CORE_COLAB_READERS[zero_idx % len(CORE_COLAB_READERS)]
             zero_idx += 1
             items.append({
@@ -373,14 +412,16 @@ def compute_plan(
                 'reader': reader,
                 'gpu': gpu,
                 'local_reads': n_local,
+                'core_reads': len(scored_core),
                 'inflight': len(inflight_core),
+                'ready': is_ready,
             })
 
-        # Rank 200: matching script specialist when none scored yet
+        # Rank 200: matching script specialist when none scored yet and not excluded by contamination
         spec = SCRIPT_SPECIALISTS.get(meta['script'])
         if spec and not cov[s]['specialist']:
             spec_reader, spec_gpu = spec
-            if (s, spec_reader) not in inflight:
+            if (s, spec_reader) not in inflight and not _is_specialist_excluded(spec_reader, meta['contamination']):
                 items.append({
                     'rank': RANK_SPECIALIST,
                     'tier': 'specialist',
@@ -391,15 +432,18 @@ def compute_plan(
                     'reader': spec_reader,
                     'gpu': spec_gpu,
                     'local_reads': n_local,
+                    'core_reads': len(scored_core),
                     'inflight': len(inflight_core),
                     'best_local_nes': cov[s]['best_local_nes'],
+                    'ready': is_ready,
                 })
 
-        # Rank 300: 1 local read -> schedule 2nd core generalist (complementary family)
-        if effective_local == 1:
+        # Rank 300: 1 Colab Core-3 read -> schedule 2nd core generalist (rotated across missing GPUs)
+        if effective_core == 1:
             missing = [(k, g) for k, g in CORE_COLAB_READERS if k not in scored_core and k not in inflight_core]
             if missing:
-                reader, gpu = missing[0]
+                reader, gpu = missing[one_idx % len(missing)]
+                one_idx += 1
                 items.append({
                     'rank': RANK_ONE_LOCAL,
                     'tier': '1-local (2nd read)',
@@ -410,14 +454,17 @@ def compute_plan(
                     'reader': reader,
                     'gpu': gpu,
                     'local_reads': n_local,
+                    'core_reads': len(scored_core),
                     'inflight': len(inflight_core),
+                    'ready': is_ready,
                 })
 
-        # Rank 400: 2 local reads -> schedule 3rd core generalist
-        if effective_local == 2:
+        # Rank 400: 2 Colab Core-3 reads -> schedule 3rd core generalist (rotated across missing GPUs)
+        if effective_core == 2:
             missing = [(k, g) for k, g in CORE_COLAB_READERS if k not in scored_core and k not in inflight_core]
             if missing:
-                reader, gpu = missing[0]
+                reader, gpu = missing[two_idx % len(missing)]
+                two_idx += 1
                 items.append({
                     'rank': RANK_TWO_LOCAL,
                     'tier': '2-local (3rd read)',
@@ -428,14 +475,17 @@ def compute_plan(
                     'reader': reader,
                     'gpu': gpu,
                     'local_reads': n_local,
+                    'core_reads': len(scored_core),
                     'inflight': len(inflight_core),
+                    'ready': is_ready,
                 })
 
-    # Within specialist tier, prioritize strata with lowest existing local NES (or None first)
+    # Demote un-reconstructed cache strata behind ready strata; within specialist tier prioritize lowest NES.
     def sort_key(it: dict) -> tuple:
         nes = it.get('best_local_nes')
         nes_sort = -1.0 if nes is None else float(nes)
-        return (it['rank'], nes_sort, it['stratum'])
+        not_ready = 0 if it.get('ready', True) else 1
+        return (not_ready, it['rank'], nes_sort, it['stratum'])
 
     items.sort(key=sort_key)
     return summary, items

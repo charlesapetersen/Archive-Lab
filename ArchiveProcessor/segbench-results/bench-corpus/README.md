@@ -3483,7 +3483,9 @@ identifier hits (494 unrelated text hits), **0** passage hits across 3,111 48-ch
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-depth-l46-fondue-de18-freeze.md).
 
-### `N70` — Classical Syriac Gospels (`ÖNB Cod. Syr. 1`, 1545 AD, Serto)
+### `N70` — Classical Syriac Gospels (`ÖNB Cod. Syr. 1`, 1545 AD, Serto) *(WITHDRAWN 2026-12-19)*
+
+> **Withdrawn (2026-12-19, `W52.bench-goals-1-bugs-and-cleanup`):** All 29 rows removed from `manifest-ext-v1.jsonl` and `gt_review.json` to keep Check 1 ("no scripture") strictly consistent. Historical score card retained with `eligibility: recall-diagnostic`.
 
 **Track 1 (`"track": "breadth"`):** `Classical Syriac · Syrj (Serto) · 1500_1750 · handwriting` (`publish_image: false`).
 First Classical Syriac stratum in ArchiveOCRBench (`mena`, Levant/Mesopotamia literary tradition).

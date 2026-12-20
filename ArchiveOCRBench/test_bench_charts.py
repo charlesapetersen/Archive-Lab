@@ -1,12 +1,15 @@
 """Tests for ArchiveOCRBench tag-subset charts (W49.bench-more-kinds), NewsBench chart, and seg checking chart."""
 import csv
 import json
+import sys
 import unittest
 from pathlib import Path
 
-import build
-
 ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import build
 
 
 class BenchChartsTests(unittest.TestCase):

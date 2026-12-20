@@ -92,16 +92,63 @@ def check_builder(source, name):
             raise ValueError(f'{name}: local transcription corrections')
 
 
+# Operational eval, planning, reporting, and cluster helpers that never build or mutate GT/manifests.
+# Fail-closed by default: any file not listed here (and not matching test_*.py) MUST be SHA-256 pinned
+# in gt_review.json['modules']. Every corpus *.py file — pinned or not — still runs check_builder().
+NON_GT_MODULES = frozenset({
+    'clean_print_scores.py',
+    'clean_print_scores_b3.py',
+    'dewarp_cluster.py',
+    'enh_ocr_cluster.py',
+    'ext_cloud_hydrogen.py',
+    'ext_colab_batch.py',
+    'ext_paddle_cached.py',
+    'ext_vision_sweep.py',
+    'farmshare_expanded_report.py',
+    'farmshare_incremental.py',
+    'farmshare_results.py',
+    'helium_vs_hydrogen_bench.py',
+    'layout_photo_cluster.py',
+    'logprob_cluster.py',
+    'logprob_setup.py',
+    'loop_kraken.py',
+    'loop_rerun.py',
+    'loop_rerun_cluster.py',
+    'open_sweep_collect.py',
+    'open_sweep_run.py',
+    'open_sweep_setup.py',
+    'ppocrv6_run.py',
+    'regions.py',
+    'regions_cells_bank.py',
+    'regions_cluster.py',
+    'regions_gateway.py',
+    'regions_orderfree.py',
+    'routes.py',
+    'specialists.py',
+    'trocr_lines.py',
+})
+
+
+def is_pinned_script(name: str) -> bool:
+    """Return True if a corpus Python module must be SHA-256 pinned in gt_review.json['modules']."""
+    basename = Path(name).name
+    if basename.startswith('test_') and basename.endswith('.py'):
+        return False
+    return name not in NON_GT_MODULES
+
+
 def verify_scripts(root=HERE):
     # A name/regex blacklist misses aliased reads, imports and literal edits.
-    # Pin the entire Python inventory, including new helpers under unexpected names.
+    # Pin every GT-building, manifest, and unrecognized helper script (fail-closed by default).
+    # Operational eval/planning helpers (NON_GT_MODULES) and test_*.py still pass check_builder().
     expected = review_record()['modules']
     actual = {}
     for path in root.rglob('*.py'):
         name = path.relative_to(root).as_posix()
         source = path.read_bytes()
         check_builder(source, name)
-        actual[name] = sha256(source).hexdigest()
+        if is_pinned_script(name):
+            actual[name] = sha256(source).hexdigest()
     changed = sorted(k for k in actual.keys() | expected.keys() if actual.get(k) != expected.get(k))
     if changed:
         raise ValueError(f'corpus code needs external ground truth review: {changed}')

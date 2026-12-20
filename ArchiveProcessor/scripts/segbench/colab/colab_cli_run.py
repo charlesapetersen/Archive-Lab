@@ -136,19 +136,29 @@ def run_cmd(
 def colab_check(colab_bin: str) -> tuple[bool, str]:
     if not (os.path.isfile(colab_bin) and os.access(colab_bin, os.X_OK)) and shutil.which(colab_bin) is None:
         return False, f"google-colab-cli not found at {colab_bin}; install with `uv tool install google-colab-cli`"
-    try:
-        proc = subprocess.run(
-            [colab_bin, "usage"],
-            stdin=subprocess.DEVNULL,
-            capture_output=True,
-            text=True,
-            errors="replace",
-            timeout=25,
-        )
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        return False, f"colab usage failed: {type(exc).__name__}"
-    if proc.returncode != 0:
-        tail = " ".join((proc.stderr or proc.stdout).split())[-160:]
+    proc = None
+    for attempt in range(2):
+        try:
+            proc = subprocess.run(
+                [colab_bin, "usage"],
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                errors="replace",
+                timeout=25,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            if attempt == 0:
+                time.sleep(1.0)
+                continue
+            return False, f"colab usage failed: {type(exc).__name__}"
+        if proc.returncode == 0:
+            break
+        err_text = (proc.stderr or "") + (proc.stdout or "")
+        if attempt == 0 and re.search(r"EOF|SSLEOFError|RemoteDisconnected|ConnectionResetError", err_text, re.I):
+            time.sleep(1.0)
+            continue
+        tail = " ".join(err_text.split())[-160:]
         return False, f"colab usage exited {proc.returncode}" + (f": {tail}" if tail else "")
     summary = " ".join(proc.stdout.split())[:160]
     return True, summary or "colab usage ok"
@@ -227,7 +237,7 @@ SCARCE_GPUS = frozenset({"A100", "G4", "H100"})
 ALLOC_CAPACITY_REFUSED = re.compile(r"HTTP 503|Allocation refused|precondition failed", re.I)
 ALLOC_PRECONDITION_FAILED = re.compile(r"precondition failed", re.I)
 ALLOC_REFUSED = re.compile(
-    r"HTTP 503|Allocation refused|precondition failed|SSLError|SSLEOFError|"
+    r"HTTP 503|Allocation refused|Allocation request for [^\n]+ timed out|precondition failed|SSLError|SSLEOFError|"
     r"UNEXPECTED_EOF_WHILE_READING|RemoteDisconnected|ConnectionResetError|Read timed out",
     re.I,
 )

@@ -38,6 +38,20 @@ class GroundTruthTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'helper.py'):
                 gt.verify_scripts(Path(tmp))
 
+    def test_script_pinning_scopes_to_gt_and_manifest_builders(self):
+        for unpinned in ('ext_colab_batch.py', 'ext_cloud_hydrogen.py', 'routes.py', 'test_sample.py', 'test_ext_colab_batch_plan.py'):
+            self.assertFalse(gt.is_pinned_script(unpinned), unpinned)
+        for pinned in ('gt_integrity.py', 'extension_manifest.py', 'sample.py', 'common.py', 'n71_cherokee_primer.py', 'unknown_new_helper.py'):
+            self.assertTrue(gt.is_pinned_script(pinned), pinned)
+        with TemporaryDirectory() as tmp, patch.object(gt, 'review_record', return_value={'modules': {}}):
+            (Path(tmp) / 'ext_colab_batch.py').write_text("def plan(): return []\n")
+            (Path(tmp) / 'test_foo.py').write_text("def test_ok(): assert True\n")
+            gt.verify_scripts(Path(tmp))
+            # check_builder still enforces static rules on unpinned files
+            (Path(tmp) / 'ext_colab_batch.py').write_text("parser.add_argument('--gt-dir')\n")
+            with self.assertRaisesRegex(ValueError, 'local'):
+                gt.verify_scripts(Path(tmp))
+
     def test_readme_rejects_disclosures_even_across_lines_and_heading_levels(self):
         for claim in ('image‑checked', 'agent-authored', 'scan-corrected', 'checked against\nthe scans',
                       'corrected differences', 'cache/references', 'local-cache `references`',

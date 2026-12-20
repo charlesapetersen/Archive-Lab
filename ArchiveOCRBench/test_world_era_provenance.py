@@ -2,13 +2,15 @@
 
 import json
 from pathlib import Path
+import sys
 import unittest
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
 
 from build import WORLD_ERA_SPLIT_PARENTS
 import public_export
-
-
-HERE = Path(__file__).resolve().parent
 PANEL = HERE / "data" / "panel-data.json"
 REGISTRY = HERE / "data" / "world_era_provenance.json"
 PRECISIONS = {"provenance", "regional_anchor", "planned_anchor"}
