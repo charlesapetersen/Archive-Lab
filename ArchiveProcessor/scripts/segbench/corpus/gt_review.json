@@ -1180,9 +1180,17 @@
       "sha256": "6420fc27d67dcf7cc24bb68944ec4fd63429bc9a3c29ca11b234e94ef46d0cac",
       "review_evidence": "34 dated 1st-4th c. CE Roman documentary Latin ink-on-papyrus witnesses (542 lines, 10,307 chars; 1,484-7,297 px full-res museum photographs, incl. pridianum tm69913 [156 CE], veteran list tm69916 [140 CE], Marcus Aurelius rescript tm69921 [178 CE], court protocol tm69962 [380 CE], imperial edict tm69917). Transcriptions: DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping, NFC-normalized, >=70% Latin vs Greek, 0 PUA, zero LLM edits. Visual contact-sheet QC excluded 4 multi-face wax tablets (tm69746-tm69749) and 1st c. BCE tm69927. Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 6,754 Latin records, peak RSS 3194.52 MB): 0/99,491 exact image SHA-256 hits, 0/359 passage hits, 0/79,560 heldout dev/test perceptual matches (1 borderline), 0/561 intra-draw matches (0 borderline), 0 manifest duplicates, 16 unrelated metadata substring hits.",
       "publisher_work": "https://berlpap.smb.museum/"
+    },
+    "N91": {
+      "gt_origin": "external-human-verified",
+      "publisher": "Macedonian Wikisource (mk.wikisource.org ProofreadPage Category:Потврдено, quality level 4) + Wikimedia Commons public-domain DjVu scan",
+      "url_field": "reference_url",
+      "host": "mk.wikisource.org",
+      "sha256": "5eb58d11f0586d60406528b3fb48a3b07a31dad456e91942c93ca559c862df2e",
+      "review_evidence": "34 double-validated (ProofreadPage quality level 4 / Category:Потврдено; human editors Brest and Buli) single-page printed book scans (1280×1799 px JPEG, 59,257 chars, 220 paragraph lines; source-pairs.jsonl SHA-256 2c1fd8407952d8ef477bcb70670d3d304ffb48fdb3330bf11f85c08547f710b4) from Krste Petkov Misirkov, За македонцките работи (Sofia: Либералний Клубъ, 1903; Public domain) in authentic 1903 Misirkov Macedonian Cyrillic orthography. Fills the uncovered Macedonian (mk, Cyrl) UN National Tier 2 language gap. Excludes title page p. 1, pages with <ref>/TOC/layout templates (p9, p10, p11, p156), duplicate PDF fragments, 1864 Church Slavonic Слово за страшниот суд, and 1939 Бели мугри poetry. Strict template allowlist (nop, rule, center, larger, lp), NFC-normalized, running headers/page numbers excluded via <noinclude>; accidental Latin editor homoglyphs adjacent to Cyrillic (i→і, I→І, o→о, e→е, è→ѐ) normalized to Cyrillic while real Latin phrases (Statu quo, Mouvement Macedonien) are preserved verbatim. Visual spot-checks verified upright alignment, crisp legibility, and verbatim text match on p002, p015, p020, p038, and p043. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 63.64 MB): 0 Macedonian language records, 0 metadata identifier hits, 3 unrelated text identifier substring hits, 0/2,319 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/561 intradraw matches (1 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual)."
     }
   },
-  "readme_sha256": "cbe256bde58f317869335cf4ba7115f22f3c2160a51a7a1ff00c76a831870d7d",
+  "readme_sha256": "14ca33b034935b36601c5ae99875e45d7a207b82127e2f3bc4c6fe37b6d20627",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "1699ef49c638d956f7863e31f21cebf3641716606870ef86c3fdbdcea7aa5510",
@@ -1337,6 +1345,7 @@
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
     "l57_fr_nobility.py": "f63870da43608a95a565790f07f19e78c5805cec57b54215fbe07aa560b56ce0",
     "l57_inkanyiso_zulu.py": "91806c06302d2d6a0d01729d373d4720a59ff9c6825f80f5e700836f1e73fcf5",
-    "n90_berlpap_latin_papyri.py": "4c5ae633619a7caedad3b2a8e684820c808b4c51943316cea55e3dba33a7dd32"
+    "n90_berlpap_latin_papyri.py": "4c5ae633619a7caedad3b2a8e684820c808b4c51943316cea55e3dba33a7dd32",
+    "n91_mk_wikisource_print.py": "bff6678ad2768a1342b0e5d91ede3e644f9b7bc88669132f219a3905f28df61b"
   }
 }

@@ -3233,9 +3233,11 @@
         ],
         "script": "Cyrl",
         "region": "Europe",
-        "strata": [],
+        "strata": [
+          "N91"
+        ],
         "jan15_priority": false,
-        "lead": "Open: Macedonian Wikisource"
+        "lead": ""
       },
       {
         "id": "sq",
@@ -4724,6 +4726,13 @@
       "language_id": "ko",
       "language_name": "Korean",
       "slot_id": "ko-type-mixed-1923"
+    },
+    "N91": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "mk",
+      "language_name": "Macedonian",
+      "slot_id": "t2-un-mk"
     }
   }
 }

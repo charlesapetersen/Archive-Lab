@@ -4088,3 +4088,15 @@ Pinned CHURRO-DS `cbeaba69` audit (`n90-berlpap-latin-papyri-churro-audit.json`;
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n90_berlpap_latin_papyri.py --metadata <selected_enriched.json> --xml-dir <xml> --img-dir <imgs> --out <stage>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-ancient-n90-berlpap-latin-freeze.md).
+
+## N91 — Macedonian historical print (mk.wikisource Потврдено, 1903)
+
+Thirty-four double-validated (ProofreadPage quality level 4 / `Category:Потврдено`; human editors `Brest` and `Buli`) single-page printed book scans (`1280×1799` px JPEG, `59,257` chars, `220` paragraph lines; `source-pairs.jsonl` SHA-256 `2c1fd8407952d8ef477bcb70670d3d304ffb48fdb3330bf11f85c08547f710b4`, canonical `gt_integrity.draw_digest` `5eb58d11f0586d60406528b3fb48a3b07a31dad456e91942c93ca559c862df2e`) from **Krste Petkov Misirkov**, *За македонцките работи* (Sofia: Печатница на „Либералний Клубъ“, **1903**; Public domain) in authentic 1903 Misirkov Macedonian Cyrillic orthography (`і`/`І`, grave-accented `ѐ`, apostrophe palatalizations `н'`, `г'`, `к'`, `л'`, historical forms like `шчо`, `іет`). Fills the uncovered **Macedonian** (`mk`, `Cyrl`) UN National Tier 2 language gap.
+
+Scans from Wikimedia Commons (`File:За македонските работи - Крсте Петков Мисирков.djvu`, 1664×2339 px master rendered at 1280 px wide, Public domain; `publish_image: false`). Transcriptions from Macedonian Wikisource (`mk.wikisource.org`, `CC BY-SA 4.0`, pinned `Special:PermanentLink` revisions). Deterministic extraction excludes the title page (p. 1), footnotes/complex templates (`p9`, `p10`, `p11`, `p156`), duplicate PDF fragments, 1864 Church Slavonic *Слово за страшниот суд*, and 1939 *Бели мугри* poetry. Strict template allowlist (`nop`, `rule`, `center`, `larger`, `lp`), NFC-normalized. Accidental Latin editor homoglyphs adjacent to Cyrillic (`i`→`і`, `I`→`І`, `o`→`о`, `e`→`е`, `è`→`ѐ`) are normalized to Cyrillic; genuine Latin phrases (`Statu quo`, `Mouvement Macedonien`) are preserved verbatim. Visual spot-checks verified upright alignment, crisp legibility, and verbatim text match on `p002`, `p015`, `p020`, `p038`, and `p043`.
+
+Pinned CHURRO-DS `cbeaba69` audit (`n91-mk-wikisource-churro-audit.json`; 107 shards / 99,491 rows, `0` Macedonian language records, peak RSS `63.64` MB): **0** metadata identifier hits, `3` unrelated text identifier substring hits, **0/2,319** passage anchor hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/561** intra-draw matches (`1` borderline), **0** manifest duplicates; held-out dev/test perceptual skipped (`--skip-heldout-perceptual`, plain `python3` lacks `pyarrow`).
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n91_mk_wikisource_print.py <meta_dir> <out_dir> [--keep]`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-europe-diaspora-n91-mk-wikisource-freeze.md).
