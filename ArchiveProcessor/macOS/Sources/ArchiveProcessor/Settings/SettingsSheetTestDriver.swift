@@ -1720,6 +1720,11 @@ enum SettingsSheetTestDriver {
                                            toggle: { _ in }, query: "Turkish")
             check("Language search renders in \(suffix)",
                   renderedInk(languages, saveAs: "language-search-\(suffix)", dark: dark, native: true) > 200)
+            if let mixedSummary = WritingCatalog.languageGuidanceSummary(for: ["de", "no"]) {
+                check("Language guidance banner renders in \(suffix)",
+                      renderedInk(LanguageGuidanceBanner(summary: mixedSummary).frame(width: 560),
+                                  saveAs: "language-guidance-\(suffix)", dark: dark, native: true) > 200)
+            }
             check("Sidebar card renders in \(suffix)",
                   renderedInk(card.frame(width: 300), saveAs: "onboard-card-\(suffix)", dark: dark) > 250)
         }

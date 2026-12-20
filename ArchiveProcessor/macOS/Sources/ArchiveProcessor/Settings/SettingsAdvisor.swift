@@ -264,7 +264,8 @@ enum SettingsAdvisor {
         SettingsAdvisorIntake.caveats(
             scriptShares: answers.scriptShares, documentKindShares: answers.documentKindShares,
             verticalText: answers.verticalText, diplomaticSpelling: answers.diplomaticSpelling,
-            staysOnMac: answers.staysOnMac, runsAppleVision: runningRouteID == "apple-vision"
+            staysOnMac: answers.staysOnMac, runsAppleVision: runningRouteID == "apple-vision",
+            languages: answers.languages
         )
     }
 

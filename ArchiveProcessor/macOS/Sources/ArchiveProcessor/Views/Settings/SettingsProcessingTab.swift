@@ -103,9 +103,16 @@ struct SettingsProcessingTab: View {
                     !configured.isEmpty {
                 let names = ReaderLanguageSettings.displayNames(for: configured)
                 if !names.isEmpty {
-                    Text("Languages from Setup: \(names.joined(separator: ", "))")
-                        .font(.caption).foregroundStyle(.secondary)
-                        .accessibilityIdentifier("ap.settings.readerLanguages")
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Languages from Setup: \(names.joined(separator: ", "))")
+                            .font(.caption).foregroundStyle(.secondary)
+                            .accessibilityIdentifier("ap.settings.readerLanguages")
+                        if let summary = WritingCatalog.languageGuidanceSummary(for: configured) {
+                            Text(summary.compactNote)
+                                .font(.caption2).foregroundStyle(.secondary)
+                                .accessibilityIdentifier("ap.settings.readerLanguagesGuidance")
+                        }
+                    }
                 }
             }
         }

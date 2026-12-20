@@ -25,7 +25,7 @@ public enum WritingCatalog: String, Sendable {
     private static let languages: [Entry] = {
         let codes = Set(Locale.LanguageCode.isoLanguageCodes.map(\.identifier))
             .union(["akk", "ang", "arc", "cop", "egy", "enm", "frm", "fro", "gez", "goh", "grc",
-                    "jpr", "lzh", "non", "ota", "pal", "peo", "phn", "pra", "sam", "sga", "sux", "syc"])
+                    "jpr", "lzh", "non", "ota", "pal", "peo", "phn", "pra", "sam", "sga", "sux", "syc", "tl"])
             .subtracting(["mis", "mul", "und", "zxx"])
         let aliases = ["fa": "Farsi", "lzh": "Classical Chinese", "ota": "Osmanlı", "gez": "Ge’ez",
                        "bn": "Bangla", "zh": "漢語 汉语"]

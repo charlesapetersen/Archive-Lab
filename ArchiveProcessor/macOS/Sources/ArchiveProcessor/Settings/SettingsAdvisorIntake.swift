@@ -65,8 +65,11 @@ enum SettingsAdvisorIntake {
 
     static func caveats(scriptShares: [CollectionScript: Double], documentKindShares: [String: Double],
                         verticalText: Bool, diplomaticSpelling: Bool, staysOnMac: Bool,
-                        runsAppleVision: Bool) -> [String] {
+                        runsAppleVision: Bool, languages: [String] = []) -> [String] {
         var notes: [String] = []
+        if let languageCaveat = WritingCatalog.languageGuidanceSummary(for: languages)?.caveat {
+            notes.append(languageCaveat)
+        }
         if verticalText {
             notes.append("Check column order on a sample of vertical pages.")
         }
@@ -119,5 +122,56 @@ struct SettingsAdvisorIntakeNotes: View {
         }
         .font(.callout)
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// Surfaces Tier 1 (full scholarly coverage) vs. Tier 2 (basic coverage) language guidance and
+/// confidence levels for the user's selected languages.
+struct LanguageGuidanceBanner: View {
+    let summary: LanguageGuidanceSummary
+    var compact: Bool = false
+
+    private var iconName: String {
+        switch summary.lowestConfidenceTier {
+        case .tier1FullScholarly: "checkmark.seal"
+        case .tier2Basic: "info.circle"
+        case .unbenchmarked: "exclamationmark.triangle"
+        }
+    }
+
+    private var tint: Color {
+        switch summary.lowestConfidenceTier {
+        case .tier1FullScholarly: .accentColor
+        case .tier2Basic: .secondary
+        case .unbenchmarked: .orange
+        }
+    }
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: iconName)
+                .foregroundStyle(tint)
+                .accessibilityHidden(true)
+            if compact {
+                Text(summary.compactNote)
+                    .font(.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(summary.headline)
+                        .font(.callout.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(summary.detail)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, compact ? 7 : 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(tint.opacity(0.09), in: RoundedRectangle(cornerRadius: 8))
+        .accessibilityElement(children: .combine)
     }
 }

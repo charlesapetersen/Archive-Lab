@@ -50,9 +50,15 @@ struct WritingChoices: View {
     @State private var showOthers = false
     let toggle: (String) -> Void
     @State var query = ""
-    @ViewBuilder private func group(_ title: String, items: [WritingCatalog.Entry]) -> some View {
+    @ViewBuilder private func group(_ title: String, subtitle: String? = nil, items: [WritingCatalog.Entry]) -> some View {
         if !items.isEmpty {
-            Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary).padding(.top, 4)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                if let subtitle {
+                    Text(subtitle).font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+            .padding(.top, 6)
             ForEach(items) { item in
                 Toggle(item.name, isOn: Binding(get: { selected.contains(item.id) }, set: { _ in toggle(item.id) }))
                     .toggleStyle(.checkbox).padding(.vertical, 3)
@@ -99,8 +105,16 @@ struct WritingChoices: View {
                         .buttonStyle(.link)
                         .accessibilityIdentifier(id + ".custom")
                     }
-                    group("Measured examples", items: visible.filter { catalog.measured.contains($0.id) })
-                    group("Selectable without guidance", items: visible.filter { !catalog.measured.contains($0.id) })
+                    if catalog == .language {
+                        ForEach(LanguageGuidanceTier.allCases, id: \.self) { tier in
+                            group(tier.pickerSectionTitle,
+                                  subtitle: tier.pickerSectionSubtitle,
+                                  items: visible.filter { WritingCatalog.languageGuidanceTier(for: $0.id) == tier })
+                        }
+                    } else {
+                        group("Measured examples", items: visible.filter { catalog.measured.contains($0.id) })
+                        group("Selectable without guidance", items: visible.filter { !catalog.measured.contains($0.id) })
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
