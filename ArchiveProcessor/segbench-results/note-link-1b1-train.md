@@ -48,10 +48,10 @@ The gap between **contract `IoU >= 0.5` recall (`83.83%` / `82.96%`)** and **lab
 
 - **CrashPlan-backed adapter + receipts (primary + mirror verified):** `~/Models/archive-suite/w52-1b-1-definition-seed-42/` and `/Volumes/Archive Test/Models/archive-suite/w52-1b-1-definition-seed-42/` (`SHA256SUMS`: **16/16 OK** on both).
 - **Archive Test working copy + MLX bundles:** `/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.note-link-def-1b-pack/results/w52-1b-1-definition-seed-42/` and `/Volumes/Archive Test/ArchiveSuite-W52-mlx/note-def-1b1-bc6b91a77097/`.
-- **Personal Google Drive copy:** **1A-1 waived by owner (2026-12-19)**; **1B-1 pending** owner waiver or signed-in Drive mount.
+- **Personal Google Drive copy:** **1A-1 waived by owner (2026-12-19)**; **1B-1 waived by owner (2026-12-19, `W52.note-link-colab-1a1-and-1b-owner-ok` Option A)** — both are checksum-verified in both CrashPlan-backed local zones.
 
-## Open Checks Before Closeout / `1B-2`
+## Closeout & Handoff to `1B-2`
 
 1. ~~Pixel-inspect `8cbd7d5e22a9` and `b726e96a4210`.~~ **Done (checkpoint 37):** `b726e96a4210` is a confirmed teacher typo (`"95"` vs printed `45.`); `8cbd7d5e22a9` is a confirmed genuine FP on a frontmatter numbered book-series list (`13.–16.`) with no page header.
-2. **Owner decision (`W52.note-link-colab-1a1-and-1b-owner-ok`):** Decide whether to adopt `IoU >= 0.3` / `vIoU >= 0.5` + exact label (`95.5% / 94.4%` recall, `0.00%` adjudicated wrong relabels, `1/80` frontmatter series-list HN FP) before `1B-2`, or keep strict `IoU >= 0.5` (`83.8%` recall) and tighten opening-word guidance; and confirm waiving personal Google Drive copy for 1B-1 (already checksum-verified in both CrashPlan-backed local zones, like 1A-1).
-3. Run 6+1 & sealed-shelf replay on the chosen 1B-1 bundle once the owner confirms the bar.
+2. ~~Owner decision (`W52.note-link-colab-1a1-and-1b-owner-ok`).~~ **Done (`9c7596ac7`, 2026-12-19, Option A for both):** Relax the `1B` contract bar to `IoU >= 0.3` / `vIoU >= 0.5` + exact label (`95.48%` / `94.43%` 4-bit recall, `0.000%` adjudicated wrong relabels), accept the `1/80` frontmatter series-list HN FP, and waive the personal Google Drive copy for `1B-1` (matching `1A-1`).
+3. **Carry-forward:** 6+1 & sealed-shelf replay on the chosen 1B-1/1B-2 bundle proceeds under `W52.note-link-def-reader-1b2-1b3` (once the v3 sealed shelf is built) and the `0 CU` Mac `1A-1` vs. frozen `v2` non-symbol head-to-head runs under `W52.note-link-vlm-v3-mac-eval`.
