@@ -1,0 +1,4729 @@
+{
+  "schema_version": 1,
+  "horizon_date": "2027-01-15",
+  "created_date": "2026-12-20",
+  "authority": "execution-plans/bench-expand-goals-plan.md",
+  "policy": {
+    "effort_split": {
+      "tier1": 0.7,
+      "tier2": 0.15,
+      "tier3": 0.15
+    },
+    "rollover_order": [
+      "1.a",
+      "1.b",
+      "2",
+      "3"
+    ],
+    "primary_axis": "handwriting_vs_type",
+    "saturation_nes_threshold": 0.94,
+    "hard_script_nes_threshold": 0.5,
+    "freeze_throttle_on_local_lag": false,
+    "standing_cloud_readers": [
+      "Gemini Helium (Low)",
+      "Gemini 4 Hydrogen (Low)"
+    ],
+    "cloud_eow_readers": {
+      "claude": {
+        "models": [
+          "Claude Sonnet 5.5",
+          "Claude Haiku"
+        ],
+        "policy": "final-24h subscription cycle spend-down; prioritize weak-Gemini strata and Tier 1 gaps"
+      },
+      "codex": {
+        "models": [
+          "GPT-6.2 Sol (low)"
+        ],
+        "policy": "final-24h subscription cycle spend-down; prioritize weak-Gemini strata and Tier 1 gaps"
+      }
+    },
+    "exclusions": {
+      "tables_ledgers_forms": "deferred_to_2.0",
+      "showcase_mini_archives": "W52.bench-expand-showcase deferred behind W50.v2-release",
+      "withdrawn_strata": [
+        "N70"
+      ]
+    }
+  },
+  "tier1": {
+    "description": "Major scholarly languages — complete Tier 1.a (18 core) first, then roll automatically into Tier 1.b (9 owner-specified + 12 recommended scholarly).",
+    "languages": [
+      {
+        "id": "en",
+        "name": "English",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe",
+          "North America",
+          "Oceania",
+          "Africa"
+        ],
+        "jan15_target_slots": 6,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Type is saturated (E1 0.997, E2 0.983, E3 0.957); only degraded government typescripts (E15) and 19c cursive diaries/letters (L19, L21) show headroom."
+        },
+        "material_strategy": "Type is largely saturated across clean/letterpress print; prioritize diverse cursive handwriting (colonial/field/letterbook) and degraded typescripts over adding more clean books.",
+        "slots": [
+          {
+            "slot_id": "en-type-em-print",
+            "title": "Early modern & 18c–19c letterpress print",
+            "modality": "type",
+            "format_note": "pamphlets & ephemera",
+            "script": "Latn",
+            "period": "1650–1820",
+            "strata": [
+              "E1",
+              "E2"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.98–0.997)."
+          },
+          {
+            "slot_id": "en-type-news",
+            "title": "Historical English newspaper",
+            "modality": "type",
+            "format_note": "newspaper",
+            "script": "Latn",
+            "period": "19c–20c",
+            "strata": [
+              "L9"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Baseline NewsBench newspaper (15 pp)."
+          },
+          {
+            "slot_id": "en-type-ts",
+            "title": "Degraded 20c government typescripts",
+            "modality": "type",
+            "format_note": "typescript",
+            "script": "Latn",
+            "period": "1942–1975",
+            "strata": [
+              "L3",
+              "E3",
+              "E15"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "E15 shows Helium/Sol gap (0.786 vs 0.955); no more clean typescripts needed."
+          },
+          {
+            "slot_id": "en-hw-us-18c-19c",
+            "title": "18c–19c British & US correspondence/diaries",
+            "modality": "handwriting",
+            "format_note": "letters & diaries",
+            "script": "Latn",
+            "period": "1760–1900",
+            "strata": [
+              "L1",
+              "L2"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Baseline Bentham + By the People."
+          },
+          {
+            "slot_id": "en-hw-global-19c",
+            "title": "19c colonial/field cursive (Africa & Australia)",
+            "modality": "handwriting",
+            "format_note": "field diary & letterbook",
+            "script": "Latn",
+            "period": "1820–1880",
+            "strata": [
+              "L19",
+              "L21"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Hard cursive headroom (L19 0.750, L21 0.482 Helium vs 0.936 Sol)."
+          },
+          {
+            "slot_id": "en-hw-medieval-oe",
+            "title": "Medieval / Old English Latin-vernacular codex",
+            "modality": "handwriting",
+            "format_note": "parchment codex",
+            "script": "Latn",
+            "period": "10c CE",
+            "strata": [
+              "N68"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Cross-referenced with Latin."
+          },
+          {
+            "slot_id": "en-legacy-ledger",
+            "title": "Legacy baseline ledger (Freedmen's Bureau)",
+            "modality": "handwriting",
+            "format_note": "ledger (legacy baseline only)",
+            "script": "Latn",
+            "period": "1860s",
+            "strata": [
+              "L4"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Retained as baseline; new ledgers/forms/tables deferred to 2.0."
+          }
+        ]
+      },
+      {
+        "id": "de",
+        "name": "German",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe"
+        ],
+        "jan15_target_slots": 5,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Antiqua & typescripts saturated; Kurrent/18c MSS retain handwriting headroom."
+        },
+        "material_strategy": "Fraktur/early print (L8) and 20c Antiqua/typescripts (E5, E20) are well covered; focus open capacity on 19c/20c Fraktur newspaper or early-modern Kurrent diversity.",
+        "slots": [
+          {
+            "slot_id": "de-type-early-fraktur",
+            "title": "Early modern Fraktur/Schwabacher print (16c)",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1500–1600",
+            "strata": [
+              "L8"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Baseline OCR-D 1548."
+          },
+          {
+            "slot_id": "de-type-antiqua",
+            "title": "19c Antiqua literary/scholarly print",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1850–1900",
+            "strata": [
+              "E5"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.987)."
+          },
+          {
+            "slot_id": "de-type-ts",
+            "title": "Mid-20c archival typescripts",
+            "modality": "type",
+            "format_note": "typescript",
+            "script": "Latn",
+            "period": "1938–1946",
+            "strata": [
+              "E20"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.969)."
+          },
+          {
+            "slot_id": "de-hw-medieval",
+            "title": "Medieval German/Latin charter",
+            "modality": "handwriting",
+            "format_note": "charter",
+            "script": "Latn",
+            "period": "1315",
+            "strata": [
+              "L7"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Baseline Königsfelden."
+          },
+          {
+            "slot_id": "de-hw-kurrent",
+            "title": "18c–19c Kurrent / German cursive manuscripts",
+            "modality": "handwriting",
+            "format_note": "correspondence & MSS",
+            "script": "Latn",
+            "period": "1700–1880",
+            "strata": [
+              "L6",
+              "L46"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Kurrent + FonDossier 18c MSS."
+          },
+          {
+            "slot_id": "de-type-fraktur-news",
+            "title": "19c–20c Fraktur newspaper (multi-column)",
+            "modality": "type",
+            "format_note": "newspaper",
+            "script": "Latn",
+            "period": "1870–1935",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Deutsches Zeitungsportal / Austrian Newspapers (ANNO) or OCR-D Fraktur newspapers with human GT",
+            "notes": "Only genuine remaining German type diversity gap (dense Fraktur newspaper vs 1548 book)."
+          }
+        ]
+      },
+      {
+        "id": "fr",
+        "name": "French",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe",
+          "North America",
+          "Africa"
+        ],
+        "jan15_target_slots": 5,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Modern print/newspaper saturated (E4 0.984, E28 0.977); WWI handwriting (E19 0.742) shows meaningful headroom."
+        },
+        "material_strategy": "French print & newspaper are saturated; complete coverage with 18c–19c print/handwriting diversity (esp. early modern/Ancien Régime handwriting) without adding more 20c novels.",
+        "slots": [
+          {
+            "slot_id": "fr-type-book-20c",
+            "title": "19c–20c literary print",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1900–1950",
+            "strata": [
+              "E4",
+              "E24"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.935–0.984)."
+          },
+          {
+            "slot_id": "fr-type-news",
+            "title": "20c French multi-column newspaper",
+            "modality": "type",
+            "format_note": "newspaper",
+            "script": "Latn",
+            "period": "1900–1940",
+            "strata": [
+              "E28"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.977)."
+          },
+          {
+            "slot_id": "fr-hw-wwi",
+            "title": "Modern cursive correspondence (WWI dispatches)",
+            "modality": "handwriting",
+            "format_note": "letters & dispatches",
+            "script": "Latn",
+            "period": "1898–1918",
+            "strata": [
+              "E19"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Headroom (0.742)."
+          },
+          {
+            "slot_id": "fr-hw-early-modern",
+            "title": "16c–18c French archival handwriting (secrétaire/bâtarde)",
+            "modality": "handwriting",
+            "format_note": "testaments & archival MSS",
+            "script": "Latn",
+            "period": "1500–1789",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: CREMMA / eScriptorium medieval & early-modern French testaments (e.g. e19_cremma_testaments.py) or Gallica/BNF verified transcripts",
+            "notes": "Important paleographic hand distinct from modern cursive."
+          },
+          {
+            "slot_id": "fr-type-bilingual-am",
+            "title": "Early modern French colonial/ethnographic print",
+            "modality": "type",
+            "format_note": "bilingual book",
+            "script": "Latn",
+            "period": "1632–1865",
+            "strata": [
+              "L43"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Cross-ref Wendat/French."
+          }
+        ]
+      },
+      {
+        "id": "es",
+        "name": "Spanish",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe",
+          "South America",
+          "North America"
+        ],
+        "jan15_target_slots": 4,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "19c print saturated (E23 0.973, L13 0.974); colonial/19c handwriting retains headroom (L33 0.737, L12 0.863)."
+        },
+        "material_strategy": "Type is saturated across Spain & Latin America; keep focus on colonial procesal/cortesana paleography if adding one more hand.",
+        "slots": [
+          {
+            "slot_id": "es-type-19c",
+            "title": "19c Spanish & Latin American print/periodicals",
+            "modality": "type",
+            "format_note": "books & scientific periodical",
+            "script": "Latn",
+            "period": "1800–1900",
+            "strata": [
+              "E23",
+              "L13"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.973–0.974)."
+          },
+          {
+            "slot_id": "es-hw-colonial",
+            "title": "17c Spanish colonial manuscript (cortesana/humanística)",
+            "modality": "handwriting",
+            "format_note": "archival manuscript",
+            "script": "Latn",
+            "period": "1600–1700",
+            "strata": [
+              "L33"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Good headroom (0.737)."
+          },
+          {
+            "slot_id": "es-hw-19c-latam",
+            "title": "19c Latin American cursive letters",
+            "modality": "handwriting",
+            "format_note": "correspondence",
+            "script": "Latn",
+            "period": "1840–1900",
+            "strata": [
+              "L12"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "CorColombia Ospina letters (0.863)."
+          },
+          {
+            "slot_id": "es-type-em-golden",
+            "title": "16c–17c Golden Age printed book (long-s/ligatures)",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1550–1700",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Biblioteca Nacional de España / IMPACT-es / e23_fondue_es_print early-modern Spanish print",
+            "notes": "Covers pre-reform orthography and early typefaces."
+          }
+        ]
+      },
+      {
+        "id": "it",
+        "name": "Italian",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe"
+        ],
+        "jan15_target_slots": 4,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "20c print saturated (E25 0.979); Renaissance handwriting already strong (E21 0.907)."
+        },
+        "material_strategy": "Modern print saturated and Renaissance chancery covered; add one pre-1800 printed book or 19c newspaper only if spare Tier 1.a capacity, otherwise treat near-complete.",
+        "slots": [
+          {
+            "slot_id": "it-type-20c",
+            "title": "20c Italian archival/literary print",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1900–1950",
+            "strata": [
+              "E25"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.979)."
+          },
+          {
+            "slot_id": "it-hw-renaissance",
+            "title": "14c–16c Renaissance Italian manuscripts",
+            "modality": "handwriting",
+            "format_note": "archival/chancery MSS",
+            "script": "Latn",
+            "period": "1300–1600",
+            "strata": [
+              "E21"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "HTRomance Italian (0.907)."
+          },
+          {
+            "slot_id": "it-type-19c-news",
+            "title": "19c Italian newspaper or pre-unification print",
+            "modality": "type",
+            "format_note": "newspaper / early print",
+            "script": "Latn",
+            "period": "1700–1900",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Wikisource IT ProofreadPage / Europeana Newspapers verified Italian imprints",
+            "notes": "Closes type era diversity gap."
+          },
+          {
+            "slot_id": "it-hw-19c",
+            "title": "19c Italian private correspondence/diaries",
+            "modality": "handwriting",
+            "format_note": "letters/diaries",
+            "script": "Latn",
+            "period": "1800–1900",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Italian Wikisource / archival HTR (e.g. Transkribus open sets / Zenodo Italian cursive)",
+            "notes": "Modern cursive distinct from Renaissance hand."
+          }
+        ]
+      },
+      {
+        "id": "la",
+        "name": "Latin",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe"
+        ],
+        "jan15_target_slots": 5,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Caroline/medieval MSS range 0.68–0.83; Neo-Latin 16c print needs scoring."
+        },
+        "material_strategy": "Richly covered across medieval hands (Caroline, Gothic/charter, Catalan notarial, Anglo-Saxon bilingual) and 16c Neo-Latin print. One more classical/humanistic manuscript or early printed incunable completes Tier 1.a.",
+        "slots": [
+          {
+            "slot_id": "la-hw-caroline",
+            "title": "9c–10c Caroline Minuscule codices",
+            "modality": "handwriting",
+            "format_note": "parchment codex",
+            "script": "Latn",
+            "period": "800–1000 CE",
+            "strata": [
+              "N58",
+              "N62",
+              "N78"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Strong coverage (0.81–0.83)."
+          },
+          {
+            "slot_id": "la-hw-insular-bilingual",
+            "title": "10c monastic Latin / Old English codex",
+            "modality": "handwriting",
+            "format_note": "parchment codex",
+            "script": "Latn",
+            "period": "900–1000 CE",
+            "strata": [
+              "N68"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.822."
+          },
+          {
+            "slot_id": "la-hw-high-med",
+            "title": "13c–15c Gothic & notarial parchment MSS",
+            "modality": "handwriting",
+            "format_note": "codex & notarial MSS",
+            "script": "Latn",
+            "period": "1200–1500",
+            "strata": [
+              "L5",
+              "N63"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "N63 at 0.683 (abbreviation-heavy notarial hand)."
+          },
+          {
+            "slot_id": "la-type-neolatin",
+            "title": "16c Neo-Latin printed book (abbreviations/ligatures)",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1500–1600",
+            "strata": [
+              "L45"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "FonDossier 16c Latin print."
+          },
+          {
+            "slot_id": "la-hw-uncial-late-ant",
+            "title": "Late antique uncial / half-uncial Latin MS",
+            "modality": "handwriting",
+            "format_note": "parchment codex",
+            "script": "Latn",
+            "period": "400–800 CE",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: e-codices / BNF Gallica / Vatican DigiVatLib (non-scriptural) + clickthrough if needed",
+            "notes": "Fills pre-Caroline hand if feasible."
+          }
+        ]
+      },
+      {
+        "id": "el",
+        "name": "Greek (Ancient / Byzantine / Modern)",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Grek"
+        ],
+        "regions": [
+          "Europe",
+          "North Africa",
+          "Western Asia"
+        ],
+        "jan15_target_slots": 5,
+        "hard_script_stop_rule": {
+          "triggered": true,
+          "note": "Documentary Greek papyri (N57 0.112, N84 0.093) are demonstrably hard; STOP adding papyrus strata."
+        },
+        "material_strategy": "HARD-SCRIPT STOP on documentary papyri (already proven hard at 0.09–0.11). Polytonic modern print (E8 0.974) is saturated; Byzantine minuscule (N3, N73 0.404) is covered. Only gap worth adding is 19c–20c Modern Greek monotonic/demotic newspaper or early-modern Venice Greek print.",
+        "slots": [
+          {
+            "slot_id": "el-type-polytonic",
+            "title": "19c–20c polytonic Greek printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Grek",
+            "period": "1850–1930",
+            "strata": [
+              "E8"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.974)."
+          },
+          {
+            "slot_id": "el-hw-byz-min",
+            "title": "Byzantine & post-Byzantine Greek minuscule MSS",
+            "modality": "handwriting",
+            "format_note": "codex",
+            "script": "Grek",
+            "period": "900–1550 CE",
+            "strata": [
+              "N3",
+              "N73"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "N73 at 0.404."
+          },
+          {
+            "slot_id": "el-hw-papyri-hellenistic",
+            "title": "Hellenistic documentary Greek papyri (HARD STOP)",
+            "modality": "handwriting",
+            "format_note": "papyrus",
+            "script": "Grek",
+            "period": "300–1 BCE",
+            "strata": [
+              "N57",
+              "N84"
+            ],
+            "status_hint": "hard_stop",
+            "lead": "",
+            "notes": "Hard-script stop: N57=0.112, N84=0.093. Do not add more papyri."
+          },
+          {
+            "slot_id": "el-type-modern-news",
+            "title": "20c Modern Greek newspaper (Katharevousa/Demotic)",
+            "modality": "type",
+            "format_note": "newspaper",
+            "script": "Grek",
+            "period": "1920–1985",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Greek Wikisource / National Library of Greece digital newspaper archive (human-verified subset)",
+            "notes": "Only worthwhile remaining Greek slot."
+          }
+        ]
+      },
+      {
+        "id": "ru",
+        "name": "Russian",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Cyrl",
+          "Cyrs"
+        ],
+        "regions": [
+          "Europe",
+          "Central & North Asia"
+        ],
+        "jan15_target_slots": 5,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Pre-reform print & 1870 periodical saturated (E7 0.971, N80 0.962); skoropis/cursive retains headroom."
+        },
+        "material_strategy": "Pre-reform print and 19c periodical are saturated; prioritize 18c–19c cursive correspondence (distinct from Peter I skoropis N2) and Church Slavonic/early-modern print if available.",
+        "slots": [
+          {
+            "slot_id": "ru-type-prereform",
+            "title": "19c pre-reform Cyrillic printed book & periodical",
+            "modality": "type",
+            "format_note": "book & periodical",
+            "script": "Cyrl",
+            "period": "1850–1917",
+            "strata": [
+              "E7",
+              "N80"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.96–0.97)."
+          },
+          {
+            "slot_id": "ru-hw-18c-skoropis",
+            "title": "18c Russian skoropis / Petrine manuscripts",
+            "modality": "handwriting",
+            "format_note": "archival MSS",
+            "script": "Cyrl",
+            "period": "1700–1800",
+            "strata": [
+              "N2"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Baseline Digital Peter."
+          },
+          {
+            "slot_id": "ru-hw-ocs",
+            "title": "Medieval Old Church Slavonic parchment MS",
+            "modality": "handwriting",
+            "format_note": "parchment codex",
+            "script": "Cyrs",
+            "period": "10c–11c CE",
+            "strata": [
+              "N35"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Codex Suprasliensis (0.880; caveat retained)."
+          },
+          {
+            "slot_id": "ru-hw-19c-cursive",
+            "title": "19c–early 20c Russian civil cursive letters",
+            "modality": "handwriting",
+            "format_note": "letters/diaries",
+            "script": "Cyrl",
+            "period": "1820–1920",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Prozhito / Russian archival HTR open datasets (Zenodo/HF) with verified transcripts",
+            "notes": "Bridges gap between 18c skoropis and modern print."
+          },
+          {
+            "slot_id": "ru-type-modern-post1918",
+            "title": "Post-1918 Soviet-era degraded print/typescript",
+            "modality": "type",
+            "format_note": "periodical / typescript",
+            "script": "Cyrl",
+            "period": "1920–1975",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Russian Wikisource ProofreadPage post-1918 or open archival typescripts",
+            "notes": "Lower priority than 19c cursive."
+          }
+        ]
+      },
+      {
+        "id": "ar",
+        "name": "Arabic",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Arab"
+        ],
+        "regions": [
+          "Middle East",
+          "North Africa"
+        ],
+        "jan15_target_slots": 6,
+        "hard_script_stop_rule": {
+          "triggered": true,
+          "note": "8c Arabic papyrus (N87 0.266) and Genizah cursive (N59 0.313) are demonstrably hard; STOP adding papyrus/Genizah documentary hands."
+        },
+        "material_strategy": "Strongest coverage in non-Latin scripts across papyrus, Genizah, Christian Arabic MSS, Maghrebi, Levantine, poetry, and modern monographs. Hard-stop on papyrus/Genizah; only add Ottoman/Bulaq lithograph print or modern newspaper if spare capacity.",
+        "slots": [
+          {
+            "slot_id": "ar-type-book",
+            "title": "Early 20c–modern printed Arabic book & monograph",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Arab",
+            "period": "1900–1990",
+            "strata": [
+              "E6",
+              "N49"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.957–0.994)."
+          },
+          {
+            "slot_id": "ar-type-poetry",
+            "title": "20c Arabic vocalized poetry print",
+            "modality": "type",
+            "format_note": "poetry book",
+            "script": "Arab",
+            "period": "1900–1970",
+            "strata": [
+              "N44"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.856 (diacritics/hemistichs)."
+          },
+          {
+            "slot_id": "ar-hw-levant-modern",
+            "title": "19c–20c Levantine & historical cursive MSS",
+            "modality": "handwriting",
+            "format_note": "archival MSS",
+            "script": "Arab",
+            "period": "1800–2000",
+            "strata": [
+              "N1",
+              "N53"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "N53 at 0.758."
+          },
+          {
+            "slot_id": "ar-hw-maghrebi",
+            "title": "18c Maghrebi Arabic scholarly treatise",
+            "modality": "handwriting",
+            "format_note": "manuscript treatise",
+            "script": "Arab",
+            "period": "1700–1800",
+            "strata": [
+              "N40"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.885 (distinct Maghrebi letterforms)."
+          },
+          {
+            "slot_id": "ar-hw-christian-ms",
+            "title": "Medieval & early modern Christian Arabic MSS",
+            "modality": "handwriting",
+            "format_note": "hagiographical codices",
+            "script": "Arab",
+            "period": "1200–1800",
+            "strata": [
+              "N69",
+              "N81"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.902–0.909."
+          },
+          {
+            "slot_id": "ar-hw-papyrus-genizah",
+            "title": "Early Arabic papyrus & Fustat Genizah (HARD STOP)",
+            "modality": "handwriting",
+            "format_note": "papyrus & documentary paper",
+            "script": "Arab",
+            "period": "700–1200 CE",
+            "strata": [
+              "N59",
+              "N87"
+            ],
+            "status_hint": "hard_stop",
+            "lead": "",
+            "notes": "Hard-script stop: N59=0.313, N87=0.266. Do not add more."
+          },
+          {
+            "slot_id": "ar-type-bulaq-litho",
+            "title": "19c Bulaq / lithographed Arabic print",
+            "modality": "type",
+            "format_note": "lithograph / early press",
+            "script": "Arab",
+            "period": "1820–1895",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: OpenITI / Arabic Wikisource / BNF Gallica early Arabic imprints (human-verified)",
+            "notes": "Genuine typeface diversity vs modern Naskh."
+          }
+        ]
+      },
+      {
+        "id": "he",
+        "name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Hebr"
+        ],
+        "regions": [
+          "Middle East",
+          "Europe",
+          "North Africa"
+        ],
+        "jan15_target_slots": 5,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Print saturated (E9 0.959); early-modern cursive (N55 0.417) and Genizah Judaeo-Arabic (N51 0.584) have headroom."
+        },
+        "material_strategy": "Square print is covered; Rashi script print is the key unrepresented Jewish print tradition. Do not pile more Genizah fragments onto N51/N64.",
+        "slots": [
+          {
+            "slot_id": "he-type-square",
+            "title": "19c printed Hebrew book (square script)",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Hebr",
+            "period": "1850–1910",
+            "strata": [
+              "E9"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.959)."
+          },
+          {
+            "slot_id": "he-hw-medieval",
+            "title": "Medieval Hebrew codex & Genizah Aramaic/Hebrew",
+            "modality": "handwriting",
+            "format_note": "codex & Genizah",
+            "script": "Hebr",
+            "period": "1000–1500",
+            "strata": [
+              "N4",
+              "N64"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "N64 at 0.625."
+          },
+          {
+            "slot_id": "he-hw-judaeo-arabic",
+            "title": "Medieval Judaeo-Arabic documentary Genizah",
+            "modality": "handwriting",
+            "format_note": "documentary paper",
+            "script": "Hebr",
+            "period": "1000–1300",
+            "strata": [
+              "N51"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.584."
+          },
+          {
+            "slot_id": "he-hw-em-cursive",
+            "title": "Early modern cursive Hebrew (17c)",
+            "modality": "handwriting",
+            "format_note": "archival cursive",
+            "script": "Hebr",
+            "period": "1600–1700",
+            "strata": [
+              "N55"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.417 (hard cursive headroom)."
+          },
+          {
+            "slot_id": "he-type-rashi",
+            "title": "Early modern / 19c Rashi script commentary print",
+            "modality": "type",
+            "format_note": "printed commentary",
+            "script": "Hebr",
+            "period": "1550–1900",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Dicta / Historical Jewish Press / Sefaria facsimiles with human-verified transcription",
+            "notes": "Major distinct Jewish typeface not yet covered."
+          }
+        ]
+      },
+      {
+        "id": "zh",
+        "name": "Chinese (Classical / Modern)",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Hans",
+          "Hant",
+          "Hani"
+        ],
+        "regions": [
+          "East Asia"
+        ],
+        "jan15_target_slots": 5,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Modern Simplified saturated (N5); vertical Traditional Republic-era gazette (E12 0.742) shows headroom."
+        },
+        "material_strategy": "Both modern Simplified and 1912 Traditional gazette exist, plus Sino-Vietnamese Chữ Nôm (N65). Major remaining traditions are woodblock (Ming/Qing) and cursive/semi-cursive handwriting.",
+        "slots": [
+          {
+            "slot_id": "zh-type-modern-hans",
+            "title": "Modern Simplified Chinese print",
+            "modality": "type",
+            "format_note": "printed book/article",
+            "script": "Hans",
+            "period": "1960–2020",
+            "strata": [
+              "N5"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Baseline OmniDocBench."
+          },
+          {
+            "slot_id": "zh-type-trad-vertical",
+            "title": "Early 20c Traditional vertical print / gazette",
+            "modality": "type",
+            "format_note": "vertical gazette",
+            "script": "Hant",
+            "period": "1900–1935",
+            "strata": [
+              "E12"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.742 (vertical reading order + Traditional glyphs)."
+          },
+          {
+            "slot_id": "zh-type-woodblock",
+            "title": "Ming/Qing woodblock classical Chinese (xylograph)",
+            "modality": "type",
+            "format_note": "woodblock print",
+            "script": "Hant",
+            "period": "1550–1900",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Kanseki Repository / CText / Wikisource ZH verified woodblock editions (e.g. Ming/Qing encyclopedias or histories)",
+            "notes": "Distinct printing tradition from movable metal type."
+          },
+          {
+            "slot_id": "zh-hw-xingshu",
+            "title": "Qing/Republican semi-cursive Chinese manuscript/letters",
+            "modality": "handwriting",
+            "format_note": "letters/diaries",
+            "script": "Hant",
+            "period": "1800–1940",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Academia Sinica / Harvard Yenching / HF Chinese-HTR verified handwriting sets",
+            "notes": "High scholarly demand for vertical cursive reading."
+          },
+          {
+            "slot_id": "zh-type-nom-neighbor",
+            "title": "Literary Chinese / Chữ Nôm bilingual print",
+            "modality": "type",
+            "format_note": "bilingual woodblock/print",
+            "script": "Hani",
+            "period": "1800–1920",
+            "strata": [
+              "N65"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Cross-ref Vietnamese Chữ Nôm (0.610)."
+          }
+        ]
+      },
+      {
+        "id": "ja",
+        "name": "Japanese",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Jpan"
+        ],
+        "regions": [
+          "East Asia"
+        ],
+        "jan15_target_slots": 5,
+        "hard_script_stop_rule": {
+          "triggered": true,
+          "note": "Edo kuzushiji manuscript (E13 0.303 Helium / 0.531 Sol) is demonstrably hard; do not add more kuzushiji just to prove difficulty."
+        },
+        "material_strategy": "Meiji vertical book (N7 0.952) and early-20c newspaper (E18 0.861) are strong. Hard-script stop on more Edo kuzushiji; optionally add one postwar horizontal/modern print or woodblock print (Edo/Meiji furigana) if spare Tier 1.a capacity.",
+        "slots": [
+          {
+            "slot_id": "ja-type-meiji-book",
+            "title": "Meiji vertical movable-type book (kyūjitai)",
+            "modality": "type",
+            "format_note": "vertical book",
+            "script": "Jpan",
+            "period": "1890–1915",
+            "strata": [
+              "N7"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Strong (0.952)."
+          },
+          {
+            "slot_id": "ja-type-news",
+            "title": "Early 20c Japanese printed newspaper",
+            "modality": "type",
+            "format_note": "newspaper",
+            "script": "Jpan",
+            "period": "1900–1930",
+            "strata": [
+              "E18"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.861 (ruby/furigana + vertical columns)."
+          },
+          {
+            "slot_id": "ja-hw-kuzushiji",
+            "title": "Edo-period kuzushiji manuscript (HARD STOP)",
+            "modality": "handwriting",
+            "format_note": "brush manuscript",
+            "script": "Jpan",
+            "period": "1800–1868",
+            "strata": [
+              "E13"
+            ],
+            "status_hint": "hard_stop",
+            "lead": "",
+            "notes": "Hard-script stop: E13=0.303 Helium / 0.531 Sol. Do not add more kuzushiji."
+          },
+          {
+            "slot_id": "ja-type-woodblock-kana",
+            "title": "Edo/early-Meiji woodblock print with furigana/hentaigana",
+            "modality": "type",
+            "format_note": "woodblock print",
+            "script": "Jpan",
+            "period": "1750–1880",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: NDL / CODH KuroNet / Japanese Wikisource verified Edo woodblock",
+            "notes": "Distinct print tradition from Meiji movable type."
+          }
+        ]
+      },
+      {
+        "id": "fa",
+        "name": "Persian",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Arab",
+          "Aran"
+        ],
+        "regions": [
+          "Western Asia",
+          "Central & South Asia"
+        ],
+        "jan15_target_slots": 4,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Qajar Shikasta Nastaliq (N8 0.934) is surprisingly strong; printed Naskh & lithograph are still missing."
+        },
+        "material_strategy": "We already have a strong Qajar Shikasta Nastaliq manuscript (N8); the biggest Persian gaps are printed/lithographed Qajar-era Persian books and modern Persian Naskh print/newspaper.",
+        "slots": [
+          {
+            "slot_id": "fa-hw-qajar",
+            "title": "Qajar Shikasta Nastaliq manuscript",
+            "modality": "handwriting",
+            "format_note": "archival manuscript",
+            "script": "Arab",
+            "period": "1800–1900",
+            "strata": [
+              "N8"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Strong (0.934 Helium / 0.873 Sol)."
+          },
+          {
+            "slot_id": "fa-type-litho-qajar",
+            "title": "19c–early 20c Persian lithograph or early press",
+            "modality": "type",
+            "format_note": "lithograph / newspaper",
+            "script": "Arab",
+            "period": "1850–1925",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Princeton/Harvard Persian Digital Library / OpenITI / Qajar Women's Worlds (verify human GT)",
+            "notes": "Distinct Persian print tradition."
+          },
+          {
+            "slot_id": "fa-type-modern-naskh",
+            "title": "20c printed Persian book (Naskh/Zar font)",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Arab",
+            "period": "1920–1990",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Persian Wikisource (fa.wikisource) ProofreadPage or OpenITI Persian verified print",
+            "notes": "Essential baseline Persian type stratum."
+          },
+          {
+            "slot_id": "fa-hw-classical-nastaliq",
+            "title": "Pre-Qajar classical Nastaliq manuscript",
+            "modality": "handwriting",
+            "format_note": "literary/historical codex",
+            "script": "Arab",
+            "period": "1450–1750",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: BNF / Bodleian / Cambridge Digital Library Persian MSS + clickthrough",
+            "notes": "Lower priority than Persian type."
+          }
+        ]
+      },
+      {
+        "id": "tr",
+        "name": "Ottoman / Turkish",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Arab",
+          "Latn"
+        ],
+        "regions": [
+          "Western Asia",
+          "Europe"
+        ],
+        "jan15_target_slots": 4,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Republican Latin print (L36 0.982) is saturated; Ottoman Arabic-script print & rika/siyakat handwriting are completely open!"
+        },
+        "material_strategy": "Latin-script Republican Turkish is saturated (L36). The critical scholarly gap is **Ottoman Turkish in Arabic script** — both movable-type print (Müteferrika/19c–1928) and handwritten rika/divani/defter documents.",
+        "slots": [
+          {
+            "slot_id": "tr-type-latn-rep",
+            "title": "Early Republican Latin-script Turkish print",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1928–1950",
+            "strata": [
+              "L36"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.982)."
+          },
+          {
+            "slot_id": "tr-type-ottoman-print",
+            "title": "Ottoman Turkish Arabic-script print (pre-1928)",
+            "modality": "type",
+            "format_note": "book / periodical",
+            "script": "Arab",
+            "period": "1830–1928",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Ottoman Turkish Wikisource / SALT Research / OpenITI / HathiTrust verified Ottoman texts",
+            "notes": "Top Tier 1.a gap for Turkish studies."
+          },
+          {
+            "slot_id": "tr-hw-ottoman-rika",
+            "title": "Ottoman Turkish handwritten rika/divani manuscript",
+            "modality": "handwriting",
+            "format_note": "archival letters / MSS",
+            "script": "Arab",
+            "period": "1800–1928",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Ottoman HTR datasets (Zenodo/HF) / Austrian National Library / clickthrough",
+            "notes": "Essential distinct hand from modern Arabic."
+          },
+          {
+            "slot_id": "tr-type-latn-news",
+            "title": "Mid-20c Turkish newspaper (Latin script)",
+            "modality": "type",
+            "format_note": "newspaper",
+            "script": "Latn",
+            "period": "1935–1980",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Gaste Arşivi / Turkish Wikisource verified newspaper",
+            "notes": "Lower priority than Ottoman Arabic script."
+          }
+        ]
+      },
+      {
+        "id": "bn",
+        "name": "Bengali",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Beng"
+        ],
+        "regions": [
+          "South Asia"
+        ],
+        "jan15_target_slots": 3,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "19c didactic print (N11 0.984) is saturated; Bengali handwriting & historical newspaper remain open."
+        },
+        "material_strategy": "Bengali book print is saturated (N11 0.984); prioritize **handwritten Bengali** (19c–20c letters/MSS) and optionally a Bengali newspaper/periodical with dense conjuncts.",
+        "slots": [
+          {
+            "slot_id": "bn-type-19c-book",
+            "title": "19c–early 20c Bengali printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Beng",
+            "period": "1870–1920",
+            "strata": [
+              "N11"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.984)."
+          },
+          {
+            "slot_id": "bn-hw-manuscript",
+            "title": "19c–20c Bengali handwritten manuscript/letters",
+            "modality": "handwriting",
+            "format_note": "manuscript / letters",
+            "script": "Beng",
+            "period": "1850–1950",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Bangla HTR open datasets / British Library EAP / Bichitra Tagore Archive (check human GT)",
+            "notes": "Top Bengali gap since print is saturated."
+          },
+          {
+            "slot_id": "bn-type-periodical",
+            "title": "Early 20c Bengali newspaper/periodical",
+            "modality": "type",
+            "format_note": "periodical",
+            "script": "Beng",
+            "period": "1900–1950",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Bengali Wikisource (bn.wikisource) ProofreadPage periodicals",
+            "notes": "Tests small-type conjunct density."
+          }
+        ]
+      },
+      {
+        "id": "sa-hi",
+        "name": "Sanskrit / Hindi (Devanagari)",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Deva"
+        ],
+        "regions": [
+          "South Asia"
+        ],
+        "jan15_target_slots": 4,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Naval Kishore Press 1900 (N6) covers print; Devanagari handwriting & Sanskrit pothi MSS are open."
+        },
+        "material_strategy": "1900 Devanagari print (N6) and Gurmukhi Hindustani (N33) exist. Major missing traditions are handwritten Sanskrit/Hindi pothi manuscripts and 19c–20c Hindi newspaper/periodical print.",
+        "slots": [
+          {
+            "slot_id": "sa-hi-type-1900",
+            "title": "19c–20c Devanagari printed book (Naval Kishore)",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Deva",
+            "period": "1880–1930",
+            "strata": [
+              "N6"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Baseline N6."
+          },
+          {
+            "slot_id": "sa-hi-type-gurmukhi",
+            "title": "Hindustani Gurmukhi print (cross-script bridge)",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Guru",
+            "period": "1896",
+            "strata": [
+              "N33"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.975."
+          },
+          {
+            "slot_id": "sa-hi-hw-pothi",
+            "title": "Sanskrit Devanagari handwritten pothi manuscript",
+            "modality": "handwriting",
+            "format_note": "manuscript",
+            "script": "Deva",
+            "period": "1600–1900",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: GRETIL / SARIT / Cambridge Digital Library / HF Sanskrit HTR sets",
+            "notes": "High scholarly priority for classical Indology."
+          },
+          {
+            "slot_id": "sa-hi-hw-hindi-mod",
+            "title": "19c–20c Hindi handwritten letters/essays",
+            "modality": "handwriting",
+            "format_note": "letters / drafts",
+            "script": "Deva",
+            "period": "1880–1960",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Hindi Wikisource / open Devanagari HTR corpus",
+            "notes": "Bridges modern archival Hindi."
+          }
+        ]
+      },
+      {
+        "id": "pt",
+        "name": "Portuguese",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe",
+          "South America"
+        ],
+        "jan15_target_slots": 3,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Early 20c Brazilian print saturated (E26 0.962); 19c Brazilian cursive (L23 0.796) has headroom."
+        },
+        "material_strategy": "Brazilian print and 19c cursive are covered; add one European Portuguese pre-reform print or colonial manuscript to round out Lusophone geography.",
+        "slots": [
+          {
+            "slot_id": "pt-type-br-20c",
+            "title": "Early 20c Brazilian printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1900–1935",
+            "strata": [
+              "E26"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.962)."
+          },
+          {
+            "slot_id": "pt-hw-br-19c",
+            "title": "19c Brazilian cursive letters",
+            "modality": "handwriting",
+            "format_note": "correspondence",
+            "script": "Latn",
+            "period": "1800–1900",
+            "strata": [
+              "L23"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.796."
+          },
+          {
+            "slot_id": "pt-type-eu-prereform",
+            "title": "18c–19c European Portuguese print (or bilingual Tupi)",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1650–1900",
+            "strata": [
+              "L53"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "L53 covers early-modern Portuguese/Old Tupi (0.846)."
+          }
+        ]
+      },
+      {
+        "id": "nl",
+        "name": "Dutch",
+        "tier": "1.a",
+        "subgroup": "core",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe",
+          "Africa",
+          "South America"
+        ],
+        "jan15_target_slots": 4,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "19c science periodical saturated (E27 0.973); colonial handwriting (L31 0.763, L42) has solid headroom."
+        },
+        "material_strategy": "Modern/19c Dutch print and two colonial handwriting corpora (Gold Coast + Dutch Caribbean) are already frozen. Optional 17c–18c Dutch Gothic/blackletter print completes Tier 1.a.",
+        "slots": [
+          {
+            "slot_id": "nl-type-19c",
+            "title": "19c Dutch printed science periodical",
+            "modality": "type",
+            "format_note": "periodical",
+            "script": "Latn",
+            "period": "1840–1860",
+            "strata": [
+              "E27"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.973)."
+          },
+          {
+            "slot_id": "nl-hw-colonial-af",
+            "title": "18c–19c Dutch colonial MS (Gold Coast)",
+            "modality": "handwriting",
+            "format_note": "colonial archive",
+            "script": "Latn",
+            "period": "1700–1900",
+            "strata": [
+              "L31"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.763."
+          },
+          {
+            "slot_id": "nl-hw-colonial-carib",
+            "title": "18c–19c Dutch colonial MS (Caribbean)",
+            "modality": "handwriting",
+            "format_note": "colonial archive",
+            "script": "Latn",
+            "period": "1700–1900",
+            "strata": [
+              "L42"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Cross-regional Dutch handwriting."
+          },
+          {
+            "slot_id": "nl-type-17c-blackletter",
+            "title": "17c–18c Dutch blackletter/gothic print",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1600–1800",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: DBNL / Delpher verified early modern Dutch imprints",
+            "notes": "Only meaningful Dutch type diversity gap."
+          }
+        ]
+      },
+      {
+        "id": "hy",
+        "name": "Armenian",
+        "tier": "1.b",
+        "subgroup": "owner_specified",
+        "scripts": [
+          "Armn"
+        ],
+        "regions": [
+          "Western Asia",
+          "Europe"
+        ],
+        "jan15_target_slots": 3,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Printed poetry (N16 0.975) and cookbook (N86 0.971) saturated; Classical MS (N61 0.841) solid."
+        },
+        "material_strategy": "Armenian is already strongly covered across print (N16, N86) and classical manuscript (N61). No more Tier 1.b slots urgently needed.",
+        "slots": [
+          {
+            "slot_id": "hy-type-mod",
+            "title": "19c–20c Armenian printed books",
+            "modality": "type",
+            "format_note": "poetry & cookbook",
+            "script": "Armn",
+            "period": "1880–1920",
+            "strata": [
+              "N16",
+              "N86"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.971–0.975)."
+          },
+          {
+            "slot_id": "hy-hw-classical",
+            "title": "15c–19c Classical Armenian manuscript",
+            "modality": "handwriting",
+            "format_note": "manuscript",
+            "script": "Armn",
+            "period": "1400–1900",
+            "strata": [
+              "N61"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.841."
+          }
+        ]
+      },
+      {
+        "id": "syc",
+        "name": "Classical Syriac",
+        "tier": "1.b",
+        "subgroup": "owner_specified",
+        "scripts": [
+          "Syrc"
+        ],
+        "regions": [
+          "Western Asia"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "N70 (Syriac Gospels) was withdrawn in G1 for Check-1 consistency; Syriac is currently 0 strata!"
+        },
+        "material_strategy": "Urgent open gap after N70 withdrawal: need at least one non-scriptural Classical Syriac manuscript (Estrangela or Serto/East Syriac) and one printed edition.",
+        "slots": [
+          {
+            "slot_id": "syc-hw-ms",
+            "title": "Non-scriptural Classical Syriac manuscript (chronicle/homily/grammar)",
+            "modality": "handwriting",
+            "format_note": "parchment/paper codex",
+            "script": "Syrc",
+            "period": "600–1800 CE",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: HMML vHMML / Syriaca.org / Digital Syriac Corpus (non-scriptural) or clickthrough",
+            "notes": "Must pass Check 1 (non-scriptural)."
+          },
+          {
+            "slot_id": "syc-type-print",
+            "title": "19c–20c printed Classical Syriac scholarly text",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Syrc",
+            "period": "1850–1950",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Beth Mardutho / Digital Syriac Corpus / Internet Archive facsimiles with verified TEI",
+            "notes": "Type contrast against manuscript hand."
+          }
+        ]
+      },
+      {
+        "id": "bo",
+        "name": "Tibetan",
+        "tier": "1.b",
+        "subgroup": "owner_specified",
+        "scripts": [
+          "Tibt"
+        ],
+        "regions": [
+          "Central & South Asia",
+          "East Asia"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "N85 (0.898) covers Tibetan pecha MS; note bdrc-tibetan-ocr contamination exclusion on N85."
+        },
+        "material_strategy": "Uchen/pecha manuscript (N85) is strong; add one umé (cursive) manuscript or distinct woodblock print if feasible.",
+        "slots": [
+          {
+            "slot_id": "bo-hw-pecha",
+            "title": "Medieval–early modern Tibetan pecha manuscript",
+            "modality": "handwriting",
+            "format_note": "pecha manuscript",
+            "script": "Tibt",
+            "period": "1400–1900",
+            "strata": [
+              "N85"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.898. Contamination exclusion: bdrc-tibetan-ocr."
+          },
+          {
+            "slot_id": "bo-hw-ume",
+            "title": "Tibetan umé (cursive) manuscript or xylograph print",
+            "modality": "handwriting",
+            "format_note": "manuscript / woodblock",
+            "script": "Tibt",
+            "period": "1600–1920",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: BDRC / Gallica / IDP Dunhuang non-scriptural Tibetan (clickthrough: n21-dtab-tibetan.json)",
+            "notes": "Distinct from formal uchen."
+          }
+        ]
+      },
+      {
+        "id": "ur",
+        "name": "Urdu",
+        "tier": "1.b",
+        "subgroup": "owner_specified",
+        "scripts": [
+          "Aran"
+        ],
+        "regions": [
+          "South Asia"
+        ],
+        "jan15_target_slots": 3,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Nastaliq legal/agricultural print (N10 0.940) is surprisingly strong."
+        },
+        "material_strategy": "N10 covers 19c Urdu Nastaliq print well; add handwritten Urdu Nastaliq/Shikasta correspondence or modern Urdu newspaper for density diversity.",
+        "slots": [
+          {
+            "slot_id": "ur-type-19c-litho",
+            "title": "19c Urdu Nastaliq printed/lithographed manual",
+            "modality": "type",
+            "format_note": "lithograph / periodical",
+            "script": "Aran",
+            "period": "1860–1890",
+            "strata": [
+              "N10"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.940."
+          },
+          {
+            "slot_id": "ur-hw-nastaliq",
+            "title": "19c–20c Urdu handwritten Nastaliq letters/drafts",
+            "modality": "handwriting",
+            "format_note": "manuscript / letters",
+            "script": "Aran",
+            "period": "1880–1960",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Rekhta / Urdu HTR open datasets / British Library Urdu MSS",
+            "notes": "Handwriting contrast vs lithograph."
+          }
+        ]
+      },
+      {
+        "id": "ta",
+        "name": "Tamil",
+        "tier": "1.b",
+        "subgroup": "owner_specified",
+        "scripts": [
+          "Taml"
+        ],
+        "regions": [
+          "South Asia"
+        ],
+        "jan15_target_slots": 3,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "1840 bilingual vocabulary (N20 0.673) mixes Tamil + English; a monolingual Tamil book/palm-leaf stratum is still needed."
+        },
+        "material_strategy": "N20 is a bilingual 1840 vocabulary with moderate score (0.673). Add monolingual Tamil book print and/or traditional palm-leaf manuscript.",
+        "slots": [
+          {
+            "slot_id": "ta-type-bilingual",
+            "title": "19c bilingual Tamil-English vocabulary print",
+            "modality": "type",
+            "format_note": "printed vocabulary",
+            "script": "Taml+Latn",
+            "period": "1840",
+            "strata": [
+              "N20"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.673."
+          },
+          {
+            "slot_id": "ta-type-monolingual",
+            "title": "19c–early 20c monolingual Tamil printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Taml",
+            "period": "1880–1940",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Tamil Wikisource (ta.wikisource) ProofreadPage / Project Madurai verified scans",
+            "notes": "Clean monolingual Tamil type baseline."
+          },
+          {
+            "slot_id": "ta-hw-palm-leaf",
+            "title": "Tamil palm-leaf manuscript (ōlai)",
+            "modality": "handwriting",
+            "format_note": "palm-leaf MS",
+            "script": "Taml",
+            "period": "1700–1900",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Roja Muthiah Research Library / French Institute of Pondicherry / EAP",
+            "notes": "Hard traditional medium."
+          }
+        ]
+      },
+      {
+        "id": "pl",
+        "name": "Polish",
+        "tier": "1.b",
+        "subgroup": "owner_specified",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe"
+        ],
+        "jan15_target_slots": 3,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Printed fiction (L10 0.963) saturated; L49 newspaper covers multi-column modern print."
+        },
+        "material_strategy": "Polish print & newspaper are covered (L10, L49); add 19c–20c Polish handwritten letters/diaries as the remaining meaningful modality gap.",
+        "slots": [
+          {
+            "slot_id": "pl-type-book-19c",
+            "title": "19c–early 20c Polish printed fiction",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1890–1915",
+            "strata": [
+              "L10"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.963)."
+          },
+          {
+            "slot_id": "pl-type-news",
+            "title": "20c multi-column Polish daily newspaper",
+            "modality": "type",
+            "format_note": "newspaper",
+            "script": "Latn",
+            "period": "1990–1991",
+            "strata": [
+              "L49"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Multi-column layout coverage."
+          },
+          {
+            "slot_id": "pl-hw-19c",
+            "title": "19c–20c Polish handwritten correspondence/diaries",
+            "modality": "handwriting",
+            "format_note": "letters / diaries",
+            "script": "Latn",
+            "period": "1840–1945",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Polona / EHRI Polish HTR / open Polish handwriting sets",
+            "notes": "Fills Polish handwriting axis."
+          }
+        ]
+      },
+      {
+        "id": "vi",
+        "name": "Vietnamese (Quốc ngữ & Chữ Nôm)",
+        "tier": "1.b",
+        "subgroup": "owner_specified",
+        "scripts": [
+          "Latn",
+          "Hani"
+        ],
+        "regions": [
+          "Southeast Asia"
+        ],
+        "jan15_target_slots": 3,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Quốc ngữ print (N12 0.985) saturated; Chữ Nôm (N65 0.610) has genuine headroom."
+        },
+        "material_strategy": "Both Quốc ngữ print (N12) and Chữ Nôm / Literary Chinese (N65) are covered; optional Vietnamese handwritten Quốc ngữ letters rounds out the pair.",
+        "slots": [
+          {
+            "slot_id": "vi-type-quocngu",
+            "title": "Early 20c Quốc ngữ printed administrative book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1900–1945",
+            "strata": [
+              "N12"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.985)."
+          },
+          {
+            "slot_id": "vi-type-nom",
+            "title": "19c–early 20c Chữ Nôm / Literary Chinese print",
+            "modality": "type",
+            "format_note": "woodblock / print",
+            "script": "Hani",
+            "period": "1800–1920",
+            "strata": [
+              "N65"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.610."
+          },
+          {
+            "slot_id": "vi-hw-quocngu",
+            "title": "20c Vietnamese handwritten letters/notes",
+            "modality": "handwriting",
+            "format_note": "letters / notebooks",
+            "script": "Latn",
+            "period": "1920–1975",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Vietnamese HTR open sets (HF/Zenodo) or BNF Gallica Indochina archives",
+            "notes": "Lower priority than Tier 1.a open cells."
+          }
+        ]
+      },
+      {
+        "id": "id-ms",
+        "name": "Indonesian / Malay (incl. Jawi)",
+        "tier": "1.b",
+        "subgroup": "owner_specified",
+        "scripts": [
+          "Latn",
+          "Arab"
+        ],
+        "regions": [
+          "Southeast Asia"
+        ],
+        "jan15_target_slots": 3,
+        "hard_script_stop_rule": {
+          "triggered": true,
+          "note": "1960–65 Indonesian newspaper (E16 0.332 Helium / 0.356 Sol) is very degraded/hard; do not add redundant degraded newspapers."
+        },
+        "material_strategy": "Both scripts covered: Latin newspaper (E16, degraded) and Jawi calligraphic book (N54 0.657). Adding one clean Latin Malay/Indonesian book separates layout/scan degradation from language capability.",
+        "slots": [
+          {
+            "slot_id": "id-ms-type-news",
+            "title": "1960s Indonesian Latin-script newspaper",
+            "modality": "type",
+            "format_note": "newspaper",
+            "script": "Latn",
+            "period": "1960–1965",
+            "strata": [
+              "E16"
+            ],
+            "status_hint": "hard_stop",
+            "lead": "",
+            "notes": "Hard-script/degradation stop (0.332)."
+          },
+          {
+            "slot_id": "id-ms-type-jawi",
+            "title": "19c Malay Jawi calligraphic book",
+            "modality": "type",
+            "format_note": "lithograph / book",
+            "script": "Arab",
+            "period": "1800–1900",
+            "strata": [
+              "N54"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.657."
+          },
+          {
+            "slot_id": "id-ms-type-clean-book",
+            "title": "Early 20c clean Indonesian/Malay Latin book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1900–1945",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Indonesian Wikisource (id.wikisource) ProofreadPage or Delpher clean Malay monographs",
+            "notes": "Separates language from E16 scan noise."
+          }
+        ]
+      },
+      {
+        "id": "sw",
+        "name": "Swahili (incl. Ajami)",
+        "tier": "1.b",
+        "subgroup": "owner_specified",
+        "scripts": [
+          "Latn",
+          "Arab"
+        ],
+        "regions": [
+          "Africa"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Latin print (E17 0.995) saturated; Swahili Ajami poetry (N52 0.697) well represented."
+        },
+        "material_strategy": "Both scripts already covered (E17 Latin + N52 Ajami). Consider Swahili Tier 1.b complete for Jan 15 (caveat retained on E17).",
+        "slots": [
+          {
+            "slot_id": "sw-type-latn",
+            "title": "19c Swahili Latin-script printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1870–1900",
+            "strata": [
+              "E17"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.995; caveat retained)."
+          },
+          {
+            "slot_id": "sw-hw-ajami",
+            "title": "20c Swahili Ajami handwritten poetry",
+            "modality": "handwriting",
+            "format_note": "manuscript poetry",
+            "script": "Arab",
+            "period": "1900–1960",
+            "strata": [
+              "N52"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.697."
+          }
+        ]
+      },
+      {
+        "id": "ko",
+        "name": "Korean",
+        "tier": "1.b",
+        "subgroup": "recommended_scholarly",
+        "scripts": [
+          "Kore",
+          "Hang"
+        ],
+        "regions": [
+          "East Asia"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Mixed Hangul/Hanja 1923 print (N9 0.646) shows strong headroom."
+        },
+        "material_strategy": "Mixed-script colonial print (N9) is covered; add modern pure-Hangul print or historical Korean woodblock/manuscript.",
+        "slots": [
+          {
+            "slot_id": "ko-type-mixed-1923",
+            "title": "1923 mixed Hangul/Hanja printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Kore",
+            "period": "1923",
+            "strata": [
+              "N9"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.646 Helium / 0.736 Sol."
+          },
+          {
+            "slot_id": "ko-hw-or-woodblock",
+            "title": "Joseon/early-20c Korean manuscript or modern Hangul book",
+            "modality": "handwriting",
+            "format_note": "manuscript / woodblock",
+            "script": "Hang",
+            "period": "1800–1950",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Korean Wikisource (ko.wikisource) / National Library of Korea open corpora / AI-Hub summary",
+            "notes": "Broadens script coverage to pure Hangul."
+          }
+        ]
+      },
+      {
+        "id": "yi",
+        "name": "Yiddish",
+        "tier": "1.b",
+        "subgroup": "recommended_scholarly",
+        "scripts": [
+          "Hebr"
+        ],
+        "regions": [
+          "Europe",
+          "North America"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Western Yiddish Vaybertaytsh (E11 0.886) strong."
+        },
+        "material_strategy": "Western Yiddish Vaybertaytsh is covered (E11); add Eastern Yiddish 20c newspaper/book (square Hebrew type) or cursive correspondence.",
+        "slots": [
+          {
+            "slot_id": "yi-type-vaybertaytsh",
+            "title": "18c Western Yiddish Vaybertaytsh print",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Hebr",
+            "period": "1737",
+            "strata": [
+              "E11"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.886."
+          },
+          {
+            "slot_id": "yi-type-modern-east",
+            "title": "20c Eastern Yiddish printed book/newspaper",
+            "modality": "type",
+            "format_note": "book / newspaper",
+            "script": "Hebr",
+            "period": "1900–1945",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Yiddish Book Center / Historical Jewish Press / OCR4all Yiddish datasets",
+            "notes": "Distinct dialect & typeface vs Vaybertaytsh."
+          }
+        ]
+      },
+      {
+        "id": "ka",
+        "name": "Georgian",
+        "tier": "1.b",
+        "subgroup": "recommended_scholarly",
+        "scripts": [
+          "Geor"
+        ],
+        "regions": [
+          "Western Asia",
+          "Europe"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Georgian is currently 0 strata!"
+        },
+        "material_strategy": "Open Tier 1.b gap: add one Mkhedruli printed book (19c–20c) and optionally one medieval Nuskhuri/Asomtavruli manuscript.",
+        "slots": [
+          {
+            "slot_id": "ka-type-mkhedruli",
+            "title": "19c–early 20c Georgian Mkhedruli printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Geor",
+            "period": "1880–1940",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Georgian Wikisource (ka.wikisource) ProofreadPage / National Parliamentary Library of Georgia",
+            "notes": "Top missing Tier 1.b script."
+          },
+          {
+            "slot_id": "ka-hw-ms",
+            "title": "Medieval/early-modern Georgian manuscript",
+            "modality": "handwriting",
+            "format_note": "manuscript",
+            "script": "Geor",
+            "period": "1000–1850",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Bodleian / HMML / Georgian National Centre of Manuscripts",
+            "notes": "Lower priority after printed baseline."
+          }
+        ]
+      },
+      {
+        "id": "uk",
+        "name": "Ukrainian",
+        "tier": "1.b",
+        "subgroup": "recommended_scholarly",
+        "scripts": [
+          "Cyrl"
+        ],
+        "regions": [
+          "Europe"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Print (N79 0.984) saturated and archival MS (N60 0.881) strong."
+        },
+        "material_strategy": "Both handwriting (N60) and print (N79) are covered! Ukrainian Tier 1.b is complete for Jan 15.",
+        "slots": [
+          {
+            "slot_id": "uk-type-print",
+            "title": "20c Ukrainian printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Cyrl",
+            "period": "1937",
+            "strata": [
+              "N79"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.984)."
+          },
+          {
+            "slot_id": "uk-hw-archival",
+            "title": "Early 20c archival Ukrainian manuscripts",
+            "modality": "handwriting",
+            "format_note": "archival MSS",
+            "script": "Cyrl",
+            "period": "1919–1935",
+            "strata": [
+              "N60"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.881."
+          }
+        ]
+      },
+      {
+        "id": "cs",
+        "name": "Czech",
+        "tier": "1.b",
+        "subgroup": "recommended_scholarly",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Typescript (L38) covered; add 19c–20c print or handwriting."
+        },
+        "material_strategy": "WWII/postwar Czech typescripts (L38) are frozen; add one 19c–20c Czech printed book or handwritten archival text.",
+        "slots": [
+          {
+            "slot_id": "cs-type-ts",
+            "title": "Mid-20c Czech archival typescripts",
+            "modality": "type",
+            "format_note": "typescript",
+            "script": "Latn",
+            "period": "1938–1946",
+            "strata": [
+              "L38"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "EHRI Czech typescripts."
+          },
+          {
+            "slot_id": "cs-type-or-hw",
+            "title": "19c Czech printed book (diacritics) or handwriting",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1850–1920",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Czech Wikisource (cs.wikisource) ProofreadPage / Kramerius verified scans",
+            "notes": "Covers Czech diacritic printing."
+          }
+        ]
+      },
+      {
+        "id": "hu",
+        "name": "Hungarian",
+        "tier": "1.b",
+        "subgroup": "recommended_scholarly",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Postwar typescript (L39) covered; add 19c–20c print or handwriting."
+        },
+        "material_strategy": "Postwar Hungarian typescripts (L39) are frozen; add one 19c–20c Hungarian printed book or periodical.",
+        "slots": [
+          {
+            "slot_id": "hu-type-ts",
+            "title": "Mid-20c Hungarian archival typescripts",
+            "modality": "type",
+            "format_note": "typescript",
+            "script": "Latn",
+            "period": "1945–1946",
+            "strata": [
+              "L39"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "EHRI Hungarian typescripts."
+          },
+          {
+            "slot_id": "hu-type-book",
+            "title": "19c–early 20c Hungarian printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1860–1930",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Hungarian Wikisource (hu.wikisource) / Arcanum/OSZK open verified scans",
+            "notes": "Completes Hungarian print axis."
+          }
+        ]
+      },
+      {
+        "id": "ro",
+        "name": "Romanian",
+        "tier": "1.b",
+        "subgroup": "recommended_scholarly",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Latin-script historical print well covered (N66 0.964, L54 0.954)."
+        },
+        "material_strategy": "Two Latin-script Romanian print strata are saturated (N66, L54). Optional historical **Romanian Cyrillic** (pre-1860) would add genuine script diversity.",
+        "slots": [
+          {
+            "slot_id": "ro-type-latn",
+            "title": "19c–mid-20c Romanian Latin-script print",
+            "modality": "type",
+            "format_note": "printed books",
+            "script": "Latn",
+            "period": "1891–1945",
+            "strata": [
+              "N66",
+              "L54"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.954–0.964)."
+          },
+          {
+            "slot_id": "ro-type-cyrl",
+            "title": "Pre-1860 Romanian Cyrillic print (optional)",
+            "modality": "type",
+            "format_note": "early print",
+            "script": "Cyrl",
+            "period": "1780–1860",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Digital Library of Bucharest / Romanian Wikisource pre-1860 Cyrillic",
+            "notes": "Distinct historical script transition."
+          }
+        ]
+      },
+      {
+        "id": "sv",
+        "name": "Swedish",
+        "tier": "1.b",
+        "subgroup": "recommended_scholarly",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "20c book saturated (L27 0.999) + 18c print (L51) covered."
+        },
+        "material_strategy": "Swedish print is thoroughly covered across 18c and 20c (L27, L51). Complete for Jan 15 (optional 19c handwriting later).",
+        "slots": [
+          {
+            "slot_id": "sv-type-20c",
+            "title": "20c Swedish printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1923",
+            "strata": [
+              "L27"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.999)."
+          },
+          {
+            "slot_id": "sv-type-18c",
+            "title": "18c Swedish early print",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1786",
+            "strata": [
+              "L51"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Historical type/orthography."
+          }
+        ]
+      },
+      {
+        "id": "da",
+        "name": "Danish",
+        "tier": "1.b",
+        "subgroup": "recommended_scholarly",
+        "scripts": [
+          "Latn"
+        ],
+        "regions": [
+          "Europe"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Both handwriting (L15 0.592) and typescript (L40) are covered!"
+        },
+        "material_strategy": "Danish covers both hard 17c–18c parish handwriting (L15) and 1940s typescripts (L40). Complete for Jan 15.",
+        "slots": [
+          {
+            "slot_id": "da-hw-parish",
+            "title": "17c–18c Danish handwritten parish registers",
+            "modality": "handwriting",
+            "format_note": "parish register",
+            "script": "Latn",
+            "period": "1692–1720",
+            "strata": [
+              "L15"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.592 Helium / 0.699 Sol."
+          },
+          {
+            "slot_id": "da-type-ts",
+            "title": "WWII Danish archival typescripts",
+            "modality": "type",
+            "format_note": "typescript",
+            "script": "Latn",
+            "period": "1941–1944",
+            "strata": [
+              "L40"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "EHRI Danish typescripts."
+          }
+        ]
+      },
+      {
+        "id": "gez-am",
+        "name": "Classical Ethiopic (Ge'ez) / Amharic",
+        "tier": "1.b",
+        "subgroup": "recommended_scholarly",
+        "scripts": [
+          "Ethi"
+        ],
+        "regions": [
+          "Africa"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Both Ge'ez MSS (N14 0.740, N67 0.929) and Amharic MS (N41 0.698) are strong!"
+        },
+        "material_strategy": "Three Ethiopic manuscript strata are frozen (N14, N41, N67). Optional modern Amharic printed book completes the Type axis.",
+        "slots": [
+          {
+            "slot_id": "gez-hw-ms",
+            "title": "Medieval & 19c Ge'ez parchment manuscripts",
+            "modality": "handwriting",
+            "format_note": "parchment codex",
+            "script": "Ethi",
+            "period": "1400–1850",
+            "strata": [
+              "N14",
+              "N67"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.740–0.929 (caveat retained on N14)."
+          },
+          {
+            "slot_id": "am-hw-ms",
+            "title": "20c Amharic handwritten manuscript",
+            "modality": "handwriting",
+            "format_note": "manuscript",
+            "script": "Ethi",
+            "period": "1900–1960",
+            "strata": [
+              "N41"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.698."
+          },
+          {
+            "slot_id": "am-type-print",
+            "title": "20c Amharic printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Ethi",
+            "period": "1920–1980",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Internet Archive / Ethiopian National Archives verified Amharic print",
+            "notes": "Rounds out Ethiopic Type axis."
+          }
+        ]
+      },
+      {
+        "id": "cop",
+        "name": "Coptic",
+        "tier": "1.b",
+        "subgroup": "recommended_scholarly",
+        "scripts": [
+          "Copt"
+        ],
+        "regions": [
+          "North Africa"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Both print (N26 0.799) and parchment MS (N50 0.781) are covered!"
+        },
+        "material_strategy": "Both Type (N26, caveat retained) and Handwriting (N50) are covered for Sahidic Coptic. Complete for Jan 15.",
+        "slots": [
+          {
+            "slot_id": "cop-type-print",
+            "title": "Early 20c Sahidic Coptic printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Copt",
+            "period": "1919",
+            "strata": [
+              "N26"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.799 (caveat retained)."
+          },
+          {
+            "slot_id": "cop-hw-parchment",
+            "title": "Medieval Sahidic Coptic parchment codex",
+            "modality": "handwriting",
+            "format_note": "parchment codex",
+            "script": "Copt",
+            "period": "11c CE",
+            "strata": [
+              "N50"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "0.781."
+          }
+        ]
+      },
+      {
+        "id": "th",
+        "name": "Thai",
+        "tier": "1.b",
+        "subgroup": "recommended_scholarly",
+        "scripts": [
+          "Thai"
+        ],
+        "regions": [
+          "Southeast Asia"
+        ],
+        "jan15_target_slots": 2,
+        "hard_script_stop_rule": {
+          "triggered": false,
+          "note": "Printed diplomatic record (N23 0.957) is saturated."
+        },
+        "material_strategy": "Modern/early-20c Thai print is saturated (N23). Add one handwritten Thai manuscript or historical newspaper for diversity.",
+        "slots": [
+          {
+            "slot_id": "th-type-print",
+            "title": "Early 20c Thai printed diplomatic record",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Thai",
+            "period": "1900–1930",
+            "strata": [
+              "N23"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Saturated (0.957)."
+          },
+          {
+            "slot_id": "th-hw-ms",
+            "title": "19c–20c Thai handwritten manuscript/folding book (samut thai)",
+            "modality": "handwriting",
+            "format_note": "manuscript",
+            "script": "Thai",
+            "period": "1800–1940",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "Open: Thai Digital Archives / British Library EAP / Thai Wikisource",
+            "notes": "Contrasts against clean print."
+          }
+        ]
+      }
+    ]
+  },
+  "tier2": {
+    "description": "World's 40 Largest Languages (written-tradition list) + other national/official languages of UN-recognized polities not in Top 40 and not already covered in Tier 1.",
+    "jan15_targets": {
+      "top_40_covered": 36,
+      "un_national_covered": 14
+    },
+    "top_40_languages": [
+      {
+        "rank": 1,
+        "id": "en",
+        "name": "English",
+        "script": "Latn",
+        "region": "Global",
+        "tier1_ref": "en",
+        "strata": []
+      },
+      {
+        "rank": 2,
+        "id": "zh",
+        "name": "Mandarin Chinese",
+        "script": "Hans/Hant",
+        "region": "East Asia",
+        "tier1_ref": "zh",
+        "strata": []
+      },
+      {
+        "rank": 3,
+        "id": "hi",
+        "name": "Hindi",
+        "script": "Deva",
+        "region": "South Asia",
+        "tier1_ref": "sa-hi",
+        "strata": []
+      },
+      {
+        "rank": 4,
+        "id": "es",
+        "name": "Spanish",
+        "script": "Latn",
+        "region": "Global",
+        "tier1_ref": "es",
+        "strata": []
+      },
+      {
+        "rank": 5,
+        "id": "fr",
+        "name": "French",
+        "script": "Latn",
+        "region": "Global",
+        "tier1_ref": "fr",
+        "strata": []
+      },
+      {
+        "rank": 6,
+        "id": "ar",
+        "name": "Standard Arabic",
+        "script": "Arab",
+        "region": "MENA",
+        "tier1_ref": "ar",
+        "strata": []
+      },
+      {
+        "rank": 7,
+        "id": "bn",
+        "name": "Bengali",
+        "script": "Beng",
+        "region": "South Asia",
+        "tier1_ref": "bn",
+        "strata": []
+      },
+      {
+        "rank": 8,
+        "id": "pt",
+        "name": "Portuguese",
+        "script": "Latn",
+        "region": "Global",
+        "tier1_ref": "pt",
+        "strata": []
+      },
+      {
+        "rank": 9,
+        "id": "ru",
+        "name": "Russian",
+        "script": "Cyrl",
+        "region": "Eurasia",
+        "tier1_ref": "ru",
+        "strata": []
+      },
+      {
+        "rank": 10,
+        "id": "ur",
+        "name": "Urdu",
+        "script": "Aran",
+        "region": "South Asia",
+        "tier1_ref": "ur",
+        "strata": []
+      },
+      {
+        "rank": 11,
+        "id": "id",
+        "name": "Indonesian / Malay",
+        "script": "Latn/Arab",
+        "region": "Southeast Asia",
+        "tier1_ref": "id-ms",
+        "strata": []
+      },
+      {
+        "rank": 12,
+        "id": "de",
+        "name": "German",
+        "script": "Latn",
+        "region": "Europe",
+        "tier1_ref": "de",
+        "strata": []
+      },
+      {
+        "rank": 13,
+        "id": "ja",
+        "name": "Japanese",
+        "script": "Jpan",
+        "region": "East Asia",
+        "tier1_ref": "ja",
+        "strata": []
+      },
+      {
+        "rank": 14,
+        "id": "mr",
+        "name": "Marathi",
+        "script": "Deva",
+        "region": "South Asia",
+        "tier1_ref": null,
+        "strata": [
+          "N89"
+        ],
+        "lead": ""
+      },
+      {
+        "rank": 15,
+        "id": "te",
+        "name": "Telugu",
+        "script": "Telu",
+        "region": "South Asia",
+        "tier1_ref": null,
+        "strata": [
+          "N32"
+        ],
+        "lead": ""
+      },
+      {
+        "rank": 16,
+        "id": "tr",
+        "name": "Turkish",
+        "script": "Latn/Arab",
+        "region": "Western Asia",
+        "tier1_ref": "tr",
+        "strata": []
+      },
+      {
+        "rank": 17,
+        "id": "ta",
+        "name": "Tamil",
+        "script": "Taml",
+        "region": "South Asia",
+        "tier1_ref": "ta",
+        "strata": []
+      },
+      {
+        "rank": 18,
+        "id": "vi",
+        "name": "Vietnamese",
+        "script": "Latn/Hani",
+        "region": "Southeast Asia",
+        "tier1_ref": "vi",
+        "strata": []
+      },
+      {
+        "rank": 19,
+        "id": "tl",
+        "name": "Tagalog / Filipino",
+        "script": "Latn",
+        "region": "Southeast Asia",
+        "tier1_ref": null,
+        "strata": [
+          "N39"
+        ],
+        "lead": ""
+      },
+      {
+        "rank": 20,
+        "id": "ko",
+        "name": "Korean",
+        "script": "Kore/Hang",
+        "region": "East Asia",
+        "tier1_ref": "ko",
+        "strata": []
+      },
+      {
+        "rank": 21,
+        "id": "fa",
+        "name": "Persian",
+        "script": "Arab",
+        "region": "Western Asia",
+        "tier1_ref": "fa",
+        "strata": []
+      },
+      {
+        "rank": 22,
+        "id": "ha",
+        "name": "Hausa",
+        "script": "Latn/Arab",
+        "region": "Africa",
+        "tier1_ref": null,
+        "strata": [
+          "N15",
+          "N74",
+          "N77"
+        ],
+        "lead": "Ajami covered (3 strata); optional Hausa Latin print."
+      },
+      {
+        "rank": 23,
+        "id": "sw",
+        "name": "Swahili",
+        "script": "Latn/Arab",
+        "region": "Africa",
+        "tier1_ref": "sw",
+        "strata": []
+      },
+      {
+        "rank": 24,
+        "id": "jv",
+        "name": "Javanese",
+        "script": "Java/Latn",
+        "region": "Southeast Asia",
+        "tier1_ref": null,
+        "strata": [
+          "N25"
+        ],
+        "lead": "Javanese script hard (0.040)."
+      },
+      {
+        "rank": 25,
+        "id": "it",
+        "name": "Italian",
+        "script": "Latn",
+        "region": "Europe",
+        "tier1_ref": "it",
+        "strata": []
+      },
+      {
+        "rank": 26,
+        "id": "pa",
+        "name": "Punjabi (Gurmukhi / Shahmukhi)",
+        "script": "Guru/Aran",
+        "region": "South Asia",
+        "tier1_ref": null,
+        "strata": [
+          "N33"
+        ],
+        "lead": "N33 covers Gurmukhi Hindustani; Shahmukhi optional later."
+      },
+      {
+        "rank": 27,
+        "id": "gu",
+        "name": "Gujarati",
+        "script": "Gujr",
+        "region": "South Asia",
+        "tier1_ref": null,
+        "strata": [
+          "N22"
+        ],
+        "lead": ""
+      },
+      {
+        "rank": 28,
+        "id": "kn",
+        "name": "Kannada",
+        "script": "Knda",
+        "region": "South Asia",
+        "tier1_ref": null,
+        "strata": [
+          "N31"
+        ],
+        "lead": ""
+      },
+      {
+        "rank": 29,
+        "id": "th",
+        "name": "Thai",
+        "script": "Thai",
+        "region": "Southeast Asia",
+        "tier1_ref": "th",
+        "strata": []
+      },
+      {
+        "rank": 30,
+        "id": "am",
+        "name": "Amharic",
+        "script": "Ethi",
+        "region": "Africa",
+        "tier1_ref": "gez-am",
+        "strata": []
+      },
+      {
+        "rank": 31,
+        "id": "yo",
+        "name": "Yoruba",
+        "script": "Latn",
+        "region": "Africa",
+        "tier1_ref": null,
+        "strata": [],
+        "lead": "Open: Nigerian historical Yoruba newspapers / Lagos imprints / Internet Archive"
+      },
+      {
+        "rank": 32,
+        "id": "ig",
+        "name": "Igbo",
+        "script": "Latn",
+        "region": "Africa",
+        "tier1_ref": null,
+        "strata": [],
+        "lead": "Open: Igbo archival pamphlets / British Library EAP / Internet Archive"
+      },
+      {
+        "rank": 33,
+        "id": "pl",
+        "name": "Polish",
+        "script": "Latn",
+        "region": "Europe",
+        "tier1_ref": "pl",
+        "strata": []
+      },
+      {
+        "rank": 34,
+        "id": "uk",
+        "name": "Ukrainian",
+        "script": "Cyrl",
+        "region": "Europe",
+        "tier1_ref": "uk",
+        "strata": []
+      },
+      {
+        "rank": 35,
+        "id": "ml",
+        "name": "Malayalam",
+        "script": "Mlym",
+        "region": "South Asia",
+        "tier1_ref": null,
+        "strata": [
+          "N29"
+        ],
+        "lead": ""
+      },
+      {
+        "rank": 36,
+        "id": "or",
+        "name": "Odia",
+        "script": "Orya",
+        "region": "South Asia",
+        "tier1_ref": null,
+        "strata": [
+          "N30"
+        ],
+        "lead": ""
+      },
+      {
+        "rank": 37,
+        "id": "my",
+        "name": "Burmese",
+        "script": "Mymr",
+        "region": "Southeast Asia",
+        "tier1_ref": null,
+        "strata": [
+          "N24"
+        ],
+        "lead": ""
+      },
+      {
+        "rank": 38,
+        "id": "uz",
+        "name": "Uzbek",
+        "script": "Cyrl/Latn/Arab",
+        "region": "Central Asia",
+        "tier1_ref": null,
+        "strata": [],
+        "lead": "Open: Chagatai/early Uzbek printed books / Soviet-era Uzbek Cyrillic Wikisource"
+      },
+      {
+        "rank": 39,
+        "id": "ps",
+        "name": "Pashto",
+        "script": "Arab",
+        "region": "Central & South Asia",
+        "tier1_ref": null,
+        "strata": [],
+        "lead": "Open: Internet Archive / Library of Congress Pashto monographs"
+      },
+      {
+        "rank": 40,
+        "id": "nl",
+        "name": "Dutch",
+        "script": "Latn",
+        "region": "Europe",
+        "tier1_ref": "nl",
+        "strata": []
+      }
+    ],
+    "un_national_languages": [
+      {
+        "id": "fi",
+        "name": "Finnish",
+        "polities": [
+          "Finland"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [
+          "N88"
+        ],
+        "jan15_priority": true,
+        "lead": ""
+      },
+      {
+        "id": "no",
+        "name": "Norwegian",
+        "polities": [
+          "Norway"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [
+          "N56"
+        ],
+        "jan15_priority": true,
+        "lead": ""
+      },
+      {
+        "id": "et",
+        "name": "Estonian",
+        "polities": [
+          "Estonia"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [
+          "N82"
+        ],
+        "jan15_priority": true,
+        "lead": ""
+      },
+      {
+        "id": "be",
+        "name": "Belarusian",
+        "polities": [
+          "Belarus"
+        ],
+        "script": "Cyrl",
+        "region": "Europe",
+        "strata": [
+          "N76"
+        ],
+        "jan15_priority": true,
+        "lead": ""
+      },
+      {
+        "id": "hr",
+        "name": "Croatian",
+        "polities": [
+          "Croatia",
+          "Bosnia and Herzegovina"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [
+          "N72"
+        ],
+        "jan15_priority": true,
+        "lead": ""
+      },
+      {
+        "id": "si",
+        "name": "Sinhala",
+        "polities": [
+          "Sri Lanka"
+        ],
+        "script": "Sinh",
+        "region": "South Asia",
+        "strata": [
+          "N38"
+        ],
+        "jan15_priority": true,
+        "lead": ""
+      },
+      {
+        "id": "mg",
+        "name": "Malagasy",
+        "polities": [
+          "Madagascar"
+        ],
+        "script": "Latn",
+        "region": "Africa",
+        "strata": [
+          "L37"
+        ],
+        "jan15_priority": true,
+        "lead": ""
+      },
+      {
+        "id": "mi",
+        "name": "Māori",
+        "polities": [
+          "New Zealand"
+        ],
+        "script": "Latn",
+        "region": "Oceania",
+        "strata": [
+          "L55"
+        ],
+        "jan15_priority": true,
+        "lead": ""
+      },
+      {
+        "id": "lv",
+        "name": "Latvian",
+        "polities": [
+          "Latvia"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: National Library of Latvia / Latvian Wikisource"
+      },
+      {
+        "id": "lt",
+        "name": "Lithuanian",
+        "polities": [
+          "Lithuania"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: epaveldas.lt / Lithuanian Wikisource"
+      },
+      {
+        "id": "is",
+        "name": "Icelandic",
+        "polities": [
+          "Iceland"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: timarit.is / handrit.is / Icelandic Wikisource"
+      },
+      {
+        "id": "sk",
+        "name": "Slovak",
+        "polities": [
+          "Slovakia"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Slovak Wikisource / Slovak Digital Library"
+      },
+      {
+        "id": "sl",
+        "name": "Slovenian",
+        "polities": [
+          "Slovenia"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: dLib.si / Slovenian Wikisource"
+      },
+      {
+        "id": "sr",
+        "name": "Serbian / Montenegrin / Bosnian",
+        "polities": [
+          "Serbia",
+          "Montenegro",
+          "Bosnia and Herzegovina"
+        ],
+        "script": "Cyrl/Latn",
+        "region": "Europe",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Serbian Wikisource / National Library of Serbia"
+      },
+      {
+        "id": "bg",
+        "name": "Bulgarian",
+        "polities": [
+          "Bulgaria"
+        ],
+        "script": "Cyrl",
+        "region": "Europe",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Bulgarian Wikisource / Chitanka"
+      },
+      {
+        "id": "mk",
+        "name": "Macedonian",
+        "polities": [
+          "North Macedonia"
+        ],
+        "script": "Cyrl",
+        "region": "Europe",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Macedonian Wikisource"
+      },
+      {
+        "id": "sq",
+        "name": "Albanian",
+        "polities": [
+          "Albania",
+          "Kosovo"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Albanian Wikisource / Internet Archive"
+      },
+      {
+        "id": "kk",
+        "name": "Kazakh",
+        "polities": [
+          "Kazakhstan"
+        ],
+        "script": "Cyrl/Latn/Arab",
+        "region": "Central Asia",
+        "strata": [],
+        "jan15_priority": true,
+        "lead": "Open: Kazakh Wikisource / KazNEB open collections"
+      },
+      {
+        "id": "ky",
+        "name": "Kyrgyz",
+        "polities": [
+          "Kyrgyzstan"
+        ],
+        "script": "Cyrl",
+        "region": "Central Asia",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Kyrgyz historical imprints / Internet Archive"
+      },
+      {
+        "id": "tg",
+        "name": "Tajik",
+        "polities": [
+          "Tajikistan"
+        ],
+        "script": "Cyrl",
+        "region": "Central Asia",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Soviet-era Tajik Cyrillic print"
+      },
+      {
+        "id": "tk",
+        "name": "Turkmen",
+        "polities": [
+          "Turkmenistan"
+        ],
+        "script": "Latn/Cyrl",
+        "region": "Central Asia",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Historical Turkmen imprints"
+      },
+      {
+        "id": "az",
+        "name": "Azerbaijani",
+        "polities": [
+          "Azerbaijan"
+        ],
+        "script": "Latn/Cyrl/Arab",
+        "region": "Western Asia",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Azerbaijani Wikisource / Internet Archive"
+      },
+      {
+        "id": "mn",
+        "name": "Mongolian",
+        "polities": [
+          "Mongolia"
+        ],
+        "script": "Cyrl/Mong",
+        "region": "East & Central Asia",
+        "strata": [],
+        "jan15_priority": true,
+        "lead": "Open: Traditional Mongolian script MSS / Cyrillic Mongolian print"
+      },
+      {
+        "id": "lo",
+        "name": "Lao",
+        "polities": [
+          "Laos"
+        ],
+        "script": "Laoo",
+        "region": "Southeast Asia",
+        "strata": [],
+        "jan15_priority": true,
+        "lead": "Open: Digital Library of Lao Manuscripts (DLLM)"
+      },
+      {
+        "id": "km",
+        "name": "Khmer",
+        "polities": [
+          "Cambodia"
+        ],
+        "script": "Khmr",
+        "region": "Southeast Asia",
+        "strata": [],
+        "jan15_priority": true,
+        "lead": "Open: EFEO / Internet Archive Khmer printed books"
+      },
+      {
+        "id": "ne",
+        "name": "Nepali",
+        "polities": [
+          "Nepal"
+        ],
+        "script": "Deva",
+        "region": "South Asia",
+        "tier1_ref": null,
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Madan Puraskar Pustakalaya / Nepali Wikisource"
+      },
+      {
+        "id": "dz",
+        "name": "Dzongkha",
+        "polities": [
+          "Bhutan"
+        ],
+        "script": "Tibt",
+        "region": "South Asia",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: BDRC / Bhutan cultural archive"
+      },
+      {
+        "id": "dv",
+        "name": "Dhivehi",
+        "polities": [
+          "Maldives"
+        ],
+        "script": "Thaa",
+        "region": "South Asia",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Maldives historical Thaana documents"
+      },
+      {
+        "id": "so",
+        "name": "Somali",
+        "polities": [
+          "Somalia"
+        ],
+        "script": "Latn",
+        "region": "Africa",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Somali 1970s literacy/printed texts"
+      },
+      {
+        "id": "rw",
+        "name": "Kinyarwanda / Kirundi",
+        "polities": [
+          "Rwanda",
+          "Burundi"
+        ],
+        "script": "Latn",
+        "region": "Africa",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Historical colonial-era Rwanda/Burundi imprints"
+      },
+      {
+        "id": "ti",
+        "name": "Tigrinya",
+        "polities": [
+          "Eritrea"
+        ],
+        "script": "Ethi",
+        "region": "Africa",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Eritrean/Ethiopian historical Tigrinya print"
+      },
+      {
+        "id": "st-tn-zu",
+        "name": "Southern Bantu official (Zulu/Xhosa/Sotho/Tswana)",
+        "polities": [
+          "South Africa",
+          "Lesotho",
+          "Botswana"
+        ],
+        "script": "Latn",
+        "region": "Africa",
+        "strata": [
+          "L17"
+        ],
+        "jan15_priority": false,
+        "lead": "L17 covers isiXhosa newspaper (0.575)."
+      },
+      {
+        "id": "mt",
+        "name": "Maltese",
+        "polities": [
+          "Malta"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Maltese Wikisource / Melitensia"
+      },
+      {
+        "id": "ga",
+        "name": "Irish",
+        "polities": [
+          "Ireland"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: CELT / Irish Wikisource"
+      },
+      {
+        "id": "cy",
+        "name": "Welsh (sub-national official UK)",
+        "polities": [
+          "United Kingdom (Wales)"
+        ],
+        "script": "Latn",
+        "region": "Europe",
+        "strata": [
+          "N34"
+        ],
+        "jan15_priority": false,
+        "lead": "N34 saturated (0.998)."
+      },
+      {
+        "id": "ht",
+        "name": "Haitian Creole",
+        "polities": [
+          "Haiti"
+        ],
+        "script": "Latn",
+        "region": "North America",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Digital Library of the Caribbean (dLOC)"
+      },
+      {
+        "id": "gn",
+        "name": "Guaraní",
+        "polities": [
+          "Paraguay"
+        ],
+        "script": "Latn",
+        "region": "South America",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Clickthrough: l23-langas-guarani.json"
+      },
+      {
+        "id": "qu",
+        "name": "Quechua / Aymara",
+        "polities": [
+          "Peru",
+          "Bolivia"
+        ],
+        "script": "Latn",
+        "region": "South America",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: Colonial Andean bilingual prints / Internet Archive"
+      },
+      {
+        "id": "sm-to-fj",
+        "name": "Samoan / Tongan / Fijian",
+        "polities": [
+          "Samoa",
+          "Tonga",
+          "Fiji"
+        ],
+        "script": "Latn",
+        "region": "Oceania",
+        "strata": [],
+        "jan15_priority": false,
+        "lead": "Open: NZETC / Trove Pacific imprints"
+      }
+    ]
+  },
+  "tier3": {
+    "description": "Smaller and very small world languages (global breadth outside Tier 1 and Tier 2), tracked by unique languages, geographies (regions & countries), and distinct scripts.",
+    "jan15_targets": {
+      "unique_languages": 25,
+      "distinct_countries": 18,
+      "distinct_scripts_outside_t1_t2": 4
+    },
+    "priority_regions": [
+      "Central Asia",
+      "Africa",
+      "South Asia",
+      "Southeast Asia",
+      "South America",
+      "North America",
+      "Oceania"
+    ],
+    "strata": [
+      {
+        "stratum": "E22",
+        "language": "Catalan",
+        "script": "Latn",
+        "region": "Europe",
+        "country": "Spain"
+      },
+      {
+        "stratum": "L14",
+        "language": "Hawaiian",
+        "script": "Latn",
+        "region": "Oceania",
+        "country": "United States (Hawaii)"
+      },
+      {
+        "stratum": "L16",
+        "language": "Classical Nahuatl",
+        "script": "Latn",
+        "region": "North America",
+        "country": "Mexico"
+      },
+      {
+        "stratum": "L20",
+        "language": "Mauritian Creole",
+        "script": "Latn",
+        "region": "Africa",
+        "country": "Mauritius"
+      },
+      {
+        "stratum": "L24",
+        "language": "French Guianese Creole",
+        "script": "Latn",
+        "region": "South America",
+        "country": "French Guiana"
+      },
+      {
+        "stratum": "L26",
+        "language": "Dakota",
+        "script": "Latn",
+        "region": "North America",
+        "country": "United States"
+      },
+      {
+        "stratum": "L34",
+        "language": "Wiradjuri",
+        "script": "Latn",
+        "region": "Oceania",
+        "country": "Australia"
+      },
+      {
+        "stratum": "L35",
+        "language": "Mapudungun",
+        "script": "Latn",
+        "region": "South America",
+        "country": "Chile"
+      },
+      {
+        "stratum": "L41",
+        "language": "NSW Aboriginal dialects",
+        "script": "Latn",
+        "region": "Oceania",
+        "country": "Australia"
+      },
+      {
+        "stratum": "L43",
+        "language": "Wendat (Huron)",
+        "script": "Latn",
+        "region": "North America",
+        "country": "Canada"
+      },
+      {
+        "stratum": "L44",
+        "language": "Hawaiian",
+        "script": "Latn",
+        "region": "Oceania",
+        "country": "United States (Hawaii)"
+      },
+      {
+        "stratum": "L47",
+        "language": "Ngarla",
+        "script": "Latn",
+        "region": "Oceania",
+        "country": "Australia"
+      },
+      {
+        "stratum": "L48",
+        "language": "Nahuatl",
+        "script": "Latn",
+        "region": "North America",
+        "country": "Mexico"
+      },
+      {
+        "stratum": "L50",
+        "language": "Victorian Aboriginal languages",
+        "script": "Latn",
+        "region": "Oceania",
+        "country": "Australia"
+      },
+      {
+        "stratum": "L52",
+        "language": "Kanak languages",
+        "script": "Latn",
+        "region": "Oceania",
+        "country": "New Caledonia"
+      },
+      {
+        "stratum": "L53",
+        "language": "Old Tupi (Tupinambá)",
+        "script": "Latn",
+        "region": "South America",
+        "country": "Brazil"
+      },
+      {
+        "stratum": "L56",
+        "language": "Lenni Lenape (Delaware)",
+        "script": "Latn",
+        "region": "North America",
+        "country": "United States"
+      },
+      {
+        "stratum": "N27",
+        "language": "Colonial Valley Zapotec",
+        "script": "Latn",
+        "region": "North America",
+        "country": "Mexico"
+      },
+      {
+        "stratum": "N37",
+        "language": "Balinese",
+        "script": "Bali",
+        "region": "Southeast Asia",
+        "country": "Indonesia"
+      },
+      {
+        "stratum": "N42",
+        "language": "Cherokee",
+        "script": "Cher",
+        "region": "North America",
+        "country": "United States"
+      },
+      {
+        "stratum": "N45",
+        "language": "Wolof (Ajami)",
+        "script": "Arab",
+        "region": "Africa",
+        "country": "Senegal"
+      },
+      {
+        "stratum": "N48",
+        "language": "Wolof (Ajami)",
+        "script": "Arab",
+        "region": "Africa",
+        "country": "Senegal"
+      },
+      {
+        "stratum": "N71",
+        "language": "Cherokee",
+        "script": "Cher",
+        "region": "North America",
+        "country": "United States"
+      },
+      {
+        "stratum": "N75",
+        "language": "Newar (Nepal Bhasa)",
+        "script": "Newa",
+        "region": "South Asia",
+        "country": "Nepal"
+      },
+      {
+        "stratum": "N83",
+        "language": "Wolof (Ajami)",
+        "script": "Arab",
+        "region": "Africa",
+        "country": "Senegal"
+      }
+    ]
+  },
+  "stratum_assignments": {
+    "E1": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-type-em-print"
+    },
+    "E11": {
+      "tier": "1.b",
+      "language_id": "yi",
+      "language_name": "Yiddish",
+      "slot_id": "yi-type-vaybertaytsh"
+    },
+    "E12": {
+      "tier": "1.a",
+      "language_id": "zh",
+      "language_name": "Chinese (Classical / Modern)",
+      "slot_id": "zh-type-trad-vertical"
+    },
+    "E13": {
+      "tier": "1.a",
+      "language_id": "ja",
+      "language_name": "Japanese",
+      "slot_id": "ja-hw-kuzushiji"
+    },
+    "E15": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-type-ts"
+    },
+    "E16": {
+      "tier": "1.b",
+      "language_id": "id-ms",
+      "language_name": "Indonesian / Malay (incl. Jawi)",
+      "slot_id": "id-ms-type-news"
+    },
+    "E17": {
+      "tier": "1.b",
+      "language_id": "sw",
+      "language_name": "Swahili (incl. Ajami)",
+      "slot_id": "sw-type-latn"
+    },
+    "E18": {
+      "tier": "1.a",
+      "language_id": "ja",
+      "language_name": "Japanese",
+      "slot_id": "ja-type-news"
+    },
+    "E19": {
+      "tier": "1.a",
+      "language_id": "fr",
+      "language_name": "French",
+      "slot_id": "fr-hw-wwi"
+    },
+    "E2": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-type-em-print"
+    },
+    "E20": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-type-ts"
+    },
+    "E21": {
+      "tier": "1.a",
+      "language_id": "it",
+      "language_name": "Italian",
+      "slot_id": "it-hw-renaissance"
+    },
+    "E22": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "catalan",
+      "language_name": "Catalan",
+      "script": "Latn",
+      "region": "Europe",
+      "country": "Spain"
+    },
+    "E23": {
+      "tier": "1.a",
+      "language_id": "es",
+      "language_name": "Spanish",
+      "slot_id": "es-type-19c"
+    },
+    "E24": {
+      "tier": "1.a",
+      "language_id": "fr",
+      "language_name": "French",
+      "slot_id": "fr-type-book-20c"
+    },
+    "E25": {
+      "tier": "1.a",
+      "language_id": "it",
+      "language_name": "Italian",
+      "slot_id": "it-type-20c"
+    },
+    "E26": {
+      "tier": "1.a",
+      "language_id": "pt",
+      "language_name": "Portuguese",
+      "slot_id": "pt-type-br-20c"
+    },
+    "E27": {
+      "tier": "1.a",
+      "language_id": "nl",
+      "language_name": "Dutch",
+      "slot_id": "nl-type-19c"
+    },
+    "E28": {
+      "tier": "1.a",
+      "language_id": "fr",
+      "language_name": "French",
+      "slot_id": "fr-type-news"
+    },
+    "E3": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-type-ts"
+    },
+    "E4": {
+      "tier": "1.a",
+      "language_id": "fr",
+      "language_name": "French",
+      "slot_id": "fr-type-book-20c"
+    },
+    "E5": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-type-antiqua"
+    },
+    "E6": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "slot_id": "ar-type-book"
+    },
+    "E7": {
+      "tier": "1.a",
+      "language_id": "ru",
+      "language_name": "Russian",
+      "slot_id": "ru-type-prereform"
+    },
+    "E8": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-type-polytonic"
+    },
+    "E9": {
+      "tier": "1.a",
+      "language_id": "he",
+      "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
+      "slot_id": "he-type-square"
+    },
+    "L1": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-us-18c-19c"
+    },
+    "L10": {
+      "tier": "1.b",
+      "language_id": "pl",
+      "language_name": "Polish",
+      "slot_id": "pl-type-book-19c"
+    },
+    "L12": {
+      "tier": "1.a",
+      "language_id": "es",
+      "language_name": "Spanish",
+      "slot_id": "es-hw-19c-latam"
+    },
+    "L13": {
+      "tier": "1.a",
+      "language_id": "es",
+      "language_name": "Spanish",
+      "slot_id": "es-type-19c"
+    },
+    "L14": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "hawaiian",
+      "language_name": "Hawaiian",
+      "script": "Latn",
+      "region": "Oceania",
+      "country": "United States (Hawaii)"
+    },
+    "L15": {
+      "tier": "1.b",
+      "language_id": "da",
+      "language_name": "Danish",
+      "slot_id": "da-hw-parish"
+    },
+    "L16": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "classical-nahuatl",
+      "language_name": "Classical Nahuatl",
+      "script": "Latn",
+      "region": "North America",
+      "country": "Mexico"
+    },
+    "L17": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "st-tn-zu",
+      "language_name": "Southern Bantu official (Zulu/Xhosa/Sotho/Tswana)",
+      "slot_id": "t2-un-st-tn-zu"
+    },
+    "L19": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-global-19c"
+    },
+    "L2": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-us-18c-19c"
+    },
+    "L20": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "mauritian-creole",
+      "language_name": "Mauritian Creole",
+      "script": "Latn",
+      "region": "Africa",
+      "country": "Mauritius"
+    },
+    "L21": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-global-19c"
+    },
+    "L23": {
+      "tier": "1.a",
+      "language_id": "pt",
+      "language_name": "Portuguese",
+      "slot_id": "pt-hw-br-19c"
+    },
+    "L24": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "french-guianese-creole",
+      "language_name": "French Guianese Creole",
+      "script": "Latn",
+      "region": "South America",
+      "country": "French Guiana"
+    },
+    "L26": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "dakota",
+      "language_name": "Dakota",
+      "script": "Latn",
+      "region": "North America",
+      "country": "United States"
+    },
+    "L27": {
+      "tier": "1.b",
+      "language_id": "sv",
+      "language_name": "Swedish",
+      "slot_id": "sv-type-20c"
+    },
+    "L3": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-type-ts"
+    },
+    "L31": {
+      "tier": "1.a",
+      "language_id": "nl",
+      "language_name": "Dutch",
+      "slot_id": "nl-hw-colonial-af"
+    },
+    "L33": {
+      "tier": "1.a",
+      "language_id": "es",
+      "language_name": "Spanish",
+      "slot_id": "es-hw-colonial"
+    },
+    "L34": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "wiradjuri",
+      "language_name": "Wiradjuri",
+      "script": "Latn",
+      "region": "Oceania",
+      "country": "Australia"
+    },
+    "L35": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "mapudungun",
+      "language_name": "Mapudungun",
+      "script": "Latn",
+      "region": "South America",
+      "country": "Chile"
+    },
+    "L36": {
+      "tier": "1.a",
+      "language_id": "tr",
+      "language_name": "Ottoman / Turkish",
+      "slot_id": "tr-type-latn-rep"
+    },
+    "L37": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "mg",
+      "language_name": "Malagasy",
+      "slot_id": "t2-un-mg"
+    },
+    "L38": {
+      "tier": "1.b",
+      "language_id": "cs",
+      "language_name": "Czech",
+      "slot_id": "cs-type-ts"
+    },
+    "L39": {
+      "tier": "1.b",
+      "language_id": "hu",
+      "language_name": "Hungarian",
+      "slot_id": "hu-type-ts"
+    },
+    "L4": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-legacy-ledger"
+    },
+    "L40": {
+      "tier": "1.b",
+      "language_id": "da",
+      "language_name": "Danish",
+      "slot_id": "da-type-ts"
+    },
+    "L41": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "nsw-aboriginal-dialects",
+      "language_name": "NSW Aboriginal dialects",
+      "script": "Latn",
+      "region": "Oceania",
+      "country": "Australia"
+    },
+    "L42": {
+      "tier": "1.a",
+      "language_id": "nl",
+      "language_name": "Dutch",
+      "slot_id": "nl-hw-colonial-carib"
+    },
+    "L43": {
+      "tier": "1.a",
+      "language_id": "fr",
+      "language_name": "French",
+      "slot_id": "fr-type-bilingual-am"
+    },
+    "L44": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "hawaiian",
+      "language_name": "Hawaiian",
+      "script": "Latn",
+      "region": "Oceania",
+      "country": "United States (Hawaii)"
+    },
+    "L45": {
+      "tier": "1.a",
+      "language_id": "la",
+      "language_name": "Latin",
+      "slot_id": "la-type-neolatin"
+    },
+    "L46": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-hw-kurrent"
+    },
+    "L47": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "ngarla",
+      "language_name": "Ngarla",
+      "script": "Latn",
+      "region": "Oceania",
+      "country": "Australia"
+    },
+    "L48": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "nahuatl",
+      "language_name": "Nahuatl",
+      "script": "Latn",
+      "region": "North America",
+      "country": "Mexico"
+    },
+    "L49": {
+      "tier": "1.b",
+      "language_id": "pl",
+      "language_name": "Polish",
+      "slot_id": "pl-type-news"
+    },
+    "L5": {
+      "tier": "1.a",
+      "language_id": "la",
+      "language_name": "Latin",
+      "slot_id": "la-hw-high-med"
+    },
+    "L50": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "victorian-aboriginal-languages",
+      "language_name": "Victorian Aboriginal languages",
+      "script": "Latn",
+      "region": "Oceania",
+      "country": "Australia"
+    },
+    "L51": {
+      "tier": "1.b",
+      "language_id": "sv",
+      "language_name": "Swedish",
+      "slot_id": "sv-type-18c"
+    },
+    "L52": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "kanak-languages",
+      "language_name": "Kanak languages",
+      "script": "Latn",
+      "region": "Oceania",
+      "country": "New Caledonia"
+    },
+    "L53": {
+      "tier": "1.a",
+      "language_id": "pt",
+      "language_name": "Portuguese",
+      "slot_id": "pt-type-eu-prereform"
+    },
+    "L54": {
+      "tier": "1.b",
+      "language_id": "ro",
+      "language_name": "Romanian",
+      "slot_id": "ro-type-latn"
+    },
+    "L55": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "mi",
+      "language_name": "Māori",
+      "slot_id": "t2-un-mi"
+    },
+    "L56": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "lenni-lenape-delaware",
+      "language_name": "Lenni Lenape (Delaware)",
+      "script": "Latn",
+      "region": "North America",
+      "country": "United States"
+    },
+    "L6": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-hw-kurrent"
+    },
+    "L7": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-hw-medieval"
+    },
+    "L8": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-type-early-fraktur"
+    },
+    "L9": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-type-news"
+    },
+    "N1": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "slot_id": "ar-hw-levant-modern"
+    },
+    "N10": {
+      "tier": "1.b",
+      "language_id": "ur",
+      "language_name": "Urdu",
+      "slot_id": "ur-type-19c-litho"
+    },
+    "N11": {
+      "tier": "1.a",
+      "language_id": "bn",
+      "language_name": "Bengali",
+      "slot_id": "bn-type-19c-book"
+    },
+    "N12": {
+      "tier": "1.b",
+      "language_id": "vi",
+      "language_name": "Vietnamese (Quốc ngữ & Chữ Nôm)",
+      "slot_id": "vi-type-quocngu"
+    },
+    "N14": {
+      "tier": "1.b",
+      "language_id": "gez-am",
+      "language_name": "Classical Ethiopic (Ge'ez) / Amharic",
+      "slot_id": "gez-hw-ms"
+    },
+    "N15": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "ha",
+      "language_name": "Hausa",
+      "slot_id": "t2-top40-ha"
+    },
+    "N16": {
+      "tier": "1.b",
+      "language_id": "hy",
+      "language_name": "Armenian",
+      "slot_id": "hy-type-mod"
+    },
+    "N2": {
+      "tier": "1.a",
+      "language_id": "ru",
+      "language_name": "Russian",
+      "slot_id": "ru-hw-18c-skoropis"
+    },
+    "N20": {
+      "tier": "1.b",
+      "language_id": "ta",
+      "language_name": "Tamil",
+      "slot_id": "ta-type-bilingual"
+    },
+    "N22": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "gu",
+      "language_name": "Gujarati",
+      "slot_id": "t2-top40-gu"
+    },
+    "N23": {
+      "tier": "1.b",
+      "language_id": "th",
+      "language_name": "Thai",
+      "slot_id": "th-type-print"
+    },
+    "N24": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "my",
+      "language_name": "Burmese",
+      "slot_id": "t2-top40-my"
+    },
+    "N25": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "jv",
+      "language_name": "Javanese",
+      "slot_id": "t2-top40-jv"
+    },
+    "N26": {
+      "tier": "1.b",
+      "language_id": "cop",
+      "language_name": "Coptic",
+      "slot_id": "cop-type-print"
+    },
+    "N27": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "colonial-valley-zapotec",
+      "language_name": "Colonial Valley Zapotec",
+      "script": "Latn",
+      "region": "North America",
+      "country": "Mexico"
+    },
+    "N29": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "ml",
+      "language_name": "Malayalam",
+      "slot_id": "t2-top40-ml"
+    },
+    "N3": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-hw-byz-min"
+    },
+    "N30": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "or",
+      "language_name": "Odia",
+      "slot_id": "t2-top40-or"
+    },
+    "N31": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "kn",
+      "language_name": "Kannada",
+      "slot_id": "t2-top40-kn"
+    },
+    "N32": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "te",
+      "language_name": "Telugu",
+      "slot_id": "t2-top40-te"
+    },
+    "N33": {
+      "tier": "1.a",
+      "language_id": "sa-hi",
+      "language_name": "Sanskrit / Hindi (Devanagari)",
+      "slot_id": "sa-hi-type-gurmukhi"
+    },
+    "N34": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "cy",
+      "language_name": "Welsh (sub-national official UK)",
+      "slot_id": "t2-un-cy"
+    },
+    "N35": {
+      "tier": "1.a",
+      "language_id": "ru",
+      "language_name": "Russian",
+      "slot_id": "ru-hw-ocs"
+    },
+    "N37": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "balinese",
+      "language_name": "Balinese",
+      "script": "Bali",
+      "region": "Southeast Asia",
+      "country": "Indonesia"
+    },
+    "N38": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "si",
+      "language_name": "Sinhala",
+      "slot_id": "t2-un-si"
+    },
+    "N39": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "tl",
+      "language_name": "Tagalog / Filipino",
+      "slot_id": "t2-top40-tl"
+    },
+    "N4": {
+      "tier": "1.a",
+      "language_id": "he",
+      "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
+      "slot_id": "he-hw-medieval"
+    },
+    "N40": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "slot_id": "ar-hw-maghrebi"
+    },
+    "N41": {
+      "tier": "1.b",
+      "language_id": "gez-am",
+      "language_name": "Classical Ethiopic (Ge'ez) / Amharic",
+      "slot_id": "am-hw-ms"
+    },
+    "N42": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "cherokee",
+      "language_name": "Cherokee",
+      "script": "Cher",
+      "region": "North America",
+      "country": "United States"
+    },
+    "N44": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "slot_id": "ar-type-poetry"
+    },
+    "N45": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "wolof-ajami",
+      "language_name": "Wolof (Ajami)",
+      "script": "Arab",
+      "region": "Africa",
+      "country": "Senegal"
+    },
+    "N48": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "wolof-ajami",
+      "language_name": "Wolof (Ajami)",
+      "script": "Arab",
+      "region": "Africa",
+      "country": "Senegal"
+    },
+    "N49": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "slot_id": "ar-type-book"
+    },
+    "N5": {
+      "tier": "1.a",
+      "language_id": "zh",
+      "language_name": "Chinese (Classical / Modern)",
+      "slot_id": "zh-type-modern-hans"
+    },
+    "N50": {
+      "tier": "1.b",
+      "language_id": "cop",
+      "language_name": "Coptic",
+      "slot_id": "cop-hw-parchment"
+    },
+    "N51": {
+      "tier": "1.a",
+      "language_id": "he",
+      "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
+      "slot_id": "he-hw-judaeo-arabic"
+    },
+    "N52": {
+      "tier": "1.b",
+      "language_id": "sw",
+      "language_name": "Swahili (incl. Ajami)",
+      "slot_id": "sw-hw-ajami"
+    },
+    "N53": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "slot_id": "ar-hw-levant-modern"
+    },
+    "N54": {
+      "tier": "1.b",
+      "language_id": "id-ms",
+      "language_name": "Indonesian / Malay (incl. Jawi)",
+      "slot_id": "id-ms-type-jawi"
+    },
+    "N55": {
+      "tier": "1.a",
+      "language_id": "he",
+      "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
+      "slot_id": "he-hw-em-cursive"
+    },
+    "N56": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "no",
+      "language_name": "Norwegian",
+      "slot_id": "t2-un-no"
+    },
+    "N57": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-hw-papyri-hellenistic"
+    },
+    "N58": {
+      "tier": "1.a",
+      "language_id": "la",
+      "language_name": "Latin",
+      "slot_id": "la-hw-caroline"
+    },
+    "N59": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "slot_id": "ar-hw-papyrus-genizah"
+    },
+    "N6": {
+      "tier": "1.a",
+      "language_id": "sa-hi",
+      "language_name": "Sanskrit / Hindi (Devanagari)",
+      "slot_id": "sa-hi-type-1900"
+    },
+    "N60": {
+      "tier": "1.b",
+      "language_id": "uk",
+      "language_name": "Ukrainian",
+      "slot_id": "uk-hw-archival"
+    },
+    "N61": {
+      "tier": "1.b",
+      "language_id": "hy",
+      "language_name": "Armenian",
+      "slot_id": "hy-hw-classical"
+    },
+    "N62": {
+      "tier": "1.a",
+      "language_id": "la",
+      "language_name": "Latin",
+      "slot_id": "la-hw-caroline"
+    },
+    "N63": {
+      "tier": "1.a",
+      "language_id": "la",
+      "language_name": "Latin",
+      "slot_id": "la-hw-high-med"
+    },
+    "N64": {
+      "tier": "1.a",
+      "language_id": "he",
+      "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
+      "slot_id": "he-hw-medieval"
+    },
+    "N65": {
+      "tier": "1.a",
+      "language_id": "zh",
+      "language_name": "Chinese (Classical / Modern)",
+      "slot_id": "zh-type-nom-neighbor"
+    },
+    "N66": {
+      "tier": "1.b",
+      "language_id": "ro",
+      "language_name": "Romanian",
+      "slot_id": "ro-type-latn"
+    },
+    "N67": {
+      "tier": "1.b",
+      "language_id": "gez-am",
+      "language_name": "Classical Ethiopic (Ge'ez) / Amharic",
+      "slot_id": "gez-hw-ms"
+    },
+    "N68": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-medieval-oe"
+    },
+    "N69": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "slot_id": "ar-hw-christian-ms"
+    },
+    "N7": {
+      "tier": "1.a",
+      "language_id": "ja",
+      "language_name": "Japanese",
+      "slot_id": "ja-type-meiji-book"
+    },
+    "N71": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "cherokee",
+      "language_name": "Cherokee",
+      "script": "Cher",
+      "region": "North America",
+      "country": "United States"
+    },
+    "N72": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "hr",
+      "language_name": "Croatian",
+      "slot_id": "t2-un-hr"
+    },
+    "N73": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-hw-byz-min"
+    },
+    "N74": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "ha",
+      "language_name": "Hausa",
+      "slot_id": "t2-top40-ha"
+    },
+    "N75": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "newar-nepal-bhasa",
+      "language_name": "Newar (Nepal Bhasa)",
+      "script": "Newa",
+      "region": "South Asia",
+      "country": "Nepal"
+    },
+    "N76": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "be",
+      "language_name": "Belarusian",
+      "slot_id": "t2-un-be"
+    },
+    "N77": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "ha",
+      "language_name": "Hausa",
+      "slot_id": "t2-top40-ha"
+    },
+    "N78": {
+      "tier": "1.a",
+      "language_id": "la",
+      "language_name": "Latin",
+      "slot_id": "la-hw-caroline"
+    },
+    "N79": {
+      "tier": "1.b",
+      "language_id": "uk",
+      "language_name": "Ukrainian",
+      "slot_id": "uk-type-print"
+    },
+    "N8": {
+      "tier": "1.a",
+      "language_id": "fa",
+      "language_name": "Persian",
+      "slot_id": "fa-hw-qajar"
+    },
+    "N80": {
+      "tier": "1.a",
+      "language_id": "ru",
+      "language_name": "Russian",
+      "slot_id": "ru-type-prereform"
+    },
+    "N81": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "slot_id": "ar-hw-christian-ms"
+    },
+    "N82": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "et",
+      "language_name": "Estonian",
+      "slot_id": "t2-un-et"
+    },
+    "N83": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "wolof-ajami",
+      "language_name": "Wolof (Ajami)",
+      "script": "Arab",
+      "region": "Africa",
+      "country": "Senegal"
+    },
+    "N84": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-hw-papyri-hellenistic"
+    },
+    "N85": {
+      "tier": "1.b",
+      "language_id": "bo",
+      "language_name": "Tibetan",
+      "slot_id": "bo-hw-pecha"
+    },
+    "N86": {
+      "tier": "1.b",
+      "language_id": "hy",
+      "language_name": "Armenian",
+      "slot_id": "hy-type-mod"
+    },
+    "N87": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "slot_id": "ar-hw-papyrus-genizah"
+    },
+    "N88": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "fi",
+      "language_name": "Finnish",
+      "slot_id": "t2-un-fi"
+    },
+    "N89": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "mr",
+      "language_name": "Marathi",
+      "slot_id": "t2-top40-mr"
+    },
+    "N9": {
+      "tier": "1.b",
+      "language_id": "ko",
+      "language_name": "Korean",
+      "slot_id": "ko-type-mixed-1923"
+    }
+  }
+}
