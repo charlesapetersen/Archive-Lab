@@ -474,11 +474,7 @@ enum SettingsSheetTestDriver {
               OCRRefusalFallback.isAgentRefusal(refusedResult, agent: LocalAgentConfig(tool: .gemini, modelOverride: "gemini-helium-low"))
                 && OCRRefusalFallback.isAgentRefusal(refusedResult, agent: LocalAgentConfig(tool: .gemini, modelOverride: "gemini-4-hydrogen-low"))
                 && OCRRefusalFallback.isAgentRefusal(refusedResult, agent: LocalAgentConfig(tool: .gemini, modelOverride: "gemini-4-hydrogen-medium"))
-                && SetupReader().tool == .claude
-                && LocalAgentSpec.geminiModelGuidance.contains("gemini-helium-low")
-                && LocalAgentSpec.geminiModelGuidance.contains("gemini-4-hydrogen-low")
-                && LocalAgentSpec.geminiModelGuidance.contains("Medium")
-                && LocalAgentSpec.geminiModelGuidance.contains("Avoid High"))
+                && SetupReader().tool == .claude)
         check("Uncalibrated weekly shares are labelled as resting on an assumed allowance",
               estimates.allSatisfy { $0.figures.contains("% weekly (assumed allowance)") && $0.figures.contains("roughly ") }
                 && generic?.figures.contains("(assumed allowance)") == true

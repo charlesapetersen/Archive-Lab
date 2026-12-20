@@ -101,6 +101,16 @@ final class SettingsTabsUITests: XCTestCase {
         XCTAssertFalse(settings.staticTexts["ap.settings.thinkingGuidance"].exists)
     }
 
+    func testAppleVisionOpenRouterTextModelHasNoThinkingControl() throws {
+        let settings = try showThinkingSettings([
+            "-useAppleVision", "YES", "-visionUseLLMJudgment", "YES",
+            "-selectedModelId_OpenRouter", "google/gemini-4-hydrogen",
+        ], provider: "OpenRouter")
+        XCTAssertTrue(settings.staticTexts["ap.settings.thinkingUnavailable"].waitForExistence(timeout: 5))
+        XCTAssertFalse(settings.descendants(matching: .any)["ap.settings.thinking"].firstMatch.exists)
+        shoot(settings, "openrouter-text-thinking-unavailable")
+    }
+
     private func showThinkingSettings(_ extra: [String], provider: String = "Gemini") throws -> XCUIElement {
         let state = scratchRoot.appendingPathComponent("state")
         try FileManager.default.createDirectory(at: state, withIntermediateDirectories: false)

@@ -4558,9 +4558,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsTabs.swift` `usesThinking` / `activeGroups` (`L233–254`); `Views/Settings/SettingsAdvancedTab.swift` `thinkingRows` (`L532–542`); `OCR/LLMTextClient.swift` `complete` (`L55–57`); `OCR/OCRProcessor+OCR.swift` `classifyViaLLM` (`L821–823`); `OCR/OpenAICompatibleClient.swift` `pinnedOpenRouter` (`L579–585`). Exposed by `c2b52f036` (`W49.proc-s374-verify`).
 - **Would confirm it:** set `useAppleVision = true`, `visionUseLLMJudgment = true`, `selectedProvider = .openrouter`, `selectedModel = google/gemini-4-hydrogen`, and `selectedThinking = .high`; observe `SettingsAdvanced.usesThinking` is `true` while `LLMTextClient.complete` builds an OpenRouter request without `reasoning.effort == "high"`.
 - **Would clear it:** forward `thinkingLevel: thinkingLevel` into `OpenAICompatibleClient.pinnedOpenRouter` in `LLMTextClient.complete` and `OCRProcessor.classifyViaLLM` (or exclude `.openrouter` under `useAppleVision` in `SettingsAdvanced.usesThinking` if OpenRouter text calls intentionally omit thinking) and add a regression check.
-- **Status:** `open` · queued as `W49.proc-s382-verify`.
+- **Status:** `fixed` · verified and fixed by `W49.proc-s382-verify` (2026-12-19).
 - **History:**
   - 2026-12-19 W49.proc-arch-review — raised.
+  - 2026-12-19 W49.proc-s382-verify (Codex gpt-6.2-sol) — Advanced and Processing now share the same rule and omit that control for OpenRouter text judgment. The same OpenRouter model can still use the setting when it reads images directly. [Evidence](evidence/processor/W49.proc-s382-verify.md).
 
 ### S-383 · `LocalAgentSpec.geminiModelGuidance` leaks internal benchmark jargon onto default Setup Wizard and Subscriptions surfaces
 
@@ -4569,9 +4570,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Models/LocalAgentSpec.swift` `geminiModelGuidance` (`L20–21`); `Views/GeneralInterviewView.swift` (`L559–564`); `Views/Settings/SettingsSubscriptionsTab.swift` (`L85–90`); `Views/Settings/SettingsAdvancedTab.swift` (`L362–367`); `Views/LocalAgentWizard.swift` (`L114`). Introduced by `6857bca17` (`W46.p25-helium-quota-and-default`).
 - **Would confirm it:** inspect `LocalAgentSpec.geminiModelGuidance` (or render Setup Wizard Step 4 / Settings › Subscriptions with Antigravity CLI selected) and observe internal benchmark wording (`"paired 4.00×"`, `"strict accuracy"`, `"on the app's request"`) on the default surface.
 - **Would clear it:** tighten `LocalAgentSpec.geminiModelGuidance` to concise, plain historian-facing guidance (matching the tone of `geminiThinkingGuidance` at `L24–25`) without internal measurement-review terms, and pin a copy check in `SettingsSheetTestDriver`.
-- **Status:** `open` · queued as `W49.proc-s382-verify`.
+- **Status:** `fixed` · verified and fixed by `W49.proc-s382-verify` (2026-12-19).
 - **History:**
   - 2026-12-19 W49.proc-arch-review — raised.
+  - 2026-12-19 W49.proc-s382-verify (Codex gpt-6.2-sol) — The shared guidance uses model names and describes when to choose each model and effort in terms of the pages being read. [Evidence](evidence/processor/W49.proc-s382-verify.md).
 
 ### S-384 · Scanned PDFs sends paid OCR requests without spending admission or accounting
 

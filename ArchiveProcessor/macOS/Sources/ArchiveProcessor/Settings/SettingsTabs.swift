@@ -232,7 +232,12 @@ enum SettingsAdvanced {
 
     static func usesThinking(model: LLMModel, useAppleVision: Bool, visionUseLLMJudgment: Bool,
                              useGateway: Bool, useLocalAgent: Bool) -> Bool {
-        model.supportsThinking && (useAppleVision ? visionUseLLMJudgment : !useGateway && !useLocalAgent)
+        guard model.supportsThinking else { return false }
+        if useAppleVision {
+            // The OpenRouter text and classification requests use their route's fixed effort.
+            return visionUseLLMJudgment && model.provider != .openrouter
+        }
+        return !useGateway && !useLocalAgent
     }
 
     private static func usesThinking(in defaults: UserDefaults) -> Bool {

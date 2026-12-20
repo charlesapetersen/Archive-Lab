@@ -168,8 +168,23 @@ enum SettingsTabsTestDriver {
         d.set(true, forKey: DefaultsKeys.visionUseLLMJudgment)
         check("S-375 the cloud text model makes the saved level active again",
               SettingsAdvanced.activeGroups(in: d, resolver: general).map(\.id) == ["thinking", "workers"])
+        d.set(LLMProvider.openrouter.rawValue, forKey: DefaultsKeys.selectedProvider)
+        let openRouterModelKey = ModelSelectionStore.modelKey(for: .openrouter)
+        d.set("google/gemini-4-hydrogen", forKey: openRouterModelKey)
+        check("S-382 OpenRouter text judgement has no active thinking control",
+              SettingsAdvanced.activeGroups(in: d, resolver: general).map(\.id) == ["workers"])
         d.removeObject(forKey: DefaultsKeys.visionUseLLMJudgment)
         d.removeObject(forKey: DefaultsKeys.useAppleVision)
+        check("S-382 the same OpenRouter image reader still uses the thinking control",
+              SettingsAdvanced.activeGroups(in: d, resolver: general).map(\.id) == ["thinking", "workers"])
+        d.removeObject(forKey: openRouterModelKey)
+        d.removeObject(forKey: DefaultsKeys.selectedProvider)
+
+        let guidance = LocalAgentSpec.geminiModelGuidance
+        check("S-383 Gemini guidance names the reading choices in plain language",
+              guidance.contains("Hydrogen") && guidance.contains("Helium")
+                && guidance.contains("historical handwriting") && guidance.contains("Medium")
+                && !guidance.contains("gemini-") && !guidance.contains("×") && !guidance.contains("strict accuracy"))
         var layer = SettingsLayer(kind: .collection, name: "Letters")
         layer.set(.lowConfidenceNames, .bool(true), source: .setByUser(Date()))
         let collection = SettingsResolver(general: general.general, project: nil, collection: layer)

@@ -16,9 +16,11 @@ struct LocalAgentSpec: Identifiable, Sendable {
         tool == .claude ? "If Claude Code uses an API key, it bills that key." : nil
     }
 
-    /// Concise model and thinking-effort guidance for Antigravity CLI (`agy`) (`W52.proc-gemini-helium-language-routing`, updated by `W46.p25-helium-quota-and-default`).
+    /// Model and thinking choices shown during Antigravity setup.
     static let geminiModelGuidance =
-        "Gemini models on Antigravity CLI: keep gemini-4-hydrogen-low as the default (faster on the app's request, stays inside default 1,000-page / 8-hour batches, and stronger on Hebrew, multi-column tabular handwriting, and hard non-Latin scripts); gemini-helium-low is an optional alternative for clean print, typescripts, modern archives, and East/SE Asian print (no verified 2–3.5× weekly quota discount — ~1.22× in the quietest paired 4.00× window); Medium (gemini-4-hydrogen-medium or gemini-helium-medium) for hard paleography only. Avoid High thinking — it uses ~33–35× output tokens, runs 6–13× slower, and lowers strict accuracy on most hard scripts."
+        "Start with Gemini Hydrogen for archive photos, especially Hebrew and handwritten ledgers. "
+        + "Try Gemini Helium for clear printed or typed pages. Use Low for most pages and Medium for difficult "
+        + "historical handwriting. Avoid High, which takes longer and can read some scripts less accurately."
 
     /// Concise thinking-effort guidance for Settings › Advanced (`W52.proc-gemini-helium-language-routing`, updated by `W52.proc-wizard-preference-effort-routing`).
     static let geminiThinkingGuidance =

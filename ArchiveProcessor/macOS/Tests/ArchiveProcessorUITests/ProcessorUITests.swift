@@ -1882,6 +1882,11 @@ final class ProcessorUITests: XCTestCase {
                 let claudeWarning = "If Claude Code uses an API key, it bills that key."
                 XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label == %@ OR value == %@",
                                                                      claudeWarning, claudeWarning)).firstMatch.exists)
+                let guidance = element("ap.localAgentWizard.geminiModelGuidance")
+                XCTAssertTrue(guidance.waitForExistence(timeout: 5))
+                let words = renderedText(of: guidance)
+                XCTAssertTrue(words.contains("historical handwriting"))
+                XCTAssertFalse(words.contains("gemini-"))
                 attachScreenshot("processor-installed-gemini-setup")
             }
             let done = element("ap.localAgentWizard.done")
