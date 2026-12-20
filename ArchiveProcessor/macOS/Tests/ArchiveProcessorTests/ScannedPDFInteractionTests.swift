@@ -326,5 +326,103 @@ final class ScannedPDFInteractionTests: XCTestCase {
         XCTAssertEqual(ran.current, 2, "the unfinished file runs, not only the other one")
         XCTAssertEqual(processor.jobs.map(\.status), [.succeeded, .skipped, .succeeded])
     }
+
+    // MARK: - S-392 (W40.fix-proc-scanned-spread-stop)
+
+    /// A one-page, image-only scan of a two-page spread with a shaded gutter at 48 %, which the detector offers to split.
+    private func spread(_ name: String) throws -> URL {
+        let url = scratch.appendingPathComponent(name)
+        var box = CGRect(x: 0, y: 0, width: 840, height: 600)
+        let scan = try XCTUnwrap(CGContext(data: nil, width: 1680, height: 1200, bitsPerComponent: 8, bytesPerRow: 0,
+                                           space: CGColorSpaceCreateDeviceGray(),
+                                           bitmapInfo: CGImageAlphaInfo.none.rawValue))
+        scan.scaleBy(x: 2, y: 2)
+        scan.setFillColor(gray: 0.96, alpha: 1)
+        scan.fill(box)
+        let gutter = box.width * 0.48
+        for dx in -10...10 {
+            scan.setFillColor(gray: 0.62 + 0.34 * CGFloat(abs(dx)) / 10, alpha: 1)
+            scan.fill(CGRect(x: gutter + CGFloat(dx), y: 0, width: 1, height: box.height))
+        }
+        let lines: [(String, CGFloat, CGFloat)] = [
+            ("Chapter One", 42, 500), ("The archive preserved every ledger", 42, 430),
+            ("Many volumes survived intact across", 42, 345), ("three centuries of municipal care.", 42, 315),
+            ("A second archival claim appears", gutter + 36, 470), ("Clerks indexed each folio by year", gutter + 36, 385),
+            ("and bound them in heavy vellum.", gutter + 36, 355),
+        ]
+        for (text, x, y) in lines {
+            let attributed = NSAttributedString(string: text, attributes: [
+                NSAttributedString.Key(kCTFontAttributeName as String): CTFontCreateWithName("Georgia" as CFString, 18, nil),
+                NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(gray: 0.05, alpha: 1)])
+            scan.textPosition = CGPoint(x: x, y: y)
+            CTLineDraw(CTLineCreateWithAttributedString(attributed), scan)
+        }
+        let image = try XCTUnwrap(scan.makeImage())
+        let ctx = try XCTUnwrap(CGContext(url as CFURL, mediaBox: &box, nil))
+        ctx.beginPDFPage(nil)
+        ctx.draw(image, in: box)
+        ctx.endPDFPage()
+        ctx.closePDF()
+        return url
+    }
+
+    /// S-392: Stop Processing answers while the sheet up is the run's own question, and stands down under any other
+    /// sheet or alert, while a field is edited, when this mode is hidden, or with nothing running.
+    func testStopProcessingAnswersOverTheRunsOwnQuestionOnly() {
+        typealias P = ScannedPDFStopPolicy
+        XCTAssertTrue(P.answersStop(isActive: true, isRunning: true, runQuestionIsUp: false, isEditingText: false, sheetIsUp: false))
+        XCTAssertTrue(P.answersStop(isActive: true, isRunning: true, runQuestionIsUp: true, isEditingText: false, sheetIsUp: true),
+                      "S-392: the run's own question must not block Stop")
+        XCTAssertFalse(P.answersStop(isActive: true, isRunning: true, runQuestionIsUp: false, isEditingText: false, sheetIsUp: true),
+                       "another sheet's answer is never taken from under it")
+        XCTAssertFalse(P.answersStop(isActive: true, isRunning: true, runQuestionIsUp: false, isEditingText: true, sheetIsUp: false))
+        XCTAssertFalse(P.answersStop(isActive: false, isRunning: true, runQuestionIsUp: true, isEditingText: false, sheetIsUp: true))
+        XCTAssertFalse(P.answersStop(isActive: true, isRunning: false, runQuestionIsUp: false, isEditingText: false, sheetIsUp: false))
+    }
+
+    /// S-392: stopping while the facing-page review waits ends the run without choosing Keep Whole or Split: nothing is
+    /// read, the review closes, and the file is queued again for Start.
+    func testStopDuringFacingPageReviewReadsNothingAndKeepsTheFileQueued() async throws {
+        let source = try spread("spread.pdf")
+        let reads = Count()
+        let processor = ScannedPDFProcessor(
+            resolveRoute: { _ in ScannedPDFRunRoute(name: "Fake", builtIn: false, pageReader: nil) },
+            runFile: { req, _, _, _, _ in
+                reads.next()
+                return ScannedPDFEngine.Outcome(status: .succeeded, output: req.destination, message: "Done.")
+            },
+            checkpoints: nil
+        )
+        // As `ScannedPDFView` asks, one prompt per spread; `true` answers Split Pages, the fallback Keep Whole.
+        let review = ScannedPDFPromptSlot<Prompt, Bool>(fallback: false)
+        processor.spreadReview = { _, plan in
+            var approved = Set<Int>()
+            for spread in plan.spreads {
+                let split = await review.ask(Prompt(id: spread.sourcePageIndex))
+                if Task.isCancelled { break }
+                if split { approved.insert(spread.sourcePageIndex) }
+            }
+            return approved
+        }
+        processor.add([source])
+        var s = settings()
+        s.splitFacingSpreads = true
+        processor.start(settings: s)
+        // Finding the spread renders the page, which takes longer than `settle` waits.
+        for _ in 0..<1000 where !(review.isWaiting && review.item != nil) && processor.isRunning {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        XCTAssertTrue(review.isWaiting && review.item != nil, "the run asks about the spread")
+        XCTAssertTrue(ScannedPDFStopPolicy.answersStop(isActive: true, isRunning: processor.isRunning,
+                                                       runQuestionIsUp: review.item != nil,
+                                                       isEditingText: false, sheetIsUp: true))
+
+        processor.cancel()
+        await processor.waitUntilFinished()
+        XCTAssertEqual(reads.current, 0, "Stop at the review must not read the file")
+        XCTAssertNil(review.item, "the review closes")
+        XCTAssertFalse(review.isWaiting)
+        XCTAssertEqual(processor.jobs.map(\.status), [.queued], "the file waits for Start again")
+    }
 }
 #endif

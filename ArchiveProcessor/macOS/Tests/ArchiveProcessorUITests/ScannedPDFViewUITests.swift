@@ -428,5 +428,82 @@ final class ScannedPDFViewUITests: XCTestCase {
         app.buttons["Skip"].firstMatch.click()
         XCTAssertTrue(cancel.waitForNonExistence(timeout: 30), app.debugDescription)
     }
+
+    /// W40.fix-proc-scanned-spread-stop (S-392): a run waiting at "Split facing pages?" stops from the sheet's Stop
+    /// button, its Escape, ⌘. and Processing ▸ Stop Processing, without choosing a split or reading a page: the file
+    /// goes back to Ready and Start runs it again. Keep Whole and Split Pages stay separate choices. The stand-in reader
+    /// (`-APUITestScannedPDFSlowReader`) reads page 1 at once, so a Keep Whole taken by mistake shows as Done.
+    func testFacingPageReviewStopsFromSheetEscapeShortcutAndMenu() throws {
+        let app = launch(reset: true, extra: ["-APUITestScannedPDFSpread", "-APUITestScannedPDFSlowReader"])
+        defer { app.terminate() }
+
+        let workspacePicker = element(app, "ap.workspace.picker")
+        XCTAssertTrue(workspacePicker.waitForExistence(timeout: 30), app.debugDescription)
+        workspacePicker.radioButtons["Scanned PDFs"].firstMatch.click()
+        XCTAssertTrue(element(app, "ap.scannedPDF.view").waitForExistence(timeout: 10), app.debugDescription)
+        element(app, "ap.scannedPDF.chooseFiles").click()
+        let fileCount = element(app, "ap.scannedPDF.fileCount")
+        XCTAssertTrue(fileCount.waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertTrue(label(fileCount).contains("1 PDF"), label(fileCount))
+
+        let start = element(app, "ap.scannedPDF.start")
+        let cancel = element(app, "ap.scannedPDF.cancel")
+        let review = app.staticTexts["Split facing pages?"].firstMatch
+        let row = element(app, "ap.scannedPDF.row")
+
+        func openReview(_ step: String) {
+            XCTAssertTrue(start.waitForExistence(timeout: 10) && start.isEnabled, step + "\n" + app.debugDescription)
+            start.click()
+            XCTAssertTrue(review.waitForExistence(timeout: 60), "\(step): the facing-page review opens\n" + app.debugDescription)
+            XCTAssertTrue(element(app, "ap.spread.keep").exists, "\(step): Keep Whole is offered")
+            XCTAssertTrue(element(app, "ap.spread.split").exists, "\(step): Split Pages is offered")
+        }
+
+        func assertStopped(_ step: String) {
+            XCTAssertTrue(review.waitForNonExistence(timeout: 15), "\(step): the review stayed up\n" + app.debugDescription)
+            XCTAssertTrue(cancel.waitForNonExistence(timeout: 30), "\(step): the run kept going\n" + app.debugDescription)
+            XCTAssertFalse(row.staticTexts["Done"].exists, "\(step): a page was read after Stop\n" + row.debugDescription)
+            XCTAssertTrue(row.staticTexts["Ready"].exists, "\(step): the file is not back in the queue\n" + row.debugDescription)
+            XCTAssertTrue(start.isEnabled, "\(step): Start is not offered again\n" + app.debugDescription)
+        }
+
+        // 1. The sheet's own Stop button.
+        openReview("sheet Stop")
+        let stop = element(app, "ap.spread.stop")
+        XCTAssertTrue(stop.exists, "S-392: the review offers no Stop\n" + app.debugDescription)
+        takeShot(app, name: "s392-1-review-with-stop")
+        stop.click()
+        assertStopped("sheet Stop")
+
+        // 2. Escape stops; it no longer means Keep Whole.
+        openReview("Escape")
+        app.typeKey(.escape, modifierFlags: [])
+        assertStopped("Escape")
+
+        // 3. ⌘. stops.
+        openReview("⌘.")
+        app.typeKey(".", modifierFlags: .command)
+        assertStopped("⌘.")
+
+        // 4. Processing ▸ Stop Processing stops.
+        openReview("menu")
+        app.menuBars.menuBarItems["Processing"].click()
+        let stopItem = app.menuBars.menuItems["Stop Processing"]
+        XCTAssertTrue(stopItem.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(stopItem.isEnabled, "Stop Processing is enabled during the review")
+        stopItem.click()
+        assertStopped("menu")
+        takeShot(app, name: "s392-2-stopped-ready")
+
+        // 5. Keep Whole is still its own choice: it closes the review and reads the file.
+        openReview("Keep Whole")
+        element(app, "ap.spread.keep").click()
+        XCTAssertTrue(review.waitForNonExistence(timeout: 15), app.debugDescription)
+        let ready = row.staticTexts["Ready"]
+        let read = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in !ready.exists }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [read], timeout: 30), .completed,
+                       "Keep Whole goes on to read the file\n" + row.debugDescription)
+        if cancel.exists { cancel.click() }
+    }
 }
 #endif

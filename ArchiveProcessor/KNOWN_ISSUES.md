@@ -2,9 +2,13 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
-## OPEN (2026-12-20) — Scanned PDFs Stop
+## OPEN (2026-12-20) — Process Files facing-page Stop (suspect)
 
-- In Scanned PDFs, Stop Processing does nothing while the facing-page sheet is open. Escape keeps the page whole and continues. W40.fix-proc-scanned-spread-stop tracks S-392. [VM evidence](../verification/evidence/processor/W50.beta3-h-proc-vm-explore.md#facing-page-stop-supplement).
+- In Process Files, Stop Processing may do nothing while the facing-page sheet is open, and Escape keeps the photo whole and continues. This is the same pattern S-392 had in Scanned PDFs, found by code reading and not yet reproduced. (queued: W40.verify-proc-files-spread-stop)
+
+## FIXED (2026-12-20) — Scanned PDFs Stop
+
+- In Scanned PDFs, the facing-page sheet offers Stop Processing, and Escape, ⌘. and Processing ▸ Stop Processing stop the run without choosing. The file stays ready to start again. [VM evidence](../verification/evidence/processor/W50.beta3-h-proc-vm-explore.md#facing-page-stop-supplement). (accepted: fixed by W40.fix-proc-scanned-spread-stop)
 
 ## FIXED (2026-12-20) — Mixed-PDF recovery
 

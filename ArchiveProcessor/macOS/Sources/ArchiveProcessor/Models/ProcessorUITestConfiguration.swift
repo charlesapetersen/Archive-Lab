@@ -410,6 +410,7 @@ enum ProcessorUITestConfiguration {
     /// `-APUITestScannedPDFDigitalPair` (W49.proc-s368-verify) that two-page scan followed by a six-page PDF that asks the
     /// selectable-text question.
     static var scannedPDFSampleURLs: [URL]? {
+        if isActive, arguments.contains("-APUITestScannedPDFSpread") { return syntheticSpreadPDF().map { [$0] } }
         guard isActive, arguments.contains("-APUITestScannedPDFDigitalPair") else { return scannedPDFSampleURL.map { [$0] } }
         guard let scan = syntheticMultiPagePDF(), let digital = syntheticDigitalPDF() else { return nil }
         return [scan, digital]
@@ -518,6 +519,46 @@ enum ProcessorUITestConfiguration {
             }
             pdf.endPDFPage()
         }
+        pdf.closePDF()
+        return output
+    }
+
+    /// W40.fix-proc-scanned-spread-stop (S-392): a scratch one-page, image-only PDF of a two-page spread (840 × 600
+    /// points, a shaded gutter at 48 %), which a run with Split facing-page spreads on stops to review.
+    private static func syntheticSpreadPDF() -> URL? {
+        let output = FileManager.default.temporaryDirectory
+            .appendingPathComponent("archive-processor-uitest-spread.pdf")
+        try? FileManager.default.removeItem(at: output)
+        var box = CGRect(x: 0, y: 0, width: 840, height: 600)
+        let scale: CGFloat = 2
+        guard let scan = CGContext(data: nil, width: 1680, height: 1200, bitsPerComponent: 8, bytesPerRow: 0,
+                                   space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)
+        else { return nil }
+        scan.scaleBy(x: scale, y: scale)
+        scan.setFillColor(gray: 0.96, alpha: 1)
+        scan.fill(box)
+        let gutter = box.width * 0.48
+        for dx in -10...10 {
+            scan.setFillColor(gray: 0.62 + 0.34 * CGFloat(abs(dx)) / 10, alpha: 1)
+            scan.fill(CGRect(x: gutter + CGFloat(dx), y: 0, width: 1, height: box.height))
+        }
+        let lines: [(String, CGFloat, CGFloat)] = [
+            ("Chapter One", 42, 500), ("The archive preserved every ledger", 42, 430),
+            ("Many volumes survived intact across", 42, 345), ("three centuries of municipal care.", 42, 315),
+            ("A second archival claim appears", gutter + 36, 470), ("Clerks indexed each folio by year", gutter + 36, 385),
+            ("and bound them in heavy vellum.", gutter + 36, 355),
+        ]
+        for (text, x, y) in lines {
+            let attributed = NSAttributedString(string: text, attributes: [
+                NSAttributedString.Key(kCTFontAttributeName as String): CTFontCreateWithName("Georgia" as CFString, 18, nil),
+                NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(gray: 0.05, alpha: 1)])
+            scan.textPosition = CGPoint(x: x, y: y)
+            CTLineDraw(CTLineCreateWithAttributedString(attributed), scan)
+        }
+        guard let image = scan.makeImage(), let pdf = CGContext(output as CFURL, mediaBox: &box, nil) else { return nil }
+        pdf.beginPDFPage(nil)
+        pdf.draw(image, in: box)
+        pdf.endPDFPage()
         pdf.closePDF()
         return output
     }
@@ -659,6 +700,15 @@ enum ProcessorUITestConfiguration {
             defaults.removeObject(forKey: DefaultsKeys.scannedPDFSettings)
         }
         ScannedPDFReaderFixture.active?.seed()
+        // W40.fix-proc-scanned-spread-stop: the spread sample needs Split facing-page spreads on, and no digital-text
+        // question or Setup Wizard before the review.
+        if arguments.contains("-APUITestScannedPDFSpread") {
+            var settings = ScannedPDFSettingsStore.load(defaults) { ScannedPDFSettings.builtInReaderTag }
+            settings.splitFacingSpreads = true
+            settings.warnDigitalText = false
+            settings.hasCompletedSetup = true
+            ScannedPDFSettingsStore.save(&settings, to: defaults)
+        }
         // A test that picks Light or Dark must not leave the next test in that mode; the relaunch check keeps it.
         if !arguments.contains("-APUITestKeepAppearance") {
             defaults.removeObject(forKey: AppAppearance.defaultsKey)

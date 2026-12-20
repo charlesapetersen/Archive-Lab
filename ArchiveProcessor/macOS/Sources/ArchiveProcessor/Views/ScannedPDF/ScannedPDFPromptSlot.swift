@@ -89,6 +89,19 @@ enum ScannedPDFSetupWizardPolicy {
     }
 }
 
+/// Whether Processing ▸ Stop Processing (⌘.) stops the Scanned PDFs run (W40.fix-proc-scanned-spread-stop, S-392).
+/// Stop stands down under another sheet or alert, so it never takes an answer from under it, and while a field is
+/// edited. A sheet that is this run's own question (the selectable-text, facing-page or spending question) is the
+/// exception: there Stop ends the run without answering, and the file stays queued. Standing down left the run with no
+/// way to stop short of choosing, and the facing-page review's Escape chose Keep Whole and began reading.
+enum ScannedPDFStopPolicy {
+    static func answersStop(isActive: Bool, isRunning: Bool, runQuestionIsUp: Bool,
+                            isEditingText: Bool, sheetIsUp: Bool) -> Bool {
+        guard isActive, isRunning else { return false }
+        return runQuestionIsUp || (!isEditingText && !sheetIsUp)
+    }
+}
+
 /// Tracks a Scanned PDFs run question asked while another workspace had a sheet or modal panel up
 /// (W49.proc-s340-residuals). Once that sheet closes, switches to Scanned PDFs if the question is still waiting.
 @MainActor

@@ -2,7 +2,17 @@ import SwiftUI
 
 struct FacingSpreadReviewView: View {
     let proposal: FacingSpreadProposal
+    /// Stops the run that asked, choosing neither way (W40.fix-proc-scanned-spread-stop, S-392). With it the sheet shows
+    /// Stop Processing, which Escape and ⌘. press; without it Escape keeps the page whole, as before.
+    let stop: (() -> Void)?
     let choose: (FacingSpreadProposal.Choice) -> Void
+
+    init(proposal: FacingSpreadProposal, stop: (() -> Void)? = nil,
+         choose: @escaping (FacingSpreadProposal.Choice) -> Void) {
+        self.proposal = proposal
+        self.stop = stop
+        self.choose = choose
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -35,13 +45,18 @@ struct FacingSpreadReviewView: View {
                  : "The untouched photograph will be kept with the reading PDF.")
                 .font(.callout).foregroundStyle(.secondary)
             HStack {
+                if let stop {
+                    Button("Stop Processing", action: stop)
+                        .keyboardShortcut(.cancelAction)
+                        .accessibilityIdentifier("ap.spread.stop")
+                }
                 if !proposal.isPDFPage {
                     Button("Turn 180°") { choose(.turn) }
                         .accessibilityIdentifier("ap.spread.turn")
                 }
                 Spacer()
                 Button("Keep Whole") { choose(.keepWhole) }
-                    .keyboardShortcut(.cancelAction)
+                    .keyboardShortcut(stop == nil ? .cancelAction : nil)
                     .accessibilityIdentifier("ap.spread.keep")
                 Button("Split Pages") { choose(.split) }
                     .keyboardShortcut(.defaultAction)

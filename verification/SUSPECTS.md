@@ -4651,4 +4651,12 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Observed:** A generated scan opened **Split facing pages?** with **Keep Whole** and **Split Pages**. Clicking the dimmed Cancel behind the sheet and choosing the enabled **Processing › Stop Processing** left the review open. Escape accepted Keep Whole and started OCR. The guest then reported its Apple Vision raster-reader error and the scratch output folder stayed empty. [Frames 023–027 and action trace](evidence/processor/W50.beta3-h-proc-vm-explore.md#facing-page-stop-supplement).
 - **Where:** `ScannedPDFView.answeringMenuCommands` ignores Stop while `SheetGuard.sheetIsUp`. `FacingSpreadReviewView` binds Escape to Keep Whole and exposes no Stop action.
 - **Verify:** Start an image-only scratch spread with a stand-in reader and exercise the sheet, the menu and its shortcut. Show a failing test first. Assert Stop exits the review without choosing a split or dispatching OCR, keeps the source and any previously completed pages, and offers an appropriate next action. Keep separate controls for Keep Whole and Split Pages.
-- **Status:** `reproduced` · W40.fix-proc-scanned-spread-stop. Gemini 4 Neon independently confirmed the VM evidence and the Stop wiring in cross-family review.
+- **Status:** Fixed · W40.fix-proc-scanned-spread-stop (2026-12-20, Claude Opus 5.5). Gemini 4 Neon had independently confirmed the VM evidence and the Stop wiring in cross-family review. A new off-screen Tart test failed on the unfixed view ("the review offers no Stop"). With the fix it stopped the run from the sheet's Stop Processing, Escape, ⌘. and the menu, read no page and left the file Ready. Keep Whole still went on to read. All eight `ScannedPDFViewUITests` passed.
+
+### S-393 · Process Files may not stop from the facing-page review sheet
+
+- **Raised:** 2026-12-20 · W40.fix-proc-scanned-spread-stop · Claude Opus 5.5, code reading at the S-392 fix · S2.
+- **Observed:** Not run. Process Files presents the same `FacingSpreadReviewView` while a run waits on `OCRProcessor.facingSpreadProposal`.
+- **Where:** `OCRView` passes no `stop`, so Escape is still Keep Whole and the sheet has no Stop. Its `.stopProcessingRequested` handler stands down while `SheetGuard.sheetIsUp`.
+- **Verify:** On a scratch photo spread in the off-screen VM, open the review during a run and try Processing ▸ Stop Processing, ⌘. and Escape. Check whether the run can stop without choosing. If it cannot, add the failing test first, then pass a `stop` that calls `processor.requestStop()`. Keep the run's saved progress, and keep Keep Whole, Split Pages and Turn 180° as separate choices.
+- **Status:** `raised` · W40.verify-proc-files-spread-stop.

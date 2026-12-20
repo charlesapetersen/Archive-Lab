@@ -111,12 +111,18 @@ struct ScannedPDFView: View {
         !processor.isRunning && hasQueuedJobs && hasValidDestination && readerWarning == nil
     }
 
+    /// One of this run's own questions is showing (each is presented only while this mode is on screen).
+    private var runQuestionIsUp: Bool {
+        digitalTextPrompt.item != nil || spreadPrompt.item != nil || spendingPrompt.item != nil
+    }
+
     var body: some View {
         answeringMenuCommands(modeContent)
     }
 
     /// The Processing and File menus act on this mode while it is shown (S-340), each only when its button here is on
-    /// screen and enabled, with no sheet over it, as in Process Files (W40.fix-suite-shortcuts). Apart from `modeContent`
+    /// screen and enabled, with no sheet over it, as in Process Files (W40.fix-suite-shortcuts); Stop also while the
+    /// sheet is this run's own question (`ScannedPDFStopPolicy`, S-392). Apart from `modeContent`
     /// so the type checker takes the two chains one at a time.
     private func answeringMenuCommands(_ content: some View) -> some View {
         content
@@ -125,7 +131,10 @@ struct ScannedPDFView: View {
             processor.start(settings: settings)
         }
         .onReceive(NotificationCenter.default.publisher(for: .stopProcessingRequested)) { _ in
-            guard isActive, !TextEditingGuard.isEditingText, !SheetGuard.sheetIsUp, processor.isRunning else { return }
+            guard ScannedPDFStopPolicy.answersStop(
+                isActive: isActive, isRunning: processor.isRunning, runQuestionIsUp: runQuestionIsUp,
+                isEditingText: TextEditingGuard.isEditingText, sheetIsUp: SheetGuard.sheetIsUp)
+            else { return }
             processor.cancel()
         }
         .onReceive(NotificationCenter.default.publisher(for: .addFilesRequested)) { _ in
@@ -230,7 +239,7 @@ struct ScannedPDFView: View {
         .sheet(item: shownWhileActive($spreadPrompt.item), onDismiss: {
             if spreadPrompt.item == nil { spreadPrompt.didDismiss() }
         }) { proposal in
-            FacingSpreadReviewView(proposal: proposal) { choice in
+            FacingSpreadReviewView(proposal: proposal, stop: { processor.cancel() }) { choice in
                 spreadPrompt.choose(choice)
             }
         }
