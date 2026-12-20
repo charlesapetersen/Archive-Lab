@@ -4100,3 +4100,14 @@ Pinned CHURRO-DS `cbeaba69` audit (`n91-mk-wikisource-churro-audit.json`; 107 sh
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n91_mk_wikisource_print.py <meta_dir> <out_dir> [--keep]`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-europe-diaspora-n91-mk-wikisource-freeze.md).
+## L58 — French Early Modern Archival Marriage Records (1688–1741, HisMoDoc)
+
+Forty full-page handwritten French archival marriage records (`25,421` chars; `gt.draw_digest` `074325f176d9ad3a2e1a26c47ba51e91235ed25de51033bc6f86a9d44e0998bd`, `source-pairs.jsonl` SHA-256 `50a1094ea5387b2119eb6150e950e2b1600be76839a54d39c55c25ff0f6ee3ce`) from Archives nationales `M//451`, dossier XV (*de Larrard* family marriage records, ~6 hands), pinned to HisMoDoc-HTR commit `70b06f4e83501a8b33bfec3059254b29b42d5891` (ZIP SHA-256 `8d66552997edef7761cdeb32ee8506c03215af7f01f80518f114f85fb60ee6ec`; all 93 tracked files verified against GitHub blob IDs). Licence Ouverte / Etalab 2.0; scans and reference text stay in private storage with `publish_image: false`. Fills the `fr-hw-early-modern` slot in the Tier 1.a coverage plan, completing French (5/5).
+
+Human transcription, alignment, and quality control credited to Jean-François Moufflet, Chloé Fize, and Lucas Terriel (HTR-United record). Original full-page JPEG bytes preserved; ALTO v4 blocks and lines read deterministically in publisher order (NFC), retaining original spelling and publisher-expanded abbreviations. Front/back matter (`page_1–2`, `page_43–44`) excluded; all 40 intervening leaves (`page_3–42`) kept. Visual spot-checks on `p003`, `p022`, and `p042` confirmed exact line-for-line agreement.
+
+Pinned CHURRO-DS `cbeaba69` audit (`l58-fr-nobility-churro-audit.json`; 107 shards / 99,491 rows, `18,275` French records, peak RSS `2,924.42` MB, `--require-heldout-perceptual` active): **0** metadata identifier hits, `2` unrelated text identifier substring hits (`laliberte/train_4003`, `laliberte/train_4920`), **0/955** passage anchor hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/780** intra-draw matches (`4` borderline), **0** manifest duplicates, and **0/93,600** held-out dev/test perceptual matches (`0` borderline). Exclude CHURRO-3B, CHURRO-DS-trained models, and models trained on HisMoDoc `TitresNobiliaires_17_18`.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l58_fr_nobility.py --archive <zip> --stage <stage_dir>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-depth-l58-fr-nobility.md).

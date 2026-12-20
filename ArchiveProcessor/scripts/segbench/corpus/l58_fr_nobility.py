@@ -11,10 +11,10 @@ import common as C
 import extension_manifest as E
 
 
-STRATUM = 'L57'
+STRATUM = 'L58'
 COMMIT = '70b06f4e83501a8b33bfec3059254b29b42d5891'
 ARCHIVE_SHA256 = '8d66552997edef7761cdeb32ee8506c03215af7f01f80518f114f85fb60ee6ec'
-STAGE = C.CACHE.parent / 'W52.bench-expand-depth-l57-fr-nobility'
+STAGE = C.CACHE.parent / 'W52.bench-expand-depth-l58-fr-nobility'
 REPO = 'https://github.com/HisMoDoc-HTR/TitresNobiliaires_17_18'
 DEPOSIT = 'nobility_htr_datasets/de_Larrard'
 ALTO = {'a': 'http://www.loc.gov/standards/alto/ns-v4#'}

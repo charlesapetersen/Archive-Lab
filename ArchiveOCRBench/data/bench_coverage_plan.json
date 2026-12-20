@@ -296,7 +296,7 @@
           "triggered": false,
           "note": "Modern print/newspaper saturated (E4 0.984, E28 0.977); WWI handwriting (E19 0.742) shows meaningful headroom."
         },
-        "material_strategy": "French print & newspaper are saturated; complete coverage with 18c–19c print/handwriting diversity (esp. early modern/Ancien Régime handwriting) without adding more 20c novels.",
+        "material_strategy": "Core French slots are covered, including early modern archival handwriting (L58). Roll sourcing capacity forward and use score gaps to prioritize measurement.",
         "slots": [
           {
             "slot_id": "fr-type-book-20c",
@@ -348,9 +348,11 @@
             "format_note": "testaments & archival MSS",
             "script": "Latn",
             "period": "1500–1789",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Open: CREMMA / eScriptorium medieval & early-modern French testaments (e.g. e19_cremma_testaments.py) or Gallica/BNF verified transcripts",
+            "strata": [
+              "L58"
+            ],
+            "status_hint": "covered",
+            "lead": "HisMoDoc-HTR, Archives nationales M//451 dossier XV, 1688–1741",
             "notes": "Important paleographic hand distinct from modern cursive."
           },
           {
@@ -4733,6 +4735,12 @@
       "language_id": "mk",
       "language_name": "Macedonian",
       "slot_id": "t2-un-mk"
+    },
+    "L58": {
+      "tier": "1.a",
+      "language_id": "fr",
+      "language_name": "French",
+      "slot_id": "fr-hw-early-modern"
     }
   }
 }

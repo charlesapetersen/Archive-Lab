@@ -14,7 +14,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Re
 |---|---|---|---|---|
 | English | Latn | 7/7 | No | Complete |
 | German | Latn | 5/6 | No | 19c–20c Fraktur newspaper (multi-column) |
-| French | Latn | 4/5 | No | 16c–18c French archival handwriting (secrétaire/bâtarde) |
+| French | Latn | 5/5 | No | Complete |
 | Spanish | Latn | 3/4 | No | 16c–17c Golden Age printed book (long-s/ligatures) |
 | Italian | Latn | 2/4 | No | 19c Italian newspaper or pre-unification print; 19c Italian private correspondence/diaries |
 | Latin | Latn | 4/5 | No | Late antique uncial / half-uncial Latin MS |
