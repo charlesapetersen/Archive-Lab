@@ -1,0 +1,175 @@
+{
+  "stratum": "E28",
+  "draw_sha256": "4395bdc6e4509efa6fe135b2951b4af3b93cf963d94b9e43b05def34064260c5",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 2800,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/Le_Matin_0569308_T0000002"
+    ],
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/Le_Matin_0558051_T0000005"
+    ],
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/Le_Matin_0576768_T0000006"
+    ],
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/Le_Matin_0576768_T0000002"
+    ],
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/Le_Matin_0586574_T0000003"
+    ]
+  ],
+  "text_identifier_hits": 1804,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "siecle-imprime-16",
+      "siecle-imprime-16/bpt6k79040t_f46"
+    ],
+    [
+      "test-00000-of-00003",
+      "finlam",
+      "finlam/train_55"
+    ],
+    [
+      "test-00000-of-00003",
+      "newseye-fre",
+      "newseye-fre/19160115_1-0001"
+    ],
+    [
+      "test-00000-of-00003",
+      "fondue-art",
+      "fondue-art/french_1884_lausanne_rizzello_1884_lausanne_pdf_page_12"
+    ],
+    [
+      "test-00000-of-00003",
+      "celestine",
+      "celestine/7f841dee-0d18-4eef-9966-f13cc9f4589c"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00761890"
+    ],
+    [
+      "train-00006-of-00101",
+      "dta",
+      "dta/boltzmann_gastheorie02_1898_page_8"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00675685"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00675689"
+    ],
+    [
+      "train-00023-of-00101",
+      "fondue-art",
+      "fondue-art/german_1890_basel_jeannot_1890_basel_pdf_page_9"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Bonner_Zeitung_1866-07-18_0004"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0381"
+    ],
+    [
+      "train-00024-of-00101",
+      "nzz",
+      "nzz/19100314_0_0_a1_p1_1"
+    ],
+    [
+      "train-00035-of-00101",
+      "dahn",
+      "dahn/FRAD072_12J386_lettre0406_001"
+    ],
+    [
+      "train-00035-of-00101",
+      "europeana",
+      "europeana/00674781"
+    ],
+    [
+      "train-00035-of-00101",
+      "europeana",
+      "europeana/00674787"
+    ],
+    [
+      "train-00035-of-00101",
+      "europeana",
+      "europeana/00674790"
+    ],
+    [
+      "train-00035-of-00101",
+      "europeana",
+      "europeana/00674849"
+    ],
+    [
+      "train-00035-of-00101",
+      "europeana",
+      "europeana/00674974"
+    ],
+    [
+      "train-00035-of-00101",
+      "europeana",
+      "europeana/00675065"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 780,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 93600,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 3301.81,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "french_language_records": 18275
+}
