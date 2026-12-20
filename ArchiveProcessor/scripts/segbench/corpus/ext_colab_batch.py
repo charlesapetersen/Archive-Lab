@@ -193,6 +193,7 @@ def build(args: argparse.Namespace) -> int:
         'surya-ocr-ext': 'surya_ocr_ext_run.py',
         'peft-vlm-ocr-ext': 'peft_vlm_ocr_ext_run.py',
         'honkoku-ocr-ext': 'honkoku_ocr_ext_run.py',
+        'calamari-ocr-ext': 'calamari_ocr_ext_run.py',
     }
     if pack_type in ext_runners:
         rname = ext_runners[pack_type]
@@ -554,7 +555,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument('name')
     b.add_argument('--strata', required=True)
     b.add_argument('--candidates', required=True)
-    b.add_argument('--pack-type', default='vllm-ocr-ext', choices=['vllm-ocr-ext', 'surya-ocr-ext', 'peft-vlm-ocr-ext', 'honkoku-ocr-ext'])
+    b.add_argument('--pack-type', default='vllm-ocr-ext', choices=['vllm-ocr-ext', 'surya-ocr-ext', 'peft-vlm-ocr-ext', 'honkoku-ocr-ext', 'calamari-ocr-ext'])
     b.add_argument('--pilot', action='append')
     b.add_argument('--search', action='append')
     b.add_argument('--work')

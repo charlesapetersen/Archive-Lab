@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Unit tests for `calamari_ocr_ext_run.py` and `b6-spec-coptic-calamari.candidates.json`."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import calamari_ocr_ext_run as C  # noqa: E402
+
+
+class TestCalamariOcrExt(unittest.TestCase):
+    def test_candidates_json_valid(self) -> None:
+        p = HERE.parent / "corpus" / "ext-batches" / "b6-spec-coptic-calamari.candidates.json"
+        cands = json.loads(p.read_text(encoding="utf-8"))
+        self.assertEqual(len(cands), 1)
+        c = cands[0]
+        self.assertEqual(c["key"], "coptic-all-calamari")
+        self.assertEqual(c["model"], "CopticScriptorium/OCR")
+        self.assertEqual(c["ref"], "05fc2691f3cf3e889b630bc63e3a5c24ced63a42")
+        self.assertEqual(c["expected_sha"], c["ref"])
+        self.assertEqual(len(c["files"]), 10)
+        total = sum(int(f["size"]) for f in c["files"])
+        self.assertLess(total, int(c["weight_limit_bytes"]))
+        self.assertIn("N26", c["card"])
+        self.assertIn("Overlap note", c["card"])
+        self.assertIn("calamari-ocr==2.3.1", c["pip"])
+        self.assertIn("tensorflow>=2.12,<2.16", c["pip"])
+
+    def test_git_blob_sha1_and_verify(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "sample.bin"
+            data = b"coptic-calamari-test"
+            p.write_bytes(data)
+            expected = hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data).hexdigest()
+            self.assertEqual(C.git_blob_sha1_file(p), expected)
+            C.verify_model_file(p, len(data), expected)
+            with self.assertRaises(RuntimeError):
+                C.verify_model_file(p, len(data) + 1, expected)
+            with self.assertRaises(RuntimeError):
+                C.verify_model_file(p, len(data), "0" * 40)
+
+    def test_segment_single_column_lines(self) -> None:
+        from PIL import Image, ImageDraw  # noqa: PLC0415
+
+        img = Image.new("L", (320, 140), 245)
+        draw = ImageDraw.Draw(img)
+        for y in (20, 56, 92):
+            draw.rectangle((30, y, 280, y + 14), fill=20)
+        segs = C.segment_lines_projection(img, min_line_height=8)
+        self.assertEqual(len(segs), 3)
+        ys = [bbox[1] for bbox, _ in segs]
+        self.assertEqual(ys, sorted(ys))
+
+    def test_segment_two_column_gutter(self) -> None:
+        from PIL import Image, ImageDraw  # noqa: PLC0415
+
+        img = Image.new("L", (500, 160), 250)
+        draw = ImageDraw.Draw(img)
+        # Left column (x: 30..210)
+        for y in (24, 62, 100):
+            draw.rectangle((30, y, 210, y + 14), fill=15)
+        # Clear central gutter (x: 210..290)
+        # Right column (x: 290..470)
+        for y in (24, 62, 100):
+            draw.rectangle((290, y, 470, y + 14), fill=15)
+        segs = C.segment_lines_projection(img, min_line_height=8)
+        self.assertEqual(len(segs), 6)
+        left_xs = [bbox[0] for bbox, _ in segs[:3]]
+        right_xs = [bbox[0] for bbox, _ in segs[3:]]
+        self.assertTrue(all(x < 250 for x in left_xs))
+        self.assertTrue(all(x > 250 for x in right_xs))
+
+    def test_run_candidate_schema_and_resume(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            pack = Path(td) / "pack"
+            out = Path(td) / "out"
+            img_dir = pack / "images"
+            img_dir.mkdir(parents=True)
+
+            rows = []
+            for i in range(4):
+                rel = f"images/p{i}.png"
+                raw_bytes = f"fake-img-{i}".encode("utf-8")
+                (pack / rel).write_bytes(raw_bytes)
+                rows.append(
+                    {
+                        "slug": f"N26-p{i:03d}",
+                        "stratum": "N26",
+                        "page_id": f"p{i:03d}",
+                        "image": rel,
+                        "image_sha256": hashlib.sha256(raw_bytes).hexdigest(),
+                    }
+                )
+            (pack / "pages.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+            (pack / "pilots.json").write_text(json.dumps(["N26-p000", "N26-p001"]), encoding="utf-8")
+
+            entry = {
+                "key": "coptic-all-calamari",
+                "model": "CopticScriptorium/OCR",
+                "ref": "05fc2691f3cf3e889b630bc63e3a5c24ced63a42",
+                "pilot_min_ok": 1,
+            }
+            calls = []
+
+            def fake_segment(im):
+                return [((0, 0, 100, 20), "crop0"), ((0, 24, 100, 44), "crop1")]
+
+            def fake_predict(crops):
+                calls.append(len(crops))
+                return ["ⲁⲃⲅ", "ⲇⲉⲍ"]
+
+            rc = C.run_candidate(
+                entry,
+                pack,
+                out,
+                segment_fn=fake_segment,
+                predict_fn=fake_predict,
+                image_loader=lambda p: p.name,
+            )
+            self.assertEqual(rc, 0)
+            self.assertEqual(calls, [2, 2, 2, 2])
+            status = json.loads((out / "coptic-all-calamari" / "status.json").read_text(encoding="utf-8"))
+            self.assertEqual(status["state"], "done")
+            self.assertEqual(status["counts"]["ok"], 4)
+            self.assertEqual(status["counts"]["pilot_passed"], 2)
+            rec = json.loads((out / "coptic-all-calamari" / "N26-p000.json").read_text(encoding="utf-8"))
+            self.assertEqual(rec["raw"], "ⲁⲃⲅ\nⲇⲉⲍ")
+            self.assertEqual(rec["line_crops"], 2)
+            self.assertEqual(rec["tokens"], 2)
+
+            # Resume skips all already-written pages
+            calls.clear()
+            rc2 = C.run_candidate(
+                entry,
+                pack,
+                out,
+                segment_fn=fake_segment,
+                predict_fn=fake_predict,
+                image_loader=lambda p: p.name,
+            )
+            self.assertEqual(rc2, 0)
+            self.assertEqual(calls, [])
+
+    def test_pilot_gate_fails_on_empty_output(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            pack = Path(td) / "pack"
+            out = Path(td) / "out"
+            img_dir = pack / "images"
+            img_dir.mkdir(parents=True)
+            rows = []
+            for i in range(3):
+                rel = f"images/p{i}.png"
+                raw_bytes = f"img-{i}".encode("utf-8")
+                (pack / rel).write_bytes(raw_bytes)
+                rows.append(
+                    {
+                        "slug": f"N50-p{i:03d}",
+                        "stratum": "N50",
+                        "page_id": f"p{i:03d}",
+                        "image": rel,
+                        "image_sha256": hashlib.sha256(raw_bytes).hexdigest(),
+                    }
+                )
+            (pack / "pages.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+            (pack / "pilots.json").write_text(json.dumps(["N50-p000", "N50-p001"]), encoding="utf-8")
+            entry = {
+                "key": "coptic-all-calamari",
+                "model": "CopticScriptorium/OCR",
+                "ref": "05fc2691f3cf3e889b630bc63e3a5c24ced63a42",
+                "pilot_min_ok": 1,
+            }
+            rc = C.run_candidate(
+                entry,
+                pack,
+                out,
+                segment_fn=lambda im: [],
+                predict_fn=lambda crops: [],
+                image_loader=lambda p: p.name,
+            )
+            self.assertEqual(rc, 1)
+            status = json.loads((out / "coptic-all-calamari" / "status.json").read_text(encoding="utf-8"))
+            self.assertEqual(status["state"], "failed")
+            self.assertEqual(status["terminal"], 1)
+            # Third non-pilot page must not have been written.
+            self.assertFalse((out / "coptic-all-calamari" / "N50-p002.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

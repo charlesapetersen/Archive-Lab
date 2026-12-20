@@ -147,6 +147,9 @@ def install_deps(selected_packs: list[str]) -> None:
         elif ptype == "honkoku-ocr-ext":
             # Installed per-pack inside run_honkoku_ocr_ext_pack() (no vLLM needed).
             pass
+        elif ptype == "calamari-ocr-ext":
+            # Installed in isolated venv inside calamari_ocr_ext_run.py (no vLLM / no system pip mutation).
+            pass
 
     if need_note_vlm:
         _ensure_pip(["transformers>=4.49", "peft", "accelerate", "qwen-vl-utils", "pillow"])
@@ -398,6 +401,29 @@ def run_honkoku_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
     )
     if rc != 0:
         raise RuntimeError(f"honkoku_ocr_ext_run.py failed with rc={rc}")
+
+
+def run_calamari_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
+    """Self-contained Calamari line-level OCR runner (`calamari-ocr-ext`) in an isolated venv (no vLLM)."""
+    runner = pack_dir / "calamari_ocr_ext_run.py"
+    if not runner.is_file():
+        raise RuntimeError(f"Missing calamari_ocr_ext_run.py in {pack_dir}")
+    rc = subprocess.call([sys.executable, "-u", str(runner), "--pack", str(pack_dir), "--out", str(res_dir)])
+    status_path = res_dir / "run_status.json"
+    status_path.write_text(
+        json.dumps(
+            {
+                "state": "COMPLETED" if rc == 0 else "FAILED",
+                "mode": "calamari-ocr-ext",
+                "rc": rc,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    if rc != 0:
+        raise RuntimeError(f"calamari_ocr_ext_run.py failed with rc={rc}")
 
 
 def run_vllm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
@@ -1182,6 +1208,8 @@ def main() -> int:
             run_peft_vlm_ocr_ext_pack(pdir, rdir)
         elif ptype == "honkoku-ocr-ext":
             run_honkoku_ocr_ext_pack(pdir, rdir)
+        elif ptype == "calamari-ocr-ext":
+            run_calamari_ocr_ext_pack(pdir, rdir)
         elif ptype == "vllm-seg":
             run_vllm_seg_pack(pdir, rdir)
         elif ptype in ("seg-train", "seg-1c1"):

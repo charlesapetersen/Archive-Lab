@@ -1,0 +1,39 @@
+[
+  {
+    "key": "coptic-all-calamari",
+    "model": "CopticScriptorium/OCR",
+    "ref": "05fc2691f3cf3e889b630bc63e3a5c24ced63a42",
+    "expected_sha": "05fc2691f3cf3e889b630bc63e3a5c24ced63a42",
+    "model_subdir": "models/coptic-all",
+    "licence": "GPL-3.0 (repository); separate model terms not found",
+    "adapter": "calamari",
+    "mode": "lines",
+    "reduce": "calamari-projection-lines",
+    "calamari_version": "5",
+    "network": "deep3",
+    "line_height": 48,
+    "max_lines": 120,
+    "files": [
+      { "name": "0.ckpt.h5", "size": 18874968, "git_sha1": "c883ee400511b612af7ec885a7c54c574a868a92" },
+      { "name": "0.ckpt.json", "size": 638963, "git_sha1": "b59bc51b7d51c3a019208ac3a8ec20162d282595" },
+      { "name": "1.ckpt.h5", "size": 18874968, "git_sha1": "cca7e589aa1bf1a244e5441dee22d42bfcca357f" },
+      { "name": "1.ckpt.json", "size": 638962, "git_sha1": "b3585a2ae22fd100d9ac6acbb01450960c1ed8c9" },
+      { "name": "2.ckpt.h5", "size": 18874968, "git_sha1": "767924fcf837317a6020dc395b85de93f2ce89b0" },
+      { "name": "2.ckpt.json", "size": 638961, "git_sha1": "30b06310725494f44515d672d79ae5c029c5db1d" },
+      { "name": "3.ckpt.h5", "size": 18874968, "git_sha1": "83020d0ef86efc0597b13669c66bce8b42ecb6f6" },
+      { "name": "3.ckpt.json", "size": 638962, "git_sha1": "a88568ded3fba0cdac4d73cdab6f952b6f48c2ec" },
+      { "name": "4.ckpt.h5", "size": 18874968, "git_sha1": "ec4545019ec9ef6790e57ebfbcb40561befa2e96" },
+      { "name": "4.ckpt.json", "size": 638961, "git_sha1": "b2fea3824fb6b87d04d43c2ab9b48065b7e24941" }
+    ],
+    "card": "https://github.com/CopticScriptorium/OCR/tree/05fc2691f3cf3e889b630bc63e3a5c24ced63a42/models/coptic-all (5-fold Calamari v2/tfaip deep3 ensemble, 5x18.9 MB HDF5 + JSON, 174-char codec, line_height=48, trained by OCR4all/Wuerzburg for scholarly typeset Coptic. Repo licence GPL-3.0; no separate model licence. Overlap note: N26 uses Coptic Scriptorium transcriptions of a 1919 printed edition — audit N26 edition/work IDs against CopticScriptorium/OCR training data before treating N26 scores as strictly disjoint. N50 is Vat.lat/SCAM handwritten manuscript, outside printed domain.)",
+    "venv_dir": "/content/venvs/calamari",
+    "pip": [
+      "calamari-ocr==2.3.1",
+      "tensorflow>=2.12,<2.16",
+      "pillow",
+      "numpy"
+    ],
+    "weight_limit_bytes": 120000000,
+    "pilot_min_ok": 1
+  }
+]
