@@ -2,6 +2,9 @@
 
 **Priority 1B gate — TRIGGER.** W52.proc-note-link-def-and-router. Mac-only evaluation, **0 Colab CU** and no paid inference. [Scope and ship bars](../../execution-plans/note-link-endnote-target.md) · [Priority 1B gate](../../execution-plans/colab-dec27-finetune-plan.md#41-tightened-three-way-decision-gate-oracle-attribution--claude-aware).
 
+**Diagnostic panel.** The matcher changes in `ea017f92d` used these books for tuning. The final ship gate
+requires a different, untouched panel. See [measurement review pass 25](../../execution-plans/processing-review/measure-reviews/2026-12-19.md).
+
 ## Measurement card
 
 - **Truth.** The 6+1 endnote panel uses the frozen blind Claude Sonnet 5.5 reference and passed a 71/71 exact PDF replay with ideal inputs. The reader screen uses the previously frozen references for the two diagnostic footnote books. The scorer verified both reference hashes.
@@ -247,7 +250,7 @@ wrong, up from 31/49 with one wrong. Across the panel the same comparison is 33/
 wrong click after the fix. In that residual case, Vision read the body glyph 3 as 8 and the matcher
 sent it to the printed note 8. The wider route increases tile work if V2 inference is run.
 
-## Post-fix frozen V2 targets replay (in progress: 5/7 books scored)
+## Post-fix diagnostic V2 targets replay (5/7 books scored)
 
 Rebuilt `note_link_vlm_replay` from `HEAD` (`de8af72e0`, including `ea017f92d` and S-281 verification) and
 verified every frozen PDF, Vision evidence, reference (`3fb3abc3...`), model (`mlx-4bit-local`), and config
@@ -255,18 +258,21 @@ verified every frozen PDF, Vision evidence, reference (`3fb3abc3...`), model (`m
 remaining 3,778 tiles for `2up-1 (6IUPGATG)` and 2,283 tiles for `1col-1 (ZPQRHR3N)` under `mac-heavy-lock.py`
 (0 Colab CU, $0 API).
 
-| Book | Arm | Exact | Sampled wrong | Duplicates | Lost fixed | Whole PDF links | Routed pages / tiles | Inference min | Peak GB |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1col-1 | Fixed Vision | 0/7 | 0/0 | 0 | — | 0 | — | — | — |
-| 1col-1 | V2 targets | 0/7 | 0/0 | 0 | 0 | 0 | 176 / 2,283 | 35.17 | 4.833 |
-| 1col-2 | Fixed Vision | 0/5 | 1/1 | 0 | — | 2 | — | — | — |
-| 1col-2 | V2 targets | 0/5 | 0/0 | 0 | 0 | 0 | 18 / 216 | 3.60 | 4.655 |
-| 2up-1 (6IUPGATG) | Fixed Vision | 29/49 | 8/37 | 0 | — | 600 | — | — | — |
-| 2up-1 (6IUPGATG) | V2 targets | 38/49 | 10/48 | 0 | 0 | 815 | 276 / 3,778 | 68.15 | 4.786 |
-| 2up-2 | Fixed Vision | 2/5 | 0/2 | 0 | — | 22 | — | — | — |
-| 2up-2 | V2 targets | 5/5 | 0/5 | 0 | 0 | 38 | 53 / 639 | 11.98 | 4.692 |
-| Control | Fixed Vision | — | 0/0 | 0 | — | 0 | — | — | — |
-| Control | V2 targets | — | 0/0 | 0 | 0 | 0 | 0 / 0 | 0.00 | 0.000 |
+Post-fix timing receipts cover VLM inference only. Whole-book active minutes, as defined above, are unavailable
+for these rows.
+
+| Book | Arm | Exact | Sampled wrong | Duplicates | Lost fixed | Whole PDF links | Routed pages / tiles | Active min | VLM inference min | Peak GB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1col-1 | Fixed Vision | 0/7 | 0/0 | 0 | — | 0 | — | — | — | — |
+| 1col-1 | V2 targets | 0/7 | 0/0 | 0 | 0 | 0 | 176 / 2,283 | — | 35.17 | 4.833 |
+| 1col-2 | Fixed Vision | 0/5 | 1/1 | 0 | — | 2 | — | — | — | — |
+| 1col-2 | V2 targets | 0/5 | 0/0 | 0 | 0 | 0 | 18 / 216 | — | 3.60 | 4.655 |
+| 2up-1 (6IUPGATG) | Fixed Vision | 29/49 | 8/37 | 0 | — | 600 | — | — | — | — |
+| 2up-1 (6IUPGATG) | V2 targets | 38/49 | 10/48 | 0 | 0 | 815 | 276 / 3,778 | — | 68.15 | 4.786 |
+| 2up-2 | Fixed Vision | 2/5 | 0/2 | 0 | — | 22 | — | — | — | — |
+| 2up-2 | V2 targets | 5/5 | 0/5 | 0 | 0 | 38 | 53 / 639 | — | 11.98 | 4.692 |
+| Control | Fixed Vision | — | 0/0 | 0 | — | 0 | — | — | — | — |
+| Control | V2 targets | — | 0/0 | 0 | 0 | 0 | 0 / 0 | — | 0.00 | 0.000 |
 
 - **`2up-1 (6IUPGATG)` duplicate-scan sensitivity:** With the frozen alternate-copy line map, post-fix Fixed
   Vision scores **37/49 exact, 0/37 wrong** (8 alternate-copy clicks) and post-fix V2 targets scores

@@ -7,7 +7,9 @@ Arms, all on identical split PDFs and whole-book Apple Vision evidence, scored a
   fixed   — this item's matcher, Vision only;
   all and targets — the fixed matcher with the frozen 4-bit Qwen3-VL-4B marker localizer over all readable
                     pages or pages with parsed unlinked targets.
-Usage: note_link_def_router_fresh.py prepare KEY [--spread-plan PLAN] | bins | capture KEY | arms KEY | summary
+Usage: note_link_def_router_fresh.py --run-dir PRIVATE_DIR COMMAND
+Commands: prepare KEY [--spread-plan PLAN], bins, capture KEY, audit-notes KEY --notes-start INDEX,
+          freeze KEY --draft-json DRAFT, arms KEY, summary.
 Run `capture` and `arms` under the heavy lock (`ops/autonomous/heavy-run.py run -- …`); they load Vision or MLX.
 Only aggregate counts are printed; evidence, PDFs and references stay in the private cache.
 """
@@ -19,11 +21,13 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import RectangleObject
@@ -34,10 +38,12 @@ sys.path.insert(0, str(HERE))
 import note_link_exact_replay as exact_replay  # noqa: E402
 import note_link_strip_compare as strip_compare  # noqa: E402
 from note_link_fresh_ref_builder import (  # noqa: E402
+    _is_inside_git_repo,
     apply_affine_box,
     load_pdf_geometries,
     norm_to_pdf_matrix,
     pdf_box_reading_dims_pt,
+    validate_and_freeze_reference,
     write_json_atomic,
 )
 from note_link_vlm_pilot import build_replay_bin  # noqa: E402
@@ -45,7 +51,8 @@ from note_link_vlm_common import select_stage1_pages  # noqa: E402
 from note_link_vlm_replay_v2 import _extract_book_peak_footprint_bytes, normalize_evidence  # noqa: E402
 
 CACHE = Path.home() / "Library/Caches/ArchiveSuiteRehearsal/W52.proc-note-link-def-and-router"
-FINAL = CACHE / "numbered-endnotes"
+FINAL: Path
+DIAGNOSTIC_DIRS = (CACHE / "final", CACHE / "numbered-endnotes")
 PRIOR = Path.home() / "Library/Caches/ArchiveSuiteRehearsal/W52.proc-note-link-vlm-localize"
 FROZEN_CFG = PRIOR / "frozen_eval_config.json"
 FROZEN_CFG_SHA = "b0567d9c06f9c5476ad1357465d9cd2fc8995ca20b2f15c8c7ee7010b3e9643d"
@@ -175,6 +182,8 @@ def frozen_reference(key: str) -> tuple[dict, str]:
         raise RuntimeError(f"{ANON[key]}: PDF changed since the reference was frozen")
     if sha256(FINAL / "disjoint-report.json") != manifest["disjoint_audit_sha256"]:
         raise RuntimeError(f"{ANON[key]}: disjointness audit changed since the reference was frozen")
+    if manifest.get("notes_scan_audit_sha256") != checked_notes_audit(key):
+        raise RuntimeError(f"{ANON[key]}: Notes scan audit changed since the reference was frozen")
     return json.loads(raw), manifest["reference_sha256"]
 
 
@@ -247,6 +256,120 @@ def cmd_capture(args) -> int:
     return 0
 
 
+def checked_evidence(key: str) -> tuple[Path, dict]:
+    path = FINAL / "evidence" / f"{key}_evidence.json"
+    receipt = json.loads(path.with_suffix(".receipt.json").read_text())
+    if receipt["pdf_sha256"] != sha256(pdf_for(key)) or receipt["evidence_sha256"] != sha256(path):
+        raise ValueError("Vision evidence, receipt and prepared PDF must match")
+    return path, receipt
+
+
+def audit_notes(evidence: dict, notes_start: int, page_count: int) -> dict:
+    """Find similar text across physical backmatter pages, independent of linking output."""
+    if not 0 <= notes_start < page_count:
+        raise ValueError("Notes start must be a zero-based prepared page index")
+    signatures = {}
+    for page in evidence["pages"]:
+        index = page["index"]
+        if not notes_start <= index < page_count:
+            continue
+        text = " ".join(line["text"] for line in page["lines"])
+        words = re.findall(r"[^\W\d_]+", unicodedata.normalize("NFKC", text).casefold())
+        shingles = set(zip(words, words[1:], words[2:], words[3:]))
+        if len(shingles) >= 24:
+            signatures[index] = shingles
+    pairs = []
+    pages = sorted(signatures)
+    for i, left in enumerate(pages):
+        a = signatures[left]
+        for right in pages[i + 1:]:
+            b = signatures[right]
+            # Sørensen–Dice agreement on four-word sequences tolerates local OCR damage
+            # while requiring similar amounts of text on both pages.
+            agreement = 2 * len(a & b) / (len(a) + len(b))
+            if agreement >= 0.55:
+                pairs.append({"pages": [left, right], "agreement": round(agreement, 4)})
+    return {
+        "notes_start": notes_start,
+        "page_count": page_count,
+        "text_pages": len(pages),
+        "sparse_pages": sorted(set(range(notes_start, page_count)) - signatures.keys()),
+        "candidate_pairs": pairs,
+    }
+
+
+def notes_audit_path(key: str) -> Path:
+    return FINAL / "input" / key / "notes-scan-audit.json"
+
+
+def cmd_audit_notes(args) -> int:
+    work = {w["work_key"]: w for w in panel()}[args.key]
+    if work["stratum"] == "no_notes_control":
+        raise ValueError("A no-notes control has no Notes start to audit")
+    if (FINAL / "frozen" / f"{args.key}_manifest.json").exists():
+        raise FileExistsError("The Notes scan audit is already bound to a frozen reference")
+    ev_path, ev_receipt = checked_evidence(args.key)
+    page_count = len(load_pdf_geometries(pdf_for(args.key)))
+    audit = audit_notes(json.loads(ev_path.read_text()), args.notes_start, page_count)
+    sparse = set(audit["sparse_pages"])
+    reviewed = set(args.reviewed_sparse_pages)
+    if reviewed - sparse:
+        raise ValueError("Only sparse pages identified by the audit may be affirmed as visually reviewed")
+    clean = not audit["candidate_pairs"] and sparse == reviewed and audit["text_pages"] > 0
+    write_json_atomic(notes_audit_path(args.key), audit | {
+        "pdf_sha256": ev_receipt["pdf_sha256"],
+        "evidence_sha256": ev_receipt["evidence_sha256"],
+        "reviewed_sparse_pages": sorted(reviewed),
+        "status": "PASS" if clean else "REVIEW_REQUIRED",
+    })
+    print(f"{ANON[args.key]}: {len(audit['candidate_pairs'])} candidate pairs, "
+          f"{len(sparse - reviewed)} sparse pages awaiting visual review")
+    return 0 if clean else 1
+
+
+def checked_notes_audit(key: str) -> str:
+    work = {w["work_key"]: w for w in panel()}[key]
+    if work["stratum"] == "no_notes_control":
+        return ""
+    _, ev_receipt = checked_evidence(key)
+    path = notes_audit_path(key)
+    if not path.is_file():
+        raise ValueError(f"{ANON[key]} needs a passing Notes scan audit on this prepared PDF")
+    raw = path.read_bytes()
+    audit = json.loads(raw)
+    if audit["status"] != "PASS" or any(
+        audit[k] != ev_receipt[k] for k in ("pdf_sha256", "evidence_sha256")
+    ):
+        raise ValueError(f"{ANON[key]} needs a passing Notes scan audit on this prepared PDF")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def cmd_freeze(args) -> int:
+    work = {w["work_key"]: w for w in panel()}[args.key]
+    frozen = FINAL / "frozen"
+    if (frozen / f"{args.key}_manifest.json").exists():
+        raise FileExistsError("Reference already frozen in this run directory")
+    draft = json.loads(args.draft_json.read_text())
+    if draft["work_key"] != args.key or draft.get("pending_adjudication_pages"):
+        raise ValueError("Draft must match the panel work and have no pending adjudications")
+    audit_sha = checked_notes_audit(args.key)
+    if work["stratum"] == "no_notes_control":
+        if draft["references"]:
+            raise ValueError("The no-notes control must have no reference links")
+    else:
+        audit = json.loads(notes_audit_path(args.key).read_text())
+        if not draft["references"] or any(ref["target"] < audit["notes_start"] for ref in draft["references"]):
+            raise ValueError("References must point inside the audited backmatter")
+    pdf = pdf_for(args.key)
+    validate_and_freeze_reference(
+        args.key, draft["scored_pages"], draft["references"], load_pdf_geometries(pdf), frozen,
+        pdf_sha256=sha256(pdf), disjoint_audit_sha256=sha256(FINAL / "disjoint-report.json"),
+        notes_scan_audit_sha256=audit_sha,
+    )
+    print(f"{ANON[args.key]} reference frozen")
+    return 0
+
+
 def score_arm(report: dict) -> dict:
     counts = report["counts"]
     return {**{k: counts.get(k, 0) for k in ("exact", "wrong", "duplicates", "scored_emitted", "whole_book_emitted")},
@@ -280,11 +403,8 @@ def cmd_arms(args) -> int:
         if sha256(MODEL / name) != want:
             raise RuntimeError(f"frozen MLX file {name} changed")
     reference, ref_sha = frozen_reference(args.key)
-    ev_path = FINAL / "evidence" / f"{args.key}_evidence.json"
-    ev_receipt = json.loads(ev_path.with_suffix(".receipt.json").read_text())
-    ev_sha = sha256(ev_path)
-    if ev_receipt["evidence_sha256"] != ev_sha or ev_receipt["pdf_sha256"] != sha256(pdf_for(args.key)):
-        raise ValueError("Vision evidence, receipt and prepared PDF must match")
+    ev_path, ev_receipt = checked_evidence(args.key)
+    ev_sha = ev_receipt["evidence_sha256"]
     evidence = json.loads(ev_path.read_text())
     b = bins()
     pdf = exact_replay.PDF(pdf_for(args.key))
@@ -371,12 +491,24 @@ def cmd_summary(_args) -> int:
 
 
 def main(argv=None) -> int:
+    global FINAL
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--run-dir", type=Path, required=True, help="Private directory for this untouched panel")
     sub = ap.add_subparsers(dest="cmd", required=True)
     prep = sub.add_parser("prepare")
     prep.add_argument("key")
     prep.add_argument("--spread-plan", type=Path)
     prep.set_defaults(func=cmd_prepare)
+    audit = sub.add_parser("audit-notes")
+    audit.add_argument("key")
+    audit.add_argument("--notes-start", type=int, required=True, help="First Notes page on the prepared PDF")
+    audit.add_argument("--reviewed-sparse-pages", type=int, nargs="*", default=[],
+                       help="Sparse pages already checked for repeated Notes on source pixels")
+    audit.set_defaults(func=cmd_audit_notes)
+    freeze = sub.add_parser("freeze")
+    freeze.add_argument("key")
+    freeze.add_argument("--draft-json", type=Path, required=True)
+    freeze.set_defaults(func=cmd_freeze)
     sub.add_parser("bins").set_defaults(func=cmd_bins)
     for name, fn in (("capture", cmd_capture), ("arms", cmd_arms)):
         p = sub.add_parser(name)
@@ -384,6 +516,9 @@ def main(argv=None) -> int:
         p.set_defaults(func=fn)
     sub.add_parser("summary").set_defaults(func=cmd_summary)
     args = ap.parse_args(argv)
+    FINAL = args.run_dir.resolve()
+    if _is_inside_git_repo(FINAL) or any(d == FINAL or d in FINAL.parents for d in DIAGNOSTIC_DIRS):
+        ap.error("--run-dir must be private and separate from earlier diagnostic panels")
     return int(args.func(args))
 
 

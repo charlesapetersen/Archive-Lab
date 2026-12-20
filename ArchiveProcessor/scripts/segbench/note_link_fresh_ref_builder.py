@@ -2137,6 +2137,7 @@ def validate_and_freeze_reference(
     *,
     pdf_sha256: str = "",
     disjoint_audit_sha256: str = "",
+    notes_scan_audit_sha256: str | None = None,
     allow_in_repo: bool = False,
 ) -> dict[str, Any]:
     """Validate frozen schema + `note_link_exact_replay --strict-box` self-check, write reference & manifest.
@@ -2237,6 +2238,8 @@ def validate_and_freeze_reference(
         "oracle_strict_box_wrong": int(oracle_score["counts"]["wrong"]),
         "replay_self_check": "PASS",
     })
+    if notes_scan_audit_sha256 is not None:
+        manifest["notes_scan_audit_sha256"] = notes_scan_audit_sha256
     manifest_path = out_dir / f"{work_key}_manifest.json"
     write_json_atomic(manifest_path, manifest)
     return manifest
