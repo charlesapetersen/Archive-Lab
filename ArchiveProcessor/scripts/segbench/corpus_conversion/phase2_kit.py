@@ -21,7 +21,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from contextlib import closing
+from contextlib import ExitStack, closing
 import hashlib
 import io
 import json
@@ -100,6 +100,26 @@ def finished_shards(kit: Path) -> list[Path]:
     return sorted(p for p in kit.glob("pages-*.tar"))
 
 
+class HashingStream:
+    """Check a tar shard in the same sequential pass as its read or write."""
+
+    def __init__(self, stream):
+        self.stream = stream
+        self.digest = hashlib.sha256()
+
+    def read(self, size):
+        data = self.stream.read(size)
+        self.digest.update(data)
+        return data
+
+    def write(self, data):
+        written = self.stream.write(data)
+        if written != len(data):
+            raise OSError("short write while packing a tar shard")
+        self.digest.update(data)
+        return written
+
+
 def build(manifest_file: Path, state: Path, kit: Path, *, shard_bytes: int, workers: int,
           allow_unresolved: bool, limit: int | None = None) -> dict:
     manifest = json.loads(manifest_file.read_bytes())
@@ -138,47 +158,68 @@ def build(manifest_file: Path, state: Path, kit: Path, *, shard_bytes: int, work
         todo = todo[:limit]
 
     index = len(finished_shards(kit))
-    tar = rows_out = None
+    tar = rows_out = archive = stream = None
     current = 0
 
     def open_shard():
-        nonlocal tar, rows_out, current
+        nonlocal tar, rows_out, archive, stream, current
         name = f"pages-{index:03d}"
-        tar = tarfile.open(kit / f"{name}.tar.partial", "w", format=tarfile.PAX_FORMAT)
+        archive = shard_files.enter_context((kit / f"{name}.tar.partial").open("wb"))
+        stream = HashingStream(archive)
+        tar = shard_files.enter_context(tarfile.open(fileobj=stream, mode="w|", format=tarfile.PAX_FORMAT,
+                                                    bufsize=1024 * 1024))
         rows_out = []
         current = 0
 
     def close_shard():
-        nonlocal tar, rows_out, index
+        nonlocal tar, rows_out, archive, stream, index
         name = f"pages-{index:03d}"
         tar.close()
-        with open(kit / f"{name}.tar.partial", "rb") as fh:
-            os.fsync(fh.fileno())
-            fh.seek(0)
-            digest = hashlib.file_digest(fh, "sha256").hexdigest()
+        archive.flush()
+        os.fsync(archive.fileno())
+        digest = stream.digest.hexdigest()
+        shard_files.close()
         # The stage job on the cluster checks each uploaded shard against this before unpacking it.
-        (kit / f"{name}.tar.sha256").write_text(f"{digest}  {name}.tar\n", encoding="ascii")
-        (kit / f"{name}.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows_out),
-                                           encoding="utf-8")
+        with (kit / f"{name}.tar.sha256").open("w", encoding="ascii") as checksum:
+            checksum.write(f"{digest}  {name}.tar\n")
+            checksum.flush()
+            os.fsync(checksum.fileno())
+        with (kit / f"{name}.jsonl").open("w", encoding="utf-8") as pages:
+            for row in rows_out:
+                pages.write(json.dumps(row, sort_keys=True) + "\n")
+            pages.flush()
+            os.fsync(pages.fileno())
         os.replace(kit / f"{name}.tar.partial", kit / f"{name}.tar")
+        directory = os.open(kit, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
         print(f"Finished {name}: {len(rows_out)} page rows", file=sys.stderr, flush=True)
         index += 1
-        tar = rows_out = None
+        tar = rows_out = archive = stream = None
 
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        for sha, page, data, error in pool.map(pack, todo, chunksize=8):
+    with ExitStack() as shard_files, ProcessPoolExecutor(max_workers=workers) as pool:
+        window = workers * 128  # bound queued results while the parent flushes a shard
+        batches = (todo[start:start + window] for start in range(0, len(todo), window))
+        packed_pages = (result for batch in batches for result in pool.map(pack, batch, chunksize=8))
+        for sha, page, data, error in packed_pages:
+            row = {"sourceSHA256": sha, "page": page, **decided[(sha, page)], "documents": documents[(sha, page)]}
+            rotation_render_error = row["rotationRoute"] == "rotation-render-error"
+            if error is not None and not (rotation_render_error and error.startswith(PERMANENT_RENDER_ERRORS)):
+                if tar is not None:
+                    close_shard()
+                raise SystemExit(f"could not pack source {(sha, page)}: {error}; retry build after checking the error")
+            if error is None and rotation_render_error:
+                if tar is not None:
+                    close_shard()
+                raise SystemExit(f"source {(sha, page)} failed rotation render earlier but rendered now; "
+                                 f"run phase2_rotation.py run --retry-errors before packing")
             if tar is None:
                 open_shard()
-            row = {"sourceSHA256": sha, "page": page, **decided[(sha, page)], "documents": documents[(sha, page)]}
             if error is not None:
                 row["error"] = error
             else:
-                if row["rotationRoute"] == "rotation-render-error":
-                    tar.close()
-                    raise SystemExit(
-                        f"source {(sha, page)} failed rotation render earlier but rendered now; "
-                        f"run phase2_rotation.py run --retry-errors before packing"
-                    )
                 digest = hashlib.sha256(data).hexdigest()
                 if digest not in packed_seen:  # identical renders are stored once
                     packed_seen[digest] = f"pages-{index:03d}.tar"
@@ -192,8 +233,8 @@ def build(manifest_file: Path, state: Path, kit: Path, *, shard_bytes: int, work
             rows_out.append(row)
             if current >= shard_bytes:
                 close_shard()
-    if tar is not None:
-        close_shard()
+        if tar is not None:
+            close_shard()
     return summarize(manifest_file, kit)
 
 
@@ -261,19 +302,6 @@ def assemble_pack(kit: Path, pack: Path, manifest_file: Path) -> dict:
             "members": summary["members"], "upload": [s["tar"] for s in summary["shards"]]}
 
 
-class HashingReader:
-    """Read a tar shard once while checking the archive and its members."""
-
-    def __init__(self, stream):
-        self.stream = stream
-        self.digest = hashlib.sha256()
-
-    def read(self, size):
-        data = self.stream.read(size)
-        self.digest.update(data)
-        return data
-
-
 def verify(kit: Path, manifest_file: Path) -> dict:
     """Check complete source-page coverage, document mappings and uploaded tar checksums."""
     manifest = json.loads(manifest_file.read_bytes())
@@ -287,7 +315,7 @@ def verify(kit: Path, manifest_file: Path) -> dict:
     bad_members = bad_shards = 0
     for tar_path, shard in zip(tar_paths, summary["shards"], strict=True):
         with tar_path.open("rb") as source:
-            reader = HashingReader(source)
+            reader = HashingStream(source)
             members_before = len(stored)
             with tarfile.open(fileobj=reader, mode="r|", bufsize=1024 * 1024) as tar:
                 for member in tar:

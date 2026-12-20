@@ -144,6 +144,27 @@ class Phase2KitTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("shard 0/1: 0 -> 1 readings", result.stdout)
 
+    def test_unexpected_source_error_keeps_good_rows_and_retries_failed_page(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            mfile, state = self._fixture(tmp)
+            kit = tmp / "kit"
+            with sqlite3.connect(state / "rotation.sqlite") as db:
+                db.execute(K.RESOLVED_SCHEMA)
+                db.execute("INSERT INTO resolved VALUES ('s1', 0, 180, 'llmSingle:test', 0)")
+            source = tmp / "backup/Archival Photos/1.png"
+            original = source.read_bytes()
+            source.write_bytes(original + b"X")
+            with self.assertRaisesRegex(SystemExit, "source changed since the inventory"):
+                K.build(mfile, state, kit, shard_bytes=10**7, workers=1, allow_unresolved=False)
+            completed = K.finished_shards(kit)
+            self.assertEqual(len(completed), 1)
+            self.assertEqual(json.loads(completed[0].with_suffix(".jsonl").read_text())["sourceSHA256"], "s0")
+            source.write_bytes(original)
+            result = K.build(mfile, state, kit, shard_bytes=10**7, workers=1, allow_unresolved=False)
+            self.assertEqual(result["pages"], 3)
+            self.assertTrue(K.verify(kit, mfile)["ok"])
+
     def test_build_records_render_error_but_refuses_detector_stall(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
@@ -211,7 +232,9 @@ class Phase2KitTest(unittest.TestCase):
             with self.assertRaises(SystemExit) as ctx:
                 K.build(mfile, state, kit2, shard_bytes=10_000_000, workers=1, allow_unresolved=False)
             self.assertIn("--retry-errors", str(ctx.exception))
-            self.assertEqual(K.finished_shards(kit2), [])
+            completed = K.finished_shards(kit2)
+            self.assertEqual(len(completed), 1)
+            self.assertEqual(json.loads(completed[0].with_suffix(".jsonl").read_text())["sourceSHA256"], "sempty")
 
 
 if __name__ == "__main__":
