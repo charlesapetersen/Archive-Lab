@@ -3855,3 +3855,39 @@ Pinned CHURRO-DS `cbeaba69` audit (`n79-uk-kravs-churro-audit.json`; 107 shards 
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n79_uk_kravs.py --out <out_dir>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-depth-n79-uk-kravs-freeze.md).
+
+## N81 — Sinai Arabic 418 Christian Arabic Melkite Synaxarion manuscript (1237 CE, Agapet / Zenodo 15473122)
+
+Forty single folio pages of the 13th-century (1237 CE) Christian Arabic Melkite hagiographical /
+Synaxarion manuscript **Sinai Arabic 418** (St. Catherine's Monastery, Mount Sinai, Egypt; Old
+Collection), drawn from the **Agapet (Christian Arabic HTR Model) Training Datasets** (Habib Ibrahim &
+Giovanni DiRusso, University of Tübingen / Harvard University;
+[Zenodo 15473122](https://zenodo.org/records/15473122), DOI `10.5281/zenodo.15473122`, CC BY 4.0,
+`SA-418 (13th cent).zip`, MD5 `4cf6ebb1be75511f59bd6c23726cfef0`). Distinct medieval (`1000_1500`)
+Sinai Christian Arabic witness in black and red *naskh*, complementary to `N69` (`Sinai Arabic 423`,
+A.D. 1626, `1500_1750`).
+
+`gt.draw_digest` `6efa86d6eacc25305cde4ed7fc3d7f854a86fb9615fdab61da1e534e52d0c807` (builder draw
+digest `3b6e643ae944517c852a73c30deae9a3004c0a0798477390732bcf33fdcb63ec`; 800 lines, 39,637 reference
+characters, `2601 × 3170 px`, `publish_image: false`). Deterministically selected evenly across the
+285 strictly spotless single-region pages out of 342 JPEG+PAGE-XML pairs: exact 1 non-empty
+`TextRegion`, `18..25` lines and `≥600` characters, zero PUA, zero editorial brackets or ASCII
+punctuation, zero Latin letters, zero ASCII digits, and Arabic letter ratio `≥0.999`. Tier 1
+`external-human-verified` gold-standard expert-corrected transcriptions in original-script Arabic
+Unicode (no transliteration); internal line whitespace collapsed to single spaces and NFC-normalized;
+transcribed running headers, catchwords, and marginal notes preserved in PAGE XML `ReadingOrder`.
+Byte-for-byte reproducible across independent staging runs (`stage-1 == stage-2`).
+
+Pinned CHURRO-DS `cbeaba69` audit (`n81-agapet-sa418-churro-audit.json`; 107 shards / 99,491 rows,
+`2,367` Arabic-language records, `3,166` Arabic-script records, `93,600` heldout dev/test perceptual
+pairs, peak RSS `2891.77` MB): **0** real Sinai/Agapet/Synaxarion/Catherine/DiRusso/Poimen metadata
+hits (all 325 raw hits are bare substring matches on `418` or 2 unrelated German
+`dta/lohenstein_ibrahim_1673` hits), **0** passage hits across 1,549 48-char anchors (stride 20),
+**0** exact image SHA-256 hits across 99,491 records, **0** intra-draw matches across 780 pairs (`27`
+borderline), **0** manifest duplicates, and **0** heldout dev/test perceptual matches (`0`
+borderline). Exclude Agapet / Agapet13 and any Christian Arabic HTR model trained on Sinai Arabic 418
+(Zenodo 15473122 / Transkribus Agapet suite).
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n81_agapet_sa418.py --zip <SA-418.zip> --download --stage <stage> --stratum N81`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-africa-north-sahel-n81-agapet-sa418-freeze.md).
