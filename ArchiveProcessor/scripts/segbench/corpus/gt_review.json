@@ -1214,9 +1214,17 @@
       "sha256": "49dbe05d6e66b56b1906b59f0434c35159e69030b617870b8855648c04cd1cbd",
       "review_evidence": "40 strictly pure handwritten Khmer palm-leaf manuscript leaves (40 unique manuscripts across 6 archives: nl 31, sr 3, efeo 2, kandal 2, bi 1, pp 1; 198 lines, 19,353 chars; 2244-8008x322-776 px RGB JPEG). Reconstructed deterministically from <WordAnno> diplomatic <Word label> (NOT label2 modernized, NOT visual <CharAnno> order), NFC-normalized, >=98% <CharAnno> coverage, pure Khmer U+1780..U+17FF + whitespace, no split-glyph markers, >=4 lines, >=150 chars. Visual inspection verified representative leaves across all 6 archives (185_bi_042_010, 084_efeo_031_01_07, 124_pp_ttp_01_011b, 024_nl_a140_017_01, 323_kandal_tekvil_01_009b, 100_sr_bo_07_002). Pinned CHURRO-DS cbeaba69 audit (n94-sleukrith-khmer-churro-audit.json; 107 shards / 99,491 rows, peak RSS 3290.45 MB): 39/40 exact image-byte SHA-256 matches, 5/93,600 heldout dev/test exact-byte matches (7 borderline), 107 passage hits, 0/780 intra-draw matches (0 borderline), 0 manifest duplicates. Exclude CHURRO-3B and any model trained or tuned on CHURRO-DS or SleukRith-Set.",
       "publisher_work": "https://github.com/donavaly/SleukRith-Set"
+    },
+    "N92": {
+      "gt_origin": "external-human-verified",
+      "publisher": "Serbian Wikisource (sr.wikisource.org ProofreadPage Категорија:Прегледано, quality level 3) + Wikimedia Commons public-domain PDF scan",
+      "url_field": "reference_url",
+      "host": "sr.wikisource.org",
+      "sha256": "9c715e70541d2cfdf6168aeca2089b1c1296b2a0bba29c449880a63e4860c904",
+      "review_evidence": "40 single-reader proofread (ProofreadPage quality level 3 / Категорија:Прегледано; human editor M Todorovic) single-page printed book scans (1064–1077×1620–1668 px native 300 PPI JPEG, 29,760 chars, 371 paragraph lines; source-pairs.jsonl SHA-256 3707e71d7c51da5a9cedeafb25218b3cb8381c5064dd609c2b8e00b815b273b2) from Simo Matavulj, Три приповијетке (Tri pripovijetke, Mostar: Пахер и Кисић, 1899; Мала Библиотека, Свеска 4; Public domain; color scan by Belgrade University Library) in authentic 1899 ijekavian Serbian Cyrillic orthography. Fills the uncovered Serbian / Montenegrin / Bosnian (sr, Cyrl) UN National Tier 2 language gap. Excludes cover/frontmatter (pp. 5–7), end matter (p. 79), <ref>/<350-char pages, and all 15 pages from this volume in kgeorgii/wikisource-slavic-ocr test split (pp. 12, 24, 25, 27, 29, 34, 38, 42, 43, 45, 49, 51, 53, 65, 77). Strict template allowlist (шп, средина, nop, rule), NFC-normalized, running headers/page numbers excluded; 10 accidental Latin editor homoglyphs normalized to Cyrillic (zero ASCII letters remain). Visual spot-checks verified upright color scans, crisp legibility, and faithful transcription on p009, p019, p030, p044, and p061 (minor single-reader level-3 quirks left verbatim: Цинца/ћак/млаћега). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 60.88 MB): 48 disjoint Serbian language records, 0 metadata identifier hits, 21 unrelated text identifier substring hits, 0/1,062 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/780 intradraw matches (30 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual)."
     }
   },
-  "readme_sha256": "40eace2e674170735a1b18ea9e975ad9016d2d0673003b2c49b7ceb995c2e429",
+  "readme_sha256": "c80ed861944546ecf10372cc8f148689279b5f7a9bb1ca7304a8202539332c76",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "1699ef49c638d956f7863e31f21cebf3641716606870ef86c3fdbdcea7aa5510",
@@ -1374,6 +1382,7 @@
     "src_si.py": "9cad3ae5f015274a20d4ef7092c80769175de3a7679ce300beee6f6a58dfd8f1",
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n92_sr_wikisource_print.py": "1b94187d8b3897926263a59e6d5cc31e966bdd1b0b6351f0b370f79b3492fd41"
   }
 }

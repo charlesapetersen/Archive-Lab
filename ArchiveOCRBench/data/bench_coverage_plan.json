@@ -3211,7 +3211,9 @@
         ],
         "script": "Cyrl/Latn",
         "region": "Europe",
-        "strata": [],
+        "strata": [
+          "N92"
+        ],
         "jan15_priority": false,
         "lead": "Open: Serbian Wikisource / National Library of Serbia"
       },
@@ -4741,6 +4743,13 @@
       "language_id": "fr",
       "language_name": "French",
       "slot_id": "fr-hw-early-modern"
+    },
+    "N92": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "sr",
+      "language_name": "Serbian / Montenegrin / Bosnian",
+      "slot_id": "t2-un-sr"
     }
   }
 }

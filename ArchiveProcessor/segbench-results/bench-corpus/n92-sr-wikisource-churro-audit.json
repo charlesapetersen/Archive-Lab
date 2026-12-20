@@ -1,0 +1,145 @@
+{
+  "stratum": "N92",
+  "draw_sha256": "3707e71d7c51da5a9cedeafb25218b3cb8381c5064dd609c2b8e00b815b273b2",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1062,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 21,
+  "text_identifier_samples": [
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/beyer_poetik01_1882_page_8"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon04_1913_page_4"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon04_1913_page_472"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/huebner_staatslexicon_1704_page_385"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_maehrisches122_1895_page_6"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichsanzeiger",
+      "reichsanzeiger/1876_174_0602"
+    ],
+    [
+      "train-00036-of-00101",
+      "fondue-cat",
+      "fondue-cat/IMAGO_Cat_Independant_1935_221"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2076"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_264"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4823"
+    ],
+    [
+      "train-00043-of-00101",
+      "laliberte",
+      "laliberte/train_5178"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/val_128"
+    ],
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/19080115_1-0001"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1457-4616_1865_01_20_pr-00001"
+    ],
+    [
+      "train-00069-of-00101",
+      "newseye-fin",
+      "newseye-fin/1458-8609_1864-12-10_50_1-gt2"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675808"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675809"
+    ],
+    [
+      "train-00078-of-00101",
+      "impact",
+      "impact/00448144"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423424"
+    ],
+    [
+      "train-00096-of-00101",
+      "impact",
+      "impact/00543012"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 780,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 30,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": true,
+  "heldout_perceptual": {
+    "checked": false,
+    "skipped": true,
+    "reason": "skipped by --skip-heldout-perceptual"
+  },
+  "heldout_pages": {},
+  "heldout_pairs": 0,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "peak_rss_mb": 60.88,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "serbian_language_records": 48
+}
