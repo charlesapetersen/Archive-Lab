@@ -4644,3 +4644,11 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `OCRView` displays the card when `pendingMixedPDFInfo` exists and always shows key guidance. `OCRProcessor.checkForPendingBatch` supplies the text from the mixed-PDF journal. `OCRProcessor.resumeMixedPDF` accepts an empty key for Apple Vision without cloud text judgment.
 - **Verify:** Show an active offline mixed run and a genuinely interrupted one on scratch data. Assert that recovery becomes available after interruption and that its guidance reflects the saved reader. Include a stand-in API reader and an unresolved billed-page control. Add the failing check before changing the view.
 - **Status:** `reproduced` · W40.fix-proc-active-mixed-pdf-recovery-card.
+
+### S-392 · Scanned PDFs cannot stop from the facing-page review sheet
+
+- **Raised:** 2026-12-20 · W50.beta3-h-proc-vm-explore · Codex gpt-6.2-sol, Tart guest at `35866d56d` · S2.
+- **Observed:** A generated scan opened **Split facing pages?** with **Keep Whole** and **Split Pages**. Clicking the dimmed Cancel behind the sheet and choosing the enabled **Processing › Stop Processing** left the review open. Escape accepted Keep Whole and started OCR. The guest then reported its Apple Vision raster-reader error and the scratch output folder stayed empty. [Frames 023–027 and action trace](evidence/processor/W50.beta3-h-proc-vm-explore.md#facing-page-stop-supplement).
+- **Where:** `ScannedPDFView.answeringMenuCommands` ignores Stop while `SheetGuard.sheetIsUp`. `FacingSpreadReviewView` binds Escape to Keep Whole and exposes no Stop action.
+- **Verify:** Start an image-only scratch spread with a stand-in reader and exercise the sheet, the menu and its shortcut. Show a failing test first. Assert Stop exits the review without choosing a split or dispatching OCR, keeps the source and any previously completed pages, and offers an appropriate next action. Keep separate controls for Keep Whole and Split Pages.
+- **Status:** `reproduced` · W40.fix-proc-scanned-spread-stop. Gemini 4 Neon independently confirmed the VM evidence and the Stop wiring in cross-family review.

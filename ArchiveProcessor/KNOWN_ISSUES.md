@@ -2,10 +2,11 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
-## OPEN (2026-12-19) — Process Files layout and mixed-PDF recovery
+## OPEN (2026-12-19–20) — Process Files layout, mixed-PDF recovery, and Scanned PDFs Stop
 
 - At the default window width, a page-kind menu label can overlap an image filename. W40.fix-proc-file-row-kind-overlap tracks S-390.
 - An active mixed-PDF Apple Vision run can show `Interrupted Mixed PDF Run` and ask for an API key. W40.fix-proc-active-mixed-pdf-recovery-card tracks S-391. [VM evidence for both](../verification/evidence/processor/W50.beta3-h-proc-vm-explore.md#findings).
+- In Scanned PDFs, Stop Processing does nothing while the facing-page sheet is open. Escape keeps the page whole and continues. W40.fix-proc-scanned-spread-stop tracks S-392. [VM evidence](../verification/evidence/processor/W50.beta3-h-proc-vm-explore.md#facing-page-stop-supplement).
 
 ## OPEN (2026-12-19) — Beta 3 audit follow-ups
 
