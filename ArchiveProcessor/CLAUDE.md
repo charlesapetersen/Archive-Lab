@@ -38,9 +38,9 @@ and "recoverable" seem to conflict, ship both — err toward keeping data.
   client's `ocr` elsewhere: `scripts/check-page-reader-seam.sh` fails on it, and on a provider with no reader.
 - **One owner of app-managed local models** (W49.proc-local-model-supervisor): `LocalModels/LocalModelSupervisor.swift`
   installs the one uv/Python/mlx-vlm runtime and runs `LocalModelWorker.py`, one model resident at a time (the old one
-  has exited before the next loads; static `memoryCeilingGB = 10.0` GiB / 10.74 GB decimal — Round 5 18 GB M3 Pro worker
-  peaks: tagging 9.45 GiB / 10.15 GB decimal, Gemma 8.92 GiB / 9.57 GB decimal, with active swap on 18 GB; close other apps
-  on 16 GB), with Live-Capture-aware keep-alive and `withStage` for a stage
+  has exited before the next loads; RAM-adaptive `memoryCeilingGB` via `MacLocalModelProfile`: `0` below 16 GB, `10.0`
+  GiB on 16–18 GB with `1024 px, 4+2` item fields at `~8.6 GB` peak, `16.0` GiB on 24 GB and up to `min(RAM - 10, 0.75 * RAM)`
+  on 32+ GB with `1280 px, 8+2` item fields — W52.proc-mac-adaptive-ram-profiles), with Live-Capture-aware keep-alive and `withStage` for a stage
   that reads many pages with one model. Never start a Python/MLX process elsewhere: `scripts/check-local-model-seam.sh`
   fails on it. Contract: the `S` and `M` lines of `scripts/test-local-models.sh` (`M`: its page readers, on the local route's limits).
 - **One post-OCR tail** (W49.proc-unified-pipeline-1): every Process Files route ends through

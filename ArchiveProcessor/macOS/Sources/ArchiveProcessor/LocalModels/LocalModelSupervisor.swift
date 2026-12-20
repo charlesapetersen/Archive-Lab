@@ -3,6 +3,7 @@ import CryptoKit
 import Darwin
 import Foundation
 import os
+import ProcessorCore
 
 /// W49.proc-local-model-supervisor — the one owner of the models this app downloads and runs on the Mac. Everything
 /// that starts, keeps or stops such a model goes through it (`scripts/check-local-model-seam.sh` fails on a Python
@@ -54,15 +55,22 @@ final class LocalModelSupervisor: ObservableObject {
                                              revision: "c43ee1d65576a5d98de1e8405cac93c371a655c1", peakGB: 4.8,
                                              downloadGB: 3.1)
 
-    /// Static admission ceiling on `model.peakGB` in binary GiB (`10.0 GiB` = `10.74 GB` decimal; contracts check
-    /// `ri_lifetime_max_phys_footprint / 2^30` against it, and running workers are not killed if they exceed it).
-    /// Round 5 50-scan whole-process peaks on the 18 GB M3 Pro (`segbench-results/processor-round5-memory.md`,
-    /// reported in decimal MB): tagging worker `10,146 MB` (`9.45 GiB`), Gemma 3 12B `9,573 MB` (`8.92 GiB`),
-    /// LightOnOCR-3 4B `7,890 MB` (`7.35 GiB`), Qwen3.5 2B `6,070 MB` (`5.65 GiB`). Both tagging and Gemma stayed
-    /// under `10.0 GiB` yet drove active swap (`7.1–7.8 GiB` swap in use) on 18 GB; on a 16 GB Mac
-    /// (`SettingsResources.headroomGB = 5.0`), local runs require closing other apps and will still page during
-    /// tagging or Gemma. The Agent Manager also stops a session past 65% of an 18 GB Mac (11.7 GiB) under pressure.
-    static let memoryCeilingGB = 10.0
+    /// Adaptive admission ceiling on `model.peakGB` in binary GiB for the current Mac's memory profile
+    /// (`MacLocalModelProfile`: `0` below 16 GB, `10.0 GiB` on 16–18 GB, `16.0 GiB` on 24 GB, and
+    /// `min(memoryGB - 10, floor(memoryGB * 0.75))` on 32+ GB; W52.proc-mac-adaptive-ram-profiles).
+    /// Contracts check `ri_lifetime_max_phys_footprint / 2^30` against it; running workers are not killed if they exceed it.
+    nonisolated static var currentProfile: MacLocalModelProfile {
+#if DEBUG
+        if let simulated = ProcessorUITestConfiguration.managedOCRMemoryGB {
+            return MacLocalModelProfile.forMemoryGB(simulated)
+        }
+#endif
+        return MacLocalModelProfile.current
+    }
+    nonisolated static var memoryCeilingGB: Double { currentProfile.memoryCeilingGB }
+    static func memoryCeilingGB(forMemoryGB memoryGB: Double) -> Double {
+        MacLocalModelProfile.forMemoryGB(memoryGB).memoryCeilingGB
+    }
     static let keepAliveLiveCapture: Duration = .seconds(300)
     static let keepAliveIdle: Duration = .seconds(30)
     /// A first read also loads the model (about 8 GB from disk). External or network volumes read slower (S-331).
@@ -110,6 +118,8 @@ final class LocalModelSupervisor: ObservableObject {
     private static let uvDigest = "1f921d491ba5ffeea774eb04d6681ecee379101341cbb1500394993b541bf3f4"
 
     let root: URL
+    let profile: MacLocalModelProfile
+    var memoryCeilingGB: Double { profile.memoryCeilingGB }
     private let storage: LocalModelStorage
     private var changingFolder = false
     /// Includes operations waiting for a turn. A queued removal must never target a different store.
@@ -171,7 +181,9 @@ final class LocalModelSupervisor: ObservableObject {
         }
     }
 
-    private init(root: URL, interpreter: URL? = nil, script: URL? = nil, storage: LocalModelStorage) {
+    private init(root: URL, interpreter: URL? = nil, script: URL? = nil, storage: LocalModelStorage,
+                 profile: MacLocalModelProfile = LocalModelSupervisor.currentProfile) {
+        self.profile = profile
         self.storage = storage
         self.root = root
         interpreterOverride = interpreter
@@ -387,7 +399,7 @@ final class LocalModelSupervisor: ObservableObject {
         guard !changingFolder else { throw LocalModelStorage.Failure.busy }
         storageUsers += 1
         defer { storageUsers -= 1 }
-        guard model.peakGB <= Self.memoryCeilingGB else { throw Failure.tooLarge }
+        guard model.peakGB <= memoryCeilingGB else { throw Failure.tooLarge }
         guard let script else { throw Failure.runtime }
         if installingModel != nil || removing { step(.waiting) }
         while installingModel != nil || removing { try await wait() }
@@ -895,7 +907,7 @@ final class LocalModelSupervisor: ObservableObject {
     private func worker(for model: Model, wanted: () -> Bool) async throws -> Worker {
         let weights = try weightsRoot(model)
         if let resident, resident.model == model, resident.process.isRunning, resident.port != nil { return resident }
-        guard model.peakGB <= Self.memoryCeilingGB else { throw Failure.tooLarge }
+        guard model.peakGB <= memoryCeilingGB else { throw Failure.tooLarge }
         try await unload()
         // Stopped or turned off while the old worker exited: load nothing.
         guard wanted() else { throw Failure.stopped }
@@ -1016,9 +1028,11 @@ final class LocalModelSupervisor: ObservableObject {
 
     /// A supervisor of its own for a contract: a scratch root, and a stand-in interpreter and worker if given.
     static func forTest(root: URL, interpreter: URL? = nil, script: URL? = nil,
-                        storage: LocalModelStorage? = nil) -> LocalModelSupervisor {
-        LocalModelSupervisor(root: root, interpreter: interpreter, script: script,
-                             storage: storage ?? LocalModelStorage(defaults: nil, runtime: root))
+                        storage: LocalModelStorage? = nil, memoryGB: Double? = nil) -> LocalModelSupervisor {
+        let profile = memoryGB.map(MacLocalModelProfile.forMemoryGB) ?? LocalModelSupervisor.currentProfile
+        return LocalModelSupervisor(root: root, interpreter: interpreter, script: script,
+                                    storage: storage ?? LocalModelStorage(defaults: nil, runtime: root),
+                                    profile: profile)
     }
 
     var residentModel: Model? { resident?.model }

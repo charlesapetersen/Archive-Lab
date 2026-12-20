@@ -1,4 +1,5 @@
 import Foundation
+import ProcessorCore
 
 // MARK: - Where the layers live (W46.settings-layers)
 //
@@ -745,7 +746,7 @@ final class SettingsLayerStore: ObservableObject {
     }
 
     nonisolated static var thisMacMemoryGB: Double {
-        (Double(ProcessInfo.processInfo.physicalMemory) / 1_073_741_824).rounded()
+        MacLocalModelProfile.physicalMemoryGB()
     }
 }
 

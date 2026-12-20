@@ -1,6 +1,7 @@
 import ArchiveCore
 import Combine
 import Foundation
+import ProcessorCore
 
 /// Offers and downloads the pinned label reader after consent. `LocalModelSupervisor` installs and runs it
 /// (W49.proc-local-model-supervisor); this keeps what the operator sees: the offer, the download's progress and a
@@ -12,7 +13,7 @@ final class ManagedGemma: ObservableObject {
     static let sizeNote = "About 8 GB to download, 10 GB of disk space with its software, and 9 GB of memory while reading."
     static let requirements = "The app's download needs an Apple silicon Mac with at least 16 GB of memory."
     static var supported: Bool {
-        supportedArchitecture && ProcessInfo.processInfo.physicalMemory >= 16 * 1024 * 1024 * 1024
+        supportedArchitecture && MacLocalModelProfile.current.supportsLocalModels
     }
 
     /// The app's managed runtime is built for Apple silicon only.

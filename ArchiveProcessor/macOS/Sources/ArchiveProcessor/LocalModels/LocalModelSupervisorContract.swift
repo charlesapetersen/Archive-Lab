@@ -202,10 +202,41 @@ enum LocalModelSupervisorContract {
         check("2 the stopped worker's peak memory was read", s.lastPeakBytes > 0, "\(s.lastPeakBytes)")
 
         // 3. A model over the memory ceiling is refused, and the loaded one is not stopped for it.
+        //    Adaptive RAM tiers (W52.proc-mac-adaptive-ram-profiles): <16 GB refuses all models; 16–18 GB caps at
+        //    10 GB; 24 GB admits 12 GB (up to 16 GB); 32 GB admits 18 GB (up to 22 GB).
         let refused = await read(huge)
-        if case .failure(let e) = refused { check("3 a model over 10 GB is refused", e as? LocalModelSupervisor.Failure == .tooLarge, "\(e)") }
-        else { check("3 a model over 10 GB is refused", false, "it read") }
+        if case .failure(let e) = refused { check("3 a model over 10 GB is refused on compact Mac", e as? LocalModelSupervisor.Failure == .tooLarge, "\(e)") }
+        else { check("3 a model over 10 GB is refused on compact Mac", false, "it read") }
         check("3 the loaded model stays", s.residentModel == b, "\(String(describing: s.residentModel))")
+
+        let s8 = LocalModelSupervisor.forTest(root: root, interpreter: python, script: script, memoryGB: 8)
+        defer { s8.stopAll() }
+        let tiny = LocalModelSupervisor.Model(name: "Tiny", repo: "model-tiny", revision: "1", peakGB: 4.4, downloadGB: 1)
+        do {
+            _ = try await s8.read(tiny, image: Data([1]), prompt: "p", maxTokens: 640, timeout: 20)
+            check("3b <16 GB Mac refuses local models cleanly", false, "it read")
+        } catch {
+            check("3b <16 GB Mac refuses local models cleanly", error as? LocalModelSupervisor.Failure == .tooLarge, "\(error)")
+        }
+
+        let s24 = LocalModelSupervisor.forTest(root: root, interpreter: python, script: script, memoryGB: 24)
+        defer { s24.stopAll() }
+        let huge24 = parse(try? await s24.read(huge, image: Data([1]), prompt: "p", maxTokens: 640, timeout: 20))
+        check("3c 24 GB Mac admits 12 GB model under its 16 GB ceiling", huge24?.repo == "model-huge", "\(String(describing: huge24))")
+        s24.stopAll()
+        let giant = LocalModelSupervisor.Model(name: "Giant", repo: "model-giant", revision: "1", peakGB: 18, downloadGB: 1)
+        do {
+            _ = try await s24.read(giant, image: Data([1]), prompt: "p", maxTokens: 640, timeout: 20)
+            check("3c 24 GB Mac refuses 18 GB model over 16 GB ceiling", false, "it read")
+        } catch {
+            check("3c 24 GB Mac refuses 18 GB model over 16 GB ceiling", error as? LocalModelSupervisor.Failure == .tooLarge, "\(error)")
+        }
+
+        let s32 = LocalModelSupervisor.forTest(root: root, interpreter: python, script: script, memoryGB: 32)
+        defer { s32.stopAll() }
+        let giant32 = parse(try? await s32.read(giant, image: Data([1]), prompt: "p", maxTokens: 640, timeout: 20))
+        check("3d 32 GB Mac admits 18 GB model under its 22 GB ceiling", giant32?.repo == "model-giant", "\(String(describing: giant32))")
+        s32.stopAll()
 
         // 4. A stage keeps its model: a read for another model waits until the stage ends, and none alternates.
         var waited: Task<Result<Reply?, Error>, Never>?

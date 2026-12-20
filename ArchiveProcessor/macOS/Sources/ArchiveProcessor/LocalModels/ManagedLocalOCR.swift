@@ -164,7 +164,7 @@ final class ManagedSpecialist: ObservableObject {
 #else
         let memoryGB = LocalModelRoute.thisMacMemoryGB
 #endif
-        return memoryGB >= 16
+        return MacLocalModelProfile.forMemoryGB(memoryGB).supportsLocalModels
     }
 
     @Published private(set) var state: ManagedLocalOCR.State = .notInstalled

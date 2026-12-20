@@ -11,11 +11,15 @@ extension ItemFieldExtractor {
     static let macImageModel = LocalModelRoute.qwen3VL8B4.modelID(for: .mlxVLM)
     static let macTextModel = "lmstudio-community/Qwen3.5-4B-MLX-4bit"
     static let macRoute = FieldStatusPolicy.macItemFieldsRoute
-    static let macCost = "Item fields on this Mac: 8B images ~15.5 s/document, 9.4 GB peak; 4B text ~5.0 s/document, 4.8 GB peak"
+    /// Active hardware profile for on-Mac item-field calls (W52.proc-mac-adaptive-ram-profiles).
+    static var macProfile: MacLocalModelProfile { LocalModelSupervisor.currentProfile }
+    static var macCost: String { macProfile.itemFieldCostNote }
+    static func macCost(for profile: MacLocalModelProfile) -> String { profile.itemFieldCostNote }
     static let macSetup = "Reads page images with Qwen3-VL 8B and text with Qwen3.5 4B (both 4-bit), downloaded in "
         + "Settings › Models or served by mlx-vlm on this Mac (port 8080)."
     static let macTimingNote = "Times are for model inference. Vision reading and model loading add time."
-    static let macImageLongSide = 1280
+    static var macImageLongSide: Int { macProfile.itemFieldImageLongSide }
+    static func macImageLongSide(for profile: MacLocalModelProfile) -> Int { profile.itemFieldImageLongSide }
     static let macMaxTokens = 1024
     private static let macLimiter = RequestLimiter(limit: 1)
 
@@ -92,9 +96,11 @@ extension ItemFieldExtractor {
         await macLimiter.release()
     }
 
-    private static func readImageFields(_ input: Input) async -> ImageFields? {
+    private static func readImageFields(_ input: Input, profile: MacLocalModelProfile = macProfile) async -> ImageFields? {
         guard !input.pages.isEmpty else { return nil }
-        let pages = capped(Array(input.pages.enumerated()), head: macHeadPages)
+        let head = profile.itemFieldHeadPages
+        let longSide = profile.itemFieldImageLongSide
+        let pages = capped(Array(input.pages.enumerated()), head: head)
         var textPages: [(Int, String)] = []
         var images: [Data] = []
         for (index, page) in pages {
@@ -103,7 +109,7 @@ extension ItemFieldExtractor {
             let vision = try? await reader.read(PageReaderInput(imageURL: page.url))
             textPages.append((index, vision?.text ?? ""))
             if let jpeg = ImageEncoding.uprightJPEG(url: page.url, rotationDegrees: page.rotation,
-                                                    longEdge: macImageLongSide) {
+                                                    longEdge: longSide) {
                 images.append(jpeg)
             }
         }
@@ -111,15 +117,20 @@ extension ItemFieldExtractor {
         var image: Reading?
         var imageError: String?
         if images.count == pages.count, !Task.isCancelled {
-            (image, imageError) = await macReply(model: macImageModel, prompt: macPrompt(marked: marked, images: true), images: images)
+            (image, imageError) = await macReply(model: macImageModel,
+                                                 prompt: macPrompt(marked: marked, images: true, headPages: head),
+                                                 images: images)
         }
         guard !Task.isCancelled else { return nil }
         return ImageFields(marked: marked, image: image, imageError: imageError)
     }
 
-    private static func readTextFields(_ first: ImageFields) async -> ItemFieldResult? {
+    private static func readTextFields(_ first: ImageFields, profile: MacLocalModelProfile = macProfile) async -> ItemFieldResult? {
         guard !Task.isCancelled else { return nil }
-        let (text, textError) = await macReply(model: macTextModel, prompt: macPrompt(marked: first.marked, images: false), images: [])
+        let (text, textError) = await macReply(model: macTextModel,
+                                               prompt: macPrompt(marked: first.marked, images: false,
+                                                                 headPages: profile.itemFieldHeadPages),
+                                               images: [])
         guard !Task.isCancelled else { return nil }
         if first.image == nil, text == nil {
             let reasons = [first.imageError, textError].compactMap { $0 }.reduce(into: [String]()) { out, item in

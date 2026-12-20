@@ -1,4 +1,5 @@
 import Foundation
+import ProcessorCore
 
 /// W41.app-local-models — an open-weight model on a server running on this Mac (LM Studio, Ollama or
 /// `mlx_vlm.server`), reached through the gateway's OpenAI-compatible client with `GatewayConfig.localModel` set.
@@ -159,23 +160,33 @@ enum LocalModelRoute {
     /// no 27B-class reader has been measured on a Mac, so none is offered until one is (`W46.ocr-mac-27b`). Empty below
     /// 16 GB, where no measured model leaves room for the rest of the Mac: Apple Vision is the local choice.
     static func picks(memoryGB: Double) -> [Pick] {
-        memoryGB < 16 ? [] : automaticPicks
+        MacLocalModelProfile.forMemoryGB(memoryGB).supportsLocalModels ? automaticPicks : []
     }
 
     /// This Mac's memory as Apple sells it: an "18 GB" Mac reports 18 GiB.
     static var thisMacMemoryGB: Double {
-        (Double(ProcessInfo.processInfo.physicalMemory) / 1_073_741_824).rounded()
+        MacLocalModelProfile.physicalMemoryGB()
     }
 
-    /// A sentence for Settings: what this Mac can run and why.
+    /// A sentence for Settings: what this Mac can run and why, adapted to its RAM profile.
     static func recommendationNote(memoryGB: Double) -> String {
+        let profile = MacLocalModelProfile.forMemoryGB(memoryGB)
         let gb = Int(memoryGB)
         guard let first = picks(memoryGB: memoryGB).first else {
-            return "\(gb) GB memory. Use Apple Vision on this Mac."
+            return "\(gb) GB memory. Local models require at least 16 GB; use Apple Vision on this Mac."
         }
-        var note = "\(gb) GB memory · \(first.name) recommended."
-        if memoryGB < 18 { note += " Close other apps before reading." }
-        return note
+        let tail = ItemFieldExtractor.tailPages
+        let cap = "\(profile.itemFieldHeadPages)+\(tail)"
+        switch profile.tier {
+        case .belowMinimum:
+            return "\(gb) GB memory. Local models require at least 16 GB; use Apple Vision on this Mac."
+        case .compact:
+            var note = "\(gb) GB memory · \(first.name) recommended (compact local profile: \(profile.itemFieldImageLongSide) px, \(cap) item-field pages)."
+            if profile.advisesClosingOtherApps { note += " Close other apps before reading." }
+            return note
+        case .standard, .spacious:
+            return "\(gb) GB memory · \(first.name) recommended (full local profile: \(profile.itemFieldImageLongSide) px, \(cap) item-field pages, up to \(Int(profile.memoryCeilingGB)) GB model ceiling)."
+        }
     }
 
     /// Settings' warning about whole newspaper pages (W41.app-local-models-fu1): 18 of 32 answered broadsheets needed

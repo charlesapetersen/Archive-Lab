@@ -11,16 +11,19 @@ import CoreFoundation
 /// the two): Gemini 3.7 Flash on the gateway, every page's image (the first 8 and the last 2 of a longer document, at
 /// 1,600 px on the long side) and the pages' text with page marks, temperature 0, low reasoning. Scored with the
 /// owner's four sheets folded in (`segbench-results/item-fields-score.md`, "The verdict"). No other route is measured
-/// for it, so no other backend makes the call. The on-Mac call reads the first `macHeadPages` instead
-/// (W52.proc-mac-item-fields-six-page-cap).
+/// for it, so no other backend makes the call. The on-Mac call adapts its page cap to the Mac's memory profile
+/// (`MacLocalModelProfile`: 4 + 2 on 16–18 GB Macs, 8 + 2 on 24+ GB Macs; W52.proc-mac-adaptive-ram-profiles).
 public enum ItemFieldExtractor {
     public static let headPages = 8
     public static let tailPages = 2
-    /// W52.proc-mac-item-fields-six-page-cap (owner, 2026-12-18): the on-Mac call sends the first 4 and the last 2 of a
-    /// longer document, the gateway keeps 8 + 2. The worker's worst-case peak falls from 10,596 to 9,371 MB and the
-    /// longest request from 83 s to 52 s, with no field verdict changed on the 12 documents over six pages
-    /// (`segbench-results/item-fields-peak-tradeoff.md`, arm `pages6`).
-    public static let macHeadPages = 4
+    /// W52.proc-mac-adaptive-ram-profiles (owner, 2026-12-19): adaptive on-Mac first-N page cap for this Mac's memory
+    /// profile (4 + 2 on 16–18 GB Macs to stay comfortable without swap; 8 + 2 on 24+ GB Macs, matching the gateway).
+    public static var macHeadPages: Int { MacLocalModelProfile.current.itemFieldHeadPages }
+
+    /// Adaptive on-Mac first-N page cap for a specific Mac memory profile.
+    public static func macHeadPages(for profile: MacLocalModelProfile) -> Int {
+        profile.itemFieldHeadPages
+    }
     public static let imageLongSide = 1600
     /// The characters of the marked text the call sends.
     public static let textCap = 16000
@@ -67,10 +70,10 @@ public enum ItemFieldExtractor {
         + "No images are given: read the text."
 
     /// The Mac's prompt: the gateway's, with the text-only opening for the text half, and either opening naming the
-    /// Mac's page cap (`item_fields_peak.prompt_of`, arm `pages6`).
-    public static func macPrompt(marked: String, images: Bool) -> String {
+    /// Mac profile's page cap (`item_fields_peak.prompt_of`).
+    public static func macPrompt(marked: String, images: Bool, headPages macHead: Int = macHeadPages) -> String {
         let cap = "the first \(headPages) and the last \(tailPages)"
-        let macCap = "the first \(macHeadPages) and the last \(tailPages)"
+        let macCap = "the first \(macHead) and the last \(tailPages)"
         let opening = (images ? imageOpening : textOpening).replacingOccurrences(of: cap, with: macCap)
         return template.replacingOccurrences(of: imageOpening, with: opening)
             .replacingOccurrences(of: "{text}", with: marked)

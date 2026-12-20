@@ -19,6 +19,9 @@ SWIFT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Pr
 APP_REQUEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "macOS", "Sources",
                            "ArchiveProcessor", "Tagging", "ItemFieldExtractor+Run.swift")
 
+MAC_PROFILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "ProcessorCore", "Sources",
+                           "ProcessorCore", "MacLocalModelProfile.swift")
+
 
 def swift_source(path=SWIFT):
     with open(path, encoding="utf-8") as fh:
@@ -70,17 +73,27 @@ class Prompt(unittest.TestCase):
         self.assertEqual(text, M.TEXT_OPENING)
         self.assertEqual(swift_template().replace(image, text), M.TEXT_PROMPT)
         src = swift_source(APP_REQUEST)
-        self.assertIn(f"static let macImageLongSide = {M.IMAGE_SIDE}", src)
+        profile_src = swift_source(MAC_PROFILE)
+        self.assertIn(f"static let fullItemFieldImageLongSide = {M.IMAGE_SIDE}", profile_src)
         self.assertIn(f"static let macMaxTokens = {M.MAX_TOKENS}", src)
 
-    def test_mac_page_cap_is_the_measured_pages6_arm(self):
-        # W52.proc-mac-item-fields-six-page-cap: the Mac reads the arm's first 4 + last 2, images and text alike.
+    def test_mac_page_cap_and_resolution_adapt_by_ram_profile(self):
+        # W52.proc-mac-adaptive-ram-profiles: compact Macs (16-18 GB) use 1024 px + 4+2 pages;
+        # larger Macs (24+ GB) use 1280 px + 8+2 pages.
         import item_fields_peak as P
-        side, head, tail = P.ARMS["pages6"]
-        self.assertIn(f"static let macHeadPages = {head}", swift_source())
-        self.assertEqual(tail, R.TAIL_PAGES)
-        self.assertEqual(side, M.IMAGE_SIDE)
-        self.assertIn("capped(Array(input.pages.enumerated()), head: macHeadPages)", swift_source(APP_REQUEST))
+        side_p6, head_p6, tail_p6 = P.ARMS["pages6"]
+        side_1024, head_1024, tail_1024 = P.ARMS["side1024"]
+        profile_src = swift_source(MAC_PROFILE)
+        self.assertIn(f"static let compactItemFieldHeadPages = {head_p6}", profile_src)
+        self.assertIn(f"static let compactItemFieldImageLongSide = {side_1024}", profile_src)
+        self.assertIn(f"static let fullItemFieldHeadPages = {head_1024}", profile_src)
+        self.assertIn(f"static let fullItemFieldImageLongSide = {side_p6}", profile_src)
+        self.assertEqual(tail_p6, R.TAIL_PAGES)
+        self.assertEqual(tail_1024, R.TAIL_PAGES)
+        self.assertEqual(side_p6, M.IMAGE_SIDE)
+        req_src = swift_source(APP_REQUEST)
+        self.assertIn("capped(Array(input.pages.enumerated()), head: head)", req_src)
+        self.assertIn("longEdge: longSide", req_src)
 
     def test_kinds_and_scopes_match(self):
         self.assertEqual(swift_set("kinds"), set(IF.KINDS))

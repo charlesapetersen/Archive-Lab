@@ -67,7 +67,7 @@ struct SettingsAdvancedTab: View {
 
     private typealias SizingBounds = SessionProcessingConfig.Bounds
     private var selectedModel: LLMModel { modelStore.model(for: selectedProvider) }
-    private let memoryGB = LocalModelRoute.thisMacMemoryGB
+    private let memoryGB = LocalModelSupervisor.currentProfile.memoryGB
     private var picks: [LocalModelRoute.Pick] { LocalModelRoute.picks(memoryGB: memoryGB) }
     private var pick: LocalModelRoute.Pick? { picks.first { $0.id == pickID } ?? picks.first }
 

@@ -4,6 +4,7 @@ import CoreText
 import ImageIO
 import Foundation
 import ArchiveCore
+import ProcessorCore
 
 /// Key-free, no-network contract for W41.app-local-models, gated by `LOCALMODELS_TEST=1` (does nothing in normal
 /// use). Every request goes to the no-wire seam (`NetworkSession.testTransport`), which this flag enables; the driver
@@ -1158,6 +1159,19 @@ enum LocalModelsTestDriver {
         check("1 every pick fits the memory it is offered at", [16.0, 18, 24, 32, 36, 48, 64, 128].allSatisfy { gb in
             LocalModelRoute.picks(memoryGB: gb).allSatisfy { $0.memoryGiB < gb * 0.9 } })
         check("1 the 16 GB note warns about room", LocalModelRoute.recommendationNote(memoryGB: 16).contains("Close other apps"))
+        check("1 the 18 GB note names compact 1024 px 4+2 profile",
+              LocalModelRoute.recommendationNote(memoryGB: 18).contains("1024 px")
+              && LocalModelRoute.recommendationNote(memoryGB: 18).contains("4+2"))
+        check("1 the 24 GB and 32 GB notes name full 1280 px 8+2 profile and higher ceiling",
+              LocalModelRoute.recommendationNote(memoryGB: 24).contains("1280 px")
+              && LocalModelRoute.recommendationNote(memoryGB: 24).contains("8+2")
+              && LocalModelRoute.recommendationNote(memoryGB: 24).contains("16 GB model ceiling")
+              && LocalModelRoute.recommendationNote(memoryGB: 32).contains("22 GB model ceiling"))
+        check("1 item-field sizing adapts across RAM tiers",
+              ItemFieldExtractor.macImageLongSide(for: .forMemoryGB(18)) == 1024
+              && ItemFieldExtractor.macImageLongSide(for: .forMemoryGB(24)) == 1280
+              && ItemFieldExtractor.macCost(for: .forMemoryGB(18)).contains("~8.6 GB")
+              && ItemFieldExtractor.macCost(for: .forMemoryGB(32)).contains("8+2 pages"))
         check("1 the note below 16 GB points to Apple Vision", LocalModelRoute.recommendationNote(memoryGB: 8).contains("Apple Vision"))
         eq("1 the measured MLX build is the bench's", LocalModelRoute.qwen3VL8B4.modelID(for: .mlxVLM),
            "mlx-community/Qwen3-VL-8B-Instruct-4bit")
