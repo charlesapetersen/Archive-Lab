@@ -83,6 +83,7 @@ run_hosted() {  # $1 = reader | notes | processor-unit
   rm -rf "$OUT/$app.xcresult"
   log "$app: xcodebuild test $xc_flag YES -only-testing:${ONLY_TESTING:-$target}…"
   (cd "$dir" && xcodebuild test -scheme "$scheme" -destination 'platform=macOS' "$xc_flag" YES \
+      -jobs "${SAN_BUILD_JOBS:-2}" \
       -only-testing:"${ONLY_TESTING:-$target}" -derivedDataPath "./build/$san-DD" -resultBundlePath "$OUT/$app.xcresult") \
       >"$tlog" 2>&1
   n="$(count_reports "$tlog")"
@@ -105,6 +106,7 @@ run_processor() {
   (cd "$dir/macOS" && xcodegen generate >/dev/null 2>&1) || { log "processor: xcodegen failed"; verdict 2; return; }
   log "processor: Debug build with $san into macOS/build/DD…"
   (cd "$dir/macOS" && xcodebuild -scheme ArchiveProcessor -configuration Debug "$xc_flag" YES \
+      -jobs "${SAN_BUILD_JOBS:-2}" \
       -derivedDataPath ./build/DD build) >"$OUT/processor-build.log" 2>&1 \
     || { log "processor: build FAILED ($OUT/processor-build.log)"; verdict 2; return; }
   for d in ${DRIVERS:-$DEFAULT_DRIVERS}; do

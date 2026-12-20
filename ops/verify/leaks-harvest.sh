@@ -60,6 +60,7 @@ run_processor_unit() {
   (cd "$dir" && xcodegen generate --use-cache >/dev/null 2>&1) || { log "processor-unit: xcodegen failed"; verdict 2; return; }
   log "processor-unit: xcodebuild build-for-testing -scheme ArchiveProcessorUnit…"
   (cd "$dir" && xcodebuild build-for-testing -scheme ArchiveProcessorUnit -destination 'platform=macOS' \
+      -jobs "${LEAKS_BUILD_JOBS:-2}" \
       -derivedDataPath ./build/leaks-DD >"$OUT/processor-unit-build.log" 2>&1) \
     || { log "processor-unit: build FAILED ($OUT/processor-unit-build.log)"; verdict 1; return; }
   bundle="$dir/build/leaks-DD/Build/Products/Debug/ArchiveProcessorTests.xctest"
