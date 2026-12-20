@@ -1205,9 +1205,18 @@
       "sha256": "896de6d3ff9081927d256131d81b6fe914f39c4a764956f4f436395c89c18019",
       "review_evidence": "Forty dated Pre-0 BCE Hellenistic/Ptolemaic documentary Greek ink-on-pottery ostraca (264 lines, 5,475 chars; 1,849-3,582 x 1,353-3,656 px full-res museum photographs) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm43605 and tm44020 (severe encrustation). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, peak RSS 3284.0 MB): 0/99,491 exact image SHA-256 hits, 0/137 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 169 unrelated numeric substring metadata hits.",
       "publisher_work": "https://berlpap.smb.museum/"
+    },
+    "N94": {
+      "gt_origin": "external-human-verified",
+      "publisher": "donavaly/SleukRith-Set v1.00 (Valy, Verleysen, Chhun & Burie, HIP '17, DOI 10.1145/3151509.3151510)",
+      "url_field": "reference_url",
+      "host": "doi.org",
+      "sha256": "49dbe05d6e66b56b1906b59f0434c35159e69030b617870b8855648c04cd1cbd",
+      "review_evidence": "40 strictly pure handwritten Khmer palm-leaf manuscript leaves (40 unique manuscripts across 6 archives: nl 31, sr 3, efeo 2, kandal 2, bi 1, pp 1; 198 lines, 19,353 chars; 2244-8008x322-776 px RGB JPEG). Reconstructed deterministically from <WordAnno> diplomatic <Word label> (NOT label2 modernized, NOT visual <CharAnno> order), NFC-normalized, >=98% <CharAnno> coverage, pure Khmer U+1780..U+17FF + whitespace, no split-glyph markers, >=4 lines, >=150 chars. Visual inspection verified representative leaves across all 6 archives (185_bi_042_010, 084_efeo_031_01_07, 124_pp_ttp_01_011b, 024_nl_a140_017_01, 323_kandal_tekvil_01_009b, 100_sr_bo_07_002). Pinned CHURRO-DS cbeaba69 audit (n94-sleukrith-khmer-churro-audit.json; 107 shards / 99,491 rows, peak RSS 3290.45 MB): 39/40 exact image-byte SHA-256 matches, 5/93,600 heldout dev/test exact-byte matches (7 borderline), 107 passage hits, 0/780 intra-draw matches (0 borderline), 0 manifest duplicates. Exclude CHURRO-3B and any model trained or tuned on CHURRO-DS or SleukRith-Set.",
+      "publisher_work": "https://github.com/donavaly/SleukRith-Set"
     }
   },
-  "readme_sha256": "34d19b7671f0617aaf2439c8cab78d4614d8ceab9167a96e3ca894666b56e8be",
+  "readme_sha256": "40eace2e674170735a1b18ea9e975ad9016d2d0673003b2c49b7ceb995c2e429",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "1699ef49c638d956f7863e31f21cebf3641716606870ef86c3fdbdcea7aa5510",
@@ -1269,6 +1278,8 @@
     "l54_ro_patrascanu.py": "111ac3193f2e04de5bd6df051cf0f5c5f522de71b0e266d1148941cb83b54b63",
     "l55_maori_kendall.py": "57010440bfc976e7752b2e5413802a62a92cca47427ea02cabae91ed92729f51",
     "l56_zeisberger_lenape.py": "20200d0031229aa928b5cd4524e5a4a2a4db2959e7f97b7a8f5c230a0c1d6f1c",
+    "l57_inkanyiso_zulu.py": "91806c06302d2d6a0d01729d373d4720a59ff9c6825f80f5e700836f1e73fcf5",
+    "l58_fr_nobility.py": "eb0c4a77407bb2f7f6f9c2ed6ede37b0caa553dc6476182abe33aa1d756de40d",
     "n10_urdu_print.py": "a36780081847d05bb5a69d8b023f61db012c7efc4c0de99de38172ffeb446454",
     "n11_bengali.py": "5f539d2dbffb65d43984512a8856363911a8a395d417abdea486216b11aced57",
     "n12_vietnamese_survey.py": "46dad04cac8c4484e6e701f460a2505f22cc796900a7deeb6ae3f4fc12cb010d",
@@ -1336,6 +1347,10 @@
     "n87_apd_egypt_arabic_papyri.py": "2e94f5bf045ebca4d8c7ca25fb8bc3a8c28aff3fcfd43c520c9b3cb1ae444b4e",
     "n88_fi_wikisource_print.py": "3e8d5f4b1220cf69bc634f9d66b80f6098b5ac556c651c3148bdc522aea330b2",
     "n89_mr_arthashastra.py": "1e33ca8d6c21db261a20006357e716d9e87d7dabf14044153b15f105599daef5",
+    "n90_berlpap_latin_papyri.py": "4c5ae633619a7caedad3b2a8e684820c808b4c51943316cea55e3dba33a7dd32",
+    "n91_mk_wikisource_print.py": "bff6678ad2768a1342b0e5d91ede3e644f9b7bc88669132f219a3905f28df61b",
+    "n93_berlpap_greek_ostraca.py": "87c0a55f36a8f7f3290b1767bf3300c1776dc18bb8820377ee984a7fd893cb10",
+    "n94_sleukrith_khmer.py": "4bc2dfa21d6ac911d216e42e4c8f609ff16bf694c59b1698e5003cc5e893bb78",
     "printed_panel.py": "f8076b16c9dc76121ade2369f441b32c11b9120fc807486b99c6a64c6213d838",
     "regions_cells.py": "68eec11c4162c3db294f82f6698783e2accc86037c989c0f1d86f2e6aa793605",
     "sample.py": "44d2fa140ca98a566b4b86db7e34678c770dfd4908b0162d4e8338fa181b34e6",
@@ -1359,11 +1374,6 @@
     "src_si.py": "9cad3ae5f015274a20d4ef7092c80769175de3a7679ce300beee6f6a58dfd8f1",
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l57_inkanyiso_zulu.py": "91806c06302d2d6a0d01729d373d4720a59ff9c6825f80f5e700836f1e73fcf5",
-    "n90_berlpap_latin_papyri.py": "4c5ae633619a7caedad3b2a8e684820c808b4c51943316cea55e3dba33a7dd32",
-    "n91_mk_wikisource_print.py": "bff6678ad2768a1342b0e5d91ede3e644f9b7bc88669132f219a3905f28df61b",
-    "l58_fr_nobility.py": "eb0c4a77407bb2f7f6f9c2ed6ede37b0caa553dc6476182abe33aa1d756de40d",
-    "n93_berlpap_greek_ostraca.py": "87c0a55f36a8f7f3290b1767bf3300c1776dc18bb8820377ee984a7fd893cb10"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   }
 }
