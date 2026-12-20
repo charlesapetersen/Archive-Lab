@@ -1,0 +1,56 @@
+{
+  "tag": "W49.colab-corpus-convert-full",
+  "pack": "corpus-phase2-20261220",
+  "mac": "artifacts/corpus-phase2-20261220",
+  "submit": "support/corpus-phase2/submit.sh",
+  "jobs": 39,
+  "gpu_hours": 391.5,
+  "review": "execution-plans/items/W49.colab-corpus-convert-full.md",
+  "imports": [
+    {"dir": "code/institutional-compute", "modules": ["cluster_ocr"]},
+    {"modules": ["vllm"]}
+  ],
+  "creates": [
+    "$FS_ROOT/corpus-phase2-20261220",
+    "$GROUP_HOME/$USER/archive-suite/sherlock-results/corpus-phase2-20261220",
+    "$SCRATCH/cache/pip",
+    "$SH_SHIM/sitecustomize.py"
+  ],
+  "provenance": [
+    "kit.json",
+    "pages-000.jsonl",
+    "pages-001.jsonl",
+    "pages-002.jsonl",
+    "pages-003.jsonl",
+    "pages-004.jsonl",
+    "pages-005.jsonl",
+    "pages-006.jsonl",
+    "pages-007.jsonl",
+    "pages-008.jsonl",
+    "pages-009.jsonl",
+    "pages-010.jsonl",
+    "pages-011.jsonl",
+    "pages-012.jsonl",
+    "pages-013.jsonl",
+    "pages-014.jsonl",
+    "pages-015.jsonl",
+    "pages-016.jsonl",
+    "pages-017.jsonl",
+    "pages-018.jsonl",
+    "pages-019.jsonl",
+    "pages-020.jsonl",
+    "pages-021.jsonl",
+    "pages-022.jsonl",
+    "pages-023.jsonl",
+    "pages-024.jsonl"
+  ],
+  "requires": [
+    "$FS_ROOT/corpus-phase2-20261220/kit/kit.json"
+  ],
+  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/corpus-phase2-20261220",
+  "collect": [
+    "$FS_ROOT/corpus-phase2-20261220/jobs.tsv",
+    "$FS_ROOT/corpus-phase2-20261220/logs"
+  ],
+  "release": "out-35b.tar and out-9b.tar collected into the Mac artifact; unpack and run phase2_compare.py to build frontier-queue.jsonl, then run Stage 3 metadata and hold before Stage 4 PDF assembly"
+}
