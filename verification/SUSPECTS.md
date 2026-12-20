@@ -4628,3 +4628,19 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Observed:** The same headless probe ran the real wizard apply and run-config resolver. Applying the measured Sonnet plan after Gemini Medium left the Sonnet configuration at Medium. The payload follows the cited builder.
 - **Verify:** Apply a historical Gemini Medium plan in scratch defaults, then apply a measured direct Sonnet plan and inspect the run config and intercepted request body. Cover an OpenAI model and a model without a thinking control.
 - **Status:** Fixed · W50.beta3-h-wizard-runtime (2026-12-19, Gemini Neon Medium; cross-family Codex gpt-6.2-sol review). `SetupReader.readingOptions` now assigns `thinkingLevel = .low` to measured non-Gemini thinking-capable cloud plans, and `SetupReader.applyReader` resets `DefaultsKeys.selectedThinking` to `.low` whenever a `.cloudAPI` plan has no higher suggested effort or does not support thinking (covering all providers, not only Gemini). Verified failing-first (`thinking=Medium` leaked into Claude Sonnet 5.5 and OpenAI GPT-5.4 Mini) and green via `SettingsSheetTestDriver.wizardCloudRuntime` (`scripts/test-settings-sheet.sh`) inspecting `ResolvedRunConfig` and intercepted Anthropic (`output_config.effort=low`, `max_tokens=9216`), OpenAI (`reasoning_effort=low`), Mistral, and Gemini 3.5 Flash Lite request bodies.
+
+### S-390 · Process Files page-kind label overlaps the filename at the default window width
+
+- **Raised:** 2026-12-19 · W50.beta3-h-proc-vm-explore · Tart guest, Gemini Neon at `38aa4a0ad` · S2.
+- **Observed:** With page-kind controls visible in the 820×512-point window, the page-kind menu label is obscured where it overlaps `IMG_PHOTO — Fixture.jpg`. A wider window separates the labels. The second image filename leaves virtually no gap. [Frame 021 and wider comparison](evidence/processor/W50.beta3-h-proc-vm-explore.md#findings).
+- **Where:** `OCRView.fileList` puts `pageKindLine` in a bottom-trailing overlay on `FileRowView`, independent of the row’s label layout.
+- **Verify:** Add an image with a long name to a scratch queue with page-kind controls enabled. Check that a user can read the filename and identify and open the page-kind menu at the minimum and default window widths. Exercise the collapsed and expanded rows before and during a run. Add the failing layout check before changing the view.
+- **Status:** `reproduced` · W40.fix-proc-file-row-kind-overlap.
+
+### S-391 · An active mixed-PDF Apple Vision job is labeled interrupted and asks for an API key
+
+- **Raised:** 2026-12-19 · W50.beta3-h-proc-vm-explore · Tart guest, Gemini Neon at `38aa4a0ad` · S3.
+- **Observed:** Immediately after Start on a scratch folder with PDFs and images, Process Files showed `Reading pages…`, a completed row, and Cancel beside `Interrupted Mixed PDF Run` and an instruction to save an API key. [Frame 022](evidence/processor/W50.beta3-h-proc-vm-explore/impatient-022-active-recovery.png).
+- **Where:** `OCRView` displays the card when `pendingMixedPDFInfo` exists and always shows key guidance. `OCRProcessor.checkForPendingBatch` supplies the text from the mixed-PDF journal. `OCRProcessor.resumeMixedPDF` accepts an empty key for Apple Vision without cloud text judgment.
+- **Verify:** Show an active offline mixed run and a genuinely interrupted one on scratch data. Assert that recovery becomes available after interruption and that its guidance reflects the saved reader. Include a stand-in API reader and an unresolved billed-page control. Add the failing check before changing the view.
+- **Status:** `reproduced` · W40.fix-proc-active-mixed-pdf-recovery-card.
