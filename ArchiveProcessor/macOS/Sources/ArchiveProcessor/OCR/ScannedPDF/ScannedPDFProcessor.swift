@@ -105,6 +105,8 @@ final class ScannedPDFProcessor: ObservableObject {
     private let resolveRoute: RouteResolver
     private let classifyPage: PageClassifier
     private let pageKindVersion: String?
+    private let pageKindClassificationAvailable: () -> Bool
+    private let pageKindUnavailableMessage: () -> String
     private let makeLinker: LinkerFactory
     private let runFile: EngineRunner
     private let helperAvailable: () -> Bool
@@ -116,8 +118,12 @@ final class ScannedPDFProcessor: ObservableObject {
     let checkpoints: ScannedPDFCheckpointStore?
 
     init(resolveRoute: @escaping RouteResolver,
-         classifyPage: @escaping PageClassifier = { _ in nil },
+         classifyPage: PageClassifier? = nil,
          pageKindVersion: String? = nil,
+         pageKindClassificationAvailable: (() -> Bool)? = nil,
+         pageKindUnavailableMessage: @escaping () -> String = {
+             "Page-kind classification requires macOS 26 or later. Reset Reader by page kind in Options to use the main reader."
+         },
          makeLinker: @escaping LinkerFactory = { _, _ in nil },
          runFile: @escaping EngineRunner = { request, control, reader, linker, progress in
              await ScannedPDFEngine.run(request, control: control, reader: reader, linker: linker, progress: progress)
@@ -129,8 +135,11 @@ final class ScannedPDFProcessor: ObservableObject {
          checkSpending: @escaping SpendingCheck = { _, _, _ in nil },
          withPaidScope: @escaping PaidScope = { _, _, _, body in await body() }) {
         self.resolveRoute = resolveRoute
-        self.classifyPage = classifyPage
+        self.classifyPage = classifyPage ?? { _ in nil }
         self.pageKindVersion = pageKindVersion
+        let hasClassifier = classifyPage != nil
+        self.pageKindClassificationAvailable = pageKindClassificationAvailable ?? { hasClassifier }
+        self.pageKindUnavailableMessage = pageKindUnavailableMessage
         self.makeLinker = makeLinker
         self.runFile = runFile
         self.helperAvailable = helperAvailable
@@ -348,6 +357,11 @@ final class ScannedPDFProcessor: ObservableObject {
                      restoreOnSpendingCancel: @escaping @MainActor () -> Void) async {
         spendingStopMessage = nil
         let queued = jobs.filter { $0.status == .queued }.map(\.id)
+        if !settings.activePageKindReaderTags.isEmpty && !pageKindClassificationAvailable() {
+            let message = pageKindUnavailableMessage()
+            for id in queued { update(id) { $0.status = .failed; $0.message = message } }
+            return
+        }
         let defaultRoute: ScannedPDFRunRoute
         var overrideRoutes: [PageKindName: ScannedPDFRunRoute] = [:]
         var pageKindReaders: [String: String] = [:]

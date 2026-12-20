@@ -8,14 +8,24 @@ struct ScannedPDFOptionsPopover: View {
     @Binding var settings: ScannedPDFSettings
     let isRunning: Bool
     let readerSections: [ScannedPDFReaderSection]
+    let pageKindClassificationAvailable: Bool
+    let pageKindUnavailableReason: String?
     @State private var presetNote: String?
     @State private var showsExtras: Bool
     @State private var showsPageKindReaders: Bool
 
-    init(settings: Binding<ScannedPDFSettings>, isRunning: Bool, readerSections: [ScannedPDFReaderSection] = []) {
+    init(
+        settings: Binding<ScannedPDFSettings>,
+        isRunning: Bool,
+        readerSections: [ScannedPDFReaderSection] = [],
+        pageKindClassificationAvailable: Bool = PageKindClassifier.isAvailable,
+        pageKindUnavailableReason: String? = PageKindClassifier.unavailabilityReason
+    ) {
         _settings = settings
         self.isRunning = isRunning
         self.readerSections = readerSections
+        self.pageKindClassificationAvailable = pageKindClassificationAvailable
+        self.pageKindUnavailableReason = pageKindUnavailableReason
         let s = settings.wrappedValue
         let hasPageKindOverrides = !s.activePageKindReaderTags.isEmpty
         _showsExtras = State(initialValue: s.preserveAnnotations || s.linkPrintedNotes
@@ -102,25 +112,46 @@ struct ScannedPDFOptionsPopover: View {
                             FormDisclosure(title: "Reader by page kind",
                                            identifier: "ap.scannedPDF.options.pageKindReaders",
                                            isExpanded: $showsPageKindReaders) {
-                                Text("Leave a kind on Default reader to use the main reader.")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                ForEach(PageKindName.classifierKinds, id: \.self) { kind in
-                                    let selected = settings.activePageKindReaderTags[kind] ?? ""
-                                    Picker(kind.label, selection: pageKindBinding(for: kind)) {
-                                        Text("Default reader").tag("")
-                                        Divider()
-                                        ForEach(ScannedPDFReaderSection.sections(including: selected, base: readerSections)) { section in
-                                            Section(section.title) {
-                                                ForEach(section.options) { option in
-                                                    Text(option.label).tag(option.tag)
-                                                        .selectionDisabled(section.grayed)
+                                if pageKindClassificationAvailable {
+                                    Text("Leave a kind on Default reader to use the main reader.")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    ForEach(PageKindName.classifierKinds, id: \.self) { kind in
+                                        let selected = settings.activePageKindReaderTags[kind] ?? ""
+                                        Picker(kind.label, selection: pageKindBinding(for: kind)) {
+                                            Text("Default reader").tag("")
+                                            Divider()
+                                            ForEach(ScannedPDFReaderSection.sections(including: selected, base: readerSections)) { section in
+                                                Section(section.title) {
+                                                    ForEach(section.options) { option in
+                                                        Text(option.label).tag(option.tag)
+                                                            .selectionDisabled(section.grayed)
+                                                    }
                                                 }
                                             }
                                         }
+                                        .accessibilityIdentifier("ap.scannedPDF.options.pageKind.\(kind.rawValue)")
                                     }
-                                    .accessibilityIdentifier("ap.scannedPDF.options.pageKind.\(kind.rawValue)")
+                                } else {
+                                    let reason = pageKindUnavailableReason ?? "Page-kind classification requires macOS 26 or later."
+                                    if settings.activePageKindReaderTags.isEmpty {
+                                        Text("\(reason) Every page uses the main reader on this Mac.")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                            .accessibilityIdentifier("ap.scannedPDF.options.pageKindUnavailable")
+                                    } else {
+                                        Text("\(reason) Saved overrides cannot run on this Mac — reset them to use the main reader.")
+                                            .font(.caption)
+                                            .foregroundStyle(.orange)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                            .accessibilityIdentifier("ap.scannedPDF.options.pageKindUnavailable")
+                                        Button("Reset Overrides to Default Reader") {
+                                            settings.pageKindReaderTags = [:]
+                                        }
+                                        .accessibilityIdentifier("ap.scannedPDF.options.resetPageKindReaders")
+                                    }
                                 }
                             }
                         }

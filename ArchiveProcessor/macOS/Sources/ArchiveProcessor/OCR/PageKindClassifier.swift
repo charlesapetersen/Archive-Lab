@@ -116,6 +116,19 @@ enum PageKindClassifier {
     static var cacheStatistics: PageVisionCache.Counts { kindCache.statistics }
     #endif
 
+    /// Why per-page kind classification cannot run on this Mac, or nil when available.
+    static var unavailabilityReason: String? {
+        guard #available(macOS 26, *) else {
+            return "Page-kind classification requires macOS 26 or later."
+        }
+        guard PageKindModel.bundled != nil else {
+            return "Page-kind classification is unavailable because its model weights are missing."
+        }
+        return nil
+    }
+
+    static var isAvailable: Bool { unavailabilityReason == nil }
+
     enum Outcome: Equatable, Sendable {
         case classified(PageKind)
         case unclassified

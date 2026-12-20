@@ -60,6 +60,14 @@ struct ScannedPDFView: View {
         ScannedPDFReaderSection.offers(settings.readerTag, in: readerSections)
     }
 
+    private var pageKindClassificationAvailable: Bool {
+        PageKindClassifier.isAvailable
+    }
+
+    private var pageKindUnavailableReason: String? {
+        PageKindClassifier.unavailabilityReason
+    }
+
     /// The same availability check drives the warning, Start (including the menu command), and Retry Failed.
     private var readerWarning: String? {
         let sections = readerSections
@@ -67,6 +75,10 @@ struct ScannedPDFView: View {
             return ScannedPDFReaderSection.grayedOffMac(settings.readerTag, in: sections)
                 ? "Keep pages on this Mac is on: choose a reader on this Mac in Setup…"
                 : "Choose an available reader in Setup…"
+        }
+        if !settings.activePageKindReaderTags.isEmpty && !pageKindClassificationAvailable {
+            let reason = pageKindUnavailableReason ?? "Page-kind classification requires macOS 26 or later."
+            return "\(reason) Reset Reader by page kind in Options to use the main reader."
         }
         let unavailableOverrides = settings.activePageKindReaderTags.values.filter {
             !ScannedPDFReaderSection.offers($0, in: sections)
@@ -278,8 +290,13 @@ struct ScannedPDFView: View {
             .disabled(processor.isRunning)
             .accessibilityIdentifier("ap.scannedPDF.optionsButton")
             .popover(isPresented: $showsOptions, arrowEdge: .bottom) {
-                ScannedPDFOptionsPopover(settings: $settings, isRunning: processor.isRunning,
-                                         readerSections: readerSections)
+                ScannedPDFOptionsPopover(
+                    settings: $settings,
+                    isRunning: processor.isRunning,
+                    readerSections: readerSections,
+                    pageKindClassificationAvailable: pageKindClassificationAvailable,
+                    pageKindUnavailableReason: pageKindUnavailableReason
+                )
             }
         }
         .padding(.horizontal, 14)

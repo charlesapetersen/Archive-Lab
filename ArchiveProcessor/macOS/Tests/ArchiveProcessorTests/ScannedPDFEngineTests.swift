@@ -1041,6 +1041,7 @@ final class ScannedPDFEngineTests: XCTestCase {
                 return ScannedPDFRunRoute(name: "Default", builtIn: false,
                                           pageReader: { _, _ in ScannedPDFPageReading(text: "ok") })
             },
+            classifyPage: { _ in .handwritten },
             checkpoints: nil
         )
         var s = ScannedPDFSettings(readerTag: "default-model")
@@ -1122,6 +1123,124 @@ final class ScannedPDFEngineTests: XCTestCase {
         // Clearing an override removes it from pageKindReaderTags.
         s.setPageKindReaderTag("", for: .handwritten)
         XCTAssertTrue(s.pageKindReaderTags.isEmpty)
+    }
+
+    /// S-387 (`W50.beta3-h-scan-kind-availability`): when page-kind classification is unavailable (e.g. macOS 14/15),
+    /// saved per-kind overrides must fail before reading any page rather than silently falling back to the default
+    /// reader; clearing overrides allows the default reader to run, and a supported-classifier control routes normally.
+    @MainActor
+    func testUnavailablePageKindClassificationBlocksSavedOverridesBeforeWork() async throws {
+        let src = try document("s387-scan.pdf", digital: false)
+        let defaultCalls = Calls()
+        let overrideCalls = Calls()
+
+        let makeRoute: ScannedPDFProcessor.RouteResolver = { tag in
+            if tag == "local-hand" {
+                return ScannedPDFRunRoute(
+                    name: "Local Hand", builtIn: false,
+                    pageReader: { _, page in
+                        overrideCalls.add(page)
+                        return ScannedPDFPageReading(text: "Handwritten page \(page)", handwritten: true)
+                    },
+                    identity: "local-hand"
+                )
+            }
+            return ScannedPDFRunRoute(
+                name: "Cloud Default", builtIn: false,
+                pageReader: { _, page in
+                    defaultCalls.add(page)
+                    return ScannedPDFPageReading(text: "Default page \(page)", handwritten: false)
+                },
+                identity: "cloud-default"
+            )
+        }
+
+        // Simulate an override saved on a newer Mac (macOS 26+) loaded on a system where classification is unavailable.
+        var settings = ScannedPDFSettings(readerTag: "cloud-default")
+        settings.outputMode = .extractText
+        settings.warnDigitalText = false
+        settings.setPageKindReaderTag("local-hand", for: .handwritten)
+
+        let unavailable = ScannedPDFProcessor(
+            resolveRoute: makeRoute,
+            classifyPage: { _ in nil },
+            pageKindClassificationAvailable: { false },
+            checkpoints: nil
+        )
+        unavailable.add([src])
+        unavailable.start(settings: settings)
+        await unavailable.waitUntilFinished()
+
+        XCTAssertEqual(unavailable.jobs.first?.status, .failed)
+        XCTAssertTrue(unavailable.jobs.first?.message.contains("macOS 26") == true,
+                      unavailable.jobs.first?.message ?? "")
+        XCTAssertTrue(defaultCalls.all.isEmpty, "must not fall back to default reader when classifier is unavailable")
+        XCTAssertTrue(overrideCalls.all.isEmpty, "must not read any page before gating unavailable overrides")
+
+        // Initializer defaults (no-op classifier) also default to unavailable and block saved overrides before work.
+        let defaultInit = ScannedPDFProcessor(resolveRoute: makeRoute, checkpoints: nil)
+        defaultInit.add([src])
+        defaultInit.start(settings: settings)
+        await defaultInit.waitUntilFinished()
+        XCTAssertEqual(defaultInit.jobs.first?.status, .failed)
+        XCTAssertTrue(defaultCalls.all.isEmpty)
+        XCTAssertTrue(overrideCalls.all.isEmpty)
+
+        // Retry Failed with the override still saved also refuses before work.
+        unavailable.retryFailed(settings: settings)
+        await unavailable.waitUntilFinished()
+        XCTAssertEqual(unavailable.jobs.first?.status, .failed)
+        XCTAssertTrue(defaultCalls.all.isEmpty)
+
+        // Resetting saved overrides lets the default reader run normally even without classification.
+        settings.pageKindReaderTags = [:]
+        unavailable.retryFailed(settings: settings)
+        await unavailable.waitUntilFinished()
+        XCTAssertEqual(unavailable.jobs.first?.status, .succeeded, unavailable.jobs.first?.message ?? "")
+        XCTAssertEqual(defaultCalls.all, [1, 2])
+        XCTAssertTrue(overrideCalls.all.isEmpty)
+
+        // Supported-classifier control: with classification available, the saved override routes handwritten pages.
+        let controlDefaultCalls = Calls()
+        let controlOverrideCalls = Calls()
+        var controlSettings = ScannedPDFSettings(readerTag: "cloud-default")
+        controlSettings.outputMode = .extractText
+        controlSettings.warnDigitalText = false
+        controlSettings.setPageKindReaderTag("local-hand", for: .handwritten)
+
+        let supported = ScannedPDFProcessor(
+            resolveRoute: { tag in
+                if tag == "local-hand" {
+                    return ScannedPDFRunRoute(
+                        name: "Local Hand", builtIn: false,
+                        pageReader: { _, page in
+                            controlOverrideCalls.add(page)
+                            return ScannedPDFPageReading(text: "Handwritten page \(page)", handwritten: true)
+                        },
+                        identity: "local-hand"
+                    )
+                }
+                return ScannedPDFRunRoute(
+                    name: "Cloud Default", builtIn: false,
+                    pageReader: { _, page in
+                        controlDefaultCalls.add(page)
+                        return ScannedPDFPageReading(text: "Default page \(page)", handwritten: false)
+                    },
+                    identity: "cloud-default"
+                )
+            },
+            classifyPage: { _ in .handwritten },
+            pageKindClassificationAvailable: { true },
+            checkpoints: nil
+        )
+        let controlSrc = try document("s387-control.pdf", digital: false)
+        supported.add([controlSrc])
+        supported.start(settings: controlSettings)
+        await supported.waitUntilFinished()
+
+        XCTAssertEqual(supported.jobs.first?.status, .succeeded, supported.jobs.first?.message ?? "")
+        XCTAssertTrue(controlDefaultCalls.all.isEmpty, "supported classifier should route handwritten pages to override")
+        XCTAssertEqual(controlOverrideCalls.all, [1, 2])
     }
 }
 #endif

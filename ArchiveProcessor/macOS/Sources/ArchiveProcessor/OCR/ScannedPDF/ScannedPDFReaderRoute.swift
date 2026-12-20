@@ -20,6 +20,11 @@ extension ScannedPDFProcessor {
                   kind.confidence >= PageKindRouting.minimumConfidence else { return nil }
             return kind.routingKind
         },
+        pageKindClassificationAvailable: @escaping () -> Bool = { PageKindClassifier.isAvailable },
+        pageKindUnavailableMessage: @escaping () -> String = {
+            let reason = PageKindClassifier.unavailabilityReason ?? "Page-kind classification requires macOS 26 or later."
+            return "\(reason) Reset Reader by page kind in Options to use the main reader."
+        },
         checkpoints: ScannedPDFCheckpointStore? = .standard
     ) {
         self.init(
@@ -32,6 +37,8 @@ extension ScannedPDFProcessor {
             },
             classifyPage: classifyPage,
             pageKindVersion: "\(PageKindModel.bundled?.measured ?? "none")|\(PageKindRouting.minimumConfidence)",
+            pageKindClassificationAvailable: pageKindClassificationAvailable,
+            pageKindUnavailableMessage: pageKindUnavailableMessage,
             makeLinker: { settings, control in
                 { staged in
                     let pages = PDFDocument(url: staged)?.pageCount ?? 1
