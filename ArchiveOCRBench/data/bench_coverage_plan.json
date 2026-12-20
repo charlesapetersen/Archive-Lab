@@ -191,7 +191,7 @@
           "triggered": false,
           "note": "Antiqua & typescripts saturated; Kurrent/18c MSS retain handwriting headroom."
         },
-        "material_strategy": "Fraktur/early print (L8) and 20c Antiqua/typescripts (E5, E20) are well covered; focus open capacity on 19c/20c Fraktur newspaper or early-modern Kurrent diversity.",
+        "material_strategy": "All German Tier 1.a slots are covered, including 19c–20c multi-column Fraktur newspapers (L59). Roll sourcing capacity forward and use score gaps to prioritize measurement.",
         "slots": [
           {
             "slot_id": "de-type-early-fraktur",
@@ -271,9 +271,11 @@
             "format_note": "newspaper",
             "script": "Latn",
             "period": "1870–1935",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Open: Deutsches Zeitungsportal / Austrian Newspapers (ANNO) or OCR-D Fraktur newspapers with human GT",
+            "strata": [
+              "L59"
+            ],
+            "status_hint": "covered",
+            "lead": "impresso/NZZ-black-letter-ground-truth (DH2019, 1870–1935, 40 front pages)",
             "notes": "Only genuine remaining German type diversity gap (dense Fraktur newspaper vs 1548 book)."
           }
         ]
@@ -4794,6 +4796,12 @@
       "language_id": "km",
       "language_name": "Khmer",
       "slot_id": "t2-un-km"
+    },
+    "L59": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-type-fraktur-news"
     }
   }
 }

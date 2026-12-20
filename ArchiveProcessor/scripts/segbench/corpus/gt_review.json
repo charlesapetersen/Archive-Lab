@@ -1222,9 +1222,17 @@
       "host": "sr.wikisource.org",
       "sha256": "9c715e70541d2cfdf6168aeca2089b1c1296b2a0bba29c449880a63e4860c904",
       "review_evidence": "40 single-reader proofread (ProofreadPage quality level 3 / Категорија:Прегледано; human editor M Todorovic) single-page printed book scans (1064–1077×1620–1668 px native 300 PPI JPEG, 29,760 chars, 371 paragraph lines; source-pairs.jsonl SHA-256 3707e71d7c51da5a9cedeafb25218b3cb8381c5064dd609c2b8e00b815b273b2) from Simo Matavulj, Три приповијетке (Tri pripovijetke, Mostar: Пахер и Кисић, 1899; Мала Библиотека, Свеска 4; Public domain; color scan by Belgrade University Library) in authentic 1899 ijekavian Serbian Cyrillic orthography. Fills the uncovered Serbian / Montenegrin / Bosnian (sr, Cyrl) UN National Tier 2 language gap. Excludes cover/frontmatter (pp. 5–7), end matter (p. 79), <ref>/<350-char pages, and all 15 pages from this volume in kgeorgii/wikisource-slavic-ocr test split (pp. 12, 24, 25, 27, 29, 34, 38, 42, 43, 45, 49, 51, 53, 65, 77). Strict template allowlist (шп, средина, nop, rule), NFC-normalized, running headers/page numbers excluded; 10 accidental Latin editor homoglyphs normalized to Cyrillic (zero ASCII letters remain). Visual spot-checks verified upright color scans, crisp legibility, and faithful transcription on p009, p019, p030, p044, and p061 (minor single-reader level-3 quirks left verbatim: Цинца/ћак/млаћега). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 60.88 MB): 48 disjoint Serbian language records, 0 metadata identifier hits, 21 unrelated text identifier substring hits, 0/1,062 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/780 intradraw matches (30 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual)."
+    },
+    "L59": {
+      "gt_origin": "external-human-verified",
+      "publisher": "impresso / University of Zurich (NZZ Black-Letter Ground Truth, DH2019)",
+      "url_field": "reference_url",
+      "host": "github.com",
+      "sha256": "08ba5ce9072390182b10dc25918acda4e3eaf7da4a003f1dbe68022c057ccda2",
+      "review_evidence": "Forty full-page multi-column German Fraktur newspaper front pages (1870–1935, 779,219 chars; 0 TableRegion pages; nzz_18730927_0_0_a1_p1_1 swapped out for table-free nzz_18740624_0_0_a1_p1_1) evenly sampled from impresso/NZZ-black-letter-ground-truth pinned at commit ab3d1e696580a3fde620435c9ddc3f5ef3b11155 (DH2019, Ströbel & Clematide; human transcribers Isabelle Meraner, Camille Watter, Simon Clematide, Phillip Ströbel). Grayscale TIFFs verified pixel-for-pixel against PAGE-XML imageWidth/imageHeight and converted losslessly to PNG. Line-level PAGE-XML TextLine/TextEquiv/Unicode extracted in ReadingOrder (never word-level, per publisher README warning), NFC-normalized, preserving publisher conventions (long s as s, capital I/J modernized, line-break = as -, U+00AC end-of-line hyphenation mark kept verbatim, ß preserved, N° as Nr.). CC BY-NC 4.0; private storage, publish_image=false. Visual spot-checks on 1870, 1903, and 1935 confirmed exact line-for-line match. Pinned CHURRO-DS cbeaba69 audit (l59-de-nzz-fraktur-churro-audit.json; 107 shards / 99,491 rows, 23,382 German records, peak RSS 2,862.23 MB, --require-heldout-perceptual): 36/40 exact metadata matches in CHURRO-DS nzz (35 train-00024-of-00101, 1 dev-00000-of-00003 [nzz/19120818_0_0_a1_p1_1]; 157 total nzz rows across CHURRO-DS), 144 text_identifier_hits, 25/2,845 passage anchor hits (48-char, stride 225), 0/99,491 exact image SHA-256 hits (PNG vs CHURRO re-encoded images), 1/93,600 held-out perceptual match (dev-00000-of-00003 row 48, nzz_19120818_0_0_a1_p1_1, r=0.9999; 2 borderline), 0/780 intra-draw matches (2 borderline), 0 manifest duplicates. Rule 6: EXCLUDE CHURRO-3B, any CHURRO-DS-trained model, and any impresso/NZZ-black-letter-ground-truth or Transkribus NZZ model."
     }
   },
-  "readme_sha256": "c80ed861944546ecf10372cc8f148689279b5f7a9bb1ca7304a8202539332c76",
+  "readme_sha256": "f3aabda7be03a3c846716ee92eda0331ef64cc03379dffbbef4e8578fcab3f51",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "1699ef49c638d956f7863e31f21cebf3641716606870ef86c3fdbdcea7aa5510",
@@ -1383,6 +1391,7 @@
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n92_sr_wikisource_print.py": "1b94187d8b3897926263a59e6d5cc31e966bdd1b0b6351f0b370f79b3492fd41"
+    "n92_sr_wikisource_print.py": "1b94187d8b3897926263a59e6d5cc31e966bdd1b0b6351f0b370f79b3492fd41",
+    "l59_de_nzz_fraktur.py": "945be1b5fdfc817226e5c8b72ff85ea05828c7125a1b8c9ee26df4ef907377c1"
   }
 }

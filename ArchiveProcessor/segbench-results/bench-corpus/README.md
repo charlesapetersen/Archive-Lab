@@ -4149,3 +4149,14 @@ Pinned CHURRO-DS `cbeaba69` audit (`n92-sr-wikisource-churro-audit.json`; 107 sh
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n92_sr_wikisource_print.py <meta_dir> <out_dir> [--keep]`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-europe-diaspora-n92-sr-wikisource-freeze.md).
+
+### L59 — 1870–1935 German Fraktur newspaper front pages (Neue Zürcher Zeitung, 40 pp., frozen 2026-12-20)
+
+- **Source:** `impresso/NZZ-black-letter-ground-truth` (DH2019, Ströbel & Clematide; commit `ab3d1e696580a3fde620435c9ddc3f5ef3b11155`). Human-verified line-level PAGE-XML ground truth (Isabelle Meraner, Camille Watter, Simon Clematide, Phillip Ströbel).
+- **Draw:** 40 evenly sampled, table-free (`0 TableRegion` pages; `nzz_18730927_0_0_a1_p1_1` replaced by `nzz_18740624_0_0_a1_p1_1`) multi-column Fraktur front pages spanning 1870–1935 (`779,219` chars; draw digest `08ba5ce9072390182b10dc25918acda4e3eaf7da4a003f1dbe68022c057ccda2`; `source-pairs.jsonl` SHA-256 `1883a70e0bbc0c5aa050e050ff89f94670682023486477b70004dd0442bc33e5`). Grayscale TIFFs converted losslessly to PNG (`publish_image: false`).
+- **Licence:** CC BY-NC 4.0 (private storage).
+- **Coverage:** Fills `de-type-fraktur-news` in Tier 1.a, completing German (`6/6`).
+- **CHURRO-DS `cbeaba69` audit (`l59-de-nzz-fraktur-churro-audit.json`):** 107 shards / 99,491 rows (`23,382` German records, peak RSS `2,862.23` MB). `nzz` IS in CHURRO-DS: `36/40` exact page metadata hits (`35` `train-00024-of-00101`, `1` `dev-00000-of-00003`: `nzz/19120818_0_0_a1_p1_1`; `157` total `nzz` rows), `144` text identifier hits, `25/2,845` passage anchor hits, `0/99,491` exact image SHA-256 hits (PNG vs CHURRO re-encoded images), `1/93,600` held-out perceptual match (`dev-00000-of-00003` row 48, `r=0.9999`; `2` borderline), `0/780` intra-draw matches (`2` borderline), `0` manifest duplicates.
+- **Exclusions:** Exclude `CHURRO-3B`, any `CHURRO-DS`-trained model, and any `impresso/NZZ-black-letter-ground-truth` / Transkribus NZZ model from scoring on `L59`.
+- **Rebuild:** `ArchiveProcessor/scripts/segbench/corpus/l59_de_nzz_fraktur.py`.
+- **Kept:** 81 files in `~/Models/archive-suite/bench-corpus/extension-v1/kept/L59/` and `/Volumes/Archive Test/L59/` (SHA-256 verified identical).

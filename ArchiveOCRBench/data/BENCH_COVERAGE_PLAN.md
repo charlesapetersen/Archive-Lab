@@ -13,7 +13,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Re
 | Language | Scripts | Covered / Total Slots | Hard Stop | Open Gaps |
 |---|---|---|---|---|
 | English | Latn | 7/7 | No | Complete |
-| German | Latn | 5/6 | No | 19c–20c Fraktur newspaper (multi-column) |
+| German | Latn | 6/6 | No | Complete |
 | French | Latn | 5/5 | No | Complete |
 | Spanish | Latn | 3/4 | No | 16c–17c Golden Age printed book (long-s/ligatures) |
 | Italian | Latn | 2/4 | No | 19c Italian newspaper or pre-unification print; 19c Italian private correspondence/diaries |
