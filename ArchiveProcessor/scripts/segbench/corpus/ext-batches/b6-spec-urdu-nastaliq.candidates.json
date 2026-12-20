@@ -1,0 +1,28 @@
+[
+  {
+    "key": "urdu-nastaliq",
+    "model": "OmgItsAmmer/urdu-nastaliq-ocr-qwen3vl-2b-GGUF",
+    "ref": "09159ffbbd0d5b0efb63d832651136ea8d6ee3fd",
+    "expected_sha": "09159ffbbd0d5b0efb63d832651136ea8d6ee3fd",
+    "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+    "base_ref": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "adapter_subfolder": "lora-adapter",
+    "licence": "Apache-2.0",
+    "adapter": "peft-vlm",
+    "mode": "chat",
+    "prompt": "Read all the Urdu text in this image exactly as written.",
+    "max_new_tokens": 2048,
+    "min_long_edge": 0,
+    "reduce": "plain",
+    "card": "https://huggingface.co/OmgItsAmmer/urdu-nastaliq-ocr-qwen3vl-2b-GGUF (v3 LoRA adapter r=32/alpha=64 on Qwen/Qwen3-VL-2B-Instruct, Apache-2.0; Urdu Nastaliq specialist from script-specialist-catalog.md. Overlap note: trained on PuristanLabs1/urdu-ocr-1M, oddadmix/qaari-0.1-ocr-urdu-news-dataset-small, and OUHD-L handwriting; never trained on 1908 book sample. N10 is 1860s-1880s DUTI historical Urdu Nastaliq print.)",
+    "pip": [
+      "transformers>=4.57",
+      "peft>=0.15",
+      "accelerate",
+      "huggingface_hub",
+      "pillow"
+    ],
+    "weight_limit_bytes": 5500000000,
+    "pilot_min_ok": 1
+  }
+]
