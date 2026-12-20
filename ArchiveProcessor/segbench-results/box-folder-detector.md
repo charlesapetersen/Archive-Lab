@@ -166,6 +166,18 @@ the app's own decode and squash:
   3 test photos fall on different sides of 0.03. Other Apple chips' Neural Engines were not measured, so 0.03 has
   no measured headroom on that label beyond this Mac's own reading.
 
+**Four-turn `.cpuOnly` replay at 0.04 (W46.p25-newspaper-false-pos-and-box-4turn, 2026-12-19).** Re-ran `coreml_parity_app.swift` with `cpu` across all four turns (0°/90°/180°/270°) on the same 1,653 validation and 478 test photos (`~/Models/archive-suite/box-folder-detector/parity-W46.p23/four-turn-W46.p25/`, copied to Archive Test, `$0`):
+
+| Split | Compute units | Lowest container 4-turn max | Containers missed at 0.04 | Documents flagged at 0.04 | Disagreements vs ANE at 0.04 |
+|---|---|---|---|---|---|
+| Validation (168 / 1,485) | CPU and Neural Engine (app) | 0.0420 (`img/07957.jpg`) | 0 | 361 (24.3%) | — |
+| Validation (168 / 1,485) | CPU only | 0.0430 (`img/07957.jpg`) | 0 | 364 (24.5%) | 13 (all documents) |
+| Test (197 / 281) | CPU and Neural Engine (app) | 0.0098 (`img/05117.jpg`) | 1 | 83 (29.5%) | — |
+| Test (197 / 281) | CPU only | 0.0098 (`img/05117.jpg`) | 1 | 84 (29.9%) | 5 (all documents) |
+
+* `allTurnsThreshold = 0.04` holds on `.cpuOnly`: 0/168 validation containers missed and 1/197 test missed (same `img/05117.jpg`), with +3 validation and +1 test documents flagged. The single-turn margin label (`img/01618.jpg`) rises to 0.1699 (ANE) / 0.1606 (CPU) at 270°; the new 4-turn margin label (`img/07957.jpg`, folder label) scores 0.0420 (ANE) vs 0.0430 (CPU, `+0.0010`), leaving a 0.0020–0.0030 margin that remains narrow against the per-photo ANE-vs-CPU 4-turn spread (median `0.00049` val / `0.00001` test, P99 `0.0522` / `0.0281`, max `0.1499` / `0.0374`).
+* On the 50 full-res batch scratch copies (`batch-inputs-{ane,cpu}-rot*.json`), both ANE and CPU 4-turn flag **19/50** at 0.04 (and 0.03), adding 3 photos (`047.jpg`, `027.jpg`, `019.jpg`) over single-turn 0.03's 16/50, with no photo scoring between 0.020 and 0.0596. (Full 50-scan Process Files cold batch pending in next slice.)
+
 ## Not changed
 
 Photos that failed page OCR (an empty reply from the reader) have no result to hold a classification, so they are still
