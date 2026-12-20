@@ -1130,6 +1130,14 @@
       "host": "hy.wikisource.org",
       "sha256": "740a27203c3274dac2cf6ce2fab274fa7fae531954721a10f920fa09515076fc",
       "review_evidence": "Forty evenly spaced double-validated body pages (p012–p165; 1200x1706–1713 px JPEG rendered from DjVu via ddjvu, 54,192 chars, 587 lines) from Hakob Melik-Bakhtamyan, Տանտիկին և խոհանոց (Housewife and Cuisine, Part I; Tiflis / Tbilisi: H. Martirosyants Press, 1889; pre-reform classical Eastern Armenian orthography with Armenian punctuation, vulgar fractions, and inline pre-reform Russian culinary glosses), from hy.wikisource.org Կատեգորիա:Հաստատված (ProofreadPage quality level 4, >=2 distinct human contributors verified per page: GeoO, Lilitik22, Գաբրիելյան Աշոտ, bots excluded; pinned Special:PermanentLink revisions; CC BY-SA 4.0) and Wikimedia Commons DjVu scan (CC BY-SA 4.0, publish_image=false). Deterministic extraction via n86_hy_tantikin.py; NFC-normalized, unwraps only display-only center/big/bold/italic markup, 0 PUA/control/replacement chars, 0 leftover templates/wikilinks/HTML; rejected 8 complex-markup and 14 template pages. Visual spot-checks verified p012, p062 (printed p. 59), and p165 (printed p. 162) word-for-word. Full pinned CHURRO-DS cbeaba69 audit (n86-hy-tantikin-churro-audit.json; 107 shards / 99,491 rows, 0 Armenian records, 93,600 held-out dev/test perceptual pairs, peak RSS 2,786.98 MB): 0 metadata hits, 0 text identifier hits, 0/2,065 passage hits, 0/99,491 image SHA-256 hits, 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 0/93,600 held-out perceptual matches (0 borderline). Exclude CHURRO-3B/CHURRO-DS-trained and Armenian Wikisource-trained models."
+    },
+    "L55": {
+      "gt_origin": "external-human-unreviewed",
+      "publisher": "English Wikisource (en.wikisource.org ProofreadPage q4/q3) + Google Books / Wikimedia Commons PDF (Thomas Kendall & Samuel Lee, A Grammar and Vocabulary of the Language of New Zealand, London, 1820)",
+      "url_field": "item_url",
+      "host": "en.wikisource.org",
+      "sha256": "067ff7576beb89a0b8fa62061a1c675eb436a9a1c3a4780a7e550a5b5e5beaac",
+      "review_evidence": "40 clean single-column Maori-English vocabulary pages (PDF leaves 153-244, printed pp. 136-227; 51,349 chars; 8 q4 Validated + 32 q3 Proofread) from Thomas Kendall & Samuel Lee, A Grammar and Vocabulary of the Language of New Zealand (London: CMS / R. Watts, 1820; Google Books e9ANAAAAQAAJ / Wikimedia Commons PDF SHA-1 2752d69b5cf918da56fcf47f5de8ce1c3c3c7e31, public domain, publish_image=false) paired with pinned en.wikisource.org ProofreadPage revisions (CC BY-SA 4.0). Native 600 DPI 1-bit PNG scans extracted via pdfimages (image 0, omitting Google footer overlay). Deterministic extraction via l55_maori_kendall.py; NFC-normalized, zero LLM edits. Excluded catechism (p. 146-148), gutter bleed (p. 150), unclosed {{outdent| template (p. 213), pencil gloss (p. 245), and Oxford stamp (p. 247). Full pinned CHURRO-DS cbeaba69 audit: 0 Maori records, 0 metadata hits, 105 generic text hits, 0/1,739 passage hits, 0/99,491 image-byte hits (incl. full PDF SHA-256), 0/780 intradraw (1 borderline), 0/93,600 heldout perceptual matches (0 borderline), 0 manifest duplicates. Audited 2026-12-19."
     }
   },
   "readme_sha256": "5302eb91fdc36e81e77f3978b3912fa95d45f6107572e5a9c4c07c1a4736dae8",
@@ -1358,6 +1366,7 @@
     "n83_wolof_ajami_maam_jaara.py": "8df0266ef1319979540206bc618e6aaf93f38e89505a97e87696704c82ae20bb",
     "n84_helldate_ddbdp_papyri.py": "d6cc2c02d5110f0965c2fb2059e2e1679163a1c7a26632f7617e043a8de2f218",
     "l54_ro_patrascanu.py": "111ac3193f2e04de5bd6df051cf0f5c5f522de71b0e266d1148941cb83b54b63",
-    "n86_hy_tantikin.py": "a39582cb0bb801ae28aefb30960bc677b12075222412f956f3c0069a679ba243"
+    "n86_hy_tantikin.py": "a39582cb0bb801ae28aefb30960bc677b12075222412f956f3c0069a679ba243",
+    "l55_maori_kendall.py": "57010440bfc976e7752b2e5413802a62a92cca47427ea02cabae91ed92729f51"
   }
 }
