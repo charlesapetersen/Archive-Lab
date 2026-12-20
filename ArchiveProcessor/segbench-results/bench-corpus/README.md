@@ -4074,3 +4074,17 @@ Pinned CHURRO-DS `cbeaba69` audit (`l57-inkanyiso-zulu-churro-audit.json`; 107 s
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l57_inkanyiso_zulu.py --stage <stage_dir>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-africa-l57-inkanyiso-zulu-freeze.md).
+
+## N90 — Roman Documentary Latin Papyri (1st–4th c. CE, Berlpap + DDbDP)
+
+Thirty-four dated `1st–4th century CE` (`0_1000`) documentary Latin ink-on-papyrus witnesses (`542` lines, `10,307` chars; `1,484–7,297` px full-res museum photographs; `gt.draw_digest` `6420fc27d67dcf7cc24bb68944ec4fd63429bc9a3c29ca11b234e94ef46d0cac`, `source-pairs.jsonl` SHA-256 `7c488a264d279b0d929a06a89040964f60ba8c271ab7bdf88e91d24f00df2e4a`), spanning imperial edicts (`tm69917`), military rosters (*pridianum* `tm69913`, 31 Aug 156 CE; veteran list `tm69916`, 140 CE), tax/land/grain accounts, wills, court hearing protocols (`tm69962`, 380 CE), Marcus Aurelius & Commodus rescript (`tm69921`, 178 CE), imperial appointment codicils (`tm69919`), and private letters in Old and New Roman Cursive. Distinct `0–1000 CE` documentary Latin papyrus stratum (~500–800 years earlier and different script/medium from 9th–10th c. Caroline Minuscule Latin codices `N58`, `N62`, `N68`, `N78`).
+[Berliner Papyrusdatenbank](https://berlpap.smb.museum/) ·
+[papyri/idp.data (DDbDP)](https://github.com/papyri/idp.data).
+
+Original image bytes and catalog metadata from Staatliche Museen zu Berlin — Berliner Papyrusdatenbank (`berlpap.smb.museum`, study/research terms; `publish_image=false`). Diplomatic original-script Latin Unicode extracted deterministically from DDbDP EpiDoc XML (`DDbDP/<tm//1000>/<tm>.xml`, CC BY 3.0) with Leiden stripping (drops `<supplied>`, `<ex>`, `<reg>`, `<corr>`, `<rdg>`, `<del>`, `<gap>`, `<space>`, `<note>`, `<head>`, etc.; keeps attested `<unclear>`, `<orig>`, `<sic>`, `<lem>`, `<abbr>`, `<num>`, `<add>`, `<surplus>`, `<hi>`, `<subst>`). Filtered to Latin-script-dominant witnesses (`>=70%` Latin vs Greek, `0` PUA, `>=80` chars, `>=3` lines). Visual contact-sheet QC verified all 34 kept pages; 4 multi-face wax tablets (`tm69746–tm69749`) and 1st c. BCE `tm69927` (`pre0`) were excluded.
+
+Pinned CHURRO-DS `cbeaba69` audit (`n90-berlpap-latin-papyri-churro-audit.json`; 107 shards / 99,491 rows, `6,754` Latin records, peak RSS `3194.52` MB): **0/99,491** exact image-byte SHA-256 hits, **0/359** passage hits (48-char anchors, stride 20), **0/79,560** heldout dev/test perceptual matches (`1` borderline; `1,170 dev + 1,170 test`), **0/561** intra-draw matches (`0` borderline), **0** manifest duplicates, **16** unrelated metadata substring hits (`dta/chladni`, `schlauraffenland`, `teuetschland` matching `chla`; `reichenau/776991*` matching `6991*`), and `7,345` generic short-token text hits.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n90_berlpap_latin_papyri.py --metadata <selected_enriched.json> --xml-dir <xml> --img-dir <imgs> --out <stage>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-ancient-n90-berlpap-latin-freeze.md).

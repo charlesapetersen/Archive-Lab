@@ -1171,9 +1171,18 @@
       "host": "emandulo.apc.uct.ac.za",
       "sha256": "5bde7bc7adb47be7cda3136a29f106fd9c64e2cb01aac783a077ab8fbd7fadee",
       "review_evidence": "20 single-column 19th-century isiZulu newspaper letters by Magema Magwaza Fuze from Inkanyiso yase Natal (Pietermaritzburg, Sept 1890 - June 1893; 30,655 chars), paired 1-to-1 with diplomatic human transcriptions by Sizakele Gumede (MA in Historical Studies, UCT, 2022) via FHYA EMANDULO (CC BY-NC-ND 4.0, internal noncommercial evaluation; licence_permits_images=false, publish_image=false). First isiZulu stratum; disjoint from L17 (Imvo Zabantsundu isiXhosa). Builder crops each article from its 220-dpi page scan using visually verified normalized boxes and strips FHYA metadata headers/footers, preserving original 19th-century isiZulu orthography (NFC-normalized). Visual inspection verified all 20 crops via contact sheets plus targeted full-res checks on 1891-12-24-p5-c2 and 1893-04-28-p3-c4. Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, peak RSS 3,132.42 MB): 0 Zulu records, 0 metadata ID hits, 9 unrelated text ID hits, 0/1,238 passage hits, 0/99,491 exact image SHA-256 hits, 0/190 intradraw matches (0 borderline), 0 manifest duplicates across 5,567 existing rows, 0/46,800 heldout dev/test perceptual matches (0 borderline)."
+    },
+    "N90": {
+      "gt_origin": "external-human-verified",
+      "publisher": "Duke Databank of Documentary Papyri (DDbDP via papyri/idp.data, CC BY 3.0) paired with Staatliche Museen zu Berlin — Berliner Papyrusdatenbank (Berlpap)",
+      "url_field": "reference_url",
+      "host": "raw.githubusercontent.com",
+      "sha256": "6420fc27d67dcf7cc24bb68944ec4fd63429bc9a3c29ca11b234e94ef46d0cac",
+      "review_evidence": "34 dated 1st-4th c. CE Roman documentary Latin ink-on-papyrus witnesses (542 lines, 10,307 chars; 1,484-7,297 px full-res museum photographs, incl. pridianum tm69913 [156 CE], veteran list tm69916 [140 CE], Marcus Aurelius rescript tm69921 [178 CE], court protocol tm69962 [380 CE], imperial edict tm69917). Transcriptions: DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping, NFC-normalized, >=70% Latin vs Greek, 0 PUA, zero LLM edits. Visual contact-sheet QC excluded 4 multi-face wax tablets (tm69746-tm69749) and 1st c. BCE tm69927. Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 6,754 Latin records, peak RSS 3194.52 MB): 0/99,491 exact image SHA-256 hits, 0/359 passage hits, 0/79,560 heldout dev/test perceptual matches (1 borderline), 0/561 intra-draw matches (0 borderline), 0 manifest duplicates, 16 unrelated metadata substring hits.",
+      "publisher_work": "https://berlpap.smb.museum/"
     }
   },
-  "readme_sha256": "e22b439b622e113263606ac0a697a39e4fbcff5520c84e0a9555d17a4404265d",
+  "readme_sha256": "cbe256bde58f317869335cf4ba7115f22f3c2160a51a7a1ff00c76a831870d7d",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "1699ef49c638d956f7863e31f21cebf3641716606870ef86c3fdbdcea7aa5510",
@@ -1327,6 +1336,7 @@
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
     "l57_fr_nobility.py": "f63870da43608a95a565790f07f19e78c5805cec57b54215fbe07aa560b56ce0",
-    "l57_inkanyiso_zulu.py": "91806c06302d2d6a0d01729d373d4720a59ff9c6825f80f5e700836f1e73fcf5"
+    "l57_inkanyiso_zulu.py": "91806c06302d2d6a0d01729d373d4720a59ff9c6825f80f5e700836f1e73fcf5",
+    "n90_berlpap_latin_papyri.py": "4c5ae633619a7caedad3b2a8e684820c808b4c51943316cea55e3dba33a7dd32"
   }
 }
