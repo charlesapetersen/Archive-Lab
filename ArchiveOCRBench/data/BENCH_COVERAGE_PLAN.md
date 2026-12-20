@@ -1,6 +1,6 @@
 # ArchiveOCRBench Coverage Plan Overview (Horizon: 2027-01-15)
 
-Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Re-evaluates all **152 active strata** (15 baseline + 137 extension) from first principles under the owner-approved **70% Tier 1 / 15% Tier 2 / 15% Tier 3** effort split ([`execution-plans/bench-expand-goals-plan.md`](../../execution-plans/bench-expand-goals-plan.md)).
+Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Re-evaluates all **152 active strata** (15 baseline + 137 extension) from first principles under the owner-approved **70% Tier 1 / 15% Tier 2 / 15% Tier 3** effort split (`bench-expand-goals-plan.md`, shipped via `W52.bench-goals-close`).
 
 - **Primary material axis:** Handwriting vs. Type (books, newspapers, typescripts all count as Type; no box-ticking all three).
 - **Rollover order:** `1.a → 1.b → 2 → 3` (stop adding strata to completed Tier 1.a languages and roll capacity forward).

@@ -539,6 +539,20 @@
         "material_strategy": "Richly covered across medieval hands (Caroline, Gothic/charter, Catalan notarial, Anglo-Saxon bilingual) and 16c Neo-Latin print. One more classical/humanistic manuscript or early printed incunable completes Tier 1.a.",
         "slots": [
           {
+            "slot_id": "la-hw-roman-papyri",
+            "title": "1st–4th c. CE Roman documentary Latin papyri",
+            "modality": "handwriting",
+            "format_note": "papyrus",
+            "script": "Latn",
+            "period": "100–400 CE",
+            "strata": [
+              "N90"
+            ],
+            "status_hint": "covered",
+            "lead": "Berlpap + DDbDP EpiDoc XML (Old/New Roman Cursive).",
+            "notes": "Distinct 0–1000 CE Roman cursive papyrus stratum (~500–800 years earlier than Caroline Minuscule codices)."
+          },
+          {
             "slot_id": "la-hw-caroline",
             "title": "9c–10c Caroline Minuscule codices",
             "modality": "handwriting",
@@ -669,11 +683,12 @@
             "period": "300–1 BCE",
             "strata": [
               "N57",
-              "N84"
+              "N84",
+              "N93"
             ],
             "status_hint": "hard_stop",
             "lead": "",
-            "notes": "Hard-script stop: N57=0.112, N84=0.093. Do not add more papyri."
+            "notes": "Hard-script stop: N57=0.112, N84=0.093. N93 (Ptolemaic ostraca) was frozen in parallel before stop took effect. Do not add more papyri/ostraca."
           },
           {
             "slot_id": "el-type-modern-news",
@@ -3348,9 +3363,11 @@
         ],
         "script": "Khmr",
         "region": "Southeast Asia",
-        "strata": [],
+        "strata": [
+          "N94"
+        ],
         "jan15_priority": true,
-        "lead": "Open: EFEO / Internet Archive Khmer printed books"
+        "lead": "N94 covers historical Khmer palm-leaf manuscripts (SleukRith-Set v1.00)."
       },
       {
         "id": "ne",
@@ -3437,10 +3454,11 @@
         "script": "Latn",
         "region": "Africa",
         "strata": [
-          "L17"
+          "L17",
+          "L57"
         ],
         "jan15_priority": false,
-        "lead": "L17 covers isiXhosa newspaper (0.575)."
+        "lead": "L17 covers isiXhosa newspaper (0.575); L57 covers 19th-c. isiZulu newspaper (Inkanyiso yase Natal)."
       },
       {
         "id": "mt",
@@ -4750,6 +4768,32 @@
       "language_id": "sr",
       "language_name": "Serbian / Montenegrin / Bosnian",
       "slot_id": "t2-un-sr"
+    },
+    "L57": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "st-tn-zu",
+      "language_name": "Southern Bantu official (Zulu/Xhosa/Sotho/Tswana)",
+      "slot_id": "t2-un-st-tn-zu"
+    },
+    "N90": {
+      "tier": "1.a",
+      "language_id": "la",
+      "language_name": "Latin",
+      "slot_id": "la-hw-roman-papyri"
+    },
+    "N93": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-hw-papyri-hellenistic"
+    },
+    "N94": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "km",
+      "language_name": "Khmer",
+      "slot_id": "t2-un-km"
     }
   }
 }
