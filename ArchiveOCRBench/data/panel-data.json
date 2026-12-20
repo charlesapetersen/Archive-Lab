@@ -119813,7 +119813,6 @@
   },
   "coverage_progress": {
    "schema_version": 1,
-   "horizon_date": "2027-01-15",
    "policy": {
     "effort_split": {
      "tier1": 0.7,
@@ -119870,15 +119869,15 @@
     "summary": {
      "1.a": {
       "total": 18,
-      "complete": 4,
+      "complete": 0,
       "covered_slots": 61,
-      "total_slots": 84
+      "total_slots": 178
      },
      "1.b": {
       "total": 21,
-      "complete": 6,
+      "complete": 0,
       "covered_slots": 29,
-      "total_slots": 47
+      "total_slots": 108
      }
     },
     "languages": [
@@ -119896,17 +119895,16 @@
        "Oceania",
        "Africa"
       ],
-      "jan15_target_slots": 6,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Type is saturated (E1 0.997, E2 0.983, E3 0.957); only degraded government typescripts (E15) and 19c cursive diaries/letters (L19, L21) show headroom."
       },
-      "material_strategy": "Type is largely saturated across clean/letterpress print; prioritize diverse cursive handwriting (colonial/field/letterbook) and degraded typescripts over adding more clean books.",
+      "material_strategy": "Clean modern print is saturated (E1/E2/E3); remaining gaps focus on early modern blackletter print and the full paleographic arc of English handwriting (Middle English, Court Hand, 16c\u201317c Secretary, 18c Round Hand, and 20c everyday cursive).",
       "covered_slots": 7,
-      "open_slots": 0,
+      "open_slots": 6,
       "hard_stop_slots": 0,
-      "total_slots": 7,
-      "complete": true,
+      "total_slots": 13,
+      "complete": false,
       "slots": [
        {
         "slot_id": "en-type-em-print",
@@ -120180,6 +120178,90 @@
         ],
         "lead": "",
         "notes": "Retained as baseline; new ledgers/forms/tables deferred to 2.0."
+       },
+       {
+        "slot_id": "en-type-blackletter-16c-17c",
+        "title": "16c\u201317c Tudor\u2013Stuart blackletter & long-s printed book",
+        "modality": "type",
+        "format_note": "printed book",
+        "script": "Latn",
+        "period": "1520\u20131660",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "EEBO-TCP / Internet Archive blackletter books paired with double-keyed TCP XML",
+        "notes": "Tests blackletter type, long-s, and archaic spelling distinct from 18c letterpress pamphlets (E1/E2)."
+       },
+       {
+        "slot_id": "en-hw-middle-english",
+        "title": "14c\u201315c Middle English vernacular bookhand (Anglicana / Secretary)",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Latn",
+        "period": "1350\u20131500",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Bodleian / British Library / TEI Middle English scholarly editions",
+        "notes": "Major pre-modern English vernacular manuscript tradition."
+       },
+       {
+        "slot_id": "en-hw-court-hand",
+        "title": "14c\u201318c English legal / Court Hand (Chancery & Common Pleas)",
+        "modality": "handwriting",
+        "format_note": "archival legal document",
+        "script": "Latn",
+        "period": "1350\u20131733",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "The National Archives (UK) / Anglo-American Legal Tradition / Transkribus open deposits",
+        "notes": "Notoriously distinct legal script with heavy abbreviations, separate from ordinary Secretary hand."
+       },
+       {
+        "slot_id": "en-hw-secretary-16c-17c",
+        "title": "16c\u201317c Early Modern English Secretary & Italic hand",
+        "modality": "handwriting",
+        "format_note": "letters & depositions",
+        "script": "Latn",
+        "period": "1520\u20131680",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Folger / Early Modern Manuscripts Online (EMMO) / Bess of Hardwick Letters",
+        "notes": "Core early modern English archival hand; completely missing from prior plan."
+       },
+       {
+        "slot_id": "en-hw-17c-18c-roundhand",
+        "title": "Late 17c\u201318c early Round Hand & colonial archival correspondence",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Latn",
+        "period": "1680\u20131780",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Founders Online / Massachusetts Historical Society / LoC By the People",
+        "notes": "Transitional hand between Secretary and 19c copperplate."
+       },
+       {
+        "slot_id": "en-hw-20c-cursive",
+        "title": "20c everyday English cursive (letters, diaries & field notes)",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Latn",
+        "period": "1910\u20131980",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "LoC By the People / Smithsonian Transcription Center / Zooniverse",
+        "notes": "Rapid modern fountain-pen/ballpoint cursive distinct from 19c copperplate (L1/L2)."
        }
       ],
       "strata_count": 12,
@@ -120204,17 +120286,16 @@
       "regions": [
        "Europe"
       ],
-      "jan15_target_slots": 5,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Antiqua & typescripts saturated; Kurrent/18c MSS retain handwriting headroom."
       },
-      "material_strategy": "All German Tier 1.a slots are covered, including 19c\u201320c multi-column Fraktur newspapers (L59). Roll sourcing capacity forward and use score gaps to prioritize measurement.",
+      "material_strategy": "Modern Antiqua, typescripts, and Fraktur newspapers (L59) are covered; remaining gaps focus on 17c\u201318c Fraktur books and the full German paleographic arc (Late Medieval Bastarda, 16c\u201317c Kanzleischrift, 20c S\u00fctterlin, and Lateinschrift).",
       "covered_slots": 6,
-      "open_slots": 0,
+      "open_slots": 5,
       "hard_stop_slots": 0,
-      "total_slots": 6,
-      "complete": true,
+      "total_slots": 11,
+      "complete": false,
       "slots": [
        {
         "slot_id": "de-type-early-fraktur",
@@ -120403,6 +120484,76 @@
         ],
         "lead": "impresso/NZZ-black-letter-ground-truth (DH2019, 1870\u20131935, 40 front pages)",
         "notes": "Only genuine remaining German type diversity gap (dense Fraktur newspaper vs 1548 book)."
+       },
+       {
+        "slot_id": "de-type-17c-18c-fraktur-book",
+        "title": "17c\u201318c Baroque/Enlightenment Fraktur printed book",
+        "modality": "type",
+        "format_note": "printed book",
+        "script": "Latn",
+        "period": "1620\u20131790",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Deutsches Textarchiv (DTA) / OCR-D GT corpora",
+        "notes": "Bridges 1548 OCR-D (L8) and 19c\u201320c NZZ newspaper (L59) with dense Baroque ligatures and mixed Fraktur/Antiqua."
+       },
+       {
+        "slot_id": "de-hw-late-medieval-bastarda",
+        "title": "14c\u201315c Late Medieval German vernacular Bastarda / Kursive codex",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Latn",
+        "period": "1350\u20131500",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "e-codices / Handschriftencensus / Zenodo German HTR datasets",
+        "notes": "Distinct vernacular bookhand from the 1315 K\u00f6nigsfelden charter (L7)."
+       },
+       {
+        "slot_id": "de-hw-early-modern-kanzlei",
+        "title": "16c\u201317c Early Modern German Kanzleischrift & early Kurrent",
+        "modality": "handwriting",
+        "format_note": "archival chancery MS",
+        "script": "Latn",
+        "period": "1520\u20131690",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Bullinger Digital / Read-Coop / Staatsarchiv open HTR deposits",
+        "notes": "Dense early modern chancery hand prior to 18c\u201319c standardized Kurrent (L6/L46)."
+       },
+       {
+        "slot_id": "de-hw-20c-suetterlin",
+        "title": "Early\u2013mid 20c S\u00fctterlin & late Kurrent correspondence/diaries",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Latn",
+        "period": "1915\u20131955",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Tagebucharchiv / Transkribus public German 20c collections / Zenodo",
+        "notes": "Distinct 20c school-taught Kurrent/S\u00fctterlin hand widely encountered in Weimar/WWII archives."
+       },
+       {
+        "slot_id": "de-hw-lateinschrift-20c",
+        "title": "19c\u201320c German Lateinschrift (Latin-script) correspondence",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Latn",
+        "period": "1880\u20131965",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "German literary archives / Wikisource / Zenodo open HTR",
+        "notes": "Latin-script German handwriting used in academic, scientific, and postwar archives."
        }
       ],
       "strata_count": 7,
@@ -120429,17 +120580,16 @@
        "North America",
        "Africa"
       ],
-      "jan15_target_slots": 5,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Modern print/newspaper saturated (E4 0.984, E28 0.977); WWI handwriting (E19 0.742) shows meaningful headroom."
       },
-      "material_strategy": "Core French slots are covered, including early modern archival handwriting (L58). Roll sourcing capacity forward and use score gaps to prioritize measurement.",
+      "material_strategy": "Modern French print and newspapers are saturated (E4/E28); remaining gaps focus on monolingual 16c\u201318c early modern print and the full French paleographic arc (medieval, Renaissance financi\u00e8re, 19c cursive, and mid-20c cursive).",
       "covered_slots": 5,
-      "open_slots": 0,
+      "open_slots": 5,
       "hard_stop_slots": 0,
-      "total_slots": 5,
-      "complete": true,
+      "total_slots": 10,
+      "complete": false,
       "slots": [
        {
         "slot_id": "fr-type-book-20c",
@@ -120599,6 +120749,76 @@
         ],
         "lead": "",
         "notes": "Cross-ref Wendat/French."
+       },
+       {
+        "slot_id": "fr-type-16c-18c-print",
+        "title": "16c\u201318c monolingual Early Modern French printed book",
+        "modality": "type",
+        "format_note": "printed book",
+        "script": "Latn",
+        "period": "1530\u20131789",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Gallica / HTR-United French early modern print / Wikisource",
+        "notes": "Monolingual long-s, ligatures, and pre-reform French orthography (L43 is bilingual Wendat/French)."
+       },
+       {
+        "slot_id": "fr-hw-medieval",
+        "title": "13c\u201315c Old/Middle French vernacular manuscript (textualis / b\u00e2tarde)",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Latn",
+        "period": "1250\u20131490",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "HTR-United (CREMMA Medieval / Catmus) / Gallica + TEI editions",
+        "notes": "Core medieval French vernacular bookhand."
+       },
+       {
+        "slot_id": "fr-hw-renaissance-financiere",
+        "title": "15c\u201316c Renaissance gothique cursive / financi\u00e8re / ronde archival hand",
+        "modality": "handwriting",
+        "format_note": "notarial & royal MS",
+        "script": "Latn",
+        "period": "1470\u20131600",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "HTR-United / Archives nationales / \u00c9cole nationale des chartes",
+        "notes": "Dense Renaissance notarial and royal chancery hand distinct from 17c\u201318c b\u00e2tarde (L58)."
+       },
+       {
+        "slot_id": "fr-hw-19c-cursive",
+        "title": "19c French cursive correspondence, diaries & administrative drafts",
+        "modality": "handwriting",
+        "format_note": "letters & drafts",
+        "script": "Latn",
+        "period": "1815\u20131895",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "HTR-United (Belfort / correspondence corpora) / Gallica",
+        "notes": "Bridges early modern L58 and WWI dispatches E19."
+       },
+       {
+        "slot_id": "fr-hw-20c-cursive",
+        "title": "Mid-20c everyday French cursive notebooks & letters",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Latn",
+        "period": "1920\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "HTR-United / Zenodo French HTR collections",
+        "notes": "Modern post-WWI pen cursive."
        }
       ],
       "strata_count": 6,
@@ -120625,16 +120845,15 @@
        "South America",
        "North America"
       ],
-      "jan15_target_slots": 4,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "19c print saturated (E23 0.973, L13 0.974); colonial/19c handwriting retains headroom (L33 0.737, L12 0.863)."
       },
       "material_strategy": "Type is saturated across Spain & Latin America; keep focus on colonial procesal/cortesana paleography if adding one more hand.",
       "covered_slots": 3,
-      "open_slots": 1,
+      "open_slots": 7,
       "hard_stop_slots": 0,
-      "total_slots": 4,
+      "total_slots": 10,
       "complete": false,
       "slots": [
        {
@@ -120751,6 +120970,90 @@
         "strata": [],
         "lead": "Open: Biblioteca Nacional de Espa\u00f1a / IMPACT-es / e23_fondue_es_print early-modern Spanish print",
         "notes": "Covers pre-reform orthography and early typefaces."
+       },
+       {
+        "slot_id": "es-type-19c-20c-news",
+        "title": "19c\u2013early 20c Spanish or Latin American multi-column newspaper",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Latn",
+        "period": "1850\u20131935",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Hemeroteca Digital BNE / Chronicling America Spanish-language / Wikisource",
+        "notes": "Dense multi-column press layout distinct from clean 19c books (E23/L13)."
+       },
+       {
+        "slot_id": "es-hw-medieval",
+        "title": "12c\u201314c Medieval Castilian manuscript (g\u00f3tica / albalaes)",
+        "modality": "handwriting",
+        "format_note": "manuscript & charter",
+        "script": "Latn",
+        "period": "1200\u20131400",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "PARES / HTRomance / Zenodo medieval Spanish HTR",
+        "notes": "Foundational medieval Iberian vernacular paleography."
+       },
+       {
+        "slot_id": "es-hw-cortesana-15c",
+        "title": "15c Letra cortesana / precortesana royal & municipal archival hand",
+        "modality": "handwriting",
+        "format_note": "archival charter",
+        "script": "Latn",
+        "period": "1400\u20131515",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "PARES / Archivo de Simancas / HTR-United Spanish",
+        "notes": "Canonical 15c Castilian chancery hand bridging medieval g\u00f3tica and procesal."
+       },
+       {
+        "slot_id": "es-hw-procesal-16c",
+        "title": "16c\u2013early 17c Letra procesal / encadenada legal & notarial manuscript",
+        "modality": "handwriting",
+        "format_note": "notarial manuscript",
+        "script": "Latn",
+        "period": "1520\u20131630",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "PARES / Archivo General de Indias / Zenodo procesal HTR",
+        "notes": "Infamously continuous, unspaced legal hand distinct from colonial human\u00edstica (L33)."
+       },
+       {
+        "slot_id": "es-hw-peninsular-18c-19c",
+        "title": "18c\u201319c Peninsular Spanish administrative & private cursive",
+        "modality": "handwriting",
+        "format_note": "letters & archival MS",
+        "script": "Latn",
+        "period": "1720\u20131895",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "BNE / PARES / Transkribus open Spanish collections",
+        "notes": "Peninsular counterpart to 19c Latin American cursive (L12)."
+       },
+       {
+        "slot_id": "es-hw-20c-cursive",
+        "title": "20c everyday Spanish / Latin American cursive",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Latn",
+        "period": "1915\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "LoC By the People (Spanish collections) / Zenodo",
+        "notes": "Modern everyday pen cursive."
        }
       ],
       "strata_count": 4,
@@ -120775,16 +121078,15 @@
       "regions": [
        "Europe"
       ],
-      "jan15_target_slots": 4,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "20c print saturated (E25 0.979); Renaissance handwriting already strong (E21 0.907)."
       },
       "material_strategy": "Modern print saturated and Renaissance chancery covered; add one pre-1800 printed book or 19c newspaper only if spare Tier 1.a capacity, otherwise treat near-complete.",
       "covered_slots": 2,
-      "open_slots": 2,
+      "open_slots": 7,
       "hard_stop_slots": 0,
-      "total_slots": 4,
+      "total_slots": 9,
       "complete": false,
       "slots": [
        {
@@ -120872,6 +121174,76 @@
         "strata": [],
         "lead": "Open: Italian Wikisource / archival HTR (e.g. Transkribus open sets / Zenodo Italian cursive)",
         "notes": "Modern cursive distinct from Renaissance hand."
+       },
+       {
+        "slot_id": "it-type-15c-17c-print",
+        "title": "15c\u201317c Renaissance/Early Modern Italian printed book (Aldine/Venetian)",
+        "modality": "type",
+        "format_note": "printed book",
+        "script": "Latn",
+        "period": "1480\u20131680",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Wikisource Italian early print / BEIC / Internet Archive",
+        "notes": "Tests Aldine italic, Venetian roman, early abbreviations, and long-s."
+       },
+       {
+        "slot_id": "it-hw-mercantesca-14c-15c",
+        "title": "13c\u201315c Mercantesca vernacular commercial & chronicle hand",
+        "modality": "handwriting",
+        "format_note": "chronicle & letters",
+        "script": "Latn",
+        "period": "1300\u20131500",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Archivio di Stato di Firenze / HTRomance / Zenodo",
+        "notes": "Canonical Tuscan/Florentine mercantile and vernacular chronicle script distinct from chancery/humanistic (E21)."
+       },
+       {
+        "slot_id": "it-hw-notarile-medieval",
+        "title": "13c\u201315c Italian Notarile / Bastarda archival charters",
+        "modality": "handwriting",
+        "format_note": "notarial charter",
+        "script": "Latn",
+        "period": "1250\u20131480",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Monasterium / Archivio di Stato / Zenodo Italian HTR",
+        "notes": "Abbreviation-heavy medieval Italian notarial hand."
+       },
+       {
+        "slot_id": "it-hw-baroque-17c-18c",
+        "title": "17c\u201318c Baroque/Enlightenment state, ecclesiastical & Inquisition cursive",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Latn",
+        "period": "1600\u20131795",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Archivio di Stato di Venezia / In Codice Ratio / Zenodo",
+        "notes": "Bridges Renaissance E21 and 19c Risorgimento correspondence."
+       },
+       {
+        "slot_id": "it-hw-20c-cursive",
+        "title": "20c everyday Italian cursive correspondence & notebooks",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Latn",
+        "period": "1915\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Italian digital archives / Zenodo open HTR",
+        "notes": "Modern 20c pen cursive."
        }
       ],
       "strata_count": 2,
@@ -120896,16 +121268,15 @@
       "regions": [
        "Europe"
       ],
-      "jan15_target_slots": 5,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Caroline/medieval MSS range 0.68\u20130.83; Neo-Latin 16c print needs scoring."
       },
       "material_strategy": "Richly covered across medieval hands (Caroline, Gothic/charter, Catalan notarial, Anglo-Saxon bilingual) and 16c Neo-Latin print. One more classical/humanistic manuscript or early printed incunable completes Tier 1.a.",
       "covered_slots": 5,
-      "open_slots": 1,
+      "open_slots": 6,
       "hard_stop_slots": 0,
-      "total_slots": 6,
+      "total_slots": 11,
       "complete": false,
       "slots": [
        {
@@ -121108,6 +121479,76 @@
         "strata": [],
         "lead": "Open: e-codices / BNF Gallica / Vatican DigiVatLib (non-scriptural) + clickthrough if needed",
         "notes": "Fills pre-Caroline hand if feasible."
+       },
+       {
+        "slot_id": "la-type-incunabula-15c",
+        "title": "15c Latin incunable (blackletter/gothic type with scribal abbreviations)",
+        "modality": "type",
+        "format_note": "incunable",
+        "script": "Latn",
+        "period": "1460\u20131500",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "OCR-D / Bavarian State Library (MDZ) / Wikisource Latin incunabula",
+        "notes": "Dense gothic type and heavy Latin abbreviation ligatures distinct from 16c Roman Neo-Latin (L45)."
+       },
+       {
+        "slot_id": "la-hw-precaroline-national",
+        "title": "8c\u201312c Pre-Caroline / national hand (Beneventan or Visigothic non-scriptural)",
+        "modality": "handwriting",
+        "format_note": "parchment codex",
+        "script": "Latn",
+        "period": "750\u20131150",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "e-codices / BAV / Bibliotheca Beneventana / Zenodo",
+        "notes": "Major pre-Caroline regional Latin bookhand tradition (Beneventan or Visigothic; non-scriptural)."
+       },
+       {
+        "slot_id": "la-hw-gothic-textualis",
+        "title": "13c\u201315c formal Gothic Textualis scholarly bookhand",
+        "modality": "handwriting",
+        "format_note": "parchment codex",
+        "script": "Latn",
+        "period": "1220\u20131450",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "CREMMA / e-codices / Himanis / Zenodo",
+        "notes": "Formal scholastic/legal bookhand with abbreviations, distinct from cursive/notarial L5 & N63."
+       },
+       {
+        "slot_id": "la-hw-humanist-15c",
+        "title": "15c\u201316c Humanistic minuscule & papal/chancery italic manuscript",
+        "modality": "handwriting",
+        "format_note": "manuscript & letter",
+        "script": "Latn",
+        "period": "1420\u20131560",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "BAV / Bodleian / Zenodo Latin HTR",
+        "notes": "Renaissance humanistic book and chancery hand."
+       },
+       {
+        "slot_id": "la-hw-neolatin-16c-18c",
+        "title": "16c\u201318c Early Modern Neo-Latin scholarly correspondence & registers",
+        "modality": "handwriting",
+        "format_note": "letters & notes",
+        "script": "Latn",
+        "period": "1550\u20131780",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "EMLO / Bullinger Digital / Zenodo",
+        "notes": "Early modern Republic of Letters Latin cursive and ecclesiastical registers."
        }
       ],
       "strata_count": 8,
@@ -121134,16 +121575,15 @@
        "North Africa",
        "Western Asia"
       ],
-      "jan15_target_slots": 5,
       "hard_script_stop_rule": {
        "triggered": true,
        "note": "Documentary Greek papyri (N57 0.112, N84 0.093) are demonstrably hard; STOP adding papyrus strata."
       },
-      "material_strategy": "HARD-SCRIPT STOP on documentary papyri (already proven hard at 0.09\u20130.11). Polytonic modern print (E8 0.974) is saturated; Byzantine minuscule (N3, N73 0.404) is covered. Only gap worth adding is 19c\u201320c Modern Greek monotonic/demotic newspaper or early-modern Venice Greek print.",
+      "material_strategy": "Hard-stop scoped strictly to Hellenistic documentary papyri/ostraca (N57/N84/N93). Expand across Late Antique uncial, Palaeologan scholarly cursive, Post-Byzantine/Ottoman archival cursive, Modern Greek cursive, Venetian early-modern print, and 20c newspapers.",
       "covered_slots": 3,
-      "open_slots": 1,
+      "open_slots": 6,
       "hard_stop_slots": 1,
-      "total_slots": 4,
+      "total_slots": 9,
       "complete": false,
       "slots": [
        {
@@ -121288,6 +121728,76 @@
         "strata": [],
         "lead": "Open: Greek Wikisource / National Library of Greece digital newspaper archive (human-verified subset)",
         "notes": "Only worthwhile remaining Greek slot."
+       },
+       {
+        "slot_id": "el-type-early-modern-venice",
+        "title": "16c\u201318c Early Modern Greek printed book (Venetian/Aldine ligatures)",
+        "modality": "type",
+        "format_note": "printed book",
+        "script": "Grek",
+        "period": "1500\u20131790",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Anemi / BSB / First1KGreek / Internet Archive",
+        "notes": "Ligature-rich early modern Greek typography, far harder than 19c\u201320c polytonic book type (E8)."
+       },
+       {
+        "slot_id": "el-hw-majuscule-late-ant",
+        "title": "4c\u20139c CE Late Antique Greek Majuscule / Uncial non-scriptural codex",
+        "modality": "handwriting",
+        "format_note": "parchment codex",
+        "script": "Grek",
+        "period": "350\u2013850 CE",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Pinakes / BNF / Bodleian / Austrian National Library",
+        "notes": "Non-scriptural classical/patristic/medical uncial hand distinct from documentary papyri and Byzantine minuscule."
+       },
+       {
+        "slot_id": "el-hw-palaeologan-scholarly",
+        "title": "13c\u201315c Late Byzantine Fettaugen & Palaeologan scholarly cursive",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Grek",
+        "period": "1250\u20131453",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Pinakes / Vat. gr. / Zenodo Byzantine HTR",
+        "notes": "Ligature- and tachygraphy-heavy late Byzantine scholarly hand distinct from 10c\u201312c Perlschrift (N3/N73)."
+       },
+       {
+        "slot_id": "el-hw-postbyz-16c-18c",
+        "title": "16c\u201318c Post-Byzantine / Cretan\u2013Venetian & Ottoman-era Greek cursive",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Grek",
+        "period": "1500\u20131795",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Venetian Archives / National Library of Greece / Zenodo",
+        "notes": "Early modern vernacular and archival Greek paleography."
+       },
+       {
+        "slot_id": "el-hw-modern-19c-20c",
+        "title": "19c\u201320c Modern Greek correspondence, Independence-era & archival cursive",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Grek",
+        "period": "1820\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "ELIA / General State Archives of Greece / Zenodo",
+        "notes": "Modern Greek everyday cursive (Katharevousa and Demotic)."
        }
       ],
       "strata_count": 6,
@@ -121314,16 +121824,15 @@
        "Europe",
        "Central & North Asia"
       ],
-      "jan15_target_slots": 5,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Pre-reform print & 1870 periodical saturated (E7 0.971, N80 0.962); skoropis/cursive retains headroom."
       },
       "material_strategy": "Pre-reform print and 19c periodical are saturated; prioritize 18c\u201319c cursive correspondence (distinct from Peter I skoropis N2) and Church Slavonic/early-modern print if available.",
       "covered_slots": 3,
-      "open_slots": 2,
+      "open_slots": 7,
       "hard_stop_slots": 0,
-      "total_slots": 5,
+      "total_slots": 10,
       "complete": false,
       "slots": [
        {
@@ -121454,6 +121963,76 @@
         "strata": [],
         "lead": "Open: Russian Wikisource ProofreadPage post-1918 or open archival typescripts",
         "notes": "Lower priority than 19c cursive."
+       },
+       {
+        "slot_id": "ru-type-18c-grazhdanka",
+        "title": "17c\u201318c early civil-script (grazhdanka) or early Church Slavonic print",
+        "modality": "type",
+        "format_note": "printed book",
+        "script": "Cyrl",
+        "period": "1650\u20131795",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Russian State Library (RSL) / Wikisource / Runivers",
+        "notes": "Tests early Petrine grazhdanka or poluustav metal type distinct from 19c pre-reform print (E7/N80)."
+       },
+       {
+        "slot_id": "ru-type-19c-20c-news",
+        "title": "Late 19c\u2013early 20c Russian multi-column newspaper (pre-1918 orthography)",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Cyrl",
+        "period": "1875\u20131917",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "NLR / East View / Internet Archive / Wikisource",
+        "notes": "Dense multi-column pre-reform press layout."
+       },
+       {
+        "slot_id": "ru-hw-poluustav-14c-16c",
+        "title": "14c\u201316c Muscovite Poluustav (semi-uncial) chronicle/legal bookhand",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Cyrs",
+        "period": "1350\u20131600",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "RSL / NLR / Zenodo Slavonic HTR",
+        "notes": "Workhorse medieval Russian bookhand between 11c Ustav (N35) and Skoropis."
+       },
+       {
+        "slot_id": "ru-hw-muscovite-skoropis",
+        "title": "15c\u201317c Muscovite Skoropis chancery & archival manuscript",
+        "modality": "handwriting",
+        "format_note": "archival scroll/codex",
+        "script": "Cyrs",
+        "period": "1480\u20131695",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "RGADA / Digital Peter / Zenodo Russian HTR",
+        "notes": "Wildly abbreviated Muscovite chancery cursive with superscript vynosnye, much harder than Petrine N2."
+       },
+       {
+        "slot_id": "ru-hw-20c-soviet-cursive",
+        "title": "20c Soviet-era post-1918 everyday cursive notebooks & letters",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Cyrl",
+        "period": "1920\u20131985",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Prozhito (diaries) / Memorial / Zenodo Cyrillic HTR",
+        "notes": "Modern post-reform Russian pen/pencil archival cursive."
        }
       ],
       "strata_count": 4,
@@ -121479,16 +122058,15 @@
        "Middle East",
        "North Africa"
       ],
-      "jan15_target_slots": 6,
       "hard_script_stop_rule": {
        "triggered": true,
        "note": "8c Arabic papyrus (N87 0.266) and Genizah cursive (N59 0.313) are demonstrably hard; STOP adding papyrus/Genizah documentary hands."
       },
-      "material_strategy": "Strongest coverage in non-Latin scripts across papyrus, Genizah, Christian Arabic MSS, Maghrebi, Levantine, poetry, and modern monographs. Hard-stop on papyrus/Genizah; only add Ottoman/Bulaq lithograph print or modern newspaper if spare capacity.",
+      "material_strategy": "Hard-stop scoped strictly to early documentary papyrus/Genizah (N59/N87). Expand across Arabic's major distinct book, chancery, and regional handwriting traditions (Early Abbasid, Mashriqi Islamic Naskh, Mamluk Tawq\u012b\u02bf, West African S\u016bd\u0101n\u012b, Persianate/Indian Nasta\u02bfl\u012bq, Ottoman provincial sijill\u0101t) plus Bulaq movable type, lithographs, and 20c newspapers.",
       "covered_slots": 6,
-      "open_slots": 1,
+      "open_slots": 9,
       "hard_stop_slots": 1,
-      "total_slots": 7,
+      "total_slots": 15,
       "complete": false,
       "slots": [
        {
@@ -121565,7 +122143,7 @@
        },
        {
         "slot_id": "ar-hw-levant-modern",
-        "title": "19c\u201320c Levantine & historical cursive MSS",
+        "title": "19c\u201320c Levantine everyday cursive / Ruq\u02bfa (Muharaf)",
         "modality": "handwriting",
         "format_note": "archival MSS",
         "script": "Arab",
@@ -121587,28 +122165,14 @@
           "best_local_nes": 0.6919,
           "best_local_reader": "churro-3b",
           "verdict": "cloud_leads"
-         },
-         {
-          "stratum": "N53",
-          "origin": "ext",
-          "pages": 20,
-          "gemini_nes": 0.7157,
-          "codex_sol_nes": null,
-          "claude_nes": null,
-          "local_readers": 1,
-          "best_cloud_nes": 0.758,
-          "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
-          "best_local_nes": 0.4179,
-          "best_local_reader": "OvisOCR3 (Colab T4)",
-          "verdict": "cloud_leads"
          }
         ],
         "lead": "",
-        "notes": "N53 at 0.758."
+        "notes": "N1 Levantine Muharaf mix (N53 Maghrebi BULAC chronicles re-homed to ar-hw-maghrebi)."
        },
        {
         "slot_id": "ar-hw-maghrebi",
-        "title": "18c Maghrebi Arabic scholarly treatise",
+        "title": "18c\u201319c Maghrebi scholarly treatises & chronicles",
         "modality": "handwriting",
         "format_note": "manuscript treatise",
         "script": "Arab",
@@ -121630,10 +122194,24 @@
           "best_local_nes": null,
           "best_local_reader": null,
           "verdict": "awaiting_local"
+         },
+         {
+          "stratum": "N53",
+          "origin": "ext",
+          "pages": 20,
+          "gemini_nes": 0.7157,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 1,
+          "best_cloud_nes": 0.758,
+          "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+          "best_local_nes": 0.4179,
+          "best_local_reader": "OvisOCR3 (Colab T4)",
+          "verdict": "cloud_leads"
          }
         ],
         "lead": "",
-        "notes": "0.885 (distinct Maghrebi letterforms)."
+        "notes": "N40 (0.885, Algeria 1734) + N53 (0.758, BULAC Maghrebi chronicles)."
        },
        {
         "slot_id": "ar-hw-christian-ms",
@@ -121716,14 +122294,28 @@
           "best_local_nes": null,
           "best_local_reader": null,
           "verdict": "both_struggle"
+         },
+         {
+          "stratum": "N95",
+          "origin": "ext",
+          "pages": 23,
+          "gemini_nes": 0.3259,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": 0.3259,
+          "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "both_struggle"
          }
         ],
         "lead": "",
-        "notes": "Hard-script stop: N59=0.313, N87=0.266. Do not add more."
+        "notes": "Hard-script stop: N59=0.313, N87=0.266; N95 (Fatimid/Ayyubid/Mamluk documentary paper, 1032\u20131500) frozen in parallel. Do not add more papyrus/Genizah documentary hands."
        },
        {
-        "slot_id": "ar-type-bulaq-litho",
-        "title": "19c Bulaq / lithographed Arabic print",
+        "slot_id": "ar-type-bulaq-movable",
+        "title": "19c Bulaq / early movable-type Arabic printed book",
         "modality": "type",
         "format_note": "lithograph / early press",
         "script": "Arab",
@@ -121733,15 +122325,127 @@
         "hard_flag": false,
         "strata": [],
         "lead": "Open: OpenITI / Arabic Wikisource / BNF Gallica early Arabic imprints (human-verified)",
-        "notes": "Genuine typeface diversity vs modern Naskh."
+        "notes": "Genuine movable-type diversity vs modern Naskh (stone-printed lithographs are tracked separately in ar-type-lithograph)."
+       },
+       {
+        "slot_id": "ar-type-lithograph",
+        "title": "19c\u2013early 20c Arabic lithographed book (stone-printed Naskh/Maghrebi/Nasta\u02bfl\u012bq)",
+        "modality": "type",
+        "format_note": "lithographed book",
+        "script": "Arab",
+        "period": "1830\u20131925",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Internet Archive / British Library EAP / Qatar Digital Library",
+        "notes": "Stone lithography reproduces calligraphic hands directly \u2014 distinct from Bulaq movable metal type."
+       },
+       {
+        "slot_id": "ar-type-20c-news",
+        "title": "Early\u2013mid 20c multi-column Arabic newspaper (Nahda / Cairo\u2013Beirut press)",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Arab",
+        "period": "1900\u20131965",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Jrayed / British Library EAP / Chronicling America Arabic",
+        "notes": "Dense multi-column press typography and aging newsprint."
+       },
+       {
+        "slot_id": "ar-hw-early-abbasid-book",
+        "title": "9c\u201311c CE Early Abbasid / New Style ('Broken Kufic') non-scriptural MS",
+        "modality": "handwriting",
+        "format_note": "parchment/paper codex",
+        "script": "Arab",
+        "period": "800\u20131100 CE",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "BnF / Staatsbibliothek zu Berlin / Chester Beatty / OpenITI",
+        "notes": "Non-scriptural literary, legal, or scientific Abbasid bookhand (distinct from documentary papyri N87)."
+       },
+       {
+        "slot_id": "ar-hw-mashriqi-naskh",
+        "title": "12c\u201319c Classical & Ottoman-era Mashriqi Islamic Naskh scholarly MS",
+        "modality": "handwriting",
+        "format_note": "scholarly codex",
+        "script": "Arab",
+        "period": "1150\u20131880",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "OpenITI / Qatar Digital Library / Leipzig Refaiya / Zenodo Arabic HTR",
+        "notes": "Mainstream Islamic scholarly bookhand (fiqh, history, science, with rubrication/marginalia), distinct from Sinai Christian Arabic (N69/N81)."
+       },
+       {
+        "slot_id": "ar-hw-mamluk-chancery-tawqi",
+        "title": "13c\u201316c Mamluk/Ayyubid chancery Tawq\u012b\u02bf / Riq\u0101\u02bf & Thuluth-family documents",
+        "modality": "handwriting",
+        "format_note": "chancery scroll/deed",
+        "script": "Arab",
+        "period": "1250\u20131517",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Sinai Arabic / Haram al-Sharif / Egyptian National Archives / Zenodo",
+        "notes": "Canonical Aqlam al-Sitta chancery hands used in decrees, waqf deeds, and diplomatic correspondence."
+       },
+       {
+        "slot_id": "ar-hw-sudani-west-africa",
+        "title": "17c\u201319c West African / S\u016bd\u0101n\u012b (Timbuktu / Sahelian) Arabic manuscript",
+        "modality": "handwriting",
+        "format_note": "scholarly & archival MS",
+        "script": "Arab",
+        "period": "1650\u20131910",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "HMML / British Library EAP / Library of Congress Timbuktu / Zenodo",
+        "notes": "Major distinct regional manuscript tradition across Timbuktu, Kano, and Sokoto archives."
+       },
+       {
+        "slot_id": "ar-hw-persianate-indian-nastaliq",
+        "title": "15c\u201319c Persianate / Indo-Islamic Arabic scholarly MS (Nasta\u02bfl\u012bq / Bih\u0101r\u012b)",
+        "modality": "handwriting",
+        "format_note": "scholarly codex",
+        "script": "Arab",
+        "period": "1450\u20131890",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library / Rampur Raza / Qatar Digital Library / OpenITI",
+        "notes": "Huge scholarly corpus of Arabic-language works copied in Persianate/Indian scripts rather than Mashriqi Naskh."
+       },
+       {
+        "slot_id": "ar-hw-ottoman-chancery-sijill",
+        "title": "17c\u201319c Ottoman-era Arab provincial court/chancery D\u012bw\u0101n\u012b & Ruq\u02bfa (sijill\u0101t)",
+        "modality": "handwriting",
+        "format_note": "court register & deed",
+        "script": "Arab",
+        "period": "1650\u20131915",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Ottoman Arab sijill editions / HMML / British Library EAP",
+        "notes": "Sharia court registers (sijill\u0101t), waqf deeds, and provincial petitions distinct from modern Levantine N1."
        }
       ],
-      "strata_count": 10,
-      "pages_total": 294,
-      "gemini_scored": 10,
+      "strata_count": 11,
+      "pages_total": 317,
+      "gemini_scored": 11,
       "codex_sol_scored": 3,
       "claude_scored": 0,
-      "cloud_scored": 10,
+      "cloud_scored": 11,
       "local_scored": 8,
       "best_gemini_nes": 0.9888,
       "best_cloud_nes": 0.9943,
@@ -121760,16 +122464,15 @@
        "Europe",
        "North Africa"
       ],
-      "jan15_target_slots": 5,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Print saturated (E9 0.959); early-modern cursive (N55 0.417) and Genizah Judaeo-Arabic (N51 0.584) have headroom."
       },
       "material_strategy": "Square print is covered; Rashi script print is the key unrepresented Jewish print tradition. Do not pile more Genizah fragments onto N51/N64.",
       "covered_slots": 4,
-      "open_slots": 1,
+      "open_slots": 6,
       "hard_stop_slots": 0,
-      "total_slots": 5,
+      "total_slots": 10,
       "complete": false,
       "slots": [
        {
@@ -121915,6 +122618,76 @@
         "strata": [],
         "lead": "Open: Dicta / Historical Jewish Press / Sefaria facsimiles with human-verified transcription",
         "notes": "Major distinct Jewish typeface not yet covered."
+       },
+       {
+        "slot_id": "he-type-19c-20c-news",
+        "title": "Late 19c\u2013early 20c Hebrew multi-column newspaper (Haskalah / Yishuv press)",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Hebr",
+        "period": "1870\u20131948",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "National Library of Israel (Historical Jewish Press / JPress)",
+        "notes": "Multi-column dense Hebrew press distinct from 19c book print (E9)."
+       },
+       {
+        "slot_id": "he-hw-medieval-semicursive",
+        "title": "12c\u201316c Medieval Ashkenazi or Sephardi Semi-cursive (Rabbinic bookhand) MS",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Hebr",
+        "period": "1150\u20131580",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Ktiv (NLI) / Tikkoun Sofrim / MiDaS / Zenodo Hebrew HTR",
+        "notes": "Canonical Rabbinic semi-cursive bookhand distinct from square codices and Genizah fragments."
+       },
+       {
+        "slot_id": "he-hw-italian-renaissance",
+        "title": "14c\u201316c Italian Hebrew regional book & archival hand",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Hebr",
+        "period": "1350\u20131600",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Ktiv (NLI) / Biblioteca Palatina / Zenodo",
+        "notes": "Distinct regional Italian Hebrew paleographic tradition."
+       },
+       {
+        "slot_id": "he-hw-sephardic-solitreo",
+        "title": "18c\u201319c Sephardic Solitreo (or Oriental/Maghrebi) cursive manuscript/letters",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Hebr",
+        "period": "1750\u20131920",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "NLI / Ladino & Sephardic digital archives / Zenodo",
+        "notes": "Major non-Ashkenazi cursive tradition (Sephardic Solitreo / Oriental cursive), distinct from Ashkenazi N55."
+       },
+       {
+        "slot_id": "he-hw-ashkenazi-19c-20c",
+        "title": "19c\u2013early 20c Ashkenazi / modern Hebrew cursive correspondence & notebooks",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Hebr",
+        "period": "1840\u20131950",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "NLI / Central Zionist Archives / Zenodo",
+        "notes": "Modern Hebrew cursive distinct from 17c early-modern cursive (N55)."
        }
       ],
       "strata_count": 5,
@@ -121941,16 +122714,15 @@
       "regions": [
        "East Asia"
       ],
-      "jan15_target_slots": 5,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Modern Simplified saturated (N5); vertical Traditional Republic-era gazette (E12 0.742) shows headroom."
       },
       "material_strategy": "Both modern Simplified and 1912 Traditional gazette exist, plus Sino-Vietnamese Ch\u1eef N\u00f4m (N65). Major remaining traditions are woodblock (Ming/Qing) and cursive/semi-cursive handwriting.",
       "covered_slots": 3,
-      "open_slots": 2,
+      "open_slots": 8,
       "hard_stop_slots": 0,
-      "total_slots": 5,
+      "total_slots": 11,
       "complete": false,
       "slots": [
        {
@@ -122067,6 +122839,90 @@
         ],
         "lead": "",
         "notes": "Cross-ref Vietnamese Ch\u1eef N\u00f4m (0.610)."
+       },
+       {
+        "slot_id": "zh-type-republican-news",
+        "title": "Republican-era (1912\u20131949) dense multi-column vertical Traditional newspaper",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Hant",
+        "period": "1912\u20131949",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Internet Archive / Academia Sinica / Chinese Wikisource",
+        "notes": "Dense multi-column Shenbao/Dagongbao-style press distinct from 1912 government gazette (E12)."
+       },
+       {
+        "slot_id": "zh-hw-medieval-dunhuang",
+        "title": "Tang\u2013Song / Dunhuang non-scriptural manuscript bookhand (xiejingti / early kaishu)",
+        "modality": "handwriting",
+        "format_note": "scroll / manuscript",
+        "script": "Hant",
+        "period": "600\u20131150 CE",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "IDP (International Dunhuang Programme) / Gallica / BnF",
+        "notes": "Non-scriptural medieval Chinese manuscript hand (secular contracts, histories, literary scrolls)."
+       },
+       {
+        "slot_id": "zh-hw-kaishu-ms",
+        "title": "Ming/Qing formal regular-script (kaishu) archival memorials & copied books",
+        "modality": "handwriting",
+        "format_note": "archival memorial / MS",
+        "script": "Hant",
+        "period": "1500\u20131911",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Academia Sinica / National Palace Museum / Harvard-Yenching",
+        "notes": "Formal brush-written kaishu / guange-ti memorials (dangan) and manuscript books (chaoben)."
+       },
+       {
+        "slot_id": "zh-hw-caoshu-cursive",
+        "title": "Running/grass-script (caoshu) archival letters, diaries & drafts",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Hant",
+        "period": "1600\u20131940",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Academia Sinica / CText / Harvard-Yenching / Zenodo",
+        "notes": "Highly cursive caoshu private correspondence and drafts, distinct from semi-cursive xingshu."
+       },
+       {
+        "slot_id": "zh-hw-vernacular-deeds",
+        "title": "Ming\u2013Qing vernacular/commercial deeds, contracts & popular jianzi MSS",
+        "modality": "handwriting",
+        "format_note": "archival deeds/contracts",
+        "script": "Hant",
+        "period": "1600\u20131911",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Huizhou deeds / Columbia / Harvard-Yenching / British Library EAP",
+        "notes": "Local historical land deeds, contracts, and popular manuscripts with non-standard abbreviated characters."
+       },
+       {
+        "slot_id": "zh-hw-20c-pen-cursive",
+        "title": "20c modern fountain-pen/ballpoint Chinese cursive (Republican/PRC)",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Hans",
+        "period": "1930\u20131985",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "CASIA-HWDB / archival letter collections / Zenodo",
+        "notes": "Everyday 20c pen-written Chinese handwriting (distinct from brush calligraphy)."
        }
       ],
       "strata_count": 3,
@@ -122091,16 +122947,15 @@
       "regions": [
        "East Asia"
       ],
-      "jan15_target_slots": 5,
       "hard_script_stop_rule": {
        "triggered": true,
        "note": "Edo kuzushiji manuscript (E13 0.303 Helium / 0.531 Sol) is demonstrably hard; do not add more kuzushiji just to prove difficulty."
       },
-      "material_strategy": "Meiji vertical book (N7 0.952) and early-20c newspaper (E18 0.861) are strong. Hard-script stop on more Edo kuzushiji; optionally add one postwar horizontal/modern print or woodblock print (Edo/Meiji furigana) if spare Tier 1.a capacity.",
+      "material_strategy": "Hard-stop scoped strictly to Edo literary kuzushiji (E13). Expand across Pre-Edo kanbun/kana, documentary komonjo/s\u014dr\u014dbun, Meiji\u2013Taish\u014d and Sh\u014dwa pen cursive, Edo/Meiji woodblock print, and 20c mimeograph/horizontal print.",
       "covered_slots": 3,
-      "open_slots": 1,
+      "open_slots": 6,
       "hard_stop_slots": 1,
-      "total_slots": 4,
+      "total_slots": 9,
       "complete": false,
       "slots": [
        {
@@ -122203,6 +123058,76 @@
         "strata": [],
         "lead": "Open: NDL / CODH KuroNet / Japanese Wikisource verified Edo woodblock",
         "notes": "Distinct print tradition from Meiji movable type."
+       },
+       {
+        "slot_id": "ja-type-20c-mimeo-horiz",
+        "title": "Mid-20c Japanese mimeograph (gariban) / postwar horizontal degraded print",
+        "modality": "type",
+        "format_note": "mimeograph / pamphlet",
+        "script": "Jpan",
+        "period": "1935\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "NDL Digital Collections / Hoover Institution / Zenodo",
+        "notes": "Major 20c Japanese archival medium (stencil-cut gariban and postwar horizontal documents)."
+       },
+       {
+        "slot_id": "ja-hw-pre-edo-kanbun",
+        "title": "Pre-Edo (Heian\u2013Muromachi) kanbun or classical kana manuscript",
+        "modality": "handwriting",
+        "format_note": "scroll / codex",
+        "script": "Jpan",
+        "period": "900\u20131580",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "CODH / NDL / Kyoto University Rare Materials",
+        "notes": "Pre-Edo classical Japanese/kanbun manuscript traditions distinct from Edo woodblock/kuzushiji."
+       },
+       {
+        "slot_id": "ja-hw-komonjo-sorobun",
+        "title": "Medieval\u2013Early Modern documentary komonjo / s\u014dr\u014dbun archival deeds",
+        "modality": "handwriting",
+        "format_note": "archival document",
+        "script": "Jpan",
+        "period": "1450\u20131868",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Minna de Honkoku / UTokyo Historiographical Institute / CODH",
+        "notes": "Documentary samurai, temple, and village archival deeds/petitions distinct from literary kuzushiji (E13)."
+       },
+       {
+        "slot_id": "ja-hw-meiji-taisho",
+        "title": "Meiji\u2013Taish\u014d (1870\u20131925) brush/pen correspondence, diaries & s\u014dr\u014dbun drafts",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Jpan",
+        "period": "1870\u20131925",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "NDL / Minna de Honkoku / Aozora-paired manuscripts",
+        "notes": "Modernizing Japanese handwriting distinct from Edo kuzushiji."
+       },
+       {
+        "slot_id": "ja-hw-showa-pen",
+        "title": "Sh\u014dwa / postwar (1925\u20131975) modern pen cursive (vertical & horizontal)",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Jpan",
+        "period": "1925\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "NDL / Japanese modern archival collections",
+        "notes": "Everyday 20c pen-written Japanese archival notebooks and letters."
        }
       ],
       "strata_count": 3,
@@ -122229,16 +123154,15 @@
        "Western Asia",
        "Central & South Asia"
       ],
-      "jan15_target_slots": 4,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Qajar Shikasta Nastaliq (N8 0.934) is surprisingly strong; printed Naskh & lithograph are still missing."
       },
       "material_strategy": "We already have a strong Qajar Shikasta Nastaliq manuscript (N8); the biggest Persian gaps are printed/lithographed Qajar-era Persian books and modern Persian Naskh print/newspaper.",
       "covered_slots": 1,
-      "open_slots": 3,
+      "open_slots": 8,
       "hard_stop_slots": 0,
-      "total_slots": 4,
+      "total_slots": 9,
       "complete": false,
       "slots": [
        {
@@ -122311,6 +123235,76 @@
         "strata": [],
         "lead": "Open: BNF / Bodleian / Cambridge Digital Library Persian MSS + clickthrough",
         "notes": "Lower priority than Persian type."
+       },
+       {
+        "slot_id": "fa-type-20c-news",
+        "title": "Early\u2013mid 20c Persian multi-column newspaper (Constitutional / Pahlavi era)",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Arab",
+        "period": "1905\u20131965",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Library of Congress / University of Manchester / Women's Worlds in Qajar Iran",
+        "notes": "Multi-column Persian press distinct from modern book typography."
+       },
+       {
+        "slot_id": "fa-hw-naskh-taliq",
+        "title": "11c\u201315c Medieval Persian Naskh or chancery Ta\u02bfl\u012bq manuscript",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Arab",
+        "period": "1050\u20131480",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "BnF / Bodleian / Staatsbibliothek zu Berlin / OpenITI",
+        "notes": "Pre-Nasta\u02bfl\u012bq Persian histories, science, and chancery ta\u02bfl\u012bq manuscripts."
+       },
+       {
+        "slot_id": "fa-hw-indo-persian",
+        "title": "16c\u201319c South Asian / Mughal Indo-Persian Nasta\u02bfl\u012bq & Shikasta MS",
+        "modality": "handwriting",
+        "format_note": "archival/literary MS",
+        "script": "Aran",
+        "period": "1550\u20131880",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library / Rampur Raza / Qatar Digital Library",
+        "notes": "Massive Indo-Persian archival and literary corpus with distinct regional ductus."
+       },
+       {
+        "slot_id": "fa-hw-qajar-pahlavi-admin",
+        "title": "19c\u2013early 20c Qajar/Pahlavi administrative & petition cursive",
+        "modality": "handwriting",
+        "format_note": "archival petitions/letters",
+        "script": "Aran",
+        "period": "1840\u20131940",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Women's Worlds in Qajar Iran (Harvard) / British Library EAP",
+        "notes": "Everyday bureaucratic and legal cursive distinct from literary Qajar MS (N8)."
+       },
+       {
+        "slot_id": "fa-hw-20c-tahriri",
+        "title": "20c Modern Persian everyday pen-written Tahriri letters & notebooks",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Aran",
+        "period": "1930\u20131985",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Harvard Qajar / Iranian oral & archival collections",
+        "notes": "Modern ballpoint/fountain-pen Persian everyday cursive."
        }
       ],
       "strata_count": 1,
@@ -122337,16 +123331,15 @@
        "Western Asia",
        "Europe"
       ],
-      "jan15_target_slots": 4,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Republican Latin print (L36 0.982) is saturated; Ottoman Arabic-script print & rika/siyakat handwriting are completely open!"
       },
       "material_strategy": "Latin-script Republican Turkish is saturated (L36). The critical scholarly gap is **Ottoman Turkish in Arabic script** \u2014 both movable-type print (M\u00fcteferrika/19c\u20131928) and handwritten rika/divani/defter documents.",
       "covered_slots": 1,
-      "open_slots": 3,
+      "open_slots": 8,
       "hard_stop_slots": 0,
-      "total_slots": 4,
+      "total_slots": 9,
       "complete": false,
       "slots": [
        {
@@ -122419,6 +123412,76 @@
         "strata": [],
         "lead": "Open: Gaste Ar\u015fivi / Turkish Wikisource verified newspaper",
         "notes": "Lower priority than Ottoman Arabic script."
+       },
+       {
+        "slot_id": "tr-type-ottoman-news",
+        "title": "Late Ottoman Arabic-script multi-column newspaper/periodical (1860\u20131928)",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Arab",
+        "period": "1860\u20131928",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "SALT Research / Hakk\u0131 Tar\u0131k Us / Ottoman Press Archives",
+        "notes": "Dense multi-column Ottoman press distinct from Ottoman book print."
+       },
+       {
+        "slot_id": "tr-hw-ottoman-nesih",
+        "title": "15c\u201319c Ottoman Nesih literary & chronicle bookhand manuscript",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Arab",
+        "period": "1450\u20131880",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "S\u00fcleymaniye / BnF / Staatsbibliothek zu Berlin / Zenodo",
+        "notes": "Canonical Ottoman bookhand for histories, literature, and scholarly works."
+       },
+       {
+        "slot_id": "tr-hw-ottoman-divani",
+        "title": "16c\u201319c Ottoman imperial & provincial chancery D\u012bv\u0101n\u012b documents",
+        "modality": "handwriting",
+        "format_note": "chancery decree/ferman",
+        "script": "Arab",
+        "period": "1550\u20131880",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "BOA / SALT / Austrian & Venetian Ottoman archives",
+        "notes": "Distinct chancery script used in fermans, berats, and imperial decrees."
+       },
+       {
+        "slot_id": "tr-hw-ottoman-talik",
+        "title": "16c\u201319c Ottoman Ta\u02bfl\u012bk religious-court (kad\u0131/fetva) & literary manuscript",
+        "modality": "handwriting",
+        "format_note": "court register / MS",
+        "script": "Arab",
+        "period": "1550\u20131890",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "S\u00fcleymaniye / BnF / Transkribus Ottoman models",
+        "notes": "Distinct Ottoman Ta\u02bfl\u012bk (Nestalik) hand used by the ilmiye/kad\u0131 courts and poets."
+       },
+       {
+        "slot_id": "tr-hw-republican-latn",
+        "title": "20c Republican Turkish Latin-script handwritten letters & diaries",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Latn",
+        "period": "1928\u20131980",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "SALT Research / Ko\u00e7 University Digital Collections",
+        "notes": "Post-1928 Latin-script Turkish cursive."
        }
       ],
       "strata_count": 1,
@@ -122443,16 +123506,15 @@
       "regions": [
        "South Asia"
       ],
-      "jan15_target_slots": 3,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "19c didactic print (N11 0.984) is saturated; Bengali handwriting & historical newspaper remain open."
       },
       "material_strategy": "Bengali book print is saturated (N11 0.984); prioritize **handwritten Bengali** (19c\u201320c letters/MSS) and optionally a Bengali newspaper/periodical with dense conjuncts.",
       "covered_slots": 1,
-      "open_slots": 2,
+      "open_slots": 5,
       "hard_stop_slots": 0,
-      "total_slots": 3,
+      "total_slots": 6,
       "complete": false,
       "slots": [
        {
@@ -122511,6 +123573,48 @@
         "strata": [],
         "lead": "Open: Bengali Wikisource (bn.wikisource) ProofreadPage periodicals",
         "notes": "Tests small-type conjunct density."
+       },
+       {
+        "slot_id": "bn-type-early-19c-serampore",
+        "title": "Early 19c Serampore / Battala early movable-type Bengali print",
+        "modality": "type",
+        "format_note": "printed book",
+        "script": "Beng",
+        "period": "1800\u20131860",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library EAP / Internet Archive / Wikisource Bengali",
+        "notes": "Archaic early Bengali movable type distinct from late-19c standardized print (N11)."
+       },
+       {
+        "slot_id": "bn-hw-puthi-pre19c",
+        "title": "Pre-19c / early 19c Bengali puthi manuscript (reed-pen hand)",
+        "modality": "handwriting",
+        "format_note": "puthi manuscript",
+        "script": "Beng",
+        "period": "1650\u20131840",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library EAP / Dhaka University / Asiatic Society",
+        "notes": "Traditional Bengali manuscript hand and archaic Dobhashi/literary orthography."
+       },
+       {
+        "slot_id": "bn-hw-colonial-admin-19c",
+        "title": "19c Colonial archival / administrative Bengali cursive",
+        "modality": "handwriting",
+        "format_note": "petitions & depositions",
+        "script": "Beng",
+        "period": "1820\u20131910",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library EAP / West Bengal State Archives",
+        "notes": "Zamindari, court deposition, and colonial petition Bengali handwriting."
        }
       ],
       "strata_count": 1,
@@ -122530,21 +123634,23 @@
       "tier": "1.a",
       "subgroup": "core",
       "scripts": [
-       "Deva"
+       "Deva",
+       "Guru",
+       "Kthi",
+       "Modi"
       ],
       "regions": [
        "South Asia"
       ],
-      "jan15_target_slots": 4,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Naval Kishore Press 1900 (N6) covers print; Devanagari handwriting & Sanskrit pothi MSS are open."
       },
       "material_strategy": "1900 Devanagari print (N6) and Gurmukhi Hindustani (N33) exist. Major missing traditions are handwritten Sanskrit/Hindi pothi manuscripts and 19c\u201320c Hindi newspaper/periodical print.",
       "covered_slots": 2,
-      "open_slots": 2,
+      "open_slots": 7,
       "hard_stop_slots": 0,
-      "total_slots": 4,
+      "total_slots": 9,
       "complete": false,
       "slots": [
        {
@@ -122632,6 +123738,76 @@
         "strata": [],
         "lead": "Open: Hindi Wikisource / open Devanagari HTR corpus",
         "notes": "Bridges modern archival Hindi."
+       },
+       {
+        "slot_id": "sa-hi-type-sanskrit-commentary",
+        "title": "19c\u2013early 20c Sanskrit scholarly printed edition with commentary/apparatus",
+        "modality": "type",
+        "format_note": "printed book",
+        "script": "Deva",
+        "period": "1850\u20131940",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Internet Archive / GRETIL-paired scans / Sanskrit Wikisource",
+        "notes": "Dense multi-register Sanskrit scholarly editions (m\u016bla + \u1e6d\u012bk\u0101), distinct from popular Naval Kishore N6."
+       },
+       {
+        "slot_id": "sa-hi-type-hindi-news",
+        "title": "Early\u2013mid 20c Hindi Devanagari newspaper/periodical",
+        "modality": "type",
+        "format_note": "newspaper / periodical",
+        "script": "Deva",
+        "period": "1900\u20131960",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library EAP / Rekhta / Hindi Wikisource",
+        "notes": "Multi-column Hindi press layout and small Devanagari conjuncts."
+       },
+       {
+        "slot_id": "sa-hi-hw-sanskrit-regional",
+        "title": "Pre-modern Sanskrit manuscript in regional script (Grantha / \u015a\u0101rad\u0101 / Newari / Jaina)",
+        "modality": "handwriting",
+        "format_note": "pothi / palm-leaf MS",
+        "script": "Deva",
+        "period": "1300\u20131850",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "NGMPP / British Library EAP / Kyoto / Indology HTR",
+        "notes": "Sanskrit was written in regional scripts across South Asia, not only standard Devanagari."
+       },
+       {
+        "slot_id": "sa-hi-hw-kaithi-admin",
+        "title": "19c\u2013early 20c North Indian Kaithi administrative & legal cursive Hindi MS",
+        "modality": "handwriting",
+        "format_note": "archival petitions/deeds",
+        "script": "Kthi",
+        "period": "1820\u20131920",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library EAP / Bihar & UP State Archives",
+        "notes": "Primary vernacular administrative and legal cursive of 19c Bihar/UP/North India."
+       },
+       {
+        "slot_id": "sa-hi-hw-mahajani-commercial",
+        "title": "19c\u2013early 20c Mahajani / Modi regional commercial-archival cursive (prose)",
+        "modality": "handwriting",
+        "format_note": "archival letters/records",
+        "script": "Modi",
+        "period": "1800\u20131920",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library EAP / Maharashtra & Rajasthan archives",
+        "notes": "Unspaced/shorthand North & West Indian mercantile-archival cursive (prose letters/petitions, non-tabular)."
        }
       ],
       "strata_count": 2,
@@ -122657,17 +123833,16 @@
        "Europe",
        "South America"
       ],
-      "jan15_target_slots": 3,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Early 20c Brazilian print saturated (E26 0.962); 19c Brazilian cursive (L23 0.796) has headroom."
       },
-      "material_strategy": "Brazilian print and 19c cursive are covered; add one European Portuguese pre-reform print or colonial manuscript to round out Lusophone geography.",
+      "material_strategy": "Brazilian print and 19c cursive are covered; expand across monolingual early-modern print and Lusophone paleography (medieval Gothic, 16c\u201317c processual/Inquisition, 18c\u201319c European Portuguese, and 20c cursive).",
       "covered_slots": 3,
-      "open_slots": 0,
+      "open_slots": 5,
       "hard_stop_slots": 0,
-      "total_slots": 3,
-      "complete": true,
+      "total_slots": 8,
+      "complete": false,
       "slots": [
        {
         "slot_id": "pt-type-br-20c",
@@ -122755,6 +123930,76 @@
         ],
         "lead": "",
         "notes": "L53 covers early-modern Portuguese/Old Tupi (0.846)."
+       },
+       {
+        "slot_id": "pt-type-16c-18c-print",
+        "title": "16c\u201318c monolingual Portuguese printed book (long-s, archaic orthography)",
+        "modality": "type",
+        "format_note": "printed book",
+        "script": "Latn",
+        "period": "1530\u20131780",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Biblioteca Nacional de Portugal (BND) / Wikisource",
+        "notes": "Monolingual early modern Portuguese print (L53 is bilingual Portuguese/Old Tupi)."
+       },
+       {
+        "slot_id": "pt-hw-medieval-gothic",
+        "title": "13c\u201315c Medieval Portuguese Gothic documentary/chronicle hand",
+        "modality": "handwriting",
+        "format_note": "charter & codex",
+        "script": "Latn",
+        "period": "1250\u20131490",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Torre do Tombo / BND / Zenodo Iberian HTR",
+        "notes": "Medieval Galician-Portuguese and royal chancery paleography."
+       },
+       {
+        "slot_id": "pt-hw-processual-16c-17c",
+        "title": "16c\u201317c Letra processual / Chanceleresca (Inquisition & colonial archives)",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Latn",
+        "period": "1520\u20131690",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Torre do Tombo / Arquivo Hist\u00f3rico Ultramarino / Zenodo",
+        "notes": "Dense early modern Lusophone archival hand (Torre do Tombo, maritime, Inquisition)."
+       },
+       {
+        "slot_id": "pt-hw-eu-18c-19c",
+        "title": "18c\u201319c European Portuguese correspondence & archival cursive",
+        "modality": "handwriting",
+        "format_note": "letters & archival MS",
+        "script": "Latn",
+        "period": "1750\u20131900",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "BND / Torre do Tombo / Transkribus Portuguese",
+        "notes": "Metropolitan Portuguese counterpart to 19c Brazilian cursive (L23)."
+       },
+       {
+        "slot_id": "pt-hw-20c-cursive",
+        "title": "20c Lusophone everyday cursive (letters & notebooks)",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Latn",
+        "period": "1915\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "BNDigital Brasil / Arquivo Nacional / Zenodo",
+        "notes": "Modern 20c Portuguese/Brazilian pen cursive."
        }
       ],
       "strata_count": 3,
@@ -122781,16 +124026,15 @@
        "Africa",
        "South America"
       ],
-      "jan15_target_slots": 4,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "19c science periodical saturated (E27 0.973); colonial handwriting (L31 0.763, L42) has solid headroom."
       },
       "material_strategy": "Modern/19c Dutch print and two colonial handwriting corpora (Gold Coast + Dutch Caribbean) are already frozen. Optional 17c\u201318c Dutch Gothic/blackletter print completes Tier 1.a.",
       "covered_slots": 3,
-      "open_slots": 1,
+      "open_slots": 6,
       "hard_stop_slots": 0,
-      "total_slots": 4,
+      "total_slots": 9,
       "complete": false,
       "slots": [
        {
@@ -122893,6 +124137,76 @@
         "strata": [],
         "lead": "Open: DBNL / Delpher verified early modern Dutch imprints",
         "notes": "Only meaningful Dutch type diversity gap."
+       },
+       {
+        "slot_id": "nl-type-19c-20c-news",
+        "title": "19c\u2013early 20c Dutch multi-column newspaper",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Latn",
+        "period": "1850\u20131940",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Delpher / KB National Library of the Netherlands",
+        "notes": "Dense multi-column Dutch press layout (Delpher-style)."
+       },
+       {
+        "slot_id": "nl-hw-medieval-bastarda",
+        "title": "14c\u201315c Middle Dutch Littera cursiva / Bastarda manuscript",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Latn",
+        "period": "1350\u20131500",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "DBNL / KB / Zenodo Dutch HTR",
+        "notes": "Medieval Dutch vernacular bookhand and charters."
+       },
+       {
+        "slot_id": "nl-hw-16c-17c-oudschrift",
+        "title": "16c\u201317c Dutch Oud-schrift / Gothisch cursief (Staten & VOC archives)",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Latn",
+        "period": "1550\u20131700",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Nationaal Archief (GLOBALISE / IJsberg) / Zenodo Dutch HTR",
+        "notes": "Famously difficult 17c Dutch secretary/gothic cursive used in domestic Staten and VOC records."
+       },
+       {
+        "slot_id": "nl-hw-18c-19c-domestic",
+        "title": "18c\u201319c domestic Dutch Franse hand correspondence & diaries",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Latn",
+        "period": "1750\u20131900",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "DBNL / Stadsarchief Amsterdam / Zenodo",
+        "notes": "Domestic Dutch cursive counterpart to colonial Gold Coast/Caribbean MSS (L31/L42)."
+       },
+       {
+        "slot_id": "nl-hw-20c-cursive",
+        "title": "20c everyday Dutch cursive letters & notebooks",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Latn",
+        "period": "1915\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "NIOD / Dutch digital archives / Zenodo",
+        "notes": "Modern 20c Dutch pen cursive."
        }
       ],
       "strata_count": 3,
@@ -122918,17 +124232,16 @@
        "Western Asia",
        "Europe"
       ],
-      "jan15_target_slots": 3,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Printed poetry (N16 0.975) and cookbook (N86 0.971) saturated; Classical MS (N61 0.841) solid."
       },
       "material_strategy": "Armenian is already strongly covered across print (N16, N86) and classical manuscript (N61). No more Tier 1.b slots urgently needed.",
       "covered_slots": 2,
-      "open_slots": 0,
+      "open_slots": 4,
       "hard_stop_slots": 0,
-      "total_slots": 2,
-      "complete": true,
+      "total_slots": 6,
+      "complete": false,
       "slots": [
        {
         "slot_id": "hy-type-mod",
@@ -123001,6 +124314,62 @@
         ],
         "lead": "",
         "notes": "0.841."
+       },
+       {
+        "slot_id": "hy-hw-erkatagir",
+        "title": "9c\u201312c Medieval Erkat'agir (uncial) non-scriptural Armenian manuscript",
+        "modality": "handwriting",
+        "format_note": "parchment codex",
+        "script": "Armn",
+        "period": "850\u20131200 CE",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Matenadaran / BnF / Bodleian / HMML",
+        "notes": "Classical Armenian uncial hand distinct from later Bolorgir (N61)."
+       },
+       {
+        "slot_id": "hy-hw-notrgir-17c-19c",
+        "title": "17c\u201319c Armenian Notrgir (notarial/chancery cursive) chronicles & letters",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Armn",
+        "period": "1600\u20131880",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Matenadaran / HMML / British Library EAP",
+        "notes": "Cursive notarial/chancery hand widely used in early modern Armenian archives and mercantile letters."
+       },
+       {
+        "slot_id": "hy-hw-shghagir-20c",
+        "title": "19c\u201320c Armenian Shghagir everyday cursive correspondence & diaries",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Armn",
+        "period": "1860\u20131965",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Houshamadyan / National Library of Armenia / Zenodo",
+        "notes": "Modern flowing cursive Armenian handwriting."
+       },
+       {
+        "slot_id": "hy-type-early-print-news",
+        "title": "17c\u201318c early Armenian movable-type print or 19c\u2013early 20c newspaper",
+        "modality": "type",
+        "format_note": "early print / newspaper",
+        "script": "Armn",
+        "period": "1660\u20131925",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Fundamental Scientific Library NAS RA / Internet Archive",
+        "notes": "Tests early Armenian typography or dense multi-column press distinct from N16/N86."
        }
       ],
       "strata_count": 3,
@@ -123025,21 +124394,20 @@
       "regions": [
        "Western Asia"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "N70 (Syriac Gospels) was withdrawn in G1 for Check-1 consistency; Syriac is currently 0 strata!"
       },
       "material_strategy": "Urgent open gap after N70 withdrawal: need at least one non-scriptural Classical Syriac manuscript (Estrangela or Serto/East Syriac) and one printed edition.",
       "covered_slots": 0,
-      "open_slots": 2,
+      "open_slots": 5,
       "hard_stop_slots": 0,
-      "total_slots": 2,
+      "total_slots": 5,
       "complete": false,
       "slots": [
        {
-        "slot_id": "syc-hw-ms",
-        "title": "Non-scriptural Classical Syriac manuscript (chronicle/homily/grammar)",
+        "slot_id": "syc-hw-estrangela",
+        "title": "6c\u201312c Classical Syriac Estrangela non-scriptural manuscript",
         "modality": "handwriting",
         "format_note": "parchment/paper codex",
         "script": "Syrc",
@@ -123049,7 +124417,7 @@
         "hard_flag": false,
         "strata": [],
         "lead": "Open: HMML vHMML / Syriaca.org / Digital Syriac Corpus (non-scriptural) or clickthrough",
-        "notes": "Must pass Check 1 (non-scriptural)."
+        "notes": "Canonical Estrangela uncial bookhand (chronicle/homily/grammar); West Syriac Serto & East Syriac are tracked separately."
        },
        {
         "slot_id": "syc-type-print",
@@ -123064,6 +124432,48 @@
         "strata": [],
         "lead": "Open: Beth Mardutho / Digital Syriac Corpus / Internet Archive facsimiles with verified TEI",
         "notes": "Type contrast against manuscript hand."
+       },
+       {
+        "slot_id": "syc-hw-serto-west",
+        "title": "10c\u201319c West Syriac (Serto) non-scriptural manuscript",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Syrc",
+        "period": "950\u20131880",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "HMML / vHMML / BnF / British Library",
+        "notes": "Canonical West Syriac cursive bookhand (distinct from Estrangela)."
+       },
+       {
+        "slot_id": "syc-hw-east-syriac",
+        "title": "13c\u201319c East Syriac (Madnhaya) vocalized non-scriptural manuscript",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Syrc",
+        "period": "1250\u20131890",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "HMML / vHMML / Staatsbibliothek zu Berlin",
+        "notes": "Canonical East Syriac script family with distinct vowel pointing."
+       },
+       {
+        "slot_id": "syc-hw-garshuni-archival",
+        "title": "17c\u201319c Garshuni / Syriac archival & correspondence cursive",
+        "modality": "handwriting",
+        "format_note": "letters & archival MS",
+        "script": "Syrc",
+        "period": "1650\u20131910",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "HMML / British Library EAP / Syriaca.org",
+        "notes": "Everyday Syriac-script archival and Arabic-in-Syriac (Garshuni) correspondence."
        }
       ],
       "strata_count": 0,
@@ -123089,16 +124499,15 @@
        "Central & South Asia",
        "East Asia"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "N85 (0.898) covers Tibetan pecha MS; note bdrc-tibetan-ocr contamination exclusion on N85."
       },
       "material_strategy": "Uchen/pecha manuscript (N85) is strong; add one um\u00e9 (cursive) manuscript or distinct woodblock print if feasible.",
       "covered_slots": 1,
-      "open_slots": 1,
+      "open_slots": 4,
       "hard_stop_slots": 0,
-      "total_slots": 2,
+      "total_slots": 5,
       "complete": false,
       "slots": [
        {
@@ -123143,6 +124552,48 @@
         "strata": [],
         "lead": "Open: BDRC / Gallica / IDP Dunhuang non-scriptural Tibetan (clickthrough: n21-dtab-tibetan.json)",
         "notes": "Distinct from formal uchen."
+       },
+       {
+        "slot_id": "bo-hw-khyugyig-archival",
+        "title": "18c\u201320c Tibetan Khyugyig rapid cursive administrative decrees & letters",
+        "modality": "handwriting",
+        "format_note": "archival document",
+        "script": "Tibt",
+        "period": "1750\u20131955",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "BDRC / British Library EAP / Tibetan Archives (Bonn)",
+        "notes": "Rapid flowing Tibetan archival cursive, distinct from Uchen (N85) and formal Um\u00e9."
+       },
+       {
+        "slot_id": "bo-type-xylograph",
+        "title": "Traditional Tibetan woodblock (xylograph / par ma) pecha print",
+        "modality": "type",
+        "format_note": "woodblock pecha",
+        "script": "Tibt",
+        "period": "1650\u20131950",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "BDRC / OpenPecha / Internet Archive",
+        "notes": "Carved woodblock print (ink bleed, dense stacks), distinct from handwritten N85."
+       },
+       {
+        "slot_id": "bo-type-modern-print",
+        "title": "20c modern movable-type Tibetan book or newspaper",
+        "modality": "type",
+        "format_note": "printed book / news",
+        "script": "Tibt",
+        "period": "1920\u20131985",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "BDRC / Tibet Mirror (Yul phyogs so so'i gsar 'gyur me long)",
+        "notes": "Modern Tibetan metal/photo-typeset print."
        }
       ],
       "strata_count": 1,
@@ -123167,16 +124618,15 @@
       "regions": [
        "South Asia"
       ],
-      "jan15_target_slots": 3,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Nastaliq legal/agricultural print (N10 0.940) is surprisingly strong."
       },
       "material_strategy": "N10 covers 19c Urdu Nastaliq print well; add handwritten Urdu Nastaliq/Shikasta correspondence or modern Urdu newspaper for density diversity.",
       "covered_slots": 1,
-      "open_slots": 1,
+      "open_slots": 4,
       "hard_stop_slots": 0,
-      "total_slots": 2,
+      "total_slots": 5,
       "complete": false,
       "slots": [
        {
@@ -123221,6 +124671,48 @@
         "strata": [],
         "lead": "Open: Rekhta / Urdu HTR open datasets / British Library Urdu MSS",
         "notes": "Handwriting contrast vs lithograph."
+       },
+       {
+        "slot_id": "ur-type-20c-news",
+        "title": "Early\u2013mid 20c Urdu multi-column lithographed/calligraphed newspaper",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Aran",
+        "period": "1910\u20131965",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library EAP / Rekhta / Center for Research Libraries",
+        "notes": "Dense multi-column katib-calligraphed Urdu newsprint distinct from 19c book N10."
+       },
+       {
+        "slot_id": "ur-hw-classical-nastaliq",
+        "title": "18c\u201319c classical Urdu / Dakani Nasta\u02bfl\u012bq literary manuscript",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Aran",
+        "period": "1720\u20131880",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library / Rekhta / Rampur Raza",
+        "notes": "Classical manuscript Urdu/Dakani Nasta\u02bfl\u012bq distinct from lithograph print."
+       },
+       {
+        "slot_id": "ur-hw-shikasta-admin",
+        "title": "19c\u2013early 20c Urdu Shikasta / colonial court & petition administrative cursive",
+        "modality": "handwriting",
+        "format_note": "archival petitions",
+        "script": "Aran",
+        "period": "1830\u20131935",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library EAP / National Archives of India / Punjab Archives",
+        "notes": "Broken/rapid administrative Shikasta hand of North Indian courts and petitions."
        }
       ],
       "strata_count": 1,
@@ -123240,21 +124732,21 @@
       "tier": "1.b",
       "subgroup": "owner_specified",
       "scripts": [
-       "Taml"
+       "Taml",
+       "Taml+Latn"
       ],
       "regions": [
        "South Asia"
       ],
-      "jan15_target_slots": 3,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "1840 bilingual vocabulary (N20 0.673) mixes Tamil + English; a monolingual Tamil book/palm-leaf stratum is still needed."
       },
       "material_strategy": "N20 is a bilingual 1840 vocabulary with moderate score (0.673). Add monolingual Tamil book print and/or traditional palm-leaf manuscript.",
       "covered_slots": 1,
-      "open_slots": 2,
+      "open_slots": 5,
       "hard_stop_slots": 0,
-      "total_slots": 3,
+      "total_slots": 6,
       "complete": false,
       "slots": [
        {
@@ -123313,6 +124805,48 @@
         "strata": [],
         "lead": "Open: Roja Muthiah Research Library / French Institute of Pondicherry / EAP",
         "notes": "Hard traditional medium."
+       },
+       {
+        "slot_id": "ta-type-20c-periodical",
+        "title": "Early\u2013mid 20c Tamil newspaper/periodical",
+        "modality": "type",
+        "format_note": "newspaper / periodical",
+        "script": "Taml",
+        "period": "1910\u20131960",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Roja Muthiah Research Library / British Library EAP / Tamil Digital Library",
+        "notes": "Dense multi-column Tamil press distinct from books."
+       },
+       {
+        "slot_id": "ta-hw-vatteluttu-grantha",
+        "title": "Pre-modern Tamil Vatteluttu or Manipravalam (Tamil-Grantha) manuscript",
+        "modality": "handwriting",
+        "format_note": "palm-leaf / MS",
+        "script": "Taml",
+        "period": "1400\u20131850",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "IFP Pondicherry / British Library EAP / Tamil Virtual Academy",
+        "notes": "Major pre-modern South Indian paleographic tradition distinct from modern Tamil script."
+       },
+       {
+        "slot_id": "ta-hw-paper-19c-20c",
+        "title": "19c\u201320c Tamil paper cursive letters, petitions & colonial archival documents",
+        "modality": "handwriting",
+        "format_note": "letters & petitions",
+        "script": "Taml",
+        "period": "1830\u20131960",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library EAP / Tamil Nadu State Archives",
+        "notes": "Paper-and-pen Tamil cursive distinct from incised palm-leaf \u014dlai."
        }
       ],
       "strata_count": 1,
@@ -123337,16 +124871,15 @@
       "regions": [
        "Europe"
       ],
-      "jan15_target_slots": 3,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Printed fiction (L10 0.963) saturated; L49 newspaper covers multi-column modern print."
       },
       "material_strategy": "Polish print & newspaper are covered (L10, L49); add 19c\u201320c Polish handwritten letters/diaries as the remaining meaningful modality gap.",
       "covered_slots": 2,
-      "open_slots": 1,
+      "open_slots": 4,
       "hard_stop_slots": 0,
-      "total_slots": 3,
+      "total_slots": 6,
       "complete": false,
       "slots": [
        {
@@ -123420,6 +124953,48 @@
         "strata": [],
         "lead": "Open: Polona / EHRI Polish HTR / open Polish handwriting sets",
         "notes": "Fills Polish handwriting axis."
+       },
+       {
+        "slot_id": "pl-type-16c-18c-blackletter",
+        "title": "16c\u201318c Old Polish blackletter/szwabacha & early antiqua printed book",
+        "modality": "type",
+        "format_note": "printed book",
+        "script": "Latn",
+        "period": "1540\u20131780",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Polona / Kujawsko-Pomorska Digital Library / Wikisource",
+        "notes": "Early modern Polish typography and archaic orthography distinct from 19c L10."
+       },
+       {
+        "slot_id": "pl-hw-early-modern-16c-18c",
+        "title": "16c\u201318c Polish-Lithuanian chancery & bastarda/italic archival manuscript",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Latn",
+        "period": "1550\u20131790",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "AGAD / Polona / Transkribus Polish collections",
+        "notes": "Early modern Polish-Lithuanian Commonwealth archival paleography."
+       },
+       {
+        "slot_id": "pl-hw-20c-cursive",
+        "title": "Mid-20c Polish everyday cursive (WWII/postwar letters & notebooks)",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Latn",
+        "period": "1935\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Polona / Ringelblum & Polish archival collections",
+        "notes": "Modern 20c Polish pen cursive."
        }
       ],
       "strata_count": 2,
@@ -123445,16 +125020,15 @@
       "regions": [
        "Southeast Asia"
       ],
-      "jan15_target_slots": 3,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Qu\u1ed1c ng\u1eef print (N12 0.985) saturated; Ch\u1eef N\u00f4m (N65 0.610) has genuine headroom."
       },
       "material_strategy": "Both Qu\u1ed1c ng\u1eef print (N12) and Ch\u1eef N\u00f4m / Literary Chinese (N65) are covered; optional Vietnamese handwritten Qu\u1ed1c ng\u1eef letters rounds out the pair.",
       "covered_slots": 2,
-      "open_slots": 1,
+      "open_slots": 4,
       "hard_stop_slots": 0,
-      "total_slots": 3,
+      "total_slots": 6,
       "complete": false,
       "slots": [
        {
@@ -123528,6 +125102,48 @@
         "strata": [],
         "lead": "Open: Vietnamese HTR open sets (HF/Zenodo) or BNF Gallica Indochina archives",
         "notes": "Lower priority than Tier 1.a open cells."
+       },
+       {
+        "slot_id": "vi-type-quocngu-news",
+        "title": "Early\u2013mid 20c Qu\u1ed1c ng\u1eef multi-column newspaper/periodical",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Latn",
+        "period": "1915\u20131965",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Gallica Indochina / National Library of Vietnam / British Library EAP",
+        "notes": "Dense multi-column Vietnamese press with heavy stacked diacritics."
+       },
+       {
+        "slot_id": "vi-hw-nom-kaishu",
+        "title": "18c\u201319c Ch\u1eef N\u00f4m & Nguy\u1ec5n-dynasty brush-written archival MS (Ch\u00e2u b\u1ea3n / kaishu)",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Hani",
+        "period": "1750\u20131910",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Nom Foundation / National Library of Vietnam / Gallica",
+        "notes": "Formal brush-written imperial/literary Ch\u1eef N\u00f4m manuscript distinct from woodblock N65."
+       },
+       {
+        "slot_id": "vi-hw-nom-cursive",
+        "title": "18c\u201319c Ch\u1eef N\u00f4m semi-cursive (xingshu) manuscript or village document",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Hani",
+        "period": "1750\u20131920",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Nom Foundation / British Library EAP Vietnam",
+        "notes": "Running/semi-cursive Ch\u1eef N\u00f4m and village archival hands."
        }
       ],
       "strata_count": 2,
@@ -123553,16 +125169,15 @@
       "regions": [
        "Southeast Asia"
       ],
-      "jan15_target_slots": 3,
       "hard_script_stop_rule": {
        "triggered": true,
        "note": "1960\u201365 Indonesian newspaper (E16 0.332 Helium / 0.356 Sol) is very degraded/hard; do not add redundant degraded newspapers."
       },
       "material_strategy": "Both scripts covered: Latin newspaper (E16, degraded) and Jawi calligraphic book (N54 0.657). Adding one clean Latin Malay/Indonesian book separates layout/scan degradation from language capability.",
       "covered_slots": 2,
-      "open_slots": 1,
+      "open_slots": 4,
       "hard_stop_slots": 1,
-      "total_slots": 3,
+      "total_slots": 6,
       "complete": false,
       "slots": [
        {
@@ -123636,6 +125251,48 @@
         "strata": [],
         "lead": "Open: Indonesian Wikisource (id.wikisource) ProofreadPage or Delpher clean Malay monographs",
         "notes": "Separates language from E16 scan noise."
+       },
+       {
+        "slot_id": "id-ms-hw-jawi-ms",
+        "title": "17c\u201319c Malay Jawi handwritten hikayat / syair literary manuscript",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Arab",
+        "period": "1650\u20131895",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library Malay MSS / Leiden Digital Collections / DREAMSEA",
+        "notes": "Handwritten Jawi literary manuscript distinct from lithographed/calligraphed book N54."
+       },
+       {
+        "slot_id": "id-ms-hw-jawi-letters",
+        "title": "18c\u201319c Malay Jawi diplomatic, royal & mercantile archival letters (surat)",
+        "modality": "handwriting",
+        "format_note": "archival letters",
+        "script": "Arab",
+        "period": "1720\u20131900",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library / Leiden / DREAMSEA / SOAS",
+        "notes": "Cursive Jawi epistolary/diplomatic hands across the Malay world."
+       },
+       {
+        "slot_id": "id-ms-hw-latn-20c",
+        "title": "20c Indonesian/Malay Latin-script handwritten letters & archival drafts",
+        "modality": "handwriting",
+        "format_note": "letters & drafts",
+        "script": "Latn",
+        "period": "1915\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "KITLV / Leiden / Indonesian archival collections",
+        "notes": "Modern Latin-script Indonesian/Malay cursive."
        }
       ],
       "strata_count": 2,
@@ -123661,17 +125318,16 @@
       "regions": [
        "Africa"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Latin print (E17 0.995) saturated; Swahili Ajami poetry (N52 0.697) well represented."
       },
       "material_strategy": "Both scripts already covered (E17 Latin + N52 Ajami). Consider Swahili Tier 1.b complete for Jan 15 (caveat retained on E17).",
       "covered_slots": 2,
-      "open_slots": 0,
+      "open_slots": 2,
       "hard_stop_slots": 0,
-      "total_slots": 2,
-      "complete": true,
+      "total_slots": 4,
+      "complete": false,
       "slots": [
        {
         "slot_id": "sw-type-latn",
@@ -123730,6 +125386,34 @@
         ],
         "lead": "",
         "notes": "0.697."
+       },
+       {
+        "slot_id": "sw-type-20c-news",
+        "title": "Early\u2013mid 20c Swahili Latin-script newspaper/periodical",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Latn",
+        "period": "1915\u20131965",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library EAP / Center for Research Libraries / SOAS",
+        "notes": "East African Swahili multi-column press."
+       },
+       {
+        "slot_id": "sw-hw-latn-20c",
+        "title": "20c Swahili Latin-script handwritten letters, petitions & notebooks",
+        "modality": "handwriting",
+        "format_note": "letters & petitions",
+        "script": "Latn",
+        "period": "1910\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "SOAS / British Library EAP East Africa",
+        "notes": "Latin-script Swahili cursive counterpart to Ajami poetry (N52)."
        }
       ],
       "strata_count": 2,
@@ -123750,21 +125434,21 @@
       "subgroup": "recommended_scholarly",
       "scripts": [
        "Kore",
-       "Hang"
+       "Hang",
+       "Hani"
       ],
       "regions": [
        "East Asia"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Mixed Hangul/Hanja 1923 print (N9 0.646) shows strong headroom."
       },
       "material_strategy": "Mixed-script colonial print (N9) is covered; add modern pure-Hangul print or historical Korean woodblock/manuscript.",
       "covered_slots": 1,
-      "open_slots": 1,
+      "open_slots": 5,
       "hard_stop_slots": 0,
-      "total_slots": 2,
+      "total_slots": 6,
       "complete": false,
       "slots": [
        {
@@ -123797,18 +125481,74 @@
         "notes": "0.646 Helium / 0.736 Sol."
        },
        {
-        "slot_id": "ko-hw-or-woodblock",
-        "title": "Joseon/early-20c Korean manuscript or modern Hangul book",
-        "modality": "handwriting",
-        "format_note": "manuscript / woodblock",
-        "script": "Hang",
-        "period": "1800\u20131950",
+        "slot_id": "ko-type-woodblock-hangul",
+        "title": "Joseon-era (16c\u201319c) Hangul / mixed Eonhae woodblock print",
+        "modality": "type",
+        "format_note": "woodblock book",
+        "script": "Kore",
+        "period": "1550\u20131895",
         "status": "open",
         "saturated": false,
         "hard_flag": false,
         "strata": [],
-        "lead": "Open: Korean Wikisource (ko.wikisource) / National Library of Korea open corpora / AI-Hub summary",
-        "notes": "Broadens script coverage to pure Hangul."
+        "lead": "Kyujanggak / National Library of Korea / Harvard-Yenching",
+        "notes": "Pre-modern Korean woodblock typography with archaic Hangul glyphs (arae-a, etc.)."
+       },
+       {
+        "slot_id": "ko-type-20c-news",
+        "title": "Early\u2013mid 20c Korean vertical newspaper",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Kore",
+        "period": "1900\u20131955",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Korean Newspaper Archive (NLK) / Internet Archive",
+        "notes": "Dense vertical mixed-script Korean newspaper distinct from 1923 book N9."
+       },
+       {
+        "slot_id": "ko-hw-joseon-hanja",
+        "title": "Joseon-era Korean Hanja semi-cursive (haengseo/choseo) archival MSS & diaries",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Hani",
+        "period": "1600\u20131910",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Kyujanggak / Jangseogak / Korean Classics DB",
+        "notes": "Vast Joseon-era Hanja diary, letter, and administrative manuscript record."
+       },
+       {
+        "slot_id": "ko-hw-joseon-hangul-gungche",
+        "title": "Joseon-era Hangul brush manuscript (Gungche & vernacular letters / eon'gan)",
+        "modality": "handwriting",
+        "format_note": "letters & literary MS",
+        "script": "Hang",
+        "period": "1600\u20131910",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "National Hangeul Museum / Kyujanggak / Jangseogak",
+        "notes": "Canonical Korean vernacular brush handwriting (palace style and everyday eon'gan letters)."
+       },
+       {
+        "slot_id": "ko-hw-20c-modern",
+        "title": "20c modern Korean pen-written Hangul/mixed correspondence & notebooks",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Hang",
+        "period": "1925\u20131980",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "National Library of Korea / Korean modern archives",
+        "notes": "Modern 20c Korean pen cursive."
        }
       ],
       "strata_count": 1,
@@ -123834,16 +125574,15 @@
        "Europe",
        "North America"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Western Yiddish Vaybertaytsh (E11 0.886) strong."
       },
       "material_strategy": "Western Yiddish Vaybertaytsh is covered (E11); add Eastern Yiddish 20c newspaper/book (square Hebrew type) or cursive correspondence.",
       "covered_slots": 1,
-      "open_slots": 1,
+      "open_slots": 4,
       "hard_stop_slots": 0,
-      "total_slots": 2,
+      "total_slots": 5,
       "complete": false,
       "slots": [
        {
@@ -123888,6 +125627,48 @@
         "strata": [],
         "lead": "Open: Yiddish Book Center / Historical Jewish Press / OCR4all Yiddish datasets",
         "notes": "Distinct dialect & typeface vs Vaybertaytsh."
+       },
+       {
+        "slot_id": "yi-type-20c-news",
+        "title": "Early\u2013mid 20c Eastern Yiddish multi-column newspaper",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Hebr",
+        "period": "1905\u20131950",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "NLI Historical Jewish Press / Yiddish Book Center / YIVO",
+        "notes": "Dense multi-column Yiddish press (Forverts / Haynt style)."
+       },
+       {
+        "slot_id": "yi-hw-early-modern",
+        "title": "16c\u201318c Old/Early Modern Western Yiddish cursive manuscript/letters",
+        "modality": "handwriting",
+        "format_note": "letters & manuscript",
+        "script": "Hebr",
+        "period": "1550\u20131790",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "NLI / Amsterdam / Prague Jewish archives / Zenodo",
+        "notes": "Early modern Western Yiddish handwriting distinct from Vaybertaytsh print (E11)."
+       },
+       {
+        "slot_id": "yi-hw-19c-20c-cursive",
+        "title": "19c\u201320c Eastern Yiddish handwritten correspondence, memoirs & notebooks",
+        "modality": "handwriting",
+        "format_note": "letters & memoirs",
+        "script": "Hebr",
+        "period": "1870\u20131955",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "YIVO / Ringelblum Archive / USHMM / Zenodo",
+        "notes": "Major 19c\u201320c Eastern European & diaspora Yiddish archival handwriting."
        }
       ],
       "strata_count": 1,
@@ -123913,16 +125694,15 @@
        "Western Asia",
        "Europe"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Georgian is currently 0 strata!"
       },
       "material_strategy": "Open Tier 1.b gap: add one Mkhedruli printed book (19c\u201320c) and optionally one medieval Nuskhuri/Asomtavruli manuscript.",
       "covered_slots": 0,
-      "open_slots": 2,
+      "open_slots": 5,
       "hard_stop_slots": 0,
-      "total_slots": 2,
+      "total_slots": 5,
       "complete": false,
       "slots": [
        {
@@ -123940,18 +125720,60 @@
         "notes": "Top missing Tier 1.b script."
        },
        {
-        "slot_id": "ka-hw-ms",
-        "title": "Medieval/early-modern Georgian manuscript",
+        "slot_id": "ka-hw-nuskhuri",
+        "title": "9c\u201314c Medieval Georgian Nuskhuri (ecclesiastical minuscule, non-scriptural) MS",
         "modality": "handwriting",
-        "format_note": "manuscript",
+        "format_note": "parchment codex",
         "script": "Geor",
-        "period": "1000\u20131850",
+        "period": "850\u20131400 CE",
         "status": "open",
         "saturated": false,
         "hard_flag": false,
         "strata": [],
-        "lead": "Open: Bodleian / HMML / Georgian National Centre of Manuscripts",
-        "notes": "Lower priority after printed baseline."
+        "lead": "National Center of Manuscripts (Tbilisi) / HMML / Bodleian",
+        "notes": "Canonical medieval Georgian bookhand distinct from secular Mkhedruli."
+       },
+       {
+        "slot_id": "ka-hw-mkhedruli-early",
+        "title": "13c\u201318c Medieval\u2013early modern Mkhedruli charter & literary manuscript",
+        "modality": "handwriting",
+        "format_note": "charter & codex",
+        "script": "Geor",
+        "period": "1250\u20131800",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "National Center of Manuscripts / Georgian National Archives",
+        "notes": "Historical secular/chancery Mkhedruli paleography."
+       },
+       {
+        "slot_id": "ka-hw-19c-20c-cursive",
+        "title": "19c\u201320c Modern Georgian Mkhedruli cursive correspondence & notebooks",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Geor",
+        "period": "1840\u20131965",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "National Parliamentary Library of Georgia / Zenodo",
+        "notes": "Modern everyday Georgian cursive."
+       },
+       {
+        "slot_id": "ka-type-20c-news",
+        "title": "Early\u2013mid 20c Georgian newspaper/periodical",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Geor",
+        "period": "1900\u20131955",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "National Parliamentary Library of Georgia (Iverieli)",
+        "notes": "Dense multi-column Georgian press."
        }
       ],
       "strata_count": 0,
@@ -123976,17 +125798,16 @@
       "regions": [
        "Europe"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Print (N79 0.984) saturated and archival MS (N60 0.881) strong."
       },
       "material_strategy": "Both handwriting (N60) and print (N79) are covered! Ukrainian Tier 1.b is complete for Jan 15.",
       "covered_slots": 2,
-      "open_slots": 0,
+      "open_slots": 3,
       "hard_stop_slots": 0,
-      "total_slots": 2,
-      "complete": true,
+      "total_slots": 5,
+      "complete": false,
       "slots": [
        {
         "slot_id": "uk-type-print",
@@ -124045,6 +125866,48 @@
         ],
         "lead": "",
         "notes": "0.881."
+       },
+       {
+        "slot_id": "uk-type-19c-print",
+        "title": "19c\u2013early 20c pre-Soviet Ukrainian printed book/periodical",
+        "modality": "type",
+        "format_note": "printed book / news",
+        "script": "Cyrl",
+        "period": "1860\u20131920",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Libraria.ua / Ukrainian Wikisource / Internet Archive",
+        "notes": "Pre-Soviet Galician and Dnieper orthographies distinct from 1937 Soviet print (N79)."
+       },
+       {
+        "slot_id": "uk-hw-cossack-skoropys",
+        "title": "16c\u201318c Ruthenian / Cossack Skoropys chancery & archival manuscript",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Cyrl",
+        "period": "1560\u20131780",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Central State Historical Archives of Ukraine / Vernadsky Library",
+        "notes": "Distinct Ukrainian/Ruthenian early modern chancery paleography."
+       },
+       {
+        "slot_id": "uk-hw-19c-cursive",
+        "title": "19c Ukrainian literary & personal cursive correspondence",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Cyrl",
+        "period": "1830\u20131910",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Vernadsky Library / Ukrainian digital archives",
+        "notes": "Bridges Cossack skoropys and early-20c archival MSS (N60)."
        }
       ],
       "strata_count": 2,
@@ -124069,16 +125932,15 @@
       "regions": [
        "Europe"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Typescript (L38) covered; add 19c\u201320c print or handwriting."
       },
       "material_strategy": "WWII/postwar Czech typescripts (L38) are frozen; add one 19c\u201320c Czech printed book or handwritten archival text.",
       "covered_slots": 1,
-      "open_slots": 1,
+      "open_slots": 4,
       "hard_stop_slots": 0,
-      "total_slots": 2,
+      "total_slots": 5,
       "complete": false,
       "slots": [
        {
@@ -124111,8 +125973,8 @@
         "notes": "EHRI Czech typescripts."
        },
        {
-        "slot_id": "cs-type-or-hw",
-        "title": "19c Czech printed book (diacritics) or handwriting",
+        "slot_id": "cs-type-19c-book",
+        "title": "19c\u2013early 20c Czech Antiqua printed book/periodical",
         "modality": "type",
         "format_note": "printed book",
         "script": "Latn",
@@ -124122,7 +125984,49 @@
         "hard_flag": false,
         "strata": [],
         "lead": "Open: Czech Wikisource (cs.wikisource) ProofreadPage / Kramerius verified scans",
-        "notes": "Covers Czech diacritic printing."
+        "notes": "Covers 19c Czech print diacritics; early modern & 19c\u201320c Czech handwriting are tracked separately."
+       },
+       {
+        "slot_id": "cs-type-16c-18c-schwabacher",
+        "title": "16c\u201318c Czech Schwabacher / Fraktur printed book (old Czech diacritics)",
+        "modality": "type",
+        "format_note": "printed book",
+        "script": "Latn",
+        "period": "1530\u20131790",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Kramerius (National Library of the Czech Republic) / PERO-OCR",
+        "notes": "Pre-modern Czech blackletter typography and diacritics."
+       },
+       {
+        "slot_id": "cs-hw-early-modern",
+        "title": "16c\u201318c Early Modern Czech novogotick\u00e9 / Kurrent-style archival manuscript",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Latn",
+        "period": "1550\u20131790",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "PERO-OCR / National Archives of the Czech Republic / Zenodo",
+        "notes": "Early modern Bohemian/Moravian Gothic cursive archival hand."
+       },
+       {
+        "slot_id": "cs-hw-19c-20c-cursive",
+        "title": "19c\u201320c Czech cursive correspondence & diaries",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Latn",
+        "period": "1840\u20131965",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "PERO-OCR / Kramerius / Zenodo Czech HTR",
+        "notes": "Modern Czech handwriting with full diacritics."
        }
       ],
       "strata_count": 1,
@@ -124147,16 +126051,15 @@
       "regions": [
        "Europe"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Postwar typescript (L39) covered; add 19c\u201320c print or handwriting."
       },
       "material_strategy": "Postwar Hungarian typescripts (L39) are frozen; add one 19c\u201320c Hungarian printed book or periodical.",
       "covered_slots": 1,
-      "open_slots": 1,
+      "open_slots": 4,
       "hard_stop_slots": 0,
-      "total_slots": 2,
+      "total_slots": 5,
       "complete": false,
       "slots": [
        {
@@ -124201,6 +126104,48 @@
         "strata": [],
         "lead": "Open: Hungarian Wikisource (hu.wikisource) / Arcanum/OSZK open verified scans",
         "notes": "Completes Hungarian print axis."
+       },
+       {
+        "slot_id": "hu-type-16c-18c-print",
+        "title": "16c\u201318c Early Modern Hungarian printed book",
+        "modality": "type",
+        "format_note": "printed book",
+        "script": "Latn",
+        "period": "1550\u20131790",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "OSZK (National Sz\u00e9ch\u00e9nyi Library) / REAL / Hungaricana",
+        "notes": "Early modern Hungarian orthography and print."
+       },
+       {
+        "slot_id": "hu-hw-early-modern",
+        "title": "16c\u201318c Early Modern Hungarian chancery & archival cursive",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Latn",
+        "period": "1550\u20131790",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Hungaricana / Hungarian National Archives (MNL)",
+        "notes": "Early modern Hungarian/Transylvanian archival paleography."
+       },
+       {
+        "slot_id": "hu-hw-19c-20c-cursive",
+        "title": "19c\u201320c Hungarian correspondence & diaries",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Latn",
+        "period": "1840\u20131965",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "OSZK / Hungaricana / Zenodo",
+        "notes": "Modern Hungarian cursive handwriting."
        }
       ],
       "strata_count": 1,
@@ -124220,21 +126165,21 @@
       "tier": "1.b",
       "subgroup": "recommended_scholarly",
       "scripts": [
-       "Latn"
+       "Latn",
+       "Cyrl"
       ],
       "regions": [
        "Europe"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Latin-script historical print well covered (N66 0.964, L54 0.954)."
       },
       "material_strategy": "Two Latin-script Romanian print strata are saturated (N66, L54). Optional historical **Romanian Cyrillic** (pre-1860) would add genuine script diversity.",
       "covered_slots": 1,
-      "open_slots": 1,
+      "open_slots": 3,
       "hard_stop_slots": 0,
-      "total_slots": 2,
+      "total_slots": 4,
       "complete": false,
       "slots": [
        {
@@ -124293,6 +126238,34 @@
         "strata": [],
         "lead": "Open: Digital Library of Bucharest / Romanian Wikisource pre-1860 Cyrillic",
         "notes": "Distinct historical script transition."
+       },
+       {
+        "slot_id": "ro-hw-cyrillic-16c-19c",
+        "title": "16c\u2013early 19c Romanian Cyrillic archival/chancery manuscript",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Cyrl",
+        "period": "1550\u20131840",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "National Archives of Romania / Biblioteca Digital\u0103 a Bucure\u0219tilor",
+        "notes": "Wallachian/Moldavian Cyrillic manuscript paleography prior to Latinization."
+       },
+       {
+        "slot_id": "ro-hw-latn-19c-20c",
+        "title": "Late 19c\u201320c Romanian Latin-script cursive correspondence & drafts",
+        "modality": "handwriting",
+        "format_note": "letters & drafts",
+        "script": "Latn",
+        "period": "1870\u20131965",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Biblioteca Digital\u0103 a Bucure\u0219tilor / Romanian Academy Library",
+        "notes": "Modern Romanian Latin-script cursive with diacritics."
        }
       ],
       "strata_count": 2,
@@ -124317,17 +126290,16 @@
       "regions": [
        "Europe"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "20c book saturated (L27 0.999) + 18c print (L51) covered."
       },
       "material_strategy": "Swedish print is thoroughly covered across 18c and 20c (L27, L51). Complete for Jan 15 (optional 19c handwriting later).",
       "covered_slots": 2,
-      "open_slots": 0,
+      "open_slots": 3,
       "hard_stop_slots": 0,
-      "total_slots": 2,
-      "complete": true,
+      "total_slots": 5,
+      "complete": false,
       "slots": [
        {
         "slot_id": "sv-type-20c",
@@ -124386,6 +126358,48 @@
         ],
         "lead": "",
         "notes": "Historical type/orthography."
+       },
+       {
+        "slot_id": "sv-hw-17c-18c-gothic",
+        "title": "17c\u201318c Swedish nystil / Gothic cursive (tysk stil) parish & court MSS",
+        "modality": "handwriting",
+        "format_note": "archival manuscript",
+        "script": "Latn",
+        "period": "1620\u20131795",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Riksarkivet (HTRflow open Swedish datasets) / Alvin",
+        "notes": "Major early modern Swedish archival hand (previously Swedish had 0 handwriting slots)."
+       },
+       {
+        "slot_id": "sv-hw-19c-cursive",
+        "title": "19c Swedish cursive correspondence, diaries & emigration letters",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Latn",
+        "period": "1820\u20131905",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Riksarkivet / Alvin / Litteraturbanken",
+        "notes": "Transitional 19c Swedish everyday cursive."
+       },
+       {
+        "slot_id": "sv-hw-20c-cursive",
+        "title": "20c Swedish everyday cursive notebooks & letters",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Latn",
+        "period": "1915\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Alvin / Riksarkivet",
+        "notes": "Modern 20c Swedish pen cursive."
        }
       ],
       "strata_count": 2,
@@ -124410,17 +126424,16 @@
       "regions": [
        "Europe"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Both handwriting (L15 0.592) and typescript (L40) are covered!"
       },
       "material_strategy": "Danish covers both hard 17c\u201318c parish handwriting (L15) and 1940s typescripts (L40). Complete for Jan 15.",
       "covered_slots": 2,
-      "open_slots": 0,
+      "open_slots": 3,
       "hard_stop_slots": 0,
-      "total_slots": 2,
-      "complete": true,
+      "total_slots": 5,
+      "complete": false,
       "slots": [
        {
         "slot_id": "da-hw-parish",
@@ -124479,6 +126492,48 @@
         ],
         "lead": "",
         "notes": "EHRI Danish typescripts."
+       },
+       {
+        "slot_id": "da-type-18c-19c-fraktur",
+        "title": "18c\u201319c Danish Fraktur printed book or newspaper",
+        "modality": "type",
+        "format_note": "printed book / news",
+        "script": "Latn",
+        "period": "1750\u20131895",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Royal Danish Library (Det Kgl. Bibliotek) / Mediestream",
+        "notes": "Danish blackletter/Fraktur typography distinct from WWII typescripts (L40)."
+       },
+       {
+        "slot_id": "da-hw-19c-cursive",
+        "title": "19c Danish correspondence, diaries & transition to Latin cursive",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Latn",
+        "period": "1820\u20131905",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Rigsarkivet / Det Kgl. Bibliotek / Transkribus Danish",
+        "notes": "Bridges 17c\u201318c gotisk skrift parish registers (L15) and modern cursive."
+       },
+       {
+        "slot_id": "da-hw-20c-cursive",
+        "title": "20c Danish everyday cursive letters & notebooks",
+        "modality": "handwriting",
+        "format_note": "letters & notebooks",
+        "script": "Latn",
+        "period": "1915\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Det Kgl. Bibliotek / Rigsarkivet",
+        "notes": "Modern 20c Danish pen cursive."
        }
       ],
       "strata_count": 2,
@@ -124503,16 +126558,15 @@
       "regions": [
        "Africa"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Both Ge'ez MSS (N14 0.740, N67 0.929) and Amharic MS (N41 0.698) are strong!"
       },
       "material_strategy": "Three Ethiopic manuscript strata are frozen (N14, N41, N67). Optional modern Amharic printed book completes the Type axis.",
       "covered_slots": 2,
-      "open_slots": 1,
+      "open_slots": 3,
       "hard_stop_slots": 0,
-      "total_slots": 3,
+      "total_slots": 5,
       "complete": false,
       "slots": [
        {
@@ -124600,6 +126654,34 @@
         "strata": [],
         "lead": "Open: Internet Archive / Ethiopian National Archives verified Amharic print",
         "notes": "Rounds out Ethiopic Type axis."
+       },
+       {
+        "slot_id": "gez-hw-early-ms",
+        "title": "14c\u201316c Early/medieval Ge'ez parchment codex (Gunda Gunde / early hand)",
+        "modality": "handwriting",
+        "format_note": "parchment codex",
+        "script": "Ethi",
+        "period": "1350\u20131580",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Beta ma\u1e63\u0101\u1e25\u01ddft / HMML / British Library EAP Ethiopia",
+        "notes": "Early Ethiopian monumental/archaic bookhand distinct from later Gondarine hands (N14/N67)."
+       },
+       {
+        "slot_id": "am-hw-19c-letters",
+        "title": "19c\u2013early 20c Amharic royal, diplomatic & archival paper letters/decrees",
+        "modality": "handwriting",
+        "format_note": "archival letters",
+        "script": "Ethi",
+        "period": "1840\u20131935",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library EAP / SOAS / Ethiopian National Archives",
+        "notes": "Cursive epistolary and diplomatic Amharic paper hands distinct from 20c book-style N41."
        }
       ],
       "strata_count": 3,
@@ -124624,17 +126706,16 @@
       "regions": [
        "North Africa"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Both print (N26 0.799) and parchment MS (N50 0.781) are covered!"
       },
       "material_strategy": "Both Type (N26, caveat retained) and Handwriting (N50) are covered for Sahidic Coptic. Complete for Jan 15.",
       "covered_slots": 2,
-      "open_slots": 0,
+      "open_slots": 2,
       "hard_stop_slots": 0,
-      "total_slots": 2,
-      "complete": true,
+      "total_slots": 4,
+      "complete": false,
       "slots": [
        {
         "slot_id": "cop-type-print",
@@ -124693,6 +126774,34 @@
         ],
         "lead": "",
         "notes": "0.781."
+       },
+       {
+        "slot_id": "cop-hw-doc-papyri",
+        "title": "6c\u20139c CE Coptic documentary papyri/ostraca (cursive deeds & letters)",
+        "modality": "handwriting",
+        "format_note": "papyrus / ostracon",
+        "script": "Copt",
+        "period": "550\u2013850 CE",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "Papyri.info / \u00d6NB / Bodleian / Brussels Coptic Database",
+        "notes": "Cursive documentary Coptic distinct from formal Sahidic parchment bookhand (N50)."
+       },
+       {
+        "slot_id": "cop-hw-bohairic-paper",
+        "title": "13c\u201319c Bohairic Coptic paper manuscript (non-scriptural / bilingual)",
+        "modality": "handwriting",
+        "format_note": "paper manuscript",
+        "script": "Copt",
+        "period": "1250\u20131850",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "HMML / BnF / Vatican / Coptic Scriptorium",
+        "notes": "Distinct Bohairic dialect and later paper hand (often with parallel Arabic)."
        }
       ],
       "strata_count": 2,
@@ -124717,16 +126826,15 @@
       "regions": [
        "Southeast Asia"
       ],
-      "jan15_target_slots": 2,
       "hard_script_stop_rule": {
        "triggered": false,
        "note": "Printed diplomatic record (N23 0.957) is saturated."
       },
       "material_strategy": "Modern/early-20c Thai print is saturated (N23). Add one handwritten Thai manuscript or historical newspaper for diversity.",
       "covered_slots": 1,
-      "open_slots": 1,
+      "open_slots": 4,
       "hard_stop_slots": 0,
-      "total_slots": 2,
+      "total_slots": 5,
       "complete": false,
       "slots": [
        {
@@ -124771,6 +126879,48 @@
         "strata": [],
         "lead": "Open: Thai Digital Archives / British Library EAP / Thai Wikisource",
         "notes": "Contrasts against clean print."
+       },
+       {
+        "slot_id": "th-type-20c-news",
+        "title": "Early\u2013mid 20c Thai newspaper/periodical",
+        "modality": "type",
+        "format_note": "newspaper",
+        "script": "Thai",
+        "period": "1910\u20131965",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "National Library of Thailand / British Library EAP / CRL",
+        "notes": "Dense multi-column Thai press distinct from diplomatic book print (N23)."
+       },
+       {
+        "slot_id": "th-hw-khom-thai",
+        "title": "Pre-modern Khom Thai (or Tai Tham / Lanna) scholarly manuscript",
+        "modality": "handwriting",
+        "format_note": "palm-leaf / samut thai",
+        "script": "Thai",
+        "period": "1650\u20131900",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "British Library EAP / DREAMSEA / National Library of Thailand",
+        "notes": "Major pre-modern Thai/Siamese scholarly script tradition alongside standard Thai script."
+       },
+       {
+        "slot_id": "th-hw-20c-cursive",
+        "title": "20c modern Thai handwritten letters & administrative drafts",
+        "modality": "handwriting",
+        "format_note": "letters & drafts",
+        "script": "Thai",
+        "period": "1920\u20131975",
+        "status": "open",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [],
+        "lead": "National Archives of Thailand / Thai digital collections",
+        "notes": "Modern pen-written Thai cursive distinct from calligraphic samut thai."
        }
       ],
       "strata_count": 1,
@@ -124787,10 +126937,6 @@
     ]
    },
    "tier2": {
-    "jan15_targets": {
-     "top_40_covered": 36,
-     "un_national_covered": 14
-    },
     "top_40_covered": 36,
     "top_40_total": 40,
     "un_national_covered": 13,
@@ -124951,16 +127097,17 @@
        "N59",
        "N69",
        "N81",
-       "N87"
+       "N87",
+       "N95"
       ],
       "covered": true,
       "covered_via": "tier1",
-      "strata_count": 10,
-      "pages_total": 294,
-      "gemini_scored": 10,
+      "strata_count": 11,
+      "pages_total": 317,
+      "gemini_scored": 11,
       "codex_sol_scored": 3,
       "claude_scored": 0,
-      "cloud_scored": 10,
+      "cloud_scored": 11,
       "local_scored": 8,
       "best_cloud_nes": 0.9943,
       "best_local_nes": 0.956
@@ -125831,8 +127978,8 @@
       "strata": [
        "N88"
       ],
-      "jan15_priority": true,
       "lead": "",
+      "priority": true,
       "live_strata": [
        "N88"
       ],
@@ -125859,8 +128006,8 @@
       "strata": [
        "N56"
       ],
-      "jan15_priority": true,
       "lead": "",
+      "priority": true,
       "live_strata": [
        "N56"
       ],
@@ -125887,8 +128034,8 @@
       "strata": [
        "N82"
       ],
-      "jan15_priority": true,
       "lead": "",
+      "priority": true,
       "live_strata": [
        "N82"
       ],
@@ -125915,8 +128062,8 @@
       "strata": [
        "N76"
       ],
-      "jan15_priority": true,
       "lead": "",
+      "priority": true,
       "live_strata": [
        "N76"
       ],
@@ -125944,8 +128091,8 @@
       "strata": [
        "N72"
       ],
-      "jan15_priority": true,
       "lead": "",
+      "priority": true,
       "live_strata": [
        "N72"
       ],
@@ -125972,8 +128119,8 @@
       "strata": [
        "N38"
       ],
-      "jan15_priority": true,
       "lead": "",
+      "priority": true,
       "live_strata": [
        "N38"
       ],
@@ -126000,8 +128147,8 @@
       "strata": [
        "L37"
       ],
-      "jan15_priority": true,
       "lead": "",
+      "priority": true,
       "live_strata": [
        "L37"
       ],
@@ -126028,8 +128175,8 @@
       "strata": [
        "L55"
       ],
-      "jan15_priority": true,
       "lead": "",
+      "priority": true,
       "live_strata": [
        "L55"
       ],
@@ -126054,8 +128201,8 @@
       "script": "Latn",
       "region": "Europe",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: National Library of Latvia / Latvian Wikisource",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126078,8 +128225,8 @@
       "script": "Latn",
       "region": "Europe",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: epaveldas.lt / Lithuanian Wikisource",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126102,8 +128249,8 @@
       "script": "Latn",
       "region": "Europe",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: timarit.is / handrit.is / Icelandic Wikisource",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126126,8 +128273,8 @@
       "script": "Latn",
       "region": "Europe",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Slovak Wikisource / Slovak Digital Library",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126150,8 +128297,8 @@
       "script": "Latn",
       "region": "Europe",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: dLib.si / Slovenian Wikisource",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126178,8 +128325,8 @@
       "strata": [
        "N92"
       ],
-      "jan15_priority": false,
       "lead": "Open: Serbian Wikisource / National Library of Serbia",
+      "priority": false,
       "live_strata": [
        "N92"
       ],
@@ -126204,8 +128351,8 @@
       "script": "Cyrl",
       "region": "Europe",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Bulgarian Wikisource / Chitanka",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126230,8 +128377,8 @@
       "strata": [
        "N91"
       ],
-      "jan15_priority": false,
       "lead": "",
+      "priority": false,
       "live_strata": [
        "N91"
       ],
@@ -126257,8 +128404,8 @@
       "script": "Latn",
       "region": "Europe",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Albanian Wikisource / Internet Archive",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126281,8 +128428,8 @@
       "script": "Cyrl/Latn/Arab",
       "region": "Central Asia",
       "strata": [],
-      "jan15_priority": true,
       "lead": "Open: Kazakh Wikisource / KazNEB open collections",
+      "priority": true,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126305,8 +128452,8 @@
       "script": "Cyrl",
       "region": "Central Asia",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Kyrgyz historical imprints / Internet Archive",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126329,8 +128476,8 @@
       "script": "Cyrl",
       "region": "Central Asia",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Soviet-era Tajik Cyrillic print",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126353,8 +128500,8 @@
       "script": "Latn/Cyrl",
       "region": "Central Asia",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Historical Turkmen imprints",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126377,8 +128524,8 @@
       "script": "Latn/Cyrl/Arab",
       "region": "Western Asia",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Azerbaijani Wikisource / Internet Archive",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126401,8 +128548,8 @@
       "script": "Cyrl/Mong",
       "region": "East & Central Asia",
       "strata": [],
-      "jan15_priority": true,
       "lead": "Open: Traditional Mongolian script MSS / Cyrillic Mongolian print",
+      "priority": true,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126425,8 +128572,8 @@
       "script": "Laoo",
       "region": "Southeast Asia",
       "strata": [],
-      "jan15_priority": true,
       "lead": "Open: Digital Library of Lao Manuscripts (DLLM)",
+      "priority": true,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126451,8 +128598,8 @@
       "strata": [
        "N94"
       ],
-      "jan15_priority": true,
       "lead": "N94 covers historical Khmer palm-leaf manuscripts (SleukRith-Set v1.00).",
+      "priority": true,
       "live_strata": [
        "N94"
       ],
@@ -126478,8 +128625,8 @@
       "region": "South Asia",
       "tier1_ref": null,
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Madan Puraskar Pustakalaya / Nepali Wikisource",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126502,8 +128649,8 @@
       "script": "Tibt",
       "region": "South Asia",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: BDRC / Bhutan cultural archive",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126526,8 +128673,8 @@
       "script": "Thaa",
       "region": "South Asia",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Maldives historical Thaana documents",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126550,8 +128697,8 @@
       "script": "Latn",
       "region": "Africa",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Somali 1970s literacy/printed texts",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126575,8 +128722,8 @@
       "script": "Latn",
       "region": "Africa",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Historical colonial-era Rwanda/Burundi imprints",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126599,8 +128746,8 @@
       "script": "Ethi",
       "region": "Africa",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Eritrean/Ethiopian historical Tigrinya print",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126628,8 +128775,8 @@
        "L17",
        "L57"
       ],
-      "jan15_priority": false,
       "lead": "L17 covers isiXhosa newspaper (0.575); L57 covers 19th-c. isiZulu newspaper (Inkanyiso yase Natal).",
+      "priority": false,
       "live_strata": [
        "L17",
        "L57"
@@ -126655,8 +128802,8 @@
       "script": "Latn",
       "region": "Europe",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Maltese Wikisource / Melitensia",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126679,8 +128826,8 @@
       "script": "Latn",
       "region": "Europe",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: CELT / Irish Wikisource",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126705,8 +128852,8 @@
       "strata": [
        "N34"
       ],
-      "jan15_priority": false,
       "lead": "N34 saturated (0.998).",
+      "priority": false,
       "live_strata": [
        "N34"
       ],
@@ -126731,8 +128878,8 @@
       "script": "Latn",
       "region": "North America",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Digital Library of the Caribbean (dLOC)",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126755,8 +128902,8 @@
       "script": "Latn",
       "region": "South America",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Clickthrough: l23-langas-guarani.json",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126780,8 +128927,8 @@
       "script": "Latn",
       "region": "South America",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: Colonial Andean bilingual prints / Internet Archive",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126806,8 +128953,8 @@
       "script": "Latn",
       "region": "Oceania",
       "strata": [],
-      "jan15_priority": false,
       "lead": "Open: NZETC / Trove Pacific imprints",
+      "priority": false,
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -126824,11 +128971,6 @@
     ]
    },
    "tier3": {
-    "jan15_targets": {
-     "unique_languages": 25,
-     "distinct_countries": 18,
-     "distinct_scripts_outside_t1_t2": 4
-    },
     "priority_regions": [
      "Central Asia",
      "Africa",
@@ -126838,8 +128980,8 @@
      "North America",
      "Oceania"
     ],
-    "strata_count": 25,
-    "unique_languages": 21,
+    "strata_count": 27,
+    "unique_languages": 23,
     "unique_language_names": [
      "Balinese",
      "Catalan",
@@ -126850,9 +128992,11 @@
      "French Guianese Creole",
      "Hawaiian",
      "Kanak languages",
+     "Kariri (Kipe\u00e1)",
      "Lenni Lenape (Delaware)",
      "Mapudungun",
      "Mauritian Creole",
+     "Mota",
      "NSW Aboriginal dialects",
      "Nahuatl",
      "Newar (Nepal Bhasa)",
@@ -126863,17 +129007,18 @@
      "Wiradjuri",
      "Wolof (Ajami)"
     ],
-    "distinct_regions": 7,
+    "distinct_regions": 8,
     "region_names": [
      "Africa",
      "Europe",
+     "Latin America",
      "North America",
      "Oceania",
      "South America",
      "South Asia",
      "Southeast Asia"
     ],
-    "distinct_countries": 14,
+    "distinct_countries": 15,
     "country_names": [
      "Australia",
      "Brazil",
@@ -126888,7 +129033,8 @@
      "Senegal",
      "Spain",
      "United States",
-     "United States (Hawaii)"
+     "United States (Hawaii)",
+     "Vanuatu"
     ],
     "distinct_scripts": 5,
     "script_codes": [
@@ -127354,6 +129500,42 @@
       "best_local_nes": 0.2412,
       "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "verdict": "both_struggle"
+     },
+     {
+      "stratum": "L60",
+      "language": "Kariri (Kipe\u00e1)",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Brazil",
+      "origin": "ext",
+      "pages": 28,
+      "gemini_nes": 0.915,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": 0.9236,
+      "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "awaiting_local"
+     },
+     {
+      "stratum": "L61",
+      "language": "Mota",
+      "script": "Latn",
+      "region": "Oceania",
+      "country": "Vanuatu",
+      "origin": "ext",
+      "pages": 20,
+      "gemini_nes": 0.9866,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": 0.9866,
+      "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "awaiting_local"
      }
     ],
     "by_region": [
@@ -127381,10 +129563,11 @@
      },
      {
       "region": "Oceania",
-      "strata_count": 7,
+      "strata_count": 8,
       "languages": [
        "Hawaiian",
        "Kanak languages",
+       "Mota",
        "NSW Aboriginal dialects",
        "Ngarla",
        "Victorian Aboriginal languages",
@@ -127393,7 +129576,8 @@
       "countries": [
        "Australia",
        "New Caledonia",
-       "United States (Hawaii)"
+       "United States (Hawaii)",
+       "Vanuatu"
       ],
       "scripts": [
        "Latn"
@@ -127440,6 +129624,19 @@
       ],
       "countries": [
        "Spain"
+      ],
+      "scripts": [
+       "Latn"
+      ]
+     },
+     {
+      "region": "Latin America",
+      "strata_count": 1,
+      "languages": [
+       "Kariri (Kipe\u00e1)"
+      ],
+      "countries": [
+       "Brazil"
       ],
       "scripts": [
        "Latn"
@@ -127509,7 +129706,7 @@
      {
       "script": "Latn",
       "outside_t1_t2": false,
-      "strata_count": 18,
+      "strata_count": 20,
       "languages": [
        "Catalan",
        "Classical Nahuatl",
@@ -127518,9 +129715,11 @@
        "French Guianese Creole",
        "Hawaiian",
        "Kanak languages",
+       "Kariri (Kipe\u00e1)",
        "Lenni Lenape (Delaware)",
        "Mapudungun",
        "Mauritian Creole",
+       "Mota",
        "NSW Aboriginal dialects",
        "Nahuatl",
        "Ngarla",
@@ -127532,6 +129731,7 @@
       "regions": [
        "Africa",
        "Europe",
+       "Latin America",
        "North America",
        "Oceania",
        "South America"
@@ -128301,7 +130501,7 @@
      "tier": "1.a",
      "language_id": "ar",
      "language_name": "Arabic",
-     "slot_id": "ar-hw-levant-modern"
+     "slot_id": "ar-hw-maghrebi"
     },
     "N54": {
      "tier": "1.b",
@@ -128605,6 +130805,30 @@
      "language_id": "de",
      "language_name": "German",
      "slot_id": "de-type-fraktur-news"
+    },
+    "N95": {
+     "tier": "1.a",
+     "language_id": "ar",
+     "language_name": "Arabic",
+     "slot_id": "ar-hw-papyrus-genizah"
+    },
+    "L60": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "kariri",
+     "language_name": "Kariri (Kipe\u00e1)",
+     "script": "Latn",
+     "region": "Latin America",
+     "country": "Brazil"
+    },
+    "L61": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "mota",
+     "language_name": "Mota",
+     "script": "Latn",
+     "region": "Oceania",
+     "country": "Vanuatu"
     }
    }
   }
