@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # leaks-harvest.sh — run a unit suite under `leaks` and fail on a leak in OUR code (W40.e2).
 #
-# USAGE:  ops/verify/leaks-harvest.sh [core|reader|notes ...]     (default: all three)
+# USAGE:  ops/verify/leaks-harvest.sh [core|reader|notes|processor-unit|processor-core|vision-ocr ...]     (default: core reader notes)
 # ENV:    LEAKS_OUT (default /tmp/leaks-harvest), ONLY_TESTING (narrow the suite, e.g. a single class)
 # EXIT:   0 = every suite ran green with no leak of ours · 1 = a leak of ours, or a failed test run
 #         2 = could not measure (no report, the hold never appeared) — never read as clean
@@ -33,22 +33,46 @@ verdict() {  # $1 = rc to fold in: 1 beats 2 beats 0
   return 0
 }
 
-run_core() {
-  local dir="$ROOT/packages/ArchiveCore" bundle rep="$OUT/core-leaks.txt" tlog="$OUT/core-tests.log"
-  log "core: swift build --build-tests…"
-  (cd "$dir" && swift build --build-tests >"$OUT/core-build.log" 2>&1) || { log "core: build FAILED ($OUT/core-build.log)"; verdict 1; return; }
+run_swift_pkg() {  # $1 = label, $2 = relative package path
+  local label="$1" dir="$ROOT/$2" bundle rep="$OUT/$1-leaks.txt"
+  log "$label: swift build --build-tests…"
+  (cd "$dir" && swift build --build-tests >"$OUT/$label-build.log" 2>&1) || { log "$label: build FAILED ($OUT/$label-build.log)"; verdict 1; return; }
   bundle="$(ls -d "$dir"/.build/debug/*Tests.xctest 2>/dev/null | head -1)"
-  [ -n "$bundle" ] || { log "core: no test bundle found"; verdict 2; return; }
-  log "core: leaks -atExit -- xctest $(basename "$bundle")…"
+  [ -n "$bundle" ] || { log "$label: no test bundle found"; verdict 2; return; }
+  log "$label: leaks -atExit -- xctest $(basename "$bundle")…"
   local only=()
   [ -n "${ONLY_TESTING:-}" ] && only=(-XCTest "$ONLY_TESTING")
-  (cd "$dir" && leaks -atExit -- "$(xcrun --find xctest)" ${only[@]+"${only[@]}"} "$bundle") >"$rep" 2>&1
-  grep -E "^[[:space:]]*Executed [0-9]+ tests?" "$rep" | tail -1 | sed 's/^[[:space:]]*/[leaks] core: /'
+  (cd "$dir" && MallocStackLogging=lite leaks -atExit -- "$(xcrun --find xctest)" ${only[@]+"${only[@]}"} "$bundle") >"$rep" 2>&1
+  grep -E "^[[:space:]]*Executed [0-9]+ tests?" "$rep" | tail -1 | sed "s/^[[:space:]]*/[leaks] $label: /"
   # leaks' own exit status says only "leaks or not", so the TESTS' verdict is read from their summary.
   if ! grep -qE "Executed [0-9]+ tests?, with ([0-9]+ tests? skipped and )?0 failures" "$rep"; then
-    log "core: the test run FAILED or never finished (see $rep)"; verdict 1
+    log "$label: the test run FAILED or never finished (see $rep)"; verdict 1
   fi
-  classify core "$rep"
+  classify "$label" "$rep"
+}
+
+run_core() {
+  run_swift_pkg core packages/ArchiveCore
+}
+
+run_processor_unit() {
+  local dir="$ROOT/ArchiveProcessor/macOS" bundle rep="$OUT/processor-unit-leaks.txt"
+  (cd "$dir" && xcodegen generate --use-cache >/dev/null 2>&1) || { log "processor-unit: xcodegen failed"; verdict 2; return; }
+  log "processor-unit: xcodebuild build-for-testing -scheme ArchiveProcessorUnit…"
+  (cd "$dir" && xcodebuild build-for-testing -scheme ArchiveProcessorUnit -destination 'platform=macOS' \
+      -derivedDataPath ./build/leaks-DD >"$OUT/processor-unit-build.log" 2>&1) \
+    || { log "processor-unit: build FAILED ($OUT/processor-unit-build.log)"; verdict 1; return; }
+  bundle="$dir/build/leaks-DD/Build/Products/Debug/ArchiveProcessorTests.xctest"
+  [ -d "$bundle" ] || { log "processor-unit: no test bundle found at $bundle"; verdict 2; return; }
+  log "processor-unit: leaks -atExit -- xctest $(basename "$bundle")…"
+  local only=()
+  [ -n "${ONLY_TESTING:-}" ] && only=(-XCTest "$ONLY_TESTING")
+  (cd "$dir" && MallocStackLogging=lite leaks -atExit -- "$(xcrun --find xctest)" ${only[@]+"${only[@]}"} "$bundle") >"$rep" 2>&1
+  grep -E "^[[:space:]]*Executed [0-9]+ tests?" "$rep" | tail -1 | sed 's/^[[:space:]]*/[leaks] processor-unit: /'
+  if ! grep -qE "Executed [0-9]+ tests?, with ([0-9]+ tests? skipped and )?0 failures" "$rep"; then
+    log "processor-unit: the test run FAILED or never finished (see $rep)"; verdict 1
+  fi
+  classify processor-unit "$rep"
 }
 
 run_hosted() {  # $1 = reader | notes
@@ -98,8 +122,11 @@ suites=("$@"); [ ${#suites[@]} -gt 0 ] || suites=(core reader notes)
 for s in "${suites[@]}"; do
   case "$s" in
     core) run_core ;;
+    processor-core) run_swift_pkg processor-core ArchiveProcessor/ProcessorCore ;;
+    vision-ocr) run_swift_pkg vision-ocr packages/VisionOCRKit ;;
+    processor-unit) run_processor_unit ;;
     reader|notes) run_hosted "$s" ;;
-    *) echo "unknown suite '$s' (use: core | reader | notes)" >&2; exit 2 ;;
+    *) echo "unknown suite '$s' (use: core | reader | notes | processor-unit | processor-core | vision-ocr)" >&2; exit 2 ;;
   esac
 done
 case "$worst" in

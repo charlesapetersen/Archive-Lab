@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sanitizer-runs.sh — run the unit suites and the Processor drivers under Thread or Address Sanitizer (W40.e1).
 #
-# USAGE:  ops/verify/sanitizer-runs.sh <tsan|asan> [core|reader|notes|processor ...]   (default: all four)
+# USAGE:  ops/verify/sanitizer-runs.sh <tsan|asan> [core|reader|notes|processor|processor-unit|processor-core|vision-ocr ...]   (default: core reader notes processor)
 # ENV:    SAN_OUT (default /tmp/sanitizer-runs), ONLY_TESTING (narrow a suite: an -only-testing id, or core's --filter),
 #         DRIVERS (space-separated driver script names, overriding the Processor list below),
 #         PROCESSOR_ASAN=1 (also run the Processor drivers with ASan)
@@ -51,29 +51,35 @@ verdict() {  # $1 = rc to fold in: 1 beats 2 beats 0
 }
 count_reports() { grep -hcE "$REPORT_RE" "$@" 2>/dev/null | awk '{s+=$1} END {print s+0}'; }
 
-run_core() {
-  local dir="$ROOT/packages/ArchiveCore" tlog="$OUT/core.log" n
-  log "core: swift test --sanitize=${swift_san}…"
+run_swift_pkg() {  # $1 = label, $2 = relative package path
+  local label="$1" dir="$ROOT/$2" tlog="$OUT/$1.log" n
+  log "$label: swift test --sanitize=${swift_san}…"
   local only=()
   [ -n "${ONLY_TESTING:-}" ] && only=(--filter "$ONLY_TESTING")
   (cd "$dir" && swift test --sanitize="$swift_san" --scratch-path ".build/$san" ${only[@]+"${only[@]}"}) >"$tlog" 2>&1
   local rc=$?
   n="$(count_reports "$tlog")"
-  grep -E "^[[:space:]]*Executed [0-9]+ tests?|Test run with [0-9]+ tests?" "$tlog" | tail -2 | sed 's/^[[:space:]]*/[san] core: /'
-  log "core: $n sanitizer report line(s), swift test exit $rc — $tlog"
+  grep -E "^[[:space:]]*Executed [0-9]+ tests?|Test run with [0-9]+ tests?" "$tlog" | tail -2 | sed "s/^[[:space:]]*/[san] $label: /"
+  log "$label: $n sanitizer report line(s), swift test exit $rc — $tlog"
   if [ "$n" -gt 0 ]; then verdict 1
-  elif ! grep -qE "Executed [0-9]+ tests?, with ([0-9]+ tests? skipped and )?0 failures" "$tlog"; then
+  elif ! grep -qE "Executed [0-9]+ tests?, with ([0-9]+ tests? skipped and )?0 failures|Test run with [0-9]+ tests? in [0-9]+ suites? passed" "$tlog"; then
     [ "$rc" = 0 ] && verdict 2 || verdict 1
   fi
 }
 
-run_hosted() {  # $1 = reader | notes
+run_core() {
+  run_swift_pkg core packages/ArchiveCore
+}
+
+run_hosted() {  # $1 = reader | notes | processor-unit
   local app="$1" dir scheme target tlog="$OUT/$1.log" n
   case "$app" in
-    reader) dir="$ROOT/ArchiveReader/macOS"; scheme=ArchiveReader;    target=ArchiveReaderTests ;;
-    notes)  dir="$ROOT/ArchiveNotes/macOS";  scheme=ArchiveNotesUnit; target=ArchiveNotesTests ;;
+    reader)         dir="$ROOT/ArchiveReader/macOS";    scheme=ArchiveReader;        target=ArchiveReaderTests ;;
+    notes)          dir="$ROOT/ArchiveNotes/macOS";     scheme=ArchiveNotesUnit;     target=ArchiveNotesTests ;;
+    processor-unit) dir="$ROOT/ArchiveProcessor/macOS"; scheme=ArchiveProcessorUnit; target=ArchiveProcessorTests ;;
   esac
-  (cd "$dir" && xcodegen generate >/dev/null 2>&1) || { log "$app: xcodegen failed"; verdict 2; return; }
+  (cd "$dir" && xcodegen generate --use-cache >/dev/null 2>&1) || { log "$app: xcodegen failed"; verdict 2; return; }
+  rm -rf "$OUT/$app.xcresult"
   log "$app: xcodebuild test $xc_flag YES -only-testing:${ONLY_TESTING:-$target}…"
   (cd "$dir" && xcodebuild test -scheme "$scheme" -destination 'platform=macOS' "$xc_flag" YES \
       -only-testing:"${ONLY_TESTING:-$target}" -derivedDataPath "./build/$san-DD" -resultBundlePath "$OUT/$app.xcresult") \
@@ -123,9 +129,11 @@ suites=("$@"); [ ${#suites[@]} -gt 0 ] || suites=(core reader notes processor)
 for s in "${suites[@]}"; do
   case "$s" in
     core) run_core ;;
-    reader|notes) run_hosted "$s" ;;
+    processor-core) run_swift_pkg processor-core ArchiveProcessor/ProcessorCore ;;
+    vision-ocr) run_swift_pkg vision-ocr packages/VisionOCRKit ;;
+    reader|notes|processor-unit) run_hosted "$s" ;;
     processor) run_processor ;;
-    *) echo "unknown suite '$s' (use: core | reader | notes | processor)" >&2; exit 2 ;;
+    *) echo "unknown suite '$s' (use: core | reader | notes | processor | processor-unit | processor-core | vision-ocr)" >&2; exit 2 ;;
   esac
 done
 case "$worst" in

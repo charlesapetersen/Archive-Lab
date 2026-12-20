@@ -35,7 +35,7 @@ FRAME = re.compile(r"^\s*\d+\s+(\S+)\s+0x[0-9a-fA-F]+\s+(.*)$")
 ENTRY = re.compile(r"__debug_main_executable_dylib_entry_point|\$main\(\)|^main \+|^start \+")
 TEST_IMAGE = re.compile(r"\.tests$|Tests$")
 ROOT = re.compile(r"^( *)(\d+) \(([^)]*)\) ROOT (LEAK|CYCLE): (.*)$")
-OUR_TYPE = re.compile(r"\bArchive\w*\.[A-Z_]|\$s\d+Archive")   # ArchiveNotes.NoteStore, or mangled
+OUR_TYPE = re.compile(r"\b(?:Archive\w*|VisionOCRKit|ProcessorCore)\.[A-Z_]|\$s\d+(?:Archive|VisionOCRKit|ProcessorCore)")   # ArchiveNotes.NoteStore, VisionOCRKit.*, ProcessorCore.*, or mangled
 
 
 def parse(text):
@@ -80,7 +80,7 @@ def main(argv):
     if len(argv) < 2:
         print(__doc__.strip().splitlines()[2], file=sys.stderr)
         return 2
-    ours_pattern = r"^(Archive|com\.archive)"
+    ours_pattern = r"^(Archive|VisionOCR|ProcessorCore|com\.archive)"
     if "--ours" in argv:
         ours_pattern = argv[argv.index("--ours") + 1]
     ours = re.compile(ours_pattern)

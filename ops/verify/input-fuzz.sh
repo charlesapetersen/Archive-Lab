@@ -52,3 +52,12 @@ require_extended_run Notes
     -only-testing:ArchiveReaderTests/ReaderShortcutTests/testGeneratedMalformedReaderLinkParametersReportFailure
 ) | tee "$app_log"
 require_extended_run Reader
+
+(
+  cd ArchiveProcessor/macOS
+  xcodegen generate --use-cache
+  xcodebuild test -scheme ArchiveProcessorUnit -destination 'platform=macOS' -derivedDataPath ./build/DD \
+    -parallel-testing-enabled NO COMPILER_INDEX_STORE_ENABLE=NO \
+    -only-testing:ArchiveProcessorTests/ScannedPDFOutsideInputTests
+) | tee "$app_log"
+require_extended_run Processor
