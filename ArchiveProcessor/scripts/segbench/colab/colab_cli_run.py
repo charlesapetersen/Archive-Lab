@@ -35,10 +35,12 @@ import base64
 from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import contextmanager
 from contextvars import ContextVar
+from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
 import os
+import random
 import re
 import shutil
 import signal
@@ -215,18 +217,111 @@ def run_remote_pack(cmd: list[str], *, timeout: int | None) -> None:
 # a session of that type ("precondition failed"). Both clear on their own: on 16 Dec 2026 L4 was refused at 13:57,
 # 14:11 and 14:53 and allocated at 14:34. Each refusal used to end the job, so queued jobs were spent one by one with
 # nothing run. Retry the allocation instead, for up to COLAB_ALLOC_RETRY_S seconds (default 45 minutes).
+#
+# For scarce high-VRAM GPUs (A100, G4, H100), flat 2-minute polling (~22 requests / 45 min) risks account cooldowns
+# without reducing contention. Use an escalating adaptive backoff (3m -> 5m -> 8m -> 10m -> 15m, ~6 attempts in 45 min)
+# with jitter, a shorter retry for pure transport errors, a phantom-session check on `precondition failed` (clearing
+# only the caller's exact session name — never other concurrent L4/T4 sessions), and an off-peak scheduling hint.
+# L4/T4/CPU keep the existing flat 120s polling unchanged so steady-state L4/T4 throughput is unaffected.
+SCARCE_GPUS = frozenset({"A100", "G4", "H100"})
+ALLOC_CAPACITY_REFUSED = re.compile(r"HTTP 503|Allocation refused|precondition failed", re.I)
+ALLOC_PRECONDITION_FAILED = re.compile(r"precondition failed", re.I)
 ALLOC_REFUSED = re.compile(
     r"HTTP 503|Allocation refused|precondition failed|SSLError|SSLEOFError|"
     r"UNEXPECTED_EOF_WHILE_READING|RemoteDisconnected|ConnectionResetError|Read timed out",
     re.I,
 )
 ALLOC_RETRY_S = int(os.environ.get("COLAB_ALLOC_RETRY_S", "2700"))
+SCARCE_ALLOC_RETRY_S = int(os.environ.get("COLAB_SCARCE_ALLOC_RETRY_S", str(ALLOC_RETRY_S)))
 ALLOC_RETRY_WAIT_S = 120
+SCARCE_ALLOC_BACKOFF_S = (180, 300, 480, 600, 900)
+ALLOC_TRANSPORT_RETRY_WAIT_S = 60
+ALLOC_JITTER_FRAC = float(os.environ.get("COLAB_ALLOC_JITTER", "0.15"))
 
 
-def allocate_with_retry(cmd: list[str], *, sleep=time.sleep, clock=time.monotonic) -> None:
-    give_up = clock() + ALLOC_RETRY_S
+def is_scarce_gpu(gpu: str | None) -> bool:
+    return bool(gpu) and gpu.upper() in SCARCE_GPUS
+
+
+def alloc_retry_config(gpu: str | None) -> tuple[int, tuple[int, ...]]:
+    if is_scarce_gpu(gpu):
+        return SCARCE_ALLOC_RETRY_S, SCARCE_ALLOC_BACKOFF_S
+    return ALLOC_RETRY_S, (ALLOC_RETRY_WAIT_S,)
+
+
+def offpeak_scheduling_hint(now_utc: datetime | None = None) -> str | None:
+    """Return an informational hint when retrying scarce GPUs during typical US daytime peak hours."""
+    ts = now_utc if now_utc is not None else datetime.now(timezone.utc)
+    if ts.tzinfo is None:
+        ts = ts.replace(tzinfo=timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        local = ts.astimezone(ZoneInfo("America/Los_Angeles"))
+        tz_label = local.tzname() or "PT"
+    except Exception:
+        from datetime import timedelta
+        local = ts.astimezone(timezone(timedelta(hours=-8)))
+        tz_label = "PST"
+    if 8 <= local.hour < 20:
+        return (
+            f"Hint: peak US daytime hours ({local:%H:%M} {tz_label} / {ts:%H:%M} UTC); "
+            "A100/G4 availability is typically better off-peak (00:00-07:00 PT / 08:00-15:00 UTC)."
+        )
+    return None
+
+
+def probe_phantom_session(colab_bin: str, session: str) -> tuple[bool, int | None]:
+    """Inspect `colab sessions` for an exact phantom remnant matching `session`.
+
+    Returns `(exact_match, active_count)`. Never stops anything itself; `active_count` is None
+    when the session query fails or times out.
+    """
+    try:
+        proc = run_cmd([colab_bin, "sessions"], check=False, capture=True, timeout=30)
+    except (OSError, TimeoutError, subprocess.TimeoutExpired):
+        return False, None
+    if proc.returncode != 0:
+        return False, None
+    out = (proc.stdout or "") + "\n" + (proc.stderr or "")
+    lower = out.lower()
+    if "no active" in lower or "0 active" in lower:
+        return False, 0
+    matched = bool(re.search(rf"(?:^|\s|\[){re.escape(session)}(?:\s|\]|$)", out, flags=re.MULTILINE))
+    active_count = sum(
+        1
+        for raw in out.splitlines()
+        if (line := raw.strip())
+        and not line.lower().startswith("[colab]")
+        and not line.lower().startswith("active sessions")
+    )
+    return matched, active_count
+
+
+def _apply_jitter(wait_s: float, *, rng) -> int:
+    if ALLOC_JITTER_FRAC <= 0 or rng is None:
+        return int(round(wait_s))
+    factor = 1.0 + rng.uniform(-ALLOC_JITTER_FRAC, ALLOC_JITTER_FRAC)
+    return max(30, int(round(wait_s * factor)))
+
+
+def allocate_with_retry(
+    cmd: list[str],
+    *,
+    gpu: str | None = None,
+    colab_bin: str | None = None,
+    session: str | None = None,
+    sleep=time.sleep,
+    clock=time.monotonic,
+    rng=None,
+    now_utc: datetime | None = None,
+) -> None:
+    scarce = is_scarce_gpu(gpu)
+    retry_window_s, backoff_schedule = alloc_retry_config(gpu)
+    give_up = clock() + retry_window_s
     attempt = 1
+    capacity_attempt = 0
+    hint_printed = False
+    use_rng = rng if rng is not None else (random if (scarce and sleep is time.sleep) else None)
     while True:
         proc = run_cmd(cmd, check=False, capture=True)
         out = (proc.stdout or "") + (proc.stderr or "")
@@ -234,10 +329,43 @@ def allocate_with_retry(cmd: list[str], *, sleep=time.sleep, clock=time.monotoni
         sys.stdout.flush()
         if proc.returncode == 0:
             return
-        if not ALLOC_REFUSED.search(out) or clock() + ALLOC_RETRY_WAIT_S > give_up:
+        if not ALLOC_REFUSED.search(out):
             raise subprocess.CalledProcessError(proc.returncode, cmd, output=proc.stdout, stderr=proc.stderr)
-        print(f"Colab allocation refused (attempt {attempt}); retrying in {ALLOC_RETRY_WAIT_S} s", flush=True)
-        sleep(ALLOC_RETRY_WAIT_S)
+        is_capacity = bool(ALLOC_CAPACITY_REFUSED.search(out))
+        if is_capacity:
+            if scarce and colab_bin and session and ALLOC_PRECONDITION_FAILED.search(out):
+                exact_match, active_count = probe_phantom_session(colab_bin, session)
+                if exact_match:
+                    print(
+                        f"Phantom Colab session {session!r} found on precondition failed; stopping it before retry.",
+                        flush=True,
+                    )
+                    try:
+                        stop_session(colab_bin, session, verify_retries=2)
+                    except Exception as exc:
+                        print(f"WARN: failed to clear phantom session {session!r}: {exc}", file=sys.stderr, flush=True)
+                elif active_count is not None and active_count > 0:
+                    print(
+                        f"Colab sessions check: {active_count} other active session(s); leaving them untouched.",
+                        flush=True,
+                    )
+                elif active_count == 0:
+                    print("Colab sessions check: 0 active sessions (capacity or cooldown refusal).", flush=True)
+            base_wait = backoff_schedule[min(capacity_attempt, len(backoff_schedule) - 1)]
+            capacity_attempt += 1
+        else:
+            base_wait = ALLOC_TRANSPORT_RETRY_WAIT_S if scarce else ALLOC_RETRY_WAIT_S
+        wait_s = _apply_jitter(base_wait, rng=use_rng) if scarce else int(base_wait)
+        if clock() + wait_s > give_up:
+            raise subprocess.CalledProcessError(proc.returncode, cmd, output=proc.stdout, stderr=proc.stderr)
+        if scarce and not hint_printed:
+            hint = offpeak_scheduling_hint(now_utc)
+            if hint:
+                print(hint, flush=True)
+            hint_printed = True
+        label = f" {gpu.upper()}" if gpu and gpu.lower() != "none" else ""
+        print(f"Colab{label} allocation refused (attempt {attempt}); retrying in {wait_s} s", flush=True)
+        sleep(wait_s)
         attempt += 1
 
 
@@ -257,7 +385,7 @@ def start_session(
             cmd.append("--high-mem")
     elif high_mem:
         cmd.append("--high-mem")
-    allocate_with_retry(cmd)
+    allocate_with_retry(cmd, gpu=gpu, colab_bin=colab_bin, session=session)
     # Mark session allocated IMMEDIATELY after `colab new` succeeds, BEFORE drivemount can raise.
     if on_allocated is not None:
         on_allocated(session)

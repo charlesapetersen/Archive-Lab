@@ -156,6 +156,112 @@ raise SystemExit(0)
         self.assertEqual(rc.call_count, 3)
         self.assertEqual(len(sleeps), 2)
 
+    def test_scarce_gpu_uses_adaptive_backoff_while_l4_t4_stay_flat(self) -> None:
+        from datetime import datetime, timezone
+
+        refused = subprocess.CompletedProcess([], 1, "[colab] Backend returned HTTP 503.\n", "")
+        ssl_err = subprocess.CompletedProcess([], 1, "", "SSLError: UNEXPECTED_EOF_WHILE_READING\n")
+        ok = subprocess.CompletedProcess([], 0, "[colab] Session READY.\n", "")
+
+        for gpu in ("L4", "T4", "none"):
+            sleeps: list[float] = []
+            with patch.object(colab_cli_run, "run_cmd", side_effect=[refused, refused, refused, ok]):
+                colab_cli_run.allocate_with_retry(["colab", "new"], gpu=gpu, sleep=sleeps.append, clock=lambda: 0.0)
+            self.assertEqual(sleeps, [120, 120, 120], f"{gpu} must keep flat 120s polling")
+
+        offpeak = datetime(2026, 12, 19, 10, 0, tzinfo=timezone.utc)  # 02:00 PST
+        for gpu in ("A100", "G4", "H100"):
+            sleeps = []
+            with (
+                patch.object(colab_cli_run, "SCARCE_ALLOC_RETRY_S", 10000),
+                patch.object(colab_cli_run, "run_cmd", side_effect=[refused, ssl_err, refused, refused, refused, refused, refused, ok]),
+            ):
+                colab_cli_run.allocate_with_retry(
+                    ["colab", "new"], gpu=gpu, sleep=sleeps.append, clock=lambda: 0.0, now_utc=offpeak,
+                )
+            self.assertEqual(sleeps, [180, 60, 300, 480, 600, 900, 900], f"{gpu} adaptive backoff mismatch")
+
+    def test_scarce_gpu_precondition_failed_phantom_session_check_never_stops_other_sessions(self) -> None:
+        from datetime import datetime, timezone
+
+        precond = subprocess.CompletedProcess([], 1, "[colab] Allocation refused (precondition failed).\n", "")
+        ok = subprocess.CompletedProcess([], 0, "[colab] Session READY.\n", "")
+        other_sessions = subprocess.CompletedProcess(
+            [], 0, "[as-l4-pack] m-s-l4 | Hardware: L4\n[as-t4-pack] m-s-t4 | Hardware: T4\n", "",
+        )
+        phantom_sessions = subprocess.CompletedProcess(
+            [], 0, "[as-l4-pack] m-s-l4 | Hardware: L4\n[as-a100-mine] m-s-a100 | Hardware: A100\n", "",
+        )
+        offpeak = datetime(2026, 12, 19, 11, 0, tzinfo=timezone.utc)  # 03:00 PST
+
+        # Only other sessions active -> must NOT call stop_session.
+        buf = io.StringIO()
+        with (
+            patch.object(colab_cli_run, "run_cmd", side_effect=[precond, other_sessions, ok]),
+            patch.object(colab_cli_run, "stop_session") as mock_stop,
+            contextlib.redirect_stdout(buf),
+        ):
+            colab_cli_run.allocate_with_retry(
+                ["colab", "new"], gpu="A100", colab_bin="colab", session="as-a100-mine",
+                sleep=lambda _: None, clock=lambda: 0.0, now_utc=offpeak,
+            )
+        mock_stop.assert_not_called()
+        self.assertIn("2 other active session(s); leaving them untouched.", buf.getvalue())
+
+        # Exact matching phantom session -> stop ONLY that exact session.
+        buf2 = io.StringIO()
+        with (
+            patch.object(colab_cli_run, "run_cmd", side_effect=[precond, phantom_sessions, ok]),
+            patch.object(colab_cli_run, "stop_session", return_value=True) as mock_stop2,
+            contextlib.redirect_stdout(buf2),
+        ):
+            colab_cli_run.allocate_with_retry(
+                ["colab", "new"], gpu="A100", colab_bin="colab", session="as-a100-mine",
+                sleep=lambda _: None, clock=lambda: 0.0, now_utc=offpeak,
+            )
+        mock_stop2.assert_called_once_with("colab", "as-a100-mine", verify_retries=2)
+        self.assertIn("Phantom Colab session 'as-a100-mine' found", buf2.getvalue())
+
+        # Query failure -> conservative, never stop anything.
+        failed_sessions = subprocess.CompletedProcess([], 1, "", "backend error\n")
+        with (
+            patch.object(colab_cli_run, "run_cmd", side_effect=[precond, failed_sessions, ok]),
+            patch.object(colab_cli_run, "stop_session") as mock_stop3,
+        ):
+            colab_cli_run.allocate_with_retry(
+                ["colab", "new"], gpu="G4", colab_bin="colab", session="as-g4-mine",
+                sleep=lambda _: None, clock=lambda: 0.0, now_utc=offpeak,
+            )
+        mock_stop3.assert_not_called()
+
+    def test_offpeak_scheduling_hint_and_jitter(self) -> None:
+        from datetime import datetime, timezone
+        import random
+
+        peak_utc = datetime(2026, 12, 19, 20, 0, tzinfo=timezone.utc)    # 12:00 PST (peak)
+        offpeak_utc = datetime(2026, 12, 19, 11, 0, tzinfo=timezone.utc) # 03:00 PST (off-peak)
+        hint = colab_cli_run.offpeak_scheduling_hint(peak_utc)
+        self.assertIsNotNone(hint)
+        self.assertIn("00:00-07:00 PT", hint or "")
+        self.assertIsNone(colab_cli_run.offpeak_scheduling_hint(offpeak_utc))
+
+        refused = subprocess.CompletedProcess([], 1, "[colab] Backend returned HTTP 503.\n", "")
+        ok = subprocess.CompletedProcess([], 0, "[colab] Session READY.\n", "")
+        sleeps: list[float] = []
+        buf = io.StringIO()
+        with (
+            patch.object(colab_cli_run, "run_cmd", side_effect=[refused, refused, ok]),
+            contextlib.redirect_stdout(buf),
+        ):
+            colab_cli_run.allocate_with_retry(
+                ["colab", "new"], gpu="A100", sleep=sleeps.append, clock=lambda: 0.0,
+                rng=random.Random(7), now_utc=peak_utc,
+            )
+        self.assertEqual(len(sleeps), 2)
+        self.assertTrue(int(180 * 0.85) <= sleeps[0] <= int(180 * 1.15) + 1, sleeps)
+        self.assertTrue(int(300 * 0.85) <= sleeps[1] <= int(300 * 1.15) + 1, sleeps)
+        self.assertEqual(buf.getvalue().count("Hint: peak US daytime hours"), 1)
+
     def test_stop_runs_even_on_remote_failure(self) -> None:
         self._write_stub(usage_rc=0, exec_fail_on="run_pack_remote.py")
         r = self._run("run", "demo-pack", "--gpu", "L4", "--dest", str(self.dest))
