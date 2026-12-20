@@ -1,0 +1,69 @@
+{
+  "report": "bench-corpus/ext-b39-lo-e23-20261218.md",
+  "pack_name": "b39-lo-e23-20261218",
+  "candidate": "lightonocr3-4b",
+  "model": "lightonai/LightOnOCR-3-4B",
+  "revision": "b71010f095dc3735de7ee6b9969bff8f8f50b39a",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab L4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "input_manifest_sha256": "7ec169808f2b6f3ee3adcdba1fe13e2defa3e2724db352c5e6d93fc59c807664",
+  "timing": {
+    "pages": 31,
+    "load_seconds": 334.9,
+    "wall_seconds": 133.4,
+    "counts": {
+      "ok": 31,
+      "cap": 0,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "E23",
+      "reader": "LightOnOCR-3-4B (Colab L4)",
+      "setting": "vLLM greedy, L4, 8192 max tokens",
+      "pages": 31,
+      "with_text": 31,
+      "nes": 0.9772824118118599,
+      "word_f1": 0.9172643858871037,
+      "chars_read": 38685,
+      "truth_chars": 38968,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9733731201503637,
+        0.9806890177957643
+      ],
+      "word_f1_ci95": [
+        0.9055123298386591,
+        0.9275566825649575
+      ],
+      "median_nes": 0.9801110083256244,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9772824118118599,
+      "non_cap_word_f1": 0.9172643858871037,
+      "wall_seconds": 163.15,
+      "report": "bench-corpus/ext-b39-lo-e23-20261218.md"
+    }
+  ]
+}
