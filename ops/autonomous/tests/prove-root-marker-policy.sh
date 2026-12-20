@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory(prefix='root-marker-policy-') as tmp:
     repo.mkdir()
     subprocess.run(['git', 'init', '-q', str(repo)], check=True)
     targets = re.search(r'TARGETS=\((.*?)\n\)', checker.read_text(), re.S).group(1)
-    for name in shlex.split(targets):
+    for name in [*shlex.split(targets), 'ops/agent/hooks.py']:
         original = source / name
         if original.is_file():
             target = repo / name
@@ -95,4 +95,11 @@ with tempfile.TemporaryDirectory(prefix='root-marker-policy-') as tmp:
     access.write_text(original + '\nThe old Dec 25 cutoff was superseded by the 20x plan.\n')
     run(0, 'a line that says the cutoff was superseded passes', 'no-stale-dec25-colab-cutoff')
     access.write_text(original)
+
+    hooks = repo / 'ops/agent/hooks.py'
+    original = hooks.read_text()
+    hooks.write_text(original.replace('ROTATE_TIER_WEIGHTS', 'ROTATE_TIER_OMITTED'))
+    run(1, 'removing ROTATE_TIER_WEIGHTS from hooks.py fails', 'bench-expand-charter')
+    hooks.write_text(original)
+    run(0, 'restoring hooks.py restores green', 'bench-expand-charter')
 PY

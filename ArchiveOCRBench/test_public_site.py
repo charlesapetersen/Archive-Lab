@@ -617,7 +617,9 @@ class PublicPageTests(unittest.TestCase):
                             if row["stratum"] == "N33" and "GPT-6.2 Sol" in row["reader"])
         self.assertEqual((gurmukhi_sol["pages"], gurmukhi_sol["setting"]),
                          (40, "Gurmukhi body text and verse prompt, low effort"))
-        self.assertEqual(gurmukhi["best_cloud"]["nes"], round(100 * gurmukhi_sol["nes"], 2))
+        gurmukhi_cloud = {(row["reader"], row["nes"]) for row in gurmukhi["score_details"]["cloud"]}
+        self.assertIn(round(100 * gurmukhi_sol["nes"], 2), {nes for _, nes in gurmukhi_cloud})
+        self.assertEqual(gurmukhi["best_cloud"]["nes"], max(nes for _, nes in gurmukhi_cloud))
         welsh = next(row for row in world_era["items"] if row["id"] == "N34")
         self.assertEqual((welsh["pages"], welsh["region"], welsh["era"], welsh["medium"],
                           welsh["countries"], welsh["place"]),

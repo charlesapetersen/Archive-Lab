@@ -18,23 +18,23 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 
 - Filenames and page-kind menus now occupy separate lines. The off-screen VM confirmed that users can open the menu and choose a reader at the minimum window width, including on expanded rows. [S-390 reproduction](../verification/evidence/processor/W50.beta3-h-proc-vm-explore.md#findings). (accepted: fixed by W40.fix-proc-file-row-kind-overlap)
 
-## OPEN (2026-12-19) — Beta 3 audit follow-ups
+## FIXED (2026-12-19) — Beta 3 audit follow-ups
 
-- Scanned PDFs can re-read pages when Resume asks for a new spread decision. Resume can also start other PDFs already queued. W50.beta3-h-scan-resume covers both paths.
-- The audit found that Scanned PDFs bypasses the usual paid-request admission and recording, and offers page-kind reader overrides on macOS 14 and 15 even though classification is unavailable there. W50.beta3-h-scan-spending and W50.beta3-h-scan-kind-availability track verification.
-- A cloud wizard plan can carry over overnight batching or a previous Gemini Medium effort after the user picks a different measured plan. W50.beta3-h-wizard-runtime tracks the apply-to-run checks. See the [Beta 3 audit](../old/W50.beta3-h-proc-audit-2026-12-19.md).
+- Scanned PDFs can re-read pages when Resume asks for a new spread decision. Resume can also start other PDFs already queued. (accepted: fixed by W50.beta3-h-scan-resume)
+- The audit found that Scanned PDFs bypasses the usual paid-request admission and recording, and offers page-kind reader overrides on macOS 14 and 15 even though classification is unavailable there. (accepted: fixed by W50.beta3-h-scan-spending, W50.beta3-h-scan-kind-availability)
+- A cloud wizard plan can carry over overnight batching or a previous Gemini Medium effort after the user picks a different measured plan. See the [Beta 3 audit](../old/W50.beta3-h-proc-audit-2026-12-19.md). (accepted: fixed by W50.beta3-h-wizard-runtime)
 
 ## FIXED (2026-12-19) — OpenRouter text settings and Gemini reader guidance
 
-- Advanced hides the ineffective thinking control for Apple Vision with OpenRouter text judgment. Gemini reader guidance describes printed and handwritten material in plain language. [Verification](../verification/evidence/processor/W49.proc-s382-verify.md).
+- Advanced hides the ineffective thinking control for Apple Vision with OpenRouter text judgment. Gemini reader guidance describes printed and handwritten material in plain language. [Verification](../verification/evidence/processor/W49.proc-s382-verify.md). (accepted: fixed by W49.proc-s382-verify)
 
 ## FIXED (2026-12-19) — Setup Wizard document kinds and Gemini accuracy
 
-- The Setup Wizard keeps document kinds when all pages are assigned to public benchmarks, and a direct Gemini Medium plan enters the comparison with accuracy marked unmeasured. [Verification](../verification/evidence/processor/W49.proc-s380-verify.md).
+- The Setup Wizard keeps document kinds when all pages are assigned to public benchmarks, and a direct Gemini Medium plan enters the comparison with accuracy marked unmeasured. [Verification](../verification/evidence/processor/W49.proc-s380-verify.md). (accepted: fixed by W49.proc-s380-verify)
 
 ## FIXED (2026-12-19) — Scanned PDFs resume and reader setup
 
-- Scanned PDFs offers only inactive journals for resume. Browsing default readers in Setup preserves page-kind overrides until the user commits a reader choice. [Verification](../verification/evidence/processor/W49.proc-s376-verify.md).
+- Scanned PDFs offers only inactive journals for resume. Browsing default readers in Setup preserves page-kind overrides until the user commits a reader choice. [Verification](../verification/evidence/processor/W49.proc-s376-verify.md). (accepted: fixed by W49.proc-s376-verify)
 
 ## FIXED (2026-12-19) — Setup Wizard overstated reading accuracy for unmeasured material
 
@@ -51,9 +51,9 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 ## FIXED (2026-12-19) — OCR language hints, retries and mixed-PDF recovery
 
 - Improve OCR passes the file's resolved recognition languages to Apple Vision along with the Processing settings for recognition speed, confidence, and custom vocabulary. Without a language layer it uses the Processing language setting. [Verification](../verification/evidence/processor/W49.proc-s378-verify.md). (accepted: fixed by W49.proc-s378-verify)
-- A language hint alone keeps image post-correction active when the run enables it. A custom OCR instruction still disables correction for a fresh run.
-- Original reader and automatic busy-reader retries reuse the run's hint, custom instructions and image size. Improve OCR uses the configured custom instructions and resolves the language hint for each file's collection.
-- A resumed mixed-PDF run keeps its saved prompt even if the reader languages have changed in Settings. See W49.proc-s365-verify (S-365–S-367).
+- A language hint alone keeps image post-correction active when the run enables it. A custom OCR instruction still disables correction for a fresh run. (accepted: fixed by W49.proc-s365-verify, S-365)
+- Original reader and automatic busy-reader retries reuse the run's hint, custom instructions and image size. Improve OCR uses the configured custom instructions and resolves the language hint for each file's collection. (accepted: fixed by W49.proc-s365-verify, S-366)
+- A resumed mixed-PDF run keeps its saved prompt even if the reader languages have changed in Settings. (accepted: fixed by W49.proc-s365-verify, S-367)
 
 ## FIXED (2026-12-19) — Standalone thinking-budget test
 
@@ -66,11 +66,11 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 ## FIXED (2026-12-19) — Scanned PDFs offered runs with unavailable readers
 
 - Start, its keyboard shortcut and Retry Failed now stop when a selected reader is unavailable. The warning points to
-  Setup for the default reader and to Options › Reader by page kind for an override.
+  Setup for the default reader and to Options › Reader by page kind for an override. (accepted: fixed by W49.proc-s370-verify, S-370)
 - Making an override the default removes that override. Changing the default again also clears redundant entries
-  saved by older builds, so a hidden override cannot silently return.
+  saved by older builds, so a hidden override cannot silently return. (accepted: fixed by W49.proc-s370-verify, S-371)
 - The open workspace and Setup wizard refresh their reader choices when custom models, the OpenRouter listing or the
-  gateway display name change. [Verification for S-370–S-372](../verification/evidence/processor/W49.proc-s370-verify.md).
+  gateway display name change. [Verification for S-370–S-372](../verification/evidence/processor/W49.proc-s370-verify.md). (accepted: fixed by W49.proc-s370-verify, S-372)
 
 ## FIXED (2026-12-19) — Scanned PDFs resume and overlapping runs
 
@@ -80,9 +80,9 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 
 ## FIXED (2026-12-19) — Scanned PDFs saved incomplete OCR progress
 
-- Cancelling could save a partially recognised Vision page in a searchable PDF's resume journal. Retrying then reused the incomplete text. The in-process reader now checks for cancellation before handing a page to the journal.
-- A failed built-in Vision read could appear as a blank page in a successful export. The file now reports the failed page, keeps earlier completed pages for retry, and publishes only after the read succeeds. A page Vision successfully reads as blank still counts as complete.
-- Per-page-kind Vision reads and the Vision pass that places another reader's text now see the run's cancellation signal. Incomplete line placement is discarded before saving the page for resume. Journals written by older builds may still contain incomplete pages. See W49.proc-s358-verify (S-358–S-360).
+- Cancelling could save a partially recognised Vision page in a searchable PDF's resume journal. Retrying then reused the incomplete text. The in-process reader now checks for cancellation before handing a page to the journal. (accepted: fixed by W49.proc-s358-verify, S-358)
+- A failed built-in Vision read could appear as a blank page in a successful export. The file now reports the failed page, keeps earlier completed pages for retry, and publishes only after the read succeeds. A page Vision successfully reads as blank still counts as complete. (accepted: fixed by W49.proc-s358-verify, S-359)
+- Per-page-kind Vision reads and the Vision pass that places another reader's text now see the run's cancellation signal. Incomplete line placement is discarded before saving the page for resume. Journals written by older builds may still contain incomplete pages. (accepted: fixed by W49.proc-s358-verify, S-360)
 
 ## DEFERRED TO 2.0 (2026-12-18) — Scanned PDFs mode: rotated-page annotations and direct Zotero library sweep
 
