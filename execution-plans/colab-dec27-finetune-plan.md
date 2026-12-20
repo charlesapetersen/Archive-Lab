@@ -2,6 +2,8 @@
 
 > **Updated 2026-12-17 (20x plan & tracker re-sync):** The original `2026-12-27` / `489.40 CU` cutoff below was superseded on **2026-12-16** by the Colab 20x plan (**`~2,505 CU` live as of 2026-12-17 08:23 UTC; `2,000 CU` expiring `2027-01-15`**). Pre-upgrade `~529 CU` is consumed first. Remaining finite plan caps total **`287.41 CU`** (`137.41 CU` P1 + `150.00 CU` P2); all active/remaining items are now explicitly tracked in `SUITE_TODO.md` and `.maintenance/AUTONOMOUS_PLAN.md` under a **`350 CU` reserve floor** (standing `W52.bench-lang-script-expand` breadth sweeps must not spend below `350 CU` while P1/P2 remain open).
 
+> **Updated 2026-12-19 (owner decision — drop symbol-stratum gating from 1A):** The owner confirmed dropping `*`/`†`/`‡`/`§` symbol-stratum gating from `1A` localizer v3. On the 268 non-symbol validation strips (144 boxes), `1A-1` 4-bit MLX reached `0.975` F1 (`98.6%` precision, `96.5%` recall, `1/133` HN FP) and Torch reached `0.969` F1 (`99.6%` valid schema). Accordingly: **`1A-2` and `1A-4` (`W52.note-link-vlm-v3-ablate-polish`) are SKIPPED** (saving up to `33.00 CU`), the pass 24 20-strip symbol blind sheet is waived, **`1A-eval` (`W52.note-link-vlm-v3-mac-eval`, `0 CU`) runs first** for a non-symbol head-to-head of `1A-1` vs. frozen `v2`, and **`1A-3` (`W52.note-link-vlm-v3-confirm`, `≤19.50 CU`) is conditional** on `1A-1` materially beating frozen `v2` on non-symbol books.
+
 <!-- plan-manifest
 plan: execution-plans/colab-dec27-finetune-plan.md
 deadline: 2027-01-15
@@ -12,14 +14,14 @@ items:
   - 1A-diag: DONE (2ea3206c2)
   - 1A-data: DONE (absorbed in W52.note-link-colab-1a1-and-1b)
   - 1A-0: DONE (note-link-v3-1a0-gate2.md, 0.42 CU; B13 rescored PASS 5ec61b626)
-  - 1A-1: W52.note-link-colab-1a1-and-1b (IN_FLIGHT)
-  - 1A-2: W52.note-link-vlm-v3-ablate-polish (OPEN, conditional)
-  - 1A-3: W52.note-link-vlm-v3-confirm (OPEN, mandatory)
-  - 1A-4: W52.note-link-vlm-v3-ablate-polish (OPEN, conditional)
-  - 1A-eval: W52.note-link-vlm-v3-mac-eval (OPEN)
+  - 1A-1: DONE (non-symbol 0.975 F1 MLX-4bit; symbol stratum dropped by owner 2026-12-19)
+  - 1A-2: SKIPPED (owner 2026-12-19, symbols dropped; saves up to 19.50 CU)
+  - 1A-3: W52.note-link-vlm-v3-confirm (OPEN, conditional on 0 CU Mac 1A-1 vs v2 head-to-head)
+  - 1A-4: SKIPPED (owner 2026-12-19, symbols dropped; saves up to 13.50 CU)
+  - 1A-eval: W52.note-link-vlm-v3-mac-eval (OPEN, 0 CU Mac non-symbol head-to-head runs before 1A-3)
   - 1B-gate: DONE (TRIGGER)
-  - 1B-0: W52.note-link-colab-1a1-and-1b (QUEUED on Colab L4)
-  - 1B-1: W52.note-link-colab-1a1-and-1b (BLOCKED on 1B-0)
+  - 1B-0: DONE (archival dry-run passed)
+  - 1B-1: W52.note-link-colab-1a1-and-1b (TRAINED 500/500, awaiting W52.note-link-colab-1a1-and-1b-owner-ok)
   - 1B-2: W52.note-link-def-reader-1b2-1b3 (OPEN)
   - 1B-3: W52.note-link-def-reader-1b2-1b3 (OPEN)
   - 1C-1-ArmA: DONE (W52.seg-1c1-mlx-convert-and-gate, 8b3a65f5c; gate failed, kept shipped-c1)
@@ -39,13 +41,13 @@ items:
   - RES: SUPERSEDED (replaced by 350 CU reserve floor)
 -->
 
-| Stage | Status (2026-12-17) | Tracker Tag / Evidence | Est. Cap Remaining |
+| Stage | Status (2026-12-19) | Tracker Tag / Evidence | Est. Cap Remaining |
 |---|---|---|---:|
 | M0 / P0 / 1A-diag / 1A-data / 1A-0 / 1B-gate | DONE | `677bc0362`, `1539386a9`, `2ea3206c2`, `5ec61b626` | 0.00 CU |
-| 1A-1, 1B-0, 1B-1 | IN_FLIGHT / QUEUED | `W52.note-link-colab-1a1-and-1b` | ~25.91 CU |
-| 1A-2 & 1A-4 *(conditional)* | QUEUED | `W52.note-link-vlm-v3-ablate-polish` | ≤33.00 CU |
-| 1A-3 *(mandatory seed 137)* | QUEUED | `W52.note-link-vlm-v3-confirm` | ≤19.50 CU |
-| 1A-eval *(diag-8, Gate 6 sealed)* | QUEUED | `W52.note-link-vlm-v3-mac-eval` | 0.00 CU |
+| 1A-1, 1B-0, 1B-1 | 1A-1 & 1B-0 DONE; 1B-1 trained (owner gate open) | `W52.note-link-colab-1a1-and-1b` | 0.00 CU |
+| 1A-2 & 1A-4 *(conditional)* | SKIPPED *(owner 2026-12-19, symbols dropped)* | `W52.note-link-vlm-v3-ablate-polish` | 0.00 CU |
+| 1A-eval *(0 CU Mac 1A-1 vs v2 non-symbol head-to-head)* | QUEUED *(runs before 1A-3)* | `W52.note-link-vlm-v3-mac-eval` | 0.00 CU |
+| 1A-3 *(conditional seed 137 + non-symbol Gate 6)* | QUEUED *(only if 1A-1 beats v2)* | `W52.note-link-vlm-v3-confirm` | ≤19.50 CU |
 | 1B-2 & 1B-3 *(dual-prompt + seed)* | QUEUED | `W52.note-link-def-reader-1b2-1b3` | ≤29.00 CU |
 | 1C-1 Arm A / Arm B | DONE *(failed)* / SUPERSEDED | `W52.seg-1c1-mlx-convert-and-gate` (`8b3a65f5c`) | 0.00 CU |
 | 1C-2 *(non-Lincoln continuation)* | DONE *(NO-GO)* | `W46.seg-adapt-second-material-colab-pilot` (`1365ddd1a`) | 0.00 CU |
