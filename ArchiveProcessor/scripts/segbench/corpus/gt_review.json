@@ -1272,6 +1272,14 @@
       "sha256": "cb2411abfaf0d8796751db385bbdad378ee2a9d88ce9a1b44e116f0fd824d758",
       "review_evidence": "Twenty-four single-side, visually verified 6th–7th century CE Byzantine/Late Antique Egyptian documentary Greek papyri (24 documentary sides across 23 physical sheets; 218 lines, 6,974 chars) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm37087 and tm43017; exact-date audit excluded tm30792, tm28107, tm28246, tm28106, tm30948, and tm34036. Byte-for-byte reproducible (stage-1 == stage-2). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 2704.73 MB): 0 metadata identifier hits, 0/238 passage hits, 0/99,491 exact image SHA-256 hits, 0/276 intra-draw matches (0 borderline), 0 manifest duplicates, 0/56,160 held-out dev/test perceptual matches (0 borderline), and 100 unrelated generic text hits.",
       "publisher_work": "https://berlpap.smb.museum/"
+    },
+    "L62": {
+      "gt_origin": "external-human-unreviewed",
+      "publisher": "English Wikisource (en.wikisource.org ProofreadPage q4 Validated) + Wikimedia Commons DjVu (Edward Shortland, Maori Religion and Mythology, London: Longmans, Green & Co., 1882)",
+      "url_field": "item_url",
+      "host": "en.wikisource.org",
+      "sha256": "f15e3573e025119a289a8558080bdc5b3c309cf26a3ab9c1918388f33b666c7f",
+      "review_evidence": "22 clean q4-validated Māori/English pages (DjVu leaves 10, 24, 39, 41, 42, 45, 46, 48, 49, 50, 52, 53, 58, 73, 91, 120, 121, 122, 123, 124, 125, 126; 27,900 chars; all q4 Validated last edited by Maile66) from Edward Shortland, Maori Religion and Mythology (London: Longmans, Green & Co., 1882; Wikimedia Commons DjVu SHA-1 128d6e40ade74e4fab845e048c852529008c9c2c, SHA-256 5b108aad1b73b75306c94b881e4db9e968a60adda364d2c8d8d01221d0975e40, public domain, publish_image=false) paired with pinned en.wikisource.org ProofreadPage revisions (CC BY-SA 4.0). Deterministic extraction via l62_maori_shortland.py; NFC-normalized, wst-gap rendered as space, zero <ref>/{{SIC}}/tables, zero LLM edits. Minor verbatim q4 typos retained: p. 10 missing period after 'Christian', p. 49 'spell.' (scan: 'spell,'), p. 124 'ninga' (scan: 'runga'), p. 126 'Whakaro' (scan: 'Whakāro'). Full pinned CHURRO-DS cbeaba69 audit: 0 Maori records, 0 metadata hits, 4 generic text hits, 0/1,049 passage hits, 0/99,491 image-byte hits (incl. full DjVu SHA-256), 0/231 intradraw (1 borderline), 0/51,480 heldout perceptual matches (0 borderline), 0 manifest duplicates. Audited 2026-12-20."
     }
   },
   "readme_sha256": "4861d3e01c75bf2dfc4a7186c8d38917c790a05f8162028932bce65441c5adb0",
@@ -1439,6 +1447,7 @@
     "l60_mamiani_kariri.py": "55790e2dae081bb8e06daaed046f91937235bdb293c458c5db685719b6d04023",
     "l61_mota_codrington.py": "98901c91a5fd47f504484b70ae158b3c39210019846134be05774c5be48c6a0e",
     "n97_berlpap_roman_greek_ostraca.py": "cc0143e9dcf5ab5498d43b22d16abf85beb311349c3797123d7c45f1cce95116",
-    "n96_berlpap_byzantine_greek_papyri.py": "2e4230030980cdd2c381e9f39057768be3ba8497791a5616d358f35e5825a01a"
+    "n96_berlpap_byzantine_greek_papyri.py": "2e4230030980cdd2c381e9f39057768be3ba8497791a5616d358f35e5825a01a",
+    "l62_maori_shortland.py": "ce7c2842e49d5aa0de44c3889736f5ecc07c76263b638d53264337f1331c1ab0"
   }
 }
