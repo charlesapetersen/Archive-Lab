@@ -3891,3 +3891,20 @@ borderline). Exclude Agapet / Agapet13 and any Christian Arabic HTR model traine
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n81_agapet_sa418.py --zip <SA-418.zip> --download --stage <stage> --stratum N81`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-africa-north-sahel-n81-agapet-sa418-freeze.md).
+
+## L53 — *Arte da língua brasílica* (Luís Figueira, S.J., Lisbon, c. 1621 / 1628)
+
+Forty secular printed bilingual Old Tupi (Tupinambá)–Portuguese grammar pages (**26,688** reference characters, draw digest `1cc71602fb0baaf80e700663a27075d097e5e2440a69d6936e492c796d595acc`) from Luís Figueira, S.J.'s *Arte da língua brasílica* (Lisbon: Manoel da Silva, c. 1621 / 1628; Wikimedia Commons `File:Arte_da_língua_brasílica_(circa_1628).pdf`, 198 pages, PDF SHA-256 `f5fe91fc5722ecc8b32cfafb97258f6af9e006818bde812ce8e5c975d018d0a6`, SHA-1 `113727227c78ea957a79f895a23a20d94ad2b2b3`, public domain, `publish_image: false`), paired with pinned Portuguese Wikisource (`pt.wikisource.org`) ProofreadPage `q3` revisions (CC BY-SA 4.0).
+
+- **Selection (40 leaves, `11–180`):** Orthography & letters (`11–13`), nouns/numbers/pronouns (`14, 15, 20`), verb paradigms & conjugations (`25, 31, 35, 40, 45, 50, 55, 61, 65, 70, 75`), possessives/comparatives/reciprocals/verb composition (`80, 85, 90, 95, 100, 102–106, 110, 115`), mood formation, verbals, postpositions, adverbs, and syntax (`120, 125, 130, 135, 140, 146, 150, 155, 160, 170, 180`). Leaves `30, 60, 145` (containing `{{ilegível}}` or `{{reconstruído}}`) were replaced by clean adjacent leaves `31, 61, 146`; front-matter approvals (`7–10`) and closing devotional colophon (`193`) excluded.
+- **Script / language / medium:** `Latn` (historical long-s `ſ`, combining tildes/diacritics), **Old Tupi (Tupinambá) / Portuguese** (`tpn` / `por`), early modern **print** (300 DPI render of 247.2×398.88 pt pocket duodecimo scan).
+- **Tier:** Tier 2 (`external-human-unreviewed`, 40 `q3` Wikisource ProofreadPage revisions, matching `L43`/`N71`/`L48` per `P25-12`).
+- **Deterministic extraction:** Zero residual markup, NFC-normalized; `{{sic}}` and `{{pt}}` retain the printed first argument verbatim. Two independent staging runs produced byte-identical `source-pairs.jsonl` (`stage-1 == stage-2`). Visual spot-check verified pages `11, 31, 75, 102, 150`; minor Wikisource typos and `{{Multicol}}` linearization on `p075` retained verbatim as published.
+- **Geography & cap:** Regional anchor Salvador, Bahia, Brazil (`BR`, `-12.9714° S, -38.5108° W`, GeoNames `3450554`; printed in Lisbon). Non-European Indigenous South American language; South America (`3/3`) and Caribbean (`2/2`) European-language caps untouched.
+- **CHURRO-DS `cbeaba69` audit (`l53-figueira-tupi-churro-audit.json`):** Full streaming audit across all **107 shards / 99,491 rows** (`86` `Portuguese` language records, `93,600` held-out dev/test perceptual pairs, peak RSS `3,500.02` MB): **0** `metadata_identifier_hits`, **11** unrelated `text_identifier_hits` (Portuguese `iforal`, German `dta`, `laliberte`, `impact`), **0/953** `passage_hits`, **0/99,491** exact `image_byte_sha256_hits`, **0/780** `intradraw_matches` (`0` borderline), **0** `manifest_duplicates`, and **0/93,600** `heldout_matches` (`0` borderline).
+- **Local & backup storage:** Kept 40 verified PNG/TXT pairs + `source-pairs.jsonl` in `~/Library/Caches/ArchiveSuiteRehearsal/bench-corpus/extension-v1/kept/L53/` (`45 MB`) and mirrored byte-for-byte to `/Volumes/Archive Test/L53/`.
+- **Renumber note:** Audited as `L52` before `origin/main` claimed `L52` (`c150ac406`, Michel 1885 Kanak–French); renumbered to `L53` with identical 40 image/truth byte pairs.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l53_figueira_tupi.py --pdf <source.pdf> --revisions <revisions.json> --out <stage_dir>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-americas-oceania-l53-figueira-tupi-freeze.md).

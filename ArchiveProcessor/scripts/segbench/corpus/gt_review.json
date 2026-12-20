@@ -1045,9 +1045,17 @@
       "host": "ru.wikisource.org",
       "sha256": "0f43d6d560bd969d303d21c1feef1894620481521fc4c7958845c8aefb285375",
       "review_evidence": "Twenty-eight double-validated contiguous body pages (p005–p032; 1226×1944 px JPEG rendered at 220 dpi from 600 dpi JBIG2 PDF 3342×5294, 61,168 chars, 104 lines) from Русская старина (Russkaya Starina), Vol. 1, nos. 1–6 (St. Petersburg, 1870; 2nd ed., ed. Mikhail Semevsky; pre-reform Russian Cyrillic with footnotes and inline Latin/Greek citations), from ru.wikisource.org Категория:Проверена (ProofreadPage quality level 4, 2–5 distinct human contributors verified per page across 13 contributors, bots excluded; pinned Special:PermanentLink revisions; CC BY-SA 4.0) and Wikimedia Commons / Google Books PDF scan (Public domain). First (pre-reform) branch selected for {{ВАР|old|new}}; intra-page line-wrap hyphens rejoined per ru.wikisource convention; NFC-normalized; 0 PUA/control/replacement chars, 0 leftover templates/markup; visual spot-checks verified p005, p020, and p032 scans and texts. Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 11 Russian language records, 65,520 held-out dev/test perceptual pairs): 0 metadata_identifier_hits, 0/2,484 passage hits, 0/99,491 image SHA-256 hits, 0/378 intra-draw matches (1 borderline), 0 manifest duplicates, 0/65,520 held-out perceptual matches (0 borderline), and 7 unrelated text_identifier_hits (impact, laliberte, newseye-fin, europeana). Exclude CHURRO-3B/CHURRO-DS-trained and Russian Wikisource-trained models."
+    },
+    "L53": {
+      "gt_origin": "external-human-unreviewed",
+      "publisher": "Portuguese Wikisource (pt.wikisource.org) ProofreadPage contributors over Wikimedia Commons File:Arte_da_língua_brasílica_(circa_1628).pdf (Luís Figueira, S.J., Lisbon, c. 1621 / 1628)",
+      "url_field": "reference_url",
+      "host": "pt.wikisource.org",
+      "sha256": "1cc71602fb0baaf80e700663a27075d097e5e2440a69d6936e492c796d595acc",
+      "review_evidence": "Forty secular printed grammar pages (leaves 11–180; 26,688 chars) of Luís Figueira, S.J.'s Arte da língua brasílica (Lisbon: Manoel da Silva, c. 1621 / 1628), paired with pinned q3 ProofreadPage revisions on pt.wikisource.org (40 q3 proofread: 36 Trooper57, 4 Polomo, CC BY-SA 4.0) and rendered at 300 DPI from Wikimedia Commons PDF (SHA-256 f5fe91fc5722ecc8b32cfafb97258f6af9e006818bde812ce8e5c975d018d0a6, publish_image=false). Leaves 30, 60, 145 (containing {{ilegível}}/{{reconstruído}}) replaced by clean adjacent leaves 31, 61, 146. Deterministic extraction with zero residual markup, {{sic}}/{{pt}} retain printed first argument, NFC-normalized; byte-for-byte reproducible (stage-1 == stage-2). Visual spot-check verified pages 11, 31, 75, 102, and 150; minor Wikisource typos and {{Multicol}} linearization on p075 retained verbatim as published. Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 86 Portuguese language records, 93,600 heldout dev/test perceptual pairs, peak RSS 3500.02 MB): 0 metadata hits, 11 unrelated text_identifier_hits, 0/953 passage hits, 0/99,491 exact image SHA-256 hits, 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 0/93,600 heldout matches (0 borderline). Renumbered from L52 after origin/main claimed L52 (c150ac406, Michel 1885)."
     }
   },
-  "readme_sha256": "d5cb0801e4d14f807cb9ee20f84df776431565116ece7bd8cd4c5accf5cdcdd1",
+  "readme_sha256": "9f50e258380d3685ac4af0171a4dfe5aac84bf2d83be509a5d5b5082a5006dae",
   "modules": {
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
     "cells_l4_sheet.py": "62430355c03bbc7376babeae93a84fa65c149fde5dca8e69998f83722811508d",
@@ -1262,6 +1270,7 @@
     "test_src_tapus.py": "6e89a875b7a1cb1301ee387f4663fd4a3e0ae37228e2ecc178ad5e27a9680243",
     "test_src_voc.py": "5e0314874a39e1e09c1a95de0575e6086d75bdf3a3284557327a14d95a3f8596",
     "trocr_lines.py": "6396f0f7fd99dbade707217e6e884fc6d5351b9a25a2cafdc3eb85e136b6d038",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "l53_figueira_tupi.py": "bba32806ded6691c970e89bff877aa9cd6dc17d53895195381dce5377b59ab28"
   }
 }

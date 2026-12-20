@@ -1,0 +1,105 @@
+{
+  "stratum": "L53",
+  "draw_sha256": "1cc71602fb0baaf80e700663a27075d097e5e2440a69d6936e492c796d595acc",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 953,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 11,
+  "text_identifier_samples": [
+    [
+      "dev-00002-of-00003",
+      "iforal",
+      "iforal/foral_de_guarda_1217_2"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iforal",
+      "iforal/foral_de_guarda_1411_8"
+    ],
+    [
+      "test-00002-of-00003",
+      "iforal",
+      "iforal/foral_de_guardao_1380_1"
+    ],
+    [
+      "test-00002-of-00003",
+      "iforal",
+      "iforal/foral_de_guardao_1472_1"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_705"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4471"
+    ],
+    [
+      "train-00043-of-00101",
+      "laliberte",
+      "laliberte/train_566"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/train_731"
+    ],
+    [
+      "train-00058-of-00101",
+      "iforal",
+      "iforal/foral_de_guarda_1222_3"
+    ],
+    [
+      "train-00058-of-00101",
+      "iforal",
+      "iforal/foral_de_mos_1248_2"
+    ],
+    [
+      "train-00067-of-00101",
+      "impact",
+      "impact/00538303"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 780,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 93600,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 3500.02,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "portuguese_language_records": 86,
+  "renumber_note": "Audited as L52 before origin/main claimed L52 (c150ac406, Michel 1885); renumbered to L53 with identical 40 image/truth byte pairs."
+}
