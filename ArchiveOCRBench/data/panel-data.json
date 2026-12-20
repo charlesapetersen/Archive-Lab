@@ -52880,6 +52880,40 @@
     "report": "bench-corpus/ext-n38-hydrogen-20261217.md"
    },
    {
+    "stratum": "N38",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "N38 prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.9852903616441605,
+    "nes_answered": 0.9852903616441605,
+    "median_nes": 0.9873685501425638,
+    "word_f1": 0.9529877384108566,
+    "chrf": 0.981311348723737,
+    "cer": 0.014735045454427092,
+    "nes_ci95": [
+     0.9821032073345517,
+     0.9880258447149479
+    ],
+    "word_f1_ci95": [
+     0.9424003993096143,
+     0.9626070127738044
+    ],
+    "chrf_ci95": [
+     0.9768682921834965,
+     0.9852073352119137
+    ],
+    "chars_read": 57417,
+    "truth_chars": 57368,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 40,
+    "status_counts": {
+     "ok": 40
+    },
+    "report": "bench-corpus/ext-n38-helium-20261220.md"
+   },
+   {
     "stratum": "N39",
     "reader": "GPT-6.2 Sol (Codex subscription)",
     "setting": "Historical Tagalog civic history prompt, low effort",
@@ -52920,6 +52954,40 @@
      "ok": 40
     },
     "report": "bench-corpus/ext-n39-hydrogen-20261217.md"
+   },
+   {
+    "stratum": "N39",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "N39 prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.9724372747855433,
+    "nes_answered": 0.9724372747855433,
+    "median_nes": 0.9723070734396636,
+    "word_f1": 0.8469996771954363,
+    "chrf": 0.915348868935953,
+    "cer": 0.02757123689940638,
+    "nes_ci95": [
+     0.9706226769649343,
+     0.9743082389949235
+    ],
+    "word_f1_ci95": [
+     0.8372125464075996,
+     0.8571402775880473
+    ],
+    "chrf_ci95": [
+     0.9091483200344631,
+     0.9215198456615572
+    ],
+    "chars_read": 44703,
+    "truth_chars": 43800,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 40,
+    "status_counts": {
+     "ok": 40
+    },
+    "report": "bench-corpus/ext-n39-helium-20261220.md"
    },
    {
     "stratum": "N39",
@@ -53055,6 +53123,40 @@
    },
    {
     "stratum": "N41",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.6328458443076511,
+    "nes_answered": 0.6328458443076511,
+    "median_nes": 0.6310112126245847,
+    "word_f1": 0.045924903452793917,
+    "chrf": 0.5416137451593817,
+    "cer": 0.37248405043427324,
+    "nes_ci95": [
+     0.6083622094406026,
+     0.6560534560466974
+    ],
+    "word_f1_ci95": [
+     0.011986531986531986,
+     0.08941491421207445
+    ],
+    "chrf_ci95": [
+     0.5004695250023665,
+     0.5824236540322513
+    ],
+    "chars_read": 7511,
+    "truth_chars": 7278,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 40,
+    "status_counts": {
+     "ok": 40
+    },
+    "report": "bench-corpus/ext-n41-helium-20261220.md"
+   },
+   {
+    "stratum": "N41",
     "reader": "LightOnOCR-3-4B (Colab L4)",
     "setting": "Whole page, no prompt, greedy (8,192 tok cap)",
     "pages": 40,
@@ -53140,6 +53242,40 @@
    },
    {
     "stratum": "N42",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.24017160900934792,
+    "nes_answered": 0.24017160900934792,
+    "median_nes": 0.21815350612818968,
+    "word_f1": 0.09879512737901078,
+    "chrf": 0.08492852596666237,
+    "cer": 1.1288004284854631,
+    "nes_ci95": [
+     0.19599996693975458,
+     0.28570578838734645
+    ],
+    "word_f1_ci95": [
+     0.071370484050012,
+     0.12862098141660877
+    ],
+    "chrf_ci95": [
+     0.06505633760563408,
+     0.1064513280124614
+    ],
+    "chars_read": 18546,
+    "truth_chars": 14490,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 40,
+    "status_counts": {
+     "ok": 40
+    },
+    "report": "bench-corpus/ext-n42-helium-20261220.md"
+   },
+   {
+    "stratum": "N42",
     "reader": "LightOnOCR-3-4B (Colab L4)",
     "setting": "Whole page, no prompt, greedy (8,192 tok cap)",
     "pages": 40,
@@ -53222,6 +53358,40 @@
      "ok": 40
     },
     "report": "bench-corpus/ext-n44-hydrogen-20261217.md"
+   },
+   {
+    "stratum": "N44",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.8985271791418109,
+    "nes_answered": 0.8985271791418109,
+    "median_nes": 0.902993692047844,
+    "word_f1": 0.8389713600460696,
+    "chrf": 0.8757241298109243,
+    "cer": 0.10759841925668767,
+    "nes_ci95": [
+     0.8892759244216176,
+     0.9079067260414474
+    ],
+    "word_f1_ci95": [
+     0.8181121803330639,
+     0.8590268942736395
+    ],
+    "chrf_ci95": [
+     0.8584559159550192,
+     0.8919915168545159
+    ],
+    "chars_read": 23363,
+    "truth_chars": 23291,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 40,
+    "status_counts": {
+     "ok": 40
+    },
+    "report": "bench-corpus/ext-n44-helium-20261220.md"
    },
    {
     "stratum": "N44",
@@ -53449,6 +53619,40 @@
    },
    {
     "stratum": "N48",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.267170683722011,
+    "nes_answered": 0.267170683722011,
+    "median_nes": 0.2206005253104107,
+    "word_f1": 0.018751279401982932,
+    "chrf": 0.17493985919524174,
+    "cer": 0.7473071317896125,
+    "nes_ci95": [
+     0.22901072642557369,
+     0.306337394849911
+    ],
+    "word_f1_ci95": [
+     0.011907521919380097,
+     0.026697750402569064
+    ],
+    "chrf_ci95": [
+     0.1494519245815043,
+     0.20010164573063619
+    ],
+    "chars_read": 32991,
+    "truth_chars": 46347,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 40,
+    "status_counts": {
+     "ok": 40
+    },
+    "report": "bench-corpus/ext-n48-helium-20261220.md"
+   },
+   {
+    "stratum": "N48",
     "reader": "LightOnOCR-3-4B (Colab L4)",
     "setting": "Whole page, no prompt, greedy (8,192 tok cap)",
     "pages": 40,
@@ -53603,6 +53807,40 @@
    },
    {
     "stratum": "N49",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 22,
+    "with_text": 22,
+    "nes": 0.9888251764987004,
+    "nes_answered": 0.9888251764987004,
+    "median_nes": 0.9894508906151147,
+    "word_f1": 0.9792244177404998,
+    "chrf": 0.9839140943241946,
+    "cer": 0.011258779719755831,
+    "nes_ci95": [
+     0.9870513237331331,
+     0.9904281643321992
+    ],
+    "word_f1_ci95": [
+     0.9746136633175975,
+     0.9833911278145973
+    ],
+    "chrf_ci95": [
+     0.9801019842148958,
+     0.9872909186768593
+    ],
+    "chars_read": 27684,
+    "truth_chars": 27654,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 22,
+    "status_counts": {
+     "ok": 22
+    },
+    "report": "bench-corpus/ext-n49-helium-20261220.md"
+   },
+   {
+    "stratum": "N49",
     "reader": "LightOnOCR-3-4B (Colab L4)",
     "setting": "Whole page, no prompt, greedy (8,192 tok cap)",
     "pages": 22,
@@ -53685,6 +53923,40 @@
      "ok": 23
     },
     "report": "bench-corpus/ext-n50-hydrogen-20261217.md"
+   },
+   {
+    "stratum": "N50",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 23,
+    "with_text": 23,
+    "nes": 0.42298750698967824,
+    "nes_answered": 0.42298750698967824,
+    "median_nes": 0.5421348314606742,
+    "word_f1": 0.050513766595181656,
+    "chrf": 0.3864818064066564,
+    "cer": 0.8346175331408566,
+    "nes_ci95": [
+     0.3227640517835048,
+     0.51549774813532
+    ],
+    "word_f1_ci95": [
+     0.023237961548152768,
+     0.08803431680395093
+    ],
+    "chrf_ci95": [
+     0.2772013511381887,
+     0.48669402712759186
+    ],
+    "chars_read": 20978,
+    "truth_chars": 17141,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 23,
+    "status_counts": {
+     "ok": 23
+    },
+    "report": "bench-corpus/ext-n50-helium-20261220.md"
    },
    {
     "stratum": "N50",
@@ -53801,6 +54073,40 @@
    },
    {
     "stratum": "N51",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 22,
+    "with_text": 22,
+    "nes": 0.3816611573154367,
+    "nes_answered": 0.3816611573154367,
+    "median_nes": 0.38875177576837217,
+    "word_f1": 0.2669508649419391,
+    "chrf": 0.29141934702379146,
+    "cer": 0.6474275048008415,
+    "nes_ci95": [
+     0.26076002310656493,
+     0.5006812308748709
+    ],
+    "word_f1_ci95": [
+     0.1792096332677936,
+     0.35459769150237624
+    ],
+    "chrf_ci95": [
+     0.19353254620838398,
+     0.3881132240159124
+    ],
+    "chars_read": 13494,
+    "truth_chars": 16405,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 22,
+    "status_counts": {
+     "ok": 22
+    },
+    "report": "bench-corpus/ext-n51-helium-20261220.md"
+   },
+   {
+    "stratum": "N51",
     "reader": "OvisOCR3 (Colab T4)",
     "setting": "vLLM greedy, 8192 tok, float16",
     "pages": 22,
@@ -53886,6 +54192,40 @@
    },
    {
     "stratum": "N52",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.5523561288035728,
+    "nes_answered": 0.5523561288035728,
+    "median_nes": 0.5983985265195267,
+    "word_f1": 0.1444695693688659,
+    "chrf": 0.4829127260116045,
+    "cer": 0.4872373176846601,
+    "nes_ci95": [
+     0.5097398551895095,
+     0.5884110853468852
+    ],
+    "word_f1_ci95": [
+     0.12826746054171756,
+     0.16174088238821546
+    ],
+    "chrf_ci95": [
+     0.46977645611516916,
+     0.4960513702486244
+    ],
+    "chars_read": 16553,
+    "truth_chars": 16286,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 40,
+    "status_counts": {
+     "ok": 40
+    },
+    "report": "bench-corpus/ext-n52-helium-20261220.md"
+   },
+   {
+    "stratum": "N52",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "vLLM greedy, 8192 tok, float16",
     "pages": 40,
@@ -53945,6 +54285,41 @@
      "ok": 20
     },
     "report": "bench-corpus/ext-n53-hydrogen-20261217.md"
+   },
+   {
+    "stratum": "N53",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 20,
+    "with_text": 19,
+    "nes": 0.7156734885375867,
+    "nes_answered": 0.7533405142500913,
+    "median_nes": 0.8648001877979369,
+    "word_f1": 0.5822484229840503,
+    "chrf": 0.6416529763249176,
+    "cer": 0.29695384074028985,
+    "nes_ci95": [
+     0.5815239205204314,
+     0.8306776116969461
+    ],
+    "word_f1_ci95": [
+     0.4638332264015199,
+     0.6859470649012893
+    ],
+    "chrf_ci95": [
+     0.5297802032040816,
+     0.7372915620699899
+    ],
+    "chars_read": 20298,
+    "truth_chars": 20536,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 19,
+    "status_counts": {
+     "ok": 19,
+     "copyright_refusal": 1
+    },
+    "report": "bench-corpus/ext-n53-helium-20261220.md"
    },
    {
     "stratum": "N53",
@@ -54009,6 +54384,40 @@
     "report": "bench-corpus/ext-n54-hydrogen-20261218.md"
    },
    {
+    "stratum": "N54",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.6568764254227417,
+    "nes_answered": 0.6568764254227417,
+    "median_nes": 0.6539284999808459,
+    "word_f1": 0.3968502030073532,
+    "chrf": 0.549974705159546,
+    "cer": 0.4437136545446389,
+    "nes_ci95": [
+     0.6481670695019006,
+     0.6660745602034684
+    ],
+    "word_f1_ci95": [
+     0.3617412260150699,
+     0.4334910161628242
+    ],
+    "chrf_ci95": [
+     0.524359022009682,
+     0.5766731108127312
+    ],
+    "chars_read": 32702,
+    "truth_chars": 25071,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 40,
+    "status_counts": {
+     "ok": 40
+    },
+    "report": "bench-corpus/ext-n54-helium-20261220.md"
+   },
+   {
     "stratum": "N55",
     "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
     "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
@@ -54042,6 +54451,40 @@
      "empty": 1
     },
     "report": "bench-corpus/ext-n55-hydrogen-20261218.md"
+   },
+   {
+    "stratum": "N55",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 22,
+    "with_text": 22,
+    "nes": 0.30396157276713737,
+    "nes_answered": 0.30396157276713737,
+    "median_nes": 0.14187337030892766,
+    "word_f1": 0.25344960129347943,
+    "chrf": 0.23226428384840972,
+    "cer": 0.771856565057783,
+    "nes_ci95": [
+     0.19036960385964466,
+     0.42386109769715397
+    ],
+    "word_f1_ci95": [
+     0.16390497872741155,
+     0.34709199352704606
+    ],
+    "chrf_ci95": [
+     0.13773543721068246,
+     0.332603485907699
+    ],
+    "chars_read": 38502,
+    "truth_chars": 47458,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 22,
+    "status_counts": {
+     "ok": 22
+    },
+    "report": "bench-corpus/ext-n55-helium-20261220.md"
    },
    {
     "stratum": "N55",
@@ -54107,6 +54550,40 @@
    },
    {
     "stratum": "N56",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.9009889573922589,
+    "nes_answered": 0.9009889573922589,
+    "median_nes": 0.9211200407558142,
+    "word_f1": 0.9259396741721995,
+    "chrf": 0.9288853098109657,
+    "cer": 0.1030835225132792,
+    "nes_ci95": [
+     0.877107089338587,
+     0.9216727654617182
+    ],
+    "word_f1_ci95": [
+     0.9142726441544496,
+     0.936591808830059
+    ],
+    "chrf_ci95": [
+     0.9190723553017587,
+     0.9381269164760345
+    ],
+    "chars_read": 27141,
+    "truth_chars": 26269,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 40,
+    "status_counts": {
+     "ok": 40
+    },
+    "report": "bench-corpus/ext-n56-helium-20261220.md"
+   },
+   {
+    "stratum": "N56",
     "reader": "LightOnOCR-3-4B (Colab L4)",
     "setting": "Whole page, no prompt, greedy (8,192 tok cap)",
     "pages": 40,
@@ -54166,6 +54643,40 @@
      "ok": 21
     },
     "report": "bench-corpus/ext-n57-hydrogen-20261218.md"
+   },
+   {
+    "stratum": "N57",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 21,
+    "with_text": 21,
+    "nes": 0.2129788092199438,
+    "nes_answered": 0.2129788092199438,
+    "median_nes": 0.0641025641025641,
+    "word_f1": 0.07423770971765704,
+    "chrf": 0.1790795394779982,
+    "cer": 1.4125620406647967,
+    "nes_ci95": [
+     0.12010632431797792,
+     0.31988946182087125
+    ],
+    "word_f1_ci95": [
+     0.04480471805456547,
+     0.1057645054523864
+    ],
+    "chrf_ci95": [
+     0.0849349803689052,
+     0.28692239663211505
+    ],
+    "chars_read": 6230,
+    "truth_chars": 4574,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 21,
+    "status_counts": {
+     "ok": 21
+    },
+    "report": "bench-corpus/ext-n57-helium-20261220.md"
    },
    {
     "stratum": "N57",
@@ -54231,6 +54742,40 @@
    },
    {
     "stratum": "N58",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.8268536706745456,
+    "nes_answered": 0.8268536706745456,
+    "median_nes": 0.826938061660052,
+    "word_f1": 0.661749139730281,
+    "chrf": 0.6830573162641153,
+    "cer": 0.17423294317187077,
+    "nes_ci95": [
+     0.8098849683737146,
+     0.8434918273842105
+    ],
+    "word_f1_ci95": [
+     0.6190462215849968,
+     0.7027641170131741
+    ],
+    "chrf_ci95": [
+     0.6519745335558049,
+     0.7128774295112976
+    ],
+    "chars_read": 38359,
+    "truth_chars": 40241,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 40,
+    "status_counts": {
+     "ok": 40
+    },
+    "report": "bench-corpus/ext-n58-helium-20261220.md"
+   },
+   {
+    "stratum": "N58",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "vLLM greedy, T4 Std, 8192 max",
     "pages": 40,
@@ -54290,6 +54835,40 @@
      "ok": 21
     },
     "report": "bench-corpus/ext-n59-hydrogen-20261218.md"
+   },
+   {
+    "stratum": "N59",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 21,
+    "with_text": 21,
+    "nes": 0.27854631814513164,
+    "nes_answered": 0.27854631814513164,
+    "median_nes": 0.23076923076923073,
+    "word_f1": 0.2335596245283385,
+    "chrf": 0.2268717642241665,
+    "cer": 0.736724673820765,
+    "nes_ci95": [
+     0.16706597499447823,
+     0.3965056965691425
+    ],
+    "word_f1_ci95": [
+     0.1308824771885893,
+     0.3454182896294933
+    ],
+    "chrf_ci95": [
+     0.12547631489558522,
+     0.3363843965127925
+    ],
+    "chars_read": 5335,
+    "truth_chars": 7848,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 21,
+    "status_counts": {
+     "ok": 21
+    },
+    "report": "bench-corpus/ext-n59-helium-20261220.md"
    },
    {
     "stratum": "N59",
@@ -54353,6 +54932,41 @@
      "ok": 20
     },
     "report": "bench-corpus/ext-n60-hydrogen-20261218.md"
+   },
+   {
+    "stratum": "N60",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 21,
+    "with_text": 20,
+    "nes": 0.8722314214927522,
+    "nes_answered": 0.9158429925673899,
+    "median_nes": 0.9301310043668123,
+    "word_f1": 0.8645759421062215,
+    "chrf": 0.892496626567132,
+    "cer": 0.13297300456460995,
+    "nes_ci95": [
+     0.7706211112515876,
+     0.9400552368052157
+    ],
+    "word_f1_ci95": [
+     0.7659135074683755,
+     0.9282930738537187
+    ],
+    "chrf_ci95": [
+     0.7981615053210253,
+     0.9454638546705003
+    ],
+    "chars_read": 14395,
+    "truth_chars": 15019,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 20,
+    "status_counts": {
+     "copyright_refusal": 1,
+     "ok": 20
+    },
+    "report": "bench-corpus/ext-n60-helium-20261220.md"
    },
    {
     "stratum": "N60",
@@ -55277,6 +55891,40 @@
    },
    {
     "stratum": "N7",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 23,
+    "with_text": 23,
+    "nes": 0.9417176014931488,
+    "nes_answered": 0.9417176014931488,
+    "median_nes": 0.9435215946843853,
+    "word_f1": 0.9846876235303894,
+    "chrf": 0.9541309943398647,
+    "cer": 0.061092641651132824,
+    "nes_ci95": [
+     0.938066835471939,
+     0.945038987072601
+    ],
+    "word_f1_ci95": [
+     0.9815979451537454,
+     0.9877700441907177
+    ],
+    "chrf_ci95": [
+     0.943222360458468,
+     0.9647596116928988
+    ],
+    "chars_read": 5702,
+    "truth_chars": 5659,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 23,
+    "status_counts": {
+     "ok": 23
+    },
+    "report": "bench-corpus/ext-n7-helium-20261220.md"
+   },
+   {
+    "stratum": "N7",
     "reader": "LightOnOCR-3-4B (Colab L4)",
     "setting": "Whole page, no prompt, greedy (8,192 tok cap)",
     "pages": 23,
@@ -56150,6 +56798,40 @@
    },
    {
     "stratum": "N8",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 37,
+    "with_text": 37,
+    "nes": 0.9156250871250009,
+    "nes_answered": 0.9156250871250009,
+    "median_nes": 0.9382940108892922,
+    "word_f1": 0.8066627308365032,
+    "chrf": 0.8489721884391499,
+    "cer": 0.0847303161560898,
+    "nes_ci95": [
+     0.8575763374245093,
+     0.9498251931019929
+    ],
+    "word_f1_ci95": [
+     0.7449938481511001,
+     0.8548123434437425
+    ],
+    "chrf_ci95": [
+     0.7881145169658345,
+     0.8910276746094907
+    ],
+    "chars_read": 45412,
+    "truth_chars": 47493,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 37,
+    "status_counts": {
+     "ok": 37
+    },
+    "report": "bench-corpus/ext-n8-helium-20261220.md"
+   },
+   {
+    "stratum": "N8",
     "reader": "LightOnOCR-3-4B (Colab L4)",
     "setting": "Whole page, no prompt, greedy (8,192 tok cap)",
     "pages": 37,
@@ -56923,6 +57605,75 @@
      "ok": 38
     },
     "report": "bench-corpus/ext-n88-helium-20261219.md"
+   },
+   {
+    "stratum": "N89",
+    "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 40,
+    "with_text": 38,
+    "nes": 0.9122175665030923,
+    "nes_answered": 0.9602290173716761,
+    "median_nes": 0.9631329454858867,
+    "word_f1": 0.8518437397120682,
+    "chrf": 0.9037820277554325,
+    "cer": 0.08850831563301409,
+    "nes_ci95": [
+     0.8389737450934664,
+     0.9624027468952081
+    ],
+    "word_f1_ci95": [
+     0.7815558804871767,
+     0.9025386278138503
+    ],
+    "chrf_ci95": [
+     0.8309055898056412,
+     0.9542135116743824
+    ],
+    "chars_read": 61149,
+    "truth_chars": 63286,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 38,
+    "status_counts": {
+     "ok": 38,
+     "empty": 2
+    },
+    "report": "bench-corpus/ext-n89-hydrogen-20261220.md"
+   },
+   {
+    "stratum": "N89",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.9595528438541068,
+    "nes_answered": 0.9595528438541068,
+    "median_nes": 0.961764705882353,
+    "word_f1": 0.897088339221136,
+    "chrf": 0.9507605303887934,
+    "cer": 0.04125497619517466,
+    "nes_ci95": [
+     0.9546231151712621,
+     0.9642014328043225
+    ],
+    "word_f1_ci95": [
+     0.8853249977255557,
+     0.908547602450836
+    ],
+    "chrf_ci95": [
+     0.944553045274732,
+     0.9566695483333886
+    ],
+    "chars_read": 64181,
+    "truth_chars": 63286,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 40,
+    "status_counts": {
+     "ok": 40
+    },
+    "report": "bench-corpus/ext-n89-helium-20261220.md"
    },
    {
     "stratum": "N9",
@@ -95312,6 +96063,18 @@
      "score_details": {
       "cloud": [
        {
+        "nes": 94.17,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 94.17,
+        "answered_pages": 23,
+        "refused_pages": 0,
+        "pages_scored": 23,
+        "completion": 1.0,
+        "metric": "answered"
+       },
+       {
         "nes": 95.22,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
         "scope": "stratum",
@@ -95509,6 +96272,18 @@
         "reader": "GPT-6.2 Sol (Codex subscription)",
         "scope": "stratum",
         "parent_stratum": null
+       },
+       {
+        "nes": 91.56,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 91.56,
+        "answered_pages": 37,
+        "refused_pages": 0,
+        "pages_scored": 37,
+        "completion": 1.0,
+        "metric": "answered"
        },
        {
         "nes": 93.39,
@@ -101958,11 +102733,11 @@
      "x": 688.25,
      "y": 227.03,
      "best_cloud": {
-      "nes": 98.48,
-      "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+      "nes": 98.53,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 98.48,
+      "nes_strict": 98.53,
       "answered_pages": 40,
       "refused_pages": 0,
       "pages_scored": 40,
@@ -101979,6 +102754,18 @@
         "reader": "GPT-6.2 Sol (Codex subscription)",
         "scope": "stratum",
         "parent_stratum": null
+       },
+       {
+        "nes": 98.53,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 98.53,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "answered"
        },
        {
         "nes": 98.48,
@@ -102065,6 +102852,18 @@
         "reader": "GPT-6.2 Sol (Codex subscription)",
         "scope": "stratum",
         "parent_stratum": null
+       },
+       {
+        "nes": 97.24,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 97.24,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "answered"
        },
        {
         "nes": 97.05,
@@ -102455,11 +103254,11 @@
      "x": 529.88,
      "y": 150.78,
      "best_cloud": {
-      "nes": 85.61,
-      "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+      "nes": 89.85,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 85.61,
+      "nes_strict": 89.85,
       "answered_pages": 40,
       "refused_pages": 0,
       "pages_scored": 40,
@@ -102481,6 +103280,18 @@
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
+       {
+        "nes": 89.85,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 89.85,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "answered"
+       },
        {
         "nes": 85.61,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
@@ -102516,7 +103327,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 14.88,
+     "cloud_local_gap": 19.12,
      "verdict": "cloud_leads",
      "note": "Forty pages of the 1962 Benghazi edition of A\u1e25mad Raf\u012bq al-Mahdaw\u012b\u2019s poems from his years in Turkey, 1925\u20131946, with their printed footnotes. The references are Arabic Wikisource pages validated by a second contributor.",
      "source_links": [
@@ -102903,6 +103714,18 @@
      "score_details": {
       "cloud": [
        {
+        "nes": 98.88,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 98.88,
+        "answered_pages": 22,
+        "refused_pages": 0,
+        "pages_scored": 22,
+        "completion": 1.0,
+        "metric": "answered"
+       },
+       {
         "nes": 99.43,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
         "scope": "stratum",
@@ -103174,6 +103997,18 @@
      "score_details": {
       "cloud": [
        {
+        "nes": 42.3,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 42.3,
+        "answered_pages": 23,
+        "refused_pages": 0,
+        "pages_scored": 23,
+        "completion": 1.0,
+        "metric": "answered"
+       },
+       {
         "nes": 78.06,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
         "scope": "stratum",
@@ -103374,6 +104209,18 @@
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
+       {
+        "nes": 38.17,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 38.17,
+        "answered_pages": 22,
+        "refused_pages": 0,
+        "pages_scored": 22,
+        "completion": 1.0,
+        "metric": "answered"
+       },
        {
         "nes": 58.41,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
@@ -103641,6 +104488,18 @@
      "score_details": {
       "cloud": [
        {
+        "nes": 55.24,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 55.24,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "answered"
+       },
+       {
         "nes": 69.74,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
         "scope": "stratum",
@@ -103741,6 +104600,18 @@
      "score_details": {
       "cloud": [
        {
+        "nes": 75.33,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 71.57,
+        "answered_pages": 19,
+        "refused_pages": 1,
+        "pages_scored": 20,
+        "completion": 0.95,
+        "metric": "answered"
+       },
+       {
         "nes": 75.8,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
         "scope": "stratum",
@@ -103827,11 +104698,11 @@
      "x": 751.42,
      "y": 244.1,
      "best_cloud": {
-      "nes": 65.65,
-      "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+      "nes": 65.69,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 65.65,
+      "nes_strict": 65.69,
       "answered_pages": 40,
       "refused_pages": 0,
       "pages_scored": 40,
@@ -103843,6 +104714,18 @@
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
+       {
+        "nes": 65.69,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 65.69,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "answered"
+       },
        {
         "nes": 65.65,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
@@ -104085,6 +104968,18 @@
      "score_details": {
       "cloud": [
        {
+        "nes": 30.4,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 30.4,
+        "answered_pages": 22,
+        "refused_pages": 0,
+        "pages_scored": 22,
+        "completion": 1.0,
+        "metric": "answered"
+       },
+       {
         "nes": 43.65,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
         "scope": "stratum",
@@ -104265,6 +105160,18 @@
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
+       {
+        "nes": 90.1,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 90.1,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "answered"
+       },
        {
         "nes": 90.48,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
@@ -104648,11 +105555,11 @@
      "x": 557.91,
      "y": 158.83,
      "best_cloud": {
-      "nes": 11.2,
-      "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+      "nes": 21.3,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 11.2,
+      "nes_strict": 21.3,
       "answered_pages": 21,
       "refused_pages": 0,
       "pages_scored": 21,
@@ -104669,6 +105576,18 @@
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
+       {
+        "nes": 21.3,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 21.3,
+        "answered_pages": 21,
+        "refused_pages": 0,
+        "pages_scored": 21,
+        "completion": 1.0,
+        "metric": "answered"
+       },
        {
         "nes": 11.2,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
@@ -104692,7 +105611,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 5.79,
+     "cloud_local_gap": 15.89,
      "verdict": "both_struggle",
      "note": "Twenty-one 3rd-century BCE Ptolemaic Greek documentary papyri (letters, accounts, memoranda) from the Zenon archive at Philadelphia in the Fayum, Egypt, from the D-Scribes Ground-Truthed Data Set of Zenon Papyri (Marthot-Santaniello & Hodel; Zenodo 6565706, CC BY 4.0). First Pre-0 BCE stratum; diplomatic original-script Greek Unicode without editorial restorations. CHURRO-DS draws on Zenon papyri, so CHURRO-trained and D-Scribes Zenon-trained models are excluded here.",
      "source_links": [
@@ -104843,6 +105762,18 @@
      "score_details": {
       "cloud": [
        {
+        "nes": 82.69,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 82.69,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "answered"
+       },
+       {
         "nes": 83.44,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
         "scope": "stratum",
@@ -104946,6 +105877,18 @@
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
+       {
+        "nes": 27.85,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 27.85,
+        "answered_pages": 21,
+        "refused_pages": 0,
+        "pages_scored": 21,
+        "completion": 1.0,
+        "metric": "answered"
+       },
        {
         "nes": 31.27,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
@@ -105203,6 +106146,18 @@
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
+       {
+        "nes": 91.58,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 87.22,
+        "answered_pages": 20,
+        "refused_pages": 1,
+        "pages_scored": 21,
+        "completion": 0.9524,
+        "metric": "answered"
+       },
        {
         "nes": 92.51,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
@@ -110937,7 +111892,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1900_present",
@@ -110959,17 +111914,53 @@
      "lat": 18.51957,
      "x": 669.95,
      "y": 191.94,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 96.02,
+      "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 91.22,
+      "answered_pages": 38,
+      "refused_pages": 0,
+      "pages_scored": 40,
+      "completion": 0.95,
+      "metric": "answered"
+     },
      "best_local": null,
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 95.96,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 95.96,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "answered"
+       },
+       {
+        "nes": 96.02,
+        "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 91.22,
+        "answered_pages": 38,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 0.95,
+        "metric": "answered"
+       }
+      ],
       "local": []
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "awaiting_local",
      "note": "Forty double-validated body pages from Govind Chimnaji Bhate, Arthashastrachi Mulatatwe (1910), in historical Marathi Devanagari letterpress. Marathi Wikisource (q4, CC BY-SA 4.0) paired with Wikimedia Commons scans.",
      "source_links": [
       {
@@ -111441,6 +112432,18 @@
      "score_details": {
       "cloud": [
        {
+        "nes": 63.28,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 63.28,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "answered"
+       },
+       {
         "nes": 69.76,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
         "scope": "stratum",
@@ -111543,6 +112546,18 @@
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
+       {
+        "nes": 24.02,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 24.02,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "answered"
+       },
        {
         "nes": 41.18,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
@@ -111839,6 +112854,18 @@
         "parent_stratum": null
        },
        {
+        "nes": 26.72,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 26.72,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "answered"
+       },
+       {
         "nes": 40.16,
         "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
         "scope": "stratum",
@@ -111944,7 +112971,7 @@
     "open_ready": 12,
     "cloud_leads": 36,
     "both_struggle": 37,
-    "awaiting_local": 31,
+    "awaiting_local": 32,
     "awaiting_cloud": 0
    }
   }
