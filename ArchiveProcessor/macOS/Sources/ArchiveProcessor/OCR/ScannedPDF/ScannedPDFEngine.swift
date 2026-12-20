@@ -210,6 +210,11 @@ enum ScannedPDFEngine {
         var destinationSuffix: String? = nil
         /// The approved facing-page spreads to split (`ScannedPDFSpreads`); nil or empty: the pages as they are.
         var spreads: ScannedPDFSpreadPlan? = nil
+        /// Explicit facing-spread review outcome (`keepWhole` vs `split`); nil when detection did not run or failed.
+        var spreadDecision: ScannedPDFSpreadDecision? = nil
+        /// When restoring a saved Keep Whole decision, the source SHA-256 verified during lookup; if the file at
+        /// `source` changes before processing begins, fail instead of bypassing spread detection.
+        var expectedSourceSHA256: String? = nil
         /// Where each page a page reader reads is journalled, so a run that stops resumes at the first unread page
         /// (`ScannedPDFCheckpoint`); nil: no journal.
         var checkpoints: ScannedPDFCheckpointStore? = nil
@@ -309,6 +314,14 @@ enum ScannedPDFEngine {
             var input = Input(url: source, password: password)
             var runNotes: [String] = request.notes
 
+            if let expectedSHA = request.expectedSourceSHA256 {
+                let actualSHA = try await blocking {
+                    try ScannedPDFCheckpointKey.hash(source, isCancelled: { control.isCancelled }).sha256
+                }
+                if actualSHA != expectedSHA {
+                    throw Stop.failed(ScannedPDFSpreads.Failure.pageChanged(0).localizedDescription)
+                }
+            }
             if let plan = request.spreads, !plan.isEmpty {
                 let split = try await splitSpreads(request, plan: plan, control: control)
                 splitWork = split.work
@@ -349,7 +362,9 @@ enum ScannedPDFEngine {
                                                                      readerIdentity: request.readerIdentity,
                                                                      pageKindReaders: request.pageKindReaders,
                                                                      pageKindVersion: request.pageKindVersion,
-                                                                     spreads: request.spreads, rebuild: rebuild,
+                                                                     spreads: request.spreads,
+                                                                     spreadDecision: request.spreadDecision,
+                                                                     rebuild: rebuild,
                                                                      wholeFileRecognition: journalsRecognition))
                 let count = opened.pageCount
                 do {

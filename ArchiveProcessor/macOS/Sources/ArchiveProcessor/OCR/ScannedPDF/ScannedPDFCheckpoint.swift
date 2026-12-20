@@ -1,5 +1,7 @@
 import CryptoKit
 import Foundation
+import PDFKit
+import ProcessorCore
 import VisionOCRKit
 
 // Scanned PDFs mode's mid-book crash-resume (W52.proc-pdf-spreads-and-resume; plan `execution-plans/scanned-pdf-mode.md`
@@ -38,6 +40,14 @@ struct ScannedPDFRecognisedPage: Codable, Sendable {
     let recognition: Data
 }
 
+/// Explicit outcome of facing-spread review for a run with `splitFacingSpreads` enabled (S-385).
+/// Kept distinct from `nil` (spread detection failed) so a transient detection failure never suppresses spread review
+/// on a later run.
+enum ScannedPDFSpreadDecision: String, Codable, Equatable, Sendable {
+    case keepWhole
+    case split
+}
+
 /// What a journal is for: the source's bytes and the settings its readings depend on.
 struct ScannedPDFCheckpointKey: Equatable, Sendable {
     let sourceSHA256: String
@@ -51,6 +61,78 @@ struct ScannedPDFCheckpointKey: Equatable, Sendable {
         return SHA256.hash(data: Data(joined.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 
+    struct Fingerprint: Codable, Equatable, Sendable {
+        let schema: Int
+        let readerTag: String
+        let readerName: String
+        let readerIdentity: String
+        let pageKindReaders: [String: String]?
+        let pageKindVersion: String?
+        let languageCorrection: Bool?
+        let splitFacingSpreads: Bool
+        let facingSpreadOrder: FacingSpread.Order?
+        let spreadDecision: ScannedPDFSpreadDecision?
+        let spreads: ScannedPDFSpreadPlan?
+        let rebuildImages: Bool
+        let rebuildMode: String
+        let joinHyphenated: Bool
+        let outputMode: String
+        let textFormat: String
+        let drawsWholeSheet: Bool
+        /// The engine's own recognition, journalled page by page (helper runs); nil, and so absent, otherwise.
+        let wholeFileRecognition: Bool?
+
+        /// Whether this saved fingerprint matches `other` on every setting apart from `spreads`, `spreadDecision`,
+        /// and `drawsWholeSheet`.
+        func matchesNonSpreadSettings(_ other: Fingerprint) -> Bool {
+            schema == other.schema
+                && readerTag == other.readerTag
+                && readerName == other.readerName
+                && readerIdentity == other.readerIdentity
+                && pageKindReaders == other.pageKindReaders
+                && pageKindVersion == other.pageKindVersion
+                && languageCorrection == other.languageCorrection
+                && splitFacingSpreads == other.splitFacingSpreads
+                && facingSpreadOrder == other.facingSpreadOrder
+                && rebuildImages == other.rebuildImages
+                && rebuildMode == other.rebuildMode
+                && joinHyphenated == other.joinHyphenated
+                && outputMode == other.outputMode
+                && textFormat == other.textFormat
+                && wholeFileRecognition == other.wholeFileRecognition
+        }
+    }
+
+    static func makeFingerprint(settings s: ScannedPDFSettings, readerName: String,
+                                readerIdentity: String = "", pageKindReaders: [String: String] = [:],
+                                pageKindVersion: String? = nil,
+                                spreads: ScannedPDFSpreadPlan?,
+                                spreadDecision: ScannedPDFSpreadDecision? = nil,
+                                rebuild: Bool,
+                                wholeFileRecognition: Bool = false) -> Fingerprint {
+        let nonEmptySpreads = spreads?.isEmpty == false ? spreads : nil
+        let effectiveDecision: ScannedPDFSpreadDecision? = s.splitFacingSpreads
+            ? (spreadDecision ?? (nonEmptySpreads != nil ? .split : nil))
+            : nil
+        return Fingerprint(schema: ScannedPDFCheckpointPage.version, readerTag: s.readerTag, readerName: readerName,
+                           readerIdentity: readerIdentity,
+                           pageKindReaders: pageKindReaders.isEmpty ? nil : pageKindReaders,
+                           pageKindVersion: pageKindReaders.isEmpty ? nil : pageKindVersion,
+                           languageCorrection: s.readsAnyPageBuiltIn ? s.languageCorrection : nil,
+                           splitFacingSpreads: s.splitFacingSpreads,
+                           facingSpreadOrder: s.splitFacingSpreads ? s.facingSpreadOrder : nil,
+                           spreadDecision: effectiveDecision,
+                           spreads: nonEmptySpreads, rebuildImages: s.rebuildImages,
+                           rebuildMode: String(describing: s.rebuildMode), joinHyphenated: s.joinHyphenated,
+                           outputMode: s.outputMode.rawValue, textFormat: s.textFormat.fileExtension,
+                           drawsWholeSheet: rebuild,
+                           wholeFileRecognition: wholeFileRecognition ? true : nil)
+    }
+
+    static func decodeFingerprint(_ json: String) -> Fingerprint? {
+        try? JSONDecoder().decode(Fingerprint.self, from: Data(json.utf8))
+    }
+
     /// The settings a page's reading depends on (the owner-approved list in the plan's Stage 5; spelling and context
     /// only while the built-in reader reads a page, the one reader that uses it, S-342), plus the reader's name
     /// and the approved split plan, and whether the pages are drawn whole-sheet for a rebuild (`CompressedDocument.willRebuild`,
@@ -59,38 +141,14 @@ struct ScannedPDFCheckpointKey: Equatable, Sendable {
     static func fingerprint(settings s: ScannedPDFSettings, readerName: String,
                             readerIdentity: String = "", pageKindReaders: [String: String] = [:],
                             pageKindVersion: String? = nil,
-                            spreads: ScannedPDFSpreadPlan?, rebuild: Bool,
+                            spreads: ScannedPDFSpreadPlan?,
+                            spreadDecision: ScannedPDFSpreadDecision? = nil,
+                            rebuild: Bool,
                             wholeFileRecognition: Bool = false) -> String {
-        struct Fingerprint: Encodable {
-            let schema: Int
-            let readerTag: String
-            let readerName: String
-            let readerIdentity: String
-            let pageKindReaders: [String: String]?
-            let pageKindVersion: String?
-            let languageCorrection: Bool?
-            let splitFacingSpreads: Bool
-            let spreads: ScannedPDFSpreadPlan?
-            let rebuildImages: Bool
-            let rebuildMode: String
-            let joinHyphenated: Bool
-            let outputMode: String
-            let textFormat: String
-            let drawsWholeSheet: Bool
-            /// The engine's own recognition, journalled page by page (helper runs); nil, and so absent, otherwise.
-            let wholeFileRecognition: Bool?
-        }
-        let value = Fingerprint(schema: ScannedPDFCheckpointPage.version, readerTag: s.readerTag, readerName: readerName,
-                                readerIdentity: readerIdentity,
-                                pageKindReaders: pageKindReaders.isEmpty ? nil : pageKindReaders,
-                                pageKindVersion: pageKindReaders.isEmpty ? nil : pageKindVersion,
-                                languageCorrection: s.readsAnyPageBuiltIn ? s.languageCorrection : nil,
-                                splitFacingSpreads: s.splitFacingSpreads,
-                                spreads: spreads?.isEmpty == false ? spreads : nil, rebuildImages: s.rebuildImages,
-                                rebuildMode: String(describing: s.rebuildMode), joinHyphenated: s.joinHyphenated,
-                                outputMode: s.outputMode.rawValue, textFormat: s.textFormat.fileExtension,
-                                drawsWholeSheet: rebuild,
-                                wholeFileRecognition: wholeFileRecognition ? true : nil)
+        let value = makeFingerprint(settings: s, readerName: readerName, readerIdentity: readerIdentity,
+                                    pageKindReaders: pageKindReaders, pageKindVersion: pageKindVersion,
+                                    spreads: spreads, spreadDecision: spreadDecision, rebuild: rebuild,
+                                    wholeFileRecognition: wholeFileRecognition)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         return (try? encoder.encode(value)).map { String(decoding: $0, as: UTF8.self) } ?? ""
@@ -203,6 +261,116 @@ final class ScannedPDFCheckpointStore: @unchecked Sendable {
             }
         }
         return ScannedPDFCheckpoint(folder: folder, manifest: manifest, store: self)
+    }
+
+    /// A facing-spread decision recovered from a valid unfinished journal (S-385).
+    enum SavedSpreadDecision: Equatable, Sendable {
+        case keepWhole(sourceSHA256: String)
+        case split(ScannedPDFSpreadPlan)
+    }
+
+    /// Returns the facing-spread decision from a compatible inactive journal with saved pages for `source`, or `nil`
+    /// when no valid journal matches (so the caller should detect spreads and ask the user). Never mutates any journal
+    /// or touches `source` beyond read-only hashing and PDF metadata checks.
+    func savedSpreadDecision(
+        for source: URL,
+        password: String?,
+        settings: ScannedPDFSettings,
+        readerName: String,
+        readerIdentity: String = "",
+        pageKindReaders: [String: String] = [:],
+        pageKindVersion: String? = nil,
+        wholeFileRecognition: Bool = false,
+        isCancelled: () -> Bool = { false }
+    ) throws -> SavedSpreadDecision? {
+        guard settings.splitFacingSpreads else { return nil }
+        let hashed = try ScannedPDFCheckpointKey.hash(source, isCancelled: isCancelled)
+        if isCancelled() { throw CancellationError() }
+        let sourceKey = Self.sourceKey(source)
+        let expected = ScannedPDFCheckpointKey.makeFingerprint(
+            settings: settings, readerName: readerName, readerIdentity: readerIdentity,
+            pageKindReaders: pageKindReaders, pageKindVersion: pageKindVersion,
+            spreads: nil, spreadDecision: nil, rebuild: false, wholeFileRecognition: wholeFileRecognition
+        )
+
+        let candidate: ScannedPDFCheckpointKey.Fingerprint? = lock.withLock {
+            guard !activeSources.values.contains(sourceKey) else { return nil }
+            let fm = FileManager.default
+            let matching: [(manifest: Manifest, fingerprint: ScannedPDFCheckpointKey.Fingerprint)] = manifests()
+                .compactMap { folder, manifest in
+                    guard activeSources[folder.lastPathComponent] == nil,
+                          let manifest,
+                          manifest.sourceSHA256 == hashed.sha256,
+                          manifest.sourceBytes == hashed.bytes,
+                          !ScannedPDFCheckpoint.pageNumbers(in: folder).isEmpty,
+                          let savedFP = ScannedPDFCheckpointKey.decodeFingerprint(manifest.fingerprint),
+                          let decision = savedFP.spreadDecision,
+                          savedFP.matchesNonSpreadSettings(expected) else { return nil }
+                    switch decision {
+                    case .split:
+                        guard let savedSpreads = savedFP.spreads, !savedSpreads.isEmpty,
+                              savedSpreads.order == settings.facingSpreadOrder,
+                              savedSpreads.sourceSHA256 == nil || savedSpreads.sourceSHA256 == hashed.sha256 else {
+                            return nil
+                        }
+                    case .keepWhole:
+                        guard savedFP.spreads?.isEmpty ?? true else { return nil }
+                    }
+                    if settings.outputMode == .extractText, savedFP.drawsWholeSheet { return nil }
+                    if settings.outputMode == .searchablePDF, !settings.rebuildImages, savedFP.drawsWholeSheet {
+                        return nil
+                    }
+                    return (manifest, savedFP)
+                }
+                .sorted { $0.manifest.updated > $1.manifest.updated }
+
+            let sameSource = matching.first { Self.sourceKey(URL(fileURLWithPath: $0.manifest.sourcePath)) == sourceKey }
+            let moved = matching.filter { !fm.fileExists(atPath: $0.manifest.sourcePath) }
+            return (sameSource ?? (moved.count == 1 ? moved.first : nil))?.fingerprint
+        }
+
+        guard let savedFP = candidate, let decision = savedFP.spreadDecision else { return nil }
+        let openedDoc = PDFDocument(url: source)
+        if let doc = openedDoc, doc.isLocked, !doc.unlock(withPassword: password ?? "") {
+            return nil
+        }
+        if settings.outputMode == .searchablePDF {
+            let expectedRebuild: Bool
+            switch decision {
+            case .keepWhole:
+                expectedRebuild = CompressedDocument.willRebuild(
+                    file: source, rebuild: settings.rebuildImages, rebuildMode: settings.rebuildMode,
+                    password: password, options: settings.snapshot
+                )
+            case .split:
+                if !settings.rebuildImages {
+                    expectedRebuild = false
+                } else {
+                    // Split spreads are re-drawn as JPEGs (no embedded text), while unsplit pages copy verbatim from
+                    // `source`. So `hasEmbeddedText` on the split copy equals embedded text on unsplit source pages.
+                    let splitIndices = Set(savedFP.spreads?.pageIndices ?? [])
+                    let unsplitHasText: Bool
+                    if let doc = openedDoc {
+                        unsplitHasText = (0..<doc.pageCount).contains { index in
+                            guard !splitIndices.contains(index), let text = doc.page(at: index)?.string else { return false }
+                            return !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        }
+                    } else {
+                        unsplitHasText = false
+                    }
+                    let wantsJBIG2 = settings.useJBIG2 && settings.rebuildMode != .grayscale && CompressedPage.missingTools.isEmpty
+                    expectedRebuild = unsplitHasText || wantsJBIG2
+                }
+            }
+            guard savedFP.drawsWholeSheet == expectedRebuild else { return nil }
+        }
+        switch decision {
+        case .split:
+            guard let savedSpreads = savedFP.spreads, !savedSpreads.isEmpty else { return nil }
+            return .split(savedSpreads)
+        case .keepWhole:
+            return .keepWhole(sourceSHA256: hashed.sha256)
+        }
     }
 
     private static func sourceKey(_ source: URL) -> String {

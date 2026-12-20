@@ -820,5 +820,272 @@ final class ScannedPDFSpreadsResumeTests: XCTestCase {
         XCTAssertNotEqual(pageReader, helper)
         XCTAssertFalse(pageReader.contains("wholeFileRecognition"), "page-reader journal keys are unchanged")
     }
+
+    // MARK: - (e) S-385 & S-386: Spread-decision restore and scoped Resume unfinished
+
+    @MainActor
+    func testResumeRestoresKeepWholeSpreadDecisionWithoutReprompting() async throws {
+        let source = try book("keep-whole-resume.pdf")
+        let sourceHashBefore = try ScannedPDFCheckpointKey.hash(source).sha256
+        let s = settings { $0.splitFacingSpreads = true; $0.warnDigitalText = false }
+
+        // Run 1: user chooses Keep Whole. In `book()`, page 2 has born-digital text and passes through, so the reader
+        // receives pages [1, 3]. Page 1 is journalled and the run cancels when page 3 starts.
+        let firstCalls = Calls()
+        let firstReviewCount = Calls()
+        let firstProcessor = ScannedPDFProcessor(
+            resolveRoute: { _ in
+                ScannedPDFRunRoute(name: "Test reader", builtIn: false, pageReader: { _, page in
+                    if page == 3 { throw CancellationError() }
+                    firstCalls.add(page)
+                    return ScannedPDFPageReading(text: Self.scanLines.joined(separator: "\n"))
+                })
+            },
+            checkpoints: store
+        )
+        firstProcessor.spreadReview = { _, plan in
+            firstReviewCount.add(plan.pageIndices.count)
+            return []
+        }
+        firstProcessor.add([source])
+        firstProcessor.start(settings: s)
+        await firstProcessor.waitUntilFinished()
+
+        XCTAssertEqual(firstReviewCount.all.count, 1)
+        XCTAssertEqual(firstCalls.all, [1])
+        XCTAssertEqual(firstProcessor.jobs.map(\.status), [.cancelled])
+        let unfinished = await firstProcessor.unfinishedRuns()
+        XCTAssertEqual(unfinished.count, 1)
+        XCTAssertEqual(unfinished.first?.pagesRead, 1)
+        XCTAssertEqual(unfinished.first?.pageCount, 3)
+
+        // Relaunch (fresh coordinator on the same checkpoint store): must NOT re-prompt and must reuse page 1.
+        let resumeCalls = Calls()
+        let resumeReviewCount = Calls()
+        let resumeProcessor = ScannedPDFProcessor(
+            resolveRoute: { _ in
+                ScannedPDFRunRoute(name: "Test reader", builtIn: false, pageReader: self.reader(resumeCalls))
+            },
+            checkpoints: store
+        )
+        resumeProcessor.spreadReview = { _, plan in
+            resumeReviewCount.add(plan.pageIndices.count)
+            return Set(plan.pageIndices) // Would flip Keep Whole -> Split if wrongly invoked.
+        }
+        let started = await resumeProcessor.resumeUnfinished([source], settings: s)
+        XCTAssertTrue(started)
+        await resumeProcessor.waitUntilFinished()
+
+        XCTAssertEqual(resumeReviewCount.all.count, 0, "valid journal must restore Keep Whole without re-prompting")
+        XCTAssertEqual(resumeCalls.all, [3], "only unread page 3 should reach the reader")
+        XCTAssertEqual(resumeProcessor.jobs.map(\.status), [.succeeded])
+        XCTAssertEqual(resumeProcessor.jobs.first?.pageCount, 3)
+        XCTAssertTrue(journals().isEmpty)
+        XCTAssertEqual(try ScannedPDFCheckpointKey.hash(source).sha256, sourceHashBefore, "source PDF must stay untouched")
+    }
+
+    @MainActor
+    func testResumeRestoresSplitSpreadDecisionWithoutReprompting() async throws {
+        let source = try book("split-resume.pdf")
+        let sourceHashBefore = try ScannedPDFCheckpointKey.hash(source).sha256
+        let s = settings { $0.splitFacingSpreads = true; $0.warnDigitalText = false }
+
+        // Run 1: user chooses Split, page 1 of the 4-page split copy is journalled, run cancels on page 2.
+        let firstCalls = Calls()
+        let firstReviewCount = Calls()
+        let firstProcessor = ScannedPDFProcessor(
+            resolveRoute: { _ in
+                ScannedPDFRunRoute(name: "Test reader", builtIn: false, pageReader: { _, page in
+                    if page == 2 { throw CancellationError() }
+                    firstCalls.add(page)
+                    return ScannedPDFPageReading(text: Self.scanLines.joined(separator: "\n"))
+                })
+            },
+            checkpoints: store
+        )
+        firstProcessor.spreadReview = { _, plan in
+            firstReviewCount.add(plan.pageIndices.count)
+            return Set(plan.pageIndices)
+        }
+        firstProcessor.add([source])
+        firstProcessor.start(settings: s)
+        await firstProcessor.waitUntilFinished()
+
+        XCTAssertEqual(firstReviewCount.all.count, 1)
+        XCTAssertEqual(firstCalls.all, [1])
+        XCTAssertEqual(firstProcessor.jobs.map(\.status), [.cancelled])
+        let unfinished = await firstProcessor.unfinishedRuns()
+        XCTAssertEqual(unfinished.count, 1)
+        XCTAssertEqual(unfinished.first?.pagesRead, 1)
+        XCTAssertEqual(unfinished.first?.pageCount, 4)
+
+        // Relaunch (fresh coordinator): must NOT re-prompt and must split & reuse page 1.
+        let resumeCalls = Calls()
+        let resumeReviewCount = Calls()
+        let resumeProcessor = ScannedPDFProcessor(
+            resolveRoute: { _ in
+                ScannedPDFRunRoute(name: "Test reader", builtIn: false, pageReader: self.reader(resumeCalls))
+            },
+            checkpoints: store
+        )
+        resumeProcessor.spreadReview = { _, plan in
+            resumeReviewCount.add(plan.pageIndices.count)
+            return [] // Would flip Split -> Keep Whole if wrongly invoked.
+        }
+        let started = await resumeProcessor.resumeUnfinished([source], settings: s)
+        XCTAssertTrue(started)
+        await resumeProcessor.waitUntilFinished()
+
+        XCTAssertEqual(resumeReviewCount.all.count, 0, "valid journal must restore Split without re-prompting")
+        XCTAssertEqual(resumeCalls.all, [2, 3, 4], "only unread split pages should reach the reader")
+        XCTAssertEqual(resumeProcessor.jobs.map(\.status), [.succeeded])
+        XCTAssertEqual(resumeProcessor.jobs.first?.pageCount, 4)
+        XCTAssertTrue(journals().isEmpty)
+        XCTAssertEqual(try ScannedPDFCheckpointKey.hash(source).sha256, sourceHashBefore, "source PDF must stay untouched")
+    }
+
+    @MainActor
+    func testResumeInvalidatesSavedSpreadDecisionOnSettingsOrSourceChange() async throws {
+        // 1) Explicit settings change (facingSpreadOrder LTR -> RTL) invalidates a saved Split journal and re-prompts.
+        let source = try book("order-change-resume.pdf")
+        let ltr = settings { $0.splitFacingSpreads = true; $0.facingSpreadOrder = .leftToRight; $0.warnDigitalText = false }
+        let rtl = settings { $0.splitFacingSpreads = true; $0.facingSpreadOrder = .rightToLeft; $0.warnDigitalText = false }
+
+        let firstProcessor = ScannedPDFProcessor(
+            resolveRoute: { _ in
+                ScannedPDFRunRoute(name: "Test reader", builtIn: false, pageReader: { _, page in
+                    if page == 2 { throw CancellationError() }
+                    return ScannedPDFPageReading(text: Self.scanLines.joined(separator: "\n"))
+                })
+            },
+            checkpoints: store
+        )
+        firstProcessor.spreadReview = { _, plan in Set(plan.pageIndices) }
+        firstProcessor.add([source])
+        firstProcessor.start(settings: ltr)
+        await firstProcessor.waitUntilFinished()
+        XCTAssertEqual(firstProcessor.jobs.map(\.status), [.cancelled])
+
+        let rtlCalls = Calls()
+        let rtlReviews = Calls()
+        let rtlProcessor = ScannedPDFProcessor(
+            resolveRoute: { _ in
+                ScannedPDFRunRoute(name: "Test reader", builtIn: false, pageReader: self.reader(rtlCalls))
+            },
+            checkpoints: store
+        )
+        rtlProcessor.spreadReview = { _, plan in
+            rtlReviews.add(plan.pageIndices.count)
+            return Set(plan.pageIndices)
+        }
+        _ = await rtlProcessor.resumeUnfinished([source], settings: rtl)
+        await rtlProcessor.waitUntilFinished()
+
+        XCTAssertEqual(rtlReviews.all.count, 1, "changing spread reading order must re-run spread review")
+        XCTAssertEqual(rtlCalls.all, [1, 2, 3, 4], "incompatible Split progress must be invalidated")
+        XCTAssertEqual(rtlProcessor.jobs.map(\.status), [.succeeded])
+        XCTAssertTrue(journals().isEmpty)
+
+        // 2) Changed source bytes at the same path invalidate a saved Keep Whole journal and re-prompt.
+        let changing = try book("changed-source-resume.pdf")
+        let keepFirst = ScannedPDFProcessor(
+            resolveRoute: { _ in
+                ScannedPDFRunRoute(name: "Test reader", builtIn: false, pageReader: { _, page in
+                    if page == 3 { throw CancellationError() }
+                    return ScannedPDFPageReading(text: Self.scanLines.joined(separator: "\n"))
+                })
+            },
+            checkpoints: store
+        )
+        keepFirst.spreadReview = { _, _ in [] }
+        keepFirst.add([changing])
+        keepFirst.start(settings: ltr)
+        await keepFirst.waitUntilFinished()
+        XCTAssertEqual(keepFirst.jobs.map(\.status), [.cancelled])
+
+        // Replace the file at `changing` with a modified copy (highlighted page 1 -> different SHA-256).
+        let modified = try highlighted(changing, page: 1)
+        try FileManager.default.removeItem(at: changing)
+        try FileManager.default.copyItem(at: modified, to: changing)
+
+        let changedCalls = Calls()
+        let changedReviews = Calls()
+        let changedProcessor = ScannedPDFProcessor(
+            resolveRoute: { _ in
+                ScannedPDFRunRoute(name: "Test reader", builtIn: false, pageReader: self.reader(changedCalls))
+            },
+            checkpoints: store
+        )
+        changedProcessor.spreadReview = { _, _ in
+            changedReviews.add(1)
+            return []
+        }
+        _ = await changedProcessor.resumeUnfinished([changing], settings: ltr)
+        await changedProcessor.waitUntilFinished()
+
+        XCTAssertEqual(changedReviews.all.count, 1, "changed source PDF bytes must re-run spread review")
+        XCTAssertEqual(changedCalls.all, [1, 3], "changed source must read all non-digital pages fresh")
+        XCTAssertEqual(changedProcessor.jobs.map(\.status), [.succeeded])
+        XCTAssertTrue(journals().isEmpty)
+    }
+
+    @MainActor
+    func testResumeUnfinishedScopesToUnfinishedFilesAndLeavesQueuedFileAlone() async throws {
+        let a = try scans("unfinished-a.pdf", pages: 2)
+        let b = try scans("queued-b.pdf", pages: 1)
+        let hashA = try ScannedPDFCheckpointKey.hash(a).sha256
+        let hashB = try ScannedPDFCheckpointKey.hash(b).sha256
+        let s = settings { $0.warnDigitalText = false }
+
+        // Save page 1 of A in the journal, cancel on page 2.
+        let firstCalls = Calls()
+        let firstProcessor = ScannedPDFProcessor(
+            resolveRoute: { _ in
+                ScannedPDFRunRoute(name: "Test reader", builtIn: false, pageReader: { _, page in
+                    if page == 2 { throw CancellationError() }
+                    firstCalls.add(page)
+                    return ScannedPDFPageReading(text: Self.scanLines.joined(separator: "\n"))
+                })
+            },
+            checkpoints: store
+        )
+        firstProcessor.add([a])
+        firstProcessor.start(settings: s)
+        await firstProcessor.waitUntilFinished()
+        XCTAssertEqual(firstCalls.all, [1])
+        XCTAssertEqual(firstProcessor.jobs.map(\.status), [.cancelled])
+
+        // Queue unrelated PDF B, then invoke Resume unfinished for A only.
+        let resumeCalls = Calls()
+        let resumeProcessor = ScannedPDFProcessor(
+            resolveRoute: { _ in
+                ScannedPDFRunRoute(name: "Test reader", builtIn: false, pageReader: self.reader(resumeCalls))
+            },
+            checkpoints: store
+        )
+        resumeProcessor.add([b])
+        XCTAssertEqual(resumeProcessor.jobs.map(\.status), [.queued])
+
+        let started = await resumeProcessor.resumeUnfinished([a], settings: s)
+        XCTAssertTrue(started)
+        await resumeProcessor.waitUntilFinished()
+
+        XCTAssertEqual(resumeCalls.all, [2], "only page 2 of unfinished A should be read; queued B must wait for Start")
+        let jobA = try XCTUnwrap(resumeProcessor.jobs.first { $0.source.lastPathComponent == "unfinished-a.pdf" })
+        let jobB = try XCTUnwrap(resumeProcessor.jobs.first { $0.source.lastPathComponent == "queued-b.pdf" })
+        XCTAssertEqual(jobA.status, .succeeded)
+        XCTAssertEqual(jobB.status, .queued, "unrelated queued file must stay queued until Start")
+        XCTAssertNil(jobB.output)
+
+        // Clicking Start afterwards processes the remaining queued file B.
+        resumeProcessor.start(settings: s)
+        await resumeProcessor.waitUntilFinished()
+        XCTAssertEqual(resumeCalls.all, [2, 1], "Start should now read page 1 of queued B")
+        let jobBAfterStart = try XCTUnwrap(resumeProcessor.jobs.first { $0.source.lastPathComponent == "queued-b.pdf" })
+        XCTAssertEqual(jobBAfterStart.status, .succeeded)
+        XCTAssertNotNil(jobBAfterStart.output)
+        XCTAssertEqual(try ScannedPDFCheckpointKey.hash(a).sha256, hashA)
+        XCTAssertEqual(try ScannedPDFCheckpointKey.hash(b).sha256, hashB)
+    }
 }
 #endif

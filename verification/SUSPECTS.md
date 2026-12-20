@@ -4592,7 +4592,7 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ScannedPDFProcessor.prepare`, `ScannedPDFCheckpointKey.fingerprint`, `ScannedPDFCheckpointStore.open`, and `ScannedPDFView.resumeUnfinishedRuns`.
 - **Observed:** The real coordinator and engine saved page 1 of a generated three-page book after Keep Whole. Resuming with the same options called spread review again. Choosing Split the second time read pages `[1, 2, 3, 4]` with the stand-in reader, including saved page 1. The spread choice affects the journal match, and the resume path reconstructs the plan from a fresh review.
 - **Verify:** On a fresh scratch journal, test both Split and Keep Whole through cancel/relaunch/Resume. Confirm previous decisions are carried, only unread pages reach the reader, and changed sources or explicit settings changes still invalidate incompatible progress. S-349 covers the separate Archival Photos pipeline.
-- **Status:** Open · W50.beta3-h-scan-resume.
+- **Status:** Fixed · W50.beta3-h-scan-resume (2026-12-19, Gemini Neon Medium; cross-family Codex gpt-6.2-sol review). `ScannedPDFCheckpointKey.Fingerprint` now records explicit `spreadDecision` (`.keepWhole` vs `.split`) and `facingSpreadOrder`; `ScannedPDFCheckpointStore.savedSpreadDecision` restores saved Keep Whole and Split decisions without re-prompting when source bytes, non-spread settings, reading order, and effective rebuild state match, while `ScannedPDFEngine.run` re-verifies `expectedSourceSHA256` against mid-flight source replacement. Verified failing-first and green via `ScannedPDFSpreadsResumeTests` (`testResumeRestoresKeepWholeSpreadDecisionWithoutReprompting`, `testResumeRestoresSplitSpreadDecisionWithoutReprompting`, `testResumeInvalidatesSavedSpreadDecisionOnSettingsOrSourceChange`).
 
 ### S-386 · Resume unfinished starts unrelated queued Scanned PDFs
 
@@ -4601,7 +4601,7 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Suspected behaviour:** The notice supplies the unfinished URLs to intake, then calls normal Start, which drains every queued file. If a reader charges per page, a file outside the selected recovery operation can incur requests. S-369 made a skipped unfinished file eligible again, while this case starts an extra queued file even when the unfinished file is eligible.
 - **Observed:** A saved the first of two pages. After queuing the separate one-page PDF B, the real resume intake and coordinator finished both jobs. The new stand-in reads were page 2 of A and page 1 of B.
 - **Verify:** Save page 1 of scratch PDF A, queue independent PDF B, then invoke Resume unfinished. Assert that only A finishes and B remains queued until Start. Use a stand-in reader.
-- **Status:** Open · W50.beta3-h-scan-resume.
+- **Status:** Fixed · W50.beta3-h-scan-resume (2026-12-19, Gemini Neon Medium; cross-family Codex gpt-6.2-sol review). Added `ScannedPDFProcessor.start(settings:only:)` and `resumeUnfinished(_:settings:canStart:)` (reading `settings` and `canStart` together after async intake) and wired `ScannedPDFView.resumeUnfinishedRuns()` to it so only the unfinished files run and unrelated queued files stay queued until Start. Verified failing-first and green via `ScannedPDFSpreadsResumeTests.testResumeUnfinishedScopesToUnfinishedFilesAndLeavesQueuedFileAlone` and `ScannedPDFInteractionTests` (9/9 PASS).
 
 ### S-387 · Scanned PDFs offers per-kind reader overrides on systems that cannot classify pages
 

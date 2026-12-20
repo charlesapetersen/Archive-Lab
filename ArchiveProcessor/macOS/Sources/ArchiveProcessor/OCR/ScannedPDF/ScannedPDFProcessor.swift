@@ -224,23 +224,34 @@ final class ScannedPDFProcessor: ObservableObject {
 
     private struct UncheckedFileManager: @unchecked Sendable { let fm: FileManager }
 
-    private func add(_ intake: ScannedPDFIntake.Result, requeueSkipped: Bool = false) {
-        guard !isRunning else { return }
+    @discardableResult
+    private func add(_ intake: ScannedPDFIntake.Result, requeueSkipped: Bool = false) -> Set<UUID> {
+        guard !isRunning else { return [] }
         let added = Set(intake.files.map(ScannedPDFIntake.key))
         var listed = Set<String>()
+        var queuedIDs = Set<UUID>()
         for i in jobs.indices {
             let key = ScannedPDFIntake.key(jobs[i].source)
             listed.insert(key)
+            guard added.contains(key) else { continue }
             let status = jobs[i].status
-            guard added.contains(key),
-                  status == .cancelled || status == .failed || (requeueSkipped && status == .skipped) else { continue }
-            jobs[i].status = .queued
-            jobs[i].fraction = 0
-            jobs[i].message = ""
-            jobs[i].notes = []
+            if status == .cancelled || status == .failed || (requeueSkipped && status == .skipped) {
+                jobs[i].status = .queued
+                jobs[i].fraction = 0
+                jobs[i].message = ""
+                jobs[i].notes = []
+            }
+            if jobs[i].status == .queued {
+                queuedIDs.insert(jobs[i].id)
+            }
         }
-        jobs += intake.files.filter { !listed.contains(ScannedPDFIntake.key($0)) }.map { ScannedPDFJob(source: $0) }
+        let newJobs = intake.files.filter { !listed.contains(ScannedPDFIntake.key($0)) }.map { ScannedPDFJob(source: $0) }
+        for job in newJobs {
+            queuedIDs.insert(job.id)
+        }
+        jobs += newJobs
         ignored = intake.ignored
+        return queuedIDs
     }
 
     func remove(_ ids: Set<UUID>) {
@@ -276,11 +287,48 @@ final class ScannedPDFProcessor: ObservableObject {
 
     /// Processes every queued file with `settings`.
     func start(settings: ScannedPDFSettings) {
-        start(settings: settings, restoreOnSpendingCancel: {})
+        start(settings: settings, only: nil, restoreOnSpendingCancel: {})
     }
 
-    private func start(settings: ScannedPDFSettings, restoreOnSpendingCancel: @escaping @MainActor () -> Void) {
-        guard !isRunning, jobs.contains(where: { $0.status == .queued }) else { return }
+    /// Processes only the queued files whose IDs are in `jobIDs` with `settings`, leaving other queued files untouched.
+    @discardableResult
+    func start(settings: ScannedPDFSettings, only jobIDs: Set<UUID>) -> Bool {
+        start(settings: settings, only: jobIDs, restoreOnSpendingCancel: {})
+    }
+
+    /// "Resume unfinished…": adds/re-queues the unfinished `urls` (including previously skipped ones, S-369) and
+    /// starts only those files, leaving any unrelated already-queued files untouched until Start (S-386).
+    /// Reads `settings` and `canStart` together after intake so a mid-intake settings change never validates against
+    /// one snapshot and runs with another. Returns true when the run started.
+    @discardableResult
+    func resumeUnfinished(_ urls: [URL], settings: @MainActor () -> ScannedPDFSettings,
+                          canStart: @MainActor () -> Bool = { true },
+                          fileManager: FileManager = .default) async -> Bool {
+        guard !isRunning else { return false }
+        let generation = intakeGeneration
+        let box = UncheckedFileManager(fm: fileManager)
+        guard let intake = try? await ScannedPDFEngine.blocking({ ScannedPDFIntake.collect(urls, fileManager: box.fm) }),
+              generation == intakeGeneration, !isRunning, !Task.isCancelled else { return false }
+        let targetIDs = add(intake, requeueSkipped: true)
+        let currentSettings = settings()
+        guard !targetIDs.isEmpty, canStart() else { return false }
+        return start(settings: currentSettings, only: targetIDs, restoreOnSpendingCancel: {})
+    }
+
+    @discardableResult
+    func resumeUnfinished(_ urls: [URL], settings: ScannedPDFSettings,
+                          canStart: @MainActor () -> Bool = { true },
+                          fileManager: FileManager = .default) async -> Bool {
+        await resumeUnfinished(urls, settings: { settings }, canStart: canStart, fileManager: fileManager)
+    }
+
+    @discardableResult
+    private func start(settings: ScannedPDFSettings, only jobIDs: Set<UUID>?,
+                       restoreOnSpendingCancel: @escaping @MainActor () -> Void) -> Bool {
+        let targetIDs = jobs.filter { job in
+            job.status == .queued && (jobIDs == nil || jobIDs!.contains(job.id))
+        }.map(\.id)
+        guard !isRunning, !targetIDs.isEmpty else { return false }
         if Self.running.isEmpty, let splitWorkRoot {
             // A window can close during the sweep, before its run has retained it.
             let previousCleanup = Self.splitCleanup
@@ -295,9 +343,11 @@ final class ScannedPDFProcessor: ObservableObject {
         isRunning = true
         runTask = Task { [weak self] in
             await cleanup?.value
-            await self?.run(settings: settings, control: control, restoreOnSpendingCancel: restoreOnSpendingCancel)
+            await self?.run(queued: targetIDs, settings: settings, control: control,
+                            restoreOnSpendingCancel: restoreOnSpendingCancel)
             self?.finish(control: control)
         }
+        return true
     }
 
     /// Stops the run: the file being written is abandoned (nothing published) and its children are stopped.
@@ -318,7 +368,7 @@ final class ScannedPDFProcessor: ObservableObject {
             jobs[i].message = ""
             jobs[i].notes = []
         }
-        start(settings: settings) { [weak self] in
+        start(settings: settings, only: nil) { [weak self] in
             guard let self else { return }
             for saved in prior {
                 self.update(saved.id) {
@@ -353,10 +403,9 @@ final class ScannedPDFProcessor: ObservableObject {
         isRunning = false
     }
 
-    private func run(settings: ScannedPDFSettings, control: RunControl,
+    private func run(queued: [UUID], settings: ScannedPDFSettings, control: RunControl,
                      restoreOnSpendingCancel: @escaping @MainActor () -> Void) async {
         spendingStopMessage = nil
-        let queued = jobs.filter { $0.status == .queued }.map(\.id)
         if !settings.activePageKindReaderTags.isEmpty && !pageKindClassificationAvailable() {
             let message = pageKindUnavailableMessage()
             for id in queued { update(id) { $0.status = .failed; $0.message = message } }
@@ -588,23 +637,59 @@ final class ScannedPDFProcessor: ObservableObject {
             }
         }
         var spreads: ScannedPDFSpreadPlan?
+        var spreadDecision: ScannedPDFSpreadDecision?
+        var expectedSourceSHA256: String?
         var notes: [String] = []
         if settings.splitFacingSpreads {
-            update(id) { $0.message = "Looking for facing-page spreads…" }
             let source = job.source, order = settings.facingSpreadOrder
-            let found = try? await ScannedPDFEngine.blocking {
-                try ScannedPDFSpreads.detect(in: source, password: password, order: order,
-                                             isCancelled: { control.isCancelled })
-            }
-            update(id) { $0.message = "" }
-            if control.isCancelled || Task.isCancelled { return nil }
-            if found == nil {
-                notes.append("Facing-page spreads could not be looked for in this file, so its pages were kept as they are.")
-            }
-            if let found, !found.isEmpty {
-                let approved = await spreadReview?(job, found) ?? Set(found.pageIndices)
+            let wholeFileRecognition = route.pageReader == nil && checkpoints != nil && settings.outputMode == .searchablePDF
+            let pageKindVersionForKey = pageKindReaders.isEmpty ? nil : pageKindVersion
+            let savedDecision: ScannedPDFCheckpointStore.SavedSpreadDecision?
+            if let store = checkpoints {
+                savedDecision = try? await ScannedPDFEngine.blocking {
+                    try store.savedSpreadDecision(
+                        for: source,
+                        password: password,
+                        settings: settings,
+                        readerName: route.name,
+                        readerIdentity: route.identity,
+                        pageKindReaders: pageKindReaders,
+                        pageKindVersion: pageKindVersionForKey,
+                        wholeFileRecognition: wholeFileRecognition,
+                        isCancelled: { control.isCancelled }
+                    )
+                }
                 if control.isCancelled || Task.isCancelled { return nil }
-                spreads = found.approving(approved)
+            } else {
+                savedDecision = nil
+            }
+            switch savedDecision {
+            case .keepWhole(let sha):
+                spreads = nil
+                spreadDecision = .keepWhole
+                expectedSourceSHA256 = sha
+            case .split(let savedPlan):
+                spreads = savedPlan
+                spreadDecision = .split
+            case nil:
+                update(id) { $0.message = "Looking for facing-page spreads…" }
+                let found = try? await ScannedPDFEngine.blocking {
+                    try ScannedPDFSpreads.detect(in: source, password: password, order: order,
+                                                 isCancelled: { control.isCancelled })
+                }
+                update(id) { $0.message = "" }
+                if control.isCancelled || Task.isCancelled { return nil }
+                if found == nil {
+                    notes.append("Facing-page spreads could not be looked for in this file, so its pages were kept as they are.")
+                } else if let found, !found.isEmpty {
+                    let approved = await spreadReview?(job, found) ?? Set(found.pageIndices)
+                    if control.isCancelled || Task.isCancelled { return nil }
+                    let chosen = found.approving(approved)
+                    spreads = chosen.isEmpty ? nil : chosen
+                    spreadDecision = chosen.isEmpty ? .keepWhole : .split
+                } else {
+                    spreadDecision = .keepWhole
+                }
             }
         }
         let beside = settings.besideOriginal || folder == nil
@@ -614,6 +699,8 @@ final class ScannedPDFProcessor: ObservableObject {
         return ScannedPDFEngine.Request(source: job.source, destination: destination, password: password,
                                         settings: settings, useHelper: useHelper, readerName: route.name,
                                         destinationSuffix: suffix, spreads: spreads?.isEmpty == false ? spreads : nil,
+                                        spreadDecision: spreadDecision,
+                                        expectedSourceSHA256: expectedSourceSHA256,
                                         checkpoints: checkpoints, readerIdentity: route.identity,
                                         pageKindReaders: pageKindReaders,
                                         pageKindVersion: pageKindReaders.isEmpty ? nil : pageKindVersion,
