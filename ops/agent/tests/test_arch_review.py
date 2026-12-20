@@ -47,7 +47,8 @@ class TestArchReviewCadence(unittest.TestCase):
         self.plan.write_text(
             "# Plan\n\n## WORK QUEUE\n\n## RECURRING\n\n"
             "- [ ] **W49.proc-arch-review-due** — Processor architecture review cadence.\n"
-            "- [ ] **W46.eval-new-models-due** — New-model sweep cadence.\n\n"
+            "- [ ] **W46.eval-new-models-due** — New-model sweep cadence.\n"
+            "- [ ] **W52.bench-expand-hygiene-due** — Bench-expand weekly hygiene cadence.\n\n"
             "## Daemon Report\n\n"
         )
 
@@ -101,6 +102,54 @@ class TestArchReviewCadence(unittest.TestCase):
         env_due = self._env(now=t0 + 14.1 * 86400)
         self.mod.upkeep(env_due)
         self.assertTrue(self.mod.gate_ticked(env_due, self.mod.EVAL_GATE))
+
+    def test_bench_hygiene_triggers_after_7_days_and_rearms(self):
+        t0 = 1796227200.0
+        env0 = self._env(now=t0)
+        self.mod.done(env0, self.seed)
+        self.mod.eval_done(env0)
+        self.mod.bench_hygiene_done(env0)
+
+        env_early = self._env(now=t0 + 6 * 86400)
+        self.mod.upkeep(env_early)
+        self.assertFalse(self.mod.gate_ticked(env_early, self.mod.BENCH_HYGIENE_GATE))
+
+        env_due = self._env(now=t0 + 7.1 * 86400)
+        self.mod.upkeep(env_due)
+        self.assertTrue(self.mod.gate_ticked(env_due, self.mod.BENCH_HYGIENE_GATE))
+
+        # CLI subcommand bench-hygiene-done records completion and resets cadence
+        rc = self.mod.main([
+            "--repo", str(self.repo),
+            "--state", str(self.state),
+            "--plan", str(self.plan),
+            "--now", str(t0 + 7.1 * 86400),
+            "bench-hygiene-done",
+        ])
+        self.assertEqual(rc, 0)
+        ok, why, _, _ = self.mod.bench_hygiene_due(self._env(now=t0 + 13 * 86400))
+        self.assertFalse(ok, why)
+        ok2, _, _, _ = self.mod.bench_hygiene_due(self._env(now=t0 + 14.2 * 86400))
+        self.assertTrue(ok2)
+
+    def test_bench_hygiene_cli_status_prints_state(self):
+        t0 = 1796227200.0
+        env0 = self._env(now=t0)
+        self.mod.done(env0, self.seed)
+        self.mod.eval_done(env0)
+        self.mod.bench_hygiene_done(env0)
+        r = subprocess.run(
+            [
+                "python3", str(MOD_PATH),
+                "--repo", str(self.repo),
+                "--state", str(self.state),
+                "--plan", str(self.plan),
+                "--now", str(t0 + 8 * 86400),
+                "status",
+            ],
+            capture_output=True, text=True, check=True,
+        )
+        self.assertIn("bench-hygiene: DUE", r.stdout)
 
     def test_clickthrough_batch_alerts_at_20_and_rearms(self):
         env = self._env(now=1796227200.0)

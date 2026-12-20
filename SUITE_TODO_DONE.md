@@ -24773,3 +24773,10 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `c600af448` (a
   - Updated `W52.bench-expand-cloud-eow` for Claude (`Sonnet 5.5` / `Haiku` below-Opus) + Codex (`GPT-6.2 Sol` low) via `bench_progress.py --next-cloud-eow claude|codex` prioritizing weak-Gemini strata & Tier 1 gaps; decoupled `W52.bench-expand-showcase` behind `W50.v2-release`.
   - Tests: `RotateGroupTests` 2/2 OK, `test_ext_colab_batch_plan.py` 7/7 OK, `test_bench_progress.py` 5/5 OK, `test_gt_integrity.py` 15/15 OK, `bench_progress.py --audit` OK (live=152, assigned=152), `check-policy-coherence.sh` OK.
   <!-- /W52.bench-goals-3-docs-and-queue-unify -->
+
+- [x] **W52.bench-goals-5-maintenance-cadence — Wire weekly recurring `W52.bench-expand-hygiene` maintenance item into `arch-review.py` & Agent Manager `## RECURRING` [S]** · §TIER RC · SHIPPED 2026-12-20
+  - Added 7-day `W52.bench-expand-hygiene` cadence to `ops/agent/arch-review.py` (`BENCH_HYGIENE_GATE = W52.bench-expand-hygiene-due`, `BENCH_HYGIENE_ITEM = W52.bench-expand-hygiene`, `BENCH_HYGIENE_CADENCE_DAYS = 7`, `last_bench_hygiene`, `bench_hygiene_due`, `upkeep`, `status`, `bench_hygiene_done`, and `bench-hygiene-done` CLI subcommand).
+  - Added unit tests in `ops/agent/tests/test_arch_review.py` (`test_bench_hygiene_triggers_after_7_days_and_rearms` and `test_bench_hygiene_cli_status_prints_state`): 5/5 OK.
+  - Wired standing `W52.bench-expand-hygiene` entry into `SUITE_TODO.md` and `.maintenance/AUTONOMOUS_PLAN.md` (`## WORK QUEUE` + `W52.bench-expand-hygiene-due` in `## RECURRING`, seeded via `arch-review.py bench-hygiene-done` so the first weekly pass triggers in 7 days).
+  - Verified `check-policy-coherence.sh`, `check-todo-stubs.sh`, and `check-tracker-sync.sh` pass. Kept no scratch caches.
+  <!-- /W52.bench-goals-5-maintenance-cadence -->

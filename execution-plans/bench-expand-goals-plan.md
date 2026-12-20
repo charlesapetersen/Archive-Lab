@@ -12,7 +12,7 @@ items:
   - G2: W52.bench-goals-2-language-plans-and-schema (DONE)
   - G3: W52.bench-goals-3-docs-and-queue-unify (OPEN)
   - G4: W52.bench-goals-4-progress-ui-tab (OPEN)
-  - G5: W52.bench-goals-5-maintenance-cadence (OPEN)
+  - G5: W52.bench-goals-5-maintenance-cadence (DONE)
   - G6: W52.bench-goals-close (OPEN, closeout gate)
 -->
 

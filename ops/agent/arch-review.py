@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Standing cadences for Processor delta architecture review and new-model evaluation (owner, 2026-12-02).
+"""Standing cadences for Processor delta architecture review, new-model evaluation, external survey,
+storage-safety audit, and bench-expand hygiene (owner, 2026-12-02 / 2026-12-18 / 2026-12-19).
 
-    arch-review.py upkeep        tick W49.proc-arch-review-due (>=12 Processor source commits) and
-                                 W46.eval-new-models-due (>=14 days) when due (called by ops/agent/upkeep.sh)
-    arch-review.py status        print current commit count / days elapsed for both standing items
-    arch-review.py done SHA      record that W49.proc-arch-review covered everything up to SHA
-    arch-review.py eval-done     record that W46.eval-new-models completed a sweep now
+    arch-review.py upkeep              tick W49.proc-arch-review-due (>=12 Processor source commits),
+                                       W46.eval-new-models-due (>=14 days), W52.bench-external-survey-due
+                                       (>=7 days), W52.ops-storage-safety-audit-due (>=7 days), and
+                                       W52.bench-expand-hygiene-due (>=7 days) when due (called by upkeep.sh)
+    arch-review.py status              print current commit count / days elapsed for all standing items
+    arch-review.py done SHA            record that W49.proc-arch-review covered everything up to SHA
+    arch-review.py eval-done           record that W46.eval-new-models completed a sweep now
+    arch-review.py survey-done         record that W52.bench-external-survey completed a pass now
+    arch-review.py storage-audit-done  record that W52.ops-storage-safety-audit completed a pass now
+    arch-review.py bench-hygiene-done  record that W52.bench-expand-hygiene completed a pass now
 
 Follows ops/agent/measure-review.py: state lives under $AGENT_STATE/arch-review/, plan edits go through
 ops/autonomous/plan-edit.py `due`, and nothing touches tracked repository files during upkeep.
@@ -43,6 +49,10 @@ SURVEY_CADENCE_DAYS = 7         # Owner, 2026-12-19: weekly external benchmark s
 STORAGE_AUDIT_GATE = "W52.ops-storage-safety-audit-due"
 STORAGE_AUDIT_ITEM = "W52.ops-storage-safety-audit"
 STORAGE_AUDIT_CADENCE_DAYS = 7  # Owner, 2026-12-18: weekly whole-project storage-safety & backup audit
+
+BENCH_HYGIENE_GATE = "W52.bench-expand-hygiene-due"
+BENCH_HYGIENE_ITEM = "W52.bench-expand-hygiene"
+BENCH_HYGIENE_CADENCE_DAYS = 7  # Owner, 2026-12-19: weekly bench-expand hygiene & drift maintenance
 
 CLICKTHROUGH_DIR = "execution-plans/items/W52.bench-expand-clickthroughs"
 CLICKTHROUGH_MIN_PENDING = 20   # Owner, 2026-12-17: rotating human click-through session at 20 pending leads
@@ -127,6 +137,15 @@ def last_storage_audit(env):
     return d
 
 
+def last_bench_hygiene(env):
+    d = _read_json(os.path.join(env.state, "bench-hygiene-last.json"))
+    if d and isinstance(d.get("at"), (int, float)):
+        return d
+    d = {"at": env.now, "seeded": True}
+    _write_json(env, "bench-hygiene-last.json", d)
+    return d
+
+
 def arch_commits_since(env, commit):
     out = git(env, "rev-list", "--first-parent", "%s..%s" % (commit, head(env)), "--", *ARCH_PATHS)
     return [c for c in out.split() if c]
@@ -197,6 +216,14 @@ def storage_audit_due(env):
     if days >= STORAGE_AUDIT_CADENCE_DAYS:
         return True, "%.1f days since last storage-safety audit (cadence %d d)" % (days, STORAGE_AUDIT_CADENCE_DAYS), days, ls
     return False, "%.1f of %d days since last storage-safety audit" % (days, STORAGE_AUDIT_CADENCE_DAYS), days, ls
+
+
+def bench_hygiene_due(env):
+    lb = last_bench_hygiene(env)
+    days = (env.now - float(lb["at"])) / 86400.0
+    if days >= BENCH_HYGIENE_CADENCE_DAYS:
+        return True, "%.1f days since last bench-expand hygiene pass (cadence %d d)" % (days, BENCH_HYGIENE_CADENCE_DAYS), days, lb
+    return False, "%.1f of %d days since last bench-expand hygiene pass" % (days, BENCH_HYGIENE_CADENCE_DAYS), days, lb
 
 
 def pending_clickthroughs(env):
@@ -275,6 +302,16 @@ def upkeep(env):
         else:
             print("storage-audit: not due: " + why)
 
+    if gate_ticked(env, BENCH_HYGIENE_GATE):
+        print("bench-hygiene: %s is ticked; awaiting pass re-arm" % BENCH_HYGIENE_GATE)
+    elif gate_exists(env, BENCH_HYGIENE_GATE):
+        ok, why, _, _ = bench_hygiene_due(env)
+        if ok:
+            plan_edit(env, "due", [BENCH_HYGIENE_GATE, "hygiene due: " + why])
+            print("bench-hygiene: opened %s: %s" % (BENCH_HYGIENE_ITEM, why))
+        else:
+            print("bench-hygiene: not due: " + why)
+
     c_ok, c_why, c_n, c_leads = clickthrough_due(env)
     if not c_ok:
         _clear_clickthrough_notified(env)
@@ -303,11 +340,13 @@ def status(env):
     e_ok, e_why, _, _ = eval_due(env)
     s_ok, s_why, _, _ = survey_due(env)
     st_ok, st_why, _, _ = storage_audit_due(env)
+    bh_ok, bh_why, _, _ = bench_hygiene_due(env)
     c_ok, c_why, _, _ = clickthrough_due(env)
     print("arch-review: %s (%s)" % ("DUE" if a_ok else "not due", a_why))
     print("eval-new-models: %s (%s)" % ("DUE" if e_ok else "not due", e_why))
     print("external-survey: %s (%s)" % ("DUE" if s_ok else "not due", s_why))
     print("storage-audit: %s (%s)" % ("DUE" if st_ok else "not due", st_why))
+    print("bench-hygiene: %s (%s)" % ("DUE" if bh_ok else "not due", bh_why))
     print("clickthrough: %s (%s)" % ("DUE" if c_ok else "not due", c_why))
     return 0
 
@@ -337,6 +376,12 @@ def storage_audit_done(env):
     return 0
 
 
+def bench_hygiene_done(env):
+    _write_json(env, "bench-hygiene-last.json", {"at": env.now})
+    print("bench-hygiene: recorded pass completion; next due in %d days" % BENCH_HYGIENE_CADENCE_DAYS)
+    return 0
+
+
 def clickthrough_done(env):
     _clear_clickthrough_notified(env)
     _, why, _, _ = clickthrough_due(env)
@@ -345,7 +390,7 @@ def clickthrough_done(env):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Cadence helper for Processor arch review, eval-new-models, external-survey, and click-through batches")
+    ap = argparse.ArgumentParser(description="Cadence helper for Processor arch review, eval-new-models, external-survey, storage-audit, bench-hygiene, and click-through batches")
     ap.add_argument("--repo")
     ap.add_argument("--state")
     ap.add_argument("--plan")
@@ -358,6 +403,7 @@ def main(argv=None):
     sub.add_parser("eval-done")
     sub.add_parser("survey-done")
     sub.add_parser("storage-audit-done")
+    sub.add_parser("bench-hygiene-done")
     sub.add_parser("clickthrough-done")
     a = ap.parse_args(argv)
     env = Env(a)
@@ -373,6 +419,8 @@ def main(argv=None):
         return survey_done(env)
     if a.cmd == "storage-audit-done":
         return storage_audit_done(env)
+    if a.cmd == "bench-hygiene-done":
+        return bench_hygiene_done(env)
     if a.cmd == "clickthrough-done":
         return clickthrough_done(env)
     return 1
