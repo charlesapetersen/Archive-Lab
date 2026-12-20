@@ -3532,6 +3532,8 @@ extension OCRProcessor {
         awaitingDocumentReview = false
         awaitingCollectionConfirmation = false
         awaitingRetryDecision = false
+        facingSpreadProposal = nil
+        facingSpreadChoice = nil
         documentReviewContinuation?.resume()
         documentReviewContinuation = nil
         finalReviewContinuation?.resume(returning: .complete)

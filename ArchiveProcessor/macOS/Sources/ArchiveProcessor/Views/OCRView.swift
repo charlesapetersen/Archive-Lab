@@ -868,10 +868,15 @@ struct OCRView: View {
         // ⌘., ⌘O and ⇧⌘O (W40.fix-suite-shortcuts) do what the Cancel, Add Files… and Choose… buttons do,
         // and only when that button is on screen and enabled, with no sheet or alert over it (`SheetGuard`).
         // The two panels take no keystroke from a field, so only Stop stands down while one is edited (there
-        // ⌘. ends the editing).
+        // ⌘. ends the editing). Stop also acts while the sheet up is this run's own facing-page review
+        // (`ProcessFilesStopPolicy`, S-393).
         .onReceive(NotificationCenter.default.publisher(for: .stopProcessingRequested)) { _ in
-            guard isActive, !TextEditingGuard.isEditingText, !SheetGuard.sheetIsUp,
-                  processor.isProcessing || isInReviewMode || isReviewWindowOpen
+            guard ProcessFilesStopPolicy.answersStop(
+                isActive: isActive,
+                canStop: processor.isProcessing || isInReviewMode || isReviewWindowOpen,
+                runQuestionIsUp: processor.facingSpreadProposal != nil,
+                isEditingText: TextEditingGuard.isEditingText,
+                sheetIsUp: SheetGuard.sheetIsUp)
             else { return }
             processor.requestStop()   // W49.proc-stop-saves-inflight: waits for the pages being read, as the button does
         }
@@ -901,10 +906,10 @@ struct OCRView: View {
         }
         .sheet(item: Binding(get: { processor.facingSpreadProposal }, set: { value in
             if value == nil, processor.facingSpreadProposal != nil, processor.facingSpreadChoice == nil {
-                processor.facingSpreadChoice = .keepWhole
+                processor.requestStop()
             }
         })) { proposal in
-            FacingSpreadReviewView(proposal: proposal) { choice in
+            FacingSpreadReviewView(proposal: proposal, stop: { processor.requestStop() }) { choice in
                 if processor.facingSpreadProposal?.id == proposal.id { processor.facingSpreadChoice = choice }
             }
         }

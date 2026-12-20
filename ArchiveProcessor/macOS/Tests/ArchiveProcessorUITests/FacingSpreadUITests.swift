@@ -114,6 +114,118 @@ final class FacingSpreadUITests: XCTestCase {
         takeShot(app, name: "w52-facing-pages-filed", in: root)
     }
 
+    /// W40.verify-proc-files-spread-stop (S-393): a Process Files run waiting at "Split facing pages?" stops from the
+    /// sheet's Stop Processing button, Escape, ⌘. and Processing ▸ Stop Processing without choosing a split or
+    /// dispatching OCR. Keep Whole, Split Pages and Turn 180° stay separate choices.
+    func testFacingPageReviewStopsFromSheetEscapeShortcutAndMenu() throws {
+        continueAfterFailure = false
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent("s393-\(UUID().uuidString)", isDirectory: true)
+        let input = root.appendingPathComponent("Input", isDirectory: true)
+        let output = root.appendingPathComponent("Output", isDirectory: true)
+        for folder in [input, output] { try fm.createDirectory(at: folder, withIntermediateDirectories: true) }
+        let spreadBytes = try FacingSpreadFixture.encoded(FacingSpreadFixture.image(top: 445, bottom: 516))
+        let sourceURL = input.appendingPathComponent("A - split.png")
+        try spreadBytes.write(to: sourceURL)
+
+        let app = XCUIApplication.archiveProcessorUITestApp()
+        defer { app.terminate() }
+        app.launchArguments = UITestLaunch.arguments([
+            "-APUITestMode", "-APUITestLocalAgent", "-APUITestFacingSpreadReader",
+            "-APUITestInputImages", input.path, "-APUITestOutputDirectory", output.path, "-outputDirectory", output.path,
+            "-splitFacingPages", "YES",
+            "-useAppleVision", "NO", "-useGateway", "NO", "-batchMode", "NO",
+            "-preOCRedInput", "NO", "-mergeDocuments", "NO", "-taggingModeRaw", "none",
+            "-reviewRotation", "NO", "-rotationModeRaw", "off", "-reviewDocumentSegmentation", "NO",
+            "-enableCollectionSegmentation", "NO", "-outputImageFile", "NO", "-macItemFields", "NO"
+        ])
+        app.launchEnvironment = [
+            "ARCHIVEPROC_HEADLESS": "1",
+            "ARCHIVEPROC_TEST_STATE_ROOT": root.appendingPathComponent("state").path
+        ]
+        app.launch()
+        app.activate()
+
+        let start = app.descendants(matching: .any)["ap.ocr.start"].firstMatch
+        let dismissRun = app.descendants(matching: .any)["ap.ocr.dismissRun"].firstMatch
+        let review = app.staticTexts["Split facing pages?"].firstMatch
+
+        func outputPDFs() -> [URL] {
+            (try? fm.contentsOfDirectory(at: output, includingPropertiesForKeys: nil))?
+                .filter { $0.pathExtension == "pdf" && !$0.lastPathComponent.hasPrefix(".") } ?? []
+        }
+
+        func waitEnabled(_ element: XCUIElement, timeout: TimeInterval, _ step: String) {
+            XCTAssertTrue(element.waitForExistence(timeout: timeout), "\(step): missing \(element)\n" + app.debugDescription)
+            let pred = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: element)
+            XCTAssertEqual(XCTWaiter.wait(for: [pred], timeout: timeout), .completed, "\(step): not enabled\n" + app.debugDescription)
+        }
+
+        func openReview(_ step: String) {
+            if dismissRun.exists {
+                waitEnabled(dismissRun, timeout: 15, "\(step) dismiss")
+                dismissRun.click()
+                XCTAssertTrue(dismissRun.waitForNonExistence(timeout: 15), "\(step): Dismiss stayed up\n" + app.debugDescription)
+            }
+            waitEnabled(start, timeout: 20, "\(step) start")
+            start.click()
+            XCTAssertTrue(review.waitForExistence(timeout: 35), "\(step): the facing-page review opens\n" + app.debugDescription)
+            XCTAssertTrue(app.buttons["ap.spread.keep"].exists, "\(step): Keep Whole is offered")
+            XCTAssertTrue(app.buttons["ap.spread.split"].exists, "\(step): Split Pages is offered")
+            XCTAssertTrue(app.buttons["ap.spread.turn"].exists, "\(step): Turn 180° is offered")
+        }
+
+        func assertStopped(_ step: String) {
+            XCTAssertTrue(review.waitForNonExistence(timeout: 15), "\(step): the review stayed up\n" + app.debugDescription)
+            // Stopping during facing-page review leaves the working copy to be dismissed (never auto-deleted)
+            // and never dispatches OCR or writes a PDF.
+            waitEnabled(dismissRun, timeout: 20, "\(step) recovery")
+            XCTAssertTrue(outputPDFs().isEmpty, "\(step): OCR wrote an output PDF after Stop: \(outputPDFs())")
+            XCTAssertEqual(try? Data(contentsOf: sourceURL), spreadBytes, "\(step): original photograph changed")
+        }
+
+        // 1. The sheet's own Stop button.
+        openReview("sheet Stop")
+        let stop = app.buttons["ap.spread.stop"].firstMatch
+        if !stop.exists { takeShot(app, name: "s393-unfixed-no-stop", in: root) }
+        XCTAssertTrue(stop.exists, "S-393: the review offers no Stop\n" + app.debugDescription)
+        takeShot(app, name: "s393-1-review-with-stop", in: root)
+        stop.click()
+        assertStopped("sheet Stop")
+
+        // 2. Escape stops; it no longer means Keep Whole.
+        openReview("Escape")
+        app.typeKey(.escape, modifierFlags: [])
+        assertStopped("Escape")
+
+        // 3. ⌘. stops.
+        openReview("⌘.")
+        app.typeKey(".", modifierFlags: .command)
+        assertStopped("⌘.")
+
+        // 4. Processing ▸ Stop Processing stops.
+        openReview("menu")
+        app.menuBars.menuBarItems["Processing"].click()
+        let stopItem = app.menuBars.menuItems["Stop Processing"]
+        XCTAssertTrue(stopItem.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(stopItem.isEnabled, "Stop Processing is enabled during the review")
+        stopItem.click()
+        assertStopped("menu")
+        takeShot(app, name: "s393-2-stopped-recovery", in: root)
+
+        // 5. Keep Whole is still its own choice: it closes the review and reads the photo whole.
+        openReview("Keep Whole")
+        app.buttons["ap.spread.keep"].click()
+        XCTAssertTrue(review.waitForNonExistence(timeout: 15), app.debugDescription)
+        let deadline = Date().addingTimeInterval(60)
+        while outputPDFs().isEmpty && Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.25))
+        }
+        let filed = outputPDFs()
+        XCTAssertEqual(filed.count, 1, "Keep Whole goes on to file the photo\n" + app.debugDescription)
+        XCTAssertEqual(PDFDocument(url: filed[0])?.pageCount, 2, "Whole photo produces 2-page PDF")
+    }
+
     private func takeShot(_ app: XCUIApplication, name: String, in root: URL) {
         let screenshot = app.screenshot()
         let attachment = XCTAttachment(screenshot: screenshot)

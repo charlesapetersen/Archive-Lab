@@ -2,9 +2,9 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
-## OPEN (2026-12-20) — Process Files facing-page Stop (suspect)
+## FIXED (2026-12-20) — Process Files facing-page Stop
 
-- In Process Files, Stop Processing may do nothing while the facing-page sheet is open, and Escape keeps the photo whole and continues. This is the same pattern S-392 had in Scanned PDFs, found by code reading and not yet reproduced. (queued: W40.verify-proc-files-spread-stop)
+- In Process Files, the facing-page review sheet offers Stop Processing, and Escape, ⌘. and Processing ▸ Stop Processing stop the run without choosing or dispatching OCR while keeping saved progress and separate Keep Whole, Split Pages and Turn 180° controls. (accepted: fixed by W40.verify-proc-files-spread-stop)
 
 ## FIXED (2026-12-20) — Scanned PDFs Stop
 

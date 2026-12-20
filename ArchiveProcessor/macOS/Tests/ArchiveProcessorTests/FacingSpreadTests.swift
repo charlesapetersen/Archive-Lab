@@ -118,6 +118,25 @@ final class FacingSpreadTests: XCTestCase {
         }
     }
 
+    func testProcessFilesStopPolicyTable() {
+        XCTAssertTrue(ProcessFilesStopPolicy.answersStop(
+            isActive: true, canStop: true, runQuestionIsUp: false, isEditingText: false, sheetIsUp: false))
+        XCTAssertFalse(ProcessFilesStopPolicy.answersStop(
+            isActive: false, canStop: true, runQuestionIsUp: false, isEditingText: false, sheetIsUp: false))
+        XCTAssertFalse(ProcessFilesStopPolicy.answersStop(
+            isActive: true, canStop: false, runQuestionIsUp: false, isEditingText: false, sheetIsUp: false))
+        XCTAssertFalse(ProcessFilesStopPolicy.answersStop(
+            isActive: true, canStop: true, runQuestionIsUp: false, isEditingText: true, sheetIsUp: false))
+        XCTAssertFalse(ProcessFilesStopPolicy.answersStop(
+            isActive: true, canStop: true, runQuestionIsUp: false, isEditingText: false, sheetIsUp: true))
+        XCTAssertTrue(ProcessFilesStopPolicy.answersStop(
+            isActive: true, canStop: true, runQuestionIsUp: true, isEditingText: false, sheetIsUp: true))
+        XCTAssertFalse(ProcessFilesStopPolicy.answersStop(
+            isActive: false, canStop: true, runQuestionIsUp: true, isEditingText: false, sheetIsUp: true))
+        XCTAssertFalse(ProcessFilesStopPolicy.answersStop(
+            isActive: true, canStop: false, runQuestionIsUp: true, isEditingText: false, sheetIsUp: true))
+    }
+
     private func grayscale(_ image: CGImage) throws -> [UInt8] {
         let canvas = try XCTUnwrap(CGContext(data: nil, width: image.width, height: image.height,
                                             bitsPerComponent: 8, bytesPerRow: image.width,
