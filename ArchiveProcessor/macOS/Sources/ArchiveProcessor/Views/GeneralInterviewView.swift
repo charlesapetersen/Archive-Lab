@@ -306,12 +306,16 @@ struct SetupReader {
             if (profile.vertical || profile.nonLatin), !hasPublicStrata, local == .lightOnOCR3_4B,
                available.contains(.qwenVL) || available.contains(.qwen9) { continue }
             let thinkingLevel: ThinkingLevel?
-            if mode == .cloudAPI, provider == .gemini,
+            if mode == .cloudAPI,
                let direct, provider?.models.first(where: { $0.id == direct })?.supportsThinking == true {
-                let effort = profile.geminiEffort(preference: answers.preference.geminiRoutingPreference,
-                                                  mix: answers.geminiRoutingMix, strata: answers.strata,
-                                                  hasRegisters: answers.hasRegisters)
-                thinkingLevel = effort == .medium ? .medium : .low
+                if provider == .gemini {
+                    let effort = profile.geminiEffort(preference: answers.preference.geminiRoutingPreference,
+                                                      mix: answers.geminiRoutingMix, strata: answers.strata,
+                                                      hasRegisters: answers.hasRegisters)
+                    thinkingLevel = effort == .medium ? .medium : .low
+                } else {
+                    thinkingLevel = .low
+                }
             } else {
                 thinkingLevel = nil
             }
@@ -457,12 +461,18 @@ struct SetupReader {
             d.set(false, forKey: DefaultsKeys.batchMode)
             ReaderChoice.localAgent.apply(d)
         case .cloudAPI:
-            let modelID = suggestedModelID ?? ModelSelectionStore.shared.model(for: provider).id
+            let modelID = suggestedModelID ?? (d === UserDefaults.standard
+                ? ModelSelectionStore.shared.model(for: provider).id
+                : (d.string(forKey: ModelSelectionStore.modelKey(for: provider)) ?? provider.models[0].id))
             let model = provider.models.first { $0.id == modelID }
             ReaderChoice.direct(provider, modelID).apply(d)
+            // Setup estimates interactive cost and timing, never overnight provider batching (S-388).
+            d.set(false, forKey: DefaultsKeys.batchMode)
+            // Always write the plan's measured effort (or Low baseline) so a prior Gemini Medium
+            // selection cannot leak into a subsequent Claude, OpenAI, or non-thinking plan (S-389).
             if let thinking = suggestedThinkingLevel, model?.supportsThinking == true {
                 d.set(thinking.rawValue, forKey: DefaultsKeys.selectedThinking)
-            } else if provider == .gemini {
+            } else {
                 d.set(ThinkingLevel.low.rawValue, forKey: DefaultsKeys.selectedThinking)
             }
         }

@@ -864,7 +864,8 @@ extension OCRProcessor {
                             ("PROCESSFILES_TESTMODE", "PROCESSFILES_TEST_STATE"),
                             ("LOCALMODELS_TEST", "LOCALMODELS_TEST_STATE"),
                             ("SEGMENTATION_REVIEW_TEST", "SEGMENTATION_REVIEW_TEST_STATE"),
-                            ("LIVECAPTURE_TAGGING_FAILURE_TEST", "LIVECAPTURE_TAGGING_FAILURE_STATE")] {
+                            ("LIVECAPTURE_TAGGING_FAILURE_TEST", "LIVECAPTURE_TAGGING_FAILURE_STATE"),
+                            ("SETTINGS_SHEET_TEST", "SETTINGS_SHEET_TEST_STATE")] {
             if let scoped = validatedPendingStateOverride(testFlag: env[flag], overrideRoot: env[key], fileManager: .default) {
                 return scoped
             }

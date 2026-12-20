@@ -43,12 +43,23 @@ enum ReaderChoice: Hashable {
     /// The reader the stored flags name.
     @MainActor static func current(_ d: UserDefaults = .standard, store: ModelSelectionStore = .shared) -> ReaderChoice {
         if d.bool(forKey: DefaultsKeys.useAppleVision) {
-            return store.model(for: .appleVision).id == OnDeviceModelClient.modelID ? .onDevice : .appleVision
+            let id = d === UserDefaults.standard
+                ? store.model(for: .appleVision).id
+                : (LLMProvider.appleVision.models.first { $0.id == (d.string(forKey: ModelSelectionStore.modelKey(for: .appleVision)) ?? "") }
+                    ?? LLMProvider.appleVision.models[0]).id
+            return id == OnDeviceModelClient.modelID ? .onDevice : .appleVision
         }
         if d.bool(forKey: DefaultsKeys.useLocalAgent) { return .localAgent }
         if d.bool(forKey: DefaultsKeys.useGateway) { return ManagedOCRModel.stored(d).map { .managed($0) } ?? .gateway }
         let provider = LLMProvider(rawValue: d.string(forKey: DefaultsKeys.selectedProvider) ?? "") ?? .gemini
         let p = provider == .appleVision ? .gemini : provider
+        if d !== UserDefaults.standard {
+            let id = d.string(forKey: ModelSelectionStore.modelKey(for: p)) ?? ""
+            if p == .openrouter, OpenRouterRoute.unavailableSelection(id) != nil {
+                return .direct(p, id)
+            }
+            return .direct(p, (p.models.first { $0.id == id } ?? p.models[0]).id)
+        }
         // The store's fallback keeps the id a member of the menu; only an OpenRouter model that has left the listing
         // keeps its own id, shown as unavailable, so the run's stop is not a surprise.
         if store.unavailableOpenRouterSelection(for: p) != nil, let id = store.selectedModelIDs[p.rawValue] {
@@ -106,7 +117,13 @@ enum ReaderChoice: Hashable {
         switch self {
         case .appleVision, .onDevice:
             let id = self == .onDevice ? OnDeviceModelClient.modelID : LLMModel.appleVisionModels[0].id
-            if let m = LLMProvider.appleVision.models.first(where: { $0.id == id }) { store.setModel(m, for: .appleVision) }
+            if let m = LLMProvider.appleVision.models.first(where: { $0.id == id }) {
+                if d === UserDefaults.standard {
+                    store.setModel(m, for: .appleVision)
+                } else {
+                    d.set(m.id, forKey: ModelSelectionStore.modelKey(for: .appleVision))
+                }
+            }
             flags(vision: true, agent: false, gateway: false)
             d.set(false, forKey: DefaultsKeys.batchMode) // side effect: local readers cannot use API batch pricing
         case .localAgent:
@@ -120,7 +137,13 @@ enum ReaderChoice: Hashable {
         case .direct(let p, let id):
             flags(vision: false, agent: false, gateway: false)
             d.set(p.rawValue, forKey: DefaultsKeys.selectedProvider)
-            if let m = p.models.first(where: { $0.id == id }) { store.setModel(m, for: p) }
+            if let m = p.models.first(where: { $0.id == id }) {
+                if d === UserDefaults.standard {
+                    store.setModel(m, for: p)
+                } else {
+                    d.set(m.id, forKey: ModelSelectionStore.modelKey(for: p))
+                }
+            }
         }
     }
 }

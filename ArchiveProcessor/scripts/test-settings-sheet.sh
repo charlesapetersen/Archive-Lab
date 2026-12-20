@@ -22,6 +22,7 @@ report="$work/result.txt"
 log="$work/app.log"
 ARCHIVEPROC_HEADLESS=1 ARCHIVEPROC_TEST_BACKUP_ROOT="$work/backup" \
     SETTINGS_SHEET_TEST=1 SETTINGS_SHEET_TEST_OUT="$report" \
+    SETTINGS_SHEET_TEST_STATE="$work/state" \
     processor_test_start pid "$bin" >"$log" 2>&1
 
 for _ in $(seq 1 90); do

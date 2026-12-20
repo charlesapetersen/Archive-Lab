@@ -15,7 +15,7 @@ enum SettingsSheetTestDriver {
     static func runIfRequested() {
         guard !didRun, ProcessInfo.processInfo.environment["SETTINGS_SHEET_TEST"] == "1" else { return }
         didRun = true
-        Task { @MainActor in run() }
+        Task { @MainActor in await run() }
     }
 
     private static var lines: [String] = []
@@ -41,7 +41,7 @@ enum SettingsSheetTestDriver {
                                                             readingName: "Apple Vision on this Mac",
                                                             segmentation: .manual)
 
-    static func run() {
+    static func run() async {
         defer { finish() }
         guard let table = SettingsRouteTable.bundled, table.problems().isEmpty else {
             check("0 bundled settings-routes.json fit to ship", false)
@@ -468,6 +468,7 @@ enum SettingsSheetTestDriver {
         } else {
             check("Wizard effort persistence scratch defaults created", false)
         }
+        await wizardCloudRuntime(table: table, pre1850Profile: pre1850Interview.writingProfile)
         let refusedResult = OCRResult(text: nil, classification: nil, errorMessage: "copyright refusal",
                                       errorCode: LocalAgentVerification.recitationCode)
         check("OCRRefusalFallback stays active for both Helium Low and Hydrogen Low on agy, and Gemini is not a fixed default",
@@ -1756,6 +1757,297 @@ enum SettingsSheetTestDriver {
             if dark ? lum > 128 : lum < 128 { ink += 1 }
         }
         return ink
+    }
+
+    private actor CapturedRequests {
+        private var items: [(url: String, bodyData: Data?)] = []
+        func record(_ request: URLRequest) {
+            items.append((request.url?.absoluteString ?? "", request.httpBody))
+        }
+        func snapshot() -> [(url: String, bodyData: Data?)] { items }
+        func clear() { items.removeAll() }
+    }
+
+    private static func jsonObject(_ data: Data?) -> [String: Any] {
+        data.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] } ?? [:]
+    }
+
+    private static func makeScratchJPEG(in dir: URL) -> URL? {
+        let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 16, pixelsHigh: 16, bitsPerSample: 8,
+                                   samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                   colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)
+        guard let rep, let ctx = NSGraphicsContext(bitmapImageRep: rep) else { return nil }
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = ctx
+        NSColor.white.setFill()
+        NSRect(x: 0, y: 0, width: 16, height: 16).fill()
+        NSGraphicsContext.restoreGraphicsState()
+        guard let data = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.9]) else { return nil }
+        let url = dir.appendingPathComponent("sample.jpg")
+        do { try data.write(to: url); return url } catch { return nil }
+    }
+
+    /// S-388 & S-389 (W50.beta3-h-wizard-runtime): applying a measured single-reader cloud wizard plan
+    /// must clear overnight provider batching and reset effort to the plan's measured level, verified
+    /// end-to-end through `ResolvedRunConfig` and intercepted `OCRProcessor.startProcessing` requests.
+    private static func wizardCloudRuntime(table: SettingsRouteTable, pre1850Profile: WritingProfile) async {
+        let liveState = OCRProcessor.pendingStateDirectoryFromEnvironment.resolvingSymlinksInPath().path
+        let realState = OCRProcessor.realPendingStateDirectory().resolvingSymlinksInPath().path
+        let requestedState = ProcessInfo.processInfo.environment["SETTINGS_SHEET_TEST_STATE"]
+            .map { URL(fileURLWithPath: $0, isDirectory: true).resolvingSymlinksInPath().path }
+        guard let requestedState, liveState == requestedState,
+              liveState != realState, !realState.hasPrefix(liveState + "/") else {
+            check("S-388/S-389 recovery state directory matches SETTINGS_SHEET_TEST_STATE and is isolated from Application Support",
+                  false, "live=\(liveState) requested=\(requestedState ?? "nil")")
+            return
+        }
+        let suiteName = "SettingsSheetTestDriver.wizardRuntime.\(UUID().uuidString)"
+        guard let d = UserDefaults(suiteName: suiteName) else {
+            check("S-388/S-389 scratch defaults created", false)
+            return
+        }
+        defer { d.removePersistentDomain(forName: suiteName) }
+
+        let tempRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("wizard-runtime-\(UUID().uuidString)", isDirectory: true)
+        do {
+            try FileManager.default.createDirectory(at: tempRoot, withIntermediateDirectories: true)
+        } catch {
+            check("S-388/S-389 scratch directory created", false, error.localizedDescription)
+            return
+        }
+        defer { try? FileManager.default.removeItem(at: tempRoot) }
+        guard let sampleImage = makeScratchJPEG(in: tempRoot) else {
+            check("S-388/S-389 scratch image created", false)
+            return
+        }
+
+        let captured = CapturedRequests()
+        let previousTransport = NetworkSession.testTransport
+        NetworkSession.testTransport = { request in
+            await captured.record(request)
+            let url = request.url?.absoluteString ?? ""
+            let statusCode: Int
+            let responseBody: String
+            if url.contains("api.anthropic.com") {
+                if url.contains("/batches") {
+                    statusCode = 400
+                    responseBody = #"{"error":{"type":"invalid_request_error","message":"unexpected batch"}}"#
+                } else {
+                    statusCode = 200
+                    responseBody = #"{"content":[{"type":"text","text":"[document_start]\nSample page text"}],"stop_reason":"end_turn"}"#
+                }
+            } else if url.contains("generativelanguage.googleapis.com") {
+                if url.contains("batchGenerateContent") {
+                    statusCode = 400
+                    responseBody = #"{"error":{"code":400,"message":"unexpected batch"}}"#
+                } else {
+                    statusCode = 200
+                    responseBody = #"{"candidates":[{"content":{"parts":[{"text":"[document_start]\nSample page text"}]},"finishReason":"STOP"}]}"#
+                }
+            } else if url.contains("api.mistral.ai") {
+                statusCode = 200
+                responseBody = #"{"pages":[{"markdown":"Sample page text"}]}"#
+            } else {
+                statusCode = 200
+                responseBody = #"{"choices":[{"message":{"content":"[document_start]\nSample page text"},"finish_reason":"stop"}]}"#
+            }
+            let http = HTTPURLResponse(url: request.url!, statusCode: statusCode, httpVersion: "HTTP/1.1", headerFields: nil)!
+            return (Data(responseBody.utf8), http)
+        }
+        defer { NetworkSession.testTransport = previousTransport }
+
+        let defaultProfile = CollectionInterviewAnswers().writingProfile
+
+        func seedGeminiMediumAndBatch() {
+            var geminiRes = SettingsResources(macMemoryGB: 16)
+            geminiRes.keys = ["gemini"]
+            var handAnswers = SettingsAnswers()
+            handAnswers.pages = 200
+            handAnswers.mix = ["handwritten": 100]
+            handAnswers.preference = .bestMeasured
+            let mediumPlan = SetupReader.readingOptions(
+                table: table, resources: geminiRes, answers: handAnswers, profile: pre1850Profile,
+                available: [], localOnly: false, mode: .cloudAPI, provider: .gemini,
+                timing: .init(), defaultShare: 1, selectedPlanID: "gemini3.8-flash|||"
+            ).first { $0.planID == "gemini3.8-flash|||" }
+            var reader = SetupReader()
+            reader.select(.cloudAPI, suggestion: mediumPlan)
+            reader.apply(local: nil, defaults: d)
+            d.set(true, forKey: DefaultsKeys.batchMode)
+            let seeded = ResolvedRunConfig.fromDefaults(d)
+            if seeded.thinkingLevel != .medium || !d.bool(forKey: DefaultsKeys.batchMode) {
+                check("S-388/S-389 seed established Gemini Medium + overnight batching", false,
+                      "thinking=\(seeded.thinkingLevel.rawValue) batch=\(d.bool(forKey: DefaultsKeys.batchMode))")
+            }
+        }
+
+        func dispatchAndCapture(label: String) async -> (config: ResolvedRunConfig, batch: Bool, status: String, requests: [(url: String, body: [String: Any])]) {
+            await captured.clear()
+            // Clear any scratch recovery state from a prior sub-case in this isolated test dir.
+            let stateURL = OCRProcessor.pendingStateDirectoryFromEnvironment
+            for item in (try? FileManager.default.contentsOfDirectory(at: stateURL, includingPropertiesForKeys: nil)) ?? [] {
+                try? FileManager.default.removeItem(at: item)
+            }
+            let config = ResolvedRunConfig.fromDefaults(d)
+            let batch = d.bool(forKey: DefaultsKeys.batchMode)
+            let outDir = tempRoot.appendingPathComponent("out-\(label)", isDirectory: true)
+            try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
+            let proc = OCRProcessor()
+            proc.taggingMode = .none
+            proc.rotationMode = .off
+            proc.rotationReviewMode = .off
+            let thinking: ThinkingLevel? = config.model.supportsThinking ? config.thinkingLevel : nil
+            await proc.startProcessing(
+                files: [sampleImage],
+                provider: config.provider,
+                model: config.model,
+                thinkingLevel: thinking,
+                apiKey: "test-key",
+                outputDirectory: outDir,
+                batchMode: batch,
+                enableTagging: false,
+                datingEnabled: false,
+                enableCollectionSegmentation: false,
+                confirmCollectionIDs: false,
+                reviewDocumentSegmentation: false,
+                reviewFreshDocumentSegmentation: false,
+                segmentationContext: SegmentationContext(previousTextCharCount: 0, sendPreviousImage: false, customPrompt: nil, imageScale: 1.0)
+            )
+            let raw = await captured.snapshot()
+            return (config, batch, proc.statusMessage, raw.map { ($0.url, jsonObject($0.bodyData)) })
+        }
+
+        var printedAnswers = SettingsAnswers()
+        printedAnswers.pages = 200
+        printedAnswers.mix = ["printed": 100]
+        printedAnswers.preference = .bestMeasured
+
+        // 1. Measured single-reader Claude Sonnet 5.5 plan after overnight batching + Gemini Medium.
+        seedGeminiMediumAndBatch()
+        var anthropicRes = SettingsResources(macMemoryGB: 16)
+        anthropicRes.keys = ["anthropic"]
+        let sonnetPlan = SetupReader.suggestion(
+            table: table, resources: anthropicRes, answers: printedAnswers,
+            profile: defaultProfile, available: [], localOnly: false,
+            mode: .cloudAPI, provider: .anthropic
+        )
+        var sonnetReader = SetupReader()
+        sonnetReader.select(.cloudAPI, suggestion: sonnetPlan)
+        sonnetReader.apply(local: nil, defaults: d)
+        let sonnetRun = await dispatchAndCapture(label: "sonnet")
+        let sonnetReq = sonnetRun.requests.first
+        let sonnetEffort = (sonnetReq?.body["output_config"] as? [String: Any])?["effort"] as? String
+        let sonnetMaxTokens = sonnetReq?.body["max_tokens"] as? Int
+        check("S-388 single-reader Claude wizard plan clears overnight batching and sends interactive /v1/messages",
+              sonnetPlan?.readers.isEmpty == true
+                && sonnetRun.batch == false
+                && sonnetReq?.url.hasSuffix("/v1/messages") == true,
+              "batch=\(sonnetRun.batch) url=\(sonnetReq?.url ?? "nil") status=\(sonnetRun.status)")
+        check("S-389 measured Claude wizard plan resets Gemini Medium to Low in config and Anthropic request",
+              sonnetRun.config.provider == .anthropic
+                && sonnetRun.config.model.id == "claude-sonnet-5-5"
+                && sonnetRun.config.thinkingLevel == .low
+                && sonnetEffort == "low"
+                && sonnetMaxTokens == 9216,
+              "model=\(sonnetRun.config.model.id) thinking=\(sonnetRun.config.thinkingLevel.rawValue) effort=\(sonnetEffort ?? "nil") max=\(sonnetMaxTokens ?? -1)")
+
+        // 2. Measured single-reader Gemini plan after overnight batching.
+        seedGeminiMediumAndBatch()
+        var geminiRes = SettingsResources(macMemoryGB: 16)
+        geminiRes.keys = ["gemini"]
+        var geminiLowAnswers = printedAnswers
+        geminiLowAnswers.preference = .lowerCost
+        let geminiPlan = SetupReader.readingOptions(
+            table: table, resources: geminiRes, answers: geminiLowAnswers,
+            profile: defaultProfile, available: [], localOnly: false,
+            mode: .cloudAPI, provider: .gemini, timing: .init(), defaultShare: 1,
+            selectedPlanID: "gemini3.8-flash|||"
+        ).first { $0.planID == "gemini3.8-flash|||" }
+        var geminiReader = SetupReader()
+        geminiReader.select(.cloudAPI, suggestion: geminiPlan)
+        geminiReader.apply(local: nil, defaults: d)
+        let geminiRun = await dispatchAndCapture(label: "gemini")
+        let geminiReq = geminiRun.requests.first
+        check("S-388 single-reader Gemini wizard plan clears overnight batching and sends interactive generateContent",
+              geminiPlan?.readers.isEmpty == true
+                && geminiRun.batch == false
+                && geminiReq?.url.contains(":generateContent") == true
+                && geminiReq?.url.contains("batchGenerateContent") == false,
+              "batch=\(geminiRun.batch) url=\(geminiReq?.url ?? "nil")")
+
+        // 3. Measured OpenAI GPT-5.4 Mini plan after Gemini Medium + overnight batching.
+        seedGeminiMediumAndBatch()
+        var openaiRes = SettingsResources(macMemoryGB: 16)
+        openaiRes.keys = ["openai"]
+        let openaiPlan = SetupReader.suggestion(
+            table: table, resources: openaiRes, answers: printedAnswers,
+            profile: defaultProfile, available: [], localOnly: false,
+            mode: .cloudAPI, provider: .openai
+        )
+        var openaiReader = SetupReader()
+        openaiReader.select(.cloudAPI, suggestion: openaiPlan)
+        openaiReader.apply(local: nil, defaults: d)
+        let openaiRun = await dispatchAndCapture(label: "openai")
+        let openaiReq = openaiRun.requests.first
+        let openaiEffort = openaiReq?.body["reasoning_effort"] as? String
+        check("S-389 measured OpenAI wizard plan clears batching and sends Low reasoning_effort instead of inherited Medium",
+              openaiRun.batch == false
+                && openaiRun.config.provider == .openai
+                && openaiRun.config.model.id == "gpt-5.4-mini"
+                && openaiRun.config.thinkingLevel == .low
+                && openaiReq?.url.hasSuffix("/chat/completions") == true
+                && openaiEffort == "low",
+              "batch=\(openaiRun.batch) model=\(openaiRun.config.model.id) thinking=\(openaiRun.config.thinkingLevel.rawValue) effort=\(openaiEffort ?? "nil")")
+
+        // 4. Non-thinking cloud models (Mistral OCR on Connection step + measured Gemini 3.5 Flash Lite)
+        // after Gemini Medium + overnight batching.
+        seedGeminiMediumAndBatch()
+        var mistralReader = SetupReader()
+        mistralReader.choice = .cloudAPI
+        mistralReader.provider = .mistral
+        mistralReader.apply(local: nil, defaults: d)
+        let mistralRun = await dispatchAndCapture(label: "mistral")
+        let mistralReq = mistralRun.requests.first
+        check("S-389 non-thinking Mistral wizard plan clears batching, resets stored effort to Low, and sends no thinking field",
+              mistralRun.batch == false
+                && mistralRun.config.provider == .mistral
+                && mistralRun.config.model.id == "mistral-ocr-latest"
+                && mistralRun.config.model.supportsThinking == false
+                && mistralRun.config.thinkingLevel == .low
+                && mistralReq?.url.contains("/v1/ocr") == true
+                && mistralReq?.body["thinking"] == nil
+                && mistralReq?.body["reasoning_effort"] == nil,
+              "batch=\(mistralRun.batch) model=\(mistralRun.config.model.id) thinking=\(mistralRun.config.thinkingLevel.rawValue) url=\(mistralReq?.url ?? "nil")")
+
+        seedGeminiMediumAndBatch()
+        let flashLitePlan = SetupReader.readingOptions(
+            table: table, resources: geminiRes, answers: printedAnswers,
+            profile: defaultProfile, available: [], localOnly: false,
+            mode: .cloudAPI, provider: .gemini, timing: .init(), defaultShare: 1,
+            selectedPlanID: "gemini3.5-flash-lite|||"
+        ).first { $0.planID == "gemini3.5-flash-lite|||" }
+        var flashLiteReader = SetupReader()
+        flashLiteReader.select(.cloudAPI, suggestion: flashLitePlan)
+        flashLiteReader.apply(local: nil, defaults: d)
+        let flashLiteRun = await dispatchAndCapture(label: "flashlite")
+        let flashLiteReq = flashLiteRun.requests.first
+        let flashLiteGenConfig = flashLiteReq?.body["generationConfig"] as? [String: Any]
+        check("S-389 non-thinking Gemini wizard plan clears batching, resets stored effort to Low, and omits thinkingConfig",
+              flashLiteRun.batch == false
+                && flashLiteRun.config.provider == .gemini
+                && flashLiteRun.config.model.id == "gemini-3.5-flash-lite"
+                && flashLiteRun.config.model.supportsThinking == false
+                && flashLiteRun.config.thinkingLevel == .low
+                && flashLiteReq?.url.contains("gemini-3.5-flash-lite:generateContent") == true
+                && flashLiteGenConfig?["thinkingConfig"] == nil,
+              "batch=\(flashLiteRun.batch) model=\(flashLiteRun.config.model.id) thinking=\(flashLiteRun.config.thinkingLevel.rawValue) url=\(flashLiteReq?.url ?? "nil")")
+
+        // 5. Direct Settings ReaderChoice switching still preserves an explicit Batch API toggle.
+        d.set(true, forKey: DefaultsKeys.batchMode)
+        ReaderChoice.direct(.anthropic, "claude-sonnet-5-5").apply(d)
+        check("S-388 direct Settings reader switch preserves explicit Batch API preference",
+              d.bool(forKey: DefaultsKeys.batchMode) == true)
     }
 
     private static func finish() {

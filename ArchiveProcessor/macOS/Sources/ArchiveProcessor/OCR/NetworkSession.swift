@@ -273,7 +273,9 @@ enum NetworkSession {
                || testTransportIsEnabled(
                 flag: ProcessInfo.processInfo.environment[ProcessFilesTestDriver.meterEnvKey])
                || testTransportIsEnabled(
-                flag: ProcessInfo.processInfo.environment["NETWORKSESSION_TEST"]))
+                flag: ProcessInfo.processInfo.environment["NETWORKSESSION_TEST"])
+               || testTransportIsEnabled(
+                flag: ProcessInfo.processInfo.environment["SETTINGS_SHEET_TEST"]))
         else { return nil }
         return stub
 #else
