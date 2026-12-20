@@ -47569,6 +47569,34 @@ true,
 },
 {
 "stratum":"E5",
+"reader":"OvisOCR3 (Colab T4)",
+"setting":"OvisOCR3 vLLM T4, greedy, max_new_tokens 8192",
+"pages":27,
+"with_text":27,
+"nes":0.9880828677867824,
+"word_f1":0.9789340128193765,
+"chars_read":65108,
+"truth_chars":64628,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.9844984424430652,
+0.9914622047001691
+],
+"word_f1_ci95":[
+0.9746146024641886,
+0.9831215032090442
+],
+"median_nes":0.9913007456503728,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.9880828677867824,
+"non_cap_word_f1":0.9789340128193765,
+"wall_seconds":79.64,
+"report":"bench-corpus/ext-b170b-ov-e5-20261220.md"
+},
+{
+"stratum":"E5",
 "reader":"PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
 "setting":"Card prompt OCR:, temperature 0",
 "pages":27,
@@ -53161,6 +53189,34 @@ true,
 "ok":28
 },
 "report":"bench-corpus/ext-l60-helium-20261220.md"
+},
+{
+"stratum":"L60",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"vLLM greedy, 8,192 max tokens, plain",
+"pages":28,
+"with_text":28,
+"nes":0.899398386090761,
+"word_f1":0.6895976566489247,
+"chars_read":15989,
+"truth_chars":15532,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.8889259392107899,
+0.9096205504783254
+],
+"word_f1_ci95":[
+0.6611082624715549,
+0.715983767607067
+],
+"median_nes":0.9048050770625566,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.899398386090761,
+"non_cap_word_f1":0.6895976566489247,
+"wall_seconds":36.86,
+"report":"bench-corpus/ext-b196b-paddle-l60-20261220.md"
 },
 {
 "stratum":"L61",
@@ -82561,14 +82617,14 @@ true,
 "parent_stratum":null
 },
 "best_local":{
-"nes":98.8,
-"reader":"PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
+"nes":98.81,
+"reader":"OvisOCR3 (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null
 },
 "best_app_local":{
-"nes":94.89,
-"reader":"Apple Vision",
+"nes":98.81,
+"reader":"OvisOCR3 (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null
 },
@@ -82614,6 +82670,12 @@ true,
 ],
 "local":[
 {
+"nes":98.81,
+"reader":"OvisOCR3 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null
+},
+{
 "nes":94.89,
 "reader":"Apple Vision",
 "scope":"stratum",
@@ -82634,7 +82696,7 @@ true,
 ]
 },
 "parent_stratum":null,
-"cloud_local_gap":-0.12,
+"cloud_local_gap":-0.13,
 "verdict":"local_ready",
 "note":"Liebig and Wegener in two German editions. The validated Wikisource body omits folios and running heads. Readers that include them can lose points.",
 "source_links":[
@@ -99340,7 +99402,12 @@ true,
 "completion":1.0,
 "metric":"answered"
 },
-"best_local":null,
+"best_local":{
+"nes":89.94,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
@@ -99370,11 +99437,18 @@ true,
 "metric":"answered"
 }
 ],
-"local":[]
+"local":[
+{
+"nes":89.94,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null
+}
+]
 },
 "parent_stratum":null,
-"cloud_local_gap":null,
-"verdict":"awaiting_local",
+"cloud_local_gap":2.42,
+"verdict":"open_ready",
 "note":"All 28 q3/q4 proofread pages (leaves 7\u201312 q4 Ao Leytor / Licen\u00e7as, 13\u201319 q3 Licen\u00e7as, and 21\u201335 q3 grammar body: orthography, pronunciation, nouns, pronouns, and declensions; 18,830 chars) from Lu\u00eds Vinc\u00eancio Mamiani's Arte de gram\u00e1tica da l\u00edngua bras\u00edlica da na\u00e7\u00e3o quiriri (Lisbon: Miguel Deslandes, 1699; Mindlin copy), paired with pinned q3/q4 ProofreadPage revisions on Portuguese Wikisource (pt.wikisource.org). Tier 2 (6 q4 validated, 22 q3 proofread). Preserves long-s (\u017f), original 17th-century spellings/diacritics verbatim, and includes the rotated-90\u00b0 broadside pronoun declension table on leaf 35. Not in CHURRO-DS.",
 "source_links":[
 {
@@ -120792,10 +120866,10 @@ true,
 "extension_pages":5031,
 "total_pages":5926,
 "local_ready":38,
-"open_ready":19,
+"open_ready":20,
 "cloud_leads":41,
 "both_struggle":41,
-"awaiting_local":27,
+"awaiting_local":26,
 "awaiting_cloud":0
 }
 },
@@ -120851,7 +120925,7 @@ true,
 "gemini_scored":148,
 "codex_sol_scored":52,
 "claude_scored":0,
-"local_any_scored":110
+"local_any_scored":111
 },
 "tier1":{
 "summary":{
@@ -120883,14 +120957,10 @@ true,
 "Oceania",
 "Africa"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Type is saturated (E1 0.997, E2 0.983, E3 0.957); only degraded government typescripts (E15) and 19c cursive diaries/letters (L19, L21) show headroom."
-},
+"headroom_note":"Type is saturated (E1 0.997, E2 0.983, E3 0.957); only degraded government typescripts (E15) and 19c cursive diaries/letters (L19, L21) show headroom.",
 "material_strategy":"Clean modern print is saturated (E1/E2/E3); remaining gaps focus on early modern blackletter print and the full paleographic arc of English handwriting (Middle English, Court Hand, 16c\u201317c Secretary, 18c Round Hand, and 20c everyday cursive).",
 "covered_slots":7,
 "open_slots":6,
-"hard_stop_slots":0,
 "total_slots":13,
 "complete":false,
 "slots":[
@@ -121274,14 +121344,10 @@ true,
 "regions":[
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Antiqua & typescripts saturated; Kurrent/18c MSS retain handwriting headroom."
-},
+"headroom_note":"Antiqua & typescripts saturated; Kurrent/18c MSS retain handwriting headroom.",
 "material_strategy":"Modern Antiqua, typescripts, and Fraktur newspapers (L59) are covered; remaining gaps focus on 17c\u201318c Fraktur books and the full German paleographic arc (Late Medieval Bastarda, 16c\u201317c Kanzleischrift, 20c S\u00fctterlin, and Lateinschrift).",
 "covered_slots":6,
 "open_slots":5,
-"hard_stop_slots":0,
 "total_slots":11,
 "complete":false,
 "slots":[
@@ -121332,11 +121398,11 @@ true,
 "gemini_nes":0.9868,
 "codex_sol_nes":0.9868,
 "claude_nes":null,
-"local_readers":2,
+"local_readers":3,
 "best_cloud_nes":0.9868,
 "best_cloud_reader":"GPT-6.2 Sol (Codex subscription)",
-"best_local_nes":0.988,
-"best_local_reader":"PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
+"best_local_nes":0.9881,
+"best_local_reader":"OvisOCR3 (Colab T4)",
 "verdict":"local_ready"
 }
 ],
@@ -121553,7 +121619,7 @@ true,
 "local_scored":6,
 "best_gemini_nes":0.9868,
 "best_cloud_nes":0.9868,
-"best_local_nes":0.988
+"best_local_nes":0.9881
 },
 {
 "id":"fr",
@@ -121568,14 +121634,10 @@ true,
 "North America",
 "Africa"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Modern print/newspaper saturated (E4 0.984, E28 0.977); WWI handwriting (E19 0.742) shows meaningful headroom."
-},
+"headroom_note":"Modern print/newspaper saturated (E4 0.984, E28 0.977); WWI handwriting (E19 0.742) shows meaningful headroom.",
 "material_strategy":"Modern French print and newspapers are saturated (E4/E28); remaining gaps focus on monolingual 16c\u201318c early modern print and the full French paleographic arc (medieval, Renaissance financi\u00e8re, 19c cursive, and mid-20c cursive).",
 "covered_slots":5,
 "open_slots":5,
-"hard_stop_slots":0,
 "total_slots":10,
 "complete":false,
 "slots":[
@@ -121833,14 +121895,10 @@ true,
 "South America",
 "North America"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"19c print saturated (E23 0.973, L13 0.974); colonial/19c handwriting retains headroom (L33 0.737, L12 0.863)."
-},
+"headroom_note":"19c print saturated (E23 0.973, L13 0.974); colonial/19c handwriting retains headroom (L33 0.737, L12 0.863).",
 "material_strategy":"Type is saturated across Spain & Latin America; keep focus on colonial procesal/cortesana paleography if adding one more hand.",
 "covered_slots":3,
 "open_slots":7,
-"hard_stop_slots":0,
 "total_slots":10,
 "complete":false,
 "slots":[
@@ -122066,14 +122124,10 @@ true,
 "regions":[
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"20c print saturated (E25 0.979); Renaissance handwriting already strong (E21 0.907)."
-},
+"headroom_note":"20c print saturated (E25 0.979); Renaissance handwriting already strong (E21 0.907).",
 "material_strategy":"Modern print saturated and Renaissance chancery covered; add one pre-1800 printed book or 19c newspaper only if spare Tier 1.a capacity, otherwise treat near-complete.",
 "covered_slots":2,
 "open_slots":7,
-"hard_stop_slots":0,
 "total_slots":9,
 "complete":false,
 "slots":[
@@ -122256,14 +122310,10 @@ true,
 "regions":[
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Caroline/medieval MSS range 0.68\u20130.83; Neo-Latin 16c print needs scoring."
-},
+"headroom_note":"Caroline/medieval MSS range 0.68\u20130.83; Neo-Latin 16c print needs scoring.",
 "material_strategy":"Richly covered across medieval hands (Caroline, Gothic/charter, Catalan notarial, Anglo-Saxon bilingual) and 16c Neo-Latin print. One more classical/humanistic manuscript or early printed incunable completes Tier 1.a.",
 "covered_slots":5,
 "open_slots":6,
-"hard_stop_slots":0,
 "total_slots":11,
 "complete":false,
 "slots":[
@@ -122563,14 +122613,10 @@ true,
 "North Africa",
 "Western Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":true,
-"note":"Documentary Greek papyri (N57 0.112, N84 0.093) are demonstrably hard; STOP adding papyrus strata."
-},
-"material_strategy":"Hard-stop scoped strictly to Hellenistic documentary papyri/ostraca (N57/N84/N93). Expand across Late Antique uncial, Palaeologan scholarly cursive, Post-Byzantine/Ottoman archival cursive, Modern Greek cursive, Venetian early-modern print, and 20c newspapers.",
+"headroom_note":"Documentary Greek papyri (N57 0.112, N84 0.093) and Byzantine minuscule (N73 0.404) show major headroom; polytonic modern print (E8 0.974) is saturated.",
+"material_strategy":"Expand across Late Antique uncial, Palaeologan scholarly cursive, Post-Byzantine/Ottoman archival cursive, Modern Greek cursive, Venetian early-modern print, and 20c newspapers.",
 "covered_slots":3,
 "open_slots":6,
-"hard_stop_slots":1,
 "total_slots":9,
 "complete":false,
 "slots":[
@@ -122648,12 +122694,12 @@ true,
 },
 {
 "slot_id":"el-hw-papyri-hellenistic",
-"title":"Hellenistic documentary Greek papyri (HARD STOP)",
+"title":"Hellenistic documentary Greek papyri & ostraca",
 "modality":"handwriting",
 "format_note":"papyrus",
 "script":"Grek",
 "period":"300\u20131 BCE",
-"status":"hard_stop",
+"status":"covered",
 "saturated":false,
 "hard_flag":true,
 "strata":[
@@ -122701,7 +122747,7 @@ true,
 }
 ],
 "lead":"",
-"notes":"Hard-script stop: N57=0.112, N84=0.093. N93 (Ptolemaic ostraca) was frozen in parallel before stop took effect. Do not add more papyri/ostraca."
+"notes":"N57=0.112, N84=0.093, N93 (Ptolemaic ostraca)."
 },
 {
 "slot_id":"el-type-modern-news",
@@ -122812,14 +122858,10 @@ true,
 "Europe",
 "Central & North Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Pre-reform print & 1870 periodical saturated (E7 0.971, N80 0.962); skoropis/cursive retains headroom."
-},
+"headroom_note":"Pre-reform print & 1870 periodical saturated (E7 0.971, N80 0.962); skoropis/cursive retains headroom.",
 "material_strategy":"Pre-reform print and 19c periodical are saturated; prioritize 18c\u201319c cursive correspondence (distinct from Peter I skoropis N2) and Church Slavonic/early-modern print if available.",
 "covered_slots":3,
 "open_slots":7,
-"hard_stop_slots":0,
 "total_slots":10,
 "complete":false,
 "slots":[
@@ -123046,14 +123088,10 @@ true,
 "Middle East",
 "North Africa"
 ],
-"hard_script_stop_rule":{
-"triggered":true,
-"note":"8c Arabic papyrus (N87 0.266) and Genizah cursive (N59 0.313) are demonstrably hard; STOP adding papyrus/Genizah documentary hands."
-},
-"material_strategy":"Hard-stop scoped strictly to early documentary papyrus/Genizah (N59/N87). Expand across Arabic's major distinct book, chancery, and regional handwriting traditions (Early Abbasid, Mashriqi Islamic Naskh, Mamluk Tawq\u012b\u02bf, West African S\u016bd\u0101n\u012b, Persianate/Indian Nasta\u02bfl\u012bq, Ottoman provincial sijill\u0101t) plus Bulaq movable type, lithographs, and 20c newspapers.",
+"headroom_note":"Early Arabic papyrus (N87 0.266) and Genizah cursive (N59 0.313) are very hard; modern Naskh books (E6/N49) are saturated; diverse book, chancery, and regional hands remain open.",
+"material_strategy":"Expand across Arabic's major distinct book, chancery, and regional handwriting traditions (Early Abbasid, Mashriqi Islamic Naskh, Mamluk Tawq\u012b\u02bf, West African S\u016bd\u0101n\u012b, Persianate/Indian Nasta\u02bfl\u012bq, Ottoman provincial sijill\u0101t) plus Bulaq movable type, lithographs, and 20c newspapers.",
 "covered_slots":6,
 "open_slots":9,
-"hard_stop_slots":1,
 "total_slots":15,
 "complete":false,
 "slots":[
@@ -123246,12 +123284,12 @@ true,
 },
 {
 "slot_id":"ar-hw-papyrus-genizah",
-"title":"Early Arabic papyrus & Fustat Genizah (HARD STOP)",
+"title":"Early Arabic papyrus & Fustat Genizah documentary hands",
 "modality":"handwriting",
 "format_note":"papyrus & documentary paper",
 "script":"Arab",
 "period":"700\u20131200 CE",
-"status":"hard_stop",
+"status":"covered",
 "saturated":false,
 "hard_flag":true,
 "strata":[
@@ -123299,7 +123337,7 @@ true,
 }
 ],
 "lead":"",
-"notes":"Hard-script stop: N59=0.313, N87=0.266; N95 (Fatimid/Ayyubid/Mamluk documentary paper, 1032\u20131500) frozen in parallel. Do not add more papyrus/Genizah documentary hands."
+"notes":"N59=0.313, N87=0.266, N95 (Fatimid/Ayyubid/Mamluk documentary paper, 1032\u20131500)."
 },
 {
 "slot_id":"ar-type-bulaq-movable",
@@ -123452,14 +123490,10 @@ true,
 "Europe",
 "North Africa"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Print saturated (E9 0.959); early-modern cursive (N55 0.417) and Genizah Judaeo-Arabic (N51 0.584) have headroom."
-},
+"headroom_note":"Print saturated (E9 0.959); early-modern cursive (N55 0.417) and Genizah Judaeo-Arabic (N51 0.584) have headroom.",
 "material_strategy":"Square print is covered; Rashi script print is the key unrepresented Jewish print tradition. Do not pile more Genizah fragments onto N51/N64.",
 "covered_slots":4,
 "open_slots":6,
-"hard_stop_slots":0,
 "total_slots":10,
 "complete":false,
 "slots":[
@@ -123702,14 +123736,10 @@ true,
 "regions":[
 "East Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Modern Simplified saturated (N5); vertical Traditional Republic-era gazette (E12 0.742) shows headroom."
-},
+"headroom_note":"Modern Simplified saturated (N5); vertical Traditional Republic-era gazette (E12 0.742) shows headroom.",
 "material_strategy":"Both modern Simplified and 1912 Traditional gazette exist, plus Sino-Vietnamese Ch\u1eef N\u00f4m (N65). Major remaining traditions are woodblock (Ming/Qing) and cursive/semi-cursive handwriting.",
 "covered_slots":3,
 "open_slots":8,
-"hard_stop_slots":0,
 "total_slots":11,
 "complete":false,
 "slots":[
@@ -123935,14 +123965,10 @@ true,
 "regions":[
 "East Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":true,
-"note":"Edo kuzushiji manuscript (E13 0.303 Helium / 0.531 Sol) is demonstrably hard; do not add more kuzushiji just to prove difficulty."
-},
-"material_strategy":"Hard-stop scoped strictly to Edo literary kuzushiji (E13). Expand across Pre-Edo kanbun/kana, documentary komonjo/s\u014dr\u014dbun, Meiji\u2013Taish\u014d and Sh\u014dwa pen cursive, Edo/Meiji woodblock print, and 20c mimeograph/horizontal print.",
+"headroom_note":"Edo literary kuzushiji (E13 0.303 Helium / 0.531 Sol) is very hard; Meiji book print (N7 0.952) is strong; woodblock, pre-Edo, komonjo, and Meiji\u2013Sh\u014dwa handwriting remain open.",
+"material_strategy":"Expand across Pre-Edo kanbun/kana, documentary komonjo/s\u014dr\u014dbun, Meiji\u2013Taish\u014d and Sh\u014dwa pen cursive, Edo/Meiji woodblock print, and 20c mimeograph/horizontal print.",
 "covered_slots":3,
 "open_slots":6,
-"hard_stop_slots":1,
 "total_slots":9,
 "complete":false,
 "slots":[
@@ -124006,12 +124032,12 @@ true,
 },
 {
 "slot_id":"ja-hw-kuzushiji",
-"title":"Edo-period kuzushiji manuscript (HARD STOP)",
+"title":"Edo-period literary kuzushiji manuscript",
 "modality":"handwriting",
 "format_note":"brush manuscript",
 "script":"Jpan",
 "period":"1800\u20131868",
-"status":"hard_stop",
+"status":"covered",
 "saturated":false,
 "hard_flag":true,
 "strata":[
@@ -124031,7 +124057,7 @@ true,
 }
 ],
 "lead":"",
-"notes":"Hard-script stop: E13=0.303 Helium / 0.531 Sol. Do not add more kuzushiji."
+"notes":"E13=0.303 Helium / 0.531 Sol."
 },
 {
 "slot_id":"ja-type-woodblock-kana",
@@ -124142,14 +124168,10 @@ true,
 "Western Asia",
 "Central & South Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Qajar Shikasta Nastaliq (N8 0.934) is surprisingly strong; printed Naskh & lithograph are still missing."
-},
+"headroom_note":"Qajar Shikasta Nastaliq (N8 0.934) is surprisingly strong; printed Naskh & lithograph are still missing.",
 "material_strategy":"We already have a strong Qajar Shikasta Nastaliq manuscript (N8); the biggest Persian gaps are printed/lithographed Qajar-era Persian books and modern Persian Naskh print/newspaper.",
 "covered_slots":1,
 "open_slots":8,
-"hard_stop_slots":0,
 "total_slots":9,
 "complete":false,
 "slots":[
@@ -124319,14 +124341,10 @@ true,
 "Western Asia",
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Republican Latin print (L36 0.982) is saturated; Ottoman Arabic-script print & rika/siyakat handwriting are completely open!"
-},
+"headroom_note":"Republican Latin print (L36 0.982) is saturated; Ottoman Arabic-script print & rika/siyakat handwriting are completely open!",
 "material_strategy":"Latin-script Republican Turkish is saturated (L36). The critical scholarly gap is **Ottoman Turkish in Arabic script** \u2014 both movable-type print (M\u00fcteferrika/19c\u20131928) and handwritten rika/divani/defter documents.",
 "covered_slots":1,
 "open_slots":8,
-"hard_stop_slots":0,
 "total_slots":9,
 "complete":false,
 "slots":[
@@ -124494,14 +124512,10 @@ true,
 "regions":[
 "South Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"19c didactic print (N11 0.984) is saturated; Bengali handwriting & historical newspaper remain open."
-},
+"headroom_note":"19c didactic print (N11 0.984) is saturated; Bengali handwriting & historical newspaper remain open.",
 "material_strategy":"Bengali book print is saturated (N11 0.984); prioritize **handwritten Bengali** (19c\u201320c letters/MSS) and optionally a Bengali newspaper/periodical with dense conjuncts.",
 "covered_slots":1,
 "open_slots":5,
-"hard_stop_slots":0,
 "total_slots":6,
 "complete":false,
 "slots":[
@@ -124630,14 +124644,10 @@ true,
 "regions":[
 "South Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Naval Kishore Press 1900 (N6) covers print; Devanagari handwriting & Sanskrit pothi MSS are open."
-},
+"headroom_note":"Naval Kishore Press 1900 (N6) covers print; Devanagari handwriting & Sanskrit pothi MSS are open.",
 "material_strategy":"1900 Devanagari print (N6) and Gurmukhi Hindustani (N33) exist. Major missing traditions are handwritten Sanskrit/Hindi pothi manuscripts and 19c\u201320c Hindi newspaper/periodical print.",
 "covered_slots":2,
 "open_slots":7,
-"hard_stop_slots":0,
 "total_slots":9,
 "complete":false,
 "slots":[
@@ -124821,14 +124831,10 @@ true,
 "Europe",
 "South America"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Early 20c Brazilian print saturated (E26 0.962); 19c Brazilian cursive (L23 0.796) has headroom."
-},
+"headroom_note":"Early 20c Brazilian print saturated (E26 0.962); 19c Brazilian cursive (L23 0.796) has headroom.",
 "material_strategy":"Brazilian print and 19c cursive are covered; expand across monolingual early-modern print and Lusophone paleography (medieval Gothic, 16c\u201317c processual/Inquisition, 18c\u201319c European Portuguese, and 20c cursive).",
 "covered_slots":3,
 "open_slots":5,
-"hard_stop_slots":0,
 "total_slots":8,
 "complete":false,
 "slots":[
@@ -125014,14 +125020,10 @@ true,
 "Africa",
 "South America"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"19c science periodical saturated (E27 0.973); colonial handwriting (L31 0.763, L42) has solid headroom."
-},
+"headroom_note":"19c science periodical saturated (E27 0.973); colonial handwriting (L31 0.763, L42) has solid headroom.",
 "material_strategy":"Modern/19c Dutch print and two colonial handwriting corpora (Gold Coast + Dutch Caribbean) are already frozen. Optional 17c\u201318c Dutch Gothic/blackletter print completes Tier 1.a.",
 "covered_slots":3,
 "open_slots":6,
-"hard_stop_slots":0,
 "total_slots":9,
 "complete":false,
 "slots":[
@@ -125220,14 +125222,10 @@ true,
 "Western Asia",
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Printed poetry (N16 0.975) and cookbook (N86 0.971) saturated; Classical MS (N61 0.841) solid."
-},
+"headroom_note":"Printed poetry (N16 0.975) and cookbook (N86 0.971) saturated; Classical MS (N61 0.841) solid.",
 "material_strategy":"Armenian is already strongly covered across print (N16, N86) and classical manuscript (N61). No more Tier 1.b slots urgently needed.",
 "covered_slots":2,
 "open_slots":4,
-"hard_stop_slots":0,
 "total_slots":6,
 "complete":false,
 "slots":[
@@ -125382,14 +125380,10 @@ true,
 "regions":[
 "Western Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"N70 (Syriac Gospels) was withdrawn in G1 for Check-1 consistency; Syriac is currently 0 strata!"
-},
+"headroom_note":"N70 (Syriac Gospels) was withdrawn in G1 for Check-1 consistency; Syriac is currently 0 strata!",
 "material_strategy":"Urgent open gap after N70 withdrawal: need at least one non-scriptural Classical Syriac manuscript (Estrangela or Serto/East Syriac) and one printed edition.",
 "covered_slots":0,
 "open_slots":5,
-"hard_stop_slots":0,
 "total_slots":5,
 "complete":false,
 "slots":[
@@ -125487,14 +125481,10 @@ true,
 "Central & South Asia",
 "East Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"N85 (0.898) covers Tibetan pecha MS; note bdrc-tibetan-ocr contamination exclusion on N85."
-},
+"headroom_note":"N85 (0.898) covers Tibetan pecha MS; note bdrc-tibetan-ocr contamination exclusion on N85.",
 "material_strategy":"Uchen/pecha manuscript (N85) is strong; add one um\u00e9 (cursive) manuscript or distinct woodblock print if feasible.",
 "covered_slots":1,
 "open_slots":4,
-"hard_stop_slots":0,
 "total_slots":5,
 "complete":false,
 "slots":[
@@ -125606,14 +125596,10 @@ true,
 "regions":[
 "South Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Nastaliq legal/agricultural print (N10 0.940) is surprisingly strong."
-},
+"headroom_note":"Nastaliq legal/agricultural print (N10 0.940) is surprisingly strong.",
 "material_strategy":"N10 covers 19c Urdu Nastaliq print well; add handwritten Urdu Nastaliq/Shikasta correspondence or modern Urdu newspaper for density diversity.",
 "covered_slots":1,
 "open_slots":4,
-"hard_stop_slots":0,
 "total_slots":5,
 "complete":false,
 "slots":[
@@ -125726,14 +125712,10 @@ true,
 "regions":[
 "South Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"1840 bilingual vocabulary (N20 0.673) mixes Tamil + English; a monolingual Tamil book/palm-leaf stratum is still needed."
-},
+"headroom_note":"1840 bilingual vocabulary (N20 0.673) mixes Tamil + English; a monolingual Tamil book/palm-leaf stratum is still needed.",
 "material_strategy":"N20 is a bilingual 1840 vocabulary with moderate score (0.673). Add monolingual Tamil book print and/or traditional palm-leaf manuscript.",
 "covered_slots":1,
 "open_slots":5,
-"hard_stop_slots":0,
 "total_slots":6,
 "complete":false,
 "slots":[
@@ -125859,14 +125841,10 @@ true,
 "regions":[
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Printed fiction (L10 0.963) saturated; L49 newspaper covers multi-column modern print."
-},
+"headroom_note":"Printed fiction (L10 0.963) saturated; L49 newspaper covers multi-column modern print.",
 "material_strategy":"Polish print & newspaper are covered (L10, L49); add 19c\u201320c Polish handwritten letters/diaries as the remaining meaningful modality gap.",
 "covered_slots":2,
 "open_slots":4,
-"hard_stop_slots":0,
 "total_slots":6,
 "complete":false,
 "slots":[
@@ -126008,14 +125986,10 @@ true,
 "regions":[
 "Southeast Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Qu\u1ed1c ng\u1eef print (N12 0.985) saturated; Ch\u1eef N\u00f4m (N65 0.610) has genuine headroom."
-},
+"headroom_note":"Qu\u1ed1c ng\u1eef print (N12 0.985) saturated; Ch\u1eef N\u00f4m (N65 0.610) has genuine headroom.",
 "material_strategy":"Both Qu\u1ed1c ng\u1eef print (N12) and Ch\u1eef N\u00f4m / Literary Chinese (N65) are covered; optional Vietnamese handwritten Qu\u1ed1c ng\u1eef letters rounds out the pair.",
 "covered_slots":2,
 "open_slots":4,
-"hard_stop_slots":0,
 "total_slots":6,
 "complete":false,
 "slots":[
@@ -126157,14 +126131,10 @@ true,
 "regions":[
 "Southeast Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":true,
-"note":"1960\u201365 Indonesian newspaper (E16 0.332 Helium / 0.356 Sol) is very degraded/hard; do not add redundant degraded newspapers."
-},
+"headroom_note":"1960\u201365 Indonesian newspaper (E16 0.332 Helium / 0.356 Sol) is very degraded/hard; do not add redundant degraded newspapers.",
 "material_strategy":"Both scripts covered: Latin newspaper (E16, degraded) and Jawi calligraphic book (N54 0.657). Adding one clean Latin Malay/Indonesian book separates layout/scan degradation from language capability.",
 "covered_slots":2,
 "open_slots":4,
-"hard_stop_slots":1,
 "total_slots":6,
 "complete":false,
 "slots":[
@@ -126175,7 +126145,7 @@ true,
 "format_note":"newspaper",
 "script":"Latn",
 "period":"1960\u20131965",
-"status":"hard_stop",
+"status":"covered",
 "saturated":false,
 "hard_flag":true,
 "strata":[
@@ -126306,14 +126276,10 @@ true,
 "regions":[
 "Africa"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Latin print (E17 0.995) saturated; Swahili Ajami poetry (N52 0.697) well represented."
-},
+"headroom_note":"Latin print (E17 0.995) saturated; Swahili Ajami poetry (N52 0.697) well represented.",
 "material_strategy":"Both scripts already covered (E17 Latin + N52 Ajami). Consider Swahili Tier 1.b complete for Jan 15 (caveat retained on E17).",
 "covered_slots":2,
 "open_slots":2,
-"hard_stop_slots":0,
 "total_slots":4,
 "complete":false,
 "slots":[
@@ -126428,14 +126394,10 @@ true,
 "regions":[
 "East Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Mixed Hangul/Hanja 1923 print (N9 0.646) shows strong headroom."
-},
+"headroom_note":"Mixed Hangul/Hanja 1923 print (N9 0.646) shows strong headroom.",
 "material_strategy":"Mixed-script colonial print (N9) is covered; add modern pure-Hangul print or historical Korean woodblock/manuscript.",
 "covered_slots":1,
 "open_slots":5,
-"hard_stop_slots":0,
 "total_slots":6,
 "complete":false,
 "slots":[
@@ -126562,14 +126524,10 @@ true,
 "Europe",
 "North America"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Western Yiddish Vaybertaytsh (E11 0.886) strong."
-},
+"headroom_note":"Western Yiddish Vaybertaytsh (E11 0.886) strong.",
 "material_strategy":"Western Yiddish Vaybertaytsh is covered (E11); add Eastern Yiddish 20c newspaper/book (square Hebrew type) or cursive correspondence.",
 "covered_slots":1,
 "open_slots":4,
-"hard_stop_slots":0,
 "total_slots":5,
 "complete":false,
 "slots":[
@@ -126682,14 +126640,10 @@ true,
 "Western Asia",
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Georgian is currently 0 strata!"
-},
+"headroom_note":"Georgian is currently 0 strata!",
 "material_strategy":"Open Tier 1.b gap: add one Mkhedruli printed book (19c\u201320c) and optionally one medieval Nuskhuri/Asomtavruli manuscript.",
 "covered_slots":0,
 "open_slots":5,
-"hard_stop_slots":0,
 "total_slots":5,
 "complete":false,
 "slots":[
@@ -126786,14 +126740,10 @@ true,
 "regions":[
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Print (N79 0.984) saturated and archival MS (N60 0.881) strong."
-},
+"headroom_note":"Print (N79 0.984) saturated and archival MS (N60 0.881) strong.",
 "material_strategy":"Both handwriting (N60) and print (N79) are covered! Ukrainian Tier 1.b is complete for Jan 15.",
 "covered_slots":2,
 "open_slots":3,
-"hard_stop_slots":0,
 "total_slots":5,
 "complete":false,
 "slots":[
@@ -126920,14 +126870,10 @@ true,
 "regions":[
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Typescript (L38) covered; add 19c\u201320c print or handwriting."
-},
+"headroom_note":"Typescript (L38) covered; add 19c\u201320c print or handwriting.",
 "material_strategy":"WWII/postwar Czech typescripts (L38) are frozen; add one 19c\u201320c Czech printed book or handwritten archival text.",
 "covered_slots":1,
 "open_slots":4,
-"hard_stop_slots":0,
 "total_slots":5,
 "complete":false,
 "slots":[
@@ -127039,14 +126985,10 @@ true,
 "regions":[
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Postwar typescript (L39) covered; add 19c\u201320c print or handwriting."
-},
+"headroom_note":"Postwar typescript (L39) covered; add 19c\u201320c print or handwriting.",
 "material_strategy":"Postwar Hungarian typescripts (L39) are frozen; add one 19c\u201320c Hungarian printed book or periodical.",
 "covered_slots":1,
 "open_slots":4,
-"hard_stop_slots":0,
 "total_slots":5,
 "complete":false,
 "slots":[
@@ -127159,14 +127101,10 @@ true,
 "regions":[
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Latin-script historical print well covered (N66 0.964, L54 0.954)."
-},
+"headroom_note":"Latin-script historical print well covered (N66 0.964, L54 0.954).",
 "material_strategy":"Two Latin-script Romanian print strata are saturated (N66, L54). Optional historical **Romanian Cyrillic** (pre-1860) would add genuine script diversity.",
 "covered_slots":1,
 "open_slots":3,
-"hard_stop_slots":0,
 "total_slots":4,
 "complete":false,
 "slots":[
@@ -127278,14 +127216,10 @@ true,
 "regions":[
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"20c book saturated (L27 0.999) + 18c print (L51) covered."
-},
+"headroom_note":"20c book saturated (L27 0.999) + 18c print (L51) covered.",
 "material_strategy":"Swedish print is thoroughly covered across 18c and 20c (L27, L51). Complete for Jan 15 (optional 19c handwriting later).",
 "covered_slots":2,
 "open_slots":3,
-"hard_stop_slots":0,
 "total_slots":5,
 "complete":false,
 "slots":[
@@ -127412,14 +127346,10 @@ true,
 "regions":[
 "Europe"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Both handwriting (L15 0.592) and typescript (L40) are covered!"
-},
+"headroom_note":"Both handwriting (L15 0.592) and typescript (L40) are covered!",
 "material_strategy":"Danish covers both hard 17c\u201318c parish handwriting (L15) and 1940s typescripts (L40). Complete for Jan 15.",
 "covered_slots":2,
 "open_slots":3,
-"hard_stop_slots":0,
 "total_slots":5,
 "complete":false,
 "slots":[
@@ -127546,14 +127476,10 @@ true,
 "regions":[
 "Africa"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Both Ge'ez MSS (N14 0.740, N67 0.929) and Amharic MS (N41 0.698) are strong!"
-},
+"headroom_note":"Both Ge'ez MSS (N14 0.740, N67 0.929) and Amharic MS (N41 0.698) are strong!",
 "material_strategy":"Three Ethiopic manuscript strata are frozen (N14, N41, N67). Optional modern Amharic printed book completes the Type axis.",
 "covered_slots":2,
 "open_slots":3,
-"hard_stop_slots":0,
 "total_slots":5,
 "complete":false,
 "slots":[
@@ -127694,14 +127620,10 @@ true,
 "regions":[
 "North Africa"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Both print (N26 0.799) and parchment MS (N50 0.781) are covered!"
-},
+"headroom_note":"Both print (N26 0.799) and parchment MS (N50 0.781) are covered!",
 "material_strategy":"Both Type (N26, caveat retained) and Handwriting (N50) are covered for Sahidic Coptic. Complete for Jan 15.",
 "covered_slots":2,
 "open_slots":2,
-"hard_stop_slots":0,
 "total_slots":4,
 "complete":false,
 "slots":[
@@ -127814,14 +127736,10 @@ true,
 "regions":[
 "Southeast Asia"
 ],
-"hard_script_stop_rule":{
-"triggered":false,
-"note":"Printed diplomatic record (N23 0.957) is saturated."
-},
+"headroom_note":"Printed diplomatic record (N23 0.957) is saturated.",
 "material_strategy":"Modern/early-20c Thai print is saturated (N23). Add one handwritten Thai manuscript or historical newspaper for diversity.",
 "covered_slots":1,
 "open_slots":4,
-"hard_stop_slots":0,
 "total_slots":5,
 "complete":false,
 "slots":[
@@ -128248,7 +128166,7 @@ true,
 "cloud_scored":7,
 "local_scored":6,
 "best_cloud_nes":0.9868,
-"best_local_nes":0.988
+"best_local_nes":0.9881
 },
 {
 "rank":13,
@@ -130500,12 +130418,12 @@ true,
 "gemini_nes":0.915,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":0.9236,
 "best_cloud_reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"awaiting_local"
+"best_local_nes":0.8994,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"verdict":"open_ready"
 },
 {
 "stratum":"L61",
@@ -172057,7 +171975,6 @@ if (PB?.coverage_progress) {
       tr.insertCell().append(cpBar(lang.covered_slots, lang.total_slots, 'orange'));
       const tdSt = tr.insertCell();
       tdSt.append(lang.complete ? cpTag('Complete', 'is-covered') : lang.covered_slots > 0 ? cpTag(`${lang.open_slots} open`, 'is-open') : cpTag('Not started', 'is-stop'));
-      if (lang.hard_script_stop_rule?.triggered) tdSt.append(cpTag('Hard-script stop', 'is-stop'));
       const c5 = tr.insertCell(); c5.className = 'num'; c5.textContent = `${lang.strata_count || 0} (${lang.pages_total || 0}p)`;
       const c6 = tr.insertCell(); c6.className = 'num'; c6.textContent = cpCloudTxt(lang);
       const c7 = tr.insertCell(); c7.className = 'num'; c7.textContent = cpLocalTxt(lang);
@@ -172067,8 +171984,8 @@ if (PB?.coverage_progress) {
         const box = cpEl('div', null, 'cp-drawer');
         box.append(cpEl('strong', `${lang.name} (Tier ${lang.tier}) · Scripts: ${(lang.scripts || []).join(', ')} · Regions: ${(lang.regions || []).join(', ')}`));
         if (lang.material_strategy) box.append(cpEl('p', lang.material_strategy, 'note'));
-        if (lang.hard_script_stop_rule?.note) {
-          const sb = cpEl('div', `${lang.hard_script_stop_rule.triggered ? 'Hard-script stop: ' : 'Saturation/headroom: '}${lang.hard_script_stop_rule.note}`, 'cp-drawer-stop' + (lang.hard_script_stop_rule.triggered ? ' is-triggered' : ''));
+        if (lang.headroom_note) {
+          const sb = cpEl('div', `Saturation/headroom: ${lang.headroom_note}`, 'cp-drawer-stop');
           box.append(sb);
         }
         const sub = cpEl('div', null, 'tbl');
@@ -172083,7 +172000,7 @@ if (PB?.coverage_progress) {
           r.insertCell().textContent = sl.script || '—';
           r.insertCell().textContent = sl.period || '—';
           const stc = r.insertCell();
-          stc.append(sl.status === 'covered' ? cpTag('Covered', 'is-covered') : sl.status === 'hard_stop' ? cpTag('Hard-script stop', 'is-stop') : cpTag('Open', 'is-open'));
+          stc.append(sl.status === 'covered' ? cpTag('Covered', 'is-covered') : cpTag('Open', 'is-open'));
           if (sl.saturated) stc.append(cpTag('Saturated', 'is-sat'));
           const stList = r.insertCell();
           if (sl.strata?.length) sl.strata.forEach(s => stList.append(cpEl('span', `${s.stratum}(${s.pages}p)`, 'cp-chip')));
