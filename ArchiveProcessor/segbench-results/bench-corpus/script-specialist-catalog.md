@@ -2,6 +2,12 @@
 
 W52.bench-script-specialist-models · Release audit and evaluation queue · December 14, 2026 PT
 
+> **Charter alignment (2026-12-19):** Expansion priority and Tier 1/2/3 classification are governed by the unified
+> [bench-expand charter](../../../execution-plans/items/W52.bench-lang-script-expand.md) and
+> [`bench_coverage_plan.json`](../../../ArchiveOCRBench/data/bench_coverage_plan.json) (`bench_progress.py`).
+> Specialist cap is **1–2 per matching stratum**; `L4` ledgers/forms/tables are **deferred to 2.0** (do not add new table/ledger strata).
+> `W52.bench-expand-showcase` is decoupled behind `W50.v2-release`.
+
 ## What the benchmark flagged
 
 After the [reference audit](gt-audit.md), 20 flagged rows remain on the

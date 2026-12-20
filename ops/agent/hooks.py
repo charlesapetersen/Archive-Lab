@@ -33,9 +33,11 @@ OVERFLOW_2_0 = re.compile(r"\(overflow:\s*2\.0-spare\)", re.I)   # 2.0 autonomou
 FINAL_DAY_GATE = re.compile(r"\(gate:\s*final-day\)", re.I)      # final 24h subscription spend-down gate (owner, 2026-12-16)
 ROTATE_GROUP = re.compile(r"\(rotate:\s*([A-Za-z0-9._-]+)\)", re.I)  # least-recently-run rotation within a group (owner, 2026-12-17)
 ROTATE_LOG_LIMIT = 500
-# (primary_group, secondary_group, ratio): place primary ahead until it has >= ratio runs strictly newer than
-# secondary's latest run, then place secondary ahead for 1 run (owner, 2026-12-17: 2:1 depth vs breadth).
-ROTATE_INTERLEAVE = (("bench-depth", "bench-strata", 2),)
+# Weighted tier rotation (owner, 2026-12-19): 70% Tier 1 / 15% Tier 2 / 15% Tier 3.
+# Replaces legacy 2:1 depth:breadth interleave. Active tier groups are ordered by largest
+# deficit (normalized target share - actual share) over the recent rolling window.
+ROTATE_TIER_WEIGHTS = (("bench-tier1", 0.70), ("bench-tier2", 0.15), ("bench-tier3", 0.15))
+ROTATE_TIER_WINDOW = 20
 USAGE_CACHE = os.environ.get("ARCHIVE_USAGE_CACHE") or os.path.expanduser(
     "~/.local/state/agent-manager/usage-cache.json"
 )
@@ -229,10 +231,32 @@ def recent_run_timestamps(tags, limits=None):
     return seen
 
 
+def weighted_tier_order(active_tiers, group_events, window=ROTATE_TIER_WINDOW):
+    """Order active (group, weight) tier pairs by largest deficit (target - actual share) over recent runs."""
+    total_w = sum(w for _, w in active_tiers) or 1.0
+    recent = sorted(
+        ((ts, grp) for grp, _ in active_tiers for ts in group_events.get(grp, ())),
+        key=lambda x: x[0],
+        reverse=True,
+    )[:window]
+    total_n = len(recent)
+    counts = {grp: 0 for grp, _ in active_tiers}
+    for _, grp in recent:
+        counts[grp] += 1
+    ranked = []
+    for idx, (grp, w) in enumerate(active_tiers):
+        target = w / total_w
+        actual = (counts[grp] / total_n) if total_n > 0 else 0.0
+        deficit = target - actual
+        ranked.append((-deficit, -w, idx, grp))
+    ranked.sort()
+    return [grp for _, _, _, grp in ranked]
+
+
 def rotate_runnable_groups(items, group_by_tag):
     """Rotate runnable (status == 'ok') items sharing a (rotate: <group>) marker in least-recently-run order,
-    then apply ROTATE_INTERLEAVE weighted alternation across paired groups, preserving exact slot positions
-    and original order on ties."""
+    then apply ROTATE_TIER_WEIGHTS (70/15/15 Tier 1/2/3) weighted deficit ordering across active tier groups,
+    preserving exact slot positions and original order on ties."""
     groups = {}
     all_tags_by_group = {}
     for idx, d in enumerate(items):
@@ -246,14 +270,13 @@ def rotate_runnable_groups(items, group_by_tag):
         if len(idxs) >= 2:
             for i in idxs:
                 limits[items[i]["tag"]] = max(limits.get(items[i]["tag"], 1), 1)
-    active_pairs = []
-    for primary, secondary, ratio in ROTATE_INTERLEAVE:
-        if groups.get(primary) and groups.get(secondary):
-            active_pairs.append((primary, secondary, ratio))
-            for t in all_tags_by_group.get(primary, ()):
-                limits[t] = max(limits.get(t, 1), ratio)
-            for t in all_tags_by_group.get(secondary, ()):
-                limits[t] = max(limits.get(t, 1), 1)
+    active_tiers = [(grp, w) for grp, w in ROTATE_TIER_WEIGHTS if groups.get(grp)]
+    if len(active_tiers) >= 2:
+        for grp, _ in active_tiers:
+            for t in all_tags_by_group.get(grp, ()):
+                limits[t] = max(limits.get(t, 1), ROTATE_TIER_WINDOW)
+    else:
+        active_tiers = []
     if not limits:
         return items
     ts_by_tag = recent_run_timestamps(limits.keys(), limits)
@@ -264,26 +287,16 @@ def rotate_runnable_groups(items, group_by_tag):
         ordered = sorted(idxs, key=lambda i: (ts_by_tag[items[i]["tag"]][0] if ts_by_tag.get(items[i]["tag"]) else 0.0, i))
         for dst, src in zip(idxs, ordered):
             out[dst] = items[src]
-    for primary, secondary, ratio in active_pairs:
-        p_idxs, s_idxs = groups[primary], groups[secondary]
-        combined = sorted(p_idxs + s_idxs)
-        p_items = [out[i] for i in p_idxs]
-        s_items = [out[i] for i in s_idxs]
-        s_latest = max((ts_by_tag[t][0] for t in all_tags_by_group.get(secondary, ()) if ts_by_tag.get(t)), default=0.0)
-        p_recent = sorted(
-            (ts for t in all_tags_by_group.get(primary, ()) for ts in ts_by_tag.get(t, ())),
-            reverse=True,
-        )[:ratio]
-        streak = sum(1 for ts in p_recent if ts > s_latest)
-        merged = (p_items + s_items) if streak < ratio else (s_items + p_items)
+    if active_tiers:
+        group_events = {
+            grp: [ts for t in all_tags_by_group.get(grp, ()) for ts in ts_by_tag.get(t, ())]
+            for grp, _ in active_tiers
+        }
+        tier_order = weighted_tier_order(active_tiers, group_events)
+        combined = sorted(i for grp, _ in active_tiers for i in groups[grp])
+        merged = [out[i] for grp in tier_order for i in groups[grp]]
         for dst, item in zip(combined, merged):
             out[dst] = item
-        if streak < ratio:
-            groups[primary] = combined[:len(p_items)]
-            groups[secondary] = combined[len(p_items):]
-        else:
-            groups[secondary] = combined[:len(s_items)]
-            groups[primary] = combined[len(s_items):]
     return out
 
 

@@ -327,14 +327,33 @@ def _is_specialist_excluded(spec_reader: str, contamination: str) -> bool:
     return False
 
 
+COVERAGE_PLAN = REPO / 'ArchiveOCRBench' / 'data' / 'bench_coverage_plan.json'
+TIER_PRIORITY = {'1.a': 0, '1.b': 1, '2': 2, '3': 3}
+
+
+def _load_tier_map(path: Path = COVERAGE_PLAN) -> dict[str, str]:
+    """Map stratum ID -> coverage tier ('1.a', '1.b', '2', '3') from bench_coverage_plan.json."""
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        assignments = data.get('stratum_assignments', {})
+        return {st: str(info.get('tier', '3')) for st, info in assignments.items() if isinstance(info, dict)}
+    except (OSError, ValueError):
+        return {}
+
+
 def compute_plan(
     manifest_rows: list[dict],
     scores: list[dict],
     inflight: set[tuple[str, str]],
     *,
     ready_strata: set[str] | None = None,
+    tier_map: dict[str, str] | None = None,
 ) -> tuple[dict[str, int], list[dict]]:
-    """Compute coverage summary and prioritized next Colab jobs (rank 100..400)."""
+    """Compute coverage summary and prioritized next Colab jobs (rank 100..400).
+
+    Within each rank tier, prioritize Tier 1.a -> 1.b -> 2 -> 3 from bench_coverage_plan.json.
+    """
+    tiers = _load_tier_map() if tier_map is None else tier_map
     strata_meta: dict[str, dict] = {}
     for r in manifest_rows:
         s = r['stratum']
@@ -480,12 +499,14 @@ def compute_plan(
                     'ready': is_ready,
                 })
 
-    # Demote un-reconstructed cache strata behind ready strata; within specialist tier prioritize lowest NES.
+    # Demote un-reconstructed cache strata behind ready strata; within each rank tier,
+    # prioritize Tier 1.a -> 1.b -> 2 -> 3, then lowest NES.
     def sort_key(it: dict) -> tuple:
         nes = it.get('best_local_nes')
         nes_sort = -1.0 if nes is None else float(nes)
         not_ready = 0 if it.get('ready', True) else 1
-        return (not_ready, it['rank'], nes_sort, it['stratum'])
+        tier_sort = TIER_PRIORITY.get(tiers.get(it['stratum'], '3'), 4)
+        return (not_ready, it['rank'], tier_sort, nes_sort, it['stratum'])
 
     items.sort(key=sort_key)
     return summary, items

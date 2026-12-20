@@ -158,6 +158,18 @@ class ExtColabBatchPlanTests(unittest.TestCase):
             self.assertNotIn('/', reader, key)
             self.assertNotIn('tesseract', reader.lower(), key)
 
+    def test_tier_one_prioritized_within_rank_tier(self):
+        manifest = [
+            {'stratum': 'T3X', 'language': 'SmallLang', 'script': 'Latn', 'kind': 'print'},
+            {'stratum': 'T2X', 'language': 'Top40Lang', 'script': 'Latn', 'kind': 'print'},
+            {'stratum': 'T1B', 'language': 'Armenian', 'script': 'Latn', 'kind': 'print'},
+            {'stratum': 'T1A', 'language': 'Arabic', 'script': 'Latn', 'kind': 'print'},
+        ]
+        tiers = {'T3X': '3', 'T2X': '2', 'T1B': '1.b', 'T1A': '1.a'}
+        _, items = ecb.compute_plan(manifest, [], set(), ready_strata=set(tiers), tier_map=tiers)
+        rank100 = [it['stratum'] for it in items if it['rank'] == ecb.RANK_ZERO_LOCAL]
+        self.assertEqual(rank100, ['T1A', 'T1B', 'T2X', 'T3X'])
+
 
 if __name__ == '__main__':
     unittest.main()

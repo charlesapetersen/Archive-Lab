@@ -1128,13 +1128,14 @@ class RotateGroupTests(Fixture):
         tags = [d["tag"] for d in self.jsonl(self.hook("queue").stdout)]
         self.assertEqual(tags, ["A.first", "S.europe", "S.asia", "S.africa", "S.blocked", "S.africa-north", "Z.last"])
 
-    def test_interleaves_depth_and_strata_two_to_one(self):
+    def test_rotates_tier_groups_seventy_fifteen_fifteen(self):
         plan = (
             "## WORK QUEUE\n"
             "- [ ] **A.first — ahead** (lane: processor) (uses: light)\n"
-            "- [ ] **D.depth — depth track [S · standing]** (lane: bench) (uses: light) (rotate: bench-depth)\n"
-            "- [ ] **B.one — breadth 1 [S · standing]** (lane: bench) (uses: light) (rotate: bench-strata)\n"
-            "- [ ] **B.two — breadth 2 [S · standing]** (lane: bench) (uses: light) (rotate: bench-strata)\n"
+            "- [ ] **T1.a — tier 1 a [S · standing]** (lane: bench) (uses: light) (rotate: bench-tier1)\n"
+            "- [ ] **T2.a — tier 2 a [S · standing]** (lane: bench) (uses: light) (rotate: bench-tier2)\n"
+            "- [ ] **T3.a — tier 3 a [S · standing]** (lane: bench) (uses: light) (rotate: bench-tier3)\n"
+            "- [ ] **T3.b — tier 3 b [S · standing]** (lane: bench) (uses: light) (rotate: bench-tier3)\n"
             "- [ ] **Z.last — after** (lane: bench) (uses: light)\n"
             "## HOLD QUEUE\n"
             "## Session Log\n"
@@ -1151,21 +1152,24 @@ class RotateGroupTests(Fixture):
         def order():
             return [d["tag"] for d in self.jsonl(self.hook("queue").stdout)]
 
-        # 0 runs: depth first (streak 0 < 2).
-        self.assertEqual(order(), ["A.first", "D.depth", "B.one", "B.two", "Z.last"])
-        # 1 depth run: depth still first (streak 1 < 2).
-        commit_at("D.depth", 1000)
-        self.assertEqual(order(), ["A.first", "D.depth", "B.one", "B.two", "Z.last"])
-        # 2 depth runs: breadth moves ahead (streak 2 >= 2), picking LRU B.one.
-        commit_at("D.depth", 2000)
-        self.assertEqual(order(), ["A.first", "B.one", "B.two", "D.depth", "Z.last"])
-        # 1 breadth run (B.one): resets streak to 0 -> depth first again; B.two is now LRU ahead of B.one.
-        commit_at("B.one", 3000)
-        self.assertEqual(order(), ["A.first", "D.depth", "B.two", "B.one", "Z.last"])
-        # 2 more depth runs: breadth moves ahead again, picking B.two!
-        commit_at("D.depth", 4000)
-        commit_at("D.depth", 5000)
-        self.assertEqual(order(), ["A.first", "B.two", "B.one", "D.depth", "Z.last"])
+        # 0 runs: Tier 1 leads (0.70 target share), then Tier 2 (0.15), then Tier 3 (0.15).
+        self.assertEqual(order(), ["A.first", "T1.a", "T2.a", "T3.a", "T3.b", "Z.last"])
+        # Simulate 14 Tier 1, 3 Tier 2, 2 Tier 3 runs (19 total) -> Tier 3 has largest deficit!
+        ts = 1000
+        for _ in range(14):
+            commit_at("T1.a", ts); ts += 10
+        for _ in range(3):
+            commit_at("T2.a", ts); ts += 10
+        for _ in range(2):
+            commit_at("T3.a", ts); ts += 10
+        # Tier 3 moves to front with LRU T3.b ahead of T3.a.
+        got = order()
+        self.assertEqual(got[0], "A.first")
+        self.assertEqual(got[1:3], ["T3.b", "T3.a"])
+        self.assertEqual(got[-1], "Z.last")
+        # After 1 more Tier 3 run (14/3/3 = exact 70/15/15), Tier 1 leads again.
+        commit_at("T3.b", ts)
+        self.assertEqual(order()[1], "T1.a")
 
 
 class ReportEntriesTests(unittest.TestCase):
