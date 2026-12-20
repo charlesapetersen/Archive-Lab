@@ -135,8 +135,9 @@ tagging, local collection segmentation, rotation in agreement mode), one cold ru
 
 | Threshold | Photos flagged (Gemma label reads) | Label photos caught | Label reading | Tagging | Whole run | Swap peak |
 |---|---|---|---|---|---|---|
-| 0.04 | 16 | 15 (3 box, 12 folder) | 268.49 s | 714.67 s, 3 loads | 2,839 s | 8,243 MiB |
-| 0.03 | 16 | 15 (3 box, 12 folder) | 276.96 s | 706.65 s, 3 loads | 2,795 s | 5,030 MiB |
+| 0.04 (1-turn) | 16 | 15 (3 box, 12 folder) | 268.49 s | 714.67 s, 3 loads | 2,839 s | 8,243 MiB |
+| 0.03 (1-turn) | 16 | 15 (3 box, 12 folder) | 276.96 s | 706.65 s, 3 loads | 2,795 s | 5,030 MiB |
+| 0.04 (4-turn default, `a7c4a98e1`) | 19 | 15 (3 box, 12 folder) | 691.61 s | 1,072.37 s, 3 loads | 4,274 s | 10,444 MiB |
 
 * Both runs read all 50 pages and made 32 segments with zero tagging failures and the same 3 box, 12 folder, 17 start
   and 18 continuation classifications. Detection took 2.47 s for 50 photos.
@@ -176,7 +177,8 @@ the app's own decode and squash:
 | Test (197 / 281) | CPU only | 0.0098 (`img/05117.jpg`) | 1 | 84 (29.9%) | 5 (all documents) |
 
 * `allTurnsThreshold = 0.04` holds on `.cpuOnly`: 0/168 validation containers missed and 1/197 test missed (same `img/05117.jpg`), with +3 validation and +1 test documents flagged. The single-turn margin label (`img/01618.jpg`) rises to 0.1699 (ANE) / 0.1606 (CPU) at 270°; the new 4-turn margin label (`img/07957.jpg`, folder label) scores 0.0420 (ANE) vs 0.0430 (CPU, `+0.0010`), leaving a 0.0020–0.0030 margin that remains narrow against the per-photo ANE-vs-CPU 4-turn spread (median `0.00049` val / `0.00001` test, P99 `0.0522` / `0.0281`, max `0.1499` / `0.0374`).
-* On the 50 full-res batch scratch copies (`batch-inputs-{ane,cpu}-rot*.json`), both ANE and CPU 4-turn flag **19/50** at 0.04 (and 0.03), adding 3 photos (`047.jpg`, `027.jpg`, `019.jpg`) over single-turn 0.03's 16/50, with no photo scoring between 0.020 and 0.0596. (Full 50-scan Process Files cold batch pending in next slice.)
+* On the 50 full-res batch scratch copies (`batch-inputs-{ane,cpu}-rot*.json`), both ANE and CPU 4-turn flag **19/50** at 0.04 (and 0.03), adding 3 photos (`019.jpg`, `027.jpg`, `047.jpg`) over single-turn 0.03's 16/50, with no photo scoring between 0.020 and 0.0596.
+* **Real 50-scan Process Files cold batch at the 4-turn default (2026-12-20, main `a7c4a98e1`, `$0`, under heavy lock; receipts `cold-{manifest.tsv,stages.txt,swap.tsv}`, `cold.log` in `~/Models/archive-suite/box-folder-detector/parity-W46.p23/four-turn-W46.p25/`, mirrored to Archive Test).** Same 50 SHA-256-verified scratch scans and local-model settings (`LightOnOCR-3-4B-MLX/8bit`, automatic tagging, local collection segmentation, rotation agreement). All 50/50 pages succeeded with 0 failures and the exact same 32 segments and classifications (**3 box, 12 folder, 17 start, 18 continuation**). `detectingLabels` took **5.42 s** (`0.108 s/photo`, vs `2.47 s` single-turn) and flagged **19/50** for Gemma (`readingLabels` `Gemma 3 12B×19`, 1 load, `9,576 MB` worker peak), matching the 4-turn replay exactly. All 3 extra flagged photos (`019.jpg` 0.1685 at 90°, `027.jpg` 0.0723 at 270°, `047.jpg` 0.0596 at 180°) were rejected by Gemma as `document_start` pages (false alarms, no missed labels). Stage and total wall times (`readingLabels` `691.61 s`, `taggingDocuments` `1,072.37 s`, total `4,274 s`) are not directly comparable to the earlier 1-turn runs because host swap started at `5,494 MiB` already in use and peaked at `10,444 MiB` under concurrent host memory pressure (vs `5,030 MiB` peak on the 0.03 run).
 
 ## Not changed
 
@@ -191,7 +193,9 @@ not offered to this stage. Recovering them belongs to the batched fallback in `W
 * **Selection.** All 13,791 Phase 1 pages, split by folder with a fixed seed. Not selected by any tested route or ABBYY text.
 * **Comparison.** One model, one threshold, no comparison arm for the PyTorch table. The Core ML parity table scores
   four read paths of the same weights on the same photos and labels. The Gemma baseline figures are from `ct-read.md`.
-  The 0.03 batch uses the 0.04 batch's inputs and settings on a later main, so stage times also carry code changes.
+  The 0.03 batch uses the 0.04 batch's inputs and settings on a later main, so stage times also carry code changes; the
+  4-turn 0.04 batch (`a7c4a98e1`) ran with 5,494 MiB host swap already in use (10,444 MiB peak), so its longer wall times
+  include host memory pressure as well as the 3 extra Gemma calls.
   The turned-photo table scores four reading policies on the same photos, turns, read path and labels.
 * **Noise.** One training run, one seed, 478 test photos from few folders. A single missed photo moves recall 0.5
   points; there are no paired intervals. Each real batch is one cold run; its 50 photos have no score near either
