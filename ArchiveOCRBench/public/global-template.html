@@ -358,6 +358,48 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
 .we-row-evidence p + p { margin-top: .45rem; }
 .collection.is-dim { opacity: .35; }
 .collection.is-hit { border-color: var(--orange); outline: 2px solid var(--orange); }
+.global-view-tabs { margin: 1.25rem 0 0; }
+.global-view-tabs button { padding: .62rem 1.05rem; font-size: .82rem; letter-spacing: .055em; }
+.cp-prog-cell { min-width: 118px; }
+.cp-bar-row { display: flex; align-items: center; gap: .45rem; }
+.cp-bar { position: relative; flex: 1 1 56px; min-width: 46px; height: 6px; background: var(--light-tan); border-radius: 0; overflow: hidden; }
+.cp-bar-fill { display: block; height: 100%; background: var(--orange); border-radius: 0; }
+.cp-bar-fill.is-blue { background: var(--dark-blue); }
+.cp-bar-fill.is-done { background: var(--ink); }
+.cp-frac { font: 600 .74rem/1.2 var(--mono); color: var(--ink); white-space: nowrap; }
+.cp-table th, .cp-table td { padding: 7px 8px; font-size: .82rem; }
+.cp-table td.num { font-size: .74rem; white-space: normal; }
+.cp-drawer { position: sticky; left: 0; width: 100%; max-width: 64rem; padding: .95rem 1.05rem 1.05rem; border-left: 4px solid var(--orange); background: var(--tan); }
+.cp-drawer table th, .cp-drawer table td { padding: 6px 7px; font-size: .79rem; }
+.cp-drawer table td.num { font-size: .73rem; }
+.cp-badge { display: inline-block; padding: .12rem .42rem; border: 1px solid var(--dark-tan); border-radius: 0; background: var(--surface); color: var(--ink); font: 700 .69rem/1.25 var(--sans); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.cp-badge + .cp-badge { margin-left: .28rem; }
+.cp-badge.is-covered { border-color: var(--dark-blue); background: var(--high); color: var(--cloud-ink); }
+.cp-badge.is-t1 { border-color: var(--rule-strong); background: var(--tan); color: var(--ink); }
+.cp-badge.is-open { border-color: var(--dark-tan); background: transparent; color: var(--dim); }
+.cp-badge.is-stop { border-color: var(--orange); background: var(--low); color: var(--accent-ink); }
+.cp-badge.is-sat { border-color: var(--dark-tan); background: var(--mid); color: var(--warn); }
+.cp-badge.is-accent { border-color: var(--orange); background: var(--orange); color: #fff; }
+.cp-lang-btn { display: inline-flex; align-items: center; gap: .42rem; border: 0; background: transparent; padding: .15rem 0; color: var(--ink); font: 700 .88rem/1.3 var(--sans); text-align: left; }
+.cp-lang-btn:hover { color: var(--accent-ink); }
+.cp-lang-caret { display: inline-block; width: .85em; color: var(--accent-ink); font-size: .82rem; }
+.cp-lang-row { cursor: pointer; }
+.cp-lang-row.is-open > td, .cp-lang-row.is-open > th { background-color: var(--hit); }
+.cp-drawer-row > td { padding: 0; background: var(--tan); border-bottom: 2px solid var(--dark-tan); }
+.cp-drawer-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; margin-bottom: .65rem; }
+.cp-drawer-head h4 { font: 800 1.05rem/1.2 var(--sans); color: var(--ink); }
+.cp-drawer-meta { font: 600 .79rem/1.4 var(--sans); color: var(--dim); }
+.cp-drawer-prose { margin: .45rem 0 .75rem; font: 400 .91rem/1.55 var(--serif); color: var(--ink); max-width: 58rem; }
+.cp-drawer-stop { margin: .45rem 0 .8rem; padding: .5rem .8rem; border-left: 3px solid var(--dark-tan); background: var(--surface); font: 400 .83rem/1.45 var(--sans); color: var(--dim); }
+.cp-drawer-stop.is-triggered { border-left-color: var(--orange); background: var(--low); color: var(--ink); }
+.cp-stratum-chip { display: inline-block; margin: .1rem .22rem .1rem 0; padding: .06rem .34rem; border: 1px solid var(--dark-tan); background: var(--surface); font: 600 .73rem/1.25 var(--mono); color: var(--ink); }
+.cp-tier-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 820px) { .cp-tier-grid { grid-template-columns: 1fr; } }
+.cp-submeta { margin-top: .5rem; font: 400 .84rem/1.5 var(--sans); color: var(--dim); }
+.cp-tier1-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--rule); }
+@media (max-width: 720px) { .cp-tier1-bars { grid-template-columns: 1fr; } }
+.cp-tier1-bar-item h4 { font: 700 .78rem/1.25 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink); margin-bottom: .35rem; }
+.cp-tier1-bar-item p { margin-top: .28rem; font: 400 .82rem/1.4 var(--sans); color: var(--dim); }
 </style>
 </head>
 <body>
@@ -392,12 +434,17 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
       <p>Each stratum is placed at an auditable historical locus. The map is for orientation; the table is for comparison. Select a marker or filter to narrow the reading, then open a row’s details when you want the provenance, coordinates, score scope, or full reader evidence.</p>
       <div class="companion-note"><strong>Companion studies:</strong> <a href="index.html">Study I: Reading-Room Photographs</a> · <a href="collections.html">Study III: 15-Collection Comparison</a> · <a href="appendix.html">Appendix: Specialized Studies &amp; External Retests</a></div>
     </div>
+    <div class="tabs global-view-tabs" id="global-view-tabs" role="tablist" aria-label="Global Scripts and Eras views">
+      <button type="button" role="tab" id="tab-btn-map-evidence" aria-controls="tab-panel-map-evidence" aria-selected="true" tabindex="0">Map &amp; Stratum Evidence</button>
+      <button type="button" role="tab" id="tab-btn-coverage-progress" aria-controls="tab-panel-coverage-progress" aria-selected="false" tabindex="-1">Coverage Progress</button>
+    </div>
+  </section>
+  <noscript><p class="note">Enable JavaScript to use the map, charts and tables.</p></noscript>
+  <div id="tab-panel-map-evidence" role="tabpanel" aria-labelledby="tab-btn-map-evidence">
     <nav class="jump-links" aria-label="Global scripts and eras sections">
       <a href="#world-map">I. Historical-linguistic map</a>
       <a href="#stratum-table">II. Stratum evidence table</a>
     </nav>
-  </section>
-  <noscript><p class="note">Enable JavaScript to use the map, charts and tables.</p></noscript>
     <section class="chapter" id="world-map" aria-labelledby="world-map-title">
     <div class="section-heading">
       <span class="section-num">Section I</span>
@@ -492,6 +539,76 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
       <p class="note">Scores reflect character edit similarity (NES) on each stratum’s own published reference conventions and are comparable across readers within a stratum rather than directly across different scripts or media.</p>
     </article>
   </section>
+  </div>
+  <div id="tab-panel-coverage-progress" role="tabpanel" aria-labelledby="tab-btn-coverage-progress" hidden>
+    <section class="chapter" id="cp-overview" aria-labelledby="cp-overview-title">
+      <div class="section-heading">
+        <span class="section-num">Coverage Progress</span>
+        <h2 id="cp-overview-title">Benchmark Coverage Plan &amp; Medium-Term Progress</h2>
+        <p id="cp-overview-prose">ArchiveOCRBench allocates corpus expansion across three tiers — major scholarly languages (Tier 1, ~70%), the world’s 40 largest and other UN-recognized national languages (Tier 2, ~15%), and smaller world languages across underserved regions and scripts (Tier 3, ~15%) — rolling spare capacity automatically from Tier 1.a into Tier 1.b and then into Tiers 2 and 3.</p>
+      </div>
+      <article class="card">
+        <h3>Tier Summary Through Horizon</h3>
+        <div id="cp-overview-table"></div>
+        <p class="note" id="cp-scoring-note"></p>
+      </article>
+    </section>
+    <section class="chapter" id="cp-tier1" aria-labelledby="cp-tier1-title">
+      <div class="section-heading">
+        <span class="section-num">Tier 1 · Scholarly Languages</span>
+        <h2 id="cp-tier1-title">Major Scholarly Languages (Tier 1.a &amp; Tier 1.b)</h2>
+        <p>Each Tier 1 language carries a historically grounded fill plan spanning distinct scripts, printing traditions, periods, and paleographic hands. Select any language row to inspect its full coverage plan, material strategy, remaining slots, and measured cloud and local scores.</p>
+      </div>
+      <article class="card">
+        <div class="cp-tier1-bars" id="cp-tier1-summary-bars"></div>
+        <div class="we-filters" id="cp-tier1-filters" role="group" aria-label="Filter Tier 1 languages"></div>
+        <p class="note" id="cp-tier1-count" aria-live="polite"></p>
+        <div id="cp-tier1-table"></div>
+      </article>
+    </section>
+    <section class="chapter" id="cp-tier2" aria-labelledby="cp-tier2-title">
+      <div class="section-heading">
+        <span class="section-num">Tier 2 · Global &amp; National Reach</span>
+        <h2 id="cp-tier2-title">World’s 40 Largest Languages &amp; Other UN-Recognized National Languages</h2>
+        <p>Tier 2 tracks both the world’s 40 largest written-tradition languages and national or official languages of UN-recognized polities not already represented in Tier 1 or the Top 40 (for example, Finnish for Finland, excluding languages already covered in Tier 1 such as Spanish or French).</p>
+      </div>
+      <article class="card">
+        <div class="cp-tier1-bars" id="cp-tier2-summary-bars"></div>
+        <div class="tabs" id="cp-tier2-tabs" role="tablist" aria-label="Tier 2 language lists">
+          <button type="button" role="tab" id="cp-t2-tab-top40" aria-controls="cp-t2-panel" aria-selected="true" tabindex="0">World’s 40 Largest</button>
+          <button type="button" role="tab" id="cp-t2-tab-un" aria-controls="cp-t2-panel" aria-selected="false" tabindex="-1">Other UN-Recognized National</button>
+        </div>
+        <div class="we-filters" id="cp-tier2-filters" role="group" aria-label="Filter Tier 2 coverage status"></div>
+        <p class="note" id="cp-tier2-count" aria-live="polite"></p>
+        <div id="cp-t2-panel" role="tabpanel" aria-labelledby="cp-t2-tab-top40"></div>
+      </article>
+    </section>
+    <section class="chapter" id="cp-tier3" aria-labelledby="cp-tier3-title">
+      <div class="section-heading">
+        <span class="section-num">Tier 3 · Global Breadth</span>
+        <h2 id="cp-tier3-title">Smaller &amp; Very Small World Languages</h2>
+        <p>Tier 3 prioritizes smaller and indigenous language traditions, especially in geographies and writing systems outside Tier 1 and Tier 2.</p>
+      </div>
+      <article class="card">
+        <h3>Breadth Progress by Languages, Geographies &amp; Scripts</h3>
+        <div id="cp-tier3-summary-table"></div>
+        <div class="cp-tier-grid">
+          <div>
+            <h3>Coverage by World Region &amp; Countries</h3>
+            <div id="cp-tier3-regions-table" style="margin-top:.55rem"></div>
+          </div>
+          <div>
+            <h3>Coverage by Script</h3>
+            <div id="cp-tier3-scripts-table" style="margin-top:.55rem"></div>
+          </div>
+        </div>
+        <details style="margin-top:.5rem">
+          <summary>Show all Tier 3 strata and scores</summary>
+          <div id="cp-tier3-strata-table" style="margin-top:.65rem"></div>
+        </details>
+      </article>
+    </section>
+  </div>
 
 </main>
 <dialog class="sample-dialog" id="sample-dialog" aria-labelledby="sample-title">
@@ -547,7 +664,7 @@ const tableUI = (columns, rows, {className = "", label = "Results", sort, onSort
   scroll.tabIndex = 0;
   scroll.setAttribute("role", "region");
   scroll.setAttribute("aria-label", label);
-  const table = node("table");
+  const table = node("table", null, "cp-table");
   const head = table.createTHead().insertRow();
   columns.forEach(([heading, , numeric, key]) => {
     const [title, explanation] = Array.isArray(heading) ? heading : [heading];
@@ -1926,6 +2043,562 @@ if (get("world-era-era-filter")) {
 
 function redrawCharts() {
   renderWorldEra();
+  renderCoverageProgress();
+}
+
+/* ---- Global Page Folder Tabs & Coverage Progress View ---- */
+const coverageProgress = corpus.coverage_progress || null;
+let activeGlobalTab = "map";
+let cpTier1Filter = "all";
+let cpExpandedLang = null;
+let cpTier2Tab = "top40";
+let cpTier2Filter = "all";
+
+function setGlobalTab(tab, updateHash = true) {
+  activeGlobalTab = tab === "progress" ? "progress" : "map";
+  const mapBtn = get("tab-btn-map-evidence");
+  const progBtn = get("tab-btn-coverage-progress");
+  const mapPanel = get("tab-panel-map-evidence");
+  const progPanel = get("tab-panel-coverage-progress");
+  if (!mapBtn || !progBtn || !mapPanel || !progPanel) return;
+  const isProg = activeGlobalTab === "progress";
+  mapBtn.setAttribute("aria-selected", String(!isProg));
+  mapBtn.tabIndex = isProg ? -1 : 0;
+  progBtn.setAttribute("aria-selected", String(isProg));
+  progBtn.tabIndex = isProg ? 0 : -1;
+  mapPanel.hidden = isProg;
+  progPanel.hidden = !isProg;
+  if (updateHash) {
+    try {
+      const targetHash = isProg ? "#coverage-progress" : "";
+      if (window.location.hash !== targetHash) {
+        history.replaceState(null, "", targetHash || window.location.pathname + window.location.search);
+      }
+    } catch { /* ignore */ }
+  }
+  if (isProg) renderCoverageProgress();
+}
+
+(function wireGlobalTabs() {
+  const tabBtns = [get("tab-btn-map-evidence"), get("tab-btn-coverage-progress")].filter(Boolean);
+  if (tabBtns.length !== 2) return;
+  tabBtns[0].addEventListener("click", () => setGlobalTab("map"));
+  tabBtns[1].addEventListener("click", () => setGlobalTab("progress"));
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener("keydown", e => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      const nextIdx = e.key === "Home" ? 0 : e.key === "End" ? 1 : (idx + 1) % 2;
+      setGlobalTab(nextIdx === 1 ? "progress" : "map");
+      tabBtns[nextIdx].focus();
+    });
+  });
+  const h = (window.location.hash || "").toLowerCase();
+  if (h === "#coverage-progress" || h.startsWith("#cp-") || new URLSearchParams(window.location.search).get("tab") === "progress") {
+    setGlobalTab("progress", false);
+  }
+})();
+
+function cpProgressBar(num, den, tone = "orange") {
+  const wrap = node("div", null, "cp-bar-row");
+  const bar = node("span", null, "cp-bar");
+  const pctVal = den > 0 ? Math.min(100, Math.round((num / den) * 1000) / 10) : 0;
+  const fill = node("span", null, "cp-bar-fill" + (pctVal >= 100 ? " is-done" : tone === "blue" ? " is-blue" : ""));
+  fill.style.width = pctVal + "%";
+  bar.append(fill);
+  const label = node("span", `${number(num)} / ${number(den)} (${Math.round(pctVal)}%)`, "cp-frac");
+  wrap.append(bar, label);
+  return wrap;
+}
+
+function cpBadge(label, variant = "") {
+  return node("span", label, "cp-badge" + (variant ? " " + variant : ""));
+}
+
+function cpFormatNes(v) {
+  return v == null ? dash : ratioPct(v);
+}
+
+function cpScoringSummaryCell(row) {
+  const parts = [];
+  if (row.gemini_scored) parts.push(`Gemini ${row.gemini_scored}`);
+  if (row.codex_sol_scored) parts.push(`Sol ${row.codex_sol_scored}`);
+  if (row.claude_scored) parts.push(`Claude ${row.claude_scored}`);
+  if (!parts.length && row.cloud_scored) parts.push(`Cloud ${row.cloud_scored}`);
+  const cloudTxt = parts.length ? parts.join(" · ") : dash;
+  const best = row.best_cloud_nes != null ? ` (${ratioPct(row.best_cloud_nes)})` : "";
+  return cloudTxt === dash ? dash : cloudTxt + best;
+}
+
+function cpLocalSummaryCell(row) {
+  if (!row.local_scored) return dash;
+  const best = row.best_local_nes != null ? ` (${ratioPct(row.best_local_nes)})` : "";
+  return `${row.local_scored}/${row.strata_count || row.local_scored}${best}`;
+}
+
+function renderCoverageProgress() {
+  if (!coverageProgress) return;
+  const cp = coverageProgress;
+  const t1Sum = cp.tier1.summary || {};
+  const t1a = t1Sum["1.a"] || {total: 0, complete: 0, covered_slots: 0, total_slots: 0};
+  const t1b = t1Sum["1.b"] || {total: 0, complete: 0, covered_slots: 0, total_slots: 0};
+  const t2 = cp.tier2 || {};
+  const t3 = cp.tier3 || {};
+  const tot = cp.totals || {};
+
+  // 1. Overview table
+  const ovRows = [
+    {
+      tier: "Tier 1.a — Core Scholarly Languages",
+      share: "70% (first)",
+      num: t1a.covered_slots, den: t1a.total_slots, tone: "orange",
+      detail: `${t1a.complete} / ${t1a.total} languages complete · ${t1a.covered_slots} / ${t1a.total_slots} planned slots covered`,
+      horizon: `Horizon ${cp.horizon_date}`,
+    },
+    {
+      tier: "Tier 1.b — Secondary Scholarly Languages",
+      share: "Rollover from 1.a",
+      num: t1b.covered_slots, den: t1b.total_slots, tone: "orange",
+      detail: `${t1b.complete} / ${t1b.total} languages complete · ${t1b.covered_slots} / ${t1b.total_slots} planned slots covered`,
+      horizon: `Rollover after 1.a`,
+    },
+    {
+      tier: "Tier 2 — World’s 40 Largest + UN National",
+      share: "15%",
+      num: (t2.top_40_covered || 0) + (t2.un_national_covered || 0),
+      den: (t2.top_40_total || 40) + (t2.un_national_total || 39),
+      tone: "blue",
+      detail: `Top 40: ${t2.top_40_covered}/${t2.top_40_total} · UN national: ${t2.un_national_covered}/${t2.un_national_total}`,
+      horizon: `Target: ${(t2.jan15_targets || {}).top_40_covered || 36}/40 & ${(t2.jan15_targets || {}).un_national_covered || 14} UN`,
+    },
+    {
+      tier: "Tier 3 — Smaller & Very Small World Languages",
+      share: "15%",
+      num: t3.unique_languages || 0,
+      den: (t3.jan15_targets || {}).unique_languages || 25,
+      tone: "blue",
+      detail: `${t3.unique_languages} languages · ${t3.distinct_regions} regions · ${t3.distinct_countries} countries · ${t3.distinct_scripts_outside_t1_t2} scripts outside T1/T2`,
+      horizon: `Target: ${(t3.jan15_targets || {}).unique_languages || 25} langs · ${(t3.jan15_targets || {}).distinct_countries || 18} countries`,
+    },
+  ];
+  showTable("cp-overview-table", [
+    ["Tier", r => r.tier],
+    ["Effort", r => r.share],
+    ["Progress", r => cpProgressBar(r.num, r.den, r.tone)],
+    ["Current Coverage", r => r.detail],
+    ["Jan 15 Target", r => r.horizon],
+  ], ovRows, {label: "Coverage progress overview across Tiers 1, 2, and 3"});
+
+  const scoreNote = get("cp-scoring-note");
+  if (scoreNote) {
+    scoreNote.textContent = `Live corpus: ${number(tot.live_strata)} strata (${number(tot.base_strata)} baseline + ${number(tot.ext_strata)} extension). Extension scoring coverage: Gemini ${number(tot.gemini_scored)}/${number(tot.live_strata)} · GPT-6.2 Sol ${number(tot.codex_sol_scored)}/${number(tot.live_strata)} · Claude ${number(tot.claude_scored)}/${number(tot.live_strata)} · Local/open-weight ${number(tot.local_any_scored)}/${number(tot.live_strata)}.`;
+  }
+
+  // 2. Tier 1 summary bars, filters & clickable language table
+  const t1Bars = get("cp-tier1-summary-bars");
+  if (t1Bars) {
+    t1Bars.replaceChildren();
+    [
+      {title: "Tier 1.a — Core Scholarly Languages", num: t1a.covered_slots, den: t1a.total_slots,
+       sub: `${t1a.complete} of ${t1a.total} languages have all planned slots covered (${t1a.total_slots - t1a.covered_slots} open slots remaining).`},
+      {title: "Tier 1.b — Secondary Scholarly Languages", num: t1b.covered_slots, den: t1b.total_slots,
+       sub: `${t1b.complete} of ${t1b.total} languages have all planned slots covered (${t1b.total_slots - t1b.covered_slots} open slots remaining).`},
+    ].forEach(item => {
+      const box = node("div", null, "cp-tier1-bar-item");
+      box.append(node("h4", item.title), cpProgressBar(item.num, item.den, "orange"), node("p", item.sub));
+      t1Bars.append(box);
+    });
+  }
+  renderTier1Section();
+
+  // 3. Tier 2 summary bars, sub-tabs & table
+  const t2Bars = get("cp-tier2-summary-bars");
+  if (t2Bars) {
+    t2Bars.replaceChildren();
+    [
+      {title: "World’s 40 Largest Languages", num: t2.top_40_covered || 0, den: t2.top_40_total || 40,
+       sub: `Includes languages covered via Tier 1 plus Tier 2 worker slices (Jan 15 target: ${(t2.jan15_targets || {}).top_40_covered || 36} / 40).`},
+      {title: "Other UN-Recognized National Languages", num: t2.un_national_covered || 0, den: t2.un_national_total || 39,
+       sub: `Official/national languages not already represented in Tier 1 or Top 40 (Jan 15 target: ${(t2.jan15_targets || {}).un_national_covered || 14} / ${t2.un_national_total || 39}).`},
+    ].forEach(item => {
+      const box = node("div", null, "cp-tier1-bar-item");
+      box.append(node("h4", item.title), cpProgressBar(item.num, item.den, "blue"), node("p", item.sub));
+      t2Bars.append(box);
+    });
+  }
+  const tabTop40 = get("cp-t2-tab-top40");
+  const tabUn = get("cp-t2-tab-un");
+  if (tabTop40 && tabUn) {
+    tabTop40.textContent = `World’s 40 Largest (${t2.top_40_covered}/${t2.top_40_total})`;
+    tabUn.textContent = `Other UN-Recognized National (${t2.un_national_covered}/${t2.un_national_total})`;
+  }
+  renderTier2Section();
+
+  // 4. Tier 3 summary, regions, scripts & strata
+  renderTier3Section();
+}
+
+function buildTier1Drawer(lang) {
+  const drawer = node("div", null, "cp-drawer");
+  const head = node("div", null, "cp-drawer-head");
+  head.append(
+    node("h4", `${lang.name} — Coverage Plan (Tier ${lang.tier})`),
+    node("span", `Scripts: ${(lang.scripts || []).join(", ") || dash} · Regions: ${(lang.regions || []).join(", ") || dash} · ${lang.strata_count || 0} strata (${number(lang.pages_total || 0)} pp.)`, "cp-drawer-meta")
+  );
+  drawer.append(head);
+
+  const prose = lang.summary_note || lang.material_strategy || "";
+  if (prose) {
+    drawer.append(node("p", prose, "cp-drawer-prose"));
+  }
+  const stop = lang.hard_script_stop_rule || {};
+  if (stop.note) {
+    const stopBox = node("div", null, "cp-drawer-stop" + (stop.triggered ? " is-triggered" : ""));
+    const prefix = node("strong", stop.triggered ? "Hard-script stop rule active: " : "Note: ");
+    stopBox.append(prefix, document.createTextNode(stop.note));
+    drawer.append(stopBox);
+  }
+
+  const slotCols = [
+    ["Planned Slot", sl => {
+      const wrap = node("div");
+      wrap.append(node("strong", sl.title));
+      if (sl.format_note) wrap.append(node("div", sl.format_note, "note"));
+      return wrap;
+    }],
+    ["Modality", sl => sl.modality === "handwriting" ? "Handwriting" : "Type"],
+    ["Script", sl => sl.script || dash],
+    ["Period", sl => sl.period || dash],
+    ["Status", sl => {
+      const wrap = node("div");
+      if (sl.status === "covered") wrap.append(cpBadge("Covered", "is-covered"));
+      else if (sl.status === "hard_stop") wrap.append(cpBadge("Hard-script stop", "is-stop"));
+      else wrap.append(cpBadge("Open", "is-open"));
+      if (sl.saturated) wrap.append(cpBadge("Saturated", "is-sat"));
+      if (sl.hard_flag) wrap.append(cpBadge("Hard", "is-stop"));
+      return wrap;
+    }],
+    ["Strata", sl => {
+      if (!sl.strata || !sl.strata.length) return dash;
+      const wrap = node("div");
+      sl.strata.forEach(st => {
+        wrap.append(node("span", `${st.stratum} (${st.pages}p)`, "cp-stratum-chip"));
+      });
+      return wrap;
+    }],
+    ["Gemini", sl => {
+      const vals = (sl.strata || []).map(s => s.gemini_nes).filter(v => v != null);
+      return vals.length ? vals.map(v => ratioPct(v)).join(" / ") : dash;
+    }, true],
+    ["GPT-6.2 Sol", sl => {
+      const vals = (sl.strata || []).map(s => s.codex_sol_nes).filter(v => v != null);
+      return vals.length ? vals.map(v => ratioPct(v)).join(" / ") : dash;
+    }, true],
+    ["Claude", sl => {
+      const vals = (sl.strata || []).map(s => s.claude_nes).filter(v => v != null);
+      return vals.length ? vals.map(v => ratioPct(v)).join(" / ") : dash;
+    }, true],
+    ["Local", sl => {
+      const parts = (sl.strata || []).map(s => {
+        if (s.best_local_nes != null) return `${ratioPct(s.best_local_nes)} (${s.local_readers})`;
+        if (s.local_readers) return `${s.local_readers} rdr`;
+        return null;
+      }).filter(Boolean);
+      return parts.length ? parts.join(" / ") : dash;
+    }, true],
+  ];
+  drawer.append(tableUI(slotCols, lang.slots || [], {label: `${lang.name} coverage plan slots`}));
+  return drawer;
+}
+
+function renderTier1Section() {
+  if (!coverageProgress) return;
+  const langs = coverageProgress.tier1.languages || [];
+  const filterHost = get("cp-tier1-filters");
+  if (filterHost) {
+    filterHost.replaceChildren();
+    const t1aCount = langs.filter(l => l.tier === "1.a").length;
+    const t1bCount = langs.filter(l => l.tier === "1.b").length;
+    const openCount = langs.filter(l => !l.complete).length;
+    const doneCount = langs.filter(l => l.complete).length;
+    [
+      ["all", `All Tier 1 (${langs.length})`],
+      ["1.a", `Tier 1.a (${t1aCount})`],
+      ["1.b", `Tier 1.b (${t1bCount})`],
+      ["open", `Open gaps (${openCount})`],
+      ["complete", `Complete (${doneCount})`],
+    ].forEach(([id, label]) => {
+      const btn = node("button", label, "we-pill");
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", String(cpTier1Filter === id));
+      btn.addEventListener("click", () => { cpTier1Filter = id; renderTier1Section(); });
+      filterHost.append(btn);
+    });
+  }
+
+  const filtered = langs.filter(l => {
+    if (cpTier1Filter === "1.a") return l.tier === "1.a";
+    if (cpTier1Filter === "1.b") return l.tier === "1.b";
+    if (cpTier1Filter === "open") return !l.complete;
+    if (cpTier1Filter === "complete") return l.complete;
+    return true;
+  });
+
+  const countEl = get("cp-tier1-count");
+  if (countEl) {
+    countEl.textContent = `Showing ${filtered.length} of ${langs.length} Tier 1 scholarly languages. Click any language to expand its full coverage plan and scores.`;
+  }
+
+  const target = get("cp-tier1-table");
+  if (!target) return;
+  const scroll = node("div", null, "scroll");
+  scroll.tabIndex = 0;
+  scroll.setAttribute("role", "region");
+  scroll.setAttribute("aria-label", "Tier 1 scholarly languages coverage progress");
+  const table = node("table", null, "cp-table");
+  const thead = table.createTHead().insertRow();
+  ["Language", "Tier", "Scripts", "Plan Slots", "Status", "Strata", "Cloud Scoring", "Local Scoring"].forEach((h, idx) => {
+    const th = node("th", h, idx >= 5 ? "num" : "");
+    th.scope = "col";
+    thead.append(th);
+  });
+  const tbody = table.createTBody();
+  filtered.forEach(lang => {
+    const isOpen = cpExpandedLang === lang.id;
+    const tr = tbody.insertRow();
+    tr.className = "cp-lang-row" + (isOpen ? " is-open" : "");
+    const toggle = () => {
+      cpExpandedLang = cpExpandedLang === lang.id ? null : lang.id;
+      renderTier1Section();
+    };
+    const th = node("th");
+    th.scope = "row";
+    const btn = node("button", null, "cp-lang-btn");
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", String(isOpen));
+    btn.append(node("span", isOpen ? "▾" : "▸", "cp-lang-caret"), document.createTextNode(lang.name));
+    btn.addEventListener("click", e => { e.stopPropagation(); toggle(); });
+    th.append(btn);
+    tr.append(th);
+    tr.addEventListener("click", toggle);
+
+    const tdTier = tr.insertCell();
+    tdTier.append(cpBadge(`Tier ${lang.tier}`, "is-t1"));
+    tr.insertCell().textContent = (lang.scripts || []).join(", ") || dash;
+    const tdProg = tr.insertCell();
+    tdProg.className = "cp-prog-cell";
+    tdProg.append(cpProgressBar(lang.covered_slots, lang.total_slots, "orange"));
+    const tdStatus = tr.insertCell();
+    if (lang.complete) tdStatus.append(cpBadge("Complete", "is-covered"));
+    else if (lang.covered_slots > 0) tdStatus.append(cpBadge(`${lang.open_slots} open`, "is-open"));
+    else tdStatus.append(cpBadge("Not started", "is-stop"));
+    if ((lang.hard_script_stop_rule || {}).triggered) tdStatus.append(cpBadge("Hard-script stop", "is-stop"));
+
+    const tdStrata = tr.insertCell();
+    tdStrata.className = "num";
+    tdStrata.textContent = lang.strata_count ? `${lang.strata_count} (${number(lang.pages_total)}p)` : "0";
+    const tdCloud = tr.insertCell();
+    tdCloud.className = "num";
+    tdCloud.textContent = cpScoringSummaryCell(lang);
+    const tdLocal = tr.insertCell();
+    tdLocal.className = "num";
+    tdLocal.textContent = cpLocalSummaryCell(lang);
+
+    if (isOpen) {
+      const dr = tbody.insertRow();
+      dr.className = "cp-drawer-row";
+      const td = dr.insertCell();
+      td.colSpan = 8;
+      td.append(buildTier1Drawer(lang));
+    }
+  });
+  scroll.append(table);
+  target.replaceChildren(scroll);
+}
+
+(function wireTier2Tabs() {
+  const btns = [get("cp-t2-tab-top40"), get("cp-t2-tab-un")].filter(Boolean);
+  if (btns.length !== 2) return;
+  const select = tab => {
+    cpTier2Tab = tab;
+    cpTier2Filter = "all";
+    btns[0].setAttribute("aria-selected", String(tab === "top40"));
+    btns[0].tabIndex = tab === "top40" ? 0 : -1;
+    btns[1].setAttribute("aria-selected", String(tab === "un"));
+    btns[1].tabIndex = tab === "un" ? 0 : -1;
+    const panel = get("cp-t2-panel");
+    if (panel) panel.setAttribute("aria-labelledby", tab === "top40" ? "cp-t2-tab-top40" : "cp-t2-tab-un");
+    renderTier2Section();
+  };
+  btns[0].addEventListener("click", () => select("top40"));
+  btns[1].addEventListener("click", () => select("un"));
+  btns.forEach((btn, idx) => {
+    btn.addEventListener("keydown", e => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      const next = e.key === "Home" ? 0 : e.key === "End" ? 1 : (idx + 1) % 2;
+      select(next === 0 ? "top40" : "un");
+      btns[next].focus();
+    });
+  });
+})();
+
+function renderTier2Section() {
+  if (!coverageProgress) return;
+  const t2 = coverageProgress.tier2 || {};
+  const isTop40 = cpTier2Tab === "top40";
+  const rows = isTop40 ? (t2.top_40_languages || []) : (t2.un_national_languages || []);
+  const filterHost = get("cp-tier2-filters");
+  if (filterHost) {
+    filterHost.replaceChildren();
+    const opts = isTop40 ? [
+      ["all", `All (${rows.length})`],
+      ["tier1", `Covered via Tier 1 (${rows.filter(r => r.covered_via === "tier1").length})`],
+      ["tier2", `Covered via Tier 2 (${rows.filter(r => r.covered_via === "tier2").length})`],
+      ["uncovered", `Uncovered (${rows.filter(r => !r.covered).length})`],
+    ] : [
+      ["all", `All (${rows.length})`],
+      ["covered", `Covered (${rows.filter(r => r.covered).length})`],
+      ["uncovered", `Uncovered (${rows.filter(r => !r.covered).length})`],
+      ["priority", `Jan 15 priority open (${rows.filter(r => !r.covered && r.jan15_priority).length})`],
+    ];
+    opts.forEach(([id, label]) => {
+      const btn = node("button", label, "we-pill");
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", String(cpTier2Filter === id));
+      btn.addEventListener("click", () => { cpTier2Filter = id; renderTier2Section(); });
+      filterHost.append(btn);
+    });
+  }
+
+  const filtered = rows.filter(r => {
+    if (cpTier2Filter === "tier1") return r.covered_via === "tier1";
+    if (cpTier2Filter === "tier2") return r.covered_via === "tier2";
+    if (cpTier2Filter === "covered") return r.covered;
+    if (cpTier2Filter === "uncovered") return !r.covered;
+    if (cpTier2Filter === "priority") return !r.covered && r.jan15_priority;
+    return true;
+  });
+
+  const countEl = get("cp-tier2-count");
+  if (countEl) {
+    countEl.textContent = isTop40
+      ? `Showing ${filtered.length} of ${rows.length} largest world languages.`
+      : `Showing ${filtered.length} of ${rows.length} UN-recognized national/official languages not covered in Tier 1 or Top 40.`;
+  }
+
+  if (isTop40) {
+    showTable("cp-t2-panel", [
+      ["#", r => r.rank, true],
+      ["Language", r => r.name],
+      ["Script", r => r.script || dash],
+      ["Region", r => r.region || dash],
+      ["Coverage", r => {
+        if (r.covered_via === "tier1") return cpBadge("Covered via Tier 1", "is-t1");
+        if (r.covered_via === "tier2") return cpBadge("Covered via Tier 2", "is-covered");
+        return cpBadge("Uncovered", "is-open");
+      }],
+      ["Strata", r => {
+        if (!r.live_strata || !r.live_strata.length) return dash;
+        const wrap = node("div");
+        r.live_strata.slice(0, 6).forEach(s => wrap.append(node("span", s, "cp-stratum-chip")));
+        if (r.live_strata.length > 6) wrap.append(node("span", `+${r.live_strata.length - 6}`, "note"));
+        return wrap;
+      }],
+      ["Cloud Scoring", r => cpScoringSummaryCell(r), true],
+      ["Local Scoring", r => cpLocalSummaryCell(r), true],
+    ], filtered, {label: "Tier 2 World's 40 Largest Languages"});
+  } else {
+    showTable("cp-t2-panel", [
+      ["Language", r => r.name],
+      ["Polities", r => (r.polities || []).join(", ") || dash],
+      ["Script", r => r.script || dash],
+      ["Region", r => r.region || dash],
+      ["Coverage", r => {
+        const wrap = node("div");
+        if (r.covered) wrap.append(cpBadge("Covered via Tier 2", "is-covered"));
+        else {
+          wrap.append(cpBadge("Uncovered", "is-open"));
+          if (r.jan15_priority) wrap.append(cpBadge("Jan 15 priority", "is-sat"));
+        }
+        return wrap;
+      }],
+      ["Strata", r => {
+        if (!r.live_strata || !r.live_strata.length) return dash;
+        const wrap = node("div");
+        r.live_strata.forEach(s => wrap.append(node("span", s, "cp-stratum-chip")));
+        return wrap;
+      }],
+      ["Cloud Scoring", r => cpScoringSummaryCell(r), true],
+      ["Local Scoring", r => cpLocalSummaryCell(r), true],
+    ], filtered, {label: "Tier 2 Other UN-Recognized National Languages"});
+  }
+}
+
+function renderTier3Section() {
+  if (!coverageProgress) return;
+  const t3 = coverageProgress.tier3 || {};
+  const tgt = t3.jan15_targets || {};
+  showTable("cp-tier3-summary-table", [
+    ["Dimension", r => r.dim],
+    ["Progress", r => cpProgressBar(r.num, r.den, "blue")],
+    ["Details", r => r.detail],
+  ], [
+    {
+      dim: "Languages included",
+      num: t3.unique_languages || 0,
+      den: tgt.unique_languages || 25,
+      detail: `${t3.strata_count || 0} strata across ${t3.unique_languages || 0} distinct smaller/indigenous languages`,
+    },
+    {
+      dim: "Geographies covered",
+      num: t3.distinct_countries || 0,
+      den: tgt.distinct_countries || 18,
+      detail: `${t3.distinct_regions || 0} world regions (${(t3.region_names || []).join(", ")}) · ${t3.distinct_countries || 0} countries`,
+    },
+    {
+      dim: "Scripts outside Tier 1/2",
+      num: t3.distinct_scripts_outside_t1_t2 || 0,
+      den: tgt.distinct_scripts_outside_t1_t2 || 4,
+      detail: `${t3.distinct_scripts || 0} scripts total; outside T1/T2: ${(t3.scripts_outside_t1_t2 || []).join(", ") || dash}`,
+    },
+  ], {label: "Tier 3 breadth summary"});
+
+  const prioSet = new Set(t3.priority_regions || []);
+  showTable("cp-tier3-regions-table", [
+    ["Region", r => {
+      const wrap = node("div");
+      wrap.append(document.createTextNode(r.region + " "));
+      if (prioSet.has(r.region)) wrap.append(cpBadge("Priority", "is-t1"));
+      return wrap;
+    }],
+    ["Strata", r => r.strata_count, true],
+    ["Countries", r => (r.countries || []).join(", ")],
+    ["Languages", r => (r.languages || []).join(", ")],
+  ], t3.by_region || [], {label: "Tier 3 coverage by world region and country"});
+
+  showTable("cp-tier3-scripts-table", [
+    ["Script", r => {
+      const wrap = node("div");
+      wrap.append(node("strong", r.script), document.createTextNode(" "));
+      if (r.outside_t1_t2) wrap.append(cpBadge("Outside T1/T2", "is-accent"));
+      return wrap;
+    }],
+    ["Strata", r => r.strata_count, true],
+    ["Languages", r => (r.languages || []).join(", ")],
+  ], t3.by_script || [], {label: "Tier 3 coverage by script"});
+
+  showTable("cp-tier3-strata-table", [
+    ["Stratum", r => node("span", r.stratum, "cp-stratum-chip")],
+    ["Language", r => r.language],
+    ["Script", r => r.script],
+    ["Region", r => r.region],
+    ["Country", r => r.country],
+    ["Pages", r => r.pages || dash, true],
+    ["Gemini", r => cpFormatNes(r.gemini_nes), true],
+    ["GPT-6.2 Sol", r => cpFormatNes(r.codex_sol_nes), true],
+    ["Local", r => r.best_local_nes != null ? `${ratioPct(r.best_local_nes)} (${r.local_readers})` : dash, true],
+  ], t3.strata || [], {label: "Tier 3 individual strata"});
 }
 
 const theme = get("theme");

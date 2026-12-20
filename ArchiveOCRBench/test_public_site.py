@@ -1109,3 +1109,57 @@ class PublicPageTests(unittest.TestCase):
             self.assertIn("Local ready (in app)", text)
             self.assertIn("Open-weight ready (not in app)", text)
             self.assertNotIn("Local / open ready", text)
+
+    def test_coverage_progress_export_holdout_and_tabs(self):
+        cp_pub = self.public["public_corpus"].get("coverage_progress")
+        cp_int = self.internal["public"].get("coverage_progress")
+        self.assertIsNotNone(cp_pub)
+        self.assertIsNotNone(cp_int)
+        # Summary counts match internal bench_progress export.
+        self.assertEqual(cp_pub["tier1"]["summary"], cp_int["tier1"]["summary"])
+        self.assertEqual(cp_pub["tier2"]["top_40_total"], 40)
+        self.assertEqual(cp_pub["tier2"]["top_40_covered"], cp_int["tier2"]["top_40_covered"])
+        self.assertEqual(cp_pub["tier2"]["un_national_total"], cp_int["tier2"]["un_national_total"])
+        self.assertEqual(cp_pub["tier2"]["un_national_covered"], cp_int["tier2"]["un_national_covered"])
+        self.assertEqual(cp_pub["tier3"]["unique_languages"], cp_int["tier3"]["unique_languages"])
+        self.assertEqual(cp_pub["tier3"]["distinct_countries"], cp_int["tier3"]["distinct_countries"])
+        self.assertEqual(cp_pub["tier3"]["distinct_scripts_outside_t1_t2"], cp_int["tier3"]["distinct_scripts_outside_t1_t2"])
+        # Option A Sealed Extension Holdout: public coverage_progress must omit leads, raw slot notes,
+        # internal strategy/stop prose, and format_note so arbitrary holdout source names cannot leak.
+        for lang in cp_pub["tier1"]["languages"]:
+            self.assertNotIn("material_strategy", lang)
+            for sl in lang["slots"]:
+                self.assertNotIn("lead", sl)
+                self.assertNotIn("notes", sl)
+                self.assertNotIn("format_note", sl)
+        for entry in cp_pub["tier2"]["top_40_languages"] + cp_pub["tier2"]["un_national_languages"]:
+            self.assertNotIn("lead", entry)
+        # Synthetic unfamiliar-source probe: arbitrary archive/shelfmark in internal prose must never reach public JSON.
+        sentinel = "Bibliotheque Imaginaire Shelfmark MS-99999"
+        synthetic = json.loads(json.dumps(cp_int))
+        synthetic["tier1"]["languages"][0]["material_strategy"] = f"Internal note referencing {sentinel}"
+        synthetic["tier1"]["languages"][0]["hard_script_stop_rule"] = {"triggered": True, "note": f"Stop on {sentinel}"}
+        synthetic["tier1"]["languages"][0]["slots"][0]["notes"] = f"Source: {sentinel}"
+        synthetic["tier1"]["languages"][0]["slots"][0]["lead"] = f"https://example.invalid/{sentinel}"
+        synthetic["tier1"]["languages"][0]["slots"][0]["format_note"] = f"Format from {sentinel}"
+        synthetic["tier2"]["un_national_languages"][0]["lead"] = f"Acquire from {sentinel}"
+        exported_synth = public_export.export_coverage_progress(synthetic)
+        self.assertNotIn(sentinel.casefold(), json.dumps(exported_synth, ensure_ascii=False).casefold())
+        blob = json.dumps(cp_pub, ensure_ascii=False).casefold()
+        for forbidden in (
+            "http://", "https://", "wikisource", "gallica", "clickthrough",
+            "fondossier", "corcolombia", "ospina", "htromance", "suprasliensis",
+            "bdrc-tibetan-ocr", "n21-dtab-tibetan.json", "check-1",
+        ):
+            with self.subTest(forbidden=forbidden):
+                self.assertNotIn(forbidden, blob)
+        # Architectural folder-style Coverage Progress tabs exist on both public/global.html and site/index.html.
+        self.assertIn('id="tab-btn-coverage-progress"', self.global_html)
+        self.assertIn('id="tab-panel-coverage-progress"', self.global_html)
+        self.assertIn("Coverage Progress", self.global_html)
+        self.assertIn("World’s 40 Largest", self.global_html)
+        self.assertIn("Other UN-Recognized National", self.global_html)
+        bench_root = Path(__file__).resolve().parent
+        site_html = (bench_root / "site/index.html").read_text()
+        self.assertIn('id="site-tab-progress"', site_html)
+        self.assertIn('id="site-panel-progress"', site_html)

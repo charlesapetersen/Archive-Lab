@@ -426,6 +426,7 @@ def public_corpus(public, scorers, vision, names, *, sol_run=None, luna_run=None
                                  "overlap_895", "overlap_440", "overlap_455", "exact_bytes", "perceptual", "by_stratum"),
         "vision_language_auto": vision_rows,
         "world_era": export_world_era(public.get("world_era")),
+        "coverage_progress": export_coverage_progress(public.get("coverage_progress")),
     }
 
 
@@ -524,6 +525,165 @@ def export_world_era(world_era):
         "media": [{"id": m["id"], "label": sanitize_text(m["label"])} for m in world_era.get("media", [])],
         "summary": dict(world_era.get("summary") or {}),
         "items": [export_item(item) for item in world_era.get("items", [])],
+    }
+
+
+def export_coverage_progress(cp):
+    """Export Coverage Progress state for public/, preserving Option A Sealed Extension Holdout.
+
+    Internal prose fields (`material_strategy`, `hard_script_stop_rule.note`, `slot.notes`,
+    `slot.lead`, `slot.format_note`, and Tier 2 `lead`) are strictly omitted on `public/`
+    so no archive name, shelfmark, source title, or URL can leak through free-text notes.
+    """
+    if not cp:
+        return None
+
+    def clean_reader(name):
+        return sanitize_route_name(sanitize_text(name)) if name else None
+
+    def clean_stratum(st):
+        return {
+            **select(st, "stratum", "origin", "pages", "gemini_nes", "codex_sol_nes",
+                     "claude_nes", "local_readers", "best_cloud_nes", "best_local_nes", "verdict"),
+            "best_cloud_reader": clean_reader(st.get("best_cloud_reader")),
+            "best_local_reader": clean_reader(st.get("best_local_reader")),
+        }
+
+    def clean_slot(sl):
+        # Strictly omit internal `lead`, `notes`, and `format_note` on public/.
+        return {
+            "slot_id": sl["slot_id"],
+            "title": sanitize_text(sl.get("title") or ""),
+            "modality": sl.get("modality") or "",
+            "script": sanitize_text(sl.get("script") or ""),
+            "period": sanitize_text(sl.get("period") or ""),
+            "status": sl.get("status") or "open",
+            "saturated": bool(sl.get("saturated")),
+            "hard_flag": bool(sl.get("hard_flag")),
+            "strata": [clean_stratum(st) for st in sl.get("strata", [])],
+        }
+
+    def public_lang_summary(lang, slots):
+        total = len(slots)
+        covered = sum(1 for sl in slots if sl["status"] in ("covered", "hard_stop"))
+        open_n = sum(1 for sl in slots if sl["status"] == "open")
+        sat_n = sum(1 for sl in slots if sl["saturated"])
+        hard_n = sum(1 for sl in slots if sl["hard_flag"] or sl["status"] == "hard_stop")
+        hw_cov = sum(1 for sl in slots if sl["modality"] == "handwriting" and sl["status"] in ("covered", "hard_stop"))
+        hw_tot = sum(1 for sl in slots if sl["modality"] == "handwriting")
+        ty_cov = sum(1 for sl in slots if sl["modality"] != "handwriting" and sl["status"] in ("covered", "hard_stop"))
+        ty_tot = sum(1 for sl in slots if sl["modality"] != "handwriting")
+        parts = [f"{covered} of {total} planned slots covered"]
+        if ty_tot and hw_tot:
+            parts.append(f"Type {ty_cov}/{ty_tot}, Handwriting {hw_cov}/{hw_tot}")
+        elif hw_tot:
+            parts.append(f"Handwriting {hw_cov}/{hw_tot}")
+        elif ty_tot:
+            parts.append(f"Type {ty_cov}/{ty_tot}")
+        if sat_n:
+            parts.append(f"{sat_n} saturated")
+        if hard_n:
+            parts.append(f"{hard_n} hard-script")
+        if open_n:
+            parts.append(f"{open_n} open")
+        return " · ".join(parts) + "."
+
+    def clean_t1_lang(lang):
+        stop = lang.get("hard_script_stop_rule") or {}
+        slots = [clean_slot(sl) for sl in lang.get("slots", [])]
+        triggered = bool(stop.get("triggered"))
+        return {
+            "id": lang["id"],
+            "name": sanitize_text(lang["name"]),
+            "tier": lang["tier"],
+            "subgroup": lang.get("subgroup") or "",
+            "scripts": [sanitize_text(s) for s in lang.get("scripts", [])],
+            "regions": [sanitize_text(r) for r in lang.get("regions", [])],
+            "jan15_target_slots": lang.get("jan15_target_slots"),
+            "hard_script_stop_rule": {
+                "triggered": triggered,
+                "note": "Hard-script stopping rule active: existing strata already demonstrate low accuracy on this script or hand, so additional strata are not queued merely to confirm difficulty." if triggered else "",
+            },
+            "summary_note": public_lang_summary(lang, slots),
+            **select(lang, "covered_slots", "open_slots", "hard_stop_slots", "total_slots", "complete",
+                     "strata_count", "pages_total", "gemini_scored", "codex_sol_scored", "claude_scored",
+                     "cloud_scored", "local_scored", "best_gemini_nes", "best_cloud_nes", "best_local_nes"),
+            "slots": slots,
+        }
+
+    def clean_t2_top40(entry):
+        return {
+            "rank": entry.get("rank"),
+            "id": entry["id"],
+            "name": sanitize_text(entry["name"]),
+            "script": sanitize_text(entry.get("script") or ""),
+            "region": sanitize_text(entry.get("region") or ""),
+            "tier1_ref": entry.get("tier1_ref"),
+            "live_strata": list(entry.get("live_strata") or []),
+            "covered": bool(entry.get("covered")),
+            "covered_via": entry.get("covered_via"),
+            **select(entry, "strata_count", "pages_total", "gemini_scored", "codex_sol_scored",
+                     "claude_scored", "cloud_scored", "local_scored", "best_cloud_nes", "best_local_nes"),
+        }
+
+    def clean_t2_un(entry):
+        return {
+            "id": entry["id"],
+            "name": sanitize_text(entry["name"]),
+            "polities": [sanitize_text(p) for p in entry.get("polities", [])],
+            "script": sanitize_text(entry.get("script") or ""),
+            "region": sanitize_text(entry.get("region") or ""),
+            "jan15_priority": bool(entry.get("jan15_priority")),
+            "live_strata": list(entry.get("live_strata") or []),
+            "covered": bool(entry.get("covered")),
+            **select(entry, "strata_count", "pages_total", "gemini_scored", "codex_sol_scored",
+                     "claude_scored", "cloud_scored", "local_scored", "best_cloud_nes", "best_local_nes"),
+        }
+
+    def clean_t3_stratum(row):
+        return {
+            "stratum": row["stratum"],
+            "language": sanitize_text(row.get("language") or ""),
+            "script": sanitize_text(row.get("script") or ""),
+            "region": sanitize_text(row.get("region") or ""),
+            "country": sanitize_text(row.get("country") or ""),
+            **select(row, "pages", "gemini_nes", "codex_sol_nes", "claude_nes",
+                     "local_readers", "best_cloud_nes", "best_local_nes", "verdict"),
+        }
+
+    policy = cp.get("policy") or {}
+    t1 = cp.get("tier1") or {}
+    t2 = cp.get("tier2") or {}
+    t3 = cp.get("tier3") or {}
+    return {
+        "schema_version": cp.get("schema_version", 1),
+        "horizon_date": cp.get("horizon_date", "2027-01-15"),
+        "policy": select(policy, "effort_split", "saturation_nes_threshold", "hard_script_nes_threshold"),
+        "totals": dict(cp.get("totals") or {}),
+        "tier1": {
+            "summary": dict(t1.get("summary") or {}),
+            "languages": [clean_t1_lang(lang) for lang in t1.get("languages", [])],
+        },
+        "tier2": {
+            "jan15_targets": dict(t2.get("jan15_targets") or {}),
+            **select(t2, "top_40_covered", "top_40_total", "un_national_covered", "un_national_total"),
+            "top_40_languages": [clean_t2_top40(e) for e in t2.get("top_40_languages", [])],
+            "un_national_languages": [clean_t2_un(e) for e in t2.get("un_national_languages", [])],
+        },
+        "tier3": {
+            "jan15_targets": dict(t3.get("jan15_targets") or {}),
+            "priority_regions": [sanitize_text(r) for r in t3.get("priority_regions", [])],
+            **select(t3, "strata_count", "unique_languages", "distinct_regions",
+                     "distinct_countries", "distinct_scripts", "distinct_scripts_outside_t1_t2"),
+            "unique_language_names": [sanitize_text(x) for x in t3.get("unique_language_names", [])],
+            "region_names": [sanitize_text(x) for x in t3.get("region_names", [])],
+            "country_names": [sanitize_text(x) for x in t3.get("country_names", [])],
+            "script_codes": [sanitize_text(x) for x in t3.get("script_codes", [])],
+            "scripts_outside_t1_t2": [sanitize_text(x) for x in t3.get("scripts_outside_t1_t2", [])],
+            "by_region": list(t3.get("by_region") or []),
+            "by_script": list(t3.get("by_script") or []),
+            "strata": [clean_t3_stratum(r) for r in t3.get("strata", [])],
+        },
     }
 
 

@@ -82,6 +82,40 @@ tr.pick td { color: var(--fg); font-weight: 600; }
 .we-hist-border { fill: none; stroke: rgba(130,85,50,.42); stroke-width: .8; vector-effect: non-scaling-stroke; }
 .we-slider { width: 220px; accent-color: var(--accent); vertical-align: middle; cursor: pointer; }
 .we-tooltip { position: absolute; z-index: 10; pointer-events: none; max-width: 260px; padding: 6px 9px; background: #242424; color: #f6f2eb; border-left: 3px solid #ce4f25; font-size: 12px; line-height: 1.35; }
+.cp-tabs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 0; border-bottom: 2px solid #333; margin: 4px 0 12px; }
+.cp-tabs button { margin-bottom: -2px; border: 1px solid transparent; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 7px 14px; color: var(--muted); font: 700 12px/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
+.cp-tabs button[aria-selected="true"] { border-color: #333; border-bottom-color: var(--card); background: var(--card); color: var(--fg); }
+.cp-tabs button:hover { color: #ce4f25; }
+.cp-bar-row { display: flex; align-items: center; gap: 8px; }
+.cp-bar { position: relative; flex: 1 1 80px; min-width: 64px; height: 6px; background: var(--rule); overflow: hidden; }
+.cp-bar-fill { display: block; height: 100%; background: #ce4f25; }
+.cp-bar-fill.is-blue { background: #229fe2; }
+.cp-bar-fill.is-done { background: var(--fg); }
+.cp-frac { font: 600 12px/1.2 var(--mono); white-space: nowrap; }
+.cp-badge { display: inline-block; padding: 1px 6px; border: 1px solid var(--rule); font: 700 10.5px/1.3 var(--sans); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.cp-badge + .cp-badge { margin-left: 4px; }
+.cp-badge.is-covered { border-color: #229fe2; background: rgba(34,159,226,.12); color: #0c668f; }
+.cp-badge.is-t1 { border-color: #333; background: rgba(0,0,0,.04); }
+.cp-badge.is-open { color: var(--muted); }
+.cp-badge.is-stop { border-color: #ce4f25; background: rgba(206,79,37,.12); color: #a03a1b; }
+.cp-badge.is-sat { border-color: #9a5512; background: rgba(154,85,18,.12); color: #9a5512; }
+.cp-badge.is-accent { border-color: #ce4f25; background: #ce4f25; color: #fff; }
+.cp-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.cp-pill { border: 1px solid var(--rule); border-radius: 4em; background: transparent; padding: 3px 11px; font: 600 12px/1.3 var(--sans); color: var(--fg); cursor: pointer; }
+.cp-pill[aria-pressed="true"] { border-color: #ce4f25; background: #ce4f25; color: #fff; }
+.cp-lang-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; font: 700 13px/1.3 var(--sans); color: var(--fg); cursor: pointer; text-align: left; }
+.cp-lang-btn:hover { color: #ce4f25; }
+.cp-lang-row { cursor: pointer; }
+.cp-lang-row.is-open > td, .cp-lang-row.is-open > th { background: rgba(206,79,37,.08); }
+.cp-drawer-row > td { padding: 0 !important; }
+.cp-drawer { padding: 12px 16px; border-left: 4px solid #ce4f25; background: rgba(237,228,213,.35); }
+.cp-drawer-stop { margin: 6px 0 10px; padding: 6px 10px; border-left: 3px solid var(--rule); background: var(--card); font-size: 12.5px; }
+.cp-drawer-stop.is-triggered { border-left-color: #ce4f25; background: rgba(206,79,37,.1); }
+.cp-chip { display: inline-block; margin: 1px 3px 1px 0; padding: 1px 5px; border: 1px solid var(--rule); font: 600 11px/1.25 var(--mono); }
+.cp-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 10px; }
+@media (max-width: 820px) { .cp-grid2 { grid-template-columns: 1fr; } }
+.cp-section-h { margin: 18px 0 6px; padding-top: 14px; border-top: 1px solid var(--rule); font: 800 15px/1.25 var(--sans); }
+.cp-section-h:first-child { margin-top: 4px; border-top: 0; padding-top: 0; }
 footer { display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 18px; }
 footer p { font-size: 13px; }
 @media (max-width: 520px) { .plot { height: 360px; } h1 { font-size: 1.6rem; } section.panel { padding: 16px 12px 12px; } }
@@ -678,6 +712,11 @@ footer p { font-size: 13px; }
   </section>
   <section class="panel" id="pub-world-era" hidden>
     <div class="head"><h2>Global scripts &amp; eras coverage and performance</h2><span class="meta" id="pub-world-era-meta"></span></div>
+    <div class="cp-tabs" id="site-global-tabs" role="tablist" aria-label="Global scripts and eras views">
+      <button type="button" role="tab" id="site-tab-map" aria-controls="site-panel-map" aria-selected="true" tabindex="0">Map &amp; Stratum Evidence</button>
+      <button type="button" role="tab" id="site-tab-progress" aria-controls="site-panel-progress" aria-selected="false" tabindex="-1">Coverage Progress</button>
+    </div>
+    <div id="site-panel-map" role="tabpanel" aria-labelledby="site-tab-map">
     <p class="note">Organizes the frozen 895 and extension strata (<code>manifest-ext-v1.jsonl</code>) by world region, script, and historical era, comparing best cloud/frontier against best local/open-weight performance and highlighting open corpus gaps. Slide the time period or click any shaded country to filter the table.</p>
     <div class="we-bar">
       <label>Era slider <input id="pub-we-slider" class="we-slider" type="range" min="0" max="6" step="1" value="0"> <strong id="pub-we-era-readout">All eras</strong></label>
@@ -709,6 +748,33 @@ footer p { font-size: 13px; }
     </div>
     <div class="tbl"><table><thead><tr><th>Stratum</th><th>Region</th><th>Script / language</th><th>Era</th><th>Material</th><th class="num">Pages</th><th>Best cloud</th><th>Best local / open</th><th>Best local (in app)</th><th class="num">Gap</th><th>Status</th></tr></thead><tbody id="pub-world-era-rows"></tbody></table></div>
     <p class="note"><strong>Status basis:</strong> <em>Local ready (in app)</em> means a local reader Archive Processor offers (Apple Vision, Qwen3.5 9B, Qwen3-VL 8B, LightOnOCR-3 4B, or OvisOCR3) reaches ≥ 85% NES, or ≥ 75% NES within 5 points of the best cloud score. <em>Open-weight ready (not in app)</em> means an open-weight reader not shipped in Archive Processor meets that same bar while no in-app local reader does. Strata without a cloud score use the same ≥ 85% bar (75%–85% without a cloud score is marked <em>Awaiting cloud</em>).</p>
+    </div>
+    <div id="site-panel-progress" role="tabpanel" aria-labelledby="site-tab-progress" hidden>
+      <p class="note" id="site-cp-intro"></p>
+      <div class="tbl" id="site-cp-overview"></div>
+      <p class="note" id="site-cp-scoring"></p>
+      <h3 class="cp-section-h">Tier 1 — Major Scholarly Languages (1.a &amp; 1.b)</h3>
+      <div class="cp-grid2" id="site-cp-t1-bars"></div>
+      <div class="cp-pills" id="site-cp-t1-filters"></div>
+      <p class="note" id="site-cp-t1-count"></p>
+      <div class="tbl" id="site-cp-t1-table"></div>
+      <h3 class="cp-section-h">Tier 2 — World’s 40 Largest &amp; Other UN-Recognized National Languages</h3>
+      <div class="cp-grid2" id="site-cp-t2-bars"></div>
+      <div class="cp-tabs" id="site-cp-t2-tabs" role="tablist" aria-label="Tier 2 language lists">
+        <button type="button" role="tab" id="site-cp-t2-top40" aria-controls="site-cp-t2-table" aria-selected="true" tabindex="0">World’s 40 Largest</button>
+        <button type="button" role="tab" id="site-cp-t2-un" aria-controls="site-cp-t2-table" aria-selected="false" tabindex="-1">Other UN-Recognized National</button>
+      </div>
+      <div class="cp-pills" id="site-cp-t2-filters"></div>
+      <p class="note" id="site-cp-t2-count"></p>
+      <div class="tbl" id="site-cp-t2-table"></div>
+      <h3 class="cp-section-h">Tier 3 — Smaller &amp; Very Small World Languages (Global Breadth)</h3>
+      <div class="tbl" id="site-cp-t3-summary"></div>
+      <div class="cp-grid2">
+        <div class="tbl" id="site-cp-t3-regions"></div>
+        <div class="tbl" id="site-cp-t3-scripts"></div>
+      </div>
+      <details style="margin-top:10px"><summary>Show all Tier 3 strata and scores</summary><div class="tbl" id="site-cp-t3-strata" style="margin-top:8px"></div></details>
+    </div>
   </section>
   <section class="panel" id="pub-table">
     <div class="head"><h2>By stratum</h2><span class="meta" id="pub-meta"></span></div>
@@ -2726,6 +2792,245 @@ if (PB?.world_era?.items?.length) {
   });
   renderSiteWorldEra();
   document.getElementById('pub-world-era').hidden = false;
+}
+if (PB?.coverage_progress) {
+  const CP = PB.coverage_progress;
+  let siteT1Filter = 'all', siteT1Open = null, siteT2Tab = 'top40', siteT2Filter = 'all';
+  const cpEl = (tag, text, cls) => {
+    const e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  };
+  const cpPct = v => v == null ? '—' : (100 * v).toFixed(1) + '%';
+  const cpBar = (num, den, tone = 'orange') => {
+    const w = cpEl('div', null, 'cp-bar-row');
+    const b = cpEl('span', null, 'cp-bar');
+    const p = den > 0 ? Math.min(100, Math.round((num / den) * 1000) / 10) : 0;
+    const f = cpEl('span', null, 'cp-bar-fill' + (p >= 100 ? ' is-done' : tone === 'blue' ? ' is-blue' : ''));
+    f.style.width = p + '%';
+    b.append(f);
+    w.append(b, cpEl('span', `${num}/${den} (${Math.round(p)}%)`, 'cp-frac'));
+    return w;
+  };
+  const cpTag = (label, cls = '') => cpEl('span', label, 'cp-badge' + (cls ? ' ' + cls : ''));
+  const cpCloudTxt = r => {
+    const parts = [];
+    if (r.gemini_scored) parts.push(`Gemini ${r.gemini_scored}`);
+    if (r.codex_sol_scored) parts.push(`Sol ${r.codex_sol_scored}`);
+    if (r.claude_scored) parts.push(`Claude ${r.claude_scored}`);
+    if (!parts.length && r.cloud_scored) parts.push(`Cloud ${r.cloud_scored}`);
+    return parts.length ? parts.join(' · ') + (r.best_cloud_nes != null ? ` (${cpPct(r.best_cloud_nes)})` : '') : '—';
+  };
+  const cpLocalTxt = r => r.local_scored ? `${r.local_scored}/${r.strata_count || r.local_scored}` + (r.best_local_nes != null ? ` (${cpPct(r.best_local_nes)})` : '') : '—';
+  const renderSimpleTable = (hostId, cols, rows) => {
+    const host = document.getElementById(hostId);
+    if (!host) return;
+    const table = cpEl('table');
+    const tr = table.createTHead().insertRow();
+    cols.forEach(([label, , num]) => tr.append(cpEl('th', label, num ? 'num' : '')));
+    const tb = table.createTBody();
+    rows.forEach(r => {
+      const row = tb.insertRow();
+      cols.forEach(([, fn, num]) => {
+        const td = row.insertCell();
+        if (num) td.className = 'num';
+        const val = fn(r);
+        if (val instanceof Node) td.append(val); else td.textContent = val == null ? '—' : String(val);
+      });
+    });
+    host.replaceChildren(table);
+  };
+
+  const renderSiteT1 = () => {
+    const langs = CP.tier1.languages || [];
+    const fh = document.getElementById('site-cp-t1-filters');
+    fh.replaceChildren();
+    [['all', `All (${langs.length})`], ['1.a', `Tier 1.a (${langs.filter(l => l.tier === '1.a').length})`],
+     ['1.b', `Tier 1.b (${langs.filter(l => l.tier === '1.b').length})`],
+     ['open', `Open (${langs.filter(l => !l.complete).length})`],
+     ['complete', `Complete (${langs.filter(l => l.complete).length})`]].forEach(([id, lbl]) => {
+      const b = cpEl('button', lbl, 'cp-pill');
+      b.type = 'button'; b.setAttribute('aria-pressed', String(siteT1Filter === id));
+      b.addEventListener('click', () => { siteT1Filter = id; renderSiteT1(); });
+      fh.append(b);
+    });
+    const list = langs.filter(l => siteT1Filter === 'all' || (siteT1Filter === 'open' ? !l.complete : siteT1Filter === 'complete' ? l.complete : l.tier === siteT1Filter));
+    document.getElementById('site-cp-t1-count').textContent = `Showing ${list.length} of ${langs.length} Tier 1 scholarly languages. Click any language to expand its full plan, notes, leads, and scores.`;
+    const table = cpEl('table');
+    const hdr = table.createTHead().insertRow();
+    ['Language', 'Tier', 'Scripts', 'Plan Slots', 'Status', 'Strata', 'Cloud Scoring', 'Local Scoring'].forEach((h, i) => hdr.append(cpEl('th', h, i >= 5 ? 'num' : '')));
+    const tb = table.createTBody();
+    list.forEach(lang => {
+      const open = siteT1Open === lang.id;
+      const tr = tb.insertRow();
+      tr.className = 'cp-lang-row' + (open ? ' is-open' : '');
+      const toggle = () => { siteT1Open = siteT1Open === lang.id ? null : lang.id; renderSiteT1(); };
+      const td0 = tr.insertCell();
+      const btn = cpEl('button', `${open ? '▾' : '▸'} ${lang.name}`, 'cp-lang-btn');
+      btn.type = 'button'; btn.setAttribute('aria-expanded', String(open));
+      btn.addEventListener('click', e => { e.stopPropagation(); toggle(); });
+      td0.append(btn);
+      tr.addEventListener('click', toggle);
+      tr.insertCell().append(cpTag(`Tier ${lang.tier}`, 'is-t1'));
+      tr.insertCell().textContent = (lang.scripts || []).join(', ') || '—';
+      tr.insertCell().append(cpBar(lang.covered_slots, lang.total_slots, 'orange'));
+      const tdSt = tr.insertCell();
+      tdSt.append(lang.complete ? cpTag('Complete', 'is-covered') : lang.covered_slots > 0 ? cpTag(`${lang.open_slots} open`, 'is-open') : cpTag('Not started', 'is-stop'));
+      if (lang.hard_script_stop_rule?.triggered) tdSt.append(cpTag('Hard-script stop', 'is-stop'));
+      const c5 = tr.insertCell(); c5.className = 'num'; c5.textContent = `${lang.strata_count || 0} (${lang.pages_total || 0}p)`;
+      const c6 = tr.insertCell(); c6.className = 'num'; c6.textContent = cpCloudTxt(lang);
+      const c7 = tr.insertCell(); c7.className = 'num'; c7.textContent = cpLocalTxt(lang);
+      if (open) {
+        const dr = tb.insertRow(); dr.className = 'cp-drawer-row';
+        const td = dr.insertCell(); td.colSpan = 8;
+        const box = cpEl('div', null, 'cp-drawer');
+        box.append(cpEl('strong', `${lang.name} (Tier ${lang.tier}) · Scripts: ${(lang.scripts || []).join(', ')} · Regions: ${(lang.regions || []).join(', ')}`));
+        if (lang.material_strategy) box.append(cpEl('p', lang.material_strategy, 'note'));
+        if (lang.hard_script_stop_rule?.note) {
+          const sb = cpEl('div', `${lang.hard_script_stop_rule.triggered ? 'Hard-script stop: ' : 'Saturation/headroom: '}${lang.hard_script_stop_rule.note}`, 'cp-drawer-stop' + (lang.hard_script_stop_rule.triggered ? ' is-triggered' : ''));
+          box.append(sb);
+        }
+        const sub = cpEl('div', null, 'tbl');
+        const stbl = cpEl('table');
+        const sh = stbl.createTHead().insertRow();
+        ['Slot', 'Modality', 'Script', 'Period', 'Status', 'Strata', 'Gemini', 'Sol', 'Claude', 'Local', 'Notes / Lead'].forEach((h, i) => sh.append(cpEl('th', h, i >= 6 && i <= 9 ? 'num' : '')));
+        const sb = stbl.createTBody();
+        (lang.slots || []).forEach(sl => {
+          const r = sb.insertRow();
+          r.insertCell().textContent = sl.format_note ? `${sl.title} (${sl.format_note})` : sl.title;
+          r.insertCell().textContent = sl.modality === 'handwriting' ? 'Handwriting' : 'Type';
+          r.insertCell().textContent = sl.script || '—';
+          r.insertCell().textContent = sl.period || '—';
+          const stc = r.insertCell();
+          stc.append(sl.status === 'covered' ? cpTag('Covered', 'is-covered') : sl.status === 'hard_stop' ? cpTag('Hard-script stop', 'is-stop') : cpTag('Open', 'is-open'));
+          if (sl.saturated) stc.append(cpTag('Saturated', 'is-sat'));
+          const stList = r.insertCell();
+          if (sl.strata?.length) sl.strata.forEach(s => stList.append(cpEl('span', `${s.stratum}(${s.pages}p)`, 'cp-chip')));
+          else stList.textContent = '—';
+          const fmtArr = fn => { const v = (sl.strata || []).map(fn).filter(x => x != null); return v.length ? v.map(cpPct).join(' / ') : '—'; };
+          const cg = r.insertCell(); cg.className = 'num'; cg.textContent = fmtArr(s => s.gemini_nes);
+          const cs = r.insertCell(); cs.className = 'num'; cs.textContent = fmtArr(s => s.codex_sol_nes);
+          const cc = r.insertCell(); cc.className = 'num'; cc.textContent = fmtArr(s => s.claude_nes);
+          const cl = r.insertCell(); cl.className = 'num';
+          const lparts = (sl.strata || []).map(s => s.best_local_nes != null ? `${cpPct(s.best_local_nes)}(${s.local_readers})` : s.local_readers ? `${s.local_readers}r` : null).filter(Boolean);
+          cl.textContent = lparts.length ? lparts.join(' / ') : '—';
+          r.insertCell().textContent = [sl.notes, sl.lead].filter(Boolean).join(' · ') || '—';
+        });
+        sub.append(stbl);
+        box.append(sub);
+        td.append(box);
+      }
+    });
+    document.getElementById('site-cp-t1-table').replaceChildren(table);
+  };
+
+  const renderSiteT2 = () => {
+    const isTop = siteT2Tab === 'top40';
+    const rows = isTop ? (CP.tier2.top_40_languages || []) : (CP.tier2.un_national_languages || []);
+    const fh = document.getElementById('site-cp-t2-filters');
+    fh.replaceChildren();
+    const opts = isTop
+      ? [['all', `All (${rows.length})`], ['tier1', `Tier 1 (${rows.filter(r => r.covered_via === 'tier1').length})`],
+         ['tier2', `Tier 2 (${rows.filter(r => r.covered_via === 'tier2').length})`], ['uncovered', `Uncovered (${rows.filter(r => !r.covered).length})`]]
+      : [['all', `All (${rows.length})`], ['covered', `Covered (${rows.filter(r => r.covered).length})`],
+         ['uncovered', `Uncovered (${rows.filter(r => !r.covered).length})`], ['priority', `Jan 15 priority (${rows.filter(r => !r.covered && r.jan15_priority).length})`]];
+    opts.forEach(([id, lbl]) => {
+      const b = cpEl('button', lbl, 'cp-pill');
+      b.type = 'button'; b.setAttribute('aria-pressed', String(siteT2Filter === id));
+      b.addEventListener('click', () => { siteT2Filter = id; renderSiteT2(); });
+      fh.append(b);
+    });
+    const list = rows.filter(r => siteT2Filter === 'all' || (siteT2Filter === 'tier1' ? r.covered_via === 'tier1' : siteT2Filter === 'tier2' ? r.covered_via === 'tier2' : siteT2Filter === 'covered' ? r.covered : siteT2Filter === 'uncovered' ? !r.covered : (!r.covered && r.jan15_priority)));
+    document.getElementById('site-cp-t2-count').textContent = `Showing ${list.length} of ${rows.length} languages.`;
+    if (isTop) {
+      renderSimpleTable('site-cp-t2-table', [
+        ['#', r => r.rank, true], ['Language', r => r.name], ['Script', r => r.script], ['Region', r => r.region],
+        ['Coverage', r => r.covered_via === 'tier1' ? cpTag('Covered via Tier 1', 'is-t1') : r.covered_via === 'tier2' ? cpTag('Covered via Tier 2', 'is-covered') : cpTag('Uncovered', 'is-open')],
+        ['Strata', r => (r.live_strata || []).join(', ') || '—'], ['Cloud', cpCloudTxt, true], ['Local', cpLocalTxt, true],
+      ], list);
+    } else {
+      renderSimpleTable('site-cp-t2-table', [
+        ['Language', r => r.name], ['Polities', r => (r.polities || []).join(', ')], ['Script', r => r.script], ['Region', r => r.region],
+        ['Coverage', r => r.covered ? cpTag('Covered via Tier 2', 'is-covered') : cpTag(r.jan15_priority ? 'Uncovered · Priority' : 'Uncovered', r.jan15_priority ? 'is-sat' : 'is-open')],
+        ['Strata', r => (r.live_strata || []).join(', ') || '—'], ['Cloud', cpCloudTxt, true], ['Local', cpLocalTxt, true], ['Lead', r => r.lead || '—'],
+      ], list);
+    }
+  };
+
+  const renderSiteCP = () => {
+    const t1a = CP.tier1.summary['1.a'], t1b = CP.tier1.summary['1.b'], t2 = CP.tier2, t3 = CP.tier3, tot = CP.totals;
+    document.getElementById('site-cp-intro').textContent = `Medium-term coverage goals through ${CP.horizon_date} (70% Tier 1 / 15% Tier 2 / 15% Tier 3 with 1.a → 1.b → 2/3 rollover).`;
+    renderSimpleTable('site-cp-overview', [
+      ['Tier', r => r.tier], ['Effort', r => r.effort], ['Progress', r => cpBar(r.num, r.den, r.tone)], ['Coverage', r => r.detail],
+    ], [
+      {tier: 'Tier 1.a (Core Scholarly)', effort: '70% (first)', num: t1a.covered_slots, den: t1a.total_slots, tone: 'orange', detail: `${t1a.complete}/${t1a.total} languages complete · ${t1a.covered_slots}/${t1a.total_slots} slots`},
+      {tier: 'Tier 1.b (Secondary Scholarly)', effort: 'Rollover', num: t1b.covered_slots, den: t1b.total_slots, tone: 'orange', detail: `${t1b.complete}/${t1b.total} languages complete · ${t1b.covered_slots}/${t1b.total_slots} slots`},
+      {tier: 'Tier 2 (Top 40 + UN National)', effort: '15%', num: t2.top_40_covered + t2.un_national_covered, den: t2.top_40_total + t2.un_national_total, tone: 'blue', detail: `Top 40: ${t2.top_40_covered}/${t2.top_40_total} · UN national: ${t2.un_national_covered}/${t2.un_national_total}`},
+      {tier: 'Tier 3 (Smaller World Languages)', effort: '15%', num: t3.unique_languages, den: t3.jan15_targets?.unique_languages || 25, tone: 'blue', detail: `${t3.unique_languages} langs · ${t3.distinct_regions} regions · ${t3.distinct_countries} countries · ${t3.distinct_scripts_outside_t1_t2} scripts outside T1/T2`},
+    ]);
+    document.getElementById('site-cp-scoring').textContent = `Live corpus: ${tot.live_strata} strata (${tot.base_strata} baseline + ${tot.ext_strata} extension). Scoring: Gemini ${tot.gemini_scored}/${tot.live_strata} · GPT-6.2 Sol ${tot.codex_sol_scored}/${tot.live_strata} · Claude ${tot.claude_scored}/${tot.live_strata} · Local ${tot.local_any_scored}/${tot.live_strata}.`;
+
+    const t1Bars = document.getElementById('site-cp-t1-bars');
+    t1Bars.replaceChildren();
+    [['Tier 1.a — Core Scholarly', t1a.covered_slots, t1a.total_slots, `${t1a.complete}/${t1a.total} complete`],
+     ['Tier 1.b — Secondary Scholarly', t1b.covered_slots, t1b.total_slots, `${t1b.complete}/${t1b.total} complete`]].forEach(([t, n, d, sub]) => {
+      const box = cpEl('div'); box.append(cpEl('strong', t), cpBar(n, d, 'orange'), cpEl('p', sub, 'note')); t1Bars.append(box);
+    });
+    renderSiteT1();
+
+    const t2Bars = document.getElementById('site-cp-t2-bars');
+    t2Bars.replaceChildren();
+    [['World’s 40 Largest', t2.top_40_covered, t2.top_40_total, `Jan 15 target: ${t2.jan15_targets?.top_40_covered || 36}/40`],
+     ['Other UN-Recognized National', t2.un_national_covered, t2.un_national_total, `Jan 15 target: ${t2.jan15_targets?.un_national_covered || 14}/${t2.un_national_total}`]].forEach(([t, n, d, sub]) => {
+      const box = cpEl('div'); box.append(cpEl('strong', t), cpBar(n, d, 'blue'), cpEl('p', sub, 'note')); t2Bars.append(box);
+    });
+    document.getElementById('site-cp-t2-top40').textContent = `World’s 40 Largest (${t2.top_40_covered}/${t2.top_40_total})`;
+    document.getElementById('site-cp-t2-un').textContent = `Other UN-Recognized National (${t2.un_national_covered}/${t2.un_national_total})`;
+    renderSiteT2();
+
+    renderSimpleTable('site-cp-t3-summary', [['Dimension', r => r.dim], ['Progress', r => cpBar(r.num, r.den, 'blue')], ['Details', r => r.detail]], [
+      {dim: 'Languages included', num: t3.unique_languages, den: t3.jan15_targets?.unique_languages || 25, detail: `${t3.strata_count} strata across ${t3.unique_languages} smaller languages`},
+      {dim: 'Geographies covered', num: t3.distinct_countries, den: t3.jan15_targets?.distinct_countries || 18, detail: `${t3.distinct_regions} regions · ${t3.distinct_countries} countries`},
+      {dim: 'Scripts outside Tier 1/2', num: t3.distinct_scripts_outside_t1_t2, den: t3.jan15_targets?.distinct_scripts_outside_t1_t2 || 4, detail: `${t3.distinct_scripts} total; outside T1/T2: ${(t3.scripts_outside_t1_t2 || []).join(', ')}`},
+    ]);
+    renderSimpleTable('site-cp-t3-regions', [['Region', r => r.region], ['Strata', r => r.strata_count, true], ['Countries', r => r.countries.join(', ')], ['Languages', r => r.languages.join(', ')]], t3.by_region || []);
+    renderSimpleTable('site-cp-t3-scripts', [['Script', r => r.outside_t1_t2 ? `${r.script} (Outside T1/T2)` : r.script], ['Strata', r => r.strata_count, true], ['Languages', r => r.languages.join(', ')]], t3.by_script || []);
+    renderSimpleTable('site-cp-t3-strata', [['Stratum', r => r.stratum], ['Language', r => r.language], ['Script', r => r.script], ['Region', r => r.region], ['Country', r => r.country], ['Gemini', r => cpPct(r.gemini_nes), true], ['Sol', r => cpPct(r.codex_sol_nes), true], ['Local', r => r.best_local_nes != null ? `${cpPct(r.best_local_nes)} (${r.local_readers})` : '—', true]], t3.strata || []);
+  };
+
+  const tabMap = document.getElementById('site-tab-map');
+  const tabProg = document.getElementById('site-tab-progress');
+  const panMap = document.getElementById('site-panel-map');
+  const panProg = document.getElementById('site-panel-progress');
+  const switchSiteTab = isProg => {
+    tabMap.setAttribute('aria-selected', String(!isProg)); tabMap.tabIndex = isProg ? -1 : 0;
+    tabProg.setAttribute('aria-selected', String(isProg)); tabProg.tabIndex = isProg ? 0 : -1;
+    panMap.hidden = isProg; panProg.hidden = !isProg;
+    if (isProg) renderSiteCP();
+  };
+  const wireRovingTabs = (btns, activate) => {
+    btns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activate(idx));
+      btn.addEventListener('keydown', e => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        const next = e.key === 'Home' ? 0 : e.key === 'End' ? btns.length - 1 : (idx + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length;
+        activate(next);
+        btns[next].focus();
+      });
+    });
+  };
+  wireRovingTabs([tabMap, tabProg], idx => switchSiteTab(idx === 1));
+  const t2TopBtn = document.getElementById('site-cp-t2-top40');
+  const t2UnBtn = document.getElementById('site-cp-t2-un');
+  wireRovingTabs([t2TopBtn, t2UnBtn], idx => {
+    siteT2Tab = idx === 0 ? 'top40' : 'un';
+    siteT2Filter = 'all';
+    t2TopBtn.setAttribute('aria-selected', String(idx === 0)); t2TopBtn.tabIndex = idx === 0 ? 0 : -1;
+    t2UnBtn.setAttribute('aria-selected', String(idx === 1)); t2UnBtn.tabIndex = idx === 1 ? 0 : -1;
+    renderSiteT2();
+  });
 }
 const STRATUM_NAMES = { L1: 'English letters and diaries', L2: 'English manuscripts, 1700-1850', L3: 'Typescripts and telegrams',
   L4: 'Ledgers and forms', L5: 'Dutch and Romance archival hands', L6: 'German Kurrent', L7: 'Charters before 1600',

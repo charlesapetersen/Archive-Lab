@@ -36,8 +36,11 @@ import public_export
 
 HERE = Path(__file__).resolve().parent
 sys.path.append(str(HERE.parent / "ArchiveProcessor" / "scripts" / "segbench" / "corpus"))
+import bench_progress  # noqa: E402
 import extension_manifest  # noqa: E402
 import gt_integrity  # noqa: E402
+
+COVERAGE_PLAN = HERE / "data" / "bench_coverage_plan.json"
 
 RESULTS = HERE.parent / "ArchiveProcessor" / "segbench-results"
 CLOUD_MD = RESULTS / "ocr-panel-cloud.md"
@@ -2660,7 +2663,7 @@ def build_world_era(built: dict) -> dict:
         "N91": ("central_eastern_europe", "1900_present", "1903", "Cyrillic (Macedonian historical print; Misirkov orthography)", "Macedonian", "Historical printed book (mk.wikisource Потврдено)", "extension", "Thirty-four double-validated (ProofreadPage quality level 4 / Category:Потврдено) single-page printed book scans (1280×1799 px, 59,257 chars, 220 lines) from Krste Petkov Misirkov's За македонцките работи (Sofia: Либералний Клубъ, 1903; Public domain) in authentic 1903 Misirkov Macedonian Cyrillic orthography, from Macedonian Wikisource and Wikimedia Commons. Fills the uncovered Macedonian UN National Tier 2 language gap. Clean of CHURRO-DS cbeaba69 (0 Macedonian records, 0 metadata hits, 0/2,319 passage hits, 0/99,491 SHA-256 hits, 0/561 intra-draw matches, 0 manifest duplicates)."),
         "N92": ("central_eastern_europe", "1750_1900", "1899", "Cyrillic (Serbian historical print; ijekavian orthography)", "Serbian", "Historical printed book (sr.wikisource Прегледано)", "extension", "Forty single-reader proofread (ProofreadPage quality level 3 / Категорија:Прегледано) single-page printed book scans (1064–1077×1620–1668 px native 300 PPI color scans, 29,760 chars, 371 lines) from Simo Matavulj's Три приповијетке (Mostar: Пахер и Кисић, 1899; Public domain; Belgrade University Library scan) in authentic 1899 ijekavian Serbian Cyrillic orthography, from Serbian Wikisource and Wikimedia Commons. Disjoint from all 15 pages in kgeorgii/wikisource-slavic-ocr test split. Fills the uncovered Serbian / Montenegrin / Bosnian UN National Tier 2 language gap. Clean of CHURRO-DS cbeaba69 (48 disjoint Serbian records, 0 metadata hits, 0/1,062 passage hits, 0/99,491 SHA-256 hits, 0/780 intra-draw matches, 0 manifest duplicates)."),
         "N93": ("mena", "pre0", "3rd–1st century BCE (Ptolemaic/Hellenistic)", "Greek (documentary ostraca)", "Greek (Ancient)", "Documentary Greek ostraca (Berlpap + DDbDP)", "extension", "Forty dated Pre-0 BCE Hellenistic/Ptolemaic documentary Greek ink-on-pottery ostraca (264 lines, 5,475 chars; 1,849–3,582 × 1,353–3,656 px full-res museum photographs from Elephantine, Thebes/Diospolis, and Upper Egypt) from Staatliche Museen zu Berlin — Berliner Papyrusdatenbank (Berlpap) paired with DDbDP EpiDoc XML transcriptions (papyri/idp.data, CC BY 3.0) using deterministic Leiden stripping. Third Pre-0 BCE stratum and first ceramic-ostracon medium in the benchmark, disjoint from papyri strata N57, N84, and N90. Clean of CHURRO-DS cbeaba69 (0/99,491 SHA-256, 0/137 passage, 0/93,600 heldout perceptual matches, 0 borderline)."),
-        "N94": ("se_asia_mainland", "undated", "Undated (historical palm-leaf manuscript)", "Khmer (sleuk rith palm-leaf manuscript)", "Khmer", "Handwritten palm-leaf manuscripts (SleukRith-Set v1.00)", "extension", "Forty strictly pure handwritten Khmer palm-leaf manuscript leaves (sleuk rith; 40 unique manuscripts across 6 archives: nl 31, sr 3, efeo 2, kandal 2, bi 1, pp 1; 198 lines, 19,353 chars; 2244–8008×322–776 px RGB JPEG) from donavaly/SleukRith-Set v1.00 (Valy et al., HIP '17, DOI 10.1145/3151509.3151510). First Khmer stratum in ArchiveOCRBench. Diplomatic <WordAnno> logical Unicode ground truth (NFC, >=98% coverage, pure U+1780..U+17FF). CHURRO-DS cbeaba69 audit recorded in n94-sleukrith-khmer-churro-audit.json (39/40 exact image SHA-256 matches vs upstream sleuk; exclude CHURRO-3B and CHURRO-DS/SleukRith-Set-trained models)."),
+        "N94": ("se_asia_other", "1750_1900", "18th–19th c. (historical palm-leaf manuscript; undated)", "Khmer (sleuk rith palm-leaf manuscript)", "Khmer", "Handwritten palm-leaf manuscripts (SleukRith-Set v1.00)", "extension", "Forty strictly pure handwritten Khmer palm-leaf manuscript leaves (sleuk rith; 40 unique manuscripts across 6 archives: nl 31, sr 3, efeo 2, kandal 2, bi 1, pp 1; 198 lines, 19,353 chars; 2244–8008×322–776 px RGB JPEG) from donavaly/SleukRith-Set v1.00 (Valy et al., HIP '17, DOI 10.1145/3151509.3151510). First Khmer stratum in ArchiveOCRBench. Diplomatic <WordAnno> logical Unicode ground truth (NFC, >=98% coverage, pure U+1780..U+17FF). CHURRO-DS cbeaba69 audit recorded in n94-sleukrith-khmer-churro-audit.json (39/40 exact image SHA-256 matches vs upstream sleuk; exclude CHURRO-3B and CHURRO-DS/SleukRith-Set-trained models)."),
         "L57": ("southern_africa", "1750_1900", "1890–1893", "Latin", "isiZulu", "Newspaper", "extension", "Twenty single-column 19th-century isiZulu newspaper letters by Magema Magwaza Fuze from Inkanyiso yase Natal (Pietermaritzburg, 1890–1893; 30,655 chars), paired 1-to-1 with diplomatic human transcriptions by Sizakele Gumede (MA, UCT, 2022) via FHYA EMANDULO (CC BY-NC-ND 4.0 internal noncommercial evaluation). First isiZulu stratum; distinct from L17 (isiXhosa Imvo Zabantsundu)."),
         "N40": ("mena", "1500_1750", "1734", "Arabic (Maghrebi hand)", "Arabic", "Handwritten treatise", "extension", "Forty folio sides from a commentary on al-Akhḍarī’s poem about arithmetic and inheritance. The reviewed references cover the main column. The Biskra pin anchors the author’s regional tradition."),
         "N41": ("east_africa", "1900_present", "1932", "Ethiopic", "Amharic", "The History of the Land of Gondar (handwritten)", "extension", "Forty folio sides of BnF Éthiopien 616 (Griaule 308), a single-column parchment Amharic chronicle copied in Gondar in 1932. References follow the Beta maṣāḥǝft scholarly TEI edition."),
@@ -3239,6 +3242,260 @@ def build_world_era(built: dict) -> dict:
     }
 
 
+def build_coverage_progress(built: dict) -> dict:
+    """Integrate bench_progress.py state and enrich with baseline/split-stratum scores from world_era."""
+    if not COVERAGE_PLAN.exists():
+        sys.exit(f"coverage plan missing: {COVERAGE_PLAN}")
+    raw = bench_progress.build_state(COVERAGE_PLAN, PUBLIC)
+    live_strata = raw.pop("_live_strata", {})
+    raw_scores = raw.pop("_scores", {})
+
+    world_era = (built.get("public") or {}).get("world_era") or {}
+    we_by_id: dict[str, dict] = {}
+    we_by_parent: dict[str, list[dict]] = defaultdict(list)
+    for item in world_era.get("items", []):
+        we_by_id[item["id"]] = item
+        parent = item.get("parent_stratum")
+        if parent:
+            we_by_parent[parent].append(item)
+
+    def _we_items_for(sid: str) -> list[dict]:
+        if sid in we_by_id:
+            return [we_by_id[sid]]
+        return we_by_parent.get(sid, [])
+
+    def _item_family_nes(item: dict, match_fn, prefer_fn=None) -> tuple[float | None, str | None]:
+        best_val = None
+        best_rank = -1
+        best_scope = None
+        for row in (item.get("score_details") or {}).get("cloud", []):
+            reader = str(row.get("reader") or "")
+            nes = row.get("nes")
+            if nes is None or not match_fn(reader.lower()):
+                continue
+            rank = prefer_fn(reader.lower()) if prefer_fn else 0
+            val = round(float(nes) / 100.0, 4)
+            if best_val is None or rank > best_rank or (rank == best_rank and val > best_val):
+                best_val = val
+                best_rank = rank
+                best_scope = row.get("scope")
+        return best_val, best_scope
+
+    def _pick_family_nes(we_items: list[dict], match_fn, prefer_fn=None) -> float | None:
+        if not we_items:
+            return None
+        if len(we_items) == 1:
+            return _item_family_nes(we_items[0], match_fn, prefer_fn)[0]
+        # For split parent strata, require either a parent_stratum score or every child scored,
+        # and compute the page-weighted mean rather than taking a single child's max.
+        per_child: list[tuple[float, int, str | None]] = []
+        for item in we_items:
+            val, scope = _item_family_nes(item, match_fn, prefer_fn)
+            if val is None:
+                return None
+            per_child.append((val, int(item.get("pages") or 0), scope))
+        if all(scope == "parent_stratum" for _, _, scope in per_child):
+            return per_child[0][0]
+        total_pages = sum(p for _, p, _ in per_child)
+        if total_pages <= 0:
+            return None
+        return round(sum(v * p for v, p, _ in per_child) / total_pages, 4)
+
+    def _aggregate_best(we_items: list[dict], key: str) -> tuple[float | None, str | None]:
+        if not we_items:
+            return None, None
+        if len(we_items) == 1:
+            pick = we_items[0].get(key)
+            if not pick or pick.get("nes") is None:
+                return None, None
+            return round(float(pick["nes"]) / 100.0, 4), pick.get("reader")
+        per_child: list[tuple[float, int, str | None, str | None]] = []
+        for item in we_items:
+            pick = item.get(key)
+            if not pick or pick.get("nes") is None:
+                return None, None
+            per_child.append((
+                round(float(pick["nes"]) / 100.0, 4),
+                int(item.get("pages") or 0),
+                pick.get("reader"),
+                pick.get("scope"),
+            ))
+        if all(scope == "parent_stratum" for _, _, _, scope in per_child):
+            return per_child[0][0], per_child[0][2]
+        total_pages = sum(p for _, p, _, _ in per_child)
+        if total_pages <= 0:
+            return None, None
+        weighted = round(sum(v * p for v, p, _, _ in per_child) / total_pages, 4)
+        readers = {r for _, _, r, _ in per_child if r}
+        return weighted, (next(iter(readers)) if len(readers) == 1 else "page-weighted split")
+
+    def _enrich_stratum(sid: str, base: dict | None = None) -> dict:
+        entry = dict(base or {})
+        entry.setdefault("stratum", sid)
+        info = live_strata.get(sid) or {}
+        entry.setdefault("origin", info.get("origin", "ext"))
+        entry.setdefault("pages", info.get("pages", 0))
+        sc = raw_scores.get(sid, {})
+        we_items = _we_items_for(sid)
+
+        g_nes = entry.get("gemini_nes")
+        if g_nes is None:
+            g_nes = bench_progress.best_gemini_score(sc)
+        if g_nes is None and we_items:
+            g_nes = _pick_family_nes(
+                we_items,
+                lambda r: "gemini" in r or "helium" in r or "hydrogen" in r,
+                lambda r: 3 if "helium" in r else (2 if "hydrogen" in r else 1),
+            )
+
+        sol_nes = entry.get("codex_sol_nes")
+        if sol_nes is None and "codex_sol" in sc:
+            sol_nes = sc["codex_sol"]["nes"]
+        if sol_nes is None and we_items:
+            sol_nes = _pick_family_nes(we_items, lambda r: "sol" in r and "gpt" in r)
+
+        cl_nes = entry.get("claude_nes")
+        if cl_nes is None and "claude" in sc:
+            cl_nes = sc["claude"]["nes"]
+        if cl_nes is None and we_items:
+            cl_nes = _pick_family_nes(
+                we_items,
+                lambda r: "claude" in r or "sonnet" in r or "haiku" in r or "opus" in r,
+            )
+
+        best_cloud_nes, best_cloud_reader = _aggregate_best(we_items, "best_cloud")
+        best_local_nes, best_local_reader = _aggregate_best(we_items, "best_local")
+        local_reader_names: set[str] = set()
+        verdicts: list[str] = []
+        for item in we_items:
+            for lr in (item.get("score_details") or {}).get("local", []):
+                if lr.get("reader"):
+                    local_reader_names.add(str(lr["reader"]))
+            if item.get("verdict"):
+                verdicts.append(str(item["verdict"]))
+
+        bp_local = int(entry.get("local_readers") or bench_progress.local_reader_count(sc))
+        local_count = max(bp_local, len(local_reader_names))
+        if best_cloud_nes is None:
+            cloud_vals = [v for v in (g_nes, sol_nes, cl_nes) if v is not None]
+            if cloud_vals:
+                best_cloud_nes = max(cloud_vals)
+
+        entry.update({
+            "gemini_nes": g_nes,
+            "codex_sol_nes": sol_nes,
+            "claude_nes": cl_nes,
+            "local_readers": local_count,
+            "best_cloud_nes": best_cloud_nes,
+            "best_cloud_reader": best_cloud_reader,
+            "best_local_nes": best_local_nes,
+            "best_local_reader": best_local_reader,
+            "verdict": verdicts[0] if verdicts else None,
+        })
+        return entry
+
+    def _summarize_strata(strata_list: list[dict]) -> dict:
+        unique: dict[str, dict] = {}
+        for row in strata_list:
+            unique[row["stratum"]] = row
+        vals = list(unique.values())
+        g_vals = [r["gemini_nes"] for r in vals if r.get("gemini_nes") is not None]
+        c_vals = [r["best_cloud_nes"] for r in vals if r.get("best_cloud_nes") is not None]
+        l_vals = [r["best_local_nes"] for r in vals if r.get("best_local_nes") is not None]
+        return {
+            "strata_count": len(vals),
+            "pages_total": sum(int(r.get("pages") or 0) for r in vals),
+            "gemini_scored": sum(1 for r in vals if r.get("gemini_nes") is not None),
+            "codex_sol_scored": sum(1 for r in vals if r.get("codex_sol_nes") is not None),
+            "claude_scored": sum(1 for r in vals if r.get("claude_nes") is not None),
+            "cloud_scored": sum(1 for r in vals if r.get("best_cloud_nes") is not None),
+            "local_scored": sum(1 for r in vals if (r.get("local_readers") or 0) > 0 or r.get("best_local_nes") is not None),
+            "best_gemini_nes": max(g_vals) if g_vals else None,
+            "best_cloud_nes": max(c_vals) if c_vals else None,
+            "best_local_nes": max(l_vals) if l_vals else None,
+        }
+
+    # Enrich Tier 1 languages & slots
+    t1_by_id: dict[str, dict] = {}
+    for lang in raw["tier1"]["languages"]:
+        lang_strata: list[dict] = []
+        for sl in lang["slots"]:
+            enriched_st = [_enrich_stratum(st["stratum"], st) for st in sl.get("strata", [])]
+            sl["strata"] = enriched_st
+            lang_strata.extend(enriched_st)
+        lang.update(_summarize_strata(lang_strata))
+        t1_by_id[lang["id"]] = lang
+
+    # Enrich Tier 2 Top-40 & UN-recognized national languages
+    for entry in raw["tier2"]["top_40_languages"]:
+        t1_ref = entry.get("tier1_ref")
+        if t1_ref and t1_ref in t1_by_id:
+            t1 = t1_by_id[t1_ref]
+            t1_strata = sorted({st["stratum"] for sl in t1["slots"] for st in sl["strata"]})
+            entry["live_strata"] = t1_strata
+            entry.update({
+                "strata_count": t1["strata_count"],
+                "pages_total": t1["pages_total"],
+                "gemini_scored": t1["gemini_scored"],
+                "codex_sol_scored": t1["codex_sol_scored"],
+                "claude_scored": t1["claude_scored"],
+                "cloud_scored": t1["cloud_scored"],
+                "local_scored": t1["local_scored"],
+                "best_cloud_nes": t1["best_cloud_nes"],
+                "best_local_nes": t1["best_local_nes"],
+            })
+        else:
+            st_rows = [_enrich_stratum(s) for s in entry.get("live_strata", [])]
+            entry.update(_summarize_strata(st_rows))
+
+    for entry in raw["tier2"]["un_national_languages"]:
+        st_rows = [_enrich_stratum(s) for s in entry.get("live_strata", [])]
+        entry.update(_summarize_strata(st_rows))
+
+    # Enrich Tier 3 strata + build region & script breakdowns
+    t3_outside_set = set(raw["tier3"].get("scripts_outside_t1_t2", []))
+    by_region: dict[str, dict] = {}
+    by_script: dict[str, dict] = {}
+    enriched_t3: list[dict] = []
+    for row in raw["tier3"]["strata"]:
+        enriched = _enrich_stratum(row["stratum"], row)
+        enriched_t3.append(enriched)
+        reg = row["region"]
+        rb = by_region.setdefault(reg, {"region": reg, "strata_count": 0, "languages": set(), "countries": set(), "scripts": set()})
+        rb["strata_count"] += 1
+        rb["languages"].add(row["language"])
+        rb["countries"].add(row["country"])
+        rb["scripts"].add(row["script"])
+        scr = row["script"]
+        sb = by_script.setdefault(scr, {"script": scr, "outside_t1_t2": scr in t3_outside_set, "strata_count": 0, "languages": set(), "regions": set()})
+        sb["strata_count"] += 1
+        sb["languages"].add(row["language"])
+        sb["regions"].add(row["region"])
+
+    raw["tier3"]["strata"] = enriched_t3
+    raw["tier3"]["by_region"] = [
+        {
+            "region": r["region"],
+            "strata_count": r["strata_count"],
+            "languages": sorted(r["languages"]),
+            "countries": sorted(r["countries"]),
+            "scripts": sorted(r["scripts"]),
+        }
+        for r in sorted(by_region.values(), key=lambda x: (-x["strata_count"], x["region"]))
+    ]
+    raw["tier3"]["by_script"] = [
+        {
+            "script": s["script"],
+            "outside_t1_t2": s["outside_t1_t2"],
+            "strata_count": s["strata_count"],
+            "languages": sorted(s["languages"]),
+            "regions": sorted(s["regions"]),
+        }
+        for s in sorted(by_script.values(), key=lambda x: (not x["outside_t1_t2"], -x["strata_count"], x["script"]))
+    ]
+    return raw
+
+
 def main():
     check = "--check" in sys.argv[1:]
     inputs = json.loads(INPUTS.read_text())
@@ -3622,6 +3879,7 @@ def main():
         built["claude_gateway_ocr"] = json.loads(CLAUDE_GATEWAY_OCR.read_text())
     if built.get("public"):
         built["public"]["world_era"] = build_world_era(built)
+        built["public"]["coverage_progress"] = build_coverage_progress(built)
         sample_json, sample_images = build_world_era_samples(built["public"]["world_era"])
         sample_ids = {name.removesuffix(".json") for name in sample_json}
         for item in built["public"]["world_era"].get("items", []):
