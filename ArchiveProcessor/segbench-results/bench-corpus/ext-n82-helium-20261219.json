@@ -1,0 +1,101 @@
+{
+  "report": "bench-corpus/ext-n82-helium-20261219.md",
+  "model": "gemini-helium-low",
+  "route": "agy-subscription",
+  "selected_pages": 40,
+  "selected_manifest_sha256": "9c19561e7008e6f60c23f301e68dbd1936b92c4c5e1e3574c94a9bf5ef7a7ae3",
+  "rows": [
+    {
+      "stratum": "N82",
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+      "pages": 40,
+      "with_text": 35,
+      "nes": 0.864862950123292,
+      "nes_answered": 0.9884148001409051,
+      "median_nes": 0.9905559759601676,
+      "word_f1": 0.8533615630540583,
+      "chrf": 0.8586087320029925,
+      "cer": 0.1352268135848931,
+      "nes_ci95": [
+        0.763925359715856,
+        0.96288032488556
+      ],
+      "word_f1_ci95": [
+        0.7526832217401946,
+        0.9500365000584906
+      ],
+      "chrf_ci95": [
+        0.7555814023026749,
+        0.9548139218452012
+      ],
+      "chars_read": 38639,
+      "truth_chars": 43290,
+      "terms_found": 0,
+      "terms": 0,
+      "target_script_pages": 35,
+      "status_counts": {
+        "ok": 35,
+        "copyright_refusal": 5
+      },
+      "report": "bench-corpus/ext-n82-helium-20261219.md"
+    }
+  ],
+  "diagnostics": {
+    "median_word_f1": 0.9721392649736937,
+    "median_chrf": 0.9882338320549473,
+    "min_nes": 0.0,
+    "max_nes": 0.9970457902511078,
+    "pages_ge_95_nes": 35,
+    "pages_ge_90_nes": 35,
+    "pages_ge_80_nes": 35,
+    "pages_lt_80_nes": 5,
+    "illegible_markers_total": 0,
+    "copyright_refusal_pages": [
+      "minu-sobrad-1910-p053",
+      "minu-sobrad-1910-p036",
+      "minu-sobrad-1910-p054",
+      "minu-sobrad-1910-p027",
+      "minu-sobrad-1910-p029"
+    ]
+  },
+  "scoring": {
+    "prompt_name": "ocr_panel.PROMPT",
+    "prompt_sha256": "2ab7ab039a6e42db6734ad7c7e5a168a60856d3bfb27e02f6c2bef08137aee8d",
+    "parser": "ocr_truth.parse_draft",
+    "profile": "extension-v1",
+    "cer": "Levenshtein edits per normalized reference grapheme, equal page weights",
+    "nes_ci_rounds": 10000,
+    "interval_seed": 52
+  },
+  "spend": {
+    "api_usd": 0.0,
+    "api_cost_fmt": "$0.0000",
+    "colab_cu": 0,
+    "mac_heavy_lock": false
+  },
+  "collection": {
+    "ocr_requests": 40,
+    "cached_reused": 0,
+    "new_requests": 40,
+    "workers": 5,
+    "transport_retries": 0,
+    "image_read_retries": 0,
+    "median_request_s": 14.607,
+    "sum_successful_request_s": 605.781,
+    "output_tokens": 48614,
+    "quota_checks": 2,
+    "quota_start": {
+      "weekly": 0.3510778248310089,
+      "5h": 0.9726068377494812
+    },
+    "quota_end": {
+      "weekly": 0.34854745864868164,
+      "5h": 0.9585219025611877
+    },
+    "quota_delta": {
+      "weekly_delta": -0.00253,
+      "5h_delta": -0.014085
+    }
+  }
+}

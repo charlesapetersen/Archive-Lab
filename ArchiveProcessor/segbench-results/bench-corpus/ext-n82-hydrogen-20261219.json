@@ -1,0 +1,100 @@
+{
+  "report": "bench-corpus/ext-n82-hydrogen-20261219.md",
+  "model": "gemini-4-hydrogen-low",
+  "route": "agy-subscription",
+  "selected_pages": 40,
+  "selected_manifest_sha256": "9c19561e7008e6f60c23f301e68dbd1936b92c4c5e1e3574c94a9bf5ef7a7ae3",
+  "rows": [
+    {
+      "stratum": "N82",
+      "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+      "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+      "pages": 40,
+      "with_text": 36,
+      "nes": 0.8609056563388855,
+      "nes_answered": 0.9565618403765394,
+      "median_nes": 0.9891106719367588,
+      "word_f1": 0.8348762317577938,
+      "chrf": 0.8590015477524113,
+      "cer": 0.1401634034022276,
+      "nes_ci95": [
+        0.755408086401426,
+        0.9544186447318797
+      ],
+      "word_f1_ci95": [
+        0.7265365736728501,
+        0.9258156259764686
+      ],
+      "chrf_ci95": [
+        0.7564742662730287,
+        0.9542114875450081
+      ],
+      "chars_read": 38758,
+      "truth_chars": 43290,
+      "terms_found": 0,
+      "terms": 0,
+      "target_script_pages": 36,
+      "status_counts": {
+        "ok": 36,
+        "copyright_refusal": 4
+      },
+      "report": "bench-corpus/ext-n82-hydrogen-20261219.md"
+    }
+  ],
+  "diagnostics": {
+    "median_word_f1": 0.9683573090067963,
+    "median_chrf": 0.9878357359790089,
+    "min_nes": 0.0,
+    "max_nes": 0.996309963099631,
+    "pages_ge_95_nes": 33,
+    "pages_ge_90_nes": 33,
+    "pages_ge_80_nes": 35,
+    "pages_lt_80_nes": 5,
+    "illegible_markers_total": 0,
+    "copyright_refusal_pages": [
+      "minu-sobrad-1910-p036",
+      "minu-sobrad-1910-p054",
+      "minu-sobrad-1910-p027",
+      "minu-sobrad-1910-p029"
+    ]
+  },
+  "scoring": {
+    "prompt_name": "ocr_panel.PROMPT",
+    "prompt_sha256": "2ab7ab039a6e42db6734ad7c7e5a168a60856d3bfb27e02f6c2bef08137aee8d",
+    "parser": "ocr_truth.parse_draft",
+    "profile": "extension-v1",
+    "cer": "Levenshtein edits per normalized reference grapheme, equal page weights",
+    "nes_ci_rounds": 10000,
+    "interval_seed": 52
+  },
+  "spend": {
+    "api_usd": 0.0,
+    "api_cost_fmt": "$0.0000",
+    "colab_cu": 0,
+    "mac_heavy_lock": false
+  },
+  "collection": {
+    "ocr_requests": 40,
+    "cached_reused": 0,
+    "new_requests": 40,
+    "workers": 5,
+    "transport_retries": 0,
+    "image_read_retries": 0,
+    "median_request_s": 14.864,
+    "sum_successful_request_s": 588.308,
+    "output_tokens": 45327,
+    "quota_checks": 2,
+    "quota_start": {
+      "weekly": 0.34853866696357727,
+      "5h": 0.9584866166114807
+    },
+    "quota_end": {
+      "weekly": 0.3480433523654938,
+      "5h": 0.9565053582191467
+    },
+    "quota_delta": {
+      "weekly_delta": -0.000495,
+      "5h_delta": -0.001981
+    }
+  }
+}
