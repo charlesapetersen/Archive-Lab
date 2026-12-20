@@ -1,0 +1,149 @@
+{
+  "stratum": "L52",
+  "draw_sha256": "e8f96b042ff0af97bce81ff2beedb30b0da32997412814280688f560bd2bb429",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 227,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 178,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "finlam",
+      "finlam/train_236"
+    ],
+    [
+      "test-00001-of-00003",
+      "devanagari",
+      "devanagari/trisuli1890_00c"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-1205"
+    ],
+    [
+      "train-00033-of-00101",
+      "codea",
+      "codea/CODEA-2980"
+    ],
+    [
+      "train-00035-of-00101",
+      "europeana",
+      "europeana/00675075"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_107"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_216"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_226"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_234"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_277"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_358"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_47"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_622"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_65"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/val_41"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/val_43"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_127"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_275"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_332"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_340"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 210,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 6,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 49140,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 3080.55,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "french_language_records": 18275
+}
