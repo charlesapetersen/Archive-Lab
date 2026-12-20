@@ -1146,9 +1146,17 @@
       "host": "www.apd.gwi.uni-muenchen.de",
       "sha256": "8f74c715999a23cd1722336aa9ee3ecd996f53a4c3f14fb880eed20849ff5262",
       "review_evidence": "Twenty-one single-side, visually verified Egyptian Arabic documentary leaves (701–1000 CE, 0_1000): 12 papyri and 9 early paper documents (176 lines, 5,320 chars); 18 ONB Vienna (P.Vind.inv. A.P./A.Ch., IIIF v3 /full/max/0/default.jpg) and 3 Cambridge CUDL (P.Michael.inv., IIIF /full/2000,/0/default.jpg; publish_image=false). Transcriptions from published scholarly editions in APD in original-script Arabic Unicode (NFC-normalized, bidi/line-number stripped, 0 lacunae *, 0 brackets/punctuation, 0 sigla ÷/ø/θ, 0 Latin, 0 non-Arabic chars; >=4 lines, >=100 chars). Excluded canonical/scriptural protocols (CPR III 278/325) and side-by-side two-side scans. Contact-sheet visual inspection confirmed every recto/verso canvas match. Byte-for-byte reproducible (stage-1 == stage-2). Full pinned CHURRO-DS cbeaba69 audit (n87-apd-egypt-arabic-churro-audit.json; 107 shards / 99,491 rows, 2,367 Arabic-language / 3,166 Arabic-script records, 49,140 held-out dev/test perceptual pairs, peak RSS 3,007.3 MB): 0 real ONB/CUDL/APD/Arabic-papyrus metadata hits (26 raw hits are unrelated Greek Zenon papyri matching 'papyr'), 0/173 passage hits, 0/99,491 exact image SHA-256 hits, 0/210 intra-draw matches (0 borderline), 0 manifest duplicates, 0/49,140 held-out perceptual matches (0 borderline). Audited originally as N86 (263399ab...) before N86 was claimed; identical 21 image/truth byte pairs. Exclude models trained on ONB/CUDL APD pairs."
+    },
+    "L56": {
+      "gt_origin": "external-human-unreviewed",
+      "publisher": "Multilingual Wikisource (wikisource.org) ProofreadPage contributors over Wikimedia Commons File:A_Grammar_of_the_Language_of_the_Lenni_Lenape_or_Delaware_Indians...pdf (David Zeisberger, trans. P. S. Duponceau, 1827)",
+      "url_field": "reference_url",
+      "host": "wikisource.org",
+      "sha256": "74efb5a12cd5232a9dbfdbece13ad9bfec86f8efe7f8c6f8ca7d8f3959d4ef59",
+      "review_evidence": "Twenty-three secular printed bilingual Lenni Lenape (Delaware)–English grammar pages (all q3 ProofreadPage revisions on wikisource.org as of 2026-12-19: leaves 1–4 Translator's Preface and 34–52 Grammar; 50,784 chars), paired with pinned q3 ProofreadPage revisions (CC BY-SA 4.0) and rendered at 200 DPI from Wikimedia Commons PDF (SHA-256 b24920b4acf65f025200dc8c933f390f3add5fe186dea59a261514ae3a64d9d0, publish_image=false). Deterministic extraction with zero residual markup, newline-bounded block templates, footnote symbols preserved (*, †, ‡, §), linearized two-column vocabulary/conjugation tables, NFC-normalized; byte-for-byte reproducible (stage-1 == stage-2). Visual spot-check verified pages 1, 34, 40, and 49 (1:1 alignment). Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 5,943 English records, 53,820 held-out dev/test perceptual pairs, peak RSS 3,086.27 MB): 0 metadata hits, 27 unrelated text_identifier_hits, 0/1,991 passage hits, 0/99,491 exact image SHA-256 hits, 0/253 intra-draw matches (2 borderline), 0 manifest duplicates, 0/53,820 held-out matches (2 borderline). Renumbered from L55 after origin/main claimed L55 (afaec9f73, Kendall & Lee 1820 Maori)."
     }
   },
-  "readme_sha256": "be1163e57fc4ae305e3aadb4cf68c548dfbd1c15fd771e6d37e0282ece19639b",
+  "readme_sha256": "3e0f8373411965c787a132aa0229b66a67810d62037fee30d90b403cb4e12885",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
@@ -1376,6 +1384,7 @@
     "l54_ro_patrascanu.py": "111ac3193f2e04de5bd6df051cf0f5c5f522de71b0e266d1148941cb83b54b63",
     "n86_hy_tantikin.py": "a39582cb0bb801ae28aefb30960bc677b12075222412f956f3c0069a679ba243",
     "l55_maori_kendall.py": "57010440bfc976e7752b2e5413802a62a92cca47427ea02cabae91ed92729f51",
-    "n87_apd_egypt_arabic_papyri.py": "2e94f5bf045ebca4d8c7ca25fb8bc3a8c28aff3fcfd43c520c9b3cb1ae444b4e"
+    "n87_apd_egypt_arabic_papyri.py": "2e94f5bf045ebca4d8c7ca25fb8bc3a8c28aff3fcfd43c520c9b3cb1ae444b4e",
+    "l56_zeisberger_lenape.py": "20200d0031229aa928b5cd4524e5a4a2a4db2959e7f97b7a8f5c230a0c1d6f1c"
   }
 }

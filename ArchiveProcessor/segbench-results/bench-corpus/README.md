@@ -4023,3 +4023,15 @@ Pinned CHURRO-DS `cbeaba69` audit (`n87-apd-egypt-arabic-churro-audit.json`; 107
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n87_apd_egypt_arabic_papyri.py fetch <raw> && stage <raw> <stage> && freeze <stage> ArchiveProcessor/segbench-results/bench-corpus/manifest-ext-v1.jsonl <kept>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-africa-north-sahel-n87-apd-egypt-arabic-freeze.md).
+
+## L56 — *A Grammar of the Language of the Lenni Lenape or Delaware Indians* (David Zeisberger, trans. P. S. Duponceau, 1827)
+
+Twenty-three secular printed bilingual Lenni Lenape (Delaware)–English grammar pages (all `q3` ProofreadPage revisions on `wikisource.org` as of 2026-12-19: leaves `1–4` Translator's Preface and `34–52` Grammar covering nouns, adjectives, comparison, numerals, pronouns, verbs, and the First Conjugation; `50,784` reference characters; `draw_digest` `74efb5a12cd5232a9dbfdbece13ad9bfec86f8efe7f8c6f8ca7d8f3959d4ef59` (pre-renumber `L55` audit digest `9397b66a606a5790a0980cae5532b73a35415d83afe2005207c45f8e8a5a26ef`), PDF SHA-256 `b24920b4acf65f025200dc8c933f390f3add5fe186dea59a261514ae3a64d9d0`, PDF SHA-1 `0844e4787ae2ed78525ec2078a2441198b145b2f`). First Eastern Algonquian / Lenni Lenape stratum in ArchiveOCRBench (`west_europe_americas`, `1750_1900`, `US`, `print`).
+
+Page images rendered at 200 DPI from the public-domain Wikimedia Commons PDF (`publish_image: false`); reference transcriptions from pinned `wikisource.org` `q3` ProofreadPage revisions (CC BY-SA 4.0, Tier 2 `external-human-unreviewed`). Deterministic extraction strips running headers/signatures/rules, unwraps inline and block formatting templates with newline boundaries, preserves footnote symbols (`*`, `†`, `‡`, `§`) and original spellings/diacritics verbatim, linearizes two-column vocabulary/conjugation tables cell-by-cell in source order, and NFC-normalizes (`stage-1 == stage-2` byte-for-byte identical, zero residual markup). Visual spot-checks verified `p001`, `p034`, `p040`, and `p049` (1:1 page alignment confirmed).
+
+Pinned CHURRO-DS `cbeaba69` audit (`l56-zeisberger-lenape-churro-audit.json`; 107 shards / 99,491 rows, `5,943` English language records, `53,820` held-out dev/test perceptual pairs, peak RSS `3,086.27` MB): **0** metadata hits, **27** unrelated `text_identifier_hits` (`dta`, `fondue-cat`, `ftd`, `laliberte`), **0/1,991** passage hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/253** intra-draw matches (`2` borderline), **0** manifest duplicates, and **0/53,820** held-out dev/test perceptual matches (`2` borderline). Renumbered from `L55` to `L56` after `origin/main` claimed `L55` (`afaec9f73`, Kendall & Lee 1820 Māori vocabulary).
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l56_zeisberger_lenape.py --pdf <pdf> --revisions <pages.json> --out <stage>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-americas-oceania-l56-zeisberger-lenape-freeze.md).

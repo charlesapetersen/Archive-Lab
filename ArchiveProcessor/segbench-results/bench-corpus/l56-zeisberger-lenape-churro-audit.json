@@ -1,0 +1,170 @@
+{
+  "stratum": "L55",
+  "draw_sha256": "9397b66a606a5790a0980cae5532b73a35415d83afe2005207c45f8e8a5a26ef",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1991,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 27,
+  "text_identifier_samples": [
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_versuch_1842_page_4"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/nn_reichspost041_1896_page_4"
+    ],
+    [
+      "train-00036-of-00101",
+      "fondue-cat",
+      "fondue-cat/IMAGO_Cat_Independant_1935_90"
+    ],
+    [
+      "train-00038-of-00101",
+      "ftd",
+      "ftd/Bottin1_1820-589"
+    ],
+    [
+      "train-00038-of-00101",
+      "ftd",
+      "ftd/Deflandre_1828-278"
+    ],
+    [
+      "train-00038-of-00101",
+      "ftd",
+      "ftd/Cambon_almgene_1841-418"
+    ],
+    [
+      "train-00038-of-00101",
+      "ftd",
+      "ftd/Cambon_almgene_1841-487"
+    ],
+    [
+      "train-00038-of-00101",
+      "ftd",
+      "ftd/Cambon_almgene_1841-301"
+    ],
+    [
+      "train-00038-of-00101",
+      "ftd",
+      "ftd/Bottin3_1854a-1049"
+    ],
+    [
+      "train-00038-of-00101",
+      "ftd",
+      "ftd/Deflandre_1829-743"
+    ],
+    [
+      "train-00038-of-00101",
+      "ftd",
+      "ftd/Didot_1851a-92"
+    ],
+    [
+      "train-00038-of-00101",
+      "ftd",
+      "ftd/Duverneuil_et_La_Tynna_1805-250"
+    ],
+    [
+      "train-00038-of-00101",
+      "ftd",
+      "ftd/Didot_1854a-326"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_208"
+    ],
+    [
+      "train-00041-of-00101",
+      "laliberte",
+      "laliberte/train_3962"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4843"
+    ],
+    [
+      "train-00043-of-00101",
+      "laliberte",
+      "laliberte/train_5120"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_6213"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_627"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_6825"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 253,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 2,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 53820,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "dev-00000-of-00003.parquet",
+      295,
+      "p003",
+      "borderline",
+      6,
+      96,
+      0.5053
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      427,
+      "p038",
+      "borderline",
+      6,
+      114,
+      0.3249
+    ]
+  ],
+  "peak_rss_mb": 3086.27,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "english_language_records": 5943,
+  "renumbered_to": "L56",
+  "renumbered_draw_sha256": "74efb5a12cd5232a9dbfdbece13ad9bfec86f8efe7f8c6f8ca7d8f3959d4ef59"
+}
