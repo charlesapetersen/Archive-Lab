@@ -4524,9 +4524,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/scripts/thinking-budget-headless.swift` (`L3`, `L6–55`); `ArchiveProcessor/scripts/test-thinking-budgets.sh` (`L10–12`); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ThinkingBudget.swift` (`L12–50`). Introduced by `94f52ca7c` (`W52.proc-wizard-preference-effort-routing`).
 - **Would confirm it:** run `ArchiveProcessor/scripts/test-thinking-budgets.sh` on unpatched code and observe the `swiftc` compile error on `ThinkingBudget.swift` referencing `.medium`.
 - **Would clear it:** add `medium` to `ThinkingLevel` in `thinking-budget-headless.swift`, assert all three `.medium` `budgetTokens` values (`4096`/`2048`/`1024`), `anthropicOCRMaxTokens`, legacy `enabled` body, and adaptive `"medium"` effort, and confirm `test-thinking-budgets.sh` passes.
-- **Status:** `open` · queued as `W49.proc-s379-verify`.
+- **Status:** `fixed` · verified and fixed by `W49.proc-s379-verify` (2026-12-19).
 - **History:**
   - 2026-12-19 W49.proc-arch-review — raised.
+  - 2026-12-19 Codex gpt-6.2-sol — reproduced the missing Medium case in the standalone test and verified the corrected request checks. [Evidence](evidence/processor/W49.proc-s379-verify.md).
 
 ### S-380 · `CollectionInterviewAnswers.mixAndStrata()` drops document-kind flags for 100% public-strata collections, inverting Setup Wizard Gemini routing
 
