@@ -1162,9 +1162,18 @@
       "host": "fi.wikisource.org",
       "sha256": "a5b4dfaa3ac2125b32e49eb07c6cafda43b5e8d6217e370368838dfabfa171c2",
       "review_evidence": "38 double-validated (ProofreadPage quality level 4 / Category:Hyväksytty; human editors Jni 34 pp., Sakvaka 2 pp., Shinnin 2 pp.) pages across 2 explicitly dated pre-1929 public-domain Finnish printed books (1905–1914; 68,992 chars, 1,125 lines, all 1280×1885–1988 px JPEG: Cervantes tr. O. A. Joutsen, Älykkään ritarin don Quijote de la Manchan elämänvaiheet, Porvoo 1905, 36 pp.; Jalmari Finne, Kiljusen herrasväki, Helsinki 1914, 2 pp.). Bumped from N87 to N88 after concurrent commit a749aeb0f claimed N87. Excludes Lukion taulukot.pdf (126 pp. math tables) and Elinan surma.djvu/11 (imprint page). Strict template allowlist (nop, lähde-sivu-vas, viiva, dhr, keski, tsa/tsl printed split fragments), NFC-normalized, running headers/page numbers/signature lines excluded via <noinclude>. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 70.89 MB): 328 disjoint Finnish language records, 0 metadata identifier hits, 365 unrelated substring text ID hits, 0/2,845 passage hits, 0/99,491 exact image SHA-256 hits, 0/703 intradraw matches (19 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual). Visual spot-checks verified upright alignment and verbatim text match on don-quijote-1905-p009, don-quijote-1905-p010, don-quijote-1905-p048, kiljusen-herrasvaki-1914-p011 (tsa lo-), and kiljusen-herrasvaki-1914-p012 (tsl pulta)."
+    },
+    "N89": {
+      "gt_origin": "external-human-verified",
+      "track": "depth",
+      "publisher": "Marathi Wikisource (mr.wikisource.org ProofreadPage वर्ग:प्रमाणित, quality level 4) + Wikimedia Commons Public domain PDF scan",
+      "url_field": "reference_url",
+      "host": "mr.wikisource.org",
+      "sha256": "e1febb317afd18cf729331c35f0fb1fde42385fe9778fde8ef395f4d42f10518",
+      "review_evidence": "Forty double-validated body pages (p014–p227; 1200 px wide JPEG rendered from PDF via pdftoppm, 73,697 chars, 288 lines) from Govind Chimnaji Bhate, अर्थशास्त्राचीं मूलतत्वें (Arthashastrachi Mulatatwe / Principles of Economics, 1910; historical Marathi Devanagari letterpress with final anusvara conventions and Devanagari digits), from mr.wikisource.org वर्ग:प्रमाणित (ProofreadPage quality level 4, 3–6 distinct human contributors verified per page across 23 contributors, bots excluded; pinned Special:PermanentLink revisions; CC BY-SA 4.0) and Wikimedia Commons PDF scan (Public domain in India, author d. 1946; publish_image=false). Deterministic extraction via n89_mr_arthashastra.py; NFC-normalized, strips <noinclude>, {{gap}}, BOM, ZWSP, and display-only markup; rejected 3 complex-markup pages. Visual spot-checks on p014, p060, and p216 confirmed authentic 1910 Devanagari letterpress matching line-for-line, with a few minor student-project proofreading typos noted (यत्कीस on p014; वj smudge, खेटें, शतकी on p060; वेंटनें/शुक्तीनें/केोर्ट on p216). Full pinned CHURRO-DS cbeaba69 audit (n89-mr-arthashastra-churro-audit.json; 107 shards / 99,491 rows, 0 Marathi records, 93,600 held-out dev/test perceptual pairs, peak RSS 2,726.08 MB): 0 metadata hits, 0 text identifier hits, 0/1,733 passage hits, 0/99,491 image SHA-256 hits, 0/780 intra-draw matches (2 borderline), 0 manifest duplicates, 0/93,600 held-out perceptual matches (0 borderline). Exclude CHURRO-3B/CHURRO-DS-trained and Marathi Wikisource-trained models."
     }
   },
-  "readme_sha256": "b8f43e84490abb6d91f2c863fa9af04b241591116297feecf147daa947c69580",
+  "readme_sha256": "6deb3a75496c5b72dfdedddd37b89e0ff7d0a9372e581a8c09663802f50b9f06",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
@@ -1394,6 +1403,7 @@
     "l55_maori_kendall.py": "57010440bfc976e7752b2e5413802a62a92cca47427ea02cabae91ed92729f51",
     "n87_apd_egypt_arabic_papyri.py": "2e94f5bf045ebca4d8c7ca25fb8bc3a8c28aff3fcfd43c520c9b3cb1ae444b4e",
     "l56_zeisberger_lenape.py": "20200d0031229aa928b5cd4524e5a4a2a4db2959e7f97b7a8f5c230a0c1d6f1c",
-    "n88_fi_wikisource_print.py": "3e8d5f4b1220cf69bc634f9d66b80f6098b5ac556c651c3148bdc522aea330b2"
+    "n88_fi_wikisource_print.py": "3e8d5f4b1220cf69bc634f9d66b80f6098b5ac556c651c3148bdc522aea330b2",
+    "n89_mr_arthashastra.py": "1e33ca8d6c21db261a20006357e716d9e87d7dabf14044153b15f105599daef5"
   }
 }

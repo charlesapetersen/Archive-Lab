@@ -4047,3 +4047,15 @@ Pinned CHURRO-DS `cbeaba69` audit (`n88-fi-wikisource-churro-audit.json`; 107 sh
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n88_fi_wikisource_print.py <meta_dir> <out_dir> [--keep]`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-europe-diaspora-n88-fi-wikisource-freeze.md).
+
+## N89 — *अर्थशास्त्राचीं मूलतत्वें* / *Arthashastrachi Mulatatwe* (Govind Chimnaji Bhate, 1910, Marathi)
+
+Forty double-validated (`ProofreadPage` quality level 4 / `वर्ग:प्रमाणित`, `3–6` distinct human contributors verified per page across `23` contributors, bots excluded) body pages (`p014`–`p227`, `1200` px wide JPEG rendered from PDF, `73,697` chars, `288` lines; `source-pairs.jsonl` SHA-256 `cf005af97ae8ce962bbefee2b8791bcea21153130a4d31f3086f021aaf6da14d`, `draw.jsonl` SHA-256 `db96d1555d0722304dd40c8baae93bea0021dc613413322a70feec5fc3dd11f8`, PDF SHA-256 `820f2f69240602d611d7f899d1eb2688d8454392b84c358b723931cadba9ac3e`) from Govind Chimnaji Bhate's 1910 Marathi economics textbook (`1900_present` × `standard_print`, `Deva`, `track: "depth"`). Fills the zero-strata **Marathi** language gap in Track 2.
+
+Page scans from Wikimedia Commons PDF (Public domain in India, author d. 1946; `publish_image: false`); transcriptions from Marathi Wikisource (`mr.wikisource.org`, CC BY-SA 4.0) with pinned `Special:PermanentLink` revisions. Strips `<noinclude>`, `{{gap}}`, and display-only templates/tags, NFC-normalizes, and rejects pages with `{{Css image crop`, tables, refs, or residual markup. Visual spot-checks on `p014`, `p060`, and `p216` confirmed authentic yellowed 1910 Devanagari letterpress matching line-for-line, with a few minor student-project proofreading typos noted (`वj` smudge on `p060`, `वेंटनें`/`शुक्तीनें`/`केोर्ट` on `p216`, `यत्कीस` on `p014`).
+
+Pinned CHURRO-DS `cbeaba69` audit (`n89-mr-arthashastra-churro-audit.json`; 107 shards / 99,491 rows, `0` Marathi records, peak RSS `2,726.08` MB, `--require-heldout-perceptual` active): **0** metadata hits, **0** text identifier hits, **0/1,733** passage anchor hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/93,600** held-out dev/test perceptual matches (`0` borderline), **0/780** intra-draw matches (`2` borderline), and **0** manifest duplicates. Exclude `CHURRO-3B`/CHURRO-DS and Marathi Wikisource-trained models from independent `N89` comparisons.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n89_mr_arthashastra.py`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-depth-n89-mr-arthashastra-freeze.md).
