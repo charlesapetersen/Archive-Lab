@@ -2153,14 +2153,12 @@ function renderCoverageProgress() {
       share: "70% (first)",
       num: t1a.covered_slots, den: t1a.total_slots, tone: "orange",
       detail: `${t1a.complete} / ${t1a.total} languages complete · ${t1a.covered_slots} / ${t1a.total_slots} planned slots covered`,
-      horizon: `Horizon ${cp.horizon_date}`,
     },
     {
       tier: "Tier 1.b — Secondary Scholarly Languages",
       share: "Rollover from 1.a",
       num: t1b.covered_slots, den: t1b.total_slots, tone: "orange",
       detail: `${t1b.complete} / ${t1b.total} languages complete · ${t1b.covered_slots} / ${t1b.total_slots} planned slots covered`,
-      horizon: `Rollover after 1.a`,
     },
     {
       tier: "Tier 2 — World’s 40 Largest + UN National",
@@ -2169,24 +2167,21 @@ function renderCoverageProgress() {
       den: (t2.top_40_total || 40) + (t2.un_national_total || 39),
       tone: "blue",
       detail: `Top 40: ${t2.top_40_covered}/${t2.top_40_total} · UN national: ${t2.un_national_covered}/${t2.un_national_total}`,
-      horizon: `Target: ${(t2.jan15_targets || {}).top_40_covered || 36}/40 & ${(t2.jan15_targets || {}).un_national_covered || 14} UN`,
     },
     {
       tier: "Tier 3 — Smaller & Very Small World Languages",
       share: "15%",
-      num: t3.unique_languages || 0,
-      den: (t3.jan15_targets || {}).unique_languages || 25,
+      num: null,
+      den: null,
       tone: "blue",
       detail: `${t3.unique_languages} languages · ${t3.distinct_regions} regions · ${t3.distinct_countries} countries · ${t3.distinct_scripts_outside_t1_t2} scripts outside T1/T2`,
-      horizon: `Target: ${(t3.jan15_targets || {}).unique_languages || 25} langs · ${(t3.jan15_targets || {}).distinct_countries || 18} countries`,
     },
   ];
   showTable("cp-overview-table", [
     ["Tier", r => r.tier],
     ["Effort", r => r.share],
-    ["Progress", r => cpProgressBar(r.num, r.den, r.tone)],
+    ["Progress", r => r.den ? cpProgressBar(r.num, r.den, r.tone) : node("span", "Ongoing breadth", "note")],
     ["Current Coverage", r => r.detail],
-    ["Jan 15 Target", r => r.horizon],
   ], ovRows, {label: "Coverage progress overview across Tiers 1, 2, and 3"});
 
   const scoreNote = get("cp-scoring-note");
@@ -2217,9 +2212,9 @@ function renderCoverageProgress() {
     t2Bars.replaceChildren();
     [
       {title: "World’s 40 Largest Languages", num: t2.top_40_covered || 0, den: t2.top_40_total || 40,
-       sub: `Includes languages covered via Tier 1 plus Tier 2 worker slices (Jan 15 target: ${(t2.jan15_targets || {}).top_40_covered || 36} / 40).`},
+       sub: `Includes languages covered via Tier 1 plus Tier 2 worker slices (${t2.top_40_covered || 0} / ${t2.top_40_total || 40}).`},
       {title: "Other UN-Recognized National Languages", num: t2.un_national_covered || 0, den: t2.un_national_total || 39,
-       sub: `Official/national languages not already represented in Tier 1 or Top 40 (Jan 15 target: ${(t2.jan15_targets || {}).un_national_covered || 14} / ${t2.un_national_total || 39}).`},
+       sub: `Official/national languages not already represented in Tier 1 or Top 40 (${t2.un_national_covered || 0} / ${t2.un_national_total || 39}).`},
     ].forEach(item => {
       const box = node("div", null, "cp-tier1-bar-item");
       box.append(node("h4", item.title), cpProgressBar(item.num, item.den, "blue"), node("p", item.sub));
@@ -2460,7 +2455,7 @@ function renderTier2Section() {
       ["all", `All (${rows.length})`],
       ["covered", `Covered (${rows.filter(r => r.covered).length})`],
       ["uncovered", `Uncovered (${rows.filter(r => !r.covered).length})`],
-      ["priority", `Jan 15 priority open (${rows.filter(r => !r.covered && r.jan15_priority).length})`],
+      ["priority", `Priority open (${rows.filter(r => !r.covered && r.priority).length})`],
     ];
     opts.forEach(([id, label]) => {
       const btn = node("button", label, "we-pill");
@@ -2476,7 +2471,7 @@ function renderTier2Section() {
     if (cpTier2Filter === "tier2") return r.covered_via === "tier2";
     if (cpTier2Filter === "covered") return r.covered;
     if (cpTier2Filter === "uncovered") return !r.covered;
-    if (cpTier2Filter === "priority") return !r.covered && r.jan15_priority;
+    if (cpTier2Filter === "priority") return !r.covered && r.priority;
     return true;
   });
 
@@ -2519,7 +2514,7 @@ function renderTier2Section() {
         if (r.covered) wrap.append(cpBadge("Covered via Tier 2", "is-covered"));
         else {
           wrap.append(cpBadge("Uncovered", "is-open"));
-          if (r.jan15_priority) wrap.append(cpBadge("Jan 15 priority", "is-sat"));
+          if (r.priority) wrap.append(cpBadge("Priority", "is-sat"));
         }
         return wrap;
       }],
@@ -2538,28 +2533,24 @@ function renderTier2Section() {
 function renderTier3Section() {
   if (!coverageProgress) return;
   const t3 = coverageProgress.tier3 || {};
-  const tgt = t3.jan15_targets || {};
   showTable("cp-tier3-summary-table", [
     ["Dimension", r => r.dim],
-    ["Progress", r => cpProgressBar(r.num, r.den, "blue")],
+    ["Current Count", r => String(r.num), true],
     ["Details", r => r.detail],
   ], [
     {
       dim: "Languages included",
       num: t3.unique_languages || 0,
-      den: tgt.unique_languages || 25,
       detail: `${t3.strata_count || 0} strata across ${t3.unique_languages || 0} distinct smaller/indigenous languages`,
     },
     {
       dim: "Geographies covered",
       num: t3.distinct_countries || 0,
-      den: tgt.distinct_countries || 18,
       detail: `${t3.distinct_regions || 0} world regions (${(t3.region_names || []).join(", ")}) · ${t3.distinct_countries || 0} countries`,
     },
     {
       dim: "Scripts outside Tier 1/2",
       num: t3.distinct_scripts_outside_t1_t2 || 0,
-      den: tgt.distinct_scripts_outside_t1_t2 || 4,
       detail: `${t3.distinct_scripts || 0} scripts total; outside T1/T2: ${(t3.scripts_outside_t1_t2 || []).join(", ") || dash}`,
     },
   ], {label: "Tier 3 breadth summary"});

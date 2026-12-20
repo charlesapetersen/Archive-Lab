@@ -2934,14 +2934,14 @@ if (PB?.coverage_progress) {
       ? [['all', `All (${rows.length})`], ['tier1', `Tier 1 (${rows.filter(r => r.covered_via === 'tier1').length})`],
          ['tier2', `Tier 2 (${rows.filter(r => r.covered_via === 'tier2').length})`], ['uncovered', `Uncovered (${rows.filter(r => !r.covered).length})`]]
       : [['all', `All (${rows.length})`], ['covered', `Covered (${rows.filter(r => r.covered).length})`],
-         ['uncovered', `Uncovered (${rows.filter(r => !r.covered).length})`], ['priority', `Jan 15 priority (${rows.filter(r => !r.covered && r.jan15_priority).length})`]];
+         ['uncovered', `Uncovered (${rows.filter(r => !r.covered).length})`], ['priority', `Priority (${rows.filter(r => !r.covered && r.priority).length})`]];
     opts.forEach(([id, lbl]) => {
       const b = cpEl('button', lbl, 'cp-pill');
       b.type = 'button'; b.setAttribute('aria-pressed', String(siteT2Filter === id));
       b.addEventListener('click', () => { siteT2Filter = id; renderSiteT2(); });
       fh.append(b);
     });
-    const list = rows.filter(r => siteT2Filter === 'all' || (siteT2Filter === 'tier1' ? r.covered_via === 'tier1' : siteT2Filter === 'tier2' ? r.covered_via === 'tier2' : siteT2Filter === 'covered' ? r.covered : siteT2Filter === 'uncovered' ? !r.covered : (!r.covered && r.jan15_priority)));
+    const list = rows.filter(r => siteT2Filter === 'all' || (siteT2Filter === 'tier1' ? r.covered_via === 'tier1' : siteT2Filter === 'tier2' ? r.covered_via === 'tier2' : siteT2Filter === 'covered' ? r.covered : siteT2Filter === 'uncovered' ? !r.covered : (!r.covered && r.priority)));
     document.getElementById('site-cp-t2-count').textContent = `Showing ${list.length} of ${rows.length} languages.`;
     if (isTop) {
       renderSimpleTable('site-cp-t2-table', [
@@ -2952,7 +2952,7 @@ if (PB?.coverage_progress) {
     } else {
       renderSimpleTable('site-cp-t2-table', [
         ['Language', r => r.name], ['Polities', r => (r.polities || []).join(', ')], ['Script', r => r.script], ['Region', r => r.region],
-        ['Coverage', r => r.covered ? cpTag('Covered via Tier 2', 'is-covered') : cpTag(r.jan15_priority ? 'Uncovered · Priority' : 'Uncovered', r.jan15_priority ? 'is-sat' : 'is-open')],
+        ['Coverage', r => r.covered ? cpTag('Covered via Tier 2', 'is-covered') : cpTag(r.priority ? 'Uncovered · Priority' : 'Uncovered', r.priority ? 'is-sat' : 'is-open')],
         ['Strata', r => (r.live_strata || []).join(', ') || '—'], ['Cloud', cpCloudTxt, true], ['Local', cpLocalTxt, true], ['Lead', r => r.lead || '—'],
       ], list);
     }
@@ -2960,14 +2960,14 @@ if (PB?.coverage_progress) {
 
   const renderSiteCP = () => {
     const t1a = CP.tier1.summary['1.a'], t1b = CP.tier1.summary['1.b'], t2 = CP.tier2, t3 = CP.tier3, tot = CP.totals;
-    document.getElementById('site-cp-intro').textContent = `Medium-term coverage goals through ${CP.horizon_date} (70% Tier 1 / 15% Tier 2 / 15% Tier 3 with 1.a → 1.b → 2/3 rollover).`;
+    document.getElementById('site-cp-intro').textContent = `Coverage plan (70% Tier 1 / 15% Tier 2 / 15% Tier 3 with 1.a → 1.b → 2/3 rollover; horizon-free, paleographically grounded).`;
     renderSimpleTable('site-cp-overview', [
-      ['Tier', r => r.tier], ['Effort', r => r.effort], ['Progress', r => cpBar(r.num, r.den, r.tone)], ['Coverage', r => r.detail],
+      ['Tier', r => r.tier], ['Effort', r => r.effort], ['Progress', r => r.den ? cpBar(r.num, r.den, r.tone) : cpEl('span', 'Ongoing breadth', 'note')], ['Coverage', r => r.detail],
     ], [
       {tier: 'Tier 1.a (Core Scholarly)', effort: '70% (first)', num: t1a.covered_slots, den: t1a.total_slots, tone: 'orange', detail: `${t1a.complete}/${t1a.total} languages complete · ${t1a.covered_slots}/${t1a.total_slots} slots`},
       {tier: 'Tier 1.b (Secondary Scholarly)', effort: 'Rollover', num: t1b.covered_slots, den: t1b.total_slots, tone: 'orange', detail: `${t1b.complete}/${t1b.total} languages complete · ${t1b.covered_slots}/${t1b.total_slots} slots`},
       {tier: 'Tier 2 (Top 40 + UN National)', effort: '15%', num: t2.top_40_covered + t2.un_national_covered, den: t2.top_40_total + t2.un_national_total, tone: 'blue', detail: `Top 40: ${t2.top_40_covered}/${t2.top_40_total} · UN national: ${t2.un_national_covered}/${t2.un_national_total}`},
-      {tier: 'Tier 3 (Smaller World Languages)', effort: '15%', num: t3.unique_languages, den: t3.jan15_targets?.unique_languages || 25, tone: 'blue', detail: `${t3.unique_languages} langs · ${t3.distinct_regions} regions · ${t3.distinct_countries} countries · ${t3.distinct_scripts_outside_t1_t2} scripts outside T1/T2`},
+      {tier: 'Tier 3 (Smaller World Languages)', effort: '15%', num: null, den: null, tone: 'blue', detail: `${t3.unique_languages} langs · ${t3.distinct_regions} regions · ${t3.distinct_countries} countries · ${t3.distinct_scripts_outside_t1_t2} scripts outside T1/T2`},
     ]);
     document.getElementById('site-cp-scoring').textContent = `Live corpus: ${tot.live_strata} strata (${tot.base_strata} baseline + ${tot.ext_strata} extension). Scoring: Gemini ${tot.gemini_scored}/${tot.live_strata} · GPT-6.2 Sol ${tot.codex_sol_scored}/${tot.live_strata} · Claude ${tot.claude_scored}/${tot.live_strata} · Local ${tot.local_any_scored}/${tot.live_strata}.`;
 
@@ -2981,18 +2981,18 @@ if (PB?.coverage_progress) {
 
     const t2Bars = document.getElementById('site-cp-t2-bars');
     t2Bars.replaceChildren();
-    [['World’s 40 Largest', t2.top_40_covered, t2.top_40_total, `Jan 15 target: ${t2.jan15_targets?.top_40_covered || 36}/40`],
-     ['Other UN-Recognized National', t2.un_national_covered, t2.un_national_total, `Jan 15 target: ${t2.jan15_targets?.un_national_covered || 14}/${t2.un_national_total}`]].forEach(([t, n, d, sub]) => {
+    [['World’s 40 Largest', t2.top_40_covered, t2.top_40_total, `${t2.top_40_covered}/${t2.top_40_total} covered`],
+     ['Other UN-Recognized National', t2.un_national_covered, t2.un_national_total, `${t2.un_national_covered}/${t2.un_national_total} covered`]].forEach(([t, n, d, sub]) => {
       const box = cpEl('div'); box.append(cpEl('strong', t), cpBar(n, d, 'blue'), cpEl('p', sub, 'note')); t2Bars.append(box);
     });
     document.getElementById('site-cp-t2-top40').textContent = `World’s 40 Largest (${t2.top_40_covered}/${t2.top_40_total})`;
     document.getElementById('site-cp-t2-un').textContent = `Other UN-Recognized National (${t2.un_national_covered}/${t2.un_national_total})`;
     renderSiteT2();
 
-    renderSimpleTable('site-cp-t3-summary', [['Dimension', r => r.dim], ['Progress', r => cpBar(r.num, r.den, 'blue')], ['Details', r => r.detail]], [
-      {dim: 'Languages included', num: t3.unique_languages, den: t3.jan15_targets?.unique_languages || 25, detail: `${t3.strata_count} strata across ${t3.unique_languages} smaller languages`},
-      {dim: 'Geographies covered', num: t3.distinct_countries, den: t3.jan15_targets?.distinct_countries || 18, detail: `${t3.distinct_regions} regions · ${t3.distinct_countries} countries`},
-      {dim: 'Scripts outside Tier 1/2', num: t3.distinct_scripts_outside_t1_t2, den: t3.jan15_targets?.distinct_scripts_outside_t1_t2 || 4, detail: `${t3.distinct_scripts} total; outside T1/T2: ${(t3.scripts_outside_t1_t2 || []).join(', ')}`},
+    renderSimpleTable('site-cp-t3-summary', [['Dimension', r => r.dim], ['Current Count', r => String(r.num), true], ['Details', r => r.detail]], [
+      {dim: 'Languages included', num: t3.unique_languages, detail: `${t3.strata_count} strata across ${t3.unique_languages} smaller languages`},
+      {dim: 'Geographies covered', num: t3.distinct_countries, detail: `${t3.distinct_regions} regions · ${t3.distinct_countries} countries`},
+      {dim: 'Scripts outside Tier 1/2', num: t3.distinct_scripts_outside_t1_t2, detail: `${t3.distinct_scripts} total; outside T1/T2: ${(t3.scripts_outside_t1_t2 || []).join(', ')}`},
     ]);
     renderSimpleTable('site-cp-t3-regions', [['Region', r => r.region], ['Strata', r => r.strata_count, true], ['Countries', r => r.countries.join(', ')], ['Languages', r => r.languages.join(', ')]], t3.by_region || []);
     renderSimpleTable('site-cp-t3-scripts', [['Script', r => r.outside_t1_t2 ? `${r.script} (Outside T1/T2)` : r.script], ['Strata', r => r.strata_count, true], ['Languages', r => r.languages.join(', ')]], t3.by_script || []);

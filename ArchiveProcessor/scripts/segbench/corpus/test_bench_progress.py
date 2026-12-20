@@ -54,7 +54,6 @@ class BenchProgressUnitTests(unittest.TestCase):
         ]
         plan = {
             "schema_version": 1,
-            "horizon_date": "2027-01-15",
             "policy": {
                 "saturation_nes_threshold": 0.94,
                 "hard_script_nes_threshold": 0.50,
@@ -81,14 +80,12 @@ class BenchProgressUnitTests(unittest.TestCase):
                 ]
             },
             "tier2": {
-                "jan15_targets": {"top_40_covered": 36, "un_national_covered": 14},
                 "top_40_languages": top40,
                 "un_national_languages": [
-                    {"id": "fi", "name": "Finnish", "polities": ["Finland"], "script": "Latn", "region": "Europe", "strata": [], "jan15_priority": True, "lead": "fi"},
+                    {"id": "fi", "name": "Finnish", "polities": ["Finland"], "script": "Latn", "region": "Europe", "strata": [], "priority": True, "lead": "fi"},
                 ],
             },
             "tier3": {
-                "jan15_targets": {"unique_languages": 25, "distinct_countries": 18, "distinct_scripts_outside_t1_t2": 4},
                 "priority_regions": ["Sub-Saharan Africa", "North America"],
                 "strata": [
                     {"stratum": "N42", "language": "Cherokee", "script": "Cher", "region": "North America", "country": "United States"},

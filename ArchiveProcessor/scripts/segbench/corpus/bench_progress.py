@@ -212,7 +212,6 @@ def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path 
             "subgroup": lang.get("subgroup", ""),
             "scripts": lang.get("scripts", []),
             "regions": lang.get("regions", []),
-            "jan15_target_slots": lang.get("jan15_target_slots", len(slots_out)),
             "hard_script_stop_rule": lang.get("hard_script_stop_rule", {}),
             "material_strategy": lang.get("material_strategy", ""),
             "covered_slots": covered_slots,
@@ -262,7 +261,6 @@ def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path 
 
     return {
         "schema_version": plan.get("schema_version", 1),
-        "horizon_date": plan.get("horizon_date", "2027-01-15"),
         "policy": policy,
         "totals": {
             "live_strata": len(live_strata),
@@ -278,7 +276,6 @@ def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path 
             "languages": tier1_langs_out,
         },
         "tier2": {
-            "jan15_targets": plan["tier2"].get("jan15_targets", {}),
             "top_40_covered": sum(1 for x in top40_out if x["covered"]),
             "top_40_total": len(top40_out),
             "un_national_covered": sum(1 for x in un_out if x["covered"]),
@@ -287,7 +284,6 @@ def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path 
             "un_national_languages": un_out,
         },
         "tier3": {
-            "jan15_targets": plan["tier3"].get("jan15_targets", {}),
             "priority_regions": plan["tier3"].get("priority_regions", []),
             "strata_count": len(t3_live),
             "unique_languages": len(t3_langs),
@@ -351,7 +347,7 @@ def pick_next(state: dict[str, Any], requested_tier: str) -> dict[str, Any]:
                     "lead": entry.get("lead", ""),
                 }
         un_open = [u for u in state["tier2"]["un_national_languages"] if not u["covered"]]
-        un_open.sort(key=lambda u: (0 if u.get("jan15_priority") else 1, u["id"]))
+        un_open.sort(key=lambda u: (0 if u.get("priority") else 1, u["id"]))
         if un_open:
             u = un_open[0]
             return {
@@ -486,14 +482,14 @@ def format_summary(state: dict[str, Any]) -> str:
     t2 = state["tier2"]
     t3 = state["tier3"]
     lines = [
-        f"ArchiveOCRBench Coverage Progress (horizon: {state['horizon_date']})",
+        "ArchiveOCRBench Coverage Progress",
         f"  Live strata: {t['live_strata']} ({t['base_strata']} base + {t['ext_strata']} ext)",
         f"  Scoring: Gemini={t['gemini_scored']}  Codex-Sol={t['codex_sol_scored']}  Claude={t['claude_scored']}  Local(any)={t['local_any_scored']}",
         f"  Tier 1.a (core):      {s1a['complete']}/{s1a['total']} languages complete | {s1a['covered_slots']}/{s1a['total_slots']} slots covered",
         f"  Tier 1.b (secondary): {s1b['complete']}/{s1b['total']} languages complete | {s1b['covered_slots']}/{s1b['total_slots']} slots covered",
-        f"  Tier 2 Top-40:        {t2['top_40_covered']}/{t2['top_40_total']} (target {t2['jan15_targets'].get('top_40_covered', '?')})",
-        f"  Tier 2 UN National:   {t2['un_national_covered']}/{t2['un_national_total']} (target {t2['jan15_targets'].get('un_national_covered', '?')})",
-        f"  Tier 3 Breadth:       {t3['unique_languages']} langs (target {t3['jan15_targets'].get('unique_languages', '?')}), "
+        f"  Tier 2 Top-40:        {t2['top_40_covered']}/{t2['top_40_total']}",
+        f"  Tier 2 UN National:   {t2['un_national_covered']}/{t2['un_national_total']}",
+        f"  Tier 3 Breadth:       {t3['unique_languages']} langs, "
         f"{t3['distinct_countries']} countries, {t3['distinct_regions']} regions, "
         f"{t3['distinct_scripts']} scripts ({t3['distinct_scripts_outside_t1_t2']} outside T1/T2)",
     ]

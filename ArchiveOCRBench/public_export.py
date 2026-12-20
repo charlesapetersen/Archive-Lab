@@ -599,7 +599,6 @@ def export_coverage_progress(cp):
             "subgroup": lang.get("subgroup") or "",
             "scripts": [sanitize_text(s) for s in lang.get("scripts", [])],
             "regions": [sanitize_text(r) for r in lang.get("regions", [])],
-            "jan15_target_slots": lang.get("jan15_target_slots"),
             "hard_script_stop_rule": {
                 "triggered": triggered,
                 "note": "Hard-script stopping rule active: existing strata already demonstrate low accuracy on this script or hand, so additional strata are not queued merely to confirm difficulty." if triggered else "",
@@ -633,7 +632,7 @@ def export_coverage_progress(cp):
             "polities": [sanitize_text(p) for p in entry.get("polities", [])],
             "script": sanitize_text(entry.get("script") or ""),
             "region": sanitize_text(entry.get("region") or ""),
-            "jan15_priority": bool(entry.get("jan15_priority")),
+            "priority": bool(entry.get("priority")),
             "live_strata": list(entry.get("live_strata") or []),
             "covered": bool(entry.get("covered")),
             **select(entry, "strata_count", "pages_total", "gemini_scored", "codex_sol_scored",
@@ -657,7 +656,6 @@ def export_coverage_progress(cp):
     t3 = cp.get("tier3") or {}
     return {
         "schema_version": cp.get("schema_version", 1),
-        "horizon_date": cp.get("horizon_date", "2027-01-15"),
         "policy": select(policy, "effort_split", "saturation_nes_threshold", "hard_script_nes_threshold"),
         "totals": dict(cp.get("totals") or {}),
         "tier1": {
@@ -665,13 +663,11 @@ def export_coverage_progress(cp):
             "languages": [clean_t1_lang(lang) for lang in t1.get("languages", [])],
         },
         "tier2": {
-            "jan15_targets": dict(t2.get("jan15_targets") or {}),
             **select(t2, "top_40_covered", "top_40_total", "un_national_covered", "un_national_total"),
             "top_40_languages": [clean_t2_top40(e) for e in t2.get("top_40_languages", [])],
             "un_national_languages": [clean_t2_un(e) for e in t2.get("un_national_languages", [])],
         },
         "tier3": {
-            "jan15_targets": dict(t3.get("jan15_targets") or {}),
             "priority_regions": [sanitize_text(r) for r in t3.get("priority_regions", [])],
             **select(t3, "strata_count", "unique_languages", "distinct_regions",
                      "distinct_countries", "distinct_scripts", "distinct_scripts_outside_t1_t2"),

@@ -76,7 +76,7 @@ What the bench has measured, as one page you can read and share. It has seven pa
    region-by-era coverage and local-vs-cloud performance pane built from `panel-data.json` (`W52.bench-world-era-pane`),
    showing mapped strata from the frozen 895 and the active extension manifest (`manifest-ext-v1.jsonl`).
    The [unified bench-expand charter](../execution-plans/items/W52.bench-lang-script-expand.md) is the single source of truth
-   for expansion policy (70/15/15 Tier 1/2/3 split, `2027-01-15` horizon, Gemini standing + Claude/Codex EOW scoring,
+   for expansion policy (70/15/15 Tier 1/2/3 split, horizon-free paleographically grounded Tier 1.a/1.b plans, Gemini standing + Claude/Codex EOW scoring,
    tables/ledgers and `W52.bench-expand-showcase` deferred to 2.0). Live tier classification and per-language fill plans live
    in [`data/bench_coverage_plan.json`](data/bench_coverage_plan.json) and [`data/BENCH_COVERAGE_PLAN.md`](data/BENCH_COVERAGE_PLAN.md),
    queried via `ArchiveProcessor/scripts/segbench/corpus/bench_progress.py`.
