@@ -371,10 +371,12 @@
             "format_note": "archival chancery MS",
             "script": "Latn",
             "period": "1520–1690",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L65"
+            ],
+            "status_hint": "covered",
             "lead": "Bullinger Digital / Read-Coop / Staatsarchiv open HTR deposits",
-            "notes": "Dense early modern chancery hand prior to 18c–19c standardized Kurrent (L6/L46)."
+            "notes": "Filled by L65 (40 pp., 1620–1621 Bozen/Bolzano Ratsprotokolle Kanzleikurrent council minutes, READ ICFHR 2016 Zenodo 1297399, CC BY 4.0)."
           },
           {
             "slot_id": "de-hw-20c-suetterlin",
@@ -6580,6 +6582,12 @@
       "script": "Latn",
       "region": "Europe",
       "country": "Iceland"
+    },
+    "L65": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-hw-early-modern-kanzlei"
     }
   },
   "updated_date": "2026-12-20"

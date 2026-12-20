@@ -4243,3 +4243,15 @@ Pinned CHURRO-DS `cbeaba69` audit (`n98-is-wikisource-churro-audit.json`; 107 sh
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n98_is_wikisource_print.py <meta_dir> <out_dir> [--keep]`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-europe-diaspora-n98-is-wikisource-freeze.md).
+
+## L65 — 17c Early Modern German Kanzleikurrent council minutes (READ ICFHR 2016 Ratsprotokolle, 1620–1621)
+
+Forty clean full-page portrait RGB JPEG scans (`Seite0405`–`Seite0451`, min side `2,274–2,488` px, `19,213` chars; `source-pairs.jsonl` SHA-256 `bef23ecb3ac340f7cfec1c4cebce89fdf760d36603902147f1db0946537f20ce`, canonical `gt_integrity.draw_digest` `6989284a6ee466036352c2474b7f762e5adcd3048491f4c9f9d006c7b9aae884`) from the **EU H2020 READ Project ICFHR 2016 *Ratsprotokolle* test split** (Stadtarchiv Bozen / Bolzano; Zenodo [`10.5281/zenodo.1297399`](https://zenodo.org/records/1297399), `Test-ICFHR-2016.tgz`, `58,636,060` bytes, MD5 `894063b8abbe2f671dbb07a144738300`, SHA-256 `824da1bad46befa8c5cb4ffbc459bdbb5a6ee0ac1638e62f932af1b284e225b1`; `CC BY 4.0`, private storage `publish_image=false`). Fills the Tier 1.a slot `de-hw-early-modern-kanzlei` (*16c–17c Early Modern German Kanzleischrift & early Kurrent*, German `6/11 → 7/11`).
+
+Line-level PAGE-XML `TextLine/TextEquiv/Unicode` extracted deterministically in `ReadingOrder`, NFC-normalized: `0` PUA, `0` Latin Extended-D, `0` `unclear`/`gap`/`supplied` tags (4 flagged pages and 1 bracketed page excluded, plus 5 shortest pages dropped), `0` underscores, `0` tables, exact pixel-for-pixel dimension match. Preserves authentic 17th-century diplomatic orthography including u-bogen/macron (`ū`, `ō`, `ȳ`, `ā`, `ē`, `U+0304`), trema (`ÿ`, `ä`, `ö`, `ü`), and line-end continuation sign (`¬`, `U+00AC`). Visual spot-checks on `Seite0405` (7 Dec 1620) and `Seite0430` confirmed exact line-for-line match including folio numbers and marginal rubrics.
+
+Pinned CHURRO-DS `cbeaba69` audit ([`l65-de-ratsprotokolle-churro-audit.json`](l65-de-ratsprotokolle-churro-audit.json); 107 shards / 99,491 rows, `23,382` German records, peak RSS `3,197.89` MB, `--require-heldout-perceptual`): **0** metadata identifier hits, **0** `text_identifier_hits`, **0/695** passage hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/780** intra-draw matches (`143` borderline from shared bound-volume margins), **0** manifest duplicates, and **0/93,600** held-out dev/test perceptual matches (`5` borderline). Rule 6: exclude READ/Transkribus models trained on ICFHR 2016 Ratsprotokolle and any model trained on Zenodo `1297399`.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l65_de_ratsprotokolle.py --raw <raw_dir> --selection <selected-40.json> --stage <stage_dir>`.
+
+[Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-depth-l65-de-ratsprotokolle.md).
