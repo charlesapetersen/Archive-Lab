@@ -50,6 +50,7 @@ previews. If an update is available, you can open its release page in your brows
 
 The [five-minute Quick Start](docs/QUICK_START.md) uses a small Library of Congress sample
 to make a searchable PDF, open it in Reader and cite it in Notes.
+The [draft Beta 3 release notes](release/RELEASE_NOTES-beta.3.md) summarize post-Beta-2 changes.
 The [showcase mini-archives](docs/showcase-mini-archives/README.md) add Civil War correspondence,
 French constitutional dates, and a footnoted historical essay with a starter Notes library.
 For help choosing a reader for historical print, handwriting, newspapers, tables, or non-Latin

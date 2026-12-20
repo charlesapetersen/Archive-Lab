@@ -289,10 +289,12 @@ Dedicated whole-PDF workspace for books, articles, and pre-compressed PDFs (such
 
 ## Settings Handbook
 
-Open **Settings** (⌘,) to change how Processor reads and files your pages. **Search Settings**
-finds controls across all tabs. Choose **Open Setup Wizard…** in **General** for estimates
-on your material. The `?` popovers
-link to the measurements below. [Full benchmark and limits](../ArchiveOCRBench/README.md)
+Open **Settings** (⌘,) to change how Processor reads and files your pages. Every setting has one
+home tab across eight tabs (**General**, **Processing**, **Output**, **Capture**, **Models**,
+**Subscriptions**, **APIs**, and **Advanced** — **Subscriptions** and **APIs** sit beside the
+original six). **Search Settings** finds controls across all tabs. Choose **Open Setup Wizard…** in
+**General** for live reading plans and estimates on your material. The `?` popovers link to the
+measurements below. [Full benchmark and limits](../ArchiveOCRBench/README.md)
 
 Processor files each PDF with a separate `.archivesuite.json` catalogue record for Reader.
 Keep the pair together when copying your archive. [Try the Quick Start](../docs/QUICK_START.md)
@@ -317,9 +319,25 @@ half again. In the tests it retried about one page in ten, with inconsistent gai
 ### Using the Advisor
 
 Use the [four-step Setup Wizard](README.md#first-launch) to describe your materials, set a budget
-and time, compare readers and choose features. Grouping follows the selected connection. An explicit
-override for ChatGPT document breaks is available in Advanced settings. A separate JPEG export
-is optional and starts off.
+and time, compare live reading plans and estimates, and choose features. Grouping follows the
+selected connection. An explicit override for ChatGPT document breaks is available in Advanced
+settings. A separate JPEG export is optional and starts off.
+
+For Gemini routes (through **Antigravity (`agy`)** or thinking-capable direct API keys), the wizard
+routes model and effort from your preference, era, and script or material mix — there is no single
+fixed default between **Gemini Helium** and **Gemini Hydrogen**. **Gemini Helium** is chosen for
+clear printed, typed, modern Latin, and East or Southeast Asian printed pages (saving weekly quota
+where it ties Hydrogen). **Gemini Hydrogen** is kept for Hebrew, handwritten ledgers, and harder
+non-Latin scripts. Effort defaults to **Low** and steps up to **Medium** for difficult historical
+handwriting or paleography; **High** is never recommended.
+
+When **Collection ID** is on, **Find sideways box and folder photos** in **Settings ▸ Processing**
+starts **on** by default, checking each photo turned all four ways so sideways or upside-down box
+and folder labels are not mistaken for document pages.
+
+When a route lacks complete public measurements for your requested material, the wizard keeps its
+time and cost estimates and reports reading accuracy as unmeasured rather than substituting an
+unrelated score. Only available accuracy figures are compared when choosing the best measured plan.
 
 **Advanced** opens the detailed limits, percentages, priorities and individual choices. **Back to wizard**
 returns to the same question with your edits. Neither action saves anything.
@@ -342,6 +360,18 @@ that exceed spending or time limits. The dashed line joins choices within the li
 between price and quality. The red line shows what's left for this step after paying for the other steps.
 A star marks an after-training result where it
 can be compared on the same chart. Hover over a mark for that route's conditions and select a mark or row to choose it.
+
+### Scanned PDFs
+
+Switch the main window to **Scanned PDFs** for books, articles, and pre-compressed PDFs headed for
+Zotero or a general PDF reader. It keeps its own reader choice while sharing saved API keys,
+subscription sign-ins, and downloaded models with Archival Photos. **Setup…** opens a three-step
+wizard for reader, output location (**Save beside each original** or a chosen folder), and size
+settings. **Options** provides presets, **Split facing-page spreads** (with **Page order** and a
+reachable **Stop** button during facing-page review), **per-page-kind readers** (leaving a kind on
+**Default reader** uses the main reader), optional annotation preservation, printed footnote and
+contents linking, JBIG2 text compression, and **Ask first if a PDF already has selectable text**.
+Interrupted runs save progress and offer **Resume unfinished…**.
 
 ### Local model benchmarks
 
@@ -401,7 +431,7 @@ its own files. Workloads and personal training folders are independent of this s
    grouping rule for magazines.
 4. Qwen3.5 4B adds publication dates from text for 3.1 GB, including when only that pass fits.
    The [item-field comparison](segbench-results/item-fields-score.md) measured 5.03 seconds per document
-   for text and 15.52 for 8B images. Of the filled dates the owner checked, 27/31 from 4B text and
+   for text (4.8 GB peak) and 15.52 seconds for 8B images (9.4 GB peak at the 1280 px, 4+2 cap). Of the filled dates the owner checked, 27/31 from 4B text and
    9/17 from 8B images were correct. Both samples are small. There is no comparable 9B evidence for
    either field route. The two validated routes share 8.9 GB with page reading. A separate 9B would
    bring that to 14.9 GB. [Gemma 3 12B](segbench-results/ct-read.md) adds box and folder label

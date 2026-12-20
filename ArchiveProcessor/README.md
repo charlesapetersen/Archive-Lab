@@ -22,8 +22,10 @@ that macOS identifies as cloud-managed.
 ## Install
 
 Requires **Apple silicon (M1 or later)** and **macOS 14 Sonoma or later**. Open the notarized
-Archive Suite DMG and drag Archive Processor to Applications. The same DMG includes Archive Reader,
-Archive Notes and Agent Tools. [Suite downloads and phone setup](../README.md#install)
+Archive Lab DMG and drag **Archive Processor**, **Archive Reader**, and **Archive Notebook** to
+**Applications**. **Agent Tools** is distributed separately as an optional
+`ArchiveLab-Agent-Tools-<version>.zip` download beside the DMG (`W50.beta2-dmg-no-agent-tools`).
+[Suite downloads and phone setup](../README.md#install) · [Optional Agent Tools](../README.md#archive-lab-with-an-agent)
 
 Try the [Quick Start](../docs/QUICK_START.md) to file a sample PDF and open it in Reader.
 
@@ -32,12 +34,21 @@ Try the [Quick Start](../docs/QUICK_START.md) to file a sample PDF and open it i
 ### Cloud and on-device OCR
 
 Processor supports API keys from Anthropic, Google Gemini, Mistral, OpenAI and OpenRouter.
-Gemini 4 Hydrogen is the initial Gemini and OpenRouter choice for cloud OCR and the unified metadata call that uses that reader's text model.
-Gemini 3.8 Flash is available for faster reads at lower estimated cost. Anthropic, Gemini and Mistral
-offer batch processing through direct API keys. See the [benchmark measurements and API rates](../ArchiveOCRBench/README.md#gemini-4-hydrogen). [Provider and model reference](REFERENCE.md#llm-provider--model-selection)
+Gemini 4 Hydrogen is the initial Gemini and OpenRouter API choice for cloud OCR and the unified
+metadata call that uses that reader's text model. Gemini 3.8 Flash is available for faster reads at
+lower estimated cost. Anthropic, Gemini and Mistral offer batch processing through direct API keys.
+See the [benchmark measurements and API rates](../ArchiveOCRBench/README.md#gemini-4-hydrogen).
+[Provider and model reference](REFERENCE.md#llm-provider--model-selection)
+
+- **Gemini through Antigravity (`agy`).** Choose between **Gemini Helium** and **Gemini Hydrogen**
+  by material — there is no single fixed default. Use **Gemini Helium** for clear printed, typed,
+  modern Latin, and East or Southeast Asian printed pages (it saves weekly quota where it ties
+  Hydrogen). Use **Gemini Hydrogen** for Hebrew, handwritten ledgers, and harder non-Latin scripts.
+  Keep **Low** as the default effort and use **Medium** for difficult historical handwriting or
+  paleography. Avoid **High**, which takes longer and can read some scripts less accurately.
 
 - Also supports an **OpenAI-compatible API Gateway** (custom base URL + model ID) for self-hosted or proxied endpoints, with user-supplied pricing for cost estimates — including a one-click **"Fill in OpenAI preset"** that prefills OpenAI's public endpoint, model, and pricing (a custom base URL then covers **Azure OpenAI** / proxies)
-- Or a **Local Agent CLI backend** — for an enterprise/subscription **Claude Code**, **Antigravity CLI** (`agy`, Google sign-in), or **OpenAI Codex** entitlement with **no API key**: pick *Local CLI Agent* in Settings, point it at the installed CLI, and OCR runs through your existing subscription login (a guided *Set up* wizard for Claude Code and the Antigravity CLI, and a *Detect & Verify* check, are built in; Codex is chosen in the Settings tool picker). Only Claude Code has been checked end to end so far. Batch mode is skipped on this path; cost shows "Included in your subscription — usage limits apply."
+- Or a **Local Agent CLI backend** — for an enterprise/subscription **Claude Code**, **Antigravity CLI** (`agy`, Google sign-in), or **OpenAI Codex** entitlement with **no API key**: pick *Local CLI Agent* in **Settings ▸ Subscriptions**, point it at the installed CLI, and OCR runs through your existing subscription login (a guided *Set up* wizard for Claude Code and the Antigravity CLI, and a *Detect & Verify* check, are built in; Codex is chosen in the Settings tool picker). Claude Code has been checked end to end, and the `agy` Gemini route is benchmarked with Helium/Hydrogen and Low/Medium effort routing (see above). Batch mode is skipped on this path; cost shows "Included in your subscription — usage limits apply."
 - **App-managed local models** read difficult scans or handwriting on the Mac after a one-time
   download. Open **Settings ▸ Models** to see the models offered for your memory and their download
   sizes. Processor sets up the shared MLX runtime and loads one model at a time. More capable
@@ -55,10 +66,34 @@ offer batch processing through direct API keys. See the [benchmark measurements 
   benchmark comparisons. A forced stop can leave a provider charge for a request that has yet to return.
 - Image resolution scaling — **size-based** (target a fraction of a standard image size; see below) to lower API cost and time, downscaling large files more
 
+### Scanned PDFs mode
+
+Switch the main window to **Scanned PDFs** to make scanned books, articles, and pre-compressed PDFs
+searchable (or extract `.txt`, `.json`, or `.jsonl` text) for Zotero or a general PDF reader.
+Scanned PDFs keeps its own reader choice; saved API keys, subscription sign-ins, and downloaded
+models are shared with Archival Photos.
+
+- **Set up Scanned PDFs.** Click **Setup…** for a three-step wizard covering **Choose a reader**,
+  **Where results go** (**Save beside each original** or a chosen output folder), and **File size and
+  extras**.
+- **Options popover.** Start from a material preset, choose **Replace old selectable text** or
+  **Ask first if a PDF already has selectable text**, turn on **Make text pages smaller** (JBIG2)
+  with **Photo detail** and **Page appearance** choices, join hyphenated words, use spelling and
+  context correction, **Keep highlights and notes**, **Link printed footnotes and endnotes**, or
+  **Link printed contents and indexes**.
+- **Spread splitting.** Enable **Split facing-page spreads** and choose the **Page order** to turn
+  two-page book scans into single pages. The **Stop** button remains reachable during the
+  facing-page review if you need to halt a run.
+- **Per-page-kind readers.** Assign a specialized reader for specific page kinds directly in
+  **Options**; leave any kind on **Default reader** to use the main reader.
+- **Crash-resume.** Long runs save progress as they go. After a quit, crash, or stop, click
+  **Resume unfinished…** to pick up where the book left off without re-reading finished pages.
+
 ### First launch
 
-Open **Setup Wizard** at first launch or choose **Open Setup Wizard…** in Settings ▸ General.
-The **Process Files** sidebar opens the same wizard for the selected output folder.
+Open **Setup Wizard** at first launch or choose **Open Setup Wizard…** in **Settings ▸ General**.
+The **Process Files** sidebar opens the same unified wizard for the selected output folder. It builds
+a live reading plan and estimate from your materials, languages, scripts, era, budget, and time.
 
 1. **Your Materials** counts images and PDF pages throughout a folder and samples up to 40 pages
    for document types. Or choose the types yourself. Add years, languages, scripts, vertical text
@@ -66,10 +101,15 @@ The **Process Files** sidebar opens the same wizard for the selected output fold
 2. **Budget, Time & Priority** sets a batch amount in US dollars, a time limit in hours and your
    preferred balance of accuracy, cost and time. Enter 0 for free options. An explicit amount can
    replace a zero default for one collection. A monthly limit still applies.
-3. **Recommended Setup** highlights a reader. Choose one for all collections or leave the choices
-   unchecked to keep your reader. For **Local AI on this Mac**, choose a disk allowance and storage
-   location. The plan includes document breaks when space permits. Storage changes and confirmed
-   downloads take effect immediately. You can also connect a subscription or an API key.
+3. **Recommended Setup** highlights a reading plan with live cost, time, and accuracy estimates.
+   On Gemini routes, the wizard picks between **Gemini Helium** and **Gemini Hydrogen** and between
+   **Low** and **Medium** effort (never **High**) from your preference, era, and script/material mix.
+   When a route lacks complete public measurements for the requested material, the wizard keeps its
+   time and cost estimates and labels reading accuracy as unmeasured rather than substituting an
+   unrelated score. Choose one reader for all collections or leave the choices unchecked to keep
+   your reader. For **Local AI on this Mac**, choose a disk allowance and storage location. The plan
+   includes document breaks when space permits. Storage changes and confirmed downloads take effect
+   immediately. You can also connect a subscription or an API key.
 4. **Features** offers grouping, separate choices for subject tags and date suggestions, review of uncertain rotations and naming.
    **Skip features** saves the preceding steps and keeps your current feature settings. If you
    switch to Local AI with grouping enabled, Processor uses the installed local model for
@@ -288,6 +328,11 @@ When collection segmentation is enabled:
 3. Normalizes the suggested names to title case with consistent formatting
 4. Organizes output PDFs into collection folders with sequential naming (`000001 Collection Name.pdf`; a folder filed earlier with five-digit names keeps them, and numbering continues past its highest number)
 
+When Collection ID is enabled, **Find sideways box and folder photos** in **Settings ▸ Processing**
+starts **on** by default. It checks each photo turned all four ways when looking for box and folder
+labels, so a label photographed sideways or upside down is not mistaken for a document page. A few
+more pages go to the label reader, which adds a little time to a run.
+
 ### Review saved photos
 
 Choose **File → Review Saved Photos…**, then select or drop the folder that holds your photos.
@@ -353,12 +398,14 @@ The **Tools** menu also offers two OCR diagnostics.
 
 ### Settings window (⌘,)
 
-Use **Search Settings** from any Settings tab to jump to a setting.
+Use **Search Settings** from any Settings tab to jump to a setting. Every setting has one home tab.
+The window currently has **eight** tabs in toolbar order (separating **Subscriptions** and **APIs**
+from the original six tabs):
 
 | Tab | What you can change |
 | --- | --- |
 | **General** | Scope, Setup Wizard, Keep pages on this Mac, workflow presets and appearance |
-| **Processing** | Reader, document grouping, subject tagging, numeric date order and the processing estimate |
+| **Processing** | Reader, document grouping, subject tagging, **Find sideways box and folder photos**, numeric date order and the processing estimate |
 | **Output** | PDF format, rotation, preservation copies and subject vocabulary |
 | **Capture** | Live Capture processing mode, container labels and Google Drive relay |
 | **Models** | Download and manage local readers and layout helpers |
@@ -371,7 +418,7 @@ marks the suggestions as lower confidence and lets you confirm them. Turn off **
 under **Settings › Processing** to stop the two calls.
 
 Download the models in **Settings ▸ Models** for the app-managed route. Item-field requests on this
-route stay on the Mac. The benchmark measured about 15.5 seconds and 9.0 GB peak for the 8B call
+route stay on the Mac. The benchmark measured about 15.5 seconds and 9.4 GB peak for the 8B call
 and about 5.0 seconds and 4.8 GB peak for the 4B call per document. Reading the pages and loading
 or switching models add time.
 
