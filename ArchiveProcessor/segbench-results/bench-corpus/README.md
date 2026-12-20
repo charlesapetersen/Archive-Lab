@@ -4035,3 +4035,15 @@ Pinned CHURRO-DS `cbeaba69` audit (`l56-zeisberger-lenape-churro-audit.json`; 10
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l56_zeisberger_lenape.py --pdf <pdf> --revisions <pages.json> --out <stage>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-americas-oceania-l56-zeisberger-lenape-freeze.md).
+
+## N88 — Historical Printed Finnish Books (`fi.wikisource.org`, 1905–1914)
+
+Thirty-eight double-validated (`ProofreadPage` quality level 4 / `Category:Hyväksytty`, human editors `Jni` 34 pp., `Sakvaka` 2 pp., `Shinnin` 2 pp.) single-page printed book scans (`1280×1885–1988` px JPEG, `68,992` chars, `1,125` lines; `source-pairs.jsonl` SHA-256 `95f83786af81a5902714dec51ce40d619a8692a56b8084864bdffb95f3a05d47`, canonical `gt_integrity.draw_digest` `a5b4dfaa3ac2125b32e49eb07c6cafda43b5e8d6217e370368838dfabfa171c2`, byte-for-byte reproducible) across two explicitly dated pre-1929 public-domain Finnish books: Miguel de Cervantes (tr. O. A. Joutsen), *Älykkään ritarin don Quijote de la Manchan elämänvaiheet* (Porvoo: WSOY, 1905; `36` pp.) and Jalmari Finne, *Kiljusen herrasväki* (Helsinki: Otava, 1914; `2` pp.). Fills the uncovered **Finnish** language gap in `northern_europe` (`L27` is Swedish printed in Helsinki; `track: "breadth"`, `1900_present` × `print`, `Latn`). Bumped from `N87` after `a749aeb0f` claimed `N87` concurrently.
+
+Page scans from Wikimedia Commons DjVu files (Public domain; `publish_image: false`); transcriptions from Finnish Wikisource (`fi.wikisource.org`, CC BY-SA 4.0) with pinned `Special:PermanentLink` revisions. Strict template allowlist (`nop`, `lähde-sivu-vas`, `viiva`, `dhr`, `keski`, `tsa`/`tsl` printed page-split fragments), NFC-normalized, running headers/page numbers/signature lines excluded via `<noinclude>`. Visual spot-checks confirmed upright alignment, crisp legibility, and verbatim text match on `don-quijote-1905-p009`, `don-quijote-1905-p010`, `don-quijote-1905-p048`, `kiljusen-herrasvaki-1914-p011` (`{{tsa|lo|lopulta}}` prints `lo-`), and `kiljusen-herrasvaki-1914-p012` (`{{tsl|pulta|lopulta}}` prints `pulta`).
+
+Pinned CHURRO-DS `cbeaba69` audit (`n88-fi-wikisource-churro-audit.json`; 107 shards / 99,491 rows, `328` disjoint Finnish records, peak RSS `70.89` MB, `--skip-heldout-perceptual`; saved `"stratum"` field reads `"N87"` from pre-bump run): **0** metadata identifier hits, `365` unrelated substring text identifier hits, **0/2,845** passage anchor hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/703** intra-draw matches (`19` borderline), and **0** manifest duplicates. Held-out dev/test perceptual skipped (`--skip-heldout-perceptual`; plain `python3` lacks `pyarrow`).
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n88_fi_wikisource_print.py <meta_dir> <out_dir> [--keep]`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-europe-diaspora-n88-fi-wikisource-freeze.md).

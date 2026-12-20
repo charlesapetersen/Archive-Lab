@@ -1,0 +1,145 @@
+{
+  "stratum": "N87",
+  "draw_sha256": "",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 2845,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 365,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674478"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/0785-398X_1878_07_20_pr-00003"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674476"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/0356-0724_1871_07_20_pr-00003"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674480"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674497"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/0785-398X_1876_11_18_pr-00002"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/1457-4802_1821-04-28_33_3-gt2"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/0356-0724_1884_07_17_pr-00003"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00675351"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674521"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/1457-4780_1800-02-01_6-7_6-gt2"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00675367"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/576485_0001_23676428"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/576474_0003_23676390"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674544"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/576492_0004_23676478"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674552"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/0355-7146_1908-06-01_6_15-gt2"
+    ],
+    [
+      "dev-00001-of-00003",
+      "fcr",
+      "fcr/Ilmoitus_745"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 703,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 19,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": true,
+  "heldout_perceptual": {
+    "checked": false,
+    "skipped": true,
+    "reason": "skipped by --skip-heldout-perceptual"
+  },
+  "heldout_pages": {},
+  "heldout_pairs": 0,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "peak_rss_mb": 70.89,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "finnish_language_records": 328
+}
