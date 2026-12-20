@@ -144,6 +144,9 @@ def install_deps(selected_packs: list[str]) -> None:
         elif ptype == "peft-vlm-ocr-ext":
             # Installed per-pack inside run_peft_vlm_ocr_ext_pack() (no vLLM needed).
             pass
+        elif ptype == "honkoku-ocr-ext":
+            # Installed per-pack inside run_honkoku_ocr_ext_pack() (no vLLM needed).
+            pass
 
     if need_note_vlm:
         _ensure_pip(["transformers>=4.49", "peft", "accelerate", "qwen-vl-utils", "pillow"])
@@ -360,6 +363,41 @@ def run_peft_vlm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
     )
     if rc != 0:
         raise RuntimeError(f"peft_vlm_ocr_ext_run.py failed with rc={rc}")
+
+
+def run_honkoku_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
+    """Self-contained Honkoku line-level OCR runner (`honkoku-ocr-ext`) without vLLM."""
+    meta_path = pack_dir / "pack-type.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
+    cands = json.loads((pack_dir / "candidates.json").read_text(encoding="utf-8"))
+    pip_specs: list[str] = []
+    for raw in list(meta.get("extra_pip") or []) + [p for c in cands for p in (c.get("pip") or [])]:
+        s = str(raw).strip()
+        if s and s not in pip_specs:
+            pip_specs.append(s)
+    if not pip_specs:
+        pip_specs = ["onnxruntime-gpu", "transformers>=4.46", "huggingface_hub", "pillow", "numpy"]
+    _ensure_pip(pip_specs)
+
+    runner = pack_dir / "honkoku_ocr_ext_run.py"
+    if not runner.is_file():
+        raise RuntimeError(f"Missing honkoku_ocr_ext_run.py in {pack_dir}")
+    rc = subprocess.call([sys.executable, "-u", str(runner), "--pack", str(pack_dir), "--out", str(res_dir)])
+    status_path = res_dir / "run_status.json"
+    status_path.write_text(
+        json.dumps(
+            {
+                "state": "COMPLETED" if rc == 0 else "FAILED",
+                "mode": "honkoku-ocr-ext",
+                "rc": rc,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    if rc != 0:
+        raise RuntimeError(f"honkoku_ocr_ext_run.py failed with rc={rc}")
 
 
 def run_vllm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
@@ -1142,6 +1180,8 @@ def main() -> int:
             run_surya_ocr_ext_pack(pdir, rdir)
         elif ptype == "peft-vlm-ocr-ext":
             run_peft_vlm_ocr_ext_pack(pdir, rdir)
+        elif ptype == "honkoku-ocr-ext":
+            run_honkoku_ocr_ext_pack(pdir, rdir)
         elif ptype == "vllm-seg":
             run_vllm_seg_pack(pdir, rdir)
         elif ptype in ("seg-train", "seg-1c1"):

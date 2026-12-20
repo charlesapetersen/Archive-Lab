@@ -1,0 +1,32 @@
+[
+  {
+    "key": "honkoku-ocr",
+    "model": "yuta1984/honkoku-ocr",
+    "ref": "b0bc83884980826b884a2cfde5ca4275b7d911db",
+    "expected_sha": "b0bc83884980826b884a2cfde5ca4275b7d911db",
+    "licence": "CC BY-SA 4.0",
+    "adapter": "honkoku",
+    "mode": "lines",
+    "reduce": "honkoku-rtmdet-lines",
+    "detector_repo": "nakamura196/ndl-koten-ocr-web-models",
+    "detector_ref": "b452414d2990316ba38e137988a0754410a21e21",
+    "detector_file": "rtmdet-s-1280x1280.onnx",
+    "detector_sha256": "f46267754d406431f6e035f9e20b8552af8ff1ab5ca13bcac8f4b1abbd02090c",
+    "detector_licence": "CC BY 4.0",
+    "det_input_size": 1280,
+    "det_score_threshold": 0.3,
+    "det_nms_threshold": 0.4,
+    "det_max_detections": 100,
+    "line_batch_size": 8,
+    "card": "https://huggingface.co/yuta1984/honkoku-ocr (118.0M ConvNeXtV2-Base + RoBERTa line-level kuzushiji OCR, CC BY-SA 4.0; paired with NDL Koten OCR-Lite RTMDet-S detector from nakamura196/ndl-koten-ocr-web-models, CC BY 4.0. Overlap note: E13 uses Minna de Honkoku collaborative transcriptions; audit E13/E18/N7 work IDs against honkoku-ocr training data before treating scores as strictly disjoint.)",
+    "pip": [
+      "onnxruntime-gpu",
+      "transformers>=4.46",
+      "huggingface_hub",
+      "pillow",
+      "numpy"
+    ],
+    "weight_limit_bytes": 1500000000,
+    "pilot_min_ok": 1
+  }
+]
