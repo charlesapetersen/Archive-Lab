@@ -1,0 +1,177 @@
+{
+  "stratum": "L64",
+  "draw_sha256": "e1fe0cc10fa5c04229cacdde72f7691b22a0896eb58932444eb8b786b6872f3c",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1728,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 577,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "finlam",
+      "finlam/train_236"
+    ],
+    [
+      "dev-00001-of-00003",
+      "impact",
+      "impact/00433969"
+    ],
+    [
+      "dev-00001-of-00003",
+      "impact",
+      "impact/00434641"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iforal",
+      "iforal/foral_de_estremoz_1_1258_1"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iforal",
+      "iforal/foral_de_padornelos_1484_1"
+    ],
+    [
+      "test-00000-of-00003",
+      "codea",
+      "codea/CODEA-2561"
+    ],
+    [
+      "test-00002-of-00003",
+      "iforal",
+      "iforal/foral_de_teloes_de_aguiar_1491_1"
+    ],
+    [
+      "test-00002-of-00003",
+      "iforal",
+      "iforal/foral_de_estremoz_1_1258_7"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/beatus_amphitheatrum_1614_page_652"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/geise_corpus_1703_page_610"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/geise_corpus_1703_page_684"
+    ],
+    [
+      "train-00011-of-00101",
+      "dta",
+      "dta/goerres_revolution_1819_page_7"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_1151907_1771_page_1"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/heeren_staatensystem_1809_page_300"
+    ],
+    [
+      "train-00013-of-00101",
+      "dta",
+      "dta/herder_humanitaet10_1797_page_169"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/ideler_wahnsinn_1847_page_11"
+    ],
+    [
+      "train-00016-of-00101",
+      "dta",
+      "dta/kurz_sonnenwirth_1855_page_9"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/modestinus_unterredungen_1737_page_2"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/mohr_fachwerk02_1875_page_11"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/moritz_erfahrungsseelenkunde0202_1784_page_63"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 780,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 93600,
+  "heldout_matches": [],
+  "heldout_borderline_count": 3,
+  "heldout_borderline_top": [
+    [
+      "dev-00002-of-00003.parquet",
+      801,
+      "PT-TT-TSO-IL-028-00067_m0117_derivada",
+      "borderline",
+      6,
+      120,
+      0.1484
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      274,
+      "PT-TT-TSO-IL-028-00067_m0117_derivada",
+      "borderline",
+      6,
+      112,
+      0.0273
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      233,
+      "PT-TT-TSO-IL-28-247_c0015",
+      "borderline",
+      6,
+      118,
+      -0.1001
+    ]
+  ],
+  "peak_rss_mb": 3025.56,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "portuguese_language_records": 86
+}

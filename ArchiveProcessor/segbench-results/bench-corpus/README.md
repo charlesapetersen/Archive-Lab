@@ -4218,3 +4218,16 @@ Pinned CHURRO-DS `cbeaba69` audit (`l63-markham-ollanta-quechua-churro-audit.jso
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l63_markham_ollanta_quechua.py --pdf <pdf> --revisions <revisions.json> --out <out_dir> [--keep <keep_dir>]`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-americas-oceania-l63-markham-ollanta-quechua-freeze.md).
+
+
+## L64 — 16c–17c Lisbon Inquisition trial manuscripts (TraPrInq, Portuguese, 1587–1683)
+
+Forty clean full-page handwritten 16th–17th century Lisbon Inquisition trial process manuscript pages (`1587–1683`, `45,746` chars; `gt.draw_digest` `454cf8c17ce2027b9ae880acf91a24b3620aee9b2b818ec2b4227dc28ff00fd9` (pre-freeze stage digest `e1fe0cc10fa5c04229cacdde72f7691b22a0896eb58932444eb8b786b6872f3c`), `source-pairs.jsonl` SHA-256 `0fe8964f86f8c1036b283bec26d6568e6f628caf5d75b557564d04551da42bcf`) from Torre do Tombo (`PT-TT-TSO-IL-28`) in Zenodo record [`10.5281/zenodo.13986218`](https://zenodo.org/records/13986218) (*Portuguese Handwriting 16th–19th c.*, TraPrInq project, NOVA FCSH; 11 named paleographers led by Hervé Baudry & Susana Tavares Pedro; `CC BY 4.0`, private storage `publish_image=false`). Fills `pt-hw-processual-16c-17c` in the Tier 1.a coverage plan (Portuguese `3/8 → 4/8`).
+
+Original full-page RGB JPEG scans (all 40 portrait, min side `1,304` px, exact pixel-for-pixel match with PAGE-XML `imageWidth`/`imageHeight`) from `Validation_Set_FINAL.zip` (`502,387,028` bytes, MD5 `e220fef22d0923b0e1d97b109ca6d7f7`, SHA-256 `20819a194c974e619f97bdb6397da46bf4bc1d24fb1fbb657bfdfd2da5248e79`; `Transcription Criteria.pdf` SHA-256 `7cb6f042ab0b1ea51bae402e76f46e92478657f6a7bacbd620954c976f7a1305`). Line-level PAGE-XML `TextLine/TextEquiv/Unicode` extracted deterministically in `ReadingOrder`, NFC-normalized, with `0` PUA, `0` Latin Extended-D abbreviation codepoints, `0` struck/illegible (`_`), `0` `unclear`/`gap`/`supplied` tags, and `0` tables. Visual spot-checks on `PT-TT-TSO-IL-28-628_c0018` (1587), `0002_page_46267693_docId_1121087` (1632), and `PT-TT-TSO-IL-28-2102_m0025` (1683) confirmed exact line-for-line match.
+
+Pinned CHURRO-DS `cbeaba69` audit ([`l64-pt-traprinq-churro-audit.json`](l64-pt-traprinq-churro-audit.json); 107 shards / 99,491 rows, `86` Portuguese records, peak RSS `3,025.56` MB, `--require-heldout-perceptual`): **0** metadata identifier hits, `577` unrelated `text_identifier_hits` (generic `inquisition` etc.), **0/1,728** passage hits (48-char anchors, stride 20), **0/99,491** exact image-byte SHA-256 hits, **0/780** intra-draw matches (`0` borderline), **0** manifest duplicates, and **0/93,600** held-out dev/test perceptual matches (`3` borderline, top correlation `0.1484`). Rule 6: exclude TraPrInq-trained Transkribus HTR models and any model trained on Zenodo `13986218`.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l64_pt_traprinq.py --raw <raw_dir> --selection <selected-40.json> --stage <stage_dir>`.
+
+[Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-depth-l64-pt-traprinq.md).

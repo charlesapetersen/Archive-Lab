@@ -2491,10 +2491,12 @@
             "format_note": "archival manuscript",
             "script": "Latn",
             "period": "1520–1690",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L64"
+            ],
+            "status_hint": "covered",
             "lead": "Torre do Tombo / Arquivo Histórico Ultramarino / Zenodo",
-            "notes": "Dense early modern Lusophone archival hand (Torre do Tombo, maritime, Inquisition)."
+            "notes": "Filled by L64 (40 pp., 1587–1683 Lisbon Inquisition trial manuscripts, Torre do Tombo PT-TT-TSO-IL-28 via TraPrInq Zenodo 13986218, CC BY 4.0)."
           },
           {
             "slot_id": "pt-hw-eu-18c-19c",
@@ -6561,6 +6563,12 @@
       "language_id": "el",
       "language_name": "Greek (Ancient / Byzantine / Modern)",
       "slot_id": "el-hw-papyri-byzantine"
+    },
+    "L64": {
+      "tier": "1.a",
+      "language_id": "pt",
+      "language_name": "Portuguese",
+      "slot_id": "pt-hw-processual-16c-17c"
     }
   },
   "updated_date": "2026-12-20"
