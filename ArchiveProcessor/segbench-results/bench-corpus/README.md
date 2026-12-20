@@ -4111,3 +4111,17 @@ Pinned CHURRO-DS `cbeaba69` audit (`l58-fr-nobility-churro-audit.json`; 107 shar
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l58_fr_nobility.py --archive <zip> --stage <stage_dir>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-depth-l58-fr-nobility.md).
+
+## N93 — Ptolemaic/Hellenistic Greek Documentary Ostraca (Pre-0 BCE, Berlpap + DDbDP)
+
+Forty dated `3rd–1st century BCE` (`pre0`) documentary Greek ink-on-pottery ostraca (`264` lines, `5,475` chars; `1,849–3,582 × 1,353–3,656` px full-res museum photographs; `gt.draw_digest` `896de6d3ff9081927d256131d81b6fe914f39c4a764956f4f436395c89c18019`, `source-pairs.jsonl` SHA-256 `96e6021035654a5a85ca987b6de253cf591c447d7f08982db780c85050c67d83`), spanning Ptolemaic tax receipts, grain/wheat receipts, pasture/ferry/fish/crown taxes, lease receipts, accounts, and money receipts from Elephantine, Thebes/Diospolis, and Upper Egypt (held in Berlin). Third `pre0` stratum in the benchmark and the **first ceramic-ostracon medium**, strictly disjoint from papyri strata `N57`, `N84`, and `N90`.
+[Berliner Papyrusdatenbank](https://berlpap.smb.museum/) ·
+[papyri/idp.data (DDbDP)](https://github.com/papyri/idp.data).
+
+Original image bytes and catalog metadata from Staatliche Museen zu Berlin — Berliner Papyrusdatenbank (`berlpap.smb.museum`, study/research terms; `publish_image=false`). Diplomatic original-script Greek Unicode extracted deterministically from DDbDP EpiDoc XML (`DDbDP/<tm//1000>/<tm>.xml`, CC BY 3.0) with Leiden stripping (drops `<supplied>`, `<ex>`, `<reg>`, `<corr>`, `<rdg>`, `<del>`, `<gap>`, `<space>`, `<note>`, `<head>`, etc.; keeps attested `<unclear>`, `<orig>`, `<sic>`, `<lem>`, `<abbr>`, `<num>`, `<add>`, `<surplus>`, `<hi>`, `<subst>`). Strictly single-image, single-textpart, Pre-0 BCE (`v.Chr.`, excluding `n.Chr.`), Greek-script-dominant (`>=70%` Greek vs Latin, `0` PUA, `>=80` chars, `>=3` lines). Visual contact-sheet QC verified all 42 downloaded candidates and excluded `tm43605` and `tm44020` due to severe salt/dirt encrustation obscuring most of the inscribed face.
+
+Pinned CHURRO-DS `cbeaba69` audit (`n93-berlpap-greek-ostraca-churro-audit.json`; 107 shards / 99,491 rows, `434` Greek records, peak RSS `3284.0` MB): **0/99,491** exact image-byte SHA-256 hits, **0/137** passage hits (48-char anchors, stride 20), **0/93,600** heldout dev/test perceptual matches (`0` borderline; `1,170 dev + 1,170 test`), **0/780** intra-draw matches (`0` borderline), **0** manifest duplicates, **169** unrelated numeric substring metadata hits (`4363`/`4364`/`7722`/`7723` inside `impact`/`reichenau`/`laliberte`/`siecle-incunable-15` IDs; `0` `berlpap`/`ostraca`/`papyrus`/`bgu`/`wilcken` hits), and `91` generic text hits.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n93_berlpap_greek_ostraca.py --metadata <selected_42.json> --xml-dir <xml> --img-dir <imgs> --out <stage>`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-strata-ancient-n93-berlpap-ostraca-freeze.md).

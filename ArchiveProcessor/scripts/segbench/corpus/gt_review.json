@@ -1196,9 +1196,18 @@
       "host": "github.com",
       "sha256": "074325f176d9ad3a2e1a26c47ba51e91235ed25de51033bc6f86a9d44e0998bd",
       "review_evidence": "Forty full-page handwritten French archival marriage records (25,421 chars; page_3–42, excluding front/back matter page_1–2 and page_43–44) from Archives nationales M//451 dossier XV (de Larrard family marriage records, 1688–1741, ~6 hands), pinned to HisMoDoc-HTR/TitresNobiliaires_17_18 commit 70b06f4e83501a8b33bfec3059254b29b42d5891 (ZIP SHA-256 8d66552997edef7761cdeb32ee8506c03215af7f01f80518f114f85fb60ee6ec; all 93 tracked files verified against GitHub blob IDs). Human transcription, alignment, and QC credited to Jean-François Moufflet, Chloé Fize, and Lucas Terriel (HTR-United). Original full-page JPEGs paired with ALTO v4 blocks/lines in publisher order (NFC, original spelling, publisher-expanded abbreviations); Licence Ouverte / Etalab 2.0, publish_image=false. Visual spot-checks on p003, p022, and p042 confirmed exact line-for-line match. Full pinned CHURRO-DS cbeaba69 audit (l58-fr-nobility-churro-audit.json; 107 shards / 99,491 rows, 18,275 French records, peak RSS 2,924.42 MB, --require-heldout-perceptual): 0 metadata hits, 2 unrelated text hits (laliberte/train_4003, laliberte/train_4920), 0/955 passage hits, 0/99,491 image SHA-256 hits, 0/780 intra-draw matches (4 borderline), 0 manifest duplicates, 0/93,600 held-out dev/test perceptual matches (0 borderline). Exclude CHURRO-3B, CHURRO-DS-trained models, and models trained on HisMoDoc TitresNobiliaires_17_18."
+    },
+    "N93": {
+      "gt_origin": "external-human-verified",
+      "publisher": "Duke Databank of Documentary Papyri (DDbDP) via papyri/idp.data (CC BY 3.0), paired with Staatliche Museen zu Berlin — Berliner Papyrusdatenbank (Berlpap) museum photographs",
+      "url_field": "reference_url",
+      "host": "raw.githubusercontent.com",
+      "sha256": "896de6d3ff9081927d256131d81b6fe914f39c4a764956f4f436395c89c18019",
+      "review_evidence": "Forty dated Pre-0 BCE Hellenistic/Ptolemaic documentary Greek ink-on-pottery ostraca (264 lines, 5,475 chars; 1,849-3,582 x 1,353-3,656 px full-res museum photographs) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm43605 and tm44020 (severe encrustation). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, peak RSS 3284.0 MB): 0/99,491 exact image SHA-256 hits, 0/137 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 169 unrelated numeric substring metadata hits.",
+      "publisher_work": "https://berlpap.smb.museum/"
     }
   },
-  "readme_sha256": "9b871737649ee8548a421403c85e6733e4ef8797e1ed9c6a6d0925e957d6fca9",
+  "readme_sha256": "34d19b7671f0617aaf2439c8cab78d4614d8ceab9167a96e3ca894666b56e8be",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "1699ef49c638d956f7863e31f21cebf3641716606870ef86c3fdbdcea7aa5510",
@@ -1354,6 +1363,7 @@
     "l57_inkanyiso_zulu.py": "91806c06302d2d6a0d01729d373d4720a59ff9c6825f80f5e700836f1e73fcf5",
     "n90_berlpap_latin_papyri.py": "4c5ae633619a7caedad3b2a8e684820c808b4c51943316cea55e3dba33a7dd32",
     "n91_mk_wikisource_print.py": "bff6678ad2768a1342b0e5d91ede3e644f9b7bc88669132f219a3905f28df61b",
-    "l58_fr_nobility.py": "eb0c4a77407bb2f7f6f9c2ed6ede37b0caa553dc6476182abe33aa1d756de40d"
+    "l58_fr_nobility.py": "eb0c4a77407bb2f7f6f9c2ed6ede37b0caa553dc6476182abe33aa1d756de40d",
+    "n93_berlpap_greek_ostraca.py": "87c0a55f36a8f7f3290b1767bf3300c1776dc18bb8820377ee984a7fd893cb10"
   }
 }
