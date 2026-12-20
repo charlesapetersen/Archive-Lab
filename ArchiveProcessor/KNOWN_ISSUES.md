@@ -34,6 +34,7 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 
 ## FIXED (2026-12-19) — OCR language hints, retries and mixed-PDF recovery
 
+- Improve OCR passes the file's resolved recognition languages to Apple Vision along with the Processing settings for recognition speed, confidence, and custom vocabulary. Without a language layer it uses the Processing language setting. [Verification](../verification/evidence/processor/W49.proc-s378-verify.md). (accepted: fixed by W49.proc-s378-verify)
 - A language hint alone keeps image post-correction active when the run enables it. A custom OCR instruction still disables correction for a fresh run.
 - Original reader and automatic busy-reader retries reuse the run's hint, custom instructions and image size. Improve OCR uses the configured custom instructions and resolves the language hint for each file's collection.
 - A resumed mixed-PDF run keeps its saved prompt even if the reader languages have changed in Settings. See W49.proc-s365-verify (S-365–S-367).

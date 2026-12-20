@@ -4512,9 +4512,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/ImproveOCRView.swift` `collectionSwitches` (`L182–222`) and `run` (`L277–293`); `ReOCR/ReOCRDialogModel.swift` `run` (`L208–239`); `ReOCR/ReOCRJob.swift` `reader(for:...)` (`L462–479`); `OCR/VisionClient.swift` `VisionOCRSettings.default` (`L17–18`), `ocr` (`L74`), `recognise` (`L178–180`). Pre-existing omission in `90c29a3f5`, left incomplete by `77863c893` (`W49.proc-s365-verify`).
 - **Would confirm it:** configure `DefaultsKeys.visionLanguages = "ja-JP"` (or `""` auto-detect) and/or a scratch collection `.languages = ["fr"]`, build the `.appleVision` reader via `ImproveOCRController.collectionSwitches` + `ImproveOCRController.run()`'s reader builder, and observe `VisionOCRSettings.default` (`["en-US"]`) instead of the resolved Vision settings / languages (or fail to read a scratch Japanese PDF page).
 - **Would clear it:** resolve per-file `VisionOCRSettings` in `ImproveOCRController.collectionSwitches` from `VisionOCRSettings.fromDefaults()` + `ReaderLanguageSettings.visionRecognitionLanguages(for:)` and thread it through `ReOCRDialogModel.run` into `ReOCRJob.reader(for:..., visionSettings:)`.
-- **Status:** `open` · queued as `W49.proc-s378-verify`.
+- **Status:** `fixed` · verified and fixed by `W49.proc-s378-verify` (2026-12-19).
 - **History:**
   - 2026-12-19 W49.proc-arch-review — raised.
+  - 2026-12-19 Codex gpt-6.2-sol — reproduced the fixed English profile on the real Apple Vision path with a scratch PDF and confirmed the per-file settings fix. [Evidence](evidence/processor/W49.proc-s378-verify.md).
 
 ### S-379 · `test-thinking-budgets.sh` fails to compile after `ThinkingLevel.medium` was added
 

@@ -3,6 +3,7 @@ import ArchiveCoreUI
 import ArchiveCore
 import ProcessorCore
 import SwiftUI
+import Vision
 
 // MARK: - Improve OCR: the dialog (W44.reocr-processor)
 
@@ -121,7 +122,7 @@ final class ImproveOCRController: ObservableObject {
                                      trainingProtectedFiles: prepared.switches.trainingProtectedFiles,
                                      scanDetectors: prepared.switches.scanDetectors,
                                      placeHandFiles: prepared.switches.placeHandFiles,
-                                     readerPrompts: prepared.switches.readerPrompts)
+                                     readerSettings: prepared.switches.readerSettings)
         await model.loadFiles(files) { loadedFileCount = $0 }
         guard !Task.isCancelled else { return }
         self.model = model
@@ -132,7 +133,7 @@ final class ImproveOCRController: ObservableObject {
         var trainingProtectedFiles: Set<URL> = []
         var scanDetectors: [URL: NewspaperDetector] = [:]
         var placeHandFiles: Set<URL> = []
-        var readerPrompts: [URL: String] = [:]
+        var readerSettings: [URL: ReOCRDialogModel.ReaderSettings] = [:]
     }
 
     @concurrent
@@ -177,12 +178,17 @@ final class ImproveOCRController: ObservableObject {
     /// is on for any file's collection. W47.wh-yolo-scans-reocr: `scanDetectors` is each file's own collection's choice
     /// for scanned newspapers, as Process Files and Live Capture take it from the output folder's layers.
     /// `placeHandFiles`: each file's collection's handwriting-placement switch (W49.proc-pipeline-prune-apply).
-    /// Each file's reader prompt uses the same layers for its language hint (S-366).
+    /// The same layers supply the language hint for prompted readers and the recognition languages for Vision.
     @concurrent
     static func collectionSwitches(for files: [URL], settings: GeneralSettingsFile,
-                                   customPrompt: String? = nil) async -> CollectionSwitches {
+                                   customPrompt: String? = nil,
+                                   visionDefaults: VisionOCRSettings = .fromDefaults()) async -> CollectionSwitches {
         var switches = CollectionSwitches()
-        var byFolder: [String: (detector: NewspaperDetector, noTraining: Bool, placeHand: Bool, prompt: String?)] = [:]
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = visionDefaults.usesFastRecognition ? .fast : .accurate
+        let supported = (try? request.supportedRecognitionLanguages()) ?? []
+        var byFolder: [String: (detector: NewspaperDetector, noTraining: Bool, placeHand: Bool,
+                                reader: ReOCRDialogModel.ReaderSettings)] = [:]
         for url in files {
             if Task.isCancelled { break }
             var dir = url.deletingLastPathComponent().standardizedFileURL
@@ -195,7 +201,7 @@ final class ImproveOCRController: ObservableObject {
             }
             if let known = byFolder[dir.path] {
                 switches.scanDetectors[url] = known.detector
-                switches.readerPrompts[url] = known.prompt
+                switches.readerSettings[url] = known.reader
                 if known.noTraining { switches.trainingProtectedFiles.insert(url) }
                 if known.placeHand { switches.placeHandFiles.insert(url) }
                 continue
@@ -205,11 +211,17 @@ final class ImproveOCRController: ObservableObject {
             let detector = NewspaperDetector.scans(r.resolveAll())
             let noTraining = r.resolve(.noTraining).value.bool == true
             let placeHand = r.resolve(.placeHandOnImage).value.bool == true
+            let resolvedLanguages = r.resolve(.languages)
             let prompt = ReaderLanguageSettings.effectiveCustomPrompt(
-                userPrompt: customPrompt, languages: ReaderLanguageSettings.runLanguages(r.resolve(.languages)))
-            byFolder[dir.path] = (detector, noTraining, placeHand, prompt)
+                userPrompt: customPrompt, languages: ReaderLanguageSettings.runLanguages(resolvedLanguages))
+            var vision = visionDefaults
+            if resolvedLanguages.layer != nil, let languages = resolvedLanguages.value.strings {
+                vision.languages = ReaderLanguageSettings.visionRecognitionLanguages(for: languages, supported: supported)
+            }
+            let reader = ReOCRDialogModel.ReaderSettings(prompt: prompt, vision: vision)
+            byFolder[dir.path] = (detector, noTraining, placeHand, reader)
             switches.scanDetectors[url] = detector
-            switches.readerPrompts[url] = prompt
+            switches.readerSettings[url] = reader
             if noTraining { switches.trainingProtectedFiles.insert(url) }
             if placeHand { switches.placeHandFiles.insert(url) }
             // With no collection anywhere above, the general layer answers. "Stays on this Mac" counts only where a
@@ -274,15 +286,17 @@ final class ImproveOCRController: ObservableObject {
         return model?.runBlocker
     }
 
+    static func reader(for row: ReOCRRanking.Row, settings: ReOCRDialogModel.ReaderSettings) -> ReOCRJob.Reader? {
+        let key = row.provider == .appleVision ? "" : (KeychainHelper.load(account: row.provider.rawValue) ?? "")
+        return ReOCRJob.reader(for: row, apiKey: key, customPrompt: settings.prompt, visionSettings: settings.vision)
+    }
+
     func run() {
         guard !running, runBlocker == nil, let model, let root, case .success(let s) = support else { return }
         running = true
         messages.removeAll()
         let job = job(s.url)
-        var readerFor: (ReOCRRanking.Row, String?) -> ReOCRJob.Reader? = { row, prompt in
-            let key = row.provider == .appleVision ? "" : (KeychainHelper.load(account: row.provider.rawValue) ?? "")
-            return ReOCRJob.reader(for: row, apiKey: key, customPrompt: prompt)
-        }
+        var readerFor = Self.reader(for:settings:)
         #if DEBUG
         if ProcessorUITestConfiguration.improveOCRFakeReader {
             readerFor = { _, _ in { _, _, _ in OCRResult(text: "A TYPED LETTER OF 1952", classification: nil, errorMessage: nil, errorCode: nil) } }

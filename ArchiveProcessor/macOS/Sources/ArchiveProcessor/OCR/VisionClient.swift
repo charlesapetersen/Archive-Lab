@@ -7,7 +7,7 @@ import Darwin
 
 /// The operator-controlled, on-device Vision recognition settings. These are deliberately a value type:
 /// a run snapshots them at launch so changing Settings cannot alter an interrupted run when it resumes.
-struct VisionOCRSettings: Codable, Equatable, Sendable {
+struct VisionOCRSettings: Codable, Hashable, Sendable {
     /// Empty when the user chose none: Vision then detects each page's language itself (W49.proc-vision-language-auto).
     var languages: [String]
     var usesFastRecognition: Bool
@@ -133,7 +133,11 @@ struct VisionClient: Sendable {
     /// keeps its own pass: read from this one, the straighten decision moved on 7 of 297 page images
     /// (`segbench-results/vision-page-cache-slope.md`).
     static func finishedDefaultSnapshot(imageURL: URL, rotationDegrees: Int) -> PageVisionSnapshot? {
-        guard let key = PageVisionCache.key(imageURL, rotation: rotationDegrees, profile: profile(.default)),
+        finishedSnapshot(imageURL: imageURL, rotationDegrees: rotationDegrees, settings: .default)
+    }
+
+    static func finishedSnapshot(imageURL: URL, rotationDegrees: Int, settings: VisionOCRSettings) -> PageVisionSnapshot? {
+        guard let key = PageVisionCache.key(imageURL, rotation: rotationDegrees, profile: profile(settings)),
               case .snapshot(let snapshot)? = PageVisionCache.shared.finished(key, as: Read.self) else { return nil }
         return snapshot
     }

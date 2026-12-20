@@ -10,6 +10,11 @@ import Foundation
 /// and re-ranks at once; nothing is read or spent until `run`, which only the person's explicit action calls.
 @MainActor
 final class ReOCRDialogModel {
+    struct ReaderSettings: Hashable, Sendable {
+        var prompt: String? = nil
+        var vision: VisionOCRSettings = .default
+    }
+
     struct FileEntry: Identifiable, Sendable {
         let id: String
         let url: URL
@@ -46,14 +51,14 @@ final class ReOCRDialogModel {
     private let scanDetectors: [URL: NewspaperDetector]
     /// The files whose collection turned on placing handwritten text on the image (off by default, owner 2026-11-24).
     private let placeHandFiles: Set<URL>
-    private let readerPrompts: [URL: String]
+    private let readerSettings: [URL: ReaderSettings]
 
     /// `selectedPairs` keeps, for a file the Reader named pairs for, only those pairs (0-based); a pair past the end of
     /// the file is ignored.
     init(selectedPairs: [URL: [Int]] = [:], textPages: [URL: [Int]] = [:], table: SettingsRouteTable, pairs: OCRPairMatrix?,
          resources: SettingsResources, staysOnMac: Bool, trainingProtectedFiles: Set<URL> = [],
          scanDetectors: [URL: NewspaperDetector] = [:], placeHandFiles: Set<URL> = [],
-         readerPrompts: [URL: String] = [:]) {
+         readerSettings: [URL: ReaderSettings] = [:]) {
         self.selectedPairs = selectedPairs
         self.textPages = textPages
         self.table = table
@@ -63,7 +68,7 @@ final class ReOCRDialogModel {
         self.trainingProtectedFiles = trainingProtectedFiles
         self.scanDetectors = scanDetectors
         self.placeHandFiles = placeHandFiles
-        self.readerPrompts = readerPrompts
+        self.readerSettings = readerSettings
     }
 
     func loadFiles(_ urls: [URL], progress: (Int) -> Void = { _ in }) async {
@@ -204,9 +209,9 @@ final class ReOCRDialogModel {
         let error: String?
     }
 
-    /// Reads every eligible file through its group's selected row with the prompt resolved for that file.
+    /// Reads every eligible file through its group's selected row with the settings resolved for that file.
     func run(job: ReOCRJob, root: ReOCRJob.Root, model: LLMModel,
-             readerFor: (ReOCRRanking.Row, String?) -> ReOCRJob.Reader?) async -> [FileRun] {
+             readerFor: (ReOCRRanking.Row, ReaderSettings) -> ReOCRJob.Reader?) async -> [FileRun] {
         guard runBlocker == nil else { return [] }
         var rows: [OCRPageKind: ReOCRRanking.Row] = [:]
         var models: [OCRPageKind: LLMModel] = [:]
@@ -215,21 +220,21 @@ final class ReOCRDialogModel {
             rows[kind] = row
             models[kind] = row.provider.models.first { $0.id == row.modelID }
         }
-        // Validate the selected readers before starting any job, and reuse them for files with the same prompt.
-        var readersByPrompt: [String?: [OCRPageKind: ReOCRJob.Reader]] = [:]
-        for prompt in Set(files.map { readerPrompts[$0.url] }) {
+        // Validate the selected readers before starting any job, and reuse them between files with identical settings.
+        var readersBySettings: [ReaderSettings: [OCRPageKind: ReOCRJob.Reader]] = [:]
+        for settings in Set(files.map { readerSettings[$0.url] ?? ReaderSettings() }) {
             var readers: [OCRPageKind: ReOCRJob.Reader] = [:]
             for (kind, row) in rows {
-                guard let reader = readerFor(row, prompt) else { return [] }
+                guard let reader = readerFor(row, settings) else { return [] }
                 readers[kind] = reader
             }
-            readersByPrompt[prompt] = readers
+            readersBySettings[settings] = readers
         }
         var out: [FileRun] = []
         for file in files {
             if Task.isCancelled { break }   // the dialog closed: read and pay for nothing more
             let mine = pages.filter { $0.fileID == file.id }
-            guard !mine.isEmpty, let byKind = readersByPrompt[readerPrompts[file.url]] else { continue }
+            guard !mine.isEmpty, let byKind = readersBySettings[readerSettings[file.url] ?? ReaderSettings()] else { continue }
             let routed: ReOCRJob.Reader = { image, pair, kind in
                 guard let kind, let reader = byKind[kind] else {
                     return OCRResult(text: nil, classification: nil, errorMessage: "no reader was chosen for this page's Kind",

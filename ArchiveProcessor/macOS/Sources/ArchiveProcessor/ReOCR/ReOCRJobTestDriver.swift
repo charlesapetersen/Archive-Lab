@@ -195,6 +195,11 @@ enum ReOCRJobTestDriver {
         }
         root = URL(fileURLWithPath: dir, isDirectory: true)
         do {
+            if ProcessInfo.processInfo.environment["REOCR_JOB_TEST_READER_SETTINGS_ONLY"] == "1" {
+                try await testSection12()
+                try await testSection13b()
+                return
+            }
             if ProcessInfo.processInfo.environment["REOCR_JOB_TEST_PROMPTS_ONLY"] == "1" {
                 try await testSection13b()
                 return
@@ -677,12 +682,46 @@ enum ReOCRJobTestDriver {
             try PDFGenerator().generate(imageURL: img, result: OCRResult(text: "garbled old text", classification: nil,
                                         errorMessage: nil, errorCode: nil), model: model, outputURL: pdf,
                                         originalFileName: "typed.jpg", pageKind: .typewritten)
+            guard let table = SettingsRouteTable.bundled else { check("12 the bundled route table loads", false); return }
+            var doc = CollectionSettingsDocument(name: "Vision", createdAt: Date())
+            doc.collection.set(.languages, .strings(["fr"]), source: .setByUser(Date()))
+            try CollectionSettingsFile.write(doc, in: d)
+            let switches = await ImproveOCRController.collectionSwitches(
+                for: [pdf], settings: GeneralSettingsFile(), visionDefaults: .default)
+            let dialog = ReOCRDialogModel(table: table, pairs: nil, resources: SettingsResources(macMemoryGB: 16),
+                                          staysOnMac: true, readerSettings: switches.readerSettings)
+            await dialog.loadFiles([pdf])
             let vision = LLMModel.appleVisionModels[0]
-            let row = ReOCRRanking.Row(id: "vision", name: vision.displayName, appRoute: nil, provider: .appleVision,
-                                       modelID: vision.id, figure: nil, sample: nil, caveats: [], usdPer1000: 0,
-                                       estimateUSD: 0, readiness: .ready, tie: .notMeasured, isCurrent: false)
-            guard let read = ReOCRJob.reader(for: row, apiKey: "") else { check("12 the Vision row has a reader", false); return }
-            let review = try await j.start(file: pdf, root: archive(d), model: vision, read: read)
+            guard let row = dialog.groups.first?.ranking?.rows.first(where: { $0.modelID == vision.id }) else {
+                check("12 the dialog offers the Vision row", false); return
+            }
+            dialog.choose(row.id, for: .typewritten)
+            let runs = await dialog.run(job: j, root: archive(d), model: vision, readerFor: { row, settings in
+                guard row.modelID == vision.id,
+                      let baseline = ReOCRJob.reader(for: row, apiKey: "", customPrompt: settings.prompt),
+                      let read = ImproveOCRController.reader(for: row, settings: settings)
+                else { return nil }
+                let expectedSettings = VisionOCRSettings(
+                    languages: ["fr-FR"], usesFastRecognition: false, minimumConfidence: 0, customWords: [])
+                check("12 the Vision reader receives French", settings.vision == expectedSettings)
+                return { image, pair, kind in
+                    // The newspaper classifier can cache the default pass too. Look for the chosen Vision profile.
+                    _ = await baseline(image, pair, kind)
+                    let before = VisionClient.finishedSnapshot(
+                        imageURL: image, rotationDegrees: 0, settings: expectedSettings) != nil
+                    let result = await read(image, pair, kind)
+                    let after = VisionClient.finishedSnapshot(
+                        imageURL: image, rotationDegrees: 0, settings: expectedSettings) != nil
+                    await MainActor.run {
+                        check("12 omitting the Vision settings reproduces the missing French pass", !before)
+                        check("12 S-378 Vision reads using the collection settings", after)
+                    }
+                    return result
+                }
+            })
+            guard let review = try runs.first?.outcome.get() else {
+                check("12 the dialog ran the selected Vision reader", false, dialog.runBlocker ?? ""); return
+            }
             let newText = (try? review.results.first?.outcome.get()) ?? ""
             check("12 Vision reads the image page", newText.uppercased().contains("IMPROVED READING"), newText)
             check("12 a candidate is made", review.candidate != nil, review.candidateProblem ?? "")
@@ -787,30 +826,52 @@ enum ReOCRJobTestDriver {
                 return try file(d, pairs: 1)
             }
             let on = try collection("on", yolo: true), off = try collection("off", yolo: false)
+            let suite = ThrowawayDefaults.name("ImproveOCR.vision")
+            guard let defaults = UserDefaults(suiteName: suite) else {
+                check("13b a scratch defaults suite", false); return
+            }
+            defer { ThrowawayDefaults.discard(suite) }
+            defaults.set("ja-JP", forKey: DefaultsKeys.visionLanguages)
+            defaults.set(true, forKey: DefaultsKeys.visionFastRecognition)
+            defaults.set(0.5, forKey: DefaultsKeys.visionMinimumConfidence)
+            defaults.set("Marginalia", forKey: DefaultsKeys.visionCustomVocabulary)
+            let visionDefaults = VisionOCRSettings.fromDefaults(defaults)
+            let noLayer = await ImproveOCRController.collectionSwitches(
+                for: [off], settings: GeneralSettingsFile(), visionDefaults: visionDefaults)
+            check("13b without a language layer Vision uses the Processing defaults",
+                  noLayer.readerSettings[off]?.vision == VisionOCRSettings(
+                    languages: ["ja-JP"], usesFastRecognition: true, minimumConfidence: 0.5, customWords: ["Marginalia"]))
+            defaults.set("", forKey: DefaultsKeys.visionLanguages)
+            let auto = await ImproveOCRController.collectionSwitches(
+                for: [off], settings: GeneralSettingsFile(), visionDefaults: .fromDefaults(defaults))
+            check("13b blank Vision defaults keep automatic language detection",
+                  auto.readerSettings[off]?.vision.languages == [])
             var settings = GeneralSettingsFile()
             settings.general.set(.languages, .strings(["de"]), source: .setByUser(Date()))
             let switches = await ImproveOCRController.collectionSwitches(
-                for: [on, off], settings: settings, customPrompt: "Keep marginal marks.")
+                for: [on, off], settings: settings, customPrompt: "Keep marginal marks.", visionDefaults: visionDefaults)
             check("13b each file gets its collection's choice", switches.scanDetectors[on] == .docLayoutYOLO
                   && switches.scanDetectors[off] == .ppDocLayoutV3, "\(switches.scanDetectors)")
             var res = SettingsResources(macMemoryGB: 16)
             res.keys = ["gemini", "openai", "anthropic", "mistral", "openrouter"]
             let m = ReOCRDialogModel(table: table, pairs: OCRPairMatrix.bundled, resources: res,
                                      staysOnMac: false, trainingProtectedFiles: switches.trainingProtectedFiles,
-                                     scanDetectors: switches.scanDetectors, readerPrompts: switches.readerPrompts)
+                                     scanDetectors: switches.scanDetectors, readerSettings: switches.readerSettings)
             await m.loadFiles([on, off])
             final class Seen: @unchecked Sendable {
                 let lock = NSLock()
                 var detectors: [NewspaperDetector] = []
                 var trainingPolicies: [Bool] = []
                 var prompts: [String?] = []
+                var visionSettings: [VisionOCRSettings] = []
             }
             let seen = Seen()
-            let runs = await m.run(job: job(a), root: archive(a), model: model, readerFor: { _, prompt in { _, _, _ in
+            let runs = await m.run(job: job(a), root: archive(a), model: model, readerFor: { _, settings in { _, _, _ in
                 seen.lock.withLock {
                     seen.detectors.append(NewspaperPageReader.scanDetector)
                     seen.trainingPolicies.append(OpenRouterDataPolicy.denyDataCollection)
-                    seen.prompts.append(prompt)
+                    seen.prompts.append(settings.prompt)
+                    seen.visionSettings.append(settings.vision)
                 }
                 return OCRResult(text: "New reading.", classification: nil, errorMessage: nil, errorCode: nil)
             } })
@@ -824,6 +885,13 @@ enum ReOCRJobTestDriver {
                   seen.lock.withLock { seen.prompts } == [
                     "Expected document language(s): French.\nKeep marginal marks.",
                     "Expected document language(s): German.\nKeep marginal marks."
+                  ])
+            check("13b S-378 Vision gets each file's language with its other Processing defaults",
+                  seen.lock.withLock { seen.visionSettings } == [
+                    VisionOCRSettings(languages: ["fr-FR"], usesFastRecognition: true,
+                                      minimumConfidence: 0.5, customWords: ["Marginalia"]),
+                    VisionOCRSettings(languages: ["de-DE"], usesFastRecognition: true,
+                                      minimumConfidence: 0.5, customWords: ["Marginalia"])
                   ])
             check("13b outside the run the default stands", NewspaperPageReader.scanDetector == .ppDocLayoutV3)
         }
