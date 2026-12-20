@@ -2035,13 +2035,11 @@ struct OCRView: View {
         return processor.jobs.firstIndex { $0.sourceURL == droppedFiles[rowIndex] }
     }
 
-    /// W41.app-page-kind — the row's kind and reader, with its menu; nothing when kind routing is off.
-    @ViewBuilder private func pageKindLine(_ url: URL) -> some View {
-        if pageKindsActive {
-            PageKindRowLine(store: pageKinds, url: url, guidance: .bundled, runDefault: pageKindRunDefault,
-                            runModel: pageKindRunModel, assignment: pageKindAssignment)
-                .padding(.trailing, 8)
-        }
+    private func fileReadingDetail(_ url: URL, isSpread: Bool) -> FileReadingDetail? {
+        if isSpread { return .spread }
+        guard pageKindsActive else { return nil }
+        return .pageKind(PageKindRowLine(store: pageKinds, url: url, guidance: .bundled, runDefault: pageKindRunDefault,
+                                         runModel: pageKindRunModel, assignment: pageKindAssignment))
     }
 
     private var fileList: some View {
@@ -2075,34 +2073,30 @@ struct OCRView: View {
                             willAutoFallback: processor.willAutoFallback(rowJob),
                             actions: ItemActionHandler { action, id in performFileAction(action, on: id) },
                             isExpanded: expandedFileID == itemID,
-                            presetClassification: capturePreGroupedClassification(at: index)
+                            presetClassification: capturePreGroupedClassification(at: index),
+                            readingDetail: fileReadingDetail(url, isSpread: !pair.isEmpty),
+                            onSelect: {
+                                fileListFocused = true
+                                if isInReviewMode {
+                                    reviewFocusedIndex = index
+                                } else {
+                                    selectQueuedFile(url, modifiers: NSEvent.modifierFlags)
+                                    if !NSEvent.modifierFlags.contains(.command) {
+                                        expandedFileID = (expandedFileID == itemID) ? nil : itemID
+                                    }
+                                }
+                            },
+                            onOpen: {
+                                if isInReviewMode, let jobIndex = reviewJobIndex(for: index) {
+                                    editingFileIndex = jobIndex
+                                }
+                            }
                         )
-                        .overlay(alignment: .bottomTrailing) {
-                            if pair.isEmpty { pageKindLine(url) }
-                            else { Text("2 reading pages").font(.caption).foregroundStyle(.secondary).padding(.trailing, 8) }
-                        }
-                        .contentShape(Rectangle())
                         .id(url)
                         .accessibilityElement(children: .contain)
                         .accessibilityIdentifier("ap.files.row.\(url.lastPathComponent)")
                         .accessibilityAddTraits((isInReviewMode ? index == reviewFocusedIndex : fileSelection.contains(url))
                                                 ? .isSelected : [])
-                        .onTapGesture(count: 2) {
-                            if isInReviewMode, let jobIndex = reviewJobIndex(for: index) {
-                                editingFileIndex = jobIndex
-                            }
-                        }
-                        .onTapGesture(count: 1) {
-                            fileListFocused = true
-                            if isInReviewMode {
-                                reviewFocusedIndex = index
-                            } else {
-                                selectQueuedFile(url, modifiers: NSEvent.modifierFlags)
-                                if !NSEvent.modifierFlags.contains(.command) {
-                                    expandedFileID = (expandedFileID == itemID) ? nil : itemID
-                                }
-                            }
-                        }
                     }
                 }
                 .padding(.vertical, 4)
@@ -2122,14 +2116,21 @@ struct OCRView: View {
                     }
                 }
             }
-            if canAddFiles {
-                DropReceiver(isTargeted: .constant(false)) { urls in
-                    handleDroppedURLs(urls)
-                }
-            }
         }
-        .focusable(isActive)
-        .focused($fileListFocused)
+        // Attaching the drop destination to the list keeps the row controls available to the pointer.
+        .dropDestination(for: URL.self) { urls, _ in
+            let files = urls.filter(\.isFileURL)
+            guard canAddFiles, !files.isEmpty else { return false }
+            handleDroppedURLs(files)
+            return true
+        }
+        // Keep keyboard navigation's focus target separate from the controls in the list.
+        .background(alignment: .topLeading) {
+            Color.clear
+                .frame(width: 1, height: 1)
+                .focusable(isActive)
+                .focused($fileListFocused)
+        }
         .filePreviewSheet($filePreview, onDismiss: focusFileList)
         .windowNavigation(isActive ? fileNavigation : [:], contentFocused: fileListFocused, filterFocused: fileFilterFocused)
         .onKeyPress(keys: [.upArrow, .downArrow]) { press in

@@ -2,11 +2,14 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
-## OPEN (2026-12-19–20) — Process Files layout, mixed-PDF recovery, and Scanned PDFs Stop
+## OPEN (2026-12-19–20) — Mixed-PDF recovery and Scanned PDFs Stop
 
-- At the default window width, a page-kind menu label can overlap an image filename. W40.fix-proc-file-row-kind-overlap tracks S-390.
-- An active mixed-PDF Apple Vision run can show `Interrupted Mixed PDF Run` and ask for an API key. W40.fix-proc-active-mixed-pdf-recovery-card tracks S-391. [VM evidence for both](../verification/evidence/processor/W50.beta3-h-proc-vm-explore.md#findings).
+- An active mixed-PDF Apple Vision run can show `Interrupted Mixed PDF Run` and ask for an API key. [VM evidence](../verification/evidence/processor/W50.beta3-h-proc-vm-explore.md#findings). (queued: W40.fix-proc-active-mixed-pdf-recovery-card)
 - In Scanned PDFs, Stop Processing does nothing while the facing-page sheet is open. Escape keeps the page whole and continues. W40.fix-proc-scanned-spread-stop tracks S-392. [VM evidence](../verification/evidence/processor/W50.beta3-h-proc-vm-explore.md#facing-page-stop-supplement).
+
+## FIXED (2026-12-20) — Process Files page-kind menus
+
+- Filenames and page-kind menus now occupy separate lines. The off-screen VM confirmed that users can open the menu and choose a reader at the minimum window width, including on expanded rows. [S-390 reproduction](../verification/evidence/processor/W50.beta3-h-proc-vm-explore.md#findings). (accepted: fixed by W40.fix-proc-file-row-kind-overlap)
 
 ## OPEN (2026-12-19) — Beta 3 audit follow-ups
 

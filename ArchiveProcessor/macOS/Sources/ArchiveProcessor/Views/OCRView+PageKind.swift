@@ -176,9 +176,10 @@ struct PageKindRowLine: View {
                 }
             } label: {
                 Label(text: label.text, routed: label.routed)
+                    .lineLimit(1)
             }
             .menuStyle(.borderlessButton)
-            .fixedSize()
+            .help(label.text)
             .accessibilityIdentifier("ap.ocr.pageKind")
         } else if !PageKindStore.isPDF(url) {
             Text("Telling the page's kind…").font(.caption2).foregroundStyle(.primary)

@@ -376,6 +376,118 @@ final class MoneyJourneyUITests: XCTestCase {
         XCTAssertEqual(requests.map(\.model), Array(repeating: "mlx-community/Qwen3-VL-8B-Instruct-4bit", count: 2))
     }
 
+    func testFileRowPageKindMenuHasItsOwnHitTarget() throws {
+        try preparePhotos(count: 2)
+        let names = ["01 — Committee correspondence enclosure.jpg", "02 — Committee minutes and attachments.jpg"]
+        let input = root.appendingPathComponent("in")
+        for (index, name) in names.enumerated() {
+            try FileManager.default.moveItem(at: input.appendingPathComponent("photo-\(index + 1).jpg"),
+                                             to: input.appendingPathComponent(name))
+        }
+        let progress = root.appendingPathComponent("progress-stage.txt")
+        launch(extra: ["-APUITestScratchPageKinds", "-ocrPageKindRouting", "YES",
+                       "-APUITestProgressLayout", progress.path])
+        let window = app.windows.containing(.any, identifier: "ap.mode.picker").firstMatch
+        let rows = names.map { window.descendants(matching: .any)["ap.files.row.\($0)"].firstMatch }
+        let titles = zip(rows, names).map { row, name in row.staticTexts[name] }
+        let menus = rows.map { $0.descendants(matching: .any)["ap.ocr.pageKind"].firstMatch }
+        for menu in menus { XCTAssertTrue(menu.waitForExistence(timeout: 10), window.debugDescription) }
+
+        func checkRows(_ state: String) {
+            shot("file-row-kind-\(state)")
+            for (index, menu) in menus.enumerated() {
+                let title = titles[index]
+                XCTAssertTrue(title.exists && menu.exists, rows[index].debugDescription)
+                continueAfterFailure = true
+                XCTAssertTrue(menu.isHittable, menu.debugDescription)
+                XCTAssertFalse(title.frame.intersects(menu.frame), "Filename and menu overlap in \(state)")
+                XCTAssertTrue(rows[index].frame.insetBy(dx: -1, dy: -1).contains(menu.frame),
+                              "Menu must stay within its own row in \(state)")
+                if index == 0 {
+                    XCTAssertLessThanOrEqual(menu.frame.maxY, titles[1].frame.minY,
+                                             "Menu must clear the next filename in \(state)")
+                }
+                continueAfterFailure = false
+            }
+            // Click the rendered control at its center, without asking Accessibility to invoke it.
+            let hadOverride = menus[0].title.contains("chosen by you")
+            // The native popup sits immediately below this first row and is outside the app's XCUI tree.
+            let menuItem = menus[0].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 1))
+                .withOffset(CGVector(dx: 0, dy: hadOverride ? 21 : 45))
+            menus[0].coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).click()
+            if state == "minimum-queued" { shot("file-row-kind-menu-open") }
+            menuItem.click()
+            let choiceChanged = NSPredicate { _, _ in menus[0].title.contains("chosen by you") != hadOverride }
+            let changed = XCTNSPredicateExpectation(predicate: choiceChanged, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 3), .completed,
+                           "The physical clicks must open the menu and change the choice in \(state)")
+        }
+
+        let initial = window.frame
+        let minimum = LayoutGuard.dragCorner(of: window, to: CGPoint(x: initial.minX + 40, y: initial.maxY))
+        XCTAssertEqual(minimum.width, 820, accuracy: 2)
+        checkRows("minimum-queued")
+
+        start()
+        waitForDone(count: 2)
+        checkRows("minimum-completed")
+        titles[0].click()
+        let preview = rows[0].buttons["View text"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5), rows[0].debugDescription)
+        checkRows("minimum-expanded")
+        XCTAssertTrue(preview.exists, "Opening the page-kind menu must leave the row expanded")
+
+        // Hold the active progress layout after the scratch run so the real completed rows stay inspectable.
+        try "Reading pages…|1".write(to: progress, atomically: true, encoding: .utf8)
+        XCTAssertTrue(element("ap.ocr.activeProgress").waitForExistence(timeout: 5))
+        checkRows("minimum-active-expanded")
+        titles[0].click()
+        XCTAssertTrue(preview.waitForNonExistence(timeout: 5))
+        checkRows("minimum-active-collapsed")
+
+        let wider = LayoutGuard.dragCorner(of: window, to: CGPoint(x: minimum.minX + 1000, y: minimum.maxY))
+        XCTAssertGreaterThan(wider.width, minimum.width + 100)
+        checkRows("default-active-collapsed")
+    }
+
+    func testDropIntoPopulatedFilesList() throws {
+        let jpeg = try preparePhotos(count: 1)
+        let dropFolder = root.appendingPathComponent("drop", isDirectory: true)
+        try FileManager.default.createDirectory(at: dropFolder, withIntermediateDirectories: false)
+        try jpeg.write(to: dropFolder.appendingPathComponent("dropped-page.jpg"))
+        launch()
+        let window = app.windows.containing(.any, identifier: "ap.mode.picker").firstMatch
+        let row = element("ap.files.row.photo-1.jpg")
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+
+        let finder = XCUIApplication(bundleIdentifier: "com.apple.finder")
+        finder.activate()
+        finder.typeKey("n", modifierFlags: .command)
+        defer {
+            finder.activate()
+            finder.typeKey("w", modifierFlags: .command)
+        }
+        finder.typeKey("g", modifierFlags: [.command, .shift])
+        finder.typeText(dropFolder.path)
+        finder.typeKey(.return, modifierFlags: [])
+        let source = finder.windows.firstMatch
+        let photo = source.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH %@", "dropped-page")).firstMatch
+        XCTAssertTrue(photo.waitForExistence(timeout: 10), source.debugDescription)
+
+        // Place Finder to the right so the pointer can carry its scratch file into the real queue.
+        let titleBar = source.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0))
+            .withOffset(CGVector(dx: 0, dy: 14))
+        let shift = window.frame.maxX + 24 - source.frame.minX
+        titleBar.click(forDuration: 0.3, thenDragTo: titleBar.withOffset(CGVector(dx: shift, dy: 0)))
+        app.activate()
+        let destination = row.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5))
+        photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            .click(forDuration: 0.3, thenDragTo: destination, withVelocity: .slow, thenHoldForDuration: 0.5)
+        XCTAssertTrue(element("ap.files.row.dropped-page.jpg").waitForExistence(timeout: 10), window.debugDescription)
+        XCTAssertTrue(row.exists)
+    }
+
     func testStoredBatchFlagOnOpenAIUsesStandardEstimateAndPageReaders() throws {
         let routing = ["-APUITestScratchPageKinds", "-ocrPageKindRouting", "YES"]
         var standardTotals: [String] = []

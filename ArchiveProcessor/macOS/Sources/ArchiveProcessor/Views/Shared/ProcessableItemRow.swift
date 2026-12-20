@@ -68,7 +68,7 @@ struct ItemActionHandler: ProcessableItemActions {
 /// expands inline (on selection) to an OCR-text preview + an action-button row built from
 /// `availableActions`. Shows a failure reason and adds an amber line for
 /// `succeededNoText` / `succeededPlaceholderImage`, now available to both panes.
-struct ProcessableItemRow: View {
+struct ProcessableItemRow<ReadingDetail: View>: View {
     let item: any ProcessableItem
     var badgeStyle: StatusBadge.Style = .icon
     var isExpanded: Bool = false
@@ -81,8 +81,35 @@ struct ProcessableItemRow: View {
     /// True only when a scheduled automatic fallback pass will still retry this failed row (S-326).
     var willAutoFallback = false
     var canRetryFile = false
+    /// The Files pane's page-kind menu or spread count, laid out below the filename and badges.
+    let readingDetail: ReadingDetail
+    var onSelect: (() -> Void)? = nil
+    var onOpen: (() -> Void)? = nil
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            if let onSelect, let onOpen {
+                rowContent
+                    .contentShape(Rectangle())
+                    .onTapGesture(count: 2, perform: onOpen)
+                    .onTapGesture(perform: onSelect)
+            } else {
+                rowContent
+            }
+            readingDetail
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 3)
+        .background(classificationBackground)
+        .overlay(
+            RoundedRectangle(cornerRadius: 4)
+                .stroke(Color.accentColor, lineWidth: 2)
+                .opacity(isFocused ? 1 : 0)
+                .allowsHitTesting(false)
+        )
+    }
+
+    private var rowContent: some View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(spacing: 8) {
                 StatusBadge(state: item.state, style: badgeStyle)
@@ -202,14 +229,6 @@ struct ProcessableItemRow: View {
 
             if isExpanded { expandedDetail }
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 3)
-        .background(classificationBackground)
-        .overlay(
-            RoundedRectangle(cornerRadius: 4)
-                .stroke(Color.accentColor, lineWidth: 2)
-                .opacity(isFocused ? 1 : 0)
-        )
     }
 
     // MARK: Expanded detail (OCR text preview + action buttons)

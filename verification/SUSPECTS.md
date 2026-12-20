@@ -4635,7 +4635,7 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Observed:** With page-kind controls visible in the 820×512-point window, the page-kind menu label is obscured where it overlaps `IMG_PHOTO — Fixture.jpg`. A wider window separates the labels. The second image filename leaves virtually no gap. [Frame 021 and wider comparison](evidence/processor/W50.beta3-h-proc-vm-explore.md#findings).
 - **Where:** `OCRView.fileList` puts `pageKindLine` in a bottom-trailing overlay on `FileRowView`, independent of the row’s label layout.
 - **Verify:** Add an image with a long name to a scratch queue with page-kind controls enabled. Check that a user can read the filename and identify and open the page-kind menu at the minimum and default window widths. Exercise the collapsed and expanded rows before and during a run. Add the failing layout check before changing the view.
-- **Status:** `reproduced` · W40.fix-proc-file-row-kind-overlap.
+- **Status:** Fixed · W40.fix-proc-file-row-kind-overlap (2026-12-20, Codex gpt-6.2-sol). The Tart regression reproduced the filename intersections on unpatched code. With reading details inside the row layout and keyboard focus separate from the controls, physical clicks opened the menu and changed the selected reader at minimum and default widths. The fixture covered queued, completed, expanded and active-progress states. The file-list keyboard-navigation regression also passed.
 
 ### S-391 · An active mixed-PDF Apple Vision job is labeled interrupted and asks for an API key
 

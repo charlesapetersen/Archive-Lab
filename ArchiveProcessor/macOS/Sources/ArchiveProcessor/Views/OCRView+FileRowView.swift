@@ -22,6 +22,9 @@ struct FileRowView: View {
     var isExpanded: Bool = false
     /// Live Capture segmentation to show before a job exists (falls back to `job.classification`).
     var presetClassification: DocumentClassification? = nil
+    let readingDetail: FileReadingDetail?
+    let onSelect: () -> Void
+    let onOpen: () -> Void
     @AppStorage(DefaultsKeys.taggingModeRaw) private var taggingModeRaw: String = TaggingMode.automatic.rawValue
     @AppStorage(DefaultsKeys.datingEnabled) private var savedDatingEnabled: Bool?
     @AppStorage(DefaultsKeys.segmentationApproach) private var segmentationApproachRaw: String =
@@ -46,7 +49,8 @@ struct FileRowView: View {
         ProcessableItemRow(item: fileItem, badgeStyle: .icon, isExpanded: isExpanded,
                            isFocused: isFocused, showTagsList: showTags, actions: actions,
                            isReadingFiles: isReadingFiles, willAutoFallback: willAutoFallback,
-                           canRetryFile: !isReOCRSource && job?.status == .failed)
+                           canRetryFile: !isReOCRSource && job?.status == .failed, readingDetail: readingDetail,
+                           onSelect: onSelect, onOpen: onOpen)
     }
 
     /// Build the normalized read model from this row's inputs.
@@ -71,6 +75,23 @@ struct FileRowView: View {
             acts.append(.reclassify)
         }
         return acts
+    }
+}
+
+enum FileReadingDetail: View {
+    case spread
+    case pageKind(PageKindRowLine)
+
+    var body: some View {
+        Group {
+            switch self {
+            case .spread:
+                Text("2 reading pages").font(.caption).foregroundStyle(.secondary)
+            case .pageKind(let line):
+                line
+            }
+        }
+        .padding(.leading, 22)
     }
 }
 

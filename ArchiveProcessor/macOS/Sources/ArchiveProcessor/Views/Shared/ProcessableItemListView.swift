@@ -24,7 +24,8 @@ struct ProcessableItemListView: View {
                         isExpanded: selection == item.itemID,
                         isFocused: focusedID == item.itemID,
                         showTagsList: showTagsList,
-                        actions: actions)
+                        actions: actions,
+                        readingDetail: EmptyView())
                         .id(item.itemID)
                         .contentShape(Rectangle())
                         .onTapGesture {
