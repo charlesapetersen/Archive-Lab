@@ -259,6 +259,7 @@ leader dots even when OCR reads the same leader as a mixture of periods and elli
 ## FIXED (2026-12-19) — Colab planning offered duplicate OCR runs and the map build omitted L49
 
 - The planner reads full-draw scores from the benchmark's source records and matches queued specialists by their candidate IDs. The World/Eras catalogue includes the frozen Polish newspaper draw so its existing scores can render. (accepted: fixed by W52.bench-lang-script-expand-20261219k)
+- The planner also reads single-stratum staging records and falls back to job names and notes when those records lack usable pairs. This keeps already queued N73 and N79 jobs out of the next-work suggestions. (accepted: fixed by W52.bench-lang-script-expand, `52875d6a6`)
 
 ## FIXED (2026-12-14) — One Swahili edition appeared under two places in ArchiveOCRBench
 
