@@ -30,8 +30,15 @@ built_ok() {
 clone() { cp -c "$1" "$2" 2>/dev/null || cp "$1" "$2"; }
 # rename(2), not mv: mv onto an existing directory moves the source INSIDE it and succeeds (archivecore-cache.sh).
 rename_dir() { python3 -c 'import os, sys; os.rename(sys.argv[1], sys.argv[2])' "$1" "$2" 2>/dev/null; }
+dest_writable() {
+    [ -w "$1" ] || return 1
+    local probe
+    probe="$(mktemp -d "$1/.probe.XXXXXXXX" 2>/dev/null)" || return 1
+    rmdir "$probe" 2>/dev/null || true
+    return 0
+}
 DEST_KEY="$(cat "$DEST/build-key" 2>/dev/null || true)"
-if built_ok "$DEST" && { [ "$DEST_KEY" = "$KEY" ] || [ ! -w "$DEST" ] ||
+if built_ok "$DEST" && { [ "$DEST_KEY" = "$KEY" ] || ! dest_writable "$DEST" ||
     { [ "$DEST_KEY" = "cached:$KEY" ] && [ "${CONFIGURATION:-}" != "Release" ]; }; }; then
     exit 0
 fi
