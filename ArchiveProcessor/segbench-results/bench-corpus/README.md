@@ -3908,3 +3908,19 @@ Forty secular printed bilingual Old Tupi (Tupinambá)–Portuguese grammar pages
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l53_figueira_tupi.py --pdf <source.pdf> --revisions <revisions.json> --out <stage_dir>`.
 
 [Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-americas-oceania-l53-figueira-tupi-freeze.md).
+
+
+## N82 — Historical Estonian printed books (`et.wikisource.org` `Heakskiidetud`, 1879–1926)
+
+Forty double-validated (`Kategooria:Heakskiidetud`, ProofreadPage quality level 4) single-page printed book scans (**51,388** reference characters, `source-pairs.jsonl` SHA-256 `9c19561e7008e6f60c23f301e68dbd1936b92c4c5e1e3574c94a9bf5ef7a7ae3`, canonical `gt_integrity.draw_digest` `b6cbbb9ae75c6898dcf1b2075d09a7a515aee86891b6892bdd22c6771ee5e62f`) across 7 explicitly dated pre-1929 public-domain Estonian books on Wikimedia Commons (`publish_image: false`), paired with pinned Estonian Wikisource (`et.wikisource.org`) ProofreadPage `q4` revisions (CC BY-SA 4.0).
+
+- **Selection (40 pages, 7 books, 1879–1926):** Jakob Hurt, *Pildid isamaa sündinud asjust* (1879, Tartu, Fraktur): 1 p.; Ernst Enno, *Minu sõbrad* (1910, Tartu): 21 pp.; Oskar Luts, *Kapsapää* (1913, Tartu): 1 p.; Matthias Johann Eisen, *Eesti mütoloogia I* (1919, Tallinn): 1 p.; Oskar Luts, *Ülemiste vanake* (1919, Tartu): 7 pp.; Matthias Johann Eisen, *Eesti vana usk / Eesti mütoloogia IV* (1926, Tartu): 8 pp.; Walter Scott (tr. A. H. Tammsaare), *Ivanhoe* (1926, Tartu): 1 p. Deterministic round-robin shuffle by `sha256(f"et-wikisource-print-1879-1928:{slug}:{page}")` across 12 pre-1929 dated books (excluding post-1950 `Dorian Gray portree. Wilde-Tammsaare 1957.pdf`, undated Tammsaare scans, and low-res `Libahunt`/`Mahtra sõda`). 39 pages at 1280 px wide, 1 page at 960 px wide.
+- **Script / language / medium:** `Latn` (1879 Fraktur/blackletter + 1910–1926 Antiqua; historical `w` orthography and occasional inline Cyrillic scholarly citation verbatim), **Estonian** (`et`), **print**. First Estonian stratum.
+- **Geography:** Tartu, Estonia (`EE`, GeoNames `588335`, `58.38062°N, 26.72509°E`, `regional_anchor`; 1 Tallinn imprint 1919).
+- **CHURRO-DS `cbeaba69` audit (`n82-et-wikisource-churro-audit.json`, 107 shards / 99,491 rows, peak RSS `131.33` MB):** `47` disjoint Estonian language records, **0** real Estonian metadata hits (raw hits are German `dta` substrings on `eisen`/`reisen`), **7,515** unrelated German substring text ID hits, **0/1,979** passage hits, **0/99,491** exact image SHA-256 hits, **0/780** intra-draw matches (`1` borderline), **0** manifest duplicates. Held-out dev/test perceptual skipped (`--skip-heldout-perceptual`; plain `python3` lacks `pyarrow`).
+- **Visual spot-checks & reproducibility:** Two staging runs matched byte-for-byte (`stage1 == stage2`). Visually verified upright alignment, legibility, and verbatim text match on `pildid-isamaa-1879-p005` (1879 Fraktur), `minu-sobrad-1910-p018` (1910 Antiqua), and `eesti-vana-usk-1926-p048` (1926 Antiqua with inline Cyrillic citation).
+- **Local storage:** Kept 80 files (40 JPG/TXT pairs) in `~/Library/Caches/ArchiveSuiteRehearsal/bench-corpus/extension-v1/kept/N82/`.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n82_et_wikisource_print.py <meta_dir> <out_dir> [--keep]`.
+
+[Pre-freeze audit](../../../execution-plans/items/W52.bench-expand-slices/20261219-W52.bench-expand-strata-europe-diaspora-n82-et-wikisource-freeze.md).

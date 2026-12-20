@@ -1078,9 +1078,17 @@
       "host": "fr.wikisource.org",
       "sha256": "8aaa609a01d87449ecebc6c31cc97fea064e26d77f46d5ce5e3eda052ba62297",
       "review_evidence": "21 clean ProofreadPage q3 pages (DjVu leaves 171, 173, 176-178, 180-181, 183, 186-187, 189-193, 195-200; 7,154 chars) from Louise Michel, Légendes et chants de gestes canaques (Paris, 1885; Fragments de Vocabulaires & Numérations diverses, New Caledonia / Melanesia Kanak-French wordlists & numerals; Gallica / Wikimedia Commons DjVu SHA-1 c50cc1de8e5ddbb8bc06baff1b9fdfccd6eba9b2, public domain, publish_image=false) paired with pinned fr.wikisource.org ProofreadPage q3 revisions (CC BY-SA 4.0; Tier 2 external-human-unreviewed). Deterministic extraction via l52_kanak_michel.py; NFC-normalized, zero LLM edits. Full pinned CHURRO-DS cbeaba69 audit: 0 metadata hits, 0/227 passage hits, 0/99,491 image-byte hits, 0/210 intradraw (6 borderline), 0/49,140 heldout perceptual matches, 0 manifest duplicates. Audited 2026-12-19."
+    },
+    "N82": {
+      "gt_origin": "external-human-verified",
+      "publisher": "Estonian Wikisource (et.wikisource.org ProofreadPage Kategooria:Heakskiidetud, quality level 4) + Wikimedia Commons public-domain scans",
+      "url_field": "reference_url",
+      "host": "et.wikisource.org",
+      "sha256": "b6cbbb9ae75c6898dcf1b2075d09a7a515aee86891b6892bdd22c6771ee5e62f",
+      "review_evidence": "40 double-validated (ProofreadPage quality level 4 / Kategooria:Heakskiidetud) pages across 7 explicitly dated pre-1929 public-domain Estonian printed books (1879–1926; 51,388 chars, 39 at 1280 px wide, 1 at 960 px wide: Hurt 1879 Fraktur, Enno 1910, Luts 1913/1919, Eisen 1919/1926, Scott tr. Tammsaare 1926). Excludes post-1950 Dorian Gray portree (1957), undated Tammsaare scans, and low-res Libahunt/Mahtra sõda. Strict template allowlist, NFC-normalized, running headers/page numbers excluded via <noinclude>. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 131.33 MB): 47 disjoint Estonian language records, 0 real Estonian metadata hits (raw hits are German dta substrings on eisen/reisen), 7,515 unrelated German text ID hits, 0/1,979 passage hits, 0/99,491 exact image SHA-256 hits, 0/780 intradraw matches (1 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual). Visual spot-checks verified upright alignment and verbatim text match on pildid-isamaa-1879-p005 (1879 Fraktur), minu-sobrad-1910-p018 (1910 Antiqua), and eesti-vana-usk-1926-p048 (1926 Antiqua with inline Cyrillic citation)."
     }
   },
-  "readme_sha256": "9f50e258380d3685ac4af0171a4dfe5aac84bf2d83be509a5d5b5082a5006dae",
+  "readme_sha256": "0dcc48120b6b045b0518eabe38840e68d4c0ba7b8dc0ce6bdb670c30fd06762b",
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
@@ -1301,6 +1309,7 @@
     "test_src_tapus.py": "6e89a875b7a1cb1301ee387f4663fd4a3e0ae37228e2ecc178ad5e27a9680243",
     "test_src_voc.py": "5e0314874a39e1e09c1a95de0575e6086d75bdf3a3284557327a14d95a3f8596",
     "trocr_lines.py": "6396f0f7fd99dbade707217e6e884fc6d5351b9a25a2cafdc3eb85e136b6d038",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n82_et_wikisource_print.py": "443ffad23acc250b487c4d1de10f180de67165cd1ad5bca6fbc530a886ea57f9"
   }
 }
