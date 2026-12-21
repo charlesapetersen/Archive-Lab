@@ -3035,6 +3035,8 @@ def build_world_era(built: dict) -> dict:
         "N97": ["EG"],
         "N98": ["IS"],
         "N99": ["EG"],
+        "N100": ["SK"],
+        "N101": ["EG"],
         "L62": ["NZ", "GB"],
         "L64": ["PT"],
         "L65": ["IT"],
@@ -3093,7 +3095,7 @@ def build_world_era(built: dict) -> dict:
         "N16": "print", "N20": "print", "N22": "print", "N23": "print", "N24": "print", "N25": "print", "N26": "print",
         "N27": "handwriting", "N29": "print", "N30": "print", "N31": "print", "N32": "print",
         "N33": "print", "N34": "print", "N35": "handwriting", "N37": "handwriting",
-        "N38": "print", "N39": "print", "N40": "handwriting", "N41": "handwriting", "N42": "handwriting", "N44": "print", "N45": "handwriting", "N48": "handwriting", "N49": "print", "N50": "handwriting", "N51": "handwriting", "N52": "handwriting", "N53": "handwriting", "N54": "handwriting", "N55": "handwriting", "N56": "handwriting", "N57": "handwriting", "N58": "handwriting", "N59": "handwriting", "N60": "handwriting", "N61": "handwriting", "N62": "handwriting", "N63": "handwriting", "N64": "handwriting", "N65": "print", "N66": "print", "N67": "handwriting", "N68": "handwriting", "N69": "handwriting", "N71": "print", "N72": "print", "N73": "handwriting", "N74": "handwriting", "N75": "handwriting", "N76": "print", "N77": "handwriting", "N78": "handwriting", "N79": "print", "N80": "print", "N81": "handwriting", "N82": "print", "N83": "handwriting", "N84": "handwriting", "N85": "handwriting", "L54": "print", "L55": "print", "L56": "print", "N86": "print", "N87": "handwriting", "N88": "print", "N89": "print", "L57": "newspaper", "N90": "handwriting", "N91": "print", "N92": "print", "N93": "handwriting", "N94": "handwriting", "N95": "handwriting", "N97": "handwriting", "N98": "print", "N99": "handwriting", "L58": "handwriting", "L59": "newspaper", "L60": "print", "L61": "print", "L62": "print", "L63": "print", "L64": "handwriting", "L65": "handwriting", "L66": "print",
+        "N38": "print", "N39": "print", "N40": "handwriting", "N41": "handwriting", "N42": "handwriting", "N44": "print", "N45": "handwriting", "N48": "handwriting", "N49": "print", "N50": "handwriting", "N51": "handwriting", "N52": "handwriting", "N53": "handwriting", "N54": "handwriting", "N55": "handwriting", "N56": "handwriting", "N57": "handwriting", "N58": "handwriting", "N59": "handwriting", "N60": "handwriting", "N61": "handwriting", "N62": "handwriting", "N63": "handwriting", "N64": "handwriting", "N65": "print", "N66": "print", "N67": "handwriting", "N68": "handwriting", "N69": "handwriting", "N71": "print", "N72": "print", "N73": "handwriting", "N74": "handwriting", "N75": "handwriting", "N76": "print", "N77": "handwriting", "N78": "handwriting", "N79": "print", "N80": "print", "N81": "handwriting", "N82": "print", "N83": "handwriting", "N84": "handwriting", "N85": "handwriting", "L54": "print", "L55": "print", "L56": "print", "N86": "print", "N87": "handwriting", "N88": "print", "N89": "print", "L57": "newspaper", "N90": "handwriting", "N91": "print", "N92": "print", "N93": "handwriting", "N94": "handwriting", "N95": "handwriting", "N97": "handwriting", "N98": "print", "N99": "handwriting", "N100": "print", "N101": "handwriting", "L58": "handwriting", "L59": "newspaper", "L60": "print", "L61": "print", "L62": "print", "L63": "print", "L64": "handwriting", "L65": "handwriting", "L66": "print",
     }
 
     frozen_strata = pub.get("strata") or {}
