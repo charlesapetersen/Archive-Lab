@@ -1,0 +1,489 @@
+{
+  "item": "W52.colab-jan15-p2-surplus",
+  "subtask": "2C-1-full",
+  "model": "datalab-to/surya-ocr-2.5",
+  "revision": "00c843e9cae45611dca0a6dc2c9bbbf2dadaaed3",
+  "pack": "p2-surplus-2c1-surya-full-20261220",
+  "runtime": "vLLM BF16 + surya-ocr RecognitionPredictor (VLLM_USE_FLASHINFER_SAMPLER=0, batch_size=8, Colab L4)",
+  "jobs": [
+    "20261220-005712681-W52.colab-jan15-p2-surplus-60136f",
+    "20261220-133233757-W52.colab-jan15-p2-surplus-bc3d92"
+  ],
+  "owner96": {
+    "n": 96,
+    "strict_nes": 92.2237,
+    "answered_nes": 92.2237,
+    "statuses": {
+      "ok": 96
+    },
+    "median_s": 1.69,
+    "paired_vs_incumbents": {
+      "apple-vision": {
+        "n": 96,
+        "incumbent_nes": 83.0723,
+        "diff_pp": 9.1514,
+        "ci95": [
+          4.9273,
+          13.6279
+        ]
+      },
+      "lightonocr3-0.8b": {
+        "n": 96,
+        "incumbent_nes": 88.0341,
+        "diff_pp": 4.1896,
+        "ci95": [
+          1.7407,
+          7.0241
+        ]
+      },
+      "lightonocr3-4b": {
+        "n": 96,
+        "incumbent_nes": 89.434,
+        "diff_pp": 2.7897,
+        "ci95": [
+          0.331,
+          5.5986
+        ]
+      },
+      "lightonocr-3-4b-mlx8": {
+        "n": 96,
+        "incumbent_nes": 89.1689,
+        "diff_pp": 3.0548,
+        "ci95": [
+          0.5755,
+          5.9001
+        ]
+      },
+      "paddleocr-vl1.5": {
+        "n": 96,
+        "incumbent_nes": 83.8015,
+        "diff_pp": 8.4222,
+        "ci95": [
+          3.821,
+          13.5831
+        ]
+      },
+      "paddleocr-vl1.6": {
+        "n": 96,
+        "incumbent_nes": 88.897,
+        "diff_pp": 3.3267,
+        "ci95": [
+          0.0511,
+          7.157
+        ]
+      },
+      "paddleocr-vl1.6-bf16": {
+        "n": 96,
+        "incumbent_nes": 88.814,
+        "diff_pp": 3.4097,
+        "ci95": [
+          0.2334,
+          7.2027
+        ]
+      },
+      "glm-ocr": {
+        "n": 96,
+        "incumbent_nes": 90.9326,
+        "diff_pp": 1.2911,
+        "ci95": [
+          -0.9853,
+          3.5489
+        ]
+      },
+      "qwen3.5-4b": {
+        "n": 96,
+        "incumbent_nes": 91.0069,
+        "diff_pp": 1.2168,
+        "ci95": [
+          -1.0703,
+          3.4757
+        ]
+      },
+      "qwen3.5-9b": {
+        "n": 96,
+        "incumbent_nes": 89.4441,
+        "diff_pp": 2.7796,
+        "ci95": [
+          -1.5905,
+          7.6404
+        ]
+      },
+      "qwen3.5-9b-mlx4": {
+        "n": 96,
+        "incumbent_nes": 91.9287,
+        "diff_pp": 0.295,
+        "ci95": [
+          -1.9522,
+          3.0712
+        ]
+      },
+      "qwen3.5-27b": {
+        "n": 96,
+        "incumbent_nes": 95.3549,
+        "diff_pp": -3.1312,
+        "ci95": [
+          -5.155,
+          -1.4292
+        ]
+      },
+      "qwen3.6-27b": {
+        "n": 96,
+        "incumbent_nes": 94.3494,
+        "diff_pp": -2.1258,
+        "ci95": [
+          -4.7719,
+          0.8943
+        ]
+      },
+      "qwen3.6-35b-a3b": {
+        "n": 96,
+        "incumbent_nes": 93.0247,
+        "diff_pp": -0.801,
+        "ci95": [
+          -3.0693,
+          1.2828
+        ]
+      },
+      "fs-churro": {
+        "n": 96,
+        "incumbent_nes": 89.111,
+        "diff_pp": 3.1126,
+        "ci95": [
+          0.4625,
+          6.4139
+        ]
+      },
+      "gemini3.5-flash": {
+        "n": 96,
+        "incumbent_nes": 93.4487,
+        "diff_pp": -1.225,
+        "ci95": [
+          -4.0998,
+          2.124
+        ]
+      },
+      "gemini3.7-flash-gw": {
+        "n": 96,
+        "incumbent_nes": 96.7282,
+        "diff_pp": -4.5045,
+        "ci95": [
+          -7.0141,
+          -2.4462
+        ]
+      },
+      "gemini3.8-flash": {
+        "n": 96,
+        "incumbent_nes": 94.4332,
+        "diff_pp": -2.2095,
+        "ci95": [
+          -5.6447,
+          1.4656
+        ]
+      }
+    },
+    "mean_s": 1.765
+  },
+  "public895": {
+    "n": 895,
+    "strict_nes": 67.9515,
+    "answered_nes": 68.2565,
+    "statuses": {
+      "ok": 891,
+      "empty": 4
+    },
+    "median_s": 1.716,
+    "mean_s": 2.614,
+    "non_ok": [
+      {
+        "id": "koenigsfelden__U-17_0154_v",
+        "stratum": "L7",
+        "status": "empty",
+        "len": 0,
+        "error": null
+      },
+      {
+        "id": "koenigsfelden__U-17_0421_v",
+        "stratum": "L7",
+        "status": "empty",
+        "len": 0,
+        "error": null
+      },
+      {
+        "id": "omnidoc__newspaper_02912feb79994ae24665509d964ad9ce_1",
+        "stratum": "N5",
+        "status": "empty",
+        "len": 0,
+        "error": null
+      },
+      {
+        "id": "omnidoc__newspaper_a105e3b0ddb10be6a596f76407c79180_1",
+        "stratum": "N5",
+        "status": "empty",
+        "len": 0,
+        "error": null
+      }
+    ],
+    "by_stratum": {
+      "L1": {
+        "n": 80,
+        "strict_nes": 87.1423,
+        "statuses": {
+          "ok": 80
+        }
+      },
+      "L2": {
+        "n": 80,
+        "strict_nes": 76.2867,
+        "statuses": {
+          "ok": 80
+        }
+      },
+      "L3": {
+        "n": 80,
+        "strict_nes": 95.0066,
+        "statuses": {
+          "ok": 80
+        }
+      },
+      "L4": {
+        "n": 80,
+        "strict_nes": 63.3016,
+        "statuses": {
+          "ok": 80
+        }
+      },
+      "L5": {
+        "n": 80,
+        "strict_nes": 62.3291,
+        "statuses": {
+          "ok": 80
+        }
+      },
+      "L6": {
+        "n": 80,
+        "strict_nes": 53.3964,
+        "statuses": {
+          "ok": 80
+        }
+      },
+      "L7": {
+        "n": 80,
+        "strict_nes": 48.7372,
+        "statuses": {
+          "ok": 78,
+          "empty": 2
+        }
+      },
+      "L8": {
+        "n": 80,
+        "strict_nes": 87.7882,
+        "statuses": {
+          "ok": 80
+        }
+      },
+      "L9": {
+        "n": 15,
+        "strict_nes": 92.8308,
+        "statuses": {
+          "ok": 15
+        }
+      },
+      "N1": {
+        "n": 40,
+        "strict_nes": 62.1808,
+        "statuses": {
+          "ok": 40
+        }
+      },
+      "N2": {
+        "n": 40,
+        "strict_nes": 25.2469,
+        "statuses": {
+          "ok": 40
+        }
+      },
+      "N3": {
+        "n": 40,
+        "strict_nes": 60.3051,
+        "statuses": {
+          "ok": 40
+        }
+      },
+      "N4": {
+        "n": 40,
+        "strict_nes": 45.6708,
+        "statuses": {
+          "ok": 40
+        }
+      },
+      "N5": {
+        "n": 40,
+        "strict_nes": 75.9547,
+        "statuses": {
+          "ok": 38,
+          "empty": 2
+        }
+      },
+      "N6": {
+        "n": 40,
+        "strict_nes": 68.2679,
+        "statuses": {
+          "ok": 40
+        }
+      }
+    },
+    "paired_vs_incumbents": {
+      "apple-vision": {
+        "n": 320,
+        "surya_nes": 63.0627,
+        "incumbent_nes": 39.3018,
+        "diff_pp": 23.7609,
+        "ci95": [
+          21.8108,
+          25.7156
+        ]
+      },
+      "lightonocr3-0.8b": {
+        "n": 895,
+        "surya_nes": 67.9515,
+        "incumbent_nes": 56.6649,
+        "diff_pp": 11.2866,
+        "ci95": [
+          10.0206,
+          12.59
+        ]
+      },
+      "lightonocr3-4b": {
+        "n": 895,
+        "surya_nes": 67.9515,
+        "incumbent_nes": 62.8793,
+        "diff_pp": 5.0722,
+        "ci95": [
+          3.9819,
+          6.1829
+        ]
+      },
+      "paddleocr-vl1.5": {
+        "n": 895,
+        "surya_nes": 67.9515,
+        "incumbent_nes": 38.8535,
+        "diff_pp": 29.0979,
+        "ci95": [
+          27.2627,
+          30.919
+        ]
+      },
+      "paddleocr-vl1.6": {
+        "n": 895,
+        "surya_nes": 67.9515,
+        "incumbent_nes": 44.4518,
+        "diff_pp": 23.4997,
+        "ci95": [
+          21.8378,
+          25.1876
+        ]
+      },
+      "glm-ocr": {
+        "n": 895,
+        "surya_nes": 67.9515,
+        "incumbent_nes": 48.6103,
+        "diff_pp": 19.3412,
+        "ci95": [
+          17.6186,
+          21.1282
+        ]
+      },
+      "churro-3b": {
+        "n": 895,
+        "surya_nes": 67.9515,
+        "incumbent_nes": 67.8003,
+        "diff_pp": 0.1511,
+        "ci95": [
+          -1.4719,
+          1.8338
+        ]
+      },
+      "fs-churro": {
+        "n": 440,
+        "surya_nes": 61.1508,
+        "incumbent_nes": 69.9248,
+        "diff_pp": -8.7741,
+        "ci95": [
+          -10.6605,
+          -6.8592
+        ]
+      },
+      "qwen3.5-4b": {
+        "n": 895,
+        "surya_nes": 67.9515,
+        "incumbent_nes": 51.0415,
+        "diff_pp": 16.9099,
+        "ci95": [
+          15.3301,
+          18.5442
+        ]
+      },
+      "qwen3.5-27b": {
+        "n": 895,
+        "surya_nes": 67.9515,
+        "incumbent_nes": 62.1833,
+        "diff_pp": 5.7682,
+        "ci95": [
+          4.4231,
+          7.1093
+        ]
+      },
+      "qwen3.6-27b": {
+        "n": 895,
+        "surya_nes": 67.9515,
+        "incumbent_nes": 63.262,
+        "diff_pp": 4.6895,
+        "ci95": [
+          3.3907,
+          5.9845
+        ]
+      },
+      "qwen3.6-35b-a3b": {
+        "n": 895,
+        "surya_nes": 67.9515,
+        "incumbent_nes": 63.9041,
+        "diff_pp": 4.0473,
+        "ci95": [
+          2.8619,
+          5.2355
+        ]
+      },
+      "gemini3.7-flash-gw": {
+        "n": 895,
+        "surya_nes": 67.9515,
+        "incumbent_nes": 76.8721,
+        "diff_pp": -8.9206,
+        "ci95": [
+          -10.0795,
+          -7.743
+        ]
+      },
+      "gemini3.8-flash": {
+        "n": 440,
+        "surya_nes": 61.1508,
+        "incumbent_nes": 70.2849,
+        "diff_pp": -9.1342,
+        "ci95": [
+          -11.2655,
+          -6.9635
+        ]
+      }
+    }
+  },
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261221,
+  "cu_upper_bound": {
+    "2c1_prior_upper_bound": 11.14,
+    "60136f_delta_cu": 2.7,
+    "bc3d92_delta_cu": 1.48,
+    "2c1_total_upper_bound": 15.32,
+    "2c1_cap": 20.0,
+    "2c2_spent_cu": 0.0,
+    "2c2_cap": 30.0
+  }
+}
