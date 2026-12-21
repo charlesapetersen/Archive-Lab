@@ -37,7 +37,11 @@ class WorldEraProvenance(unittest.TestCase):
         self.assertLessEqual(panel_ids, set(self.registry))
 
     def test_registry_fields_and_public_safety(self):
-        self.assertIn("schema_version", self.registry_doc)
+        self.assertEqual(
+            set(self.registry_doc.keys()),
+            {"schema_version", "policy", "strata"},
+            "stratum entries must live under 'strata', not at the top level of world_era_provenance.json",
+        )
         for sid, entry in self.registry.items():
             with self.subTest(stratum=sid):
                 self.assertIsInstance(entry.get("lon"), (int, float))
