@@ -437,9 +437,15 @@ def run_candidate(
     cand_out.mkdir(parents=True, exist_ok=True)
     status_path = cand_out / "status.json"
 
-    rows = load_jsonl(pack_dir / "pages.jsonl")
+    manifest_path = pack_dir / "ext_manifest.jsonl"
+    if not manifest_path.is_file():
+        manifest_path = pack_dir / "pages.jsonl"
+    rows = load_jsonl(manifest_path)
+    pilot3_path = pack_dir / "pilot3.jsonl"
     pilots_path = pack_dir / "pilots.json"
-    if pilots_path.is_file():
+    if pilot3_path.is_file():
+        pilot_slugs = [slug_for_row(r) for r in load_jsonl(pilot3_path)]
+    elif pilots_path.is_file():
         pilot_slugs = [str(x) for x in json.loads(pilots_path.read_text(encoding="utf-8"))]
     else:
         pilot_slugs = [slug_for_row(r) for r in rows[:3]]

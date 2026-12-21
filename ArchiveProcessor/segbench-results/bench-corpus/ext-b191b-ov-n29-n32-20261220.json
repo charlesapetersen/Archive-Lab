@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-b191b-ov-n29-n32-20261220.md",
+  "pack_name": "b191b-ov-n29-n32-20261220",
+  "candidate": "ovisocr3",
+  "model": "ATH-MaaS/OvisOCR3",
+  "revision": "5b252386ba615bd464a5a26597560eaba87dae5c",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "e037cf0013a757e19eae6d4d701f3b90848449fbebe44d1f8fa7d8ca4a5af9a7"
+  },
+  "input_manifest_sha256": "a49cef7df74d721cdbd1f84820bf2b1dc457ab321a0cc3317e6eabaaa086f425",
+  "timing": {
+    "pages": 80,
+    "load_seconds": 511.5,
+    "wall_seconds": 2788.4,
+    "counts": {
+      "ok": 13,
+      "cap": 67,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N29",
+      "reader": "OvisOCR3 (Colab T4)",
+      "setting": "ovisocr3 vLLM T4-hm",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.024067709230559266,
+      "word_f1": 0.0,
+      "chars_read": 321246,
+      "truth_chars": 39602,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.01962653853819767,
+        0.02956143398813398
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_nes": 0.019374523264683474,
+      "cap_pages": 32,
+      "error_pages": 0,
+      "non_cap_nes": 0.04366239732889082,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 1398.37,
+      "report": "bench-corpus/ext-b191b-ov-n29-n32-20261220.md"
+    },
+    {
+      "stratum": "N32",
+      "reader": "OvisOCR3 (Colab T4)",
+      "setting": "ovisocr3 vLLM T4-hm",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.016733998448777064,
+      "word_f1": 0.00030000160232617195,
+      "chars_read": 307335,
+      "truth_chars": 30359,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.013468401183441659,
+        0.020613272136970378
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.000724007024273416
+      ],
+      "median_nes": 0.01681630326350292,
+      "cap_pages": 35,
+      "error_pages": 0,
+      "non_cap_nes": 0.024439824387638275,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 1480.3,
+      "report": "bench-corpus/ext-b191b-ov-n29-n32-20261220.md"
+    }
+  ]
+}

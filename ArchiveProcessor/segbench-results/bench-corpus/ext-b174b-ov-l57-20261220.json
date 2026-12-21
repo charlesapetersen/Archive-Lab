@@ -1,0 +1,69 @@
+{
+  "report": "bench-corpus/ext-b174b-ov-l57-20261220.md",
+  "pack_name": "b174b-ov-l57-20261220",
+  "candidate": "ovisocr3",
+  "model": "ATH-MaaS/OvisOCR3",
+  "revision": "5b252386ba615bd464a5a26597560eaba87dae5c",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "e037cf0013a757e19eae6d4d701f3b90848449fbebe44d1f8fa7d8ca4a5af9a7"
+  },
+  "input_manifest_sha256": "7845b933b38cea1fa332572e2714cb2116e4b9ee54c2ed0789034daa5bb28318",
+  "timing": {
+    "pages": 20,
+    "load_seconds": 505.9,
+    "wall_seconds": 101.4,
+    "counts": {
+      "ok": 19,
+      "cap": 1,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "L57",
+      "reader": "OvisOCR3 (Colab T4)",
+      "setting": "ovisocr3 vLLM T4-hm",
+      "pages": 20,
+      "with_text": 20,
+      "nes": 0.7423694993514348,
+      "word_f1": 0.5864986068579365,
+      "chars_read": 28948,
+      "truth_chars": 26733,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.6047422364199078,
+        0.8606326850553867
+      ],
+      "word_f1_ci95": [
+        0.46201059208196726,
+        0.6991930091878087
+      ],
+      "median_nes": 0.900197628458498,
+      "cap_pages": 1,
+      "error_pages": 0,
+      "non_cap_nes": 0.7723387741046754,
+      "non_cap_word_f1": 0.6094590378840242,
+      "wall_seconds": 113.45,
+      "report": "bench-corpus/ext-b174b-ov-l57-20261220.md"
+    }
+  ]
+}
