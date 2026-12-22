@@ -38,6 +38,25 @@ def kraken_score(job, reading):
     }
 
 
+def kraken_results(roots, jobs, group):
+    """Join disjoint Colab slices only when their full inference settings agree."""
+    settings = [json.loads((root / "settings.json").read_text()) for root in roots]
+    if any(contract != settings[0] for contract in settings[1:]):
+        raise ValueError("Kraken slices use different inputs or inference settings")
+    if settings[0]["jobs"] != {job["id"]: job["sha256"] for job in jobs}:
+        raise ValueError("Kraken settings do not match the frozen panel")
+    result = {}
+    for job in jobs:
+        if group is not None and job["group"] != group:
+            continue
+        paths = [root / "pages" / (job["id"] + ".json") for root in roots]
+        found = [path for path in paths if path.is_file()]
+        if len(found) != 1:
+            raise ValueError(f"expected one Kraken receipt for {job['id']}, found {len(found)}")
+        result[job["id"]] = kraken_score(job, json.loads(found[0].read_text()))
+    return result
+
+
 def owner_control(route, job):
     stem = job["id"] + "-original"
     if route == "apple-vision":
@@ -79,8 +98,7 @@ def compare(panel, datasets, minicpm, kraken, group=None):
     baselines = controls(panel, jobs)
     companion = None
     if kraken:
-        contract = json.loads((kraken / "settings.json").read_text())
-        companion = saved_rows(kraken, jobs, contract["jobs"], kraken_score, group)
+        companion = kraken_results(kraken, jobs, group)
         baselines["kraken-ppocrv6-medium"] = {pid: row["nes"] for pid, row in companion.items()}
 
     groups = defaultdict(list)
@@ -113,7 +131,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("panel", choices=("owner96", "public895"))
     parser.add_argument("minicpm", type=Path)
-    parser.add_argument("--kraken", type=Path)
+    parser.add_argument("--kraken", type=Path, action="append",
+                        help="Kraken results directory. Repeat for separate slices.")
     parser.add_argument("--group", help="score one complete frozen group, such as public895 L8")
     parser.add_argument("--datasets", type=Path, default=DATASETS)
     args = parser.parse_args()

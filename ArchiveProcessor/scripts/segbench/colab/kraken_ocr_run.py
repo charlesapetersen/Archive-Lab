@@ -51,6 +51,15 @@ def image_bytes(root, row):
     return data
 
 
+def slice_jobs(config, jobs):
+    """Select a contiguous slice while every pack retains the full frozen manifest."""
+    start = config.get("page_start", 0)
+    stop = config.get("page_stop", len(jobs))
+    if type(start) is not int or type(stop) is not int or not 0 <= start < stop <= len(jobs):
+        raise ValueError("invalid page slice")
+    return jobs[start:stop]
+
+
 def verify_weights(path):
     with path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != WEIGHTS_SHA256:
@@ -108,7 +117,8 @@ def collect(root, jobs, weights, out, args, config):
     save(run, settings)
     readings = out / "pages"
     readings.mkdir(exist_ok=True)
-    pending = [row for row in jobs if not (readings / (row["id"] + ".json")).exists()]
+    selected = slice_jobs(config, jobs)
+    pending = [row for row in selected if not (readings / (row["id"] + ".json")).exists()]
     if pending:
         segmenter = SegmentationTaskModel.load_model()
         recognizer = RecognitionTaskModel.load_model(str(weights))
@@ -144,8 +154,8 @@ def collect(root, jobs, weights, out, args, config):
                 for probe in pending[:3]
             ):
                 raise RuntimeError("first three attempts all failed")
-    complete = sum((readings / (row["id"] + ".json")).is_file() for row in jobs)
-    save(out / "slice.json", {"pages": complete, "expected": len(jobs), "complete": complete == len(jobs)})
+    complete = sum((readings / (row["id"] + ".json")).is_file() for row in selected)
+    save(out / "slice.json", {"pages": complete, "expected": len(selected), "complete": complete == len(selected)})
 
 
 def main():
@@ -165,12 +175,13 @@ def main():
     datasets = args.datasets or (packed if packed.is_dir() else Path(os.environ.get("DRIVE_ROOT", "")) / "datasets")
     root = datasets / panel
     jobs = read_jobs(root / f"{panel}.jsonl", panel)
+    selected = slice_jobs(config, jobs)
     if args.validate:
-        for row in jobs:
+        for row in selected:
             image_bytes(root, row)
         if args.weights:
             verify_weights(args.weights)
-        print(f"{len(jobs)} staged inputs validated")
+        print(f"{len(selected)} staged inputs validated against {len(jobs)} frozen pages")
         return
     collect(root, jobs, args.weights or load_weights(), args.out, args, config)
 
