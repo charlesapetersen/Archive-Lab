@@ -349,10 +349,12 @@
             "format_note": "printed book",
             "script": "Latn",
             "period": "1620–1790",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L68"
+            ],
+            "status_hint": "covered",
             "lead": "Deutsches Textarchiv (DTA) / OCR-D GT corpora",
-            "notes": "Bridges 1548 OCR-D (L8) and 19c–20c NZZ newspaper (L59) with dense Baroque ligatures and mixed Fraktur/Antiqua."
+            "notes": "Filled by L68 (33 pure-prose pages across 15 non-canonical German Fraktur books, 1603–1784, OCR-D/gt_structure_text @ 379f597a, literal long-s ſ on every page; bridges 1548 OCR-D L8 and 19c–20c NZZ newspaper L59)."
           },
           {
             "slot_id": "de-hw-late-medieval-bastarda",
@@ -6615,6 +6617,12 @@
       "language_id": "en",
       "language_name": "English",
       "slot_id": "en-hw-20c-cursive"
+    },
+    "L68": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-type-17c-18c-fraktur-book"
     }
   },
   "updated_date": "2026-12-21"

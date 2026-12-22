@@ -71,6 +71,7 @@
     "l65_de_ratsprotokolle.py": "e592de7bb244831b368e6241e52c1d308a03ee4836dfbdf0e4d36754273c6ed9",
     "l66_fr_marseille1721.py": "ef740f635ca24a14d03801badf436295ca03ae2c3c11bc0de8bfcf1577ce9dac",
     "l67_en_chicago_fieldnotes.py": "f386cded0ae85baf2d27380e7d98f53db6ff0ac1d90c91efcbb021b4f23efdd0",
+    "l68_de_ocrd_fraktur.py": "5aaaaac29085346f9584bd0a44eae25c7436d531022fb4ba3d8e52143bdff89b",
     "n100_sk_wikisource_print.py": "55530caae28e30d2f272b29c4700834649e0922ba2cf002ab45fe9003ce88a5d",
     "n101_berlpap_late_antique_greek_papyri.py": "8006cc8920ae5531cad2a7b57deedc6d4f509d582baac8df3fba8491408b9362",
     "n10_urdu_print.py": "a36780081847d05bb5a69d8b023f61db012c7efc4c0de99de38172ffeb446454",
@@ -175,7 +176,7 @@
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "4be0a13e14122f248fa1d7590e99a5345f4c8e3309b9fa22598a245b2600c4e2",
+  "readme_sha256": "a772e34b18732682952a85a9d303cae2a7cbb0eba65c155309c8714b3f446d69",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -812,6 +813,14 @@
       "sha256": "6989284a6ee466036352c2474b7f762e5adcd3048491f4c9f9d006c7b9aae884",
       "url_field": "reference_url"
     },
+    "L66": {
+      "gt_origin": "external-human-verified",
+      "host": "fr.wikisource.org",
+      "publisher": "French Wikisource ProofreadPage (user=Cunegonde1) / Wikimedia Commons (Bertrand, Relation historique de la peste de Marseille en 1720, 1721)",
+      "review_evidence": "Forty evenly spaced pure-prose, quote-free ProofreadPage quality-3 pages (26 even, 14 odd; DjVu leaves 32–473; 1,316–1,420 × ~2,332 px; 42,316 chars; 1,146 authentic long-s ſ; 0 PUA, 0 Latin Extended-D, 0 residual markup) from Jean-Baptiste Bertrand's Relation historique de la peste de Marseille en 1720 (Cologne [Marseille]: Pierre Marteau, 1721; Commons DjVu SHA-256 e26ddcf09bf21d356430b6068fbc971042e30a76b9ae4a27ff984059190983aa; fr.wikisource.org user=Cunegonde1 pinned revisions; public domain imprint, CC BY-SA 4.0 proofread text, publish_image=false). Initial spot-check on p091 caught marginal „ marks and a printed signature D; re-filtered full wikitext to exclude „/“/«/» and {{d}}. Visual spot-checks on p032, p294, and p473 confirmed crisp single-column 1721 letterpress matching extracted text. Full pinned CHURRO-DS cbeaba69 audit (l66-fr-marseille1721-churro-audit.json; 107 shards / 99,491 rows, 18,275 French records, peak RSS 3,023.77 MB, --require-heldout-perceptual): 0 metadata identifier hits, 1 unrelated text_identifier_hits (laliberte/val_175), 0/1,596 passage hits (48-char, stride 20), 0/99,491 exact image SHA-256 hits, 0/780 intra-draw matches (11 borderline), 0 manifest duplicates, and 0/93,600 held-out dev/test perceptual matches (2 borderline).",
+      "sha256": "055beda6d2c2065a0c78cb7237e11edeee28548ccb7ab32d561008b7e50986fc",
+      "url_field": "reference_url"
+    },
     "L67": {
       "gt_origin": "external-human-verified",
       "host": "www.loc.gov",
@@ -820,12 +829,12 @@
       "sha256": "70eb1a9314317625a98846928d4997a35ba4ff0796f160433404a5ba7e501147",
       "url_field": "reference_url"
     },
-    "L66": {
+    "L68": {
       "gt_origin": "external-human-verified",
-      "host": "fr.wikisource.org",
-      "publisher": "French Wikisource ProofreadPage (user=Cunegonde1) / Wikimedia Commons (Bertrand, Relation historique de la peste de Marseille en 1720, 1721)",
-      "review_evidence": "Forty evenly spaced pure-prose, quote-free ProofreadPage quality-3 pages (26 even, 14 odd; DjVu leaves 32–473; 1,316–1,420 × ~2,332 px; 42,316 chars; 1,146 authentic long-s ſ; 0 PUA, 0 Latin Extended-D, 0 residual markup) from Jean-Baptiste Bertrand's Relation historique de la peste de Marseille en 1720 (Cologne [Marseille]: Pierre Marteau, 1721; Commons DjVu SHA-256 e26ddcf09bf21d356430b6068fbc971042e30a76b9ae4a27ff984059190983aa; fr.wikisource.org user=Cunegonde1 pinned revisions; public domain imprint, CC BY-SA 4.0 proofread text, publish_image=false). Initial spot-check on p091 caught marginal „ marks and a printed signature D; re-filtered full wikitext to exclude „/“/«/» and {{d}}. Visual spot-checks on p032, p294, and p473 confirmed crisp single-column 1721 letterpress matching extracted text. Full pinned CHURRO-DS cbeaba69 audit (l66-fr-marseille1721-churro-audit.json; 107 shards / 99,491 rows, 18,275 French records, peak RSS 3,023.77 MB, --require-heldout-perceptual): 0 metadata identifier hits, 1 unrelated text_identifier_hits (laliberte/val_175), 0/1,596 passage hits (48-char, stride 20), 0/99,491 exact image SHA-256 hits, 0/780 intra-draw matches (11 borderline), 0 manifest duplicates, and 0/93,600 held-out dev/test perceptual matches (2 borderline).",
-      "sha256": "055beda6d2c2065a0c78cb7237e11edeee28548ccb7ab32d561008b7e50986fc",
+      "host": "raw.githubusercontent.com",
+      "publisher": "OCR-D / Deutsches Textarchiv / SUB Göttingen / HAB Wolfenbüttel / SBB (OCR-D/gt_structure_text @ 379f597a8dada882e6c2e4f509dbf9fdf2ebffa1)",
+      "review_evidence": "Thirty-three pure-prose RGB pages (46,366 chars; 15 non-canonical, non-scriptural books, 1603–1784) converted losslessly from archival TIFF to PNG matching PAGE-XML dimensions pixel-for-pixel; strictly TextRegion/TextLine/TextEquiv/Unicode in ReadingOrder, NFC-normalized, preserving literal long-s ſ on every page. Dropped 2 candidate pages with editorial markers (Baͤu[me]n, Ve_); 0 non-prose regions, 0 PUA, 0 Latin Extended-D, 0 control chars, 0 brackets, 0 underscores. Visual spot-checks on 1603 rollenhagen_reysen_1603_0012, 1699 arnold_ketzerhistorie01_1699_0011 (1 minor upstream word-order transposition on line 8), and 1784 luz_blitz_1784_0020 confirmed crisp scans matching GT. Full pinned CHURRO-DS cbeaba69 audit (l68-de-ocrd-fraktur-churro-audit.json; 107 shards / 99,491 rows, 23,382 German records, peak RSS 3,244.33 MB, --require-heldout-perceptual): 32/33 exact ocrd/* stems in train-00024-of-00101, 53 normalized 48-char passage hits, 0/99,491 exact image SHA-256 hits, 0/528 intra-draw matches (1 borderline), 0 manifest duplicates, 0/77,220 held-out dev/test perceptual matches (0 borderline). Exclude CHURRO-3B, CHURRO-DS-trained models, and DTA-trained foliokestrel/folio-fraktur-line.",
+      "sha256": "9c3e09acc9ba738aa6239c77fa3b9336b2a5672c8922be65e5ca1b98690c5cc0",
       "url_field": "reference_url"
     },
     "N10": {
