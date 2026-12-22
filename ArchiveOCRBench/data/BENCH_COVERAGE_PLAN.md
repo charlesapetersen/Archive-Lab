@@ -59,7 +59,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 ## Tier 2 — World's 40 Largest Languages & UN National Languages
 
 - **World's 40 Largest Languages:** 36/40 covered.
-- **Other UN-recognized national/official languages (not in Top 40 / Tier 1):** 13/39 covered.
+- **Other UN-recognized national/official languages (not in Top 40 / Tier 1):** 19/39 covered.
 
 ### Remaining Open Top-40 Languages
 
@@ -70,7 +70,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 
 ### Covered Non-Tier-1 UN National Languages
 
-- **Finnish** (Finland) — N88
+- **Finnish** (Finland) — N88, N108
 - **Norwegian** (Norway) — N56
 - **Estonian** (Estonia) — N82
 - **Belarusian** (Belarus) — N76
@@ -81,6 +81,12 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 - **Serbian / Montenegrin / Bosnian** (Serbia, Montenegro, Bosnia and Herzegovina) — N92
 - **Macedonian** (North Macedonia) — N91
 - **Khmer** (Cambodia) — N94
+- **Nepali** (Nepal) — N110
+- **Latvian** (Latvia) — N106
+- **Icelandic** (Iceland) — N98
+- **Slovak** (Slovakia) — N100
+- **Slovenian** (Slovenia) — N104
+- **Irish** (Ireland) — N107
 - **Southern Bantu official (Zulu/Xhosa/Sotho/Tswana)** (South Africa, Lesotho, Botswana) — L17, L57
 - **Welsh (sub-national official UK)** (United Kingdom (Wales)) — N34
 

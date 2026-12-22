@@ -4514,3 +4514,13 @@ normalization and retains Coptic Unicode. See the
 [staging evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-ancient-gurna-stage.md)
 and [pinned CHURRO audit](n109-gurna-coptic-churro-audit.json). The private copies are checksum-verified.
 Reader scores are pending.
+
+## N110 — Nepali documentary handwriting, 1775–1848
+
+Twenty-one National Archives manuscript sides paired with the Heidelberg
+Academy’s named scholarly editions. The body uses original Devanagari,
+with Sanskrit formulae on some pages. Stage from pinned OAI catalogue
+metadata, IIIF canvases and the publisher’s diplomatic HTML. The measured
+target is manuscript writing, excluding editorial apparatus and royal-seal
+placeholders. See the [source and gate record](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-asia-mena-nepalica-stage.md).
+Reader scores are pending.

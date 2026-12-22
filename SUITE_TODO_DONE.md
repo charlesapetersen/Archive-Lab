@@ -25071,3 +25071,6 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 
 - [x] **W52.bench-lang-script-expand-20261222-n105-l71-score — Score the recovered Greek and Middle French PaddleOCR outputs** · §Bench expansion · SHIPPED 2026-12-22 (this commit). Scored 55 frozen pages, with 4.60% mean normalized edit similarity on N105 and 35.05% on L71. Retained the frozen inputs, staged manifests and saved results for reproduction. [Slice record](execution-plans/items/W52.bench-expand-slices/20261222-w52-bench-lang-script-expand-n105-l71-paddle.md).
   <!-- /W52.bench-lang-script-expand-20261222-n105-l71-score -->
+
+- [x] **W52.bench-expand-strata-asia-mena-20261222-n110 — Freeze 21 dated Nepali Devanagari manuscript sides** · §Bench expansion · 2026-12-22. Registered N110 across the manifest, Tier 2 language coverage and World/Eras. Cleared the pinned CHURRO-DS audit, verified both private copies and confirmed the public build withholds source details. Reader scores are pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-asia-mena-nepalica-stage.md).
+  <!-- /W52.bench-expand-strata-asia-mena-20261222-n110 -->

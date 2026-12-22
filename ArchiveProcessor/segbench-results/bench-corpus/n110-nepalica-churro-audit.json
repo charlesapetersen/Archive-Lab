@@ -1,0 +1,85 @@
+{
+  "stratum": "N110",
+  "draw_sha256": "6d75ecba0698ce9efaa0edadb972561f9a12d96e6c3d3d238fda2fd0010e7c62",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 465,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 0,
+  "text_identifier_samples": [],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 210,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 3,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 49140,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "test-00000-of-00003.parquet",
+      188,
+      "dna_0015_0095-1r",
+      "borderline",
+      5,
+      105,
+      0.2659
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      637,
+      "dna_0004_0038-1r",
+      "borderline",
+      6,
+      119,
+      0.2657
+    ]
+  ],
+  "peak_rss_mb": 3191.09,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "nepali_language_records": 0,
+  "script_regex_records": 805,
+  "working_manifest_self_matches": {
+    "image": 21,
+    "truth": 21,
+    "page_id": 21
+  },
+  "pre_admission_manifest_commit": "a839d645813dcb6ccd78c3f9ac13764719ddd991",
+  "audit_source_receipt_sha256": "d096a57f9cd4223eeb557da24b178bc43ebe4dd25fb46f388f9965034ae8f8a5",
+  "heldout_borderline_resolution": [
+    {
+      "example_id": "celestine/7f841dee-0d18-4eef-9966-f13cc9f4589c",
+      "language": "French",
+      "script": "Latin"
+    },
+    {
+      "example_id": "fcr/Kokkolan_1867-1867_27",
+      "language": "Swedish",
+      "script": "Latin"
+    }
+  ]
+}

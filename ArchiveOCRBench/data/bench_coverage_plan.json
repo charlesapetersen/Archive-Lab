@@ -5136,8 +5136,10 @@
         "script": "Deva",
         "region": "South Asia",
         "tier1_ref": null,
-        "strata": [],
-        "lead": "Open: Madan Puraskar Pustakalaya / Nepali Wikisource",
+        "strata": [
+          "N110"
+        ],
+        "lead": "N110 covers Devanagari administrative correspondence and orders (1775–1848).",
         "priority": false
       },
       {
@@ -6807,6 +6809,17 @@
       "language_id": "cop",
       "language_name": "Coptic",
       "slot_id": "cop-hw-doc-papyri"
+    },
+    "N110": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "ne",
+      "language_name": "Nepali",
+      "script": "Deva",
+      "region": "South Asia",
+      "country": "Nepal",
+      "slot_id": "t2-un-ne-hw-documentary",
+      "modality": "handwriting"
     }
   },
   "updated_date": "2026-12-22"
