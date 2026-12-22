@@ -401,6 +401,15 @@ def run_calamari_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
     _run_logged_runner(runner, pack_dir, res_dir, "calamari-ocr-ext")
 
 
+def run_kraken_ocr_pack(pack_dir: Path, res_dir: Path) -> None:
+    runner = pack_dir / "kraken_ocr_run.py"
+    if not runner.is_file():
+        raise RuntimeError(f"Missing kraken_ocr_run.py in {pack_dir}")
+    revision = "3e6893a0d5eb06273494bfcdb9d3cac6159e0611"
+    _ensure_pip([f"kraken @ git+https://github.com/mittagessen/kraken@{revision}"])
+    _run_logged_runner(runner, pack_dir, res_dir, "kraken-ocr")
+
+
 def run_vllm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
     """Self-contained extension-strata OCR runner (`vllm-ocr-ext`) for empty Colab `/content` runtimes."""
     summary = validate_vllm_ocr_ext_pack(pack_dir)
@@ -1185,6 +1194,8 @@ def main() -> int:
             run_honkoku_ocr_ext_pack(pdir, rdir)
         elif ptype == "calamari-ocr-ext":
             run_calamari_ocr_ext_pack(pdir, rdir)
+        elif ptype == "kraken-ocr":
+            run_kraken_ocr_pack(pdir, rdir)
         elif ptype == "vllm-seg":
             run_vllm_seg_pack(pdir, rdir)
         elif ptype in ("seg-train", "seg-1c1"):

@@ -33,9 +33,10 @@ P, S = pilot.scorer.P, pilot.scorer
 IMAGE_SIDE = 2048
 MINICPM_REVISION = "e25a68a1434d6696b2ed98b4c6ef6746e1c7b405"
 MINICPM_WEIGHTS_SHA256 = "a8a8a3cfc3fc1ef2eebe5ceb456cbfe45d9b04bbb6395ab7f64f375fcf0520ff"
+DATASETS = Path.home() / "Library/Application Support/Archive Suite/ArchiveSuite-Colab/datasets"
 
 
-def panel_pages(panel):
+def panel_pages(panel, datasets=DATASETS):
     if panel == "owner96":
         owner = {row["page"]: row for row in P.rows() if row["page"] not in P.AGREEMENT}
         manifest = json.loads((P.CACHE / "manifest.json").read_text())
@@ -51,14 +52,18 @@ def panel_pages(panel):
                  truth=(P.TRUTH / "truth" / (pid + ".txt")).read_bytes())
             for pid, job in sorted(jobs.items())
         ]
-    jobs = corpus.frozen(corpus.RESULTS / "manifest.jsonl")
-    if len(jobs) != 895 or len({corpus.job_id(row) for row in jobs}) != 895:
-        raise ValueError("expected 895 distinct frozen public pages")
+    jobs = {corpus.job_id(row): row for row in corpus.frozen(corpus.RESULTS / "manifest.jsonl")}
+    staged = datasets / "public895"
+    images = corpus.C.read_jsonl(staged / "public895.jsonl")
+    if len(images) != 895 or len(jobs) != 895 or {row["id"] for row in images} != jobs.keys():
+        raise ValueError("expected exactly one staged image per frozen public page")
+    if any(row["stratum"] != jobs[row["id"]]["stratum"] for row in images):
+        raise ValueError("staged public strata differ from the frozen reference")
     return corpus.run_order([
-        dict(id=corpus.job_id(row), stratum=row["stratum"], group=row["stratum"],
-             sha256=row["image_sha256"], image=Path(row["image"]),
-             truth=Path(row["truth"]).read_bytes())
-        for row in jobs
+        dict(id=row["id"], stratum=row["stratum"], group=row["stratum"], sha256=row["sha256"],
+             image=staged / "images" / Path(row["image"]).name,
+             truth=Path(jobs[row["id"]]["truth"]).read_bytes())
+        for row in images
     ])
 
 
@@ -154,11 +159,12 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--minutes", type=float)
+    parser.add_argument("--datasets", type=Path, default=DATASETS)
     parser.add_argument("--audit-inputs", action="store_true")
     args = parser.parse_args()
     if (args.limit is not None and args.limit < 1) or (args.minutes is not None and args.minutes <= 0):
         parser.error("limit and minutes must be positive")
-    jobs = panel_pages(args.panel)
+    jobs = panel_pages(args.panel, args.datasets)
     if args.audit_inputs:
         if any(P.digest(job["image"].read_bytes()) != job["sha256"] for job in jobs):
             raise ValueError("image digest differs from frozen manifest")
