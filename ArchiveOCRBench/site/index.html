@@ -59164,6 +59164,27 @@ true,
 "report":"bench-corpus/ext-mc72-paddle-r100-20261221-l71.md"
 },
 {
+"stratum":"L73",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":34,
+"with_text":34,
+"nes":0.5255177615799891,
+"word_f1":0.3332398106595995,
+"chars_read":29863,
+"truth_chars":48200,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.4708732535414744,
+0.5811800804395488
+],
+"word_f1_ci95":[
+0.30071459928475336,
+0.366173786000736
+]
+},
+{
 "stratum":"L74",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -59203,6 +59224,69 @@ true,
 "word_f1_ci95":[
 0.008575493903436577,
 0.027458368317672045
+]
+},
+{
+"stratum":"L76",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":40,
+"with_text":40,
+"nes":0.788481843862493,
+"word_f1":0.4452071280105179,
+"chars_read":44456,
+"truth_chars":56673,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.7725484733061988,
+0.8027344825957341
+],
+"word_f1_ci95":[
+0.4257194084041003,
+0.4644407179424954
+]
+},
+{
+"stratum":"L77",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":20,
+"with_text":20,
+"nes":0.3027232155119776,
+"word_f1":0.14051550046478847,
+"chars_read":7477,
+"truth_chars":20940,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.2524655466649304,
+0.3557132836132199
+],
+"word_f1_ci95":[
+0.10463458042267364,
+0.1820898304288942
+]
+},
+{
+"stratum":"L77",
+"reader":"PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
+"setting":"Card prompt OCR:, temperature 0",
+"pages":20,
+"with_text":18,
+"nes":0.6029100390395685,
+"word_f1":0.44291876449911893,
+"chars_read":14967,
+"truth_chars":20940,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.4987399614847254,
+0.6842211807732905
+],
+"word_f1_ci95":[
+0.3630381603827263,
+0.5093022666576055
 ]
 },
 {
@@ -59588,6 +59672,27 @@ true,
 },
 {
 "stratum":"N104",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":23,
+"with_text":23,
+"nes":0.8322949557473498,
+"word_f1":0.8295909535713173,
+"chars_read":30385,
+"truth_chars":35231,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.7979969053899856,
+0.8665068677766589
+],
+"word_f1_ci95":[
+0.8097485996357421,
+0.849805912755589
+]
+},
+{
+"stratum":"N104",
 "reader":"OvisOCR3 (Colab T4)",
 "setting":"ovisocr3 vLLM T4-hm",
 "pages":23,
@@ -59682,6 +59787,27 @@ true,
 "word_f1_ci95":[
 0.3416826440492149,
 0.564618717208039
+]
+},
+{
+"stratum":"N108",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":40,
+"with_text":40,
+"nes":0.12158975938884002,
+"word_f1":0.012624501139884689,
+"chars_read":10123,
+"truth_chars":67343,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.10740111671045913,
+0.1358320692295108
+],
+"word_f1_ci95":[
+0.009512581674457832,
+0.01597864771131891
 ]
 },
 {
@@ -59966,6 +60092,27 @@ true,
 "non_cap_word_f1":0.7821471768073924,
 "wall_seconds":120.83,
 "report":"bench-corpus/ext-b6-spec-emem-indic-20261217.md"
+},
+{
+"stratum":"N111",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":40,
+"with_text":40,
+"nes":0.24139977074533667,
+"word_f1":0.1297349599664267,
+"chars_read":31106,
+"truth_chars":121777,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.21119163520642972,
+0.27326429035035626
+],
+"word_f1_ci95":[
+0.11319416467680472,
+0.14657853562772996
+]
 },
 {
 "stratum":"N12",
@@ -114137,7 +114284,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-verified",
 "gt_tier":"Tier 1",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"west_europe_americas",
 "region_label":"Western Europe & Americas",
 "era":"1000_1500",
@@ -114160,16 +114307,51 @@ true,
 "x":506.68,
 "y":115.83,
 "best_cloud":null,
-"best_local":null,
-"best_app_local":null,
+"best_local":{
+"nes":52.55,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":52.55,
+"answered_pages":34,
+"refused_pages":0,
+"pages_scored":34,
+"completion":1.0,
+"metric":"strict"
+},
+"best_app_local":{
+"nes":52.55,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":52.55,
+"answered_pages":34,
+"refused_pages":0,
+"pages_scored":34,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":52.55,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":52.55,
+"answered_pages":34,
+"refused_pages":0,
+"pages_scored":34,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Thirty-four clean 15c Italian vernacular manuscript pages (1,062 lines, 48,200 chars) across 5 non-canonical codices (Cambridge Harvard Typ 316, Oxford Bodleian Canon. Ital. 260, Oxford Bodleian Digby 94, Rouen Ms. Leber 1158, Firenze BNCF Palatino 343; canonical Petrarch BnF it. 1019 and 16c epistolary BnF it. 1729 excluded) from HTRogene/italian @ 617dd9f2 (Biblissima+ HTRog\u00e8ne; CC BY 4.0). Strictly MainZone ALTO-XML .chocomufin.xml ground truth, NFC-normalized; 0 PUA, 0 editorial markers, 0 control chars. Fills it-hw-mercantesca-14c-15c in Tier 1.a (distinct from E21 HTRomance). Not in CHURRO-DS (0/99,491 exact image SHA-256 hits, 0/1,871 passage hits, 0/79,560 held-out dev/test perceptual matches); CHURRO-3B is eligible.",
 "source_links":[
 {
@@ -114457,7 +114639,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-verified",
 "gt_tier":"Tier 1",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"south_america",
 "region_label":"South America",
 "era":"1750_1900",
@@ -114480,16 +114662,51 @@ true,
 "x":286.55,
 "y":234.06,
 "best_cloud":null,
-"best_local":null,
-"best_app_local":null,
+"best_local":{
+"nes":78.85,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":78.85,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
+"best_app_local":{
+"nes":78.85,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":78.85,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":78.85,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":78.85,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"awaiting_cloud",
 "note":"Forty individual folio sides from Real Biblioteca II/2923, paired with the scholarly Colecci\u00f3n Mutis edition. Sealed holdout.",
 "source_links":[
 {
@@ -115159,7 +115376,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-verified",
 "gt_tier":"Tier 1",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"west_europe_americas",
 "region_label":"Western Europe & Americas",
 "era":"1500_1750",
@@ -115182,16 +115399,63 @@ true,
 "x":475.49,
 "y":89.97,
 "best_cloud":null,
-"best_local":null,
-"best_app_local":null,
+"best_local":{
+"nes":60.29,
+"reader":"PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":60.29,
+"answered_pages":18,
+"refused_pages":0,
+"pages_scored":20,
+"completion":0.9,
+"metric":"strict"
+},
+"best_app_local":{
+"nes":30.27,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":30.27,
+"answered_pages":20,
+"refused_pages":0,
+"pages_scored":20,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":30.27,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":30.27,
+"answered_pages":20,
+"refused_pages":0,
+"pages_scored":20,
+"completion":1.0,
+"metric":"strict"
+},
+{
+"nes":60.29,
+"reader":"PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":60.29,
+"answered_pages":18,
+"refused_pages":0,
+"pages_scored":20,
+"completion":0.9,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Twenty separate archival petitions with independently reviewed original-spelling transcriptions.",
 "source_links":[
 {
@@ -140119,7 +140383,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-verified",
 "gt_tier":"Tier 1",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"northern_europe",
 "region_label":"Northern Europe",
 "era":"1500_1750",
@@ -140142,16 +140406,51 @@ true,
 "x":530.25,
 "y":63.51,
 "best_cloud":null,
-"best_local":null,
-"best_app_local":null,
+"best_local":{
+"nes":12.16,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":12.16,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
+"best_app_local":{
+"nes":12.16,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":12.16,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":12.16,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":12.16,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Forty manuscript folio sides paired with a named scholarly diplomatic edition. The score target is the body text in historical Finnish.",
 "source_links":[
 {
@@ -140813,7 +141112,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-verified",
 "gt_tier":"Tier 1",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"central_eastern_europe",
 "region_label":"Central & Eastern Europe",
 "era":"1750_1900",
@@ -140836,16 +141135,51 @@ true,
 "x":515.59,
 "y":109.78,
 "best_cloud":null,
-"best_local":null,
-"best_app_local":null,
+"best_local":{
+"nes":24.14,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":24.14,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
+"best_app_local":{
+"nes":24.14,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":24.14,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":24.14,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":24.14,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Forty manuscript pages paired with a scholarly diplomatic transcription. Paragraph headings follow the edition's reading order.",
 "source_links":[
 {
@@ -141443,6 +141777,18 @@ true,
 "scope":"stratum",
 "parent_stratum":null,
 "nes_strict":98.28,
+"answered_pages":23,
+"refused_pages":0,
+"pages_scored":23,
+"completion":1.0,
+"metric":"strict"
+},
+{
+"nes":83.23,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":83.23,
 "answered_pages":23,
 "refused_pages":0,
 "pages_scored":23,
@@ -142803,9 +143149,9 @@ true,
 "local_ready":62,
 "open_ready":19,
 "cloud_leads":55,
-"both_struggle":50,
+"both_struggle":54,
 "awaiting_local":3,
-"awaiting_cloud":0
+"awaiting_cloud":1
 }
 },
 "coverage_progress":{
@@ -142860,7 +143206,7 @@ true,
 "gemini_scored":163,
 "codex_sol_scored":51,
 "claude_scored":0,
-"local_any_scored":166
+"local_any_scored":171
 },
 "tier1":{
 "summary":{
@@ -143232,12 +143578,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":2,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"frozen_unscored"
+"best_local_nes":0.6029,
+"best_local_reader":"PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
+"verdict":"both_struggle"
 }
 ],
 "lead":"Folger / Early Modern Manuscripts Online (EMMO) / Bess of Hardwick Letters",
@@ -143293,7 +143639,7 @@ true,
 "codex_sol_scored":11,
 "claude_scored":0,
 "cloud_scored":13,
-"local_scored":13,
+"local_scored":14,
 "best_gemini_nes":0.9975,
 "best_cloud_nes":0.9985,
 "best_local_nes":0.9688
@@ -144289,12 +144635,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"frozen_unscored"
+"best_local_nes":0.5255,
+"best_local_reader":"Apple Vision",
+"verdict":"both_struggle"
 }
 ],
 "lead":"Archivio di Stato di Firenze / HTRomance / Zenodo",
@@ -144349,7 +144695,7 @@ true,
 "codex_sol_scored":0,
 "claude_scored":0,
 "cloud_scored":2,
-"local_scored":2,
+"local_scored":3,
 "best_gemini_nes":0.9791,
 "best_cloud_nes":0.9791,
 "best_local_nes":0.9721
@@ -150095,7 +150441,7 @@ true,
 "codex_sol_scored":11,
 "claude_scored":0,
 "cloud_scored":13,
-"local_scored":13,
+"local_scored":14,
 "best_cloud_nes":0.9985,
 "best_local_nes":0.9688
 },
@@ -150717,7 +151063,7 @@ true,
 "codex_sol_scored":0,
 "claude_scored":0,
 "cloud_scored":2,
-"local_scored":2,
+"local_scored":3,
 "best_cloud_nes":0.9791,
 "best_local_nes":0.9721
 },
@@ -151124,7 +151470,7 @@ true,
 "codex_sol_scored":0,
 "claude_scored":0,
 "cloud_scored":1,
-"local_scored":1,
+"local_scored":2,
 "best_gemini_nes":0.987,
 "best_cloud_nes":0.987,
 "best_local_nes":0.9934
@@ -151459,7 +151805,7 @@ true,
 "codex_sol_scored":0,
 "claude_scored":0,
 "cloud_scored":0,
-"local_scored":1,
+"local_scored":2,
 "best_gemini_nes":null,
 "best_cloud_nes":null,
 "best_local_nes":0.9828
@@ -152751,12 +153097,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"frozen_unscored"
+"best_local_nes":0.7885,
+"best_local_reader":"Apple Vision",
+"verdict":"awaiting_cloud"
 },
 {
 "stratum":"L74",
