@@ -125,7 +125,9 @@ def stage(transcript: Path, scans: Path, output: Path) -> list[dict]:
         "contamination": (
             "The SKS edition and Uusitalo's dissertation make this transcription public. "
             "Opaque pretraining exposure is unknown. Exclude any reader trained on the same facsimiles "
-            "or diplomatic witness. The pinned CHURRO-DS audit is recorded alongside the draw."
+            "or diplomatic witness. Exclude the National Archives of Finland Multicentury PP-OCRv6 "
+            "and Multicentury TrOCR models until title-level training inventories establish separation. "
+            "The pinned CHURRO-DS audit is recorded alongside the draw."
         ),
     }, image_checks={"min_side": 800, "portrait": True})
 

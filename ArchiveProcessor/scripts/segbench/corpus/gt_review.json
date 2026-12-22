@@ -192,9 +192,9 @@
     "l73_it_htrogene_mercantesca.py": "dd09c659358a68a5c296fcc9d1ab92cda9c6e2788bfd8676cff806a917fb9fc2",
     "n106_lv_senie_agricultural_print.py": "e0a7344c8256732b9c38a3beb90a18a1d55b7caf9cf30e538fec35cfb517b696",
     "n107_gaelic_journal.py": "8fde4de9e2e0cf8568df32191320f0d1cb0f3b8850028629dc938a03001b1d67",
-    "n108_fi_aitolahti.py": "e6eacb053cf7770077e00a04d05297329387575882981608a720d937eed65a41"
+    "n108_fi_aitolahti.py": "422e2d46666e2710b92d5dbf129a36cac06490f136612a03ec79e3f675ef1b58"
   },
-  "readme_sha256": "bdd53750f61b399cdc5525e41e4ed500c3b854b1196667d04605547628ba42c2",
+  "readme_sha256": "3d2ea459a7a8fd84705593e769779e599d27932781aff20ba9de7718a0392823",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1675,6 +1675,14 @@
       "publisher_work": "https://hdl.handle.net/10032/tm-a3-f7",
       "review_evidence": "20 Dutch manuscript pages from 20 letters (1662–1672; 527 lines, 23,349 characters). The INT credits document diplomatic volunteer transcription and correction. The project lead describes a separate expert correction group. The pinned original ZIP provides page-specific TEI sourceID; each original INT JPEG matches its delivered scan ID and receipt digest. Extraction retains published surface words, line breaks and punctuation and omits explicitly tagged expansions. Comparison passed the Brieven als Buit inventory and Brieven als Buit-2 passage screen. The CHURRO-DS audit and specialist exclusions are documented in the Gekaapte Brieven slice note.",
       "sha256": "135b95234e121f359038a02273077ebb296218b3ae8a8605cdb6b69576a037ba",
+      "url_field": "reference_url"
+    },
+    "N108": {
+      "gt_origin": "external-human-verified",
+      "host": "editiot.finlit.fi",
+      "publisher": "Finnish Literature Society (SKS), Codex Aitolahti digital edition by Harri Uusitalo.",
+      "review_evidence": "Named scholarly diplomatic edition based on the editor's 2019 philological dissertation. Publisher TEI SHA-256 and page marker facsimile links are pinned. The deterministic draw uses 40 complete folio sides and reproduces their image and extracted body-text hashes. The pinned overlap receipt and slice record document admission and specialist eligibility. Exclude the National Archives of Finland Multicentury PP-OCRv6 and Multicentury TrOCR models pending title-level inventory separation.",
+      "sha256": "004a315d16ffe428688367f7d7bd7eb4d8174d7103da81c5551d4dc89871fab2",
       "url_field": "reference_url"
     }
   }

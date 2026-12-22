@@ -4490,3 +4490,16 @@ documents pairing, source provenance, rights and the admission checks.
 Twenty full-resolution publisher JPEGs from separate Gekaapte Brieven letters. The Dutch Language Institute's Gekaapte Brieven v1.0 edition contains diplomatic TEI from Nicoline van der Sijs's Meertens Institute project, with volunteer transcription and expert correction. Level-0 scan identities pair the published TEI pages and full-resolution images. The extractor preserves published surface text and line breaks and omits explicitly marked editorial expansions. Tier 1 external human ground truth. The TEI release prohibits redistribution. Both images and references stay in the private sealed pack. Exclude specialist models trained on the Dutch Prize Papers.
 
 Reproduction: run `l75_nl_gekaapte_brieven.py` against the pinned publisher ZIP and scan receipts. See the [source and overlap audit](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-depth-l75-gekaapte.md).
+
+### N108 — Early modern Finnish legal handwriting (1640s)
+
+Forty original JPEG facsimiles of Codex Aitolahti, paired with Harri Uusitalo's
+diplomatic TEI edition from the Finnish Literature Society (Tier 1).
+The reference covers the Finnish body lines and preserves the edition's spelling
+and line breaks. Both the scans and reference text are private evaluation inputs.
+Exclude the National Archives of Finland Multicentury PP-OCRv6 and Multicentury
+TrOCR models until a title-level training inventory rules out this witness.
+
+The [slice record](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-europe-diaspora-n108-finnish-aitolahti.md)
+documents the edition, page selection and eligibility for scoring. The
+[pinned CHURRO-DS receipt](n108-finnish-aitolahti-churro-audit.json) covers the frozen draw.
