@@ -1408,6 +1408,22 @@ const DATA = {
 "prior_ocr_truth":false
 },
 {
+"id":"minicpm-ocr-1.0-mlx-bf16",
+"name":"MiniCPM-OCR 1.0 BF16 (Mac MLX)",
+"panel":"mac",
+"pair":null,
+"std":0.0,
+"batch":null,
+"free_cluster":false,
+"machine":"Apple M3 Pro, 18 GB",
+"hw":{
+"seconds":8.295,
+"peak_gb":3.712,
+"peak_max_gb":3.713
+},
+"prior_ocr_truth":false
+},
+{
 "id":"qwen3.6-27b-farmshare",
 "name":"Qwen3.6 27B fp8 (FarmShare)",
 "panel":"farmshare",
@@ -3161,6 +3177,11 @@ const DATA = {
 96,
 96
 ],
+"minicpm-ocr-1.0-mlx-bf16":[
+90.5,
+95,
+96
+],
 "qwen3.6-27b-farmshare":[
 94.83,
 96,
@@ -3862,6 +3883,11 @@ const DATA = {
 "ocria-1-q8-gguf":[
 88.44,
 50,
+50
+],
+"minicpm-ocr-1.0-mlx-bf16":[
+94.72,
+49,
 50
 ],
 "qwen3.6-27b-farmshare":[
@@ -4797,6 +4823,11 @@ const DATA = {
 28,
 28
 ],
+"minicpm-ocr-1.0-mlx-bf16":[
+87.25,
+28,
+28
+],
 "qwen3.6-27b-farmshare":[
 92.96,
 28,
@@ -5727,6 +5758,11 @@ const DATA = {
 ],
 "ocria-1-q8-gguf":[
 87.06,
+16,
+16
+],
+"minicpm-ocr-1.0-mlx-bf16":[
+84.57,
 16,
 16
 ],
@@ -44417,6 +44453,14 @@ true,
 "script":"Latn",
 "era":"1945",
 "kind":"Printed bilingual dictionary",
+"pages":40
+},
+{
+"stratum":"L76",
+"language":"Muisca / Spanish",
+"script":"Latn",
+"era":"1700s",
+"kind":"Handwritten bilingual dictionary",
 "pages":40
 },
 {
@@ -113463,6 +113507,218 @@ true,
 "sample_image_url":null
 },
 {
+"id":"L76",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"south_america",
+"region_label":"South America",
+"era":"1750_1900",
+"era_label":"1750\u20131900 (18th\u201319th c.)",
+"period_detail":"18th century",
+"script":"Latin",
+"languages":"Muisca / Spanish",
+"kind":"Handwritten bilingual dictionary",
+"medium":"handwriting",
+"medium_label":"Handwriting",
+"pages":40,
+"countries":[
+"CO"
+],
+"place":"Bogot\u00e1 region, Colombia",
+"place_precision":"regional_anchor",
+"place_basis":"Regional anchor for historical Muisca in the New Kingdom of Granada. Real Biblioteca II/2923 is an eighteenth-century copy of a bilingual vocabulary titled Vocabulario Mosco, 1612, with no identified place of copying. The scans are held in Madrid.",
+"lon":-74.08175,
+"lat":4.60971,
+"x":286.55,
+"y":234.06,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"Forty individual folio sides from Real Biblioteca II/2923, paired with the scholarly Colecci\u00f3n Mutis edition. Sealed holdout.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://rbdigital.realbiblioteca.es/s/realbiblioteca/item/15104"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_7v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_8r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_8v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_9r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_9v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_10r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_10v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_11r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_11v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_12r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_12v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_13r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_13v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_14r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_14v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_15r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_15v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_16r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_16v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_17r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_17v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_18r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_18v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_19r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_19v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_20r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_20v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_21r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_21v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_22r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_22v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_23r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_23v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_24r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_24v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_25r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_25v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_26r"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_26v"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://coleccionmutis.cubun.org/Manuscrito_2923_BPRM/fol_27r"
+}
+],
+"licences":[
+"Patrimonio Nacional, Real Biblioteca Digital terms of use. Colecci\u00f3n Mutis transcription. Sealed scholarly evaluation."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
 "id":"L74",
 "corpus":"extension",
 "gt_origin":"external-human-verified",
@@ -140441,11 +140697,11 @@ true,
 }
 ],
 "summary":{
-"captured_strata":191,
-"captured_pages":6736,
+"captured_strata":192,
+"captured_pages":6776,
 "frozen_pages":895,
-"extension_pages":5846,
-"total_pages":6741,
+"extension_pages":5886,
+"total_pages":6781,
 "local_ready":61,
 "open_ready":19,
 "cloud_leads":52,
@@ -140500,9 +140756,9 @@ true,
 }
 },
 "totals":{
-"live_strata":188,
+"live_strata":189,
 "base_strata":15,
-"ext_strata":173,
+"ext_strata":174,
 "gemini_scored":163,
 "codex_sol_scored":51,
 "claude_scored":0,
@@ -149717,8 +149973,8 @@ true,
 "North America",
 "Oceania"
 ],
-"strata_count":30,
-"unique_languages":26,
+"strata_count":31,
+"unique_languages":27,
 "unique_language_names":[
 "Balinese",
 "Catalan",
@@ -149734,6 +149990,7 @@ true,
 "Mapudungun",
 "Mauritian Creole",
 "Mota",
+"Muisca",
 "M\u0101ori",
 "NSW Aboriginal dialects",
 "Nahuatl",
@@ -149757,12 +150014,13 @@ true,
 "South Asia",
 "Southeast Asia"
 ],
-"distinct_countries":18,
+"distinct_countries":19,
 "country_names":[
 "Australia",
 "Brazil",
 "Canada",
 "Chile",
+"Colombia",
 "Cura\u00e7ao",
 "French Guiana",
 "Indonesia",
@@ -150316,6 +150574,24 @@ true,
 "verdict":"cloud_leads"
 },
 {
+"stratum":"L76",
+"language":"Muisca",
+"script":"Latn",
+"region":"Latin America",
+"country":"Colombia",
+"origin":"ext",
+"pages":40,
+"gemini_nes":null,
+"codex_sol_nes":null,
+"claude_nes":null,
+"local_readers":0,
+"best_cloud_nes":null,
+"best_cloud_reader":null,
+"best_local_nes":null,
+"best_local_reader":null,
+"verdict":"frozen_unscored"
+},
+{
 "stratum":"L74",
 "language":"Papiamentu",
 "script":"Latn",
@@ -150383,11 +150659,12 @@ true,
 },
 {
 "region":"Latin America",
-"strata_count":6,
+"strata_count":7,
 "languages":[
 "French Guianese Creole",
 "Kariri (Kipe\u00e1)",
 "Mapudungun",
+"Muisca",
 "Old Tupi (Tupinamb\u00e1)",
 "Papiamentu",
 "Quechua (Quichua)"
@@ -150395,6 +150672,7 @@ true,
 "countries":[
 "Brazil",
 "Chile",
+"Colombia",
 "Cura\u00e7ao",
 "French Guiana",
 "Peru"
@@ -150496,7 +150774,7 @@ true,
 {
 "script":"Latn",
 "outside_t1_t2":false,
-"strata_count":23,
+"strata_count":24,
 "languages":[
 "Catalan",
 "Classical Nahuatl",
@@ -150510,6 +150788,7 @@ true,
 "Mapudungun",
 "Mauritian Creole",
 "Mota",
+"Muisca",
 "M\u0101ori",
 "NSW Aboriginal dialects",
 "Nahuatl",
@@ -151748,6 +152027,15 @@ true,
 "modality":"handwriting",
 "script":"Latn",
 "note":"15c Italian vernacular treatises, chronicle & narrative MSS (34 pp., 5 non-canonical codices, HTRogene/italian @ 617dd9f2)"
+},
+"L76":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"chb",
+"language_name":"Muisca",
+"script":"Latn",
+"region":"Latin America",
+"country":"Colombia"
 },
 "L74":{
 "tier":"3",
