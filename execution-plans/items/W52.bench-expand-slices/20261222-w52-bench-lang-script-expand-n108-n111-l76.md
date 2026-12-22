@@ -6,4 +6,10 @@ The pack contains 394,826,312 image bytes and uses the pinned model revision `c5
 
 The batch planner passed all 12 tests. Five pack tests passed. The unattended fetch guard stopped the sixth, which exercises a fixture fetch. The collection audit found no additional fully returned active, unscored stratum. The recovered Urdu runner was already reconciled in `7e1b38511`.
 
-The pack is in the private Mac `ArchiveSuite-Colab/packs/` folder. Keep the matching `ArchiveSuiteRehearsal/W52.bench-lang-script-expand-<pack>` work directory for its selected manifest. The Colab lane already had jobs in flight, and the earlier approval requirement for scan transfer is still open. Before submission, recheck the queue and transfer approval, then run the three-page pilot on T4 Standard at priority 3, rank 100. Collect and score only against the full frozen strata. Local staging used zero Colab units and no paid API calls.
+The pack is in the private Mac `ArchiveSuite-Colab/packs/` folder. Keep the matching `ArchiveSuiteRehearsal/W52.bench-lang-script-expand-<pack>` work directory for its selected manifest. At staging, the Colab lane already had jobs in flight and scan transfer approval was pending. Local staging used zero Colab units and no paid API calls.
+
+## Colab submission, 2026-12-22
+
+Reverified all 120 frozen scan and local reference pairs, the pinned candidate configuration, the staged image inventory and one pilot per stratum. The queue had no overlapping PaddleOCR-VL-1.6 job. Submitted private Colab job `20261222-081529576-W52.bench-lang-script-expand-e60e77` on T4 Standard at priority 3, rank 100. The job uses ten-minute snapshots and a 90-minute remote execution limit. At the recorded T4 Standard rate of 1.32 compute units per hour, 90 minutes of execution would use about 1.98 units, plus setup and transfer time. Submission used $0 in paid APIs.
+
+The queue confirmed receipt and the planner recognized all three in-flight comparisons. After the job runs, collect the pilot summary and saved replies, verify coverage against the frozen manifest and score each complete stratum.
