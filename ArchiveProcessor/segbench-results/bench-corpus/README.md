@@ -4345,3 +4345,14 @@ Full pinned CHURRO-DS `cbeaba69` streaming audit ([`l69-fr-cremma19-churro-audit
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l69_fr_cremma19.py --raw <raw_dir> --stage <stage_dir>`.
 
 [Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-depth-l69-fr-cremma19.md).
+## N102 — Cairo Bulaq Press Arabic printed book (1305 AH / 1888 CE)
+
+Twenty-five pure-prose single-page scans (`85` paragraphs/lines, `27,528` chars; native 600 DPI `1,750 × 2,559 px` JPEG q95; `source-pairs.jsonl` SHA-256 `37c5e5275c80dcc39957fd4f68408b546517bd4755cb3c89d56771e75dc1bb9d`, canonical `gt_integrity.draw_digest` `2ddb1358ed9844eef8001606b123334a8e6e3f08c466caa57da535a62c45809e`) from Maḥmūd Ḥamdī al-Falakī's *Natāʾij al-afhām fī taqwīm al-ʿArab qabl al-Islām* (trans. Aḥmad Zakī Bāshā; Cairo: Bulaq Press / al-Maṭbaʿa al-Kubrā al-Amīriyya, 1305 AH / 1888 CE; public-domain Wikimedia Commons PDF, SHA-1 `75a83ba84132f43ee65de0cbdfb02b2a6ce5392b`, `publish_image=false`), paired with Arabic Wikisource ProofreadPage transcriptions (`1` validated level-4 [p. 8] + `24` single-reader proofread level-3; human editors `Mohanad`, `NANöR`, `Mdktb`; Tier 2 `external-human-unreviewed`, CC BY-SA 4.0). Fills the open Tier 1 slot `ar-type-bulaq-movable` (*19c Bulaq / early movable-type Arabic printed book*).
+
+Non-canonical 19th-century Egyptian historical astronomy and pre-Islamic Arab calendrics. Original-script Arabic Unicode (NFC-normalized, `<noinclude>` page numbers/headers/catchwords stripped, zero templates/tags/brackets/tables/Latin letters, zero LLM edits). Visual contact-sheet inspection (`sheet_1.jpg`, `sheet_2.jpg`) confirmed crisp framed Bulaq movable-type Naskh across all 25 pages; excluded pp. 21 and 37 (bottom quire signature marks) and p. 39 (inline `(١)` footnote callout). Byte-for-byte reproducible (`stage-1 == stage-2`).
+
+Full pinned CHURRO-DS `cbeaba69` streaming audit ([`n102-ar-wikisource-bulaq-print-churro-audit.json`](n102-ar-wikisource-bulaq-print-churro-audit.json); 107 shards / 99,491 rows, `2,367` Arabic-language / `3,166` script-regex records, `58,500` held-out dev/test perceptual pairs, peak RSS `2,972.64` MB, `--require-heldout-perceptual`): `0` real Bulaq/Falaki/Ahmad Zaki metadata hits (`5` unrelated bare-`"1305"` hits), `0/1,061` passage hits, `0/99,491` exact image SHA-256 hits (incl. PDF SHA-256), `0/300` intra-draw matches (`33` borderline from shared Bulaq ornamental border), `0` manifest duplicates, and `0/58,500` held-out dev/test perceptual matches (`5` borderline).
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n102_ar_wikisource_bulaq_print.py --pdf <pdf> --raw-json <pages_raw.json> --out <stage_dir>`.
+
+[Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-africa-north-sahel-n102-ar-wikisource-bulaq-freeze.md).

@@ -175,9 +175,10 @@
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l69_fr_cremma19.py": "7b9ca759beaf61b645e8855c123dd5e7ce7989c9bcb649eafe241a6d3d951e10"
+    "l69_fr_cremma19.py": "7b9ca759beaf61b645e8855c123dd5e7ce7989c9bcb649eafe241a6d3d951e10",
+    "n102_ar_wikisource_bulaq_print.py": "b5d621dffaed6660710b282255c05133da4308fd2660859899c38aed7936cdf4"
   },
-  "readme_sha256": "6b6a8b3c6ff3c068422b7f788c1c1ec4398ea44e5580fd1af3ae65f3018a8e22",
+  "readme_sha256": "800572088cdebc4dfc876c514661d427386dc84fd0cd8588a512e4cb606dc0d1",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1548,6 +1549,15 @@
       "publisher": "CREMMA / HTR-United / École nationale des chartes (HTR-United/CREMMA-MSS-19 @ d8f466de72561cd989f957d75a6743c5d8f0a262)",
       "review_evidence": "Twenty-four clean 19c French cursive manuscript pages (18,117 chars; 6 non-canonical collections: Louise Michel trial archive, Boudreau-Tessier, Soeur Marie, Veuillot, Renée Vivien, Louise Trudelle; canonical Sand/Verne/Zola folders excluded). Produced in eScriptorium + Kraken by 4 transcribers (Davoury, Doat, Faure, Humeau) with independent quality control by Thibault Clérice and Alix Chagué (CC BY 4.0). Original archival JPEG bytes preserved untouched; strictly MainZone and MarginTextZone (MainZone before MarginTextZone) extracted from SegmOnto ALTO-XML, NFC-normalized (excluding NumberingZone, StampZone, StampZone:curatorial, QuireMarksZone, GraphicZone). 0 editorial brackets/angle brackets/underscores/superscript carets, 0 PUA, 0 Latin Extended-D, 0 control chars; exact image-to-XML pixel dimensions on 24/24 pages. Visual spot-checks on louise-michel-img142, veuillot-f204 (1 minor upstream typo: 'fut écrire' for 'fut écrite'), trudelle-01R_P1S8P1_003 (minor typos: 'partoout', missing 'à'), and rviven-f28 confirmed authentic legible cursive matching GT. Full pinned CHURRO-DS cbeaba69 audit (l69-fr-cremma19-churro-audit.json, pre-finalization draw_digest 4287a647...; identical image/text bytes; 107 shards / 99,491 rows, 18,275 French records, peak RSS 3,254.53 MB, --require-heldout-perceptual): 67 metadata cremma-mss-19/* hits and 23/24 exact image_byte_sha256 hits in train-00054-of-00101, 0 passage hits, 0/276 intra-draw matches (0 borderline), 0 manifest duplicates, 0/56,160 held-out dev/test perceptual matches (1 borderline). Exclude CHURRO-3B and any CHURRO-DS-trained or CREMMA-MSS-19-trained models.",
       "sha256": "34f20019adc26abec07f0b736520c03f2ec13deb4e6f6fee6441b16d51735097",
+      "url_field": "reference_url"
+    },
+    "N102": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ar.wikisource.org",
+      "publisher": "Arabic Wikisource (ProofreadPage quality level 4 validated [p.8] and level 3 single-reader proofread [24 pages], CC BY-SA 4.0; human proofreaders Mohanad, NANöR, Mdktb) paired with public-domain 1305 AH / 1888 CE Cairo Bulaq Press scans from Wikimedia Commons",
+      "publisher_work": "https://ar.wikisource.org/wiki/فهرس:نتائج_الأفهام_في_تقويم_العرب_قبل_الإسلام_(1305_هـ)_-محمود_باشا_الفلكي،_ترجمة-أحمد_زكي_أفندي.pdf",
+      "review_evidence": "Twenty-five pure-prose single-page scans (85 paragraphs/lines, 27,528 chars; native 600 DPI 1,750x2,559 px JPEG q95) from Maḥmūd Ḥamdī al-Falakī's Natāʾij al-afhām fī taqwīm al-ʿArab qabl al-Islām (trans. Aḥmad Zakī Bāshā; Cairo: Bulaq Press, 1305 AH / 1888 CE; Commons PDF SHA-1 75a83ba84132f43ee65de0cbdfb02b2a6ce5392b). Visual contact-sheet inspection (sheet_1.jpg, sheet_2.jpg) confirmed crisp framed movable-type Naskh printing across all 25 pages; excluded pp. 21 and 37 (bottom quire signature marks) and p. 39 (inline footnote callout). Zero templates, zero HTML tags, zero brackets, zero tables, zero Latin letters; NFC-normalized verbatim body text with <noinclude> headers/page numbers/catchwords excluded. Byte-for-byte reproducible (stage-1 == stage-2, source-pairs.jsonl SHA-256 37c5e5275c80dcc39957fd4f68408b546517bd4755cb3c89d56771e75dc1bb9d). Full pinned CHURRO-DS cbeaba69 audit (n102-ar-wikisource-bulaq-print-churro-audit.json; 107 shards / 99,491 rows, 2,367 Arabic-language / 3,166 script-regex records, 58,500 held-out dev/test perceptual pairs, peak RSS 2,972.64 MB): 0 real Bulaq/Falaki/Ahmad Zaki metadata hits (5 unrelated bare-'1305' hits), 0/1,061 passage hits, 0/99,491 exact image SHA-256 hits (incl. PDF SHA-256), 0/300 intra-draw matches (33 borderline from shared Bulaq frame border), 0 manifest duplicates, and 0/58,500 held-out perceptual matches (5 borderline). Fills open Tier 1 slot ar-type-bulaq-movable.",
+      "sha256": "2ddb1358ed9844eef8001606b123334a8e6e3f08c466caa57da535a62c45809e",
       "url_field": "reference_url"
     }
   }
