@@ -58171,6 +58171,27 @@
     "report": "bench-corpus/ext-mc72-paddle-r100-20261221-l71.md"
    },
    {
+    "stratum": "L74",
+    "reader": "Apple Vision",
+    "setting": "Automatic language (macOS 27.2.1)",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.9438378998331988,
+    "word_f1": 0.847678276417882,
+    "chars_read": 41246,
+    "truth_chars": 45385,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9412093489538101,
+     0.9464487501090628
+    ],
+    "word_f1_ci95": [
+     0.8338705117627729,
+     0.8621818391214667
+    ]
+   },
+   {
     "stratum": "L75",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -113655,7 +113676,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "caribbean",
      "region_label": "Caribbean",
      "era": "1900_present",
@@ -113678,16 +113699,51 @@
      "x": 301.17,
      "y": 211.32,
      "best_cloud": null,
-     "best_local": null,
-     "best_app_local": null,
+     "best_local": {
+      "nes": 94.38,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 94.38,
+      "answered_pages": 40,
+      "refused_pages": 0,
+      "pages_scored": 40,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "best_app_local": {
+      "nes": 94.38,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 94.38,
+      "answered_pages": 40,
+      "refused_pages": 0,
+      "pages_scored": 40,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 94.38,
+        "reader": "Apple Vision",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 94.38,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "local_ready",
      "note": "Forty consecutive dictionary pages, printed pp. 14\u201353, from G. P. Jansen\u2019s first edition (Willemstad, Cura\u00e7ao, 1945). Native scan JPEGs paired with DBNL\u2019s human-transcribed and reviewed diplomatic TEI, preserving historical Papiamentu and Dutch spellings. Sealed holdout.",
      "source_links": [
       {
@@ -141751,7 +141807,7 @@
     "frozen_pages": 895,
     "extension_pages": 6073,
     "total_pages": 6968,
-    "local_ready": 61,
+    "local_ready": 62,
     "open_ready": 19,
     "cloud_leads": 55,
     "both_struggle": 50,
@@ -141811,7 +141867,7 @@
     "gemini_scored": 163,
     "codex_sol_scored": 51,
     "claude_scored": 0,
-    "local_any_scored": 165
+    "local_any_scored": 166
    },
    "tier1": {
     "summary": {
@@ -151720,12 +151776,12 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 0,
+      "local_readers": 1,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": null,
-      "best_local_reader": null,
-      "verdict": "frozen_unscored"
+      "best_local_nes": 0.9438,
+      "best_local_reader": "Apple Vision",
+      "verdict": "local_ready"
      }
     ],
     "by_region": [
