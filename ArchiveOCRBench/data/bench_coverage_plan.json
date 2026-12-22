@@ -516,8 +516,10 @@
             "format_note": "manuscript codex",
             "script": "Latn",
             "period": "1250–1490",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L71"
+            ],
+            "status_hint": "covered",
             "lead": "HTR-United (CREMMA Medieval / Catmus) / Gallica + TEI editions",
             "notes": "Core medieval French vernacular bookhand."
           },
@@ -6686,6 +6688,14 @@
       "language_id": "fr",
       "language_name": "French",
       "slot_id": "fr-hw-19c-cursive"
+    },
+    "L71": {
+      "tier": "1.a",
+      "language": "fr",
+      "slot_id": "fr-hw-medieval",
+      "modality": "handwriting",
+      "script": "Latn",
+      "note": "15c Middle French vernacular manuscripts (33 pp., 7 non-canonical BnF codices, Gallicorpora/HTR-MSS-15e-Siecle @ 707a106f)"
     }
   },
   "updated_date": "2026-12-21"
