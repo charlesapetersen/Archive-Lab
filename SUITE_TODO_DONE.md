@@ -25111,3 +25111,4 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 
 - 2026-12-22 — **W52.bench-lang-script-expand** slice (stays `[ ]`): staged and verified 120 pages across N108 Finnish legal handwriting, N111 Slovenian technical handwriting and L76 Muisca–Spanish manuscript vocabulary for a first PaddleOCR-VL-1.6 comparison. Three pilots, zero Colab units and $0 API. Submission and scoring are pending.
   <!-- /W52.bench-lang-script-expand -->
+- 2026-12-22 — **W52.bench-expand-strata-europe-diaspora** verified 113 catalogue links between Latvian Swiss-exile originals and scholarly transcripts. The sampled edition leaves page boundaries unresolved. Recorded a diary archive with file-level review flags and the Estonian training and provenance limits. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-europe-diaspora-latvian-letters-and-diaries.md).
