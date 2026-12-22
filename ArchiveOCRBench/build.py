@@ -2620,6 +2620,7 @@ def build_world_era(built: dict) -> dict:
         "L71": ("west_europe_americas", "1000_1500", "1400–1499", "Latin", "French", "Handwritten 15c Middle French vernacular manuscripts", "extension", "Thirty-three clean 15c Middle French vernacular manuscript pages (2,654 lines, 100,557 chars) across 7 non-canonical BnF Gallica codices from Gallicorpora/HTR-MSS-15e-Siecle @ 707a106f (GitHub LICENSE CC0-1.0, htr-united.yml CC BY 4.0; canonical Christine de Pizan, Chrétien de Troyes/Aimon de Varennes, and 16c Guillaume Budé excluded). Strictly MainZone ALTO-XML .chocomufin.xml ground truth preserving diplomatic medieval orthography and scribal abbreviations; 0 editorial/deletion brackets, 0 PUA, 0 control chars. Fills fr-hw-medieval in Tier 1.a. 33/33 exact image_byte_sha256 hits appear strictly in CHURRO-DS train-00056-of-00101 (0/77,220 held-out dev/test perceptual matches); exclude CHURRO-3B, CHURRO-DS-trained models, and Gallicorpora HTR-MSS-15e-Siecle-trained models."),
         "L72": ("caribbean", "1900_present", "1907", "Latin", "English (with French, Spanish & Taíno terms)", "Printed historical monograph", "extension", "All 40 consecutive ProofreadPage q4-validated pages (DjVu leaves 27–66, printed pp. 19–58, Chapters I–VI opening; 77,379 chars) from Jacques Nicolas Léger's Haiti: Her History and Her Detractors (New York & Washington: Neale Publishing Co., 1907; Wikimedia Commons public-domain DjVu), paired with pinned q4 ProofreadPage revisions on English Wikisource (en.wikisource.org, CC BY-SA 4.0). First Haiti stratum in ArchiveOCRBench (caribbean, HT). Tier 1 (external-human-verified, 40/40 q4 independently validated). Preserves original spellings, diacritics, quotation marks, and page-boundary hyphenated fragments verbatim; footnotes appended in source order. Not in CHURRO-DS."),
         "L73": ("west_europe_americas", "1000_1500", "1400–1499", "Latin", "Italian", "Handwritten 15c Italian vernacular manuscripts", "extension", "Thirty-four clean 15c Italian vernacular manuscript pages (1,062 lines, 48,200 chars) across 5 non-canonical codices (Cambridge Harvard Typ 316, Oxford Bodleian Canon. Ital. 260, Oxford Bodleian Digby 94, Rouen Ms. Leber 1158, Firenze BNCF Palatino 343; canonical Petrarch BnF it. 1019 and 16c epistolary BnF it. 1729 excluded) from HTRogene/italian @ 617dd9f2 (Biblissima+ HTRogène; CC BY 4.0). Strictly MainZone ALTO-XML .chocomufin.xml ground truth, NFC-normalized; 0 PUA, 0 editorial markers, 0 control chars. Fills it-hw-mercantesca-14c-15c in Tier 1.a (distinct from E21 HTRomance). Not in CHURRO-DS (0/99,491 exact image SHA-256 hits, 0/1,871 passage hits, 0/79,560 held-out dev/test perceptual matches); CHURRO-3B is eligible."),
+        "L78": ("west_europe_americas", "1900_present", "1972", "Latin", "St. Lawrence Island Yupik", "Illustrated elementary print", "extension", "Twenty-two original print pages paired with the publisher’s scholarly edition. The pages contain sparse captions and illustrations."),
         "L76": ("south_america", "1750_1900", "18th century", "Latin", "Muisca / Spanish", "Handwritten bilingual dictionary", "extension", "Forty individual folio sides from Real Biblioteca II/2923, paired with the scholarly Colección Mutis edition. Sealed holdout."),
         "L74": ("caribbean", "1900_present", "1945", "Latin", "Papiamentu / Dutch", "Printed bilingual dictionary", "extension", "Forty consecutive dictionary pages, printed pp. 14–53, from G. P. Jansen’s first edition (Willemstad, Curaçao, 1945). Native scan JPEGs paired with DBNL’s human-transcribed and reviewed diplomatic TEI, preserving historical Papiamentu and Dutch spellings. Sealed holdout."),
         "L75": ("west_europe_americas", "1500_1750", "1662–1672", "Latin", "Dutch", "Handwritten letters", "extension", "Twenty pages from separate Dutch letters with independently reviewed diplomatic transcriptions."),
@@ -3115,6 +3116,7 @@ def build_world_era(built: dict) -> dict:
         "L74": ["CW"],
         "L75": ["GB"],
         "L76": ["CO"],
+        "L78": ["US"],
         "L77": ["GB"],
         "N102": ["EG"],
     }
@@ -3173,6 +3175,7 @@ def build_world_era(built: dict) -> dict:
         "N33": "print", "N34": "print", "N35": "handwriting", "N37": "handwriting",
         "N113": "handwriting",
         "N112": "handwriting",
+        "L78": "print",
         "N109": "handwriting",
         "N110": "handwriting",
         "N111": "handwriting",

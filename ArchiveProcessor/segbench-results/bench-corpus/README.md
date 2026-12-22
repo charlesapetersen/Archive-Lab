@@ -4565,3 +4565,14 @@ preserves the edition’s spelling. Keep scans and text private. Exclude
 Transkribus 19th Century Icelandic (model 51788) while its exact training
 inventory is unavailable, and exclude any model trained on this witness.
 [Source verification and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-europe-diaspora-icelandic-minutes.md)
+
+### L78 — St. Lawrence Island Yupik illustrated print (1972)
+
+The 22 numbered sides of the original Yupik body pair the publisher's PDF scans
+with the page-numbered 2023 archival TEI edition. The full-page images retain the
+illustrations. The reference includes 342 characters across 50 caption words,
+which defines the scope of any reader comparison. Tier 1 scholarly edition.
+The draw is sealed for public display. Reader scores are pending.
+
+[Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-americas-oceania-l78-kulusiinkut.md) ·
+[Overlap receipt](l78-kulusiinkut-churro-audit.json).
