@@ -233,7 +233,7 @@ segment figures conditional on each route's call at unsure gaps.
  "cost":{"usd_1000_list":0,"usd_1000_batch":0,"price_read":null,"source":{"file":"options.md","route":"seg-qwen3.5-2b-8bit/off","attribute":"list $","value":"$0.000"}},
  "time":{"per_unit_s":6.0,"measured":true,"measured_on":"M3 Pro 18 GB, 18 s a seven-page window","source":{"file":"seg-students.md","route":"2B, 8-bit","attribute":"reads about 6 seconds a page","value":"6"}},
  "memory":{"peak_gb":4.4,"measured_on":"M3 Pro 18 GB, MLX peak","source":{"file":"seg-students.md","route":"2B, 8-bit","attribute":"peak GB","value":"4.4"}},
- "caveats":["test-box figures are the shipped 8-bit build on prompt c3 on this Mac (seg-magazine-c3-refit.md); Lincoln, CREST and TABME figures are the bf16 2B on FarmShare on c1","its own confidence is close to random on hard boxes (seg-adapt-curve.md)","an 8 GB Mac is unmeasured","figures.json uses a 6.8 GB footprint (local-seg-proof-runtime.json) where seg-students.md gives 4.4 GB peak [?]","on other collections it behaves like a zero-shot reader of about the teacher's quality on one public set (P10-10)"],
+ "caveats":["test-box figures are the shipped 8-bit build on prompt c3 on this Mac (seg-magazine-c3-refit.md); Lincoln, CREST and TABME figures are the bf16 2B on FarmShare on c1","its own confidence is close to random on hard boxes (seg-adapt-curve.md)","does not fit an 8 GB Mac beside the app: worker physical footprint reaches 5.16 GB (4.81 GiB) over 3 synthetic windows and 5.78-6.07 GB (5.38-5.65 GiB) over 18 real windows, plus 0.20-0.85 GB for Processor, leaving no headroom under 8 GiB or its ~5.33 GiB Metal working-set cap (seg-mac-8gb.md; 18 GB M3 Pro proxy, no physical 8 GB Mac in lab)","reconciled memory metrics: 4.4 GB is MLX GPU peak alone (seg-students.md, seg-mac-8gb.md), 5.16-6.07 GB is managed worker physical footprint (seg-mac-8gb.md, processor-round5-memory.md), and 6.77 GB is summed app + uncapped mlx_vlm.server + supervisor footprint (local-seg-proof-runtime.json)","on other collections it behaves like a zero-shot reader of about the teacher's quality on one public set (P10-10)"],
  "kind_rules":["manuscripts: warning, recommend a cloud voter","magazine: trained-on, ranks nothing","clippings-mixed: trained-on"],"fallback":"manual","conditions":[]},
 
 {"id":"seg-qwen3.5-2b-bf16-cluster","name":"Trained Qwen3.5 2B (your cluster)","family":"cluster","app_route":null,"status":"measured","needs":{"key":[],"plan":[],"cluster":true,"mac_gb":0,"gpus":1},
@@ -427,7 +427,7 @@ Every call below was decided on 2026-11-06 (14-owner-calls.md); each ends with i
    as `clippings-mixed`, so no further box is needed for the kind.
 9. `W46.seg-enclosure-truth`: the A to D cover-to-enclosure truth (10-gap-audit.md, segmentation paragraph) so
    enclosure handling is scored, not inferred from two gaps. Medium.
-10. `W46.seg-mac-8gb`: the 2B on an 8 GB Mac beside the app. Small. No blocker.
+10. `W46.seg-mac-8gb`: measured 2026-12-21 (`seg-mac-8gb.md`) — does not fit an 8 GB Mac beside the app (worker 5.16–6.07 GB physical footprint + 0.20–0.85 GB app); `mac_gb: 16` (`manual` on 8 GB) confirmed.
 11. Gaps for the table: cloud seconds a page (every cloud row `measured: false`), cluster memory peaks, a per-1,000-
     page figure for the text tier, the 4B and teacher review loads under the disagreement rule on the test boxes,
     Mac memory for the adaptation row served as an adapter.

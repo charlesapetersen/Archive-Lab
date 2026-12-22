@@ -1,6 +1,6 @@
 {
  "version": 1,
- "built": "2026-12-20",
+ "built": "2026-12-21",
  "item": "W46.settings-routes-table",
  "method": "ArchiveProcessor/scripts/segbench/settings_routes.py",
  "schema": "execution-plans/processing-review/13-stage-rules/00-index.md §The table schema",
@@ -12959,8 +12959,8 @@
      "caveats": [
       "test-box figures are the shipped 8-bit build on prompt c3 on this Mac (seg-magazine-c3-refit.md); Lincoln, CREST and TABME figures are the bf16 2B on FarmShare on c1",
       "its own confidence is close to random on hard boxes (seg-adapt-curve.md)",
-      "an 8 GB Mac is unmeasured",
-      "figures.json uses a 6.8 GB footprint (local-seg-proof-runtime.json) where seg-students.md gives 4.4 GB peak [?]",
+      "does not fit an 8 GB Mac beside the app: worker physical footprint reaches 5.16 GB (4.81 GiB) over 3 synthetic windows and 5.78-6.07 GB (5.38-5.65 GiB) over 18 real windows, plus 0.20-0.85 GB for Processor, leaving no headroom under 8 GiB or its ~5.33 GiB Metal working-set cap (seg-mac-8gb.md; 18 GB M3 Pro proxy, no physical 8 GB Mac in lab)",
+      "reconciled memory metrics: 4.4 GB is MLX GPU peak alone (seg-students.md, seg-mac-8gb.md), 5.16-6.07 GB is managed worker physical footprint (seg-mac-8gb.md, processor-round5-memory.md), and 6.77 GB is summed app + uncapped mlx_vlm.server + supervisor footprint (local-seg-proof-runtime.json)",
       "on other collections it behaves like a zero-shot reader of about the teacher's quality on one public set (P10-10)"
      ],
      "kind_rules": [
