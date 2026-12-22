@@ -79,6 +79,7 @@ __LICENSE_JETBRAINSMONO__
   --mid: #50381f;
   --high: #1f4254;
   --surface: #201d1a;
+  --hit: #3d2c1a;
   --rule-strong: var(--dark-tan);
   --accent-ink: #f08866;
   --cloud-ink: var(--cloud);
@@ -219,16 +220,78 @@ th[aria-sort=descending] button::after { content: " ↓"; }
 .we-tick:first-child { text-align: left; }
 .we-tick:last-child { text-align: right; }
 .we-tick[aria-pressed="true"] { color: var(--orange); font-weight: 800; }
-.we-map-wrap { position: relative; background: var(--bg); border: 1px solid var(--light-tan); padding: .5rem; overflow: hidden; }
-.we-world-svg { display: block; width: 100%; height: auto; max-height: 450px; }
+.we-map-stage { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(305px, 1fr); gap: 14px; align-items: stretch; }
+.we-map-stage[data-dossier-mode="slide"] { grid-template-columns: minmax(0, 1fr); gap: 0; overflow: hidden; }
+.we-map-wrap { position: relative; background: var(--bg); border: 1px solid var(--light-tan); height: 470px; overflow: hidden; cursor: grab; user-select: none; touch-action: none; }
+.we-map-stage[data-dossier-mode="slide"] .we-map-wrap { height: 460px; }
+.we-map-wrap.is-dragging { cursor: grabbing; }
+.we-world-svg { display: block; width: 100%; height: 100%; }
 .we-world-svg .wcountry { fill: #e3dccf; stroke: #f6f2eb; stroke-width: .7; vector-effect: non-scaling-stroke; transition: none; cursor: default; }
 [data-theme="dark"] .we-world-svg .wcountry { fill: #35322d; stroke: #1e1c19; }
 .we-world-svg .wcountry.we-active { cursor: pointer; }
 .we-world-svg .wcountry.we-active:hover { stroke: var(--ink); stroke-width: 1.4; }
 .we-world-svg .wcountry.we-selected { stroke: var(--orange); stroke-width: 2; }
-.we-tooltip { position: absolute; z-index: 10; pointer-events: none; max-width: 280px; padding: .55rem .75rem; background: var(--dark-grey); color: #f6f2eb; border-left: 3px solid var(--orange); font: 400 .78rem/1.4 var(--sans); box-shadow: 0 4px 14px rgba(0,0,0,.22); }
+.we-tooltip { position: absolute; z-index: 12; pointer-events: none; max-width: 280px; padding: .55rem .75rem; background: var(--dark-grey); color: #f6f2eb; border-left: 3px solid var(--orange); font: 400 .78rem/1.4 var(--sans); box-shadow: 0 4px 14px rgba(0,0,0,.22); }
 .we-tooltip strong { display: block; font-size: .85rem; margin-bottom: 2px; color: #fff; }
 .we-tooltip .we-tip-meta { color: #d9d3c7; font-size: .74rem; }
+.we-dossier { display: flex; flex-direction: column; min-width: 0; height: 470px; background: var(--surface); border: 1px solid var(--dark-tan); border-top: 3px solid var(--orange); font-family: var(--sans); }
+.we-map-stage[data-dossier-mode="slide"] .we-dossier { position: absolute; top: 0; right: 0; bottom: 0; z-index: 9; width: min(395px, 92%); height: auto; box-shadow: -8px 0 24px rgba(0,0,0,.18); transform: translateX(104%); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .18s ease, opacity .18s ease, visibility 0s linear .18s; }
+.we-map-stage[data-dossier-mode="slide"].is-dossier-open .we-dossier { transform: translateX(0); opacity: 1; visibility: visible; pointer-events: auto; transition: transform .18s ease, opacity .18s ease, visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .we-map-stage[data-dossier-mode="slide"] .we-dossier { transition: none; } }
+.we-dossier-head { flex: none; padding: .72rem .85rem .62rem; background: var(--tan); border-bottom: 1px solid var(--light-tan); }
+.we-dossier-kicker-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.we-dossier-kicker { color: var(--accent-ink); font: 700 .67rem/1.1 var(--sans); letter-spacing: .09em; text-transform: uppercase; }
+.we-dossier-close { border: 1px solid var(--dark-tan); background: var(--surface); color: var(--ink); padding: .14rem .48rem; font: 700 .72rem/1.2 var(--sans); }
+.we-dossier-close:hover { border-color: var(--orange); color: var(--accent-ink); }
+.we-dossier-title-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .6rem; margin-top: .22rem; }
+.we-dossier-title { font: 800 1.06rem/1.18 var(--sans); color: var(--ink); }
+.we-dossier-meta { font: 600 .72rem/1.2 var(--mono); color: var(--dim); white-space: nowrap; }
+.we-dossier-summary { margin-top: .25rem; color: var(--dim); font: 400 .8rem/1.4 var(--serif); }
+.we-dossier-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .6rem; margin-top: .5rem; }
+.we-dossier-filter-btn { border: 1px solid var(--ink); border-radius: 4em; background: var(--dark-grey); color: #fff; padding: .24rem .68rem; font: 700 .72rem/1.2 var(--sans); }
+[data-theme="dark"] .we-dossier-filter-btn { background: var(--surface); border-color: var(--dark-tan); color: var(--ink); }
+.we-dossier-filter-btn[aria-pressed="true"], [data-theme="dark"] .we-dossier-filter-btn[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #fff; }
+.we-dossier-filter-btn:hover, [data-theme="dark"] .we-dossier-filter-btn:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+.we-dossier-sort { display: inline-flex; align-items: center; gap: 3px; font: 600 .7rem/1 var(--sans); color: var(--dim); }
+.we-dossier-sort button { border: 1px solid var(--light-tan); background: var(--surface); color: var(--dim); padding: .16rem .42rem; font: 700 .68rem/1.15 var(--sans); }
+.we-dossier-sort button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.we-dossier-cols { flex: none; display: flex; align-items: center; justify-content: space-between; padding: .34rem .85rem; background: var(--bg); border-bottom: 1px solid var(--light-tan); font: 700 .66rem/1.1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.we-dossier-cols-scores { display: flex; gap: .6rem; }
+.we-dossier-cols-scores span { width: 3.1rem; text-align: right; }
+.we-dossier-body { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; }
+.we-dossier-era { padding: .26rem .85rem; background: var(--tan); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--accent-ink); font: 700 .66rem/1.15 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.we-dossier-era:first-child { border-top: 0; }
+.we-dossier-row { display: flex; align-items: center; justify-content: space-between; gap: .55rem; width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; padding: .42rem .85rem; text-align: left; }
+.we-dossier-row:hover { background: var(--tan); }
+.we-dossier-row.is-selected { background: var(--hit); box-shadow: inset 3px 0 0 var(--orange); }
+.we-dossier-row-left { display: flex; align-items: center; gap: .52rem; min-width: 0; flex: 1 1 auto; }
+.we-dossier-row-text { min-width: 0; flex: 1 1 auto; }
+.we-dossier-row-title { font: 700 .78rem/1.22 var(--sans); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.we-dossier-sid { font: 600 .71rem/1 var(--mono); color: var(--dim); margin-right: .25rem; }
+.we-dossier-med { display: inline-block; margin-left: .25rem; padding: 0 .28rem; border: 1px solid var(--light-tan); background: var(--tan); color: var(--dim); font: 600 .65rem/1.25 var(--sans); vertical-align: middle; }
+.we-dossier-row-sub { margin-top: 1px; color: var(--dim); font: 400 .71rem/1.22 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.we-dossier-scores { display: flex; flex: none; gap: .6rem; font: 600 .73rem/1.2 var(--mono); }
+.we-dossier-scores .sc-main { width: 3.1rem; text-align: right; color: var(--ink); }
+.we-dossier-scores .sc-sec { width: 3.1rem; text-align: right; color: var(--dim); }
+.we-dossier-single { padding: .75rem .85rem; font: 400 .83rem/1.5 var(--sans); }
+.we-dossier-single p + p { margin-top: .45rem; }
+.we-dossier-single .we-dossier-kv { display: grid; grid-template-columns: auto 1fr; gap: .25rem .7rem; margin: .55rem 0; padding: .5rem .65rem; background: var(--tan); border: 1px solid var(--light-tan); font-size: .78rem; }
+.we-dossier-single .we-dossier-kv dt { font-weight: 700; color: var(--dim); }
+.we-dossier-single .we-dossier-kv dd { margin: 0; font-family: var(--mono); color: var(--ink); text-align: right; }
+.we-dossier-hub-item { display: flex; align-items: center; justify-content: space-between; gap: .6rem; width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; padding: .48rem .85rem; text-align: left; }
+.we-dossier-hub-item:hover { background: var(--tan); }
+.we-dossier-hub-name { font: 700 .82rem/1.25 var(--sans); color: var(--ink); }
+.we-dossier-hub-sub { font: 400 .72rem/1.25 var(--sans); color: var(--dim); }
+.we-dossier-hub-strip { display: flex; height: 6px; width: 72px; border: 1px solid var(--dark-tan); overflow: hidden; flex: none; }
+.we-dossier-hub-strip i { display: block; height: 100%; flex: 1 1 0; }
+.we-dossier-empty-note { padding: .7rem .85rem; color: var(--dim); font: 400 .82rem/1.5 var(--serif); border-bottom: 1px solid var(--rule); background: var(--tan); }
+@media (max-width: 58rem) {
+  .we-map-stage { grid-template-columns: minmax(0, 1fr); }
+  .we-map-wrap, .we-map-stage[data-dossier-mode="slide"] .we-map-wrap { height: 390px; }
+  .we-dossier { height: auto; max-height: 390px; }
+  .we-map-stage[data-dossier-mode="slide"] .we-dossier { position: static; width: 100%; transform: none; opacity: 1; visibility: visible; pointer-events: auto; box-shadow: none; margin-top: 12px; display: none; }
+  .we-map-stage[data-dossier-mode="slide"].is-dossier-open .we-dossier { display: flex; }
+}
 details { border-top: 1px solid var(--rule); }
 summary { display: flex; align-items: center; gap: .55rem; width: fit-content; padding: .55rem .15rem; cursor: pointer; list-style: none; font: 700 .9rem/1.35 var(--sans); }
 summary::-webkit-details-marker { display: none; }
@@ -296,8 +359,6 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
 [data-theme="dark"] .we-contemp-border { stroke: rgba(237,228,213,.20); }
 .we-hist-polity { fill: none; stroke: rgba(115,72,38,.28); stroke-width: .6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: none; }
 [data-theme="dark"] .we-hist-polity { fill: none; stroke: rgba(232,178,128,.24); }
-.we-map-wrap { cursor: grab; user-select: none; }
-.we-map-wrap.is-dragging { cursor: grabbing; }
 .we-zoom-bar { position: absolute; top: 10px; right: 12px; z-index: 6; display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; background: var(--tan); border: 1px solid var(--dark-tan); font: 600 .75rem/1 var(--mono); white-space: nowrap; }
 .we-zoom-bar button { flex: none; border: 1px solid var(--light-tan); background: var(--surface); color: var(--ink); padding: 3px 8px; font: 700 .78rem/1 var(--sans); }
 .we-zoom-bar button:hover:not(:disabled) { border-color: var(--orange); color: var(--accent-ink); }
@@ -305,24 +366,20 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
 .we-basemap-caption { margin-top: .45rem; font: 600 .8rem/1.35 var(--sans); color: var(--dim); }
 .we-locus { cursor: pointer; stroke: #242424; stroke-width: 1.1; transition: none; }
 [data-theme="dark"] .we-locus { stroke: #f6f2eb; }
-.we-locus:hover { stroke: var(--orange); stroke-width: 2; }
-.we-locus.we-selected { stroke: var(--orange); stroke-width: 2.6; }
-.we-locus.we-dim { opacity: .28; }
-.we-locus.we-label-hover { stroke: var(--orange); }
-.we-locus-label { font-family: var(--sans); font-weight: 700; fill: var(--ink); pointer-events: auto; cursor: pointer; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
-.we-cluster-links { pointer-events: none; }
-.we-cluster-spoke { fill: none; stroke: var(--dim); stroke-opacity: .42; stroke-linecap: round; }
-.we-cluster-anchor { fill: var(--bg); stroke: var(--dim); stroke-opacity: .72; }
-[data-theme="dark"] .we-cluster-spoke { stroke: #ede4d5; stroke-opacity: .36; }
-[data-theme="dark"] .we-cluster-anchor { fill: #242424; stroke: #ede4d5; stroke-opacity: .62; }
-.we-locus-leader-casing { fill: none; stroke: var(--bg); stroke-opacity: .88; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.we-locus-leader { fill: none; stroke: rgba(36, 36, 36, .52); pointer-events: stroke; stroke-linecap: round; stroke-linejoin: round; }
-[data-theme="dark"] .we-locus-leader { stroke: rgba(237, 228, 213, .55); }
-.we-locus-leader-dot { fill: var(--bg); stroke: rgba(36, 36, 36, .52); pointer-events: stroke; }
-[data-theme="dark"] .we-locus-leader-dot { stroke: rgba(237, 228, 213, .55); }
-.we-locus-label.hover { fill: var(--ink); stroke: var(--bg); }
-.we-locus-leader.hover, .we-locus-leader-dot.hover { stroke: var(--orange); stroke-opacity: 1; }
-.we-locus-leader.hover { stroke-width: 1.45px; }
+.we-locus:hover { stroke: var(--orange); }
+.we-locus.we-selected { stroke: var(--orange); }
+.we-locus.we-dim, .we-hub.we-dim { opacity: .34; }
+.we-hub { cursor: pointer; }
+.we-hub-back { fill: var(--tan); stroke: #242424; }
+[data-theme="dark"] .we-hub-back { fill: #24211e; stroke: #ede4d5; }
+.we-hub-inner { fill: var(--tan); stroke: rgba(36,36,36,.26); }
+[data-theme="dark"] .we-hub-inner { fill: #24211e; stroke: rgba(237,228,213,.3); }
+.we-hub-count { font-family: var(--sans); font-weight: 800; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.we-hub-halo { fill: rgba(206,79,37,.16); stroke: var(--orange); pointer-events: none; }
+.we-hub:hover .we-hub-back { stroke: var(--orange); }
+.we-place-label { font-family: var(--sans); font-weight: 700; fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-linejoin: round; }
+.we-place-label.is-single { font-weight: 600; fill: var(--dim); }
+.we-place-label.is-selected { font-weight: 800; fill: var(--accent-ink); }
 .we-world-svg.is-motion .we-locus, .we-world-svg.is-motion .wcountry { transition: none; }
 .we-active-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin: 0 0 1rem; padding: .65rem 1rem; background: var(--hit); border: 1px solid var(--orange); border-left: 4px solid var(--orange); font: 600 .88rem/1.4 var(--sans); }
 .we-shape-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; margin: .25rem 0 .5rem; font: 600 .78rem/1.3 var(--sans); color: var(--dim); }
@@ -449,7 +506,7 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
     <div class="section-heading">
       <span class="section-num">Section I</span>
       <h2 id="world-map-title">Historical-Linguistic Map of Coverage &amp; Accuracy</h2>
-      <p>Slide through time periods up to the present, filter by document medium, zoom and pan into dense regions, and click any archival locus marker to focus every table below on that study.</p>
+      <p>Slide through time periods up to the present, filter by document medium, zoom and pan into dense regions, and click any place node or marker to inspect its strata in the Site Dossier and filter the table below.</p>
     </div>
     <article class="card">
       <div class="we-map-controls">
@@ -478,21 +535,32 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
         <span><svg viewBox="0 0 14 14"><polygon points="7,1.5 12.5,7 7,12.5 1.5,7" fill="#666" stroke="#242424" stroke-width="1.2"/></svg>Newspapers</span>
         <span><svg viewBox="0 0 14 14"><polygon points="7,1.5 12.5,11.5 1.5,11.5" fill="#666" stroke="#242424" stroke-width="1.2"/></svg>Typescripts</span>
         <span><svg viewBox="0 0 14 14"><polygon points="7,1.5 12,4.3 12,9.7 7,12.5 2,9.7 2,4.3" fill="#666" stroke="#242424" stroke-width="1.2"/></svg>Ledgers &amp; Forms</span>
+        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#1a7ab8" stroke-width="2.4" stroke-dasharray="14 25"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="#d96b38" stroke-width="2.4" stroke-dasharray="12 27" stroke-dashoffset="-14"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="#a82c1d" stroke-width="2.4" stroke-dasharray="13 26" stroke-dashoffset="-26"/><circle cx="8" cy="8" r="4.1" fill="#f6f2eb" stroke="#242424" stroke-width=".7"/></svg>Multi-stratum hub (accuracy mix)</span>
       </div>
       <div class="we-legend" id="we-map-legend" aria-label="Map color legend"></div>
-      <div class="we-map-wrap" id="we-map-wrap">
-        <div class="we-zoom-bar" id="we-zoom-bar" role="group" aria-label="Map zoom controls">
-          <button type="button" id="we-zoom-in" aria-label="Zoom in">+</button>
-          <button type="button" id="we-zoom-out" aria-label="Zoom out" disabled>−</button>
-          <button type="button" id="we-zoom-reset" aria-label="Reset map zoom" disabled>Reset</button>
+      <div class="we-map-stage" id="we-map-stage" data-dossier-mode="docked">
+        <div class="we-map-wrap" id="we-map-wrap">
+          <div class="we-zoom-bar" id="we-zoom-bar" role="group" aria-label="Map zoom controls">
+            <button type="button" id="we-zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="we-zoom-out" aria-label="Zoom out" disabled>−</button>
+            <button type="button" id="we-zoom-reset" aria-label="Reset map zoom" disabled>Reset</button>
+          </div>
+          __WORLD_MAP_SVG__
+          <div class="we-tooltip" id="we-tooltip" hidden></div>
         </div>
-        __WORLD_MAP_SVG__
-        <div class="we-tooltip" id="we-tooltip" hidden></div>
+        <aside class="we-dossier" id="we-dossier" aria-label="Site Dossier">
+          <div class="we-dossier-head" id="we-dossier-head"></div>
+          <div class="we-dossier-cols" id="we-dossier-cols" hidden>
+            <span>Stratum (shape = medium)</span>
+            <div class="we-dossier-cols-scores"><span>Cloud</span><span>Local</span></div>
+          </div>
+          <div class="we-dossier-body" id="we-dossier-body"></div>
+        </aside>
       </div>
       <p class="we-basemap-caption" id="we-basemap-caption" aria-live="polite">Basemap: Natural Earth 50m physical coastlines (very subtle contemporary boundaries appear on zoom; toggle Borders to hide).</p>
       <details class="carto-disclosure">
         <summary>Cartographic &amp; provenance notes</summary>
-        <p class="carto-note"><strong>Cartographic note:</strong> Following historical-linguistic atlases such as WALS and Glottolog, strata are plotted as georeferenced provenance markers (shape = document medium, color = reading accuracy) rather than filled nation-state polygons. A <em>provenance</em> pin names an evidenced creation place, imprint, or single archive; a <em>regional anchor</em> is a conventional point for a multi-origin corpus; a <em>planned anchor</em> is provisional until pages exist. Pre-0 BCE through 1500–1750 display physical coastlines only (Natural Earth 50m, Public Domain) to avoid anachronistic or low-resolution pre-modern borders. For 1750–1900 and 1900–Present, very subtle state boundaries from <em>CShapes 2.0</em> (Schvitz et al. 2022, ETH Zurich; 1886 and 1960 snapshots) are shown; on All eras, very subtle contemporary boundaries appear only as you zoom in. Use the <em>Polity boundaries</em> toggle to hide all boundaries. Scroll, double-click, or use +/− to zoom up to 36×; drag to pan.</p>
+        <p class="carto-note"><strong>Cartographic note:</strong> Following historical-linguistic atlases such as WALS and Glottolog, strata are plotted at georeferenced provenance loci (shape = document medium, color = reading accuracy) rather than filled nation-state polygons. Where multiple strata share a historic center or collide at the active zoom level, they group into a single segmented accuracy-ring place node whose slices show the accuracy-band mix; clicking any hub opens its chronological strata in the Site Dossier beside the map with unambiguous inline symbols. On-map labels show short place names only. A <em>provenance</em> pin names an evidenced creation place, imprint, or single archive; a <em>regional anchor</em> is a conventional point for a multi-origin corpus. Pre-0 BCE through 1500–1750 display physical coastlines only (Natural Earth 50m, Public Domain) to avoid anachronistic or low-resolution pre-modern borders. For 1750–1900 and 1900–Present, very subtle state boundaries from <em>CShapes 2.0</em> (Schvitz et al. 2022, ETH Zurich; 1886 and 1960 snapshots) are shown; on All eras, very subtle contemporary boundaries appear only as you zoom in. Use the <em>Polity boundaries</em> toggle to hide all boundaries. Scroll, double-click, or use +/− to zoom up to 36×; drag to pan.</p>
       </details>
       <details style="margin-top:.85rem">
         <summary>Show Region × Era stratum grid</summary>
@@ -921,6 +989,11 @@ const corpusCounts = worldEra?.summary;
 if (corpusCounts?.total_pages) get("world-era-corpus-total").textContent =
   `${number(corpusCounts.total_pages)} benchmark pages include ${number(corpusCounts.extension_pages)} extension pages and ${number(corpusCounts.frozen_pages)} baseline pages.`;
 let weRegion = "all", weEra = "all", weMedium = "all", weStatus = "all", weSelected = null;
+let weActiveHubKey = null, weActiveHubPlace = null;
+let weHubFilterIds = null, weHubFilterLabel = "";
+let weDossierSort = "era";
+let weDossierMode = "docked";
+let weDossierOpen = false;
 let weMetric = "cloud";
 let weShowBorders = true;
 let weSort = {key: "id", direction: "ascending"};
@@ -985,12 +1058,21 @@ function wePlacementLabel(item) {
   return prefix + item.place;
 }
 
-// Smooth SVG zoom & pan (modeled on History of Capitalism Archives initSvgZoom / syncSvgZoom)
+// Smooth SVG zoom & pan + Option A segmented place-node clustering & Site Dossier
 const MAP_W = 960, MAP_H = 440, WE_MAX_ZOOM = 36;
 const WE_BUTTON_ZOOM = 1.6, WE_DOUBLE_ZOOM = 1.8;
+const WE_ERA_ORDER = ["pre0", "0_1000", "1000_1500", "1500_1750", "1750_1900", "1900_present"];
+const WE_ERA_TITLES = {
+  pre0: "Pre-0 BCE",
+  "0_1000": "0–1000 CE",
+  "1000_1500": "1000–1500 CE",
+  "1500_1750": "1500–1750",
+  "1750_1900": "1750–1900",
+  "1900_present": "1900–Present",
+};
 const weZoom = {x: 0, y: 0, w: MAP_W, h: MAP_H, zoom: 1, animId: 0, labelTimer: 0,
   wheelFrame: 0, wheelFactor: 1, wheelFx: .5, wheelFy: .5, dragging: false, moved: false,
-  markers: [], markersG: null, clusterLinks: null, svg: null};
+  visibleItems: [], hubs: [], singles: [], markersG: null, labelsG: null, svg: null};
 const weClamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 function setMapMotion(active) {
@@ -1002,363 +1084,836 @@ function scheduleMapLabels() {
   weZoom.labelTimer = setTimeout(() => {
     weZoom.labelTimer = 0;
     if (!weZoom.animId && !weZoom.dragging && weZoom.svg) {
-      syncZoomLabels(weZoom.svg);
       setMapMotion(false);
+      syncMapZoom(false);
     }
   }, 110);
 }
 
-function segmentsIntersect(a, b, c, d) {
-  const cross = (p, q, r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
-  const onSegment = (p, q, r) => Math.min(p.x, r.x) - 1e-7 <= q.x && q.x <= Math.max(p.x, r.x) + 1e-7 &&
-    Math.min(p.y, r.y) - 1e-7 <= q.y && q.y <= Math.max(p.y, r.y) + 1e-7;
-  const ab = cross(a, b, c), ab2 = cross(a, b, d), cd = cross(c, d, a), cd2 = cross(c, d, b);
-  if (((ab > 0 && ab2 < 0) || (ab < 0 && ab2 > 0)) && ((cd > 0 && cd2 < 0) || (cd < 0 && cd2 > 0))) return true;
-  return (Math.abs(ab) < 1e-7 && onSegment(a, c, b)) || (Math.abs(ab2) < 1e-7 && onSegment(a, d, b)) ||
-    (Math.abs(cd) < 1e-7 && onSegment(c, a, d)) || (Math.abs(cd2) < 1e-7 && onSegment(c, b, d));
+function weMetricBandOrder(item) {
+  if (weMetric === "cloud") {
+    const nes = item.best_cloud?.nes;
+    if (nes == null) return 6;
+    if (nes >= 92) return 0;
+    if (nes >= 85) return 1;
+    if (nes >= 75) return 2;
+    if (nes >= 50) return 3;
+    if (nes >= 25) return 4;
+    return 5;
+  }
+  if (weMetric === "local") {
+    const nes = item.best_local?.nes;
+    if (nes == null) return 6;
+    if (nes >= 92) return 0;
+    if (nes >= 85) return 1;
+    if (nes >= 75) return 2;
+    if (nes >= 50) return 3;
+    if (nes >= 25) return 4;
+    return 5;
+  }
+  if (weMetric === "gap") {
+    const gap = item.cloud_local_gap;
+    if (gap == null) return 6;
+    if (gap <= 5) return 0;
+    if (gap <= 15) return 2;
+    return 3;
+  }
+  return item.corpus === "frozen_895" ? 0 : 1;
 }
 
-function syncZoomLabels(svg) {
-  const labelsG = svg?.querySelector("g.we-labels");
-  if (!svg || !labelsG) return;
-  for (const marker of weZoom.markers) {
-    marker.el.classList.remove("we-label-hover");
-    marker._label = null;
-    marker._leader = null;
-    marker._leaderDot = null;
+function weShortPlace(group) {
+  const rawJoined = group.map(i => i.place || "").join(" | ");
+  const cleaned = group.map(i => String(i.place || "").replace(/\s*\([^)]*\)/g, "").trim());
+  const joined = cleaned.join(" | ");
+  const rules = [
+    [/Cairo|Fustat|multiple nomes/i, "Cairo"],
+    [/Paris|Archives nationales/i, "Paris"],
+    [/London/i, "London"],
+    [/Sinai/i, "Mt. Sinai"],
+    [/Tunis/i, "Tunis"],
+    [/Königsfelden|Luzern|Zürich|Zurich|Bern|Basel|Swiss/i, "Swiss Plateau"],
+    [/Milan/i, "Milan"],
+    [/Upper Egypt/i, "Upper Egypt"],
+    [/Bucharest/i, "Bucharest"],
+    [/Helsinki|Porvoo/i, "Helsinki"],
+    [/Amsterdam|Haarlem/i, "Amsterdam"],
+    [/Lisbon/i, "Lisbon"],
+    [/Vienna|Wien/i, "Vienna"],
+    [/Venice/i, "Venice"],
+    [/Madrid/i, "Madrid"],
+    [/Istanbul|Constantinople/i, "Istanbul"],
+    [/Jerusalem/i, "Jerusalem"],
+    [/Athens/i, "Athens"],
+    [/Rome/i, "Rome"],
+    [/Fayum|Philadelphia,\s*Egypt/i, "Fayum"],
+    [/Washington|Mount Vernon|Arlington|Philadelphia,\s*PA/i, "Mid-Atlantic US"],
+    [/Prague/i, "Prague"],
+    [/Warsaw/i, "Warsaw"],
+    [/Budapest/i, "Budapest"],
+    [/Beijing|Peking/i, "Beijing"],
+    [/Tokyo|Edo/i, "Tokyo"],
+    [/Moscow/i, "Moscow"],
+    [/St\.?\s*Petersburg|Petrograd/i, "St. Petersburg"],
+    [/Tehran/i, "Tehran"],
+    [/Kolkata|Calcutta/i, "Kolkata"],
+    [/New York/i, "New York"],
+    [/Mexico City/i, "Mexico City"],
+  ];
+  for (const [re, name] of rules) {
+    if (re.test(joined) || re.test(rawJoined)) return name;
   }
-  labelsG.replaceChildren();
-  if (weZoom.zoom < 2.4 && !weSelected) return;
+  const counts = new Map();
+  for (const p of cleaned) {
+    const head = (p.split(",")[0] || p).trim();
+    if (!head) continue;
+    counts.set(head, (counts.get(head) || 0) + 1);
+  }
+  let best = "";
+  let bestCount = 0;
+  for (const [k, c] of counts) {
+    if (c > bestCount) { best = k; bestCount = c; }
+  }
+  return best.length > 20 ? best.slice(0, 19) + "…" : best;
+}
 
-  const px = weZoom.w / Math.max(320, svg.clientWidth || 640);
-  const screenPx = Math.min(15, 11 + (weZoom.zoom - 2.4) * 0.7);
-  const effectiveScreenPx = Math.max(11, screenPx);
-  const fs = effectiveScreenPx * px;
-  const labelStroke = 2.8 * px;
-  const leaderStroke = 1.15 * px;
-  const padX = weZoom.w * .04, padY = weZoom.h * .04;
-  const x0 = weZoom.x - padX, x1 = weZoom.x + weZoom.w + padX;
-  const y0 = weZoom.y - padY, y1 = weZoom.y + weZoom.h + padY;
-  const viewPad = 2 * px;
+function weHubTitle(group) {
+  const shortName = weShortPlace(group);
+  const rawJoined = group.map(i => i.place || "").join(" | ");
+  if (shortName === "Cairo" && /Fustat/i.test(rawJoined)) return "Cairo (Fustat)";
+  return shortName || "Mapped Hub";
+}
+
+function weBuildClusters(items, threshold) {
+  const n = items.length;
+  const visited = new Uint8Array(n);
+  const clusters = [];
+  for (let i = 0; i < n; i += 1) {
+    if (visited[i]) continue;
+    visited[i] = 1;
+    const queue = [i];
+    const group = [];
+    while (queue.length) {
+      const u = queue.pop();
+      const a = items[u];
+      group.push(a);
+      for (let v = 0; v < n; v += 1) {
+        if (visited[v]) continue;
+        const b = items[v];
+        if (Math.hypot(a.x - b.x, a.y - b.y) < threshold) {
+          visited[v] = 1;
+          queue.push(v);
+        }
+      }
+    }
+    group.sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, {numeric: true}));
+    const cx = group.reduce((s, it) => s + Number(it.x), 0) / group.length;
+    const cy = group.reduce((s, it) => s + Number(it.y), 0) / group.length;
+    const key = group.map(it => it.id).join(",");
+    const label = weShortPlace(group);
+    clusters.push({key, label, title: weHubTitle(group), items: group, cx, cy});
+  }
+  return clusters;
+}
+
+function weCreateMediumShape(svgNS, medium, cx, cy, r) {
+  let el;
+  if (medium === "handwriting") {
+    el = document.createElementNS(svgNS, "circle");
+    el.setAttribute("cx", cx.toFixed(2));
+    el.setAttribute("cy", cy.toFixed(2));
+    el.setAttribute("r", r.toFixed(2));
+  } else if (medium === "print") {
+    el = document.createElementNS(svgNS, "rect");
+    const s = r * 1.72;
+    el.setAttribute("x", (cx - s / 2).toFixed(2));
+    el.setAttribute("y", (cy - s / 2).toFixed(2));
+    el.setAttribute("width", s.toFixed(2));
+    el.setAttribute("height", s.toFixed(2));
+  } else if (medium === "newspaper") {
+    el = document.createElementNS(svgNS, "polygon");
+    const d = r * 1.25;
+    el.setAttribute("points", `${cx.toFixed(2)},${(cy - d).toFixed(2)} ${(cx + d).toFixed(2)},${cy.toFixed(2)} ${cx.toFixed(2)},${(cy + d).toFixed(2)} ${(cx - d).toFixed(2)},${cy.toFixed(2)}`);
+  } else if (medium === "typescript") {
+    el = document.createElementNS(svgNS, "polygon");
+    const d = r * 1.25;
+    el.setAttribute("points", `${cx.toFixed(2)},${(cy - d).toFixed(2)} ${(cx + d * 0.95).toFixed(2)},${(cy + d * 0.85).toFixed(2)} ${(cx - d * 0.95).toFixed(2)},${(cy + d * 0.85).toFixed(2)}`);
+  } else {
+    el = document.createElementNS(svgNS, "polygon");
+    const d = r * 1.15;
+    const pts = [];
+    for (let k = 0; k < 6; k += 1) {
+      const a = (Math.PI / 3) * k - Math.PI / 2;
+      pts.push(`${(cx + d * Math.cos(a)).toFixed(2)},${(cy + d * Math.sin(a)).toFixed(2)}`);
+    }
+    el.setAttribute("points", pts.join(" "));
+  }
+  return el;
+}
+
+function weInlineMediumSvg(item) {
+  const svgNS = weZoom.svg?.namespaceURI || document.querySelector("svg")?.namespaceURI;
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("width", "13");
+  svg.setAttribute("height", "13");
+  svg.setAttribute("viewBox", "0 0 14 14");
+  svg.setAttribute("aria-hidden", "true");
+  svg.style.flex = "none";
+  const fill = markerFill(item);
+  const shape = weCreateMediumShape(svgNS, item.medium, 7, 7, 4.6);
+  shape.setAttribute("fill", fill === "none" ? "var(--tan)" : fill);
+  shape.setAttribute("stroke", "var(--ink)");
+  shape.setAttribute("stroke-width", "1.15");
+  if (fill === "none") shape.setAttribute("stroke-dasharray", "2 1.6");
+  svg.append(shape);
+  return svg;
+}
+
+function weRenderedMapRect(svg) {
+  const rect = svg.getBoundingClientRect();
+  if (!rect || !rect.width || !rect.height) return {left: 0, top: 0, width: 640, height: 293};
+  const vbRatio = weZoom.w / weZoom.h;
+  const boxRatio = rect.width / rect.height;
+  if (boxRatio > vbRatio) {
+    const rw = rect.height * vbRatio;
+    return {left: rect.left + (rect.width - rw) / 2, top: rect.top, width: rw, height: rect.height};
+  }
+  const rh = rect.width / vbRatio;
+  return {left: rect.left, top: rect.top + (rect.height - rh) / 2, width: rect.width, height: rh};
+}
+
+function syncDossierStageClass() {
+  const stage = get("we-map-stage");
+  const dossier = get("we-dossier");
+  if (!stage) return;
+  stage.dataset.dossierMode = weDossierMode;
+  const isOpen = weDossierMode === "slide" && weDossierOpen;
+  stage.classList.toggle("is-dossier-open", isOpen);
+  if (dossier) {
+    const hiddenSlide = weDossierMode === "slide" && !weDossierOpen;
+    dossier.inert = hiddenSlide;
+    dossier.setAttribute("aria-hidden", String(hiddenSlide));
+  }
+}
+
+function setWeDossierMode(mode) {
+  const next = mode === "slide" ? "slide" : "docked";
+  if (weDossierMode === next) return;
+  weDossierMode = next;
+  if (next === "slide" && !weActiveHubKey && !weSelected) weDossierOpen = false;
+  syncDossierStageClass();
+  syncMapZoom(false);
+}
+window.setWeDossierMode = setWeDossierMode;
+
+function wePositionTooltip(tip, wrap, ev) {
+  const rect = wrap.getBoundingClientRect();
+  tip.hidden = false;
+  const x = weClamp(ev.clientX - rect.left + 14, 8, Math.max(8, rect.width - 295));
+  const y = weClamp(ev.clientY - rect.top + 14, 8, Math.max(8, rect.height - 120));
+  tip.style.left = x + "px";
+  tip.style.top = y + "px";
+}
+
+function syncPlaceLabels(svg, hubs, singles, px) {
+  const labelsG = weZoom.labelsG || svg?.querySelector("g.we-labels");
+  if (!svg || !labelsG) return;
+  labelsG.replaceChildren();
+
+  const viewPad = 3 * px;
   const vx0 = weZoom.x + viewPad, vx1 = weZoom.x + weZoom.w - viewPad;
-  const vy0 = weZoom.y + Math.max(viewPad, fs * .45), vy1 = weZoom.y + weZoom.h - Math.max(viewPad, fs * .35);
-  const markerScale = Math.pow(1 / weZoom.zoom, .72);
-  const selectedOnly = weZoom.zoom < 2.4;
-  const maxLbl = selectedOnly ? 1 : (weZoom.zoom >= 8.0 ? 18 : (weZoom.zoom >= 4.5 ? 10 : 6));
-  const deep = weZoom.zoom >= 8;
-  const candidates = weZoom.markers.filter(marker => {
-    const {dx, dy, item} = marker;
-    if (!item) return false;
-    if (selectedOnly && item.id !== weSelected) return false;
-    return dx >= x0 && dx <= x1 && dy >= y0 && dy <= y1;
-  }).map(marker => {
-    const item = marker.item;
-    const selected = item.id === weSelected;
-    const priority = (selected ? 1000000000 : 0) + (item.status === "scored" ? 1000000 : 0) +
-      (Number(item.priority) || 0) * 1000 + (Number(item.pages) || 0);
-    return Object.assign(marker, {selected, priority, markerR: marker.r * markerScale});
-  });
-  candidates.sort((a, b) => b.priority - a.priority);
-  const leadersG = document.createElementNS(svg.namespaceURI, "g");
-  leadersG.setAttribute("class", "we-locus-leaders");
-  labelsG.append(leadersG);
-  const placed = [];
-  const placedLeaders = [];
+  const vy0 = weZoom.y + viewPad, vy1 = weZoom.y + weZoom.h - viewPad;
+
   const blocked = [];
   const zoomBar = get("we-map-wrap")?.querySelector(".we-zoom-bar");
-  const svgRect = svg.getBoundingClientRect?.();
-  if (zoomBar && svgRect && svgRect.width > 0 && svgRect.height > 0) {
+  const mapRect = weRenderedMapRect(svg);
+  if (zoomBar && mapRect.width > 0 && mapRect.height > 0) {
     const zb = zoomBar.getBoundingClientRect();
-    const padPx = 4;
+    const padPx = 5;
     blocked.push({
-      x0: weZoom.x + ((zb.left - padPx - svgRect.left) / svgRect.width) * weZoom.w,
-      y0: weZoom.y + ((zb.top - padPx - svgRect.top) / svgRect.height) * weZoom.h,
-      x1: weZoom.x + ((zb.right + padPx - svgRect.left) / svgRect.width) * weZoom.w,
-      y1: weZoom.y + ((zb.bottom + padPx - svgRect.top) / svgRect.height) * weZoom.h,
+      x0: weZoom.x + ((zb.left - padPx - mapRect.left) / mapRect.width) * weZoom.w,
+      y0: weZoom.y + ((zb.top - padPx - mapRect.top) / mapRect.height) * weZoom.h,
+      x1: weZoom.x + ((zb.right + padPx - mapRect.left) / mapRect.width) * weZoom.w,
+      y1: weZoom.y + ((zb.bottom + padPx - mapRect.top) / mapRect.height) * weZoom.h,
     });
   }
-  const rings = deep ? [18, 32, 48, 66] : [18, 32];
+
+  const placed = [];
   const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
-  const hitsPlaced = box => blocked.some(other => overlaps(box, other)) || placed.some(other => overlaps(box, other));
-  const hitsMarker = (candidate, box) => candidates.some(other => {
-    if (other === candidate) return false;
-    const r = other.markerR + px;
-    return other.dx + r > box.x0 && other.dx - r < box.x1 && other.dy + r > box.y0 && other.dy - r < box.y1;
-  });
-  const makeSlot = (tx, ty, width, ring) => ({tx, ty, width, ring,
-    x0: tx - px, y0: ty - fs * .9, x1: tx + width + px, y1: ty + fs * .28});
-  const clampSlot = (candidate, width) => {
-    const tx = weClamp(candidate.dx - width / 2, vx0 + px, vx1 - width - px);
-    const ty = weClamp(candidate.dy + fs * .34, vy0 + fs, vy1 - px);
-    return makeSlot(tx, ty, width, 99);
-  };
-  const pointSegmentDistance = (point, a, b) => {
-    const vx = b.x - a.x, vy = b.y - a.y, len2 = vx * vx + vy * vy;
-    const t = len2 ? weClamp(((point.x - a.x) * vx + (point.y - a.y) * vy) / len2, 0, 1) : 0;
-    return Math.hypot(point.x - (a.x + t * vx), point.y - (a.y + t * vy));
-  };
-  const leaderGeometry = (candidate, slot) => {
-    const cx = candidate.dx, cy = candidate.dy;
-    const centerX = slot.tx + slot.width / 2, centerY = slot.ty - fs * .34;
-    const labelTop = slot.ty - fs * .82, labelBottom = slot.ty + fs * .15;
-    const horizontal = Math.abs(centerX - cx) >= Math.abs(centerY - cy);
-    let end, elbow = null;
-    if (horizontal) {
-      const side = centerX >= cx ? 1 : -1;
-      end = {x: side > 0 ? slot.tx - 4 * px : slot.tx + slot.width + 4 * px, y: centerY};
-    } else {
-      const above = cy < centerY;
-      end = {x: centerX, y: above ? labelTop - 4 * px : labelBottom + 4 * px};
+  const hitsBlockedOrPlaced = box => blocked.some(o => overlaps(box, o)) || placed.some(o => overlaps(box, o));
+  const hitsNode = (self, box) => {
+    for (const h of hubs) {
+      if (h === self) continue;
+      const r = h.outerR + 2 * px;
+      if (h.cx + r > box.x0 && h.cx - r < box.x1 && h.cy + r > box.y0 && h.cy - r < box.y1) return true;
     }
-    const deltaX = end.x - cx, deltaY = end.y - cy, distance = Math.hypot(deltaX, deltaY);
-    if (distance <= candidate.markerR + 3.2 * px) return null;
-    const start = {x: cx + deltaX / distance * (candidate.markerR + .8 * px), y: cy + deltaY / distance * (candidate.markerR + .8 * px)};
-    if (Math.abs(deltaX) <= 3 * px || Math.abs(deltaY) <= 3 * px) {
-      return {start, end, segments: [[start, end]], d: `M ${start.x.toFixed(3)} ${start.y.toFixed(3)} L ${end.x.toFixed(3)} ${end.y.toFixed(3)}`};
+    for (const s of singles) {
+      if (s === self) continue;
+      const r = s.r + 1.5 * px;
+      if (s.cx + r > box.x0 && s.cx - r < box.x1 && s.cy + r > box.y0 && s.cy - r < box.y1) return true;
     }
-    if (horizontal) {
-      const side = end.x >= cx ? 1 : -1;
-      elbow = {x: end.x - side * 8 * px, y: end.y};
-    } else {
-      const above = cy < centerY;
-      elbow = {x: end.x, y: end.y + (above ? 8 : -8) * px};
-    }
-    return {start, elbow, end, segments: [[start, elbow], [elbow, end]],
-      d: `M ${start.x.toFixed(3)} ${start.y.toFixed(3)} L ${elbow.x.toFixed(3)} ${elbow.y.toFixed(3)} L ${end.x.toFixed(3)} ${end.y.toFixed(3)}`};
+    return false;
   };
-  const crossesPlacedLeader = geometry => placedLeaders.some(existing => geometry.segments.some(a =>
-    existing.some(b => segmentsIntersect(a[0], a[1], b[0], b[1]))));
-  const hitsOtherMarker = (candidate, geometry) => geometry && geometry.segments.some(segment => candidates.some(other => {
-    if (other === candidate) return false;
-    return pointSegmentDistance({x: other.dx, y: other.dy}, segment[0], segment[1]) <= other.markerR + 2 * px;
-  }));
+
+  const candidates = [];
+  for (const h of hubs) {
+    if (h.cx < weZoom.x - 10 * px || h.cx > weZoom.x + weZoom.w + 10 * px ||
+        h.cy < weZoom.y - 10 * px || h.cy > weZoom.y + weZoom.h + 10 * px) continue;
+    const isSel = h.key === weActiveHubKey || (weSelected && h.items.some(it => it.id === weSelected));
+    candidates.push({
+      ref: h,
+      cx: h.cx,
+      cy: h.cy,
+      r: h.outerR,
+      label: h.label,
+      isSingle: false,
+      isSelected: isSel,
+      priority: (isSel ? 100000 : 0) + h.items.length * 1000,
+    });
+  }
+  const showSingles = weZoom.zoom >= 2.2 || Boolean(weSelected);
+  if (showSingles) {
+    for (const s of singles) {
+      const it = s.item;
+      if (s.cx < weZoom.x || s.cx > weZoom.x + weZoom.w || s.cy < weZoom.y || s.cy > weZoom.y + weZoom.h) continue;
+      const isSel = it.id === weSelected;
+      if (!isSel && weZoom.zoom < 2.2) continue;
+      candidates.push({
+        ref: s,
+        cx: s.cx,
+        cy: s.cy,
+        r: s.r,
+        label: s.label,
+        isSingle: true,
+        isSelected: isSel,
+        priority: (isSel ? 90000 : 0) + (it.status === "scored" ? 200 : 0) + (Number(it.pages) || 0),
+      });
+    }
+  }
+  candidates.sort((a, b) => b.priority - a.priority);
+
   const measureEl = document.createElementNS(svg.namespaceURI, "text");
-  measureEl.setAttribute("class", "we-locus-label");
+  measureEl.setAttribute("class", "we-place-label");
   measureEl.setAttribute("visibility", "hidden");
-  measureEl.style.fontSize = fs.toFixed(3) + "px";
   labelsG.append(measureEl);
-  for (let i = 0; i < candidates.length && placed.length < maxLbl; i += 1) {
-    const candidate = candidates[i];
-    const label = (candidate.selected || weZoom.zoom >= 4.5) ? weMaterialLabel(candidate.item, true) : weMaterialLabel(candidate.item, false);
-    measureEl.textContent = label;
-    const measuredWidth = typeof measureEl.getComputedTextLength === "function" ? measureEl.getComputedTextLength() : 0;
-    const width = Math.max(fs * 2.2, measuredWidth > 0 ? measuredWidth : label.length * fs * .50);
-    const d0 = candidate.markerR + 5 * px;
+
+  const maxLabels = weZoom.zoom >= 6 ? 28 : (weZoom.zoom >= 2.5 ? 20 : 12);
+  for (const c of candidates) {
+    if (placed.length >= maxLabels && !c.isSelected) break;
+    if (!c.label) continue;
+    const screenFs = c.isSelected ? 11.8 : (c.isSingle ? 9.6 : 10.6);
+    const fs = screenFs * px;
+    measureEl.style.fontSize = fs.toFixed(3) + "px";
+    measureEl.textContent = c.label;
+    const measuredW = typeof measureEl.getComputedTextLength === "function" ? measureEl.getComputedTextLength() : 0;
+    const w = Math.max(fs * 2.0, measuredW > 0 ? measuredW : c.label.length * fs * 0.54);
+    const gap = c.r + 3.2 * px;
     const slots = [
-      makeSlot(candidate.dx + d0, candidate.dy + fs * .34, width, 0),
-      makeSlot(candidate.dx + d0 * .78, candidate.dy - d0 * .65, width, 0),
-      makeSlot(candidate.dx + d0 * .78, candidate.dy + d0 * .65 + fs * .82, width, 0),
-      makeSlot(candidate.dx - d0 - width, candidate.dy + fs * .34, width, 0),
-      makeSlot(candidate.dx - d0 * .78 - width, candidate.dy - d0 * .65, width, 0),
-      makeSlot(candidate.dx - d0 * .78 - width, candidate.dy + d0 * .65 + fs * .82, width, 0),
-      makeSlot(candidate.dx - width / 2, candidate.dy - d0 - fs * .15, width, 0),
-      makeSlot(candidate.dx - width / 2, candidate.dy + d0 + fs * .88, width, 0),
+      // below
+      {x: c.cx, y: c.cy + gap + fs * 0.84, anchor: "middle", x0: c.cx - w / 2 - px, y0: c.cy + gap, x1: c.cx + w / 2 + px, y1: c.cy + gap + fs * 1.08},
+      // above
+      {x: c.cx, y: c.cy - gap - fs * 0.16, anchor: "middle", x0: c.cx - w / 2 - px, y0: c.cy - gap - fs * 1.05, x1: c.cx + w / 2 + px, y1: c.cy - gap},
+      // right
+      {x: c.cx + gap + 1.5 * px, y: c.cy + fs * 0.34, anchor: "start", x0: c.cx + gap, y0: c.cy - fs * 0.56, x1: c.cx + gap + w + 2.5 * px, y1: c.cy + fs * 0.56},
+      // left
+      {x: c.cx - gap - 1.5 * px, y: c.cy + fs * 0.34, anchor: "end", x0: c.cx - gap - w - 2.5 * px, y0: c.cy - fs * 0.56, x1: c.cx - gap, y1: c.cy + fs * 0.56},
     ];
-    for (const ring of rings) {
-      const radius = candidate.markerR + ring * px;
-      for (let k = 0; k < 12; k += 1) {
-        const angle = k * Math.PI / 6, ca = Math.cos(angle), sa = Math.sin(angle);
-        const ax = candidate.dx + ca * radius, ay = candidate.dy + sa * radius;
-        const tx = ca > .25 ? ax : ca < -.25 ? ax - width : ax - width / 2;
-        const ty = sa < -.5 ? ay - fs * .12 : sa > .5 ? ay + fs * .86 : ay + fs * .34;
-        slots.push(makeSlot(tx, ty, width, ring));
-      }
-    }
-    let chosen = null, edgeFallback = null, markerFallback = null, crossingFallback = null;
+    let chosen = null;
     for (const slot of slots) {
-      if (hitsPlaced(slot)) continue;
-      const geometry = leaderGeometry(candidate, slot);
-      const crossing = crossesPlacedLeader(geometry || {segments: []}) || hitsOtherMarker(candidate, geometry);
-      const inView = slot.x0 >= vx0 && slot.x1 <= vx1 && slot.y0 >= vy0 && slot.y1 <= vy1;
-      if (!inView) {
-        if (!edgeFallback && slot.x0 >= x0 && slot.x1 <= x1 && slot.y0 >= y0 && slot.y1 <= y1) edgeFallback = Object.assign({}, slot, {geometry});
-        continue;
-      }
-      if (hitsMarker(candidate, slot)) {
-        if (!markerFallback) markerFallback = Object.assign({}, slot, {geometry});
-        continue;
-      }
-      if (!crossing) { chosen = Object.assign({}, slot, {geometry}); break; }
-      if (!crossingFallback) crossingFallback = Object.assign({}, slot, {geometry});
+      if (slot.x0 < vx0 || slot.x1 > vx1 || slot.y0 < vy0 || slot.y1 > vy1) continue;
+      if (hitsBlockedOrPlaced(slot)) continue;
+      if (hitsNode(c.ref, slot)) continue;
+      chosen = slot;
+      break;
     }
-    if (!chosen) chosen = crossingFallback || markerFallback || edgeFallback;
-    if (!chosen && candidate.selected) {
-      const safeWidth = Math.min(width, Math.max(fs * 2.2, vx1 - vx0 - 2 * px));
-      chosen = clampSlot(candidate, safeWidth);
-      chosen.geometry = leaderGeometry(candidate, chosen);
+    if (!chosen && c.isSelected) {
+      const clampedX = weClamp(c.cx, vx0 + w / 2 + px, vx1 - w / 2 - px);
+      const clampedY = weClamp(c.cy + gap + fs * 0.84, vy0 + fs, vy1 - px);
+      chosen = {x: clampedX, y: clampedY, anchor: "middle", x0: clampedX - w / 2, y0: clampedY - fs, x1: clampedX + w / 2, y1: clampedY + fs * 0.2};
     }
     if (!chosen) continue;
     placed.push(chosen);
     const text = document.createElementNS(svg.namespaceURI, "text");
-    text.setAttribute("x", chosen.tx.toFixed(3));
-    text.setAttribute("y", chosen.ty.toFixed(3));
-    text.setAttribute("class", "we-locus-label");
+    text.setAttribute("x", chosen.x.toFixed(3));
+    text.setAttribute("y", chosen.y.toFixed(3));
+    text.setAttribute("text-anchor", chosen.anchor);
+    text.setAttribute("class", "we-place-label" + (c.isSingle ? " is-single" : "") + (c.isSelected ? " is-selected" : ""));
     text.style.fontSize = fs.toFixed(3) + "px";
-    text.style.strokeWidth = labelStroke.toFixed(3) + "px";
-    text.textContent = label;
-    const geometry = chosen.geometry;
-    let leader = null, leaderDot = null;
-    if (geometry) {
-      const casing = document.createElementNS(svg.namespaceURI, "path");
-      casing.setAttribute("class", "we-locus-leader-casing");
-      casing.setAttribute("d", geometry.d);
-      casing.style.strokeWidth = (leaderStroke + 2.6 * px).toFixed(3) + "px";
-      leader = document.createElementNS(svg.namespaceURI, "path");
-      leader.setAttribute("class", "we-locus-leader");
-      leader.setAttribute("d", geometry.d);
-      leader.style.strokeWidth = leaderStroke.toFixed(3) + "px";
-      leaderDot = document.createElementNS(svg.namespaceURI, "circle");
-      leaderDot.setAttribute("class", "we-locus-leader-dot");
-      leaderDot.setAttribute("cx", geometry.end.x.toFixed(3));
-      leaderDot.setAttribute("cy", geometry.end.y.toFixed(3));
-      leaderDot.setAttribute("r", (1.5 * px).toFixed(3));
-      leaderDot.style.strokeWidth = leaderStroke.toFixed(3) + "px";
-      leadersG.append(casing, leader, leaderDot);
-      placedLeaders.push(geometry.segments);
-    }
-    const setHover = active => {
-      text.classList.toggle("hover", active);
-      if (leader) {
-        leader.classList.toggle("hover", active);
-        leader.style.strokeWidth = ((active ? 1.45 : 1.15) * px).toFixed(3) + "px";
-      }
-      if (leaderDot) {
-        leaderDot.classList.toggle("hover", active);
-        leaderDot.style.strokeWidth = ((active ? 1.45 : 1.15) * px).toFixed(3) + "px";
-      }
-      candidate.el.classList.toggle("we-label-hover", active);
-    };
-    text.addEventListener("mouseenter", () => setHover(true));
-    text.addEventListener("mouseleave", () => setHover(false));
-    text.addEventListener("click", ev => {
-      ev.stopPropagation();
-      candidate.el.dispatchEvent(new MouseEvent("click", {bubbles: true}));
-    });
-    for (const hitTarget of [leader, leaderDot].filter(Boolean)) {
-      hitTarget.addEventListener("mouseenter", () => setHover(true));
-      hitTarget.addEventListener("mouseleave", () => setHover(false));
-      hitTarget.addEventListener("click", ev => {
-        ev.stopPropagation();
-        candidate.el.dispatchEvent(new MouseEvent("click", {bubbles: true}));
-      });
-    }
-    candidate._label = text;
-    candidate._leader = leader;
-    candidate._leaderDot = leaderDot;
+    text.style.strokeWidth = (2.8 * px).toFixed(3) + "px";
+    text.textContent = c.label;
     labelsG.append(text);
   }
   measureEl.remove();
 }
 
-function syncMapZoom(skipLabels = false) {
+function syncMapZoom(skipCluster = false) {
   const wrap = get("we-map-wrap");
   const svg = weZoom.svg || wrap?.querySelector("svg.we-world-svg");
   if (!svg) return;
   svg.setAttribute("viewBox", `${weZoom.x.toFixed(2)} ${weZoom.y.toFixed(2)} ${weZoom.w.toFixed(2)} ${weZoom.h.toFixed(2)}`);
-  const px = weZoom.w / Math.max(320, svg.clientWidth || 640);
-  const collisionDistance = Math.min(2.6, 12 * px);
-  const visible = weZoom.markers.filter(marker => marker.cx >= weZoom.x && marker.cx <= weZoom.x + weZoom.w &&
-    marker.cy >= weZoom.y && marker.cy <= weZoom.y + weZoom.h);
-  const parent = new Map(visible.map((marker, index) => [index, index]));
-  const find = index => parent.get(index) === index ? index : (parent.set(index, find(parent.get(index))), parent.get(index));
-  const join = (left, right) => { left = find(left); right = find(right); if (left !== right) parent.set(right, left); };
-  for (let i = 0; i < visible.length; i += 1) {
-    for (let j = i + 1; j < visible.length; j += 1) {
-      if (Math.hypot(visible[i].cx - visible[j].cx, visible[i].cy - visible[j].cy) < collisionDistance) join(i, j);
-    }
-  }
-  for (const marker of weZoom.markers) {
-    marker.dx = marker.cx;
-    marker.dy = marker.cy;
-    marker.clusterSize = 1;
-  }
-  const clusters = new Map();
-  visible.forEach((marker, index) => {
-    const root = find(index);
-    if (!clusters.has(root)) clusters.set(root, []);
-    clusters.get(root).push(marker);
-  });
-  const markersG = weZoom.markersG || svg.querySelector("g.we-markers");
-  if (!weZoom.markersG) weZoom.markersG = markersG;
-  let clusterLinksG = weZoom.clusterLinks;
-  if (!clusterLinksG && markersG) {
-    clusterLinksG = document.createElementNS(svg.namespaceURI, "g");
-    clusterLinksG.setAttribute("class", "we-cluster-links");
-    markersG.parentNode.insertBefore(clusterLinksG, markersG);
-    weZoom.clusterLinks = clusterLinksG;
-  }
-  if (clusterLinksG) clusterLinksG.replaceChildren();
-  for (const group of clusters.values()) {
-    if (group.length < 2) continue;
-    group.sort((a, b) => String(a.item?.id || "").localeCompare(String(b.item?.id || "")));
-    const ax = group.reduce((sum, marker) => sum + marker.cx, 0) / group.length;
-    const ay = group.reduce((sum, marker) => sum + marker.cy, 0) / group.length;
-    const radius = (group.length === 2 ? 13 : 12) * px;
-    const startAngle = group.length === 2 ? Math.PI / 180 * 35 : -Math.PI / 2;
-    group.forEach((marker, index) => {
-      const angle = startAngle + (Math.PI * 2 * index / group.length);
-      marker.dx = ax + Math.cos(angle) * radius;
-      marker.dy = ay + Math.sin(angle) * radius;
-      marker.clusterSize = group.length;
-      if (clusterLinksG) {
-        const spoke = document.createElementNS(svg.namespaceURI, "line");
-        spoke.setAttribute("class", "we-cluster-spoke");
-        spoke.setAttribute("x1", ax.toFixed(3));
-        spoke.setAttribute("y1", ay.toFixed(3));
-        spoke.setAttribute("x2", marker.dx.toFixed(3));
-        spoke.setAttribute("y2", marker.dy.toFixed(3));
-        spoke.style.strokeWidth = (.72 * px).toFixed(3) + "px";
-        clusterLinksG.append(spoke);
-      }
-    });
-    if (clusterLinksG) {
-      const anchor = document.createElementNS(svg.namespaceURI, "circle");
-      anchor.setAttribute("class", "we-cluster-anchor");
-      anchor.setAttribute("cx", ax.toFixed(3));
-      anchor.setAttribute("cy", ay.toFixed(3));
-      anchor.setAttribute("r", (2.1 * px).toFixed(3));
-      anchor.style.strokeWidth = (.8 * px).toFixed(3) + "px";
-      clusterLinksG.append(anchor);
-    }
-  }
-  const sc = Math.pow(1 / weZoom.zoom, 0.72);
-  for (const marker of weZoom.markers) {
-    const {el, r: baseR, medium: med} = marker;
-    const {dx, dy} = marker;
-    const r = baseR * sc;
-    if (med === "handwriting") {
-      el.setAttribute("cx", dx.toFixed(2));
-      el.setAttribute("cy", dy.toFixed(2));
-      el.setAttribute("r", r.toFixed(2));
-    } else if (med === "print") {
-      const s = r * 1.75;
-      el.setAttribute("x", (dx - s / 2).toFixed(2));
-      el.setAttribute("y", (dy - s / 2).toFixed(2));
-      el.setAttribute("width", s.toFixed(2));
-      el.setAttribute("height", s.toFixed(2));
-    } else if (med === "newspaper") {
-      const d = r * 1.25;
-      el.setAttribute("points", `${dx.toFixed(2)},${(dy - d).toFixed(2)} ${(dx + d).toFixed(2)},${dy.toFixed(2)} ${dx.toFixed(2)},${(dy + d).toFixed(2)} ${(dx - d).toFixed(2)},${dy.toFixed(2)}`);
-    } else if (med === "typescript") {
-      const d = r * 1.25;
-      el.setAttribute("points", `${dx.toFixed(2)},${(dy - d).toFixed(2)} ${(dx + d * 0.95).toFixed(2)},${(dy + d * 0.85).toFixed(2)} ${(dx - d * 0.95).toFixed(2)},${(dy + d * 0.85).toFixed(2)}`);
-    } else {
-      const d = r * 1.15;
-      const pts = [];
-      for (let k = 0; k < 6; k++) {
-        const a = (Math.PI / 3) * k - Math.PI / 2;
-        pts.push(`${(dx + d * Math.cos(a)).toFixed(2)},${(dy + d * Math.sin(a)).toFixed(2)}`);
-      }
-      el.setAttribute("points", pts.join(" "));
-    }
-    el.style.strokeWidth = ((el.classList.contains("we-selected") ? 2.6 : 1.1) * sc).toFixed(2);
-  }
   const bIn = get("we-zoom-in"), bOut = get("we-zoom-out"), bRst = get("we-zoom-reset");
   if (bIn) bIn.disabled = weZoom.zoom >= 35.99;
   if (bOut) bOut.disabled = weZoom.zoom <= 1.001;
   if (bRst) bRst.disabled = weZoom.zoom <= 1.001;
   syncPolityLayers(svg);
-  if (!skipLabels) syncZoomLabels(svg);
+  if (skipCluster) return;
+
+  const markersG = weZoom.markersG || svg.querySelector("g.we-markers");
+  const labelsG = weZoom.labelsG || svg.querySelector("g.we-labels");
+  if (!markersG || !labelsG) return;
+  weZoom.markersG = markersG;
+  weZoom.labelsG = labelsG;
+
+  const svgNS = svg.namespaceURI;
+  const tip = get("we-tooltip");
+  const px = weZoom.w / Math.max(320, svg.clientWidth || 640);
+  const clusterDist = Math.min(7.2, 12.5 * px);
+  const clusters = weBuildClusters(weZoom.visibleItems || [], clusterDist);
+
+  const singles = [];
+  const hubs = [];
+  for (const c of clusters) {
+    if (c.items.length === 1) {
+      const item = c.items[0];
+      const baseScreenR = 3.8 + Math.log10(Math.max(10, item.pages || 10)) * 0.75;
+      singles.push({item, cx: Number(item.x), cy: Number(item.y), r: baseScreenR * px, label: c.label});
+    } else {
+      const outerR = (7.0 + Math.log2(c.items.length) * 2.05) * px;
+      hubs.push(Object.assign(c, {outerR}));
+    }
+  }
+
+  // Keep active hub key aligned across zoom re-clustering if its place or selected stratum is still present
+  if (weActiveHubKey && !hubs.some(h => h.key === weActiveHubKey)) {
+    const bySelected = weSelected ? hubs.find(h => h.items.some(it => it.id === weSelected)) : null;
+    const byPlace = weActiveHubPlace ? hubs.find(h => h.label === weActiveHubPlace) : null;
+    if (bySelected) {
+      weActiveHubKey = bySelected.key;
+      weActiveHubPlace = bySelected.label;
+    } else if (byPlace) {
+      weActiveHubKey = byPlace.key;
+    } else {
+      weActiveHubKey = null;
+      weActiveHubPlace = null;
+      if (!weSelected) weDossierOpen = false;
+    }
+  }
+
+  // Sort hubs so selected hub draws last (on top)
+  hubs.sort((a, b) => {
+    const aSel = a.key === weActiveHubKey ? 1 : 0;
+    const bSel = b.key === weActiveHubKey ? 1 : 0;
+    if (aSel !== bSel) return aSel - bSel;
+    return a.items.length - b.items.length;
+  });
+
+  weZoom.hubs = hubs;
+  weZoom.singles = singles;
+  markersG.replaceChildren();
+
+  const hasFilterDim = Boolean(weSelected || weActiveHubKey);
+
+  // 1. Render unclustered single markers
+  for (const s of singles) {
+    const item = s.item;
+    const fill = markerFill(item);
+    const el = weCreateMediumShape(svgNS, item.medium, s.cx, s.cy, s.r);
+    el.classList.add("we-locus");
+    const isSel = weSelected === item.id;
+    if (isSel) el.classList.add("we-selected");
+    else if (hasFilterDim) el.classList.add("we-dim");
+    el.dataset.id = item.id;
+    el.dataset.medium = item.medium;
+    el.setAttribute("fill", fill === "none" ? "rgba(246,242,235,0.85)" : fill);
+    el.style.strokeWidth = ((isSel ? 2.1 : 1.0) * px).toFixed(3) + "px";
+    if (fill === "none") el.setAttribute("stroke-dasharray", `${(2.4 * px).toFixed(2)} ${(1.8 * px).toFixed(2)}`);
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", `${item.id}: ${item.languages} (${item.medium_label}, ${item.period_detail})`);
+    el.addEventListener("mousemove", ev => {
+      if (!tip) return;
+      tip.replaceChildren();
+      tip.append(node("strong", `${item.languages} · ${item.script} · ${item.id}`));
+      tip.append(node("div", `${item.medium_label} · ${item.period_detail} · ${number(item.pages)} pages`, "we-tip-meta"));
+      tip.append(node("div", item.place, "we-tip-meta"));
+      if (item.best_cloud) tip.append(node("div", `Cloud: ${item.best_cloud.nes.toFixed(1)}% (${item.best_cloud.reader})${weAnswered(item.best_cloud)}`));
+      if (item.best_local) tip.append(node("div", `Local/open: ${item.best_local.nes.toFixed(1)}% (${item.best_local.reader})${weAnswered(item.best_local)}`));
+      if (item.best_app_local) tip.append(node("div", `Local (in app): ${item.best_app_local.nes.toFixed(1)}% (${item.best_app_local.reader})${weAnswered(item.best_app_local)}`));
+      if (!item.best_cloud && !item.best_local) tip.append(node("div", "Awaiting OCR scores"));
+      wePositionTooltip(tip, wrap, ev);
+    });
+    el.addEventListener("mouseleave", () => { if (tip) tip.hidden = true; });
+    const pickSingle = () => {
+      if (weZoom.moved) return;
+      if (tip) tip.hidden = true;
+      weActiveHubKey = null;
+      weActiveHubPlace = null;
+      weClearHubFilter();
+      if (weSelected === item.id) {
+        weSelected = null;
+        weDossierOpen = false;
+      } else {
+        weSelected = item.id;
+        weDossierOpen = true;
+      }
+      renderWorldEra();
+    };
+    el.addEventListener("click", pickSingle);
+    el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pickSingle(); } });
+    markersG.append(el);
+  }
+
+  // 2. Render multi-stratum segmented accuracy-ring hubs
+  for (const h of hubs) {
+    const n = h.items.length;
+    const outerR = h.outerR;
+    const innerR = outerR * 0.56;
+    const ringR = (outerR + innerR) / 2;
+    const ringW = outerR - innerR;
+    const circ = 2 * Math.PI * ringR;
+    const isSel = h.key === weActiveHubKey || (weSelected && h.items.some(it => it.id === weSelected));
+
+    const g = document.createElementNS(svgNS, "g");
+    g.classList.add("we-hub");
+    if (isSel) g.classList.add("is-selected");
+    else if (hasFilterDim) g.classList.add("we-dim");
+    g.dataset.hubKey = h.key;
+    g.dataset.hubPlace = h.label;
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("role", "button");
+    const totalPages = h.items.reduce((acc, it) => acc + (Number(it.pages) || 0), 0);
+    g.setAttribute("aria-label", `${h.title}: ${n} strata, ${totalPages} pages. Click to open Site Dossier.`);
+
+    if (isSel) {
+      const halo = document.createElementNS(svgNS, "circle");
+      halo.setAttribute("class", "we-hub-halo");
+      halo.setAttribute("cx", h.cx.toFixed(2));
+      halo.setAttribute("cy", h.cy.toFixed(2));
+      halo.setAttribute("r", (outerR + 3.0 * px).toFixed(2));
+      halo.style.strokeWidth = (1.6 * px).toFixed(3) + "px";
+      g.append(halo);
+    }
+
+    const back = document.createElementNS(svgNS, "circle");
+    back.setAttribute("class", "we-hub-back");
+    back.setAttribute("cx", h.cx.toFixed(2));
+    back.setAttribute("cy", h.cy.toFixed(2));
+    back.setAttribute("r", (outerR + 0.7 * px).toFixed(2));
+    back.style.strokeWidth = (0.85 * px).toFixed(3) + "px";
+    g.append(back);
+
+    const ordered = [...h.items].sort((a, b) => {
+      const ba = weMetricBandOrder(a), bb = weMetricBandOrder(b);
+      if (ba !== bb) return ba - bb;
+      return String(a.id).localeCompare(String(b.id), undefined, {numeric: true});
+    });
+    const segLen = circ / n;
+    const gap = (n <= 14 ? 0.65 : 0.35) * px;
+    ordered.forEach((it, idx) => {
+      const fill = markerFill(it);
+      const seg = document.createElementNS(svgNS, "circle");
+      seg.setAttribute("cx", h.cx.toFixed(2));
+      seg.setAttribute("cy", h.cy.toFixed(2));
+      seg.setAttribute("r", ringR.toFixed(2));
+      seg.setAttribute("fill", "none");
+      seg.setAttribute("stroke", fill === "none" ? "#bcb5a7" : fill);
+      seg.setAttribute("stroke-width", ringW.toFixed(2));
+      seg.setAttribute("stroke-dasharray", `${Math.max(0.15, segLen - gap).toFixed(3)} ${circ.toFixed(3)}`);
+      seg.setAttribute("stroke-dashoffset", (-idx * segLen).toFixed(3));
+      seg.setAttribute("transform", `rotate(-90 ${h.cx.toFixed(2)} ${h.cy.toFixed(2)})`);
+      g.append(seg);
+    });
+
+    const inner = document.createElementNS(svgNS, "circle");
+    inner.setAttribute("class", "we-hub-inner");
+    inner.setAttribute("cx", h.cx.toFixed(2));
+    inner.setAttribute("cy", h.cy.toFixed(2));
+    inner.setAttribute("r", innerR.toFixed(2));
+    inner.style.strokeWidth = (0.6 * px).toFixed(3) + "px";
+    g.append(inner);
+
+    const fs = (n < 10 ? 8.8 : 8.2) * px;
+    const countTxt = document.createElementNS(svgNS, "text");
+    countTxt.setAttribute("class", "we-hub-count");
+    countTxt.setAttribute("x", h.cx.toFixed(2));
+    countTxt.setAttribute("y", (h.cy + fs * 0.35).toFixed(2));
+    countTxt.style.fontSize = fs.toFixed(3) + "px";
+    countTxt.textContent = String(n);
+    g.append(countTxt);
+
+    g.addEventListener("mousemove", ev => {
+      if (!tip) return;
+      tip.replaceChildren();
+      tip.append(node("strong", `${h.title} · ${n} strata`));
+      const eras = new Set(h.items.map(it => it.era)).size;
+      tip.append(node("div", `${number(totalPages)} pages · ${eras} ${eras === 1 ? "era" : "eras"}`, "we-tip-meta"));
+      const cloudVals = h.items.map(it => it.best_cloud?.nes).filter(v => v != null);
+      if (cloudVals.length) {
+        const lo = Math.min(...cloudVals).toFixed(1), hi = Math.max(...cloudVals).toFixed(1);
+        tip.append(node("div", `Cloud NES: ${lo === hi ? lo + "%" : lo + "%–" + hi + "%"} (${cloudVals.length}/${n} scored)`));
+      }
+      tip.append(node("div", "Click to open Site Dossier", "we-tip-meta"));
+      wePositionTooltip(tip, wrap, ev);
+    });
+    g.addEventListener("mouseleave", () => { if (tip) tip.hidden = true; });
+
+    const pickHub = () => {
+      if (weZoom.moved) return;
+      if (tip) tip.hidden = true;
+      const hadTableFilter = Boolean(weSelected || weHubFilterIds);
+      weActiveHubKey = h.key;
+      weActiveHubPlace = h.label;
+      if (weSelected && !h.items.some(it => it.id === weSelected)) weSelected = null;
+      weClearHubFilter();
+      weDossierOpen = true;
+      if (hadTableFilter) renderWorldEra();
+      else syncMapZoom(false);
+    };
+    g.addEventListener("click", pickHub);
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pickHub(); } });
+    markersG.append(g);
+  }
+
+  syncPlaceLabels(svg, hubs, singles, px);
+  renderSiteDossier();
+}
+
+function renderSiteDossier() {
+  const head = get("we-dossier-head");
+  const cols = get("we-dossier-cols");
+  const body = get("we-dossier-body");
+  if (!head || !cols || !body) return;
+  syncDossierStageClass();
+
+  const activeHub = weActiveHubKey ? weZoom.hubs.find(h => h.key === weActiveHubKey) : null;
+  const selItem = weSelected ? (worldEra?.items || []).find(i => i.id === weSelected) : null;
+
+  head.replaceChildren();
+  body.replaceChildren();
+
+  // Case 1: Multi-stratum hub selected
+  if (activeHub) {
+    const items = activeHub.items;
+    const totalPages = items.reduce((s, it) => s + (Number(it.pages) || 0), 0);
+    const kickerRow = node("div", null, "we-dossier-kicker-row");
+    kickerRow.append(node("span", "Site Dossier · Stratigraphic Column", "we-dossier-kicker"));
+    const closeBtn = node("button", weDossierMode === "slide" ? "Close ×" : "All hubs", "we-dossier-close");
+    closeBtn.type = "button";
+    closeBtn.addEventListener("click", () => {
+      const hadFilter = Boolean(weSelected || weHubFilterIds);
+      weActiveHubKey = null;
+      weActiveHubPlace = null;
+      weSelected = null;
+      weClearHubFilter();
+      weDossierOpen = false;
+      if (hadFilter) renderWorldEra();
+      else syncMapZoom(false);
+    });
+    kickerRow.append(closeBtn);
+    head.append(kickerRow);
+
+    const titleRow = node("div", null, "we-dossier-title-row");
+    titleRow.append(node("span", activeHub.title, "we-dossier-title"));
+    titleRow.append(node("span", `${items.length} strata · ${number(totalPages)} pp.`, "we-dossier-meta"));
+    head.append(titleRow);
+
+    const cloudVals = items.map(it => it.best_cloud?.nes).filter(v => v != null);
+    const eraCount = new Set(items.map(it => it.era)).size;
+    let summaryText = `${items.length} co-located strata spanning ${eraCount} ${eraCount === 1 ? "era" : "eras"}.`;
+    if (cloudVals.length) {
+      const lo = Math.min(...cloudVals).toFixed(0), hi = Math.max(...cloudVals).toFixed(0);
+      summaryText = `Cloud NES spans ${lo === hi ? lo + "%" : lo + "–" + hi + "%"} across ${eraCount} ${eraCount === 1 ? "era" : "eras"}; click any row to filter Section II.`;
+    }
+    head.append(node("p", summaryText, "we-dossier-summary"));
+
+    const actions = node("div", null, "we-dossier-actions");
+    const hubIdSet = new Set(items.map(it => it.id));
+    const isHubFiltered = Boolean(weHubFilterIds && weHubFilterIds.size === hubIdSet.size && [...hubIdSet].every(id => weHubFilterIds.has(id)));
+    const filterBtn = node("button", isHubFiltered ? `Filtered to ${activeHub.label} (${items.length}) ×` : `Filter Section II table to ${activeHub.label} (${items.length})`, "we-dossier-filter-btn");
+    filterBtn.type = "button";
+    filterBtn.setAttribute("aria-pressed", String(isHubFiltered));
+    filterBtn.addEventListener("click", () => {
+      if (isHubFiltered) {
+        weHubFilterIds = null;
+        weHubFilterLabel = "";
+      } else {
+        weSelected = null;
+        weHubFilterIds = new Set(items.map(it => it.id));
+        weHubFilterLabel = `${activeHub.title} (${items.length} strata)`;
+      }
+      renderWorldEra();
+    });
+    actions.append(filterBtn);
+
+    const sortBox = node("div", null, "we-dossier-sort");
+    sortBox.append(document.createTextNode("Sort:"));
+    for (const [k, lbl] of [["era", "Era"], ["score", "Score"]]) {
+      const sb = node("button", lbl);
+      sb.type = "button";
+      sb.setAttribute("aria-pressed", String(weDossierSort === k));
+      sb.addEventListener("click", () => { weDossierSort = k; renderSiteDossier(); });
+      sortBox.append(sb);
+    }
+    actions.append(sortBox);
+    head.append(actions);
+
+    cols.hidden = false;
+
+    const metricVal = it => {
+      if (weMetric === "local") return it.best_local?.nes ?? -1;
+      if (weMetric === "gap") return it.cloud_local_gap != null ? -it.cloud_local_gap : -999;
+      return it.best_cloud?.nes ?? -1;
+    };
+
+    const appendRow = it => {
+      const rowBtn = node("button", null, "we-dossier-row" + (weSelected === it.id ? " is-selected" : ""));
+      rowBtn.type = "button";
+      rowBtn.dataset.stratumId = it.id;
+      const left = node("div", null, "we-dossier-row-left");
+      left.append(weInlineMediumSvg(it));
+      const textWrap = node("div", null, "we-dossier-row-text");
+      const titleLine = node("div", null, "we-dossier-row-title");
+      titleLine.append(node("span", it.id, "we-dossier-sid"));
+      titleLine.append(document.createTextNode(it.languages || ""));
+      titleLine.append(node("span", it.medium_label || it.medium, "we-dossier-med"));
+      textWrap.append(titleLine);
+      textWrap.append(node("div", `${it.script} · ${it.period_detail} · ${number(it.pages)}p`, "we-dossier-row-sub"));
+      left.append(textWrap);
+      const scores = node("div", null, "we-dossier-scores");
+      scores.append(node("span", it.best_cloud ? `${it.best_cloud.nes.toFixed(1)}%` : dash, "sc-main"));
+      scores.append(node("span", it.best_local ? `${it.best_local.nes.toFixed(1)}%` : dash, "sc-sec"));
+      rowBtn.append(left, scores);
+      rowBtn.addEventListener("click", () => {
+        weHubFilterIds = null;
+        weHubFilterLabel = "";
+        weSelected = weSelected === it.id ? null : it.id;
+        renderWorldEra();
+      });
+      body.append(rowBtn);
+    };
+
+    if (weDossierSort === "era") {
+      const byEra = new Map();
+      for (const it of items) {
+        const e = it.era || "unknown";
+        if (!byEra.has(e)) byEra.set(e, []);
+        byEra.get(e).push(it);
+      }
+      const eraKeys = [...byEra.keys()].sort((a, b) => {
+        const ia = WE_ERA_ORDER.indexOf(a), ib = WE_ERA_ORDER.indexOf(b);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+      for (const ek of eraKeys) {
+        body.append(node("div", WE_ERA_TITLES[ek] || ek, "we-dossier-era"));
+        const group = byEra.get(ek).sort((a, b) => metricVal(b) - metricVal(a) || String(a.id).localeCompare(String(b.id), undefined, {numeric: true}));
+        group.forEach(appendRow);
+      }
+    } else {
+      const sorted = [...items].sort((a, b) => metricVal(b) - metricVal(a) || String(a.id).localeCompare(String(b.id), undefined, {numeric: true}));
+      sorted.forEach(appendRow);
+    }
+    return;
+  }
+
+  // Case 2: Single stratum selected
+  if (selItem) {
+    const kickerRow = node("div", null, "we-dossier-kicker-row");
+    kickerRow.append(node("span", "Site Dossier · Single Stratum", "we-dossier-kicker"));
+    const closeBtn = node("button", weDossierMode === "slide" ? "Close ×" : "All hubs", "we-dossier-close");
+    closeBtn.type = "button";
+    closeBtn.addEventListener("click", () => {
+      weSelected = null;
+      weDossierOpen = false;
+      renderWorldEra();
+    });
+    kickerRow.append(closeBtn);
+    head.append(kickerRow);
+
+    const titleRow = node("div", null, "we-dossier-title-row");
+    titleRow.append(node("span", weShortPlace([selItem]) || selItem.place, "we-dossier-title"));
+    titleRow.append(node("span", `${selItem.id} · ${number(selItem.pages)} pp.`, "we-dossier-meta"));
+    head.append(titleRow);
+    head.append(node("p", `${selItem.languages} · ${selItem.script} · ${selItem.medium_label}`, "we-dossier-summary"));
+    cols.hidden = true;
+
+    const single = node("div", null, "we-dossier-single");
+    const topLine = node("div", null, "we-dossier-row-left");
+    topLine.append(weInlineMediumSvg(selItem));
+    topLine.append(node("strong", `${selItem.place} (${selItem.period_detail})`));
+    single.append(topLine);
+
+    const dl = node("dl", null, "we-dossier-kv");
+    const addKv = (k, v) => { dl.append(node("dt", k), node("dd", v)); };
+    addKv("Best Cloud", selItem.best_cloud ? `${selItem.best_cloud.nes.toFixed(1)}% · ${selItem.best_cloud.reader}` : dash);
+    addKv("Best Local", selItem.best_local ? `${selItem.best_local.nes.toFixed(1)}% · ${selItem.best_local.reader}` : dash);
+    addKv("Local (in app)", selItem.best_app_local ? `${selItem.best_app_local.nes.toFixed(1)}% · ${selItem.best_app_local.reader}` : dash);
+    addKv("Cloud − Local Gap", selItem.cloud_local_gap != null ? `${selItem.cloud_local_gap >= 0 ? "+" : ""}${selItem.cloud_local_gap.toFixed(1)} pts` : dash);
+    addKv("Status", weVerdictLabel[selItem.verdict] || selItem.verdict || dash);
+    single.append(dl);
+    single.append(node("p", "Section II below is filtered to this stratum. Click Details ▸ in the table for full reader scores and provenance.", "note"));
+    if (!selItem.source_sealed && selItem.has_sample) {
+      const sampleBtn = node("button", "Compare sample page", "button we-sample-button");
+      sampleBtn.type = "button";
+      sampleBtn.addEventListener("click", () => openSample(selItem));
+      single.append(sampleBtn);
+    }
+    body.append(single);
+    return;
+  }
+
+  // Case 3: Overview of active multi-stratum hubs (default docked view)
+  const visibleCount = (weZoom.visibleItems || []).length;
+  const hubsSorted = [...(weZoom.hubs || [])].sort((a, b) => b.items.length - a.items.length || a.label.localeCompare(b.label));
+  const kickerRow = node("div", null, "we-dossier-kicker-row");
+  kickerRow.append(node("span", "Site Dossier · Active Hubs", "we-dossier-kicker"));
+  if (weDossierMode === "slide") {
+    const closeBtn = node("button", "Close ×", "we-dossier-close");
+    closeBtn.type = "button";
+    closeBtn.addEventListener("click", () => { weDossierOpen = false; syncDossierStageClass(); });
+    kickerRow.append(closeBtn);
+  }
+  head.append(kickerRow);
+
+  const titleRow = node("div", null, "we-dossier-title-row");
+  titleRow.append(node("span", "Multi-Stratum Hubs", "we-dossier-title"));
+  titleRow.append(node("span", `${hubsSorted.length} hubs · ${visibleCount} strata`, "we-dossier-meta"));
+  head.append(titleRow);
+  head.append(node("p", "Click any segmented ring or marker on the map—or pick a hub below—to inspect co-located strata chronologically.", "we-dossier-summary"));
+  cols.hidden = true;
+
+  if (!hubsSorted.length) {
+    body.append(node("div", "No overlapping multi-stratum hubs under the current era/medium filter and zoom level. Click any individual marker on the map to inspect its details.", "we-dossier-empty-note"));
+    return;
+  }
+
+  for (const h of hubsSorted) {
+    const btn = node("button", null, "we-dossier-hub-item");
+    btn.type = "button";
+    const left = node("div");
+    left.append(node("div", h.title, "we-dossier-hub-name"));
+    const pages = h.items.reduce((s, it) => s + (Number(it.pages) || 0), 0);
+    const eras = new Set(h.items.map(it => it.era)).size;
+    left.append(node("div", `${h.items.length} strata · ${number(pages)} pp. · ${eras} ${eras === 1 ? "era" : "eras"}`, "we-dossier-hub-sub"));
+    const strip = node("div", null, "we-dossier-hub-strip");
+    const ordered = [...h.items].sort((a, b) => weMetricBandOrder(a) - weMetricBandOrder(b));
+    for (const it of ordered) {
+      const seg = node("i");
+      const col = markerFill(it);
+      seg.style.background = col === "none" ? "#bcb5a7" : col;
+      strip.append(seg);
+    }
+    btn.append(left, strip);
+    btn.addEventListener("click", () => {
+      const hadFilter = Boolean(weSelected || weHubFilterIds);
+      weActiveHubKey = h.key;
+      weActiveHubPlace = h.label;
+      weSelected = null;
+      weClearHubFilter();
+      weDossierOpen = true;
+      if (hadFilter) renderWorldEra();
+      else syncMapZoom(false);
+    });
+    body.append(btn);
+  }
 }
 
 function zoomAround(newZoom, fx, fy, skipLabels = false) {
@@ -1425,7 +1980,7 @@ function initMapZoom() {
   svg.addEventListener("wheel", ev => {
     ev.preventDefault();
     cancelMapZoomAnimation();
-    const rect = svg.getBoundingClientRect();
+    const rect = weRenderedMapRect(svg);
     if (!rect.width || !rect.height) return;
     const fx = weClamp((ev.clientX - rect.left) / rect.width, 0, 1);
     const fy = weClamp((ev.clientY - rect.top) / rect.height, 0, 1);
@@ -1444,17 +1999,36 @@ function initMapZoom() {
     else applyWheel();
   }, {passive: false});
   svg.addEventListener("dblclick", ev => {
-    if (ev.target.closest(".we-locus")) return;
-    const rect = svg.getBoundingClientRect();
+    if (ev.target.closest(".we-locus, .we-hub")) return;
+    const rect = weRenderedMapRect(svg);
     const fx = weClamp((ev.clientX - rect.left) / rect.width, 0, 1);
     const fy = weClamp((ev.clientY - rect.top) / rect.height, 0, 1);
     animateMapZoom(ev.shiftKey ? weZoom.zoom / WE_DOUBLE_ZOOM : weZoom.zoom * WE_DOUBLE_ZOOM, fx, fy);
+  });
+  svg.addEventListener("click", ev => {
+    if (weZoom.moved || ev.target.closest(".we-locus, .we-hub, .we-zoom-bar")) return;
+    if (weDossierMode === "slide" && weDossierOpen) {
+      weDossierOpen = false;
+      syncDossierStageClass();
+    }
   });
   svg.addEventListener("keydown", ev => {
     if (ev.key === "+" || ev.key === "=") { ev.preventDefault(); animateMapZoom(weZoom.zoom * WE_BUTTON_ZOOM); }
     else if (ev.key === "-" || ev.key === "_") { ev.preventDefault(); animateMapZoom(weZoom.zoom / WE_BUTTON_ZOOM); }
     else if (ev.key === "0") { ev.preventDefault(); animateMapZoom(1); }
   });
+  const stage = get("we-map-stage");
+  stage?.addEventListener("keydown", ev => {
+    if (ev.key === "Escape" && weDossierMode === "slide" && weDossierOpen) {
+      weDossierOpen = false;
+      syncDossierStageClass();
+    }
+  });
+  const paramMode = new URLSearchParams(window.location.search).get("dossier");
+  weDossierMode = paramMode === "slide" || paramMode === "docked"
+    ? paramMode
+    : (stage?.dataset.dossierMode === "slide" ? "slide" : "docked");
+  syncDossierStageClass();
   let dragStart = null;
   svg.addEventListener("pointerdown", ev => {
     if (ev.button !== 0 || ev.target.closest(".we-zoom-bar")) return;
@@ -1469,12 +2043,12 @@ function initMapZoom() {
     const dx = ev.clientX - dragStart.cx, dy = ev.clientY - dragStart.cy;
     if (Math.hypot(dx, dy) > 4) weZoom.moved = true;
     if (weZoom.zoom <= 1.001) return;
-    const rect = svg.getBoundingClientRect();
+    const rect = weRenderedMapRect(svg);
     weZoom.x = weClamp(dragStart.x - (dx / rect.width) * weZoom.w, 0, MAP_W - weZoom.w);
     weZoom.y = weClamp(dragStart.y - (dy / rect.height) * weZoom.h, 0, MAP_H - weZoom.h);
     svg.setAttribute("viewBox", `${weZoom.x.toFixed(2)} ${weZoom.y.toFixed(2)} ${weZoom.w.toFixed(2)} ${weZoom.h.toFixed(2)}`);
   });
-  window.addEventListener("pointerup", () => {
+  const endDrag = () => {
     if (!weZoom.dragging) return;
     const didMove = weZoom.moved;
     weZoom.dragging = false;
@@ -1487,31 +2061,14 @@ function initMapZoom() {
     } else {
       weZoom.moved = false;
     }
-  });
+  };
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
 }
 
-function weMaterialLabel(item, withPeriod) {
-  const medNoun = {
-    handwriting: "MS",
-    print: "print",
-    newspaper: "press",
-    typescript: "typescript",
-    ledger_form: "ledgers & forms",
-  }[item.medium] || (item.medium_label || "").toLowerCase();
-  let lang = (item.languages || "").replace(/\s*\/\s*European/i, "").replace("Latin & vernaculars", "Medieval Latin").trim();
-  const paren = (item.script || "").match(/\(([^)]+)\)/);
-  const qualifier = paren && !/Perso-Arabic|Quốc ngữ/i.test(paren[1]) ? paren[1] : "";
-  const base = item.medium === "ledger_form"
-    ? "Ledgers & forms"
-    : [lang, qualifier, medNoun].filter(Boolean).join(" ");
-  if (!withPeriod) return base;
-  const period = (item.period_detail || "")
-    .replace(/\s*\([^)]*\)/g, "")
-    .replace(/Around\s+/i, "c. ")
-    .replace(/\s+and\s+/i, "–")
-    .replace(/16th century/i, "16th c.")
-    .trim();
-  return period ? `${base} (${period})` : base;
+function weClearHubFilter() {
+  weHubFilterIds = null;
+  weHubFilterLabel = "";
 }
 
 function markerFill(item) {
@@ -1581,6 +2138,7 @@ function renderWorldMap() {
       btn.addEventListener("click", () => {
         weEra = stop.id;
         weSelected = null;
+        weClearHubFilter();
         if (get("world-era-era-filter")) get("world-era-era-filter").value = weEra;
         renderWorldEra();
       });
@@ -1601,6 +2159,7 @@ function renderWorldMap() {
       btn.addEventListener("click", () => {
         weMedium = m.id;
         weSelected = null;
+        weClearHubFilter();
         if (get("world-era-medium-filter")) get("world-era-medium-filter").value = weMedium;
         renderWorldEra();
       });
@@ -1660,85 +2219,15 @@ function renderWorldMap() {
   const labelsG = svg.querySelector("g.we-labels");
   if (!markersG || !labelsG) return;
   weZoom.markersG = markersG;
-  const svgNS = svg.namespaceURI;
-  markersG.replaceChildren();
-  labelsG.replaceChildren();
-  weZoom.markers = [];
-  const tip = get("we-tooltip");
+  weZoom.labelsG = labelsG;
 
   const visible = (worldEra.items || []).filter(item => {
     if (weEra !== "all" && item.era !== weEra) return false;
     if (weMedium !== "all" && item.medium !== weMedium) return false;
     return item.x != null && item.y != null;
   });
-
-  for (const item of visible) {
-    const baseR = 4.8 + Math.log10(Math.max(10, item.pages)) * 1.45;
-    const fill = markerFill(item);
-    const tag = item.medium === "handwriting" ? "circle" : (item.medium === "print" ? "rect" : "polygon");
-    const el = document.createElementNS(svgNS, tag);
-    el.classList.add("we-locus");
-    if (weSelected === item.id) el.classList.add("we-selected");
-    else if (weSelected) el.classList.add("we-dim");
-    el.dataset.id = item.id;
-    el.dataset.cx = String(item.x);
-    el.dataset.cy = String(item.y);
-    el.dataset.r = baseR.toFixed(2);
-    el.dataset.medium = item.medium;
-    if (tag === "circle") {
-      el.setAttribute("cx", String(item.x));
-      el.setAttribute("cy", String(item.y));
-    }
-    el.setAttribute("fill", fill === "none" ? "rgba(246,242,235,0.85)" : fill);
-    if (fill === "none") el.setAttribute("stroke-dasharray", "2.5 2");
-    el.setAttribute("tabindex", "0");
-    el.setAttribute("role", "button");
-    el.setAttribute("aria-label", `${item.id}: ${item.languages} (${item.medium_label}, ${item.period_detail})`);
-    const marker = {el, cx: Number(item.x), cy: Number(item.y), dx: Number(item.x), dy: Number(item.y),
-      clusterSize: 1, r: baseR, medium: item.medium, item, _label: null, _leader: null, _leaderDot: null};
-    weZoom.markers.push(marker);
-    el.addEventListener("mouseenter", () => {
-      marker._label?.classList.add("hover");
-      marker._leader?.classList.add("hover");
-      marker._leaderDot?.classList.add("hover");
-      el.classList.add("we-label-hover");
-    });
-    el.addEventListener("mouseleave", () => {
-      marker._label?.classList.remove("hover");
-      marker._leader?.classList.remove("hover");
-      marker._leaderDot?.classList.remove("hover");
-      el.classList.remove("we-label-hover");
-    });
-
-    el.addEventListener("mousemove", ev => {
-      if (!tip) return;
-      const rect = wrap.getBoundingClientRect();
-      tip.replaceChildren();
-      tip.append(node("strong", `${item.languages} · ${item.script} · ${item.id}`));
-      tip.append(node("div", `${item.medium_label} · ${item.period_detail} · ${number(item.pages)} pages`, "we-tip-meta"));
-      tip.append(node("div", item.place, "we-tip-meta"));
-      if (marker.clusterSize > 1) tip.append(node("div", `· 1 of ${marker.clusterSize} collections here`, "we-tip-meta"));
-      if (item.best_cloud) tip.append(node("div", `Cloud: ${item.best_cloud.nes.toFixed(1)}% (${item.best_cloud.reader})${weAnswered(item.best_cloud)}`));
-      if (item.best_local) tip.append(node("div", `Local/open: ${item.best_local.nes.toFixed(1)}% (${item.best_local.reader})${weAnswered(item.best_local)}`));
-      if (item.best_app_local) tip.append(node("div", `Local (in app): ${item.best_app_local.nes.toFixed(1)}% (${item.best_app_local.reader})${weAnswered(item.best_app_local)}`));
-      if (!item.best_cloud && !item.best_local) tip.append(node("div", "Awaiting OCR scores"));
-      tip.hidden = false;
-      const x = weClamp(ev.clientX - rect.left + 14, 8, Math.max(8, rect.width - 295));
-      const y = weClamp(ev.clientY - rect.top + 14, 8, Math.max(8, rect.height - 115));
-      tip.style.left = x + "px";
-      tip.style.top = y + "px";
-    });
-    el.addEventListener("mouseleave", () => { if (tip) tip.hidden = true; });
-    const pickStratum = () => {
-      if (weZoom.moved) return;
-      weSelected = weSelected === item.id ? null : item.id;
-      renderWorldEra();
-    };
-    el.addEventListener("click", pickStratum);
-    el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pickStratum(); } });
-    markersG.append(el);
-  }
-  syncMapZoom();
+  weZoom.visibleItems = visible;
+  syncMapZoom(false);
 }
 
 function syncCollectionTablesWithSelection() {
@@ -1748,6 +2237,9 @@ function syncCollectionTablesWithSelection() {
   if (banner && bannerTxt) {
     if (selItem) {
       bannerTxt.textContent = `Filtered to ${selItem.id} — ${selItem.languages} · ${selItem.script} · ${selItem.place}`;
+      banner.hidden = false;
+    } else if (weHubFilterIds && weHubFilterIds.size) {
+      bannerTxt.textContent = `Filtered to ${weHubFilterLabel || `${weHubFilterIds.size} strata`}`;
       banner.hidden = false;
     } else {
       banner.hidden = true;
@@ -1869,7 +2361,7 @@ function renderWorldEra() {
       btn.type = "button";
       btn.dataset.region = reg.id;
       btn.setAttribute("aria-pressed", String(reg.id === weRegion));
-      btn.addEventListener("click", () => { weRegion = reg.id; weSelected = null; renderWorldEra(); });
+      btn.addEventListener("click", () => { weRegion = reg.id; weSelected = null; weClearHubFilter(); renderWorldEra(); });
       pillsHost.append(btn);
     }
   } else if (pillsHost) {
@@ -1915,6 +2407,7 @@ function renderWorldEra() {
           btn.title = `${item.id} [${item.medium_label}]: ${item.languages} (${item.script}) — ${item.kind}`;
           if (weSelected === item.id) btn.setAttribute("aria-pressed", "true");
           btn.addEventListener("click", () => {
+            weClearHubFilter();
             weSelected = weSelected === item.id ? null : item.id;
             renderWorldEra();
           });
@@ -1926,6 +2419,7 @@ function renderWorldEra() {
   }
   const filtered = (worldEra.items || []).filter(item => {
     if (weSelected && item.id !== weSelected) return false;
+    if (!weSelected && weHubFilterIds && !weHubFilterIds.has(item.id)) return false;
     if (weRegion !== "all" && item.region !== weRegion) return false;
     if (weEra !== "all" && item.era !== weEra) return false;
     if (weMedium !== "all" && item.medium !== weMedium) return false;
@@ -1937,7 +2431,7 @@ function renderWorldEra() {
   const countEl = get("world-era-count");
   if (countEl) {
     const pagesShown = filtered.reduce((acc, row) => acc + (row.pages || 0), 0);
-    const scope = weSelected ? ` · filtered to ${weSelected}` : "";
+    const scope = weSelected ? ` · filtered to ${weSelected}` : (weHubFilterIds ? ` · filtered to ${weHubFilterLabel}` : "");
     countEl.textContent = `Showing ${filtered.length} of ${(worldEra.items || []).length} strata (${number(pagesShown)} mapped pages)${scope}.`;
   }
   const fmtPick = pick => pick ? `${pick.nes.toFixed(1)}% · ${pick.reader}` : dash;
@@ -2020,25 +2514,30 @@ function renderWorldEra() {
   });
 }
 if (get("world-era-era-filter")) {
-  get("world-era-era-filter").addEventListener("change", event => { weEra = event.target.value; weSelected = null; renderWorldEra(); });
-  get("world-era-medium-filter").addEventListener("change", event => { weMedium = event.target.value; weSelected = null; renderWorldEra(); });
-  get("world-era-status-filter").addEventListener("change", event => { weStatus = event.target.value; weSelected = null; renderWorldEra(); });
+  get("world-era-era-filter").addEventListener("change", event => { weEra = event.target.value; weSelected = null; weClearHubFilter(); renderWorldEra(); });
+  get("world-era-medium-filter").addEventListener("change", event => { weMedium = event.target.value; weSelected = null; weClearHubFilter(); renderWorldEra(); });
+  get("world-era-status-filter").addEventListener("change", event => { weStatus = event.target.value; weSelected = null; weClearHubFilter(); renderWorldEra(); });
   get("we-era-slider")?.addEventListener("input", event => {
     const stop = weEraStops[Number(event.target.value)] || weEraStops[0];
     weEra = stop.id;
     weSelected = null;
+    weClearHubFilter();
     get("world-era-era-filter").value = weEra;
     renderWorldEra();
   });
   const resetAll = () => {
     weRegion = "all"; weEra = "all"; weMedium = "all"; weStatus = "all"; weSelected = null;
+    weActiveHubKey = null; weActiveHubPlace = null; weHubFilterIds = null; weHubFilterLabel = ""; weDossierOpen = false;
     get("world-era-era-filter").value = "all";
     get("world-era-medium-filter").value = "all";
     get("world-era-status-filter").value = "all";
     renderWorldEra();
   };
   get("world-era-reset").addEventListener("click", resetAll);
-  get("we-clear-selection")?.addEventListener("click", () => { weSelected = null; renderWorldEra(); });
+  get("we-clear-selection")?.addEventListener("click", () => {
+    weSelected = null; weHubFilterIds = null; weHubFilterLabel = "";
+    renderWorldEra();
+  });
 }
 
 function redrawCharts() {
@@ -2077,6 +2576,7 @@ function setGlobalTab(tab, updateHash = true) {
     } catch { /* ignore */ }
   }
   if (isProg) renderCoverageProgress();
+  else syncMapZoom(false);
 }
 
 (function wireGlobalTabs() {

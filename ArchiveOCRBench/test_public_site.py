@@ -809,7 +809,7 @@ class PublicPageTests(unittest.TestCase):
         self.assertFalse(any(row["stratum"] == "L16" and row["setting"] == "Nahuatl column prompt, low effort"
                              for row in corpus["extension_scores"]))
 
-    def test_world_map_deep_zoom_and_hoca_label_budget_are_public(self):
+    def test_world_map_deep_zoom_and_place_labels_are_public(self):
         # Keep the generated page's interaction contract in step with the source template.
         for page in (self.global_html,):
             with self.subTest(page="global.html"):
@@ -822,62 +822,42 @@ class PublicPageTests(unittest.TestCase):
                 self.assertIn('ev.key === "0"', page)
                 self.assertIn("up to 36×", page)
 
-                self.assertIn("function syncZoomLabels(svg)", page)
-                self.assertIn("const selectedOnly = weZoom.zoom < 2.4", page)
-                self.assertIn("const maxLbl = selectedOnly ? 1 : (weZoom.zoom >= 8.0 ? 18 : (weZoom.zoom >= 4.5 ? 10 : 6))", page)
-                self.assertIn("const screenPx = Math.min(15, 11 + (weZoom.zoom - 2.4) * 0.7)", page)
-                self.assertIn("const candidates = weZoom.markers.filter", page)
-                self.assertIn('candidate.el.classList.toggle("we-label-hover", active)', page)
-                self.assertIn('leader.setAttribute("class", "we-locus-leader")', page)
-                self.assertNotIn("const showShort = weZoom.zoom >= 1.5", page)
+                # Option A: short place-name labels only, zero leader lines.
+                self.assertIn("function syncPlaceLabels(svg, hubs, singles, px)", page)
+                self.assertIn("we-place-label", page)
+                self.assertNotIn("we-locus-leader", page)
+                self.assertNotIn("we-cluster-spoke", page)
 
                 self.assertIn('const factor = weClamp(Math.exp(-ev.deltaY * (ev.ctrlKey ? 0.01 : 0.0025)), 0.7, 1.45)', page)
                 self.assertIn("zoomAround(weZoom.zoom * pendingFactor", page)
                 self.assertIn("syncMapZoom(true)", page)
-                self.assertIn("syncZoomLabels(weZoom.svg)", page)
+                self.assertIn("syncMapZoom(false)", page)
                 self.assertIn("svg.setAttribute(\"viewBox\", `${weZoom.x.toFixed(2)}", page)
-                self.assertIn("weZoom.markers = []", page)
 
-    def test_world_map_cluster_spread_and_publication_leaders_are_public(self):
+    def test_world_map_segmented_hubs_and_site_dossier_are_public(self):
         page = self.global_html
-        # Clusters are derived from the current view in screen-pixel units; audited cx/cy remain the source of truth.
+        # Option A: segmented accuracy-ring place nodes + docked/slide Site Dossier.
         for needle in (
-            "const collisionDistance = Math.min(2.6, 12 * px)",
-            "marker.dx = marker.cx",
-            "marker.dy = marker.cy",
-            "marker.clusterSize = 1",
-            'clusterLinksG.setAttribute("class", "we-cluster-links")',
-            'spoke.setAttribute("class", "we-cluster-spoke")',
-            'anchor.setAttribute("class", "we-cluster-anchor")',
-            "group.sort((a, b) => String(a.item?.id || \"\").localeCompare",
-            "marker.dx = ax + Math.cos(angle) * radius",
-            "marker.dy = ay + Math.sin(angle) * radius",
-            "clusterSize: 1, r: baseR",
-            "if (marker.clusterSize > 1)",
+            'id="we-map-stage" data-dossier-mode="docked"',
+            'id="we-dossier"',
+            '.we-map-stage[data-dossier-mode="slide"]',
+            '.we-map-stage[data-dossier-mode="slide"].is-dossier-open .we-dossier',
+            "function weBuildClusters(items, threshold)",
+            "function weShortPlace(group)",
+            "function renderSiteDossier()",
+            "function setWeDossierMode(mode)",
+            "window.setWeDossierMode = setWeDossierMode",
+            "g.classList.add(\"we-hub\")",
+            "we-hub-back",
+            "we-hub-inner",
+            "we-hub-count",
+            "we-hub-halo",
+            "Multi-stratum hub (accuracy mix)",
+            "Site Dossier · Stratigraphic Column",
         ):
             with self.subTest(needle=needle):
                 self.assertIn(needle, page)
-        self.assertIn("marker.dx", page)
-        self.assertIn("marker.dy", page)
         self.assertNotIn("world_era_provenance.json", page)
-
-        # Leaders are two-segment paths with a background casing, endpoint dot, and crossing avoidance.
-        for needle in (
-            "function segmentsIntersect(a, b, c, d)",
-            "const placedLeaders = []",
-            "const crossesPlacedLeader = geometry =>",
-            "const leaderGeometry = (candidate, slot) =>",
-            'casing.setAttribute("class", "we-locus-leader-casing")',
-            'leader.setAttribute("class", "we-locus-leader")',
-            'leaderDot.setAttribute("class", "we-locus-leader-dot")',
-            "leadersG.append(casing, leader, leaderDot)",
-            "L ${elbow.x.toFixed(3)} ${elbow.y.toFixed(3)} L ${end.x.toFixed(3)} ${end.y.toFixed(3)}",
-            ".we-locus-label.hover { fill: var(--ink); stroke: var(--bg); }",
-            ".we-locus-leader.hover, .we-locus-leader-dot.hover { stroke: var(--orange); stroke-opacity: 1; }",
-        ):
-            with self.subTest(needle=needle):
-                self.assertIn(needle, page)
-        self.assertNotIn('.we-locus-label.hover { fill: var(--orange)', page)
 
     def test_focused_public_pages_and_progressive_disclosure(self):
         self.assertNotIn('id="collections"', self.global_html)
@@ -926,8 +906,7 @@ class PublicPageTests(unittest.TestCase):
             self.assertIn(label, page)
             self.assertIn(color, page)
         self.assertNotIn("we-zoom-lvl", page)
-        self.assertIn('.we-locus-label.hover { fill: var(--ink); stroke: var(--bg); }', page)
-        self.assertIn('.we-locus-leader.hover, .we-locus-leader-dot.hover { stroke: var(--orange); stroke-opacity: 1; }', page)
+        self.assertIn(".we-place-label", page)
         self.assertNotIn('fill: var(--orange); stroke: var(--orange)', page)
         items = self.global_public["public_corpus"]["world_era"]["items"]
         frozen_items = [row for row in items if row["corpus"] == "frozen_895"]
