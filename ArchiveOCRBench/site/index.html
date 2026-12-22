@@ -58173,6 +58173,34 @@ true,
 "report":"bench-corpus/ext-mc36c-ov-l63-n97-20261220.md"
 },
 {
+"stratum":"L63",
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"setting":"Colab T4 Standard vLLM greedy 8192 tokens",
+"pages":40,
+"with_text":40,
+"nes":0.6055107802429391,
+"word_f1":0.9286111755347107,
+"chars_read":33865,
+"truth_chars":33425,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.532174748292576,
+0.6800868334324162
+],
+"word_f1_ci95":[
+0.9177530557247456,
+0.9389808074145218
+],
+"median_nes":0.5651282051282052,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.6055107802429391,
+"non_cap_word_f1":0.9286111755347107,
+"wall_seconds":153.12,
+"report":"bench-corpus/ext-mc38-paddle-r300-20261220-l63-l65.md"
+},
+{
 "stratum":"L64",
 "reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
 "setting":"Panel prompt (matched to GPT-6.2 Sol), low effort",
@@ -58335,6 +58363,34 @@ true,
 "ok":40
 },
 "report":"bench-corpus/ext-l65-helium-20261221.md"
+},
+{
+"stratum":"L65",
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"setting":"Colab T4 Standard vLLM greedy 8192 tokens",
+"pages":40,
+"with_text":40,
+"nes":0.13918909513708524,
+"word_f1":0.029325398147496413,
+"chars_read":298635,
+"truth_chars":16208,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.09443422576661313,
+0.18492407399954833
+],
+"word_f1_ci95":[
+0.01717388763238171,
+0.0438226981868116
+],
+"median_nes":0.019797140413051473,
+"cap_pages":22,
+"error_pages":0,
+"non_cap_nes":0.29425015474345595,
+"non_cap_word_f1":0.06355932599686448,
+"wall_seconds":566.07,
+"report":"bench-corpus/ext-mc38-paddle-r300-20261220-l63-l65.md"
 },
 {
 "stratum":"L66",
@@ -110283,6 +110339,18 @@ true,
 "pages_scored":40,
 "completion":1.0,
 "metric":"strict"
+},
+{
+"nes":60.55,
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":60.55,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
 }
 ]
 },
@@ -111086,7 +111154,18 @@ true,
 "completion":1.0,
 "metric":"strict"
 },
-"best_local":null,
+"best_local":{
+"nes":13.92,
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":13.92,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
@@ -111116,10 +111195,23 @@ true,
 "metric":"strict"
 }
 ],
-"local":[]
+"local":[
+{
+"nes":13.92,
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":13.92,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
-"cloud_local_gap":null,
+"cloud_local_gap":46.31,
 "verdict":"both_struggle",
 "note":"Forty clean full-page handwritten 17th-century Early Modern German Kanzleikurrent council minutes pages (1620\u20131621, 19,213 chars; Stadtarchiv Bozen / Bolzano) from the EU H2020 READ Project ICFHR 2016 test split (Zenodo 1297399, CC BY 4.0). Line-level PAGE-XML ground truth; 0 PUA, 0 Latin Extended-D, 0 unclear/gap/supplied tags, 0 brackets, 0 underscores, and 0 tables. Fills de-hw-early-modern-kanzlei in Tier 1.a. Not in CHURRO-DS; exclude READ/Transkribus models trained on ICFHR 2016 Ratsprotokolle.",
 "source_links":[
@@ -141726,7 +141818,7 @@ true,
 "gemini_scored":163,
 "codex_sol_scored":51,
 "claude_scored":0,
-"local_any_scored":160
+"local_any_scored":161
 },
 "tier1":{
 "summary":{
@@ -142416,11 +142508,11 @@ true,
 "gemini_nes":0.5895,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":0.6023,
 "best_cloud_reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
-"best_local_nes":null,
-"best_local_reader":null,
+"best_local_nes":0.1392,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
 "verdict":"both_struggle"
 }
 ],
@@ -142462,7 +142554,7 @@ true,
 "codex_sol_scored":4,
 "claude_scored":0,
 "cloud_scored":9,
-"local_scored":7,
+"local_scored":8,
 "best_gemini_nes":0.9868,
 "best_cloud_nes":0.9868,
 "best_local_nes":0.9881
@@ -149224,7 +149316,7 @@ true,
 "codex_sol_scored":4,
 "claude_scored":0,
 "cloud_scored":9,
-"local_scored":7,
+"local_scored":8,
 "best_cloud_nes":0.9868,
 "best_local_nes":0.9881
 },
@@ -151569,7 +151661,7 @@ true,
 "gemini_nes":0.8937,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.8937,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
 "best_local_nes":0.8107,
