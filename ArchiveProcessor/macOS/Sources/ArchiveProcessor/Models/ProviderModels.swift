@@ -261,6 +261,18 @@ struct LLMModel: Identifiable, Hashable, Codable {
             outputCostPer1M: 0,
             batchDiscount: 1
         ),
+        // W52.proc-local-indra-tiny-baseline: bundled Datalab Indra Tiny (Apache-2.0, Core ML CPU, zero download).
+        // Appended after Vision so appleVisionModels[0] remains Vision.
+        LLMModel(
+            id: IndraTinyClient.modelID,
+            displayName: "Indra Tiny (printed Latin)",
+            provider: .appleVision,
+            supportsThinking: false,
+            returnsMd: false,
+            inputCostPer1M: 0,
+            outputCostPer1M: 0,
+            batchDiscount: 1
+        ),
     ]
 
     // W41.app-openrouter-claude: Claude Sonnet 5.5 is the one Claude model the bench read the owner's 96 with (the

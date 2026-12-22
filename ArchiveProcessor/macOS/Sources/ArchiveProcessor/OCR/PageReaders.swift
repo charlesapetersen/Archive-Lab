@@ -74,6 +74,7 @@ enum PageReaders {
                             pricedModel: OpenRouterRoute.isUnpriced(model) ? nil : model)
         case .appleVision:
             if model.id == OnDeviceModelClient.modelID { return Measured(OnDeviceModelClient(), dollars: nil) }
+            if model.id == IndraTinyClient.modelID { return Measured(IndraTinyClient(), dollars: nil) }
             return visionReader(settings: visionSettings)
         }
     }
@@ -186,6 +187,14 @@ extension OnDeviceModelClient: PageReader {
     /// The bench's request: the page alone, no prompt of the app's, no previous page (`fm_ocr.swift`).
     func read(_ page: PageReaderInput) async throws -> PageReading<OCRResult> {
         StageMetrics.current?.call("on-device")
+        return PageReaders.reading(try await ocr(imageURL: page.imageURL))
+    }
+}
+
+extension IndraTinyClient: PageReader {
+    var route: String { "\(LLMProvider.appleVision.rawValue)|\(Self.modelID)" }
+    func read(_ page: PageReaderInput) async throws -> PageReading<OCRResult> {
+        StageMetrics.current?.call("indra-tiny")
         return PageReaders.reading(try await ocr(imageURL: page.imageURL))
     }
 }

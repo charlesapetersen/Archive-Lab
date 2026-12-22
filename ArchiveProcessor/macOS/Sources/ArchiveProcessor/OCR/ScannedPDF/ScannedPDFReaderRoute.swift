@@ -125,6 +125,15 @@ struct ScannedPDFReaderRoute: Sendable {
         switch choice {
         case .appleVision:
             return ScannedPDFReaderRoute(name: "Apple Vision", builtIn: true, worker: nil, pageReader: nil)
+        case .indraTiny:
+            if let why = IndraTinyClient.unavailableReason {
+                throw Failure.unavailable(why)
+            }
+            guard let model = LLMProvider.appleVision.models.first(where: { $0.id == IndraTinyClient.modelID }) else {
+                throw Failure.unavailable("Bundled Indra Tiny is not available in this build.")
+            }
+            return try route(model.displayName, provider: .appleVision, model: model, apiKey: "", worker: nil,
+                             customPrompt: prompt, identity: "indra-tiny|\(model.id)")
         case .onDevice:
             // Offered in Setup only with experimental readers on (`ScannedPDFReaderSection.available`).
             guard d.bool(forKey: DefaultsKeys.offerExperimentalRoutes) else {
@@ -268,7 +277,7 @@ struct ScannedPDFReaderRoute: Sendable {
     @MainActor private static func perPageCost(for tag: String, defaults d: UserDefaults) -> RouteCost {
         guard let choice = ReaderChoice(tag: tag) else { return .free }
         switch choice {
-        case .appleVision, .onDevice, .managed:
+        case .appleVision, .indraTiny, .onDevice, .managed:
             return .free
         case .localAgent:
             let agent = LocalAgentConfig.configured(d)

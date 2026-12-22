@@ -153,7 +153,7 @@ struct ScannedPDFSetupWizard: View {
             return "This reader is not available on this Mac now. Choose another, or set it up in Settings first."
         }
         switch draft.reader {
-        case .appleVision, .onDevice:
+        case .appleVision, .indraTiny, .onDevice:
             return "Reads every page on this Mac, with no key and no charge."
         case .managed:
             return "Read on this Mac by the app itself, one page at a time, with no key and no charge."

@@ -14,7 +14,9 @@ The neighboring VisionOCRKit_VisionOCRKit.bundle contains the notices for
 the bundled newspaper-ocr layout code and code derived from mac-ocr in
 Contents/Resources. Optional model downloads are installed separately.
 
-IndraTinyOrientation-LICENSE.txt covers the bundled Datalab Indra Tiny
-orientation model, converted from ONNX to Core ML by Archive Suite.
+IndraTinyOrientation-LICENSE.txt covers all four bundled Datalab Indra Tiny
+Core ML models (IndraTinyOrientation, IndraTinyDet, IndraTinyRec,
+IndraTinyOrder) and IndraTinyVocab.json, converted from ONNX to Core ML by
+Archive Suite under the Apache License, Version 2.0.
 Upstream checkpoint:
 https://huggingface.co/datalab-to/indra-tiny/tree/3ad0f39b22b21028792139f257a80986b51ea51b

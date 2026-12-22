@@ -1223,6 +1223,21 @@ final class SettingsTabsUITests: XCTestCase {
         shoot(settings, "s311-apis-clean")
     }
 
+    func testIndraTinyBundledReaderSelectable() throws {
+        continueAfterFailure = false
+        let settings = try XCTUnwrap(launch(["-APUITestFreshReader"]))
+        XCTAssertTrue(app.showSettingsPanel("Processing"))
+        let picker = settings.popUpButtons["ap.settings.readerPicker"].firstMatch
+        XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        picker.click()
+        let indraItem = app.menuItems.matching(NSPredicate(format: "title CONTAINS %@", "Indra Tiny")).firstMatch
+        XCTAssertTrue(indraItem.waitForExistence(timeout: 5), "Bundled Indra Tiny should appear in the offline Reader menu")
+        indraItem.click()
+        let note = settings.staticTexts["ap.settings.indraTinyHome"].firstMatch
+        XCTAssertTrue(note.waitForExistence(timeout: 5), "Selecting Indra Tiny should show its offline printed-Latin note")
+        shoot(settings, "w52-indra-tiny-settings")
+    }
+
     /// Scrolls the Settings pane toward `element` until it can be clicked: Scope sits above the date rows, which are
     /// below the first screen, so a fixed direction overshoots one or the other.
     private func bringIntoView(_ element: XCUIElement, in settings: XCUIElement) {

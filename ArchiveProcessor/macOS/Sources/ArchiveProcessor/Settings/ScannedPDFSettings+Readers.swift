@@ -73,6 +73,7 @@ struct ScannedPDFReaderSection: Identifiable {
         var mac: [Option] = ManagedOCRModel.allCases.filter { $0.canBeDefaultReader && installed($0) }
             .map { Option(tag: ReaderChoice.managed($0).tag, label: $0.pick.displayName) }
         mac.append(Option(tag: ReaderChoice.appleVision.tag, label: "Apple Vision (on this Mac)"))
+        mac.append(Option(tag: ReaderChoice.indraTiny.tag, label: "Indra Tiny — printed Latin (built-in)"))
         if d.bool(forKey: DefaultsKeys.offerExperimentalRoutes) {
             mac.append(Option(tag: ReaderChoice.onDevice.tag, label: "macOS on-device model (experimental)"))
         }

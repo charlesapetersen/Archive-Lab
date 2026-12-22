@@ -225,7 +225,12 @@ enum SettingsAdvisor {
         case .segmentation(let approach):
             d.set(approach.rawValue, forKey: DefaultsKeys.segmentationApproach)
         case .appleVision(let modelID):
-            (modelID == OnDeviceModelClient.modelID ? ReaderChoice.onDevice : .appleVision).apply(d, store: models)
+            let choice: ReaderChoice = switch modelID {
+            case OnDeviceModelClient.modelID: .onDevice
+            case IndraTinyClient.modelID: .indraTiny
+            default: .appleVision
+            }
+            choice.apply(d, store: models)
         case .reading(let appRoute):
             let parts = appRoute.split(separator: "|", maxSplits: 1).map(String.init)
             guard parts.count == 2,
@@ -295,6 +300,10 @@ enum SettingsAdvisor {
             // W47.wh-readers-lost-clients: the Mac's reader is Vision unless the reading card chose the on-device model.
             if appleVisionModelID == OnDeviceModelClient.modelID {
                 return .init(readingRouteID: SettingsSheetModel.onDeviceRouteID, readingName: "the macOS on-device model on this Mac",
+                             segmentation: segmentation)
+            }
+            if appleVisionModelID == IndraTinyClient.modelID {
+                return .init(readingRouteID: IndraTinyClient.modelID, readingName: "Indra Tiny (printed Latin) on this Mac",
                              segmentation: segmentation)
             }
             return .init(readingRouteID: "apple-vision", readingName: "Apple Vision on this Mac", segmentation: segmentation)

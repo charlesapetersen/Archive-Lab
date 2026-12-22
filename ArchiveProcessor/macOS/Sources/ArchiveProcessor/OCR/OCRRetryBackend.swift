@@ -53,7 +53,7 @@ struct OCRRetryBackend: Identifiable, Sendable {
             // The macOS on-device model was not helpful on failed pages (owner, 2026-12-15, Round 5), so it is not offered.
             if model.id == OnDeviceModelClient.modelID { continue }
             if original?.provider == .appleVision && original?.model.id == model.id { continue }
-            choices.append(Self(id: model.id, name: model.id == OnDeviceModelClient.modelID ? model.displayName : "Apple Vision", group: .local,
+            choices.append(Self(id: model.id, name: model.id == LLMModel.appleVisionModels[0].id ? "Apple Vision" : model.displayName, group: .local,
                                 provider: .appleVision, model: model))
         }
         if let gateway = GatewayConfig.customFromDefaults(defaults),

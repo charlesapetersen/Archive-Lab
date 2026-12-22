@@ -7,6 +7,7 @@ import SwiftUI
 /// (W49.proc-managed-local-ocr); the user's own gateway fields stay as they were, for when they choose it again.
 enum ReaderChoice: Hashable {
     case appleVision
+    case indraTiny
     case onDevice
     case localAgent
     case gateway
@@ -16,6 +17,7 @@ enum ReaderChoice: Hashable {
     var tag: String {
         switch self {
         case .appleVision: return "appleVision"
+        case .indraTiny: return "indraTiny"
         case .onDevice: return "onDevice"
         case .localAgent: return "localAgent"
         case .gateway: return "gateway"
@@ -27,6 +29,7 @@ enum ReaderChoice: Hashable {
     init?(tag: String) {
         switch tag {
         case "appleVision": self = .appleVision
+        case "indraTiny": self = .indraTiny
         case "onDevice": self = .onDevice
         case "localAgent": self = .localAgent
         case "gateway": self = .gateway
@@ -47,7 +50,9 @@ enum ReaderChoice: Hashable {
                 ? store.model(for: .appleVision).id
                 : (LLMProvider.appleVision.models.first { $0.id == (d.string(forKey: ModelSelectionStore.modelKey(for: .appleVision)) ?? "") }
                     ?? LLMProvider.appleVision.models[0]).id
-            return id == OnDeviceModelClient.modelID ? .onDevice : .appleVision
+            if id == OnDeviceModelClient.modelID { return .onDevice }
+            if id == IndraTinyClient.modelID { return .indraTiny }
+            return .appleVision
         }
         if d.bool(forKey: DefaultsKeys.useLocalAgent) { return .localAgent }
         if d.bool(forKey: DefaultsKeys.useGateway) { return ManagedOCRModel.stored(d).map { .managed($0) } ?? .gateway }
@@ -72,7 +77,7 @@ enum ReaderChoice: Hashable {
     /// and the gateway only when it is the user's own server marked local. The CLI and every API reader send pages away.
     func readsOnThisMac(gatewayLocal: Bool) -> Bool {
         switch self {
-        case .appleVision, .onDevice, .managed: return true
+        case .appleVision, .indraTiny, .onDevice, .managed: return true
         case .gateway: return gatewayLocal
         case .localAgent, .direct: return false
         }
@@ -115,8 +120,13 @@ enum ReaderChoice: Hashable {
         if case .managed(let model) = self, !model.canBeDefaultReader { return }
         d.removeObject(forKey: DefaultsKeys.wizardReadingAssignment)
         switch self {
-        case .appleVision, .onDevice:
-            let id = self == .onDevice ? OnDeviceModelClient.modelID : LLMModel.appleVisionModels[0].id
+        case .appleVision, .indraTiny, .onDevice:
+            let id: String
+            switch self {
+            case .onDevice: id = OnDeviceModelClient.modelID
+            case .indraTiny: id = IndraTinyClient.modelID
+            default: id = LLMModel.appleVisionModels[0].id
+            }
             if let m = LLMProvider.appleVision.models.first(where: { $0.id == id }) {
                 if d === UserDefaults.standard {
                     store.setModel(m, for: .appleVision)
@@ -200,6 +210,7 @@ struct SettingsReaderPicker: View {
         Picker(selection: selection) {
             Section("This Mac — free, offline") {
                 Text("Apple Vision (on this Mac)").tag(ReaderChoice.appleVision.tag)
+                Text("Indra Tiny — printed Latin (built-in)").tag(ReaderChoice.indraTiny.tag)
                 if offerExperimental || choice == .onDevice {
                     Text("macOS on-device model (experimental)").tag(ReaderChoice.onDevice.tag)
                 }
@@ -276,6 +287,11 @@ struct SettingsReaderPicker: View {
                 .font(.caption).foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("ap.settings.managedOCRHome")
+        } else if choice == .indraTiny {
+            Text("Built-in offline printed-Latin reader (Apache 2.0, no download). Best for printed and typewritten Latin pages; use Apple Vision or a downloaded model for handwriting or non-Latin scripts.")
+                .font(.caption).foregroundStyle(.primary)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("ap.settings.indraTinyHome")
         } else if choice == .localAgent {
             Text("Set up or check the command-line agent in Settings › Subscriptions.")
                 .font(.caption).foregroundStyle(.primary)

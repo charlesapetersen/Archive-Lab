@@ -477,7 +477,7 @@ struct OCRView: View {
                 keyGuidance = " If prompted, save the gateway API key in Settings › APIs."
             }
         } else if pending.provider == .appleVision {
-            reader = pending.model.id == OnDeviceModelClient.modelID ? pending.model.displayName : "Apple Vision"
+            reader = pending.model.id == LLMModel.appleVisionModels[0].id ? "Apple Vision" : pending.model.displayName
         } else {
             reader = pending.provider.rawValue
             keyGuidance = " If prompted, save your \(reader) API key in Settings › APIs."
