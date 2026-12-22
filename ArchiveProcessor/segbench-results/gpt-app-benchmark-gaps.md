@@ -1,6 +1,6 @@
 # GPT coverage across Archive Suite app workflows (W46.gpt-app-benchmark-gaps)
 
-Generated on 2026-12-21 from existing committed benchmark reports and two new `$0` ChatGPT subscription benchmarks collected by [`scripts/segbench/gpt_app_gaps.py`](../scripts/segbench/gpt_app_gaps.py) (aggregate JSON: [`gpt-app-benchmark-gaps.json`](gpt-app-benchmark-gaps.json)). Page OCR is excluded (measured separately in [`gpt-subscription-ocr-full.md`](gpt-subscription-ocr-full.md), [`gpt-ocr-astra-terra.md`](gpt-ocr-astra-terra.md), and [`gpt-6-luna-subscription-ocr.md`](gpt-6-luna-subscription-ocr.md)).
+Generated on 2026-12-21 from existing committed benchmark reports and two new `$0` ChatGPT subscription benchmarks collected by [`scripts/segbench/gpt_app_gaps.py`](../scripts/segbench/gpt_app_gaps.py) (aggregate JSON: [`gpt-app-benchmark-gaps.json`](gpt-app-benchmark-gaps.json)). Page OCR is excluded (measured separately in [`gpt-subscription-ocr-full.md`](gpt-subscription-ocr-full.md), [`gpt-ocr-astra-terra.md`](gpt-ocr-astra-terra.md), and [`gpt-6-luna-subscription-ocr.md`](gpt-6-luna-subscription-ocr.md)). The matched **`gpt-6-luna`** (low) arm across every runnable non-OCR workflow in this inventory is reported in [`gpt-6-luna-app-workflows.md`](gpt-6-luna-app-workflows.md).
 
 ## Route, model ceiling, and offline pricing
 

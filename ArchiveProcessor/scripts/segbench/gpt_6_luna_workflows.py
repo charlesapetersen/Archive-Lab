@@ -167,7 +167,7 @@ async def _collect_owner_sweep(workers: int, limit: int | None) -> None:
                         done += 1
                         if done % 15 == 0 or done == len(pending):
                             print(f"[owner-rotation] {done}/{len(pending)} done", flush=True)
-                            await clients[0].check_usage(included_only=True)
+                            await client.check_usage(included_only=True)
                     except Exception:
                         stopped = True
                         raise
@@ -224,7 +224,7 @@ async def _collect_note_link(workers: int, limit: int | None) -> None:
                         done += 1
                         if done % 15 == 0 or done == len(pending):
                             print(f"[note-link] {done}/{len(pending)} done", flush=True)
-                            await clients[0].check_usage(included_only=True)
+                            await client.check_usage(included_only=True)
                     except Exception:
                         stopped = True
                         raise
@@ -406,7 +406,7 @@ async def _collect_unified_metadata(media_list: list[str], workers: int, limit: 
                             done += 1
                             if done % 20 == 0 or done == len(prepared):
                                 print(f"[unified-{media}] {done}/{len(prepared)} done", flush=True)
-                                await clients[0].check_usage(included_only=True)
+                                await client.check_usage(included_only=True)
                         except Exception:
                             stopped = True
                             raise
@@ -502,7 +502,7 @@ async def _collect_c3_requests(
                         done += 1
                         if done % 15 == 0 or done == len(pending):
                             print(f"[{tag}] {done}/{len(pending)} done", flush=True)
-                            await clients[0].check_usage(included_only=True)
+                            await client.check_usage(included_only=True)
                     except Exception:
                         stopped = True
                         raise
@@ -650,13 +650,21 @@ def score_all() -> dict:
     sw_root = WORK_CACHE / "owner-sweep"
     _dating_luna, rot_luna, sw_usage = msc_score.load_replies(sw_root, rows, [MODEL])
     rot_all = dict(rot_luna)
-    if (msc.ROOT / "gpt-6.1-terra").is_dir():
-        _d_base, r_base, _ = msc_score.load_replies(msc.ROOT, rows, ["gpt-6.2-astra", "gpt-6.1-terra"])
-        rot_all.update(r_base)
+    for base_model in ("gpt-6.2-astra", "gpt-6.1-terra"):
+        base_dir = msc.ROOT / base_model / "rotation"
+        if base_dir.is_dir():
+            rot_all[base_model] = {}
+            for row in rows:
+                rec = json.loads((base_dir / f"{row['identity']}.json").read_text())
+                page, turn, _ = row["job"]
+                rot_all[base_model][page, turn] = {
+                    "found": msc.frozen.rotation_found(row, rec["text"]),
+                    "seconds": rec["seconds"],
+                    "cost": 0,
+                }
     rot_arms_res = msc_score.rotation_arms(rot_all)
     out["workflows"]["owner_rotation"] = {
-        "arms": rot_arms_res["arms"],
-        "comparisons": rot_arms_res.get("comparisons", {}),
+        **rot_arms_res,
         "usage": sw_usage.get(MODEL, {}),
     }
 
@@ -668,15 +676,26 @@ def score_all() -> dict:
     if (nl.ROOT / "gpt-6.1-terra").is_dir():
         nl_arms.update(nl_score.load_arms(nl.ROOT, nl_pages, ["gpt-6.2-astra", "gpt-6.1-terra"]))
     nl_links = nl_score.replay(nl_root, nl_pages, nl_arms)
+    nl_score.NAMES[MODEL] = "GPT-6 Luna"
     nl_summary = nl_score.summarize(nl_pages, nl_truth, nl_arms, nl_links)
     out["workflows"]["note_link_vlm"] = nl_summary
 
     # 5. Unified cloud metadata (150 frozen docs, text + image)
     lead_docs = _load_unified_lead_docs()
-    ds_map = {d["id"]: d for d in lead_docs}
-    # Load baseline Terra + Astra + Luna replies via metadata_unified_score helpers
+    panel_ids = {d["id"] for d in lead_docs}
+    EO = MS.EO
+    ET = MS.ET
+    IFS = MS.IFS
+
+    ifs_rows, ifs_docs, ifs_key, ifs_answers, ifs_fixes = IFS.load()
+    frows_all, _chk = IFS.fold(ifs_rows, ifs_key, ifs_answers, ifs_fixes)
+    frows = [t for t in frows_all if t["id"] in panel_ids]
+    skip = {x["doc"] for x in json.load(open(IFS.RETRUTH_JSON, encoding="utf-8"))["counts"]["sideways"]}
+    tags = IFS.owner_tags(ifs_docs)
+    ent_truth = {r["id"]: r for r in ET.load_truth() if r["id"] in panel_ids}
+    p_all_base = IFS.predictions(ifs_rows, ifs_docs)
+
     unified_arms_out: dict = {}
-    unified_preds: dict = {}
     for arm_name, arm_dir in (
         (f"lead-{MODEL}-text", WORK_CACHE / "unified-metadata" / f"lead-{MODEL}-text"),
         (f"lead-{MODEL}-image", WORK_CACHE / "unified-metadata" / f"lead-{MODEL}-image"),
@@ -704,24 +723,30 @@ def score_all() -> dict:
             toks_in += int(u.get("input_tokens") or 0)
             toks_cached += int(u.get("cached_input_tokens") or 0)
             toks_out += int(u.get("output_tokens") or 0)
-        unified_preds[arm_name] = preds
-        # Score dates, entities, item fields using metadata_unified_score
-        tags = {d["id"]: MS.tagging_date(d["id"]) for d in lead_docs}
-        d_sc = MS.date_scores(preds, tags, lead_docs)
-        # Item fields
-        import item_fields_score as IFS
-        frows, skip = IFS.load_truth(IR.CACHE / "truth-owner.jsonl", {d["id"] for d in lead_docs})
-        i_sc = MS.item_scores({arm_name: {i: MS.item_pred(p) for i, p in preds.items()}}, frows, skip, [arm_name], {})[arm_name]
-        # Entities
-        import ent_truth_owner as ETO
-        ent_truth = {r["id"]: r for r in ETO.load() if r["id"] in ds_map}
-        ent_sc = ETO.score({i: MS.ent_pred(preds[i]) for i in ent_truth if preds.get(i) is not None}, ent_truth)
+
+        date_pr = {i: MS.date_pred(p)[:3] for i, p in preds.items() if p is not None}
+        d_sc = MS.date_scores(date_pr, tags, lead_docs)
+
+        item_pr = {
+            t["id"]: (
+                {f: IFS.norm(f, v) for f, v in MS.item_pred(preds[t["id"]]).items()}
+                if preds.get(t["id"]) is not None
+                else None
+            )
+            for t in frows
+        }
+        i_scores, i_verdicts, _i_strat, _i_part, _i_cov = MS.item_scores(
+            {**p_all_base, arm_name: item_pr}, frows, skip, {**MS.ITEM_ROUTE_FAMILIES, arm_name: "gpt"}, 0.05
+        )
+        ent_pr = {i: MS.ent_pred(preds[i]) for i in ent_truth if preds.get(i) is not None}
+        ent_sc = EO.scores(ent_pr, ent_truth)
         unified_arms_out[arm_name] = {
             "n_docs": len(lead_docs),
             "parsed": parse_ok,
             "unparsed": len(lead_docs) - parse_ok,
             "dates": d_sc,
-            "item_fields": i_sc,
+            "item_fields": {k.split("|", 1)[1]: v for k, v in i_scores.items() if k.startswith(f"{arm_name}|")},
+            "item_verdicts": {k.split("|", 1)[1]: v for k, v in i_verdicts.items() if k.startswith(f"{arm_name}|")},
             "entities": ent_sc,
             "latency_s": latency_summary(walls),
             "tokens": {"input": toks_in, "cached_input": toks_cached, "output": toks_out},
@@ -745,19 +770,12 @@ def score_all() -> dict:
     kit_boxes_out = {}
     kit_tot_gaps = 0
     kit_tot_ok = 0
-    for col in sorted({c for c, _, _ in kit_jobs}, key=lambda c: teacher.BOXES.index(c.name)):
-        rows_b, docs_b = teacher.score_box(col, {MODEL: kit_judge})
+    for col in sorted({c.name: c for c, _, _ in kit_jobs}.values(), key=lambda c: teacher.BOXES.index(c.name)):
+        rows_b, _docs_b = teacher.score_box(col, {MODEL: kit_judge})
         r = rows_b[0]
-        kit_boxes_out[col.name] = {
-            "gap_acc": round(r["gap_acc"], 4),
-            "gap_ok": r["gap_ok"],
-            "gaps": r["gaps"],
-            "exact_docs": docs_b[MODEL]["exact"],
-            "truth_docs": docs_b[MODEL]["truth"],
-            "pred_docs": docs_b[MODEL]["pred"],
-        }
-        kit_tot_gaps += r["gaps"]
-        kit_tot_ok += r["gap_ok"]
+        kit_boxes_out[col.name] = r
+        kit_tot_gaps += r["known gaps"]
+        kit_tot_ok += r["right"]
     kit_attempts = [a for recs in kit_recs for a in recs]
     kit_invalid_attempts = sum(1 for a in kit_attempts if not a["valid"])
     kit_final_invalid = sum(1 for recs in kit_recs if not recs[-1]["valid"])
@@ -796,21 +814,12 @@ def score_all() -> dict:
     mag_tot_ok = 0
     mag_tot_docs_exact = 0
     mag_tot_docs_truth = 0
-    for col in sorted({c for c, _, _ in mag_test_jobs}, key=lambda c: sm.TEST.index(c.name)):
-        rows_b, docs_b = teacher.score_box(col, {MODEL: mag_judge})
+    for col in sorted({c.name: c for c, _, _ in mag_test_jobs}.values(), key=lambda c: sm.TEST.index(c.name)):
+        rows_b, _docs_b = teacher.score_box(col, {MODEL: mag_judge})
         r = rows_b[0]
-        mag_boxes_out[col.name] = {
-            "gap_acc": round(r["gap_acc"], 4),
-            "gap_ok": r["gap_ok"],
-            "gaps": r["gaps"],
-            "exact_docs": docs_b[MODEL]["exact"],
-            "truth_docs": docs_b[MODEL]["truth"],
-            "pred_docs": docs_b[MODEL]["pred"],
-        }
-        mag_tot_gaps += r["gaps"]
-        mag_tot_ok += r["gap_ok"]
-        mag_tot_docs_exact += docs_b[MODEL]["exact"]
-        mag_tot_docs_truth += docs_b[MODEL]["truth"]
+        mag_boxes_out[col.name] = r
+        mag_tot_gaps += r["known gaps"]
+        mag_tot_ok += r["right"]
     mag_attempts = [a for recs in mag_recs_all for a in recs]
     out["workflows"]["seg_mag_c3_test"] = {
         "windows": len(mag_test_jobs),
@@ -820,8 +829,6 @@ def score_all() -> dict:
         "pooled_gap_ok": mag_tot_ok,
         "pooled_gaps": mag_tot_gaps,
         "pooled_gap_acc": round(mag_tot_ok / mag_tot_gaps, 4) if mag_tot_gaps else 0.0,
-        "pooled_exact_docs": mag_tot_docs_exact,
-        "pooled_truth_docs": mag_tot_docs_truth,
         "boxes": mag_boxes_out,
         "latency_s": latency_summary([float(a["wall_s"]) for a in mag_attempts]),
         "tokens": token_totals(mag_attempts),
