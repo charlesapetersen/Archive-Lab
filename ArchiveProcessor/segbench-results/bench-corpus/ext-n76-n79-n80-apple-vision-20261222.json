@@ -1,0 +1,191 @@
+{
+  "report": "bench-corpus/ext-n76-n79-n80-apple-vision-20261222.md",
+  "runtime": "Apple Vision VNRecognizeTextRequest, system default revision, macOS 27.2.1 (26B131)",
+  "settings": {
+    "recognition": "accurate",
+    "language": "automatic",
+    "language_correction": true,
+    "input": "whole frozen page",
+    "text_order": "Vision observation order"
+  },
+  "input_draw_sha256": {
+    "N76": "ecb0245832b93b460fab640712d31f593f0ec764514c23d379f6430a893541af",
+    "N79": "a9a8f554d4e80bbef7ee2be3f76f4b4be971aa02f2de57bdc9c025882cf16907",
+    "N80": "b3d38bbad9a2f991ef0ff0f92c43050e1931162e852a72923992b177893f87da"
+  },
+  "runner_sha256": "7fcea7ffc5c2f287f1dcb775d5f9edf17060856635fb9932f4ca0619605db7cc",
+  "timing": {
+    "N76": {
+      "pages": 20,
+      "wall_seconds": 4.43
+    },
+    "N79": {
+      "pages": 40,
+      "wall_seconds": 7.29
+    },
+    "N80": {
+      "pages": 28,
+      "wall_seconds": 5.62
+    }
+  },
+  "gt_tier": {
+    "N76": 1,
+    "N79": 1,
+    "N80": 1
+  },
+  "real_spend_usd": 0,
+  "colab_units": 0,
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "paired_vision_minus_comparison": {
+    "N76": {
+      "nes": {
+        "delta": -0.035812194682804034,
+        "ci95": [
+          -0.05135500577329055,
+          -0.024333097684183645
+        ]
+      },
+      "word_f1": {
+        "delta": -0.11959389906454547,
+        "ci95": [
+          -0.1419867620864937,
+          -0.09662302979791149
+        ]
+      }
+    },
+    "N79": {
+      "nes": {
+        "delta": 0.013967504356167282,
+        "ci95": [
+          0.012241047533908842,
+          0.015686990375339004
+        ]
+      },
+      "word_f1": {
+        "delta": 0.0748522195594358,
+        "ci95": [
+          0.06743543434548824,
+          0.08201373775159661
+        ]
+      }
+    },
+    "N80": {
+      "nes": {
+        "delta": -0.06219479463005961,
+        "ci95": [
+          -0.06543588750701232,
+          -0.05902724001213704
+        ]
+      },
+      "word_f1": {
+        "delta": -0.33947422358808593,
+        "ci95": [
+          -0.3544373139958836,
+          -0.3241569325746395
+        ]
+      }
+    }
+  },
+  "comparison_cards": {
+    "N76": "ext-b104b-ov-n76-20261219.json",
+    "N79": "ext-mc02-ov-r100-20261219.json",
+    "N80": "ext-mc08-ov-r300-20261219.json"
+  },
+  "selected_letter_occurrences": {
+    "N76": {
+      "\u045e": {
+        "reference": 712,
+        "vision": 0,
+        "ovisocr3": 691
+      }
+    },
+    "N79": {
+      "\u0491": {
+        "reference": 214,
+        "vision": 182,
+        "ovisocr3": 0
+      }
+    },
+    "N80": {
+      "\u0463": {
+        "reference": 991,
+        "vision": 0,
+        "ovisocr3": 968
+      },
+      "\u044a": {
+        "reference": 2245,
+        "vision": 75,
+        "ovisocr3": 2219
+      }
+    }
+  },
+  "rows": [
+    {
+      "stratum": "N76",
+      "reader": "Apple Vision",
+      "setting": "Automatic language (macOS 27.2.1)",
+      "pages": 20,
+      "with_text": 20,
+      "nes": 0.9281114128500819,
+      "word_f1": 0.7300037347906626,
+      "chars_read": 32805,
+      "truth_chars": 32412,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9113423046494822,
+        0.9404721424402552
+      ],
+      "word_f1_ci95": [
+        0.7136399397593565,
+        0.7467478248503696
+      ]
+    },
+    {
+      "stratum": "N79",
+      "reader": "Apple Vision",
+      "setting": "Automatic language (macOS 27.2.1)",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.9818630675453595,
+      "word_f1": 0.9239486646383354,
+      "chars_read": 55805,
+      "truth_chars": 55295,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9805529882966459,
+        0.9831533251901922
+      ],
+      "word_f1_ci95": [
+        0.9179055904828942,
+        0.929935751320561
+      ]
+    },
+    {
+      "stratum": "N80",
+      "reader": "Apple Vision",
+      "setting": "Automatic language (macOS 27.2.1)",
+      "pages": 28,
+      "with_text": 28,
+      "nes": 0.8997155436509238,
+      "word_f1": 0.5499830879698246,
+      "chars_read": 54160,
+      "truth_chars": 52879,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.8959999278310325,
+        0.9033034636520326
+      ],
+      "word_f1_ci95": [
+        0.5355091143441574,
+        0.5646357400941128
+      ]
+    }
+  ]
+}

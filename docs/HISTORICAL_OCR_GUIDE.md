@@ -149,6 +149,14 @@ Choose a reader in the **Setup Wizard** or pick a preset in **Settings ▸ Gener
 
 **Wartime and postwar typescripts, December 22, 2026.** Apple Vision reached **94.07% exact-word F1** on 32 Danish diplomatic pages, **68.50%** on 40 Czech archival pages, and **41.81%** on 30 Hungarian testimony pages. On those same draws, PaddleOCR-VL-1.6 reached **86.35%** (Danish), LightOnOCR-3 4B **90.54%** (Czech), and OvisOCR3 **66.24%** (Hungarian). Check search terms on pages from each collection before committing to an OCR route. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-l38-l39-l40-apple-vision-20261222.md).
 
+**Historical Cyrillic print, December 22, 2026.** On the same scans, Apple
+Vision and OvisOCR3 reached **73.00% and 84.96%** exact-word F1 on 20 Belarusian
+pages, **92.39% and 84.91%** on 40 pages of a 1937 Ukrainian memoir, and
+**55.00% and 88.95%** on 28 pages of pre-reform Russian print. Check names
+and search terms in their original spelling. Vision omitted every
+Belarusian **ў** and Russian **ѣ** in its outputs for these draws.
+[Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-n76-n79-n80-apple-vision-20261222.md).
+
 **South Australian multilingual print and Middle French manuscripts.**
 Apple Vision reached 98.32% exact-word F1 on 24 pages of 1879 Latin-script
 print. On 33 fifteenth-century manuscript pages it reached 12.32%, while
