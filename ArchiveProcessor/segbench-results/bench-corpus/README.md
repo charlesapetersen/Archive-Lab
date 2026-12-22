@@ -4455,3 +4455,19 @@ separately tagged catchwords omitted. The benchmark seals all page images and
 text. The [pinned CHURRO-DS audit](n106-lv-senie-churro-audit.json) found
 zero passage, exact-image, or held-out perceptual matches. See the [slice record](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-europe-diaspora-n106-latvian-senie.md)
 for sampling, overlap checks, and model eligibility.
+
+## N107 — Irish and English letterpress periodical (Dublin, 1882–1895)
+
+Twenty leaves of *Irisleabhar na Gaedhilge* with printed Cló Gaelach and
+Roman type, paired with pinned level-3 Wikisource references. This is the
+first Irish Tier 2 national-language stratum. The bilingual draw preserves
+dotted lenition and Tironian et and includes reporting, regional folklore
+and proverbs. All scans and references are sealed. The [pinned CHURRO-DS
+audit](n107-gaelic-journal-churro-audit.json) found zero image, passage, or
+held-out perceptual matches.
+
+The n107_gaelic_journal.py builder accepts scan and output directories
+followed by the MediaWiki revision JSON receipts. It verifies each
+edition hash and revision-to-leaf association before staging the pairs.
+
+[Source and overlap record](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-europe-diaspora-n107-gaelic-journal.md).
