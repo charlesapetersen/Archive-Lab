@@ -91,6 +91,38 @@ runtime used Kraken `3e6893a`, torch 2.13.0 with CUDA 13.0, and the pinned
 The separate historical-print comparison tracked diplomatic fidelity, including
 long s and ligatures. [Kraken runner](../scripts/segbench/colab/kraken_ocr_run.py) · [Historical print comparison](external-benchmark-survey.md#december-16-2026--compact-bhl-ocr-routes)
 
+## Matched public-895 comparison
+
+MiniCPM delivered text on 816 of 895 frozen public pages. The loop guard
+stopped 73 replies and six reached the token cap. Overall strict NES was
+53.50% and word F1 was 39.87%. The median page took 7.45 seconds and the 95th
+percentile took 25.34 seconds, excluding model load and image decoding.
+
+| Public group | Pages | MiniCPM with text | MiniCPM strict NES | LightOnOCR 4B | PaddleOCR-VL 1.6 |
+|---|---:|---:|---:|---:|---:|
+| Typescript (L3) | 80 | 80 | 94.27% | 93.49% | 93.84% |
+| Charters (L7) | 80 | 51 | 15.98% | 40.25% | 12.43% |
+| Historical print (L8) | 80 | 79 | 85.78% | 87.76% | 79.14% |
+| Newspapers (L9) | 15 | 2 | 9.25% | 92.48% | 0.00% |
+| Medieval Hebrew (N4) | 40 | 25 | 0.50% | 24.24% | 0.04% |
+| Chinese print (N5) | 40 | 30 | 63.13% | 72.81% | 56.47% |
+| All | 895 | 816 | 53.50% | 62.88% | 44.45% |
+
+The matched typescript difference against LightOnOCR was +0.78 points
+(95% page bootstrap −0.80 to +2.55). Across all pages, MiniCPM scored 9.38
+points below LightOnOCR (−10.98 to −7.90) and 9.05 points above PaddleOCR-VL
+1.6 (+7.66 to +10.36). Historical print scored 87.23% after folding older
+letterforms such as long s. Chinese print scored 64.43% with spaces ignored.
+Twelve newspaper reads looped and one reached the token cap.
+
+The app offers MiniCPM for deliberate rereading of individual pages. The
+strongest evidence is on typescript and ordinary print. The standalone
+benchmarks used Markdown reduction for scoring. The app's plain-text
+cleanup was verified on synthetic prose. Structure extraction and sparse
+real scans need separate calibration. The public controls use the same
+staged JPEGs and frozen references with their established runtimes,
+prompts and preprocessing. [Public panel and strata](../../execution-plans/benchmark-corpus/00-plan.md) · [Paired scorer](../scripts/segbench/ocr_compact_compare.py)
+
 ## Measurement card
 
 - **Truth** uses the December 5 corrected owner references. Claude Opus 5.5
@@ -104,14 +136,13 @@ long s and ligatures. [Kraken runner](../scripts/segbench/colab/kraken_ocr_run.p
   a 2,048 px longest-side limit, temperature 0 and a 4,096-token budget.
   The runner asks for Markdown and converts the result to plain text for scoring.
   The four saved comparators use the same page IDs and current references.
-  Their resizing, prompts and runtimes can differ. The public-895 companion on
-  the matched cluster JPEGs is in progress. [Runner](../scripts/segbench/ocr_compact_panels.py) · [Paired scorer](../scripts/segbench/ocr_compact_compare.py)
+  Their resizing, prompts and runtimes can differ. The public-895 companion
+  uses the matched cluster JPEGs. [Runner](../scripts/segbench/ocr_compact_panels.py) · [Paired scorer](../scripts/segbench/ocr_compact_compare.py)
 - **Noise** uses a 1,600-resample page bootstrap and the owner's 0.49-point
   rerun floor. Intervals across zero leave the overall differences against the
   three managed models unresolved. Two mixed pages are descriptive.
   [Rerun noise](ocr-rerun-noise.md)
-- **Scope** covers the matched Mac and T4 owner readings and a separate
-  Processor smoke test, all with $0 in API fees. Multilingual performance and
-  structure extraction need separate evidence.
+- **Scope** covers the matched Mac and T4 owner readings, the standalone
+  Mac public run, and separate Processor smoke tests, all with $0 in API fees.
 
 [Per-kind aggregate data](ocr-compact-minicpm-owners-groups.csv)
