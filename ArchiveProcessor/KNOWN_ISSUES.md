@@ -2,6 +2,11 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-21) — Note-definition training and evaluation
+
+- Dual-task pack preflight applies the reserved-pool, work-family and parent-page overlap checks to both tasks. The historical 1B-2 pack used reserved Task A material and fails admission under the corrected check. [1B-2 record](segbench-results/note-link-1b2-non-promoted.md)
+- The note-definition evaluator requires horizontal overlap for a vertical-IoU match. Its summaries include precision and unmatched predictions. [1B-3 rescore](segbench-results/note-link-1b3-confirm.md) (accepted: fixed by W46.p26-notelink-2up-replay-and-dual-audit)
+
 ## FIXED (2026-12-21) — Colab Transformers OCR pack manifest
 
 - The Transformers/PEFT OCR runner now reads the same page IDs and hashes emitted by the extension pack builder. It checks the hash before transcribing and uses it to find matching results on resume. (accepted: fixed by W52.bench-lang-script-expand)

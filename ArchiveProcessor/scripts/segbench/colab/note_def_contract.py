@@ -125,6 +125,8 @@ def iou(a: list[int], b: list[int]) -> float:
 
 
 def viou(a: list[int], b: list[int]) -> float:
+    if min(a[2], b[2]) <= max(a[0], b[0]):
+        return 0.0
     y0, y1 = max(a[1], b[1]), min(a[3], b[3])
     inter = max(0, y1 - y0)
     union = max(0, a[3] - a[1]) + max(0, b[3] - b[1]) - inter
@@ -194,11 +196,12 @@ def metrics(
         "correct": correct, "wrong_relabels": wrong, "unmatched_predictions": n_preds - correct - wrong,
         "negatives": negatives, "negative_false_positives": false_positives, "invalid": invalid,
         "recall": correct / n_targets if n_targets else None,
+        "precision": correct / n_preds if n_preds else None,
         "wrong_relabel_rate": wrong / n_preds if n_preds else None,
         "negative_fp_rate": false_positives / negatives if negatives else None,
     }
 
 
 def metrics_option_a(receipts: list[dict]) -> dict:
-    """Owner Option A (9c7596ac7, 2026-12-19): IoU >= 0.3 OR vIoU >= 0.5 + exact label."""
+    """Exact label with IoU >= 0.3 or vertical IoU >= 0.5 and positive horizontal overlap."""
     return metrics(receipts, iou_threshold=0.3, viou_threshold=0.5)

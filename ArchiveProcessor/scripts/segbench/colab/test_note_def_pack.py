@@ -182,6 +182,7 @@ class DefinitionReaderTests(unittest.TestCase):
                     {"expected": [], "predicted": [], "status": "token_budget"}]
         scored = task.metrics(receipts)
         self.assertEqual(scored["recall"], 0)
+        self.assertEqual(scored["precision"], 0)
         self.assertEqual(scored["wrong_relabels"], 1)
         self.assertEqual(scored["negative_false_positives"], 1)
         self.assertEqual(task.parse(json.dumps(ref), image)[1], "line_ink")
@@ -222,6 +223,72 @@ class DefinitionReaderTests(unittest.TestCase):
         self.assertTrue(packs.pixel_overlap(("a", "rgb", 0), ("b", "rgb", 65535)))
         self.assertTrue(packs.pixel_overlap(("a", "a", 0), ("b", "b", 63)))
         self.assertFalse(packs.pixel_overlap(("a", "a", 0), ("b", "b", 127)))
+
+    def test_dual_preflight_audits_body_marker_parents(self):
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            patch.object(packs, "RESERVED_POOL_NAMES", ("reserved",)),
+            patch.dict(packs.MODES, dual=(3, 3)),
+        ):
+            pack = Path(temp)
+            (pack / "images").mkdir()
+            packs.make_smoke(pack)
+            rows, sources = {}, {}
+            for role in ("train", "val"):
+                smoke_rows = task.load_rows(pack / f"{role}.jsonl")
+                # Both tasks have one negative and two positives in each split.
+                selected = [smoke_rows[0], *smoke_rows[-5:-3], smoke_rows[1], *smoke_rows[-2:]]
+                rows[role], sources[role] = [], {}
+                for i, row in enumerate(selected):
+                    key = f"{role}-{i}"
+                    digest = hashlib.sha256(key.encode()).hexdigest()
+                    parent = {"png_sha256": digest, "decoded_rgb_sha256": digest, "dhash": digest[:16]}
+                    sources[role][key] = {"attachment_key": key, "sha256": digest}
+                    row.pop("id")
+                    row.update(work_key=key, source_pdf_sha256=digest, physical_page=1,
+                               parent_fingerprints=parent, review="independently_pixel_reviewed",
+                               lineage=["test fixture"])
+                    if i >= 3:
+                        row.update(task_id=task.BODY_TASK, prompt_sha256=task.PROMPT_HASHES[task.BODY_TASK],
+                                   targets=[{"label": "1", "box": [40, 40, 50, 50]}] if row["targets"] else [])
+                    row["id"] = packs.canonical_sha(row)
+                    rows[role].append(row)
+                packs.write_rows(pack / f"{role}.jsonl", rows[role])
+            packs.write_rows(pack / "shifted.jsonl", [])
+            packs.write_json(pack / "colab-pack.json", packs.recipe("dual", 42))
+            packs.write_json(pack / "source-registry.json", sources)
+            for name in packs.SUPPORT:
+                (pack / name).touch()
+
+            reserved = {"reserved": {
+                "works": [{"attachment_key": "reserved-work"}],
+                "fingerprints": [
+                    {"work_key": "reserved-work", "kind": kind, "png_sha256": digit * 64,
+                     "decoded_rgb_sha256": digit * 64, "dhash": digit * 16}
+                    for kind, digit in (("page", "a"), ("crop", "b"))
+                ],
+            }}
+
+            def seal(admission):
+                packs.write_json(pack / "reserved.json", reserved)
+                packs.write_json(pack / "admission.json", admission)
+                packs.write_json(pack / "freeze.json", {
+                    "prompt_sha256": task.PROMPT_HASHES,
+                    "files": {p.relative_to(pack).as_posix(): task.sha256(p)
+                              for p in pack.rglob("*") if p.is_file() and p.name != "freeze.json"},
+                })
+
+            seal(packs.dataset_audit(rows, sources, reserved))
+            self.assertEqual(packs.preflight(pack)["admission"]["train_val_pairs_per_domain"], 36)
+
+            # The old receipt covered only definition rows and missed this body parent collision.
+            reserved["reserved"]["fingerprints"][0].update(rows["train"][3]["parent_fingerprints"])
+            defs = {role: entries[:3] for role, entries in rows.items()}
+            def_sources = {role: {r["work_key"]: sources[role][r["work_key"]] for r in entries}
+                           for role, entries in defs.items()}
+            seal(packs.dataset_audit(defs, def_sources, reserved))
+            with self.assertRaisesRegex(ValueError, "train page collision with reserved"):
+                packs.preflight(pack)
 
     def test_processor_fields_stay_synchronized(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -272,6 +339,16 @@ class DefinitionReaderTests(unittest.TestCase):
         self.assertEqual(task.metrics_option_a([receipt])["recall"], 1.0)
         wrong = dict(receipt, predicted=[{"label": "95", "bbox_2d": [100, 200, 200, 250]}])
         self.assertEqual(task.metrics_option_a([wrong])["wrong_relabels"], 1)
+        # Equal height in a different column, including boxes that only touch at the edge.
+        for x in (500, 600):
+            with self.subTest(x=x):
+                adjacent = dict(receipt, predicted=[{"label": "45", "bbox_2d": [x, 200, x + 100, 250]}])
+                scored = task.metrics_option_a([receipt, wrong, adjacent])
+                self.assertEqual(scored["correct"], 1)
+                self.assertEqual(scored["unmatched_predictions"], 1)
+                self.assertEqual(scored["precision"], 1 / 3)
+                self.assertEqual(scored["recall"], 1 / 3)
+        self.assertIsNone(task.metrics_option_a([dict(receipt, predicted=[])])["precision"])
 
     def test_dual_recipe_and_prompt_hash_isolation(self):
         r = packs.recipe("dual", 42)

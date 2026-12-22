@@ -62,7 +62,7 @@ Joint dual-prompt training **improved 8-bit Task B** (`+1.04 pp` Option A, `+2.4
 ## Measurement card
 
 - **Truth.** Task A `val268` non-symbol body-marker strips (`144` targets, `133` hard negatives); Task B 250 `1col` backmatter-endnote validation crops (single-family Claude Sonnet 5.5 labels, no owner adjudication); 4 identical-crop cross-task controls.
-- **Selection.** Combined dual-prompt pack `w52-1b-2-dual-seed-42` (`seed=42`). **Pass 26 caveat (2026-12-21):** `note_def_pack.py:353–377` skipped `dataset_audit()` reserved-pool checks for Task A rows in `mode == "dual"` (live loophole queued in `W46.p26-notelink-2up-replay-and-dual-audit`; no shipped model affected because 1B-2 was not promoted).
+- **Selection.** Combined dual-prompt pack `w52-1b-2-dual-seed-42` (`seed=42`). The historical admission receipt covered Task B only. The corrected preflight audits both tasks and rejects this pack. Its Task A training and validation rows include work identities from reserved pools. The archived run retains its original receipt and non-promotion decision.
 - **Comparison.** **Pass 26 caveat:** Task A attribution is confounded — 1B-2 trained with halved LoRA capacity (`rank=16`, `epochs=2`, `dropout=0.0` vs standalone `1A-1` `rank=32`, `epochs=3`, `dropout=0.05`) and was scored at `12 px` crop tolerance against standalone `1A-1`/`v2` baselines scored at `7×5` PDF points. Non-promotion independently stands on the failed identical-crop controls (`2/4` and `3/4`) and 4-bit Task B regression (`91.48%`, `8` invalid outputs).
 - **Noise.** Single seed (`seed=42`), deterministic greedy decoding (`temperature=0.0`).
 - **Scope.** Crop-level dual-prompt feasibility check only; non-promoted and archived.
