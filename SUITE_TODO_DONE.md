@@ -25023,3 +25023,6 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 
 - [x] **W52.bench-lang-script-expand-20261221-n104-ovis — Score the first N104 local-scale read** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Verified all 23 frozen Slovenian print pages and scored OvisOCR3 at 98.28% mean normalized edit similarity. See the [slice record](execution-plans/items/W52.bench-expand-slices/20261221-w52-bench-lang-script-expand-n104-ovis.md). Standing item remains open.
   <!-- /W52.bench-lang-script-expand-20261221-n104-ovis -->
+
+- [x] **W52.bench-expand-strata-asia-mena-20261221-source-audit — Audit Pashto, Uzbek, Mongolian and late Chagatai sources** · §Bench expansion · 2026-12-21. Verified the Pashto release has line crops only, documented open source leads, and registered the existing N103 Tibetan newspaper stratum in the coverage map. No new pages were frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-asia-mena-kpti-mongolian-atmo.md).
+  <!-- /W52.bench-expand-strata-asia-mena-20261221-source-audit -->
