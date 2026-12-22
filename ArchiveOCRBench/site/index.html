@@ -42000,6 +42000,14 @@ true,
 "pages":40
 },
 {
+"stratum":"L68",
+"language":"German",
+"script":"Latn",
+"era":"1603\u20131784 (17th\u201318th-century Baroque & Enlightenment German Fraktur print)",
+"kind":"Typeset 17c\u201318c Early Modern German Fraktur printed book pages (15 non-canonical works)",
+"pages":33
+},
+{
 "stratum":"N10",
 "language":"Urdu",
 "script":"Aran",
@@ -54102,6 +54110,34 @@ true,
 },
 {
 "stratum":"L51",
+"reader":"LightOnOCR-3-4B (Colab L4)",
+"setting":"vllm-greedy-8k",
+"pages":40,
+"with_text":40,
+"nes":0.9794215337093789,
+"word_f1":0.9085450858643733,
+"chars_read":45045,
+"truth_chars":45019,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.9765812260923393,
+0.9818635637389634
+],
+"word_f1_ci95":[
+0.8972320729228367,
+0.9184383646069847
+],
+"median_nes":0.9821551132463967,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.9794215337093789,
+"non_cap_word_f1":0.9085450858643733,
+"wall_seconds":150.32,
+"report":"bench-corpus/ext-mc01b-lo-r100-l51-l52-20261221.md"
+},
+{
+"stratum":"L51",
 "reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "setting":"vLLM bf16 (T4 Standard, max 8192 tok)",
 "pages":40,
@@ -54195,6 +54231,34 @@ true,
 "ok":21
 },
 "report":"bench-corpus/ext-l52-helium-20261219.md"
+},
+{
+"stratum":"L52",
+"reader":"LightOnOCR-3-4B (Colab L4)",
+"setting":"vllm-greedy-8k",
+"pages":21,
+"with_text":21,
+"nes":0.9352641889338229,
+"word_f1":0.9357621618100553,
+"chars_read":6454,
+"truth_chars":6089,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.9161514792672898,
+0.9538184366175674
+],
+"word_f1_ci95":[
+0.9211474503954569,
+0.9495573829552103
+],
+"median_nes":0.9265822784810127,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.9352641889338229,
+"non_cap_word_f1":0.9357621618100553,
+"wall_seconds":369.0,
+"report":"bench-corpus/ext-mc01b-lo-r100-l51-l52-20261221.md"
 },
 {
 "stratum":"L52",
@@ -55545,6 +55609,34 @@ true,
 "report":"bench-corpus/ext-l66-helium-20261221.md"
 },
 {
+"stratum":"L66",
+"reader":"OvisOCR3 (Colab T4 High-RAM)",
+"setting":"vllm-greedy-8192",
+"pages":40,
+"with_text":40,
+"nes":0.9477956549986379,
+"word_f1":0.7905300464751541,
+"chars_read":35232,
+"truth_chars":34978,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.9433825888677554,
+0.9515303848394362
+],
+"word_f1_ci95":[
+0.7797644286696722,
+0.8013971709888013
+],
+"median_nes":0.9483870967741935,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.9477956549986379,
+"non_cap_word_f1":0.7905300464751541,
+"wall_seconds":120.39,
+"report":"bench-corpus/ext-b211b-ov-l66-20261221.md"
+},
+{
 "stratum":"L67",
 "reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
 "setting":"Panel prompt (matched to GPT-6.2 Sol), low effort",
@@ -55611,6 +55703,68 @@ true,
 "ok":40
 },
 "report":"bench-corpus/ext-l67-helium-20261221.md"
+},
+{
+"stratum":"L67",
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"setting":"vllm-greedy-8192",
+"pages":40,
+"with_text":40,
+"nes":0.9383222202751599,
+"word_f1":0.8786229858011311,
+"chars_read":25536,
+"truth_chars":25563,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.9270189691694398,
+0.9475883350669111
+],
+"word_f1_ci95":[
+0.8641180938461142,
+0.8928027704308426
+],
+"median_nes":0.9459876543209876,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.9383222202751599,
+"non_cap_word_f1":0.8786229858011311,
+"wall_seconds":47.99,
+"report":"bench-corpus/ext-b216-paddle-l67-20261221.md"
+},
+{
+"stratum":"L68",
+"reader":"Gemini Helium (Low, Antigravity subscription)",
+"setting":"Panel prompt (matched to GPT-6.2 Sol), low effort",
+"pages":33,
+"with_text":33,
+"nes":0.9085078782677645,
+"nes_answered":0.9085078782677645,
+"median_nes":0.9397251717676453,
+"word_f1":0.7480967584415049,
+"chrf":0.8104969173234245,
+"cer":0.09534617045311505,
+"nes_ci95":[
+0.8787204591308401,
+0.9325241726022304
+],
+"word_f1_ci95":[
+0.7288863460274844,
+0.7634847714462698
+],
+"chrf_ci95":[
+0.8000222215835979,
+0.8207565943430973
+],
+"chars_read":39015,
+"truth_chars":38806,
+"terms_found":0,
+"terms":0,
+"target_script_pages":33,
+"status_counts":{
+"ok":33
+},
+"report":"bench-corpus/ext-l68-helium-20261221.md"
 },
 {
 "stratum":"N10",
@@ -59984,6 +60138,34 @@ true,
 "ok":40
 },
 "report":"bench-corpus/ext-n45-hydrogen-20261217.md"
+},
+{
+"stratum":"N45",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"vLLM, greedy, T4 Standard",
+"pages":40,
+"with_text":40,
+"nes":0.10410355779072045,
+"word_f1":0.0035978610111640657,
+"chars_read":183872,
+"truth_chars":40057,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.07960298878402211,
+0.12927057651022927
+],
+"word_f1_ci95":[
+0.0020926069295074214,
+0.0054135155054927326
+],
+"median_nes":0.16220238095238093,
+"cap_pages":18,
+"error_pages":0,
+"non_cap_nes":0.16899304423797643,
+"non_cap_word_f1":0.006041470246808531,
+"wall_seconds":624.91,
+"report":"bench-corpus/ext-b214-paddle-n45-20261221.md"
 },
 {
 "stratum":"N48",
@@ -105961,7 +106143,12 @@ true,
 "completion":1.0,
 "metric":"answered"
 },
-"best_local":null,
+"best_local":{
+"nes":93.83,
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"scope":"stratum",
+"parent_stratum":null
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
@@ -105991,11 +106178,18 @@ true,
 "metric":"answered"
 }
 ],
-"local":[]
+"local":[
+{
+"nes":93.83,
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"scope":"stratum",
+"parent_stratum":null
+}
+]
 },
 "parent_stratum":null,
-"cloud_local_gap":null,
-"verdict":"awaiting_local",
+"cloud_local_gap":4.32,
+"verdict":"open_ready",
 "note":"Forty pages of Philip George\u2019s Chicago Ethnic Arts Project fieldnotes with independently reviewed Library of Congress By the People transcriptions.",
 "source_links":[
 {
@@ -106009,6 +106203,342 @@ true,
 ],
 "licences":[
 "Fieldwork public domain in the US per the Library of Congress. By the People releases volunteer contributions into the public domain."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"L68",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"scored",
+"region":"west_europe_americas",
+"region_label":"Western Europe & Americas",
+"era":"1500_1750",
+"era_label":"1500\u20131750 (Early Modern)",
+"period_detail":"1603\u20131784",
+"script":"Latin (Fraktur)",
+"languages":"German",
+"kind":"Printed 17c\u201318c German Fraktur books",
+"medium":"print",
+"medium_label":"Print",
+"pages":33,
+"countries":[
+"DE"
+],
+"place":"Leipzig, Germany",
+"place_precision":"provenance",
+"place_basis":"Thirty-three pure-prose 17c\u201318c German Fraktur printed book pages (1603\u20131784, 15 non-canonical works) from OCR-D/gt_structure_text @ 379f597a, printed across Leipzig (plurality: 12 pages across 4 books), Frankfurt am Main, Magdeburg, Coburg, N\u00fcrnberg, Jena, Gie\u00dfen, Marburg, and Copenhagen. Pinned to Leipzig, Germany (GeoNames 2879139).",
+"lon":12.37129,
+"lat":51.33962,
+"x":508.12,
+"y":93.39,
+"best_cloud":{
+"nes":90.85,
+"reader":"Gemini Helium (Low, Antigravity subscription)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":90.85,
+"answered_pages":33,
+"refused_pages":0,
+"pages_scored":33,
+"completion":1.0,
+"metric":"answered"
+},
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[
+{
+"nes":90.85,
+"reader":"Gemini Helium (Low, Antigravity subscription)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":90.85,
+"answered_pages":33,
+"refused_pages":0,
+"pages_scored":33,
+"completion":1.0,
+"metric":"answered"
+}
+],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"awaiting_local",
+"note":"Thirty-three pure-prose RGB pages (46,366 chars; literal long-s \u017f on every page) across 15 non-canonical Baroque & Enlightenment German Fraktur books (1603\u20131784) from OCR-D/gt_structure_text @ 379f597a (CC BY-SA 4.0). Strictly line-level PAGE-XML ground truth; 0 non-prose regions, 0 PUA, 0 Latin Extended-D, 0 brackets, 0 underscores. Fills de-type-17c-18c-fraktur-book in Tier 1.a. 32/33 stems appear in CHURRO-DS train-00024-of-00101 (0 held-out dev/test perceptual matches); exclude CHURRO-3B, CHURRO-DS-trained models, and DTA-trained foliokestrel/folio-fraktur-line.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/arnold_ketzerhistorie01_1699/GT-PAGE/arnold_ketzerhistorie01_1699_0011.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/arnold_ketzerhistorie01_1699/GT-PAGE/arnold_ketzerhistorie01_1699_0011.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/arnold_ketzerhistorie01_1699/GT-PAGE/arnold_ketzerhistorie01_1699_0114.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/arnold_ketzerhistorie01_1699/GT-PAGE/arnold_ketzerhistorie01_1699_0114.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/benner_herrnhuterey04_1748/GT-PAGE/benner_herrnhuterey04_1748_0013.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/benner_herrnhuterey04_1748/GT-PAGE/benner_herrnhuterey04_1748_0013.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/benner_herrnhuterey04_1748/GT-PAGE/benner_herrnhuterey04_1748_0014.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/benner_herrnhuterey04_1748/GT-PAGE/benner_herrnhuterey04_1748_0014.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/benner_herrnhuterey04_1748/GT-PAGE/benner_herrnhuterey04_1748_0015.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/benner_herrnhuterey04_1748/GT-PAGE/benner_herrnhuterey04_1748_0015.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/bernd_lebensbeschreibung_1738/GT-PAGE/bernd_lebensbeschreibung_1738_0007.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/bernd_lebensbeschreibung_1738/GT-PAGE/bernd_lebensbeschreibung_1738_0007.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/bernd_lebensbeschreibung_1738/GT-PAGE/bernd_lebensbeschreibung_1738_0021.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/bernd_lebensbeschreibung_1738/GT-PAGE/bernd_lebensbeschreibung_1738_0021.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/bohse_helicon_1696/GT-PAGE/bohse_helicon_1696_0022.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/bohse_helicon_1696/GT-PAGE/bohse_helicon_1696_0022.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/bohse_helicon_1696/GT-PAGE/bohse_helicon_1696_0036.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/bohse_helicon_1696/GT-PAGE/bohse_helicon_1696_0036.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/estor_rechtsgelehrsamkeit02_1758/GT-PAGE/estor_rechtsgelehrsamkeit02_1758_0119.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/estor_rechtsgelehrsamkeit02_1758/GT-PAGE/estor_rechtsgelehrsamkeit02_1758_0119.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/glauber_opera01_1658/GT-PAGE/glauber_opera01_1658_0078.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/glauber_opera01_1658/GT-PAGE/glauber_opera01_1658_0078.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/hohberg_georgica01_1682_teil2/GT-PAGE/hohberg_georgica01_1682_0011.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/hohberg_georgica01_1682_teil2/GT-PAGE/hohberg_georgica01_1682_0011.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/huebner_handbuch_1696/GT-PAGE/huebner_handbuch_1696_0005.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/huebner_handbuch_1696/GT-PAGE/huebner_handbuch_1696_0005.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/huebner_handbuch_1696/GT-PAGE/huebner_handbuch_1696_0015.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/huebner_handbuch_1696/GT-PAGE/huebner_handbuch_1696_0015.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/huebner_handbuch_1696/GT-PAGE/huebner_handbuch_1696_0021.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/huebner_handbuch_1696/GT-PAGE/huebner_handbuch_1696_0021.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/justi_abhandlung01_1758/GT-PAGE/justi_abhandlung01_1758_0026.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/justi_abhandlung01_1758/GT-PAGE/justi_abhandlung01_1758_0026.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/justi_abhandlung01_1758/GT-PAGE/justi_abhandlung01_1758_0133.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/justi_abhandlung01_1758/GT-PAGE/justi_abhandlung01_1758_0133.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/justi_abhandlung01_1758/GT-PAGE/justi_abhandlung01_1758_0134.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/justi_abhandlung01_1758/GT-PAGE/justi_abhandlung01_1758_0134.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/loeber_heuschrecken_1693/GT-PAGE/loeber_heuschrecken_1693_0046.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/loeber_heuschrecken_1693/GT-PAGE/loeber_heuschrecken_1693_0046.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/luz_blitz_1784/GT-PAGE/luz_blitz_1784_0020.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/luz_blitz_1784/GT-PAGE/luz_blitz_1784_0020.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/luz_blitz_1784/GT-PAGE/luz_blitz_1784_0027.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/luz_blitz_1784/GT-PAGE/luz_blitz_1784_0027.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/meyfart_rhetorica_1634/GT-PAGE/meyfart_rhetorica_1634_0022.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/meyfart_rhetorica_1634/GT-PAGE/meyfart_rhetorica_1634_0022.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/meyfart_rhetorica_1634/GT-PAGE/meyfart_rhetorica_1634_0122.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/meyfart_rhetorica_1634/GT-PAGE/meyfart_rhetorica_1634_0122.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/nn_besuch_1780/GT-PAGE/nn_besuch_1780_00002.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/nn_besuch_1780/GT-PAGE/nn_besuch_1780_00002.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/nn_besuch_1780/GT-PAGE/nn_besuch_1780_00003.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/nn_besuch_1780/GT-PAGE/nn_besuch_1780_00003.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/praetorius_verrichtung_1668/GT-PAGE/praetorius_verrichtung_1668_0025.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/praetorius_verrichtung_1668/GT-PAGE/praetorius_verrichtung_1668_0025.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/praetorius_verrichtung_1668/GT-PAGE/praetorius_verrichtung_1668_0026.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/praetorius_verrichtung_1668/GT-PAGE/praetorius_verrichtung_1668_0026.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/praetorius_verrichtung_1668/GT-PAGE/praetorius_verrichtung_1668_0108.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/praetorius_verrichtung_1668/GT-PAGE/praetorius_verrichtung_1668_0108.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/praetorius_verrichtung_1668/GT-PAGE/praetorius_verrichtung_1668_0109.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/praetorius_verrichtung_1668/GT-PAGE/praetorius_verrichtung_1668_0109.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/praetorius_verrichtung_1668/GT-PAGE/praetorius_verrichtung_1668_0110.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/praetorius_verrichtung_1668/GT-PAGE/praetorius_verrichtung_1668_0110.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/rollenhagen_reysen_1603/GT-PAGE/rollenhagen_reysen_1603_0007.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/rollenhagen_reysen_1603/GT-PAGE/rollenhagen_reysen_1603_0007.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/rollenhagen_reysen_1603/GT-PAGE/rollenhagen_reysen_1603_0011.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/rollenhagen_reysen_1603/GT-PAGE/rollenhagen_reysen_1603_0011.xml"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/rollenhagen_reysen_1603/GT-PAGE/rollenhagen_reysen_1603_0012.tif"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://raw.githubusercontent.com/OCR-D/gt_structure_text/379f597a8dada882e6c2e4f509dbf9fdf2ebffa1/data/rollenhagen_reysen_1603/GT-PAGE/rollenhagen_reysen_1603_0012.xml"
+}
+],
+"licences":[
+"CC BY-SA 4.0 (OCR-D / DTA; private storage, publish_image=false)"
 ],
 "has_sample":false,
 "sample_url":null,
@@ -106053,8 +106583,18 @@ true,
 "completion":1.0,
 "metric":"answered"
 },
-"best_local":null,
-"best_app_local":null,
+"best_local":{
+"nes":94.78,
+"reader":"OvisOCR3 (Colab T4 High-RAM)",
+"scope":"stratum",
+"parent_stratum":null
+},
+"best_app_local":{
+"nes":94.78,
+"reader":"OvisOCR3 (Colab T4 High-RAM)",
+"scope":"stratum",
+"parent_stratum":null
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -106083,11 +106623,18 @@ true,
 "metric":"answered"
 }
 ],
-"local":[]
+"local":[
+{
+"nes":94.78,
+"reader":"OvisOCR3 (Colab T4 High-RAM)",
+"scope":"stratum",
+"parent_stratum":null
+}
+]
 },
 "parent_stratum":null,
-"cloud_local_gap":null,
-"verdict":"awaiting_local",
+"cloud_local_gap":0.3,
+"verdict":"local_ready",
 "note":"Forty evenly spaced pure-prose, quote-free ProofreadPage quality-3 pages (26 even, 14 odd; DjVu leaves 32\u2013473; 42,316 chars; 1,146 authentic long-s \u017f) from Jean-Baptiste Bertrand's Relation historique de la peste de Marseille en 1720 (Cologne [Marseille]: Pierre Marteau, 1721) on French Wikisource (fr.wikisource.org). Preserves authentic 18c pre-reform orthography and long-s typography, keeps running headers ({{Nr}}), resolves page-boundary hyphenation to the visible fragment, and excludes signature marks ({{d}}), marginal quote marks (\u201e), {{Corr}}, headings, footnotes, and tables. Fills fr-type-16c-18c-print in Tier 1.a. Not in CHURRO-DS.",
 "source_links":[
 {
@@ -106861,12 +107408,17 @@ true,
 "metric":"answered"
 },
 "best_local":{
-"nes":94.59,
-"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"nes":97.94,
+"reader":"LightOnOCR-3-4B (Colab L4)",
 "scope":"stratum",
 "parent_stratum":null
 },
-"best_app_local":null,
+"best_app_local":{
+"nes":97.94,
+"reader":"LightOnOCR-3-4B (Colab L4)",
+"scope":"stratum",
+"parent_stratum":null
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -106897,6 +107449,12 @@ true,
 ],
 "local":[
 {
+"nes":97.94,
+"reader":"LightOnOCR-3-4B (Colab L4)",
+"scope":"stratum",
+"parent_stratum":null
+},
+{
 "nes":94.59,
 "reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
@@ -106905,8 +107463,8 @@ true,
 ]
 },
 "parent_stratum":null,
-"cloud_local_gap":1.21,
-"verdict":"open_ready",
+"cloud_local_gap":-2.14,
+"verdict":"local_ready",
 "note":"Forty double-validated body pages of 1786 Stockholm letterpress printing with historical long-s typography. Track 2 depth stratum.",
 "source_links":[
 {
@@ -107277,12 +107835,17 @@ true,
 "metric":"answered"
 },
 "best_local":{
-"nes":81.29,
-"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"nes":93.53,
+"reader":"LightOnOCR-3-4B (Colab L4)",
 "scope":"stratum",
 "parent_stratum":null
 },
-"best_app_local":null,
+"best_app_local":{
+"nes":93.53,
+"reader":"LightOnOCR-3-4B (Colab L4)",
+"scope":"stratum",
+"parent_stratum":null
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -107313,6 +107876,12 @@ true,
 ],
 "local":[
 {
+"nes":93.53,
+"reader":"LightOnOCR-3-4B (Colab L4)",
+"scope":"stratum",
+"parent_stratum":null
+},
+{
 "nes":81.29,
 "reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
@@ -107321,8 +107890,8 @@ true,
 ]
 },
 "parent_stratum":null,
-"cloud_local_gap":12.98,
-"verdict":"cloud_leads",
+"cloud_local_gap":0.74,
+"verdict":"local_ready",
 "note":"Twenty-one printed Kanak\u2013French vocabulary and numeral pages covering New Caledonian languages (1885). Tier 2 reference (proofread transcriptions).",
 "source_links":[
 {
@@ -129718,7 +130287,12 @@ true,
 "scope":"stratum",
 "parent_stratum":null
 },
-"best_local":null,
+"best_local":{
+"nes":10.41,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
@@ -129742,10 +130316,17 @@ true,
 "metric":"answered"
 }
 ],
-"local":[]
+"local":[
+{
+"nes":10.41,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null
+}
+]
 },
 "parent_stratum":null,
-"cloud_local_gap":null,
+"cloud_local_gap":32.36,
 "verdict":"both_struggle",
 "note":"Forty pages of verse by Serigne Mor Kayre, preserved by his family in Touba, Senegal. The reviewed transcripts retain Wolof Ajami letters, vowel marks, numerals and Arabic phrases.",
 "source_links":[
@@ -129928,16 +130509,16 @@ true,
 }
 ],
 "summary":{
-"captured_strata":178,
-"captured_pages":6348,
+"captured_strata":179,
+"captured_pages":6381,
 "frozen_pages":895,
-"extension_pages":5458,
-"total_pages":6353,
-"local_ready":56,
+"extension_pages":5491,
+"total_pages":6386,
+"local_ready":59,
 "open_ready":19,
-"cloud_leads":52,
+"cloud_leads":51,
 "both_struggle":46,
-"awaiting_local":5,
+"awaiting_local":4,
 "awaiting_cloud":0
 }
 },
@@ -129987,20 +130568,20 @@ true,
 }
 },
 "totals":{
-"live_strata":175,
+"live_strata":176,
 "base_strata":15,
-"ext_strata":160,
-"gemini_scored":160,
+"ext_strata":161,
+"gemini_scored":161,
 "codex_sol_scored":52,
 "claude_scored":0,
-"local_any_scored":151
+"local_any_scored":154
 },
 "tier1":{
 "summary":{
 "1.a":{
 "total":18,
 "complete":0,
-"covered_slots":66,
+"covered_slots":67,
 "total_slots":179
 },
 "1.b":{
@@ -130393,12 +130974,12 @@ true,
 "gemini_nes":0.9788,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":0.9815,
 "best_cloud_reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"awaiting_local"
+"best_local_nes":0.9383,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"verdict":"open_ready"
 }
 ],
 "lead":"LoC By the People / Smithsonian Transcription Center / Zooniverse",
@@ -130411,7 +130992,7 @@ true,
 "codex_sol_scored":11,
 "claude_scored":0,
 "cloud_scored":13,
-"local_scored":11,
+"local_scored":12,
 "best_gemini_nes":0.9975,
 "best_cloud_nes":0.9985,
 "best_local_nes":0.9688
@@ -130429,8 +131010,8 @@ true,
 ],
 "headroom_note":"Antiqua & typescripts saturated; Kurrent/18c MSS retain handwriting headroom.",
 "material_strategy":"Modern Antiqua, typescripts, and Fraktur newspapers (L59) are covered; remaining gaps focus on 17c\u201318c Fraktur books and the full German paleographic arc (Late Medieval Bastarda, 16c\u201317c Kanzleischrift, 20c S\u00fctterlin, and Lateinschrift).",
-"covered_slots":7,
-"open_slots":4,
+"covered_slots":8,
+"open_slots":3,
 "total_slots":11,
 "complete":false,
 "slots":[
@@ -130629,12 +131210,27 @@ true,
 "format_note":"printed book",
 "script":"Latn",
 "period":"1620\u20131790",
-"status":"open",
+"status":"covered",
 "saturated":false,
 "hard_flag":false,
-"strata":[],
+"strata":[
+{
+"stratum":"L68",
+"origin":"ext",
+"pages":33,
+"gemini_nes":0.9085,
+"codex_sol_nes":null,
+"claude_nes":null,
+"local_readers":0,
+"best_cloud_nes":0.9085,
+"best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
+"best_local_nes":null,
+"best_local_reader":null,
+"verdict":"awaiting_local"
+}
+],
 "lead":"Deutsches Textarchiv (DTA) / OCR-D GT corpora",
-"notes":"Bridges 1548 OCR-D (L8) and 19c\u201320c NZZ newspaper (L59) with dense Baroque ligatures and mixed Fraktur/Antiqua."
+"notes":"Filled by L68 (33 pure-prose pages across 15 non-canonical German Fraktur books, 1603\u20131784, OCR-D/gt_structure_text @ 379f597a, literal long-s \u017f on every page; bridges 1548 OCR-D L8 and 19c\u201320c NZZ newspaper L59)."
 },
 {
 "slot_id":"de-hw-late-medieval-bastarda",
@@ -130708,12 +131304,12 @@ true,
 "notes":"Latin-script German handwriting used in academic, scientific, and postwar archives."
 }
 ],
-"strata_count":8,
-"pages_total":427,
-"gemini_scored":8,
+"strata_count":9,
+"pages_total":460,
+"gemini_scored":9,
 "codex_sol_scored":4,
 "claude_scored":0,
-"cloud_scored":8,
+"cloud_scored":9,
 "local_scored":6,
 "best_gemini_nes":0.9868,
 "best_cloud_nes":0.9868,
@@ -130916,12 +131512,12 @@ true,
 "gemini_nes":0.9508,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":0.9508,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"awaiting_local"
+"best_local_nes":0.9478,
+"best_local_reader":"OvisOCR3 (Colab T4 High-RAM)",
+"verdict":"local_ready"
 }
 ],
 "lead":"Gallica / HTR-United French early modern print / Wikisource",
@@ -130990,7 +131586,7 @@ true,
 "codex_sol_scored":1,
 "claude_scored":0,
 "cloud_scored":7,
-"local_scored":6,
+"local_scored":7,
 "best_gemini_nes":0.9838,
 "best_cloud_nes":0.9881,
 "best_local_nes":0.9899
@@ -136427,12 +137023,12 @@ true,
 "gemini_nes":0.958,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.958,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
-"best_local_nes":0.9459,
-"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
-"verdict":"open_ready"
+"best_local_nes":0.9794,
+"best_local_reader":"LightOnOCR-3-4B (Colab L4)",
+"verdict":"local_ready"
 }
 ],
 "lead":"",
@@ -137036,7 +137632,7 @@ true,
 "codex_sol_scored":11,
 "claude_scored":0,
 "cloud_scored":13,
-"local_scored":11,
+"local_scored":12,
 "best_cloud_nes":0.9985,
 "best_local_nes":0.9688
 },
@@ -137140,7 +137736,7 @@ true,
 "codex_sol_scored":1,
 "claude_scored":0,
 "cloud_scored":7,
-"local_scored":6,
+"local_scored":7,
 "best_cloud_nes":0.9881,
 "best_local_nes":0.9899
 },
@@ -137314,17 +137910,18 @@ true,
 "L59",
 "L6",
 "L65",
+"L68",
 "L7",
 "L8"
 ],
 "covered":true,
 "covered_via":"tier1",
-"strata_count":8,
-"pages_total":427,
-"gemini_scored":8,
+"strata_count":9,
+"pages_total":460,
+"gemini_scored":9,
 "codex_sol_scored":4,
 "claude_scored":0,
-"cloud_scored":8,
+"cloud_scored":9,
 "local_scored":6,
 "best_cloud_nes":0.9868,
 "best_local_nes":0.9881
@@ -139388,12 +139985,12 @@ true,
 "gemini_nes":0.9427,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.9427,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
-"best_local_nes":0.8129,
-"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
-"verdict":"cloud_leads"
+"best_local_nes":0.9353,
+"best_local_reader":"LightOnOCR-3-4B (Colab L4)",
+"verdict":"local_ready"
 },
 {
 "stratum":"L53",
@@ -139496,11 +140093,11 @@ true,
 "gemini_nes":0.3829,
 "codex_sol_nes":0.4277,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":0.4277,
 "best_cloud_reader":"GPT-6.2 Sol (Codex subscription)",
-"best_local_nes":null,
-"best_local_reader":null,
+"best_local_nes":0.1041,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "verdict":"both_struggle"
 },
 {
@@ -140938,6 +141535,12 @@ true,
 "language_id":"en",
 "language_name":"English",
 "slot_id":"en-hw-20c-cursive"
+},
+"L68":{
+"tier":"1.a",
+"language_id":"de",
+"language_name":"German",
+"slot_id":"de-type-17c-18c-fraktur-book"
 }
 }
 }
