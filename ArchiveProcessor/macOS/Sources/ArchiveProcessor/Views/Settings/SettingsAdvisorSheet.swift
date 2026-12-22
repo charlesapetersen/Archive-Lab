@@ -239,8 +239,9 @@ struct SettingsAdvisorSheet: View {
                                 limitsStep
                             case .review, .connection:
                                 if wizard.step == .review {
-                                    if let summary = WritingCatalog.languageGuidanceSummary(for: previewDraft.answers.languages) {
-                                        LanguageGuidanceBanner(summary: summary, compact: true)
+                                    if let note = WritingCatalog.languageGuidanceSummary(for: previewDraft.answers.languages)?.caveat {
+                                        Text(note).font(.callout)
+                                            .fixedSize(horizontal: false, vertical: true)
                                             .accessibilityIdentifier("ap.advisor.reviewLanguageGuidance")
                                     }
                                     AdvisorReadingPlans(options: recommendations.frontier,
@@ -1044,11 +1045,6 @@ struct SettingsAdvisorSheet: View {
         }
         WritingPicker(catalog: .language, answers: $draft.answers, prefix: "ap.advisor")
             .frame(maxWidth: 420)
-        if let summary = WritingCatalog.languageGuidanceSummary(for: draft.answers.languages) {
-            LanguageGuidanceBanner(summary: summary)
-                .frame(maxWidth: 560, alignment: .leading)
-                .accessibilityIdentifier("ap.advisor.languageGuidance")
-        }
     }
 
     private var writingRows: some View {

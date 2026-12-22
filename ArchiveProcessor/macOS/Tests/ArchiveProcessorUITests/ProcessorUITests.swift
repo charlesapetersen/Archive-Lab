@@ -1891,6 +1891,71 @@ final class ProcessorUITests: XCTestCase {
         XCTAssertEqual(model.value as? String, "gemini-4-hydrogen-medium")
     }
 
+    func testEnglishSetupReviewStaysQuiet() {
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader"])
+        chooseSetupLanguage("English", code: "en")
+        XCTAssertFalse(element("ap.advisor.languageGuidance").exists)
+        app.showSetupRecommendations()
+        XCTAssertFalse(element("ap.advisor.reviewLanguageGuidance").exists)
+    }
+
+    func testLanguagePilotNoteAppearsOnceAndFollowsAppleVision() {
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader"])
+        chooseSetupLanguage("Norwegian", code: "no")
+        let sheet = app.sheets.firstMatch
+        let scroll = sheet.scrollViews.firstMatch
+        let disclosure = element("ap.advisor.advice")
+        revealWizardControl(disclosure, in: scroll)
+        disclosure.click()
+        let pilotText = "five representative pages"
+        let pilotPredicate = NSPredicate(format: "label CONTAINS[c] %@ OR value CONTAINS[c] %@", pilotText, pilotText)
+        let pilotNotes = sheet.staticTexts.matching(pilotPredicate)
+        XCTAssertTrue(pilotNotes.firstMatch.waitForExistence(timeout: 5), sheet.debugDescription)
+        XCTAssertEqual(pilotNotes.count, 1, sheet.debugDescription)
+        attachScreenshot("setup-writing-language-pilot")
+
+        app.showSetupRecommendations()
+        let vision = element("ap.quickStart.choice.fastFree")
+        revealWizardControl(vision, in: scroll)
+        vision.click()
+        element("ap.advisor.next").click()
+        XCTAssertTrue(sheet.staticTexts["The built-in reader is ready to use."].waitForExistence(timeout: 5))
+        element("ap.advisor.next").click()
+        let skip = element("ap.features.skip")
+        XCTAssertTrue(skip.waitForExistence(timeout: 8))
+        skip.click()
+        XCTAssertTrue(skip.waitForNonExistence(timeout: 5))
+
+        openSettings("Processing")
+        XCTAssertTrue(element("ap.settings.visionLanguages").exists)
+        let guidance = element("ap.settings.readerLanguagesGuidance")
+        XCTAssertTrue(guidance.waitForExistence(timeout: 5), app.settingsWindow.debugDescription)
+        let guidanceText = renderedText(of: guidance)
+        XCTAssertTrue(guidanceText.contains("Norwegian"), guidanceText)
+        XCTAssertTrue(guidanceText.contains(pilotText), guidanceText)
+        attachScreenshot("processing-vision-language-pilot")
+
+        openSettings("Advanced")
+        element("ap.settings.openBatchSettings").click()
+        XCTAssertTrue(element("ap.advisor.weeklyPlanLimit").waitForExistence(timeout: 5))
+        let batchNotes = app.staticTexts.matching(pilotPredicate)
+        XCTAssertEqual(batchNotes.count, 1)
+        attachScreenshot("advanced-batch-language-pilot")
+    }
+
+    private func chooseSetupLanguage(_ name: String, code: String) {
+        let picker = element("ap.advisor.language")
+        revealWizardControl(picker, in: app.sheets.firstMatch.scrollViews.firstMatch)
+        picker.click()
+        let search = element("ap.advisor.language.search")
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.typeText(name)
+        let language = element("ap.advisor.language." + code)
+        XCTAssertTrue(language.waitForExistence(timeout: 5))
+        language.click()
+        element("ap.advisor.language.done").click()
+    }
+
     func testSetupWizardDetectsAndVerifiesAllThreeSubscriptionCLIs() throws {
         relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader"],
                  environment: try subscriptionCLIFixtureEnvironment())

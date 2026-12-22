@@ -78,7 +78,7 @@ public enum WritingCatalog: String, Sendable {
         return (named + additional).sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }()
 
-    /// SettingsInterviews.PublicStratum and the N7, N8, N9 and N25 pilot notes.
+    /// The Setup route table’s public strata and the measured pilots in the Advisor’s sample notes.
     /// A measured script doesn't imply a measurement for every language using it.
     public var measured: Set<String> {
         switch self {

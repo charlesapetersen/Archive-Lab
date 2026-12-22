@@ -47,58 +47,47 @@ final class WritingCatalogTests: XCTestCase {
         XCTAssertEqual(WritingCatalog.language.choice(for: "فارسی")?.id, "fa")
     }
 
-    func testLanguageGuidanceTiersCoverScholarlyAndBasicPlansWithoutOverlap() {
-        XCTAssertTrue(WritingCatalog.tier1LanguageCodes.isDisjoint(with: WritingCatalog.tier2LanguageCodes))
-        for code in WritingCatalog.tier1LanguageCodes.union(WritingCatalog.tier2LanguageCodes) {
-            XCTAssertNotNil(WritingCatalog.language.entry(code), "Expected \(code) in WritingCatalog.language")
+    func testLanguageGuidanceUsesTheAppsMeasuredExamples() {
+        for code in WritingCatalog.language.measured {
+            XCTAssertNotNil(WritingCatalog.language.entry(code), code)
+            XCTAssertNotEqual(WritingCatalog.languageGuidanceTier(for: code), .unbenchmarked, code)
         }
-        // Tier 1.a & 1.b scholarly languages + historical variants
-        for code in ["en", "de", "fr", "es", "la", "grc", "el", "ar", "he", "arc", "jrb", "zh", "lzh",
-                     "ja", "fa", "tr", "ota", "sa", "hi", "hy", "syc", "bo", "ur", "ta", "vi", "ko", "gez", "am", "cop", "th"] {
-            XCTAssertEqual(WritingCatalog.languageGuidanceTier(for: code), .tier1FullScholarly, code)
+        for code in ["en", "de"] {
+            XCTAssertEqual(WritingCatalog.languageGuidanceTier(for: code), .broaderExamples, code)
         }
-        // Tier 2 Top 40 (non-Tier 1) + UN national languages
-        for code in ["mr", "te", "tl", "fil", "ha", "jv", "gu", "my", "fi", "no", "nb", "nn", "hr",
-                     "si", "mg", "mi", "sr", "km", "zu", "xh", "cy", "qu"] {
-            XCTAssertEqual(WritingCatalog.languageGuidanceTier(for: code), .tier2Basic, code)
+        for code in ["he", "grc", "fa", "ko"] {
+            XCTAssertEqual(WritingCatalog.languageGuidanceTier(for: code), .limitedExamples, code)
         }
-        // Outside Tier 1 & Tier 2 and custom entries
         for code in ["custom-Port dialect", "custom-en", "chr", "nav", "dak", "bal"] {
             XCTAssertEqual(WritingCatalog.languageGuidanceTier(for: code), .unbenchmarked, code)
         }
     }
 
-    func testLanguageGuidanceSummaryReflectsConfidenceLevels() throws {
+    func testLanguagesWithoutAppEvidenceAlwaysGetPilotAdvice() throws {
+        for language in ["ka", "syc", "bo", "yo"] {
+            let summary = try XCTUnwrap(WritingCatalog.languageGuidanceSummary(for: [language]))
+            XCTAssertFalse(WritingCatalog.language.measured.contains(language))
+            XCTAssertEqual(WritingCatalog.languageGuidanceTier(for: language), .unbenchmarked, language)
+            XCTAssertTrue(summary.caveat?.contains("five representative pages") == true, language)
+        }
+    }
+
+    func testLanguageSummaryNamesTheLanguagesThatNeedAPilot() throws {
         XCTAssertNil(WritingCatalog.languageGuidanceSummary(for: []))
+        XCTAssertNil(WritingCatalog.languageGuidanceSummary(for: ["en", "de"])?.caveat)
 
-        let t1 = try XCTUnwrap(WritingCatalog.languageGuidanceSummary(for: ["de", "grc"]))
-        XCTAssertEqual(t1.lowestConfidenceTier, .tier1FullScholarly)
-        XCTAssertFalse(t1.isMixed)
-        XCTAssertTrue(t1.headline.contains("Tier 1"))
-        XCTAssertTrue(t1.headline.contains("Higher confidence"))
-        XCTAssertNil(t1.caveat)
+        let mixed = try XCTUnwrap(WritingCatalog.languageGuidanceSummary(for: ["en", "he", "no", "en", "HE"]))
+        XCTAssertEqual(mixed.broader, ["English"])
+        XCTAssertEqual(mixed.limited, ["Hebrew"])
+        XCTAssertEqual(mixed.unbenchmarked, ["Norwegian"])
+        let note = try XCTUnwrap(mixed.caveat)
+        XCTAssertTrue(note.contains("limited language-specific examples for Hebrew"))
+        XCTAssertTrue(note.contains("no language-specific guidance for Norwegian"))
+        XCTAssertFalse(note.contains("English"))
+        XCTAssertEqual(note.components(separatedBy: "five representative pages").count, 2)
 
-        let t2 = try XCTUnwrap(WritingCatalog.languageGuidanceSummary(for: ["no", "fi"]))
-        XCTAssertEqual(t2.lowestConfidenceTier, .tier2Basic)
-        XCTAssertFalse(t2.isMixed)
-        XCTAssertTrue(t2.headline.contains("Tier 2"))
-        XCTAssertTrue(t2.headline.contains("Basic confidence"))
-        XCTAssertTrue(t2.caveat?.contains("Tier 2") == true)
-        XCTAssertTrue(t2.caveat?.contains("Norwegian") == true)
-
-        let mixed = try XCTUnwrap(WritingCatalog.languageGuidanceSummary(for: ["en", "no", "en"]))
-        XCTAssertEqual(mixed.tier1, ["English"])
-        XCTAssertEqual(mixed.tier2, ["Norwegian"])
-        XCTAssertTrue(mixed.isMixed)
-        XCTAssertEqual(mixed.lowestConfidenceTier, .tier2Basic)
-        XCTAssertTrue(mixed.headline.contains("Tier 1"))
-        XCTAssertTrue(mixed.headline.contains("Tier 2"))
-        XCTAssertTrue(mixed.compactNote.contains("mixed"))
-        XCTAssertTrue(mixed.caveat?.contains("Norwegian") == true)
-
-        let unbenchmarked = try XCTUnwrap(WritingCatalog.languageGuidanceSummary(for: ["custom-Local dialect"]))
-        XCTAssertEqual(unbenchmarked.lowestConfidenceTier, .unbenchmarked)
-        XCTAssertEqual(unbenchmarked.unbenchmarked, ["Local dialect"])
-        XCTAssertTrue(unbenchmarked.caveat?.contains("No language-specific benchmark coverage") == true)
+        let custom = try XCTUnwrap(WritingCatalog.languageGuidanceSummary(for: ["custom-Local dialect"]))
+        XCTAssertEqual(custom.unbenchmarked, ["Local dialect"])
+        XCTAssertTrue(custom.caveat?.contains("Local dialect") == true)
     }
 }

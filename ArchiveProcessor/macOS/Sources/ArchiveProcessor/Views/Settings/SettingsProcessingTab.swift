@@ -99,21 +99,18 @@ struct SettingsProcessingTab: View {
                 .accessibilityIdentifier("ap.settings.visionPhotoRetry")
             }
             if useAppleVision { appleVisionRows }
-            else if let configured = UserDefaults.standard.stringArray(forKey: DefaultsKeys.readerLanguages),
-                    !configured.isEmpty {
-                let names = ReaderLanguageSettings.displayNames(for: configured)
-                if !names.isEmpty {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Languages from Setup: \(names.joined(separator: ", "))")
-                            .font(.caption).foregroundStyle(.secondary)
-                            .accessibilityIdentifier("ap.settings.readerLanguages")
-                        if let summary = WritingCatalog.languageGuidanceSummary(for: configured) {
-                            Text(summary.compactNote)
-                                .font(.caption2).foregroundStyle(.secondary)
-                                .accessibilityIdentifier("ap.settings.readerLanguagesGuidance")
-                        }
-                    }
-                }
+            let configured = UserDefaults.standard.stringArray(forKey: DefaultsKeys.readerLanguages) ?? []
+            let names = ReaderLanguageSettings.displayNames(for: configured)
+            if !useAppleVision, !names.isEmpty {
+                Text("Languages from Setup: \(names.joined(separator: ", "))")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("ap.settings.readerLanguages")
+            }
+            if let note = WritingCatalog.languageGuidanceSummary(for: configured)?.caveat {
+                Text(note)
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("ap.settings.readerLanguagesGuidance")
             }
         }
     }

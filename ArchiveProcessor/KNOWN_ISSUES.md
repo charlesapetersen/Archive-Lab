@@ -2,6 +2,10 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-21) — Language advice in Setup and Processing
+
+- Language guidance follows the examples and pilots available in Processor. Routine English and German choices stay quiet. Setup and Advanced Batch show one pilot note when it applies, and Processing shows the note with Apple Vision selected. (accepted: fixed by W49.proc-s401-verify)
+
 ## FIXED (2026-12-21) — Gemini recommendations for difficult handwriting and script-only setup
 
 - Setup keeps the stronger Medium-thinking Gemini plan available for difficult handwriting and labels its accuracy as unmeasured. Choosing a script without supplying document kinds keeps the default mix for Gemini effort and leaves the script-specific figures in place. (accepted: fixed by W49.proc-s399-verify)

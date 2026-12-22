@@ -144,35 +144,17 @@ final class SettingsAdvisorIntakeTests: XCTestCase {
         XCTAssertGreaterThan(detailedImage.height, linkImage.height)
     }
 
-    func testLanguageTierCaveatsSurfaceOnlyBelowTier1() {
-        let tier1Notes = caveats(languages: ["en", "de", "ota"])
-        XCTAssertTrue(tier1Notes.isEmpty)
-
-        let tier2Notes = caveats(languages: ["no"])
-        XCTAssertEqual(tier2Notes.count, 1)
-        XCTAssertTrue(tier2Notes[0].contains("Tier 2"))
-        XCTAssertTrue(tier2Notes[0].contains("Norwegian"))
-        XCTAssertTrue(tier2Notes[0].contains("basic-confidence"))
-
-        let unbenchmarkedNotes = caveats(languages: ["custom-Field dialect"])
-        XCTAssertEqual(unbenchmarkedNotes.count, 1)
-        XCTAssertTrue(unbenchmarkedNotes[0].contains("No language-specific benchmark coverage"))
-        XCTAssertTrue(unbenchmarkedNotes[0].contains("Field dialect"))
-    }
-
-    @MainActor
-    func testLanguageGuidanceBannerRendersAcrossTiers() throws {
-        let summaries = [
-            try XCTUnwrap(WritingCatalog.languageGuidanceSummary(for: ["de"])),
-            try XCTUnwrap(WritingCatalog.languageGuidanceSummary(for: ["no"])),
-            try XCTUnwrap(WritingCatalog.languageGuidanceSummary(for: ["en", "no"])),
-            try XCTUnwrap(WritingCatalog.languageGuidanceSummary(for: ["custom-Local hand"])),
-        ]
-        for summary in summaries {
-            let full = ImageRenderer(content: LanguageGuidanceBanner(summary: summary).frame(width: 560))
-            let compact = ImageRenderer(content: LanguageGuidanceBanner(summary: summary, compact: true).frame(width: 560))
-            XCTAssertNotNil(full.cgImage)
-            XCTAssertNotNil(compact.cgImage)
+    func testLanguageCaveatsApplyToEitherReaderAndNameOnlyLanguagesWithLimitedGuidance() throws {
+        for runsAppleVision in [false, true] {
+            XCTAssertTrue(caveats(runsAppleVision: runsAppleVision, languages: ["en", "de"]).isEmpty)
+            let notes = caveats(runsAppleVision: runsAppleVision, languages: ["en", "he", "no", "custom-Field dialect"])
+            let note = try XCTUnwrap(notes.first)
+            XCTAssertEqual(notes.count, 1)
+            for name in ["Hebrew", "Norwegian", "Field dialect"] {
+                XCTAssertTrue(note.contains(name))
+            }
+            XCTAssertFalse(note.contains("English"))
+            XCTAssertEqual(note.components(separatedBy: "five representative pages").count, 2)
         }
     }
 
