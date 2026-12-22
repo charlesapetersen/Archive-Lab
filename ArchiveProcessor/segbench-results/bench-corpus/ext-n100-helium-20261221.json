@@ -1,0 +1,94 @@
+{
+  "report": "bench-corpus/ext-n100-helium-20261221.md",
+  "model": "gemini-helium-low",
+  "route": "agy-subscription",
+  "selected_pages": 40,
+  "selected_manifest_sha256": "84aef298ccf1f48f19fdea860c51d2edd3d57a0fa6d1c12c68936bf7ec75b027",
+  "rows": [
+    {
+      "stratum": "N100",
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.9826903877395736,
+      "nes_answered": 0.9826903877395736,
+      "median_nes": 0.9833642528913894,
+      "word_f1": 0.9214006814152601,
+      "chrf": 0.9601134576587389,
+      "cer": 0.017504865492403123,
+      "nes_ci95": [
+        0.9816171338269212,
+        0.9837555490683869
+      ],
+      "word_f1_ci95": [
+        0.9160274629230628,
+        0.9266781759434832
+      ],
+      "chrf_ci95": [
+        0.9566442767796348,
+        0.9633879735805932
+      ],
+      "chars_read": 69870,
+      "truth_chars": 69401,
+      "terms_found": 0,
+      "terms": 0,
+      "target_script_pages": 40,
+      "status_counts": {
+        "ok": 40
+      },
+      "report": "bench-corpus/ext-n100-helium-20261221.md"
+    }
+  ],
+  "diagnostics": {
+    "median_word_f1": 0.923372088561452,
+    "median_chrf": 0.9611381026693309,
+    "min_nes": 0.9741578218735579,
+    "max_nes": 0.989247311827957,
+    "pages_ge_95_nes": 40,
+    "pages_ge_90_nes": 40,
+    "pages_ge_80_nes": 40,
+    "pages_lt_80_nes": 0,
+    "illegible_markers_total": 0,
+    "copyright_refusal_pages": []
+  },
+  "scoring": {
+    "prompt_name": "ocr_panel.PROMPT",
+    "prompt_sha256": "2ab7ab039a6e42db6734ad7c7e5a168a60856d3bfb27e02f6c2bef08137aee8d",
+    "parser": "ocr_truth.parse_draft",
+    "profile": "extension-v1",
+    "cer": "Levenshtein edits per normalized reference grapheme, equal page weights",
+    "nes_ci_rounds": 10000,
+    "interval_seed": 52
+  },
+  "spend": {
+    "api_usd": 0.0,
+    "api_cost_fmt": "$0.0000",
+    "colab_cu": 0,
+    "mac_heavy_lock": false
+  },
+  "collection": {
+    "ocr_requests": 40,
+    "cached_reused": 0,
+    "new_requests": 40,
+    "workers": 5,
+    "transport_retries": 0,
+    "image_read_retries": 0,
+    "median_request_s": 18.288,
+    "sum_successful_request_s": 745.181,
+    "output_tokens": 77051,
+    "quota_checks": 2,
+    "quota_start": {
+      "weekly": 0.1363581269979477,
+      "5h": 0.8000726699829102
+    },
+    "quota_end": {
+      "weekly": 0.13871057331562042,
+      "5h": 0.8007181882858276
+    },
+    "quota_delta": {
+      "weekly_delta": 0.002352,
+      "5h_delta": 0.000646
+    }
+  }
+}
