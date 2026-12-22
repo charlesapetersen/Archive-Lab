@@ -4551,3 +4551,17 @@ Leiden conventions are documented in the
 [Bawit freeze record](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-africa-north-sahel-bawit-clackson.md).
 The [pinned CHURRO audit](n112-bawit-clackson-churro-audit.json) covers the draw.
 Reader scores are pending.
+
+### N113 — Icelandic handwritten meeting minutes (Reykjavík, 1861–1862)
+
+Thirty-four folio sides of a civic society’s minute book, paired with the
+University of Iceland project edition. The original publisher JPEGs are
+505 pixels wide. The deterministic selection removes ambiguous folio
+links and combines consecutive meeting blocks whose edition labels share
+the same side. Tier 2 reference quality (`external-human-unreviewed`).
+The project documents human transcription and gives no independent
+proofreading or original-spelling policy for this volume. The benchmark
+preserves the edition’s spelling. Keep scans and text private. Exclude
+Transkribus 19th Century Icelandic (model 51788) while its exact training
+inventory is unavailable, and exclude any model trained on this witness.
+[Source verification and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-europe-diaspora-icelandic-minutes.md)
