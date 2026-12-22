@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import argparse
 import collections
+import contextlib
+import datetime
 import hashlib
 import json
 import os
@@ -25,6 +27,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -37,8 +40,23 @@ REPO = HERE.parents[3]
 MANIFEST = REPO / 'ArchiveProcessor/segbench-results/bench-corpus/manifest-ext-v1.jsonl'
 COLAB_JOB_BIN = Path.home() / 'Claude/Agent Manager/bin/colab-job'
 CACHE = Path.home() / 'Library/Caches/ArchiveSuiteRehearsal'
+COLAB_STAGING_ROOT = Path.home() / 'Library/Application Support/Archive Suite/ArchiveSuite-Colab'
 IMAGE_SUFFIXES = {'.jpg', '.jpeg', '.png', '.tif', '.tiff', '.webp'}
 SKIP_DIRS = {'results', 'routes', 'tmp', 'packs', '__pycache__', 'replies', 'scoring-python'}
+
+# Consolidation defaults: keep batches inside Colab's ~25-45 min sweet spot (below the ~50-60 min disconnect cliff)
+CONSOLIDATE_MIN_PACKS = 2
+CONSOLIDATE_SMALL_BELOW_PAGES = 160
+CONSOLIDATE_MAX_PAGES = 220
+CONSOLIDATE_MAX_MB = 450.0
+CONSOLIDATE_ITEM = 'W52.bench-lang-script-expand'
+CONSOLIDATE_ALLOWED_PACK_TYPES = frozenset({
+    'vllm-ocr-ext',
+    'surya-ocr-ext',
+    'peft-vlm-ocr-ext',
+    'honkoku-ocr-ext',
+    'calamari-ocr-ext',
+})
 
 # Priority-3 sub-priority ranks (lower starts first in Agent Manager colab-job --priority 3 --rank N)
 RANK_ZERO_LOCAL = 100
@@ -74,6 +92,15 @@ SCRIPT_SPECIALISTS: dict[str, tuple[str, str]] = {
     'Hang': ('bandit-ocr', 'L4'),
     'Kore': ('bandit-ocr', 'L4'),
     'Copt': ('coptic-all-calamari', 'T4-std'),
+}
+
+# Verified T4-compatible specialists that normally target L4 (for opt-in `colab-job submit --fallback-gpu`).
+# Excludes `bandit-ocr` (explicit `dtype: bfloat16`) and `bdrc-tibetan-ocr` (unverified on T4).
+SPECIALIST_FALLBACK_GPU: dict[str, str] = {
+    'urdu-nastaliq-qwen3vl-2b': 'T4:high-mem',
+    'surya-fidel-hhd-ethiopic': 'T4:high-mem',
+    'sinhala-pali-lightonocr-1b': 'T4:high-mem',
+    'honkoku-ocr': 'T4:high-mem',
 }
 
 _CLOUD_KEYS = ('gpt-', 'gemini', 'claude', 'hydrogen', 'sol', 'sonnet', 'opus', '27b', '35b', '26b')
@@ -210,8 +237,11 @@ def build(args: argparse.Namespace) -> int:
              'candidates': [c['key'] for c in cands], 'candidates_sha256': sha(source / 'candidates.json'),
              'manifest_sha256': sha(work / MANIFEST.name), 'pilot': [p['id'] for p in pilot]}
     (work / 'batch.json').write_text(json.dumps(batch, indent=2) + '\n', encoding='utf-8')
-    subprocess.check_call([sys.executable, str(HERE.parent / 'colab/colab_pack.py'), 'pack', str(source),
-                           '--name', args.name])
+    pack_cmd = [sys.executable, str(HERE.parent / 'colab/colab_pack.py'), 'pack', str(source), '--name', args.name]
+    dest = getattr(args, 'dest', None)
+    if dest:
+        pack_cmd.extend(['--dest', str(dest)])
+    subprocess.check_call(pack_cmd)
     print(json.dumps(batch, indent=2))
     return 0
 
@@ -463,6 +493,7 @@ def compute_plan(
                     'script': meta['script'],
                     'reader': spec_reader,
                     'gpu': spec_gpu,
+                    'fallback_gpu': SPECIALIST_FALLBACK_GPU.get(spec_reader),
                     'local_reads': n_local,
                     'core_reads': len(scored_core),
                     'inflight': len(inflight_core),
@@ -525,6 +556,556 @@ def compute_plan(
     return summary, items
 
 
+def group_planned_batches(
+    items: list[dict],
+    *,
+    max_pages: int = CONSOLIDATE_MAX_PAGES,
+) -> list[dict]:
+    """Group ready planned items with the same (rank, gpu, reader, fallback_gpu) into ~160-220p batches."""
+    batches: list[dict] = []
+    open_bins: dict[tuple, list[dict]] = {}
+    for it in items:
+        if not it.get('ready', True):
+            continue
+        key = (it['rank'], it['gpu'], it['reader'], it.get('fallback_gpu'))
+        pages = int(it.get('pages') or 0)
+        cur = open_bins.get(key)
+        if cur is not None and (cur['pages'] + pages > max_pages):
+            cur = None
+        if cur is None:
+            cur = {
+                'rank': it['rank'],
+                'tier': it['tier'],
+                'gpu': it['gpu'],
+                'fallback_gpu': it.get('fallback_gpu'),
+                'reader': it['reader'],
+                'pages': 0,
+                'strata': [],
+            }
+            batches.append(cur)
+            open_bins[key] = cur
+        cur['strata'].append(it['stratum'])
+        cur['pages'] += pages
+    return batches
+
+
+def _normalize_gpu_slot(argv: list[str]) -> tuple[str, list[str]]:
+    """Extract normalized `(slot, gpu_flags)` from a `colab_cli_run.py run ...` argv (last-flag-wins)."""
+    gpu = 'L4'  # colab_cli_run.py defaults --gpu to L4 when omitted
+    high_mem: bool | None = None
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == '--gpu' and i + 1 < len(argv):
+            gpu = argv[i + 1].upper()
+            i += 2
+            continue
+        if a.startswith('--gpu='):
+            gpu = a.split('=', 1)[1].upper()
+        elif a == '--no-high-mem':
+            high_mem = False
+        elif a == '--high-mem':
+            high_mem = True
+        i += 1
+    if gpu in ('L4', 'G4'):
+        return gpu, ['--gpu', gpu]
+    if high_mem is False:
+        return f'{gpu}:standard', ['--gpu', gpu, '--no-high-mem']
+    return f'{gpu}:high-mem', ['--gpu', gpu, '--high-mem'] if high_mem is True else ['--gpu', gpu]
+
+
+def _parse_colab_run_argv(argv: list[str]) -> dict | None:
+    """Parse a standard `colab_cli_run.py run <pack> ...` argv; return None if custom/incompatible."""
+    if not isinstance(argv, list) or 'run' not in argv:
+        return None
+    run_idx = argv.index('run')
+    if run_idx == 0 or run_idx + 1 >= len(argv):
+        return None
+    script = str(argv[run_idx - 1])
+    if not script.endswith('colab_cli_run.py'):
+        return None
+    pack_name = argv[run_idx + 1]
+    if not pack_name or pack_name.startswith('-'):
+        return None
+    disallowed = {'--session', '--reuse-session', '--keep-session', '--no-upload', '--no-download', '--env', '--dest', '--artifact'}
+    slot, gpu_flags = _normalize_gpu_slot(argv)
+    runner_max_wall_s = 0
+    value_opts: dict[str, str] = {}
+    bool_opts: set[str] = set()
+    i = run_idx + 2
+    while i < len(argv):
+        a = argv[i]
+        opt = a.split('=', 1)[0]
+        if opt in disallowed:
+            return None
+        if a == '--gpu' and i + 1 < len(argv):
+            i += 2
+            continue
+        if a.startswith('--gpu=') or a in ('--high-mem', '--no-high-mem'):
+            i += 1
+            continue
+        if a == '--max-wall-s' and i + 1 < len(argv):
+            try:
+                runner_max_wall_s = int(argv[i + 1])
+            except ValueError:
+                return None
+            i += 2
+            continue
+        if a.startswith('--max-wall-s='):
+            try:
+                runner_max_wall_s = int(a.split('=', 1)[1])
+            except ValueError:
+                return None
+            i += 1
+            continue
+        if a in ('--snapshot-interval-s', '--tag', '--drive-root') and i + 1 < len(argv):
+            value_opts[a] = argv[i + 1]  # last-flag-wins matches argparse
+            i += 2
+            continue
+        if a.startswith(('--snapshot-interval-s=', '--tag=', '--drive-root=')):
+            k, v = a.split('=', 1)
+            value_opts[k] = v
+            i += 1
+            continue
+        if a in ('--upload-results', '--no-release', '--include-resume'):
+            bool_opts.add(a)
+            i += 1
+            continue
+        return None
+    extra_flags = tuple(sorted((k, v) for k, v in value_opts.items()) + [(k, None) for k in sorted(bool_opts)])
+    return {
+        'prefix': list(argv[: run_idx + 1]),
+        'pack_name': pack_name,
+        'slot': slot,
+        'gpu_flags': gpu_flags,
+        'runner_max_wall_s': runner_max_wall_s,
+        'extra_flags': extra_flags,
+    }
+
+
+def _reader_slug(candidates: list[dict]) -> str:
+    if len(candidates) == 1:
+        key = str(candidates[0].get('key') or '').lower()
+        if 'lighton' in key:
+            return 'lo'
+        if 'ovis' in key:
+            return 'ov'
+        if 'paddle' in key:
+            return 'paddle'
+        slug_str = re.sub(r'[^a-z0-9]+', '-', key).strip('-')
+        return slug_str[:16] or 'ext'
+    return f'm{len(candidates)}'
+
+
+def _next_mc_number(packs_root: Path, cache_root: Path) -> int:
+    highest = 0
+    pat = re.compile(r'^mc(\d+)(?:[^0-9]|$)')
+    for root in (packs_root, cache_root):
+        if not root.is_dir():
+            continue
+        for entry in root.iterdir():
+            name = entry.name
+            if name.startswith('W52.bench-lang-script-expand-'):
+                name = name[len('W52.bench-lang-script-expand-'):]
+            m = pat.match(name)
+            if m:
+                highest = max(highest, int(m.group(1)))
+    return highest + 1
+
+
+def _pick_consolidated_pilots(strata: list[str], manifest_rows: list[dict]) -> list[str]:
+    """Choose 3 distinct STRATUM:RANK pilot specs spread across the merged strata."""
+    counts = collections.Counter(r['stratum'] for r in manifest_rows if r['stratum'] in set(strata))
+    ordered_strata = [s for s in strata if counts.get(s, 0) > 0]
+    if not ordered_strata:
+        raise ValueError('no manifest rows for consolidated strata')
+    picks: list[str] = []
+    used: set[tuple[str, int]] = set()
+    # First pass: median page of up to 3 distinct strata
+    for s in ordered_strata:
+        if len(picks) == 3:
+            break
+        n = counts[s]
+        rank = n // 2
+        if (s, rank) not in used:
+            used.add((s, rank))
+            picks.append(f'{s}:{rank}')
+    # Fill remaining slots if < 3 strata
+    for frac in (0.25, 0.75, 0.1, 0.9, 0.0):
+        if len(picks) == 3:
+            break
+        for s in ordered_strata:
+            if len(picks) == 3:
+                break
+            n = counts[s]
+            rank = min(n - 1, max(0, int(n * frac)))
+            if (s, rank) not in used:
+                used.add((s, rank))
+                picks.append(f'{s}:{rank}')
+    if len(picks) != 3:
+        for s in ordered_strata:
+            for rank in range(counts[s]):
+                if len(picks) == 3:
+                    break
+                if (s, rank) not in used:
+                    used.add((s, rank))
+                    picks.append(f'{s}:{rank}')
+    if len(picks) != 3:
+        raise ValueError(f'cannot select 3 distinct pilot pages from strata {ordered_strata}')
+    return picks
+
+
+def _has_local_results(results_dir: Path) -> bool:
+    if not results_dir.is_dir():
+        return False
+    for _, _, files in os.walk(results_dir):
+        if any(not f.startswith('.') for f in files):
+            return True
+    return False
+
+
+def plan_consolidations(
+    queued_jobs: list[dict],
+    manifest_rows: list[dict],
+    *,
+    packs_root: Path = COLAB_STAGING_ROOT / 'packs',
+    results_root: Path = COLAB_STAGING_ROOT / 'results',
+    item: str = CONSOLIDATE_ITEM,
+    min_packs: int = CONSOLIDATE_MIN_PACKS,
+    small_below_pages: int = CONSOLIDATE_SMALL_BELOW_PAGES,
+    max_pages: int = CONSOLIDATE_MAX_PAGES,
+    max_mb: float = CONSOLIDATE_MAX_MB,
+) -> list[dict]:
+    """Identify compatible groups of small queued Colab packs that can be safely merged."""
+    manifest_by_stratum: dict[str, set[tuple[str, str]]] = collections.defaultdict(set)
+    for r in manifest_rows:
+        manifest_by_stratum[r['stratum']].add((slug(r), str(r.get('image_sha256') or '')))
+    grouped: dict[tuple, list[dict]] = collections.defaultdict(list)
+    ordered_jobs = sorted(
+        queued_jobs,
+        key=lambda j: (int(j.get('priority', 2)), int(j.get('rank', 500)), float(j.get('submitted', 0) or 0)),
+    )
+    for job in ordered_jobs:
+        if job.get('item') != item:
+            continue
+        parsed = _parse_colab_run_argv(job.get('argv') or [])
+        if parsed is None:
+            continue
+        pack_name = parsed['pack_name']
+        pdir = packs_root / pack_name
+        cpath = pdir / 'candidates.json'
+        ptpath = pdir / 'pack-type.json'
+        mpath = pdir / 'ext_manifest.jsonl'
+        if not (pdir.is_dir() and cpath.is_file() and ptpath.is_file() and mpath.is_file()):
+            continue
+        if _has_local_results(results_root / pack_name):
+            continue
+        try:
+            cands = json.loads(cpath.read_text(encoding='utf-8'))
+            pt_doc = json.loads(ptpath.read_text(encoding='utf-8'))
+            mrows = [json.loads(ln) for ln in mpath.read_text(encoding='utf-8').splitlines() if ln.strip()]
+        except (OSError, ValueError):
+            continue
+        # Require plain pack-type.json with no extra metadata (e.g. extra_pip) that build() would drop.
+        if not isinstance(pt_doc, dict) or set(pt_doc.keys()) != {'pack_type'}:
+            continue
+        pack_type = pt_doc.get('pack_type')
+        if pack_type not in CONSOLIDATE_ALLOWED_PACK_TYPES or not isinstance(cands, list) or not cands or not mrows:
+            continue
+        pack_identities: dict[str, set[tuple[str, str]]] = collections.defaultdict(set)
+        strata_list: list[str] = []
+        valid_rows = True
+        for r in mrows:
+            if not isinstance(r, dict) or not r.get('stratum') or not r.get('id') or not r.get('sha256'):
+                valid_rows = False
+                break
+            st = str(r['stratum'])
+            if st not in pack_identities:
+                strata_list.append(st)
+            pack_identities[st].add((str(r['id']), str(r['sha256'])))
+        if not valid_rows or not strata_list:
+            continue
+        if any(manifest_by_stratum.get(s) != pack_identities[s] for s in strata_list):
+            continue
+        if sum(len(v) for v in pack_identities.values()) != len(mrows):
+            continue
+        pages = len(mrows)
+        if pages >= small_below_pages:
+            continue
+        img_dir = pdir / 'images'
+        size_bytes = sum(
+            (Path(dp) / f).stat().st_size
+            for dp, _, fs in os.walk(img_dir if img_dir.is_dir() else pdir)
+            for f in fs
+        )
+        size_mb = size_bytes / (1024 * 1024)
+        if size_mb > max_mb:
+            continue
+        cands_canon = json.dumps(cands, sort_keys=True, ensure_ascii=False).encode('utf-8')
+        cands_sha = hashlib.sha256(cands_canon).hexdigest()
+        key = (
+            int(job.get('priority', 2)),
+            int(job.get('rank', 500)),
+            parsed['slot'],
+            job.get('fallback_gpu') or None,
+            pack_type,
+            cands_sha,
+            parsed['extra_flags'],
+            job.get('project') or 'Archive Suite',
+            job.get('cwd') or str(REPO),
+        )
+        grouped[key].append({
+            'id': job['id'],
+            'pack_name': pack_name,
+            'pages': pages,
+            'size_mb': size_mb,
+            'strata': strata_list,
+            'identities': {
+                s: sorted(pack_identities[s]) for s in strata_list
+            },
+            'candidates': cands,
+            'candidates_path': str(cpath),
+            'parsed': parsed,
+            'job_max_wall_s': int(job.get('max_wall_s') or 21600),
+            'runner_max_wall_s': parsed['runner_max_wall_s'],
+        })
+
+    plans: list[dict] = []
+    for key, entries in grouped.items():
+        if len(entries) < min_packs:
+            continue
+        priority_v, rank_v, slot, fallback_gpu, pack_type, cands_sha, extra_flags, project, cwd = key
+        bins: list[dict] = []
+        for ent in entries:
+            placed = False
+            ent_strata = set(ent['strata'])
+            for b in bins:
+                if (
+                    b['pages'] + ent['pages'] <= max_pages
+                    and b['size_mb'] + ent['size_mb'] <= max_mb
+                    and not (ent_strata & b['strata_set'])
+                ):
+                    b['jobs'].append(ent)
+                    b['pages'] += ent['pages']
+                    b['size_mb'] += ent['size_mb']
+                    b['strata'].extend(ent['strata'])
+                    b['strata_set'].update(ent_strata)
+                    placed = True
+                    break
+            if not placed:
+                bins.append({
+                    'jobs': [ent],
+                    'pages': ent['pages'],
+                    'size_mb': ent['size_mb'],
+                    'strata': list(ent['strata']),
+                    'strata_set': set(ent_strata),
+                })
+        for b in bins:
+            if len(b['jobs']) < min_packs:
+                continue
+            first = b['jobs'][0]
+            expected_identities: dict[str, list[tuple[str, str]]] = {}
+            for j in b['jobs']:
+                expected_identities.update(j['identities'])
+            plans.append({
+                'project': project,
+                'item': item,
+                'cwd': cwd,
+                'priority': priority_v,
+                'rank': rank_v,
+                'slot': slot,
+                'fallback_gpu': fallback_gpu,
+                'pack_type': pack_type,
+                'candidates': first['candidates'],
+                'candidates_path': first['candidates_path'],
+                'candidates_sha256': cands_sha,
+                'expected_identities': expected_identities,
+                'reader_slug': _reader_slug(first['candidates']),
+                'reader_keys': [str(c.get('key') or c.get('model') or '') for c in first['candidates']],
+                'strata': b['strata'],
+                'pages': b['pages'],
+                'size_mb': round(b['size_mb'], 1),
+                'source_ids': [j['id'] for j in b['jobs']],
+                'source_packs': [j['pack_name'] for j in b['jobs']],
+                'prefix': first['parsed']['prefix'],
+                'gpu_flags': first['parsed']['gpu_flags'],
+                'extra_flags': extra_flags,
+                'job_max_wall_s': max(21600, max(j['job_max_wall_s'] for j in b['jobs'])),
+                'runner_max_wall_s': max(7200, max(j['runner_max_wall_s'] for j in b['jobs'])),
+            })
+    return plans
+
+
+def consolidate(args: argparse.Namespace) -> int:
+    colab_bin = Path(os.environ.get('COLAB_JOB_BIN') or COLAB_JOB_BIN)
+    if not colab_bin.exists():
+        print(f'colab-job not found at {colab_bin}; nothing to consolidate')
+        return 0
+    staging_root = Path(os.environ.get('ARCHIVE_COLAB_STAGING_ROOT') or COLAB_STAGING_ROOT)
+    packs_root = staging_root / 'packs'
+    results_root = staging_root / 'results'
+    status_doc = json.loads(subprocess.check_output([str(colab_bin), 'status', '--json'], text=True, timeout=15))
+    queued_jobs = status_doc.get('queued') or []
+    manifest_rows = [json.loads(line) for line in MANIFEST.read_bytes().splitlines() if line.strip()]
+    plans = plan_consolidations(
+        queued_jobs,
+        manifest_rows,
+        packs_root=packs_root,
+        results_root=results_root,
+        item=args.item,
+        min_packs=args.min_packs,
+        small_below_pages=args.small_below_pages,
+        max_pages=args.max_pages,
+        max_mb=args.max_mb,
+    )
+    if not plans:
+        if args.json:
+            print(json.dumps({'plans': [], 'applied': []}, indent=2))
+        else:
+            print('No small queued Colab packs eligible for consolidation.')
+        return 0
+
+    applied: list[dict] = []
+    if args.apply:
+        max_batches = int(getattr(args, 'max_batches', 0) or 0)
+        to_apply = plans[:max_batches] if max_batches > 0 else plans
+        today = datetime.date.today().strftime('%Y%m%d')
+        next_num = _next_mc_number(packs_root, CACHE)
+        for pl in to_apply:
+            pack_name = f"mc{next_num}-{pl['reader_slug']}-r{pl['rank']}-{today}"
+            while (packs_root / pack_name).exists() or (CACHE / f"W52.bench-lang-script-expand-{pack_name}").exists():
+                next_num += 1
+                pack_name = f"mc{next_num}-{pl['reader_slug']}-r{pl['rank']}-{today}"
+            next_num += 1
+            try:
+                pilots = _pick_consolidated_pilots(pl['strata'], manifest_rows)
+                # Write the already-verified candidates snapshot to a private temp file so build() cannot drift.
+                with tempfile.NamedTemporaryFile('w', suffix='.candidates.json', delete=False, encoding='utf-8') as tf:
+                    json.dump(pl['candidates'], tf, indent=2, ensure_ascii=False)
+                    tf.write('\n')
+                    tmp_cands_path = Path(tf.name)
+                try:
+                    build_args = argparse.Namespace(
+                        name=pack_name,
+                        strata=','.join(pl['strata']),
+                        candidates=str(tmp_cands_path),
+                        pack_type=pl['pack_type'],
+                        pilot=pilots,
+                        search=None,
+                        work=None,
+                        dest=str(staging_root) if staging_root != COLAB_STAGING_ROOT else None,
+                    )
+                    if args.json:
+                        with contextlib.redirect_stdout(sys.stderr):
+                            build(build_args)
+                    else:
+                        build(build_args)
+                finally:
+                    try:
+                        tmp_cands_path.unlink()
+                    except OSError:
+                        pass
+                # Verify built pack manifest matches the exact planned (id, sha256) page identities if staged on disk.
+                built_manifest = packs_root / pack_name / 'ext_manifest.jsonl'
+                if built_manifest.is_file():
+                    built_ids: dict[str, set[tuple[str, str]]] = collections.defaultdict(set)
+                    for ln in built_manifest.read_text(encoding='utf-8').splitlines():
+                        if ln.strip():
+                            row = json.loads(ln)
+                            built_ids[str(row['stratum'])].add((str(row['id']), str(row['sha256'])))
+                    expected = {s: set(map(tuple, v)) for s, v in pl['expected_identities'].items()}
+                    if built_ids != expected:
+                        raise ValueError('built pack page identities drifted from planned sources')
+            except (SystemExit, subprocess.CalledProcessError, ValueError, OSError) as exc:
+                print(f"Skipping consolidation {pack_name}: pack build failed ({exc})", file=sys.stderr)
+                continue
+
+            # Re-verify every source job is STILL queued AND has no newly arrived local results.
+            live_status = json.loads(subprocess.check_output([str(colab_bin), 'status', '--json'], text=True, timeout=15))
+            live_queued_ids = {j.get('id') for j in (live_status.get('queued') or [])}
+            missing_ids = [sid for sid in pl['source_ids'] if sid not in live_queued_ids]
+            if missing_ids:
+                print(
+                    f"Skipping submit for {pack_name}: source job(s) left queue mid-build ({missing_ids})",
+                    file=sys.stderr,
+                )
+                continue
+            if any(_has_local_results(results_root / sp) for sp in pl['source_packs']):
+                print(
+                    f"Skipping submit for {pack_name}: partial local results appeared mid-build",
+                    file=sys.stderr,
+                )
+                continue
+
+            reader_desc = '+'.join(pl['reader_keys'])
+            strata_desc = ','.join(pl['strata'])
+            note = (
+                f"Auto-consolidated r{pl['rank']} ({len(pl['strata'])} strata, {pl['pages']}p, "
+                f"{pl['size_mb']:.0f}M: {strata_desc}): {reader_desc} on {pl['slot']}"
+            )
+            run_argv = list(pl['prefix']) + [pack_name] + list(pl['gpu_flags'])
+            if staging_root != COLAB_STAGING_ROOT:
+                run_argv.extend(['--dest', str(staging_root)])
+            for fk, fv in pl['extra_flags']:
+                run_argv.append(fk)
+                if fv is not None:
+                    run_argv.append(fv)
+            run_argv.extend(['--max-wall-s', str(pl['runner_max_wall_s'])])
+
+            base_opts = [
+                '--project', pl['project'],
+                '--item', pl['item'],
+                '--cwd', pl['cwd'],
+                '--max-wall-s', str(pl['job_max_wall_s']),
+                '--priority', str(pl['priority']),
+                '--rank', str(pl['rank']),
+                '--note', note,
+            ]
+            if pl.get('fallback_gpu'):
+                base_opts.extend(['--fallback-gpu', str(pl['fallback_gpu'])])
+
+            # Require atomic `colab-job replace` (under colab/tick.lock) so submit+cancel can never race or duplicate.
+            replace_cmd = [str(colab_bin), 'replace', '--replaces', ','.join(pl['source_ids'])] + base_opts + ['--'] + run_argv
+            rep = subprocess.run(replace_cmd, text=True, capture_output=True, timeout=30)
+            if rep.returncode != 0:
+                print(
+                    f"Skipping consolidation {pack_name}: atomic colab-job replace failed ({(rep.stderr or rep.stdout).strip()})",
+                    file=sys.stderr,
+                )
+                continue
+            new_id = rep.stdout.strip()
+            applied.append({
+                'pack_name': pack_name,
+                'new_id': new_id,
+                'slot': pl['slot'],
+                'rank': pl['rank'],
+                'pages': pl['pages'],
+                'strata': pl['strata'],
+                'cancelled_ids': list(pl['source_ids']),
+            })
+
+    if args.json:
+        out_plans = [
+            {k: v for k, v in pl.items() if k not in ('candidates', 'expected_identities', 'prefix', 'gpu_flags', 'extra_flags')}
+            for pl in plans
+        ]
+        print(json.dumps({'plans': out_plans, 'applied': applied}, indent=2))
+        return 0
+
+    for pl in plans:
+        fb = f" (fallback {pl['fallback_gpu']})" if pl.get('fallback_gpu') else ''
+        print(
+            f"[p{pl['priority']} r{pl['rank']} {pl['slot']}{fb}] "
+            f"{len(pl['source_ids'])} packs -> 1 pack ({pl['pages']}p, {pl['size_mb']:.1f} MB, "
+            f"{'+'.join(pl['reader_keys'])}): {','.join(pl['strata'])}"
+        )
+    if args.apply:
+        print(f"Applied {len(applied)} consolidation(s), replacing {sum(len(a['cancelled_ids']) for a in applied)} queued jobs.")
+    else:
+        print('Dry run only; pass --apply to build, submit, and replace queued jobs.')
+    return 0
+
+
 def plan(args: argparse.Namespace) -> int:
     rows = [json.loads(line) for line in MANIFEST.read_bytes().splitlines() if line.strip()]
     scores = extension_manifest.read_scores(MANIFEST.parent, rows)
@@ -532,9 +1113,13 @@ def plan(args: argparse.Namespace) -> int:
     summary, items = compute_plan(rows, scores, inflight)
     if args.gpu:
         items = [it for it in items if it['gpu'] == args.gpu]
+    batches = group_planned_batches(items) if getattr(args, 'batches', False) else None
     shown = items[: args.limit] if args.limit > 0 else items
     if args.json:
-        print(json.dumps({'summary': summary, 'items': shown}, indent=2))
+        payload = {'summary': summary, 'items': shown}
+        if batches is not None:
+            payload['batches'] = batches[: args.limit] if args.limit > 0 else batches
+        print(json.dumps(payload, indent=2))
         return 0
     print(
         f"Active extension strata: {summary['active_strata']}  "
@@ -542,11 +1127,22 @@ def plan(args: argparse.Namespace) -> int:
         f"2-local: {summary['two_local']}, 3+: {summary['three_plus_local']}, "
         f"specialists: {summary['with_specialist']})"
     )
+    if batches is not None:
+        shown_b = batches[: args.limit] if args.limit > 0 else batches
+        print(f"{'RANK':>4}  {'GPU':<6}  {'FALLBACK':<12}  {'PGS':>3}  {'READER':<28}  {'STRATA'}")
+        for b in shown_b:
+            fb = b.get('fallback_gpu') or '-'
+            print(
+                f"{b['rank']:>4}  {b['gpu']:<6}  {fb:<12}  {b['pages']:>3}  "
+                f"{b['reader']:<28}  {','.join(b['strata'])}"
+            )
+        return 0
     print(f"{'RANK':>4}  {'TIER':<19}  {'STRATUM':<7}  {'PGS':>3}  {'GPU':<6}  {'READER':<28}  {'SCRIPT/LANG'}")
     for it in shown:
+        fb = f" [fb:{it['fallback_gpu']}]" if it.get('fallback_gpu') else ''
         print(
             f"{it['rank']:>4}  {it['tier']:<19}  {it['stratum']:<7}  {it['pages']:>3}  "
-            f"{it['gpu']:<6}  {it['reader']:<28}  {it['script']} · {it['language']}"
+            f"{it['gpu']:<6}  {it['reader']:<28}  {it['script']} · {it['language']}{fb}"
         )
     return 0
 
@@ -570,11 +1166,23 @@ def main(argv: list[str] | None = None) -> int:
     pl.add_argument('--limit', type=int, default=25)
     pl.add_argument('--json', action='store_true')
     pl.add_argument('--no-queue', action='store_true')
+    pl.add_argument('--batches', action='store_true', help='Group ready strata into consolidated ~160-220p batches')
+    co = sub.add_parser('consolidate')
+    co.add_argument('--apply', action='store_true', help='Build consolidated packs, submit them, and cancel replaced queued jobs')
+    co.add_argument('--min-packs', type=int, default=CONSOLIDATE_MIN_PACKS)
+    co.add_argument('--small-below-pages', type=int, default=CONSOLIDATE_SMALL_BELOW_PAGES)
+    co.add_argument('--max-pages', type=int, default=CONSOLIDATE_MAX_PAGES)
+    co.add_argument('--max-mb', type=float, default=CONSOLIDATE_MAX_MB)
+    co.add_argument('--max-batches', type=int, default=0, help='Maximum consolidated batches to apply per run (0=unlimited)')
+    co.add_argument('--item', default=CONSOLIDATE_ITEM)
+    co.add_argument('--json', action='store_true')
     args = ap.parse_args(argv)
     if args.cmd == 'build':
         return build(args)
     if args.cmd == 'scan':
         return scan(args)
+    if args.cmd == 'consolidate':
+        return consolidate(args)
     return plan(args)
 
 

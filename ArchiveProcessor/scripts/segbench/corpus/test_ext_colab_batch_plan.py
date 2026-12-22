@@ -170,6 +170,240 @@ class ExtColabBatchPlanTests(unittest.TestCase):
         rank100 = [it['stratum'] for it in items if it['rank'] == ecb.RANK_ZERO_LOCAL]
         self.assertEqual(rank100, ['T1A', 'T1B', 'T2X', 'T3X'])
 
+    def test_specialist_fallback_gpu_and_group_planned_batches(self):
+        manifest = [
+            {'stratum': 'N10', 'language': 'Urdu', 'script': 'Aran', 'kind': 'print'},
+            {'stratum': 'N9', 'language': 'Korean', 'script': 'Hang', 'kind': 'print'},
+            {'stratum': 'N38', 'language': 'Sinhala', 'script': 'Sinh', 'kind': 'print'},
+        ]
+        _, items = ecb.compute_plan(manifest, [], set())
+        specs = {it['stratum']: it for it in items if it['rank'] == ecb.RANK_SPECIALIST}
+        self.assertEqual(specs['N10']['fallback_gpu'], 'T4:high-mem')
+        self.assertEqual(specs['N38']['fallback_gpu'], 'T4:high-mem')
+        self.assertIsNone(specs['N9']['fallback_gpu'])
+
+        planned_items = [
+            {'rank': 100, 'tier': '0-local', 'gpu': 'L4', 'fallback_gpu': None, 'reader': 'lightonocr3-4b', 'stratum': 'S1', 'pages': 40, 'ready': True},
+            {'rank': 100, 'tier': '0-local', 'gpu': 'L4', 'fallback_gpu': None, 'reader': 'lightonocr3-4b', 'stratum': 'S2', 'pages': 40, 'ready': True},
+            {'rank': 100, 'tier': '0-local', 'gpu': 'L4', 'fallback_gpu': None, 'reader': 'lightonocr3-4b', 'stratum': 'S3', 'pages': 150, 'ready': True},
+            {'rank': 100, 'tier': '0-local', 'gpu': 'L4', 'fallback_gpu': None, 'reader': 'lightonocr3-4b', 'stratum': 'S4', 'pages': 40, 'ready': False},
+        ]
+        batches = ecb.group_planned_batches(planned_items, max_pages=220)
+        self.assertEqual(len(batches), 2)
+        self.assertEqual((batches[0]['strata'], batches[0]['pages']), (['S1', 'S2'], 80))
+        self.assertEqual((batches[1]['strata'], batches[1]['pages']), (['S3'], 150))
+
+    def _make_staged_pack(self, packs_root: Path, pack_name: str, strata_pages: dict[str, int],
+                          cands: list[dict], pack_type: str = 'vllm-ocr-ext', img_bytes: int = 1000,
+                          sha_override: str | None = None, extra_pack_type: dict | None = None) -> None:
+        pdir = packs_root / pack_name
+        (pdir / 'images').mkdir(parents=True)
+        (pdir / 'candidates.json').write_text(json.dumps(cands), encoding='utf-8')
+        pt = {'pack_type': pack_type}
+        if extra_pack_type:
+            pt.update(extra_pack_type)
+        (pdir / 'pack-type.json').write_text(json.dumps(pt), encoding='utf-8')
+        rows = []
+        for s, n in strata_pages.items():
+            for idx in range(n):
+                img = f'images/src__{s}_p{idx}.jpg'
+                (pdir / img).write_bytes(b'x' * img_bytes)
+                rows.append({
+                    'id': f'src__{s}_p{idx}',
+                    'image': img,
+                    'sha256': sha_override or ('0' * 64),
+                    'stratum': s,
+                })
+        (pdir / 'ext_manifest.jsonl').write_text(
+            ''.join(json.dumps(r) + '\n' for r in rows), encoding='utf-8',
+        )
+
+    def test_argv_parser_last_flag_wins_and_default_gpu(self):
+        parsed = ecb._parse_colab_run_argv([
+            'python3', 'colab_cli_run.py', 'run', 'p1',
+            '--gpu', 'T4', '--no-high-mem', '--high-mem', '--tag', 'OLD', '--tag', 'NEW',
+        ])
+        self.assertIsNotNone(parsed)
+        self.assertEqual(parsed['slot'], 'T4:high-mem')
+        self.assertEqual(parsed['gpu_flags'], ['--gpu', 'T4', '--high-mem'])
+        self.assertEqual(parsed['extra_flags'], (('--tag', 'NEW'),))
+
+        default_l4 = ecb._parse_colab_run_argv(['python3', 'colab_cli_run.py', 'run', 'p2'])
+        self.assertIsNotNone(default_l4)
+        self.assertEqual(default_l4['slot'], 'L4')
+
+        a100_std = ecb._parse_colab_run_argv(['python3', 'colab_cli_run.py', 'run', 'p3', '--gpu', 'A100', '--no-high-mem'])
+        a100_hm = ecb._parse_colab_run_argv(['python3', 'colab_cli_run.py', 'run', 'p4', '--gpu', 'A100'])
+        self.assertEqual(a100_std['slot'], 'A100:standard')
+        self.assertEqual(a100_hm['slot'], 'A100:high-mem')
+
+    def test_plan_consolidations_groups_compatible_small_packs_and_skips_ineligible(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            packs_root = root / 'packs'
+            results_root = root / 'results'
+            cands_lo = [{'key': 'lightonocr3-4b', 'model': 'lightonai/LightOnOCR-3-4B'}]
+            cands_other = [{'key': 'ovisocr3', 'model': 'AIDC-AI/OvisOCR3'}]
+
+            # Build manifest rows for S1..S8 (40p each)
+            manifest_rows = [
+                {'stratum': s, 'page_id': f'{s}_p{i}', 'source': 'src', 'image_sha256': '0' * 64, 'truth_chars': 100 + i}
+                for s in ('S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8')
+                for i in range(40)
+            ]
+            self._make_staged_pack(packs_root, 'p1-s1', {'S1': 40}, cands_lo)
+            self._make_staged_pack(packs_root, 'p2-s2', {'S2': 40}, cands_lo)
+            # S3 has partial local results -> must NOT be consolidated
+            self._make_staged_pack(packs_root, 'p3-s3', {'S3': 40}, cands_lo)
+            (results_root / 'p3-s3').mkdir(parents=True)
+            (results_root / 'p3-s3' / 'partial.json').write_text('{}')
+            # S4 uses a different model -> different group (singleton -> not consolidated)
+            self._make_staged_pack(packs_root, 'p4-s4', {'S4': 40}, cands_other)
+            # S5 has duplicate stratum S1 -> must not merge into the same bin as p1-s1
+            self._make_staged_pack(packs_root, 'p5-dup', {'S1': 40}, cands_lo)
+            # S6 is different rank -> different group (singleton)
+            self._make_staged_pack(packs_root, 'p6-r300', {'S6': 40}, cands_lo)
+            # S7 has drifted page SHA-256 -> must NOT be consolidated
+            self._make_staged_pack(packs_root, 'p7-drift', {'S7': 40}, cands_lo, sha_override='f' * 64)
+            # S8 has extra_pip in pack-type.json -> must NOT be consolidated
+            self._make_staged_pack(packs_root, 'p8-extra', {'S8': 40}, cands_lo, extra_pack_type={'extra_pip': ['foo']})
+
+            def mk_job(jid: str, pack: str, rank: int = 100, sub: float = 1.0, fb: str | None = None) -> dict:
+                j = {
+                    'id': jid, 'project': 'Archive Suite', 'item': ecb.CONSOLIDATE_ITEM,
+                    'cwd': '/tmp', 'priority': 3, 'rank': rank, 'submitted': sub, 'max_wall_s': 21600,
+                    'argv': ['python3', 'ArchiveProcessor/scripts/segbench/colab/colab_cli_run.py',
+                             'run', pack, '--gpu', 'L4', '--upload-results', '--snapshot-interval-s', '600',
+                             '--max-wall-s', '5400', '--no-release', '--tag', ecb.CONSOLIDATE_ITEM],
+                }
+                if fb:
+                    j['fallback_gpu'] = fb
+                return j
+
+            queued = [
+                mk_job('j1', 'p1-s1', 100, 1.0),
+                mk_job('j2', 'p2-s2', 100, 2.0),
+                mk_job('j3', 'p3-s3', 100, 3.0),
+                mk_job('j4', 'p4-s4', 100, 4.0),
+                mk_job('j5', 'p5-dup', 100, 5.0),
+                mk_job('j6', 'p6-r300', 300, 6.0),
+                mk_job('j7', 'p7-drift', 100, 7.0),
+                mk_job('j8', 'p8-extra', 100, 8.0),
+            ]
+            plans = ecb.plan_consolidations(queued, manifest_rows, packs_root=packs_root, results_root=results_root)
+            self.assertEqual(len(plans), 1)
+            self.assertEqual(plans[0]['source_ids'], ['j1', 'j2'])
+            self.assertEqual(plans[0]['strata'], ['S1', 'S2'])
+            self.assertEqual(plans[0]['pages'], 80)
+            self.assertEqual(plans[0]['runner_max_wall_s'], 7200)
+
+    def test_consolidate_apply_race_safety_and_fallback_forwarding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            packs_root = root / 'packs'
+            cands = [{'key': 'sinhala-pali-lightonocr-1b', 'model': 'pathnirvana/sinhala-pali-ocr-lightonocr-1b'}]
+            manifest_rows = [
+                {'stratum': s, 'page_id': f'{s}_p{i}', 'source': 'src', 'image_sha256': '0' * 64, 'truth_chars': 100 + i}
+                for s in ('S1', 'S2') for i in range(20)
+            ]
+            manifest = root / 'manifest-ext-v1.jsonl'
+            manifest.write_text(''.join(json.dumps(r) + '\n' for r in manifest_rows), encoding='utf-8')
+            self._make_staged_pack(packs_root, 'p1', {'S1': 20}, cands)
+            self._make_staged_pack(packs_root, 'p2', {'S2': 20}, cands)
+            colab_bin = root / 'colab-job'
+            colab_bin.touch()
+
+            queued = [
+                {
+                    'id': f'j{i}', 'project': 'Archive Suite', 'item': ecb.CONSOLIDATE_ITEM,
+                    'cwd': '/tmp', 'priority': 3, 'rank': 200, 'submitted': float(i), 'max_wall_s': 21600,
+                    'fallback_gpu': 'T4:high-mem',
+                    'argv': ['python3', 'ArchiveProcessor/scripts/segbench/colab/colab_cli_run.py',
+                             'run', f'p{i}', '--gpu', 'L4', '--no-release', '--tag', ecb.CONSOLIDATE_ITEM],
+                }
+                for i in (1, 2)
+            ]
+
+            # Case 1a: atomic `colab-job replace` supported -> single atomic call with --fallback-gpu & --dest
+            # Also verify stdout stays valid JSON even when build() prints progress to stdout!
+            replace_cmds: list[list[str]] = []
+
+            def fake_build_noisy(b_args):
+                print('OK staged pack (should go to stderr when --json)')
+                return 0
+
+            def fake_run_replace(cmd, *a, **kw):
+                replace_cmds.append(list(cmd))
+                return ecb.subprocess.CompletedProcess(cmd, 0, stdout='new-atomic-id\n', stderr='')
+
+            args = argparse.Namespace(
+                apply=True, min_packs=2, small_below_pages=160, max_pages=220, max_mb=450.0,
+                max_batches=1, item=ecb.CONSOLIDATE_ITEM, json=True,
+            )
+            out_a = io.StringIO()
+            err_a = io.StringIO()
+            with (
+                patch.dict('os.environ', {'COLAB_JOB_BIN': str(colab_bin), 'ARCHIVE_COLAB_STAGING_ROOT': str(root)}),
+                patch.object(ecb, 'MANIFEST', manifest),
+                patch.object(ecb, 'CACHE', root / 'cache'),
+                patch.object(ecb, 'build', side_effect=fake_build_noisy) as mock_build_a,
+                patch.object(ecb.subprocess, 'check_output', return_value=json.dumps({'queued': queued})),
+                patch.object(ecb.subprocess, 'run', side_effect=fake_run_replace),
+                redirect_stdout(out_a),
+                ecb.contextlib.redirect_stderr(err_a),
+            ):
+                rc_a = ecb.consolidate(args)
+            self.assertEqual(rc_a, 0)
+            mock_build_a.assert_called_once()
+            self.assertEqual(mock_build_a.call_args[0][0].dest, str(root))
+            self.assertIn('OK staged pack', err_a.getvalue())
+            parsed_a = json.loads(out_a.getvalue())
+            self.assertEqual(len(replace_cmds), 1)
+            self.assertEqual(replace_cmds[0][1:4], ['replace', '--replaces', 'j1,j2'])
+            self.assertIn('--fallback-gpu', replace_cmds[0])
+            self.assertIn('--dest', replace_cmds[0])
+            self.assertEqual(parsed_a['applied'][0]['cancelled_ids'], ['j1', 'j2'])
+
+            # Case 1b: if atomic `replace` fails/is refused, consolidation skips cleanly without racy submit+cancel
+            def fake_run_refused(cmd, *a, **kw):
+                return ecb.subprocess.CompletedProcess(cmd, 1, stdout='', stderr='source job not queued\n')
+
+            out_b = io.StringIO()
+            with (
+                patch.dict('os.environ', {'COLAB_JOB_BIN': str(colab_bin), 'ARCHIVE_COLAB_STAGING_ROOT': str(root)}),
+                patch.object(ecb, 'MANIFEST', manifest),
+                patch.object(ecb, 'CACHE', root / 'cache'),
+                patch.object(ecb, 'build', return_value=0),
+                patch.object(ecb.subprocess, 'check_output', return_value=json.dumps({'queued': queued})),
+                patch.object(ecb.subprocess, 'run', side_effect=fake_run_refused),
+                redirect_stdout(out_b),
+            ):
+                rc_b = ecb.consolidate(args)
+            self.assertEqual(rc_b, 0)
+            self.assertEqual(json.loads(out_b.getvalue())['applied'], [])
+
+            # Case 2: j1 leaves queue mid-build -> submit/replace must be skipped cleanly
+            status_calls = [0]
+
+            def fake_check_output_race(cmd, *a, **kw):
+                if cmd[1] == 'status':
+                    status_calls[0] += 1
+                    return json.dumps({'queued': queued if status_calls[0] == 1 else [queued[1]]})
+                raise AssertionError(f'submit/show must not be called when source left queue: {cmd}')
+
+            out2 = io.StringIO()
+            with (
+                patch.dict('os.environ', {'COLAB_JOB_BIN': str(colab_bin), 'ARCHIVE_COLAB_STAGING_ROOT': str(root)}),
+                patch.object(ecb, 'MANIFEST', manifest),
+                patch.object(ecb, 'CACHE', root / 'cache'),
+                patch.object(ecb, 'build', return_value=0),
+                patch.object(ecb.subprocess, 'check_output', side_effect=fake_check_output_race),
+                redirect_stdout(out2),
+            ):
+                rc2 = ecb.consolidate(args)
+            self.assertEqual(rc2, 0)
+            self.assertEqual(json.loads(out2.getvalue())['applied'], [])
+
 
 if __name__ == '__main__':
     unittest.main()

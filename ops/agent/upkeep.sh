@@ -45,4 +45,16 @@ if [ -f "$SCRIPTS/cache-budget.py" ]; then
   echo "--- bench cache budget (warn-only)"
   AGENT_STATE="$STATE" /usr/bin/python3 "$SCRIPTS/cache-budget.py" || echo "upkeep: the cache report failed"
 fi
+# W52.bench-lang-script-expand: automatically merge >=2 small compatible queued Colab packs into ~160-220p batches
+# so L4/T4 slots avoid redundant vLLM startups and cold allocation retries. Bounded to 1 batch per upkeep pass so it
+# stays well within the upkeep hook deadline, and restricted to the live autonomous state dir so tests never touch the
+# real manager queue. Warn-only; never fails upkeep.
+if [ "${ARCHIVE_UPKEEP_NO_CONSOLIDATE:-0}" != "1" ] \
+   && [ "$STATE" = "$HOME/.local/state/archive-autonomous" ] \
+   && [ -f "$REPO/ArchiveProcessor/scripts/segbench/corpus/ext_colab_batch.py" ] \
+   && [ -f "$REPO/ArchiveProcessor/segbench-results/bench-corpus/manifest-ext-v1.jsonl" ]; then
+  echo "--- colab pack consolidation (warn-only)"
+  /usr/bin/python3 "$REPO/ArchiveProcessor/scripts/segbench/corpus/ext_colab_batch.py" consolidate --apply --max-batches 1 \
+    || echo "upkeep: colab pack consolidation skipped/failed"
+fi
 exit "$rc"
