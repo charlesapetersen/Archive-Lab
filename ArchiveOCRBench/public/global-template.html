@@ -222,7 +222,6 @@ th[aria-sort=descending] button::after { content: " ↓"; }
 .we-tick[aria-pressed="true"] { color: var(--orange); font-weight: 800; }
 .we-map-stage { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(305px, 1fr); gap: 14px; align-items: stretch; }
 .we-map-stage[data-dossier-mode="slide"], .we-map-stage[data-map-mode="rosette"] { grid-template-columns: minmax(0, 1fr); gap: 0; overflow: hidden; }
-.we-map-stage[data-map-mode="rosette"] .we-dossier { display: none; }
 .we-map-wrap { position: relative; background: var(--bg); border: 1px solid var(--light-tan); height: 470px; overflow: hidden; cursor: grab; user-select: none; touch-action: none; }
 .we-map-stage[data-dossier-mode="slide"] .we-map-wrap, .we-map-stage[data-map-mode="rosette"] .we-map-wrap { height: 460px; }
 .we-map-wrap.is-dragging { cursor: grabbing; }
@@ -550,7 +549,7 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
         <span id="we-hub-legend-item" hidden><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#1a7ab8" stroke-width="2.4" stroke-dasharray="14 25"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="#d96b38" stroke-width="2.4" stroke-dasharray="12 27" stroke-dashoffset="-14"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="#a82c1d" stroke-width="2.4" stroke-dasharray="13 26" stroke-dashoffset="-26"/><circle cx="8" cy="8" r="4.1" fill="#f6f2eb" stroke="#242424" stroke-width=".7"/></svg>Multi-stratum hub (accuracy mix)</span>
       </div>
       <div class="we-legend" id="we-map-legend" aria-label="Map color legend"></div>
-      <div class="we-map-stage" id="we-map-stage" data-dossier-mode="docked" data-map-mode="rosette">
+      <div class="we-map-stage" id="we-map-stage" data-dossier-mode="slide" data-map-mode="rosette">
         <div class="we-map-wrap" id="we-map-wrap">
           <div class="we-zoom-bar" id="we-zoom-bar" role="group" aria-label="Map zoom controls">
             <button type="button" id="we-zoom-in" aria-label="Zoom in">+</button>
@@ -1004,7 +1003,7 @@ let weRegion = "all", weEra = "all", weMedium = "all", weStatus = "all", weSelec
 let weActiveHubKey = null, weActiveHubPlace = null;
 let weHubFilterIds = null, weHubFilterLabel = "";
 let weDossierSort = "era";
-let weDossierMode = "docked";
+let weDossierMode = "slide";
 let weDossierOpen = false;
 let weMapMode = "rosette";
 let weMetric = "cloud";
@@ -1320,11 +1319,11 @@ function syncDossierStageClass() {
   stage.dataset.dossierMode = weDossierMode;
   stage.dataset.mapMode = weMapMode;
   const isRosette = weMapMode === "rosette";
-  const isOpen = !isRosette && weDossierMode === "slide" && weDossierOpen;
+  const isOpen = weDossierMode === "slide" && weDossierOpen;
   stage.classList.toggle("is-dossier-open", isOpen);
   if (hubLeg) hubLeg.hidden = isRosette;
   if (dossier) {
-    const hiddenSlide = isRosette || (weDossierMode === "slide" && !weDossierOpen);
+    const hiddenSlide = weDossierMode === "slide" && !weDossierOpen;
     dossier.inert = hiddenSlide;
     dossier.setAttribute("aria-hidden", String(hiddenSlide));
   }
@@ -1493,7 +1492,13 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
         if (weZoom.moved) return;
         if (tip) tip.hidden = true;
         weClearHubFilter();
-        weSelected = weSelected === item.id ? null : item.id;
+        if (weSelected === item.id) {
+          weSelected = null;
+          weDossierOpen = false;
+        } else {
+          weSelected = item.id;
+          weDossierOpen = true;
+        }
         renderWorldEra();
       };
       el.addEventListener("click", pick);
@@ -1560,7 +1565,13 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
         if (weZoom.moved) return;
         if (tip) tip.hidden = true;
         weClearHubFilter();
-        weSelected = weSelected === item.id ? null : item.id;
+        if (weSelected === item.id) {
+          weSelected = null;
+          weDossierOpen = false;
+        } else {
+          weSelected = item.id;
+          weDossierOpen = true;
+        }
         renderWorldEra();
       };
       el.addEventListener("click", pick);
@@ -1940,6 +1951,7 @@ function syncMapZoom(skipCluster = false) {
   if (weMapMode === "rosette") {
     const tip = get("we-tooltip");
     renderRosetteLayer(svg, wrap, tip, weZoom.visibleItems || [], {x: weZoom.x, y: weZoom.y, w: weZoom.w, h: weZoom.h});
+    renderSiteDossier();
     return;
   }
 
@@ -2492,10 +2504,15 @@ function initMapZoom() {
     animateMapZoom(ev.shiftKey ? weZoom.zoom / WE_DOUBLE_ZOOM : weZoom.zoom * WE_DOUBLE_ZOOM, fx, fy);
   });
   svg.addEventListener("click", ev => {
-    if (weZoom.moved || ev.target.closest(".we-locus, .we-hub, .we-zoom-bar")) return;
+    if (weZoom.moved || ev.target.closest(".we-locus, .we-hub, .we-stratum-tag, .we-tag-leader, .we-zoom-bar")) return;
     if (weDossierMode === "slide" && weDossierOpen) {
       weDossierOpen = false;
-      syncDossierStageClass();
+      if (weMapMode === "rosette" && weSelected) {
+        weSelected = null;
+        renderWorldEra();
+      } else {
+        syncDossierStageClass();
+      }
     }
   });
   svg.addEventListener("keydown", ev => {
@@ -2507,18 +2524,23 @@ function initMapZoom() {
   stage?.addEventListener("keydown", ev => {
     if (ev.key === "Escape" && weDossierMode === "slide" && weDossierOpen) {
       weDossierOpen = false;
-      syncDossierStageClass();
+      if (weMapMode === "rosette" && weSelected) {
+        weSelected = null;
+        renderWorldEra();
+      } else {
+        syncDossierStageClass();
+      }
     }
   });
   const params = new URLSearchParams(window.location.search);
   const paramMode = params.get("dossier");
   const paramMap = params.get("map");
-  weDossierMode = paramMode === "slide" || paramMode === "docked"
-    ? paramMode
-    : (stage?.dataset.dossierMode === "slide" ? "slide" : "docked");
   weMapMode = paramMap === "rosette" || paramMap === "hubs"
     ? paramMap
     : (stage?.dataset.mapMode === "hubs" ? "hubs" : "rosette");
+  weDossierMode = paramMode === "slide" || paramMode === "docked"
+    ? paramMode
+    : (weMapMode === "hubs" ? "docked" : (stage?.dataset.dossierMode === "docked" ? "docked" : "slide"));
   syncDossierStageClass();
   let dragStart = null;
   svg.addEventListener("pointerdown", ev => {
@@ -2560,6 +2582,7 @@ function initMapZoom() {
 function weClearHubFilter() {
   weHubFilterIds = null;
   weHubFilterLabel = "";
+  if (weMapMode === "rosette") weDossierOpen = false;
 }
 
 function markerFill(item) {
@@ -2899,7 +2922,13 @@ function renderWorldEra() {
           if (weSelected === item.id) btn.setAttribute("aria-pressed", "true");
           btn.addEventListener("click", () => {
             weClearHubFilter();
-            weSelected = weSelected === item.id ? null : item.id;
+            if (weSelected === item.id) {
+              weSelected = null;
+              weDossierOpen = false;
+            } else {
+              weSelected = item.id;
+              weDossierOpen = true;
+            }
             renderWorldEra();
           });
           cell.append(btn);
@@ -3026,7 +3055,7 @@ if (get("world-era-era-filter")) {
   };
   get("world-era-reset").addEventListener("click", resetAll);
   get("we-clear-selection")?.addEventListener("click", () => {
-    weSelected = null; weHubFilterIds = null; weHubFilterLabel = "";
+    weSelected = null; weHubFilterIds = null; weHubFilterLabel = ""; weDossierOpen = false;
     renderWorldEra();
   });
 }

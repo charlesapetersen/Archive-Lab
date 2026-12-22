@@ -838,7 +838,7 @@ class PublicPageTests(unittest.TestCase):
         page = self.global_html
         # Option A: segmented accuracy-ring place nodes + docked/slide Site Dossier.
         for needle in (
-            'id="we-map-stage" data-dossier-mode="docked" data-map-mode="rosette"',
+            'id="we-map-stage" data-dossier-mode="slide" data-map-mode="rosette"',
             'id="we-dossier"',
             '.we-map-stage[data-dossier-mode="slide"]',
             '.we-map-stage[data-dossier-mode="slide"].is-dossier-open .we-dossier',
