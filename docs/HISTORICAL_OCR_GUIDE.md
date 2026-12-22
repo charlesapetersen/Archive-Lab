@@ -150,6 +150,8 @@ Choose a reader in the **Setup Wizard** or pick a preset in **Settings ▸ Gener
 
 **Four historical manuscript draws, December 22, 2026.** Apple Vision returned text on every page, but mean exact-word F1 was 44.52% on the Muisca–Spanish vocabulary, 14.05% on English Civil War petitions, 1.26% on Finnish land law and 12.97% on the Slovenian beekeeping manuscript. On a similar manuscript, check known words against the page images before using whole-page Apple Vision for search. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-apple-vision-hands-20261222.md).
 
+**Nineteenth-century Slovenian print.** On the same 23 pages, OvisOCR3 reached 94.49% exact-word F1 and Apple Vision reached 82.96%. This single-volume comparison favours testing OvisOCR3 when exact spellings matter for search. [Paired measurement](../ArchiveProcessor/segbench-results/bench-corpus/ext-n104-apple-vision-20261222.md).
+
 **Fifteenth-century Italian manuscripts.** Apple Vision returned text on all 34 scans from five codices, with 33.32% mean exact-word F1. Verify known names and words against the scans before relying on its output for keyword search. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-l73-apple-vision-20261222.md).
 
 **English Civil War petitions.** On the same 20 scans, Mac-local PaddleOCR-VL 1.6 scored 44.29% exact-word F1 versus 14.05% for Apple Vision. Check names and spelling against the scans before using the OCR for keyword search. [Paired measurement](../ArchiveProcessor/segbench-results/bench-corpus/ext-l77-paddle-mlx-20261222.md).
