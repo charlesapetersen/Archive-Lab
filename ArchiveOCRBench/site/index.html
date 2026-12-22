@@ -58999,6 +58999,27 @@ true,
 },
 {
 "stratum":"L69",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":24,
+"with_text":24,
+"nes":0.5398439729050054,
+"word_f1":0.3379728115146292,
+"chars_read":9419,
+"truth_chars":14929,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.4361745011025136,
+0.6380226634932898
+],
+"word_f1_ci95":[
+0.25886115186437947,
+0.41809871494546513
+]
+},
+{
+"stratum":"L69",
 "reader":"Gemini Helium (Low, Antigravity subscription)",
 "setting":"Panel prompt (matched to GPT-6.2 Sol), low effort",
 "pages":24,
@@ -59058,6 +59079,27 @@ true,
 "non_cap_word_f1":0.5623370239206414,
 "wall_seconds":33.82,
 "report":"bench-corpus/ext-mc64-paddle-r100-20261221.md"
+},
+{
+"stratum":"L70",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":24,
+"with_text":24,
+"nes":0.9881194887733055,
+"word_f1":0.9832102368001299,
+"chars_read":40258,
+"truth_chars":39895,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.9864115256322158,
+0.9897289105592595
+],
+"word_f1_ci95":[
+0.980573623456282,
+0.9857900722465854
+]
 },
 {
 "stratum":"L70",
@@ -59121,6 +59163,27 @@ true,
 "non_cap_word_f1":0.9945024137558415,
 "wall_seconds":35.52,
 "report":"bench-corpus/ext-b224d-paddle-l70-20261221.md"
+},
+{
+"stratum":"L71",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":33,
+"with_text":33,
+"nes":0.32022807601817666,
+"word_f1":0.12316830640467044,
+"chars_read":41448,
+"truth_chars":81531,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.24762138715265783,
+0.3959977861092626
+],
+"word_f1_ci95":[
+0.08656539767578925,
+0.16503663730152215
+]
 },
 {
 "stratum":"L71",
@@ -113291,7 +113354,18 @@ true,
 "completion":1.0,
 "metric":"strict"
 },
-"best_app_local":null,
+"best_app_local":{
+"nes":53.98,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":53.98,
+"answered_pages":24,
+"refused_pages":0,
+"pages_scored":24,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -113309,6 +113383,18 @@ true,
 }
 ],
 "local":[
+{
+"nes":53.98,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":53.98,
+"answered_pages":24,
+"refused_pages":0,
+"pages_scored":24,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":74.57,
 "reader":"PaddleOCR-VL-1.6 (Colab T4 High-RAM)",
@@ -113579,7 +113665,18 @@ true,
 "completion":1.0,
 "metric":"strict"
 },
-"best_app_local":null,
+"best_app_local":{
+"nes":98.81,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":98.81,
+"answered_pages":24,
+"refused_pages":0,
+"pages_scored":24,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -113608,12 +113705,24 @@ true,
 "pages_scored":24,
 "completion":1.0,
 "metric":"strict"
+},
+{
+"nes":98.81,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":98.81,
+"answered_pages":24,
+"refused_pages":0,
+"pages_scored":24,
+"completion":1.0,
+"metric":"strict"
 }
 ]
 },
 "parent_stratum":null,
 "cloud_local_gap":-0.49,
-"verdict":"open_ready",
+"verdict":"local_ready",
 "note":"Twenty-four pages of South Australian ethnography printed in Adelaide. Tier 2 reference (human-proofread page transcriptions).",
 "source_links":[
 {
@@ -113771,7 +113880,18 @@ true,
 "completion":1.0,
 "metric":"strict"
 },
-"best_app_local":null,
+"best_app_local":{
+"nes":32.02,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":32.02,
+"answered_pages":33,
+"refused_pages":0,
+"pages_scored":33,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -113789,6 +113909,18 @@ true,
 }
 ],
 "local":[
+{
+"nes":32.02,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":32.02,
+"answered_pages":33,
+"refused_pages":0,
+"pages_scored":33,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":35.05,
 "reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -143223,8 +143355,8 @@ true,
 "frozen_pages":895,
 "extension_pages":6073,
 "total_pages":6968,
-"local_ready":62,
-"open_ready":19,
+"local_ready":63,
+"open_ready":18,
 "cloud_leads":55,
 "both_struggle":54,
 "awaiting_local":3,
@@ -144265,7 +144397,7 @@ true,
 "gemini_nes":0.8749,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.8749,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
 "best_local_nes":0.3505,
@@ -144308,7 +144440,7 @@ true,
 "gemini_nes":0.9289,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.9289,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
 "best_local_nes":0.7457,
