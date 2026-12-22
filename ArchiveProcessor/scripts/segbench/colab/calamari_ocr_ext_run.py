@@ -371,7 +371,7 @@ def predict_crops_calamari(
             *[str(p) for p in img_paths],
             "--output_dir",
             str(tdir),
-            "--pred_ext",
+            "--data.pred_extension",
             ".pred.txt",
         ]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s, check=False)

@@ -238,6 +238,35 @@ class TestCalamariOcrExt(unittest.TestCase):
             self.assertEqual(rec["stratum"], "N26")
             self.assertEqual(rec["raw"], "ⲁⲃⲅ")
 
+    def test_predict_crops_calamari_uses_v2_pred_extension_flag(self) -> None:
+        from unittest.mock import patch  # noqa: PLC0415
+
+        class FakeCrop:
+            def save(self, path: Path, format: str = "PNG") -> None:
+                path.write_bytes(b"png")
+
+        captured: list[str] = []
+
+        def fake_run(cmd, **_kwargs):
+            captured.extend(cmd)
+            out_dir = Path(cmd[cmd.index("--output_dir") + 1])
+            (out_dir / "line_0000.pred.txt").write_text("ⲁⲃⲅ\n", encoding="utf-8")
+
+            class Proc:
+                returncode = 0
+                stderr = ""
+                stdout = ""
+
+            return Proc()
+
+        with patch.object(C.subprocess, "run", side_effect=fake_run):
+            lines = C.predict_crops_calamari(Path("calamari-predict"), [Path("m.ckpt")], [FakeCrop()])
+
+        self.assertEqual(lines, ["ⲁⲃⲅ"])
+        self.assertNotIn("--pred_ext", captured)
+        self.assertIn("--data.pred_extension", captured)
+        self.assertEqual(captured[captured.index("--data.pred_extension") + 1], ".pred.txt")
+
 
 if __name__ == "__main__":
     unittest.main()
