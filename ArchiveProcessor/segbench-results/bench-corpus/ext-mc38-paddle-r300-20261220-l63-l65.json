@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-mc38-paddle-r300-20261220-l63-l65.md",
+  "pack_name": "mc38-paddle-r300-20261220",
+  "candidate": "paddle-vl16",
+  "model": "PaddlePaddle/PaddleOCR-VL-1.6",
+  "revision": "c5630abae1d940eafe0697512a0325494b02ab42",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4 Standard, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "d715a33c90db45b3c55e06be0210b87cbc9d97c0b84dc5d30edc331f8e65e2ff"
+  },
+  "input_manifest_sha256": "b13ee5d80fa770918268c2781bca534e3140600cfe4ec0be9e34b333f376de9e",
+  "timing": {
+    "pages": 80,
+    "load_seconds": 151.6,
+    "wall_seconds": 719.19,
+    "counts": {
+      "ok": 58,
+      "cap": 22
+    },
+    "partial_pack": "full"
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "L63",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.6055107802429391,
+      "word_f1": 0.9286111755347107,
+      "chars_read": 33865,
+      "truth_chars": 33425,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.532174748292576,
+        0.6800868334324162
+      ],
+      "word_f1_ci95": [
+        0.9177530557247456,
+        0.9389808074145218
+      ],
+      "median_nes": 0.5651282051282052,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.6055107802429391,
+      "non_cap_word_f1": 0.9286111755347107,
+      "wall_seconds": 153.12,
+      "report": "bench-corpus/ext-mc38-paddle-r300-20261220-l63-l65.md"
+    },
+    {
+      "stratum": "L65",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.13918909513708524,
+      "word_f1": 0.029325398147496413,
+      "chars_read": 298635,
+      "truth_chars": 16208,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.09443422576661313,
+        0.18492407399954833
+      ],
+      "word_f1_ci95": [
+        0.01717388763238171,
+        0.0438226981868116
+      ],
+      "median_nes": 0.019797140413051473,
+      "cap_pages": 22,
+      "error_pages": 0,
+      "non_cap_nes": 0.29425015474345595,
+      "non_cap_word_f1": 0.06355932599686448,
+      "wall_seconds": 566.07,
+      "report": "bench-corpus/ext-mc38-paddle-r300-20261220-l63-l65.md"
+    }
+  ]
+}
