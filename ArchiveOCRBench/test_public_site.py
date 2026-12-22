@@ -840,7 +840,6 @@ class PublicPageTests(unittest.TestCase):
         for needle in (
             'id="we-map-stage" data-dossier-mode="docked" data-map-mode="hubs"',
             'id="we-dossier"',
-            'id="we-rosette-insets"',
             '.we-map-stage[data-dossier-mode="slide"]',
             '.we-map-stage[data-dossier-mode="slide"].is-dossier-open .we-dossier',
             '.we-map-stage[data-map-mode="rosette"]',
@@ -852,9 +851,6 @@ class PublicPageTests(unittest.TestCase):
             "function setWeMapMode(mode)",
             "window.setWeMapMode = setWeMapMode",
             "function weRosettePositions(",
-            "function renderRosetteInsets()",
-            "Europe — Regional Inset",
-            "Egypt & Eastern Mediterranean — Regional Inset",
             "g.classList.add(\"we-hub\")",
             "we-hub-back",
             "we-hub-inner",
@@ -866,6 +862,8 @@ class PublicPageTests(unittest.TestCase):
             with self.subTest(needle=needle):
                 self.assertIn(needle, page)
         self.assertNotIn("world_era_provenance.json", page)
+        self.assertNotIn("we-rosette-insets", page)
+        self.assertNotIn("we-inset-extent", page)
 
     def test_focused_public_pages_and_progressive_disclosure(self):
         self.assertNotIn('id="collections"', self.global_html)
