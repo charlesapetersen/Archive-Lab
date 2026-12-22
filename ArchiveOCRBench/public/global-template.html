@@ -1435,6 +1435,15 @@ function weBriefStratumTag(item, withEra = false) {
   return full.length > 30 ? full.slice(0, 29).trimEnd() + "…" : full;
 }
 
+function weShowBriefTooltip(tip, wrap, item, ev) {
+  if (!tip) return;
+  tip.replaceChildren();
+  const title = item.script && item.script !== item.languages ? `${item.languages} · ${item.script}` : item.languages;
+  tip.append(node("strong", title));
+  tip.append(node("div", `${item.medium_label} · ${item.period_detail}`, "we-tip-meta"));
+  wePositionTooltip(tip, wrap, ev);
+}
+
 function renderRosetteLayer(svg, wrap, tip, items, vb) {
   const markersG = svg.querySelector("g.we-markers");
   const labelsG = svg.querySelector("g.we-labels");
@@ -1475,18 +1484,7 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
       const pm = {item, dx: c.cx, dy: c.cy, r: baseR, el, cx: c.cx, cy: c.cy, inRosette: false, clusterKey: c.key, clusterSize: 1, place: c.label, _setHover: null};
       plottedMarkers.push(pm);
       el.addEventListener("mouseenter", () => { if (pm._setHover) pm._setHover(true); });
-      el.addEventListener("mousemove", ev => {
-        if (!tip) return;
-        tip.replaceChildren();
-        tip.append(node("strong", `${item.languages} · ${item.script} · ${item.id}`));
-        tip.append(node("div", `${item.medium_label} · ${item.period_detail} · ${number(item.pages)} pages`, "we-tip-meta"));
-        tip.append(node("div", item.place, "we-tip-meta"));
-        if (item.best_cloud) tip.append(node("div", `Cloud: ${item.best_cloud.nes.toFixed(1)}% (${item.best_cloud.reader})${weAnswered(item.best_cloud)}`));
-        if (item.best_local) tip.append(node("div", `Local/open: ${item.best_local.nes.toFixed(1)}% (${item.best_local.reader})${weAnswered(item.best_local)}`));
-        if (item.best_app_local) tip.append(node("div", `Local (in app): ${item.best_app_local.nes.toFixed(1)}% (${item.best_app_local.reader})${weAnswered(item.best_app_local)}`));
-        if (!item.best_cloud && !item.best_local) tip.append(node("div", "Awaiting OCR scores"));
-        wePositionTooltip(tip, wrap, ev);
-      });
+      el.addEventListener("mousemove", ev => weShowBriefTooltip(tip, wrap, item, ev));
       el.addEventListener("mouseleave", () => { if (tip) tip.hidden = true; if (pm._setHover) pm._setHover(false); });
       const pick = () => {
         if (weZoom.moved) return;
@@ -1548,18 +1546,7 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
       const pm = {item, dx: pt.dx, dy: pt.dy, r: markerR, el, cx: c.cx, cy: c.cy, inRosette: true, clusterKey: c.key, clusterSize: n, place: c.label, _setHover: null};
       plottedMarkers.push(pm);
       el.addEventListener("mouseenter", () => { if (pm._setHover) pm._setHover(true); });
-      el.addEventListener("mousemove", ev => {
-        if (!tip) return;
-        tip.replaceChildren();
-        tip.append(node("strong", `${item.languages} · ${item.script} · ${item.id}`));
-        tip.append(node("div", `${item.medium_label} · ${item.period_detail} · ${number(item.pages)} pages`, "we-tip-meta"));
-        tip.append(node("div", `${item.place} · 1 of ${n} strata at ${c.label}`, "we-tip-meta"));
-        if (item.best_cloud) tip.append(node("div", `Cloud: ${item.best_cloud.nes.toFixed(1)}% (${item.best_cloud.reader})${weAnswered(item.best_cloud)}`));
-        if (item.best_local) tip.append(node("div", `Local/open: ${item.best_local.nes.toFixed(1)}% (${item.best_local.reader})${weAnswered(item.best_local)}`));
-        if (item.best_app_local) tip.append(node("div", `Local (in app): ${item.best_app_local.nes.toFixed(1)}% (${item.best_app_local.reader})${weAnswered(item.best_app_local)}`));
-        if (!item.best_cloud && !item.best_local) tip.append(node("div", "Awaiting OCR scores"));
-        wePositionTooltip(tip, wrap, ev);
-      });
+      el.addEventListener("mousemove", ev => weShowBriefTooltip(tip, wrap, item, ev));
       el.addEventListener("mouseleave", () => { if (tip) tip.hidden = true; if (pm._setHover) pm._setHover(false); });
       const pick = () => {
         if (weZoom.moved) return;
