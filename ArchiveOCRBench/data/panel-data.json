@@ -43487,6 +43487,14 @@
     "pages": 20
    },
    {
+    "stratum": "L78",
+    "language": "St. Lawrence Island Yupik",
+    "script": "Latn",
+    "era": "1972",
+    "kind": "Illustrated elementary print",
+    "pages": 22
+   },
+   {
     "stratum": "N10",
     "language": "Urdu",
     "script": "Aran",
@@ -114363,6 +114371,62 @@
      "sample_image_url": null
     },
     {
+     "id": "L78",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1972",
+     "script": "Latin",
+     "languages": "St. Lawrence Island Yupik",
+     "kind": "Illustrated elementary print",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 22,
+     "countries": [
+      "US"
+     ],
+     "place": "Fairbanks, Alaska, United States",
+     "place_precision": "provenance",
+     "place_basis": "The Alaska Native Language Center published the original in Fairbanks in 1972. Sivuqaq (Gambell) is a St. Lawrence Island Yupik language community.",
+     "lon": -147.7164,
+     "lat": 64.8378,
+     "x": 177.0,
+     "y": 53.68,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Twenty-two original print pages paired with the publisher\u2019s scholarly edition. The pages contain sparse captions and illustrations.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.uaf.edu/anla/record.php?identifier=SY970B1972d"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/SaintLawrenceIslandYupik/digital_corpus/3646ccb0835c8aecadb1fa58b2c926d82b7319e9/tei/early_readers/02_Kulusiinkut.tei.xml"
+      }
+     ],
+     "licences": [
+      "1972 print edition. Scan access through the Akuzipigelta project. Digital TEI released under CC BY-NC 4.0 and project access terms. Private evaluation, publish_image=false."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
      "id": "L76",
      "corpus": "extension",
      "gt_origin": "external-human-verified",
@@ -143160,11 +143224,11 @@
     }
    ],
    "summary": {
-    "captured_strata": 200,
-    "captured_pages": 6997,
+    "captured_strata": 201,
+    "captured_pages": 7019,
     "frozen_pages": 895,
-    "extension_pages": 6107,
-    "total_pages": 7002,
+    "extension_pages": 6129,
+    "total_pages": 7024,
     "local_ready": 64,
     "open_ready": 17,
     "cloud_leads": 55,
@@ -143219,9 +143283,9 @@
     }
    },
    "totals": {
-    "live_strata": 197,
+    "live_strata": 198,
     "base_strata": 15,
-    "ext_strata": 182,
+    "ext_strata": 183,
     "gemini_scored": 163,
     "codex_sol_scored": 51,
     "claude_scored": 0,
@@ -152507,8 +152571,8 @@
      "North America",
      "Oceania"
     ],
-    "strata_count": 31,
-    "unique_languages": 27,
+    "strata_count": 32,
+    "unique_languages": 28,
     "unique_language_names": [
      "Balinese",
      "Catalan",
@@ -152533,6 +152597,7 @@
      "Old Tupi (Tupinamb\u00e1)",
      "Papiamentu",
      "Quechua (Quichua)",
+     "St. Lawrence Island Yupik",
      "Victorian Aboriginal languages",
      "Wendat (Huron)",
      "Wiradjuri",
@@ -153142,9 +153207,50 @@
       "best_local_nes": 0.9438,
       "best_local_reader": "Apple Vision",
       "verdict": "local_ready"
+     },
+     {
+      "stratum": "L78",
+      "language": "St. Lawrence Island Yupik",
+      "script": "Latn",
+      "region": "North America",
+      "country": "United States",
+      "origin": "ext",
+      "pages": 22,
+      "gemini_nes": null,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": null,
+      "best_cloud_reader": null,
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "frozen_unscored"
      }
     ],
     "by_region": [
+     {
+      "region": "North America",
+      "strata_count": 9,
+      "languages": [
+       "Cherokee",
+       "Classical Nahuatl",
+       "Colonial Valley Zapotec",
+       "Dakota",
+       "Lenni Lenape (Delaware)",
+       "Nahuatl",
+       "St. Lawrence Island Yupik",
+       "Wendat (Huron)"
+      ],
+      "countries": [
+       "Canada",
+       "Mexico",
+       "United States"
+      ],
+      "scripts": [
+       "Cher",
+       "Latn"
+      ]
+     },
      {
       "region": "Oceania",
       "strata_count": 9,
@@ -153166,28 +153272,6 @@
        "Vanuatu"
       ],
       "scripts": [
-       "Latn"
-      ]
-     },
-     {
-      "region": "North America",
-      "strata_count": 8,
-      "languages": [
-       "Cherokee",
-       "Classical Nahuatl",
-       "Colonial Valley Zapotec",
-       "Dakota",
-       "Lenni Lenape (Delaware)",
-       "Nahuatl",
-       "Wendat (Huron)"
-      ],
-      "countries": [
-       "Canada",
-       "Mexico",
-       "United States"
-      ],
-      "scripts": [
-       "Cher",
        "Latn"
       ]
      },
@@ -153308,7 +153392,7 @@
      {
       "script": "Latn",
       "outside_t1_t2": false,
-      "strata_count": 24,
+      "strata_count": 25,
       "languages": [
        "Catalan",
        "Classical Nahuatl",
@@ -153330,6 +153414,7 @@
        "Old Tupi (Tupinamb\u00e1)",
        "Papiamentu",
        "Quechua (Quichua)",
+       "St. Lawrence Island Yupik",
        "Victorian Aboriginal languages",
        "Wendat (Huron)",
        "Wiradjuri"
@@ -154668,6 +154753,15 @@
      "country": "Iceland",
      "slot_id": "t2-un-is-hw-civic-minutes",
      "modality": "handwriting"
+    },
+    "L78": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "ess",
+     "language_name": "St. Lawrence Island Yupik",
+     "script": "Latn",
+     "region": "North America",
+     "country": "United States"
     }
    }
   }
