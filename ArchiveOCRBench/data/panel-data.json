@@ -43935,6 +43935,14 @@
     "pages": 21
    },
    {
+    "stratum": "N111",
+    "language": "Slovenian",
+    "script": "Latn",
+    "era": "1776",
+    "kind": "Bohori\u010d-alphabet Slovenian technical handwriting",
+    "pages": 40
+   },
+   {
     "stratum": "N12",
     "language": "Vietnamese",
     "script": "Latn",
@@ -60625,6 +60633,34 @@
    },
    {
     "stratum": "N30",
+    "reader": "LightOnOCR-3-4B (Colab L4)",
+    "setting": "LightOnOCR-3-4B, vLLM, 8192 new tokens",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.0383098605629648,
+    "word_f1": 0.0,
+    "chars_read": 280863,
+    "truth_chars": 38750,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.02625356582383261,
+     0.05265153568929857
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.02518645311162737,
+    "cap_pages": 33,
+    "error_pages": 0,
+    "non_cap_nes": 0.10535532748458973,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 909.3,
+    "report": "bench-corpus/ext-mc41-lo-r100-20261221-n30-n94.md"
+   },
+   {
+    "stratum": "N30",
     "reader": "emem-indic-ocr-v1 (Colab T4)",
     "setting": "vLLM greedy, max_new_tokens=8192, plain",
     "pages": 40,
@@ -68232,6 +68268,34 @@
      "ok": 40
     },
     "report": "bench-corpus/ext-n94-helium-20261220.md"
+   },
+   {
+    "stratum": "N94",
+    "reader": "LightOnOCR-3-4B (Colab L4)",
+    "setting": "LightOnOCR-3-4B, vLLM, 8192 new tokens",
+    "pages": 40,
+    "with_text": 6,
+    "nes": 0.0012648128250646207,
+    "word_f1": 0.0,
+    "chars_read": 8490,
+    "truth_chars": 19195,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.000162337662337661,
+     0.0028570066025101954
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.0,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.0012972439231432008,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 595.81,
+    "report": "bench-corpus/ext-mc41-lo-r100-20261221-n30-n94.md"
    },
    {
     "stratum": "N95",
@@ -120899,7 +120963,18 @@
       "completion": 1.0,
       "metric": "strict"
      },
-     "best_app_local": null,
+     "best_app_local": {
+      "nes": 3.83,
+      "reader": "LightOnOCR-3 4B (Colab L4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 3.83,
+      "answered_pages": 40,
+      "refused_pages": 0,
+      "pages_scored": 40,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
@@ -120959,6 +121034,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 53.84,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 3.83,
+        "reader": "LightOnOCR-3 4B (Colab L4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 3.83,
         "answered_pages": 40,
         "refused_pages": 0,
         "pages_scored": 40,
@@ -135575,7 +135662,20 @@
         "metric": "strict"
        }
       ],
-      "local": []
+      "local": [
+       {
+        "nes": 0.13,
+        "reader": "LightOnOCR-3 4B (Colab L4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 0.13,
+        "answered_pages": 6,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 0.15,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
@@ -138666,6 +138766,62 @@
      "sample_image_url": null
     },
     {
+     "id": "N111",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "central_eastern_europe",
+     "region_label": "Central & Eastern Europe",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1776",
+     "script": "Latin (Bohori\u010d alphabet)",
+     "languages": "Slovenian",
+     "kind": "Handwritten technical manuscript",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 40,
+     "countries": [
+      "SI"
+     ],
+     "place": "Novo mesto, Slovenia",
+     "place_precision": "regional_anchor",
+     "place_basis": "Novo mesto anchors Lower Carniola. The manuscript was written at Lan\u0161pre\u017e manor near Mirna.",
+     "lon": 15.16886,
+     "lat": 45.80397,
+     "x": 515.59,
+     "y": 109.78,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Forty manuscript pages paired with a scholarly diplomatic transcription. Paragraph headings follow the edition's reading order.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://nl.ijs.si/imp/wikivir/dl/WIKI00527-1776.html"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://nl.ijs.si/imp/dl/xml/WIKI00527-1776.xml"
+      }
+     ],
+     "licences": [
+      "Historical manuscript in the public domain. IMP TEI transcription CC BY-SA 4.0. Evaluation only."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
      "id": "N109",
      "corpus": "extension",
      "gt_origin": "external-human-verified",
@@ -140380,11 +140536,11 @@
     }
    ],
    "summary": {
-    "captured_strata": 196,
-    "captured_pages": 6882,
+    "captured_strata": 197,
+    "captured_pages": 6922,
     "frozen_pages": 895,
-    "extension_pages": 5992,
-    "total_pages": 6887,
+    "extension_pages": 6032,
+    "total_pages": 6927,
     "local_ready": 61,
     "open_ready": 19,
     "cloud_leads": 53,
@@ -140439,9 +140595,9 @@
     }
    },
    "totals": {
-    "live_strata": 193,
+    "live_strata": 194,
     "base_strata": 15,
-    "ext_strata": 178,
+    "ext_strata": 179,
     "gemini_scored": 163,
     "codex_sol_scored": 51,
     "claude_scored": 0,
@@ -148998,16 +149154,18 @@
       "script": "Latn",
       "region": "Europe",
       "strata": [
-       "N104"
+       "N104",
+       "N111"
       ],
       "lead": "",
       "priority": false,
       "live_strata": [
-       "N104"
+       "N104",
+       "N111"
       ],
       "covered": true,
-      "strata_count": 1,
-      "pages_total": 23,
+      "strata_count": 2,
+      "pages_total": 63,
       "gemini_scored": 0,
       "codex_sol_scored": 0,
       "claude_scored": 0,
@@ -149315,7 +149473,7 @@
       "codex_sol_scored": 0,
       "claude_scored": 0,
       "cloud_scored": 1,
-      "local_scored": 0,
+      "local_scored": 1,
       "best_gemini_nes": 0.4718,
       "best_cloud_nes": 0.5346,
       "best_local_nes": null
@@ -151816,6 +151974,17 @@
      "region": "South Asia",
      "country": "Nepal",
      "slot_id": "t2-un-ne-hw-documentary",
+     "modality": "handwriting"
+    },
+    "N111": {
+     "tier": "2",
+     "subgroup": "un_national",
+     "language_id": "sl",
+     "language_name": "Slovenian",
+     "script": "Latn",
+     "region": "Europe",
+     "country": "Slovenia",
+     "slot_id": "t2-un-sl-hw-bohoric",
      "modality": "handwriting"
     }
    }
