@@ -221,9 +221,10 @@ th[aria-sort=descending] button::after { content: " ↓"; }
 .we-tick:last-child { text-align: right; }
 .we-tick[aria-pressed="true"] { color: var(--orange); font-weight: 800; }
 .we-map-stage { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(305px, 1fr); gap: 14px; align-items: stretch; }
-.we-map-stage[data-dossier-mode="slide"] { grid-template-columns: minmax(0, 1fr); gap: 0; overflow: hidden; }
+.we-map-stage[data-dossier-mode="slide"], .we-map-stage[data-map-mode="rosette"] { grid-template-columns: minmax(0, 1fr); gap: 0; overflow: hidden; }
+.we-map-stage[data-map-mode="rosette"] .we-dossier { display: none; }
 .we-map-wrap { position: relative; background: var(--bg); border: 1px solid var(--light-tan); height: 470px; overflow: hidden; cursor: grab; user-select: none; touch-action: none; }
-.we-map-stage[data-dossier-mode="slide"] .we-map-wrap { height: 460px; }
+.we-map-stage[data-dossier-mode="slide"] .we-map-wrap, .we-map-stage[data-map-mode="rosette"] .we-map-wrap { height: 460px; }
 .we-map-wrap.is-dragging { cursor: grabbing; }
 .we-world-svg { display: block; width: 100%; height: 100%; }
 .we-world-svg .wcountry { fill: #e3dccf; stroke: #f6f2eb; stroke-width: .7; vector-effect: non-scaling-stroke; transition: none; cursor: default; }
@@ -380,6 +381,22 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
 .we-place-label { font-family: var(--sans); font-weight: 700; fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-linejoin: round; }
 .we-place-label.is-single { font-weight: 600; fill: var(--dim); }
 .we-place-label.is-selected { font-weight: 800; fill: var(--accent-ink); }
+.we-rosette-spoke { stroke: var(--ink); stroke-opacity: .38; pointer-events: none; }
+.we-rosette-anchor { fill: var(--bg); stroke: var(--ink); pointer-events: none; }
+.we-inset-extent { fill: rgba(206,79,37,.05); stroke: var(--orange); stroke-opacity: .6; pointer-events: none; }
+.we-insets-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.we-insets-grid[hidden] { display: none; }
+.we-inset-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--dark-tan); border-top: 3px solid var(--dark-grey); }
+[data-theme="dark"] .we-inset-card { border-top-color: var(--orange); }
+.we-inset-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; padding: .48rem .75rem; background: var(--tan); border-bottom: 1px solid var(--light-tan); font-family: var(--sans); }
+.we-inset-head strong { font: 800 .86rem/1.2 var(--sans); color: var(--ink); }
+.we-inset-head span { font: 600 .72rem/1.2 var(--mono); color: var(--dim); white-space: nowrap; }
+.we-inset-wrap { position: relative; background: var(--bg); height: 320px; overflow: hidden; }
+.we-inset-svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 58rem) {
+  .we-insets-grid { grid-template-columns: minmax(0, 1fr); }
+  .we-inset-wrap { height: 280px; }
+}
 .we-world-svg.is-motion .we-locus, .we-world-svg.is-motion .wcountry { transition: none; }
 .we-active-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin: 0 0 1rem; padding: .65rem 1rem; background: var(--hit); border: 1px solid var(--orange); border-left: 4px solid var(--orange); font: 600 .88rem/1.4 var(--sans); }
 .we-shape-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; margin: .25rem 0 .5rem; font: 600 .78rem/1.3 var(--sans); color: var(--dim); }
@@ -535,10 +552,10 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
         <span><svg viewBox="0 0 14 14"><polygon points="7,1.5 12.5,7 7,12.5 1.5,7" fill="#666" stroke="#242424" stroke-width="1.2"/></svg>Newspapers</span>
         <span><svg viewBox="0 0 14 14"><polygon points="7,1.5 12.5,11.5 1.5,11.5" fill="#666" stroke="#242424" stroke-width="1.2"/></svg>Typescripts</span>
         <span><svg viewBox="0 0 14 14"><polygon points="7,1.5 12,4.3 12,9.7 7,12.5 2,9.7 2,4.3" fill="#666" stroke="#242424" stroke-width="1.2"/></svg>Ledgers &amp; Forms</span>
-        <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#1a7ab8" stroke-width="2.4" stroke-dasharray="14 25"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="#d96b38" stroke-width="2.4" stroke-dasharray="12 27" stroke-dashoffset="-14"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="#a82c1d" stroke-width="2.4" stroke-dasharray="13 26" stroke-dashoffset="-26"/><circle cx="8" cy="8" r="4.1" fill="#f6f2eb" stroke="#242424" stroke-width=".7"/></svg>Multi-stratum hub (accuracy mix)</span>
+        <span id="we-hub-legend-item"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="#1a7ab8" stroke-width="2.4" stroke-dasharray="14 25"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="#d96b38" stroke-width="2.4" stroke-dasharray="12 27" stroke-dashoffset="-14"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="#a82c1d" stroke-width="2.4" stroke-dasharray="13 26" stroke-dashoffset="-26"/><circle cx="8" cy="8" r="4.1" fill="#f6f2eb" stroke="#242424" stroke-width=".7"/></svg>Multi-stratum hub (accuracy mix)</span>
       </div>
       <div class="we-legend" id="we-map-legend" aria-label="Map color legend"></div>
-      <div class="we-map-stage" id="we-map-stage" data-dossier-mode="docked">
+      <div class="we-map-stage" id="we-map-stage" data-dossier-mode="docked" data-map-mode="hubs">
         <div class="we-map-wrap" id="we-map-wrap">
           <div class="we-zoom-bar" id="we-zoom-bar" role="group" aria-label="Map zoom controls">
             <button type="button" id="we-zoom-in" aria-label="Zoom in">+</button>
@@ -557,6 +574,7 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
           <div class="we-dossier-body" id="we-dossier-body"></div>
         </aside>
       </div>
+      <div class="we-insets-grid" id="we-rosette-insets" hidden aria-label="Regional map insets"></div>
       <p class="we-basemap-caption" id="we-basemap-caption" aria-live="polite">Basemap: Natural Earth 50m physical coastlines (very subtle contemporary boundaries appear on zoom; toggle Borders to hide).</p>
       <details class="carto-disclosure">
         <summary>Cartographic &amp; provenance notes</summary>
@@ -994,6 +1012,7 @@ let weHubFilterIds = null, weHubFilterLabel = "";
 let weDossierSort = "era";
 let weDossierMode = "docked";
 let weDossierOpen = false;
+let weMapMode = "hubs";
 let weMetric = "cloud";
 let weShowBorders = true;
 let weSort = {key: "id", direction: "ascending"};
@@ -1158,6 +1177,11 @@ function weShortPlace(group) {
     [/Kolkata|Calcutta/i, "Kolkata"],
     [/New York/i, "New York"],
     [/Mexico City/i, "Mexico City"],
+    [/German-speaking Europe/i, "Central Germany"],
+    [/Aegean|Byzantine/i, "Aegean"],
+    [/Levantine Arabic/i, "Levant"],
+    [/Thebes|Diospolis/i, "Thebes"],
+    [/Mediterranean & West/i, "W. Mediterranean"],
   ];
   for (const [re, name] of rules) {
     if (re.test(joined) || re.test(rawJoined)) return name;
@@ -1281,15 +1305,26 @@ function weRenderedMapRect(svg) {
   return {left: rect.left, top: rect.top + (rect.height - rh) / 2, width: rect.width, height: rh};
 }
 
+const WE_INSETS = [
+  {id: "europe", title: "Europe — Regional Inset", short: "Europe", x: 448, y: 56, w: 122, h: 86},
+  {id: "egypt_emed", title: "Egypt & Eastern Mediterranean — Regional Inset", short: "Egypt / E. Med", x: 526, y: 126, w: 62, h: 56},
+];
+
 function syncDossierStageClass() {
   const stage = get("we-map-stage");
   const dossier = get("we-dossier");
+  const insets = get("we-rosette-insets");
+  const hubLeg = get("we-hub-legend-item");
   if (!stage) return;
   stage.dataset.dossierMode = weDossierMode;
-  const isOpen = weDossierMode === "slide" && weDossierOpen;
+  stage.dataset.mapMode = weMapMode;
+  const isRosette = weMapMode === "rosette";
+  const isOpen = !isRosette && weDossierMode === "slide" && weDossierOpen;
   stage.classList.toggle("is-dossier-open", isOpen);
+  if (insets) insets.hidden = !isRosette;
+  if (hubLeg) hubLeg.hidden = isRosette;
   if (dossier) {
-    const hiddenSlide = weDossierMode === "slide" && !weDossierOpen;
+    const hiddenSlide = isRosette || (weDossierMode === "slide" && !weDossierOpen);
     dossier.inert = hiddenSlide;
     dossier.setAttribute("aria-hidden", String(hiddenSlide));
   }
@@ -1304,6 +1339,291 @@ function setWeDossierMode(mode) {
   syncMapZoom(false);
 }
 window.setWeDossierMode = setWeDossierMode;
+
+function setWeMapMode(mode) {
+  const next = mode === "rosette" ? "rosette" : "hubs";
+  if (weMapMode === next) return;
+  weMapMode = next;
+  if (next === "rosette") {
+    weActiveHubKey = null;
+    weActiveHubPlace = null;
+    weClearHubFilter();
+    weDossierOpen = false;
+  }
+  syncDossierStageClass();
+  renderWorldEra();
+}
+window.setWeMapMode = setWeMapMode;
+
+function weRosettePositions(group, cx, cy, px, markerR) {
+  const ordered = [...group].sort((a, b) => {
+    const ea = WE_ERA_ORDER.indexOf(a.era), eb = WE_ERA_ORDER.indexOf(b.era);
+    if (ea !== eb) return (ea < 0 ? 99 : ea) - (eb < 0 ? 99 : eb);
+    const ba = weMetricBandOrder(a), bb = weMetricBandOrder(b);
+    if (ba !== bb) return ba - bb;
+    return String(a.id).localeCompare(String(b.id), undefined, {numeric: true});
+  });
+  const n = ordered.length;
+  const out = [];
+  let idx = 0;
+  let ring = 0;
+  let maxRadius = markerR;
+  const stepR = Math.max(markerR * 2.35, 7.6 * px);
+  while (idx < n) {
+    const cap = ring === 0 ? Math.min(6, n) : (ring === 1 ? 12 : 18);
+    const count = Math.min(cap, n - idx);
+    const r = ring === 0 ? Math.max(markerR * 2.45, 8.2 * px) : (Math.max(markerR * 2.45, 8.2 * px) + ring * stepR);
+    maxRadius = Math.max(maxRadius, r + markerR);
+    const startAngle = count === 2 ? Math.PI / 5 : (-Math.PI / 2 + (ring % 2 ? Math.PI / count : 0));
+    for (let k = 0; k < count; k += 1) {
+      const ang = startAngle + (Math.PI * 2 * k) / count;
+      out.push({item: ordered[idx], dx: cx + Math.cos(ang) * r, dy: cy + Math.sin(ang) * r});
+      idx += 1;
+    }
+    ring += 1;
+  }
+  return {points: out, outerR: maxRadius};
+}
+
+function renderRosetteLayer(svg, wrap, tip, items, vb, opts = {}) {
+  const markersG = svg.querySelector("g.we-markers");
+  const labelsG = svg.querySelector("g.we-labels");
+  if (!markersG || !labelsG) return;
+  const svgNS = svg.namespaceURI;
+  markersG.replaceChildren();
+  labelsG.replaceChildren();
+
+  const rect = svg.getBoundingClientRect();
+  const px = vb.w / Math.max(240, rect.width || (opts.isInset ? 440 : 760));
+  const clusterDist = opts.isInset ? Math.min(3.6, 11.5 * px) : Math.min(6.4, 11.5 * px);
+  const clusters = weBuildClusters(items, clusterDist);
+
+  if (opts.drawExtents) {
+    for (const ins of WE_INSETS) {
+      const box = document.createElementNS(svgNS, "rect");
+      box.setAttribute("class", "we-inset-extent");
+      box.setAttribute("x", ins.x.toFixed(2));
+      box.setAttribute("y", ins.y.toFixed(2));
+      box.setAttribute("width", ins.w.toFixed(2));
+      box.setAttribute("height", ins.h.toFixed(2));
+      box.style.strokeWidth = (1.1 * px).toFixed(3) + "px";
+      box.setAttribute("stroke-dasharray", `${(4 * px).toFixed(2)} ${(3 * px).toFixed(2)}`);
+      markersG.append(box);
+    }
+  }
+
+  const hasDim = Boolean(weSelected);
+  const labelNodes = [];
+
+  for (const c of clusters) {
+    const n = c.items.length;
+    if (n === 1) {
+      const item = c.items[0];
+      const baseR = (3.6 + Math.log10(Math.max(10, item.pages || 10)) * 0.6) * px;
+      const fill = markerFill(item);
+      const el = weCreateMediumShape(svgNS, item.medium, c.cx, c.cy, baseR);
+      el.classList.add("we-locus");
+      const isSel = weSelected === item.id;
+      if (isSel) el.classList.add("we-selected");
+      else if (hasDim) el.classList.add("we-dim");
+      el.dataset.id = item.id;
+      el.dataset.medium = item.medium;
+      el.setAttribute("fill", fill === "none" ? "rgba(246,242,235,0.85)" : fill);
+      el.style.strokeWidth = ((isSel ? 2.1 : 1.0) * px).toFixed(3) + "px";
+      if (fill === "none") el.setAttribute("stroke-dasharray", `${(2.2 * px).toFixed(2)} ${(1.6 * px).toFixed(2)}`);
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", `${item.id}: ${item.languages} (${item.medium_label}, ${item.period_detail})`);
+      el.addEventListener("mousemove", ev => {
+        if (!tip) return;
+        tip.replaceChildren();
+        tip.append(node("strong", `${item.languages} · ${item.script} · ${item.id}`));
+        tip.append(node("div", `${item.medium_label} · ${item.period_detail} · ${number(item.pages)} pages`, "we-tip-meta"));
+        tip.append(node("div", item.place, "we-tip-meta"));
+        if (item.best_cloud) tip.append(node("div", `Cloud: ${item.best_cloud.nes.toFixed(1)}% (${item.best_cloud.reader})${weAnswered(item.best_cloud)}`));
+        if (item.best_local) tip.append(node("div", `Local/open: ${item.best_local.nes.toFixed(1)}% (${item.best_local.reader})${weAnswered(item.best_local)}`));
+        if (item.best_app_local) tip.append(node("div", `Local (in app): ${item.best_app_local.nes.toFixed(1)}% (${item.best_app_local.reader})${weAnswered(item.best_app_local)}`));
+        if (!item.best_cloud && !item.best_local) tip.append(node("div", "Awaiting OCR scores"));
+        wePositionTooltip(tip, wrap, ev);
+      });
+      el.addEventListener("mouseleave", () => { if (tip) tip.hidden = true; });
+      const pick = () => {
+        if (!opts.isInset && weZoom.moved) return;
+        if (tip) tip.hidden = true;
+        weClearHubFilter();
+        weSelected = weSelected === item.id ? null : item.id;
+        renderWorldEra();
+      };
+      el.addEventListener("click", pick);
+      el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); } });
+      markersG.append(el);
+      labelNodes.push({cx: c.cx, cy: c.cy, outerR: baseR, label: c.label, isSingle: true, isSelected: isSel, count: 1});
+      continue;
+    }
+
+    const scaleFactor = n >= 12 ? 0.80 : (n >= 6 ? 0.88 : 0.96);
+    const markerR = (opts.isInset ? 4.0 : 3.5) * scaleFactor * px;
+    const {points, outerR} = weRosettePositions(c.items, c.cx, c.cy, px, markerR);
+
+    for (const pt of points) {
+      const spoke = document.createElementNS(svgNS, "line");
+      spoke.setAttribute("class", "we-rosette-spoke");
+      spoke.setAttribute("x1", c.cx.toFixed(2));
+      spoke.setAttribute("y1", c.cy.toFixed(2));
+      spoke.setAttribute("x2", pt.dx.toFixed(2));
+      spoke.setAttribute("y2", pt.dy.toFixed(2));
+      spoke.style.strokeWidth = (0.75 * px).toFixed(3) + "px";
+      markersG.append(spoke);
+    }
+    const anchor = document.createElementNS(svgNS, "circle");
+    anchor.setAttribute("class", "we-rosette-anchor");
+    anchor.setAttribute("cx", c.cx.toFixed(2));
+    anchor.setAttribute("cy", c.cy.toFixed(2));
+    anchor.setAttribute("r", (2.1 * px).toFixed(2));
+    anchor.style.strokeWidth = (0.9 * px).toFixed(3) + "px";
+    markersG.append(anchor);
+
+    let groupHasSelected = false;
+    for (const pt of points) {
+      const item = pt.item;
+      const fill = markerFill(item);
+      const isSel = weSelected === item.id;
+      if (isSel) groupHasSelected = true;
+      const el = weCreateMediumShape(svgNS, item.medium, pt.dx, pt.dy, markerR);
+      el.classList.add("we-locus");
+      if (isSel) el.classList.add("we-selected");
+      else if (hasDim) el.classList.add("we-dim");
+      el.dataset.id = item.id;
+      el.dataset.medium = item.medium;
+      el.setAttribute("fill", fill === "none" ? "rgba(246,242,235,0.85)" : fill);
+      el.style.strokeWidth = ((isSel ? 2.1 : 0.95) * px).toFixed(3) + "px";
+      if (fill === "none") el.setAttribute("stroke-dasharray", `${(2.0 * px).toFixed(2)} ${(1.5 * px).toFixed(2)}`);
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", `${item.id}: ${item.languages} (${item.medium_label}, ${item.period_detail}) — ${c.title} (${n} strata)`);
+      el.addEventListener("mousemove", ev => {
+        if (!tip) return;
+        tip.replaceChildren();
+        tip.append(node("strong", `${item.languages} · ${item.script} · ${item.id}`));
+        tip.append(node("div", `${item.medium_label} · ${item.period_detail} · ${number(item.pages)} pages`, "we-tip-meta"));
+        tip.append(node("div", `${item.place} · 1 of ${n} strata at ${c.label}`, "we-tip-meta"));
+        if (item.best_cloud) tip.append(node("div", `Cloud: ${item.best_cloud.nes.toFixed(1)}% (${item.best_cloud.reader})${weAnswered(item.best_cloud)}`));
+        if (item.best_local) tip.append(node("div", `Local/open: ${item.best_local.nes.toFixed(1)}% (${item.best_local.reader})${weAnswered(item.best_local)}`));
+        if (item.best_app_local) tip.append(node("div", `Local (in app): ${item.best_app_local.nes.toFixed(1)}% (${item.best_app_local.reader})${weAnswered(item.best_app_local)}`));
+        if (!item.best_cloud && !item.best_local) tip.append(node("div", "Awaiting OCR scores"));
+        wePositionTooltip(tip, wrap, ev);
+      });
+      el.addEventListener("mouseleave", () => { if (tip) tip.hidden = true; });
+      const pick = () => {
+        if (!opts.isInset && weZoom.moved) return;
+        if (tip) tip.hidden = true;
+        weClearHubFilter();
+        weSelected = weSelected === item.id ? null : item.id;
+        renderWorldEra();
+      };
+      el.addEventListener("click", pick);
+      el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); } });
+      markersG.append(el);
+    }
+    labelNodes.push({cx: c.cx, cy: c.cy, outerR, label: `${c.label} (${n})`, isSingle: false, isSelected: groupHasSelected, count: n});
+  }
+
+  // Place short place-name labels with collision avoidance (zero leader lines)
+  const placed = [];
+  const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+  const vx0 = vb.x + 3 * px, vx1 = vb.x + vb.w - 3 * px, vy0 = vb.y + 3 * px, vy1 = vb.y + vb.h - 3 * px;
+  const measureEl = document.createElementNS(svgNS, "text");
+  measureEl.setAttribute("class", "we-place-label");
+  measureEl.setAttribute("visibility", "hidden");
+  labelsG.append(measureEl);
+
+  labelNodes.sort((a, b) => (b.isSelected ? 10000 : 0) + b.count * 100 - ((a.isSelected ? 10000 : 0) + a.count * 100));
+  const maxLbl = opts.isInset ? 18 : (weZoom.zoom >= 3 ? 22 : 12);
+  for (const ln of labelNodes) {
+    if (placed.length >= maxLbl && !ln.isSelected) break;
+    if (ln.isSingle && !ln.isSelected && !opts.isInset && weZoom.zoom < 2.2) continue;
+    const fs = (ln.isSelected ? 11.2 : (ln.isSingle ? 9.4 : 10.2)) * px;
+    measureEl.style.fontSize = fs.toFixed(3) + "px";
+    measureEl.textContent = ln.label;
+    const mw = typeof measureEl.getComputedTextLength === "function" ? measureEl.getComputedTextLength() : 0;
+    const w = Math.max(fs * 2.0, mw > 0 ? mw : ln.label.length * fs * 0.54);
+    const gap = ln.outerR + 3 * px;
+    const slots = [
+      {x: ln.cx, y: ln.cy + gap + fs * 0.84, anchor: "middle", x0: ln.cx - w / 2 - px, y0: ln.cy + gap, x1: ln.cx + w / 2 + px, y1: ln.cy + gap + fs * 1.08},
+      {x: ln.cx, y: ln.cy - gap - fs * 0.16, anchor: "middle", x0: ln.cx - w / 2 - px, y0: ln.cy - gap - fs * 1.05, x1: ln.cx + w / 2 + px, y1: ln.cy - gap},
+      {x: ln.cx + gap + px, y: ln.cy + fs * 0.34, anchor: "start", x0: ln.cx + gap, y0: ln.cy - fs * 0.56, x1: ln.cx + gap + w + 2 * px, y1: ln.cy + fs * 0.56},
+      {x: ln.cx - gap - px, y: ln.cy + fs * 0.34, anchor: "end", x0: ln.cx - gap - w - 2 * px, y0: ln.cy - fs * 0.56, x1: ln.cx - gap, y1: ln.cy + fs * 0.56},
+    ];
+    let chosen = null;
+    for (const s of slots) {
+      if (s.x0 < vx0 || s.x1 > vx1 || s.y0 < vy0 || s.y1 > vy1) continue;
+      if (placed.some(o => overlaps(s, o))) continue;
+      chosen = s;
+      break;
+    }
+    if (!chosen) continue;
+    placed.push(chosen);
+    const t = document.createElementNS(svgNS, "text");
+    t.setAttribute("x", chosen.x.toFixed(3));
+    t.setAttribute("y", chosen.y.toFixed(3));
+    t.setAttribute("text-anchor", chosen.anchor);
+    t.setAttribute("class", "we-place-label" + (ln.isSingle ? " is-single" : "") + (ln.isSelected ? " is-selected" : ""));
+    t.style.fontSize = fs.toFixed(3) + "px";
+    t.style.strokeWidth = (2.6 * px).toFixed(3) + "px";
+    t.textContent = ln.label;
+    labelsG.append(t);
+  }
+  measureEl.remove();
+}
+
+function renderRosetteInsets() {
+  const host = get("we-rosette-insets");
+  const mainSvg = weZoom.svg || get("we-map-wrap")?.querySelector("svg.we-world-svg");
+  if (!host || !mainSvg || weMapMode !== "rosette") return;
+  const visible = weZoom.visibleItems || [];
+  if (!host.childElementCount) {
+    for (const ins of WE_INSETS) {
+      const card = node("div", null, "we-inset-card");
+      card.dataset.insetId = ins.id;
+      const head = node("div", null, "we-inset-head");
+      head.append(node("strong", ins.title), node("span", "", "we-inset-meta"));
+      const wrap = node("div", null, "we-inset-wrap");
+      const clone = mainSvg.cloneNode(true);
+      clone.removeAttribute("id");
+      clone.removeAttribute("tabindex");
+      clone.classList.remove("we-world-svg");
+      clone.classList.add("we-inset-svg");
+      clone.setAttribute("viewBox", `${ins.x} ${ins.y} ${ins.w} ${ins.h}`);
+      clone.setAttribute("aria-label", ins.title);
+      const tip = node("div", null, "we-tooltip");
+      tip.hidden = true;
+      wrap.append(clone, tip);
+      card.append(head, wrap);
+      host.append(card);
+    }
+  }
+  for (const ins of WE_INSETS) {
+    const card = host.querySelector(`.we-inset-card[data-inset-id="${ins.id}"]`);
+    if (!card) continue;
+    const svg = card.querySelector("svg.we-inset-svg");
+    const wrap = card.querySelector(".we-inset-wrap");
+    const tip = card.querySelector(".we-tooltip");
+    const meta = card.querySelector(".we-inset-meta");
+    const inBox = visible.filter(it => it.x >= ins.x && it.x <= ins.x + ins.w && it.y >= ins.y && it.y <= ins.y + ins.h);
+    const pages = inBox.reduce((s, it) => s + (Number(it.pages) || 0), 0);
+    if (meta) meta.textContent = `${inBox.length} strata · ${number(pages)} pp.`;
+    // Sync polity layers on inset (always show subtle borders on zoomed insets when Borders: On)
+    for (const layer of svg.querySelectorAll("g.we-hist-layer")) {
+      if (!weShowBorders || layer.dataset.era !== weEra) {
+        layer.style.display = "none";
+      } else {
+        layer.style.display = "";
+        layer.style.opacity = "0.75";
+      }
+    }
+    renderRosetteLayer(svg, wrap, tip, inBox, ins, {isInset: true});
+  }
+}
 
 function wePositionTooltip(tip, wrap, ev) {
   const rect = wrap.getBoundingClientRect();
@@ -1456,6 +1776,13 @@ function syncMapZoom(skipCluster = false) {
   if (bRst) bRst.disabled = weZoom.zoom <= 1.001;
   syncPolityLayers(svg);
   if (skipCluster) return;
+
+  if (weMapMode === "rosette") {
+    const tip = get("we-tooltip");
+    renderRosetteLayer(svg, wrap, tip, weZoom.visibleItems || [], {x: weZoom.x, y: weZoom.y, w: weZoom.w, h: weZoom.h}, {drawExtents: weZoom.zoom < 2.2});
+    renderRosetteInsets();
+    return;
+  }
 
   const markersG = weZoom.markersG || svg.querySelector("g.we-markers");
   const labelsG = weZoom.labelsG || svg.querySelector("g.we-labels");
@@ -2024,10 +2351,15 @@ function initMapZoom() {
       syncDossierStageClass();
     }
   });
-  const paramMode = new URLSearchParams(window.location.search).get("dossier");
+  const params = new URLSearchParams(window.location.search);
+  const paramMode = params.get("dossier");
+  const paramMap = params.get("map");
   weDossierMode = paramMode === "slide" || paramMode === "docked"
     ? paramMode
     : (stage?.dataset.dossierMode === "slide" ? "slide" : "docked");
+  weMapMode = paramMap === "rosette" || paramMap === "hubs"
+    ? paramMap
+    : (stage?.dataset.mapMode === "rosette" ? "rosette" : "hubs");
   syncDossierStageClass();
   let dragStart = null;
   svg.addEventListener("pointerdown", ev => {
@@ -2124,6 +2456,7 @@ function renderWorldMap() {
       toggleBtn.setAttribute("aria-pressed", String(weShowBorders));
       toggleBtn.textContent = weShowBorders ? "Polity boundaries: On" : "Polity boundaries: Off";
       syncPolityLayers(svg);
+      if (weMapMode === "rosette") renderRosetteInsets();
     });
   }
   syncPolityLayers(svg);
