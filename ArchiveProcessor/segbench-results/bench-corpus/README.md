@@ -4524,3 +4524,13 @@ metadata, IIIF canvases and the publisher’s diplomatic HTML. The measured
 target is manuscript writing, excluding editorial apparatus and royal-seal
 placeholders. See the [source and gate record](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-asia-mena-nepalica-stage.md).
 Reader scores are pending.
+
+### N111 — Slovenian Bohorič-alphabet technical handwriting (1776)
+
+Forty publisher JPEGs from Glavar's beekeeping manuscript go with Simon
+Atelšek's diplomatic Slovenian transcription (Jožef Stefan Institute IMP
+edition, Tier 1). Paragraph headings follow the edition's reading order.
+The [slice record](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-europe-diaspora-sl-glavar.md)
+covers pairing, source exposure, model eligibility and private preservation.
+The [pinned CHURRO audit](n111-slovenian-glavar-churro-audit.json) covers the draw.
+Reader scores are pending.

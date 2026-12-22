@@ -1,0 +1,167 @@
+{
+  "stratum": "N111",
+  "draw_sha256": "5657ca59975c7c39b767e05698ea80a13ce0ba575a003353d1272ce3bb37b4fa",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 3204,
+  "anchor_len": 48,
+  "anchor_stride": 30,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 58,
+  "text_identifier_samples": [
+    [
+      "dev-00002-of-00003",
+      "impact",
+      "impact/00422097"
+    ],
+    [
+      "train-00093-of-00101",
+      "impact",
+      "impact/00418882"
+    ],
+    [
+      "train-00093-of-00101",
+      "impact",
+      "impact/00419576"
+    ],
+    [
+      "train-00093-of-00101",
+      "impact",
+      "impact/00419577"
+    ],
+    [
+      "train-00093-of-00101",
+      "impact",
+      "impact/00420031"
+    ],
+    [
+      "train-00094-of-00101",
+      "impact",
+      "impact/00420403"
+    ],
+    [
+      "train-00094-of-00101",
+      "impact",
+      "impact/00422088"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423081"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423113"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423112"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423133"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423170"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423169"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423204"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423205"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423225"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423230"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423243"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423278"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423296"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 780,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 2,
+  "heldout_perceptual_skipped": false,
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 93600,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "test-00002-of-00003.parquet",
+      881,
+      "p020",
+      "borderline",
+      6,
+      67,
+      0.1148
+    ]
+  ],
+  "peak_rss_mb": 3495.16,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 30).",
+  "slovenian_language_records": 2723,
+  "audit_candidate": {
+    "stratum": "N110",
+    "draw_sha256": "0b5e186a216fcea678fd433ba86f36f44117e77f280ff8986161669f3169d1d1",
+    "registration_change": "The registered rows differ only by stratum ID. All 80 evaluation files are byte-identical."
+  },
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "manifest_check_basis": "The index-only run checked the manifest before registration. The later held-out run saw the 40 matching N111 rows from this same draw.",
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "borderline_example_id": "impact/00540220",
+    "borderline_language": "Bulgarian",
+    "borderline_script": "Cyrillic",
+    "borderline_page": "p020"
+  }
+}

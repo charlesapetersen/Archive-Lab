@@ -85,7 +85,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 - **Latvian** (Latvia) — N106
 - **Icelandic** (Iceland) — N98
 - **Slovak** (Slovakia) — N100
-- **Slovenian** (Slovenia) — N104
+- **Slovenian** (Slovenia) — N104 historical print and N111 Bohorič-alphabet handwriting
 - **Irish** (Ireland) — N107
 - **Southern Bantu official (Zulu/Xhosa/Sotho/Tswana)** (South Africa, Lesotho, Botswana) — L17, L57
 - **Welsh (sub-national official UK)** (United Kingdom (Wales)) — N34
