@@ -4377,3 +4377,16 @@ Full pinned CHURRO-DS `cbeaba69` streaming audit ([`n103-divergent-tibetan-newsp
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n103_divergent_tibetan_newspapers.py --zip <Divergent_Discourses_Tibetan_Generic01_Ground_Truth.zip> --out <stage_dir>`.
 
 [Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-asia-mena-n103-divergent-tibetan-newspapers-freeze.md).
+
+### N104 — Slovenian historical print (sl.wikisource Kategorija:Pregledano, 1865)
+
+- **Source:** *Slovenske večernice za poduk in kratek čas*, vol. 11 (Celovec / Klagenfurt: Družba sv. Mohorja; printed by J. Blaznik in Ljubljana, **1865**). Public domain. Scans: Wikimedia Commons `File:Slovenske vecernice 1865.djvu` (960×1597–1606 px crisp grayscale letterpress JPEG; `publish_image: false`). Transcriptions: Slovenian Wikisource (`sl.wikisource.org`, ProofreadPage quality level 3 / `Kategorija:Pregledano`, human editor `Spela.antloga`, CC BY-SA 4.0, pinned `Special:PermanentLink` revisions).
+- **Tier & origin:** Tier 2 (`external-human-unreviewed`) — single-reader ProofreadPage quality level 3 pages.
+- **Selection rule:** Fixed, non-text — all 23 eligible body pages (DjVu pp. 6–74, excluding frontmatter pp. 1–4, all 43 `Slovenske_vecernice_1865.djvu` pages in `kgeorgii/wikisource-slavic-ocr` `sft/train/sl.jsonl`, pages with `<ref>`/`<br>`/`<div>`/`<poem>`/`<big>` or disallowed markup, Cyrillic homoglyphs, long-s, and `< 400`-char pages).
+- **Extraction:** `ArchiveProcessor/scripts/segbench/corpus/n104_sl_wikisource_print.py` (`6b012c309548fddd81c6ccf3e203646e3357657512c934e500ffe8825ab3f64c`) — strips `<noinclude>`/`<includeonly>` and `'''`/`''`, expands `{{razprto|text}}` → `text`, NFC-normalizes, preserves authentic 1865 Gajica Slovenian orthography verbatim.
+- **Size & digests:** 23 pages, 42,862 chars (`source-pairs.jsonl` SHA-256 `e180d65b36ca967771f37eeb79085b29d347f71a72db3c4f8fe68b3106ae2e4a`; canonical `gt_integrity.draw_digest` `7a547250e4e893bd0d71709f4b8c797ff1a7258f801aa7747e1913378a3bf5c0`).
+- **Disjointness & CHURRO-DS `cbeaba69` audit (`n104-sl-wikisource-churro-audit.json`):** 107 shards / 99,491 rows, peak RSS 46.92 MB — 2,723 disjoint Slovenian records, 0 metadata identifier hits, 0 text identifier hits, 0/1,650 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/253 intradraw matches (0 borderline), 0 manifest duplicates; held-out perceptual skipped (`--skip-heldout-perceptual`). Absent from `kgeorgii/wikisource-slavic-ocr` `test/items.jsonl` and `sft/val.jsonl`; all 43 `sft/train/sl.jsonl` pages of this book explicitly excluded.
+- **Provenance:** Klagenfurt (Celovec), Austria (GeoNames `2774326`, `lat=46.62472`, `lon=14.30528`, `precision=provenance`; printed in Ljubljana, Slovenia).
+- **Cache:** Kept 46 files (23 JPG/TXT pairs) in `~/Library/Caches/ArchiveSuiteRehearsal/bench-corpus/extension-v1/kept/N104/`.
+
+[Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-europe-diaspora-n104-sl-wikisource-freeze.md).

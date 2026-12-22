@@ -78,6 +78,7 @@
     "n101_berlpap_late_antique_greek_papyri.py": "8006cc8920ae5531cad2a7b57deedc6d4f509d582baac8df3fba8491408b9362",
     "n102_ar_wikisource_bulaq_print.py": "b5d621dffaed6660710b282255c05133da4308fd2660859899c38aed7936cdf4",
     "n103_divergent_tibetan_newspapers.py": "fea300cf3a8e2077892758272faa137615f0444b8674baa94d8524da3f8a0b7c",
+    "n104_sl_wikisource_print.py": "6b012c309548fddd81c6ccf3e203646e3357657512c934e500ffe8825ab3f64c",
     "n10_urdu_print.py": "a36780081847d05bb5a69d8b023f61db012c7efc4c0de99de38172ffeb446454",
     "n11_bengali.py": "5f539d2dbffb65d43984512a8856363911a8a395d417abdea486216b11aced57",
     "n12_vietnamese_survey.py": "46dad04cac8c4484e6e701f460a2505f22cc796900a7deeb6ae3f4fc12cb010d",
@@ -180,7 +181,7 @@
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "b35d68abde8a86e6c7c4e48a024e6f0aee2765c73c7cff54bdb85f578533dd60",
+  "readme_sha256": "357aa0b44897411806e752f0f36da5ba7556954c1dd822def47126322e593d9d",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1586,6 +1587,14 @@
       "review_evidence": "Thirty crisp, high-resolution (2,885–4,576 x 4,402–6,558 px; original JPEG/PNG bytes preserved verbatim) mid-20th-century (1951–1965) Tibetan movable-type newspaper pages (3,555 lines, 167,809 chars) across 10 series prefixes (AC, AS Z AG, FRD, GDN, MJN, QTN, SGN, TIM, dkar mdzes nyin re'i gsar 'gyur, ming kyang gsar 'gyur). Double-annotated Transkribus PAGE-XML human ground truth (TextRegion/TextLine/TextEquiv/Unicode in XML order, NFC-normalized, U+00A0 and tabs collapsed to ASCII space, zero LLM edits). Visual contact-sheet inspection (sheet_1.jpg, sheet_2.jpg, sheet_new.jpg) verified authentic movable-type Uchen newsprint across all 30 pages; excluded NIB_ (red-ink handwritten/mimeographed Ume cursive), 0510_AC16809715_1963_01_19-0001.jpg (English 'FREEDOM' masthead omitted from GT), 0197_AS Z AG 11-1953_08_01_006.jpg (table with untranscribed cells), and 0683_TID_1965_12_29_005_SB_Zsn128162MR0.jpg (photo spread). Spot-checked GT text on p002, p013, p019, and p027. Byte-for-byte reproducible (stage-1 == stage-2, source-pairs.jsonl SHA-256 060b31309205ceee261e836c6049240003ce31b1eb9c4a2eadf45e96410bf37e). Full pinned CHURRO-DS cbeaba69 audit (n103-divergent-tibetan-newspapers-churro-audit.json; 107 shards / 99,491 rows, 0 Tibetan language records, 2 script-regex records, 70,200 held-out dev/test perceptual pairs, peak RSS 2,954.83 MB, --require-heldout-perceptual): 0 metadata identifier hits, 0/2,676 passage hits, 0/99,491 exact image SHA-256 hits, 0/435 intra-draw matches (0 borderline), 0 manifest duplicates, and 0/70,200 held-out perceptual matches (7 borderline). Fills open Tier 1.b slot bo-type-modern-print. Exclude Divergent Discourses HTR_Tibetan_Generic_0_1 checkpoints.",
       "sha256": "35171e09309a639e43604f383a46e2776d71b90f6b2e10d5b1b91637d361c6ec",
       "url_field": "item_url"
+    },
+    "N104": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "sl.wikisource.org",
+      "publisher": "Slovenian Wikisource (sl.wikisource.org ProofreadPage Kategorija:Pregledano, quality level 3) + Wikimedia Commons public-domain DjVu scan",
+      "review_evidence": "23 single-reader proofread (ProofreadPage quality level 3 / Kategorija:Pregledano; human editor Spela.antloga) single-page printed book scans (960×1597–1606 px, 42,862 chars; source-pairs.jsonl SHA-256 e180d65b36ca967771f37eeb79085b29d347f71a72db3c4f8fe68b3106ae2e4a) from Slovenske večernice za poduk in kratek čas, vol. 11 (Celovec/Klagenfurt: Družba sv. Mohorja; printed by J. Blaznik in Ljubljana, 1865; Public domain) in authentic 1865 Gajica Slovenian orthography. Fills the uncovered Slovenian (sl, Latn) UN National Tier 2 language gap. Tier 2 external-human-unreviewed (single-reader Proofread level 3). Explicitly excludes all 43 Slovenske_vecernice_1865.djvu pages in kgeorgii/wikisource-slavic-ocr sft/train/sl.jsonl (absent from test/items.jsonl and sft/val.jsonl), frontmatter (pp. 1–4), <ref>/<br>/<div>/<poem>/<big>/disallowed markup, Cyrillic homoglyphs, long-s, and <400-char pages. Expands {{razprto|text}} -> text, NFC-normalizes. Visual spot-checks verified crisp upright grayscale letterpress scans matching GT on p006, p035, p051, and p074. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 46.92 MB): 2,723 disjoint Slovenian records, 0 metadata identifier hits, 0 text identifier hits, 0/1,650 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/253 intradraw matches (0 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual).",
+      "sha256": "7a547250e4e893bd0d71709f4b8c797ff1a7258f801aa7747e1913378a3bf5c0",
+      "url_field": "reference_url"
     }
   }
 }
