@@ -54746,6 +54746,40 @@
    },
    {
     "stratum": "L68",
+    "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 33,
+    "with_text": 33,
+    "nes": 0.9037939568099959,
+    "nes_answered": 0.9037939568099959,
+    "median_nes": 0.9363905325443787,
+    "word_f1": 0.7514895934235476,
+    "chrf": 0.8074882832211941,
+    "cer": 0.1000504647163987,
+    "nes_ci95": [
+     0.8739126582162031,
+     0.9286748725356582
+    ],
+    "word_f1_ci95": [
+     0.7339625911566415,
+     0.7666738289272534
+    ],
+    "chrf_ci95": [
+     0.7975100623394316,
+     0.8171143710711352
+    ],
+    "chars_read": 39006,
+    "truth_chars": 38806,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 33,
+    "status_counts": {
+     "ok": 33
+    },
+    "report": "bench-corpus/ext-l68-hydrogen-20261221.md"
+   },
+   {
+    "stratum": "L68",
     "reader": "Gemini Helium (Low, Antigravity subscription)",
     "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
     "pages": 33,
@@ -105270,6 +105304,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 90.85,
+        "answered_pages": 33,
+        "refused_pages": 0,
+        "pages_scored": 33,
+        "completion": 1.0,
+        "metric": "answered"
+       },
+       {
+        "nes": 90.38,
+        "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 90.38,
         "answered_pages": 33,
         "refused_pages": 0,
         "pages_scored": 33,
