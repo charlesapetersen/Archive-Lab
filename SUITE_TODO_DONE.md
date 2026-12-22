@@ -25139,3 +25139,5 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 
 - 2026-12-22 — **W52.bench-expand-strata-africa** verified 20 completed Smithsonian Krio notebook page records and pinned the page-keyed Umeå Krio print lead. Travel mode holds the notebook PDF fetch. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-africa-krio-namibia.md).
 - 2026-12-22 — **W52.bench-expand-strata-asia-mena** verified the Lao memoir and royal-ordinance leads, and screened the 1950 print scan and two OCR datasets. Zero pages qualified for freezing. [Source audit](execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-asia-mena-lao-sources.md).
+
+- 2026-12-22 — **W52.bench-expand-strata-ancient** verified nine Vindolanda photograph-to-edition mappings and queued the next 34 records. Two Yoruba facsimiles lack aligned readings, and the seventh-century Japanese shipping-tag edition is filed for library access. Zero pages frozen. [Slice and resume record](execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-ancient-vindolanda-faces.md).
