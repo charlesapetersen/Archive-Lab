@@ -1,0 +1,7 @@
+# First laptop-scale OCR comparison for L75, N107 and N110
+
+Staged `l75-n107-n110-lighton-r100-20261222` for LightOnOCR-3-4B on L4 at priority 3, rank 100. The batch covers 20 Dutch Prize Papers manuscript letters (L75, Tier 1.a), 20 Irish periodical pages (N107, Tier 2) and 21 Nepali administrative manuscript pages (N110, Tier 2). The live planner grouped these three first-read gaps on the same reader and GPU. A shared setup gives the 61 pages one model load and one pilot near the median reference length in each stratum.
+
+The private local pack contains 152,823,699 image bytes. The frozen selection SHA-256 is `5c281f13373dc9da96a1e0f3c7cc66d528cde3561b46023d57f7a81d24818fde`. The candidate configuration SHA-256 is `0fa67b469d09db4eee2aa9c7f2f5adb2d13d83a2676cf3a51d894c47afa75f4e` and pins model revision `b71010f095dc3735de7ee6b9969bff8f8f50b39a`. Verified all 61 staged image hashes, 61 locally retained reference hashes, and three distinct pilot records against the frozen selection. Reference text stays on the Mac. All 12 batch-planner tests passed.
+
+At handoff the Colab lane reported three running and 47 queued jobs. The consolidation check found no eligible work. Local staging used zero Colab units and $0 in API spend. Keep the pack in the private `ArchiveSuite-Colab/packs/` staging folder and retain its matching `ArchiveSuiteRehearsal/W52.bench-lang-script-expand-<pack>` work directory for scoring. Recheck queue coverage before submitting the pack, then verify the pilots and score the full frozen strata after collection.
