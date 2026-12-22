@@ -1134,7 +1134,10 @@
             "script": "Grek",
             "period": "500–700 CE",
             "strata": [
-              "N96"
+              "N96",
+              "N97",
+              "N99",
+              "N101"
             ],
             "status_hint": "covered",
             "lead": "Berlpap + papyri/idp.data (DDbDP)",
@@ -5487,6 +5490,20 @@
         "script": "Latn",
         "region": "Oceania",
         "country": "Vanuatu"
+      },
+      {
+        "stratum": "L62",
+        "language": "Māori",
+        "script": "Latn",
+        "region": "Oceania",
+        "country": "New Zealand"
+      },
+      {
+        "stratum": "L63",
+        "language": "Quechua (Quichua)",
+        "script": "Latn",
+        "region": "Latin America",
+        "country": "Peru"
       }
     ]
   },
@@ -6623,6 +6640,42 @@
       "language_id": "de",
       "language_name": "German",
       "slot_id": "de-type-17c-18c-fraktur-book"
+    },
+    "N97": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-hw-papyri-byzantine"
+    },
+    "N99": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-hw-papyri-byzantine"
+    },
+    "N101": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-hw-papyri-byzantine"
+    },
+    "L62": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "mi",
+      "language_name": "Māori",
+      "script": "Latn",
+      "region": "Oceania",
+      "country": "New Zealand"
+    },
+    "L63": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "qu",
+      "language_name": "Quechua (Quichua)",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Peru"
     }
   },
   "updated_date": "2026-12-21"

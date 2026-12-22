@@ -1,7 +1,7 @@
 {
   "modules": {
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
-    "bench_progress.py": "f3a227503ec76ac872bf6715f01668cf061f2324d237011e2f3b48d45e582e46",
+    "bench_progress.py": "f6bdb21cba563605539a1a3dd75ba3285f4592c756bf7aa08b6f9e408ed5aaad",
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
     "cells_l4_sheet.py": "62430355c03bbc7376babeae93a84fa65c149fde5dca8e69998f83722811508d",
     "churro_audit_stream.py": "cee34e162d996520a8ca0b9e7b48b36685c3373720696fa08ad7e7446e8adcb9",
@@ -782,7 +782,7 @@
       "url_field": "item_url"
     },
     "L62": {
-      "gt_origin": "external-human-unreviewed",
+      "gt_origin": "external-human-verified",
       "host": "en.wikisource.org",
       "publisher": "English Wikisource (en.wikisource.org ProofreadPage q4 Validated) + Wikimedia Commons DjVu (Edward Shortland, Maori Religion and Mythology, London: Longmans, Green & Co., 1882)",
       "review_evidence": "22 clean q4-validated Māori/English pages (DjVu leaves 10, 24, 39, 41, 42, 45, 46, 48, 49, 50, 52, 53, 58, 73, 91, 120, 121, 122, 123, 124, 125, 126; 27,900 chars; all q4 Validated last edited by Maile66) from Edward Shortland, Maori Religion and Mythology (London: Longmans, Green & Co., 1882; Wikimedia Commons DjVu SHA-1 128d6e40ade74e4fab845e048c852529008c9c2c, SHA-256 5b108aad1b73b75306c94b881e4db9e968a60adda364d2c8d8d01221d0975e40, public domain, publish_image=false) paired with pinned en.wikisource.org ProofreadPage revisions (CC BY-SA 4.0). Deterministic extraction via l62_maori_shortland.py; NFC-normalized, wst-gap rendered as space, zero <ref>/{{SIC}}/tables, zero LLM edits. Minor verbatim q4 typos retained: p. 10 missing period after 'Christian', p. 49 'spell.' (scan: 'spell,'), p. 124 'ninga' (scan: 'runga'), p. 126 'Whakaro' (scan: 'Whakāro'). Full pinned CHURRO-DS cbeaba69 audit: 0 Maori records, 0 metadata hits, 4 generic text hits, 0/1,049 passage hits, 0/99,491 image-byte hits (incl. full DjVu SHA-256), 0/231 intradraw (1 borderline), 0/51,480 heldout perceptual matches (0 borderline), 0 manifest duplicates. Audited 2026-12-20.",
@@ -790,7 +790,7 @@
       "url_field": "item_url"
     },
     "L63": {
-      "gt_origin": "external-human-unreviewed",
+      "gt_origin": "external-human-verified",
       "host": "en.wikisource.org",
       "publisher": "English Wikisource (en.wikisource.org) ProofreadPage q4-validated contributors over Wikimedia Commons File:Ollanta_An_Ancient_Ynca_Drama.pdf (ed./trans. Clements R. Markham, London: Trübner & Co., 1871)",
       "review_evidence": "All 40 consecutive ProofreadPage q4-validated pages on en.wikisource.org as of 2026-12-20 (leaves 26–65: Dramatis Personæ and complete Act I; 39,469 chars) from Ollanta: An Ancient Ynca Drama (ed./trans. Clements R. Markham, London: Trübner & Co., 1871; Google Books scan Wk9KAAAAcAAJ), rendered at 200 DPI from Wikimedia Commons PDF (SHA-256 77b6906cc619cafcd2ed87b783b4d6d20473a7c70f1dd7dddc956c65ed34acd1, SHA-1 5e2d17bfcadb8068d5af041e58a585965cbbdb7d, public domain, publish_image=false) and paired with pinned q4 ProofreadPage revisions (CC BY-SA 4.0). Deterministic extraction via l63_markham_ollanta_quechua.py with zero residual markup, {{SIC}} retaining printed reading, {{ditto}} stripped (visual indent), {{sup}} preserving printed note numbers, <ref> footnotes appended in source order, each speaker block linearized in table source order (speaker header, left column Quechua verse, right column English verse), NFC-normalized; byte-for-byte reproducible (stage-1 == stage-2). Visual spot-checks verified p026, p027, p035, p042, and p065 (1:1 alignment). Full pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 5,943 English records, 93,600 held-out dev/test perceptual pairs, peak RSS 2,677.72 MB; pre-renumber L62 audit digest b0a6e6763ac1873281203ffde67d4b8fcea5b494b62643126fd2d0a449a90f46): 0 metadata hits, 72 unrelated text_identifier_hits (dta, fraktur, germany/Koelnische_Zeitung, nzz, castilian, expositions), 0/1,530 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF), 0/780 intra-draw matches (125 borderline), 0 manifest duplicates, 0/93,600 held-out matches (10 borderline, top correlation 0.521). Renumbered from L62 to avoid colliding with in-flight Oceania L62 Shortland Māori 1882 staging dir on /Volumes/Archive Test/L62/.",
@@ -814,7 +814,7 @@
       "url_field": "reference_url"
     },
     "L66": {
-      "gt_origin": "external-human-verified",
+      "gt_origin": "external-human-unreviewed",
       "host": "fr.wikisource.org",
       "publisher": "French Wikisource ProofreadPage (user=Cunegonde1) / Wikimedia Commons (Bertrand, Relation historique de la peste de Marseille en 1720, 1721)",
       "review_evidence": "Forty evenly spaced pure-prose, quote-free ProofreadPage quality-3 pages (26 even, 14 odd; DjVu leaves 32–473; 1,316–1,420 × ~2,332 px; 42,316 chars; 1,146 authentic long-s ſ; 0 PUA, 0 Latin Extended-D, 0 residual markup) from Jean-Baptiste Bertrand's Relation historique de la peste de Marseille en 1720 (Cologne [Marseille]: Pierre Marteau, 1721; Commons DjVu SHA-256 e26ddcf09bf21d356430b6068fbc971042e30a76b9ae4a27ff984059190983aa; fr.wikisource.org user=Cunegonde1 pinned revisions; public domain imprint, CC BY-SA 4.0 proofread text, publish_image=false). Initial spot-check on p091 caught marginal „ marks and a printed signature D; re-filtered full wikitext to exclude „/“/«/» and {{d}}. Visual spot-checks on p032, p294, and p473 confirmed crisp single-column 1721 letterpress matching extracted text. Full pinned CHURRO-DS cbeaba69 audit (l66-fr-marseille1721-churro-audit.json; 107 shards / 99,491 rows, 18,275 French records, peak RSS 3,023.77 MB, --require-heldout-perceptual): 0 metadata identifier hits, 1 unrelated text_identifier_hits (laliberte/val_175), 0/1,596 passage hits (48-char, stride 20), 0/99,491 exact image SHA-256 hits, 0/780 intra-draw matches (11 borderline), 0 manifest duplicates, and 0/93,600 held-out dev/test perceptual matches (2 borderline).",
@@ -1473,7 +1473,7 @@
       "url_field": "reference_url"
     },
     "N92": {
-      "gt_origin": "external-human-verified",
+      "gt_origin": "external-human-unreviewed",
       "host": "sr.wikisource.org",
       "publisher": "Serbian Wikisource (sr.wikisource.org ProofreadPage Категорија:Прегледано, quality level 3) + Wikimedia Commons public-domain PDF scan",
       "review_evidence": "40 single-reader proofread (ProofreadPage quality level 3 / Категорија:Прегледано; human editor M Todorovic) single-page printed book scans (1064–1077×1620–1668 px native 300 PPI JPEG, 29,760 chars, 371 paragraph lines; source-pairs.jsonl SHA-256 3707e71d7c51da5a9cedeafb25218b3cb8381c5064dd609c2b8e00b815b273b2) from Simo Matavulj, Три приповијетке (Tri pripovijetke, Mostar: Пахер и Кисић, 1899; Мала Библиотека, Свеска 4; Public domain; color scan by Belgrade University Library) in authentic 1899 ijekavian Serbian Cyrillic orthography. Fills the uncovered Serbian / Montenegrin / Bosnian (sr, Cyrl) UN National Tier 2 language gap. Excludes cover/frontmatter (pp. 5–7), end matter (p. 79), <ref>/<350-char pages, and all 15 pages from this volume in kgeorgii/wikisource-slavic-ocr test split (pp. 12, 24, 25, 27, 29, 34, 38, 42, 43, 45, 49, 51, 53, 65, 77). Strict template allowlist (шп, средина, nop, rule), NFC-normalized, running headers/page numbers excluded; 10 accidental Latin editor homoglyphs normalized to Cyrillic (zero ASCII letters remain). Visual spot-checks verified upright color scans, crisp legibility, and faithful transcription on p009, p019, p030, p044, and p061 (minor single-reader level-3 quirks left verbatim: Цинца/ћак/млаћега). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 60.88 MB): 48 disjoint Serbian language records, 0 metadata identifier hits, 21 unrelated text identifier substring hits, 0/1,062 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/780 intradraw matches (30 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual).",
@@ -1525,7 +1525,7 @@
       "url_field": "reference_url"
     },
     "N98": {
-      "gt_origin": "external-human-verified",
+      "gt_origin": "external-human-unreviewed",
       "host": "is.wikisource.org",
       "publisher": "Icelandic Wikisource (is.wikisource.org ProofreadPage Flokkur:Prófarkalesin, quality level 3) + Wikimedia Commons public-domain DjVu scan",
       "review_evidence": "40 single-reader proofread (ProofreadPage quality level 3 / Flokkur:Prófarkalesin; human editor Skroggur) single-page printed book scans (960×1530–1605 px, 30,185 chars, 1,238 lines; source-pairs.jsonl SHA-256 4bfd52f92ae9464bfaa3e38e145c0c14df67dd0dabc9a6cf2b569b71b22ac734) from Jóhann Sigurjónsson, Galdra-Loftur: leikrit í þremur þáttum (Reykjavík: Þorsteinn Gíslason, 1915; Public domain — author died 1919) in authentic 1915 Icelandic Latin orthography. Fills the uncovered Icelandic (is, Latn) UN National Tier 2 language gap. Excludes cover/frontmatter/cast list (pp. 1–11), end matter (pp. 140–142), disallowed markup, and <400-char pages. Strict template allowlist (center, sp, smaller, nop), definition-list colons stripped, NFC-normalized, running page numbers excluded. Visual spot-checks verified upright grayscale letterpress scans, crisp legibility, and character-faithful transcription on p012, p020, p032, p051, p060, and p100. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 69.75 MB): 0 Icelandic language records, 0 metadata identifier hits, 1 unrelated text identifier substring hit, 0/1,097 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/780 intradraw matches (0 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual).",

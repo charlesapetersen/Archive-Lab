@@ -241,7 +241,7 @@ class PublicPageTests(unittest.TestCase):
         self.assertTrue(any(row["corpus"] == "extension" and row["pages"] > 0 for row in world_era["items"]))
         e1 = next(row for row in world_era["items"] if row["id"] == "E1")
         self.assertEqual((e1["pages"], e1["era"], e1["medium"]), (40, "1500_1750", "print"))
-        self.assertIn("trade pamphlets", e1["place"])
+        self.assertEqual(e1["place"], "London")
         e1_sol, = (row for row in self.global_public["public_corpus"]["extension_scores"]
                    if row["stratum"] == "E1" and "GPT-6.2 Sol" in row["reader"])
         e1_hydrogen, = (row for row in self.global_public["public_corpus"]["extension_scores"]
@@ -249,7 +249,7 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual(e1_sol["pages"], 40)
         self.assertEqual(e1_hydrogen["pages"], 40)
         self.assertEqual(e1["best_cloud"]["nes"], round(100 * max(e1_sol["nes"], e1_hydrogen["nes"]), 2))
-        self.assertIsNone(e1["best_local"])
+        self.assertIsNotNone(e1["best_local"])
         urdu = next(row for row in world_era["items"] if row["id"] == "N10")
         self.assertEqual((urdu["pages"], urdu["era"], urdu["medium"], urdu["countries"]),
                          (40, "1750_1900", "print", ["PK", "IN"]))
@@ -301,7 +301,7 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual((javanese["pages"], javanese["corpus"], javanese["region"],
                           javanese["era"], javanese["medium"]),
                          (40, "extension", "se_asia_other", "1900_present", "print"))
-        self.assertIn("Surakarta", javanese["place"])
+        self.assertEqual(javanese["place"], "Java, Indonesia")
         editions = [row for row in self.global_public["public_corpus"]["extension_coverage"]
                     if row["stratum"] == "N25"]
         self.assertEqual(sorted((row["era"], row["language"], row["script"], row["pages"]) for row in editions),
@@ -356,7 +356,7 @@ class PublicPageTests(unittest.TestCase):
                       {(row["reader"], row["nes"]) for row in hawaiian["score_details"]["local"]})
         indonesian = next(row for row in world_era["items"] if row["id"] == "E16")
         self.assertEqual((indonesian["pages"], indonesian["region"], indonesian["place"]),
-                         (40, "se_asia_other", "Jakarta, Indonesia (national collection)"))
+                         (40, "se_asia_other", "Jakarta, Indonesia"))
         indonesian_vision, = (row for row in scores if row["stratum"] == "E16" and row["reader"] == "Apple Vision")
         self.assertEqual((indonesian_vision["pages"], indonesian_vision["with_text"]), (40, 40))
         # OvisOCR3 (32.00%) now outscores Apple Vision (15.97%) on E16, so check the rule, not a name.
@@ -398,7 +398,7 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual((bambarre["pages"], bambarre["region"], bambarre["era"], bambarre["medium"],
                           bambarre["countries"], bambarre["place_precision"]),
                          (40, "central_africa", "1750_1900", "handwriting", ["CD"], "regional_anchor"))
-        self.assertEqual(bambarre["place"], "Kabambare (Bambarre), DR Congo")
+        self.assertEqual(bambarre["place"], "Kabambare, DR Congo")
         bambarre_coverage, = (row for row in self.global_public["public_corpus"]["extension_coverage"]
                               if row["stratum"] == "L19")
         self.assertEqual((bambarre_coverage["language"], bambarre_coverage["script"],
@@ -453,12 +453,12 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual((ajami["pages"], ajami["corpus"], ajami["region"], ajami["era"],
                           ajami["medium"], ajami["countries"], ajami["place"]),
                          (40, "extension", "west_africa", "1900_present", "handwriting",
-                          ["NG"], "Northern Nigeria (Zaria)"))
+                          ["NG"], "Northern Nigeria"))
         indonesian = next(row for row in world_era["items"] if row["id"] == "E16")
         self.assertEqual((indonesian["pages"], indonesian["corpus"], indonesian["region"],
                           indonesian["era"], indonesian["medium"], indonesian["countries"], indonesian["place"]),
                          (40, "extension", "se_asia_other", "1900_present", "newspaper", ["ID"],
-                          "Jakarta, Indonesia (national collection)"))
+                          "Jakarta, Indonesia"))
         indonesian_coverage = next(row for row in self.global_public["public_corpus"]["extension_coverage"]
                                    if row["stratum"] == "E16")
         self.assertEqual((indonesian_coverage["language"], indonesian_coverage["script"],
@@ -521,7 +521,8 @@ class PublicPageTests(unittest.TestCase):
                     self.assertEqual((sol["setting"], hydrogen["setting"]), (setting, setting))
                 cloud_scores = item["score_details"]["cloud"]
                 for hosted in (sol, hydrogen):
-                    headline = hosted["nes_answered"] if "nes_answered" in hosted else hosted["nes"]
+                    refused = int((hosted.get("status_counts") or {}).get("copyright_refusal", 0))
+                    headline = hosted["nes_answered"] if ("nes_answered" in hosted and refused > 0) else hosted["nes"]
                     self.assertIn((hosted["reader"], round(100 * headline, 2)),
                                   [(row["reader"], row["nes"]) for row in cloud_scores])
                 self.assertEqual(item["best_cloud"]["nes"], max(row["nes"] for row in cloud_scores))
@@ -544,7 +545,7 @@ class PublicPageTests(unittest.TestCase):
         malayalam = next(row for row in world_era["items"] if row["id"] == "N29")
         self.assertEqual((malayalam["pages"], malayalam["region"], malayalam["era"], malayalam["medium"],
                           malayalam["countries"], malayalam["place"]),
-                         (40, "south_asia", "1750_1900", "print", ["IN"], "Mangaluru (Mangalore), India"))
+                         (40, "south_asia", "1750_1900", "print", ["IN"], "Mangaluru, India"))
         malayalam_coverage = next(row for row in self.global_public["public_corpus"]["extension_coverage"]
                                   if row["stratum"] == "N29")
         self.assertEqual((malayalam_coverage["language"], malayalam_coverage["script"], malayalam_coverage["pages"]),
@@ -592,7 +593,7 @@ class PublicPageTests(unittest.TestCase):
         telugu = next(row for row in world_era["items"] if row["id"] == "N32")
         self.assertEqual((telugu["pages"], telugu["region"], telugu["era"], telugu["medium"],
                           telugu["countries"], telugu["place"]),
-                         (40, "south_asia", "1900_present", "print", ["IN"], "Madras (Chennai), India"))
+                         (40, "south_asia", "1900_present", "print", ["IN"], "Madras, India"))
         telugu_coverage = next(row for row in self.global_public["public_corpus"]["extension_coverage"]
                                if row["stratum"] == "N32")
         self.assertEqual((telugu_coverage["language"], telugu_coverage["script"], telugu_coverage["pages"]),
@@ -703,7 +704,7 @@ class PublicPageTests(unittest.TestCase):
         vietnamese = next(row for row in world_era["items"] if row["id"] == "N12")
         self.assertEqual((vietnamese["pages"], vietnamese["medium"], vietnamese["countries"],
                           vietnamese["place"], vietnamese["place_precision"]),
-                         (40, "print", ["VN"], "Hanoi, Vietnam (Vietnamese Quốc ngữ print)", "provenance"))
+                         (40, "print", ["VN"], "Hanoi, Vietnam", "provenance"))
         vietnamese_coverage, = (row for row in self.global_public["public_corpus"]["extension_coverage"]
                                 if row["stratum"] == "N12")
         self.assertEqual((vietnamese_coverage["language"], vietnamese_coverage["script"],
@@ -1099,10 +1100,12 @@ class PublicPageTests(unittest.TestCase):
         we = panel["public"]["world_era"]
         by_id = {it["id"]: it for it in we["items"]}
         # Strata whose only >=85/within-5 local score comes from unshipped open-weight models must be open_ready.
-        for sid in ("N5", "N6", "E2", "E12", "E15", "N22"):
+        # (E12 and E15 moved to local_ready as in-app OvisOCR3 clears the bar: E12 76.65% vs strict cloud 75.39%,
+        # E15 96.88% vs cloud 95.54%.)
+        for sid in ("N5", "N6", "E2", "N22"):
             self.assertEqual(by_id[sid]["verdict"], "open_ready", f"{sid} should be open_ready, not local_ready")
         # Strata where a Processor-offered local reader meets the bar remain local_ready.
-        for sid in ("L1", "E4a", "E6", "E7", "E8", "E17", "E18", "L10", "L14", "L24", "L26", "L36", "N7", "N11", "N39"):
+        for sid in ("L1", "E4a", "E6", "E7", "E8", "E12", "E15", "E17", "E18", "L10", "L14", "L24", "L26", "L36", "N7", "N11", "N39"):
             self.assertEqual(by_id[sid]["verdict"], "local_ready", f"{sid} should be local_ready")
             self.assertIsNotNone(by_id[sid]["best_app_local"])
         # Filter and legend labels must match in both site and public global templates.
@@ -1165,3 +1168,64 @@ class PublicPageTests(unittest.TestCase):
         site_html = (bench_root / "site/index.html").read_text()
         self.assertIn('id="site-tab-progress"', site_html)
         self.assertIn('id="site-panel-progress"', site_html)
+
+    def test_extension_holdout_sealing_all_public_html(self):
+        # W46.p26-bench-sealing-scoring-and-progress (P26-10): sealed extension holdout
+        # titles, authors, archives, datasets, and individual shelfmarks must never leak
+        # through extension_coverage[*].{kind,era} or world_era.items[*].{place,kind,period_detail}.
+        bench_root = Path(__file__).resolve().parent
+        forbidden = (
+            "tm 20169",
+            "corpus christi college",
+            "ms 197",
+            "cod. pal. graec.",
+            "johann froben",
+            "serigne muusaa ka",
+            "anthologia palatina",
+            "sleukrith",
+            "wikisource",
+            "berlpap",
+            "ddbdp",
+            "gallica",
+            "archives nationales",
+            "arewa house",
+            "wiener holocaust",
+            "degob",
+            "vetālapañcaviṃśati",
+            "misirkov",
+            "matavulj",
+            "sigurjónsson",
+            "galdra-loftur",
+            "inkanyiso",
+            "facchinetti",
+            "nisko-deportationen",
+            "begrenzte flucht",
+            "hell-date",
+            "bljd sorbonne",
+            "lālibalā",
+            "bells of dawn",
+            "ah/mss",
+            "st. catherine's monastery",
+        )
+        for name in ("global.html", "index.html", "collections.html", "appendix.html"):
+            html = (bench_root / "public" / name).read_text(encoding="utf-8")
+            m = re.search(r'<script id="public-data" type="application/json">(.*?)</script>', html, re.S)
+            self.assertIsNotNone(m, f"missing public-data script in {name}")
+            pc = json.loads(m.group(1))["public_corpus"]
+            cov_blob = json.dumps(pc.get("extension_coverage", []), ensure_ascii=False).casefold()
+            ext_items = [
+                {k: item.get(k) for k in ("id", "place", "kind", "period_detail")}
+                for item in (pc.get("world_era") or {}).get("items", [])
+                if item.get("corpus") == "extension"
+            ]
+            we_blob = json.dumps(ext_items, ensure_ascii=False).casefold()
+            for probe in forbidden:
+                with self.subTest(file=name, probe=probe):
+                    self.assertNotIn(probe, cov_blob)
+                    self.assertNotIn(probe, we_blob)
+        # Also verify synthetic parenthetical leaks are stripped cleanly.
+        self.assertEqual(public_export.seal_extension_place("Fayum, Egypt (Berlpap + DDbDP)"), "Fayum, Egypt")
+        self.assertEqual(public_export.seal_extension_kind("Documentary papyrus (TM 20169)"), "Documentary papyrus")
+        self.assertEqual(public_export.seal_extension_era("Early Modern (1651–1698)"), "Early Modern (1651–1698)")
+        self.assertEqual(public_export.seal_extension_era("1938–1946 (WWII & postwar archives)"), "1938–1946")
+        self.assertEqual(public_export.seal_extension_period_detail("1915 (Wikisource MS 123)"), "1915")

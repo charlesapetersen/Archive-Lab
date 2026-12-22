@@ -45,6 +45,73 @@ SCRIPTS = {
 }
 
 
+def _strip_sealed_parens(value: str, keep_year_ranges: bool = False) -> str:
+    """Strip parenthetical metadata from sealed extension fields.
+
+    When keep_year_ranges is True, keep only pure numeric year/range tags such as
+    '(1651–1698)' or '(1915 CE)' so titles, authors, archives, datasets, and
+    shelfmarks can never leak through public HTML.
+    """
+    year_only = re.compile(r"^\s*\d{3,4}(?:\s*[–—-]\s*\d{3,4})?(?:\s*(?:CE|BCE))?\s*$")
+    kept: list[str] = []
+
+    def _replace(match: re.Match) -> str:
+        inner = match.group(1)
+        if keep_year_ranges and year_only.match(inner):
+            token = f"\x00YR{len(kept)}\x00"
+            kept.append(f" ({inner.strip()})")
+            return token
+        return ""
+
+    prev = None
+    while prev != value:
+        prev = value
+        value = re.sub(r"\(([^()]*)\)", _replace if keep_year_ranges else "", value)
+    for idx, tag in enumerate(kept):
+        value = value.replace(f"\x00YR{idx}\x00", tag)
+    value = re.sub(r"\s+([,;:.])", r"\1", value)
+    value = re.sub(r"\s{2,}", " ", value)
+    return value.strip(" ,;–—-")
+
+
+def seal_extension_place(place: str) -> str:
+    place = sanitize_text(place)
+    exact = {
+        "St. Catherine's Monastery, Mount Sinai, Egypt": "Mount Sinai, Egypt",
+    }
+    if place in exact:
+        return exact[place]
+    place = re.sub(r"^The Pentagon,\s*", "", place, flags=re.I)
+    place = re.sub(r"^St\.\s*Catherine['’]s Monastery,\s*", "", place, flags=re.I)
+    place = _strip_sealed_parens(place, keep_year_ranges=False)
+    return place
+
+
+def seal_extension_kind(kind: str) -> str:
+    kind = sanitize_text(kind)
+    exact = {
+        "The Acts of Lālibalā (handwritten)": "Handwritten manuscript",
+        "Printed poetry (The Bells of Dawn)": "Printed poetry",
+        "The History of the Land of Gondar (handwritten)": "Handwritten chronicle",
+    }
+    if kind in exact:
+        return exact[kind]
+    kind = _strip_sealed_parens(kind, keep_year_ranges=False)
+    return kind
+
+
+def seal_extension_era(era: str) -> str:
+    era = sanitize_text(era)
+    era = _strip_sealed_parens(era, keep_year_ranges=True)
+    return era
+
+
+def seal_extension_period_detail(detail: str) -> str:
+    detail = sanitize_text(detail)
+    detail = _strip_sealed_parens(detail, keep_year_ranges=False)
+    return detail
+
+
 def sanitize_text(value: str) -> str:
     """Rewrite known private labels in display text. Exported fields are selected separately."""
     replacements = (
@@ -410,7 +477,7 @@ def public_corpus(public, scorers, vision, names, *, sol_run=None, luna_run=None
         "extension_coverage": [
             {"stratum": row["stratum"], "language": sanitize_text(row["language"]),
              "script": SCRIPTS.get(row["script"], sanitize_text(row["script"])),
-             "era": sanitize_text(row["era"]), "kind": sanitize_text(row["kind"]), "pages": row["pages"]}
+             "era": seal_extension_era(row["era"]), "kind": seal_extension_kind(row["kind"]), "pages": row["pages"]}
             for row in public.get("extension_coverage", [])
         ],
         "extension_scores": [
@@ -443,25 +510,11 @@ def export_world_era(world_era):
         return {"nes": detail["nes"], "reader": sanitize_route_name(sanitize_text(detail["reader"])),
                 **select(detail, "scope", "parent_stratum", "metric", "nes_strict", "answered_pages", "refused_pages",
                            "pages_scored", "completion")}
-    def seal_extension_place(place):
-        replacements = (
-            (r"\s*\(Library of Congress[^)]*\)", ""),
-            (r"^The Pentagon,\s*", ""),
-        )
-        for pattern, repl in replacements:
-            place = re.sub(pattern, repl, place, flags=re.I)
-        return re.sub(r"\s{2,}", " ", place).strip()
-    def seal_extension_kind(kind):
-        exact = {
-            "The Acts of Lālibalā (handwritten)": "Handwritten manuscript",
-            "Printed poetry (The Bells of Dawn)": "Printed poetry",
-            "The History of the Land of Gondar (handwritten)": "Handwritten chronicle",
-        }
-        return exact.get(kind, kind)
     def export_item(item):
         is_sealed = item.get("corpus") == "extension"
         raw_place = sanitize_text(item.get("place") or "")
         raw_kind = sanitize_text(item["kind"])
+        raw_period = sanitize_text(item["period_detail"])
         cloud_scores = sorted(
             [clean_detail(row) for row in (item.get("score_details") or {}).get("cloud", [])],
             key=lambda row: -(row.get("nes") or 0),
@@ -479,7 +532,7 @@ def export_world_era(world_era):
             "region_label": sanitize_text(item["region_label"]),
             "era": item["era"],
             "era_label": sanitize_text(item["era_label"]),
-            "period_detail": sanitize_text(item["period_detail"]),
+            "period_detail": seal_extension_period_detail(raw_period) if is_sealed else raw_period,
             "script": sanitize_text(item["script"]),
             "languages": sanitize_text(item["languages"]),
             "kind": seal_extension_kind(raw_kind) if is_sealed else raw_kind,

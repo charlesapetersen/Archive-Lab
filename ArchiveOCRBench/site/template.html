@@ -2968,7 +2968,7 @@ if (PB?.coverage_progress) {
       {tier: 'Tier 2 (Top 40 + UN National)', effort: '15%', num: t2.top_40_covered + t2.un_national_covered, den: t2.top_40_total + t2.un_national_total, tone: 'blue', detail: `Top 40: ${t2.top_40_covered}/${t2.top_40_total} · UN national: ${t2.un_national_covered}/${t2.un_national_total}`},
       {tier: 'Tier 3 (Smaller World Languages)', effort: '15%', num: null, den: null, tone: 'blue', detail: `${t3.unique_languages} langs · ${t3.distinct_regions} regions · ${t3.distinct_countries} countries · ${t3.distinct_scripts_outside_t1_t2} scripts outside T1/T2`},
     ]);
-    document.getElementById('site-cp-scoring').textContent = `Live corpus: ${tot.live_strata} strata (${tot.base_strata} baseline + ${tot.ext_strata} extension). Scoring: Gemini ${tot.gemini_scored}/${tot.live_strata} · GPT-6.2 Sol ${tot.codex_sol_scored}/${tot.live_strata} · Claude ${tot.claude_scored}/${tot.live_strata} · Local ${tot.local_any_scored}/${tot.live_strata}.`;
+    document.getElementById('site-cp-scoring').textContent = `Live corpus: ${tot.live_strata} strata (${tot.base_strata} baseline + ${tot.ext_strata} extension). Extension scoring (of ${tot.ext_strata} extension strata): Gemini ${tot.gemini_scored}/${tot.ext_strata} · GPT-6.2 Sol ${tot.codex_sol_scored}/${tot.ext_strata} · Claude ${tot.claude_scored}/${tot.ext_strata} · Local ${tot.local_any_scored}/${tot.ext_strata}.`;
 
     const t1Bars = document.getElementById('site-cp-t1-bars');
     t1Bars.replaceChildren();

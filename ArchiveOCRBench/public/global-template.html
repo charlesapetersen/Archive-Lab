@@ -2186,7 +2186,7 @@ function renderCoverageProgress() {
 
   const scoreNote = get("cp-scoring-note");
   if (scoreNote) {
-    scoreNote.textContent = `Live corpus: ${number(tot.live_strata)} strata (${number(tot.base_strata)} baseline + ${number(tot.ext_strata)} extension). Extension scoring coverage: Gemini ${number(tot.gemini_scored)}/${number(tot.live_strata)} · GPT-6.2 Sol ${number(tot.codex_sol_scored)}/${number(tot.live_strata)} · Claude ${number(tot.claude_scored)}/${number(tot.live_strata)} · Local/open-weight ${number(tot.local_any_scored)}/${number(tot.live_strata)}.`;
+    scoreNote.textContent = `Live corpus: ${number(tot.live_strata)} strata (${number(tot.base_strata)} baseline + ${number(tot.ext_strata)} extension). Extension scoring coverage (of ${number(tot.ext_strata)} extension strata): Gemini ${number(tot.gemini_scored)}/${number(tot.ext_strata)} · GPT-6.2 Sol ${number(tot.codex_sol_scored)}/${number(tot.ext_strata)} · Claude ${number(tot.claude_scored)}/${number(tot.ext_strata)} · Local/open-weight ${number(tot.local_any_scored)}/${number(tot.ext_strata)}.`;
   }
 
   // 2. Tier 1 summary bars, filters & clickable language table

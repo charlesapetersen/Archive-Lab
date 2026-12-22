@@ -109,12 +109,18 @@ def load_scores(bench_dir: pathlib.Path) -> dict[str, dict[str, dict[str, Any]]]
         for row in data.get("rows", []):
             if not isinstance(row, dict):
                 continue
+            if row.get("eligibility") == "recall-diagnostic":
+                continue
             st = row.get("stratum")
             nes = row.get("nes")
             if not st or not isinstance(nes, (int, float)):
                 continue
-            reader = canonical_reader(str(row.get("reader", "")))
             pages = int(row.get("pages") or 0)
+            counts = row.get("status_counts") or {}
+            answered = counts.get("ok", row.get("with_text"))
+            if pages > 0 and isinstance(answered, (int, float)) and (answered / pages) < 0.90:
+                continue
+            reader = canonical_reader(str(row.get("reader", "")))
             prev = scores[st].get(reader)
             if prev is None or pages >= prev["pages"]:
                 scores[st][reader] = {

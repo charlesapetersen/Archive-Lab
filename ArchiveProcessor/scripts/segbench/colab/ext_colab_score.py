@@ -23,7 +23,78 @@ import ocr_panel_score as S  # noqa: E402
 
 REPO = HERE.parents[3]
 REPO_MANIFEST = REPO / "ArchiveProcessor/segbench-results/bench-corpus/manifest-ext-v1.jsonl"
+GT_REVIEW_PATH = HERE.parent / "corpus/gt_review.json"
 ARTIFACTS = Path.home() / ".local/state/archive-autonomous/artifacts"
+
+
+def gt_tier_for_strata(strata: list[str], gt_review_path: Path = GT_REVIEW_PATH) -> dict[str, str]:
+    """Return {stratum: gt_origin} for strata recorded in gt_review.json."""
+    if not gt_review_path.exists():
+        return {}
+    try:
+        doc = json.loads(gt_review_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    entries = doc.get("strata") or {}
+    return {
+        s: str(entries[s]["gt_origin"])
+        for s in strata
+        if isinstance(entries.get(s), dict) and entries[s].get("gt_origin")
+    }
+
+
+def render_markdown_card(out_obj: dict, json_name: str, gt_review_path: Path = GT_REVIEW_PATH) -> str:
+    """Render a deterministic Markdown report with `## Measurement card` and Tier-2 GT disclosures."""
+    rows = out_obj.get("rows") or []
+    strata = [r["stratum"] for r in rows]
+    origins = gt_tier_for_strata(strata, gt_review_path)
+    tier2 = [s for s in strata if origins.get(s) == "external-human-unreviewed"]
+    tier1 = [s for s in strata if origins.get(s) == "external-human-verified"]
+    settings = out_obj.get("settings") or {}
+    timing = out_obj.get("timing") or {}
+    boot = out_obj.get("bootstrap") or {}
+    lines = [
+        f"# {out_obj.get('model')} on extension pack `{out_obj.get('pack_name')}` ({', '.join(strata)})",
+        "",
+        f"Reader: `{rows[0]['reader'] if rows else out_obj.get('candidate')}` · "
+        f"Runtime: `{out_obj.get('runtime')}` · [Aggregate data]({json_name}).",
+        "",
+        "| Stratum | Pages | With text | Cap | Err | Strict NES (95% CI) | Word F1 (95% CI) | Non-cap NES | GT tier |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+    ]
+    for r in rows:
+        sid = r["stratum"]
+        origin = origins.get(sid)
+        tier_label = (
+            "Tier 2" if origin == "external-human-unreviewed"
+            else ("Tier 1" if origin == "external-human-verified" else "—")
+        )
+        nes_ci = r.get("nes_ci95") or [0.0, 0.0]
+        wf1_ci = r.get("word_f1_ci95") or [0.0, 0.0]
+        lines.append(
+            f"| {sid} | {r['pages']} | {r['with_text']}/{r['pages']} | {r['cap_pages']} | {r['error_pages']} | "
+            f"**{r['nes']*100:.2f}%** ({nes_ci[0]*100:.2f}%–{nes_ci[1]*100:.2f}%) | "
+            f"**{r['word_f1']*100:.2f}%** ({wf1_ci[0]*100:.2f}%–{wf1_ci[1]*100:.2f}%) | "
+            f"{r['non_cap_nes']*100:.2f}% | {tier_label} |"
+        )
+    lines.extend([
+        "",
+        "## Measurement card",
+        "",
+        f"- **Truth and selection:** {sum(r['pages'] for r in rows)} frozen pages across {len(rows)} extension strata in [`manifest-ext-v1.jsonl`](manifest-ext-v1.jsonl) (`input_manifest_sha256: {out_obj.get('input_manifest_sha256')}`).",
+        f"- **Reader and settings:** `{out_obj.get('model')}` (revision `{out_obj.get('revision')}`), adapter `{settings.get('adapter')}`, greedy `{settings.get('greedy')}`, `max_new_tokens={settings.get('max_new_tokens')}`, `max_model_len={settings.get('max_model_len')}`, `reduce={settings.get('reduce')}`, `prompt_sha256: {settings.get('prompt_sha256')}`.",
+        f"- **Scoring and intervals:** Scored offline with [`ocr_panel_score.py`](../../scripts/segbench/ocr_panel_score.py) profile `extension-v1` (equal page weights). 95% CIs use {boot.get('iterations', 10000):,} {boot.get('unit', 'page')}-level bootstrap samples (seed {boot.get('seed', 52)}).",
+        f"- **Runtime and spend:** {out_obj.get('runtime')}; load `{timing.get('load_seconds')}` s, wall `{timing.get('wall_seconds')}` s; real API spend `${out_obj.get('real_spend_usd', 0)}`.",
+    ])
+    if tier2:
+        lines.append(
+            f"- **Tier-2 GT disclosure:** {', '.join(tier2)} use `external-human-unreviewed` "
+            f"(Tier 2, unreviewed/single-reader) ground truth; treat narrow deltas cautiously and pair with Tier-1 strata."
+        )
+    if tier1:
+        lines.append(f"- **Tier-1 GT strata:** {', '.join(tier1)} (`external-human-verified`).")
+    lines.append("")
+    return "\n".join(lines)
 
 
 def bootstrap_ci(values: list[float], seed: int = 52, iters: int = 10000) -> list[float]:
@@ -42,6 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--gpu", default="L4", help="Colab GPU the job ran on, e.g. L4 or T4 (runtime label)")
     ap.add_argument("--report", required=True, help="Relative report path under segbench-results/, e.g. bench-corpus/ext-....md")
     ap.add_argument("--out", type=Path, required=True, help="Output aggregate JSON path")
+    ap.add_argument("--report-md", type=Path, default=None, help="Optional Markdown report path to write with ## Measurement card and Tier-2 disclosures")
     ap.add_argument("--artifact-dir", type=Path, default=None, help="Override fetched artifact directory")
     ap.add_argument("--work-dir", type=Path, default=None, help="Override staged batch work directory")
     args = ap.parse_args(argv)
@@ -185,6 +257,10 @@ def main(argv: list[str] | None = None) -> int:
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.report_md is not None:
+        args.report_md.parent.mkdir(parents=True, exist_ok=True)
+        args.report_md.write_text(render_markdown_card(out_obj, args.out.name), encoding="utf-8")
+        print(f"Wrote {args.report_md}")
     print(f"Wrote {args.out} ({len(rows_out)} strata, {sum(r['pages'] for r in rows_out)} pages)")
     for r in rows_out:
         print(

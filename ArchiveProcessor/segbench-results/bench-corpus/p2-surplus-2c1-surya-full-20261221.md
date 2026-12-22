@@ -87,3 +87,11 @@ Full offline-scored evaluation of **Surya OCR 2.5** (`datalab-to/surya-ocr-2.5@0
 - At **1.38 GB (689M)**, Surya OCR 2.5 beats `lightonocr3-0.8b` (`+4.19 pp` owner96, `+11.29 pp` public895), `lightonocr3-4b` (`+2.79 pp` owner96, `+5.07 pp` public895), and every 4B–35B Qwen/Paddle/GLM route on `public895` (`+4.05` to `+29.10 pp`), tying `churro-3b` (`+0.15 pp`).
 - Any future app-shipping integration should check modified OpenRAIL-M licensing terms and Mac MLX conversion/speed.
 - **2C-2 (`seg-2c2-teacher-20261217`, `<= 30.00 CU`)** remains at `0.00 CU` spent, pending G4/A100 capacity on Colab (or W49 Sherlock fallback).
+
+## Measurement card
+
+- **Truth and selection:** Frozen `owner96` (`truth99` minus the 3 agreement letters `p086`, `p094`, `p096`; all 96/96 `ok`) and all 895 frozen `public895` pages (`891/895` `ok`, `4` empty in `L7` and `N5`).
+- **Reader and settings:** Exact `datalab-to/surya-ocr-2.5@00c843e9cae45611dca0a6dc2c9bbbf2dadaaed3` (1.38 GB, 689M, modified OpenRAIL-M) via vLLM BF16 (`VLLM_USE_FLASHINFER_SAMPLER=0` PyTorch sampling fallback) + `surya-ocr` `RecognitionPredictor`, `batch_size=8`, Colab L4.
+- **Scoring and intervals:** Scored offline with `ocr_panel_score.score` (`strict_NES` counts empty/error as `0.0%`), paired against `ArchiveProcessor/segbench-results/ocr-scorers-pages.csv`. 95% intervals use 10,000 paired page-level bootstrap draws (seed `20261221`).
+- **Runtime and spend:** Two Colab L4 runs (`60136f` `1.537 hr`, `bc3d92` `0.604 hr`); median `1.690 s/p` on `owner96`, `1.716 s/p` (`2.614 s/p` mean) on `public895`. Conservative upper bound `<= 15.32 CU` vs `20.00 CU` cap; `$0` direct API spend. Machine receipt: [`p2-surplus-2c1-surya-full-20261221.json`](p2-surplus-2c1-surya-full-20261221.json).
+

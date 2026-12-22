@@ -2589,13 +2589,13 @@ def build_world_era(built: dict) -> dict:
         "L59": ("west_europe_americas", "1900_present", "1870–1935", "Latin (Fraktur)", "German", "Printed Fraktur newspapers", "extension", "Forty multi-column black-letter front pages from Neue Zürcher Zeitung (1870–1935, 0 TableRegion pages; 779,219 chars), pinned to impresso/NZZ-black-letter-ground-truth commit ab3d1e696580a3fde620435c9ddc3f5ef3b11155 (DH2019 human-verified PAGE-XML line-level GT, CC BY-NC 4.0). Present in CHURRO-DS nzz (36/40 metadata hits, 1 dev perceptual match). Fills de-type-fraktur-news in Tier 1.a, completing German (6/6)."),
         "L60": ("south_america", "1500_1750", "1699", "Latin", "Kariri (Kipeá / Quiriri) / Portuguese", "Printed bilingual Indigenous grammar", "extension", "All 28 q3/q4 proofread pages (leaves 7–12 q4 Ao Leytor / Licenças, 13–19 q3 Licenças, and 21–35 q3 grammar body: orthography, pronunciation, nouns, pronouns, and declensions; 18,830 chars) from Luís Vincêncio Mamiani's Arte de gramática da língua brasílica da nação quiriri (Lisbon: Miguel Deslandes, 1699; Mindlin copy), paired with pinned q3/q4 ProofreadPage revisions on Portuguese Wikisource (pt.wikisource.org). Tier 2 (6 q4 validated, 22 q3 proofread). Preserves long-s (ſ), original 17th-century spellings/diacritics verbatim, and includes the rotated-90° broadside pronoun declension table on leaf 35. Not in CHURRO-DS."),
         "L61": ("oceania", "1750_1900", "1896", "Latin", "Mota / English", "Printed bilingual dictionary", "extension", "Twenty printed Mota–English dictionary pages from the Banks Islands, Vanuatu (1896). Tier 2 reference (proofread transcriptions)."),
-        "L62": ("oceania", "1750_1900", "1882", "Latin (Māori–English)", "Māori / English", "Printed ethnographic & mythology book", "extension", "Twenty-two double-validated (ProofreadPage q4) Māori/English pages from Edward Shortland’s Maori Religion and Mythology (London: Longmans, Green & Co., 1882; Wikimedia Commons DjVu / English Wikisource, CC BY-SA 4.0). Tier 2 reference (external-human-unreviewed). Not in CHURRO-DS."),
-        "L63": ("south_america", "1750_1900", "1871", "Latin", "Quechua (Quichua) / English", "Printed bilingual Indigenous verse drama", "extension", "All 40 consecutive q4-validated pages (leaves 26–65: Dramatis Personæ and complete Act I; 39,469 chars) from Ollanta: An Ancient Ynca Drama (ed./trans. Clements R. Markham, London: Trübner & Co., 1871), bilingual parallel Quechua (left column) and English (right column) verse drama paired with pinned q4 ProofreadPage revisions on English Wikisource (en.wikisource.org). First Quechua stratum in ArchiveOCRBench. Tier 2 (40/40 q4 independently validated). Preserves original 19th-century spellings (including {{SIC}} printed readings), inline note markers, and italic variant readings verbatim; page footnotes appended in source order. Not in CHURRO-DS."),
+        "L62": ("oceania", "1750_1900", "1882", "Latin (Māori–English)", "Māori / English", "Printed ethnographic & mythology book", "extension", "Twenty-two double-validated (ProofreadPage q4) Māori/English pages from Edward Shortland’s Maori Religion and Mythology (London: Longmans, Green & Co., 1882; Wikimedia Commons DjVu / English Wikisource, CC BY-SA 4.0). Tier 1 reference (external-human-verified, 22/22 q4 Validated). Not in CHURRO-DS."),
+        "L63": ("south_america", "1750_1900", "1871", "Latin", "Quechua (Quichua) / English", "Printed bilingual Indigenous verse drama", "extension", "All 40 consecutive q4-validated pages (leaves 26–65: Dramatis Personæ and complete Act I; 39,469 chars) from Ollanta: An Ancient Ynca Drama (ed./trans. Clements R. Markham, London: Trübner & Co., 1871), bilingual parallel Quechua (left column) and English (right column) verse drama paired with pinned q4 ProofreadPage revisions on English Wikisource (en.wikisource.org). First Quechua stratum in ArchiveOCRBench. Tier 1 (external-human-verified, 40/40 q4 independently validated). Preserves original 19th-century spellings (including {{SIC}} printed readings), inline note markers, and italic variant readings verbatim; page footnotes appended in source order. Not in CHURRO-DS."),
         "L64": ("west_europe_americas", "1500_1750", "1587–1683", "Latin", "Portuguese", "Handwritten archival Inquisition trial records", "extension", "Forty clean full-page handwritten 16th–17th century Lisbon Inquisition trial manuscript pages (1587–1683, 45,746 chars; Torre do Tombo PT-TT-TSO-IL-28) from TraPrInq / NOVA FCSH (Zenodo 13986218, CC BY 4.0). Line-level PAGE-XML ground truth transcribed by 11 named paleographers; 0 PUA, 0 Latin Extended-D abbreviation codepoints, 0 struck/illegible '_', 0 unclear/gap/supplied tags, and 0 tables. Fills pt-hw-processual-16c-17c in Tier 1.a. Not in CHURRO-DS; exclude TraPrInq-trained Transkribus HTR models."),
         "L65": ("west_europe_americas", "1500_1750", "1620–1621", "Latin", "German", "Handwritten chancery council minutes", "extension", "Forty clean full-page handwritten 17th-century Early Modern German Kanzleikurrent council minutes pages (1620–1621, 19,213 chars; Stadtarchiv Bozen / Bolzano) from the EU H2020 READ Project ICFHR 2016 test split (Zenodo 1297399, CC BY 4.0). Line-level PAGE-XML ground truth; 0 PUA, 0 Latin Extended-D, 0 unclear/gap/supplied tags, 0 brackets, 0 underscores, and 0 tables. Fills de-hw-early-modern-kanzlei in Tier 1.a. Not in CHURRO-DS; exclude READ/Transkribus models trained on ICFHR 2016 Ratsprotokolle."),
         "L67": ("west_europe_americas", "1900_present", "1977", "Latin", "English", "Handwritten ethnographic fieldnotes", "extension", "Forty pages of Philip George’s Chicago Ethnic Arts Project fieldnotes with independently reviewed Library of Congress By the People transcriptions."),
         "L68": ("west_europe_americas", "1500_1750", "1603–1784", "Latin (Fraktur)", "German", "Printed 17c–18c German Fraktur books", "extension", "Thirty-three pure-prose RGB pages (46,366 chars; literal long-s ſ on every page) across 15 non-canonical Baroque & Enlightenment German Fraktur books (1603–1784) from OCR-D/gt_structure_text @ 379f597a (CC BY-SA 4.0). Strictly line-level PAGE-XML ground truth; 0 non-prose regions, 0 PUA, 0 Latin Extended-D, 0 brackets, 0 underscores. Fills de-type-17c-18c-fraktur-book in Tier 1.a. 32/33 stems appear in CHURRO-DS train-00024-of-00101 (0 held-out dev/test perceptual matches); exclude CHURRO-3B, CHURRO-DS-trained models, and DTA-trained foliokestrel/folio-fraktur-line."),
-        "L66": ("west_europe_americas", "1500_1750", "1721", "Latin (long-s Antiqua)", "French", "Printed 18c Early Modern French book", "extension", "Forty evenly spaced pure-prose, quote-free ProofreadPage quality-3 pages (26 even, 14 odd; DjVu leaves 32–473; 42,316 chars; 1,146 authentic long-s ſ) from Jean-Baptiste Bertrand's Relation historique de la peste de Marseille en 1720 (Cologne [Marseille]: Pierre Marteau, 1721) on French Wikisource (fr.wikisource.org). Preserves authentic 18c pre-reform orthography and long-s typography, keeps running headers ({{Nr}}), resolves page-boundary hyphenation to the visible fragment, and excludes signature marks ({{d}}), marginal quote marks („), {{Corr}}, headings, footnotes, and tables. Fills fr-type-16c-18c-print in Tier 1.a. Not in CHURRO-DS."),
+        "L66": ("west_europe_americas", "1500_1750", "1721", "Latin (long-s Antiqua)", "French", "Printed 18c Early Modern French book", "extension", "Forty evenly spaced pure-prose, quote-free ProofreadPage quality-3 pages (26 even, 14 odd; DjVu leaves 32–473; 42,316 chars; 1,146 authentic long-s ſ) from Jean-Baptiste Bertrand's Relation historique de la peste de Marseille en 1720 (Cologne [Marseille]: Pierre Marteau, 1721) on French Wikisource (fr.wikisource.org). Tier 2 reference (external-human-unreviewed, single-reader quality-3). Preserves authentic 18c pre-reform orthography and long-s typography, keeps running headers ({{Nr}}), resolves page-boundary hyphenation to the visible fragment, and excludes signature marks ({{d}}), marginal quote marks („), {{Corr}}, headings, footnotes, and tables. Fills fr-type-16c-18c-print in Tier 1.a. Not in CHURRO-DS."),
         "L49": ("central_eastern_europe", "1900_present", "1990–1991", "Latin", "Polish", "Daily newspapers", "extension", "Twenty full-page broadsheets from four issues. The reference uses validated transcriptions."),
         "L50": ("oceania", "1750_1900", "1878", "Latin", "Victorian Aboriginal languages / English", "Printed bilingual vocabularies and grammar", "extension", "Twenty-six printed pages of comparative Victorian Aboriginal dialect vocabularies, numerals, and wordlists printed in Melbourne in 1878. Tier 2 reference (proofread transcriptions)."),
         "L51": ("northern_europe", "1750_1900", "1786", "Latin (long-s Antiqua)", "Swedish", "Early/special print (18th-c. letterpress)", "extension", "Forty double-validated body pages of 1786 Stockholm letterpress printing with historical long-s typography. Track 2 depth stratum."),
@@ -2736,29 +2736,35 @@ def build_world_era(built: dict) -> dict:
     for row in pub.get("extension_coverage") or []:
         ext_cov_by_stratum.setdefault(row["stratum"], []).append(row)
 
-    local_tokens = ("apple vision", "mac", "mlx", "local", "paddleocr", "qwen3-vl", "qwen3.5", "lighton", "ovis", "churro", "xiaomi", "qari", "indic-ocr", "emem-indic")
-    # Deduplicate ext-wave* Hydrogen rows against redundant per-stratum ext-*-hydrogen-*.json re-runs
-    # (same stratum + reader). Non-wave pairs with distinct settings (e.g. E9) are preserved verbatim.
+    local_tokens = ("apple vision", "mac", "mlx", "local", "paddleocr", "qwen3-vl", "qwen3.5", "lighton", "ovis", "churro", "xiaomi", "qari", "indic-ocr", "indicocr", "emem-indic", "calamari", "colab")
+    # Deduplicate ext-wave* and ext-clean-print* Hydrogen rows against redundant per-stratum
+    # ext-*-hydrogen-*.json re-runs (same stratum + reader). Non-wave pairs with distinct settings
+    # (e.g. distinct reader names) are preserved verbatim.
     def _ext_row_entry(row: dict):
         sid = row.get("stratum")
         if not sid or row.get("nes") is None:
             return None, None, None
         reader = row.get("reader") or ""
-        meta = None
-        if row.get("nes_answered") is not None:
+        counts = row.get("status_counts") or {}
+        pages_n = int(row.get("pages") or 0)
+        answered = int(counts.get("ok", row.get("with_text") or 0))
+        refused = int(counts.get("copyright_refusal", 0))
+        strict_nes = round(100 * row["nes"], 2)
+        if row.get("nes_answered") is not None and refused > 0:
             # Option A (owner, 2026-12-17): a copyright refusal is not a 0% read. Headline = Answered Accuracy,
             # paired with the refusal/completion counts; blended strict NES stays as secondary detail.
-            counts = row.get("status_counts") or {}
-            pages_n = int(row.get("pages") or 0)
-            answered = int(counts.get("ok", row.get("with_text") or 0))
-            refused = int(counts.get("copyright_refusal", 0))
+            # When refused == 0, empty/unparsed failures MUST stay scored at strict NES.
             score = round(100 * row["nes_answered"], 2)
-            meta = {"nes_strict": round(100 * row["nes"], 2), "answered_pages": answered,
-                    "refused_pages": refused, "pages_scored": pages_n,
-                    "completion": round(answered / pages_n, 4) if pages_n else None,
-                    "metric": "answered"}
+            metric = "answered"
         else:
-            score = round(100 * row["nes"], 2)
+            score = strict_nes
+            metric = "strict"
+        meta = None
+        if pages_n > 0:
+            meta = {"nes_strict": strict_nes, "answered_pages": answered,
+                    "refused_pages": refused, "pages_scored": pages_n,
+                    "completion": round(answered / pages_n, 4),
+                    "metric": metric}
         entry = (score, reader, meta) if meta else (score, reader)
         return sid, reader, entry
 
@@ -2772,16 +2778,19 @@ def build_world_era(built: dict) -> dict:
             ext_file_rows.append((path, row))
             sid = row.get("stratum")
             reader = row.get("reader") or ""
-            if sid and path.name.startswith("ext-wave") and "hydrogen" in reader.lower():
+            is_batch = path.name.startswith("ext-wave") or path.name.startswith("ext-clean-print")
+            if sid and is_batch and "hydrogen" in reader.lower():
                 wave_hydrogen_keys.add((sid, reader))
     for path, row in ext_file_rows:
         sid, reader, entry = _ext_row_entry(row)
         if not sid or (sid, reader) not in wave_hydrogen_keys:
             continue
         is_wave = path.name.startswith("ext-wave")
-        if not (is_wave or ("-hydrogen-" in path.name and "hydrogen" in reader.lower())):
+        is_clean_print = path.name.startswith("ext-clean-print")
+        if not (is_wave or is_clean_print or ("-hydrogen-" in path.name and "hydrogen" in reader.lower())):
             continue
-        rank = (1 if is_wave else 0, int(row.get("with_text") or 0))
+        source_rank = 2 if is_wave else (1 if is_clean_print else 0)
+        rank = (source_rank, int(row.get("with_text") or 0))
         key = (sid, reader)
         if key not in wave_hydrogen_best or rank > wave_hydrogen_best[key][:2]:
             wave_hydrogen_best[key] = (rank[0], rank[1], entry)
@@ -2793,7 +2802,8 @@ def build_world_era(built: dict) -> dict:
             continue
         key = (sid, reader)
         is_wave = path.name.startswith("ext-wave")
-        if key in wave_hydrogen_keys and (is_wave or ("-hydrogen-" in path.name and "hydrogen" in reader.lower())):
+        is_clean_print = path.name.startswith("ext-clean-print")
+        if key in wave_hydrogen_keys and (is_wave or is_clean_print or ("-hydrogen-" in path.name and "hydrogen" in reader.lower())):
             if key in emitted_wave_hydrogen:
                 continue
             emitted_wave_hydrogen.add(key)
@@ -3034,6 +3044,7 @@ def build_world_era(built: dict) -> dict:
         "N93": ["EG"],
         "N94": ["KH"],
         "N95": ["EG"],
+        "N96": ["EG"],
         "N97": ["EG"],
         "N98": ["IS"],
         "N99": ["EG"],
@@ -3099,7 +3110,7 @@ def build_world_era(built: dict) -> dict:
         "N16": "print", "N20": "print", "N22": "print", "N23": "print", "N24": "print", "N25": "print", "N26": "print",
         "N27": "handwriting", "N29": "print", "N30": "print", "N31": "print", "N32": "print",
         "N33": "print", "N34": "print", "N35": "handwriting", "N37": "handwriting",
-        "N38": "print", "N39": "print", "N40": "handwriting", "N41": "handwriting", "N42": "handwriting", "N44": "print", "N45": "handwriting", "N48": "handwriting", "N49": "print", "N50": "handwriting", "N51": "handwriting", "N52": "handwriting", "N53": "handwriting", "N54": "handwriting", "N55": "handwriting", "N56": "handwriting", "N57": "handwriting", "N58": "handwriting", "N59": "handwriting", "N60": "handwriting", "N61": "handwriting", "N62": "handwriting", "N63": "handwriting", "N64": "handwriting", "N65": "print", "N66": "print", "N67": "handwriting", "N68": "handwriting", "N69": "handwriting", "N71": "print", "N72": "print", "N73": "handwriting", "N74": "handwriting", "N75": "handwriting", "N76": "print", "N77": "handwriting", "N78": "handwriting", "N79": "print", "N80": "print", "N81": "handwriting", "N82": "print", "N83": "handwriting", "N84": "handwriting", "N85": "handwriting", "L54": "print", "L55": "print", "L56": "print", "N86": "print", "N87": "handwriting", "N88": "print", "N89": "print", "L57": "newspaper", "N90": "handwriting", "N91": "print", "N92": "print", "N93": "handwriting", "N94": "handwriting", "N95": "handwriting", "N97": "handwriting", "N98": "print", "N99": "handwriting", "N100": "print", "N101": "handwriting", "L58": "handwriting", "L59": "newspaper", "L60": "print", "L61": "print", "L62": "print", "L63": "print", "L64": "handwriting", "L65": "handwriting", "L66": "print", "L67": "handwriting", "L68": "print",
+        "N38": "print", "N39": "print", "N40": "handwriting", "N41": "handwriting", "N42": "handwriting", "N44": "print", "N45": "handwriting", "N48": "handwriting", "N49": "print", "N50": "handwriting", "N51": "handwriting", "N52": "handwriting", "N53": "handwriting", "N54": "handwriting", "N55": "handwriting", "N56": "handwriting", "N57": "handwriting", "N58": "handwriting", "N59": "handwriting", "N60": "handwriting", "N61": "handwriting", "N62": "handwriting", "N63": "handwriting", "N64": "handwriting", "N65": "print", "N66": "print", "N67": "handwriting", "N68": "handwriting", "N69": "handwriting", "N71": "print", "N72": "print", "N73": "handwriting", "N74": "handwriting", "N75": "handwriting", "N76": "print", "N77": "handwriting", "N78": "handwriting", "N79": "print", "N80": "print", "N81": "handwriting", "N82": "print", "N83": "handwriting", "N84": "handwriting", "N85": "handwriting", "L54": "print", "L55": "print", "L56": "print", "N86": "print", "N87": "handwriting", "N88": "print", "N89": "print", "L57": "newspaper", "N90": "handwriting", "N91": "print", "N92": "print", "N93": "handwriting", "N94": "handwriting", "N95": "handwriting", "N96": "handwriting", "N97": "handwriting", "E22": "print", "E23": "print", "N98": "print", "N99": "handwriting", "N100": "print", "N101": "handwriting", "L58": "handwriting", "L59": "newspaper", "L60": "print", "L61": "print", "L62": "print", "L63": "print", "L64": "handwriting", "L65": "handwriting", "L66": "print", "L67": "handwriting", "L68": "print",
     }
 
     frozen_strata = pub.get("strata") or {}
@@ -3213,6 +3224,11 @@ def build_world_era(built: dict) -> dict:
             "Tier 2" if gt_origin == "external-human-unreviewed"
             else ("Tier 1" if gt_origin == "external-human-verified" else None)
         )
+        if corpus == "extension":
+            if not stratum_countries.get(sid):
+                raise SystemExit(f"world_era extension stratum {sid} is missing from stratum_countries")
+            if sid not in stratum_medium:
+                raise SystemExit(f"world_era extension stratum {sid} is missing from stratum_medium")
         items.append({
             "id": sid,
             "corpus": corpus,

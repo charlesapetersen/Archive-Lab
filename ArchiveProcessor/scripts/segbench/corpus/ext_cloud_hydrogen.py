@@ -1090,12 +1090,37 @@ def score_stratum(
     return card, json_path, md_path
 
 
+def gt_tier_disclosure(stratum: str, gt_review_path: Path | None = None) -> str | None:
+    """Return a Tier-2 GT disclosure bullet if `stratum` is unreviewed external human GT."""
+    if gt_review_path is None:
+        gt_review_path = Path(__file__).resolve().parent / "gt_review.json"
+    if not gt_review_path.exists():
+        return None
+    try:
+        doc = json.loads(gt_review_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    entry = (doc.get("strata") or {}).get(stratum)
+    if not isinstance(entry, dict):
+        return None
+    origin = entry.get("gt_origin")
+    if origin == "external-human-unreviewed":
+        return (
+            f"- **Ground-truth tier:** **Tier 2** (`{origin}`, single-reader/unreviewed external "
+            f"reference; treat small score differences cautiously and pair with Tier-1 strata)."
+        )
+    if origin == "external-human-verified":
+        return f"- **Ground-truth tier:** **Tier 1** (`{origin}`)."
+    return None
+
+
 def render_markdown_card(
     stratum: str,
     manifest_rows: list[dict],
     card: dict,
     json_name: str,
     date_tag: str,
+    gt_review_path: Path | None = None,
 ) -> str:
     row = card["rows"][0]
     first = manifest_rows[0]
@@ -1143,8 +1168,11 @@ def render_markdown_card(
         f"- **Reader and prompt:** Exact `{card['model']}` via `{card['route']}` (`image_reads == 1` verified on all {row['pages']} receipts), using `{sc['prompt_name']}` (`prompt_sha256: {sc['prompt_sha256']}`) parsed with `{sc['parser']}`.",
         f"- **Scoring and intervals:** Scored with [`ocr_panel_score.py`](../../scripts/segbench/ocr_panel_score.py) under profile `{sc['profile']}` (equal page weights). 95% intervals use {sc['nes_ci_rounds']:,} bootstrap samples (seed {sc['interval_seed']}).",
         f"- **Collection and spend:** {coll['ocr_requests']} OCR requests ({coll['cached_reused']} cached reused, {coll['new_requests']} new, {coll['transport_retries']} transport retries, {coll['image_read_retries']} image-read retries, median {coll['median_request_s']:.2f}s/page, {coll['output_tokens']:,} output tokens; quota checks: {coll['quota_checks']}, delta: {quota_note}); API spend **{card['spend']['api_cost_fmt']}**, 0 Colab CU, 0 Mac heavy lock.",
-        "",
     ]
+    tier_line = gt_tier_disclosure(stratum, gt_review_path)
+    if tier_line:
+        lines.append(tier_line)
+    lines.append("")
     return "\n".join(lines)
 
 
