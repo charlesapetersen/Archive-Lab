@@ -146,6 +146,12 @@ Choose a reader in the **Setup Wizard** or pick a preset in **Settings ▸ Gener
 
 **French typescripts and German Fraktur or Kurrent, December 22, 2026.** Whole-page Apple Vision reached 95.16% exact-word F1 on 28 French literary typescripts. It reached 30.62% on 40 Fraktur newspaper front pages, 11.14% on 40 handwritten French marriage records and 1.70% on 40 Kurrent council minutes. Test known names and terms on each material before reusing the same OCR settings across a mixed collection. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-apple-vision-fr-de-20261222.md).
 
+**Early German Fraktur book print.** On the same 33 scans from 1603–1784,
+Apple Vision scored 43.64% exact-word F1, PaddleOCR-VL 1.6 scored 54.00%, and
+both Gemini readers scored about 75%. For similar books, verify known words
+and names against the scans before relying on whole-page Vision for keyword
+search. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-l68-apple-vision-20261222.md).
+
 **Historical Latin-script print, December 22, 2026.** For keyword search, check a few known words and names across the fonts in your collection. In whole-page Apple Vision trials, exact-word F1 reached 90.65% on Māori–English book print and 77.83% on French long-s letterpress, although both scored about 93% in character similarity. It reached 32.63% on Latvian blackletter and 45.01% on a periodical mixing Gaelic and Roman type. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-apple-vision-local-20261222.md). On 40 pages of a 1945 Papiamentu–Dutch dictionary, Vision reached 94.38% character similarity and 84.77% exact-word F1 across both languages. Try known headwords as search terms and verify the hits against the scans. [Dictionary measurement](../ArchiveProcessor/segbench-results/bench-corpus/ext-l74-apple-vision-20261222.md).
 
 **Four historical manuscript draws, December 22, 2026.** Apple Vision returned text on every page, but mean exact-word F1 was 44.52% on the Muisca–Spanish vocabulary, 14.05% on English Civil War petitions, 1.26% on Finnish land law and 12.97% on the Slovenian beekeeping manuscript. On a similar manuscript, check known words against the page images before using whole-page Apple Vision for search. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-apple-vision-hands-20261222.md).

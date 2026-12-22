@@ -1,0 +1,52 @@
+{
+  "report": "bench-corpus/ext-l68-apple-vision-20261222.md",
+  "runtime": "Apple Vision VNRecognizeTextRequest, system default revision, macOS 27.2.1 (26B131)",
+  "settings": {
+    "recognition": "accurate",
+    "language": "automatic",
+    "language_correction": true,
+    "input": "whole frozen scan",
+    "text_order": "Vision observation order"
+  },
+  "input_draw_sha256": {
+    "L68": "9c3e09acc9ba738aa6239c77fa3b9336b2a5672c8922be65e5ca1b98690c5cc0"
+  },
+  "runner_sha256": "7fcea7ffc5c2f287f1dcb775d5f9edf17060856635fb9932f4ca0619605db7cc",
+  "timing": {
+    "pages": 33,
+    "wall_seconds": 41.114
+  },
+  "gt_tier": {
+    "L68": 1
+  },
+  "real_spend_usd": 0,
+  "colab_units": 0,
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "rows": [
+    {
+      "stratum": "L68",
+      "reader": "Apple Vision",
+      "setting": "Automatic language (macOS 27.2.1)",
+      "pages": 33,
+      "with_text": 33,
+      "nes": 0.7534005926753875,
+      "word_f1": 0.4363906156775688,
+      "chars_read": 38329,
+      "truth_chars": 38806,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.7082636791916815,
+        0.7902918676133855
+      ],
+      "word_f1_ci95": [
+        0.4095941953824389,
+        0.4636617831218934
+      ]
+    }
+  ]
+}
