@@ -4413,3 +4413,15 @@ Full pinned CHURRO-DS `cbeaba69` streaming audit ([`n105-berlpap-late-roman-byza
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n105_berlpap_late_roman_byzantine_ostraca.py --metadata <selected_27.json> --xml-dir <xml_dir> --img-dir <img_dir> --out <stage_dir> --keep`.
 
 [Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-ancient-n105-berlpap-late-roman-byzantine-ostraca-freeze.md).
+
+## L73 — 15c Italian vernacular treatises, chronicle & narrative MSS (`HTRogene/italian`, 34 pp., 1400–1499)
+
+Thirty-four clean 15th-century Italian vernacular manuscript pages (`1,062` lines, `48,200` chars; `source-pairs.jsonl` SHA-256 `5d71e4a3b7a0a8859b3834f52ffea45cc78257604eed02795a1ea0b4e3c60e84`, canonical `gt_integrity.draw_digest` `f6359d1c7bec5042e956b1b74ee844c6bdb5f5dd554dbff0f84e87bfbdeb5143`) across 5 non-canonical codices (excluding canonical Petrarch `paris-bnf-italien-1019` and 16c epistolary `paris-bnf-italien-1729`): Cambridge Harvard Typ 316 (`8`, surveying treatise), Oxford Bodleian Canon. Ital. 260 (`10`, *Thesauro de li poueri*), Oxford Bodleian Digby 94 (`9`, Bruni *De bello punico*), Rouen Ms. Leber 1158 (`3`, perspective/surveying treatise), and Firenze BNCF Palatino 343 (`4`, two-page narrative spreads). Fills Tier 1.a Italian `it-hw-mercantesca-14c-15c` (`2/9 → 3/9`).
+
+Sources: [`HTRogene/italian`](https://github.com/HTRogene/italian/tree/617dd9f2c653795545ac735a755aa63f151ce24d) (Biblissima+ HTRogène; Alba & Rubin, Zenodo `10.5281/zenodo.8272728`, CC BY 4.0; `publish_image=false`). Original archival JPEG bytes preserved untouched; pixel-exact match to ALTO-XML `Page WIDTH/HEIGHT` (`34/34`) and `0` EXIF rotation overrides. Strictly `MainZone` (sorted left-to-right by `HPOS`) `TextLine/String/@CONTENT` from SegmOnto ALTO-XML `.chocomufin.xml`, NFC-normalized. Dropped 11 of 45 candidate pages containing PUA `U+F1AC`. `0` PUA, `0` editorial markers, `0` control chars.
+
+Full pinned CHURRO-DS `cbeaba69` streaming audit ([`l73-it-htrogene-churro-audit.json`](l73-it-htrogene-churro-audit.json), run on pre-finalization draw `8264a223...` with identical image/text bytes; 107 shards / 99,491 rows, `480` Italian records, peak RSS `2,997.56` MB, `--require-heldout-perceptual`): `0` metadata identifier hits, `83` generic `text_identifier_hits`, `0/1,871` passage anchor hits, `0/99,491` exact `image_byte_sha256` hits, `0/561` intra-draw matches (`14` borderline), `0` manifest duplicates, and `0/79,560` held-out dev/test perceptual matches (`1` borderline). Not in CHURRO-DS; **`CHURRO-3B` is eligible**.
+
+Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l73_it_htrogene_mercantesca.py --repo <HTRogene/italian> --stage <stage_dir>`. Kept 69 files (`31M`) in `kept/L73/` and mirrored byte-for-byte to `/Volumes/Archive Test/L73/` (`diff -rq` clean).
+
+[Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-depth-l73-it-htrogene.md).
