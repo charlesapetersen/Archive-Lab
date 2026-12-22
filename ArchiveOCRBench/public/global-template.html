@@ -1408,14 +1408,19 @@ function weBriefStratumTag(item, withEra = false) {
   if (!withEra) return base.length > 22 ? base.slice(0, 21) + "…" : base;
   let per = String(item.period_detail || "")
     .replace(/\s*\([^)]*\)/g, "")
+    .replace(/^\d+\s*AH\s*\/\s*/i, "")
+    .replace(/^Texts dated\s+/i, "")
+    .replace(/^Undated.*$/i, "undated")
+    .replace(/^Early[-–]mid\s+/i, "")
     .replace(/Around\s+|circa\s+/i, "c.")
-    .replace(/\b(\d+)(?:st|nd|rd|th)\s+century\b/gi, "$1c")
-    .replace(/\b(\d+)(?:st|nd|rd|th)\s*c\.\s*/gi, "$1c ")
+    .replace(/\b(\d+)(?:st|nd|rd|th)\s*([–-])\s*(\d+)(?:st|nd|rd|th)\s*(?:c\.|centur(?:y|ies))\b/gi, "$1c$2$3c")
+    .replace(/\b(\d+)(?:st|nd|rd|th)\s*(?:c\.|centur(?:y|ies))\b/gi, "$1c")
     .replace(/\s*CE\b/g, "")
     .trim();
-  if (per.length > 12) per = per.split(/[;,]/)[0].trim().slice(0, 12);
+  if (per.length > 14) per = per.split(/[;,]/)[0].trim();
+  if (per.length > 14) per = per.slice(0, 13).trimEnd() + "…";
   const full = per ? `${base} (${per})` : base;
-  return full.length > 28 ? full.slice(0, 27) + "…" : full;
+  return full.length > 30 ? full.slice(0, 29).trimEnd() + "…" : full;
 }
 
 function renderRosetteLayer(svg, wrap, tip, items, vb) {
@@ -1577,185 +1582,189 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
   measureEl.setAttribute("visibility", "hidden");
   labelsG.append(measureEl);
 
-  // At zoom >= 3.0 (or when a stratum is selected), show brief identifying stratum tags with accurate non-crossing leader lines.
-  const showStratumTags = weZoom.zoom >= 3.0 || Boolean(weSelected);
-  if (showStratumTags) {
-    const atMaxZoom = weZoom.zoom >= 95.0;
-    const tagBudget = weZoom.zoom < 3.0 ? 1
-      : (atMaxZoom ? Infinity : (weZoom.zoom >= 40.0 ? 24 : (weZoom.zoom >= 14.0 ? 16 : (weZoom.zoom >= 6.0 ? 10 : 6))));
+  // Show brief identifying stratum tags with accurate non-crossing leader lines at EVERY zoom level.
+  const atMaxZoom = weZoom.zoom >= 95.0;
+  const tagBudget = atMaxZoom ? Infinity
+    : (weZoom.zoom >= 40.0 ? 26 : (weZoom.zoom >= 14.0 ? 18 : (weZoom.zoom >= 6.0 ? 12 : (weZoom.zoom >= 2.5 ? 8 : 6))));
 
-    const vcx = vb.x + vb.w / 2, vcy = vb.y + vb.h / 2;
-    const inViewMarkers = plottedMarkers.filter(m =>
-      m.dx >= vb.x - m.r && m.dx <= vb.x + vb.w + m.r &&
-      m.dy >= vb.y - m.r && m.dy <= vb.y + vb.h + m.r
-    );
-    const candidates = weZoom.zoom < 3.0
-      ? inViewMarkers.filter(m => m.item.id === weSelected)
-      : inViewMarkers;
+  const vcx = vb.x + vb.w / 2, vcy = vb.y + vb.h / 2;
+  const inViewMarkers = plottedMarkers.filter(m =>
+    m.dx >= vb.x - m.r && m.dx <= vb.x + vb.w + m.r &&
+    m.dy >= vb.y - m.r && m.dy <= vb.y + vb.h + m.r
+  );
+  const candidates = [...inViewMarkers];
 
-    // Disambiguate strata that share the same brief base tag in the current view
-    const baseCounts = new Map();
-    for (const m of candidates) {
-      const b = weBriefStratumTag(m.item, false);
-      baseCounts.set(b, (baseCounts.get(b) || 0) + 1);
-    }
-
-    candidates.sort((a, b) => {
-      const aSel = a.item.id === weSelected ? 1 : 0;
-      const bSel = b.item.id === weSelected ? 1 : 0;
-      if (aSel !== bSel) return bSel - aSel;
-      const aScored = a.item.status === "scored" ? 1 : 0;
-      const bScored = b.item.status === "scored" ? 1 : 0;
-      if (aScored !== bScored) return bScored - aScored;
-      const da = Math.hypot(a.dx - vcx, a.dy - vcy);
-      const db = Math.hypot(b.dx - vcx, b.dy - vcy);
-      return da - db;
-    });
-
-    const leadersG = document.createElementNS(svgNS, "g");
-    leadersG.setAttribute("class", "we-tag-leaders");
-    labelsG.append(leadersG);
-
-    const placedLeaders = [];
-    const tagScreenFs = Math.min(13.8, 11.5 + Math.max(0, zoomSteps - 1.5) * 0.45);
-    const fs = tagScreenFs * px;
-    const leaderW = 1.15 * px;
-    measureEl.setAttribute("class", "we-stratum-tag");
-    measureEl.style.fontSize = fs.toFixed(3) + "px";
-
-    const hitsAnyMarker = (self, box) => inViewMarkers.some(o => {
-      if (o === self) return false;
-      const r = o.r + 1.8 * px;
-      return o.dx + r > box.x0 && o.dx - r < box.x1 && o.dy + r > box.y0 && o.dy - r < box.y1;
-    });
-    const leaderHitsOtherMarker = (self, segs) => segs.some(([a, b]) => inViewMarkers.some(o => {
-      if (o === self) return false;
-      return wePointSegDist({x: o.dx, y: o.dy}, a, b) <= o.r + 2.2 * px;
-    }));
-    const leaderCrossesExisting = segs => placedLeaders.some(existing =>
-      segs.some(a => existing.some(b => weSegmentsIntersect(a[0], a[1], b[0], b[1])))
-    );
-
-    const buildLeader = (m, slot) => {
-      const midY = slot.y - fs * 0.34;
-      const ax = slot.anchor === "start" ? slot.x - 3.5 * px
-        : (slot.anchor === "end" ? slot.x + 3.5 * px : slot.x);
-      const ay = slot.anchor === "middle"
-        ? (midY > m.dy ? slot.y0 - 2 * px : slot.y1 + 2 * px)
-        : midY;
-      const dx = ax - m.dx, dy = ay - m.dy, dist = Math.hypot(dx, dy);
-      if (dist <= m.r + 2.5 * px) return null;
-      const ux = dx / dist, uy = dy / dist;
-      const start = {x: m.dx + ux * (m.r + 1.1 * px), y: m.dy + uy * (m.r + 1.1 * px)};
-      const end = {x: ax, y: ay};
-      return {start, end, segs: [[start, end]], d: `M ${start.x.toFixed(3)} ${start.y.toFixed(3)} L ${end.x.toFixed(3)} ${end.y.toFixed(3)}`};
-    };
-
-    const rings = atMaxZoom ? [16, 28, 44, 64, 88, 114] : [16, 30, 48, 70];
-    let tagCount = 0;
-    for (const m of candidates) {
-      const isSel = m.item.id === weSelected;
-      if (tagCount >= tagBudget && !isSel) break;
-      const base = weBriefStratumTag(m.item, false);
-      const withEra = weZoom.zoom >= 6.0 || (baseCounts.get(base) || 0) > 1 || isSel;
-      const label = weBriefStratumTag(m.item, withEra);
-      measureEl.textContent = label;
-      const mw = typeof measureEl.getComputedTextLength === "function" ? measureEl.getComputedTextLength() : 0;
-      const w = Math.max(fs * 2.2, mw > 0 ? mw : label.length * fs * 0.54);
-
-      const outAng = m.inRosette ? Math.atan2(m.dy - m.cy, m.dx - m.cx) : -Math.PI / 4;
-      const angleOffsets = m.inRosette
-        ? [0, 0.35, -0.35, 0.7, -0.7, 1.1, -1.1, 1.55, -1.55]
-        : [0, Math.PI / 4, -Math.PI / 4, Math.PI / 2, -Math.PI / 2, 3 * Math.PI / 4, -3 * Math.PI / 4, Math.PI];
-
-      let chosen = null;
-      for (const distPx of rings) {
-        const rad = m.r + distPx * px;
-        for (const off of angleOffsets) {
-          const ang = outAng + off;
-          const ca = Math.cos(ang), sa = Math.sin(ang);
-          const ax = m.dx + ca * rad, ay = m.dy + sa * rad;
-          const anchor = ca > 0.28 ? "start" : (ca < -0.28 ? "end" : "middle");
-          const x = ax;
-          const y = sa < -0.55 ? ay - fs * 0.12 : (sa > 0.55 ? ay + fs * 0.84 : ay + fs * 0.34);
-          const x0 = anchor === "start" ? x - px : (anchor === "end" ? x - w - px : x - w / 2 - px);
-          const x1 = x0 + w + 2 * px;
-          const y0 = y - fs * 0.88, y1 = y + fs * 0.24;
-          if (x0 < vx0 || x1 > vx1 || y0 < vy0 || y1 > vy1) continue;
-          const slot = {x, y, anchor, x0, y0, x1, y1};
-          if (blocked.some(o => overlaps(slot, o)) || placed.some(o => overlaps(slot, o))) continue;
-          if (hitsAnyMarker(m, slot)) continue;
-          const leader = buildLeader(m, slot);
-          if (leader && (leaderCrossesExisting(leader.segs) || leaderHitsOtherMarker(m, leader.segs))) continue;
-          chosen = {slot, leader};
-          break;
-        }
-        if (chosen) break;
-      }
-
-      if (!chosen && isSel) {
-        const x = weClamp(m.dx + m.r + 12 * px, vx0 + px, vx1 - w - px);
-        const y = weClamp(m.dy + fs * 0.34, vy0 + fs, vy1 - px);
-        const slot = {x, y, anchor: "start", x0: x - px, y0: y - fs * 0.88, x1: x + w + px, y1: y + fs * 0.24};
-        chosen = {slot, leader: buildLeader(m, slot)};
-      }
-      if (!chosen) continue;
-
-      placed.push(chosen.slot);
-      tagCount += 1;
-
-      const t = document.createElementNS(svgNS, "text");
-      t.setAttribute("x", chosen.slot.x.toFixed(3));
-      t.setAttribute("y", chosen.slot.y.toFixed(3));
-      t.setAttribute("text-anchor", chosen.slot.anchor);
-      t.setAttribute("class", "we-stratum-tag" + (isSel ? " is-selected" : ""));
-      t.style.fontSize = fs.toFixed(3) + "px";
-      t.style.strokeWidth = (3.0 * px).toFixed(3) + "px";
-      t.textContent = label;
-
-      let leaderEl = null, dotEl = null;
-      if (chosen.leader) {
-        const casing = document.createElementNS(svgNS, "path");
-        casing.setAttribute("class", "we-tag-leader-casing");
-        casing.setAttribute("d", chosen.leader.d);
-        casing.style.strokeWidth = (leaderW + 2.4 * px).toFixed(3) + "px";
-        leaderEl = document.createElementNS(svgNS, "path");
-        leaderEl.setAttribute("class", "we-tag-leader");
-        leaderEl.setAttribute("d", chosen.leader.d);
-        leaderEl.style.strokeWidth = leaderW.toFixed(3) + "px";
-        dotEl = document.createElementNS(svgNS, "circle");
-        dotEl.setAttribute("class", "we-tag-leader-dot");
-        dotEl.setAttribute("cx", chosen.leader.start.x.toFixed(3));
-        dotEl.setAttribute("cy", chosen.leader.start.y.toFixed(3));
-        dotEl.setAttribute("r", (1.6 * px).toFixed(3));
-        leadersG.append(casing, leaderEl, dotEl);
-        placedLeaders.push(chosen.leader.segs);
-      }
-
-      const setHover = active => {
-        t.classList.toggle("hover", active);
-        if (leaderEl) {
-          leaderEl.classList.toggle("hover", active);
-          leaderEl.style.strokeWidth = ((active ? 1.75 : 1.15) * px).toFixed(3) + "px";
-        }
-        if (dotEl) dotEl.classList.toggle("hover", active);
-        m.el.classList.toggle("we-label-hover", active);
-      };
-      pm._setHover = setHover;
-      for (const hit of [t, leaderEl].filter(Boolean)) {
-        hit.addEventListener("mouseenter", () => setHover(true));
-        hit.addEventListener("mouseleave", () => setHover(false));
-        hit.addEventListener("click", ev => {
-          ev.stopPropagation();
-          m.el.dispatchEvent(new MouseEvent("click", {bubbles: true}));
-        });
-      }
-      labelsG.append(t);
-    }
+  // Disambiguate strata that share the same brief base tag in the current view
+  const baseCounts = new Map();
+  for (const m of candidates) {
+    const b = weBriefStratumTag(m.item, false);
+    baseCounts.set(b, (baseCounts.get(b) || 0) + 1);
   }
 
-  // Place short place-name labels at low zoom (zoom < 3.0) so they never fight stratum tags
-  if (weZoom.zoom < 3.0) {
+  candidates.sort((a, b) => {
+    const aSel = a.item.id === weSelected ? 1 : 0;
+    const bSel = b.item.id === weSelected ? 1 : 0;
+    if (aSel !== bSel) return bSel - aSel;
+    const aScored = a.item.status === "scored" ? 1 : 0;
+    const bScored = b.item.status === "scored" ? 1 : 0;
+    if (aScored !== bScored) return bScored - aScored;
+    if (weZoom.zoom < 2.5) {
+      // At world zoom, prefer prominent scored strata by page count for diverse preview tags
+      const ap = Number(a.item.pages) || 0, bp = Number(b.item.pages) || 0;
+      if (ap !== bp) return bp - ap;
+    }
+    const da = Math.hypot(a.dx - vcx, a.dy - vcy);
+    const db = Math.hypot(b.dx - vcx, b.dy - vcy);
+    return da - db;
+  });
+
+  const leadersG = document.createElementNS(svgNS, "g");
+  leadersG.setAttribute("class", "we-tag-leaders");
+  labelsG.append(leadersG);
+
+  const placedLeaders = [];
+  const taggedPts = [];
+  const minTagSpacing = weZoom.zoom < 2.5 ? 110 * px : 0;
+  const tagScreenFs = Math.min(13.8, 11.5 + Math.max(0, zoomSteps - 1.0) * 0.45);
+  const fs = tagScreenFs * px;
+  const leaderW = 1.15 * px;
+  measureEl.setAttribute("class", "we-stratum-tag");
+  measureEl.style.fontSize = fs.toFixed(3) + "px";
+
+  const hitsAnyMarker = (self, box) => inViewMarkers.some(o => {
+    if (o === self) return false;
+    const r = o.r + 1.8 * px;
+    return o.dx + r > box.x0 && o.dx - r < box.x1 && o.dy + r > box.y0 && o.dy - r < box.y1;
+  });
+  const leaderHitsOtherMarker = (self, segs) => segs.some(([a, b]) => inViewMarkers.some(o => {
+    if (o === self) return false;
+    return wePointSegDist({x: o.dx, y: o.dy}, a, b) <= o.r + 2.2 * px;
+  }));
+  const leaderCrossesExisting = segs => placedLeaders.some(existing =>
+    segs.some(a => existing.some(b => weSegmentsIntersect(a[0], a[1], b[0], b[1])))
+  );
+
+  const buildLeader = (m, slot) => {
+    const midY = slot.y - fs * 0.34;
+    const ax = slot.anchor === "start" ? slot.x - 3.5 * px
+      : (slot.anchor === "end" ? slot.x + 3.5 * px : slot.x);
+    const ay = slot.anchor === "middle"
+      ? (midY > m.dy ? slot.y0 - 2 * px : slot.y1 + 2 * px)
+      : midY;
+    const dx = ax - m.dx, dy = ay - m.dy, dist = Math.hypot(dx, dy);
+    if (dist <= m.r + 2.5 * px) return null;
+    const ux = dx / dist, uy = dy / dist;
+    const start = {x: m.dx + ux * (m.r + 1.1 * px), y: m.dy + uy * (m.r + 1.1 * px)};
+    const end = {x: ax, y: ay};
+    return {start, end, segs: [[start, end]], d: `M ${start.x.toFixed(3)} ${start.y.toFixed(3)} L ${end.x.toFixed(3)} ${end.y.toFixed(3)}`};
+  };
+
+  const rings = atMaxZoom ? [16, 28, 44, 64, 88, 114] : [16, 30, 48, 70];
+  let tagCount = 0;
+  for (const m of candidates) {
+    const isSel = m.item.id === weSelected;
+    if (tagCount >= tagBudget && !isSel) break;
+    if (!isSel && minTagSpacing > 0 && taggedPts.some(p => Math.hypot(m.dx - p.x, m.dy - p.y) < minTagSpacing)) continue;
+    const base = weBriefStratumTag(m.item, false);
+    const withEra = weZoom.zoom >= 6.0 || (weZoom.zoom >= 2.5 && (baseCounts.get(base) || 0) > 1) || isSel;
+    const label = weBriefStratumTag(m.item, withEra);
+    measureEl.textContent = label;
+    const mw = typeof measureEl.getComputedTextLength === "function" ? measureEl.getComputedTextLength() : 0;
+    const w = Math.max(fs * 2.2, mw > 0 ? mw : label.length * fs * 0.54);
+
+    const outAng = m.inRosette ? Math.atan2(m.dy - m.cy, m.dx - m.cx) : -Math.PI / 4;
+    const angleOffsets = m.inRosette
+      ? [0, 0.35, -0.35, 0.7, -0.7, 1.1, -1.1, 1.55, -1.55]
+      : [0, Math.PI / 4, -Math.PI / 4, Math.PI / 2, -Math.PI / 2, 3 * Math.PI / 4, -3 * Math.PI / 4, Math.PI];
+
+    let chosen = null;
+    for (const distPx of rings) {
+      const rad = m.r + distPx * px;
+      for (const off of angleOffsets) {
+        const ang = outAng + off;
+        const ca = Math.cos(ang), sa = Math.sin(ang);
+        const ax = m.dx + ca * rad, ay = m.dy + sa * rad;
+        const anchor = ca > 0.28 ? "start" : (ca < -0.28 ? "end" : "middle");
+        const x = ax;
+        const y = sa < -0.55 ? ay - fs * 0.12 : (sa > 0.55 ? ay + fs * 0.84 : ay + fs * 0.34);
+        const x0 = anchor === "start" ? x - px : (anchor === "end" ? x - w - px : x - w / 2 - px);
+        const x1 = x0 + w + 2 * px;
+        const y0 = y - fs * 0.98, y1 = y + fs * 0.34;
+        if (x0 < vx0 || x1 > vx1 || y0 < vy0 || y1 > vy1) continue;
+        const slot = {x, y, anchor, x0, y0, x1, y1};
+        if (blocked.some(o => overlaps(slot, o)) || placed.some(o => overlaps(slot, o))) continue;
+        if (hitsAnyMarker(m, slot)) continue;
+        const leader = buildLeader(m, slot);
+        if (leader && (leaderCrossesExisting(leader.segs) || leaderHitsOtherMarker(m, leader.segs))) continue;
+        chosen = {slot, leader};
+        break;
+      }
+      if (chosen) break;
+    }
+
+    if (!chosen && isSel) {
+      const x = weClamp(m.dx + m.r + 12 * px, vx0 + px, vx1 - w - px);
+      const y = weClamp(m.dy + fs * 0.34, vy0 + fs, vy1 - px);
+      const slot = {x, y, anchor: "start", x0: x - px, y0: y - fs * 0.88, x1: x + w + px, y1: y + fs * 0.24};
+      chosen = {slot, leader: buildLeader(m, slot)};
+    }
+    if (!chosen) continue;
+
+    placed.push(chosen.slot);
+    taggedPts.push({x: m.dx, y: m.dy});
+    tagCount += 1;
+
+    const t = document.createElementNS(svgNS, "text");
+    t.setAttribute("x", chosen.slot.x.toFixed(3));
+    t.setAttribute("y", chosen.slot.y.toFixed(3));
+    t.setAttribute("text-anchor", chosen.slot.anchor);
+    t.setAttribute("class", "we-stratum-tag" + (isSel ? " is-selected" : ""));
+    t.style.fontSize = fs.toFixed(3) + "px";
+    t.style.strokeWidth = (3.0 * px).toFixed(3) + "px";
+    t.textContent = label;
+
+    let leaderEl = null, dotEl = null;
+    if (chosen.leader) {
+      const casing = document.createElementNS(svgNS, "path");
+      casing.setAttribute("class", "we-tag-leader-casing");
+      casing.setAttribute("d", chosen.leader.d);
+      casing.style.strokeWidth = (leaderW + 2.4 * px).toFixed(3) + "px";
+      leaderEl = document.createElementNS(svgNS, "path");
+      leaderEl.setAttribute("class", "we-tag-leader");
+      leaderEl.setAttribute("d", chosen.leader.d);
+      leaderEl.style.strokeWidth = leaderW.toFixed(3) + "px";
+      dotEl = document.createElementNS(svgNS, "circle");
+      dotEl.setAttribute("class", "we-tag-leader-dot");
+      dotEl.setAttribute("cx", chosen.leader.start.x.toFixed(3));
+      dotEl.setAttribute("cy", chosen.leader.start.y.toFixed(3));
+      dotEl.setAttribute("r", (1.6 * px).toFixed(3));
+      leadersG.append(casing, leaderEl, dotEl);
+      placedLeaders.push(chosen.leader.segs);
+    }
+
+    const setHover = active => {
+      t.classList.toggle("hover", active);
+      if (leaderEl) {
+        leaderEl.classList.toggle("hover", active);
+        leaderEl.style.strokeWidth = ((active ? 1.75 : 1.15) * px).toFixed(3) + "px";
+      }
+      if (dotEl) dotEl.classList.toggle("hover", active);
+      m.el.classList.toggle("we-label-hover", active);
+    };
+    m._setHover = setHover;
+    for (const hit of [t, leaderEl].filter(Boolean)) {
+      hit.addEventListener("mouseenter", () => setHover(true));
+      hit.addEventListener("mouseleave", () => setHover(false));
+      hit.addEventListener("click", ev => {
+        ev.stopPropagation();
+        m.el.dispatchEvent(new MouseEvent("click", {bubbles: true}));
+      });
+    }
+    labelsG.append(t);
+  }
+
+  // Place short place-name labels at low zoom (zoom < 2.5) where space remains
+  if (weZoom.zoom < 2.5) {
     measureEl.setAttribute("class", "we-place-label");
     labelNodes.sort((a, b) => (b.isSelected ? 10000 : 0) + b.count * 100 - ((a.isSelected ? 10000 : 0) + a.count * 100));
     const maxLbl = 14;
