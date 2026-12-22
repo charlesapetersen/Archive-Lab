@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare complete compact OCR runs on the same frozen inputs. Aggregate output only."""
+"""Compare complete OCR panels or strata on frozen inputs. Aggregate output only."""
 
 import argparse
 from collections import defaultdict
@@ -13,12 +13,14 @@ OWNER_CONTROLS = ("apple-vision", "lightonocr-3-4b-mlx8", "qwen3-vl-8b-mlx4", "q
 PUBLIC_CONTROLS = {("lightonocr3-4b", "FarmShare native"), ("paddleocr-vl1.6", "Sherlock native")}
 
 
-def saved_rows(root, jobs, inputs, score_row):
+def saved_rows(root, jobs, inputs, score_row, group=None):
     expected = {job["id"]: job["sha256"] for job in jobs}
     if inputs != expected:
         raise ValueError(f"{root.name}: inputs do not match the frozen panel")
     rows = {}
     for job in jobs:
+        if group is not None and job["group"] != group:
+            continue
         path = root / "pages" / (job["id"] + ".json")
         if not path.is_file():
             raise ValueError(f"{root.name}: missing attempted page {job['id']}")
@@ -64,27 +66,31 @@ def controls(panel, jobs):
     return result
 
 
-def compare(panel, datasets, minicpm, kraken):
+def compare(panel, datasets, minicpm, kraken, group=None):
     jobs = panel_pages(panel, datasets)
+    if group is not None and all(job["group"] != group for job in jobs):
+        raise ValueError(f"{panel}: unknown group {group}")
     settings = json.loads((minicpm / "run.json").read_text())
     if settings["panel"] != panel or settings["inputs"] != {
         job["id"]: [job["sha256"], P.digest(job["truth"]), job["group"]] for job in jobs
     }:
         raise ValueError("MiniCPM receipts were scored on different references or inputs")
-    reads = saved_rows(minicpm, jobs, {k: v[0] for k, v in settings["inputs"].items()}, lambda _, row: row)
+    reads = saved_rows(minicpm, jobs, {k: v[0] for k, v in settings["inputs"].items()}, lambda _, row: row, group)
     baselines = controls(panel, jobs)
     companion = None
     if kraken:
         contract = json.loads((kraken / "settings.json").read_text())
-        companion = saved_rows(kraken, jobs, contract["jobs"], kraken_score)
+        companion = saved_rows(kraken, jobs, contract["jobs"], kraken_score, group)
         baselines["kraken-ppocrv6-medium"] = {pid: row["nes"] for pid, row in companion.items()}
 
     groups = defaultdict(list)
     for job in jobs:
-        groups[job["group"]].append(job["id"])
-    groups["all"] = [job["id"] for job in jobs]
+        if job["id"] in reads:
+            groups[job["group"]].append(job["id"])
+    if group is None:
+        groups["all"] = list(reads)
     result = {}
-    for group, ids in groups.items():
+    for name, ids in groups.items():
         arm = [reads[pid] for pid in ids]
         comparison = {
             "minicpm": summarize(arm),
@@ -99,7 +105,7 @@ def compare(panel, datasets, minicpm, kraken):
                 status: sum(companion[pid]["status"] == status for pid in ids)
                 for status in ("ok", "blank", "error")
             }
-        result[group] = comparison
+        result[name] = comparison
     return result
 
 
@@ -108,9 +114,10 @@ def main():
     parser.add_argument("panel", choices=("owner96", "public895"))
     parser.add_argument("minicpm", type=Path)
     parser.add_argument("--kraken", type=Path)
+    parser.add_argument("--group", help="score one complete frozen group, such as public895 L8")
     parser.add_argument("--datasets", type=Path, default=DATASETS)
     args = parser.parse_args()
-    print(json.dumps(compare(args.panel, args.datasets, args.minicpm, args.kraken), indent=2))
+    print(json.dumps(compare(args.panel, args.datasets, args.minicpm, args.kraken, args.group), indent=2))
 
 
 if __name__ == "__main__":
