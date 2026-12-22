@@ -25196,3 +25196,5 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 
 - 2026-12-22 — **W52.bench-lang-script-expand** slice (stays open). Staged and verified 74 L74/N113 pages for OvisOCR3, sharing one T4 High-RAM model load. [Slice record](execution-plans/items/W52.bench-expand-slices/20261222-w52-bench-lang-script-expand-l74-n113-ovis.md). Private Colab submission awaits payload approval.
 - 2026-12-22 — **W52.bench-expand-strata-ancient** screened 245 Haman Sŏngsan wooden-tablet records and verified 37 first-face infrared originals. The scholarly edition was queued for notation verification. Yoruba remains open. [Slice record](execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-ancient-haman-mokgan.md).
+
+- 2026-12-22 — **W52.bench-expand-strata-africa** slice (standing). Verified that the Smithsonian Krio notebook has at most 19 usable leaves. Identified the page-keyed Umbundu edition and filed the Houghton typescript for retrieval. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-africa-krio-count-umbundu.md).
