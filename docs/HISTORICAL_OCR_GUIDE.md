@@ -180,6 +180,8 @@ search. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext
 
 **Nineteenth-century multilingual reference works, December 22, 2026.** On a Nahuatl–Spanish grammar, PaddleOCR-VL-1.6 reached 85.69% exact-word F1 and Apple Vision reached 81.71%. On a printed work documenting Indigenous Australian languages, Vision reached 79.65% and PaddleOCR reached 65.15%, with an uncertain gap and 11 PaddleOCR replies at the output limit. These page scores combine all languages on a page. Try known Indigenous-language headwords and check the hits against the scans before relying on keyword search. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-l48-l50-apple-vision-20261222.md).
 
+**Pacific language reference works, December 22, 2026.** PaddleOCR-VL-1.6 led Apple Vision on full-page character similarity for Kanak–French wordlists (81.29% vs. 53.15%, 21 pages) and a Mota–English dictionary sample (95.50% vs. 78.89%, 20 pages). Exact-word F1 was closer at 89.32% vs. 86.14% and 97.91% vs. 89.50%. Start with PaddleOCR for a transcript of these editions and check the headwords you need against the scans. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-l52-l61-apple-vision-20261222.md).
+
 **Arabic poetry and Māori–English print.** On 40 Arabic poetry pages, Apple
 Vision scored 80.63% exact-word F1 and 72.62% character similarity. Check verse
 order against the scan when using the OCR for quotation. On a separate
