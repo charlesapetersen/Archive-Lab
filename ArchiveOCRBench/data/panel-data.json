@@ -43903,6 +43903,14 @@
     "pages": 40
    },
    {
+    "stratum": "N109",
+    "language": "Coptic",
+    "script": "Copt",
+    "era": "7th\u20138th centuries CE",
+    "kind": "Handwritten documentary letters on pottery",
+    "pages": 25
+   },
+   {
     "stratum": "N11",
     "language": "Bengali",
     "script": "Beng",
@@ -57711,6 +57719,34 @@
     "report": "bench-corpus/ext-l71-helium-20261221.md"
    },
    {
+    "stratum": "L71",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "paddle-vl16",
+    "pages": 33,
+    "with_text": 33,
+    "nes": 0.3504694862740913,
+    "word_f1": 0.15790117038239196,
+    "chars_read": 226102,
+    "truth_chars": 81531,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.2694601228304336,
+     0.4293912978805154
+    ],
+    "word_f1_ci95": [
+     0.11676285649512606,
+     0.200010851471187
+    ],
+    "median_nes": 0.4504310344827587,
+    "cap_pages": 13,
+    "error_pages": 0,
+    "non_cap_nes": 0.5238373362344324,
+    "non_cap_word_f1": 0.2421394511728677,
+    "wall_seconds": 440.39,
+    "report": "bench-corpus/ext-mc72-paddle-r100-20261221-l71.md"
+   },
+   {
     "stratum": "N10",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -58118,6 +58154,34 @@
     "non_cap_word_f1": 0.9449459069141123,
     "wall_seconds": 77.94,
     "report": "bench-corpus/ext-b233-ov-n104-20261221.md"
+   },
+   {
+    "stratum": "N105",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "paddle-vl16",
+    "pages": 22,
+    "with_text": 22,
+    "nes": 0.04602992786288293,
+    "word_f1": 2.2022551092318535e-05,
+    "chars_read": 8888,
+    "truth_chars": 2621,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.03494732713261871,
+     0.05684891611274676
+    ],
+    "word_f1_ci95": [
+     0.0,
+     6.60676532769556e-05
+    ],
+    "median_nes": 0.05590062111801242,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.04804305609634552,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 74.55,
+    "report": "bench-corpus/ext-b240-paddle-n105-20261221.md"
    },
    {
     "stratum": "N11",
@@ -111648,7 +111712,18 @@
       "completion": 1.0,
       "metric": "strict"
      },
-     "best_local": null,
+     "best_local": {
+      "nes": 35.05,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 35.05,
+      "answered_pages": 33,
+      "refused_pages": 0,
+      "pages_scored": 33,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
@@ -111666,11 +111741,24 @@
         "metric": "strict"
        }
       ],
-      "local": []
+      "local": [
+       {
+        "nes": 35.05,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 35.05,
+        "answered_pages": 33,
+        "refused_pages": 0,
+        "pages_scored": 33,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
-     "verdict": "awaiting_local",
+     "cloud_local_gap": 52.44,
+     "verdict": "cloud_leads",
      "note": "Thirty-three clean 15c Middle French vernacular manuscript pages (2,654 lines, 100,557 chars) across 7 non-canonical BnF Gallica codices from Gallicorpora/HTR-MSS-15e-Siecle @ 707a106f (GitHub LICENSE CC0-1.0, htr-united.yml CC BY 4.0; canonical Christine de Pizan, Chr\u00e9tien de Troyes/Aimon de Varennes, and 16c Guillaume Bud\u00e9 excluded). Strictly MainZone ALTO-XML .chocomufin.xml ground truth preserving diplomatic medieval orthography and scribal abbreviations; 0 editorial/deletion brackets, 0 PUA, 0 control chars. Fills fr-hw-medieval in Tier 1.a. 33/33 exact image_byte_sha256 hits appear strictly in CHURRO-DS train-00056-of-00101 (0/77,220 held-out dev/test perceptual matches); exclude CHURRO-3B, CHURRO-DS-trained models, and Gallicorpora HTR-MSS-15e-Siecle-trained models.",
      "source_links": [
       {
@@ -138346,11 +138434,63 @@
      "sample_image_url": null
     },
     {
-     "id": "N105",
+     "id": "N109",
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
      "status": "frozen_unscored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "0_1000",
+     "era_label": "0\u20131000 CE (1st Millennium)",
+     "period_detail": "7th\u20138th centuries CE",
+     "script": "Coptic",
+     "languages": "Coptic",
+     "kind": "Handwritten documentary letters on pottery",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 25,
+     "countries": [
+      "EG"
+     ],
+     "place": "Western Thebes, Egypt",
+     "place_precision": "regional_anchor",
+     "place_basis": "Boud\u2019hors dates the Gurna objects by the assemblage at the hermitage MMA 1152 on the West Bank. Luxor anchors the Theban region.",
+     "lon": 32.6396,
+     "lat": 25.6872,
+     "x": 562.66,
+     "y": 170.22,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Twenty-five photographed ostraca with scholarly Coptic transcriptions.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://cejsh.icm.edu.pl/cejsh/element/bwmeta1.element.desklight-f58bdf5d-1944-4ace-83ac-a6ae799a2f86/c/Boud_hors_JJP_47.pdf"
+      }
+     ],
+     "licences": [
+      "Journal edition; Dariusz D\u0105bkowski photographs published courtesy of the PCMA Archive. Private research use; no redistribution."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N105",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "scored",
      "region": "mena",
      "region_label": "Middle East & North Africa",
      "era": "0_1000",
@@ -138373,16 +138513,40 @@
      "x": 562.66,
      "y": 170.22,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 4.6,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 4.6,
+      "answered_pages": 22,
+      "refused_pages": 0,
+      "pages_scored": 22,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 4.6,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 4.6,
+        "answered_pages": 22,
+        "refused_pages": 0,
+        "pages_scored": 22,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Twenty-two dated 3rd\u20137th century CE (201\u2013695 CE, 0\u20131000 CE) Late Roman & Byzantine documentary Greek ceramic ostraca (154 lines, 3,268 chars; 1,762\u20134,047 \u00d7 1,427\u20134,203 px full-res museum photographs from Thebes/Diospolis/Memnoneia, Arsinoites/Fayum, and Egypt, held in Berlin) from Staatliche Museen zu Berlin \u2014 Berliner Papyrusdatenbank (Berlpap) paired with DDbDP EpiDoc XML transcriptions (papyri/idp.data, CC BY 3.0) using deterministic Leiden stripping. Extends the documentary Greek ostraca sequence after Hellenistic/Ptolemaic N93 (3rd\u20131st c. BCE) and Roman-period N97 (1st\u20132nd c. CE), strictly disjoint from all 231 existing TM IDs. Clean of CHURRO-DS cbeaba69 (0/99,491 SHA-256, 0/87 passage, 0/51,480 heldout perceptual matches, 0 borderline).",
      "source_links": [
       {
@@ -139984,16 +140148,16 @@
     }
    ],
    "summary": {
-    "captured_strata": 194,
-    "captured_pages": 6836,
+    "captured_strata": 195,
+    "captured_pages": 6861,
     "frozen_pages": 895,
-    "extension_pages": 5946,
-    "total_pages": 6841,
+    "extension_pages": 5971,
+    "total_pages": 6866,
     "local_ready": 61,
     "open_ready": 19,
-    "cloud_leads": 52,
-    "both_struggle": 46,
-    "awaiting_local": 6,
+    "cloud_leads": 53,
+    "both_struggle": 47,
+    "awaiting_local": 5,
     "awaiting_cloud": 0
    }
   },
@@ -140043,13 +140207,13 @@
     }
    },
    "totals": {
-    "live_strata": 191,
+    "live_strata": 192,
     "base_strata": 15,
-    "ext_strata": 176,
+    "ext_strata": 177,
     "gemini_scored": 163,
     "codex_sol_scored": 51,
     "claude_scored": 0,
-    "local_any_scored": 157
+    "local_any_scored": 159
    },
    "tier1": {
     "summary": {
@@ -140062,7 +140226,7 @@
      "1.b": {
       "total": 21,
       "complete": 0,
-      "covered_slots": 30,
+      "covered_slots": 31,
       "total_slots": 108
      }
     },
@@ -141016,12 +141180,12 @@
           "gemini_nes": 0.8749,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 0,
+          "local_readers": 1,
           "best_cloud_nes": 0.8749,
           "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-          "best_local_nes": null,
-          "best_local_reader": null,
-          "verdict": "awaiting_local"
+          "best_local_nes": 0.3505,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "verdict": "cloud_leads"
          }
         ],
         "lead": "HTR-United (CREMMA Medieval / Catmus) / Gallica + TEI editions",
@@ -141091,7 +141255,7 @@
       "codex_sol_scored": 1,
       "claude_scored": 0,
       "cloud_scored": 9,
-      "local_scored": 8,
+      "local_scored": 9,
       "best_gemini_nes": 0.9838,
       "best_cloud_nes": 0.9881,
       "best_local_nes": 0.9899
@@ -146980,10 +147144,10 @@
       "regions": [
        "North Africa"
       ],
-      "headroom_note": "Both print (N26 0.799) and parchment MS (N50 0.781) are covered!",
-      "material_strategy": "Both Type (N26, caveat retained) and Handwriting (N50) are covered for Sahidic Coptic. Complete for Jan 15.",
-      "covered_slots": 2,
-      "open_slots": 2,
+      "headroom_note": "Print and literary parchment have scores. Documentary pottery awaits scoring.",
+      "material_strategy": "Coptic print (N26), Sahidic literary parchment (N50), and documentary pottery handwriting (N109) are covered. Bohairic paper handwriting remains open.",
+      "covered_slots": 3,
+      "open_slots": 1,
       "total_slots": 4,
       "complete": false,
       "slots": [
@@ -147052,12 +147216,27 @@
         "format_note": "papyrus / ostracon",
         "script": "Copt",
         "period": "550\u2013850 CE",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N109",
+          "origin": "ext",
+          "pages": 25,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
         "lead": "Papyri.info / \u00d6NB / Bodleian / Brussels Coptic Database",
-        "notes": "Cursive documentary Coptic distinct from formal Sahidic parchment bookhand (N50)."
+        "notes": "N109 contains 25 original-script Coptic letters on seventh- and eighth-century pottery."
        },
        {
         "slot_id": "cop-hw-bohairic-paper",
@@ -147074,8 +147253,8 @@
         "notes": "Distinct Bohairic dialect and later paper hand (often with parallel Arabic)."
        }
       ],
-      "strata_count": 2,
-      "pages_total": 63,
+      "strata_count": 3,
+      "pages_total": 88,
       "gemini_scored": 2,
       "codex_sol_scored": 1,
       "claude_scored": 0,
@@ -147345,7 +147524,7 @@
       "codex_sol_scored": 1,
       "claude_scored": 0,
       "cloud_scored": 9,
-      "local_scored": 8,
+      "local_scored": 9,
       "best_cloud_nes": 0.9881,
       "best_local_nes": 0.9899
      },
@@ -151385,6 +151564,12 @@
      "country": "Finland",
      "slot_id": "t2-un-fi-hw-early-modern",
      "modality": "handwriting"
+    },
+    "N109": {
+     "tier": "1.b",
+     "language_id": "cop",
+     "language_name": "Coptic",
+     "slot_id": "cop-hw-doc-papyri"
     }
    }
   }
