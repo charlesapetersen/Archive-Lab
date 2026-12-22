@@ -4251,7 +4251,7 @@
         "regions": [
           "North Africa"
         ],
-        "material_strategy": "Coptic print (N26), Sahidic literary parchment (N50), and documentary pottery handwriting (N109) are covered. Bohairic paper handwriting remains open.",
+        "material_strategy": "Coptic print (N26), Sahidic literary parchment (N50), and documentary handwriting on pottery (N109) and papyrus (N112) are covered. Bohairic paper handwriting remains open.",
         "slots": [
           {
             "slot_id": "cop-type-print",
@@ -4289,11 +4289,12 @@
             "script": "Copt",
             "period": "550–850 CE",
             "strata": [
-              "N109"
+              "N109",
+              "N112"
             ],
             "status_hint": "covered",
             "lead": "Papyri.info / ÖNB / Bodleian / Brussels Coptic Database",
-            "notes": "N109 contains 25 original-script Coptic letters on seventh- and eighth-century pottery."
+            "notes": "N109 contains 25 original-script Coptic letters on seventh- and eighth-century pottery. N112 adds 21 seventh- and eighth-century documentary papyri."
           },
           {
             "slot_id": "cop-hw-bohairic-paper",
@@ -4308,7 +4309,7 @@
             "notes": "Distinct Bohairic dialect and later paper hand (often with parallel Arabic)."
           }
         ],
-        "headroom_note": "Print and literary parchment have scores. Documentary pottery awaits scoring."
+        "headroom_note": "Print and literary parchment have scores. Documentary pottery and papyrus await scoring."
       },
       {
         "id": "th",
@@ -6812,6 +6813,15 @@
       "language_id": "cop",
       "language_name": "Coptic",
       "slot_id": "cop-hw-doc-papyri"
+    },
+    "N112": {
+      "tier": "1.b",
+      "language_id": "cop",
+      "language_name": "Coptic",
+      "region": "North Africa",
+      "country": "Egypt",
+      "slot_id": "cop-hw-doc-papyri",
+      "modality": "handwriting"
     },
     "N110": {
       "tier": "2",

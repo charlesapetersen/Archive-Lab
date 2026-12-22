@@ -1,0 +1,130 @@
+{
+  "stratum": "N112",
+  "draw_sha256": "e6e15748e80069344181d8a9e98294b582d44cc29762d339233b901330c3230e",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 97,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 16,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "impact",
+      "impact/00664372"
+    ],
+    [
+      "test-00000-of-00003",
+      "impact",
+      "impact/00664000"
+    ],
+    [
+      "test-00000-of-00003",
+      "slovensky",
+      "slovensky/2386879_0205_70957998"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663186"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663194"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663349"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663383"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663643"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663938"
+    ],
+    [
+      "train-00001-of-00101",
+      "impact",
+      "impact/00663981"
+    ],
+    [
+      "train-00001-of-00101",
+      "impact",
+      "impact/00664293"
+    ],
+    [
+      "train-00001-of-00101",
+      "impact",
+      "impact/00664356"
+    ],
+    [
+      "train-00003-of-00101",
+      "slovensky",
+      "slovensky/2386879_0149_70957931"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_296"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4073"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_6440"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 210,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 49140,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 2791.41,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "coptic_language_records": 0,
+  "script_regex_records": 0
+}

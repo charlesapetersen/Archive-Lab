@@ -4538,3 +4538,16 @@ Reader scores are pending.
 ### L77 — Early modern English petitions (1646–1674)
 
 Twenty original archive JPEGs from separate handwritten English welfare petitions. Civil War Petitions pairs the archive photographs with individually transcribed, project-manager-reviewed original-spelling text. The pinned publisher HTML identifies the archive and shelfmark and links its photograph directly. The extractor preserves surface spelling and punctuation and removes explicitly bracketed interior alphabetic expansions. Scans and ground truth remain sealed. The slice record documents reprint checks, CHURRO-DS results and precautions for specialist scores.
+
+## N112 — Coptic documentary papyri from Bawit, seventh–eighth centuries CE
+
+Twenty-one papyrus faces from Sarah J. Clackson's 2008 scholarly edition
+[It Is Our Father Who Writes](https://doi.org/10.3998/mpub.9749755)
+paired by edition number, photograph label, object inventory and Trismegistos
+identifier with original-script EpiDoc at a pinned Papyri.info revision.
+The draw covers orders, receipts and several letters. The publisher plates
+retain some damage and faded ink. Reproducible image crops and the deterministic
+Leiden conventions are documented in the
+[Bawit freeze record](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-africa-north-sahel-bawit-clackson.md).
+The [pinned CHURRO audit](n112-bawit-clackson-churro-audit.json) covers the draw.
+Reader scores are pending.
