@@ -58882,6 +58882,27 @@ true,
 },
 {
 "stratum":"L68",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":33,
+"with_text":33,
+"nes":0.7534005926753875,
+"word_f1":0.4363906156775688,
+"chars_read":38329,
+"truth_chars":38806,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.7082636791916815,
+0.7902918676133855
+],
+"word_f1_ci95":[
+0.4095941953824389,
+0.4636617831218934
+]
+},
+{
+"stratum":"L68",
 "reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
 "setting":"Panel prompt (matched to GPT-6.2 Sol), low effort",
 "pages":33,
@@ -112424,7 +112445,18 @@ true,
 "completion":1.0,
 "metric":"strict"
 },
-"best_app_local":null,
+"best_app_local":{
+"nes":75.34,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":75.34,
+"answered_pages":33,
+"refused_pages":0,
+"pages_scored":33,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -112454,6 +112486,18 @@ true,
 }
 ],
 "local":[
+{
+"nes":75.34,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":75.34,
+"answered_pages":33,
+"refused_pages":0,
+"pages_scored":33,
+"completion":1.0,
+"metric":"strict"
+},
 {
 "nes":83.5,
 "reader":"PaddleOCR-VL-1.6 (Colab T4 High-RAM)",
@@ -143901,7 +143945,7 @@ true,
 "gemini_nes":0.9085,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.9085,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
 "best_local_nes":0.835,
