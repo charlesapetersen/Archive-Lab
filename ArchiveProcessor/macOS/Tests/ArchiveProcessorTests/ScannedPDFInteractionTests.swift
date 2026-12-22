@@ -369,6 +369,9 @@ final class ScannedPDFInteractionTests: XCTestCase {
     /// S-392: Stop Processing answers while the sheet up is the run's own question, and stands down under any other
     /// sheet or alert, while a field is edited, when this mode is hidden, or with nothing running.
     func testStopProcessingAnswersOverTheRunsOwnQuestionOnly() {
+        XCTAssertFalse(ScannedPDFStopPolicy.answersStop(
+            isActive: true, isRunning: true, runQuestionIsUp: true, isEditingText: true, sheetIsUp: true),
+            "An active text editor takes precedence over a waiting run question.")
         typealias P = ScannedPDFStopPolicy
         XCTAssertTrue(P.answersStop(isActive: true, isRunning: true, runQuestionIsUp: false, isEditingText: false, sheetIsUp: false))
         XCTAssertTrue(P.answersStop(isActive: true, isRunning: true, runQuestionIsUp: true, isEditingText: false, sheetIsUp: true),

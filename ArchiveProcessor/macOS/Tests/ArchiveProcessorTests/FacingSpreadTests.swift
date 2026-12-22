@@ -119,6 +119,9 @@ final class FacingSpreadTests: XCTestCase {
     }
 
     func testProcessFilesStopPolicyTable() {
+        XCTAssertFalse(ProcessFilesStopPolicy.answersStop(
+            isActive: true, canStop: true, runQuestionIsUp: true, isEditingText: true, sheetIsUp: true),
+            "An active text editor takes precedence over a waiting run question.")
         XCTAssertTrue(ProcessFilesStopPolicy.answersStop(
             isActive: true, canStop: true, runQuestionIsUp: false, isEditingText: false, sheetIsUp: false))
         XCTAssertFalse(ProcessFilesStopPolicy.answersStop(

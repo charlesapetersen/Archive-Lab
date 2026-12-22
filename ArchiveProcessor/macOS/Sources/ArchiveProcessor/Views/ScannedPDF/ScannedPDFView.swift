@@ -131,6 +131,7 @@ struct ScannedPDFView: View {
             processor.start(settings: settings)
         }
         .onReceive(NotificationCenter.default.publisher(for: .stopProcessingRequested)) { _ in
+            guard !runQuestionIsUp || SheetGuard.canStopRunQuestion(in: attentionGate.hostWindow) else { return }
             guard ScannedPDFStopPolicy.answersStop(
                 isActive: isActive, isRunning: processor.isRunning, runQuestionIsUp: runQuestionIsUp,
                 isEditingText: TextEditingGuard.isEditingText, sheetIsUp: SheetGuard.sheetIsUp)
@@ -189,7 +190,7 @@ struct ScannedPDFView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("ap.scannedPDF.view")
-        .background(ScannedPDFHostWindowReader { window in attentionGate.hostWindow = window })
+        .background(ProcessingHostWindowReader { window in attentionGate.hostWindow = window })
         .onAppear {
             keyed = ScannedPDFReaderSection.keyedProviders()
             attentionGate.setActive(isActive)
@@ -820,21 +821,5 @@ struct ScannedPDFView: View {
                 lockedJobIDs.formUnion(newlyLocked)
             }
         }
-    }
-}
-
-/// Captures the hosting `NSWindow` so `ScannedPDFAttentionGate` checks this window's own sheet state and ignores
-/// sheet/key notifications from secondary windows (Settings, Tools, Tags, etc.).
-private struct ScannedPDFHostWindowReader: NSViewRepresentable {
-    let onWindow: (NSWindow?) -> Void
-
-    func makeNSView(context: Context) -> NSView {
-        let view = NSView()
-        DispatchQueue.main.async { onWindow(view.window) }
-        return view
-    }
-
-    func updateNSView(_ nsView: NSView, context: Context) {
-        if let window = nsView.window { onWindow(window) }
     }
 }

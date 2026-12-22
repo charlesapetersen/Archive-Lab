@@ -213,6 +213,20 @@ final class FacingSpreadUITests: XCTestCase {
         assertStopped("menu")
         takeShot(app, name: "s393-2-stopped-recovery", in: root)
 
+        openReview("Settings in front of the review")
+        let settings = app.showSettingsWindow()
+        XCTAssertTrue(settings.exists, app.debugDescription)
+        settings.typeKey(".", modifierFlags: .command)
+        app.menuBars.menuBarItems["Processing"].click()
+        XCTAssertTrue(stopItem.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(stopItem.isEnabled, app.debugDescription)
+        stopItem.click()
+        settings.typeKey("w", modifierFlags: .command)
+        XCTAssertTrue(settings.waitForNonExistence(timeout: 5), app.debugDescription)
+        XCTAssertFalse(review.waitForNonExistence(timeout: 2), "Stop in Settings must leave the run question open.")
+        app.typeKey(".", modifierFlags: .command)
+        assertStopped("back in the run window")
+
         // 5. Keep Whole is still its own choice: it closes the review and reads the photo whole.
         openReview("Keep Whole")
         app.buttons["ap.spread.keep"].click()

@@ -4692,9 +4692,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/ScannedPDF/ScannedPDFPromptSlot.swift` `ScannedPDFStopPolicy.answersStop` (`L97–103`); `Views/ScannedPDF/ScannedPDFView.swift` `answeringMenuCommands(_:)` (`L133–139`); `Views/ProcessFilesStopPolicy.swift` `ProcessFilesStopPolicy.answersStop` (`L5–11`); `Views/OCRView.swift` `.stopProcessingRequested` handler (`L873–883`). Introduced by `a7c4a98e1` (`W40.fix-proc-scanned-spread-stop`) and `efa710acf` (`W40.verify-proc-files-spread-stop`).
 - **Would confirm it:** call `ScannedPDFStopPolicy.answersStop` / `ProcessFilesStopPolicy.answersStop` with `isActive: true, isRunning/canStop: true, runQuestionIsUp: true, isEditingText: true` (or with another window key / an app-modal panel up) and observe it returns `true` instead of standing down.
 - **Would clear it:** require `!isEditingText` even when `runQuestionIsUp == true` (Stop in the facing-page / selectable-text / spending sheets never needs to override an active text-field editor), and gate `runQuestionIsUp` on the key window belonging to that workspace's host window or its attached sheet with `NSApp.modalWindow == nil` (mirroring `ScannedPDFAttentionGate.isHostWindowBlocked`).
-- **Status:** `open` · queued as `W49.proc-s396-verify`.
+- **Status:** Fixed · W49.proc-s396-verify.
 - **History:**
   - 2026-12-20 W49.proc-arch-review — raised.
+  - 2026-12-21 W49.proc-s396-verify (Codex gpt-6.2-sol, independent of the Gemini Neon finding) — The Stop menu dismissed both facing-page questions from Settings on c65597b2d, and both text-editor regression checks failed before the patch. Both off-screen journeys now keep the question open from Settings and stop the run from its own window.
 
 ### S-397 · `ManagedSpecialist.segmenter` still advertises download on `< 16 GB` Macs after `c48eaed6d` set `memoryCeilingGB = 0`, throwing an unmapped `Failure.tooLarge` error
 

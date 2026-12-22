@@ -2,6 +2,10 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-21) — Stop Processing follows the waiting run’s window
+
+- From Settings or an app-modal panel, Stop Processing leaves a waiting run alone. Its own question can still take Stop from the menu or keyboard while it has focus and you are outside a text editor. (accepted: fixed by W49.proc-s396-verify)
+
 ## FIXED (2026-12-21) — Local-model settings on Macs with less than 16 GB of memory
 
 - Models explains the 16 GB memory requirement for the document-break download. Automatic tagging with a Local Agent skips the on-Mac item-field models on smaller Macs. An explicitly configured local server can still supply the models. (accepted: fixed by W49.proc-s397-verify)

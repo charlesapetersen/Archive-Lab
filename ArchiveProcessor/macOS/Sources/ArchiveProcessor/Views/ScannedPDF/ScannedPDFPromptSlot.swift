@@ -97,8 +97,8 @@ enum ScannedPDFSetupWizardPolicy {
 enum ScannedPDFStopPolicy {
     static func answersStop(isActive: Bool, isRunning: Bool, runQuestionIsUp: Bool,
                             isEditingText: Bool, sheetIsUp: Bool) -> Bool {
-        guard isActive, isRunning else { return false }
-        return runQuestionIsUp || (!isEditingText && !sheetIsUp)
+        guard isActive, isRunning, !isEditingText else { return false }
+        return runQuestionIsUp || !sheetIsUp
     }
 }
 

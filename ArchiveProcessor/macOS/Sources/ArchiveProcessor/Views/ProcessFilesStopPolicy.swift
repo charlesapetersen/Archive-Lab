@@ -5,7 +5,7 @@
 enum ProcessFilesStopPolicy {
     static func answersStop(isActive: Bool, canStop: Bool, runQuestionIsUp: Bool,
                             isEditingText: Bool, sheetIsUp: Bool) -> Bool {
-        guard isActive, canStop else { return false }
-        return runQuestionIsUp || (!isEditingText && !sheetIsUp)
+        guard isActive, canStop, !isEditingText else { return false }
+        return runQuestionIsUp || !sheetIsUp
     }
 }

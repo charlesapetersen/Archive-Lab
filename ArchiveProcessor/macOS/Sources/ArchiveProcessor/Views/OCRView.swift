@@ -166,6 +166,7 @@ struct OCRView: View {
     @AppStorage(DefaultsKeys.ocrPageKindRouting) private var ocrPageKindRouting: Bool = false
     /// W41.app-page-kind — each dropped image's kind and the reader it chose.
     @StateObject private var pageKinds = PageKindStore()
+    @StateObject private var stopHostWindow = ProcessingHostWindow()
     /// W41.app-institutional-compute — the institutional-computing bulk folder the next run takes text from; chosen per run.
     @State private var institutionalComputeImport: InstitutionalComputeImport?
 
@@ -870,11 +871,14 @@ struct OCRView: View {
         // The two panels take no keystroke from a field, so only Stop stands down while one is edited (there
         // ⌘. ends the editing). Stop also acts while the sheet up is this run's own facing-page review
         // (`ProcessFilesStopPolicy`, S-393).
+        .background(ProcessingHostWindowReader { stopHostWindow.window = $0 })
         .onReceive(NotificationCenter.default.publisher(for: .stopProcessingRequested)) { _ in
+            let runQuestionIsUp = processor.facingSpreadProposal != nil
+            guard !runQuestionIsUp || SheetGuard.canStopRunQuestion(in: stopHostWindow.window) else { return }
             guard ProcessFilesStopPolicy.answersStop(
                 isActive: isActive,
                 canStop: processor.isProcessing || isInReviewMode || isReviewWindowOpen,
-                runQuestionIsUp: processor.facingSpreadProposal != nil,
+                runQuestionIsUp: runQuestionIsUp,
                 isEditingText: TextEditingGuard.isEditingText,
                 sheetIsUp: SheetGuard.sheetIsUp)
             else { return }

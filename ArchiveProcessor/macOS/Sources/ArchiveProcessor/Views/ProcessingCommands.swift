@@ -62,6 +62,45 @@ enum SheetGuard {
     @MainActor static var sheetIsUp: Bool {
         NSApp.modalWindow != nil || NSApp.keyWindow?.attachedSheet != nil || NSApp.keyWindow?.isSheet == true
     }
+
+    /// Only the workspace's own window or its attached question sheet can take Stop while that run waits.
+    @MainActor static func canStopRunQuestion(in hostWindow: NSWindow?) -> Bool {
+        guard NSApp.modalWindow == nil, let hostWindow, let keyWindow = NSApp.keyWindow else { return false }
+        let sheet = hostWindow.attachedSheet
+        guard sheet?.attachedSheet == nil else { return false }
+        return keyWindow === hostWindow || keyWindow === sheet
+    }
+}
+
+/// Gives a workspace the window that actually hosts its view.
+struct ProcessingHostWindowReader: NSViewRepresentable {
+    let onWindow: (NSWindow?) -> Void
+
+    func makeNSView(context: Context) -> NSView { WindowProbe(onWindow: onWindow) }
+
+    func updateNSView(_ nsView: NSView, context: Context) {}
+
+    private final class WindowProbe: NSView {
+        let onWindow: (NSWindow?) -> Void
+
+        init(onWindow: @escaping (NSWindow?) -> Void) {
+            self.onWindow = onWindow
+            super.init(frame: .zero)
+        }
+
+        @available(*, unavailable)
+        required init?(coder: NSCoder) { fatalError() }
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            onWindow(window)
+        }
+    }
+}
+
+/// Holds a non-owning reference to the Process Files window.
+final class ProcessingHostWindow: ObservableObject {
+    weak var window: NSWindow?
 }
 
 enum ProviderCycler {
