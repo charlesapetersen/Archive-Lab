@@ -2,6 +2,10 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-21) — Colab Transformers OCR pack manifest
+
+- The Transformers/PEFT OCR runner now reads the same page IDs and hashes emitted by the extension pack builder. It checks the hash before transcribing and uses it to find matching results on resume. (accepted: fixed by W52.bench-lang-script-expand)
+
 ## FIXED (2026-12-21) — Language advice in Setup and Processing
 
 - Language guidance follows the examples and pilots available in Processor. Routine English and German choices stay quiet. Setup and Advanced Batch show one pilot note when it applies, and Processing shows the note with Apple Vision selected. (accepted: fixed by W49.proc-s401-verify)

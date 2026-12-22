@@ -1,0 +1,17 @@
+[
+  {
+    "key": "bdrc-tibetan-ocr",
+    "model": "BDRC/tibetan-ocr",
+    "ref": "50506eb6d8ed8738df86b448f6f6cdc688de29ea",
+    "expected_sha": "50506eb6d8ed8738df86b448f6f6cdc688de29ea",
+    "licence": "Apache-2.0",
+    "adapter": "transformers",
+    "prompt": "Extract all Tibetan text. Preserve line breaks.",
+    "max_new_tokens": 4096,
+    "sequential_image_positions": true,
+    "reduce": "plain",
+    "pilot_min_ok": 3,
+    "pip": ["transformers==5.15.0", "torchvision", "accelerate", "huggingface_hub", "pillow"],
+    "card": "https://huggingface.co/BDRC/tibetan-ocr"
+  }
+]

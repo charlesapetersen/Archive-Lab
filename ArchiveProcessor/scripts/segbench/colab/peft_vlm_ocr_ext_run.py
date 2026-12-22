@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Self-contained PEFT LoRA VLM OCR runner for `peft-vlm-ocr-ext` Colab packs (W52.bench-lang-script-expand).
+"""Self-contained Transformers and PEFT VLM OCR runner for `peft-vlm-ocr-ext` Colab packs (W52.bench-lang-script-expand).
 
 Loads a pinned Hugging Face vision-language base model (e.g. `Qwen/Qwen3-VL-2B-Instruct`)
 with a pinned PEFT LoRA adapter (e.g. `OmgItsAmmer/urdu-nastaliq-ocr-qwen3vl-2b-GGUF`,
 subfolder `lora-adapter`) without vLLM, writing `<slug>.json` and `status.json` in the
-exact schema expected by `ext_colab_score.py`.
+exact schema expected by `ext_colab_score.py`. Also loads pinned full checkpoints
+with the `transformers` adapter.
 
 Usage:
   peft_vlm_ocr_ext_run.py --pack /path/to/pack --out /path/to/results
@@ -17,6 +18,7 @@ import importlib.metadata
 import json
 import sys
 import time
+from functools import partial
 from pathlib import Path
 from typing import Any, Callable
 
@@ -34,6 +36,8 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def slug_for_row(row: dict[str, Any]) -> str:
+    if row.get("id"):
+        return str(row["id"])
     if row.get("slug"):
         return str(row["slug"])
     return f"{row['stratum']}-{row['page_id']}"
@@ -46,11 +50,30 @@ def _installed_version(pkg: str) -> str | None:
         return None
 
 
-def _default_model_factory(entry: dict[str, Any]) -> tuple[Any, Any, str, str]:
+def _default_model_factory(entry: dict[str, Any]) -> tuple[Any, Any, str, str | None]:
     import torch  # noqa: PLC0415
     from huggingface_hub import snapshot_download  # noqa: PLC0415
-    from peft import PeftModel  # noqa: PLC0415
     from transformers import AutoModelForImageTextToText, AutoProcessor  # noqa: PLC0415
+
+    device_map = "auto" if torch.cuda.is_available() else None
+    if not torch.cuda.is_available():
+        dtype = torch.float32
+    elif torch.cuda.is_bf16_supported():
+        dtype = torch.bfloat16
+    else:
+        dtype = torch.float16
+
+    if entry.get("adapter") == "transformers":
+        revision = entry["ref"]
+        local_dir = snapshot_download(repo_id=entry["model"], revision=revision)
+        processor = AutoProcessor.from_pretrained(local_dir)
+        model = AutoModelForImageTextToText.from_pretrained(
+            local_dir, dtype=dtype, device_map=device_map,
+        )
+        model.eval()
+        return model, processor, revision, None
+
+    from peft import PeftModel  # noqa: PLC0415
 
     base_model_id = str(entry["base_model"])
     base_rev = str(entry["base_ref"])
@@ -71,15 +94,11 @@ def _default_model_factory(entry: dict[str, Any]) -> tuple[Any, Any, str, str]:
     if not adapter_dir.is_dir():
         raise FileNotFoundError(f"Adapter directory not found: {adapter_dir}")
 
-    dtype = torch.bfloat16 if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16
-    if not torch.cuda.is_available():
-        dtype = torch.float32
-
     processor = AutoProcessor.from_pretrained(base_dir)
     base_model = AutoModelForImageTextToText.from_pretrained(
         base_dir,
         torch_dtype=dtype,
-        device_map="auto" if torch.cuda.is_available() else None,
+        device_map=device_map,
     )
     model = PeftModel.from_pretrained(base_model, str(adapter_dir))
     model = model.merge_and_unload()
@@ -104,6 +123,8 @@ def _default_generate(
     image: Any,
     prompt: str,
     max_new_tokens: int,
+    *,
+    sequential_image_positions: bool = False,
 ) -> tuple[str, int, str]:
     import torch  # noqa: PLC0415
 
@@ -120,6 +141,9 @@ def _default_generate(
     inputs = processor(text=[text], images=[image], padding=True, return_tensors="pt")
     device = next(model.parameters()).device
     inputs = {k: v.to(device) if hasattr(v, "to") else v for k, v in inputs.items()}
+    if sequential_image_positions:
+        # Yigdzin was trained with sequential positions for image tokens.
+        inputs["mm_token_type_ids"] = torch.zeros_like(inputs["input_ids"])
     in_len = int(inputs["input_ids"].shape[1])
 
     with torch.inference_mode():
@@ -138,7 +162,7 @@ def _default_generate(
 def _build_status(
     entry: dict[str, Any],
     adapter_rev: str,
-    base_rev: str,
+    base_rev: str | None,
     state: str,
     *,
     load_s: float,
@@ -157,7 +181,7 @@ def _build_status(
         "settings": {
             "model": entry["model"],
             "revision": adapter_rev,
-            "base_model": entry["base_model"],
+            "base_model": entry.get("base_model"),
             "base_revision": base_rev,
             "adapter": entry.get("adapter") or "peft-vlm",
             "adapter_subfolder": entry.get("adapter_subfolder") or "",
@@ -176,6 +200,8 @@ def _build_status(
             },
         },
     }
+    if entry.get("sequential_image_positions"):
+        payload["settings"]["image_token_positions"] = "sequential"
     if terminal is not None:
         payload["terminal"] = terminal
     if detail:
@@ -201,9 +227,9 @@ def _run_page(
     generate_fn: Callable[[Any, Any, Any, str, int], tuple[str, int, str]],
 ) -> dict[str, Any]:
     sl = slug_for_row(row)
-    expected_sha = str(row.get("image_sha256") or "")
+    expected_sha = str(row.get("sha256") or row["image_sha256"])
     actual_sha = sha256_file(img_path)
-    if expected_sha and actual_sha != expected_sha:
+    if actual_sha != expected_sha:
         raise ValueError(f"Image SHA-256 mismatch for {sl}: expected {expected_sha}, got {actual_sha}")
 
     prompt = str(entry.get("prompt") or "")
@@ -226,7 +252,7 @@ def _run_page(
     rec: dict[str, Any] = {
         "slug": sl,
         "stratum": row["stratum"],
-        "page_id": row["page_id"],
+        "page_id": row.get("page_id") or sl.partition("__")[2] or sl,
         "sha256": actual_sha,
         "status": status,
         "raw": raw,
@@ -244,15 +270,20 @@ def run_candidate(
     out_dir: Path,
     entry: dict[str, Any],
     *,
-    model_factory: Callable[[dict[str, Any]], tuple[Any, Any, str, str]] = _default_model_factory,
+    model_factory: Callable[[dict[str, Any]], tuple[Any, Any, str, str | None]] = _default_model_factory,
     image_loader: Callable[[Path, int], Any] = _default_image_loader,
-    generate_fn: Callable[[Any, Any, Any, str, int], tuple[str, int, str]] = _default_generate,
+    generate_fn: Callable[[Any, Any, Any, str, int], tuple[str, int, str]] | None = None,
 ) -> dict[str, Any]:
     key = entry["key"]
     manifest_rows = load_jsonl(pack_dir / "ext_manifest.jsonl")
     pilot_path = pack_dir / "pilot3.jsonl"
     pilot_rows = load_jsonl(pilot_path) if pilot_path.is_file() else manifest_rows[:3]
     pilot_min_ok = int(entry.get("pilot_min_ok", 1))
+    if generate_fn is None:
+        generate_fn = partial(
+            _default_generate,
+            sequential_image_positions=bool(entry.get("sequential_image_positions")),
+        )
 
     cand_dir = out_dir / "ext" / key
     res_dir = cand_dir / "results" / "ocr" / key
@@ -272,7 +303,7 @@ def run_candidate(
         pfile = pilot_dir / f"{sl}.json"
         if pfile.is_file():
             existing = json.loads(pfile.read_text(encoding="utf-8"))
-            if existing.get("sha256") == row.get("image_sha256"):
+            if existing.get("sha256") == (row.get("sha256") or row["image_sha256"]):
                 if existing.get("status") in ("ok", "cap") and (existing.get("raw") or "").strip():
                     pilot_ok += 1
                 continue
@@ -304,7 +335,7 @@ def run_candidate(
         rfile = res_dir / f"{sl}.json"
         if rfile.is_file():
             existing = json.loads(rfile.read_text(encoding="utf-8"))
-            if existing.get("sha256") == row.get("image_sha256") and existing.get("status") in ("ok", "cap", "error"):
+            if existing.get("sha256") == (row.get("sha256") or row["image_sha256"]) and existing.get("status") in ("ok", "cap", "error"):
                 counts[existing["status"]] = counts.get(existing["status"], 0) + 1
                 continue
         rec = _run_page(row, _resolve_image_path(pack_dir, row), model, processor, entry, image_loader, generate_fn)

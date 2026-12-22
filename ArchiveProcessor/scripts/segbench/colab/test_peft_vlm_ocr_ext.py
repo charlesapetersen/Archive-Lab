@@ -7,6 +7,9 @@ import json
 import sys
 import tempfile
 import unittest
+from contextlib import nullcontext
+from types import SimpleNamespace
+from unittest.mock import MagicMock, Mock, patch
 from pathlib import Path
 
 COLAB_DIR = Path(__file__).resolve().parent
@@ -125,6 +128,68 @@ class TestPeftVlmOcrExt(unittest.TestCase):
             )
             self.assertEqual(status2["state"], "COMPLETED")
             self.assertEqual(calls, [])
+
+    def test_pinned_tibetan_pack_uses_production_manifest(self) -> None:
+        entry, = json.loads((EXT_BATCHES / "bdrc-tibetan-ocr.candidates.json").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pack, rows = _make_pack(root, rows_count=3)
+            built_rows = [
+                {"id": f"tibetan__{r['page_id']}", "image": r["image"],
+                 "sha256": r["image_sha256"], "stratum": "N103"}
+                for r in rows
+            ]
+            for name in ("ext_manifest.jsonl", "pilot3.jsonl"):
+                (pack / name).write_text("".join(json.dumps(r) + "\n" for r in built_rows))
+
+            generate = Mock(return_value=("བོད་སྐད།", 5, "stop"))
+            out = root / "out"
+            with patch.object(runner, "_default_generate", generate):
+                for expected_calls in (6, 0):
+                    generate.reset_mock()
+                    status = runner.run_candidate(
+                        pack, out, entry,
+                        model_factory=lambda e: (object(), object(), e["ref"], None),
+                        image_loader=lambda path, _: path.name,
+                    )
+                    self.assertEqual(status["state"], "COMPLETED")
+                    self.assertEqual(status["terminal"], 3)
+                    self.assertEqual(status["settings"]["image_token_positions"], "sequential")
+                    self.assertEqual(generate.call_count, expected_calls)
+                    if expected_calls:
+                        self.assertTrue(generate.call_args.kwargs["sequential_image_positions"])
+
+            key = entry["key"]
+            result_dir = out / "ext" / key / "results" / "ocr" / key
+            for row in built_rows:
+                result = json.loads((result_dir / f"{row['id']}.json").read_text())
+                self.assertEqual(result["sha256"], row["sha256"])
+                self.assertEqual(result["stratum"], "N103")
+
+    def test_sequential_image_positions_replace_processor_mask(self) -> None:
+        input_ids = Mock()
+        input_ids.to.return_value = input_ids
+        input_ids.shape = (1, 4)
+        old_mask = Mock()
+        zero_mask = object()
+        torch = SimpleNamespace(zeros_like=Mock(return_value=zero_mask), inference_mode=nullcontext)
+        model = Mock()
+        model.parameters.return_value = iter([SimpleNamespace(device="cuda")])
+        output_ids = Mock()
+        output_ids.shape = (1, 2)
+        model_output = MagicMock()
+        model_output.__getitem__.return_value = output_ids
+        model.generate.return_value = model_output
+        processor = Mock(return_value={"input_ids": input_ids, "mm_token_type_ids": old_mask})
+        processor.batch_decode.return_value = ["བོད"]
+
+        with patch.dict(sys.modules, {"torch": torch}):
+            result = runner._default_generate(
+                model, processor, object(), "extract", 4096, sequential_image_positions=True,
+            )
+        self.assertEqual(result, ("བོད", 2, "stop"))
+        torch.zeros_like.assert_called_once_with(input_ids)
+        self.assertIs(model.generate.call_args.kwargs["mm_token_type_ids"], zero_mask)
 
     def test_pilot_gate_fails_fast(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
