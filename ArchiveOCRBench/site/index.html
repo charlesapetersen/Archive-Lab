@@ -566,6 +566,11 @@ footer p { font-size: 13px; }
     <div class="tbl"><table><thead><tr><th>Reader</th><th>Arm</th><th>NES %</th><th>Answered</th><th>Δ whole (points)</th><th>Δ whole, order-free (bowF1, 95% interval)</th><th>Failed / crops</th><th>Order edit (n)</th></tr></thead><tbody id="regions-rows"></tbody></table></div>
     <p class="note" id="regions-note"></p>
     <details><summary>LightOnOCR's table gap: formatting diagnostic</summary><p class="note" id="regions-markup"></p></details>
+    <details id="layout-reader-size" hidden><summary>Periodicals and Gemini 3.8 Flash</summary>
+      <p class="note">Each row pairs the same pages. The word score counts words regardless of their order. On the periodicals it preserves accents. The Gemini public samples contain three pages per stratum. The periodical intervals describe the pages of two titles.</p>
+      <div class="tbl"><table><thead><tr><th>Page group</th><th>Reader</th><th>Pages</th><th>Whole page word score</th><th>PP regions word score</th><th>Change in points (95% interval)</th></tr></thead><tbody id="layout-reader-size-rows"></tbody></table></div>
+      <p class="note"><a href="https://github.com/charlesapetersen/Archive-Lab/blob/main/ArchiveProcessor/segbench-results/layout-by-reader-size.md">Measurement card and full paired results</a></p>
+    </details>
   </section>
 
   <section class="panel" id="dewarp" hidden>
@@ -2070,6 +2075,14 @@ const DATA = {
 "prior_ocr_truth":true
 },
 {
+"id":"gemini38-flash-pp-regions",
+"name":"Gemini 3.8 Flash \u00b7 PP-DocLayoutV3 regions (earlier truth)",
+"panel":"cloud",
+"std":16.93,
+"batch":null,
+"prior_ocr_truth":true
+},
+{
 "id":"layout-photo-glm-ocr-yolo_appsort",
 "name":"GLM-OCR \u00b7 DocLayout-YOLO regions, the app's sort (earlier truth)",
 "panel":"farmshare",
@@ -3343,6 +3356,11 @@ const DATA = {
 96,
 96
 ],
+"gemini38-flash-pp-regions":[
+84.48,
+95,
+96
+],
 "layout-photo-glm-ocr-yolo_appsort":[
 74.14,
 84,
@@ -4041,6 +4059,11 @@ const DATA = {
 50,
 50
 ],
+"gemini38-flash-pp-regions":[
+93.11,
+50,
+50
+],
 "layout-photo-glm-ocr-yolo_appsort":[
 93.96,
 50,
@@ -4498,6 +4521,10 @@ const DATA = {
 },
 "regions-qwen3.6-27b-tiles":{
 "std":2.9,
+"batch":null
+},
+"gemini38-flash-pp-regions":{
+"std":14.64,
 "batch":null
 },
 "dewarp-qwen3.6-27b-quad":{
@@ -4965,6 +4992,11 @@ const DATA = {
 28,
 28
 ],
+"gemini38-flash-pp-regions":[
+78.69,
+28,
+28
+],
 "layout-photo-glm-ocr-yolo_appsort":[
 78.2,
 27,
@@ -5422,6 +5454,10 @@ const DATA = {
 },
 "regions-qwen3.6-27b-tiles":{
 "std":3.7,
+"batch":null
+},
+"gemini38-flash-pp-regions":{
+"std":22.7,
 "batch":null
 },
 "dewarp-qwen3.6-27b-quad":{
@@ -5889,6 +5925,11 @@ const DATA = {
 16,
 16
 ],
+"gemini38-flash-pp-regions":[
+69.82,
+15,
+16
+],
 "layout-photo-glm-ocr-yolo_appsort":[
 14.24,
 6,
@@ -6346,6 +6387,10 @@ const DATA = {
 },
 "regions-qwen3.6-27b-tiles":{
 "std":2.89,
+"batch":null
+},
+"gemini38-flash-pp-regions":{
+"std":12.84,
 "batch":null
 },
 "dewarp-qwen3.6-27b-quad":{
@@ -22601,6 +22646,2289 @@ true,
 "latin_pages":80
 }
 ]
+},
+"layout_reader_size":{
+"rows":[
+{
+"route":"gemini-3.7-flash-gw",
+"group":"the 96",
+"arm":"pp-doclayoutv3",
+"n":96,
+"metric":"NewsBench bowF1",
+"whole":0.9826,
+"regions":0.9072,
+"delta":{
+"n":96,
+"delta":-0.0754,
+"p":0.0001,
+"lo":-0.1078,
+"hi":-0.0478
+},
+"strict":{
+"n":96,
+"delta":-0.1189,
+"p":0.0001,
+"lo":-0.1562,
+"hi":-0.085
+},
+"answered":[
+96,
+95
+],
+"reader":"Gemini 3.7 Flash"
+},
+{
+"route":"gemini3.8-flash",
+"group":"the 96",
+"arm":"pp-doclayoutv3",
+"metric":"NewsBench bowF1",
+"n":96,
+"whole":0.9625114810779258,
+"regions":0.9022504492210333,
+"delta":{
+"n":96,
+"delta":-0.06026103185689257,
+"p":0.00019998000199980003,
+"lo":-0.0953210658023691,
+"hi":-0.02600404590494078
+},
+"strict":{
+"n":96,
+"delta":-0.10239610386528401,
+"p":9.999000099990002e-05,
+"lo":-0.1414797196366676,
+"hi":-0.06591287960737609
+},
+"answered":[
+94,
+95
+],
+"reader":"Gemini 3.8 Flash"
+},
+{
+"route":"glm-ocr",
+"group":"the 96",
+"arm":"doclayout_yolo",
+"n":96,
+"metric":"NewsBench bowF1",
+"whole":0.9266,
+"regions":0.7731,
+"delta":{
+"n":96,
+"delta":-0.1535,
+"p":0.0001,
+"lo":-0.2243,
+"hi":-0.0875
+},
+"strict":{
+"n":96,
+"delta":-0.2001,
+"p":0.0001,
+"lo":-0.2728,
+"hi":-0.1325
+},
+"answered":[
+95,
+88
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"glm-ocr",
+"group":"the 96",
+"arm":"pp-doclayoutv3",
+"n":96,
+"metric":"NewsBench bowF1",
+"whole":0.9266,
+"regions":0.8888,
+"delta":{
+"n":96,
+"delta":-0.0379,
+"p":0.0272,
+"lo":-0.0709,
+"hi":-0.0031
+},
+"strict":{
+"n":96,
+"delta":-0.0603,
+"p":0.001,
+"lo":-0.0972,
+"hi":-0.0264
+},
+"answered":[
+95,
+95
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"lightonocr3-4b",
+"group":"the 96",
+"arm":"doclayout_yolo",
+"n":96,
+"metric":"NewsBench bowF1",
+"whole":0.9307,
+"regions":0.7556,
+"delta":{
+"n":96,
+"delta":-0.1751,
+"p":0.0001,
+"lo":-0.2445,
+"hi":-0.1088
+},
+"strict":{
+"n":96,
+"delta":-0.2183,
+"p":0.0001,
+"lo":-0.2901,
+"hi":-0.1511
+},
+"answered":[
+96,
+88
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"lightonocr3-4b",
+"group":"the 96",
+"arm":"pp-doclayoutv3",
+"n":96,
+"metric":"NewsBench bowF1",
+"whole":0.9307,
+"regions":0.8719,
+"delta":{
+"n":96,
+"delta":-0.0588,
+"p":0.0008,
+"lo":-0.0954,
+"hi":-0.0252
+},
+"strict":{
+"n":96,
+"delta":-0.0888,
+"p":0.0001,
+"lo":-0.1282,
+"hi":-0.0517
+},
+"answered":[
+96,
+95
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"the 96",
+"arm":"doclayout_yolo",
+"n":96,
+"metric":"NewsBench bowF1",
+"whole":0.8524,
+"regions":0.7702,
+"delta":{
+"n":96,
+"delta":-0.0821,
+"p":0.0238,
+"lo":-0.1552,
+"hi":-0.0111
+},
+"strict":{
+"n":96,
+"delta":-0.1355,
+"p":0.0006,
+"lo":-0.2128,
+"hi":-0.059
+},
+"answered":[
+86,
+88
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"the 96",
+"arm":"pp-doclayoutv3",
+"n":96,
+"metric":"NewsBench bowF1",
+"whole":0.8524,
+"regions":0.8696,
+"delta":{
+"n":96,
+"delta":0.0173,
+"p":0.4914,
+"lo":-0.0303,
+"hi":0.0676
+},
+"strict":{
+"n":96,
+"delta":-0.0074,
+"p":0.7622,
+"lo":-0.0544,
+"hi":0.0415
+},
+"answered":[
+86,
+95
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"qwen3.6-27b",
+"group":"the 96",
+"arm":"doclayout_yolo",
+"n":96,
+"metric":"NewsBench bowF1",
+"whole":0.9664,
+"regions":0.782,
+"delta":{
+"n":96,
+"delta":-0.1843,
+"p":0.0001,
+"lo":-0.2539,
+"hi":-0.1201
+},
+"strict":{
+"n":96,
+"delta":-0.2329,
+"p":0.0001,
+"lo":-0.3056,
+"hi":-0.1661
+},
+"answered":[
+96,
+88
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"qwen3.6-27b",
+"group":"the 96",
+"arm":"pp-doclayoutv3",
+"n":96,
+"metric":"NewsBench bowF1",
+"whole":0.9664,
+"regions":0.9021,
+"delta":{
+"n":96,
+"delta":-0.0643,
+"p":0.0001,
+"lo":-0.0977,
+"hi":-0.0366
+},
+"strict":{
+"n":96,
+"delta":-0.0928,
+"p":0.0001,
+"lo":-0.1318,
+"hi":-0.0593
+},
+"answered":[
+96,
+95
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"gemini-3.7-flash-gw",
+"group":"clippings",
+"arm":"pp-doclayoutv3",
+"n":13,
+"metric":"NewsBench bowF1",
+"whole":0.9753,
+"regions":0.8725,
+"delta":{
+"n":13,
+"delta":-0.1028,
+"p":0.0009,
+"lo":-0.2014,
+"hi":-0.0324
+},
+"strict":{
+"n":13,
+"delta":-0.1597,
+"p":0.0005,
+"lo":-0.2687,
+"hi":-0.0789
+},
+"answered":[
+13,
+13
+],
+"reader":"Gemini 3.7 Flash"
+},
+{
+"route":"gemini3.8-flash",
+"group":"clippings",
+"arm":"pp-doclayoutv3",
+"metric":"NewsBench bowF1",
+"n":13,
+"whole":0.9753037308290242,
+"regions":0.8728816076961398,
+"delta":{
+"n":13,
+"delta":-0.1024221231328844,
+"p":0.0008999100089991,
+"lo":-0.2015520181411993,
+"hi":-0.031953152424038775
+},
+"strict":{
+"n":13,
+"delta":-0.15778847457011763,
+"p":0.0008999100089991,
+"lo":-0.26827432547108676,
+"hi":-0.07784070914826446
+},
+"answered":[
+13,
+13
+],
+"reader":"Gemini 3.8 Flash"
+},
+{
+"route":"glm-ocr",
+"group":"clippings",
+"arm":"doclayout_yolo",
+"n":13,
+"metric":"NewsBench bowF1",
+"whole":0.8986,
+"regions":0.9035,
+"delta":{
+"n":13,
+"delta":0.0049,
+"p":0.907,
+"lo":-0.0525,
+"hi":0.0481
+},
+"strict":{
+"n":13,
+"delta":-0.0033,
+"p":0.9565,
+"lo":-0.1105,
+"hi":0.088
+},
+"answered":[
+13,
+13
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"glm-ocr",
+"group":"clippings",
+"arm":"pp-doclayoutv3",
+"n":13,
+"metric":"NewsBench bowF1",
+"whole":0.8986,
+"regions":0.857,
+"delta":{
+"n":13,
+"delta":-0.0417,
+"p":0.4026,
+"lo":-0.1278,
+"hi":0.0274
+},
+"strict":{
+"n":13,
+"delta":-0.0514,
+"p":0.3262,
+"lo":-0.1515,
+"hi":0.0304
+},
+"answered":[
+13,
+13
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"lightonocr3-4b",
+"group":"clippings",
+"arm":"doclayout_yolo",
+"n":13,
+"metric":"NewsBench bowF1",
+"whole":0.9262,
+"regions":0.924,
+"delta":{
+"n":13,
+"delta":-0.0022,
+"p":0.9869,
+"lo":-0.1091,
+"hi":0.0759
+},
+"strict":{
+"n":13,
+"delta":-0.051,
+"p":0.4947,
+"lo":-0.1898,
+"hi":0.06
+},
+"answered":[
+13,
+13
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"lightonocr3-4b",
+"group":"clippings",
+"arm":"pp-doclayoutv3",
+"n":13,
+"metric":"NewsBench bowF1",
+"whole":0.9262,
+"regions":0.8692,
+"delta":{
+"n":13,
+"delta":-0.057,
+"p":0.4063,
+"lo":-0.1876,
+"hi":0.0517
+},
+"strict":{
+"n":13,
+"delta":-0.1174,
+"p":0.1223,
+"lo":-0.2553,
+"hi":-0.0003
+},
+"answered":[
+13,
+13
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"clippings",
+"arm":"doclayout_yolo",
+"n":13,
+"metric":"NewsBench bowF1",
+"whole":0.8049,
+"regions":0.8786,
+"delta":{
+"n":13,
+"delta":0.0738,
+"p":0.429,
+"lo":-0.0255,
+"hi":0.2084
+},
+"strict":{
+"n":13,
+"delta":0.0282,
+"p":0.6872,
+"lo":-0.0946,
+"hi":0.1552
+},
+"answered":[
+11,
+13
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"clippings",
+"arm":"pp-doclayoutv3",
+"n":13,
+"metric":"NewsBench bowF1",
+"whole":0.8049,
+"regions":0.851,
+"delta":{
+"n":13,
+"delta":0.0461,
+"p":0.45,
+"lo":-0.0266,
+"hi":0.1424
+},
+"strict":{
+"n":13,
+"delta":0.0132,
+"p":0.7847,
+"lo":-0.0622,
+"hi":0.1013
+},
+"answered":[
+11,
+13
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"qwen3.6-27b",
+"group":"clippings",
+"arm":"doclayout_yolo",
+"n":13,
+"metric":"NewsBench bowF1",
+"whole":0.9506,
+"regions":0.9271,
+"delta":{
+"n":13,
+"delta":-0.0235,
+"p":0.4745,
+"lo":-0.0748,
+"hi":0.01
+},
+"strict":{
+"n":13,
+"delta":-0.0545,
+"p":0.2714,
+"lo":-0.1476,
+"hi":0.0206
+},
+"answered":[
+13,
+13
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"qwen3.6-27b",
+"group":"clippings",
+"arm":"pp-doclayoutv3",
+"n":13,
+"metric":"NewsBench bowF1",
+"whole":0.9506,
+"regions":0.8734,
+"delta":{
+"n":13,
+"delta":-0.0772,
+"p":0.0952,
+"lo":-0.1734,
+"hi":-0.0051
+},
+"strict":{
+"n":13,
+"delta":-0.1162,
+"p":0.0026,
+"lo":-0.2271,
+"hi":-0.0377
+},
+"answered":[
+13,
+13
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"gemini-3.7-flash-gw",
+"group":"tables",
+"arm":"pp-doclayoutv3",
+"n":12,
+"metric":"NewsBench bowF1",
+"whole":0.9933,
+"regions":0.9062,
+"delta":{
+"n":12,
+"delta":-0.0872,
+"p":0.0056,
+"lo":-0.1807,
+"hi":-0.0158
+},
+"strict":{
+"n":12,
+"delta":-0.1554,
+"p":0.0016,
+"lo":-0.2836,
+"hi":-0.0472
+},
+"answered":[
+12,
+12
+],
+"reader":"Gemini 3.7 Flash"
+},
+{
+"route":"gemini3.8-flash",
+"group":"tables",
+"arm":"pp-doclayoutv3",
+"metric":"NewsBench bowF1",
+"n":12,
+"whole":0.9993880876875063,
+"regions":0.942037125996787,
+"delta":{
+"n":12,
+"delta":-0.05735096169071924,
+"p":0.0036996300369963003,
+"lo":-0.11889606509819804,
+"hi":-0.016739274774490154
+},
+"strict":{
+"n":12,
+"delta":-0.11409381908447198,
+"p":0.0030996900309969004,
+"lo":-0.21143698628200355,
+"hi":-0.03949974630326215
+},
+"answered":[
+12,
+12
+],
+"reader":"Gemini 3.8 Flash"
+},
+{
+"route":"glm-ocr",
+"group":"tables",
+"arm":"doclayout_yolo",
+"n":12,
+"metric":"NewsBench bowF1",
+"whole":0.9443,
+"regions":0.9018,
+"delta":{
+"n":12,
+"delta":-0.0425,
+"p":0.1818,
+"lo":-0.0938,
+"hi":-0.0008
+},
+"strict":{
+"n":12,
+"delta":-0.1558,
+"p":0.0262,
+"lo":-0.2898,
+"hi":-0.0451
+},
+"answered":[
+12,
+12
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"glm-ocr",
+"group":"tables",
+"arm":"pp-doclayoutv3",
+"n":12,
+"metric":"NewsBench bowF1",
+"whole":0.9443,
+"regions":0.8981,
+"delta":{
+"n":12,
+"delta":-0.0462,
+"p":0.0865,
+"lo":-0.1079,
+"hi":-0.0022
+},
+"strict":{
+"n":12,
+"delta":-0.0913,
+"p":0.0043,
+"lo":-0.1833,
+"hi":-0.0231
+},
+"answered":[
+12,
+12
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"lightonocr3-4b",
+"group":"tables",
+"arm":"doclayout_yolo",
+"n":12,
+"metric":"NewsBench bowF1",
+"whole":0.7972,
+"regions":0.8175,
+"delta":{
+"n":12,
+"delta":0.0203,
+"p":0.6796,
+"lo":-0.0639,
+"hi":0.1176
+},
+"strict":{
+"n":12,
+"delta":-0.0586,
+"p":0.3619,
+"lo":-0.1759,
+"hi":0.0555
+},
+"answered":[
+12,
+12
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"lightonocr3-4b",
+"group":"tables",
+"arm":"pp-doclayoutv3",
+"n":12,
+"metric":"NewsBench bowF1",
+"whole":0.7972,
+"regions":0.861,
+"delta":{
+"n":12,
+"delta":0.0638,
+"p":0.213,
+"lo":-0.0221,
+"hi":0.1587
+},
+"strict":{
+"n":12,
+"delta":0.0513,
+"p":0.3386,
+"lo":-0.0435,
+"hi":0.1463
+},
+"answered":[
+12,
+12
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"tables",
+"arm":"doclayout_yolo",
+"n":12,
+"metric":"NewsBench bowF1",
+"whole":0.8964,
+"regions":0.8987,
+"delta":{
+"n":12,
+"delta":0.0023,
+"p":0.9087,
+"lo":-0.0679,
+"hi":0.1003
+},
+"strict":{
+"n":12,
+"delta":-0.0669,
+"p":0.3038,
+"lo":-0.1971,
+"hi":0.0479
+},
+"answered":[
+11,
+12
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"tables",
+"arm":"pp-doclayoutv3",
+"n":12,
+"metric":"NewsBench bowF1",
+"whole":0.8964,
+"regions":0.8936,
+"delta":{
+"n":12,
+"delta":-0.0028,
+"p":0.9113,
+"lo":-0.0991,
+"hi":0.113
+},
+"strict":{
+"n":12,
+"delta":-0.0038,
+"p":0.9571,
+"lo":-0.142,
+"hi":0.1365
+},
+"answered":[
+11,
+12
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"qwen3.6-27b",
+"group":"tables",
+"arm":"doclayout_yolo",
+"n":12,
+"metric":"NewsBench bowF1",
+"whole":0.9624,
+"regions":0.9097,
+"delta":{
+"n":12,
+"delta":-0.0527,
+"p":0.0617,
+"lo":-0.1082,
+"hi":-0.0048
+},
+"strict":{
+"n":12,
+"delta":-0.1639,
+"p":0.0078,
+"lo":-0.2978,
+"hi":-0.0522
+},
+"answered":[
+12,
+12
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"qwen3.6-27b",
+"group":"tables",
+"arm":"pp-doclayoutv3",
+"n":12,
+"metric":"NewsBench bowF1",
+"whole":0.9624,
+"regions":0.9096,
+"delta":{
+"n":12,
+"delta":-0.0528,
+"p":0.0239,
+"lo":-0.1173,
+"hi":-0.0099
+},
+"strict":{
+"n":12,
+"delta":-0.0955,
+"p":0.0037,
+"lo":-0.1965,
+"hi":-0.0205
+},
+"answered":[
+12,
+12
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"gemini-3.7-flash-gw",
+"group":"handwritten",
+"arm":"pp-doclayoutv3",
+"n":16,
+"metric":"NewsBench bowF1",
+"whole":0.9734,
+"regions":0.7976,
+"delta":{
+"n":16,
+"delta":-0.1758,
+"p":0.0006,
+"lo":-0.3211,
+"hi":-0.0596
+},
+"strict":{
+"n":16,
+"delta":-0.2478,
+"p":0.0001,
+"lo":-0.3911,
+"hi":-0.1239
+},
+"answered":[
+16,
+15
+],
+"reader":"Gemini 3.7 Flash"
+},
+{
+"route":"gemini3.8-flash",
+"group":"handwritten",
+"arm":"pp-doclayoutv3",
+"metric":"NewsBench bowF1",
+"n":16,
+"whole":0.9745776220423967,
+"regions":0.7907271682268224,
+"delta":{
+"n":16,
+"delta":-0.18385045381557427,
+"p":0.00019998000199980003,
+"lo":-0.32826111534684993,
+"hi":-0.06836294342567908
+},
+"strict":{
+"n":16,
+"delta":-0.2599159934212384,
+"p":9.999000099990002e-05,
+"lo":-0.4019870418032212,
+"hi":-0.13185656380196473
+},
+"answered":[
+16,
+15
+],
+"reader":"Gemini 3.8 Flash"
+},
+{
+"route":"glm-ocr",
+"group":"handwritten",
+"arm":"doclayout_yolo",
+"n":16,
+"metric":"NewsBench bowF1",
+"whole":0.8658,
+"regions":0.1304,
+"delta":{
+"n":16,
+"delta":-0.7354,
+"p":0.0001,
+"lo":-0.8201,
+"hi":-0.6176
+},
+"strict":{
+"n":16,
+"delta":-0.7462,
+"p":0.0002,
+"lo":-0.8443,
+"hi":-0.6169
+},
+"answered":[
+16,
+11
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"glm-ocr",
+"group":"handwritten",
+"arm":"pp-doclayoutv3",
+"n":16,
+"metric":"NewsBench bowF1",
+"whole":0.8658,
+"regions":0.7352,
+"delta":{
+"n":16,
+"delta":-0.1307,
+"p":0.0108,
+"lo":-0.2477,
+"hi":-0.0381
+},
+"strict":{
+"n":16,
+"delta":-0.1546,
+"p":0.0253,
+"lo":-0.2843,
+"hi":-0.0452
+},
+"answered":[
+16,
+15
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"lightonocr3-4b",
+"group":"handwritten",
+"arm":"doclayout_yolo",
+"n":16,
+"metric":"NewsBench bowF1",
+"whole":0.9199,
+"regions":0.1325,
+"delta":{
+"n":16,
+"delta":-0.7874,
+"p":0.0001,
+"lo":-0.871,
+"hi":-0.6648
+},
+"strict":{
+"n":16,
+"delta":-0.7759,
+"p":0.0002,
+"lo":-0.8751,
+"hi":-0.6438
+},
+"answered":[
+16,
+11
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"lightonocr3-4b",
+"group":"handwritten",
+"arm":"pp-doclayoutv3",
+"n":16,
+"metric":"NewsBench bowF1",
+"whole":0.9199,
+"regions":0.7424,
+"delta":{
+"n":16,
+"delta":-0.1775,
+"p":0.0067,
+"lo":-0.3196,
+"hi":-0.0612
+},
+"strict":{
+"n":16,
+"delta":-0.2114,
+"p":0.004,
+"lo":-0.3551,
+"hi":-0.0867
+},
+"answered":[
+16,
+15
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"handwritten",
+"arm":"doclayout_yolo",
+"n":16,
+"metric":"NewsBench bowF1",
+"whole":0.6847,
+"regions":0.1276,
+"delta":{
+"n":16,
+"delta":-0.5571,
+"p":0.0007,
+"lo":-0.7244,
+"hi":-0.3737
+},
+"strict":{
+"n":16,
+"delta":-0.597,
+"p":0.0007,
+"lo":-0.7771,
+"hi":-0.3932
+},
+"answered":[
+13,
+11
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"handwritten",
+"arm":"pp-doclayoutv3",
+"n":16,
+"metric":"NewsBench bowF1",
+"whole":0.6847,
+"regions":0.677,
+"delta":{
+"n":16,
+"delta":-0.0076,
+"p":0.9463,
+"lo":-0.159,
+"hi":0.1451
+},
+"strict":{
+"n":16,
+"delta":-0.0444,
+"p":0.6102,
+"lo":-0.2118,
+"hi":0.1159
+},
+"answered":[
+13,
+15
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"qwen3.6-27b",
+"group":"handwritten",
+"arm":"doclayout_yolo",
+"n":16,
+"metric":"NewsBench bowF1",
+"whole":0.9188,
+"regions":0.1334,
+"delta":{
+"n":16,
+"delta":-0.7855,
+"p":0.0001,
+"lo":-0.8789,
+"hi":-0.6606
+},
+"strict":{
+"n":16,
+"delta":-0.797,
+"p":0.0001,
+"lo":-0.8983,
+"hi":-0.6616
+},
+"answered":[
+16,
+11
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"qwen3.6-27b",
+"group":"handwritten",
+"arm":"pp-doclayoutv3",
+"n":16,
+"metric":"NewsBench bowF1",
+"whole":0.9188,
+"regions":0.763,
+"delta":{
+"n":16,
+"delta":-0.1558,
+"p":0.0008,
+"lo":-0.2962,
+"hi":-0.0473
+},
+"strict":{
+"n":16,
+"delta":-0.189,
+"p":0.0001,
+"lo":-0.3314,
+"hi":-0.0713
+},
+"answered":[
+16,
+15
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"gemini-3.7-flash-gw",
+"group":"typed, no table or clipping",
+"arm":"pp-doclayoutv3",
+"n":41,
+"metric":"NewsBench bowF1",
+"whole":0.9968,
+"regions":0.9764,
+"delta":{
+"n":41,
+"delta":-0.0204,
+"p":0.0001,
+"lo":-0.0348,
+"hi":-0.0093
+},
+"strict":{
+"n":41,
+"delta":-0.0337,
+"p":0.0001,
+"lo":-0.0567,
+"hi":-0.0157
+},
+"answered":[
+41,
+41
+],
+"reader":"Gemini 3.7 Flash"
+},
+{
+"route":"gemini3.8-flash",
+"group":"typed, no table or clipping",
+"arm":"pp-doclayoutv3",
+"metric":"NewsBench bowF1",
+"n":41,
+"whole":0.9975691496962257,
+"regions":0.9768160857782494,
+"delta":{
+"n":41,
+"delta":-0.020753063917976253,
+"p":9.999000099990002e-05,
+"lo":-0.035053624390336095,
+"hi":-0.0096349724663726
+},
+"strict":{
+"n":41,
+"delta":-0.03506187813195027,
+"p":9.999000099990002e-05,
+"lo":-0.05807721060915429,
+"hi":-0.01709082906489055
+},
+"answered":[
+41,
+41
+],
+"reader":"Gemini 3.8 Flash"
+},
+{
+"route":"glm-ocr",
+"group":"typed, no table or clipping",
+"arm":"doclayout_yolo",
+"n":41,
+"metric":"NewsBench bowF1",
+"whole":0.9503,
+"regions":0.9619,
+"delta":{
+"n":41,
+"delta":0.0117,
+"p":0.9648,
+"lo":-0.0239,
+"hi":0.068
+},
+"strict":{
+"n":41,
+"delta":-0.0121,
+"p":0.559,
+"lo":-0.0456,
+"hi":0.0257
+},
+"answered":[
+40,
+41
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"glm-ocr",
+"group":"typed, no table or clipping",
+"arm":"pp-doclayoutv3",
+"n":41,
+"metric":"NewsBench bowF1",
+"whole":0.9503,
+"regions":0.9689,
+"delta":{
+"n":41,
+"delta":0.0186,
+"p":0.7533,
+"lo":-0.0177,
+"hi":0.0759
+},
+"strict":{
+"n":41,
+"delta":0.0061,
+"p":0.7672,
+"lo":-0.0274,
+"hi":0.0441
+},
+"answered":[
+40,
+41
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"lightonocr3-4b",
+"group":"typed, no table or clipping",
+"arm":"doclayout_yolo",
+"n":41,
+"metric":"NewsBench bowF1",
+"whole":0.9807,
+"regions":0.9364,
+"delta":{
+"n":41,
+"delta":-0.0443,
+"p":0.0014,
+"lo":-0.0756,
+"hi":-0.0186
+},
+"strict":{
+"n":41,
+"delta":-0.0794,
+"p":0.0009,
+"lo":-0.1288,
+"hi":-0.0361
+},
+"answered":[
+41,
+41
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"lightonocr3-4b",
+"group":"typed, no table or clipping",
+"arm":"pp-doclayoutv3",
+"n":41,
+"metric":"NewsBench bowF1",
+"whole":0.9807,
+"regions":0.9551,
+"delta":{
+"n":41,
+"delta":-0.0256,
+"p":0.0008,
+"lo":-0.0413,
+"hi":-0.0116
+},
+"strict":{
+"n":41,
+"delta":-0.0519,
+"p":0.0003,
+"lo":-0.0797,
+"hi":-0.0268
+},
+"answered":[
+41,
+41
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"typed, no table or clipping",
+"arm":"doclayout_yolo",
+"n":41,
+"metric":"NewsBench bowF1",
+"whole":0.9111,
+"regions":0.962,
+"delta":{
+"n":41,
+"delta":0.0509,
+"p":0.2521,
+"lo":-0.017,
+"hi":0.1379
+},
+"strict":{
+"n":41,
+"delta":0.023,
+"p":0.6034,
+"lo":-0.0498,
+"hi":0.1122
+},
+"answered":[
+38,
+41
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"typed, no table or clipping",
+"arm":"pp-doclayoutv3",
+"n":41,
+"metric":"NewsBench bowF1",
+"whole":0.9111,
+"regions":0.9651,
+"delta":{
+"n":41,
+"delta":0.0539,
+"p":0.2463,
+"lo":-0.0046,
+"hi":0.1293
+},
+"strict":{
+"n":41,
+"delta":0.0339,
+"p":0.2607,
+"lo":-0.0168,
+"hi":0.0985
+},
+"answered":[
+38,
+41
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"qwen3.6-27b",
+"group":"typed, no table or clipping",
+"arm":"doclayout_yolo",
+"n":41,
+"metric":"NewsBench bowF1",
+"whole":0.9898,
+"regions":0.9689,
+"delta":{
+"n":41,
+"delta":-0.0209,
+"p":0.0039,
+"lo":-0.0401,
+"hi":-0.0058
+},
+"strict":{
+"n":41,
+"delta":-0.0435,
+"p":0.0013,
+"lo":-0.078,
+"hi":-0.0158
+},
+"answered":[
+41,
+41
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"qwen3.6-27b",
+"group":"typed, no table or clipping",
+"arm":"pp-doclayoutv3",
+"n":41,
+"metric":"NewsBench bowF1",
+"whole":0.9898,
+"regions":0.9751,
+"delta":{
+"n":41,
+"delta":-0.0147,
+"p":0.0016,
+"lo":-0.0274,
+"hi":-0.005
+},
+"strict":{
+"n":41,
+"delta":-0.0268,
+"p":0.0012,
+"lo":-0.0502,
+"hi":-0.009
+},
+"answered":[
+41,
+41
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"gemini-3.7-flash-gw",
+"group":"L1",
+"arm":"pp-doclayoutv3",
+"n":3,
+"metric":"NewsBench bowF1",
+"whole":0.8579,
+"regions":0.8677,
+"delta":{
+"n":3,
+"delta":0.0098,
+"p":1.0,
+"lo":-0.0335,
+"hi":0.0628
+},
+"strict":{
+"n":3,
+"delta":-0.0381,
+"p":0.4962,
+"lo":-0.0888,
+"hi":0.0048
+},
+"answered":[
+3,
+3
+],
+"reader":"Gemini 3.7 Flash"
+},
+{
+"route":"gemini3.8-flash",
+"group":"L1",
+"arm":"pp-doclayoutv3",
+"metric":"NewsBench bowF1",
+"n":3,
+"whole":0.8410036719706243,
+"regions":0.6023965141612201,
+"delta":{
+"n":3,
+"delta":-0.23860715780940422,
+"p":0.4961503849615039,
+"lo":-0.7105263157894738,
+"hi":0.027040583675330576
+},
+"strict":{
+"n":3,
+"delta":-0.2877280702846989,
+"p":0.24477552244775522,
+"lo":-0.7894736842105262,
+"hi":-0.014457831325301207
+},
+"answered":[
+3,
+2
+],
+"reader":"Gemini 3.8 Flash"
+},
+{
+"route":"glm-ocr",
+"group":"L1",
+"arm":"doclayout_yolo",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.7492,
+"regions":0.0423,
+"delta":{
+"n":80,
+"delta":-0.7069,
+"p":0.0001,
+"lo":-0.76,
+"hi":-0.6494
+},
+"strict":{
+"n":80,
+"delta":-0.7475,
+"p":0.0001,
+"lo":-0.799,
+"hi":-0.6917
+},
+"answered":[
+79,
+13
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"glm-ocr",
+"group":"L1",
+"arm":"pp-doclayoutv3",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.7492,
+"regions":0.7188,
+"delta":{
+"n":80,
+"delta":-0.0303,
+"p":0.2108,
+"lo":-0.0789,
+"hi":0.0127
+},
+"strict":{
+"n":80,
+"delta":-0.0497,
+"p":0.0712,
+"lo":-0.1041,
+"hi":0.0007
+},
+"answered":[
+79,
+75
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"lightonocr3-4b",
+"group":"L1",
+"arm":"doclayout_yolo",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.8745,
+"regions":0.0504,
+"delta":{
+"n":80,
+"delta":-0.8241,
+"p":0.0001,
+"lo":-0.8689,
+"hi":-0.7714
+},
+"strict":{
+"n":80,
+"delta":-0.8356,
+"p":0.0001,
+"lo":-0.8784,
+"hi":-0.7858
+},
+"answered":[
+78,
+13
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"lightonocr3-4b",
+"group":"L1",
+"arm":"pp-doclayoutv3",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.8745,
+"regions":0.7948,
+"delta":{
+"n":80,
+"delta":-0.0797,
+"p":0.0002,
+"lo":-0.1268,
+"hi":-0.041
+},
+"strict":{
+"n":80,
+"delta":-0.0966,
+"p":0.0002,
+"lo":-0.149,
+"hi":-0.0527
+},
+"answered":[
+78,
+75
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"L1",
+"arm":"doclayout_yolo",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.6557,
+"regions":0.041,
+"delta":{
+"n":80,
+"delta":-0.6147,
+"p":0.0001,
+"lo":-0.6835,
+"hi":-0.5403
+},
+"strict":{
+"n":80,
+"delta":-0.6609,
+"p":0.0001,
+"lo":-0.7295,
+"hi":-0.586
+},
+"answered":[
+73,
+13
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"L1",
+"arm":"pp-doclayoutv3",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.6557,
+"regions":0.6543,
+"delta":{
+"n":80,
+"delta":-0.0014,
+"p":0.959,
+"lo":-0.0535,
+"hi":0.0502
+},
+"strict":{
+"n":80,
+"delta":-0.0122,
+"p":0.6832,
+"lo":-0.0693,
+"hi":0.0449
+},
+"answered":[
+73,
+75
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"qwen3.6-27b",
+"group":"L1",
+"arm":"doclayout_yolo",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.8613,
+"regions":0.0458,
+"delta":{
+"n":80,
+"delta":-0.8155,
+"p":0.0001,
+"lo":-0.8621,
+"hi":-0.7623
+},
+"strict":{
+"n":80,
+"delta":-0.8441,
+"p":0.0001,
+"lo":-0.8854,
+"hi":-0.7954
+},
+"answered":[
+80,
+13
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"qwen3.6-27b",
+"group":"L1",
+"arm":"pp-doclayoutv3",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.8613,
+"regions":0.7755,
+"delta":{
+"n":80,
+"delta":-0.0857,
+"p":0.0001,
+"lo":-0.1314,
+"hi":-0.0486
+},
+"strict":{
+"n":80,
+"delta":-0.1123,
+"p":0.0001,
+"lo":-0.1637,
+"hi":-0.0682
+},
+"answered":[
+80,
+75
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"gemini-3.7-flash-gw",
+"group":"L3",
+"arm":"pp-doclayoutv3",
+"n":3,
+"metric":"NewsBench bowF1",
+"whole":0.959,
+"regions":0.9316,
+"delta":{
+"n":3,
+"delta":-0.0274,
+"p":0.4962,
+"lo":-0.0515,
+"hi":0.0
+},
+"strict":{
+"n":3,
+"delta":-0.0607,
+"p":0.2448,
+"lo":-0.098,
+"hi":-0.0063
+},
+"answered":[
+3,
+3
+],
+"reader":"Gemini 3.7 Flash"
+},
+{
+"route":"gemini3.8-flash",
+"group":"L3",
+"arm":"pp-doclayoutv3",
+"metric":"NewsBench bowF1",
+"n":3,
+"whole":0.9504176574599109,
+"regions":0.9316420388766568,
+"delta":{
+"n":3,
+"delta":-0.01877561858325416,
+"p":0.49355064493550643,
+"lo":-0.051500223914017096,
+"hi":0.004771698889345921
+},
+"strict":{
+"n":3,
+"delta":-0.05096403804568387,
+"p":0.24477552244775522,
+"lo":-0.09803215804439602,
+"hi":-0.004697121650363512
+},
+"answered":[
+3,
+3
+],
+"reader":"Gemini 3.8 Flash"
+},
+{
+"route":"glm-ocr",
+"group":"L3",
+"arm":"doclayout_yolo",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.9447,
+"regions":0.8172,
+"delta":{
+"n":80,
+"delta":-0.1275,
+"p":0.0002,
+"lo":-0.1951,
+"hi":-0.066
+},
+"strict":{
+"n":80,
+"delta":-0.2011,
+"p":0.0001,
+"lo":-0.2696,
+"hi":-0.1365
+},
+"answered":[
+80,
+75
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"glm-ocr",
+"group":"L3",
+"arm":"pp-doclayoutv3",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.9447,
+"regions":0.9069,
+"delta":{
+"n":80,
+"delta":-0.0378,
+"p":0.1099,
+"lo":-0.0863,
+"hi":0.0021
+},
+"strict":{
+"n":80,
+"delta":-0.0427,
+"p":0.0777,
+"lo":-0.0923,
+"hi":-0.0016
+},
+"answered":[
+80,
+78
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"lightonocr3-4b",
+"group":"L3",
+"arm":"doclayout_yolo",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.9592,
+"regions":0.7428,
+"delta":{
+"n":80,
+"delta":-0.2164,
+"p":0.0001,
+"lo":-0.2809,
+"hi":-0.1569
+},
+"strict":{
+"n":80,
+"delta":-0.3071,
+"p":0.0001,
+"lo":-0.3745,
+"hi":-0.2433
+},
+"answered":[
+80,
+74
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"lightonocr3-4b",
+"group":"L3",
+"arm":"pp-doclayoutv3",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.9592,
+"regions":0.8458,
+"delta":{
+"n":80,
+"delta":-0.1134,
+"p":0.0001,
+"lo":-0.1641,
+"hi":-0.071
+},
+"strict":{
+"n":80,
+"delta":-0.1453,
+"p":0.0001,
+"lo":-0.1994,
+"hi":-0.0971
+},
+"answered":[
+80,
+79
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"L3",
+"arm":"doclayout_yolo",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.9443,
+"regions":0.8074,
+"delta":{
+"n":80,
+"delta":-0.1369,
+"p":0.0001,
+"lo":-0.2022,
+"hi":-0.0782
+},
+"strict":{
+"n":80,
+"delta":-0.21,
+"p":0.0001,
+"lo":-0.2792,
+"hi":-0.1423
+},
+"answered":[
+80,
+75
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"L3",
+"arm":"pp-doclayoutv3",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.9443,
+"regions":0.8993,
+"delta":{
+"n":80,
+"delta":-0.045,
+"p":0.0431,
+"lo":-0.0908,
+"hi":-0.0084
+},
+"strict":{
+"n":80,
+"delta":-0.0551,
+"p":0.016,
+"lo":-0.1025,
+"hi":-0.013
+},
+"answered":[
+80,
+79
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"qwen3.6-27b",
+"group":"L3",
+"arm":"doclayout_yolo",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.9715,
+"regions":0.8174,
+"delta":{
+"n":80,
+"delta":-0.1541,
+"p":0.0001,
+"lo":-0.2206,
+"hi":-0.0933
+},
+"strict":{
+"n":80,
+"delta":-0.2357,
+"p":0.0001,
+"lo":-0.3068,
+"hi":-0.1691
+},
+"answered":[
+80,
+73
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"qwen3.6-27b",
+"group":"L3",
+"arm":"pp-doclayoutv3",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.9715,
+"regions":0.9089,
+"delta":{
+"n":80,
+"delta":-0.0626,
+"p":0.0001,
+"lo":-0.1099,
+"hi":-0.0252
+},
+"strict":{
+"n":80,
+"delta":-0.0747,
+"p":0.0001,
+"lo":-0.1197,
+"hi":-0.0378
+},
+"answered":[
+80,
+79
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"gemini-3.7-flash-gw",
+"group":"L4",
+"arm":"pp-doclayoutv3",
+"n":3,
+"metric":"NewsBench bowF1",
+"whole":0.8519,
+"regions":0.6852,
+"delta":{
+"n":3,
+"delta":-0.1667,
+"p":0.2448,
+"lo":-0.3857,
+"hi":-0.05
+},
+"strict":{
+"n":3,
+"delta":-0.1242,
+"p":0.2448,
+"lo":-0.2416,
+"hi":-0.01
+},
+"answered":[
+3,
+3
+],
+"reader":"Gemini 3.7 Flash"
+},
+{
+"route":"gemini3.8-flash",
+"group":"L4",
+"arm":"pp-doclayoutv3",
+"metric":"NewsBench bowF1",
+"n":3,
+"whole":0.8643148254451667,
+"regions":0.6910682631006065,
+"delta":{
+"n":3,
+"delta":-0.17324656234456012,
+"p":0.24477552244775522,
+"lo":-0.39326827557996835,
+"hi":-0.05234297108673969
+},
+"strict":{
+"n":3,
+"delta":-0.12620262162668341,
+"p":0.4961503849615039,
+"lo":-0.25980200174064405,
+"hi":0.027220630372492893
+},
+"answered":[
+3,
+3
+],
+"reader":"Gemini 3.8 Flash"
+},
+{
+"route":"glm-ocr",
+"group":"L4",
+"arm":"doclayout_yolo",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.6147,
+"regions":0.0193,
+"delta":{
+"n":80,
+"delta":-0.5954,
+"p":0.0001,
+"lo":-0.6244,
+"hi":-0.5644
+},
+"strict":{
+"n":80,
+"delta":-0.5852,
+"p":0.0001,
+"lo":-0.6193,
+"hi":-0.5508
+},
+"answered":[
+79,
+45
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"glm-ocr",
+"group":"L4",
+"arm":"pp-doclayoutv3",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.6147,
+"regions":0.5205,
+"delta":{
+"n":80,
+"delta":-0.0941,
+"p":0.0001,
+"lo":-0.1283,
+"hi":-0.0614
+},
+"strict":{
+"n":80,
+"delta":-0.1078,
+"p":0.0001,
+"lo":-0.1479,
+"hi":-0.0675
+},
+"answered":[
+79,
+79
+],
+"reader":"GLM-OCR"
+},
+{
+"route":"lightonocr3-4b",
+"group":"L4",
+"arm":"doclayout_yolo",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.6436,
+"regions":0.0292,
+"delta":{
+"n":80,
+"delta":-0.6144,
+"p":0.0001,
+"lo":-0.6441,
+"hi":-0.5843
+},
+"strict":{
+"n":80,
+"delta":-0.4926,
+"p":0.0001,
+"lo":-0.5298,
+"hi":-0.4549
+},
+"answered":[
+80,
+45
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"lightonocr3-4b",
+"group":"L4",
+"arm":"pp-doclayoutv3",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.6436,
+"regions":0.4711,
+"delta":{
+"n":80,
+"delta":-0.1725,
+"p":0.0001,
+"lo":-0.2099,
+"hi":-0.1363
+},
+"strict":{
+"n":80,
+"delta":-0.1732,
+"p":0.0001,
+"lo":-0.2113,
+"hi":-0.1363
+},
+"answered":[
+80,
+78
+],
+"reader":"LightOnOCR-3 4B"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"L4",
+"arm":"doclayout_yolo",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.254,
+"regions":0.0164,
+"delta":{
+"n":80,
+"delta":-0.2377,
+"p":0.0001,
+"lo":-0.2898,
+"hi":-0.1873
+},
+"strict":{
+"n":80,
+"delta":-0.2698,
+"p":0.0001,
+"lo":-0.3284,
+"hi":-0.2125
+},
+"answered":[
+47,
+47
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"paddleocr-vl1.5",
+"group":"L4",
+"arm":"pp-doclayoutv3",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.254,
+"regions":0.3659,
+"delta":{
+"n":80,
+"delta":0.1118,
+"p":0.0001,
+"lo":0.0624,
+"hi":0.1622
+},
+"strict":{
+"n":80,
+"delta":0.0902,
+"p":0.004,
+"lo":0.0337,
+"hi":0.1488
+},
+"answered":[
+47,
+72
+],
+"reader":"PaddleOCR-VL 1.5"
+},
+{
+"route":"qwen3.6-27b",
+"group":"L4",
+"arm":"doclayout_yolo",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.699,
+"regions":0.0214,
+"delta":{
+"n":80,
+"delta":-0.6776,
+"p":0.0001,
+"lo":-0.7272,
+"hi":-0.6221
+},
+"strict":{
+"n":80,
+"delta":-0.6799,
+"p":0.0001,
+"lo":-0.7324,
+"hi":-0.6207
+},
+"answered":[
+73,
+45
+],
+"reader":"Qwen3.6-27B FP8"
+},
+{
+"route":"qwen3.6-27b",
+"group":"L4",
+"arm":"pp-doclayoutv3",
+"n":80,
+"metric":"NewsBench bowF1",
+"whole":0.699,
+"regions":0.5969,
+"delta":{
+"n":80,
+"delta":-0.1021,
+"p":0.0019,
+"lo":-0.1613,
+"hi":-0.0389
+},
+"strict":{
+"n":80,
+"delta":-0.159,
+"p":0.0001,
+"lo":-0.2253,
+"hi":-0.088
+},
+"answered":[
+73,
+79
+],
+"reader":"Qwen3.6-27B FP8"
+}
+],
+"paid":{
+"calls":881,
+"failed":5,
+"usd":1.782279,
+"updated_truth_pages":4,
+"chart":{
+"overall":{
+"n":96,
+"nes":0.8447705672441328,
+"ok":95,
+"cost":1.62508275
+},
+"typewritten":{
+"n":50,
+"nes":0.9311464329076993,
+"ok":50,
+"cost":0.73185825
+},
+"printed":{
+"n":28,
+"nes":0.7868668278312797,
+"ok":28,
+"cost":0.63556875
+},
+"handwritten":{
+"n":16,
+"nes":0.6982176839516557,
+"ok":15,
+"cost":0.20545275
+},
+"mixed":{
+"n":2,
+"nes":0.6684493437747279,
+"ok":2,
+"cost":0.052203
+}
+}
+},
+"periodical_runs":{}
 },
 "public_segmentation":[
 {
@@ -42500,6 +44828,14 @@ true,
 "pages":40
 },
 {
+"stratum":"N107",
+"language":"Irish",
+"script":"Latn",
+"era":"1882\u20131895 (Gaelic Revival)",
+"kind":"Bilingual Cl\u00f3 Gaelach and Roman-type periodical",
+"pages":20
+},
+{
 "stratum":"N11",
 "language":"Bengali",
 "script":"Beng",
@@ -53313,6 +55649,34 @@ true,
 },
 {
 "stratum":"L42",
+"reader":"OvisOCR3 (Colab T4)",
+"setting":"ovisocr3 vLLM T4-hm",
+"pages":32,
+"with_text":23,
+"nes":0.08553109806683157,
+"word_f1":0.09529011390772972,
+"chars_read":3807,
+"truth_chars":52173,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.03145419971026747,
+0.16217238028775877
+],
+"word_f1_ci95":[
+0.04013838137981327,
+0.17015078798853855
+],
+"median_nes":0.021428571428571463,
+"cap_pages":21,
+"error_pages":9,
+"non_cap_nes":0.7571393603373786,
+"non_cap_word_f1":0.7149861704802615,
+"wall_seconds":836.7,
+"report":"bench-corpus/ext-mc02-ov-r100-20261219.md"
+},
+{
+"stratum":"L42",
 "reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "setting":"paddle-vl16 vLLM T4-std",
 "pages":32,
@@ -63767,6 +66131,34 @@ true,
 },
 {
 "stratum":"N73",
+"reader":"OvisOCR3 (Colab T4)",
+"setting":"ovisocr3 vLLM T4-hm",
+"pages":40,
+"with_text":40,
+"nes":0.059654727360735016,
+"word_f1":0.0029893637538638226,
+"chars_read":6391,
+"truth_chars":51514,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.04661573707300677,
+0.0732506438189615
+],
+"word_f1_ci95":[
+0.0014803731029241797,
+0.004741624179072779
+],
+"median_nes":0.03477643718949608,
+"cap_pages":40,
+"error_pages":0,
+"non_cap_nes":0.0,
+"non_cap_word_f1":0.0,
+"wall_seconds":1028.68,
+"report":"bench-corpus/ext-mc02-ov-r100-20261219.md"
+},
+{
+"stratum":"N73",
 "reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "setting":"paddle-vl16 vLLM T4-std",
 "pages":40,
@@ -64455,6 +66847,34 @@ true,
 },
 {
 "stratum":"N79",
+"reader":"OvisOCR3 (Colab T4)",
+"setting":"ovisocr3 vLLM T4-hm",
+"pages":40,
+"with_text":40,
+"nes":0.9678955631891922,
+"word_f1":0.8490964450788996,
+"chars_read":55763,
+"truth_chars":55295,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.9657406968281798,
+0.9700333838720996
+],
+"word_f1_ci95":[
+0.8392503613951436,
+0.8591126989006506
+],
+"median_nes":0.967397747480735,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.9678955631891922,
+"non_cap_word_f1":0.8490964450788996,
+"wall_seconds":424.35,
+"report":"bench-corpus/ext-mc02-ov-r100-20261219.md"
+},
+{
+"stratum":"N79",
 "reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "setting":"paddle-vl16 vLLM T4-std",
 "pages":40,
@@ -64910,6 +67330,34 @@ true,
 "ok":40
 },
 "report":"bench-corpus/ext-n81-helium-20261219.md"
+},
+{
+"stratum":"N81",
+"reader":"OvisOCR3 (Colab T4)",
+"setting":"ovisocr3 vLLM T4-hm",
+"pages":40,
+"with_text":40,
+"nes":0.5627398441485412,
+"word_f1":0.2190382207638557,
+"chars_read":40473,
+"truth_chars":32613,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.4894804988332601,
+0.6324601124170044
+],
+"word_f1_ci95":[
+0.17074654912179446,
+0.2667438543939274
+],
+"median_nes":0.7103935418768921,
+"cap_pages":1,
+"error_pages":0,
+"non_cap_nes":0.576542992893476,
+"non_cap_word_f1":0.22465458539882638,
+"wall_seconds":486.39,
+"report":"bench-corpus/ext-mc02-ov-r100-20261219.md"
 },
 {
 "stratum":"N81",
@@ -102153,6 +104601,18 @@ true,
 ],
 "local":[
 {
+"nes":8.55,
+"reader":"OvisOCR3 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":8.55,
+"answered_pages":23,
+"refused_pages":0,
+"pages_scored":32,
+"completion":0.7188,
+"metric":"strict"
+},
+{
 "nes":40.15,
 "reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
@@ -127329,18 +129789,29 @@ true,
 "metric":"strict"
 },
 "best_local":{
-"nes":3.91,
-"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"nes":5.97,
+"reader":"OvisOCR3 (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":3.91,
+"nes_strict":5.97,
 "answered_pages":40,
 "refused_pages":0,
 "pages_scored":40,
 "completion":1.0,
 "metric":"strict"
 },
-"best_app_local":null,
+"best_app_local":{
+"nes":5.97,
+"reader":"OvisOCR3 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":5.97,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -127371,6 +129842,18 @@ true,
 ],
 "local":[
 {
+"nes":5.97,
+"reader":"OvisOCR3 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":5.97,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":3.91,
 "reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
@@ -127385,7 +129868,7 @@ true,
 ]
 },
 "parent_stratum":null,
-"cloud_local_gap":36.99,
+"cloud_local_gap":34.93,
 "verdict":"both_struggle",
 "note":"Forty single-page 10th-century CE (c. 900\u20131000 CE, Constantinople) Byzantine round minuscule parchment folios of Codex Heidelbergensis Palatinus graecus 23 (Anthologia Palatina / Greek Anthology; DOI 10.11588/diglit.3449; 1,716 MainZone lines, 60,760 chars; 3242\u00d75052 / 3269\u00d75080 px), from htr_cpgr23 (Gu\u00e9nette, Verstraete, Chagu\u00e9 & Vitali-Rosati; CC BY 4.0). Selects the 40 MainZone-bearing folios with the fewest MarginTextZone lines (0\u20138 excluded margin lines). First 0\u20131000 CE Greek manuscript stratum. CHURRO-DS cbeaba69 contains 40/40 images (31 train, 4 dev, 5 test), so CHURRO-3B, CHURRO-DS-trained models, Meleagre HTR models, and any model trained on htr_cpgr23 / CPgr23 are excluded here.",
 "source_links":[
@@ -128376,7 +130859,18 @@ true,
 "completion":1.0,
 "metric":"strict"
 },
-"best_app_local":null,
+"best_app_local":{
+"nes":96.79,
+"reader":"OvisOCR3 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":96.79,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -128407,6 +130901,18 @@ true,
 ],
 "local":[
 {
+"nes":96.79,
+"reader":"OvisOCR3 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":96.79,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":98.65,
 "reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
@@ -128422,7 +130928,7 @@ true,
 },
 "parent_stratum":null,
 "cloud_local_gap":-0.3,
-"verdict":"open_ready",
+"verdict":"local_ready",
 "note":"Forty double-validated body pages from a 1937 Lviv Ukrainian-language printed memoir in pre-Soviet orthography. Track 2 depth stratum.",
 "source_links":[
 {
@@ -129148,18 +131654,29 @@ true,
 "metric":"strict"
 },
 "best_local":{
-"nes":44.38,
-"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"nes":56.27,
+"reader":"OvisOCR3 (Colab T4)",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":44.38,
+"nes_strict":56.27,
 "answered_pages":40,
 "refused_pages":0,
 "pages_scored":40,
 "completion":1.0,
 "metric":"strict"
 },
-"best_app_local":null,
+"best_app_local":{
+"nes":56.27,
+"reader":"OvisOCR3 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":56.27,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -129190,6 +131707,18 @@ true,
 ],
 "local":[
 {
+"nes":56.27,
+"reader":"OvisOCR3 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":56.27,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":44.38,
 "reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "scope":"stratum",
@@ -129204,7 +131733,7 @@ true,
 ]
 },
 "parent_stratum":null,
-"cloud_local_gap":47.42,
+"cloud_local_gap":35.53,
 "verdict":"cloud_leads",
 "note":"Forty single folio pages (800 lines, 39,637 chars, 2601\u00d73170 px) of the 13th-century (1237 CE) Christian Arabic Melkite Synaxarion / hagiographical manuscript Sinai Arabic 418 (St. Catherine's Monastery, Mount Sinai, Egypt; Old Collection), drawn from the Agapet Christian Arabic HTR Model Training Datasets (Ibrahim & DiRusso, Zenodo 15473122, CC BY 4.0). Spotless single-region zero-bracket expert-corrected PAGE XML transcriptions in original-script Arabic Unicode. Distinct 13th-century (1000_1500) Sinai Arabic witness complementary to N69 (1626 CE). Exclude Agapet / Agapet13 and models trained on Sinai Arabic 418.",
 "source_links":[
@@ -135890,6 +138419,138 @@ true,
 "sample_image_url":null
 },
 {
+"id":"N107",
+"corpus":"extension",
+"gt_origin":"external-human-unreviewed",
+"gt_tier":"Tier 2",
+"status":"frozen_unscored",
+"region":"northern_europe",
+"region_label":"Northern Europe",
+"era":"1750_1900",
+"era_label":"1750\u20131900 (18th\u201319th c.)",
+"period_detail":"1882\u20131895",
+"script":"Latin (Cl\u00f3 Gaelach and Roman type)",
+"languages":"Irish",
+"kind":"Bilingual letterpress periodical",
+"medium":"print",
+"medium_label":"Print",
+"pages":20,
+"countries":[
+"IE"
+],
+"place":"Dublin, Ireland",
+"place_precision":"provenance",
+"place_basis":"Dublin imprint of The Gaelic Journal (1882\u20131895). Twenty leaves of bilingual letterpress with Cl\u00f3 Gaelach and Roman type, paired with human-proofread Wikisource revisions.",
+"lon":-6.24889,
+"lat":53.33306,
+"x":465.97,
+"y":87.52,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"Twenty historical periodical leaves in Irish and English, paired with single-reader proofread Wikisource references (Tier 2). The reference preserves printed dotted consonants.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://wikisource.org/wiki/Irisleabhar_na_Gaedhilge"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/748089"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/747930"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/778642"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/747954"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/747951"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/869621"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/869625"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/869624"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/869070"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/869148"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/869044"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/868901"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/869401"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/869649"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/869650"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/870581"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/870588"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/868537"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/869574"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://wikisource.org/wiki/Special:PermanentLink/869575"
+}
+],
+"licences":[
+"Facsimiles public domain; Wikisource transcriptions CC BY-SA 4.0. Evaluation only."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
 "id":"N106",
 "corpus":"extension",
 "gt_origin":"external-human-unreviewed",
@@ -137740,13 +140401,13 @@ true,
 }
 ],
 "summary":{
-"captured_strata":190,
-"captured_pages":6716,
+"captured_strata":191,
+"captured_pages":6736,
 "frozen_pages":895,
-"extension_pages":5826,
-"total_pages":6721,
-"local_ready":60,
-"open_ready":20,
+"extension_pages":5846,
+"total_pages":6741,
+"local_ready":61,
+"open_ready":19,
 "cloud_leads":52,
 "both_struggle":46,
 "awaiting_local":6,
@@ -137799,9 +140460,9 @@ true,
 }
 },
 "totals":{
-"live_strata":187,
+"live_strata":188,
 "base_strata":15,
-"ext_strata":172,
+"ext_strata":173,
 "gemini_scored":163,
 "codex_sol_scored":51,
 "claude_scored":0,
@@ -139666,11 +142327,11 @@ true,
 "gemini_nes":0.4037,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.409,
 "best_cloud_reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
-"best_local_nes":0.0391,
-"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"best_local_nes":0.0597,
+"best_local_reader":"OvisOCR3 (Colab T4)",
 "verdict":"both_struggle"
 }
 ],
@@ -140327,11 +142988,11 @@ true,
 "gemini_nes":0.9088,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.918,
 "best_cloud_reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
-"best_local_nes":0.4438,
-"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"best_local_nes":0.5627,
+"best_local_reader":"OvisOCR3 (Colab T4)",
 "verdict":"cloud_leads"
 }
 ],
@@ -142189,7 +144850,7 @@ true,
 "gemini_nes":0.8532,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.8582,
 "best_cloud_reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
 "best_local_nes":0.4015,
@@ -143866,12 +146527,12 @@ true,
 "gemini_nes":0.9835,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.9835,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
 "best_local_nes":0.9865,
 "best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
-"verdict":"open_ready"
+"verdict":"local_ready"
 }
 ],
 "lead":"",
@@ -144946,7 +147607,7 @@ true,
 "tier2":{
 "top_40_covered":36,
 "top_40_total":40,
-"un_national_covered":17,
+"un_national_covered":18,
 "un_national_total":39,
 "top_40_languages":[
 {
@@ -146857,13 +149518,17 @@ true,
 ],
 "script":"Latn",
 "region":"Europe",
-"strata":[],
-"lead":"Open: CELT / Irish Wikisource",
+"strata":[
+"N107"
+],
+"lead":"",
 "priority":false,
-"live_strata":[],
-"covered":false,
-"strata_count":0,
-"pages_total":0,
+"live_strata":[
+"N107"
+],
+"covered":true,
+"strata_count":1,
+"pages_total":20,
 "gemini_scored":0,
 "codex_sol_scored":0,
 "claude_scored":0,
@@ -149061,6 +151726,15 @@ true,
 "script":"Latn",
 "region":"Europe",
 "country":"Latvia"
+},
+"N107":{
+"tier":"2",
+"subgroup":"un_national",
+"language_id":"ga",
+"language_name":"Irish",
+"script":"Latn",
+"region":"Europe",
+"country":"Ireland"
 }
 }
 }
@@ -188552,6 +191226,23 @@ if (RG) {
   document.getElementById('regions-note').textContent = 'NES changes pair the same pages. The order-free column rescores the same stitched readings with NewsBench\'s bag-of-words F1, which ignores reading order (the 96\'s truth has none to score): what is left there is lost or added words, the rest of the NES change is order (W46.ocr-rescore-offline, bench-corpus/regions-orderfree-20261030.md). Order means use each arm\'s own matched-page subset, not paired samples; the 96\'s one-line truth has no order score. Active reading GPU-hours across all three arms and all 354 inputs, startup excluded: ' +
     Object.entries(RG.gpu_hours).map(([route, hours]) => route + ' ' + hours).join(', ') +
     '.' + (RG.gateway ? ' Gemini 3.7 Flash (Stanford gateway) read the 96 with ' + RG.gateway.arms_on_the_96.map(a => armNames[a]).join(', ') + (RG.gateway.arms_on_the_96.length < 3 ? ' only; its other arm was read on ' + RG.gateway.owner_pilot_pages.length + ' owner pilot pages alone (not in this table)' : '') + ', and ' + RG.gateway.public_pages.length + ' public pages, ' + (RG.gateway.public_per_stratum === 1 ? 'one' : RG.gateway.public_per_stratum) + ' a stratum: its L rows are ' + (RG.gateway.public_per_stratum === 1 ? 'single pages' : 'small samples') + ', not stratum results. Its crop arms read on all 96 are on the four charts above at an estimated price from its own tokens (' + RG.gateway.calls_new + ' settled calls, about $' + RG.gateway.item_spend_estimate.toFixed(2) + ').' : '') + ' Per-arm speed is unknown. The crop routes are on all four eligible OCR charts above, priced from their own 96-page tokens including caps; part 5 excludes them because they are absent from ocr-pages.csv. Qwen\'s whole baseline here uses auto KV, distinct from the fp8 KV chart baseline. Detail: segbench-results/' + RG.report + '.';
+}
+
+const layoutSize = DATA.layout_reader_size;
+if (layoutSize) {
+  const newRows = layoutSize.rows.filter(row => row.route === 'gemini3.8-flash' || row.group === 'L13' || row.group === 'E27');
+  const table = document.getElementById('layout-reader-size-rows');
+  const titles = {L13: 'L13 · Revista del Jardín Zoológico', E27: 'E27 · Album der Natuur'};
+  const points = value => (value > 0 ? '+' : '') + (100 * value).toFixed(1);
+  for (const row of newRows) {
+    const tr = table.insertRow();
+    const interval = row.delta;
+    for (const value of [titles[row.group] || row.group, row.reader, row.n, (100 * row.whole).toFixed(1),
+      (100 * row.regions).toFixed(1), points(interval.delta) + ' [' + points(interval.lo) + ', ' + points(interval.hi) + ']']) {
+      tr.insertCell().textContent = value;
+    }
+  }
+  document.getElementById('layout-reader-size').hidden = !newRows.length;
 }
 
 const DW = DATA.dewarp;
