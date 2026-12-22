@@ -21,9 +21,9 @@ items:
   - 1A-eval: DONE (W52.note-link-vlm-v3-mac-eval, 08e83b37a; recommended frozen v2 4-bit MLX)
   - 1B-gate: DONE (TRIGGER)
   - 1B-0: DONE (archival dry-run passed)
-  - 1B-1: W52.note-link-colab-1a1-and-1b (TRAINED 500/500, awaiting W52.note-link-colab-1a1-and-1b-owner-ok)
-  - 1B-2: W52.note-link-def-reader-1b2-1b3 (OPEN)
-  - 1B-3: W52.note-link-def-reader-1b2-1b3 (OPEN)
+  - 1B-1: DONE (W52.note-link-colab-1a1-and-1b, 95193fd67; owner Option A 9c7596ac7)
+  - 1B-2: DONE (W52.note-link-def-reader-1b2-1b3, fba1ea536; NOT PROMOTED)
+  - 1B-3: DONE (W52.note-link-def-reader-1b2-1b3, fba1ea536; seed-137 val250 confirmed; Pass 26 riders on W52.proc-note-link-def-and-router / vlm-mac-verify)
   - 1C-1-ArmA: DONE (W52.seg-1c1-mlx-convert-and-gate, 8b3a65f5c; gate failed, kept shipped-c1)
   - 1C-1-ArmB: SUPERSEDED (periodicals 1.2-1.3%, P0-2 >28 CU)
   - 1C-2: DONE (W46.seg-adapt-second-material-colab-pilot, 1365ddd1a; NO-GO on Seed 41 Box B transfer, 10.62/12 CU)
@@ -44,11 +44,11 @@ items:
 | Stage | Status (2026-12-19) | Tracker Tag / Evidence | Est. Cap Remaining |
 |---|---|---|---:|
 | M0 / P0 / 1A-diag / 1A-data / 1A-0 / 1B-gate | DONE | `677bc0362`, `1539386a9`, `2ea3206c2`, `5ec61b626` | 0.00 CU |
-| 1A-1, 1B-0, 1B-1 | 1A-1 & 1B-0 DONE; 1B-1 trained (owner gate open) | `W52.note-link-colab-1a1-and-1b` | 0.00 CU |
+| 1A-1, 1B-0, 1B-1 | DONE (`95193fd67`, owner Option A `9c7596ac7`) | `W52.note-link-colab-1a1-and-1b` | 0.00 CU |
 | 1A-2 & 1A-4 *(conditional)* | SKIPPED *(owner 2026-12-19, symbols dropped)* | `W52.note-link-vlm-v3-ablate-polish` | 0.00 CU |
 | 1A-eval *(0 CU Mac 1A-1 vs v2 non-symbol head-to-head)* | DONE (`08e83b37a`) | `W52.note-link-vlm-v3-mac-eval` | 0.00 CU |
 | 1A-3 *(conditional seed 137 + non-symbol Gate 6)* | SKIPPED *(1A-1 did not beat frozen v2; saves ≤19.50 CU)* | `W52.note-link-vlm-v3-confirm` | 0.00 CU |
-| 1B-2 & 1B-3 *(dual-prompt + seed)* | QUEUED | `W52.note-link-def-reader-1b2-1b3` | ≤29.00 CU |
+| 1B-2 & 1B-3 *(dual-prompt + seed)* | DONE (`fba1ea536`: 1B-2 NOT PROMOTED; 1B-3 seed-137 val250 confirmed; Pass 26 downstream riders open) | `W52.note-link-def-reader-1b2-1b3` | 0.00 CU |
 | 1C-1 Arm A / Arm B | DONE *(failed)* / SUPERSEDED | `W52.seg-1c1-mlx-convert-and-gate` (`8b3a65f5c`) | 0.00 CU |
 | 1C-2 *(non-Lincoln continuation)* | DONE *(NO-GO)* | `W46.seg-adapt-second-material-colab-pilot` (`1365ddd1a`) | 0.00 CU |
 | 1C-3 *(96-win scale probe)* | QUEUED | `W46.seg-scale-96win-probe` | ≤8.00 CU |

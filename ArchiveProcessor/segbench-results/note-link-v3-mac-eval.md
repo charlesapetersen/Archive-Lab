@@ -68,10 +68,10 @@ Evaluated across all 7 non-symbol works from the sealed diag-8 panel (excluding 
 |---|---|---|---:|---|---|---|
 | `U8TZZ53U` | `symbol_footnotes` | 1col | 154 | `3/41` / `0` | `7/41` / `0` / `0` / `0` | **`9/41`** / `0` / `0` / `0` |
 | `EN2ZHR25` | `symbol_footnotes` | 1col | 24 | `0/1` / `0` | `1/1` / `0` / `0` / `0` | `1/1` / `0` / `0` / `0` |
-| `BQ3FE564` | `no_notes_control` | 2up | 83 | `0/0` / `0` | `0/0` / `0` / `0` / `0` | `0/0` / `0` / `0` / `0` |
-| `3RWFMFUU` | `2up_numeric_footnotes` | 2up | 566 | `6/54` / `0` | `12/54` / `0` / `0` / `0` | `12/54` / `0` / `0` / `0` |
+| `BQ3FE564` | `no_notes_control` | 1col | 83 | `0/0` / `0` | `0/0` / `0` / `0` / `0` | `0/0` / `0` / `0` / `0` |
+| `3RWFMFUU` | `2up_numeric_footnotes` | 2up (unsplit) | 566 | `6/54` / `0` | `12/54` / `0` / `0` / `0` | `12/54` / `0` / `0` / `0` |
 | `CRK75EWT` | `backmatter_endnotes` | 1col | 176 | `43/54` / `0` | **`54/54`** / `0` / `0` / `0` | **`54/54`** / `0` / `0` / `0` |
-| `FA43793C` | `backmatter_endnotes` | 1col | 539 | `18/43` / `0` | **`33/43`** / **`0`** / `0` / `0` | `31/43` / **`1`** / `0` / `0` |
+| `FA43793C` | `backmatter_endnotes` | 2up (unsplit) | 539 | `18/43` / `0` | **`33/43`** / **`0`** / `0` / `0` | `31/43` / **`1`** / `0` / `0` |
 | `QFD5SPQE` | `backmatter_endnotes` | 2col | 67 | `9/30` / `0` | `16/30` / `0` / `0` / `1` | `16/30` / `0` / `0` / `1` |
 | **Pooled (diag-7)** | **7 works** | — | **1,609** | **`79/223` (`35.4%`)**, `0/79` wrong, `130/223` rec | **`123/223` (`55.2%`)**, **`0/123` wrong (`0.00%`)**, **`210/223`** rec, `0` dup, `0` ctrl FP, `1` lost | `123/223` (`55.2%`), **`1/124` wrong (`0.81%`)**, `208/223` rec, `0` dup, `0` ctrl FP, `1` lost |
 | **1.0 target (`backmatter_endnotes`)** | **3 works** | — | **782** | `70/127` (`55.1%`), `0` wrong | **`103/127` (`81.1%`)**, **`0` wrong (`0.00%`)** | `101/127` (`79.5%`), **`1` wrong** |
@@ -85,11 +85,11 @@ Evaluated across all 7 non-symbol works from the sealed diag-8 panel (excluding 
 
 ---
 
-## 5. Measurement card
+## Measurement card
 
-- **Truth.** Val268 uses the frozen 1A-1 non-symbol validation strips (verified 0 work overlap with `v2_train` [66 works], `v2_val` [8 works], and `1A-1` train). Non-symbol B13 uses the 50 non-symbol strips from frozen `parity.jsonl` against `1A-1` Torch ep3 receipts. 6+1 uses the frozen blind Claude Sonnet 5.5 reference (`3fb3abc3…`). Diag-7 uses the 7 non-symbol frozen references from `sealed_fresh_panel_refs.json` (`DISJOINT_OK`, excluding pure-symbol `TGBQ8R69`).
-- **Selection.** All strips, books, and tile plans were frozen before this head-to-head. Both models saw the exact same strip images, whole-book Apple Vision evidence, and post-`ea017f92d` Swift replay binary.
-- **Comparison.** Identical `mlx-vlm` runtime, prompt, processor bounds (`3,136–500,192 px`, patch 16), `enable_thinking=False`, `max_tokens=512`, greedy decoding (`temperature=0.0`), canonical `note_link_vlm_replay_v2` ink verification and deduplication, and `exact.replay(..., preserved=(), strict_box=True, reopen=True)`.
+- **Truth.** Val268 uses the frozen 1A-1 non-symbol validation strips (verified 0 work overlap with `v2_train` [66 works], `v2_val` [8 works], and `1A-1` train). Non-symbol B13 uses the 50 non-symbol strips from frozen `parity.jsonl` (a subset of `val268`, Pass 24 Finding 16) against `1A-1` Torch ep3 receipts. 6+1 uses the frozen blind Claude Sonnet 5.5 reference (`3fb3abc3…`; **Pass 25/26 caveat:** post-`ea017f92d` 6+1 is diagnostic-only after in-sample tuning and `6IUPGATG` duplicate-scan splitting). Diag-7 uses the 7 non-symbol frozen references from `sealed_fresh_panel_refs.json` (`DISJOINT_OK`, excluding pure-symbol `TGBQ8R69`).
+- **Selection.** All strips, books, and tile plans were frozen before this head-to-head. Both models saw the exact same strip images, whole-book Apple Vision evidence, and post-`ea017f92d` Swift replay binary. **Pass 26 caveats (2026-12-21):** (a) `LA7HK33N` control ran `0` VLM tiles (`selected_tiles: 0`, so neither VLM was invoked on it); (b) `BQ3FE564` (`1col`, 1,374 pp.) ran only `83` tiles across 20 pages and emitted `2` whole-book links across all arms; (c) `FA43793C` (`2up`, 250 pp.) and `3RWFMFUU` (`2up`, 252 pp.) ran as unsplit 2-up spreads (Table 3 layout labels corrected in Pass 26), and `FA43793C` accounts for the entire `103/127` vs `101/127` diag-7 backmatter difference.
+- **Comparison.** Identical `mlx-vlm` runtime, prompt, `enable_thinking=False`, `max_tokens=512`, greedy decoding (`temperature=0.0`), canonical `note_link_vlm_replay_v2` ink verification and deduplication, and `exact.replay(..., preserved=(), strict_box=True, reopen=True)`. Offline eval pinned processor bounds (`3,136–500,192 px`, patch 16) in `note_link_vlm_mlx_eval.py:2143–2148`; **Pass 26 caveat:** frozen `v2`'s archived `processor_config.json` still differs from `preprocessor_config.json` (`3,136–500,192`) and `LocalModelWorker.py:63–71` relies on the snapshot config — synchronize `v2`'s `processor_config.json` (or pin in `LocalModelWorker.py`) before shipping (`W52.proc-note-link-vlm-mac-verify` / `W52.proc-note-link-vlm-ship`).
 - **Noise.** Deterministic greedy decoding (`temperature=0.0`); single seed per model (`v2` seed 42 vs. `1A-1` seed 42). On 6+1 (`n=71`), the `+3` exact difference comes from `K4GHSJWZ` (`+2` via chapter gate activation on identical `3/5` scored-page recall) and `6IUPGATG` (`+1`). On diag-7 (`n=223`), the `backmatter_endnotes` difference (`103/127, 0 wrong` vs. `101/127, 1 wrong`) is on `FA43793C`.
 - **Scope.** Covers non-symbol body superscript localization on archival printed books (`0 CU` Mac evaluation). Does not include symbol strata (dropped 2026-12-19) or live concurrent `ArchiveProcessor.app + LocalModelWorker.py` RAM (deferred to `W52.proc-note-link-vlm-mac-verify` / `W52.proc-note-link-vlm-ship`).
 

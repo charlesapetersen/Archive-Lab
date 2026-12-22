@@ -74,3 +74,11 @@ Prefer **`1B-3` (`w52-1b-3-definition-seed-137`) `mlx-8bit`** for standalone Tas
 - **MLX bundles:** `/Volumes/Archive Test/ArchiveSuite-W52-mlx/note-def-1b3-83ec7e3eacd5/` (`mlx-4bit`, `mlx-8bit`).
 - **Working results & logs:** `/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.note-link-def-1b-pack/results/w52-1b-3-definition-seed-137/`.
 - **Personal Google Drive copy:** Not uploaded (matching the owner's 2026-12-19 waiver pattern for 1A-1/1B-1 — both CrashPlan-backed local zones are checksum-verified).
+
+## Measurement card
+
+- **Truth.** Single-family Claude Sonnet 5.5 labels and visual review with no owner adjudication (sole raw wrong relabel `b726e96a4210` was a confirmed Sonnet 5.5 typo `"95"` vs `45.`).
+- **Selection.** Cloned from `w52-1b-1-definition-seed-42` (`source-registry.json`: 15 train + 3 validation works, 100% `1col` `backmatter_endnotes`, 0 footnotes, 0 2-up, 0 2-column, 0 symbols); 250 validation crops (`575` targets, `80` hard negatives).
+- **Comparison.** Confirmation seed (`seed=137`) vs `1B-1` (`seed=42`) on the identical 250-crop validation set across Torch, `mlx-4bit`, and `mlx-8bit` (`248/250` exact label parity for `mlx-8bit`). **Pass 26 caveat (2026-12-21):** `591` predictions vs `575` targets imply `111` unmatched predictions at `IoU >= 0.5` and `34` at `IoU >= 0.3` (not tabulated above), and `note_def_contract.py` `viou()` ignores horizontal coordinates (`W46.p26-notelink-2up-replay-and-dual-audit`).
+- **Noise.** Second training seed (`seed=137`), deterministic greedy decoding (`temperature=0.0`), 3 validation works.
+- **Scope.** Crop-level `1col` backmatter-endnote validation only. **Pass 26 caveat:** before adopting `1B-3 mlx-8bit` (`4.77 GiB`, `7.66 GiB` combined with `v2` 4-bit), run the footnote diagnostic (`>= 90%`), untouched whole-book replay, and `LocalModelWorker.py` combined RAM/parity checks (riders on `W52.proc-note-link-def-and-router` and `W52.proc-note-link-vlm-mac-verify`).

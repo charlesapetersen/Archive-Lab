@@ -46,14 +46,20 @@ Sources reviewed:
 ---
 
 ## 3. Caveats & Open Risks
-- **Unmeasured app-request prompt:** the paired study used `ocr_panel.PROMPT`, not the app's own `OCRPrompt.build(...)` + JPEG upload path.
-- **Shared-account quota noise:** Antigravity `agy usage --json` shares buckets across concurrent sibling Gemini sessions; the ~2.5–3.5× discount rests on clean `4×` windows and large `High` bursts alongside deterministic token counts.
+- **App-request parity (updated 2026-12-21, Pass 26):** the Owner-96 app-request parity check has since run ([`helium-app-request-96.md`](../helium-app-request-96.md), where Helium tied overall `96.26%` vs `96.42%` but trailed Hydrogen on the 28 printed pages `95.24%` vs `96.26%`, `p = 0.039`, `"behind"`).
+- **Shared-account quota noise (updated 2026-12-21, Pass 26):** the earlier `~2.5–3.5×` discount claim was **refuted** by [`p25-helium-quota-and-drift.md`](p25-helium-quota-and-drift.md), which also proved `ratio ≈ 4.00` does not isolate concurrent sibling sessions (`5.63×` spread on identical `E11` Helium repeats). The `~1.22×` figure above rests on a single `n=10` Yiddish pair (`0.0150%` vs `0.0122%`, where Hydrogen had `1.59×` more uncached input tokens) and is unverified; removing unverified quota-discount claims and re-auditing print/effort routing against all 159 paired `ext-*.json` strata is queued in `W46.p26-gemini-routing-latency-and-effort`.
 - **Preview status & API pricing:** Helium is currently an Antigravity subscription preview with no published paid API list price.
 - **Owner 96 drafter overlap:** Owner 96 truth was drafted by Gemini 3.8 Flash (a relative of both Hydrogen and Helium) outside the 16 owner-checked handwritten pages.
 
 ---
 
-## 4. Decisions Needed From Owner
-1. **Benchmark policy:** Adopt `gemini-helium-low` for clean/mid sweeps (keeping `gemini-4-hydrogen-low` on hard/Hebrew/tabular/non-Latin, `Low` default, `Medium` paleography-only, no `High`), or keep `gemini-4-hydrogen-low` everywhere?
-2. **Follow-up measurements:** Run the small `$0` `gemini-helium-low` app-request Owner 96 parity check (`ocr_hydrogen_app_request.py` equivalent) to unlock `gemini-helium-app`? (And separately: run or skip the 895-page public baseline for `ArchiveOCRBench`?)
-3. **App defaults & Settings UI:** Keep `gemini-4-hydrogen-low` as the Setup Wizard's default `agy` pick and add `gemini-helium-low` + `Medium` guidance as opt-in choices (recommended), or switch the wizard's default `agy` pick to `gemini-helium-low` once parity passes?
+## 4. Decisions Needed From Owner (Historical — Superseded 2026-12-19..21)
+*(Historical 2026-12-18 decision prompts; owner-96 parity ran in `helium-app-request-96.md`, quota/drift ran in `p25-helium-quota-and-drift.md`, paired latency ran in `helium-owner96-latency-recheck.md`, and remaining routing/latency/quota reconciliation is queued in `W46.p26-gemini-routing-latency-and-effort`.)*
+
+## Measurement card
+
+- **Truth.** Synthesis memo; does not introduce new measurements. Inherits truth caveats from `helium-vs-hydrogen-effort.md`, `helium-app-request-96.md`, `p25-helium-quota-and-drift.md`, and `helium-owner96-latency-recheck.md`.
+- **Selection.** Synthesizes the 24-stratum paired study (`helium-vs-hydrogen-effort.md`, now superseded in coverage by 159 paired `ext-*.json` strata) plus Owner-96 parity and latency re-checks.
+- **Comparison.** See source reports; Pass 26 (2026-12-21) flagged cross-date latency skew (`11.47` vs `17.11 s/p`), unverified single-window `~1.22×` quota savings, and mixed print/effort evidence (`W46.p26-gemini-routing-latency-and-effort`).
+- **Noise.** Inherited from source reports (`N54` `n=5` directional; `p25` quota single-window `n=10` noisy).
+- **Scope.** App and benchmark policy recommendations for Antigravity (`agy`) and direct Gemini API routes; no new paid API spend.

@@ -97,7 +97,7 @@ Consistent with [`gpt-6-luna-subscription-ocr.md`](gpt-6-luna-subscription-ocr.m
 **Owner held-out rotation (61 requests: 45 cascade escalations + 16 stored-turned checks; 119 pages / 476 turns):**
 
 - **GPT-6 Luna (low):** **49/61 exact** (6 axis, 6 flip, 0 abstentions), **36/45 escalations**, **13/16 check-only**, **115/119 pages right at all 4 turns**, **4/119 pages wrong**; stored-turned owner check 4/5 (matching all comparators).
-- **Paired vs Gemini 3.7 / 3.8 Flash / GPT-6.2 Astra / GPT-6.1 Terra** (all four tied at 50/61 exact, 38/45 escalations, 116/119 all-4 exact): Luna − baseline = −1 on asked (1 Luna-only, 2 baseline-only; 95% CI −9.84 to +4.69 pp), −2 on escalations (0 Luna-only, 2 baseline-only; CI −13.64 to 0.00 pp), −1 page on all-4 exact (CI −2.52 to 0.00 pp).
+- **Paired vs Gemini 3.7 / 3.8 Flash / GPT-6.2 Astra / GPT-6.1 Terra** (all four tied at 50/61 exact, 38/45 escalations, 116/119 all-4 exact): Luna − baseline = −1 on asked (1 Luna-only, 2 baseline-only; 95% CI −9.84 to +4.69 pp), −2 on escalations (0 Luna-only, 2 baseline-only; CI −14.29 to 0.00 pp), −1 page on all-4 exact (CI −2.52 to 0.00 pp).
 - **Latency & usage:** median **3.02 s**; 961,339 input (590,720 cached) / 305 output; `$0.00`.
 
 ---
@@ -115,7 +115,7 @@ Scored on the exact same 150 frozen lead documents (110 base, 30 clippings, 10 h
 | GPT-6.2 Astra (text+image) | 150/150 | 121 (89.63%) | 7 | **85 (91.40%)** | **73 / 73** | `too close` (1 / 1 / 6) | **0.906** (1) | 0.925 (0) | 9.44 |
 | GPT-6.2 Astra (text-only) | 150/150 | 116 (85.93%) | 8 | 80 (86.02%) | 59 / 61 | `too close` (8 / 1 / 11) | 0.762 (1) | 0.892 (0) | 8.66 |
 
-- **Additional owner item fields (text+image, exact / n):** `kind` 30/39 (Terra 34/39, Astra 32/39), `byline` 17/25 (Terra 19/25, Astra 21/25), `publication` 27/39 (Terra 28/39, Astra 32/39), `publication_date` 15/28 (Terra 17/28, Astra 19/28), `recipient_place` 20/29 (Terra 19/29, Astra 19/29).
+- **Additional owner item fields (text+image, exact / total docs; Pass 26 note: filled-truth denominators are smaller — e.g., `title` `n=79` filled [Astra 73/79], `byline` `n=21` filled [Astra 21/21]):** `kind` 30/39 (Terra 34/39, Astra 32/39), `byline` 17/25 (Terra 19/25, Astra 21/25), `publication` 27/39 (Terra 28/39, Astra 32/39), `publication_date` 15/28 (Terra 17/28, Astra 19/28), `recipient_place` 20/29 (Terra 19/29, Astra 19/29).
 - **Token usage:** Luna text-only 2,522,044 in (1,150,720 cached) / 36,938 out; Luna text+image 3,267,388 in (1,182,720 cached) / 37,510 out; `$0.00`.
 
 ---
@@ -130,6 +130,7 @@ Scored on the exact same 150 frozen lead documents (110 base, 30 clippings, 10 h
 | **Gemini 4 Neon** (low) | 81/81 | **144/144 (100.0%)** | **84/84 (100.0%)** | **76 / 0** | **45 / 0** | — |
 
 - **Usage:** 81 pages, p95 6.20 s, max 13.01 s; 1,445,465 input (770,688 cached) / 2,966 output; `$0.00`.
+- **Pass 26 replay caveat (2026-12-21):** On `2-up endnotes` (`B78DWR9G`), all four models dropped from `38/39` links in `gpt-note-link-vlm-pilot.json` (`42ddda8af`) to **`0/39`** links here despite Neon/Astra/Terra still matching `39/39` markers (`75–76` pooled links vs `113–114/144` previously; `"75/76"` in the summary table above is the arm range `75–76`, not a fraction). Diagnosing whether `PrintedNoteLinks.swift` regressed 2-up endnotes or the legacy `[PageIn]` replay driver drifted is queued in `W46.p26-notelink-2up-replay-and-dual-audit`; the verdict against `gpt-6-luna` stands on marker recall (`134/144` vs `143–144/144`) and `80/81` usable replies.
 
 ---
 
@@ -142,9 +143,9 @@ Scored on the exact same 150 frozen lead documents (110 base, 30 clippings, 10 h
 
 ---
 
-## Measurement cards
+## Measurement card
 
-- **Truth.** Reused every frozen independent truth set from the existing committed baselines: `W47.wh-seg-kit-c3` (3 locked boxes, 509 known gaps), `seg_magazine_c3_chatgpt.TEST` (`Stanton` + `RG165`, 313 known gaps), `box-folder-detector_NoBackup/index.json` (478 held-out Phase 1 photos, unaudited corpus labels), `rotation-routes/pages.jsonl` (120 SHA-256-verified public pages × 4 turns, with the 2 possibly-turned Arabic `N1` pages reported separately), `model-sweep-gemini-ultra-20261202/rotation` (61 owner held-out rotation requests), `item-fields-retruth/truth-owner.jsonl` + `entities_truth` + owner date tags (150 frozen lead docs), and `W49.note-link-vlm-pilot/truth-freeze.json` (81 frozen dev pages, 144 reference markers). All truth sets are independent of GPT-6 Luna.
+- **Truth.** Reused every frozen truth set from the existing committed baselines: `W47.wh-seg-kit-c3` (3 locked boxes, 509 known gaps), `seg_magazine_c3_chatgpt.TEST` (`Stanton` + `RG165`, 313 known gaps), `box-folder-detector_NoBackup/index.json` (478 held-out Phase 1 photos, unaudited corpus labels; note: shipped 4-turn `0.04` Core ML detector has `83/281 = 29.5%` document false alarms rather than the older 1-turn `0.03` `23.8%` cited in §2), `rotation-routes/pages.jsonl` (120 SHA-256-verified public pages × 4 turns, with the 2 possibly-turned Arabic `N1` pages reported separately), `model-sweep-gemini-ultra-20261202/rotation` (61 owner held-out rotation requests), `item-fields-retruth/truth-owner.jsonl` + `entities_truth` + owner date tags (150 frozen lead docs; **Pass 26 caveat:** entity reference was co-drafted by GPT-5.6 Luna from the same OpenAI family, `metadata-unified-lead-all-arms.md:141–152`), and `W49.note-link-vlm-pilot/truth-freeze.json` (81 frozen dev pages, 144 reference markers, drafted by Gemini 4 Hydrogen Low with no owner adjudication).
 - **Selection.** 100% of each frozen evaluation split was collected with zero cherry-picking (1,702/1,702 requests).
 - **Comparison.** Byte-identical prompts, image resolutions, and scoring scripts (`gpt_app_gaps.py`, `model_sweep_chatgpt_score.py`, `note_link_vlm_chatgpt_score.py`, `metadata_unified_score.py`, `seg_kit_c3_teacher.py`) against the saved `GPT-6.2 Sol`, `GPT-6.2 Astra`, `GPT-6.1 Terra`, `Gemini 3.7/3.8 Flash`, `Gemini 4 Neon`, and Core ML `BoxFolderDetector` baselines. Note: `gpt-6-luna` ran via `codex app-server` (`low` effort), whereas the historical `seg-kit-c3-chatgpt`, `seg-magazine-c3-chatgpt`, and `metadata-unified-lead` GPT baselines ran via `codex exec` (`low` effort); both use the same signed-in ChatGPT subscription and `low` effort. For owner held-out rotation, 2 of 61 requests (`replaced:28e1455b6dc8fa4c` turns 0° and 180°) differed in JPEG re-encoding bytes under Python 3.12 Pillow vs the Dec 2 Pillow build while matching the exact job and pixel layout.
 - **Noise.** One pass per request (up to 2 attempts on `c3` parse failure; 0 retries were triggered). Page-clustered 95% bootstrap intervals (4,000 draws, seed 46) for rotation and 95% Wilson intervals for box/folder proportions. No repeat-run floor measured for Luna.

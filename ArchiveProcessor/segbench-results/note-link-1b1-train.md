@@ -55,3 +55,11 @@ The gap between **contract `IoU >= 0.5` recall (`83.83%` / `82.96%`)** and **lab
 1. ~~Pixel-inspect `8cbd7d5e22a9` and `b726e96a4210`.~~ **Done (checkpoint 37):** `b726e96a4210` is a confirmed teacher typo (`"95"` vs printed `45.`); `8cbd7d5e22a9` is a confirmed genuine FP on a frontmatter numbered book-series list (`13.–16.`) with no page header.
 2. ~~Owner decision (`W52.note-link-colab-1a1-and-1b-owner-ok`).~~ **Done (`9c7596ac7`, 2026-12-19, Option A for both):** Relax the `1B` contract bar to `IoU >= 0.3` / `vIoU >= 0.5` + exact label (`95.48%` / `94.43%` 4-bit recall, `0.000%` adjudicated wrong relabels), accept the `1/80` frontmatter series-list HN FP, and waive the personal Google Drive copy for `1B-1` (matching `1A-1`).
 3. **Carry-forward:** 6+1 & sealed-shelf replay on the chosen 1B-1/1B-2 bundle proceeds under `W52.note-link-def-reader-1b2-1b3` (once the v3 sealed shelf is built) and the `0 CU` Mac `1A-1` vs. frozen `v2` non-symbol head-to-head runs under `W52.note-link-vlm-v3-mac-eval`.
+
+## Measurement card
+
+- **Truth.** Single-family Claude Sonnet 5.5 labels and visual review with no owner adjudication (the sole wrong relabel `b726e96a4210` was a confirmed Sonnet 5.5 typo `"95"` vs `45.`).
+- **Selection.** `w52-1b-1-definition-seed-42` `source-registry.json` contains 15 train and 3 validation works, 100% `1col` `backmatter_endnotes` (0 footnotes, 0 2-up, 0 2-column, 0 symbols); 250 validation crops (`575` targets, `80` hard negatives).
+- **Comparison.** Single training seed (`seed=42`) evaluated at 4-bit and 8-bit MLX against 8 Torch validation rows. **Pass 26 caveat (2026-12-21):** archived summaries record `99` (`mlx-4bit`) and `114` (`mlx-8bit`) `unmatched_predictions` at `IoU >= 0.5` (not tabulated above), and `note_def_contract.py` `viou()` ignores horizontal coordinates (`W46.p26-notelink-2up-replay-and-dual-audit`).
+- **Noise.** Single seed (`seed=42`), deterministic greedy decoding (`temperature=0.0`), 3 validation works; see `note-link-1b3-confirm.md` for `seed=137`.
+- **Scope.** Crop-level `1col` backmatter-endnote validation only; no footnote-diagnostic (`>= 90%`), whole-book replay, or `LocalModelWorker.py` RAM/parity measurement was run here (carried as riders on `W52.proc-note-link-def-and-router` and `W52.proc-note-link-vlm-mac-verify`).
