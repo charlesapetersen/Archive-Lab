@@ -460,9 +460,12 @@ struct ReOCRJob {
     /// is read with the detector for scans in force where the reader is called (`NewspaperPageReader.scanDetector`,
     /// which `ReOCRDialogModel.run` sets to each file's collection's choice; W47.wh-yolo-scans-reocr).
     static func reader(for row: ReOCRRanking.Row, apiKey: String, customPrompt: String? = nil, standardImageMB: Double = 4,
-                       visionSettings: VisionOCRSettings = .default, models: [LLMModel]? = nil) -> Reader? {
-        guard row.readiness == .ready,
-              let model = (models ?? row.provider.models).first(where: { $0.id == row.modelID && $0.provider == row.provider })
+                       visionSettings: VisionOCRSettings = .default, models: [LLMModel]? = nil,
+                       gateway: GatewayConfig? = nil) -> Reader? {
+        guard row.readiness == .ready, gateway?.managedOCR == row.managedOCR,
+              gateway == nil || (row.managedOCR != nil && gateway?.isLocalModel == true),
+              let model = gateway?.asLLMModel()
+                ?? (models ?? row.provider.models).first(where: { $0.id == row.modelID && $0.provider == row.provider })
         else { return nil }
         if row.provider != .appleVision && apiKey.isEmpty { return nil }
         let provider = row.provider
@@ -470,7 +473,7 @@ struct ReOCRJob {
             await OCRProcessor.performOCRCall(
                 imageURL: image, provider: provider, model: model, thinkingLevel: model.supportsThinking ? .low : nil,
                 apiKey: apiKey, previousText: nil, previousImageURL: nil, customPrompt: customPrompt, imageScale: 1,
-                gatewayConfig: nil, localAgent: nil, rotationMode: .off, standardImageMB: standardImageMB,
+                gatewayConfig: gateway, localAgent: nil, rotationMode: .off, standardImageMB: standardImageMB,
                 visionSettings: visionSettings, cascade: .off, refusalFallback: false,
                 scanDetector: NewspaperPageReader.scanDetector,
                 // Improve OCR never shows the read-poorly flag (W49.proc-s248-verify).

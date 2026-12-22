@@ -60,7 +60,7 @@ final class LocalModelStorage: @unchecked Sendable {
     private static let storeName = "Archive Processor Models"
     private static let idFile = ".archive-processor-store"
     private let defaults: UserDefaults?
-    private let runtime: URL
+    let runtime: URL
     // The lock serializes bookmark resolution and replacement. Only the supervisor changes the
     // selection, after draining workers. The scope stays alive between operations and across awaits.
     private let lock = NSLock()

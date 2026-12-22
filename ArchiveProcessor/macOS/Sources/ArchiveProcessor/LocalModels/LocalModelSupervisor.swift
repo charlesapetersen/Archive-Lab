@@ -21,6 +21,11 @@ import ProcessorCore
 ///   reads. Other models wait for the stage to end, though the stage itself can take an external server turn.
 @MainActor
 final class LocalModelSupervisor: ObservableObject {
+    struct PinnedFile: Hashable, Codable, Sendable {
+        let bytes: Int
+        let sha256: String
+    }
+
     struct Model: Hashable, Sendable {
         let name: String
         let repo: String
@@ -31,14 +36,19 @@ final class LocalModelSupervisor: ObservableObject {
         let peakGB: Double
         /// What its pinned weights take to download, in GB (the download's progress is measured against it).
         let downloadGB: Double
+        let requiresCompactRuntime: Bool
+        let files: [String: PinnedFile]
 
-        init(name: String, repo: String, revision: String, peakGB: Double, downloadGB: Double, subpath: String? = nil) {
+        init(name: String, repo: String, revision: String, peakGB: Double, downloadGB: Double, subpath: String? = nil,
+             requiresCompactRuntime: Bool = false, files: [String: PinnedFile] = [:]) {
             self.name = name
             self.repo = repo
             self.revision = revision
             self.subpath = subpath
             self.peakGB = peakGB
             self.downloadGB = downloadGB
+            self.requiresCompactRuntime = requiresCompactRuntime
+            self.files = files
         }
     }
 
@@ -80,8 +90,12 @@ final class LocalModelSupervisor: ObservableObject {
     nonisolated static let defaultRoot = URL.applicationSupportDirectory.appending(
         path: "ArchiveProcessor/Local Models/v1", directoryHint: .isDirectory)
     nonisolated static var runtimeInstalled: Bool {
-        FileManager.default.isExecutableFile(atPath: defaultRoot.appending(path: "env/bin/python").path)
+        compactRuntimeInstalled(at: defaultRoot)
+            || FileManager.default.isExecutableFile(atPath: defaultRoot.appending(path: "env/bin/python").path)
     }
+    nonisolated static var compactRuntimeInstalled: Bool { compactRuntimeInstalled(at: defaultRoot) }
+    /// Startup-disk headroom for the environment, Python and the package cache.
+    nonisolated static let compactRuntimeMB = 2000
 
     static let shared = LocalModelSupervisor(root: defaultRoot, storage: .shared)
 
@@ -134,6 +148,7 @@ final class LocalModelSupervisor: ObservableObject {
     /// Test hooks for S-320 (free-space checks) and S-331 (external-volume load timeout).
     var availableBytesOverride: ((URL) -> Int?)?
     var externalVolumeOverride: ((URL) -> Bool)?
+    var useOfflineWeightFixture = false
 #endif
     private let session: URLSession
     private var pressure: DispatchSourceMemoryPressure?
@@ -202,7 +217,28 @@ final class LocalModelSupervisor: ObservableObject {
 
     // MARK: - The runtime
 
-    private var python: URL { interpreterOverride ?? root.appending(path: "env/bin/python") }
+    nonisolated private static func compactEnvironment(_ root: URL) -> URL {
+        root.appending(path: "env-mlx-0.8.5", directoryHint: .isDirectory)
+    }
+
+    nonisolated private static func compactRuntimeInstalled(at root: URL) -> Bool {
+        let environment = compactEnvironment(root)
+        return FileManager.default.fileExists(atPath: environment.appending(path: "ready").path)
+            && FileManager.default.isExecutableFile(atPath: environment.appending(path: "bin/python").path)
+    }
+
+    private var unfinishedCompactEnvironment: URL? {
+        let environment = Self.compactEnvironment(root)
+        guard !Self.compactRuntimeInstalled(at: root), !LocalModelStorage.isLink(environment),
+              FileManager.default.fileExists(atPath: environment.path) else { return nil }
+        return environment
+    }
+
+    private var python: URL {
+        interpreterOverride ?? (Self.compactRuntimeInstalled(at: root)
+                                 ? Self.compactEnvironment(root).appending(path: "bin/python")
+                                 : root.appending(path: "env/bin/python"))
+    }
     private var script: URL? { scriptOverride ?? Bundle.main.url(forResource: "LocalModelWorker", withExtension: "py") }
 
     func setWeightsFolder(_ folder: URL?) async throws {
@@ -236,6 +272,13 @@ final class LocalModelSupervisor: ObservableObject {
         if let subpath = model.subpath, !subpath.isEmpty {
             env["ARCHIVE_MODEL_SUBPATH"] = subpath
         }
+        if !model.files.isEmpty {
+            env["ARCHIVE_MODEL_FILES"] = String(decoding: try JSONEncoder().encode(model.files), as: UTF8.self)
+        }
+        if model.requiresCompactRuntime { env["ARCHIVE_MODEL_REQUIRED_MODULE"] = "minicpm_ocr" }
+#if DEBUG
+        if useOfflineWeightFixture { env["HF_HUB_OFFLINE"] = "1" }
+#endif
         return env
     }
 
@@ -273,6 +316,7 @@ final class LocalModelSupervisor: ObservableObject {
     }
 
     nonisolated static func isInstalled(_ model: Model, storage: LocalModelStorage) -> Bool {
+        if model.requiresCompactRuntime && !compactRuntimeInstalled(at: storage.runtime) { return false }
         if storage === LocalModelStorage.shared, storage.externalPath != nil, !runtimeInstalled { return false }
         return hasDownloadedWeights(model, storage: storage)
     }
@@ -304,6 +348,10 @@ final class LocalModelSupervisor: ObservableObject {
             total += UInt64(values.fileSize ?? 0)
         }
         return total
+    }
+
+    func hasPartialDownload(_ model: Model) -> Bool {
+        (model.requiresCompactRuntime && unfinishedCompactEnvironment != nil) || downloadedBytes(model) > 0
     }
 
     nonisolated static func existingDirectory(for url: URL) -> URL {
@@ -370,8 +418,10 @@ final class LocalModelSupervisor: ObservableObject {
         if availableBytesOverride == nil, ProcessorUITestConfiguration.standsInManagedDownload { return nil }
 #endif
         let weights = try weightsRoot(model)
-        let softwareMB = FileManager.default.isExecutableFile(atPath: python.path) ? 0 : Int(ManagedOCRModel.softwareGB * 1000)
-        let weightsMB = Self.hasDownloadedWeights(model, storage: storage) ? 0 : Int((model.downloadGB * 1000).rounded())
+        let softwareMB = model.requiresCompactRuntime && !Self.compactRuntimeInstalled(at: root)
+            ? Self.compactRuntimeMB
+            : (FileManager.default.isExecutableFile(atPath: python.path) ? 0 : Int(ManagedOCRModel.softwareGB * 1000))
+        let weightsMB = Self.hasDownloadedWeights(model, storage: storage) ? 0 : Int((model.downloadGB * 1000).rounded(.up))
         return Self.checkDiskSpace(weightsMB: weightsMB, softwareMB: softwareMB,
                                    internalDisk: root, weightsLocation: weights,
                                    sharedDisk: Self.sharesVolume(weights, root),
@@ -401,8 +451,10 @@ final class LocalModelSupervisor: ObservableObject {
         defer { storageUsers -= 1 }
         guard model.peakGB <= memoryCeilingGB else { throw Failure.tooLarge }
         guard let script else { throw Failure.runtime }
+        let started = generation
         if installingModel != nil || removing { step(.waiting) }
         while installingModel != nil || removing { try await wait() }
+        guard started == generation else { throw Failure.stopped }
         _ = try weightsRoot(model)
         if let spaceIssue = try spaceError(for: model) { throw Failure.insufficientSpace(spaceIssue) }
         installingModel = model
@@ -434,6 +486,8 @@ final class LocalModelSupervisor: ObservableObject {
         if !FileManager.default.isExecutableFile(atPath: uv.path) {
             let archive = root.appending(path: "uv.tar.gz")
             let (data, response) = try await URLSession.shared.data(from: Self.uvURL)
+            try Task.checkCancellation()
+            guard started == generation else { throw Failure.stopped }
             guard (response as? HTTPURLResponse)?.statusCode == 200,
                   SHA256.hash(data: data).map({ String(format: "%02x", $0) }).joined() == Self.uvDigest else {
                 throw Failure.installer
@@ -444,16 +498,22 @@ final class LocalModelSupervisor: ObservableObject {
         }
 
         step(.software)
-        if !FileManager.default.isExecutableFile(atPath: python.path) {
+        let preparingCompact = model.requiresCompactRuntime && !Self.compactRuntimeInstalled(at: root)
+        let environment = preparingCompact ? Self.compactEnvironment(root) : python.deletingLastPathComponent().deletingLastPathComponent()
+        let installerPython = preparingCompact ? environment.appending(path: "bin/python") : python
+        if !FileManager.default.isExecutableFile(atPath: installerPython.path) {
             try await run(uv, ["venv", "--no-config", "--no-project", "--managed-python", "--python", "3.12.13",
-                               root.appending(path: "env").path], model: model, timeout: 600, failure: .software)
+                               environment.path], model: model, timeout: 600, failure: .software)
         }
-        try await run(uv, ["pip", "install", "--no-config", "--default-index", "https://pypi.org/simple",
-                           "--python", python.path, "--only-binary", ":all:",
-                           "--exclude-newer", "2026-11-22T17:00:00Z", "mlx-vlm==0.7.4"],
-                      model: model, timeout: 1200, failure: .software)
+        if preparingCompact || !Self.compactRuntimeInstalled(at: root) {
+            let version = preparingCompact ? "mlx-vlm==0.8.5" : "mlx-vlm==0.7.4"
+            let cutoff = preparingCompact ? "2026-12-21T23:00:00Z" : "2026-11-22T17:00:00Z"
+            try await run(uv, ["pip", "install", "--no-config", "--default-index", "https://pypi.org/simple",
+                               "--python", installerPython.path, "--only-binary", ":all:",
+                               "--exclude-newer", cutoff, version], model: model, timeout: 1200, failure: .software)
+        }
         // A recognised portable store already has these pinned weights.
-        if Self.hasDownloadedWeights(model, storage: storage) {
+        if !preparingCompact, Self.hasDownloadedWeights(model, storage: storage) {
             if storage === LocalModelStorage.shared { LocalAIStorageStatus.shared.refresh() }
             return
         }
@@ -468,15 +528,46 @@ final class LocalModelSupervisor: ObservableObject {
             }
         }
         defer { progress.cancel() }
-        try await run(python, ["-I", script.path, "download"], model: model, timeout: 7200, failure: .model)
+        try await run(installerPython, ["-I", script.path, "download"], model: model, timeout: 7200, failure: .model)
+        progress.cancel()
         try Task.checkCancellation()
+        guard started == generation else { throw Failure.stopped }
+        if preparingCompact {
+            if busy || removing || stage != nil {
+                downloadFraction = nil
+                step(.waiting)
+            }
+            try await activateCompactRuntime(environment, model: model, started: started)
+        } else {
+            try markInstalled(model)
+        }
+        if storage === LocalModelStorage.shared, storage.externalPath != nil { LocalAIStorageStatus.shared.refresh() }
+    }
+
+    private func markInstalled(_ model: Model) throws {
         let marker = Self.marker(model, root: try weightsRoot(model))
         let installed = marker.deletingLastPathComponent()
         if !FileManager.default.fileExists(atPath: installed.path) {
             try FileManager.default.createDirectory(at: installed, withIntermediateDirectories: false)
         }
         try Data().write(to: marker, options: .atomic)
-        if storage === LocalModelStorage.shared, storage.externalPath != nil { LocalAIStorageStatus.shared.refresh() }
+    }
+
+    /// Prepare the new environment without modifying the running worker's libraries.
+    /// Switch only after a validated install and after an active reading stage ends.
+    private func activateCompactRuntime(_ environment: URL, model: Model, started: Int) async throws {
+        while busy || removing || stage != nil {
+            guard started == generation else { throw Failure.stopped }
+            try await wait()
+        }
+        guard started == generation else { throw Failure.stopped }
+        busy = true
+        defer { release() }
+        try await unload()
+        try Task.checkCancellation()
+        guard started == generation else { throw Failure.stopped }
+        try markInstalled(model)
+        try Data().write(to: environment.appending(path: "ready"), options: .atomic)
     }
 
     /// Removes only this store's weights and marker, stopping the model first if loaded.
@@ -488,10 +579,10 @@ final class LocalModelSupervisor: ObservableObject {
         guard !changingFolder else { throw LocalModelStorage.Failure.busy }
         storageUsers += 1
         defer { storageUsers -= 1 }
-        guard installingModel != model else { throw Failure.installing }
+        guard installingModel != model, !model.requiresCompactRuntime || installingModel == nil else { throw Failure.installing }
         evict(model)
         while busy || removing || stage != nil { try await wait() }
-        guard installingModel != model else { throw Failure.installing }
+        guard installingModel != model, !model.requiresCompactRuntime || installingModel == nil else { throw Failure.installing }
         busy = true
         removing = true
         defer {
@@ -507,7 +598,21 @@ final class LocalModelSupervisor: ObservableObject {
         let store = Self.store(model, root: weights)
         if fm.fileExists(atPath: marker.path) { try fm.removeItem(at: marker) }
         if fm.fileExists(atPath: store.path) { try fm.removeItem(at: store) }
+        if model.requiresCompactRuntime, let unfinished = unfinishedCompactEnvironment {
+            try fm.removeItem(at: unfinished)
+        }
         guard !storage.keepRuntime, weights == root else { return }
+        // An upgrade keeps the previous environment available for rollback.
+        // When removing its compact reader, restore that environment only after
+        // any worker using the new libraries has exited.
+        let compact = Self.compactEnvironment(root)
+        if model.requiresCompactRuntime, Self.compactRuntimeInstalled(at: root),
+           fm.isExecutableFile(atPath: root.appending(path: "env/bin/python").path),
+           !LocalModelStorage.isLink(compact) {
+            try await unload()
+            try fm.removeItem(at: compact.appending(path: "ready"))
+            try fm.removeItem(at: compact)
+        }
         let others = (try? fm.contentsOfDirectory(atPath: root.appending(path: "installed").path)) ?? []
         if others.isEmpty, installingModel == nil, resident == nil, fm.fileExists(atPath: root.path) {
             try fm.removeItem(at: root)

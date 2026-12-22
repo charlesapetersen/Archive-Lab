@@ -104,6 +104,14 @@ enum ReOCRRankingTestDriver {
             check("1 typewritten has rows", false)
         }
         check("1 Apple Vision is a typewritten row", typed.rows.contains { $0.id == "apple-vision" })
+        let localResources = SettingsResources(macMemoryGB: 18)
+        let readyCompact = ReOCRRanking.rank(kind: .typewritten, pages: 1, table: table, pairs: pairs,
+                                            resources: localResources, staysOnMac: true, compactOCRInstalled: true)
+        let compact = readyCompact.rows.first { $0.managedOCR == .miniCPMOCR }
+        check("1 a downloaded compact reader is a keyless manual choice",
+              compact?.readiness == .ready && compact?.estimateUSD == 0
+              && readyCompact.suggestedID == "apple-vision")
+        check("1 an absent compact reader is omitted", !typed.rows.contains { $0.managedOCR == .miniCPMOCR })
         let hand = rank(.handwritten)
         eq("1 handwriting ranks on the 16 hands", hand.metric.key, "hands16")
         check("1 handwriting leaves Apple Vision out (owner call 4)",

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Exercise the worker's real handlers with no downloads, sockets or GPU."""
 import base64
+from hashlib import sha256
 import importlib.util
 import io
 import json
 import os
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import threading
 import unittest
 from types import SimpleNamespace
@@ -21,6 +23,7 @@ class WorkerTests(unittest.TestCase):
         worker = importlib.util.module_from_spec(spec)
         with patch.dict(os.environ, ARCHIVE_MODEL_REPO="stub", ARCHIVE_MODEL_REVISION="stub"):
             spec.loader.exec_module(worker)
+        self.snapshot = worker.snapshot
         worker.snapshot = Mock(return_value="stub")
         self.mx = Mock()
         self.events = []
@@ -98,6 +101,22 @@ class WorkerTests(unittest.TestCase):
         self.post("/v1/chat/completions", {"max_tokens": 0})
         self.handler.send_error.assert_called_once_with(400)
         self.model.stream_generate.assert_not_called()
+
+    def test_pinned_snapshot_rejects_changed_files(self):
+        with TemporaryDirectory() as directory:
+            config = Path(directory) / "config.json"
+            content = b'{"test":true}'
+            config.write_bytes(content)
+            download = Mock(return_value=directory)
+            modules = {"huggingface_hub": SimpleNamespace(snapshot_download=download)}
+            files = {"config.json": {"bytes": len(content), "sha256": sha256(content).hexdigest()}}
+            with patch.dict(sys.modules, modules), patch.object(self.worker, "FILES", files):
+                self.assertEqual(self.snapshot(local_only=True), directory)
+                self.assertEqual(download.call_args.kwargs["allow_patterns"], ["config.json"])
+                self.assertTrue(download.call_args.kwargs["local_files_only"])
+                config.write_bytes(b'{"test":null}')
+                with self.assertRaisesRegex(ValueError, "differs from the pinned release"):
+                    self.snapshot(local_only=True)
 
 
 if __name__ == "__main__":

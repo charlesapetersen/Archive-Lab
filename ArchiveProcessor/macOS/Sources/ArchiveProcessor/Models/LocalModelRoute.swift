@@ -123,6 +123,12 @@ enum LocalModelRoute {
         4. Do not output Markdown, HTML, JSON, bounding boxes, category labels, explanations, or code fences.
         """)
 
+    /// W52.proc-local-compact-managed-ocr: the pinned BF16 Mac benchmark.
+    static let miniCPMOCR = Pick(
+        name: "MiniCPM-OCR 1.0", precision: "BF16", memoryGiB: 5.0, secondsPerPage: 8.29,
+        ids: [.mlxVLM: "nativ-community/MiniCPM-OCR-1.0-bf16"], handwrittenNES: 84.57,
+        maxImageSide: 2048, literalOCRPrompt: "Convert this page to markdown.")
+
     /// Apple Vision's NES on the same 16 handwritten pages (`apple-vision`'s `handwritten` figure, the same table): a
     /// local reader takes a free run's handwritten pages only when it reads them better than this.
     static let visionHandwrittenNES = 60.58
@@ -135,7 +141,7 @@ enum LocalModelRoute {
         let trimmed = modelID.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
         let lower = trimmed.lowercased()
-        let recognized = automaticPicks + [ovisOCR3]
+        let recognized = automaticPicks + [ovisOCR3, miniCPMOCR]
         if let exact = recognized.first(where: { $0.ids.values.contains { $0.lowercased() == lower } }) { return exact }
         if lower == "prithivmlmods/lightonocr-3-4b-mlx" || lower == "lightonocr-3-4b-mlx8" { return lightOnOCR3_4B8 }
         // mlx_vlm.server may serve a local snapshot path whose tail names the repo (or repo/8bit).

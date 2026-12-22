@@ -34,6 +34,7 @@ struct SettingsAdvisorSheet: View {
     @State private var manuallySelectedReader = false
     @State private var weightBudget = 10.0
     @State private var modelOmissions = ""
+    @State private var compactOCR = false
     @State private var sampleByPercent = false
     @State private var samplePageCount = String(KindMeasurement.sampleLimit)
     @State private var samplePercent = "10"
@@ -148,7 +149,15 @@ struct SettingsAdvisorSheet: View {
         }
     }
 
-    private var modelCapabilities: Set<LocalAIPlan.Capability> { LocalAIInventory.enabled(omissions: modelOmissions) }
+    private var modelCapabilities: Set<LocalAIPlan.Capability> {
+        let enabled = LocalAIInventory.enabled(omissions: modelOmissions)
+        return compactOCR ? enabled.union([.compactOCR]) : enabled
+    }
+
+    private var downloadCapabilities: Set<LocalAIPlan.Capability> {
+        if reader.choice == .fastFree { return compactOCR ? [.compactOCR] : [] }
+        return modelCapabilities
+    }
 
     private var localPlan: LocalAIPlan {
         localAI.inventory.plan(budgetGB: weightBudget, enabled: modelCapabilities)
@@ -257,6 +266,7 @@ struct SettingsAdvisorSheet: View {
                                                    configure: wizard.step == .connection, localOnly: localOnly,
                                                    weeklyPlanLimit: draft.answers.weeklyPlanLimit,
                                                    modelBudget: $weightBudget, modelOmissions: $modelOmissions,
+                                                   compactOCR: $compactOCR,
                                                    keys: inventory?.keys ?? [], refreshKeys: refreshKeys,
                                                    connectionEdited: { manuallySelectedReader = true }) { mode in
                                     manuallySelectedReader = true
@@ -409,8 +419,14 @@ struct SettingsAdvisorSheet: View {
     private func footer(_ m: SettingsSheetModel?, recommendations: ReadingRecommendations, plan: LocalAIPlan) -> some View {
         let local = recommendations.selected?.local
         let mode = wizard.step.rawValue >= AdvisorWizard.Step.review.rawValue ? reader.choice ?? recommendations.mode : recommendations.mode
-        let review = wizard.canFinish && wizard.advancedTab == nil && reader.choice == .higherAccuracyMac
-            ? LocalAIDownload(plan: plan) : nil
+        let review: LocalAIDownload? = if wizard.canFinish && wizard.advancedTab == nil {
+            switch reader.choice {
+            case .higherAccuracyMac: LocalAIDownload(plan: plan)
+            case .fastFree where compactOCR:
+                LocalAIDownload(plan: localAI.inventory.plan(budgetGB: weightBudget, enabled: downloadCapabilities))
+            default: nil
+            }
+        } else { nil }
         let pending = review.flatMap { $0.hasWork ? $0 : nil }
         let download = downloadLater ? nil : pending
         let saveByDefault = directBatch || isPostIntake || m.map(SettingsAdvisor.noReadingMatch) != false
@@ -1133,7 +1149,7 @@ struct SettingsAdvisorSheet: View {
             return nil
         }
         if let download {
-            problem = download.confirm(budgetGB: weightBudget, enabled: modelCapabilities, save: save)
+            problem = download.confirm(budgetGB: weightBudget, enabled: downloadCapabilities, save: save)
         } else {
             problem = save()
         }

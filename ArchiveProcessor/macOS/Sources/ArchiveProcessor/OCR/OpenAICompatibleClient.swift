@@ -1,5 +1,6 @@
 import Foundation
 import AppKit
+import VisionOCRKit
 
 struct OpenAICompatibleClient: Sendable {
     let baseURL: String
@@ -244,7 +245,9 @@ struct OpenAICompatibleClient: Sendable {
         }
         let pick = localModel ? LocalModelRoute.pick(forModelID: modelID) : nil
         let literal = pick?.literalOCRPrompt != nil || pick?.plainOCRPrompt == true
-        let clean = content.trimmingCharacters(in: .whitespacesAndNewlines)
+        let managedMarkdown = managed != nil && modelID == ManagedOCRModel.miniCPMOCR.rawValue
+        let clean = (managedMarkdown ? Recogniser.modelText(content) : content).trimmingCharacters(in: .whitespacesAndNewlines)
+        if managedMarkdown && clean.isEmpty { return LocalModelRoute.emptyReply }
         let (classification, rotationDegrees, ocrText): (DocumentClassification?, Int, String?) = literal
             ? (nil, 0, clean.isEmpty ? nil : clean)
             : OCRPrompt.parseResponse(content)

@@ -61,6 +61,7 @@ struct ReOCRRanking: Sendable {
         let readiness: Readiness
         var tie: Tie
         var isCurrent: Bool
+        var managedOCR: ManagedOCRModel? = nil
     }
 
     struct LeftOut: Sendable, Equatable {
@@ -91,7 +92,8 @@ struct ReOCRRanking: Sendable {
     static func rank(kind: OCRPageKind, pages: Int, table: SettingsRouteTable, pairs: OCRPairMatrix?,
                      resources: SettingsResources, staysOnMac: Bool, noTraining: Bool = false, readingFallback: Bool = true,
                      current: PDFReaderProvenance? = nil, level: RouteTier = .current(),
-                     builtInModels: [LLMModel] = OCRCascade.candidates + LLMModel.appleVisionModels) -> ReOCRRanking {
+                     builtInModels: [LLMModel] = OCRCascade.candidates + LLMModel.appleVisionModels,
+                     compactOCRInstalled: Bool = false) -> ReOCRRanking {
         let metric = metric(for: kind, table: table, readingFallback: readingFallback, builtInModels: builtInModels)
         var answers = SettingsAnswers()
         answers.pages = max(1, pages)
@@ -145,6 +147,16 @@ struct ReOCRRanking: Sendable {
                             usdPer1000: per, estimateUSD: per.map { $0 * Double(pages) / 1000 },
                             readiness: blockers.first.map(Readiness.needsSetup) ?? .ready,
                             tie: .notMeasured, isCurrent: false))
+        }
+        if compactOCRInstalled, kind == .printed || kind == .typewritten {
+            let model = ManagedOCRModel.miniCPMOCR
+            lower.insert(model.benchmarkRouteID)
+            rows.append(Row(id: model.benchmarkRouteID, name: model.pick.name + " (this Mac)", appRoute: nil,
+                            provider: .openai, modelID: model.rawValue,
+                            figure: kind == .printed ? 87.25 : 94.72, sample: kind == .printed ? "28" : "50",
+                            caveats: ["Manual choice for printed or typed pages. The model primarily reads English and Chinese."],
+                            usdPer1000: 0, estimateUSD: 0, readiness: .ready, tie: .notMeasured, isCurrent: false,
+                            managedOCR: model))
         }
         // Best measured first; equal figures cheaper first; not measured last, by name.
         rows.sort { a, b in
@@ -305,6 +317,9 @@ struct ReOCRRanking: Sendable {
 
     /// Marks the row the header names. Display strings only, matched against built-in models' names.
     static func matches(_ row: Row, _ current: PDFReaderProvenance, builtInModels: [LLMModel]) -> Bool {
+        if let local = row.managedOCR {
+            return current.provider == local.pick.displayName && current.model == local.rawValue
+        }
         guard row.provider.rawValue.caseInsensitiveCompare(current.provider) == .orderedSame else { return false }
         // Vision's header names no model of the list; the on-device model's names its own (W47.wh-readers-lost-clients).
         if row.provider == .appleVision {

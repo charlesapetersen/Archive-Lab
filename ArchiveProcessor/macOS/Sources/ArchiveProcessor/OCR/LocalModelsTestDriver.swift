@@ -1129,7 +1129,11 @@ enum LocalModelsTestDriver {
         if ManagedGemma.supportedArchitecture {
             check("1 OvisOCR3 is a separate download for the measured Mac memory class",
                   !ManagedOCRModel.offered(memoryGB: 16).contains(.ovisOCR3)
-                  && ManagedOCRModel.offered(memoryGB: 18).last == .ovisOCR3)
+                  && ManagedOCRModel.offered(memoryGB: 18).contains(.ovisOCR3))
+            check("1 MiniCPM-OCR is a manual choice on the measured Mac memory class",
+                  !ManagedOCRModel.offered(memoryGB: 16).contains(.miniCPMOCR)
+                  && ManagedOCRModel.offered(memoryGB: 18).contains(.miniCPMOCR)
+                  && !ManagedOCRModel.miniCPMOCR.canBeDefaultReader)
             let suite = ThrowawayDefaults.name("ovisocr3-preset")
             let defaults = UserDefaults(suiteName: suite)!
             defer { ThrowawayDefaults.discard(suite) }

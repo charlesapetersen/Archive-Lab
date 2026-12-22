@@ -1762,7 +1762,7 @@ public enum Recogniser {
 
     /// A model's reading without its control tokens, tags, entities and Markdown marks, its
     /// lines kept: `modelWords`' text, and what a text page shows (hw-qwen).
-    static func modelText(_ text: String) -> String {
+    public static func modelText(_ text: String) -> String {
         func sub(_ t: String, _ pattern: String, _ with: String) -> String {
             t.replacingOccurrences(of: pattern, with: with, options: [.regularExpression, .caseInsensitive])
         }

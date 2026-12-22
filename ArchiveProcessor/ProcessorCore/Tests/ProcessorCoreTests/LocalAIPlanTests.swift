@@ -15,6 +15,17 @@ final class LocalAIPlanTests: XCTestCase {
         XCTAssertEqual(plan(6_000_006).downloadMB, 4)
     }
 
+    func testCompactReaderIsAnExplicitStandaloneDownload() {
+        let size = 2_621_146_275
+        let prices: [LocalAIPlan.Model: Int] = [.miniCPM: size, .qwen9: 6_000_000_000]
+        XCTAssertEqual(LocalAIPlan(budgetBytes: size, enabled: [], sizes: prices, installed: []).downloads, [])
+        XCTAssertEqual(LocalAIPlan(budgetBytes: size - 1, enabled: [.compactOCR], sizes: prices, installed: []).downloads, [])
+        let request = LocalAIPlan(budgetBytes: size, enabled: [.compactOCR], sizes: prices, installed: [])
+        XCTAssertEqual(request.downloads, [.miniCPM])
+        XCTAssertEqual(request.downloadBytes, size)
+        XCTAssertFalse(LocalAIPlan.Model.miniCPM.batchReader)
+    }
+
     typealias Model = LocalAIPlan.Model
     typealias Feature = LocalAIPlan.Capability
     private let sizes: [Model: Int] = [.qwen9: 6000, .qwenVL: 5800, .lightOn: 5200, .ovis: 1700,

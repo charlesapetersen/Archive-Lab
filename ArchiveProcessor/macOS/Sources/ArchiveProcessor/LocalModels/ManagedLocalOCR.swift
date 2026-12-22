@@ -12,6 +12,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
     case qwen3VL8B = "mlx-community/Qwen3-VL-8B-Instruct-4bit"
     case lightOnOCR3_4B = "prithivMLmods/LightOnOCR-3-4B-MLX/8bit"
     case ovisOCR3 = "ATH-MaaS/OvisOCR3"
+    case miniCPMOCR = "nativ-community/MiniCPM-OCR-1.0-bf16"
 
     var id: String { rawValue }
     var canBeDefaultReader: Bool { LocalModelRoute.automaticPicks.contains(pick) }
@@ -22,6 +23,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         case .qwen3VL8B: "qwen3vl-8b"
         case .lightOnOCR3_4B: "lightonocr3-4b"
         case .ovisOCR3: "ovisocr3"
+        case .miniCPMOCR: "minicpm-ocr"
         }
     }
 
@@ -34,6 +36,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         case .qwen3VL8B: "qwen3-vl-8b-mlx4"
         case .lightOnOCR3_4B: "lightonocr-3-4b-mlx8"
         case .ovisOCR3: "ovisocr3-bf16"
+        case .miniCPMOCR: "minicpm-ocr-1.0-mlx-bf16"
         }
     }
 
@@ -43,6 +46,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         case .qwen3VL8B: LocalModelRoute.qwen3VL8B4
         case .lightOnOCR3_4B: LocalModelRoute.lightOnOCR3_4B8
         case .ovisOCR3: LocalModelRoute.ovisOCR3
+        case .miniCPMOCR: LocalModelRoute.miniCPMOCR
         }
     }
 
@@ -67,11 +71,33 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
             LocalModelSupervisor.Model(name: "OvisOCR3", repo: rawValue,
                                        revision: "5b252386ba615bd464a5a26597560eaba87dae5c",
                                        peakGB: pick.memoryGiB, downloadGB: 1.7)
+        case .miniCPMOCR:
+            LocalModelSupervisor.Model(name: "MiniCPM-OCR 1.0", repo: rawValue,
+                                       revision: "e25a68a1434d6696b2ed98b4c6ef6746e1c7b405",
+                                       peakGB: pick.memoryGiB, downloadGB: 2.621146275,
+                                       requiresCompactRuntime: true, files: Self.miniCPMFiles)
         }
     }
 
     /// The shared software (uv, Python and mlx-vlm), measured: about 1.3 GB, once for every model.
     static let softwareGB = 1.3
+
+    /// SHA256SUMS at the pinned BF16 conversion revision, limited to runtime files.
+    private static let miniCPMFiles: [String: LocalModelSupervisor.PinnedFile] = [
+        "chat_template.jinja": .init(bytes: 7_698, sha256: "5ab57b7da5912d92dd9ab46a77b14964bd86a919bce9722eda0dfcc950620706"),
+        "config.json": .init(bytes: 3_262, sha256: "0c1c7791d0db9e73b09b0d0758ce82d8ab5fc0909b743695d65b8a4f705dda2d"),
+        "conversion.json": .init(bytes: 435, sha256: "c1dcc26be9a21005a2653de1b3cf49187a2ed9d12069e7ed64a3cb2dd28dbbb4"),
+        "generation_config.json": .init(bytes: 186, sha256: "b648cbc1b915542198fbfd98657705ebef2c354204ed4706cb859efefb90ce00"),
+        "model.safetensors": .init(bytes: 2_601_072_861, sha256: "a8a8a3cfc3fc1ef2eebe5ceb456cbfe45d9b04bbb6395ab7f64f375fcf0520ff"),
+        "model.safetensors.index.json": .init(bytes: 65_304, sha256: "7b66e3d82eeeab9b2da6f7db33b7a58d8a886e24c312ebc7da02bb24ee21926d"),
+        "preprocessor_config.json": .init(bytes: 374, sha256: "ace5e0b55828c4f2f7ca8bddc2ef378dc5e8033aedffe927fb0c19c8ceed9002"),
+        "processor_config.json": .init(bytes: 1_049, sha256: "6ba5c8a09416302f846f7b5d4c5535c4344a02ef5c016b499703284a27373e22"),
+        "tokenizer.json": .init(bytes: 19_993_565, sha256: "6269eb38f25c20c0f2ba676577f2e5603f79eab3be573dfdaa727ca6eeb5522d"),
+        "tokenizer_config.json": .init(bytes: 1_201, sha256: "7f534ec298b3213a633776ad7f3375a949598ca204dc4938bf52267eedfba6b8"),
+        "video_preprocessor_config.json": .init(bytes: 340, sha256: "e64a82b0663a284c1bc27ede70d1fe51f1e60628b6df725a581e5609f1432153"),
+    ]
+
+    static let miniCPMTermsURL = URL(string: "https://huggingface.co/openbmb/MiniCPM-OCR-1.0#license")!
 
     /// What it needs, said before the download starts.
     var sizeNote: String {
@@ -81,7 +107,13 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
     }
 
     var downloadNote: String {
-        sizeNote + " From Hugging Face (Apache 2.0)."
+        if self == .miniCPMOCR {
+            let softwareGB = Double(LocalModelSupervisor.compactRuntimeMB) / 1000
+            let software = LocalModelSupervisor.compactRuntimeInstalled ? "" : " Allow \(Self.gb(softwareGB)) GB more on this Mac for shared software."
+            return "2.621 GB of weights · English and Chinese page OCR · runs on this Mac. "
+                + "OpenBMB Apache 2.0 weights. MLX conversion by Nativ." + software
+        }
+        return sizeNote + " From Hugging Face (Apache 2.0)."
     }
 
     private static func gb(_ value: Double) -> String {
@@ -97,7 +129,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         let memoryGB = memoryGB ?? LocalModelRoute.thisMacMemoryGB
 #endif
         let suggested = LocalModelRoute.picks(memoryGB: memoryGB).compactMap { p in allCases.first { $0.pick == p } }
-        return memoryGB >= 18 ? suggested + [.ovisOCR3] : suggested
+        return memoryGB >= 18 ? suggested + [.ovisOCR3, .miniCPMOCR] : suggested
     }
 
     static func stored(_ d: UserDefaults = .standard) -> ManagedOCRModel? {
@@ -273,7 +305,7 @@ final class ManagedLocalOCR: ObservableObject {
             if !changedFolder, case .failed = state(m), !supervisor.isInstalled(m.model) { continue }
             partial.remove(m)
             states[m] = supervisor.isInstalled(m.model) ? .installed : .notInstalled
-            if states[m] == .notInstalled, supervisor.downloadedBytes(m.model) > 0 { partial.insert(m) }
+            if states[m] == .notInstalled, supervisor.hasPartialDownload(m.model) { partial.insert(m) }
         }
     }
 
@@ -307,7 +339,7 @@ final class ManagedLocalOCR: ObservableObject {
                 states[m] = .installed
                 partial.remove(m)
             } catch {
-                if supervisor.downloadedBytes(m.model) > 0 { partial.insert(m) }
+                if supervisor.hasPartialDownload(m.model) { partial.insert(m) }
                 // A Reader chosen before its download finished (Local HD) is not left on a model that never arrived.
                 let d = UserDefaults.standard
                 if supervisor.storageIssue == nil, ManagedOCRModel.stored(d) == m, d.bool(forKey: DefaultsKeys.useGateway), !supervisor.isInstalled(m.model) {

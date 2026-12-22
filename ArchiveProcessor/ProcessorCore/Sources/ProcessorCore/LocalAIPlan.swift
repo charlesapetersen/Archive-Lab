@@ -3,11 +3,11 @@
 /// software stays on the startup disk.
 public struct LocalAIPlan: Equatable, Sendable {
     public enum Capability: String, CaseIterable, Sendable {
-        case reading, newspapers, breaks, dates, labels, alternatives
+        case reading, newspapers, breaks, dates, labels, alternatives, compactOCR
     }
 
     public enum Model: CaseIterable, Sendable {
-        case qwen9, qwenVL, lightOn, ovis, layout, segmenter, publication, gemma
+        case qwen9, qwenVL, lightOn, ovis, layout, segmenter, publication, gemma, miniCPM
 
         public var batchReader: Bool { self == .qwen9 || self == .qwenVL || self == .lightOn }
     }
@@ -19,6 +19,7 @@ public struct LocalAIPlan: Equatable, Sendable {
     public var downloadMB: Int { Self.roundUpToMB(downloadBytes) }
     public let downloads: [Model]
     public let selected: Set<Model>
+    public let wantsCompactOCR: Bool
 
     public init(budgetMB: Int, enabled: Set<Capability>, sizes: [Model: Int], installed: Set<Model>,
                 downloading: Set<Model> = []) {
@@ -57,6 +58,7 @@ public struct LocalAIPlan: Equatable, Sendable {
                 if include(reader) { break }
             }
         }
+        if enabled.contains(.compactOCR) { include(.miniCPM) }
         if enabled.contains(.breaks) { include(.segmenter) }
         // The text pass decides its own document kind. It still supplies publication
         // dates when the image model is unavailable (ItemFieldPolicy.macFields).
@@ -71,6 +73,7 @@ public struct LocalAIPlan: Equatable, Sendable {
         installedBytes = existing
         downloads = queue
         selected = models
+        wantsCompactOCR = enabled.contains(.compactOCR)
         downloadBytes = queue.reduce(0) { $0 + (sizes[$1] ?? 0) }
     }
 

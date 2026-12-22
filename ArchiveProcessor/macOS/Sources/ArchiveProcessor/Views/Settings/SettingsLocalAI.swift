@@ -25,29 +25,34 @@ struct SettingsModelsTab: View {
 struct LocalAISettings: View {
     @AppStorage(DefaultsKeys.localAIWeightBudget) private var budget = 10.0
     @AppStorage(DefaultsKeys.localAIOmissions) private var omissions = ""
+    @State private var compactOCR = false
 
-    var body: some View { LocalAIPlanner(budget: $budget, omissions: $omissions) }
+    var body: some View { LocalAIPlanner(budget: $budget, omissions: $omissions, compactOCR: $compactOCR) }
 }
 
 struct LocalAIPlanner: View {
     var inWizard = false
+    var compactOnly = false
     typealias Feature = LocalAIPlan.Capability
     @Binding var budget: Double
     @Binding var omissions: String
+    @Binding var compactOCR: Bool
     @ObservedObject private var storage = LocalAIStorageStatus.shared
     private var localAI = LocalAIObservation()
     @State private var confirmation: LocalAIDownload?
     @State private var problem: String?
 
     private var enabled: Set<Feature> {
-        LocalAIInventory.enabled(omissions: omissions)
+        let defaultCapabilities = compactOnly ? Set<Feature>() : LocalAIInventory.enabled(omissions: omissions)
+        return compactOCR ? defaultCapabilities.union([.compactOCR]) : defaultCapabilities
     }
 
     private func binding(_ feature: Feature) -> Binding<Bool> {
-        Binding(get: { enabled.contains(feature) }, set: { include in
+        if feature == .compactOCR { return $compactOCR }
+        return Binding(get: { enabled.contains(feature) }, set: { include in
             var next = enabled
             if include { next.insert(feature) } else { next.remove(feature) }
-            omissions = Feature.allCases.filter { !next.contains($0) }.map(\.rawValue).joined(separator: ",")
+            omissions = Feature.allCases.filter { $0 != .compactOCR && !next.contains($0) }.map(\.rawValue).joined(separator: ",")
         })
     }
 
@@ -55,7 +60,10 @@ struct LocalAIPlanner: View {
         let inventory = localAI.inventory
         let plan = inventory.plan(budgetGB: budget, enabled: enabled)
         Group {
-            if inWizard {
+            if compactOnly && !compactOCR {
+                Toggle("MiniCPM-OCR for individual pages", isOn: $compactOCR).toggleStyle(.checkbox)
+                    .accessibilityIdentifier("ap.models.compactOCR")
+            } else if inWizard {
                 VStack(alignment: .leading, spacing: 10) { sections(plan, inventory) }
             } else {
                 Form { sections(plan, inventory) }.formStyle(.grouped)
@@ -96,7 +104,7 @@ struct LocalAIPlanner: View {
             if inWizard { folderSection(inventory) }
             Section("Include in this download") {
                 ForEach(Feature.allCases, id: \.self) { feature in
-                    if feature != .alternatives || enabled.contains(.reading) {
+                    if show(feature, in: inventory) {
                         capability(feature, plan, inventory)
                     }
                 }
@@ -145,10 +153,18 @@ struct LocalAIPlanner: View {
                 Text(LocalAIDownload(plan: plan).softwareNote).font(.caption).foregroundStyle(.primary)
             }
             if plan.downloads.contains(.gemma) { Link("Gemma terms", destination: ManagedGemmaBanner.termsURL).font(.caption) }
+            if plan.downloads.contains(.miniCPM) {
+                Link("MiniCPM-OCR license", destination: ManagedOCRModel.miniCPMTermsURL).font(.caption)
+            }
             if !inventory.busy, let failure = inventory.failures.first {
                 Text(failure + " See Advanced for details.").font(.caption).fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+
+    private func show(_ feature: Feature, in inventory: LocalAIInventory) -> Bool {
+        if feature == .compactOCR { return inventory.sizes[.miniCPM] != nil }
+        return !compactOnly && (feature != .alternatives || enabled.contains(.reading))
     }
 
     private func capability(_ feature: Feature, _ plan: LocalAIPlan, _ inventory: LocalAIInventory) -> some View {
@@ -192,6 +208,7 @@ struct LocalAIPlanner: View {
             return ("Dates & item details", hint)
         case .labels: return ("Box & folder labels", status(.gemma))
         case .alternatives: return ("Additional readers", "Read handwriting or try another reader on a photo")
+        case .compactOCR: return ("MiniCPM-OCR for individual pages", status(.miniCPM))
         }
     }
 

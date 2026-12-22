@@ -47,6 +47,7 @@ extension LocalAIPlan.Model {
         case .qwenVL: .qwen3VL8B
         case .lightOn: .lightOnOCR3_4B
         case .ovis: .ovisOCR3
+        case .miniCPM: .miniCPMOCR
         default: nil
         }
     }
@@ -80,7 +81,9 @@ struct LocalAIInventory {
         let offered = ManagedOCRModel.offered()
         func record(_ model: Model, _ managed: LocalModelSupervisor.Model, _ state: ManagedLocalOCR.State) {
             sizesInBytes[model] = Int((managed.downloadGB * 1_000_000_000).rounded())
-            if LocalModelStorage.shared.externalPath != nil, !LocalModelSupervisor.runtimeInstalled,
+            let hasSoftware = managed.requiresCompactRuntime
+                ? LocalModelSupervisor.compactRuntimeInstalled : LocalModelSupervisor.runtimeInstalled
+            if (model == .miniCPM || LocalModelStorage.shared.externalPath != nil), !hasSoftware,
                LocalModelSupervisor.hasDownloadedWeights(managed) {
                 installed.insert(model)
                 needsSoftware.insert(model)
@@ -134,11 +137,16 @@ struct LocalAIInventory {
     static func enabled(omissions: String) -> Set<LocalAIPlan.Capability> {
         Set(LocalAIPlan.Capability.allCases).subtracting(
             omissions.split(separator: ",").compactMap { LocalAIPlan.Capability(rawValue: String($0)) })
+            .subtracting([.compactOCR])
     }
 
     /// Called synchronously after preflight and a successful save, on the main actor.
     fileprivate func start(_ plan: LocalAIPlan, setup: Model?) {
-        let models = plan.downloads.filter { sizesInBytes[$0] != nil && !installed.contains($0) }
+        var models = plan.downloads.filter { sizesInBytes[$0] != nil && !installed.contains($0) }
+        if let compact = models.firstIndex(of: .miniCPM), !LocalModelSupervisor.compactRuntimeInstalled {
+            let first = models.remove(at: compact)
+            models.insert(first, at: 0)
+        }
         for model in (setup.map { [$0] } ?? []) + models {
             switch model {
             case .layout: NewspaperLayoutDownload.shared.start()
@@ -164,8 +172,13 @@ struct LocalAIDownload: Equatable {
         folder = LocalModelStorage.shared.externalPath
         // Any MLX download also installs the shared software. Otherwise use a cached model to set it up.
         let cached = LocalAIInventory().needsSoftware
-        softwareSetup = plan.downloads.contains(where: { $0 != .layout }) ? nil
-            : LocalAIPlan.Model.allCases.first { cached.contains($0) && plan.selected.contains($0) }
+        if plan.wantsCompactOCR && cached.contains(.miniCPM) {
+            softwareSetup = .miniCPM
+        } else if plan.downloads.contains(where: { $0 != .layout }) {
+            softwareSetup = nil
+        } else {
+            softwareSetup = LocalAIPlan.Model.allCases.first { $0 != .miniCPM && cached.contains($0) && plan.selected.contains($0) }
+        }
     }
 
     var hasWork: Bool { !plan.downloads.isEmpty || softwareSetup != nil }
@@ -184,7 +197,9 @@ struct LocalAIDownload: Equatable {
 
     private var softwareMB: Int {
         var mb = 0
-        if softwareSetup != nil || plan.downloads.contains(where: { $0 != .layout }),
+        if (softwareSetup == .miniCPM || plan.downloads.contains(.miniCPM)), !LocalModelSupervisor.compactRuntimeInstalled {
+            mb += LocalModelSupervisor.compactRuntimeMB
+        } else if softwareSetup != nil || plan.downloads.contains(where: { $0 != .layout }),
            !LocalModelSupervisor.runtimeInstalled {
             mb += Int(ManagedOCRModel.softwareGB * 1000)
         }

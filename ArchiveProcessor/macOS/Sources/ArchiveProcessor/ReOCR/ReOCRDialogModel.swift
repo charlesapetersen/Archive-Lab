@@ -44,6 +44,7 @@ final class ReOCRDialogModel {
     let pairs: OCRPairMatrix?
     let resources: SettingsResources
     let staysOnMac: Bool
+    private let compactOCRInstalled: Bool
     /// Reader selection covers the whole dialog. Each file's requests use its own collection's switch.
     private let trainingProtectedFiles: Set<URL>
     private let selectedPairs: [URL: [Int]]
@@ -58,7 +59,7 @@ final class ReOCRDialogModel {
     init(selectedPairs: [URL: [Int]] = [:], textPages: [URL: [Int]] = [:], table: SettingsRouteTable, pairs: OCRPairMatrix?,
          resources: SettingsResources, staysOnMac: Bool, trainingProtectedFiles: Set<URL> = [],
          scanDetectors: [URL: NewspaperDetector] = [:], placeHandFiles: Set<URL> = [],
-         readerSettings: [URL: ReaderSettings] = [:]) {
+         readerSettings: [URL: ReaderSettings] = [:], compactOCRInstalled: Bool = false) {
         self.selectedPairs = selectedPairs
         self.textPages = textPages
         self.table = table
@@ -69,6 +70,7 @@ final class ReOCRDialogModel {
         self.scanDetectors = scanDetectors
         self.placeHandFiles = placeHandFiles
         self.readerSettings = readerSettings
+        self.compactOCRInstalled = compactOCRInstalled
     }
 
     func loadFiles(_ urls: [URL], progress: (Int) -> Void = { _ in }) async {
@@ -165,7 +167,8 @@ final class ReOCRDialogModel {
             return pair.header?.provenance
         }
         return ReOCRRanking.rank(kind: kind, pages: count, table: table, pairs: pairs, resources: resources,
-                                 staysOnMac: staysOnMac, noTraining: !trainingProtectedFiles.isEmpty, current: current)
+                                 staysOnMac: staysOnMac, noTraining: !trainingProtectedFiles.isEmpty, current: current,
+                                 compactOCRInstalled: compactOCRInstalled)
     }
 
     // MARK: Choice and estimate
@@ -225,11 +228,15 @@ final class ReOCRDialogModel {
         for settings in Set(files.map { readerSettings[$0.url] ?? ReaderSettings() }) {
             var readers: [OCRPageKind: ReOCRJob.Reader] = [:]
             for (kind, row) in rows {
-                guard let reader = readerFor(row, settings) else { return [] }
+                guard let reader = readerFor(row, settings) else {
+                    return files.map { FileRun(fileID: $0.id, outcome: .failure(.noCandidate),
+                                               error: "\(row.name) is unavailable. Check the reader in Settings, then try again.") }
+                }
                 readers[kind] = reader
             }
             readersBySettings[settings] = readers
         }
+        let selectedRows = rows
         var out: [FileRun] = []
         for file in files {
             if Task.isCancelled { break }   // the dialog closed: read and pay for nothing more
@@ -240,7 +247,12 @@ final class ReOCRDialogModel {
                     return OCRResult(text: nil, classification: nil, errorMessage: "no reader was chosen for this page's Kind",
                                      errorCode: "no-reader")
                 }
-                return await reader(image, pair, kind)
+                var reading = await reader(image, pair, kind)
+                if let local = selectedRows[kind]?.managedOCR, reading.text != nil {
+                    reading.pageReader = PageReaderRecord(kind: kind.rawValue, confidence: nil, reason: .override,
+                                                          provider: local.pick.displayName, model: local.rawValue, estimatedCost: 0)
+                }
+                return reading
             }
             var kinds: [Int: OCRPageKind] = [:], pageModels: [Int: LLMModel] = [:]
             for p in mine {

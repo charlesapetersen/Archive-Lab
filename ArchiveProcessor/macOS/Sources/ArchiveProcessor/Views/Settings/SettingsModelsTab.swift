@@ -87,6 +87,11 @@ struct IndividualModelDownloads: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("ap.managedOCR.ovisocr3.pageUsage")
             }
+            if m == .miniCPMOCR {
+                Text("For individual pages. Choose MiniCPM-OCR in Retry OCR or Improve OCR.")
+                    .font(.caption)
+                Link("MiniCPM-OCR license", destination: ManagedOCRModel.miniCPMTermsURL).font(.caption)
+            }
             Group {
                 switch state {
                 case .installing(let status, _): Text(status)
@@ -105,7 +110,11 @@ struct IndividualModelDownloads: View {
 
     private func readerMetrics(_ model: ManagedOCRModel) -> some View {
         // W46.model-sweep-photo-layout's 96 staged photographs, with the app's 4,096-token cap.
-        let score = model == .ovisOCR3 ? 92.07 : SettingsRouteTable.bundled?.stage("reading")?.route(model.benchmarkRouteID)?.strict("overall")
+        let score: Double? = switch model {
+        case .ovisOCR3: 92.07
+        case .miniCPMOCR: 90.50
+        default: SettingsRouteTable.bundled?.stage("reading")?.route(model.benchmarkRouteID)?.strict("overall")
+        }
         return HStack(spacing: 16) {
             readerMetric("Download", systemImage: "arrow.down.circle",
                          value: "\(model.model.downloadGB.formatted(.number.precision(.fractionLength(0...1)))) GB")

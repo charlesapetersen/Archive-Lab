@@ -122,7 +122,9 @@ final class ImproveOCRController: ObservableObject {
                                      trainingProtectedFiles: prepared.switches.trainingProtectedFiles,
                                      scanDetectors: prepared.switches.scanDetectors,
                                      placeHandFiles: prepared.switches.placeHandFiles,
-                                     readerSettings: prepared.switches.readerSettings)
+                                     readerSettings: prepared.switches.readerSettings,
+                                     compactOCRInstalled: ManagedOCRModel.offered().contains(.miniCPMOCR)
+                                         && GatewayConfig.managed(.miniCPMOCR) != nil)
         await model.loadFiles(files) { loadedFileCount = $0 }
         guard !Task.isCancelled else { return }
         self.model = model
@@ -141,13 +143,15 @@ final class ImproveOCRController: ObservableObject {
         -> (table: SettingsRouteTable, pairs: OCRPairMatrix?, resources: SettingsResources,
             switches: CollectionSwitches, root: ReOCRJob.Root?)? {
         guard let table = SettingsRouteTable.bundled, !Task.isCancelled else { return nil }
+        let switches = await collectionSwitches(for: files, settings: settings, customPrompt: customPrompt)
         var resources = SettingsResources(macMemoryGB: Double(ProcessInfo.processInfo.physicalMemory) / 1_073_741_824)
-        resources.keys = Set(LLMProvider.allCases.filter {
-            !Task.isCancelled && $0 != .appleVision && KeychainHelper.load(account: $0.rawValue) != nil
-        }.map { $0.rawValue.lowercased() })
+        if !switches.staysOnMac {
+            resources.keys = Set(LLMProvider.allCases.filter {
+                !Task.isCancelled && $0 != .appleVision && KeychainHelper.load(account: $0.rawValue) != nil
+            }.map { $0.rawValue.lowercased() })
+        }
         resources.trainingOff = Set(SettingsResolver(general: settings.general, project: nil, collection: nil)
             .resolve(.trainingOff).value.strings ?? [])
-        let switches = await collectionSwitches(for: files, settings: settings, customPrompt: customPrompt)
         return (table, OCRPairMatrix.bundled, resources, switches, findRoot(for: files))
     }
 
@@ -287,6 +291,10 @@ final class ImproveOCRController: ObservableObject {
     }
 
     static func reader(for row: ReOCRRanking.Row, settings: ReOCRDialogModel.ReaderSettings) -> ReOCRJob.Reader? {
+        if let model = row.managedOCR {
+            guard ManagedOCRModel.offered().contains(model), let gateway = GatewayConfig.managed(model) else { return nil }
+            return ReOCRJob.reader(for: row, apiKey: gateway.apiKey, visionSettings: settings.vision, gateway: gateway)
+        }
         let key = row.provider == .appleVision ? "" : (KeychainHelper.load(account: row.provider.rawValue) ?? "")
         return ReOCRJob.reader(for: row, apiKey: key, customPrompt: settings.prompt, visionSettings: settings.vision)
     }

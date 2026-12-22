@@ -2,6 +2,12 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-22) — Cancelling an optional compact reader download
+
+- Settings offers Remove when a MiniCPM download stops during software setup, including before
+  any weights arrive. Remove frees the unfinished software and keeps the other installed models.
+  (accepted: fixed by W52.proc-local-compact-managed-ocr)
+
 ## FIXED (2026-12-21) — Note-definition training and evaluation
 
 - The legacy note-link replay preserves the original scan positions in sparse two-up samples, so the matcher can line up printed folios with endnote ranges. The three original comparators recovered 38/39 destination-kind matches on the two-up development book. [Corrected replay](segbench-results/gpt-6-luna-app-workflows.md)

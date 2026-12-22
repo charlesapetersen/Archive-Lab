@@ -8,7 +8,9 @@ OpenAI API the app's client for a model on this Mac sends (W49.proc-managed-loca
 data-URL JPEG parts, max_tokens, temperature, repetition_penalty, enable_thinking, and stream (server-sent events).
 """
 import base64
+from hashlib import file_digest
 import hmac
+from importlib import import_module
 import io
 import json
 import os
@@ -19,6 +21,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 MODEL = os.environ["ARCHIVE_MODEL_REPO"]
 REVISION = os.environ["ARCHIVE_MODEL_REVISION"]
 SUBPATH = (os.environ.get("ARCHIVE_MODEL_SUBPATH") or "").strip("/")
+FILES = json.loads(os.environ.get("ARCHIVE_MODEL_FILES", "{}"))
 # The request names its own cap (a label reply is one short JSON object); this bounds what it may ask for.
 MAX_TOKENS_CEILING = 8192
 # A chat request may carry a page and the page before it, as base64 JPEGs.
@@ -29,20 +32,36 @@ def download():
     # Check the installed inference software before marking the download complete.
     from mlx_vlm import load, stream_generate  # noqa: F401
 
+    required_module = os.environ.get("ARCHIVE_MODEL_REQUIRED_MODULE")
+    if required_module:
+        import_module(f"mlx_vlm.models.{required_module}")
     snapshot()
 
 
 def snapshot(local_only=False):
     from huggingface_hub import snapshot_download
 
-    patterns = ["*.jinja", "*.json", "*.model", "*.safetensors", "*.txt"]
+    patterns = list(FILES) or ["*.jinja", "*.json", "*.model", "*.safetensors", "*.txt"]
     if SUBPATH:
         patterns = [f"{SUBPATH}/{p}" for p in patterns]
+    if FILES and not local_only:
+        from huggingface_hub.constants import HF_HUB_OFFLINE
+        if not HF_HUB_OFFLINE:
+            from huggingface_hub import get_hf_file_metadata, hf_hub_url
+            for filename, expected in zip(patterns, FILES.values()):
+                url = hf_hub_url(MODEL, filename, revision=REVISION)
+                if get_hf_file_metadata(url, token=False).size != expected["bytes"]:
+                    raise ValueError("the remote model file differs in size from the pinned release")
     path = snapshot_download(
         MODEL, revision=REVISION, token=False, local_files_only=local_only,
         allow_patterns=patterns,
     )
-    return os.path.join(path, SUBPATH) if SUBPATH else path
+    model_path = os.path.join(path, SUBPATH) if SUBPATH else path
+    for filename, expected in FILES.items():
+        with open(os.path.join(model_path, filename), "rb") as stream:
+            if os.fstat(stream.fileno()).st_size != expected["bytes"] or file_digest(stream, "sha256").hexdigest() != expected["sha256"]:
+                raise ValueError("the cached model file differs from the pinned release")
+    return model_path
 
 
 def serve(secret):
@@ -68,7 +87,8 @@ def serve(secret):
     # Reusable buffers only. Weights and the current request's attention
     # cache are live allocations. Never truncate prompt context to meet this cap.
     mx.set_cache_limit(128 * 2**20)
-    model, processor = load(snapshot(local_only=True))
+    local_path = snapshot(local_only=True)
+    model, processor = load(local_path, trust_remote_code=False) if FILES else load(local_path)
 
     def chat_inputs(data):
         """The prompt text and the images of the request's messages, in order."""

@@ -472,6 +472,14 @@ the selected page on this Mac. If the read fails, Apple Vision tries the page. T
 choices handle the other pages and the rest of the workflow. See the
 [OvisOCR3 comparison](segbench-results/bench-corpus/ovisocr3-full-20261129.md).
 
+On Apple silicon Macs with at least 18 GiB of memory, **MiniCPM-OCR for individual pages** is an
+optional download in the Setup Wizard and **Settings › Models**. Allow 2.621 GB for weights and
+about 2 GB on the Mac for support software when it is first installed. The download uses OpenBMB's
+Apache 2.0 weights converted to MLX by Nativ. Choose MiniCPM in **Retry OCR** or for a printed or
+typewritten page in **Improve OCR**. Use it for pages with visible text. In the synthetic blank
+tests it sometimes looped or returned stray characters. In Improve OCR, compare the reading
+before accepting it. [MiniCPM measurements](segbench-results/ocr-compact-minicpm-owners.md)
+
 See [the Mac reading benchmark](segbench-results/ocr-mac-local.md), [the handwriting comparison](segbench-results/ocr-mac-local-hw.md)
 and [the same-page timing comparison](segbench-results/ocr-time-like-for-like.md) for the measurements.
 

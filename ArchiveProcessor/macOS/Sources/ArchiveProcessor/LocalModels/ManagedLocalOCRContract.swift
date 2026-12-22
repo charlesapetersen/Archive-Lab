@@ -4,6 +4,7 @@ import ArchiveCore
 import Combine
 import VisionOCRKit
 import Foundation
+import PDFKit
 import ProcessorCore
 
 /// W49.proc-managed-local-ocr — the managed page readers, run by `LocalModelsTestDriver` (`scripts/test-local-models.sh`):
@@ -133,6 +134,18 @@ enum ManagedLocalOCRContract {
         // `small` is still installed: the shared software stays for it.
         check("3 the shared software stays while another model is installed",
               fm.fileExists(atPath: root.appending(path: "uv-aarch64-apple-darwin/uv").path))
+        let stagedRuntime = root.appending(path: "env-mlx-0.8.5", directoryHint: .isDirectory)
+        do {
+            try fm.createDirectory(at: stagedRuntime, withIntermediateDirectories: false)
+            manager.refresh()
+            check("3 an interrupted compact software install offers removal before any weights arrive",
+                  manager.partial.contains(.miniCPMOCR) && s.downloadedBytes(ManagedOCRModel.miniCPMOCR.model) == 0)
+            await manager.remove(.miniCPMOCR, defaults: d)
+            check("3 removing an interrupted compact install frees staged software and keeps the other model",
+                  !fm.fileExists(atPath: stagedRuntime.path) && !manager.partial.contains(.miniCPMOCR) && s.isInstalled(small))
+        } catch {
+            check("3 the interrupted compact software fixture can be made", false, String(describing: error))
+        }
 
         // 3b. S-058: quitting mid-download (cancelAll + stopAll) terminates the active installer child synchronously.
         let pidFile = scratch.appending(path: "s058-uv.pid")
@@ -547,6 +560,18 @@ enum ManagedLocalOCRContract {
         }
         let s = LocalModelSupervisor.forTest(root: root)
         defer { s.stopAll() }
+        let checksCompactUpgrade = m == .miniCPMOCR
+            && ProcessInfo.processInfo.environment["LOCALMODELS_COMPACT_COMPATIBILITY"] == "1"
+        s.useOfflineWeightFixture = m == .miniCPMOCR && store != nil
+        if checksCompactUpgrade {
+            do {
+                try await s.install(ManagedOCRModel.qwen3VL8B.model) { _ in }
+                check("compact upgrade starts with the preceding shared runtime", s.isInstalled(ManagedOCRModel.qwen3VL8B.model))
+            } catch {
+                check("compact upgrade starts with the preceding shared runtime", false, String(describing: error))
+                return out
+            }
+        }
         var steps: [String] = []
         let started = ContinuousClock.now
         do {
@@ -635,10 +660,140 @@ enum ManagedLocalOCRContract {
         }
         check("managed OCR proof: the worker peaks under the 10 GB ceiling", s.lastPeakBytes > 0
               && gb < LocalModelSupervisor.memoryCeilingGB, String(format: "%.2f GB", gb))
+        if m == .miniCPMOCR { out += await compactManagedSelection(root: root, page: page, gateway: config) }
+        if checksCompactUpgrade {
+            out += await compactRuntimeCompatibility(s, root: root, page: page)
+            do {
+                try await s.remove(m.model)
+                let former = ManagedOCRModel.qwen3VL8B.model
+                let text = try await s.read(former, image: Data(contentsOf: page), prompt: "Read the text in this image.",
+                                            maxTokens: 300, timeout: 120)
+                check("compact removal restores the preceding runtime and retains the prior model",
+                      !s.isInstalled(m.model) && s.isInstalled(former) && text.localizedCaseInsensitiveContains("treasury"))
+            } catch {
+                check("compact removal restores the preceding runtime and retains the prior model", false, String(describing: error))
+            }
+        }
         if let itemDocument {
             out += await realItemFieldImagePeak(itemDocument, supervisor: s)
         }
         return out
+    }
+
+    /// Use the installed compact selection on a scratch Process Files batch and a replaceable PDF.
+    private static func compactManagedSelection(root: URL, page: URL, gateway: GatewayConfig) async -> [(String, Bool, String)] {
+        let choices = OCRRetryBackend.available(original: nil, staysOnMac: true, hasMonthlyLimit: false, managedRoot: root)
+        let model = ManagedOCRModel.miniCPMOCR
+        guard let retry = choices.first(where: { $0.id == model.rawValue }), OCRRetryBackend.localRank(retry) == nil,
+              let table = SettingsRouteTable.bundled else { return [("compact reader is available for manual retry", false, "")] }
+        var checks: [(String, Bool, String)] = [("compact reader is available for manual retry", true, "")]
+        do {
+            let output = root.appending(path: "Process Files", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: output, withIntermediateDirectories: false)
+            let processor = OCRProcessor()
+            processor.taggingMode = .none
+            processor.rotationMode = .off
+            processor.mergeDocuments = false
+            await processor.startProcessing(files: [page], provider: retry.provider, model: retry.model, thinkingLevel: nil,
+                                            apiKey: retry.apiKey, outputDirectory: output, batchMode: false, enableTagging: false,
+                                            reviewFreshDocumentSegmentation: false,
+                                            segmentationContext: .init(previousTextCharCount: 0, sendPreviousImage: false,
+                                                                       customPrompt: nil, imageScale: 1), gatewayConfig: retry.gateway)
+            let written = processor.outputURLMap[page].flatMap { PDFDocument(url: $0) }
+            checks.append(("compact retry choice reads and files a scratch batch",
+                           processor.jobs.count == 1 && processor.jobs.first?.status == .succeeded
+                               && written?.findString("Treasury", withOptions: []).isEmpty == false,
+                           processor.statusMessage))
+
+            let support = root.appending(path: "Improve OCR Support", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: support, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
+            let file = output.appending(path: "Original reading.pdf")
+            let vision = LLMModel.appleVisionModels[0]
+            _ = try await PDFGenerator.runWorker {
+                try PDFGenerator().generateOutput(imageURL: page, result: OCRResult(text: "FORMER TRANSCRIPTION", classification: nil,
+                    errorMessage: nil, errorCode: nil), model: vision, outputURL: file, originalFileName: page.lastPathComponent,
+                    pageKind: .typewritten, textLayer: nil)
+            }
+            let original = try Data(contentsOf: file)
+            let dialog = ReOCRDialogModel(table: table, pairs: nil, resources: SettingsResources(macMemoryGB: 18),
+                                          staysOnMac: true, compactOCRInstalled: true)
+            await dialog.loadFiles([file])
+            dialog.choose(model.benchmarkRouteID, for: .typewritten)
+            let job = ReOCRJob(writer: ReOCRFileWriter(versionsRoot: support.appending(path: "Versions")),
+                               scratch: support.appending(path: "scratch"), support: support)
+            let runs = await dialog.run(job: job, root: ReOCRJob.Root(guid: UUID(), url: output), model: vision) { row, settings in
+                ReOCRJob.reader(for: row, apiKey: gateway.apiKey, visionSettings: settings.vision, gateway: gateway)
+            }
+            guard let review = try runs.first?.outcome.get(), review.candidate != nil else { throw ReOCRJob.Failure.noCandidate }
+            checks.append(("compact Improve OCR leaves the PDF intact through review", try Data(contentsOf: file) == original, ""))
+            _ = try job.accept(review)
+            let after = try Data(contentsOf: file)
+            let saved = try ReOCRPairs.validate(after).get().first?.header?.provenance
+            checks.append(("compact Improve OCR acceptance writes readable text",
+                           PDFDocument(data: after)?.findString("Treasury", withOptions: []).isEmpty == false, ""))
+            checks.append(("compact Improve OCR names the actual reader in the replacement text page",
+                           saved?.model == model.rawValue && saved?.provider == model.pick.displayName,
+                           String(describing: saved)))
+            _ = try job.restore(review.operation.journal.operationID)
+            checks.append(("compact Improve OCR restores the original PDF bytes", try Data(contentsOf: file) == original, ""))
+        } catch {
+            checks.append(("compact scratch batch and Improve OCR", false, String(describing: error)))
+        }
+        return checks
+    }
+
+    /// Install the older catalog pins in the same scratch store after switching its shared runtime.
+    /// Exercise an image prompt for each model family and the publication reader's text-only path.
+    private static func compactRuntimeCompatibility(_ supervisor: LocalModelSupervisor, root: URL, page: URL)
+        async -> [(String, Bool, String)] {
+        var checks: [(String, Bool, String)] = []
+        let pages = ManagedOCRModel.allCases.filter { $0 != .miniCPMOCR }
+        guard let pixels = try? Data(contentsOf: page) else { return [("compact runtime scratch image", false, "")] }
+        for choice in pages {
+            let model = choice.model
+            do {
+                try await supervisor.install(model) { _ in }
+                guard let gateway = GatewayConfig.managed(choice, root: root) else { throw LocalModelSupervisor.Failure.runtime }
+                let reader = try PageReaders.reader(provider: .openai, model: gateway.asLLMModel(), apiKey: gateway.apiKey,
+                                                    thinkingLevel: nil, gateway: gateway, newspaperLayout: false)
+                let reading = try await reader.read(PageReaderInput(imageURL: page))
+                let text = reading.text ?? ""
+                checks.append(("compact runtime retains \(model.name)", text.localizedCaseInsensitiveContains("treasury"), ""))
+            } catch {
+                checks.append(("compact runtime retains \(model.name)", false, String(describing: error)))
+            }
+        }
+        for model in [LocalModelSupervisor.gemma3_12b, LocalSegmenter.model] {
+            do {
+                try await supervisor.install(model) { _ in }
+                let text = try await supervisor.read(model, image: pixels, prompt: "Read the text in this image.",
+                                                     maxTokens: 300, timeout: 120)
+                checks.append(("compact runtime retains \(model.name) images", text.localizedCaseInsensitiveContains("treasury"), ""))
+            } catch {
+                checks.append(("compact runtime retains \(model.name) images", false, String(describing: error)))
+            }
+        }
+        let publication = LocalModelSupervisor.qwen35_4b
+        do {
+            try await supervisor.install(publication) { _ in }
+            var request = URLRequest(url: URL(string: "http://127.0.0.1:8080/v1/chat/completions")!, timeoutInterval: 120)
+            request.httpMethod = "POST"
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.httpBody = try JSONSerialization.data(withJSONObject: [
+                "messages": [["role": "user", "content": "Return the year from this dateline: Washington, March 4, 1968."]],
+                "max_tokens": 80, "enable_thinking": false,
+            ])
+            let (data, response) = try await ManagedOCRModel.sendItemFieldTextCall(request)
+            let reply = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+            let choice = (reply?["choices"] as? [[String: Any]])?.first
+            let message = choice?["message"] as? [String: Any]
+            let answer = LocalModelRoute.textAnswer(message?["content"] as? String, finish: choice?["finish_reason"] as? String)
+            checks.append(("compact runtime retains publication text",
+                           (response as? HTTPURLResponse)?.statusCode == 200 && answer?.contains("1968") == true, ""))
+        } catch {
+            checks.append(("compact runtime retains publication text", false, String(describing: error)))
+        }
+        return checks
     }
 
     /// W52.proc-mac-item-fields-six-page-cap: one real document's item-field image half through the app's own call, in a
