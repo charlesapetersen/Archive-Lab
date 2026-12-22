@@ -1346,11 +1346,12 @@ function weRosettePositions(group, cx, cy, px, markerR) {
   let idx = 0;
   let ring = 0;
   let maxRadius = markerR;
-  const stepR = Math.max(markerR * 2.35, 7.6 * px);
+  const innerR = Math.max(markerR * 2.7, 11.5 * px);
+  const stepR = Math.max(markerR * 2.55, 10.5 * px);
   while (idx < n) {
     const cap = ring === 0 ? Math.min(6, n) : (ring === 1 ? 12 : 18);
     const count = Math.min(cap, n - idx);
-    const r = ring === 0 ? Math.max(markerR * 2.45, 8.2 * px) : (Math.max(markerR * 2.45, 8.2 * px) + ring * stepR);
+    const r = innerR + ring * stepR;
     maxRadius = Math.max(maxRadius, r + markerR);
     const startAngle = count === 2 ? Math.PI / 5 : (-Math.PI / 2 + (ring % 2 ? Math.PI / count : 0));
     for (let k = 0; k < count; k += 1) {
@@ -1371,9 +1372,10 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
   markersG.replaceChildren();
   labelsG.replaceChildren();
 
-  const rect = svg.getBoundingClientRect();
-  const px = vb.w / Math.max(240, rect.width || 760);
-  const clusterDist = Math.min(6.4, 11.5 * px);
+  const mapRect = weRenderedMapRect(svg);
+  const px = vb.w / Math.max(240, mapRect.width || 760);
+  const zoomSteps = Math.log2(Math.max(1, weZoom.zoom));
+  const clusterDist = Math.min(6.4, 15.0 * px);
   const clusters = weBuildClusters(items, clusterDist);
 
   const hasDim = Boolean(weSelected);
@@ -1383,7 +1385,8 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
     const n = c.items.length;
     if (n === 1) {
       const item = c.items[0];
-      const baseR = (3.6 + Math.log10(Math.max(10, item.pages || 10)) * 0.6) * px;
+      const singleScreenR = Math.min(9.0, 5.0 + zoomSteps * 0.85) + Math.log10(Math.max(10, item.pages || 10)) * 0.35;
+      const baseR = singleScreenR * px;
       const fill = markerFill(item);
       const el = weCreateMediumShape(svgNS, item.medium, c.cx, c.cy, baseR);
       el.classList.add("we-locus");
@@ -1425,8 +1428,8 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
       continue;
     }
 
-    const scaleFactor = n >= 12 ? 0.80 : (n >= 6 ? 0.88 : 0.96);
-    const markerR = 3.5 * scaleFactor * px;
+    const rosetteScreenR = Math.max(4.8, Math.min(8.2, (4.8 + zoomSteps * 0.85) * (n >= 14 ? 0.92 : 1.0)));
+    const markerR = rosetteScreenR * px;
     const {points, outerR} = weRosettePositions(c.items, c.cx, c.cy, px, markerR);
 
     for (const pt of points) {
@@ -1436,15 +1439,15 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
       spoke.setAttribute("y1", c.cy.toFixed(2));
       spoke.setAttribute("x2", pt.dx.toFixed(2));
       spoke.setAttribute("y2", pt.dy.toFixed(2));
-      spoke.style.strokeWidth = (0.75 * px).toFixed(3) + "px";
+      spoke.style.strokeWidth = (0.85 * px).toFixed(3) + "px";
       markersG.append(spoke);
     }
     const anchor = document.createElementNS(svgNS, "circle");
     anchor.setAttribute("class", "we-rosette-anchor");
     anchor.setAttribute("cx", c.cx.toFixed(2));
     anchor.setAttribute("cy", c.cy.toFixed(2));
-    anchor.setAttribute("r", (2.1 * px).toFixed(2));
-    anchor.style.strokeWidth = (0.9 * px).toFixed(3) + "px";
+    anchor.setAttribute("r", (2.5 * px).toFixed(2));
+    anchor.style.strokeWidth = (1.0 * px).toFixed(3) + "px";
     markersG.append(anchor);
 
     let groupHasSelected = false;
@@ -1493,6 +1496,18 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
   }
 
   // Place short place-name labels with collision avoidance (zero leader lines)
+  const blocked = [];
+  const zoomBar = get("we-map-wrap")?.querySelector(".we-zoom-bar");
+  if (zoomBar && mapRect.width > 0 && mapRect.height > 0) {
+    const zb = zoomBar.getBoundingClientRect();
+    const padPx = 5;
+    blocked.push({
+      x0: vb.x + ((zb.left - padPx - mapRect.left) / mapRect.width) * vb.w,
+      y0: vb.y + ((zb.top - padPx - mapRect.top) / mapRect.height) * vb.h,
+      x1: vb.x + ((zb.right + padPx - mapRect.left) / mapRect.width) * vb.w,
+      y1: vb.y + ((zb.bottom + padPx - mapRect.top) / mapRect.height) * vb.h,
+    });
+  }
   const placed = [];
   const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
   const vx0 = vb.x + 3 * px, vx1 = vb.x + vb.w - 3 * px, vy0 = vb.y + 3 * px, vy1 = vb.y + vb.h - 3 * px;
@@ -1502,16 +1517,19 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
   labelsG.append(measureEl);
 
   labelNodes.sort((a, b) => (b.isSelected ? 10000 : 0) + b.count * 100 - ((a.isSelected ? 10000 : 0) + a.count * 100));
-  const maxLbl = weZoom.zoom >= 3 ? 22 : 12;
+  const maxLbl = weZoom.zoom >= 6 ? 32 : (weZoom.zoom >= 2.5 ? 24 : 14);
   for (const ln of labelNodes) {
     if (placed.length >= maxLbl && !ln.isSelected) break;
     if (ln.isSingle && !ln.isSelected && weZoom.zoom < 2.2) continue;
-    const fs = (ln.isSelected ? 11.2 : (ln.isSingle ? 9.4 : 10.2)) * px;
+    const screenFs = ln.isSelected
+      ? Math.min(16.0, 13.5 + zoomSteps * 0.65)
+      : (ln.isSingle ? Math.min(14.5, 12.0 + zoomSteps * 0.6) : Math.min(15.5, 12.5 + zoomSteps * 0.7));
+    const fs = screenFs * px;
     measureEl.style.fontSize = fs.toFixed(3) + "px";
     measureEl.textContent = ln.label;
     const mw = typeof measureEl.getComputedTextLength === "function" ? measureEl.getComputedTextLength() : 0;
     const w = Math.max(fs * 2.0, mw > 0 ? mw : ln.label.length * fs * 0.54);
-    const gap = ln.outerR + 3 * px;
+    const gap = ln.outerR + 3.5 * px;
     const slots = [
       {x: ln.cx, y: ln.cy + gap + fs * 0.84, anchor: "middle", x0: ln.cx - w / 2 - px, y0: ln.cy + gap, x1: ln.cx + w / 2 + px, y1: ln.cy + gap + fs * 1.08},
       {x: ln.cx, y: ln.cy - gap - fs * 0.16, anchor: "middle", x0: ln.cx - w / 2 - px, y0: ln.cy - gap - fs * 1.05, x1: ln.cx + w / 2 + px, y1: ln.cy - gap},
@@ -1521,7 +1539,7 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
     let chosen = null;
     for (const s of slots) {
       if (s.x0 < vx0 || s.x1 > vx1 || s.y0 < vy0 || s.y1 > vy1) continue;
-      if (placed.some(o => overlaps(s, o))) continue;
+      if (blocked.some(o => overlaps(s, o)) || placed.some(o => overlaps(s, o))) continue;
       chosen = s;
       break;
     }
@@ -1533,7 +1551,7 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
     t.setAttribute("text-anchor", chosen.anchor);
     t.setAttribute("class", "we-place-label" + (ln.isSingle ? " is-single" : "") + (ln.isSelected ? " is-selected" : ""));
     t.style.fontSize = fs.toFixed(3) + "px";
-    t.style.strokeWidth = (2.6 * px).toFixed(3) + "px";
+    t.style.strokeWidth = (3.2 * px).toFixed(3) + "px";
     t.textContent = ln.label;
     labelsG.append(t);
   }
