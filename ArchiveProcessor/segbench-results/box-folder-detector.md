@@ -202,3 +202,4 @@ not offered to this stage. Recovering them belongs to the batched fallback in `W
   threshold, so the batch says nothing about the threshold's margin.
 * **Scope.** Phase 1 archive photos only (fixed set of archives). Phone captures, other lighting, other languages and
   the Process Files pipeline's own scans need their own evidence. Run the stage on a real batch before relying on the 4×.
+* **Zero-shot GPT comparison (`W46.gpt-app-benchmark-gaps`, 2026-12-21).** On the same 478 held-out test photos (256 px, `$0` Codex subscription, low effort), zero-shot `GPT-6.2 Sol` and `GPT-6.1 Terra` had near-zero document false alarms (2/281 = 0.71% both) and strong box recall (Sol 46/48 = 95.83%, Terra 41/48 = 85.42%), but missed 48–51 of 149 folder labels (container recall 74.62% Sol, 70.56% Terra vs Core ML's 99.49%). See [`gpt-app-benchmark-gaps.md`](gpt-app-benchmark-gaps.md).

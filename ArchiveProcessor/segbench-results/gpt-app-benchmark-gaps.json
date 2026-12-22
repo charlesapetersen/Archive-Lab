@@ -1,0 +1,271 @@
+{
+  "item": "W46.gpt-app-benchmark-gaps",
+  "rotation_public": {
+    "strata": [
+      "L1",
+      "L4",
+      "L7",
+      "N1",
+      "N4",
+      "N5"
+    ],
+    "pages": 120,
+    "turns": 480,
+    "models": {
+      "gpt-6.1-terra": {
+        "turns": 480,
+        "exact": 468,
+        "exact_pct": 97.5,
+        "ci95": [
+          94.58,
+          99.58
+        ],
+        "axis": 8,
+        "flip": 4,
+        "abstain": 0,
+        "without_2_possibly_turned": {
+          "turns": 472,
+          "exact": 468,
+          "exact_pct": 99.15,
+          "ci95": [
+            97.88,
+            100.0
+          ]
+        },
+        "paired_vs_gemini37": {
+          "gpt_only_right": 5,
+          "gemini37_only_right": 4,
+          "diff_pp": 0.21,
+          "ci95_pp": [
+            -1.46,
+            1.67
+          ]
+        },
+        "cascade_vision_pplcnet_else_gpt": {
+          "exact": 463,
+          "exact_pct": 96.46,
+          "ci95": [
+            93.54,
+            98.75
+          ],
+          "axis": 13,
+          "flip": 4,
+          "abstain": 0,
+          "escalated": 207
+        },
+        "by_stratum": {
+          "L1": {
+            "turns": 80,
+            "exact": 80,
+            "exact_pct": 100.0,
+            "ci95": [
+              100.0,
+              100.0
+            ],
+            "axis": 0,
+            "flip": 0,
+            "abstain": 0,
+            "gemini37_exact": 80,
+            "gemini37_pct": 100.0
+          },
+          "L4": {
+            "turns": 80,
+            "exact": 80,
+            "exact_pct": 100.0,
+            "ci95": [
+              100.0,
+              100.0
+            ],
+            "axis": 0,
+            "flip": 0,
+            "abstain": 0,
+            "gemini37_exact": 80,
+            "gemini37_pct": 100.0
+          },
+          "L7": {
+            "turns": 80,
+            "exact": 80,
+            "exact_pct": 100.0,
+            "ci95": [
+              100.0,
+              100.0
+            ],
+            "axis": 0,
+            "flip": 0,
+            "abstain": 0,
+            "gemini37_exact": 79,
+            "gemini37_pct": 98.75
+          },
+          "N1": {
+            "turns": 80,
+            "exact": 72,
+            "exact_pct": 90.0,
+            "ci95": [
+              75.0,
+              100.0
+            ],
+            "axis": 8,
+            "flip": 0,
+            "abstain": 0,
+            "gemini37_exact": 71,
+            "gemini37_pct": 88.75
+          },
+          "N4": {
+            "turns": 80,
+            "exact": 76,
+            "exact_pct": 95.0,
+            "ci95": [
+              87.5,
+              100.0
+            ],
+            "axis": 0,
+            "flip": 4,
+            "abstain": 0,
+            "gemini37_exact": 79,
+            "gemini37_pct": 98.75
+          },
+          "N5": {
+            "turns": 80,
+            "exact": 80,
+            "exact_pct": 100.0,
+            "ci95": [
+              100.0,
+              100.0
+            ],
+            "axis": 0,
+            "flip": 0,
+            "abstain": 0,
+            "gemini37_exact": 78,
+            "gemini37_pct": 97.5
+          }
+        },
+        "latency_s": {
+          "median": 4.07,
+          "p95": 14.93,
+          "max": 30.17
+        },
+        "tokens": {
+          "input": 7867879,
+          "cached_input": 6297088,
+          "output": 3063
+        },
+        "api_charge_usd": 0.0
+      }
+    }
+  },
+  "box_folder": {
+    "photos": 478,
+    "box_label": 48,
+    "folder_label": 149,
+    "containers": 197,
+    "document": 281,
+    "models": {
+      "gpt-6.1-terra": {
+        "photos": 478,
+        "unparsed": 0,
+        "exact_3class": 415,
+        "exact_3class_pct": 86.82,
+        "exact_3class_wilson95": [
+          83.49,
+          89.56
+        ],
+        "container_recall": 139,
+        "container_missed": 58,
+        "container_recall_pct": 70.56,
+        "container_recall_wilson95": [
+          63.85,
+          76.48
+        ],
+        "box_exact": 41,
+        "box_exact_pct": 85.42,
+        "folder_exact": 95,
+        "folder_exact_pct": 63.76,
+        "document_false_alarms": 2,
+        "document_false_alarm_pct": 0.71,
+        "document_false_alarm_wilson95": [
+          0.2,
+          2.56
+        ],
+        "confusion": {
+          "box_label->box_label": 41,
+          "box_label->document": 7,
+          "document->box_label": 2,
+          "document->document": 279,
+          "folder_label->box_label": 3,
+          "folder_label->document": 51,
+          "folder_label->folder_label": 95
+        },
+        "paired_vs_coreml_003": {
+          "coreml_only_containers": 57,
+          "gpt_only_containers": 0,
+          "coreml_only_doc_false_alarms": 65,
+          "gpt_only_doc_false_alarms": 0
+        },
+        "latency_s": {
+          "median": 2.97,
+          "p95": 13.89,
+          "max": 16.21
+        },
+        "tokens": {
+          "input": 6850276,
+          "cached_input": 6368896,
+          "output": 4699
+        },
+        "api_charge_usd": 0.0
+      },
+      "gpt-6.2-sol": {
+        "photos": 478,
+        "unparsed": 0,
+        "exact_3class": 420,
+        "exact_3class_pct": 87.87,
+        "exact_3class_wilson95": [
+          84.63,
+          90.5
+        ],
+        "container_recall": 147,
+        "container_missed": 50,
+        "container_recall_pct": 74.62,
+        "container_recall_wilson95": [
+          68.11,
+          80.19
+        ],
+        "box_exact": 46,
+        "box_exact_pct": 95.83,
+        "folder_exact": 95,
+        "folder_exact_pct": 63.76,
+        "document_false_alarms": 2,
+        "document_false_alarm_pct": 0.71,
+        "document_false_alarm_wilson95": [
+          0.2,
+          2.56
+        ],
+        "confusion": {
+          "box_label->box_label": 46,
+          "box_label->document": 2,
+          "document->box_label": 2,
+          "document->document": 279,
+          "folder_label->box_label": 6,
+          "folder_label->document": 48,
+          "folder_label->folder_label": 95
+        },
+        "paired_vs_coreml_003": {
+          "coreml_only_containers": 49,
+          "gpt_only_containers": 0,
+          "coreml_only_doc_false_alarms": 65,
+          "gpt_only_doc_false_alarms": 0
+        },
+        "latency_s": {
+          "median": 2.95,
+          "p95": 55.9,
+          "max": 68.97
+        },
+        "tokens": {
+          "input": 7527805,
+          "cached_input": 6788096,
+          "output": 3495
+        },
+        "api_charge_usd": 0.0
+      }
+    }
+  }
+}

@@ -298,6 +298,13 @@ after the same Archive Processor linker replays all three detectors' boxes. The 
 ChatGPT subscription usage with $0 in additional charges. The [measurement card](../ArchiveProcessor/segbench-results/gpt-note-link-vlm-pilot.md)
 gives the per-layout results and paired intervals.
 
+The non-OCR GPT workflow inventory (`W46.gpt-app-benchmark-gaps`) maps every eligible Archive Suite workflow
+to its measured GPT model, route, prompt, input, truth set, baselines, and remaining gaps, and adds two `$0`
+ChatGPT subscription benchmarks: `GPT-6.1 Terra` on public-strata rotation (`L1`, `L4`, `L7`, `N1`, `N4`, `N5`,
+480 turns: 468/480 = 97.50%, tie vs Gemini 3.7 Flash) and `GPT-6.1 Terra` / `GPT-6.2 Sol` on the 478-photo
+held-out box/folder recognition test split. [Inventory, aggregates and measurement cards](../ArchiveProcessor/segbench-results/gpt-app-benchmark-gaps.md) ·
+[JSON aggregates](../ArchiveProcessor/segbench-results/gpt-app-benchmark-gaps.json).
+
 The printed note holdout panel scores exact destinations in reopened Process Files PDFs from the
 two reserved books. It shows how often the candidate located the printed markers, how many links
 reached the exact footnote or endnote, and how many jumped to a wrong destination or put a link

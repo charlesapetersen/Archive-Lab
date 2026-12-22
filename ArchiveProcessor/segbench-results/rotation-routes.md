@@ -328,3 +328,4 @@ Replayed all 119 held-out pages at four turns (476 turns) under the heavy lock t
   scores on 48 turns of the 96) and Gemini only on the cloud rule's 45 escalated turns and the stored-turned pages'
   turns (61 calls, $0.23 on the gateway); llmSingle alone, llmMajority and the local VLMs have no held-out figure.
   The locked boxes are three collections (letters, a magazine, clippings), not a draw from the whole corpus.
+- **ChatGPT subscription public-strata follow-up (`W46.gpt-app-benchmark-gaps`, 2026-12-21).** `GPT-6.1 Terra` (low effort, `$0` Codex app server) ran on the same 120 frozen public pages × 4 turns (480 turns: `L1`, `L4`, `L7`, `N1`, `N4`, `N5`): **468/480 (97.50%, 95% page CI 94.58–99.58%)**, 0 abstentions, median 4.07 s/turn, tying Gemini 3.7 Flash's 467/480 (+0.21 pp, CI −1.46 to +1.67 pp); 468/472 (99.15%) without the 2 possibly-turned Arabic pages. See [`gpt-app-benchmark-gaps.md`](gpt-app-benchmark-gaps.md).
