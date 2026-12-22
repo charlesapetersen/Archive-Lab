@@ -1030,6 +1030,96 @@ final class ScannedPDFSpreadsResumeTests: XCTestCase {
     }
 
     @MainActor
+    func testStopDuringSpendingEstimateRestoresFailedRetry() async throws {
+        let source = try scans("failed-retry.pdf", pages: 1)
+        let s = settings { $0.warnDigitalText = false }
+        weak var processor: ScannedPDFProcessor?
+        var estimates = 0
+        var paidScopeEntries = 0
+        let subject = ScannedPDFProcessor(
+            resolveRoute: { _ in
+                ScannedPDFRunRoute(name: "Test reader", builtIn: false, pageReader: { _, _ in
+                    throw NSError(domain: "Test reader", code: 1,
+                                  userInfo: [NSLocalizedDescriptionKey: "previous error"])
+                })
+            },
+            checkpoints: store,
+            checkSpending: { _, _, _, control in
+                estimates += 1
+                if estimates == 2 { processor?.cancel() }
+                XCTAssertEqual(control.isCancelled, estimates == 2)
+                return nil
+            },
+            withPaidScope: { _, _, _, body in
+                paidScopeEntries += 1
+                await body()
+            }
+        )
+        processor = subject
+        subject.add([source])
+        subject.start(settings: s)
+        await subject.waitUntilFinished()
+        let previous = try XCTUnwrap(subject.jobs.first)
+        XCTAssertEqual(previous.status, .failed)
+        XCTAssertTrue(previous.message.contains("previous error"))
+
+        subject.retryFailed(settings: s)
+        await subject.waitUntilFinished()
+        XCTAssertEqual(subject.jobs, [previous])
+        XCTAssertEqual(paidScopeEntries, 1, "stopping the estimate should skip the paid scope")
+    }
+
+    @MainActor
+    func testSpendingCancelRestoresResumeListAndKeepsCheckpointAvailable() async throws {
+        let source = try scans("resume-cancelled-spending.pdf", pages: 2)
+        let other = try scans("unlisted-resume.pdf", pages: 1)
+        let queued = try scans("unrelated-queued.pdf", pages: 1)
+        let s = settings { $0.warnDigitalText = false }
+        let calls = Calls()
+        var estimates = 0
+        let processor = ScannedPDFProcessor(
+            resolveRoute: { _ in
+                ScannedPDFRunRoute(name: "Test reader", builtIn: false, pageReader: { _, page in
+                    calls.add(page)
+                    if calls.all == [1, 2] { throw CancellationError() }
+                    return ScannedPDFPageReading(text: Self.scanLines.joined(separator: "\n"))
+                })
+            },
+            checkpoints: store,
+            checkSpending: { _, _, _, _ in
+                estimates += 1
+                guard estimates > 1 else { return nil }
+                return .init(estimatedUSD: 1, remainingUSD: 0, limitUSD: 1, pageCount: 2,
+                             hasPaidOverride: false, isUpperBound: false)
+            }
+        )
+        processor.add([source])
+        processor.start(settings: s)
+        await processor.waitUntilFinished()
+        XCTAssertEqual(processor.jobs.map(\.status), [.cancelled])
+        processor.add([queued])
+        let previous = processor.jobs
+        let beforeCancel = await processor.unfinishedRuns()
+        XCTAssertEqual(beforeCancel.first?.pagesRead, 1)
+
+        processor.spendingLimitPrompt = { _ in .cancel }
+        let started = await processor.resumeUnfinished([source, other], settings: s)
+        XCTAssertTrue(started)
+        await processor.waitUntilFinished()
+        XCTAssertEqual(processor.jobs, previous)
+        let afterCancel = await processor.unfinishedRuns()
+        XCTAssertEqual(afterCancel.map(\.source), beforeCancel.map(\.source))
+        XCTAssertEqual(calls.all, [1, 2])
+
+        processor.spendingLimitPrompt = { _ in .withinLimit }
+        let resumed = await processor.resumeUnfinished(afterCancel.map(\.source), settings: s)
+        XCTAssertTrue(resumed)
+        await processor.waitUntilFinished()
+        XCTAssertEqual(processor.jobs.map(\.status), [.succeeded, .queued])
+        XCTAssertEqual(calls.all, [1, 2, 2], "only the unread page of the resumed PDF should reach the reader")
+    }
+
+    @MainActor
     func testResumeUnfinishedScopesToUnfinishedFilesAndLeavesQueuedFileAlone() async throws {
         let a = try scans("unfinished-a.pdf", pages: 2)
         let b = try scans("queued-b.pdf", pages: 1)

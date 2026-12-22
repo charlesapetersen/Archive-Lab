@@ -7,13 +7,13 @@ import XCTest
 @MainActor
 final class ScannedPDFViewUITests: XCTestCase {
     private let root = FileManager.default.temporaryDirectory
-        .appendingPathComponent("w52-scanned-pdf-ui-\(UUID().uuidString)", isDirectory: true)
+        .appendingPathComponent(UUID().uuidString, isDirectory: true)
 
     override func tearDownWithError() throws {
         try? FileManager.default.removeItem(at: root)
     }
 
-    private func launch(reset: Bool, extra: [String] = []) -> XCUIApplication {
+    private func launch(reset: Bool, extra: [String] = [], exhaustedBudget: Bool = false) -> XCUIApplication {
         continueAfterFailure = false
         try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         let app = XCUIApplication.archiveProcessorUITestApp()
@@ -23,6 +23,11 @@ final class ScannedPDFViewUITests: XCTestCase {
             "ARCHIVEPROC_HEADLESS": "1",
             "ARCHIVEPROC_TEST_STATE_ROOT": root.appendingPathComponent("state").path,
         ]
+        if exhaustedBudget {
+            app.launchArguments += ["-APUITestMoneyJourney", "-APUITestMonthlyLimit", "1",
+                                    "-APUITestOutputDirectory", root.appendingPathComponent("out").path]
+            app.launchEnvironment["ARCHIVEPROC_TEST_BACKUP_ROOT"] = root.appendingPathComponent("backup").path
+        }
         app.launch()
         app.activate()
         return app
@@ -427,6 +432,51 @@ final class ScannedPDFViewUITests: XCTestCase {
         takeShot(app, name: "s369-2-resumed")
         app.buttons["Skip"].firstMatch.click()
         XCTAssertTrue(cancel.waitForNonExistence(timeout: 30), app.debugDescription)
+    }
+
+    func testCancellingResumeAtSpendingPromptKeepsResumeAvailable() {
+        let app = launch(reset: true, extra: ["-APUITestScannedPDFReaderFixture", "spending",
+                                              "-APUITestStandInKey", "Gemini", "-APUITestScannedPDFSlowReader"],
+                         exhaustedBudget: true)
+        defer { app.terminate() }
+
+        let workspace = element(app, "ap.workspace.picker")
+        XCTAssertTrue(workspace.waitForExistence(timeout: 30), app.debugDescription)
+        workspace.radioButtons["Scanned PDFs"].firstMatch.click()
+        let choose = element(app, "ap.scannedPDF.chooseFiles")
+        XCTAssertTrue(choose.waitForExistence(timeout: 10))
+        choose.click()
+        let start = element(app, "ap.scannedPDF.start")
+        XCTAssertTrue(start.waitForExistence(timeout: 10) && start.isEnabled, app.debugDescription)
+        start.click()
+        let allow = element(app, "ap.scannedPDF.spending.allowOverLimit")
+        XCTAssertTrue(allow.waitForExistence(timeout: 10), app.debugDescription)
+        allow.click()
+
+        // With the scratch reader, the first page saves immediately and the next one waits.
+        let percent = "[1-9][0-9]*%"
+        let progress = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@ OR value MATCHES %@",
+                                                          percent, percent)).firstMatch
+        XCTAssertTrue(progress.waitForExistence(timeout: 12), app.debugDescription)
+        let stop = element(app, "ap.scannedPDF.cancel")
+        stop.click()
+        let resume = element(app, "ap.scannedPDF.resumeButton")
+        XCTAssertTrue(resume.waitForExistence(timeout: 10), app.debugDescription)
+        let cancelled = app.staticTexts["Cancelled"].firstMatch
+        XCTAssertTrue(cancelled.exists, app.debugDescription)
+        resume.click()
+
+        let cancelSpending = element(app, "ap.scannedPDF.spending.cancel")
+        XCTAssertTrue(cancelSpending.waitForExistence(timeout: 10), app.debugDescription)
+        cancelSpending.click()
+        XCTAssertTrue(resume.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(cancelled.exists, app.debugDescription)
+        takeShot(app, name: "s395-resume-after-spending-cancel")
+        resume.click()
+        XCTAssertTrue(allow.waitForExistence(timeout: 10), app.debugDescription)
+        allow.click()
+        XCTAssertTrue(app.staticTexts["Done"].firstMatch.waitForExistence(timeout: 30), app.debugDescription)
+        XCTAssertTrue(resume.waitForNonExistence(timeout: 10), app.debugDescription)
     }
 
     /// W40.fix-proc-scanned-spread-stop (S-392): a run waiting at "Split facing pages?" stops from the sheet's Stop

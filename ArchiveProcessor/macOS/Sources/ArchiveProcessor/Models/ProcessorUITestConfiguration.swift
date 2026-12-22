@@ -430,7 +430,7 @@ enum ProcessorUITestConfiguration {
     /// Drive Settings changes while the real Scanned PDFs views are mounted. These fixtures only run with the
     /// headless UI test's scratch state and never make a live reader call.
     enum ScannedPDFReaderFixture: String {
-        case override, custom, listing
+        case override, custom, listing, spending
 
         private static let gatewayModel = "fixture-reader"
         private static let modelID = "test/scanned-pdf-reader"
@@ -468,6 +468,8 @@ enum ProcessorUITestConfiguration {
                 let data = try? JSONEncoder().encode(OpenRouterListing.Stored(entries: entries, fetched: Date()))
                 defaults.set(data, forKey: OpenRouterListing.defaultsKey)
                 settings.readerTag = ReaderChoice.direct(.openrouter, Self.modelID).tag
+            case .spending:
+                settings.readerTag = ReaderChoice.direct(.gemini, "gemini-3.8-flash").tag
             }
             settings.hasCompletedSetup = true
             ScannedPDFSettingsStore.save(&settings, to: defaults)
@@ -483,6 +485,8 @@ enum ProcessorUITestConfiguration {
                 CustomModelStore.shared.removeById(Self.modelID)
             case .listing:
                 defaults.removeObject(forKey: OpenRouterListing.defaultsKey)
+            case .spending:
+                break
             }
         }
     }

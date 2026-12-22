@@ -4668,9 +4668,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFReaderRoute.swift` `spendingCheck(defaults:store:)` (`L188–194`); `OCR/ScannedPDF/ScannedPDFProcessor.swift` `run(queued:settings:control:restoreOnSpendingCancel:)` (`L454–469`) and `retryFailed(settings:)` (`L361–382`). Introduced by `1de4c4315` (`W50.beta3-h-scan-spending`).
 - **Would confirm it:** trigger `retryFailed(settings:)` on a `.failed` job with error text `"previous error"` where `checkSpending` returns `nil` after `processor.cancel()` fires mid-check (matching the production `spendingCheck` cancellation path); observe the job remains `.queued` with empty `message` instead of restoring `.failed` / `"previous error"`.
 - **Would clear it:** pass an `isCancelled: @Sendable () -> Bool` closure (backed by `control.isCancelled`) into `spendingCheck`'s `ScannedPDFEngine.blocking` loop, and move `if control.isCancelled || Task.isCancelled { restoreOnSpendingCancel(); withExtendedLifetime(folder) {}; return }` outside `if let prompt = await checkSpending(...)` (running immediately after `await checkSpending(...)`).
-- **Status:** `open` · queued as `W49.proc-s394-verify`.
+- **Status:** Fixed · W49.proc-s394-verify.
 - **History:**
   - 2026-12-20 W49.proc-arch-review — raised.
+  - 2026-12-21 W49.proc-s394-verify (Codex gpt-6.2-sol, independent of the Gemini Neon finding) — baseline `95b76a233`. The unpatched scratch XCTest left the retry queued with its earlier failure message cleared and entered the paid scope after Stop. The estimate now observes the shared run control between files. The coordinator restores failed rows if Stop arrives before entering the paid scope.
 
 ### S-395 · Cancelling `Resume unfinished…` at the monthly spending prompt permanently hides the Resume banner and wipes prior listed job statuses
 
@@ -4679,9 +4680,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFProcessor.swift` `resumeUnfinished(_:settings:canStart:fileManager:)` (`L304–316`); `Views/ScannedPDF/ScannedPDFView.swift` `resumeUnfinishedRuns()` (`L792–805`) and `refreshUnfinished()` (`L783–790`). Introduced by `24168d46a` (`W50.beta3-h-scan-resume`) interacting with `1de4c4315` (`W50.beta3-h-scan-spending`).
 - **Would confirm it:** list a `.failed` job with an unfinished checkpoint under a monthly spending limit, invoke `resumeUnfinished` where `spendingLimitPrompt` returns `.cancel`, and observe the job stays `.queued` with wiped status/message and `ScannedPDFView` has set `dismissedUnfinished = true` with no reset once the run ends.
 - **Would clear it:** snapshot pre-existing job states (and newly added IDs) before `add(intake, requeueSkipped: true)` in `resumeUnfinished` and restore them in `restoreOnSpendingCancel` (matching `retryFailed`), and only mark the Resume banner dismissed once the run clears the spending gate (or clear `dismissedUnfinished` when a resume is cancelled at the spending prompt).
-- **Status:** `open` · queued as `W49.proc-s394-verify`.
+- **Status:** Fixed · W49.proc-s394-verify.
 - **History:**
   - 2026-12-20 W49.proc-arch-review — raised.
+  - 2026-12-21 W49.proc-s394-verify (Codex gpt-6.2-sol, independent of the Gemini Neon finding) — baseline `95b76a233`. The unpatched scratch XCTest changed the stopped row to Ready and left a newly added row queued after cancellation. Resume now restores the original list on pre-run cancellation. The banner follows the remaining saved progress and can still be dismissed explicitly.
 
 ### S-396 · `ScannedPDFStopPolicy.answersStop` and `ProcessFilesStopPolicy.answersStop` let `⌘.` stop a waiting run while editing text or under a sheet/modal in another window
 

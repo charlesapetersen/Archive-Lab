@@ -2,6 +2,10 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-21) — Scanned PDFs spending cancellation
+
+- Stopping the spending estimate stops opening further PDFs and restores the previous Retry Failed rows. Cancelling the spending prompt after choosing Resume unfinished restores the file list and leaves the saved progress available to resume. (accepted: fixed by W49.proc-s394-verify)
+
 ## FIXED (2026-12-20) — Process Files facing-page Stop
 
 - In Process Files, the facing-page review sheet offers Stop Processing, and Escape, ⌘. and Processing ▸ Stop Processing stop the run without choosing or dispatching OCR while keeping saved progress and separate Keep Whole, Split Pages and Turn 180° controls. (accepted: fixed by W40.verify-proc-files-spread-stop)

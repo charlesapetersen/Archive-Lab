@@ -27,6 +27,11 @@ extension ScannedPDFProcessor {
         },
         checkpoints: ScannedPDFCheckpointStore? = .standard
     ) {
+#if DEBUG
+        let checkpoints = MoneyJourneyFixture.isActive
+            ? ScannedPDFCheckpointStore(root: MoneyJourneyFixture.directory.appendingPathComponent("scanned-pdf-checkpoints"))
+            : checkpoints
+#endif
         self.init(
             resolveRoute: { tag in
 #if DEBUG
@@ -177,7 +182,7 @@ struct ScannedPDFReaderRoute: Sendable {
         defaults d: UserDefaults = .standard,
         store: SettingsLayerStore = .shared
     ) -> ScannedPDFProcessor.SpendingCheck {
-        { settings, jobs, outputFolder in
+        { settings, jobs, outputFolder, control in
             guard let limit = store.resolver(at: outputFolder).monthlyLimitUSD else { return nil }
             let defaultCost = perPageCost(for: settings.readerTag, defaults: d)
             let overrideCosts = settings.activePageKindReaderTags.values.map { perPageCost(for: $0, defaults: d) }
@@ -186,12 +191,14 @@ struct ScannedPDFReaderRoute: Sendable {
             let hasPaidOverride = overrideCosts.contains(where: { $0.isPaid })
             let sources = jobs.map(\.source)
             let rawPages = (try? await ScannedPDFEngine.blocking {
-                sources.reduce(0) { sum, url in
-                    if Task.isCancelled { return sum }
-                    return sum + max(1, PDFDocument(url: url)?.pageCount ?? 1)
+                var sum = 0
+                for url in sources {
+                    if control.isCancelled { break }
+                    sum += max(1, PDFDocument(url: url)?.pageCount ?? 1)
                 }
+                return sum
             }) ?? max(1, sources.count)
-            guard !Task.isCancelled else { return nil }
+            guard !control.isCancelled, !Task.isCancelled else { return nil }
             let totalPages = max(1, rawPages) * (settings.splitFacingSpreads ? 2 : 1)
             let remaining = ProcessFilesMonthlySpend.remaining(limit: limit, spent: store.spentThisMonthUSD())
             let estimatedUSD: Double?

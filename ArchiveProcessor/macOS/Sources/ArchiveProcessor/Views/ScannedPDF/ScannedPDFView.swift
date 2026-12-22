@@ -799,8 +799,7 @@ struct ScannedPDFView: View {
         // unfinished files start; any other already-queued files stay queued until Start (S-386). If the run cannot
         // start, the notice stays and the bar below says why (no reader or no output folder).
         Task {
-            guard await processor.resumeUnfinished(urls, settings: { settings }, canStart: { canStart }) else { return }
-            dismissedUnfinished = true
+            await processor.resumeUnfinished(urls, settings: { settings }, canStart: { canStart })
         }
     }
 
