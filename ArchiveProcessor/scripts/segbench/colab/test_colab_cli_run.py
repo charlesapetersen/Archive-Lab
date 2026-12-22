@@ -1190,6 +1190,7 @@ elif cmd == "exec":
             run_pack_remote.run_kraken_ocr_pack(pack, results)
             commands = [call.args[0] for call in install.call_args_list]
             self.assertIn("--system-site-packages", commands[0])
+            self.assertIn("--without-pip", commands[0])
             self.assertEqual([command[0] for command in commands[1:]], [interpreter, interpreter])
             self.assertEqual(commands[-1][-2:], ["transformers==5.20.1", "safetensors==0.8.0"])
             run.assert_called_once_with(runner, pack, results, "kraken-ocr", python=interpreter)

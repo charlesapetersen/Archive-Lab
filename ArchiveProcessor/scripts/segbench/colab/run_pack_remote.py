@@ -412,7 +412,8 @@ def run_kraken_ocr_pack(pack_dir: Path, res_dir: Path) -> None:
     ready = environment / "ready"
     if not ready.is_file():
         # Keep Colab's CUDA torch available without changing the shared notebook environment.
-        subprocess.check_call([sys.executable, "-m", "venv", "--system-site-packages", str(environment)])
+        # Colab's system pip is importable in this venv even when ensurepip is unavailable.
+        subprocess.check_call([sys.executable, "-m", "venv", "--system-site-packages", "--without-pip", str(environment)])
         pip = [interpreter, "-m", "pip", "install", "-q"]
         subprocess.check_call([*pip, f"kraken @ git+https://github.com/mittagessen/kraken@{revision}"])
         # The measured Mac stack uses safetensors 0.8.0. Kraken's declared 0.7 pin otherwise
