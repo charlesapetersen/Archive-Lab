@@ -49708,6 +49708,27 @@ true,
 },
 {
 "stratum":"E19",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":40,
+"with_text":40,
+"nes":0.5491885169165533,
+"word_f1":0.37012227849086865,
+"chars_read":19004,
+"truth_chars":23840,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.505103567614499,
+0.5950711825343921
+],
+"word_f1_ci95":[
+0.33015227555027254,
+0.41422648510203325
+]
+},
+{
+"stratum":"E19",
 "reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
 "setting":"Panel prompt (matched to GPT-6.2 Sol), low effort",
 "pages":40,
@@ -50491,6 +50512,27 @@ true,
 "non_cap_word_f1":0.8782298233503537,
 "wall_seconds":45.11,
 "report":"bench-corpus/ext-mc09-paddle-r300-20261219.md"
+},
+{
+"stratum":"E24",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":28,
+"with_text":28,
+"nes":0.9233049156853576,
+"word_f1":0.9515725188934111,
+"chars_read":20861,
+"truth_chars":25014,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.8906493826204639,
+0.9530528782924584
+],
+"word_f1_ci95":[
+0.9281288982596305,
+0.9686633061356877
+]
 },
 {
 "stratum":"E24",
@@ -57766,6 +57808,27 @@ true,
 },
 {
 "stratum":"L58",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":40,
+"with_text":39,
+"nes":0.4294250070087983,
+"word_f1":0.11137016421974573,
+"chars_read":14791,
+"truth_chars":25421,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.3944079456755243,
+0.46083822443844236
+],
+"word_f1_ci95":[
+0.0964108749273504,
+0.12669265532238771
+]
+},
+{
+"stratum":"L58",
 "reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
 "setting":"Panel prompt (matched to GPT-6.2 Sol), low effort",
 "pages":40,
@@ -57887,6 +57950,27 @@ true,
 "non_cap_word_f1":0.2620720897789407,
 "wall_seconds":111.46,
 "report":"bench-corpus/ext-mc33-paddle-r400-20261220-l19-l58-n11.md"
+},
+{
+"stratum":"L59",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":40,
+"with_text":40,
+"nes":0.3297198808941299,
+"word_f1":0.3062218248730395,
+"chars_read":407538,
+"truth_chars":779219,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.29913173265449094,
+0.36231773961712055
+],
+"word_f1_ci95":[
+0.27921297573765075,
+0.331634807482732
+]
 },
 {
 "stratum":"L59",
@@ -58465,6 +58549,27 @@ true,
 "non_cap_word_f1":0.3329290656260827,
 "wall_seconds":191.29,
 "report":"bench-corpus/ext-b207b-paddle-l64-20261220.md"
+},
+{
+"stratum":"L65",
+"reader":"Apple Vision",
+"setting":"Automatic language (macOS 27.2.1)",
+"pages":40,
+"with_text":40,
+"nes":0.16236580531476524,
+"word_f1":0.016968936428889973,
+"chars_read":5194,
+"truth_chars":19213,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.14225051915999526,
+0.18284072955146616
+],
+"word_f1_ci95":[
+0.012599422337448382,
+0.021378568876743335
+]
 },
 {
 "stratum":"L65",
@@ -95175,6 +95280,18 @@ true,
 ],
 "local":[
 {
+"nes":54.92,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":54.92,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":67.13,
 "reader":"OvisOCR3 (Colab T4)",
 "scope":"stratum",
@@ -96894,11 +97011,11 @@ true,
 "metric":"strict"
 },
 "best_local":{
-"nes":89.96,
-"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"nes":92.33,
+"reader":"Apple Vision",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":89.96,
+"nes_strict":92.33,
 "answered_pages":28,
 "refused_pages":0,
 "pages_scored":28,
@@ -96906,11 +97023,11 @@ true,
 "metric":"strict"
 },
 "best_app_local":{
-"nes":86.72,
-"reader":"LightOnOCR-3-4B (Colab L4)",
+"nes":92.33,
+"reader":"Apple Vision",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":86.72,
+"nes_strict":92.33,
 "answered_pages":28,
 "refused_pages":0,
 "pages_scored":28,
@@ -96947,6 +97064,18 @@ true,
 ],
 "local":[
 {
+"nes":92.33,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":92.33,
+"answered_pages":28,
+"refused_pages":0,
+"pages_scored":28,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":86.72,
 "reader":"LightOnOCR-3-4B (Colab L4)",
 "scope":"stratum",
@@ -96973,7 +97102,7 @@ true,
 ]
 },
 "parent_stratum":null,
-"cloud_local_gap":3.52,
+"cloud_local_gap":1.15,
 "verdict":"local_ready",
 "note":"Twenty-eight full single-page scans of 20th-century French archival typescripts across seven Paris-held works/dossiers (BnF Gallica, Archives nationales, BLJD Sorbonne) from HTR-United/tapuscorpus (CC BY 4.0). Track 2 depth stratum; Tier 1 SegmOnto ALTO v4 truth. In CHURRO-DS as tapus; CHURRO-3B, CHURRO-DS-trained, and Tapuscorpus-trained Kraken models are excluded.",
 "source_links":[
@@ -109083,6 +109212,18 @@ true,
 ],
 "local":[
 {
+"nes":42.94,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":42.94,
+"answered_pages":39,
+"refused_pages":0,
+"pages_scored":40,
+"completion":0.975,
+"metric":"strict"
+},
+{
 "nes":54.05,
 "reader":"OvisOCR3 (Colab T4)",
 "scope":"stratum",
@@ -109480,8 +109621,30 @@ true,
 "completion":1.0,
 "metric":"strict"
 },
-"best_local":null,
-"best_app_local":null,
+"best_local":{
+"nes":32.97,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":32.97,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
+"best_app_local":{
+"nes":32.97,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":32.97,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -109510,11 +109673,24 @@ true,
 "metric":"strict"
 }
 ],
-"local":[]
+"local":[
+{
+"nes":32.97,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":32.97,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
-"cloud_local_gap":null,
-"verdict":"awaiting_local",
+"cloud_local_gap":60.69,
+"verdict":"cloud_leads",
 "note":"Forty multi-column black-letter front pages from Neue Z\u00fcrcher Zeitung (1870\u20131935, 0 TableRegion pages; 779,219 chars), pinned to impresso/NZZ-black-letter-ground-truth commit ab3d1e696580a3fde620435c9ddc3f5ef3b11155 (DH2019 human-verified PAGE-XML line-level GT, CC BY-NC 4.0). Present in CHURRO-DS nzz (36/40 metadata hits, 1 dev perceptual match). Fills de-type-fraktur-news in Tier 1.a, completing German (6/6).",
 "source_links":[
 {
@@ -111481,18 +111657,29 @@ true,
 "metric":"strict"
 },
 "best_local":{
-"nes":13.92,
-"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"nes":16.24,
+"reader":"Apple Vision",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":13.92,
+"nes_strict":16.24,
 "answered_pages":40,
 "refused_pages":0,
 "pages_scored":40,
 "completion":1.0,
 "metric":"strict"
 },
-"best_app_local":null,
+"best_app_local":{
+"nes":16.24,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":16.24,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
 "score_scope":"stratum",
 "score_details":{
 "cloud":[
@@ -111523,6 +111710,18 @@ true,
 ],
 "local":[
 {
+"nes":16.24,
+"reader":"Apple Vision",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":16.24,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":13.92,
 "reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
 "scope":"stratum",
@@ -111537,7 +111736,7 @@ true,
 ]
 },
 "parent_stratum":null,
-"cloud_local_gap":46.31,
+"cloud_local_gap":43.99,
 "verdict":"both_struggle",
 "note":"Forty clean full-page handwritten 17th-century Early Modern German Kanzleikurrent council minutes pages (1620\u20131621, 19,213 chars; Stadtarchiv Bozen / Bolzano) from the EU H2020 READ Project ICFHR 2016 test split (Zenodo 1297399, CC BY 4.0). Line-level PAGE-XML ground truth; 0 PUA, 0 Latin Extended-D, 0 unclear/gap/supplied tags, 0 brackets, 0 underscores, and 0 tables. Fills de-hw-early-modern-kanzlei in Tier 1.a. Not in CHURRO-DS; exclude READ/Transkribus models trained on ICFHR 2016 Ratsprotokolle.",
 "source_links":[
@@ -142547,9 +142746,9 @@ true,
 "total_pages":6968,
 "local_ready":61,
 "open_ready":19,
-"cloud_leads":54,
+"cloud_leads":55,
 "both_struggle":50,
-"awaiting_local":4,
+"awaiting_local":3,
 "awaiting_cloud":0
 }
 },
@@ -142605,7 +142804,7 @@ true,
 "gemini_scored":163,
 "codex_sol_scored":51,
 "claude_scored":0,
-"local_any_scored":164
+"local_any_scored":165
 },
 "tier1":{
 "summary":{
@@ -143238,12 +143437,12 @@ true,
 "gemini_nes":0.9366,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":0.9366,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"awaiting_local"
+"best_local_nes":0.3297,
+"best_local_reader":"Apple Vision",
+"verdict":"cloud_leads"
 }
 ],
 "lead":"impresso/NZZ-black-letter-ground-truth (DH2019, 1870\u20131935, 40 front pages)",
@@ -143310,11 +143509,11 @@ true,
 "gemini_nes":0.5895,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.6023,
 "best_cloud_reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
-"best_local_nes":0.1392,
-"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"best_local_nes":0.1624,
+"best_local_reader":"Apple Vision",
 "verdict":"both_struggle"
 }
 ],
@@ -143356,7 +143555,7 @@ true,
 "codex_sol_scored":4,
 "claude_scored":0,
 "cloud_scored":9,
-"local_scored":8,
+"local_scored":9,
 "best_gemini_nes":0.9868,
 "best_cloud_nes":0.9868,
 "best_local_nes":0.9881
@@ -143413,11 +143612,11 @@ true,
 "gemini_nes":0.9347,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":2,
+"local_readers":3,
 "best_cloud_nes":0.9348,
 "best_cloud_reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
-"best_local_nes":0.8996,
-"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"best_local_nes":0.9233,
+"best_local_reader":"Apple Vision",
 "verdict":"local_ready"
 }
 ],
@@ -143471,7 +143670,7 @@ true,
 "gemini_nes":0.7424,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":2,
+"local_readers":3,
 "best_cloud_nes":0.7424,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
 "best_local_nes":0.6713,
@@ -143500,7 +143699,7 @@ true,
 "gemini_nes":0.8324,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":2,
+"local_readers":3,
 "best_cloud_nes":0.8324,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
 "best_local_nes":0.5805,
@@ -150133,7 +150332,7 @@ true,
 "codex_sol_scored":4,
 "claude_scored":0,
 "cloud_scored":9,
-"local_scored":8,
+"local_scored":9,
 "best_cloud_nes":0.9868,
 "best_local_nes":0.9881
 },
