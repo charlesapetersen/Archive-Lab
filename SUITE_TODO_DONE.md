@@ -25003,3 +25003,6 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 
 - [x] **W52.bench-lang-script-expand (slice N105 PaddleOCR) — Stage the first N105 Colab read** · §Bench expansion · 2026-12-21. Verified all 22 image hashes and queued the three-page pilot and run on T4 Standard. Scoring remains pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261221-w52-bench-lang-script-expand-n105-paddle.md).
   <!-- /W52.bench-lang-script-expand-N105-PADDLE-20261221 -->
+
+- [x] **W52.bench-expand-strata-oceania-pacific-20261221-access — Verify Dawes and Rarotonga source access** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Catalogued three human-transcribed leads for the rotating intake, verified that all 50 background fetch responses for the Dawes pilot were challenge pages, and recorded ineligible or unaligned sources in the [slice note](execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-oceania-pacific-dawes-rarotonga-audit.md). Zero pages frozen. The standing item remains open.
+  <!-- /W52.bench-expand-strata-oceania-pacific-20261221-access -->
