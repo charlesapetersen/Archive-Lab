@@ -74,6 +74,7 @@
     "l68_de_ocrd_fraktur.py": "5aaaaac29085346f9584bd0a44eae25c7436d531022fb4ba3d8e52143bdff89b",
     "l69_fr_cremma19.py": "7b9ca759beaf61b645e8855c123dd5e7ce7989c9bcb649eafe241a6d3d951e10",
     "l70_south_australia_1879.py": "8dee81f1232775ec2a115b894b39bb0a1b24d286d1d8f07f52835c606fb5c11f",
+    "l72_haiti_leger_1907.py": "9f61fba21eeabfc1c6904a4bf6db51b26a6f55cb3c5d85b7d69ed79fee428ed6",
     "n100_sk_wikisource_print.py": "55530caae28e30d2f272b29c4700834649e0922ba2cf002ab45fe9003ce88a5d",
     "n101_berlpap_late_antique_greek_papyri.py": "8006cc8920ae5531cad2a7b57deedc6d4f509d582baac8df3fba8491408b9362",
     "n102_ar_wikisource_bulaq_print.py": "b5d621dffaed6660710b282255c05133da4308fd2660859899c38aed7936cdf4",
@@ -181,7 +182,7 @@
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "357aa0b44897411806e752f0f36da5ba7556954c1dd822def47126322e593d9d",
+  "readme_sha256": "5e9028200f38d5a46b41db723f7dad2db62cab967076cccd2f040f89e9c1f789",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -858,6 +859,22 @@
       "sha256": "d20e01f4b970d71c0cd8f8af9e748948e2dc1d0e7b11016947892ecc75bc7e04",
       "url_field": "item_url"
     },
+    "L71": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Gallicorpora / CREMMA / BnF DataLab (Gallicorpora/HTR-MSS-15e-Siecle @ 707a106f7dfa12c463ef40ec5cb53eae5e1b5e63; GitHub LICENSE CC0-1.0, htr-united.yml CC BY 4.0)",
+      "review_evidence": "33 clean 15th-century Middle French vernacular manuscript pages (2,654 lines, 100,557 chars; source-pairs.jsonl SHA-256 c9fb49eddc21096e246ee575901035f350749cc970866337d4c4c4d46acdfe31, draw_digest 3ee724f37562aba0dc3fc07aeec98fc90cd7ac03dca40c52c94fed7d1e26777d) across 7 non-canonical BnF Gallica codices (excluding canonical Christine de Pizan, Chrétien de Troyes/Aimon de Varennes, and 16c Guillaume Budé). Original archival BnF JPEG bytes preserved untouched; pixel-exact match to ALTO-XML Page WIDTH/HEIGHT (33/33) and 0 EXIF rotation overrides. Strictly MainZone (including MainZone#1/#2/#3 sorted left-to-right by HPOS) TextLine/String/@CONTENT extracted from SegmOnto ALTO-XML .chocomufin.xml (excluding NumberingZone, DropCapitalZone, MarginTextZone, StampZone, GraphicZone, QuireMarksZone, TitlePageZone, RunningTitleZone), NFC-normalized, preserving diplomatic medieval orthography and scribal abbreviations. Dropped 12 of 45 candidate pages containing editorial/deletion brackets (⟦⟧). 0 PUA, 0 control chars. Visual spot-checks on btv1b100737746_f2, btv1b84260029_f271, btv1b90069505_f19, and btv1b90595325_f3 confirmed crisp authentic medieval French manuscripts matching GT. Full pinned CHURRO-DS cbeaba69 audit (l71-fr-gallicorpora15-churro-audit.json, 107 shards / 99,491 rows, 18,275 French records, peak RSS 3,139.22 MB, --require-heldout-perceptual): 85 siecle-mss-15/* metadata hits (83 train, 1 dev and 1 test excluded), 33/33 exact image_byte_sha256 hits strictly in train-00056-of-00101, 109 passage hits, 0/528 intra-draw matches (6 borderline), 0 manifest duplicates, 0/77,220 held-out dev/test perceptual matches (1 borderline). Exclude CHURRO-3B, CHURRO-DS-trained models, and Gallicorpora HTR-MSS-15e-Siecle-trained models.",
+      "sha256": "3ee724f37562aba0dc3fc07aeec98fc90cd7ac03dca40c52c94fed7d1e26777d",
+      "url_field": "reference_url"
+    },
+    "L72": {
+      "gt_origin": "external-human-verified",
+      "host": "en.wikisource.org",
+      "publisher": "English Wikisource (en.wikisource.org) ProofreadPage q4-validated contributors over Wikimedia Commons File:Haiti-_Her_History_and_Her_Detractors.djvu (Jacques Nicolas Léger, New York & Washington: Neale Publishing Co., 1907)",
+      "review_evidence": "All 40 consecutive ProofreadPage q4-validated pages on en.wikisource.org as of 2026-12-21 (DjVu leaves 27–66, printed pp. 19–58, Chapters I–VI opening; 77,379 chars) from Jacques Nicolas Léger's Haiti: Her History and Her Detractors (New York & Washington: Neale Publishing Co., 1907), rendered via ddjvu (-size=1100x1700) from public-domain Wikimedia Commons DjVu (SHA-256 5fba7b0edf4ab009b821465a9989b8858129967b044b829a43111b09f913847e, SHA-1 6c65fc71be46fdd5f888dd1643821cd25f9c56cf, publish_image=false) and paired with pinned q4 ProofreadPage revisions (CC BY-SA 4.0). Deterministic extraction via l72_haiti_leger_1907.py with zero residual markup, {{hws}}/{{hwe}} preserving visible page-boundary hyphenated fragments, <ref> footnotes appended in source order as numbered lines with [N] inline markers, NFC-normalized; byte-identical across repeated extraction. Visual spot-checks on p027, p043, p052 (minor typo: 1'homme for l'homme), and p066 confirmed crisp typography and 1:1 alignment. Full pinned CHURRO-DS cbeaba69 audit (l72-haiti-leger-1907-churro-audit.json, run under pre-renumber tag L70 on identical image/text bytes; 107 shards / 99,491 rows, 5,943 English records, peak RSS 3,141.33 MB, --require-heldout-perceptual): 0 metadata hits, 4,006 generic text_identifier_hits, 0/3,027 passage hits, 0/99,491 exact image SHA-256 hits (incl. source DjVu), 0/780 intra-draw matches (5 borderline), 0 manifest duplicates, 0/93,600 held-out dev/test perceptual matches (1 borderline). Renumbered from L70 to L72 after L70 (Woods 1879) and L71 (Gallicorpora 15c French) landed on origin/main.",
+      "sha256": "fc3cfc988e8e3117a8e27423edd0e2cbcc1607fc4d928c20783ac3661b61c087",
+      "url_field": "reference_url"
+    },
     "N10": {
       "gt_origin": "external-human-verified",
       "host": "raw.githubusercontent.com",
@@ -890,6 +907,23 @@
       "publisher_work": "https://ar.wikisource.org/wiki/فهرس:نتائج_الأفهام_في_تقويم_العرب_قبل_الإسلام_(1305_هـ)_-محمود_باشا_الفلكي،_ترجمة-أحمد_زكي_أفندي.pdf",
       "review_evidence": "Twenty-five pure-prose single-page scans (85 paragraphs/lines, 27,528 chars; native 600 DPI 1,750x2,559 px JPEG q95) from Maḥmūd Ḥamdī al-Falakī's Natāʾij al-afhām fī taqwīm al-ʿArab qabl al-Islām (trans. Aḥmad Zakī Bāshā; Cairo: Bulaq Press, 1305 AH / 1888 CE; Commons PDF SHA-1 75a83ba84132f43ee65de0cbdfb02b2a6ce5392b). Visual contact-sheet inspection (sheet_1.jpg, sheet_2.jpg) confirmed crisp framed movable-type Naskh printing across all 25 pages; excluded pp. 21 and 37 (bottom quire signature marks) and p. 39 (inline footnote callout). Zero templates, zero HTML tags, zero brackets, zero tables, zero Latin letters; NFC-normalized verbatim body text with <noinclude> headers/page numbers/catchwords excluded. Byte-for-byte reproducible (stage-1 == stage-2, source-pairs.jsonl SHA-256 37c5e5275c80dcc39957fd4f68408b546517bd4755cb3c89d56771e75dc1bb9d). Full pinned CHURRO-DS cbeaba69 audit (n102-ar-wikisource-bulaq-print-churro-audit.json; 107 shards / 99,491 rows, 2,367 Arabic-language / 3,166 script-regex records, 58,500 held-out dev/test perceptual pairs, peak RSS 2,972.64 MB): 0 real Bulaq/Falaki/Ahmad Zaki metadata hits (5 unrelated bare-'1305' hits), 0/1,061 passage hits, 0/99,491 exact image SHA-256 hits (incl. PDF SHA-256), 0/300 intra-draw matches (33 borderline from shared Bulaq frame border), 0 manifest duplicates, and 0/58,500 held-out perceptual matches (5 borderline). Fills open Tier 1 slot ar-type-bulaq-movable.",
       "sha256": "2ddb1358ed9844eef8001606b123334a8e6e3f08c466caa57da535a62c45809e",
+      "url_field": "reference_url"
+    },
+    "N103": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "publisher": "Franz Xaver Erhard (2025-12-03), Divergent Discourses project (AHRC/DFG, University of Leipzig), Zenodo DOI 10.5281/zenodo.17802925 (CC BY 4.0)",
+      "publisher_work": "https://zenodo.org/records/17802925",
+      "review_evidence": "Thirty crisp, high-resolution (2,885–4,576 x 4,402–6,558 px; original JPEG/PNG bytes preserved verbatim) mid-20th-century (1951–1965) Tibetan movable-type newspaper pages (3,555 lines, 167,809 chars) across 10 series prefixes (AC, AS Z AG, FRD, GDN, MJN, QTN, SGN, TIM, dkar mdzes nyin re'i gsar 'gyur, ming kyang gsar 'gyur). Double-annotated Transkribus PAGE-XML human ground truth (TextRegion/TextLine/TextEquiv/Unicode in XML order, NFC-normalized, U+00A0 and tabs collapsed to ASCII space, zero LLM edits). Visual contact-sheet inspection (sheet_1.jpg, sheet_2.jpg, sheet_new.jpg) verified authentic movable-type Uchen newsprint across all 30 pages; excluded NIB_ (red-ink handwritten/mimeographed Ume cursive), 0510_AC16809715_1963_01_19-0001.jpg (English 'FREEDOM' masthead omitted from GT), 0197_AS Z AG 11-1953_08_01_006.jpg (table with untranscribed cells), and 0683_TID_1965_12_29_005_SB_Zsn128162MR0.jpg (photo spread). Spot-checked GT text on p002, p013, p019, and p027. Byte-for-byte reproducible (stage-1 == stage-2, source-pairs.jsonl SHA-256 060b31309205ceee261e836c6049240003ce31b1eb9c4a2eadf45e96410bf37e). Full pinned CHURRO-DS cbeaba69 audit (n103-divergent-tibetan-newspapers-churro-audit.json; 107 shards / 99,491 rows, 0 Tibetan language records, 2 script-regex records, 70,200 held-out dev/test perceptual pairs, peak RSS 2,954.83 MB, --require-heldout-perceptual): 0 metadata identifier hits, 0/2,676 passage hits, 0/99,491 exact image SHA-256 hits, 0/435 intra-draw matches (0 borderline), 0 manifest duplicates, and 0/70,200 held-out perceptual matches (7 borderline). Fills open Tier 1.b slot bo-type-modern-print. Exclude Divergent Discourses HTR_Tibetan_Generic_0_1 checkpoints.",
+      "sha256": "35171e09309a639e43604f383a46e2776d71b90f6b2e10d5b1b91637d361c6ec",
+      "url_field": "item_url"
+    },
+    "N104": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "sl.wikisource.org",
+      "publisher": "Slovenian Wikisource (sl.wikisource.org ProofreadPage Kategorija:Pregledano, quality level 3) + Wikimedia Commons public-domain DjVu scan",
+      "review_evidence": "23 single-reader proofread (ProofreadPage quality level 3 / Kategorija:Pregledano; human editor Spela.antloga) single-page printed book scans (960×1597–1606 px, 42,862 chars; source-pairs.jsonl SHA-256 e180d65b36ca967771f37eeb79085b29d347f71a72db3c4f8fe68b3106ae2e4a) from Slovenske večernice za poduk in kratek čas, vol. 11 (Celovec/Klagenfurt: Družba sv. Mohorja; printed by J. Blaznik in Ljubljana, 1865; Public domain) in authentic 1865 Gajica Slovenian orthography. Fills the uncovered Slovenian (sl, Latn) UN National Tier 2 language gap. Tier 2 external-human-unreviewed (single-reader Proofread level 3). Explicitly excludes all 43 Slovenske_vecernice_1865.djvu pages in kgeorgii/wikisource-slavic-ocr sft/train/sl.jsonl (absent from test/items.jsonl and sft/val.jsonl), frontmatter (pp. 1–4), <ref>/<br>/<div>/<poem>/<big>/disallowed markup, Cyrillic homoglyphs, long-s, and <400-char pages. Expands {{razprto|text}} -> text, NFC-normalizes. Visual spot-checks verified crisp upright grayscale letterpress scans matching GT on p006, p035, p051, and p074. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 46.92 MB): 2,723 disjoint Slovenian records, 0 metadata identifier hits, 0 text identifier hits, 0/1,650 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/253 intradraw matches (0 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual).",
+      "sha256": "7a547250e4e893bd0d71709f4b8c797ff1a7258f801aa7747e1913378a3bf5c0",
       "url_field": "reference_url"
     },
     "N11": {
@@ -1569,31 +1603,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "L71": {
-      "gt_origin": "external-human-verified",
-      "host": "raw.githubusercontent.com",
-      "publisher": "Gallicorpora / CREMMA / BnF DataLab (Gallicorpora/HTR-MSS-15e-Siecle @ 707a106f7dfa12c463ef40ec5cb53eae5e1b5e63; GitHub LICENSE CC0-1.0, htr-united.yml CC BY 4.0)",
-      "review_evidence": "33 clean 15th-century Middle French vernacular manuscript pages (2,654 lines, 100,557 chars; source-pairs.jsonl SHA-256 c9fb49eddc21096e246ee575901035f350749cc970866337d4c4c4d46acdfe31, draw_digest 3ee724f37562aba0dc3fc07aeec98fc90cd7ac03dca40c52c94fed7d1e26777d) across 7 non-canonical BnF Gallica codices (excluding canonical Christine de Pizan, Chrétien de Troyes/Aimon de Varennes, and 16c Guillaume Budé). Original archival BnF JPEG bytes preserved untouched; pixel-exact match to ALTO-XML Page WIDTH/HEIGHT (33/33) and 0 EXIF rotation overrides. Strictly MainZone (including MainZone#1/#2/#3 sorted left-to-right by HPOS) TextLine/String/@CONTENT extracted from SegmOnto ALTO-XML .chocomufin.xml (excluding NumberingZone, DropCapitalZone, MarginTextZone, StampZone, GraphicZone, QuireMarksZone, TitlePageZone, RunningTitleZone), NFC-normalized, preserving diplomatic medieval orthography and scribal abbreviations. Dropped 12 of 45 candidate pages containing editorial/deletion brackets (⟦⟧). 0 PUA, 0 control chars. Visual spot-checks on btv1b100737746_f2, btv1b84260029_f271, btv1b90069505_f19, and btv1b90595325_f3 confirmed crisp authentic medieval French manuscripts matching GT. Full pinned CHURRO-DS cbeaba69 audit (l71-fr-gallicorpora15-churro-audit.json, 107 shards / 99,491 rows, 18,275 French records, peak RSS 3,139.22 MB, --require-heldout-perceptual): 85 siecle-mss-15/* metadata hits (83 train, 1 dev and 1 test excluded), 33/33 exact image_byte_sha256 hits strictly in train-00056-of-00101, 109 passage hits, 0/528 intra-draw matches (6 borderline), 0 manifest duplicates, 0/77,220 held-out dev/test perceptual matches (1 borderline). Exclude CHURRO-3B, CHURRO-DS-trained models, and Gallicorpora HTR-MSS-15e-Siecle-trained models.",
-      "sha256": "3ee724f37562aba0dc3fc07aeec98fc90cd7ac03dca40c52c94fed7d1e26777d",
-      "url_field": "reference_url"
-    },
-    "N103": {
-      "gt_origin": "external-human-verified",
-      "host": "zenodo.org",
-      "publisher": "Franz Xaver Erhard (2025-12-03), Divergent Discourses project (AHRC/DFG, University of Leipzig), Zenodo DOI 10.5281/zenodo.17802925 (CC BY 4.0)",
-      "publisher_work": "https://zenodo.org/records/17802925",
-      "review_evidence": "Thirty crisp, high-resolution (2,885–4,576 x 4,402–6,558 px; original JPEG/PNG bytes preserved verbatim) mid-20th-century (1951–1965) Tibetan movable-type newspaper pages (3,555 lines, 167,809 chars) across 10 series prefixes (AC, AS Z AG, FRD, GDN, MJN, QTN, SGN, TIM, dkar mdzes nyin re'i gsar 'gyur, ming kyang gsar 'gyur). Double-annotated Transkribus PAGE-XML human ground truth (TextRegion/TextLine/TextEquiv/Unicode in XML order, NFC-normalized, U+00A0 and tabs collapsed to ASCII space, zero LLM edits). Visual contact-sheet inspection (sheet_1.jpg, sheet_2.jpg, sheet_new.jpg) verified authentic movable-type Uchen newsprint across all 30 pages; excluded NIB_ (red-ink handwritten/mimeographed Ume cursive), 0510_AC16809715_1963_01_19-0001.jpg (English 'FREEDOM' masthead omitted from GT), 0197_AS Z AG 11-1953_08_01_006.jpg (table with untranscribed cells), and 0683_TID_1965_12_29_005_SB_Zsn128162MR0.jpg (photo spread). Spot-checked GT text on p002, p013, p019, and p027. Byte-for-byte reproducible (stage-1 == stage-2, source-pairs.jsonl SHA-256 060b31309205ceee261e836c6049240003ce31b1eb9c4a2eadf45e96410bf37e). Full pinned CHURRO-DS cbeaba69 audit (n103-divergent-tibetan-newspapers-churro-audit.json; 107 shards / 99,491 rows, 0 Tibetan language records, 2 script-regex records, 70,200 held-out dev/test perceptual pairs, peak RSS 2,954.83 MB, --require-heldout-perceptual): 0 metadata identifier hits, 0/2,676 passage hits, 0/99,491 exact image SHA-256 hits, 0/435 intra-draw matches (0 borderline), 0 manifest duplicates, and 0/70,200 held-out perceptual matches (7 borderline). Fills open Tier 1.b slot bo-type-modern-print. Exclude Divergent Discourses HTR_Tibetan_Generic_0_1 checkpoints.",
-      "sha256": "35171e09309a639e43604f383a46e2776d71b90f6b2e10d5b1b91637d361c6ec",
-      "url_field": "item_url"
-    },
-    "N104": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "sl.wikisource.org",
-      "publisher": "Slovenian Wikisource (sl.wikisource.org ProofreadPage Kategorija:Pregledano, quality level 3) + Wikimedia Commons public-domain DjVu scan",
-      "review_evidence": "23 single-reader proofread (ProofreadPage quality level 3 / Kategorija:Pregledano; human editor Spela.antloga) single-page printed book scans (960×1597–1606 px, 42,862 chars; source-pairs.jsonl SHA-256 e180d65b36ca967771f37eeb79085b29d347f71a72db3c4f8fe68b3106ae2e4a) from Slovenske večernice za poduk in kratek čas, vol. 11 (Celovec/Klagenfurt: Družba sv. Mohorja; printed by J. Blaznik in Ljubljana, 1865; Public domain) in authentic 1865 Gajica Slovenian orthography. Fills the uncovered Slovenian (sl, Latn) UN National Tier 2 language gap. Tier 2 external-human-unreviewed (single-reader Proofread level 3). Explicitly excludes all 43 Slovenske_vecernice_1865.djvu pages in kgeorgii/wikisource-slavic-ocr sft/train/sl.jsonl (absent from test/items.jsonl and sft/val.jsonl), frontmatter (pp. 1–4), <ref>/<br>/<div>/<poem>/<big>/disallowed markup, Cyrillic homoglyphs, long-s, and <400-char pages. Expands {{razprto|text}} -> text, NFC-normalizes. Visual spot-checks verified crisp upright grayscale letterpress scans matching GT on p006, p035, p051, and p074. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 46.92 MB): 2,723 disjoint Slovenian records, 0 metadata identifier hits, 0 text identifier hits, 0/1,650 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/253 intradraw matches (0 borderline), 0 manifest duplicates; held-out perceptual skipped (--skip-heldout-perceptual).",
-      "sha256": "7a547250e4e893bd0d71709f4b8c797ff1a7258f801aa7747e1913378a3bf5c0",
       "url_field": "reference_url"
     }
   }

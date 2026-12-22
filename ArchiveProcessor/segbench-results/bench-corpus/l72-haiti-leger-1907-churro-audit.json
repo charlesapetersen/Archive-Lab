@@ -1,0 +1,159 @@
+{
+  "stratum": "L70",
+  "draw_sha256": "5c480d8843a81abf275471e7c4966f7b15622d5d4669e116fc78729d433013f3",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 3027,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 4006,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1916_166_0035"
+    ],
+    [
+      "dev-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0435"
+    ],
+    [
+      "dev-00000-of-00003",
+      "boccace",
+      "boccace/Inc59_025"
+    ],
+    [
+      "dev-00000-of-00003",
+      "laliberte",
+      "laliberte/train_1062"
+    ],
+    [
+      "dev-00000-of-00003",
+      "arletta",
+      "arletta/1700_Kindt-0009_proc_rewrite"
+    ],
+    [
+      "dev-00000-of-00003",
+      "parzival",
+      "parzival/d-143"
+    ],
+    [
+      "dev-00001-of-00003",
+      "reid2019",
+      "reid2019/VT_1252_E_0005"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673483"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673665"
+    ],
+    [
+      "dev-00001-of-00003",
+      "impact",
+      "impact/00537946"
+    ],
+    [
+      "dev-00001-of-00003",
+      "impact",
+      "impact/00538466"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673348"
+    ],
+    [
+      "dev-00002-of-00003",
+      "impact",
+      "impact/00542889"
+    ],
+    [
+      "test-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0101"
+    ],
+    [
+      "test-00000-of-00003",
+      "laliberte",
+      "laliberte/train_1718"
+    ],
+    [
+      "test-00000-of-00003",
+      "newseye-fre",
+      "newseye-fre/19160115_1-0001"
+    ],
+    [
+      "test-00000-of-00003",
+      "laliberte",
+      "laliberte/train_5198"
+    ],
+    [
+      "test-00000-of-00003",
+      "popp",
+      "popp/Generic_AD075DP_D2M8_240_0159_left_page"
+    ],
+    [
+      "test-00000-of-00003",
+      "domingue",
+      "domingue/42"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00674526"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 780,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 5,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 93600,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      767,
+      "p048",
+      "borderline",
+      4,
+      89,
+      0.4923
+    ]
+  ],
+  "peak_rss_mb": 3141.33,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "english_language_records": 5943
+}

@@ -4390,3 +4390,15 @@ Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/n103_divergent_tibeta
 - **Cache:** Kept 46 files (23 JPG/TXT pairs) in `~/Library/Caches/ArchiveSuiteRehearsal/bench-corpus/extension-v1/kept/N104/`.
 
 [Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-europe-diaspora-n104-sl-wikisource-freeze.md).
+
+## L72 — *Haiti: Her History and Her Detractors* (Jacques Nicolas Léger, 1907)
+
+Forty consecutive ProofreadPage quality-4 (independently validated) pages (`DjVu leaves 27–66`, printed pp. 19–58, Chapters I–VI opening; `77,379` chars; canonical `gt_integrity.draw_digest` `fc3cfc988e8e3117a8e27423edd0e2cbcc1607fc4d928c20783ac3661b61c087`; pre-renumber `L70` audit digest `5c480d8843a81abf275471e7c4966f7b15622d5d4669e116fc78729d433013f3`) from Jacques Nicolas Léger's *Haiti: Her History and Her Detractors* (New York and Washington: Neale Publishing Company, 1907; public-domain Wikimedia Commons DjVu, 414 pp., `18,289,337` bytes, SHA-256 `5fba7b0edf4ab009b821465a9989b8858129967b044b829a43111b09f913847e`, SHA-1 `6c65fc71be46fdd5f888dd1643821cd25f9c56cf`), rendered via `ddjvu` (`-size=1100x1700`) and paired with pinned q4 `en.wikisource.org` ProofreadPage revisions (CC BY-SA 4.0, Tier 1 `external-human-verified`, `40/40` q4 validated). First Haiti (`HT`) stratum in ArchiveOCRBench (`caribbean`, `1900_present`, Port-au-Prince anchor GeoNames `3718426`).
+
+Deterministic extraction with zero residual markup, `{{hws}}`/`{{hwe}}` preserving visible page-boundary hyphenated fragments, `<ref>` footnotes appended at page bottom in source order as numbered lines with `[N]` inline markers, and NFC normalization; repeated extraction is byte-identical. Visual spot-checks on `p027`, `p043`, `p052` (minor Wikisource typo: `1'homme` for `l'homme`), and `p066` confirmed crisp typography and 1:1 alignment.
+
+Full pinned CHURRO-DS `cbeaba69` streaming audit ([`l72-haiti-leger-1907-churro-audit.json`](l72-haiti-leger-1907-churro-audit.json), run under pre-renumber tag `L70` on identical image/text bytes; 107 shards / 99,491 rows, `5,943` English records, peak RSS `3,141.33` MB, `--require-heldout-perceptual`): `0` metadata hits, `4,006` generic text identifier hits (`haiti`/`saint-domingue`/etc.), `0/3,027` passage anchor hits, `0/99,491` exact image SHA-256 hits (incl. source DjVu), `0/780` intra-draw matches (`5` borderline), `0` manifest duplicates, and `0/93,600` held-out dev/test perceptual matches (`1` borderline).
+
+Renumbered from `L70` to `L72` after `L70` (Woods 1879) and `L71` (Gallicorpora 15c French) landed on `origin/main` during the audit. Also audited and aborted a duplicate Dakota *Abraham Lincoln / Æsop* candidate after `churro_audit_stream.py` flagged `21/21` exact image matches against existing `L26`. Kept 40 PNG/TXT pairs + `source-pairs.jsonl` (81 files) in `kept/L72/` and mirrored byte-for-byte to `/Volumes/Archive Test/L72/` (81 files verified via `diff -rq`).
+
+[Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-americas-oceania-l72-haiti-leger-1907.md).
