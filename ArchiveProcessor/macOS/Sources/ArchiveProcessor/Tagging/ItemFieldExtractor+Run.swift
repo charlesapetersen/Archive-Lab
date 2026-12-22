@@ -226,12 +226,22 @@ extension ItemFieldPolicy {
         }
     }
 
+    /// A configured external loopback gateway keeps the existing local-server route.
+    static func supportsMac(gateway: GatewayConfig?, profile: MacLocalModelProfile = LocalModelSupervisor.currentProfile) -> Bool {
+        if profile.supportsLocalModels { return true }
+        guard let gateway, gateway.isLocalModel, gateway.managedModel == nil,
+              let scheme = URL(string: gateway.baseURL)?.scheme?.lowercased(),
+              scheme == "http" || scheme == "https" else { return false }
+        return LocalModelRoute.isLoopback(gateway.baseURL)
+    }
+
     /// The managed image call keeps its existing gateway precedence and sidecar requirement.
     static func route(gateway: GatewayConfig?, localAgent: LocalAgentConfig?, readsCatalogueFacts: Bool,
-                      macEnabled: Bool) -> Route? {
+                      macEnabled: Bool, profile: MacLocalModelProfile = LocalModelSupervisor.currentProfile) -> Route? {
         guard readsCatalogueFacts else { return nil }
         if localAgent == nil, let gateway, !gateway.isLocalModel { return .gateway(gateway) }
-        if macEnabled, localAgent != nil || gateway?.isLocalModel == true { return .mac }
+        if macEnabled, localAgent != nil || gateway?.isLocalModel == true,
+           supportsMac(gateway: localAgent == nil ? gateway : nil, profile: profile) { return .mac }
         return nil
     }
 }

@@ -213,8 +213,19 @@ struct SettingsProcessingTab: View {
                 .accessibilityIdentifier("ap.settings.boxFolderAllTurns")
             }
             if taggingMode == .automatic {
+                let gateway = useGateway && !useLocalAgent && !useAppleVision && gatewayManagedModel.isEmpty
+                    ? GatewayConfig.customFromDefaults() : nil
+                let canUseMac = ItemFieldPolicy.supportsMac(gateway: gateway)
                 Toggle(isOn: $macItemFields) {
                     HelpLabel("Fill item fields on this Mac", help: "With a Mac model or Local Agent, suggest a kind, byline and publication date for the Reader to check. " + ItemFieldExtractor.macSetup + "\n\n" + ItemFieldExtractor.macCost + ". " + ItemFieldExtractor.macTimingNote)
+                }
+                .disabled(!canUseMac)
+                .accessibilityIdentifier("ap.settings.macItemFields")
+                if !canUseMac {
+                    Text("Item-field downloads need at least 16 GB of memory. You can use a local server with the item-field models.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("ap.settings.macItemFields.memoryRequirement")
                 }
             }
         }

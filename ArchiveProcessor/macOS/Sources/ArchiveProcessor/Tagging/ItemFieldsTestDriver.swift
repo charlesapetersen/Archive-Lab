@@ -147,11 +147,42 @@ enum ItemFieldsTestDriver {
         let gw = GatewayConfig(baseURL: "https://gateway.test/v1", modelID: "m", displayName: "Gateway")
         let mac = GatewayConfig(baseURL: "http://127.0.0.1:1234/v1", modelID: "q", displayName: "Q", localModel: true)
         let agent = LocalAgentConfig(tool: .claude, binaryPath: "/test/claude")
+        let lowMemory = MacLocalModelProfile.forMemoryGB(8)
+        let minimumMemory = MacLocalModelProfile.forMemoryGB(16)
+        check("S-397 the built-in document-break model explains the 16 GB requirement",
+              LocalSegmenter.memoryNote(memoryGB: 8).contains("requires at least 16 GB"))
+        let managed = GatewayConfig(baseURL: ManagedOCRModel.baseURL, modelID: "q", displayName: "Managed",
+                                    localModel: true, managedModel: ManagedOCRModel.qwen3VL8B.rawValue)
+        let mislabeled = GatewayConfig(baseURL: gw.baseURL, modelID: "q", displayName: "Remote",
+                                       localModel: true)
+        check("S-398 Local Agent on an 8 GB Mac does not dispatch item fields to loopback",
+              P.route(gateway: nil, localAgent: agent, readsCatalogueFacts: true, macEnabled: true,
+                      profile: lowMemory) == nil)
+        check("S-398 a managed reader on an 8 GB Mac cannot dispatch item fields",
+              P.route(gateway: managed, localAgent: nil, readsCatalogueFacts: true, macEnabled: true,
+                      profile: lowMemory) == nil)
+        check("S-398 only a selected loopback gateway qualifies for the low-memory exception",
+              P.route(gateway: mislabeled, localAgent: nil, readsCatalogueFacts: true, macEnabled: true,
+                      profile: lowMemory) == nil
+              && P.route(gateway: mac, localAgent: agent, readsCatalogueFacts: true, macEnabled: true,
+                         profile: lowMemory) == nil)
+        check("S-398 the local item-field routes preserve the 16 GB boundary, explicit server and opt-out",
+              P.route(gateway: nil, localAgent: agent, readsCatalogueFacts: true, macEnabled: true,
+                      profile: minimumMemory)?.isMac == true
+              && P.route(gateway: mac, localAgent: nil, readsCatalogueFacts: true, macEnabled: true,
+                         profile: lowMemory)?.isMac == true
+              && P.route(gateway: mac, localAgent: nil, readsCatalogueFacts: true, macEnabled: false,
+                         profile: lowMemory) == nil)
+        check("S-398 remote gateway item fields still work on an 8 GB Mac",
+              P.route(gateway: gw, localAgent: nil, readsCatalogueFacts: true, macEnabled: true,
+                      profile: lowMemory)?.isMac == false)
         check("2 remote gateway keeps precedence and its own fill rules",
               P.route(gateway: gw, localAgent: nil, readsCatalogueFacts: true, macEnabled: true)?.isMac == false)
         check("2 a Mac or Local Agent runs local item fields by default",
-              P.route(gateway: mac, localAgent: nil, readsCatalogueFacts: true, macEnabled: true)?.isMac == true
-              && P.route(gateway: gw, localAgent: agent, readsCatalogueFacts: true, macEnabled: true)?.isMac == true)
+              P.route(gateway: mac, localAgent: nil, readsCatalogueFacts: true, macEnabled: true,
+                      profile: minimumMemory)?.isMac == true
+              && P.route(gateway: gw, localAgent: agent, readsCatalogueFacts: true, macEnabled: true,
+                         profile: minimumMemory)?.isMac == true)
         check("2 skip for an ineligible run, Mac opt-out, or a direct provider",
               P.route(gateway: gw, localAgent: nil, readsCatalogueFacts: false, macEnabled: true) == nil
               && P.route(gateway: mac, localAgent: nil, readsCatalogueFacts: true, macEnabled: false) == nil

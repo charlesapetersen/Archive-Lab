@@ -4703,9 +4703,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/ManagedLocalOCR.swift` `ManagedSpecialist.segmenter` (`L155–156`) and `download()` (`L217–226`); `LocalModels/LocalModelSupervisor.swift` `install(_:step:)` (`L402`); `LocalModels/LocalAIInventory.swift` `init` (`L122–125`); `Segmentation/LocalSegmenter.swift` `memoryNote(memoryGB:)` (`L244–252`); `Views/Settings/SettingsModelsTab.swift` `specializedModelsSection` (`L199–203`). Introduced by `c48eaed6d` (`W52.proc-mac-adaptive-ram-profiles`).
 - **Would confirm it:** construct a `ManagedSpecialist` with `LocalModelSupervisor.forTest(..., memoryGB: 8)` (or simulate 8 GB via `ProcessorUITestConfiguration.managedOCRMemoryGB = 8`), observe `ManagedSpecialist.segmenter.supported == true` and `download()` failing with the connection/disk-space message instead of being gated off / reporting memory requirements.
 - **Would clear it:** gate `ManagedSpecialist.segmenter` on `MacLocalModelProfile.forMemoryGB(...).supportsLocalModels` (sharing the same RAM check as `supportsPublicationDates`, and respecting `LocalModelSupervisor.currentProfile`), map `LocalModelSupervisor.Failure.tooLarge` explicitly in `ManagedSpecialist.download()`, and update `LocalSegmenter.memoryNote(memoryGB:)` for `< 16 GB` Macs.
-- **Status:** `open` · queued as `W49.proc-s397-verify`.
+- **Status:** Fixed · W49.proc-s397-verify.
 - **History:**
   - 2026-12-20 W49.proc-arch-review — raised.
+  - 2026-12-21 W49.proc-s397-verify (Codex gpt-6.2-sol, independent of the Gemini Neon finding) — reproduced on the unchanged low-memory paths from `95b76a233`. In the unpatched off-screen 8 GB run, Models offered Download for document breaks while page readers required 16 GB. The app now uses the supervisor's memory profile for the download and bundle inventory, and explains the memory requirement.
 
 ### S-398 · `ItemFieldPolicy.route` still dispatches `.mac` by default on `< 16 GB` Macs using a Local Agent, failing every document against `127.0.0.1:8080`
 
@@ -4714,9 +4715,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Tagging/ItemFieldExtractor+Run.swift` `ItemFieldPolicy.route` (`L230–236`); `Views/Settings/SettingsProcessingTab.swift` (`L215–219`); callers in `OCR/OCRProcessor+Tagging.swift` (`L2043–2045`) and `Capture/LiveCaptureProcessor.swift` (`L1873`, `L2014–2016`). Introduced by `c48eaed6d` (`W52.proc-mac-adaptive-ram-profiles`).
 - **Would confirm it:** call `ItemFieldPolicy.route(gateway: nil, localAgent: sampleAgent, readsCatalogueFacts: true, macEnabled: true)` under a simulated 8 GB profile (`MacLocalModelProfile.forMemoryGB(8)`); observe it returns `.mac` instead of `nil`.
 - **Would clear it:** gate `ItemFieldPolicy.route`'s `.mac` return on `profile.supportsLocalModels` (defaulting to `LocalModelSupervisor.currentProfile`, injectable for tests) unless an explicit external local-model gateway is configured (`gateway?.isLocalModel == true`), and reflect the `< 16 GB` requirement on `SettingsProcessingTab`'s `Fill item fields on this Mac` control (hidden or disabled with clear note on `< 16 GB`).
-- **Status:** `open` · queued as `W49.proc-s397-verify`.
+- **Status:** Fixed · W49.proc-s397-verify.
 - **History:**
   - 2026-12-20 W49.proc-arch-review — raised.
+  - 2026-12-21 W49.proc-s397-verify (Codex gpt-6.2-sol, independent of the Gemini Neon finding) — reproduced on the unchanged low-memory paths from `95b76a233`. The unpatched item-field contract routed both an 8 GB Local Agent and an app-managed reader to the Mac. The shared dispatch policy now skips those calls and honours the 16 GB boundary, an explicitly configured local server, the remote gateway and the item-field preference.
 
 ### S-399 · Direct Gemini API Medium-thinking plans are evicted by `gemini3.5-flash-lite` in `readingFrontier`, inverting **Best Quality** on hard historical handwriting
 

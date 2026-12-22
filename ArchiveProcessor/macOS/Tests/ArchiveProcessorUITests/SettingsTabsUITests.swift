@@ -257,6 +257,31 @@ final class SettingsTabsUITests: XCTestCase {
         XCTAssertTrue(segmenter.exists, settings.debugDescription)
     }
 
+    func testEightGBMacShowsLocalModelMemoryRequirements() {
+        guard let settings = launch(["-APUITest8GBMac", "-taggingModeRaw", "automatic",
+                                     "-useGateway", "NO", "-useLocalAgent", "YES"]) else { return }
+        XCTAssertTrue(app.showSettingsPanel("Models"))
+        app.showIndividualModels()
+        let grouping = settings.descendants(matching: .any)["ap.managedSegmenter"].firstMatch
+        XCTAssertTrue(grouping.waitForExistence(timeout: 5), settings.debugDescription)
+        XCTAssertFalse(grouping.buttons["ap.managedSegmenter.download"].exists)
+        XCTAssertTrue(grouping.staticTexts["Needs 16 GB Apple silicon"].exists)
+        shoot(settings, "s397-8gb-no-document-break-download")
+
+        XCTAssertTrue(app.showSettingsPanel("Processing"))
+        let itemFields = settings.descendants(matching: .any)["ap.settings.macItemFields"].firstMatch
+        guard itemFields.waitForExistence(timeout: 5) else { return XCTFail(settings.debugDescription) }
+        XCTAssertFalse(itemFields.isEnabled)
+        let requirement = settings.staticTexts["ap.settings.macItemFields.memoryRequirement"]
+        guard requirement.exists else { return XCTFail(settings.debugDescription) }
+        let scroll = settings.scrollViews.firstMatch
+        for _ in 0..<8 where !scroll.frame.contains(requirement.frame) {
+            scroll.scroll(byDeltaX: 0, deltaY: -120)
+        }
+        XCTAssertTrue(scroll.frame.contains(requirement.frame), settings.debugDescription)
+        shoot(settings, "s398-8gb-item-fields-requirement")
+    }
+
     func testPrintedNavigationIsOptInAndFoundFromSettingsSearch() throws {
         app.launchEnvironment["ARCHIVEPROC_TEST_STATE_ROOT"] = scratchRoot.appendingPathComponent("state").path
         guard let settings = launch([]) else { return }

@@ -2,6 +2,10 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-21) — Local-model settings on Macs with less than 16 GB of memory
+
+- Models explains the 16 GB memory requirement for the document-break download. Automatic tagging with a Local Agent skips the on-Mac item-field models on smaller Macs. An explicitly configured local server can still supply the models. (accepted: fixed by W49.proc-s397-verify)
+
 ## FIXED (2026-12-21) — Scanned PDFs spending cancellation
 
 - Stopping the spending estimate stops opening further PDFs and restores the previous Retry Failed rows. Cancelling the spending prompt after choosing Resume unfinished restores the file list and leaves the saved progress available to resume. (accepted: fixed by W49.proc-s394-verify)

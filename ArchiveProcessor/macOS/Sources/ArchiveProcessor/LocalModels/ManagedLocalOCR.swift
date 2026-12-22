@@ -153,18 +153,12 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
 @MainActor
 final class ManagedSpecialist: ObservableObject {
     static let segmenter = ManagedSpecialist(model: LocalSegmenter.model,
-        supported: ManagedGemma.supportedArchitecture && LocalSegmenter.defaultWeightsPublished)
+        supported: supportsManagedModels && LocalSegmenter.defaultWeightsPublished)
     static let publication = ManagedSpecialist(model: LocalModelSupervisor.qwen35_4b,
-                                                supported: supportsPublicationDates)
+                                                supported: supportsManagedModels)
 
-    private static var supportsPublicationDates: Bool {
-        guard ManagedGemma.supportedArchitecture else { return false }
-#if DEBUG
-        let memoryGB = ProcessorUITestConfiguration.managedOCRMemoryGB ?? LocalModelRoute.thisMacMemoryGB
-#else
-        let memoryGB = LocalModelRoute.thisMacMemoryGB
-#endif
-        return MacLocalModelProfile.forMemoryGB(memoryGB).supportsLocalModels
+    private static var supportsManagedModels: Bool {
+        ManagedGemma.supportedArchitecture && LocalModelSupervisor.currentProfile.supportsLocalModels
     }
 
     @Published private(set) var state: ManagedLocalOCR.State = .notInstalled
@@ -216,7 +210,9 @@ final class ManagedSpecialist: ObservableObject {
                 partial = false
             } catch {
                 if supervisor.downloadedBytes(model) > 0 { partial = true }
-                if case LocalModelSupervisor.Failure.insufficientSpace(let message) = error {
+                if error as? LocalModelSupervisor.Failure == .tooLarge {
+                    state = .failed("The model needs more memory than this Mac can spare.")
+                } else if case LocalModelSupervisor.Failure.insufficientSpace(let message) = error {
                     state = .failed(message)
                 } else {
                     state = Task.isCancelled || error is CancellationError

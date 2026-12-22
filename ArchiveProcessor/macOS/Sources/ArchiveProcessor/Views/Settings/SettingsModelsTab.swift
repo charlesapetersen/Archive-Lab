@@ -196,10 +196,10 @@ struct IndividualModelDownloads: View {
                                   identifier: "ap.managedItemFieldsText", requirements: "Needs 16 GB Apple silicon",
                                   detail: "Up to 4.4 GB disk space · 4.8 GB memory in use.")
             .id(SettingsSearchDestination.itemModel)
-            if ManagedSpecialist.segmenter.supported {
+            if LocalSegmenter.defaultWeightsPublished {
                 SpecialistDownloadRow(helper: .segmenter, title: "Qwen3.5 2B (document breaks)",
-                                      identifier: "ap.managedSegmenter", requirements: "Needs Apple silicon",
-                                      detail: "About 4.4 GB memory in use. Choose local document grouping separately.")
+                                      identifier: "ap.managedSegmenter", requirements: "Needs 16 GB Apple silicon",
+                                      detail: "About 6 GB peak memory on measured batches. Choose local document grouping separately.")
             }
             VStack(alignment: .leading, spacing: 4) {
                 Text("Newspaper layout helper")
@@ -227,35 +227,35 @@ private struct SpecialistDownloadRow: View {
         VStack(alignment: .leading, spacing: 4) {
             LabeledContent(title) {
                 HStack(spacing: 8) {
-                    if !helper.supported && helper.state == .notInstalled {
-                        Text(requirements).foregroundStyle(.primary)
-                    } else {
-                        switch helper.state {
-                        case .notInstalled, .failed:
+                    switch helper.state {
+                    case .notInstalled, .failed:
+                        if helper.supported {
                             Button(helper.state == .notInstalled ? "Download…" : "Try Again…") {
                                 confirmDownload = true
                             }
                             .accessibilityIdentifier("\(identifier).download")
-                            if helper.partial {
-                                Button("Remove…") { confirmRemove = true }
-                                    .accessibilityIdentifier("\(identifier).remove")
-                            }
-                        case .removing:
-                            ProgressView().controlSize(.small)
-                        case .installing(_, let share):
-                            if let share {
-                                ProgressView(value: share).frame(width: 120)
-                                Text("\(Int(share * 100))%").font(.caption).monospacedDigit()
-                            } else {
-                                ProgressView().controlSize(.small)
-                            }
-                            Button("Cancel") { helper.cancel() }
-                                .accessibilityIdentifier("\(identifier).cancel")
-                        case .installed:
-                            Text("Installed").foregroundStyle(.primary)
+                        } else {
+                            Text(requirements).foregroundStyle(.primary)
+                        }
+                        if helper.partial {
                             Button("Remove…") { confirmRemove = true }
                                 .accessibilityIdentifier("\(identifier).remove")
                         }
+                    case .removing:
+                        ProgressView().controlSize(.small)
+                    case .installing(_, let share):
+                        if let share {
+                            ProgressView(value: share).frame(width: 120)
+                            Text("\(Int(share * 100))%").font(.caption).monospacedDigit()
+                        } else {
+                            ProgressView().controlSize(.small)
+                        }
+                        Button("Cancel") { helper.cancel() }
+                            .accessibilityIdentifier("\(identifier).cancel")
+                    case .installed:
+                        Text("Installed").foregroundStyle(.primary)
+                        Button("Remove…") { confirmRemove = true }
+                            .accessibilityIdentifier("\(identifier).remove")
                     }
                 }
             }

@@ -240,12 +240,13 @@ enum LocalSegmenter {
         return nil
     }
 
-    /// Recommended where it fits with room for the rest of the Mac. An 8 GB Mac beside a 4.4 GB peak is unmeasured.
+    /// The app's own download follows the Mac local-model memory requirement.
     static func memoryNote(memoryGB: Double) -> String {
         let gb = Int(memoryGB)
-        if memoryGB < 12 {
-            return "This Mac has \(gb) GB of memory. The model needs about 4.4 GB at its peak; how it runs beside the "
-                + "app on an 8 GB Mac has not been measured."
+        let profile = MacLocalModelProfile.forMemoryGB(memoryGB)
+        if !profile.supportsLocalModels {
+            return "This Mac has \(gb) GB of memory. The app's document-break download requires at least "
+                + "\(Int(MacLocalModelProfile.minimumMemoryGB)) GB. You can connect to an existing segmenter server."
         }
         if memoryGB < 32 { return "This Mac has \(gb) GB of memory: recommended here when you have no API key." }
         return "This Mac has \(gb) GB of memory, ample for it."
