@@ -57814,6 +57814,27 @@
    },
    {
     "stratum": "L67",
+    "reader": "Apple Vision",
+    "setting": "Automatic language (macOS 27.2.1)",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.47217902212524726,
+    "word_f1": 0.4363734918112714,
+    "chars_read": 13612,
+    "truth_chars": 25563,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.4267049105865762,
+     0.5170551842717583
+    ],
+    "word_f1_ci95": [
+     0.4019013121014396,
+     0.4698149355759148
+    ]
+   },
+   {
+    "stratum": "L67",
     "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
     "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
     "pages": 40,
@@ -111464,7 +111485,18 @@
       "completion": 1.0,
       "metric": "strict"
      },
-     "best_app_local": null,
+     "best_app_local": {
+      "nes": 47.22,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 47.22,
+      "answered_pages": 40,
+      "refused_pages": 0,
+      "pages_scored": 40,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
@@ -111500,6 +111532,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 93.83,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 47.22,
+        "reader": "Apple Vision",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 47.22,
         "answered_pages": 40,
         "refused_pages": 0,
         "pages_scored": 40,
@@ -142914,7 +142958,7 @@
           "gemini_nes": 0.9788,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": 0.9815,
           "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
           "best_local_nes": 0.9383,
