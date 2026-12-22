@@ -67,7 +67,8 @@ extension LocalAIPlan.Model {
 @MainActor
 struct LocalAIInventory {
     typealias Model = LocalAIPlan.Model
-    var sizes: [Model: Int] = [:]
+    private var sizesInBytes: [Model: Int] = [:]
+    var sizes: [Model: Int] { sizesInBytes.mapValues { Int((Double($0) / 1_000_000).rounded(.up)) } }
     var installed: Set<Model> = []
     /// A portable folder may have complete weights before this Mac has the support software.
     var needsSoftware: Set<Model> = []
@@ -78,7 +79,7 @@ struct LocalAIInventory {
     init() {
         let offered = ManagedOCRModel.offered()
         func record(_ model: Model, _ managed: LocalModelSupervisor.Model, _ state: ManagedLocalOCR.State) {
-            sizes[model] = Int((managed.downloadGB * 1000).rounded())
+            sizesInBytes[model] = Int((managed.downloadGB * 1_000_000_000).rounded())
             if LocalModelStorage.shared.externalPath != nil, !LocalModelSupervisor.runtimeInstalled,
                LocalModelSupervisor.hasDownloadedWeights(managed) {
                 installed.insert(model)
@@ -106,7 +107,7 @@ struct LocalAIInventory {
             else if let issue = gemma.installStatus { failures.append(issue) }
         }
         if ManagedGemma.supportedArchitecture {
-            sizes[.layout] = NewspaperDetector.ppDocLayoutV3.weightsMB
+            sizesInBytes[.layout] = NewspaperDetector.ppDocLayoutV3.weightsMB * 1_000_000
             switch NewspaperLayoutDownload.shared.state {
             case .installed: installed.insert(.layout)
             case .fetching: downloading.insert(.layout); busy = true
@@ -126,8 +127,8 @@ struct LocalAIInventory {
     }
 
     func plan(budgetGB: Double, enabled: Set<LocalAIPlan.Capability>) -> LocalAIPlan {
-        LocalAIPlan(budgetMB: Int((min(32, max(0, budgetGB)) * 1000).rounded()),
-                    enabled: enabled, sizes: sizes, installed: installed, downloading: downloading)
+        LocalAIPlan(budgetBytes: Int((min(32, max(0, budgetGB)) * 1_000_000_000).rounded()),
+                    enabled: enabled, sizes: sizesInBytes, installed: installed, downloading: downloading)
     }
 
     static func enabled(omissions: String) -> Set<LocalAIPlan.Capability> {
@@ -137,7 +138,7 @@ struct LocalAIInventory {
 
     /// Called synchronously after preflight and a successful save, on the main actor.
     fileprivate func start(_ plan: LocalAIPlan, setup: Model?) {
-        let models = plan.downloads.filter { sizes[$0] != nil && !installed.contains($0) }
+        let models = plan.downloads.filter { sizesInBytes[$0] != nil && !installed.contains($0) }
         for model in (setup.map { [$0] } ?? []) + models {
             switch model {
             case .layout: NewspaperLayoutDownload.shared.start()

@@ -1,5 +1,6 @@
-/// A storage estimate for the selected folder, in decimal MB. The app supplies prices only
-/// for models this Mac can install. Shared support software stays on the startup disk.
+/// A storage estimate for the selected folder. Use exact payload bytes when known.
+/// The app supplies prices only for models this Mac can install. Shared support
+/// software stays on the startup disk.
 public struct LocalAIPlan: Equatable, Sendable {
     public enum Capability: String, CaseIterable, Sendable {
         case reading, newspapers, breaks, dates, labels, alternatives
@@ -11,19 +12,29 @@ public struct LocalAIPlan: Equatable, Sendable {
         public var batchReader: Bool { self == .qwen9 || self == .qwenVL || self == .lightOn }
     }
 
-    public let installedMB: Int
-    public let downloadMB: Int
+    private static let bytesPerMB = 1_000_000
+    public let installedBytes: Int
+    public let downloadBytes: Int
+    public var installedMB: Int { Self.roundUpToMB(installedBytes) }
+    public var downloadMB: Int { Self.roundUpToMB(downloadBytes) }
     public let downloads: [Model]
     public let selected: Set<Model>
 
     public init(budgetMB: Int, enabled: Set<Capability>, sizes: [Model: Int], installed: Set<Model>,
+                downloading: Set<Model> = []) {
+        self.init(budgetBytes: max(0, budgetMB) * Self.bytesPerMB, enabled: enabled,
+                  sizes: sizes.mapValues { max(0, $0) * Self.bytesPerMB },
+                  installed: installed, downloading: downloading)
+    }
+
+    public init(budgetBytes: Int, enabled: Set<Capability>, sizes: [Model: Int], installed: Set<Model>,
                 downloading: Set<Model> = []) {
         let existing = installed.reduce(0) { $0 + max(0, sizes[$1] ?? 0) }
         // A download started earlier still consumes its reservation, even if its
         // capability is now unchecked. Never offer it twice or count it as installed.
         var models = installed.union(downloading)
         let reserved = models.reduce(0) { $0 + max(0, sizes[$1] ?? 0) }
-        var remaining = max(0, max(0, budgetMB) - reserved)
+        var remaining = max(0, max(0, budgetBytes) - reserved)
         var queue: [Model] = []
 
         @discardableResult
@@ -57,10 +68,15 @@ public struct LocalAIPlan: Equatable, Sendable {
                 for reader in [Model.ovis, .lightOn, .qwen9, .qwenVL] { include(reader) }
             }
         }
-        installedMB = existing
+        installedBytes = existing
         downloads = queue
         selected = models
-        downloadMB = queue.reduce(0) { $0 + (sizes[$1] ?? 0) }
+        downloadBytes = queue.reduce(0) { $0 + (sizes[$1] ?? 0) }
+    }
+
+    private static func roundUpToMB(_ bytes: Int) -> Int {
+        let (whole, partial) = bytes.quotientAndRemainder(dividingBy: bytesPerMB)
+        return whole + (partial == 0 ? 0 : 1)
     }
 }
 

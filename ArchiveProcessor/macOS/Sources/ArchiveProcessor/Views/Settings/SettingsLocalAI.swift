@@ -139,7 +139,7 @@ struct LocalAIPlanner: View {
                 Text("Model files are already present. Install the support software to use them.")
                     .font(.caption).foregroundStyle(.primary)
             }
-            if Double(plan.installedMB) > budget * 1000 {
+            if Double(plan.installedBytes) > budget * 1_000_000_000 {
                 Text("Already over the limit. Existing downloads will stay in place.").font(.caption)
             } else if !plan.downloads.isEmpty {
                 Text(LocalAIDownload(plan: plan).softwareNote).font(.caption).foregroundStyle(.primary)

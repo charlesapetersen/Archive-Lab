@@ -2,6 +2,19 @@ import ProcessorCore
 import XCTest
 
 final class LocalAIPlanTests: XCTestCase {
+    func testByteBudgetReservesPendingAndInstalledWeightsOnce() {
+        let prices: [LocalAIPlan.Model: Int] = [.layout: 1_000_001, .segmenter: 2_000_002, .publication: 3_000_003]
+        func plan(_ budget: Int) -> LocalAIPlan {
+            LocalAIPlan(budgetBytes: budget, enabled: [.dates], sizes: prices,
+                        installed: [.layout], downloading: [.layout, .segmenter])
+        }
+        XCTAssertEqual(plan(6_000_005).downloads, [])
+        XCTAssertEqual(plan(6_000_006).downloads, [.publication])
+        XCTAssertEqual(plan(6_000_006).installedBytes, 1_000_001)
+        XCTAssertEqual(plan(6_000_006).downloadBytes, 3_000_003)
+        XCTAssertEqual(plan(6_000_006).downloadMB, 4)
+    }
+
     typealias Model = LocalAIPlan.Model
     typealias Feature = LocalAIPlan.Capability
     private let sizes: [Model: Int] = [.qwen9: 6000, .qwenVL: 5800, .lightOn: 5200, .ovis: 1700,
