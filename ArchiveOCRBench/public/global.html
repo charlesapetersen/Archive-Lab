@@ -1389,11 +1389,20 @@ const WE_ERA_TITLES = {
 };
 const weZoom = {x: 0, y: 0, w: MAP_W, h: MAP_H, zoom: 1, animId: 0, labelTimer: 0,
   wheelFrame: 0, wheelFactor: 1, wheelFx: .5, wheelFy: .5, dragging: false, moved: false,
-  visibleItems: [], hubs: [], singles: [], randRank: new Map(), markersG: null, labelsG: null, svg: null};
+  visibleItems: [], hubs: [], singles: [], randRank: new Map(), clusterRank: new Map(), wasZoomedIn: false,
+  markersG: null, labelsG: null, svg: null};
 const weClamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 function weRandRank(id) {
   if (!weZoom.randRank.has(id)) weZoom.randRank.set(id, Math.random());
   return weZoom.randRank.get(id);
+}
+function weClusterRank(key) {
+  if (!weZoom.clusterRank.has(key)) weZoom.clusterRank.set(key, Math.random());
+  return weZoom.clusterRank.get(key);
+}
+function weReshuffleFeatured() {
+  weZoom.randRank.clear();
+  weZoom.clusterRank.clear();
 }
 
 function setMapMotion(active) {
@@ -1888,6 +1897,12 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
   // Show brief identifying stratum tags with accurate non-crossing leader lines at EVERY zoom level (no place names).
   const atMaxZoom = weZoom.zoom >= 95.0;
   const lowZoom = weZoom.zoom < 3.0;
+  if (weZoom.zoom >= 2.2) {
+    weZoom.wasZoomedIn = true;
+  } else if (weZoom.zoom < 1.8 && weZoom.wasZoomedIn) {
+    weReshuffleFeatured();
+    weZoom.wasZoomedIn = false;
+  }
   const tagBudget = atMaxZoom ? Infinity
     : (weZoom.zoom >= 40.0 ? 28 : (weZoom.zoom >= 14.0 ? 20 : (weZoom.zoom >= 6.0 ? 14 : 10)));
 
@@ -1910,8 +1925,10 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
     const bSel = b.item.id === weSelected ? 1 : 0;
     if (aSel !== bSel) return bSel - aSel;
     if (lowZoom) {
-      // At low zoom, prioritize major multi-stratum rosettes (e.g. Cairo, Paris, London) and pick 1 random stratum per rosette
-      if (a.clusterSize !== b.clusterSize) return b.clusterSize - a.clusterSize;
+      // Weighted random cluster priority so larger hubs appear often while smaller regions rotate in on every zoom-out
+      const aScore = Math.log2(a.clusterSize + 1) * (0.45 + weClusterRank(a.clusterKey));
+      const bScore = Math.log2(b.clusterSize + 1) * (0.45 + weClusterRank(b.clusterKey));
+      if (Math.abs(aScore - bScore) > 1e-9) return bScore - aScore;
       return weRandRank(a.item.id) - weRandRank(b.item.id);
     }
     const aScored = a.item.status === "scored" ? 1 : 0;
