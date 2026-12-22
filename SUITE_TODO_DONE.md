@@ -25108,3 +25108,6 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 - 2026-12-22 — **W52.bench-lang-script-expand** scored 111 frozen English ephemera, Chinese gazette and Japanese earthquake manuscript pages from the saved PaddleOCR-VL-1.6 Colab snapshot. Mean normalized edit similarity was 87.88%, 77.16% and 30.49%, respectively. Retained the frozen inputs and saved pack for resumption. [Slice record](execution-plans/items/W52.bench-expand-slices/20261222-w52-bench-lang-script-expand-mc32-paddle.md).
 
 - 2026-12-22 — **W52.bench-lang-script-expand** scored 40 frozen Danish parish-register openings from the saved PaddleOCR-VL-1.6 Colab snapshot. Mean normalized edit similarity was 7.68%, with 39 output-limit caps. Retained the frozen inputs and saved pack for resumption. [Slice record](execution-plans/items/W52.bench-expand-slices/20261222-w52-bench-lang-script-expand-mc34-paddle.md).
+
+- 2026-12-22 — **W52.bench-lang-script-expand** slice (stays `[ ]`): staged and verified 120 pages across N108 Finnish legal handwriting, N111 Slovenian technical handwriting and L76 Muisca–Spanish manuscript vocabulary for a first PaddleOCR-VL-1.6 comparison. Three pilots, zero Colab units and $0 API. Submission and scoring are pending.
+  <!-- /W52.bench-lang-script-expand -->
