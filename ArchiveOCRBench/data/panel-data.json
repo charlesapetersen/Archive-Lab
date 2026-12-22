@@ -57241,6 +57241,27 @@
    },
    {
     "stratum": "L62",
+    "reader": "Apple Vision",
+    "setting": "Automatic language (macOS 27.2.1)",
+    "pages": 22,
+    "with_text": 22,
+    "nes": 0.9805607295238268,
+    "word_f1": 0.9791507874228237,
+    "chars_read": 22827,
+    "truth_chars": 22822,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.96961352125264,
+     0.988815964191847
+    ],
+    "word_f1_ci95": [
+     0.9734149850022448,
+     0.9843683143623277
+    ]
+   },
+   {
+    "stratum": "L62",
     "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
     "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
     "pages": 22,
@@ -62886,6 +62907,27 @@
     "non_cap_word_f1": 0.026884937488711593,
     "wall_seconds": 163.68,
     "report": "bench-corpus/ext-b8-paddle-20261217.md"
+   },
+   {
+    "stratum": "N44",
+    "reader": "Apple Vision",
+    "setting": "Automatic language (macOS 27.2.1)",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.7261649675441154,
+    "word_f1": 0.8062934918989086,
+    "chars_read": 23104,
+    "truth_chars": 23291,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6580542282259618,
+     0.792073035213732
+    ],
+    "word_f1_ci95": [
+     0.7781086623220539,
+     0.8305409454387329
+    ]
    },
    {
     "stratum": "N44",
@@ -109873,7 +109915,18 @@
       "completion": 1.0,
       "metric": "strict"
      },
-     "best_app_local": null,
+     "best_app_local": {
+      "nes": 98.06,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 98.06,
+      "answered_pages": 22,
+      "refused_pages": 0,
+      "pages_scored": 22,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
@@ -109914,12 +109967,24 @@
         "pages_scored": 22,
         "completion": 1.0,
         "metric": "strict"
+       },
+       {
+        "nes": 98.06,
+        "reader": "Apple Vision",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 98.06,
+        "answered_pages": 22,
+        "refused_pages": 0,
+        "pages_scored": 22,
+        "completion": 1.0,
+        "metric": "strict"
        }
       ]
      },
      "parent_stratum": null,
      "cloud_local_gap": -0.35,
-     "verdict": "open_ready",
+     "verdict": "local_ready",
      "note": "Twenty-two double-validated (ProofreadPage q4) M\u0101ori/English pages from Edward Shortland\u2019s Maori Religion and Mythology (London: Longmans, Green & Co., 1882; Wikimedia Commons DjVu / English Wikisource, CC BY-SA 4.0). Tier 1 reference (external-human-verified, 22/22 q4 Validated). Not in CHURRO-DS.",
      "source_links": [
       {
@@ -125269,11 +125334,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 70.73,
-      "reader": "LightOnOCR-3-4B (Colab L4)",
+      "nes": 72.62,
+      "reader": "Apple Vision",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 70.73,
+      "nes_strict": 72.62,
       "answered_pages": 40,
       "refused_pages": 0,
       "pages_scored": 40,
@@ -125281,11 +125346,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 70.73,
-      "reader": "LightOnOCR-3-4B (Colab L4)",
+      "nes": 72.62,
+      "reader": "Apple Vision",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 70.73,
+      "nes_strict": 72.62,
       "answered_pages": 40,
       "refused_pages": 0,
       "pages_scored": 40,
@@ -125356,11 +125421,23 @@
         "pages_scored": 40,
         "completion": 1.0,
         "metric": "strict"
+       },
+       {
+        "nes": 72.62,
+        "reader": "Apple Vision",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 72.62,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
        }
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 19.12,
+     "cloud_local_gap": 17.23,
      "verdict": "cloud_leads",
      "note": "Forty pages of the 1962 Benghazi edition of A\u1e25mad Raf\u012bq al-Mahdaw\u012b\u2019s poems from his years in Turkey, 1925\u20131946, with their printed footnotes. The references are Arabic Wikisource pages validated by a second contributor.",
      "source_links": [
@@ -142362,8 +142439,8 @@
     "frozen_pages": 895,
     "extension_pages": 6073,
     "total_pages": 6968,
-    "local_ready": 63,
-    "open_ready": 18,
+    "local_ready": 64,
+    "open_ready": 17,
     "cloud_leads": 55,
     "both_struggle": 54,
     "awaiting_local": 3,
@@ -144844,11 +144921,11 @@
           "gemini_nes": 0.8985,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 3,
+          "local_readers": 4,
           "best_cloud_nes": 0.8985,
           "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-          "best_local_nes": 0.7073,
-          "best_local_reader": "LightOnOCR-3-4B (Colab L4)",
+          "best_local_nes": 0.7262,
+          "best_local_reader": "Apple Vision",
           "verdict": "cloud_leads"
          }
         ],
@@ -152277,12 +152354,12 @@
       "gemini_nes": 0.9402,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": 0.985,
       "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
       "best_local_nes": 0.9885,
       "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
-      "verdict": "open_ready"
+      "verdict": "local_ready"
      },
      {
       "stratum": "L63",
