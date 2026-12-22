@@ -77,6 +77,7 @@
     "n100_sk_wikisource_print.py": "55530caae28e30d2f272b29c4700834649e0922ba2cf002ab45fe9003ce88a5d",
     "n101_berlpap_late_antique_greek_papyri.py": "8006cc8920ae5531cad2a7b57deedc6d4f509d582baac8df3fba8491408b9362",
     "n102_ar_wikisource_bulaq_print.py": "b5d621dffaed6660710b282255c05133da4308fd2660859899c38aed7936cdf4",
+    "n103_divergent_tibetan_newspapers.py": "fea300cf3a8e2077892758272faa137615f0444b8674baa94d8524da3f8a0b7c",
     "n10_urdu_print.py": "a36780081847d05bb5a69d8b023f61db012c7efc4c0de99de38172ffeb446454",
     "n11_bengali.py": "5f539d2dbffb65d43984512a8856363911a8a395d417abdea486216b11aced57",
     "n12_vietnamese_survey.py": "46dad04cac8c4484e6e701f460a2505f22cc796900a7deeb6ae3f4fc12cb010d",
@@ -179,7 +180,7 @@
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "0ea46b64918310fcc1a59e51099e9d594eccbee81e095274e22bf2a5d2fb13cb",
+  "readme_sha256": "b35d68abde8a86e6c7c4e48a024e6f0aee2765c73c7cff54bdb85f578533dd60",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1576,6 +1577,15 @@
       "review_evidence": "33 clean 15th-century Middle French vernacular manuscript pages (2,654 lines, 100,557 chars; source-pairs.jsonl SHA-256 c9fb49eddc21096e246ee575901035f350749cc970866337d4c4c4d46acdfe31, draw_digest 3ee724f37562aba0dc3fc07aeec98fc90cd7ac03dca40c52c94fed7d1e26777d) across 7 non-canonical BnF Gallica codices (excluding canonical Christine de Pizan, Chrétien de Troyes/Aimon de Varennes, and 16c Guillaume Budé). Original archival BnF JPEG bytes preserved untouched; pixel-exact match to ALTO-XML Page WIDTH/HEIGHT (33/33) and 0 EXIF rotation overrides. Strictly MainZone (including MainZone#1/#2/#3 sorted left-to-right by HPOS) TextLine/String/@CONTENT extracted from SegmOnto ALTO-XML .chocomufin.xml (excluding NumberingZone, DropCapitalZone, MarginTextZone, StampZone, GraphicZone, QuireMarksZone, TitlePageZone, RunningTitleZone), NFC-normalized, preserving diplomatic medieval orthography and scribal abbreviations. Dropped 12 of 45 candidate pages containing editorial/deletion brackets (⟦⟧). 0 PUA, 0 control chars. Visual spot-checks on btv1b100737746_f2, btv1b84260029_f271, btv1b90069505_f19, and btv1b90595325_f3 confirmed crisp authentic medieval French manuscripts matching GT. Full pinned CHURRO-DS cbeaba69 audit (l71-fr-gallicorpora15-churro-audit.json, 107 shards / 99,491 rows, 18,275 French records, peak RSS 3,139.22 MB, --require-heldout-perceptual): 85 siecle-mss-15/* metadata hits (83 train, 1 dev and 1 test excluded), 33/33 exact image_byte_sha256 hits strictly in train-00056-of-00101, 109 passage hits, 0/528 intra-draw matches (6 borderline), 0 manifest duplicates, 0/77,220 held-out dev/test perceptual matches (1 borderline). Exclude CHURRO-3B, CHURRO-DS-trained models, and Gallicorpora HTR-MSS-15e-Siecle-trained models.",
       "sha256": "3ee724f37562aba0dc3fc07aeec98fc90cd7ac03dca40c52c94fed7d1e26777d",
       "url_field": "reference_url"
+    },
+    "N103": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "publisher": "Franz Xaver Erhard (2025-12-03), Divergent Discourses project (AHRC/DFG, University of Leipzig), Zenodo DOI 10.5281/zenodo.17802925 (CC BY 4.0)",
+      "publisher_work": "https://zenodo.org/records/17802925",
+      "review_evidence": "Thirty crisp, high-resolution (2,885–4,576 x 4,402–6,558 px; original JPEG/PNG bytes preserved verbatim) mid-20th-century (1951–1965) Tibetan movable-type newspaper pages (3,555 lines, 167,809 chars) across 10 series prefixes (AC, AS Z AG, FRD, GDN, MJN, QTN, SGN, TIM, dkar mdzes nyin re'i gsar 'gyur, ming kyang gsar 'gyur). Double-annotated Transkribus PAGE-XML human ground truth (TextRegion/TextLine/TextEquiv/Unicode in XML order, NFC-normalized, U+00A0 and tabs collapsed to ASCII space, zero LLM edits). Visual contact-sheet inspection (sheet_1.jpg, sheet_2.jpg, sheet_new.jpg) verified authentic movable-type Uchen newsprint across all 30 pages; excluded NIB_ (red-ink handwritten/mimeographed Ume cursive), 0510_AC16809715_1963_01_19-0001.jpg (English 'FREEDOM' masthead omitted from GT), 0197_AS Z AG 11-1953_08_01_006.jpg (table with untranscribed cells), and 0683_TID_1965_12_29_005_SB_Zsn128162MR0.jpg (photo spread). Spot-checked GT text on p002, p013, p019, and p027. Byte-for-byte reproducible (stage-1 == stage-2, source-pairs.jsonl SHA-256 060b31309205ceee261e836c6049240003ce31b1eb9c4a2eadf45e96410bf37e). Full pinned CHURRO-DS cbeaba69 audit (n103-divergent-tibetan-newspapers-churro-audit.json; 107 shards / 99,491 rows, 0 Tibetan language records, 2 script-regex records, 70,200 held-out dev/test perceptual pairs, peak RSS 2,954.83 MB, --require-heldout-perceptual): 0 metadata identifier hits, 0/2,676 passage hits, 0/99,491 exact image SHA-256 hits, 0/435 intra-draw matches (0 borderline), 0 manifest duplicates, and 0/70,200 held-out perceptual matches (7 borderline). Fills open Tier 1.b slot bo-type-modern-print. Exclude Divergent Discourses HTR_Tibetan_Generic_0_1 checkpoints.",
+      "sha256": "35171e09309a639e43604f383a46e2776d71b90f6b2e10d5b1b91637d361c6ec",
+      "url_field": "item_url"
     }
   }
 }

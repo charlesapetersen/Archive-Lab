@@ -1,0 +1,214 @@
+{
+  "stratum": "N103",
+  "draw_sha256": "",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 2676,
+  "anchor_len": 48,
+  "anchor_stride": 30,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 1340,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1916_166_0035"
+    ],
+    [
+      "dev-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0435"
+    ],
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00674234"
+    ],
+    [
+      "dev-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1878_249_0450"
+    ],
+    [
+      "dev-00000-of-00003",
+      "fraktur",
+      "fraktur/litrdsch_1875_0084"
+    ],
+    [
+      "test-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0111"
+    ],
+    [
+      "test-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0101"
+    ],
+    [
+      "test-00000-of-00003",
+      "ahisto",
+      "ahisto/364_4"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00673298"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00619184"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00630938"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663027"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663486"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663600"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00666520"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/354492a_page_4"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/360149_page_46"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/360149_page_45"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/360155_page_3"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/360677_page_89"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 435,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 70200,
+  "heldout_matches": [],
+  "heldout_borderline_count": 7,
+  "heldout_borderline_top": [
+    [
+      "dev-00002-of-00003.parquet",
+      818,
+      "p026",
+      "borderline",
+      6,
+      104,
+      0.2386
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      656,
+      "p026",
+      "borderline",
+      6,
+      124,
+      0.1358
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      370,
+      "p021",
+      "borderline",
+      6,
+      126,
+      0.0603
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      152,
+      "p028",
+      "borderline",
+      6,
+      128,
+      -0.0364
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      649,
+      "p025",
+      "borderline",
+      6,
+      121,
+      -0.086
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      180,
+      "p026",
+      "borderline",
+      4,
+      129,
+      -0.3637
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      155,
+      "p026",
+      "borderline",
+      6,
+      121,
+      -0.3788
+    ]
+  ],
+  "peak_rss_mb": 2954.83,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 30).",
+  "tibetan_language_records": 0,
+  "script_regex_records": 2
+}
