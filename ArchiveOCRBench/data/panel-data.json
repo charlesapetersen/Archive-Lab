@@ -59123,6 +59123,27 @@
    },
    {
     "stratum": "N12",
+    "reader": "Apple Vision",
+    "setting": "Automatic language (macOS 27.2.1)",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.7073329251903981,
+    "word_f1": 0.7422238531604132,
+    "chars_read": 52109,
+    "truth_chars": 51042,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6362101169353012,
+     0.7761581875926581
+    ],
+    "word_f1_ci95": [
+     0.7258774819574049,
+     0.7588006132998804
+    ]
+   },
+   {
+    "stratum": "N12",
     "reader": "GPT-6.2 Sol (Codex subscription)",
     "setting": "Historical Vietnamese survey column prompt, low effort",
     "pages": 40,
@@ -118404,6 +118425,18 @@
         "pages_scored": 40,
         "completion": 1.0,
         "metric": "strict"
+       },
+       {
+        "nes": 70.73,
+        "reader": "Apple Vision",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 70.73,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
        }
       ]
      },
@@ -147550,7 +147583,7 @@
           "gemini_nes": 0.9853,
           "codex_sol_nes": 0.9954,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.9954,
           "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
           "best_local_nes": 0.7827,
