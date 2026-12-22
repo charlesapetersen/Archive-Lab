@@ -4476,14 +4476,14 @@
      },
      "cost": null,
      "time": {
-      "per_unit_s": 11.47,
+      "per_unit_s": 17.17,
       "measured": true,
-      "measured_on": "agy, median wall a page over the owner's 96, the CLI's own preamble included",
+      "measured_on": "agy, paired 12-page stratified Owner-96 app-request re-check (Hydrogen 17.17 s/p vs Helium 17.11 s/p, 0.997x; reconciles cross-date Dec 12 11.47 s/p comparison)",
       "source": {
-       "file": "ArchiveProcessor/segbench-results/hydrogen-app-request-96.json",
+       "file": "ArchiveProcessor/segbench-results/helium-owner96-latency-recheck.json",
        "route": "gemini4-hydrogen-app",
-       "attribute": "median_seconds.app",
-       "value": "11.47"
+       "attribute": "summary.hydrogen_w1_median_s",
+       "value": "17.17"
       }
      },
      "memory": null,
@@ -4491,7 +4491,7 @@
       "Read through agy on the Google subscription with the app's OCR request, upload size and parser (hydrogen-app-request-96.md).",
       "96 only: no public reading with the app's request.",
       "The 96's truth was drafted by Gemini 3.8 Flash, a relative of the scored model (OCR-1; the report's measurement card).",
-      "Selected on agy with no single fixed Gemini default (W52.proc-gemini-helium-no-default-routing): pinned to `--model gemini-4-hydrogen-low` for Hebrew, multi-column tabular/register handwriting, low-resource or unidentified non-Latin scripts, and unmeasured handwritten non-Latin scripts (`gemini-4-hydrogen-medium` for Best quality + hard historical handwriting/paleography, never High)."
+      "Selected on agy with no single fixed Gemini default (W52.proc-gemini-helium-no-default-routing, re-audited in W46.p26-gemini-routing-latency-and-effort): pinned to `--model gemini-4-hydrogen-low` for general Latin print (Owner-96 app-request printed 96.26% vs Helium 95.24%, p=0.039), Helium-trailing non-Latin print (Japanese, Korean, Burmese, Persian/Ottoman/Urdu), Hebrew, multi-column tabular/register handwriting, low-resource or unidentified non-Latin scripts, and unmeasured handwritten non-Latin scripts (`gemini-4-hydrogen-medium` for Best quality + historical Hebrew handwriting only, never High)."
      ],
      "kind_rules": [],
      "fallback": null,
@@ -4613,7 +4613,7 @@
       "Read through agy on the Google subscription with the app's OCR request, upload size and parser (helium-app-request-96.md).",
       "96 only: no public reading with the app's request.",
       "The 96's truth was drafted by Gemini 3.8 Flash, a relative of the scored model (OCR-1; the report's measurement card).",
-      "Selected on agy with no single fixed Gemini default (W52.proc-gemini-helium-no-default-routing) for clean/modern Latin and paired-measured print-only non-Latin scripts where Helium ties Hydrogen with ~1.22x weekly quota savings and matched paired Owner-96 latency (17.11 s/p vs 17.17 s/p, fitting default 1,000p/8h batches)."
+      "Selected on agy with no single fixed Gemini default (W52.proc-gemini-helium-no-default-routing, re-audited in W46.p26-gemini-routing-latency-and-effort) for modern Latin typewritten/mixed batches, Fraktur print, and paired-measured print-only non-Latin scripts where Helium ties or leads Hydrogen (Chinese, Thai, Cyrillic, Greek, Arabic, Devanagari) at matched paired Owner-96 latency (17.11 s/p vs 17.17 s/p, fitting default 1,000p/8h batches; no confirmed weekly quota discount)."
      ],
      "kind_rules": [],
      "fallback": null,

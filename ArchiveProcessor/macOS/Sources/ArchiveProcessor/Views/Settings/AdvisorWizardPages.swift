@@ -283,8 +283,9 @@ struct AdvisorRecommendation: View {
                 Text(suggestion?.figures ?? mode.map(SetupReader.unknownFigures(for:)) ?? "No estimate within your limits")
                     .monospacedDigit()
                 if suggestion?.withinLimits == false || limit != nil {
+                    let limitWarning = suggestion?.thinkingLevel == .medium ? "Limits unverified" : "Outside your limits"
                     let limitText = limit.map { "Weekly limit \($0.formatted())%" }
-                    Text([suggestion?.withinLimits == false ? "Outside your limits" : nil, limitText]
+                    Text([suggestion?.withinLimits == false ? limitWarning : nil, limitText]
                         .compactMap { $0 }.joined(separator: " · "))
                         .font(.caption).foregroundStyle(.secondary)
                 }

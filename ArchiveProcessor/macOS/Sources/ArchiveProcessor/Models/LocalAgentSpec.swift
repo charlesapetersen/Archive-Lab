@@ -16,17 +16,19 @@ struct LocalAgentSpec: Identifiable, Sendable {
         tool == .claude ? "If Claude Code uses an API key, it bills that key." : nil
     }
 
-    /// Model and thinking choices shown during Antigravity setup (`W52.proc-gemini-helium-no-default-routing`).
+    /// Model and thinking choices shown during Antigravity setup (`W52.proc-gemini-helium-no-default-routing`,
+    /// re-audited in `W46.p26-gemini-routing-latency-and-effort`).
     static let geminiModelGuidance =
         "Choose between Gemini Helium and Gemini Hydrogen by material — there is no single fixed default. "
-        + "Use Gemini Helium for clear printed, typed, modern Latin, and East or Southeast Asian printed pages "
-        + "(saves weekly quota where it ties Hydrogen); use Gemini Hydrogen for Hebrew, handwritten ledgers, "
-        + "and harder non-Latin scripts. Use Low for most pages and Medium for difficult historical handwriting. "
-        + "Avoid High, which takes longer and can read some scripts less accurately."
+        + "Use Gemini Helium for modern typed or mixed Latin pages, Fraktur print, and measured print scripts where "
+        + "it ties or leads Hydrogen (Chinese, Thai, Cyrillic, Greek, Arabic, Devanagari); use Gemini Hydrogen for "
+        + "general Latin print, Japanese, Korean, Burmese, and Persian print, Hebrew, handwritten registers, and "
+        + "harder or unmeasured non-Latin scripts. Keep Low for most pages and use Medium only for hard historical "
+        + "Hebrew handwriting. Avoid High, which takes longer and can read some scripts less accurately."
 
-    /// Concise thinking-effort guidance for Settings › Advanced (`W52.proc-gemini-helium-language-routing`, updated by `W52.proc-wizard-preference-effort-routing`).
+    /// Concise thinking-effort guidance for Settings › Advanced (`W52.proc-gemini-helium-language-routing`, updated by `W46.p26-gemini-routing-latency-and-effort`).
     static let geminiThinkingGuidance =
-        "Keep Low as the default, and use Medium for hard historical handwriting or paleography. In Gemini tests through Antigravity, High used about 33–35× as many output tokens, took 6–13× as long, and read most hard scripts less accurately."
+        "Keep Low as the default, and use Medium selectively for hard historical Hebrew handwriting. In Gemini tests through Antigravity, High used about 33–35× as many output tokens, took 6–13× as long, and read most hard scripts less accurately."
 
     // MARK: - Specs
 

@@ -85,15 +85,18 @@ public struct WritingProfile: Equatable, Sendable {
     private static let hebrewScripts: Set<String> = ["hebrew", "Hebr", "Samr"]
     private static let latinScripts: Set<String> = ["latin", "kurrent", "fraktur", "Latn"]
     private static let nonLatinStrata: Set<String> = ["N1", "N2", "N3", "N4", "N5", "N6"]
-    /// Non-Latin scripts with paired Helium-vs-Hydrogen evidence on **print** only (not handwriting):
-    /// East/SE Asian print and well-resourced print scripts (Cyrillic, Greek, Arabic/Perso-Urdu, Devanagari).
-    /// Handwritten material in these scripts lacks paired Helium evidence and stays on Hydrogen.
-    /// Any other non-Latin script (e.g., Ethiopic, Cherokee, Armenian, Tibetan, Javanese, Syriac, Georgian, Coptic,
-    /// Cuneiform, `otherHistorical`) always routes to Hydrogen.
+    /// Non-Latin scripts with paired Helium-vs-Hydrogen parity or lead across all 159 paired `ext-*.json`
+    /// strata on **print** only (not handwriting): Chinese (`N65` +0.74, `E12` -0.39), Thai (`N23` +0.12),
+    /// Cyrillic (`E7` +5.84 strict + 5 ties), Greek (`E8` +0.12, `N93` +0.62, `N97` +0.00, `N73` -0.53),
+    /// Arabic (`N44` +4.25, `E6` -0.11, `N49` -0.55), and Devanagari (`N89` +4.73 strict).
+    /// Excluded (`W46.p26-gemini-routing-latency-and-effort`): unmeasured `Laoo`/`Khmr` print and
+    /// Helium-trailing print regimes where Hydrogen leads (`japanese`/`Jpan` `E18` -3.17 / `N7` -1.05,
+    /// `korean`/`Kore` `N9` -2.28, `Mymr` `N24` -1.46, `persianOttomanUrdu` `N8` -1.83).
+    /// Handwritten material in these scripts and all other non-Latin scripts always route to Hydrogen.
     private static let heliumPrintOnlyNonLatinScripts: Set<String> = [
-        "chinese", "japanese", "korean", "Hani", "Hans", "Hant", "Jpan", "Kore",
-        "Thai", "Laoo", "Mymr", "Khmr",
-        "cyrillic", "Cyrl", "greek", "Grek", "arabic", "Arab", "persianOttomanUrdu", "devanagari", "Deva"
+        "chinese", "Hani", "Hans", "Hant",
+        "Thai",
+        "cyrillic", "Cyrl", "greek", "Grek", "arabic", "Arab", "devanagari", "Deva"
     ]
 
     private func isHebrew(effectiveScripts: Set<String>, strata: [String: Double]) -> Bool {
@@ -109,31 +112,23 @@ public struct WritingProfile: Equatable, Sendable {
             || strata.contains(where: { Self.nonLatinStrata.contains($0.key) && $0.value > 0 })
     }
 
-    /// True when the collection includes hard historical handwriting or paleography where measured evidence
+    /// True when the collection includes hard historical Hebrew handwriting where measured evidence
     /// supports stepping Gemini effort up from Low to Medium under Best Measured preference (never High):
-    /// historical Hebrew handwriting (including registers), pre-1850 Latin/European paleography (`midpoint < 1850`
-    /// or `handSamples`), or non-Latin handwritten manuscripts.
+    /// `N55` 17th-c. Hebrew cursive (`+10.09 pp`, `n=10`, `p=0.0545`).
+    /// Registers (`L34` `-2.46 pp`), non-Latin handwriting (`N42` `-1.45 pp`), and unmeasured pre-1850
+    /// Latin/European handwriting stay at Low (`W46.p26-gemini-routing-latency-and-effort`).
     public func isHardHistoricalPaleography(mix: [String: Double] = [:],
                                             strata: [String: Double] = [:],
                                             hasRegisters: Bool = false) -> Bool {
-        let hasExplicitHandwriting = (mix["handwritten"] ?? 0) > 0
-            || (mix["mixed"] ?? 0) > 0
-            || hasRegisters
-            || (mix["registers"] ?? 0) > 0
-        if !mix.isEmpty && !hasExplicitHandwriting {
+        if hasRegisters || (mix["registers"] ?? 0) > 0 {
             return false
         }
-        if mix.isEmpty && !hasRegisters {
-            return !handSamples.isEmpty
+        let hasExplicitHandwriting = (mix["handwritten"] ?? 0) > 0 || (mix["mixed"] ?? 0) > 0
+        guard hasExplicitHandwriting else {
+            return false
         }
         let effectiveScripts = scripts.union(WritingCatalog.typicalScripts(for: languages))
-        if isHebrew(effectiveScripts: effectiveScripts, strata: strata) {
-            return true
-        }
-        if midpoint.map({ $0 < 1850 }) == true || !handSamples.isEmpty {
-            return true
-        }
-        return hasNonLatinMaterial(effectiveScripts: effectiveScripts, strata: strata)
+        return isHebrew(effectiveScripts: effectiveScripts, strata: strata)
     }
 
     /// Choose Gemini thinking effort (Low vs Medium; never High) consistently for both Antigravity subscription
@@ -148,14 +143,17 @@ public struct WritingProfile: Equatable, Sendable {
 
     /// Choose the Gemini model and effort on Antigravity subscription (`agy`) from user preference, historical era,
     /// language/script, and material mix (`W52.proc-gemini-helium-no-default-routing`,
-    /// `W52.proc-wizard-preference-effort-routing`) — no single fixed Gemini default:
-    /// - Best quality + hard historical handwriting/paleography -> `gemini-4-hydrogen-medium` (never High).
+    /// `W52.proc-wizard-preference-effort-routing`, re-audited in `W46.p26-gemini-routing-latency-and-effort`) —
+    /// no single fixed Gemini default:
+    /// - Best quality + historical Hebrew handwriting -> `gemini-4-hydrogen-medium` (never High).
     /// - Otherwise (Low effort across routine `bestMeasured`, `lowerCost`, and `lessTime`):
-    ///   - `gemini-helium-low` on clean/modern Latin and positively identified paired-measured print-only
-    ///     non-Latin scripts (ties Hydrogen with ~1.22x weekly quota savings and matched paired Owner-96 latency:
-    ///     17.11 s/p vs 17.17 s/p).
-    ///   - `gemini-4-hydrogen-low` for Hebrew, registers/tabular handwriting, low-resource or unidentified
-    ///     non-Latin scripts, and unmeasured handwritten non-Latin scripts.
+    ///   - `gemini-helium-low` on modern Latin typewritten/mixed batches, Fraktur print (`L59` +3.37 pp),
+    ///     and positively identified paired-measured print-only non-Latin scripts where Helium ties or leads
+    ///     Hydrogen (matched paired Owner-96 latency: 17.11 s/p vs 17.17 s/p; no confirmed weekly quota discount).
+    ///   - `gemini-4-hydrogen-low` for general Latin print (Owner-96 app-request printed 96.26% vs Helium 95.24%,
+    ///     p=0.039), Helium-trailing non-Latin print (Japanese, Korean, Burmese, Persian/Ottoman/Urdu), Hebrew,
+    ///     registers/tabular handwriting, low-resource or unidentified non-Latin scripts, and unmeasured
+    ///     handwritten non-Latin scripts.
     /// Pass `hasRegisters` when the mix already groups registers with forms for scoring.
     public func geminiSubscriptionRoute(preference: GeminiRoutingPreference = .bestMeasured,
                                         mix: [String: Double] = [:],
@@ -182,7 +180,14 @@ public struct WritingProfile: Equatable, Sendable {
 
         let isNonLatin = hasNonLatinMaterial(effectiveScripts: effectiveScripts, strata: strata)
         let isPrintOnly = (mix["printed"] ?? 0) > 0 && !mix.contains { $0.key != "printed" && $0.value > 0 }
-        if isNonLatin && (!isPrintOnly || hasHandwriting || effectiveScripts.isEmpty) {
+        if isNonLatin {
+            if !isPrintOnly || hasHandwriting || effectiveScripts.isEmpty {
+                return .hydrogen
+            }
+            return .helium
+        }
+
+        if isPrintOnly && !effectiveScripts.contains("fraktur") {
             return .hydrogen
         }
 

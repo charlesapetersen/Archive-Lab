@@ -20,9 +20,13 @@ struct SetupReader {
         }
     }
 
-    /// Warning shown before Finish saves a reader that exceeds the user's stated limits (S-317).
+    /// Warning shown before Finish saves a reader that exceeds the user's stated limits (S-317),
+    /// or uses unmeasured Medium thinking effort whose runtime and cost cannot be verified against limits.
     static func overLimitConfirmationMessage(for estimate: Suggestion?) -> String? {
         guard let estimate, !estimate.withinLimits else { return nil }
+        if estimate.thinkingLevel == .medium {
+            return "“\(estimate.name)” has unmeasured time and cost at Medium thinking effort (\(estimate.figures)), so it cannot be verified against your limits. Save this setup anyway, or cancel to adjust your limits or reader."
+        }
         return "“\(estimate.name)” is outside your limits (\(estimate.figures)). Save this setup anyway, or cancel to adjust your limits or reader."
     }
 
@@ -201,26 +205,18 @@ struct SetupReader {
                 candidate.hours = timing.hours(readerHours: candidate.hours, mode: .subscription,
                                                tool: tool, answers: answers, table: table, models: [])
                 let thinkingLevel: ThinkingLevel? = effort.map { $0 == .medium ? .medium : .low }
+                // Medium effort has unmeasured runtime/quota (~5.9x output+thinking tokens on the hard panel);
+                // never validate Medium against Low-effort limits (W46.p26-gemini-routing-latency-and-effort).
+                let withinLimits = thinkingLevel == .medium ? false : state.fits(candidate)
                 let displayName = displayDetail.map { "\(tool.displayName) · \($0)" } ?? tool.displayName
                 return Suggestion(mode: .subscription, candidate: candidate, accuracy: score,
                                   pages: answers.pages, modelID: modelID, thinkingLevel: thinkingLevel,
-                                  withinLimits: state.fits(candidate), weeklyPercent: weekly,
+                                  withinLimits: withinLimits, weeklyPercent: weekly,
                                   subscriptionName: displayName, roughWeeklyUse: solver.calibratedWeeklyRate(route) == nil)
             }
             let spec = subscriptionRoute(tool, profile: profile, answers: answers)
-            guard let primary = makeSuggestion(routeID: spec.route, modelID: spec.model,
-                                               effort: spec.effort, displayDetail: spec.displayDetail) else { return nil }
-            // Helium Low (17.11 s/p paired re-check) fits default 1,000-page / 8-hour batches; if a tighter hour cap
-            // excludes Helium where Hydrogen Low (11.47 s/p) fits, fall back to Hydrogen Low so a feasible plan isn't missed.
-            if tool == .gemini, spec.route == WritingProfile.GeminiSubscriptionRoute.helium.routeID, !primary.withinLimits {
-                let hydrogen = WritingProfile.GeminiSubscriptionRoute.hydrogen
-                if let fallback = makeSuggestion(routeID: hydrogen.routeID, modelID: hydrogen.modelID,
-                                                 effort: hydrogen.effort, displayDetail: hydrogen.displayName),
-                   fallback.withinLimits {
-                    return fallback
-                }
-            }
-            return primary
+            return makeSuggestion(routeID: spec.route, modelID: spec.model,
+                                  effort: spec.effort, displayDetail: spec.displayDetail)
         }
         guard let first = estimates.first else { return nil }
         if tool != nil { return first }
@@ -233,7 +229,8 @@ struct SetupReader {
             hours: estimates.reduce(0) { $0 + $1.candidate.hours } / count, bucket: .net,
             blockers: [], weeklyPoints: weekly, comparisonID: "subscription-estimate")
         return Suggestion(mode: .subscription, candidate: candidate, accuracy: accuracy,
-                          pages: answers.pages, withinLimits: state.fits(candidate),
+                          pages: answers.pages,
+                          withinLimits: state.fits(candidate) && estimates.allSatisfy { $0.thinkingLevel != .medium },
                           weeklyPercent: weekly, subscriptionName: "AI subscription (rough estimate)", roughWeeklyUse: true)
     }
 
@@ -374,26 +371,23 @@ struct SetupReader {
                 if reader.mode == .fastFree { return LLMModel.appleVisionModels[0].id }
                 return reader.local?.rawValue ?? reader.modelID
             }
+            let withinLimits = template.thinkingLevel == .medium ? false : plan.fits(state)
             return Suggestion(mode: template.mode, candidate: candidate, accuracy: plan.accuracy,
                               pages: answers.pages, local: template.local,
                               provider: template.provider, modelID: template.modelID,
-                              thinkingLevel: template.thinkingLevel, withinLimits: plan.fits(state),
+                              thinkingLevel: template.thinkingLevel, withinLimits: withinLimits,
                               weeklyPercent: 0, plan: plan, readers: readers)
         }
-        let feasible = plans.filter { $0.fits(state) }
+        // Medium plans carry Low-effort speed and cost baselines only, so they cannot be verified within limits.
+        let feasible = plans.filter { byID[$0.fallback.id]?.thinkingLevel != .medium && $0.fits(state) }
         let frontier = SettingsSolver.readingFrontier(feasible)
-        // Medium estimates carry Low-effort figures. Compare those figures within Gemini only, so that a
-        // cheaper Lite model can't hide a stronger reader and measured options still lead across connections.
-        let geminiPlans = feasible.filter { byID[$0.fallback.id]?.provider == .gemini }
+        // Surface the strongest Gemini quality option (by Low baseline) for manual selection under Best Measured
+        // without marking it within limits or letting it displace a verified-within-limits preferred plan.
+        let geminiPlans = plans.filter { byID[$0.fallback.id]?.provider == .gemini && $0.fits(state) }
         let geminiQuality = input.preference == .bestMeasured && geminiPlans.contains { $0.lowEffortBaseline != nil }
             ? SettingsSolver.readingFrontier(geminiPlans, compareGeminiBaselines: true).first
             : nil
-        let feasibleProviders = Set(feasible.compactMap { byID[$0.fallback.id]?.provider })
-        let measuredPreferred = SettingsSolver.preferredReadingPlan(frontier, preference: input.preference)
-        let preferred = measuredPreferred.map { plan in
-            guard feasibleProviders == [.gemini], byID[plan.fallback.id]?.provider == .gemini else { return plan }
-            return geminiQuality ?? plan
-        }
+        let preferred = SettingsSolver.preferredReadingPlan(frontier, preference: input.preference)
         let balanced = SettingsSolver.preferredReadingPlan(frontier, preference: .lessTime)
         let cheapest = SettingsSolver.preferredReadingPlan(frontier, preference: .lowerCost)
         let fastest = frontier.min { ($0.hours, -$0.accuracyForRanking, $0.usd) < ($1.hours, -$1.accuracyForRanking, $1.usd) }
@@ -634,7 +628,7 @@ struct SetupReaderChoices: View {
         if blocked {
             status = "Pages stay on this Mac"
         } else if let estimate {
-            status = estimate.withinLimits ? nil : "Outside your limits"
+            status = estimate.withinLimits ? nil : (estimate.thinkingLevel == .medium ? "Limits unverified" : "Outside your limits")
         } else {
             status = "No matching estimate"
         }

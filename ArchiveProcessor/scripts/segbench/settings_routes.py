@@ -468,21 +468,32 @@ def reading_rows():
              "hands16": har_figure(har["hands16"], "hands16.app.nes_answered")}
         for kind, row in har["by_kind"].items():
             F[kind] = har_figure(row, f"by_kind.{kind}.app.nes_answered")
-        seconds = r2(har["median_seconds"]["app"])
+        if resolve(HEAR_LAT):
+            hear_lat = load(HEAR_LAT)
+            seconds = r2(hear_lat["summary"]["hydrogen_w1_median_s"])
+            time_src = src(HEAR_LAT, "gemini4-hydrogen-app", "summary.hydrogen_w1_median_s", seconds)
+            measured_on = (
+                "agy, paired 12-page stratified Owner-96 app-request re-check "
+                "(Hydrogen 17.17 s/p vs Helium 17.11 s/p, 0.997x; reconciles cross-date Dec 12 11.47 s/p comparison)"
+            )
+        else:
+            seconds = r2(har["median_seconds"]["app"])
+            time_src = src(HAR, "gemini4-hydrogen-app", "median_seconds.app", seconds)
+            measured_on = "agy, median wall a page over the owner's 96, the CLI's own preamble included"
         add("gemini4-hydrogen-app", "Gemini 4 Hydrogen, Low (Antigravity CLI on your Google plan)", "plan", None, "measured",
             {"plan": ["gemini-cli"]}, F, None,
             {"per_unit_s": seconds, "measured": True,
-             "measured_on": "agy, median wall a page over the owner's 96, the CLI's own preamble included",
-             "source": src(HAR, "gemini4-hydrogen-app", "median_seconds.app", seconds)}, None,
+             "measured_on": measured_on,
+             "source": time_src}, None,
             ["Read through agy on the Google subscription with the app's OCR request, upload size and parser (hydrogen-app-request-96.md).",
              "96 only: no public reading with the app's request.",
              "The 96's truth was drafted by Gemini 3.8 Flash, a relative of the scored model (OCR-1; the report's measurement card).",
-             "Selected on agy with no single fixed Gemini default (W52.proc-gemini-helium-no-default-routing): pinned to `--model gemini-4-hydrogen-low` for Hebrew, multi-column tabular/register handwriting, low-resource or unidentified non-Latin scripts, and unmeasured handwritten non-Latin scripts (`gemini-4-hydrogen-medium` for Best quality + hard historical handwriting/paleography, never High)."],
+             "Selected on agy with no single fixed Gemini default (W52.proc-gemini-helium-no-default-routing, re-audited in W46.p26-gemini-routing-latency-and-effort): pinned to `--model gemini-4-hydrogen-low` for general Latin print (Owner-96 app-request printed 96.26% vs Helium 95.24%, p=0.039), Helium-trailing non-Latin print (Japanese, Korean, Burmese, Persian/Ottoman/Urdu), Hebrew, multi-column tabular/register handwriting, low-resource or unidentified non-Latin scripts, and unmeasured handwritten non-Latin scripts (`gemini-4-hydrogen-medium` for Best quality + historical Hebrew handwriting only, never High)."],
             conditions=("setup preview only",))
-    # W52.proc-gemini-helium-no-default-routing / W52.proc-gemini-helium-language-routing: Helium Low through `agy`
-    # with the app's OCR request (tie vs hydrogen-app on Owner 96, p=0.214; ~1.22x weekly quota savings in quietest
-    # paired 4.00x E11 window; paired Owner-96 latency re-check 17.11 s/p vs Hydrogen 17.17 s/p, 0.997x, superseding
-    # the anomalous Dec 19 29.71 s/p run).
+    # W52.proc-gemini-helium-no-default-routing / W46.p26-gemini-routing-latency-and-effort: Helium Low through `agy`
+    # with the app's OCR request (overall tie vs hydrogen-app on Owner 96, p=0.214; trails on Owner-96 printed
+    # -1.02 pp, p=0.039; paired Owner-96 latency re-check 17.11 s/p vs Hydrogen 17.17 s/p, 0.997x, superseding
+    # the anomalous Dec 19 29.71 s/p run; no confirmed weekly quota discount in p25-helium-quota-and-drift.md).
     if resolve(HEAR):
         hear = load(HEAR)
         truth = "owner-96 (drafted by Gemini 3.8 Flash, a relative of the scored model)"
@@ -517,7 +528,7 @@ def reading_rows():
             ["Read through agy on the Google subscription with the app's OCR request, upload size and parser (helium-app-request-96.md).",
              "96 only: no public reading with the app's request.",
              "The 96's truth was drafted by Gemini 3.8 Flash, a relative of the scored model (OCR-1; the report's measurement card).",
-             "Selected on agy with no single fixed Gemini default (W52.proc-gemini-helium-no-default-routing) for clean/modern Latin and paired-measured print-only non-Latin scripts where Helium ties Hydrogen with ~1.22x weekly quota savings and matched paired Owner-96 latency (17.11 s/p vs 17.17 s/p, fitting default 1,000p/8h batches)."],
+             "Selected on agy with no single fixed Gemini default (W52.proc-gemini-helium-no-default-routing, re-audited in W46.p26-gemini-routing-latency-and-effort) for modern Latin typewritten/mixed batches, Fraktur print, and paired-measured print-only non-Latin scripts where Helium ties or leads Hydrogen (Chinese, Thai, Cyrillic, Greek, Arabic, Devanagari) at matched paired Owner-96 latency (17.11 s/p vs 17.17 s/p, fitting default 1,000p/8h batches; no confirmed weekly quota discount)."],
             conditions=("setup preview only",))
 
     # ---- cluster (R7)

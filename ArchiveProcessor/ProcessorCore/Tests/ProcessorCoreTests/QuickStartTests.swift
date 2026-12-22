@@ -10,40 +10,60 @@ final class QuickStartTests: XCTestCase {
     }
 
     func testGeminiSubscriptionPreferenceEraAndEffortRouting() {
-        // No single fixed Gemini default (W52.proc-gemini-helium-no-default-routing):
-        // Best Measured routes routine clean/modern Latin & paired-measured print-only non-Latin to Helium Low
-        // (~1.22x weekly quota savings, matched paired Owner-96 latency), while keeping Hebrew, registers/tabular,
-        // low-resource non-Latin, and unmeasured handwritten non-Latin on Hydrogen Low.
+        // No single fixed Gemini default (W52.proc-gemini-helium-no-default-routing, re-audited in
+        // W46.p26-gemini-routing-latency-and-effort): Best Measured routes modern Latin typewritten/mixed,
+        // Fraktur print, and paired-measured print-only non-Latin where Helium ties/leads Hydrogen
+        // (Chinese, Thai, Cyrillic, Greek, Arabic, Devanagari) to Helium Low, while keeping general Latin
+        // print (Owner-96 app-request printed -1.02 pp, p=0.039), Helium-trailing non-Latin print
+        // (Japanese, Korean, Burmese, Persian/Ottoman/Urdu), unmeasured print (Lao, Khmer), Hebrew,
+        // registers/tabular, low-resource non-Latin, and unmeasured handwritten non-Latin on Hydrogen Low.
         XCTAssertEqual(writing().geminiSubscriptionRoute(), .helium)
         XCTAssertEqual(writing(["en"]).geminiSubscriptionRoute(mix: ["handwritten": 16, "printed": 28, "typewritten": 50]), .helium)
+        XCTAssertEqual(writing(["en"]).geminiSubscriptionRoute(mix: ["typewritten": 100]), .helium)
         XCTAssertEqual(writing(["en"], year: 1920).geminiSubscriptionRoute(mix: ["handwritten": 100]), .helium)
-        XCTAssertEqual(writing(["ja"], vertical: true, nonLatin: true, scripts: ["japanese"]).geminiSubscriptionRoute(mix: ["printed": 100]), .helium)
+        XCTAssertEqual(writing(["de"], fraktur: true, scripts: ["fraktur"]).geminiSubscriptionRoute(mix: ["printed": 100]), .helium)
+        XCTAssertEqual(writing(["en"], year: 1780).geminiSubscriptionRoute(mix: ["printed": 100]), .hydrogen)
+        XCTAssertEqual(writing(["en"]).geminiSubscriptionRoute(mix: ["printed": 100]), .hydrogen)
         XCTAssertEqual(writing(["he"]).geminiSubscriptionRoute(mix: ["printed": 100]), .hydrogen)
-        XCTAssertEqual(writing(["en"], year: 1780).geminiSubscriptionRoute(mix: ["printed": 100]), .helium)
 
-        // Best Measured + hard historical handwriting / paleography -> Hydrogen Medium (never High)
+        // Best Measured + historical Hebrew handwriting -> Hydrogen Medium (never High).
+        // Registers (L34 -2.46 pp), non-Latin handwriting (N42 -1.45 pp), and unmeasured pre-1850 Latin
+        // handwriting do NOT auto-escalate to Medium (Pass 26 finding 4).
         XCTAssertEqual(writing(["he"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .hydrogenMedium)
-        XCTAssertEqual(writing(["he"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["registers": 100]), .hydrogenMedium)
-        XCTAssertEqual(writing(["he"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["forms": 100], hasRegisters: true), .hydrogenMedium)
+        XCTAssertEqual(writing(["he"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["registers": 100]), .hydrogen)
+        XCTAssertEqual(writing(["he"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["forms": 100], hasRegisters: true), .hydrogen)
         XCTAssertEqual(writing(["en"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["registers": 100]), .hydrogen)
         XCTAssertEqual(writing(["yi"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["mixed": 100]), .hydrogenMedium)
         XCTAssertEqual(writing(nonLatin: true, scripts: ["hebrew"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 50, "printed": 50]), .hydrogenMedium)
         XCTAssertEqual(writing().geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100], strata: ["N4": 50]), .hydrogenMedium)
-        XCTAssertEqual(writing(["en"], year: 1780).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .hydrogenMedium)
-        XCTAssertEqual(writing(["de"], year: 1820, kurrent: true).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .hydrogenMedium)
-        XCTAssertEqual(writing(kurrent: true).geminiSubscriptionRoute(preference: .bestMeasured), .hydrogenMedium)
-        XCTAssertEqual(writing(["am"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .hydrogenMedium)
-        XCTAssertEqual(writing(["ru"], nonLatin: true, scripts: ["cyrillic"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .hydrogenMedium)
+        XCTAssertEqual(writing(["en"], year: 1780).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .helium)
+        XCTAssertEqual(writing(["de"], year: 1820, kurrent: true).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .helium)
+        XCTAssertEqual(writing(kurrent: true).geminiSubscriptionRoute(preference: .bestMeasured), .helium)
+        XCTAssertEqual(writing(["am"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .hydrogen)
+        XCTAssertEqual(writing(["chr"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .hydrogen)
+        XCTAssertEqual(writing(["ru"], nonLatin: true, scripts: ["cyrillic"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .hydrogen)
 
-        // Lower Cost / save quota: Helium Low on clean/modern Latin and paired-measured print-only non-Latin;
-        // Hydrogen Low on Hebrew, tabular/registers handwriting, low-resource non-Latin, and unmeasured handwritten non-Latin.
+        // Lower Cost: Helium Low on modern Latin typewritten/mixed, Fraktur print, and paired-measured
+        // print-only non-Latin where Helium ties/leads Hydrogen (Chinese, Thai, Cyrillic, Greek, Arabic, Devanagari);
+        // Hydrogen Low on general Latin print, Helium-trailing print (Japanese, Korean, Burmese, Persian/Ottoman/Urdu),
+        // unmeasured print (Lao, Khmer), Hebrew, tabular/registers handwriting, low-resource non-Latin, and unmeasured hands.
         XCTAssertEqual(writing().geminiSubscriptionRoute(preference: .lowerCost), .helium)
         XCTAssertEqual(writing(["en"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["handwritten": 16, "printed": 28, "typewritten": 50]), .helium)
-        XCTAssertEqual(writing(["ja"], vertical: true, nonLatin: true, scripts: ["japanese"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .helium)
         XCTAssertEqual(writing(["zh"], nonLatin: true, scripts: ["chinese"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .helium)
-        XCTAssertEqual(writing(["my"], nonLatin: true, scripts: ["Mymr"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .helium)
+        XCTAssertEqual(writing(["th"], nonLatin: true, scripts: ["Thai"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .helium)
         XCTAssertEqual(writing(["ru"], nonLatin: true, scripts: ["cyrillic"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .helium)
+        XCTAssertEqual(writing(["el"], nonLatin: true, scripts: ["greek"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .helium)
+        XCTAssertEqual(writing(["ar"], nonLatin: true, scripts: ["arabic"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .helium)
+        XCTAssertEqual(writing(["hi"], nonLatin: true, scripts: ["devanagari"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .helium)
         XCTAssertEqual(writing(["en"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["forms": 100]), .helium)
+
+        // Helium-trailing print scripts & unmeasured print scripts route to Hydrogen (Pass 26 finding 3)
+        XCTAssertEqual(writing(["ja"], vertical: true, nonLatin: true, scripts: ["japanese"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .hydrogen)
+        XCTAssertEqual(writing(["ko"], nonLatin: true, scripts: ["korean"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .hydrogen)
+        XCTAssertEqual(writing(["my"], nonLatin: true, scripts: ["Mymr"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .hydrogen)
+        XCTAssertEqual(writing(["fa"], nonLatin: true, scripts: ["persianOttomanUrdu"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .hydrogen)
+        XCTAssertEqual(writing(["lo"], nonLatin: true, scripts: ["Laoo"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .hydrogen)
+        XCTAssertEqual(writing(["km"], nonLatin: true, scripts: ["Khmr"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["printed": 100]), .hydrogen)
 
         // Unmeasured handwritten Cyrillic, Greek, Arabic/Persian, Devanagari stay on Hydrogen even under Lower Cost (Pass 25 finding 3)
         XCTAssertEqual(writing(["ru"], nonLatin: true, scripts: ["cyrillic"]).geminiSubscriptionRoute(preference: .lowerCost, mix: ["handwritten": 100]), .hydrogen)
@@ -80,7 +100,9 @@ final class QuickStartTests: XCTestCase {
         XCTAssertEqual(writing(["he"]).geminiEffort(preference: .lowerCost, mix: ["handwritten": 100]), .low)
         XCTAssertEqual(writing(["he"]).geminiEffort(preference: .lessTime, mix: ["handwritten": 100]), .low)
         XCTAssertEqual(writing(["he"]).geminiEffort(preference: .bestMeasured, mix: ["printed": 100]), .low)
-        XCTAssertEqual(writing(["en"], year: 1800).geminiEffort(preference: .bestMeasured, mix: ["handwritten": 100]), .medium)
+        XCTAssertEqual(writing(["he"]).geminiEffort(preference: .bestMeasured, mix: ["registers": 100]), .low)
+        XCTAssertEqual(writing(["en"], year: 1800).geminiEffort(preference: .bestMeasured, mix: ["handwritten": 100]), .low)
+        XCTAssertEqual(writing(["chr"]).geminiEffort(preference: .bestMeasured, mix: ["handwritten": 100]), .low)
         XCTAssertEqual(writing(["en"], year: 1920).geminiEffort(preference: .bestMeasured, mix: ["handwritten": 100]), .low)
 
         XCTAssertEqual(WritingProfile.GeminiSubscriptionRoute.paidAPIDefaultModelID, "gemini-4-hydrogen")
