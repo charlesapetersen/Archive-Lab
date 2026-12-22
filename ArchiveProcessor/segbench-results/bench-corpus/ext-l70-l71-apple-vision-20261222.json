@@ -1,0 +1,81 @@
+{
+  "report": "bench-corpus/ext-l70-l71-apple-vision-20261222.md",
+  "runtime": "Apple Vision VNRecognizeTextRequest, system default revision, macOS 27.2.1 (26B131)",
+  "settings": {
+    "recognition": "accurate",
+    "language": "automatic",
+    "language_correction": true,
+    "input": "whole frozen scan",
+    "text_order": "Vision observation order"
+  },
+  "input_draw_sha256": {
+    "L70": "d20e01f4b970d71c0cd8f8af9e748948e2dc1d0e7b11016947892ecc75bc7e04",
+    "L71": "3ee724f37562aba0dc3fc07aeec98fc90cd7ac03dca40c52c94fed7d1e26777d"
+  },
+  "runner_sha256": "7fcea7ffc5c2f287f1dcb775d5f9edf17060856635fb9932f4ca0619605db7cc",
+  "timing": {
+    "L70": {
+      "pages": 24,
+      "wall_seconds": 6.677
+    },
+    "L71": {
+      "pages": 33,
+      "wall_seconds": 11.294
+    }
+  },
+  "gt_tier": {
+    "L70": 2,
+    "L71": 1
+  },
+  "real_spend_usd": 0,
+  "colab_units": 0,
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "rows": [
+    {
+      "stratum": "L70",
+      "reader": "Apple Vision",
+      "setting": "Automatic language (macOS 27.2.1)",
+      "pages": 24,
+      "with_text": 24,
+      "nes": 0.9881194887733055,
+      "word_f1": 0.9832102368001299,
+      "chars_read": 40258,
+      "truth_chars": 39895,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9864115256322158,
+        0.9897289105592595
+      ],
+      "word_f1_ci95": [
+        0.980573623456282,
+        0.9857900722465854
+      ]
+    },
+    {
+      "stratum": "L71",
+      "reader": "Apple Vision",
+      "setting": "Automatic language (macOS 27.2.1)",
+      "pages": 33,
+      "with_text": 33,
+      "nes": 0.32022807601817666,
+      "word_f1": 0.12316830640467044,
+      "chars_read": 41448,
+      "truth_chars": 81531,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.24762138715265783,
+        0.3959977861092626
+      ],
+      "word_f1_ci95": [
+        0.08656539767578925,
+        0.16503663730152215
+      ]
+    }
+  ]
+}

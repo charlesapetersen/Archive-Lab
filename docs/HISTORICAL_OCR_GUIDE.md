@@ -146,6 +146,13 @@ Choose a reader in the **Setup Wizard** or pick a preset in **Settings ▸ Gener
 
 **French typescripts and German Fraktur or Kurrent, December 22, 2026.** Whole-page Apple Vision reached 95.16% exact-word F1 on 28 French literary typescripts. It reached 30.62% on 40 Fraktur newspaper front pages, 11.14% on 40 handwritten French marriage records and 1.70% on 40 Kurrent council minutes. Test known names and terms on each material before reusing the same OCR settings across a mixed collection. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-apple-vision-fr-de-20261222.md).
 
+**South Australian multilingual print and Middle French manuscripts.**
+Apple Vision reached 98.32% exact-word F1 on 24 pages of 1879 Latin-script
+print. On 33 fifteenth-century manuscript pages it reached 12.32%, while
+Gemini Helium Low reached 74.56%. If your collection mixes print and
+handwriting, sample both before choosing a reader for keyword search.
+[Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-l70-l71-apple-vision-20261222.md).
+
 **Nineteenth-century French cursive.** On the same 24 scans, exact-word F1
 was 33.80% for Apple Vision, 56.23% for PaddleOCR-VL 1.6 and 94.87% for Gemini
 Helium Low. Pilot the reader on several hands from your own collection and
