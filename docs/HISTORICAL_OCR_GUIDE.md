@@ -183,6 +183,15 @@ reached about 97%. Pilot those readers on representative pages before relying
 on OCR to find names and terms in similar fieldnotes.
 [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-l67-apple-vision-20261222.md).
 
+**Quechua–English letterpress and Portuguese trial manuscripts.** On 40
+bilingual print pages, Apple Vision reached 92.85% exact-word F1 with 70.70%
+character similarity. Try it for keyword search and verify the order of
+parallel columns against the scan before quoting. On 40 handwritten
+Portuguese trial pages, Vision reached 20.33% exact-word F1 and PaddleOCR-VL
+1.6 reached 30.05%. For similar trial records, test known names on sample pages
+before relying on OCR search.
+[Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-l63-l64-apple-vision-20261222.md).
+
 **Nineteenth-century Slovenian print.** On the same 23 pages, OvisOCR3 reached 94.49% exact-word F1 and Apple Vision reached 82.96%. This single-volume comparison favours testing OvisOCR3 when exact spellings matter for search. [Paired measurement](../ArchiveProcessor/segbench-results/bench-corpus/ext-n104-apple-vision-20261222.md).
 
 **Fifteenth-century Italian manuscripts.** Apple Vision returned text on all 34 scans from five codices, with 33.32% mean exact-word F1. Verify known names and words against the scans before relying on its output for keyword search. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-l73-apple-vision-20261222.md).
