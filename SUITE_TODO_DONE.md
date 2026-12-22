@@ -25028,3 +25028,5 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
   <!-- /W52.bench-expand-strata-asia-mena-20261221-source-audit -->
 
 - 2026-12-21 — **W52.bench-expand-strata-ancient** slice (stays `[ ]`): verified the I.Sicily v1.0.1 edition release and screened its ancient inscriptions against published specialist inventories. The Oxford photograph test returned 404, the Yoruba print probes lacked eligible page references, and the LMU Coptic portal was under maintenance. Recorded the Elephantine documentary Coptic lead and the [source audit](execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-ancient-print-epigraphy-audit.md). Zero artifacts frozen and $0 spent.
+
+- 2026-12-21 — **W52.bench-expand-strata-africa** slice (stays `[ ]`). Audited Setswana, Northern Sotho, Kora and Ethiopic sources and recorded the Plaatje correspondence library lead. No pages frozen or scored. [Slice note](execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-africa-setswana-kora-audit.md). $0 spent, 0 Colab CU.
