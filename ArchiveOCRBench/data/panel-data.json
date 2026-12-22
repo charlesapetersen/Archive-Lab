@@ -55665,6 +55665,34 @@
     "report": "bench-corpus/ext-mc64-paddle-r100-20261221.md"
    },
    {
+    "stratum": "N104",
+    "reader": "OvisOCR3 (Colab T4)",
+    "setting": "ovisocr3 vLLM T4-hm",
+    "pages": 23,
+    "with_text": 23,
+    "nes": 0.9827927643414448,
+    "word_f1": 0.9449459069141123,
+    "chars_read": 35509,
+    "truth_chars": 35231,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9784550395237939,
+     0.9865438868081514
+    ],
+    "word_f1_ci95": [
+     0.9347045863735531,
+     0.954651372679509
+    ],
+    "median_nes": 0.9854760623991393,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9827927643414448,
+    "non_cap_word_f1": 0.9449459069141123,
+    "wall_seconds": 77.94,
+    "report": "bench-corpus/ext-b233-ov-n104-20261221.md"
+   },
+   {
     "stratum": "N11",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -135094,7 +135122,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "central_eastern_europe",
      "region_label": "Central & Eastern Europe",
      "era": "1750_1900",
@@ -135118,16 +135146,51 @@
      "x": 513.42,
      "y": 107.34,
      "best_cloud": null,
-     "best_local": null,
-     "best_app_local": null,
+     "best_local": {
+      "nes": 98.28,
+      "reader": "OvisOCR3 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 98.28,
+      "answered_pages": 23,
+      "refused_pages": 0,
+      "pages_scored": 23,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "best_app_local": {
+      "nes": 98.28,
+      "reader": "OvisOCR3 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 98.28,
+      "answered_pages": 23,
+      "refused_pages": 0,
+      "pages_scored": 23,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 98.28,
+        "reader": "OvisOCR3 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 98.28,
+        "answered_pages": 23,
+        "refused_pages": 0,
+        "pages_scored": 23,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "local_ready",
      "note": "Twenty-three single-reader proofread (ProofreadPage quality level 3 / Kategorija:Pregledano; human editor Spela.antloga; Tier 2 external-human-unreviewed) single-page printed book scans (960\u00d71597\u20131606 px, 42,862 chars) from Slovenske ve\u010dernice za poduk in kratek \u010das, vol. 11 (Celovec/Klagenfurt: Dru\u017eba sv. Mohorja; printed by J. Blaznik in Ljubljana, 1865; Public domain) in authentic 1865 Gajica Slovenian orthography, from Slovenian Wikisource and Wikimedia Commons. Disjoint from all 43 Slovenske_vecernice_1865.djvu pages in kgeorgii/wikisource-slavic-ocr sft/train/sl.jsonl (absent from test/items.jsonl and sft/val.jsonl). Fills the uncovered Slovenian (sl, Latn) UN National Tier 2 language gap. Clean of CHURRO-DS cbeaba69 (2,723 disjoint Slovenian records, 0 metadata hits, 0 text hits, 0/1,650 passage hits, 0/99,491 SHA-256 hits, 0/253 intra-draw matches, 0 borderline, 0 manifest duplicates).",
      "source_links": [
       {
@@ -136474,7 +136537,7 @@
     "frozen_pages": 895,
     "extension_pages": 5786,
     "total_pages": 6681,
-    "local_ready": 59,
+    "local_ready": 60,
     "open_ready": 20,
     "cloud_leads": 52,
     "both_struggle": 46,
@@ -136534,7 +136597,7 @@
     "gemini_scored": 163,
     "codex_sol_scored": 51,
     "claude_scored": 0,
-    "local_any_scored": 156
+    "local_any_scored": 157
    },
    "tier1": {
     "summary": {
@@ -145064,10 +145127,10 @@
       "codex_sol_scored": 0,
       "claude_scored": 0,
       "cloud_scored": 0,
-      "local_scored": 0,
+      "local_scored": 1,
       "best_gemini_nes": null,
       "best_cloud_nes": null,
-      "best_local_nes": null
+      "best_local_nes": 0.9828
      },
      {
       "id": "sr",
