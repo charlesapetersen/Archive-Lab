@@ -62,6 +62,7 @@ def read_cloud(root: Path) -> tuple[list[dict], dict]:
         return (r['parsed'] or {}).get('text', '')
 
     rows = []
+    chart = defaultdict(list)
     for p in source['pairs']:
         ref = Path(p['truth'])
         if L.E.sha(ref) != p['truth_sha256']:
@@ -74,9 +75,18 @@ def read_cloud(root: Path) -> tuple[list[dict], dict]:
         texts = [read(p['whole']), '\n\n'.join(filter(None, map(read, p['regions'])))]
         scores = [page_scores(truth, t, p['stratum'], True) for t in texts]
         rows.append((groups, scores))
+        if p['set'] == 'owner99':
+            cost = sum(new[rid]['cost'] for rid in p['regions'])
+            stats = (scores[1]['nes'], scores[1]['ok'], cost)
+            chart['overall'].append(stats)
+            chart[p['kind']].append(stats)
     return summarize(G.ROUTE, rows, 'bowf1', 'NewsBench bowF1'), {
-        'calls': len(calls), 'usd': round(sum(r.get('cost', 0) for r in calls), 6),
+        'calls': len(calls), 'failed': sum(r['status'] != 'ok' for r in calls),
+        'usd': round(sum(r['cost'] for r in calls), 6),
         'updated_truth_pages': sum(p['prior_truth_sha256'] != p['truth_sha256'] for p in source['pairs']),
+        'chart': {group: {'n': len(items), 'nes': statistics.mean(x[0] for x in items),
+                          'ok': sum(x[1] for x in items), 'cost': sum(x[2] for x in items)}
+                  for group, items in chart.items()},
     }
 
 
@@ -177,6 +187,8 @@ def main() -> None:
         out['rows'].extend(rows)
         out['periodical_runs'].update(receipts)
     out['rows'].sort(key=lambda r: (GROUPS.index(r['group']), r['route'], r['arm']))
+    for row in out['rows']:
+        row['reader'] = LABELS[row['route']]
     args.output.write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\n')
 
 

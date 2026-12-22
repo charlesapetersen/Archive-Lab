@@ -146,6 +146,8 @@ RERUN_NOISE = RESULTS / "ocr-rerun-noise.json"  # W46.ocr-rerun-noise: ocr_rerun
 LOOPS = PUBLIC / "loop-rerun-20261021.json"  # W46.ocr-loops: corpus/loop_rerun.py report, the capped pages read again
 REGIONS = PUBLIC / "regions-20261021.json"  # W46.ocr-regions: whole page, detector regions and overlapping tiles
 REGIONS_GW = PUBLIC / "regions-gateway-20261028.json"  # W46.ocr-regions-paid: corpus/regions_gateway.py score, Gemini 3.7
+LAYOUT_READER_SIZE = RESULTS / "layout-by-reader-size.json"
+GEMINI38_REGION_ROUTE = "gemini38-flash-pp-regions"
 REGIONS_ORDERFREE = PUBLIC / "regions-orderfree-20261030.json"  # W46.ocr-rescore-offline: corpus/regions_orderfree.py
 PPOCRV6_HANDS = RESULTS / "ocr-ppocrv6-hands.json"  # W46.ocr-ppocrv6-hands: ocr_ppocrv6_hands.py report, kraken PP-OCRv6
 # The line routes that item measured; every other row of its tables is a cached comparator already on the page.
@@ -1974,6 +1976,21 @@ def gateway_region_routes(data, kinds):
     return out
 
 
+def gemini38_region_chart_routes(data, kinds):
+    """Exact owner-panel kinds and settled Gemini 3.8 Flash region costs."""
+    if not data or not data["paid"]:
+        return []
+    chart = data["paid"]["chart"]
+    overall = chart["overall"]
+    if overall["n"] != 96:
+        sys.exit(f"Gemini 3.8 Flash PP regions cover {overall['n']} of the 96")
+    return [{"id": GEMINI38_REGION_ROUTE, "name": "Gemini 3.8 Flash · PP-DocLayoutV3 regions",
+             "panel": "cloud", "std": cents(1000 * overall["cost"] / overall["n"]), "batch": None,
+             "scores": {k: [round(100 * chart[k]["nes"], 2), chart[k]["ok"], chart[k]["n"]]
+                        for k in ["overall", *kinds]},
+             "kind_usd": {k: cost_usd(chart[k]) for k in kinds}}]
+
+
 def dewarp_chart_routes(data, kinds, op):
     """Crop, dewarp and encoder arms on the 96 (W46.enh-dewarp): Apple Vision's at no cost, like its plain route, and
     the Sherlock readers' priced like the crop routes above, Gemini 3.7 Flash (W46.enh-dewarp-paid) from its own
@@ -3715,7 +3732,9 @@ def main():
         if t and r["panel"] in ("mac", "local"):
             r["lfl"] = {"seconds": t["per_unit_s"], "pages": t["n"], "earlier": t.get("earlier")}
     layout_photo_data = json.loads(LAYOUT_PHOTO.read_text()) if LAYOUT_PHOTO.exists() else None
+    layout_reader_size = json.loads(LAYOUT_READER_SIZE.read_text()) if LAYOUT_READER_SIZE.exists() else None
     for route in [*region_chart_routes(regions, inputs["kinds"], op),
+                  *gemini38_region_chart_routes(layout_reader_size, inputs["kinds"]),
                   *layout_photo_chart_routes(layout_photo_data, inputs["kinds"], op)]:
         scores, kind_usd = route.pop("scores"), route.pop("kind_usd", {})
         routes.append(route)
@@ -3769,6 +3788,7 @@ def main():
     # The difficulty and cascade analysis reads ocr-pages.csv's per-page rows. Its cascades are built from the routes
     # an app user could run; the later gateway reading of Gemini 3.7 Flash and the late Mac readers are left out of them.
     app_routes = [r["id"] for r in routes if r["panel"] != "farmshare" and r["id"] not in GATEWAY_ROUTES | HYDROGEN_ROUTES | LATE_MAC_ROUTES
+                  and r["id"] != GEMINI38_REGION_ROUTE
                   and not r["id"].startswith(("gw-regions-", "dewarp-", "enh-", "colour-"))]
     # ocr-pages.csv now holds every whole-page route (W46.ocr-rescore-offline); the difficulty fit keeps the 28 routes
     # and the FarmShare Qwen run it was built on, so its figures do not move with the headline table's additions.
@@ -3893,7 +3913,7 @@ def main():
              "note_link_vlm_holdouts": json.loads(NOTE_LINK_VLM_HOLDOUTS.read_text()),
              "note_link_crops": json.loads(NOTE_LINK_CROPS.read_text()) if NOTE_LINK_CROPS.exists() else None,
              "farmshare": farmshare(op, own["routes"]), "difficulty": diff, "headline": ranking, "rerun_noise": rerun_noise(),
-             "regions_orderfree": regions_orderfree(), "public_segmentation": public_segmentation(),
+             "regions_orderfree": regions_orderfree(), "layout_reader_size": layout_reader_size, "public_segmentation": public_segmentation(),
              "kind_classifier": json.loads(KIND_CLASSIFIER.read_text()) if KIND_CLASSIFIER.exists() else None,
              "kind_round6": json.loads(KIND_ROUND6.read_text()),
              "kind_atrium": json.loads(KIND_ATRIUM.read_text()) if KIND_ATRIUM.exists() else None,

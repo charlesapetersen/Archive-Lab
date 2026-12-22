@@ -566,6 +566,11 @@ footer p { font-size: 13px; }
     <div class="tbl"><table><thead><tr><th>Reader</th><th>Arm</th><th>NES %</th><th>Answered</th><th>Δ whole (points)</th><th>Δ whole, order-free (bowF1, 95% interval)</th><th>Failed / crops</th><th>Order edit (n)</th></tr></thead><tbody id="regions-rows"></tbody></table></div>
     <p class="note" id="regions-note"></p>
     <details><summary>LightOnOCR's table gap: formatting diagnostic</summary><p class="note" id="regions-markup"></p></details>
+    <details id="layout-reader-size" hidden><summary>Periodicals and Gemini 3.8 Flash</summary>
+      <p class="note">Each row pairs the same pages. The word score counts words regardless of their order. On the periodicals it preserves accents. The Gemini public samples contain three pages per stratum. The periodical intervals describe the pages of two titles.</p>
+      <div class="tbl"><table><thead><tr><th>Page group</th><th>Reader</th><th>Pages</th><th>Whole page word score</th><th>PP regions word score</th><th>Change in points (95% interval)</th></tr></thead><tbody id="layout-reader-size-rows"></tbody></table></div>
+      <p class="note"><a href="https://github.com/charlesapetersen/Archive-Lab/blob/main/ArchiveProcessor/segbench-results/layout-by-reader-size.md">Measurement card and full paired results</a></p>
+    </details>
   </section>
 
   <section class="panel" id="dewarp" hidden>
@@ -2128,6 +2133,23 @@ if (RG) {
   document.getElementById('regions-note').textContent = 'NES changes pair the same pages. The order-free column rescores the same stitched readings with NewsBench\'s bag-of-words F1, which ignores reading order (the 96\'s truth has none to score): what is left there is lost or added words, the rest of the NES change is order (W46.ocr-rescore-offline, bench-corpus/regions-orderfree-20261030.md). Order means use each arm\'s own matched-page subset, not paired samples; the 96\'s one-line truth has no order score. Active reading GPU-hours across all three arms and all 354 inputs, startup excluded: ' +
     Object.entries(RG.gpu_hours).map(([route, hours]) => route + ' ' + hours).join(', ') +
     '.' + (RG.gateway ? ' Gemini 3.7 Flash (Stanford gateway) read the 96 with ' + RG.gateway.arms_on_the_96.map(a => armNames[a]).join(', ') + (RG.gateway.arms_on_the_96.length < 3 ? ' only; its other arm was read on ' + RG.gateway.owner_pilot_pages.length + ' owner pilot pages alone (not in this table)' : '') + ', and ' + RG.gateway.public_pages.length + ' public pages, ' + (RG.gateway.public_per_stratum === 1 ? 'one' : RG.gateway.public_per_stratum) + ' a stratum: its L rows are ' + (RG.gateway.public_per_stratum === 1 ? 'single pages' : 'small samples') + ', not stratum results. Its crop arms read on all 96 are on the four charts above at an estimated price from its own tokens (' + RG.gateway.calls_new + ' settled calls, about $' + RG.gateway.item_spend_estimate.toFixed(2) + ').' : '') + ' Per-arm speed is unknown. The crop routes are on all four eligible OCR charts above, priced from their own 96-page tokens including caps; part 5 excludes them because they are absent from ocr-pages.csv. Qwen\'s whole baseline here uses auto KV, distinct from the fp8 KV chart baseline. Detail: segbench-results/' + RG.report + '.';
+}
+
+const layoutSize = DATA.layout_reader_size;
+if (layoutSize) {
+  const newRows = layoutSize.rows.filter(row => row.route === 'gemini3.8-flash' || row.group === 'L13' || row.group === 'E27');
+  const table = document.getElementById('layout-reader-size-rows');
+  const titles = {L13: 'L13 · Revista del Jardín Zoológico', E27: 'E27 · Album der Natuur'};
+  const points = value => (value > 0 ? '+' : '') + (100 * value).toFixed(1);
+  for (const row of newRows) {
+    const tr = table.insertRow();
+    const interval = row.delta;
+    for (const value of [titles[row.group] || row.group, row.reader, row.n, (100 * row.whole).toFixed(1),
+      (100 * row.regions).toFixed(1), points(interval.delta) + ' [' + points(interval.lo) + ', ' + points(interval.hi) + ']']) {
+      tr.insertCell().textContent = value;
+    }
+  }
+  document.getElementById('layout-reader-size').hidden = !newRows.length;
 }
 
 const DW = DATA.dewarp;

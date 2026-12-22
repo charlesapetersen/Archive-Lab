@@ -507,6 +507,10 @@ record:
   order-free bag-of-words F1, its order gap and the missed and added word rates, each arm paired with its own
   whole page; the regions table's order-free column. The 96's truth has no reading order, so the order-free loss is
   the one to quote there.
+- `layout-by-reader-size.json` (`corpus/layout_by_reader_size_score.py`, W46.layout-by-reader-size) adds
+  paired PP-DocLayoutV3 results on two periodical titles and Gemini 3.8 Flash on the 96 and small
+  public samples. The layout panel shows both arms' order-free scores. The four eligible OCR charts
+  show Gemini's exact owner-kind subsets at the region arm's settled prices.
 - `ocr-ppocrv6-hands.json` (`scripts/segbench/ocr_ppocrv6_hands.py report`, W46.ocr-ppocrv6-hands): kraken's port of
   PP-OCRv6 medium on kraken blla lines and on Apple Vision's line boxes, and Vision's own text of those lines, on the
   Mac's CPU, on the public L1-L3 (240 pages) and the owner's 18 hand and mixed pages of the 96 (`sets.owner_left_out`
