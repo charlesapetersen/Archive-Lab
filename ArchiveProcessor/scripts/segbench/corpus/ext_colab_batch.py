@@ -103,6 +103,15 @@ SPECIALIST_FALLBACK_GPU: dict[str, str] = {
     'honkoku-ocr': 'T4:high-mem',
 }
 
+# Short/pack candidate keys that refer to a canonical SCRIPT_SPECIALISTS key.
+SPECIALIST_KEY_ALIASES: dict[str, str] = {
+    'urdu-nastaliq': 'urdu-nastaliq-qwen3vl-2b',
+}
+
+
+def _canonical_candidate_key(key: str) -> str:
+    return SPECIALIST_KEY_ALIASES.get(key, key)
+
 _CLOUD_KEYS = ('gpt-', 'gemini', 'claude', 'hydrogen', 'sol', 'sonnet', 'opus', '27b', '35b', '26b')
 _CHALL_KEYS = ('chandra', 'olmocr', 'deepseek', 'xiaomi', 'dots.ocr', 'churro', 'qwen3.5-9b',
                'qwen3-vl-8b', 'glm-ocr', 'surya', 'unlimited-ocr', 'nemotron', 'infinity-parser')
@@ -324,11 +333,11 @@ def _load_inflight_pairs(cache_dir: Path = CACHE, colab_bin: Path = COLAB_JOB_BI
                                 and isinstance(candidates, list) and candidates
                                 and all(isinstance(c, str) and c for c in candidates)
                             ):
-                                pairs.update((s, c) for s in strata for c in candidates)
+                                pairs.update((s, _canonical_candidate_key(c)) for s in strata for c in candidates)
                                 continue
                             stratum, candidate = bd.get('stratum'), bd.get('candidate')
                             if isinstance(stratum, str) and stratum and isinstance(candidate, str) and candidate:
-                                pairs.add((stratum, candidate))
+                                pairs.add((stratum, _canonical_candidate_key(candidate)))
                                 continue
             # Fallback: infer from run_name + note
             text = f"{run_name} {job.get('note', '')}"

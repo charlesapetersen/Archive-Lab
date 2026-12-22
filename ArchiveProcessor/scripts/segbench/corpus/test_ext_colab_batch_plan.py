@@ -404,6 +404,29 @@ class ExtColabBatchPlanTests(unittest.TestCase):
             self.assertEqual(rc2, 0)
             self.assertEqual(json.loads(out2.getvalue())['applied'], [])
 
+    def test_load_inflight_pairs_canonicalizes_urdu_nastaliq_alias(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache = root / 'cache'
+            bdir = cache / 'W52.bench-lang-script-expand-b205-spec-urdu-n10-20261220'
+            bdir.mkdir(parents=True)
+            (bdir / 'batch.json').write_text(json.dumps({
+                'strata': {'N10': 40},
+                'candidates': ['urdu-nastaliq'],
+            }), encoding='utf-8')
+            colab_bin = root / 'colab-job'
+            colab_bin.write_text('#!/bin/sh\n', encoding='utf-8')
+            status = {
+                'running': [],
+                'queued': [{
+                    'argv': ['python3', 'colab_cli_run.py', 'run', 'b205-spec-urdu-n10-20261220'],
+                    'note': 'specialist r200 Urdu Nastaliq',
+                }],
+            }
+            with patch.object(ecb.subprocess, 'check_output', return_value=json.dumps(status)):
+                pairs = ecb._load_inflight_pairs(cache_dir=cache, colab_bin=colab_bin)
+            self.assertIn(('N10', 'urdu-nastaliq-qwen3vl-2b'), pairs)
+
 
 if __name__ == '__main__':
     unittest.main()
