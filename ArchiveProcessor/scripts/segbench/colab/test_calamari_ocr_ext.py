@@ -190,6 +190,54 @@ class TestCalamariOcrExt(unittest.TestCase):
             # Third non-pilot page must not have been written.
             self.assertFalse((out / "coptic-all-calamari" / "N50-p002.json").exists())
 
+    def test_run_candidate_ext_manifest_and_pilot3_schema(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            pack = Path(td) / "pack"
+            out = Path(td) / "out"
+            img_dir = pack / "images"
+            img_dir.mkdir(parents=True)
+
+            rows = []
+            for i, (st, pid) in enumerate([("N26", "coptic-scriptorium__p003"), ("N26", "coptic-scriptorium__p037"), ("N50", "vatlib-scam-clm359__0009r")]):
+                rel = f"images/{pid}.png"
+                raw_bytes = f"ext-img-{i}".encode("utf-8")
+                (pack / rel).write_bytes(raw_bytes)
+                rows.append(
+                    {
+                        "id": pid,
+                        "image": rel,
+                        "sha256": hashlib.sha256(raw_bytes).hexdigest(),
+                        "stratum": st,
+                    }
+                )
+            (pack / "ext_manifest.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+            (pack / "pilot3.jsonl").write_text("\n".join(json.dumps(r) for r in rows[1:]) + "\n", encoding="utf-8")
+
+            entry = {
+                "key": "coptic-all-calamari",
+                "model": "CopticScriptorium/OCR",
+                "ref": "05fc2691f3cf3e889b630bc63e3a5c24ced63a42",
+                "pilot_min_ok": 1,
+            }
+            rc = C.run_candidate(
+                entry,
+                pack,
+                out,
+                segment_fn=lambda im: [((0, 0, 100, 20), "crop0")],
+                predict_fn=lambda crops: ["ⲁⲃⲅ"],
+                image_loader=lambda p: p.name,
+            )
+            self.assertEqual(rc, 0)
+            status = json.loads((out / "coptic-all-calamari" / "status.json").read_text(encoding="utf-8"))
+            self.assertEqual(status["state"], "done")
+            self.assertEqual(status["counts"]["ok"], 3)
+            self.assertEqual(status["counts"]["pilot_passed"], 2)
+            rec = json.loads((out / "coptic-all-calamari" / "coptic-scriptorium__p037.json").read_text(encoding="utf-8"))
+            self.assertEqual(rec["slug"], "coptic-scriptorium__p037")
+            self.assertEqual(rec["page_id"], "coptic-scriptorium__p037")
+            self.assertEqual(rec["stratum"], "N26")
+            self.assertEqual(rec["raw"], "ⲁⲃⲅ")
+
 
 if __name__ == "__main__":
     unittest.main()

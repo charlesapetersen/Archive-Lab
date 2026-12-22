@@ -53,10 +53,23 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def page_id_for_row(row: dict[str, Any]) -> str:
+    if row.get("page_id"):
+        return str(row["page_id"])
+    return str(row["id"])
+
+
+def sha256_for_row(row: dict[str, Any]) -> str | None:
+    val = row.get("image_sha256") or row.get("sha256")
+    return str(val) if val else None
+
+
 def slug_for_row(row: dict[str, Any]) -> str:
     if row.get("slug"):
         return str(row["slug"])
-    return f"{row['stratum']}-{row['page_id']}"
+    if row.get("page_id"):
+        return f"{row['stratum']}-{row['page_id']}"
+    return str(row["id"])
 
 
 def verify_model_file(path: Path, expected_size: int, expected_git_sha1: str) -> None:
@@ -534,7 +547,7 @@ def run_candidate(
             continue
 
         img_path = pack_dir / row["image"]
-        expected_sha = row.get("image_sha256")
+        expected_sha = sha256_for_row(row)
         if expected_sha and sha256_file(img_path) != expected_sha:
             raise RuntimeError(f"Image SHA-256 mismatch for {slug}: {img_path}")
 
@@ -560,7 +573,7 @@ def run_candidate(
         rec: dict[str, Any] = {
             "slug": slug,
             "stratum": row["stratum"],
-            "page_id": row["page_id"],
+            "page_id": page_id_for_row(row),
             "status": status,
             "raw": raw,
             "seconds": elapsed,
