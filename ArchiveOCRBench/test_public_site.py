@@ -813,14 +813,14 @@ class PublicPageTests(unittest.TestCase):
         # Keep the generated page's interaction contract in step with the source template.
         for page in (self.global_html,):
             with self.subTest(page="global.html"):
-                self.assertIn("const MAP_W = 960, MAP_H = 440, WE_MAX_ZOOM = 36", page)
-                self.assertIn("newZoom = weClamp(newZoom, 1, 36)", page)
-                self.assertIn("targetZoom = weClamp(targetZoom, 1, 36)", page)
-                self.assertIn("weZoom.zoom >= 35.99", page)
+                self.assertIn("const MAP_W = 960, MAP_H = 440, WE_MAX_ZOOM = 120", page)
+                self.assertIn("newZoom = weClamp(newZoom, 1, WE_MAX_ZOOM)", page)
+                self.assertIn("targetZoom = weClamp(targetZoom, 1, WE_MAX_ZOOM)", page)
+                self.assertIn("weZoom.zoom >= WE_MAX_ZOOM - 0.01", page)
                 self.assertIn("WE_DOUBLE_ZOOM = 1.8", page)
                 self.assertIn('ev.shiftKey ? weZoom.zoom / WE_DOUBLE_ZOOM : weZoom.zoom * WE_DOUBLE_ZOOM', page)
                 self.assertIn('ev.key === "0"', page)
-                self.assertIn("up to 36×", page)
+                self.assertIn("up to 120×", page)
 
                 # Option A: short place-name labels only, zero leader lines.
                 self.assertIn("function syncPlaceLabels(svg, hubs, singles, px)", page)
@@ -838,7 +838,7 @@ class PublicPageTests(unittest.TestCase):
         page = self.global_html
         # Option A: segmented accuracy-ring place nodes + docked/slide Site Dossier.
         for needle in (
-            'id="we-map-stage" data-dossier-mode="docked" data-map-mode="hubs"',
+            'id="we-map-stage" data-dossier-mode="docked" data-map-mode="rosette"',
             'id="we-dossier"',
             '.we-map-stage[data-dossier-mode="slide"]',
             '.we-map-stage[data-dossier-mode="slide"].is-dossier-open .we-dossier',
