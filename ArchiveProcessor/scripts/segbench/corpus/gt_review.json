@@ -180,9 +180,10 @@
     "src_si.py": "9cad3ae5f015274a20d4ef7092c80769175de3a7679ce300beee6f6a58dfd8f1",
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n105_berlpap_late_roman_byzantine_ostraca.py": "c4d7b020980757ae0ae1def90a5647bb4474c3a279065a9c4ec1fcd3cbcd7280"
   },
-  "readme_sha256": "5e9028200f38d5a46b41db723f7dad2db62cab967076cccd2f040f89e9c1f789",
+  "readme_sha256": "b9a13a194b66ef22b8538b763f07bf382f9178589812c523c234348d1c6dbe35",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1603,6 +1604,15 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N105": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Duke Databank of Documentary Papyri (DDbDP) via papyri/idp.data (CC BY 3.0), paired with Staatliche Museen zu Berlin — Berliner Papyrusdatenbank (Berlpap) museum photographs",
+      "publisher_work": "https://berlpap.smb.museum/",
+      "review_evidence": "22 dated 3rd–7th century CE (201–695 CE, strictly n.Chr., 0_1000 era bucket) Late Roman & Byzantine documentary Greek ceramic ostraca (154 lines, 3,268 chars; 1,762–4,047 × 1,427–4,203 px original museum photographs; source-pairs.jsonl SHA-256 e9899b0203cce13378962fc5a9e9a12e7f2468dc582b84e0a509075cafbcecc4; gt.draw_digest 393208f5d454469aca23b9f9c001ecde6a5125c1cf896e432ad2386c989f521c) from Thebes/Diospolis/Memnoneia (17: Charax 8, Notos 2, Diospolis 3, Memnoneia 2, Charax/Notos/Nesoi 1, Nesoi 1), Arsinoites/Fayum (4: Philadelpheia 2, Aithiopon Chorion 1, Ibion Eikosipentaruron 1), and Egypt (1), held in Berlin. Extends the documentary Greek ostraca sequence after Hellenistic/Ptolemaic N93 (3rd–1st c. BCE) and Roman-period N97 (1st–2nd c. CE), strictly disjoint from all 231 existing TM IDs in manifest-ext-v1.jsonl. Deterministic Leiden stripping from DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0; papyri.info Anubis PoW gate untouched), NFC-normalized, >=80% Greek vs Latin, 0 PUA, >=100 chars, >=4 lines, zero LLM edits. Visual contact-sheet QC inspected all 27 candidates and excluded 5 extremely faint/illegible shards (tm77461, tm34718, tm32971, tm77469, tm77478). Pinned CHURRO-DS cbeaba69 audit (churro_audit_stream.py with --require-heldout-perceptual; 107 shards / 99,491 rows, peak RSS 2,997.33 MB): 0/99,491 SHA-256 hits, 0/87 passage hits, 0/51,480 heldout dev/test perceptual matches (0 borderline), 0/231 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated p_cair_zen_* metadata hits matching generic 'papyri'.",
+      "sha256": "393208f5d454469aca23b9f9c001ecde6a5125c1cf896e432ad2386c989f521c",
       "url_field": "reference_url"
     }
   }
