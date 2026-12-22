@@ -4534,3 +4534,7 @@ The [slice record](../../../execution-plans/items/W52.bench-expand-slices/202612
 covers pairing, source exposure, model eligibility and private preservation.
 The [pinned CHURRO audit](n111-slovenian-glavar-churro-audit.json) covers the draw.
 Reader scores are pending.
+
+### L77 — Early modern English petitions (1646–1674)
+
+Twenty original archive JPEGs from separate handwritten English welfare petitions. Civil War Petitions pairs the archive photographs with individually transcribed, project-manager-reviewed original-spelling text. The pinned publisher HTML identifies the archive and shelfmark and links its photograph directly. The extractor preserves surface spelling and punctuation and removes explicitly bracketed interior alphabetic expansions. Scans and ground truth remain sealed. The slice record documents reprint checks, CHURRO-DS results and precautions for specialist scores.

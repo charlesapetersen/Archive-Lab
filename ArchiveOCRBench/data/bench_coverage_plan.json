@@ -62,7 +62,7 @@
           "Oceania",
           "Africa"
         ],
-        "material_strategy": "Clean modern print is saturated (E1/E2/E3). L67 covers 20c everyday cursive. Remaining gaps include early modern blackletter, Middle English bookhand, Court Hand, Secretary and Round Hand.",
+        "material_strategy": "Clean modern print is saturated (E1/E2/E3). L67 covers 20c everyday cursive and L77 covers early modern petitions. Open slots include blackletter, Middle English bookhand, Court Hand and Round Hand.",
         "slots": [
           {
             "slot_id": "en-type-em-print",
@@ -207,13 +207,15 @@
             "slot_id": "en-hw-secretary-16c-17c",
             "title": "16c–17c Early Modern English Secretary & Italic hand",
             "modality": "handwriting",
-            "format_note": "letters & depositions",
+            "format_note": "petitions, letters & depositions",
             "script": "Latn",
             "period": "1520–1680",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L77"
+            ],
+            "status_hint": "covered",
             "lead": "Folger / Early Modern Manuscripts Online (EMMO) / Bess of Hardwick Letters",
-            "notes": "Core early modern English archival hand; completely missing from prior plan."
+            "notes": "L77 supplies 20 original archival English petition sides dated 1646–1674."
           },
           {
             "slot_id": "en-hw-17c-18c-roundhand",
@@ -6832,6 +6834,12 @@
       "country": "Slovenia",
       "slot_id": "t2-un-sl-hw-bohoric",
       "modality": "handwriting"
+    },
+    "L77": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-secretary-16c-17c"
     }
   },
   "updated_date": "2026-12-22"
