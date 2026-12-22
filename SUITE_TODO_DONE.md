@@ -25053,3 +25053,5 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
   <!-- /W52.bench-lang-script-expand-20261221-n106-n107 -->
 
 - 2026-12-21 — **W52.bench-expand-strata-europe-diaspora** slice staged 40 Finnish legal manuscript pages from the 1640s with a named scholarly transcription. Overlap verification, freezing and scoring remain pending. [Source and verification record](execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-europe-diaspora-n108-finnish-aitolahti.md).
+
+- 2026-12-22 — **W52.bench-expand-strata-americas-oceania** slice froze L76, the benchmark's first Muisca handwriting draw. Forty Tier 1 folio pairs passed the pinned metadata, passage and exact image checks and were checksum-verified in both private packs. The optional held-out perceptual comparison and OCR scoring remain pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-americas-oceania-muisca-vocabulario.md).

@@ -4471,3 +4471,16 @@ followed by the MediaWiki revision JSON receipts. It verifies each
 edition hash and revision-to-leaf association before staging the pairs.
 
 [Source and overlap record](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-europe-diaspora-n107-gaelic-journal.md).
+
+### L76 — Muisca and Spanish dictionary handwriting (18th-century copy)
+
+Forty individual folio sides from *Vocabulario Mosco, 1612* (Real Biblioteca II/2923),
+paired with the independently published Colección Mutis scholarly edition by Diana A.
+Giraldo and Diego F. Gómez. The archival copy dates to the eighteenth century. The
+reference preserves the historical Latin-script Muisca and Spanish on each folio.
+All images and reference text remain private.
+
+The [slice record](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-americas-oceania-muisca-vocabulario.md)
+documents pairing, source provenance, rights and the admission checks.
+
+[Pinned CHURRO-DS audit receipt](l76-muisca-vocabulario-churro-audit.json). The optional held-out perceptual comparison is pending.
