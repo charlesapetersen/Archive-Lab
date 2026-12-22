@@ -55545,6 +55545,74 @@ true,
 "report":"bench-corpus/ext-l66-helium-20261221.md"
 },
 {
+"stratum":"L67",
+"reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
+"setting":"Panel prompt (matched to GPT-6.2 Sol), low effort",
+"pages":40,
+"with_text":40,
+"nes":0.981521214535778,
+"nes_answered":0.981521214535778,
+"median_nes":0.9853931085982505,
+"word_f1":0.9698372310587752,
+"chrf":0.9489171731441524,
+"cer":0.018550093563103078,
+"nes_ci95":[
+0.9763314928303608,
+0.9854318764616565
+],
+"word_f1_ci95":[
+0.9630362054885304,
+0.9759317284914599
+],
+"chrf_ci95":[
+0.939063915032923,
+0.9576576355513648
+],
+"chars_read":25588,
+"truth_chars":25563,
+"terms_found":0,
+"terms":0,
+"target_script_pages":40,
+"status_counts":{
+"ok":40
+},
+"report":"bench-corpus/ext-l67-hydrogen-20261221.md"
+},
+{
+"stratum":"L67",
+"reader":"Gemini Helium (Low, Antigravity subscription)",
+"setting":"Panel prompt (matched to GPT-6.2 Sol), low effort",
+"pages":40,
+"with_text":40,
+"nes":0.9788300160242432,
+"nes_answered":0.9788300160242432,
+"median_nes":0.9842840375586854,
+"word_f1":0.9708109910967003,
+"chrf":0.9459695763874763,
+"cer":0.02122883008041652,
+"nes_ci95":[
+0.969422229826971,
+0.9856270271470441
+],
+"word_f1_ci95":[
+0.9636456015784759,
+0.9775202155187214
+],
+"chrf_ci95":[
+0.9307663213180353,
+0.9579997159100738
+],
+"chars_read":25592,
+"truth_chars":25563,
+"terms_found":0,
+"terms":0,
+"target_script_pages":40,
+"status_counts":{
+"ok":40
+},
+"report":"bench-corpus/ext-l67-helium-20261221.md"
+},
+{
 "stratum":"N10",
 "reader":"Apple Vision",
 "setting":"Automatic language (macOS 27.2.1)",
@@ -55834,6 +55902,34 @@ true,
 "ok":21
 },
 "report":"bench-corpus/ext-n101-helium-20261221.md"
+},
+{
+"stratum":"N101",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"vLLM, greedy, T4 Standard",
+"pages":21,
+"with_text":21,
+"nes":0.022351289681632712,
+"word_f1":0.0,
+"chars_read":104322,
+"truth_chars":13475,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.011987582210155813,
+0.03522227087846818
+],
+"word_f1_ci95":[
+0.0,
+0.0
+],
+"median_nes":0.008341810783316417,
+"cap_pages":9,
+"error_pages":0,
+"non_cap_nes":0.031487657853463115,
+"non_cap_word_f1":0.0,
+"wall_seconds":291.8,
+"report":"bench-corpus/ext-b213-paddle-n101-20261221.md"
 },
 {
 "stratum":"N11",
@@ -105831,7 +105927,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-verified",
 "gt_tier":"Tier 1",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"west_europe_americas",
 "region_label":"Western Europe & Americas",
 "era":"1900_present",
@@ -105853,17 +105949,53 @@ true,
 "lat":41.85003,
 "x":270.33,
 "y":121.55,
-"best_cloud":null,
+"best_cloud":{
+"nes":98.15,
+"reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":98.15,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"answered"
+},
 "best_local":null,
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
-"cloud":[],
+"cloud":[
+{
+"nes":97.88,
+"reader":"Gemini Helium (Low, Antigravity subscription)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":97.88,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"answered"
+},
+{
+"nes":98.15,
+"reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":98.15,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"answered"
+}
+],
 "local":[]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"awaiting_local",
 "note":"Forty pages of Philip George\u2019s Chicago Ethnic Arts Project fieldnotes with independently reviewed Library of Congress By the People transcriptions.",
 "source_links":[
 {
@@ -128592,7 +128724,12 @@ true,
 "completion":1.0,
 "metric":"answered"
 },
-"best_local":null,
+"best_local":{
+"nes":2.24,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
@@ -128622,10 +128759,17 @@ true,
 "metric":"answered"
 }
 ],
-"local":[]
+"local":[
+{
+"nes":2.24,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null
+}
+]
 },
 "parent_stratum":null,
-"cloud_local_gap":null,
+"cloud_local_gap":10.93,
 "verdict":"both_struggle",
 "note":"Twenty-one dated 4th\u20135th century CE (302\u2013492 CE, 0\u20131000 CE) Late Antique documentary Greek papyri (431 lines, 16,116 chars; 1,921\u20138,057 \u00d7 2,521\u20138,572 px full-res museum photographs from Hermupolis, Philadelpheia, Arsinoiton Polis, Ptolemais Euergetis, Karanis, Antinoupolis, and Askalon) from Staatliche Museen zu Berlin \u2014 Berliner Papyrusdatenbank (Berlpap) paired with DDbDP EpiDoc XML transcriptions (papyri/idp.data, CC BY 3.0) using deterministic Leiden stripping. Bridges the chronological gap between Roman-period Greek papyri (N99, 47\u2013315 CE) and Byzantine Greek papyri (N96, 6th\u20137th c. CE), strictly disjoint from Pre-0 BCE Greek papyri (N57, N84), Greek ostraca (N93, N97), Roman Latin papyri (N90), and Byzantine Greek codex (N73). Clean of CHURRO-DS cbeaba69 (0/99,491 SHA-256, 0/633 passage, 0/49,140 heldout perceptual matches, 0 borderline).",
 "source_links":[
@@ -129793,7 +129937,7 @@ true,
 "open_ready":19,
 "cloud_leads":52,
 "both_struggle":46,
-"awaiting_local":4,
+"awaiting_local":5,
 "awaiting_cloud":0
 }
 },
@@ -129846,10 +129990,10 @@ true,
 "live_strata":175,
 "base_strata":15,
 "ext_strata":160,
-"gemini_scored":159,
+"gemini_scored":160,
 "codex_sol_scored":52,
 "claude_scored":0,
-"local_any_scored":150
+"local_any_scored":151
 },
 "tier1":{
 "summary":{
@@ -130239,22 +130383,22 @@ true,
 "script":"Latn",
 "period":"1910\u20131980",
 "status":"covered",
-"saturated":false,
+"saturated":true,
 "hard_flag":false,
 "strata":[
 {
 "stratum":"L67",
 "origin":"ext",
 "pages":40,
-"gemini_nes":null,
+"gemini_nes":0.9788,
 "codex_sol_nes":null,
 "claude_nes":null,
 "local_readers":0,
-"best_cloud_nes":null,
-"best_cloud_reader":null,
+"best_cloud_nes":0.9815,
+"best_cloud_reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
 "best_local_nes":null,
 "best_local_reader":null,
-"verdict":"frozen_unscored"
+"verdict":"awaiting_local"
 }
 ],
 "lead":"LoC By the People / Smithsonian Transcription Center / Zooniverse",
@@ -130263,10 +130407,10 @@ true,
 ],
 "strata_count":13,
 "pages_total":654,
-"gemini_scored":12,
+"gemini_scored":13,
 "codex_sol_scored":11,
 "claude_scored":0,
-"cloud_scored":12,
+"cloud_scored":13,
 "local_scored":11,
 "best_gemini_nes":0.9975,
 "best_cloud_nes":0.9985,
@@ -136888,10 +137032,10 @@ true,
 "covered_via":"tier1",
 "strata_count":13,
 "pages_total":654,
-"gemini_scored":12,
+"gemini_scored":13,
 "codex_sol_scored":11,
 "claude_scored":0,
-"cloud_scored":12,
+"cloud_scored":13,
 "local_scored":11,
 "best_cloud_nes":0.9985,
 "best_local_nes":0.9688
