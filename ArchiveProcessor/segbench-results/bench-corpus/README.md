@@ -4484,3 +4484,9 @@ The [slice record](../../../execution-plans/items/W52.bench-expand-slices/202612
 documents pairing, source provenance, rights and the admission checks.
 
 [Pinned CHURRO-DS audit receipt](l76-muisca-vocabulario-churro-audit.json). The optional held-out perceptual comparison is pending.
+
+### L75 — Early modern Dutch archival correspondence (1662–1672)
+
+Twenty full-resolution publisher JPEGs from separate Gekaapte Brieven letters. The Dutch Language Institute's Gekaapte Brieven v1.0 edition contains diplomatic TEI from Nicoline van der Sijs's Meertens Institute project, with volunteer transcription and expert correction. Level-0 scan identities pair the published TEI pages and full-resolution images. The extractor preserves published surface text and line breaks and omits explicitly marked editorial expansions. Tier 1 external human ground truth. The TEI release prohibits redistribution. Both images and references stay in the private sealed pack. Exclude specialist models trained on the Dutch Prize Papers.
+
+Reproduction: run `l75_nl_gekaapte_brieven.py` against the pinned publisher ZIP and scan receipts. See the [source and overlap audit](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-depth-l75-gekaapte.md).

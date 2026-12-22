@@ -76,6 +76,7 @@
     "l70_south_australia_1879.py": "8dee81f1232775ec2a115b894b39bb0a1b24d286d1d8f07f52835c606fb5c11f",
     "l72_haiti_leger_1907.py": "9f61fba21eeabfc1c6904a4bf6db51b26a6f55cb3c5d85b7d69ed79fee428ed6",
     "l74_papiamentu_jansen_1945.py": "76267ff734e3aaf731472eec156a0d006cd26165f713185dc84b88d3ca64c428",
+    "l75_nl_gekaapte_brieven.py": "858cce9868efe38d713160de02e421fdbb3f48ee8c617a2966d5b1478ec8b400",
     "l76_muisca_vocabulario.py": "55db6dbde6f0b4ec1fd2ce91fabbac006d43066bc18051f416c5394f99d1cf07",
     "layout_by_reader_size.py": "b361ffc97251bfb3750ec815f5ebb8a14b2b2f67df2e20b8be8b5b479201d316",
     "layout_by_reader_size_cloud.py": "c7e2fffb20065eb7ce1e28fdca6c5043353bdbb809cf73f46306a2ced7efe8e5",
@@ -192,7 +193,7 @@
     "n107_gaelic_journal.py": "8fde4de9e2e0cf8568df32191320f0d1cb0f3b8850028629dc938a03001b1d67",
     "n108_fi_aitolahti.py": "e6eacb053cf7770077e00a04d05297329387575882981608a720d937eed65a41"
   },
-  "readme_sha256": "852ff1cce62b9f83e4a4d2181fe03e089813686b68b88f7b90f395a4cab73422",
+  "readme_sha256": "bdd53750f61b399cdc5525e41e4ed500c3b854b1196667d04605547628ba42c2",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1664,6 +1665,15 @@
       "publisher_work": "https://wikisource.org/wiki/Irisleabhar_na_Gaedhilge",
       "review_evidence": "Twenty single-reader proofread (level 3, Jimregan) Wikisource leaves from the Dublin Gaelic Journal (1882–1895), matched to the two pinned Wikimedia scan files using the exact title, leaf number and revision ID. Body markup removed deterministically. Published text preserves printed dotted lenition and Tironian et. Running matter and the digitizer watermark are outside the reference. The Royal Irish Academy edition uses h-lenition and is an independent text mirror. No Level-4 references in this draw. See the slice audit. Pinned CHURRO-DS cbeaba69 audit found zero image, passage, held-out perceptual or manifest duplicates (107 shards, 99,491 images, 2,912 anchors and 46,800 held-out comparisons).",
       "sha256": "e2a46979b2a77dd5f3ec3e6d0acba7917b7626e55bd4a7285f62b205aed425ba",
+      "url_field": "reference_url"
+    },
+    "L75": {
+      "gt_origin": "external-human-verified",
+      "host": "gekaaptebrieven.ivdnt.org",
+      "publisher": "Dutch Language Institute (INT), Gekaapte Brieven v1.0; Meertens Institute project led by Nicoline van der Sijs",
+      "publisher_work": "https://hdl.handle.net/10032/tm-a3-f7",
+      "review_evidence": "20 Dutch manuscript pages from 20 letters (1662–1672; 527 lines, 23,349 characters). The INT credits document diplomatic volunteer transcription and correction. The project lead describes a separate expert correction group. The pinned original ZIP provides page-specific TEI sourceID; each original INT JPEG matches its delivered scan ID and receipt digest. Extraction retains published surface words, line breaks and punctuation and omits explicitly tagged expansions. Comparison passed the Brieven als Buit inventory and Brieven als Buit-2 passage screen. The CHURRO-DS audit and specialist exclusions are documented in the Gekaapte Brieven slice note.",
+      "sha256": "135b95234e121f359038a02273077ebb296218b3ae8a8605cdb6b69576a037ba",
       "url_field": "reference_url"
     }
   }

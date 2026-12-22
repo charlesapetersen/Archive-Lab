@@ -2557,7 +2557,7 @@
           "Africa",
           "South America"
         ],
-        "material_strategy": "Modern/19c Dutch print and two colonial handwriting corpora (Gold Coast + Dutch Caribbean) are already frozen. Optional 17c–18c Dutch Gothic/blackletter print completes Tier 1.a.",
+        "material_strategy": "Dutch science print, Gold Coast and Caribbean manuscripts, and seventeenth-century correspondence are covered. Fill the remaining newspaper, blackletter and distinct handwriting slots.",
         "slots": [
           {
             "slot_id": "nl-type-19c",
@@ -2644,10 +2644,12 @@
             "format_note": "archival manuscript",
             "script": "Latn",
             "period": "1550–1700",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L75"
+            ],
+            "status_hint": "covered",
             "lead": "Nationaal Archief (GLOBALISE / IJsberg) / Zenodo Dutch HTR",
-            "notes": "Famously difficult 17c Dutch secretary/gothic cursive used in domestic Staten and VOC records."
+            "notes": "L75 supplies 20 dated 1662–1672 Dutch Prize Papers letters with INT diplomatic TEI."
           },
           {
             "slot_id": "nl-hw-18c-19c-domestic",
@@ -6779,6 +6781,12 @@
       "script": "Latn",
       "region": "Europe",
       "country": "Ireland"
+    },
+    "L75": {
+      "tier": "1.a",
+      "language_id": "nl",
+      "language_name": "Dutch",
+      "slot_id": "nl-hw-16c-17c-oudschrift"
     }
   },
   "updated_date": "2026-12-22"

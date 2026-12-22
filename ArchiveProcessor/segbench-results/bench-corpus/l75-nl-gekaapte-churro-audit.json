@@ -1,0 +1,61 @@
+{
+  "stratum": "L75",
+  "draw_sha256": "5cbe567f836a44fcd68865faf745cf6bd4e527b74f5b22cb250c0396131e60ed",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 910,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 0,
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 10,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "test-00000-of-00003.parquet",
+      230,
+      "nl-hana_hca30-226-1_3_2_0013",
+      "borderline",
+      6,
+      60,
+      0.8342
+    ]
+  ],
+  "peak_rss_mb": 3248.98,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "dutch_language_records": 6278,
+  "frozen_draw_sha256": "135b95234e121f359038a02273077ebb296218b3ae8a8605cdb6b69576a037ba",
+  "heldout_borderline_disposition": {
+    "dataset_id": "bible",
+    "example_id": "bible/20_ucb13026_1v_iudices",
+    "language": "Latin",
+    "basis": "Distinct Latin Bible witness. The 256-bit distance (60) and interior correlation (0.8342) are far outside the confirmed-match thresholds."
+  }
+}
