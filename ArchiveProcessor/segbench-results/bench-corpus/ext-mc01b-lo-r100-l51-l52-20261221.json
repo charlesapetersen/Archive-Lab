@@ -1,0 +1,96 @@
+{
+  "report": "bench-corpus/ext-mc01b-lo-r100-l51-l52-20261221.md",
+  "pack_name": "mc01b-lo-r100-20261221",
+  "candidate": "lightonocr3-4b",
+  "model": "lightonai/LightOnOCR-3-4B",
+  "revision": "b71010f095dc3735de7ee6b9969bff8f8f50b39a",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab L4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "input_manifest_sha256": "463142a84221c532b99962510b9b2c8e79789e0bc74437d73e14fb6b87135a48",
+  "timing": {
+    "pages": 61,
+    "load_seconds": 346.7,
+    "wall_seconds": 519.32,
+    "counts": {
+      "ok": 61
+    },
+    "partial_pack": "full"
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "L51",
+      "reader": "LightOnOCR-3-4B (Colab L4)",
+      "setting": "vllm-greedy-8k",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.9794215337093789,
+      "word_f1": 0.9085450858643733,
+      "chars_read": 45045,
+      "truth_chars": 45019,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9765812260923393,
+        0.9818635637389634
+      ],
+      "word_f1_ci95": [
+        0.8972320729228367,
+        0.9184383646069847
+      ],
+      "median_nes": 0.9821551132463967,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9794215337093789,
+      "non_cap_word_f1": 0.9085450858643733,
+      "wall_seconds": 150.32,
+      "report": "bench-corpus/ext-mc01b-lo-r100-l51-l52-20261221.md"
+    },
+    {
+      "stratum": "L52",
+      "reader": "LightOnOCR-3-4B (Colab L4)",
+      "setting": "vllm-greedy-8k",
+      "pages": 21,
+      "with_text": 21,
+      "nes": 0.9352641889338229,
+      "word_f1": 0.9357621618100553,
+      "chars_read": 6454,
+      "truth_chars": 6089,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9161514792672898,
+        0.9538184366175674
+      ],
+      "word_f1_ci95": [
+        0.9211474503954569,
+        0.9495573829552103
+      ],
+      "median_nes": 0.9265822784810127,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9352641889338229,
+      "non_cap_word_f1": 0.9357621618100553,
+      "wall_seconds": 369.0,
+      "report": "bench-corpus/ext-mc01b-lo-r100-l51-l52-20261221.md"
+    }
+  ]
+}
