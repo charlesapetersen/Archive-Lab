@@ -4503,3 +4503,14 @@ TrOCR models until a title-level training inventory rules out this witness.
 The [slice record](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-europe-diaspora-n108-finnish-aitolahti.md)
 documents the edition, page selection and eligibility for scoring. The
 [pinned CHURRO-DS receipt](n108-finnish-aitolahti-churro-audit.json) covers the frozen draw.
+
+
+## N109 — Coptic documentary pottery letters, seventh–eighth centuries CE
+
+Twenty-five individual Western Theban pottery objects from Anne Boud’hors’s
+2017 scholarly edition. Each native photo is paired with its numbered
+original-script edition block. The builder applies deterministic Leiden
+normalization and retains Coptic Unicode. See the
+[staging evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-ancient-gurna-stage.md)
+and [pinned CHURRO audit](n109-gurna-coptic-churro-audit.json). The private copies are checksum-verified.
+Reader scores are pending.

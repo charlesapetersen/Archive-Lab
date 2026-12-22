@@ -30,7 +30,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 | Portuguese | Latn | 4/8 | 16c–18c monolingual Portuguese printed book (long-s, archaic orthography); 13c–15c Medieval Portuguese Gothic documentary/chronicle hand; 18c–19c European Portuguese correspondence & archival cursive; 20c Lusophone everyday cursive (letters & notebooks) |
 | Dutch | Latn | 4/9 | 17c–18c Dutch blackletter/gothic print; 19c–early 20c Dutch multi-column newspaper; 14c–15c Middle Dutch Littera cursiva / Bastarda manuscript; 18c–19c domestic Dutch Franse hand correspondence & diaries; 20c everyday Dutch cursive letters & notebooks |
 
-## Tier 1.b — Secondary Scholarly Traditions (21 languages · 29/108 slots covered)
+## Tier 1.b — Secondary Scholarly Traditions (21 languages · 30/108 slots covered)
 
 | Language | Subgroup | Scripts | Covered / Total Slots | Open Gaps |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 | Swedish | recommended_scholarly | Latn | 2/5 | 17c–18c Swedish nystil / Gothic cursive (tysk stil) parish & court MSS; 19c Swedish cursive correspondence, diaries & emigration letters; 20c Swedish everyday cursive notebooks & letters |
 | Danish | recommended_scholarly | Latn | 2/5 | 18c–19c Danish Fraktur printed book or newspaper; 19c Danish correspondence, diaries & transition to Latin cursive; 20c Danish everyday cursive letters & notebooks |
 | Classical Ethiopic (Ge'ez) / Amharic | recommended_scholarly | Ethi | 2/5 | 20c Amharic printed book; 14c–16c Early/medieval Ge'ez parchment codex (Gunda Gunde / early hand); 19c–early 20c Amharic royal, diplomatic & archival paper letters/decrees |
-| Coptic | recommended_scholarly | Copt | 2/4 | 6c–9c CE Coptic documentary papyri/ostraca (cursive deeds & letters); 13c–19c Bohairic Coptic paper manuscript (non-scriptural / bilingual) |
+| Coptic | recommended_scholarly | Copt | 3/4 | 13c–19c Bohairic Coptic paper manuscript (non-scriptural / bilingual) |
 | Thai | recommended_scholarly | Thai | 1/5 | 19c–20c Thai handwritten manuscript/folding book (samut thai); Early–mid 20c Thai newspaper/periodical; Pre-modern Khom Thai (or Tai Tham / Lanna) scholarly manuscript; 20c modern Thai handwritten letters & administrative drafts |
 
 ## Tier 2 — World's 40 Largest Languages & UN National Languages

@@ -4249,7 +4249,7 @@
         "regions": [
           "North Africa"
         ],
-        "material_strategy": "Both Type (N26, caveat retained) and Handwriting (N50) are covered for Sahidic Coptic. Complete for Jan 15.",
+        "material_strategy": "Coptic print (N26), Sahidic literary parchment (N50), and documentary pottery handwriting (N109) are covered. Bohairic paper handwriting remains open.",
         "slots": [
           {
             "slot_id": "cop-type-print",
@@ -4286,10 +4286,12 @@
             "format_note": "papyrus / ostracon",
             "script": "Copt",
             "period": "550–850 CE",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N109"
+            ],
+            "status_hint": "covered",
             "lead": "Papyri.info / ÖNB / Bodleian / Brussels Coptic Database",
-            "notes": "Cursive documentary Coptic distinct from formal Sahidic parchment bookhand (N50)."
+            "notes": "N109 contains 25 original-script Coptic letters on seventh- and eighth-century pottery."
           },
           {
             "slot_id": "cop-hw-bohairic-paper",
@@ -4304,7 +4306,7 @@
             "notes": "Distinct Bohairic dialect and later paper hand (often with parallel Arabic)."
           }
         ],
-        "headroom_note": "Both print (N26 0.799) and parchment MS (N50 0.781) are covered!"
+        "headroom_note": "Print and literary parchment have scores. Documentary pottery awaits scoring."
       },
       {
         "id": "th",
@@ -6799,6 +6801,12 @@
       "country": "Finland",
       "slot_id": "t2-un-fi-hw-early-modern",
       "modality": "handwriting"
+    },
+    "N109": {
+      "tier": "1.b",
+      "language_id": "cop",
+      "language_name": "Coptic",
+      "slot_id": "cop-hw-doc-papyri"
     }
   },
   "updated_date": "2026-12-22"

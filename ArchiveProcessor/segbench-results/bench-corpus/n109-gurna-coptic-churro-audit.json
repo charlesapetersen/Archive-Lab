@@ -1,0 +1,66 @@
+{
+  "stratum": "N109",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 94,
+  "anchor_len": 20,
+  "anchor_stride": 10,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 3,
+  "text_identifier_samples": [
+    [
+      "train-00028-of-00101",
+      "salamanca",
+      "salamanca/W0011_page411"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_373"
+    ],
+    [
+      "train-00043-of-00101",
+      "laliberte",
+      "laliberte/train_5081"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 300,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 58500,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 3050.77,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 20-char passage anchors (stride 10).",
+  "coptic_language_records": 0,
+  "script_regex_records": 0,
+  "candidate_draw_sha256": "3e3b70f32a360ac068e7428d2cbc7db871895b472ba3ff2ad7c03981886a6e7b",
+  "draw_sha256": "db45d68a90c286b289b41bcfdfcf6a1f159a6c1a8f713410c0e670d14dfd7563"
+}
