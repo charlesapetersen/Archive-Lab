@@ -93,6 +93,7 @@ def collect(root, jobs, weights, out, args, config):
     settings = {
         "panel": config["panel"], "weights": WEIGHTS_SHA256, "blla": hashlib.sha256(blla).hexdigest(),
         "kraken": dist.version, "revision": revision, "torch": torch.__version__,
+        "transformers": metadata.version("transformers"), "safetensors": metadata.version("safetensors"),
         "device": args.device, "batch_size": 32, "precision": "32-true",
         "gpu": torch.cuda.get_device_name(0) if args.device == "cuda" else None,
         "jobs": {row["id"]: row["sha256"] for row in jobs},

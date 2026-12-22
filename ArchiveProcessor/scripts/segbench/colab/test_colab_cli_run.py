@@ -1173,6 +1173,30 @@ elif cmd == "exec":
             mock_pip.assert_called_once()
             self.assertEqual(mock_pip.call_args[0][0][-1], "mineru-vl-utils")
 
+    def test_kraken_runner_installs_compatible_dependencies_in_its_own_environment(self) -> None:
+        import run_pack_remote
+
+        pack = self.dest / "packs" / "kraken"
+        pack.mkdir(parents=True)
+        runner = pack / "kraken_ocr_run.py"
+        runner.touch()
+        environment = self.dest / "venv"
+        environment.mkdir()
+        interpreter = str(environment / "bin/python")
+        results = self.dest / "results" / "kraken"
+        with patch.object(run_pack_remote, "KRAKEN_ENVIRONMENT", environment), \
+             patch.object(run_pack_remote.subprocess, "check_call") as install, \
+             patch.object(run_pack_remote, "_run_logged_runner") as run:
+            run_pack_remote.run_kraken_ocr_pack(pack, results)
+            commands = [call.args[0] for call in install.call_args_list]
+            self.assertIn("--system-site-packages", commands[0])
+            self.assertEqual([command[0] for command in commands[1:]], [interpreter, interpreter])
+            self.assertEqual(commands[-1][-2:], ["transformers==5.20.1", "safetensors==0.8.0"])
+            run.assert_called_once_with(runner, pack, results, "kraken-ocr", python=interpreter)
+            install.reset_mock()
+            run_pack_remote.run_kraken_ocr_pack(pack, results)
+            install.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -29,6 +29,7 @@ from typing import Any
 DRIVE_ROOT = Path(os.environ.get("DRIVE_ROOT", "/content/drive/MyDrive/ArchiveSuite-Colab"))
 PACK_NAME = os.environ.get("PACK_NAME", "").strip()
 VLLM_VERSION = os.environ.get("VLLM_VERSION", "0.31.0")
+KRAKEN_ENVIRONMENT = Path("/content/venvs/kraken-3e6893a-transformers-5.20.1")
 DEFAULT_NOTE_LINK_VLM_V2_PIP = (
     "transformers==5.24.0",
     "peft==0.21.2",
@@ -298,12 +299,12 @@ def validate_vllm_ocr_ext_pack(pack_dir: Path) -> dict[str, Any]:
     }
 
 
-def _run_logged_runner(runner: Path, pack_dir: Path, res_dir: Path, mode: str) -> None:
+def _run_logged_runner(runner: Path, pack_dir: Path, res_dir: Path, mode: str, *, python: str | None = None) -> None:
     """Run a self-contained pack runner, streaming output to Colab stdout and `runner.log`."""
     res_dir.mkdir(parents=True, exist_ok=True)
     log_path = res_dir / "runner.log"
     tail: list[str] = []
-    cmd = [sys.executable, "-u", str(runner), "--pack", str(pack_dir), "--out", str(res_dir)]
+    cmd = [python or sys.executable, "-u", str(runner), "--pack", str(pack_dir), "--out", str(res_dir)]
     with log_path.open("w", encoding="utf-8") as log_fh:
         proc = subprocess.Popen(
             cmd,
@@ -406,8 +407,19 @@ def run_kraken_ocr_pack(pack_dir: Path, res_dir: Path) -> None:
     if not runner.is_file():
         raise RuntimeError(f"Missing kraken_ocr_run.py in {pack_dir}")
     revision = "3e6893a0d5eb06273494bfcdb9d3cac6159e0611"
-    _ensure_pip([f"kraken @ git+https://github.com/mittagessen/kraken@{revision}"])
-    _run_logged_runner(runner, pack_dir, res_dir, "kraken-ocr")
+    environment = KRAKEN_ENVIRONMENT
+    interpreter = str(environment / "bin/python")
+    ready = environment / "ready"
+    if not ready.is_file():
+        # Keep Colab's CUDA torch available without changing the shared notebook environment.
+        subprocess.check_call([sys.executable, "-m", "venv", "--system-site-packages", str(environment)])
+        pip = [interpreter, "-m", "pip", "install", "-q"]
+        subprocess.check_call([*pip, f"kraken @ git+https://github.com/mittagessen/kraken@{revision}"])
+        # The measured Mac stack uses safetensors 0.8.0. Kraken's declared 0.7 pin otherwise
+        # leaves Transformers unable to import while the BLLA loader reads the model.
+        subprocess.check_call([*pip, "transformers==5.20.1", "safetensors==0.8.0"])
+        ready.touch()
+    _run_logged_runner(runner, pack_dir, res_dir, "kraken-ocr", python=interpreter)
 
 
 def run_vllm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
