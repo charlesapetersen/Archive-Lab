@@ -53630,6 +53630,34 @@ true,
 "report":"bench-corpus/ext-l19-helium-20261220.md"
 },
 {
+"stratum":"L19",
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"setting":"vllm-greedy-8192",
+"pages":40,
+"with_text":40,
+"nes":0.1630641505241474,
+"word_f1":0.15483404101303616,
+"chars_read":323774,
+"truth_chars":27209,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.12512090848828283,
+0.2002903473198976
+],
+"word_f1_ci95":[
+0.11680665871795926,
+0.19216886323328522
+],
+"median_nes":0.24511446119486324,
+"cap_pages":18,
+"error_pages":0,
+"non_cap_nes":0.2723165082309262,
+"non_cap_word_f1":0.24883740830507287,
+"wall_seconds":534.15,
+"report":"bench-corpus/ext-mc33-paddle-r400-20261220-l19-l58-n11.md"
+},
+{
 "stratum":"L20",
 "reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
 "setting":"Mauritian Creole + French footnote print prompt (matching manifest convention), low effort",
@@ -57663,6 +57691,34 @@ true,
 "report":"bench-corpus/ext-b186b-ov-l58-n93-20261220.md"
 },
 {
+"stratum":"L58",
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"setting":"vllm-greedy-8192",
+"pages":40,
+"with_text":40,
+"nes":0.5805297832539982,
+"word_f1":0.2555202875344672,
+"chars_read":28093,
+"truth_chars":21245,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.5428974541495326,
+0.6067043108880322
+],
+"word_f1_ci95":[
+0.2304043191882965,
+0.2785618594361239
+],
+"median_nes":0.6018099547511313,
+"cap_pages":1,
+"error_pages":0,
+"non_cap_nes":0.5953692517913972,
+"non_cap_word_f1":0.2620720897789407,
+"wall_seconds":111.46,
+"report":"bench-corpus/ext-mc33-paddle-r400-20261220-l19-l58-n11.md"
+},
+{
 "stratum":"L59",
 "reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
 "setting":"Panel prompt (matched to GPT-6.2 Sol), low effort",
@@ -59418,6 +59474,34 @@ true,
 0.7905986621488245
 ],
 "looped_capped":0
+},
+{
+"stratum":"N11",
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"setting":"vllm-greedy-8192",
+"pages":40,
+"with_text":40,
+"nes":0.9106999469841321,
+"word_f1":0.7699178139021364,
+"chars_read":25741,
+"truth_chars":26201,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.901295297355164,
+0.9194091470917731
+],
+"word_f1_ci95":[
+0.7493389537697082,
+0.7889301845157
+],
+"median_nes":0.9157894736842105,
+"cap_pages":0,
+"error_pages":0,
+"non_cap_nes":0.9106999469841321,
+"non_cap_word_f1":0.7699178139021364,
+"wall_seconds":202.95,
+"report":"bench-corpus/ext-mc33-paddle-r400-20261220-l19-l58-n11.md"
 },
 {
 "stratum":"N11",
@@ -100278,7 +100362,18 @@ true,
 "completion":1.0,
 "metric":"strict"
 },
-"best_local":null,
+"best_local":{
+"nes":16.31,
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":16.31,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
@@ -100320,11 +100415,24 @@ true,
 "metric":"strict"
 }
 ],
-"local":[]
+"local":[
+{
+"nes":16.31,
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":16.31,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
-"cloud_local_gap":null,
-"verdict":"awaiting_local",
+"cloud_local_gap":58.72,
+"verdict":"cloud_leads",
 "note":"Forty pages of David Livingstone\u2019s field diary, written in Bambarre, now Kabambare. The Livingstone Online reference covers handwriting written over printed paper.",
 "source_links":[
 {
@@ -108540,11 +108648,11 @@ true,
 "metric":"strict"
 },
 "best_local":{
-"nes":54.05,
-"reader":"OvisOCR3 (Colab T4)",
+"nes":58.05,
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
 "scope":"stratum",
 "parent_stratum":null,
-"nes_strict":54.05,
+"nes_strict":58.05,
 "answered_pages":40,
 "refused_pages":0,
 "pages_scored":40,
@@ -108603,11 +108711,23 @@ true,
 "pages_scored":40,
 "completion":1.0,
 "metric":"strict"
+},
+{
+"nes":58.05,
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":58.05,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
 }
 ]
 },
 "parent_stratum":null,
-"cloud_local_gap":29.19,
+"cloud_local_gap":25.19,
 "verdict":"cloud_leads",
 "note":"Forty manuscript pages in several hands from Archives nationales M//451 dossier XV (de Larrard family marriage records, 1688\u20131741), with publisher-aligned HisMoDoc ALTO v4 transcriptions (Licence Ouverte / Etalab 2.0). Track 2 depth stratum filling fr-hw-early-modern.",
 "source_links":[
@@ -117820,6 +117940,18 @@ true,
 "scope":"stratum",
 "parent_stratum":null,
 "nes_strict":89.28,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
+{
+"nes":91.07,
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":91.07,
 "answered_pages":40,
 "refused_pages":0,
 "pages_scored":40,
@@ -141536,9 +141668,9 @@ true,
 "total_pages":6927,
 "local_ready":61,
 "open_ready":19,
-"cloud_leads":53,
+"cloud_leads":54,
 "both_struggle":47,
-"awaiting_local":5,
+"awaiting_local":4,
 "awaiting_cloud":0
 }
 },
@@ -141594,7 +141726,7 @@ true,
 "gemini_scored":163,
 "codex_sol_scored":51,
 "claude_scored":0,
-"local_any_scored":159
+"local_any_scored":160
 },
 "tier1":{
 "summary":{
@@ -141823,12 +141955,12 @@ true,
 "gemini_nes":0.7204,
 "codex_sol_nes":0.6554,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":0.7503,
 "best_cloud_reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"awaiting_local"
+"best_local_nes":0.1631,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"verdict":"cloud_leads"
 },
 {
 "stratum":"L21",
@@ -142012,7 +142144,7 @@ true,
 "codex_sol_scored":11,
 "claude_scored":0,
 "cloud_scored":13,
-"local_scored":12,
+"local_scored":13,
 "best_gemini_nes":0.9975,
 "best_cloud_nes":0.9985,
 "best_local_nes":0.9688
@@ -142474,11 +142606,11 @@ true,
 "gemini_nes":0.8324,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.8324,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
-"best_local_nes":0.5405,
-"best_local_reader":"OvisOCR3 (Colab T4)",
+"best_local_nes":0.5805,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
 "verdict":"cloud_leads"
 }
 ],
@@ -145397,7 +145529,7 @@ true,
 "gemini_nes":0.984,
 "codex_sol_nes":0.9775,
 "claude_nes":null,
-"local_readers":7,
+"local_readers":8,
 "best_cloud_nes":0.984,
 "best_cloud_reader":"Gemini Helium (Low, Antigravity subscription)",
 "best_local_nes":0.911,
@@ -148799,7 +148931,7 @@ true,
 "codex_sol_scored":11,
 "claude_scored":0,
 "cloud_scored":13,
-"local_scored":12,
+"local_scored":13,
 "best_cloud_nes":0.9985,
 "best_local_nes":0.9688
 },
