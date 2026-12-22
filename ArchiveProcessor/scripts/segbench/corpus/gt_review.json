@@ -186,9 +186,10 @@
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
     "n105_berlpap_late_roman_byzantine_ostraca.py": "c4d7b020980757ae0ae1def90a5647bb4474c3a279065a9c4ec1fcd3cbcd7280",
-    "l73_it_htrogene_mercantesca.py": "dd09c659358a68a5c296fcc9d1ab92cda9c6e2788bfd8676cff806a917fb9fc2"
+    "l73_it_htrogene_mercantesca.py": "dd09c659358a68a5c296fcc9d1ab92cda9c6e2788bfd8676cff806a917fb9fc2",
+    "n106_lv_senie_agricultural_print.py": "e0a7344c8256732b9c38a3beb90a18a1d55b7caf9cf30e538fec35cfb517b696"
   },
-  "readme_sha256": "97d0fd18256df48f82e76e71f22530f139365aef4a4ae9549fb16be5f7c690ec",
+  "readme_sha256": "4d12523b024f0f5f2d6b0a2ef09971e00c8fa5d41a878278caa2f6790b60ec70",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1634,6 +1635,15 @@
       "publisher": "Biblissima+ HTRogène (HTRogene/italian @ 617dd9f2c653795545ac735a755aa63f151ce24d; Alba & Rubin, Zenodo 10.5281/zenodo.8272728; CC BY 4.0)",
       "review_evidence": "34 clean 15th-century Italian vernacular manuscript pages (1,062 lines, 48,200 chars; source-pairs.jsonl SHA-256 5d71e4a3b7a0a8859b3834f52ffea45cc78257604eed02795a1ea0b4e3c60e84, draw_digest f6359d1c7bec5042e956b1b74ee844c6bdb5f5dd554dbff0f84e87bfbdeb5143) across 5 non-canonical codices (Cambridge Harvard Typ 316, Oxford Bodleian Canon. Ital. 260, Oxford Bodleian Digby 94, Rouen Ms. Leber 1158, Firenze BNCF Palatino 343; excluding canonical Petrarch BnF it. 1019 and 16c epistolary BnF it. 1729). Original archival JPEG bytes preserved untouched; pixel-exact match to ALTO-XML Page WIDTH/HEIGHT (34/34) and 0 EXIF rotation overrides. Strictly MainZone (sorted left-to-right by HPOS) TextLine/String/@CONTENT extracted from SegmOnto ALTO-XML .chocomufin.xml, NFC-normalized, following upstream chocomufin normalization while preserving medieval abbreviations. Dropped 11 of 45 candidate pages containing PUA U+F1AC. 0 PUA, 0 editorial markers, 0 control chars. Visual spot-checks on harvard-typ316/seq-10 (same codex/hand as kept pages), bodl-canon260/fol-1r, bodl-digby94/1r, rouen-leber1158/27, and bncf-pal343/Palatino 343_0127 confirmed legible authentic 15c Italian vernacular manuscripts matching GT. Full pinned CHURRO-DS cbeaba69 streaming audit (l73-it-htrogene-churro-audit.json, run on pre-finalization draw 8264a223... with identical image/text bytes; 107 shards / 99,491 rows, 480 Italian records, peak RSS 2,997.56 MB, --require-heldout-perceptual): 0 metadata identifier hits, 83 generic text_identifier_hits, 0/1,871 passage hits, 0/99,491 exact image_byte_sha256 hits, 0/561 intra-draw matches (14 borderline), 0 manifest duplicates, 0/79,560 held-out dev/test perceptual matches (1 borderline). Not in CHURRO-DS; CHURRO-3B is eligible.",
       "sha256": "f6359d1c7bec5042e956b1b74ee844c6bdb5f5dd554dbff0f84e87bfbdeb5143",
+      "url_field": "reference_url"
+    },
+    "N106": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "senie.korpuss.lv",
+      "publisher": "University of Latvia (SENIE), CLARIN-LV 2025 deposit, CC BY-SA 4.0",
+      "publisher_work": "https://senie.korpuss.lv/biblio/Lop1800_SDLS",
+      "review_evidence": "University of Latvia SENIE scholarly diplomatic edition, with page and line structure and editorial variants. The corpus publication documents a proofreading and structural markup workflow. Independent second review of this edition is undocumented. Draw covers 40 Latvian blackletter agricultural advice pages from the Riga 1800 imprint, with the Unicode member SHA-256 pinned in the builder and numbered original JPEGs preserved. See the slice record. All 40 publisher pages link the exact staged facsimile and match the pinned body text. Zero private-use or control characters within lines. CHURRO-DS cbeaba69 returned zero exact-image, passage, and held-out perceptual matches (99,491 images, 1,519 anchors, 93,600 held-out comparisons), and zero manifest duplicates.",
+      "sha256": "bf513e84b73644720af40b6bc412bb85ead85ffd4e611a4cea88d688abff4f90",
       "url_field": "reference_url"
     }
   }

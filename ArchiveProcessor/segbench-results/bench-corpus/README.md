@@ -4438,3 +4438,20 @@ native extraction on all 40 pages. DBNL flags possible copyright protection.
 [Pinned CHURRO-DS cbeaba69: 107 shards, 99,491 rows, 0/1,657 passage anchors, 0/99,491 exact image hits, 0/780 within-draw matches (125 borderline), 0/93,600 held-out matches (5 borderline), and zero existing-manifest duplicates.](l74-papiamentu-jansen-1945-churro-audit.json)
 The exact page pairs and pinned inputs are stored in the private benchmark directory and
 mirrored to Archive Test. [Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-americas-oceania-l74-papiamentu-jansen.md).
+
+## N106 — Latvian blackletter agricultural advice (Riga, 1800)
+
+Forty historical print pages from *Sarunnaschanas, starp diweem Latwiskeem
+Semneekem* (Riga, 1800), paired with the University of Latvia’s
+[SENIE diplomatic Unicode edition](https://senie.korpuss.lv/biblio/Lop1800_SDLS).
+The [2025 CLARIN-LV release](https://repository.clarin.lv/repository/xmlui/handle/20.500.12574/141)
+licenses the text CC BY-SA 4.0. The reference is Tier 2
+(`external-human-unreviewed`) because edition-specific independent second review
+is undocumented. This is the first Latvian stratum.
+
+`n106_lv_senie_agricultural_print.py` draws from numbered pages 40–102. It
+preserves original historical spelling and the long and crossed s, with
+separately tagged catchwords omitted. The benchmark seals all page images and
+text. The [pinned CHURRO-DS audit](n106-lv-senie-churro-audit.json) found
+zero passage, exact-image, or held-out perceptual matches. See the [slice record](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-europe-diaspora-n106-latvian-senie.md)
+for sampling, overlap checks, and model eligibility.
