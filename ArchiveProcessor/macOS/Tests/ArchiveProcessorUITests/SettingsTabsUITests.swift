@@ -1229,12 +1229,15 @@ final class SettingsTabsUITests: XCTestCase {
         XCTAssertTrue(app.showSettingsPanel("Processing"))
         let picker = settings.popUpButtons["ap.settings.readerPicker"].firstMatch
         XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        let visionLangs = settings.textFields["ap.settings.visionLanguages"].firstMatch
+        XCTAssertTrue(visionLangs.waitForExistence(timeout: 5), "Apple Vision should show its Languages field")
         picker.click()
         let indraItem = app.menuItems.matching(NSPredicate(format: "title CONTAINS %@", "Indra Tiny")).firstMatch
         XCTAssertTrue(indraItem.waitForExistence(timeout: 5), "Bundled Indra Tiny should appear in the offline Reader menu")
         indraItem.click()
         let note = settings.staticTexts["ap.settings.indraTinyHome"].firstMatch
         XCTAssertTrue(note.waitForExistence(timeout: 5), "Selecting Indra Tiny should show its offline printed-Latin note")
+        XCTAssertFalse(visionLangs.exists, "Vision-only Languages field should be hidden when Indra Tiny is active")
         shoot(settings, "w52-indra-tiny-settings")
     }
 

@@ -205,7 +205,10 @@ struct SettingsEstimateFooter: View {
                 return "1,000 pages: reading free on this Mac; only the text goes to \(selectedProvider.rawValue) for the text-only steps."
             }
             if modelStore.model(for: .appleVision).id == IndraTinyClient.modelID {
-                return "1,000 pages: free — Indra Tiny reads on this Mac and sends nothing off it · " + TimeEstimate.fmt(1000 * 0.18)
+                // Measured shipped Swift Core ML median: 0.173 s/p on Owner printed+typewritten (0.186 s/p printed, 0.159 s/p L8),
+                // and 1.160 s/p on dense whole-page L9 newspapers (~6x slower).
+                return "1,000 pages: free — Indra Tiny reads on this Mac and sends nothing off it · "
+                    + TimeEstimate.fmt(1000 * 0.18) + " (books/typed; dense newspapers take ~6× longer)"
             }
             let visionTime = TimeEstimate.fmt(Self.visionSeconds(pages: 1000))
             return "1,000 pages: free — Apple Vision reads on this Mac and sends nothing off it · " + visionTime

@@ -1,0 +1,142 @@
+{
+  "schema": "indra-tiny-baseline-v2",
+  "item": "W46.p26-indra-tiny-parity-and-bench-reg",
+  "origin_item": "W52.proc-local-indra-tiny-baseline",
+  "date": "2026-12-21",
+  "model": {
+    "id": "indra-tiny",
+    "repo": "datalab-to/indra-tiny",
+    "revision": "3ad0f39b22b21028792139f257a80986b51ea51b",
+    "license": "Apache-2.0",
+    "bundle_mb": 3.0,
+    "runtime": "Native Swift Core ML (mlprogram, CPU_ONLY, zero third-party runtime)"
+  },
+  "hardware": {
+    "machine": "Apple M3 Pro, 18 GB, macOS 27.2",
+    "isolation": "sandbox-exec (deny network*)",
+    "peak_ram_mb": 473.4,
+    "peak_ram_gb": 0.46
+  },
+  "shipped_swift_coreml": {
+    "notes": "IndraTinyOCR.swift with Accelerate deskew (estimateSkew/rotateGray/unrotateBox, >=0.3 deg), gutterCuts, and tidyLines. Quarter-turn orientation handled upstream by RotationDetector (turn=False).",
+    "owner96": {
+      "n": 96,
+      "ok": 96,
+      "nes": 0.7843,
+      "word_f1": 0.7273,
+      "chrf": 0.7439,
+      "seconds": {
+        "median": 0.149,
+        "mean": 0.165,
+        "p90": 0.246,
+        "total": 15.89
+      },
+      "vs_vision_27_2": {
+        "delta_nes_pp": -4.79,
+        "ci95_nes_pp": [-8.61, -0.88],
+        "delta_word_f1_pp": -12.39,
+        "ci95_word_f1_pp": [-15.95, -9.2]
+      },
+      "groups": {
+        "printed": {
+          "n": 28,
+          "ok": 28,
+          "nes": 0.8145,
+          "word_f1": 0.8353,
+          "chrf": 0.8374,
+          "seconds": {"median": 0.186, "mean": 0.186, "p90": 0.289, "total": 5.2},
+          "vs_vision_27_2": {"delta_nes_pp": 0.7, "ci95_nes_pp": [-5.7, 7.62], "delta_word_f1_pp": -6.33, "ci95_word_f1_pp": [-11.57, -1.96]}
+        },
+        "typewritten": {
+          "n": 50,
+          "ok": 50,
+          "nes": 0.9024,
+          "word_f1": 0.863,
+          "chrf": 0.8718,
+          "seconds": {"median": 0.17, "mean": 0.172, "p90": 0.246, "total": 8.59},
+          "vs_vision_27_2": {"delta_nes_pp": -2.07, "ci95_nes_pp": [-6.7, 2.78], "delta_word_f1_pp": -9.12, "ci95_word_f1_pp": [-13.2, -5.56]}
+        },
+        "printed_typewritten": {
+          "n": 78,
+          "ok": 78,
+          "nes": 0.8708,
+          "word_f1": 0.8531,
+          "chrf": 0.8594,
+          "seconds": {"median": 0.173, "mean": 0.177, "p90": 0.262, "total": 13.8},
+          "vs_vision_27_2": {"delta_nes_pp": -1.08, "ci95_nes_pp": [-4.8, 2.74], "delta_word_f1_pp": -8.11, "ci95_word_f1_pp": [-11.42, -5.26]}
+        },
+        "mixed": {
+          "n": 2,
+          "ok": 2,
+          "nes": 0.4589,
+          "word_f1": 0.4461,
+          "chrf": 0.3563,
+          "seconds": {"median": 0.118, "mean": 0.118, "p90": 0.104, "total": 0.24},
+          "vs_vision_27_2": {"delta_nes_pp": -24.96, "ci95_nes_pp": [-43.15, -6.76], "delta_word_f1_pp": -27.0, "ci95_word_f1_pp": [-33.94, -20.06]}
+        },
+        "handwritten": {
+          "n": 16,
+          "ok": 16,
+          "nes": 0.4028,
+          "word_f1": 0.1495,
+          "chrf": 0.2288,
+          "seconds": {"median": 0.114, "mean": 0.116, "p90": 0.131, "total": 1.86},
+          "vs_vision_27_2": {"delta_nes_pp": -20.38, "ci95_nes_pp": [-28.49, -11.55], "delta_word_f1_pp": -31.42, "ci95_word_f1_pp": [-39.75, -22.84]}
+        }
+      }
+    },
+    "public": {
+      "L8": {
+        "n": 80,
+        "ok": 80,
+        "strict_nes": 0.758,
+        "s0_nes": 0.7699,
+        "mapped_nes": 0.7718,
+        "word_f1": 0.3868,
+        "chrf": 0.5489,
+        "seconds": {"median": 0.159, "mean": 0.168, "p90": 0.238, "total": 13.44}
+      },
+      "L9": {
+        "n": 15,
+        "ok": 15,
+        "strict_nes": 0.3558,
+        "word_f1": 0.9104,
+        "chrf": 0.8947,
+        "seconds": {"median": 1.16, "mean": 1.174, "p90": 1.411, "total": 17.61},
+        "note": "Whole-page multi-column newspapers without layout stage; 8/15 pages exceed IndraTinyOrder 512-line RangeDim cap and fall back to geometric XY-cut (explaining NES vs ORT 48.15% while Word F1 matches ORT 91.28%)."
+      },
+      "L4": {
+        "n": 80,
+        "ok": 80,
+        "strict_nes": 0.2616,
+        "word_f1": 0.0604,
+        "chrf": 0.1157,
+        "seconds": {"median": 0.15, "mean": 0.156, "p90": 0.195, "total": 12.48}
+      }
+    },
+    "blank_page_false_positives": {"fp": 0, "total": 24}
+  },
+  "parity_diagnosis": {
+    "cause": "Pre-fix Swift Core ML (c94f83f51) omitted upstream estimate_skew/rotate_page, gutter_cuts, and tidy_lines. On 0.7-1.5 deg tilted typewritten scans, horizontal line crops cut across adjacent lines; adding native Accelerate deskew + gutterCuts + tidyLines closed the Owner typewritten gap from -3.42/-6.38 pp to -0.59/-0.54 pp and L8 S0 from -1.75 pp to -0.04 pp vs ORT. On L9 whole-page newspapers, Word F1 matches ORT (91.04% vs 91.28%), while NES trails (35.58% vs 48.15%) because 8/15 pages exceed the 512-line Core ML order RangeDim cap.",
+    "pre_fix_swift_c94f83f51": {
+      "owner96_all": {"nes": 0.7641, "word_f1": 0.6895, "median_s": 0.135},
+      "owner96_printed": {"nes": 0.827, "word_f1": 0.828, "median_s": 0.164},
+      "owner96_typewritten": {"nes": 0.8741, "word_f1": 0.8046, "median_s": 0.153},
+      "owner96_mixed": {"nes": 0.353, "word_f1": 0.3676, "median_s": 0.089},
+      "owner96_handwritten": {"nes": 0.3616, "word_f1": 0.128, "median_s": 0.087},
+      "public_L8_strict": {"nes": 0.7417, "word_f1": 0.3687, "s0_nes": 0.7528, "median_s": 0.13},
+      "public_L9": {"nes": 0.3092, "word_f1": 0.8793, "median_s": 1.059},
+      "public_L4": {"nes": 0.2755, "word_f1": 0.0639, "median_s": 0.122}
+    },
+    "upstream_ort_1_3_1": {
+      "owner96_all": {"nes": 0.7882, "word_f1": 0.7275, "median_s": 0.165},
+      "owner96_printed": {"nes": 0.8216, "word_f1": 0.8315, "median_s": 0.19},
+      "owner96_typewritten": {"nes": 0.9083, "word_f1": 0.8684, "median_s": 0.174},
+      "owner96_mixed": {"nes": 0.4404, "word_f1": 0.436, "median_s": 0.18},
+      "owner96_handwritten": {"nes": 0.398, "word_f1": 0.142, "median_s": 0.146},
+      "public_L8_s0": {"nes": 0.7703, "word_f1": 0.4141, "median_s": 0.174},
+      "public_L9": {"nes": 0.4815, "word_f1": 0.9128, "median_s": 1.627},
+      "public_L4": {"nes": 0.2661, "word_f1": 0.0614, "median_s": 0.183}
+    }
+  }
+}

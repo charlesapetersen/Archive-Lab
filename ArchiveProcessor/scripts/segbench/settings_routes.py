@@ -308,6 +308,54 @@ def reading_rows():
          "the app stops a reply that starts repeating itself and fails the page, as the bench scored a loop: empty"],
         [], None, [lower(f"Apple Vision scored 83.2 on the same 96 pages, against {fm['overall']['strict']:.1f} for the on-device model, "
                         "with failures scored as zero (r1-foundation.md). Both are built into macOS at no extra cost.")])
+    # W46.p26-indra-tiny-parity-and-bench-reg / W52.proc-local-indra-tiny-baseline: bundled Core ML printed-Latin reader.
+    indra_path = os.path.join(R, "ArchiveProcessor/segbench-results/indra-tiny-baseline-20261221.json")
+    if os.path.exists(indra_path):
+        indra = json.load(open(indra_path))["shipped_swift_coreml"]
+        i96, ipub = indra["owner96"], indra["public"]
+        INDRA_MD = "ArchiveProcessor/segbench-results/indra-tiny-baseline-20261221.md"
+        indra_figs = {
+            "overall": {"value": round(100 * i96["nes"], 2), "n": f"{i96['ok']}/{i96['n']} answered, all 96",
+                        "strict": round(100 * i96["nes"], 2), "word_f1": round(100 * i96["word_f1"], 2),
+                        "truth": "owner-96", "source": src(INDRA_MD, "All adjudicated", "Shipped Swift NES", f"{100 * i96['nes']:.2f}%")},
+            "printed": {"value": round(100 * i96["groups"]["printed"]["nes"], 2), "answered": i96["groups"]["printed"]["ok"], "n": i96["groups"]["printed"]["n"],
+                        "word_f1": round(100 * i96["groups"]["printed"]["word_f1"], 2), "truth": "owner-96",
+                        "source": src(INDRA_MD, "printed", "Shipped Swift NES", f"{100 * i96['groups']['printed']['nes']:.2f}%")},
+            "typewritten": {"value": round(100 * i96["groups"]["typewritten"]["nes"], 2), "answered": i96["groups"]["typewritten"]["ok"], "n": i96["groups"]["typewritten"]["n"],
+                            "word_f1": round(100 * i96["groups"]["typewritten"]["word_f1"], 2), "truth": "owner-96",
+                            "source": src(INDRA_MD, "typewritten", "Shipped Swift NES", f"{100 * i96['groups']['typewritten']['nes']:.2f}%")},
+            "handwritten": {"value": round(100 * i96["groups"]["handwritten"]["nes"], 2), "answered": i96["groups"]["handwritten"]["ok"], "n": i96["groups"]["handwritten"]["n"],
+                            "word_f1": round(100 * i96["groups"]["handwritten"]["word_f1"], 2), "truth": "owner-96",
+                            "source": src(INDRA_MD, "handwritten", "Shipped Swift NES", f"{100 * i96['groups']['handwritten']['nes']:.2f}%")},
+            "public_strata": {
+                "L8": {"value": round(100 * ipub["L8"]["strict_nes"], 2), "n": ipub["L8"]["n"],
+                       "word_f1": round(100 * ipub["L8"]["word_f1"], 2), "truth": "bench-corpus-frozen",
+                       "source": src(INDRA_MD, "L8", "Shipped Swift strict NES", f"{100 * ipub['L8']['strict_nes']:.2f}%")},
+                "L9": {"value": round(100 * ipub["L9"]["strict_nes"], 2), "n": ipub["L9"]["n"],
+                       "word_f1": round(100 * ipub["L9"]["word_f1"], 2), "truth": "bench-corpus-frozen",
+                       "source": src(INDRA_MD, "L9", "Shipped Swift strict NES", f"{100 * ipub['L9']['strict_nes']:.2f}%")},
+                "L4": {"value": round(100 * ipub["L4"]["strict_nes"], 2), "n": ipub["L4"]["n"],
+                       "word_f1": round(100 * ipub["L4"]["word_f1"], 2), "truth": "bench-corpus-frozen",
+                       "source": src(INDRA_MD, "L4", "Shipped Swift strict NES", f"{100 * ipub['L4']['strict_nes']:.2f}%")},
+            },
+        }
+        add("indra-tiny", "Indra Tiny — printed Latin (built-in, Core ML)", "mac", "apple vision|indra-tiny", "shipped",
+            {"mac": True, "built_in": True},
+            indra_figs,
+            {"usd_1000_list": 0.0, "source": None},
+            {"per_unit_s": i96["seconds"]["median"], "measured": True,
+             "measured_on": "median on Owner 96 (0.173 s/p printed+typewritten, 0.159 s/p L8 early print; dense whole-page L9 newspapers 1.160 s/p)",
+             "source": src(INDRA_MD, "All adjudicated", "Median", f"{i96['seconds']['median']:.3f} s")},
+            {"peak_gb": 0.46, "measured_on": "473.4 MB (0.46 GB) peak physical footprint on M3 Pro CPU-only (safe on 8 GB Macs)",
+             "source": src(INDRA_MD, "peak physical footprint", "GB", "0.46 GB")},
+            ["shipped Swift Core ML with Accelerate deskew, gutterCuts, and tidyLines (0/24 blank-page false positives)",
+             "printed Latin only: ties Apple Vision 27.2 on Owner printed/typewritten NES (81.45% vs 80.75%, 90.24% vs 92.31%) and leads L8 early print (75.80% strict vs 72.8%), but trails Vision on Word F1 and handwriting (40.28% vs 60.66%)",
+             "dense whole-page L9 newspapers take ~1.16 s/p and 8/15 exceed the 512-line Core ML order cap (35.58% NES, 91.04% Word F1); app layout stage splits columns first"],
+            ["printed Latin only; handwriting and non-Latin scripts should use Apple Vision or a stronger reader",
+             "newspapers: use layout stage first so each column region stays under 512 lines"],
+            None,
+            [lower(f"Apple Vision scored 83.22% overall on the same 96 pages against {100 * i96['nes']:.2f}% for Indra Tiny "
+                   "(indra-tiny-baseline-20261221.md); selectable directly in Settings › Processing › Reader for printed Latin.")])
     add("ppocrv6-kraken-blla", "kraken PP-OCRv6 medium on blla lines (Mac CPU)", "mac", None, "measured", {"mac": True},
         figs(lk="ppocrv6-kraken-blla", ohk="ppocrv6-kraken-blla"), {"usd_1000_list": 0.0, "source": None},
         lfl_time("ppocrv6-kraken-blla"),
@@ -1154,7 +1202,7 @@ def check_app(table):
         print(f"FAIL {APP_OUT} is not what {OUT} gives; run settings_routes.py"); bad += 1
     full = {(st["id"], r["id"]) for st in table["stages"] for r in st["routes"]}
     have = {(st["id"], r["id"]) for st in app["stages"] for r in st["routes"]}
-    named = {("reading", "apple-vision"), ("reading", "apple-fm-27"), ("entities", "nltagger"), ("entities", "none"),
+    named = {("reading", "apple-vision"), ("reading", "apple-fm-27"), ("reading", "indra-tiny"), ("entities", "nltagger"), ("entities", "none"),
              ("dating", "none"), ("segmentation", "manual"), ("segmentation", "seg-qwen3.5-2b-8bit"),
              ("training-kit", "kit-seg-lora-mac"), ("training-kit", "kit-seg-student-tags"),
              ("training-kit", "seg-2b-lora-k200"), ("segmentation", "seg-2b-lora-k200")}

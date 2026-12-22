@@ -116,9 +116,11 @@ struct SettingsProcessingTab: View {
     }
 
     @ViewBuilder private var appleVisionRows: some View {
-        SettingsField("Languages") {
-            TextField("Languages", text: $visionLanguages, prompt: Text("Auto-detect or enter en-US, fr-FR"))
-                .accessibilityIdentifier("ap.settings.visionLanguages")
+        if ReaderChoice.current(store: modelStore) == .appleVision {
+            SettingsField("Languages") {
+                TextField("Languages", text: $visionLanguages, prompt: Text("Auto-detect or enter en-US, fr-FR"))
+                    .accessibilityIdentifier("ap.settings.visionLanguages")
+            }
         }
         Toggle(isOn: $visionUseLLMJudgment) {
             HelpLabel("Use a cloud model for the text-only steps", help: "Sends only the text Apple Vision read, never the image, to the model chosen here for classification, document breaks, dates and tags. Add its key in Settings › APIs.")

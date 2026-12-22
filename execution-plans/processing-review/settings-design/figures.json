@@ -305,6 +305,48 @@
    "public_n": null
   },
   {
+   "id": "indra-tiny",
+   "name": "Indra Tiny — printed Latin (built-in, Core ML)",
+   "family": "mac",
+   "needs": {
+    "mac_gb": 0
+   },
+   "usd_1000": 0.0,
+   "usd_1000_batch": null,
+   "s_page": 0.149,
+   "s_est": false,
+   "peak_gb": 0.46,
+   "note": "shipped Swift Core ML with Accelerate deskew, gutterCuts, and tidyLines (0/24 blank-page false positives); printed Latin only: ties Apple Vision 27.2 on Owner printed/typewritten NES (81.45% vs 80.75%, 90.24% vs 92.31%) and leads L8 early print (75.80% strict vs 72.8%), but trails Vision on Word F1 and handwriting (40.28% vs 60.66%)",
+   "source": "settings-routes.json, stage reading, row indra-tiny",
+   "nes": {
+    "typewritten": 90.24,
+    "printed": 81.45,
+    "handwritten": 40.28,
+    "overall": 78.43
+   },
+   "n": {
+    "typewritten": [
+     50,
+     50
+    ],
+    "printed": [
+     28,
+     28
+    ],
+    "handwritten": [
+     16,
+     16
+    ],
+    "overall": [
+     96,
+     96
+    ]
+   },
+   "hands16": null,
+   "public895": null,
+   "public_n": null
+  },
+  {
    "id": "qwen3.6-35b-a3b",
    "name": "Qwen3.6 35B-A3B (OpenRouter)",
    "family": "cloud",

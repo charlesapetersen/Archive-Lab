@@ -1836,6 +1836,152 @@
      ]
     },
     {
+     "id": "indra-tiny",
+     "name": "Indra Tiny — printed Latin (built-in, Core ML)",
+     "family": "mac",
+     "app_route": "apple vision|indra-tiny",
+     "status": "shipped",
+     "needs": {
+      "key": [],
+      "plan": [],
+      "cluster": false,
+      "gpus": null,
+      "mac": true,
+      "mac_gb": null,
+      "built_in": true
+     },
+     "figures": {
+      "overall": {
+       "value": 78.43,
+       "n": "96/96 answered, all 96",
+       "strict": 78.43,
+       "word_f1": 72.73,
+       "truth": "owner-96",
+       "source": {
+        "file": "ArchiveProcessor/segbench-results/indra-tiny-baseline-20261221.md",
+        "route": "All adjudicated",
+        "attribute": "Shipped Swift NES",
+        "value": "78.43%"
+       }
+      },
+      "printed": {
+       "value": 81.45,
+       "answered": 28,
+       "n": 28,
+       "word_f1": 83.53,
+       "truth": "owner-96",
+       "source": {
+        "file": "ArchiveProcessor/segbench-results/indra-tiny-baseline-20261221.md",
+        "route": "printed",
+        "attribute": "Shipped Swift NES",
+        "value": "81.45%"
+       }
+      },
+      "typewritten": {
+       "value": 90.24,
+       "answered": 50,
+       "n": 50,
+       "word_f1": 86.3,
+       "truth": "owner-96",
+       "source": {
+        "file": "ArchiveProcessor/segbench-results/indra-tiny-baseline-20261221.md",
+        "route": "typewritten",
+        "attribute": "Shipped Swift NES",
+        "value": "90.24%"
+       }
+      },
+      "handwritten": {
+       "value": 40.28,
+       "answered": 16,
+       "n": 16,
+       "word_f1": 14.95,
+       "truth": "owner-96",
+       "source": {
+        "file": "ArchiveProcessor/segbench-results/indra-tiny-baseline-20261221.md",
+        "route": "handwritten",
+        "attribute": "Shipped Swift NES",
+        "value": "40.28%"
+       }
+      },
+      "public_strata": {
+       "L8": {
+        "value": 75.8,
+        "n": 80,
+        "word_f1": 38.68,
+        "truth": "bench-corpus-frozen",
+        "source": {
+         "file": "ArchiveProcessor/segbench-results/indra-tiny-baseline-20261221.md",
+         "route": "L8",
+         "attribute": "Shipped Swift strict NES",
+         "value": "75.80%"
+        }
+       },
+       "L9": {
+        "value": 35.58,
+        "n": 15,
+        "word_f1": 91.04,
+        "truth": "bench-corpus-frozen",
+        "source": {
+         "file": "ArchiveProcessor/segbench-results/indra-tiny-baseline-20261221.md",
+         "route": "L9",
+         "attribute": "Shipped Swift strict NES",
+         "value": "35.58%"
+        }
+       },
+       "L4": {
+        "value": 26.16,
+        "n": 80,
+        "word_f1": 6.04,
+        "truth": "bench-corpus-frozen",
+        "source": {
+         "file": "ArchiveProcessor/segbench-results/indra-tiny-baseline-20261221.md",
+         "route": "L4",
+         "attribute": "Shipped Swift strict NES",
+         "value": "26.16%"
+        }
+       }
+      }
+     },
+     "cost": {
+      "usd_1000_list": 0.0,
+      "source": null
+     },
+     "time": {
+      "per_unit_s": 0.149,
+      "measured": true,
+      "measured_on": "median on Owner 96 (0.173 s/p printed+typewritten, 0.159 s/p L8 early print; dense whole-page L9 newspapers 1.160 s/p)",
+      "source": {
+       "file": "ArchiveProcessor/segbench-results/indra-tiny-baseline-20261221.md",
+       "route": "All adjudicated",
+       "attribute": "Median",
+       "value": "0.149 s"
+      }
+     },
+     "memory": {
+      "peak_gb": 0.46,
+      "measured_on": "473.4 MB (0.46 GB) peak physical footprint on M3 Pro CPU-only (safe on 8 GB Macs)",
+      "source": {
+       "file": "ArchiveProcessor/segbench-results/indra-tiny-baseline-20261221.md",
+       "route": "peak physical footprint",
+       "attribute": "GB",
+       "value": "0.46 GB"
+      }
+     },
+     "caveats": [
+      "shipped Swift Core ML with Accelerate deskew, gutterCuts, and tidyLines (0/24 blank-page false positives)",
+      "printed Latin only: ties Apple Vision 27.2 on Owner printed/typewritten NES (81.45% vs 80.75%, 90.24% vs 92.31%) and leads L8 early print (75.80% strict vs 72.8%), but trails Vision on Word F1 and handwriting (40.28% vs 60.66%)",
+      "dense whole-page L9 newspapers take ~1.16 s/p and 8/15 exceed the 512-line Core ML order cap (35.58% NES, 91.04% Word F1); app layout stage splits columns first"
+     ],
+     "kind_rules": [
+      "printed Latin only; handwriting and non-Latin scripts should use Apple Vision or a stronger reader",
+      "newspapers: use layout stage first so each column region stays under 512 lines"
+     ],
+     "fallback": null,
+     "conditions": [
+      "lower-scoring: Apple Vision scored 83.22% overall on the same 96 pages against 78.43% for Indra Tiny (indra-tiny-baseline-20261221.md); selectable directly in Settings › Processing › Reader for printed Latin; offered at the Advanced level only, never the app's pick (owner call 15)"
+     ]
+    },
+    {
      "id": "qwen3.6-27b",
      "name": "Qwen3.6 27B (OpenRouter, hosted fp8)",
      "family": "cloud",

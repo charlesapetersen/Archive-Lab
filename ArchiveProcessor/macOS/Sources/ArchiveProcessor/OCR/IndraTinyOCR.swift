@@ -106,6 +106,13 @@ final class IndraTinyOCR: @unchecked Sendable {
     private static let maxCropWidth = 4096
     private static let minConf: Float = 0.5
     private static let splitGap: Float = 3.0
+    private static let gutterGap: Float = 1.6
+    private static let gutterEdges = 3
+    private static let markerGap: Float = 2.5
+    private static let previewSide = 1600
+    private static let skewSide = 800
+    private static let deskewMax: Double = 45.0
+    private static let deskewMin: Double = 0.3
     private static let maxOrderLines = 512
     private static let thumbContext: Float = 0.25
 
@@ -113,6 +120,12 @@ final class IndraTinyOCR: @unchecked Sendable {
     private static let gridClassIDs: Set<Int> = [5, 8, 9]
     private static let sentenceEnd = Set(".!?:;。！？：；．")
     private static let bulletStart = Set("•-–▪◦*·→")
+    private static let leaderChars = Set(".·…‥_-–—=")
+    private static let dashChars = Set("-–—")
+    private static let bulletMarkers = Set("•◦▪▫●○■□‣⁃∙*")
+    private static let enumeratorRegex = try! NSRegularExpression(
+        pattern: #"^(?:(\d{1,3}|[A-Za-z])[.)]|\((\d{1,3}|[A-Za-z]|[ivxlcIVXLC]{1,5})\))$"#
+    )
 
     private let detModel: MLModel
     private let recModel: MLModel
@@ -218,37 +231,58 @@ final class IndraTinyOCR: @unchecked Sendable {
             return IndraTinyPage(lines: [], pageSize: originalSize)
         }
 
-        let boxes = try detectLines(gray)
+        // Deskew tilted scans before detection so horizontal line crops do not cut across adjacent rows
+        // (matching upstream indra_ocr.pipeline.estimate_skew / rotate_page).
+        let skewAngle = Self.estimateSkew(gray)
+        let workingGray: GrayImage
+        let appliedSkew: Double
+        if abs(skewAngle) >= Self.deskewMin {
+            workingGray = Self.rotateGray(gray, degreesCCW: skewAngle, edgeExtend: true)
+            appliedSkew = skewAngle
+        } else {
+            workingGray = gray
+            appliedSkew = 0.0
+        }
+        try cancel.check()
+
+        let boxes = try detectLines(workingGray)
         try cancel.check()
         guard !boxes.isEmpty else {
             return IndraTinyPage(lines: [], pageSize: originalSize)
         }
 
-        let recognized = try recognizeLines(gray, boxes: boxes, cancel: cancel)
+        let recognized = try recognizeLines(workingGray, boxes: boxes, cancel: cancel)
         try cancel.check()
 
-        // Split lines at wide horizontal gaps and drop empty lines.
+        // Split lines at wide horizontal gaps and aligned column gutters, then tidy leaders/list markers.
+        let gutters = gutterCuts(boxes: boxes, recs: recognized)
         var splitBoxes: [DetBox] = []
         var splitRecs: [RecLine] = []
-        for (box, rec) in zip(boxes, recognized) {
-            for (sb, sr) in splitLine(box: box, rec: rec, gapFactor: Self.splitGap) {
+        for idx in boxes.indices {
+            let box = boxes[idx]
+            let rec = recognized[idx]
+            for (sb, sr) in splitLine(box: box, rec: rec, gapFactor: Self.splitGap, extraCuts: gutters[idx]) {
                 let trimmed = sr.text.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !trimmed.isEmpty else { continue }
                 splitBoxes.append(sb)
                 splitRecs.append(RecLine(text: trimmed, confidence: sr.confidence, tokens: sr.tokens))
             }
         }
+        (splitBoxes, splitRecs) = Self.tidyLines(boxes: splitBoxes, recs: splitRecs, spaceID: spaceID)
 
         guard !splitBoxes.isEmpty else {
             return IndraTinyPage(lines: [], pageSize: originalSize)
         }
 
-        let order = try computeReadingOrder(gray: gray, boxes: splitBoxes, texts: splitRecs.map(\.text))
+        let order = try computeReadingOrder(gray: workingGray, boxes: splitBoxes, texts: splitRecs.map(\.text))
         try cancel.check()
-        let scaleX = originalSize.width / Double(gray.width)
-        let scaleY = originalSize.height / Double(gray.height)
+        let scaleX = originalSize.width / Double(workingGray.width)
+        let scaleY = originalSize.height / Double(workingGray.height)
         let lines = order.map { i -> IndraTinyLine in
-            let b = splitBoxes[i]
+            let rawBox = splitBoxes[i]
+            let b = appliedSkew != 0.0
+                ? Self.unrotateBox(rawBox, degreesCCW: appliedSkew, width: workingGray.width, height: workingGray.height)
+                : rawBox
             let r = splitRecs[i]
             let rect = CGRect(
                 x: Double(b.x0) * scaleX,
@@ -333,6 +367,160 @@ final class IndraTinyOCR: @unchecked Sendable {
             }
         }
         return dst
+    }
+
+    // MARK: - 1b. Deskew (matching indra_ocr.pipeline.estimate_skew / rotate_page / unrotate_box)
+
+    private static func inkThumb(_ gray: GrayImage, side: Int) -> GrayImage {
+        let s = Double(side) / Double(max(gray.width, gray.height))
+        let nw = max(1, Int((Double(gray.width) * s).rounded(.toNearestOrEven)))
+        let nh = max(1, Int((Double(gray.height) * s).rounded(.toNearestOrEven)))
+        let small = resizeGray(gray.pixels, srcW: gray.width, srcH: gray.height, dstW: nw, dstH: nh)
+        var ink = [UInt8](repeating: 0, count: small.count)
+        for i in 0..<small.count {
+            ink[i] = 255 &- small[i]
+        }
+        return GrayImage(width: nw, height: nh, pixels: ink)
+    }
+
+    private static func rotateGray(_ gray: GrayImage, degreesCCW: Double, edgeExtend: Bool) -> GrayImage {
+        let w = gray.width, h = gray.height
+        var dst = [UInt8](repeating: 0, count: w * h)
+        let rad = Float(degreesCCW * Double.pi / 180.0)
+        let flags: vImage_Flags = edgeExtend
+            ? vImage_Flags(kvImageEdgeExtend)
+            : vImage_Flags(kvImageBackgroundColorFill)
+        gray.pixels.withUnsafeBytes { sb in
+            dst.withUnsafeMutableBytes { db in
+                var s = vImage_Buffer(
+                    data: UnsafeMutableRawPointer(mutating: sb.baseAddress!),
+                    height: vImagePixelCount(h), width: vImagePixelCount(w), rowBytes: w
+                )
+                var d = vImage_Buffer(
+                    data: db.baseAddress!,
+                    height: vImagePixelCount(h), width: vImagePixelCount(w), rowBytes: w
+                )
+                _ = vImageRotate_Planar8(&s, &d, nil, rad, 0, flags)
+            }
+        }
+        return GrayImage(width: w, height: h, pixels: dst)
+    }
+
+    private static func rowSharpness(_ ink: GrayImage, degreesCCW: Double) -> Double {
+        let rot = degreesCCW == 0.0 ? ink : rotateGray(ink, degreesCCW: degreesCCW, edgeExtend: false)
+        let w = rot.width, h = rot.height
+        guard h >= 2 else { return 0.0 }
+        var prevSum: Int64 = 0
+        for x in 0..<w { prevSum += Int64(rot.pixels[x]) }
+        var total = 0.0
+        for y in 1..<h {
+            let rowOff = y * w
+            var curSum: Int64 = 0
+            for x in 0..<w { curSum += Int64(rot.pixels[rowOff + x]) }
+            let diff = Double(curSum - prevSum)
+            total += diff * diff
+            prevSum = curSum
+        }
+        return total
+    }
+
+    private static func estimateSkew(_ gray: GrayImage) -> Double {
+        let small: GrayImage
+        let maxDim = max(gray.width, gray.height)
+        if maxDim > previewSide {
+            let s = Double(previewSide) / Double(maxDim)
+            let nw = max(1, Int((Double(gray.width) * s).rounded(.toNearestOrEven)))
+            let nh = max(1, Int((Double(gray.height) * s).rounded(.toNearestOrEven)))
+            small = GrayImage(width: nw, height: nh, pixels: resizeGray(gray.pixels, srcW: gray.width, srcH: gray.height, dstW: nw, dstH: nh))
+        } else {
+            small = gray
+        }
+
+        let fine = inkThumb(small, side: skewSide)
+        var inkSum: UInt64 = 0
+        for p in fine.pixels { inkSum += UInt64(p) }
+        if Double(inkSum) / Double(max(1, fine.pixels.count)) < 0.003 * 255.0 {
+            return 0.0
+        }
+
+        let coarse = inkThumb(small, side: (skewSide * 3) / 16)
+        var coarseGrid: [Double] = []
+        var a = -deskewMax
+        while a <= deskewMax + 1e-6 {
+            coarseGrid.append(a)
+            a += 2.0
+        }
+        let coarseScores = coarseGrid.map { rowSharpness(coarse, degreesCCW: $0) }
+        let top2 = coarseScores.indices.sorted { coarseScores[$0] < coarseScores[$1] }.suffix(2)
+        var starts: [Double] = [0.0]
+        for idx in top2 {
+            let val = coarseGrid[idx]
+            if !starts.contains(where: { abs($0 - val) < 1e-6 }) {
+                starts.append(val)
+            }
+        }
+
+        var nearKeys: [Int] = []
+        var nearMap: [Int: Double] = [:]
+        for a0 in starts {
+            var cur = a0 - 2.0
+            while cur <= a0 + 2.0 + 1e-6 {
+                let key = Int((cur * 10.0).rounded())
+                if nearMap[key] == nil {
+                    nearKeys.append(key)
+                    nearMap[key] = rowSharpness(fine, degreesCCW: Double(key) / 10.0)
+                }
+                cur += 0.5
+            }
+        }
+        let bestNearKey = nearKeys.max { (nearMap[$0] ?? -1) < (nearMap[$1] ?? -1) } ?? 0
+        let a1 = Double(bestNearKey) / 10.0
+
+        var bestAngle = a1
+        var bestScore = -1.0
+        for step in -5...5 {
+            let cand = a1 + Double(step) * 0.1
+            let sc = rowSharpness(fine, degreesCCW: cand)
+            if sc > bestScore {
+                bestScore = sc
+                bestAngle = cand
+            }
+        }
+        return bestAngle
+    }
+
+    private static func unrotateBox(_ box: DetBox, degreesCCW: Double, width: Int, height: Int) -> DetBox {
+        let cx = Double(width) * 0.5
+        let cy = Double(height) * 0.5
+        // Forward rotation rotated CCW by +degreesCCW (in y-down image coords: x' = dx*cos + dy*sin, y' = -dx*sin + dy*cos).
+        // Inverse rotation rotates by -degreesCCW: x = dx*cos - dy*sin, y = dx*sin + dy*cos.
+        let rad = degreesCCW * Double.pi / 180.0
+        let cosA = cos(rad)
+        let sinA = sin(rad)
+        let xs = [Double(box.x0), Double(box.x1)]
+        let ys = [Double(box.y0), Double(box.y1)]
+        var minX = Double.infinity, minY = Double.infinity
+        var maxX = -Double.infinity, maxY = -Double.infinity
+        for x in xs {
+            for y in ys {
+                let dx = x - cx
+                let dy = y - cy
+                let ux = cx + dx * cosA - dy * sinA
+                let uy = cy + dx * sinA + dy * cosA
+                if ux < minX { minX = ux }
+                if ux > maxX { maxX = ux }
+                if uy < minY { minY = uy }
+                if uy > maxY { maxY = uy }
+            }
+        }
+        let w = Double(width), h = Double(height)
+        return DetBox(
+            x0: Float(min(max(minX, 0.0), w)),
+            y0: Float(min(max(minY, 0.0), h)),
+            x1: Float(min(max(maxX, 0.0), w)),
+            y1: Float(min(max(maxY, 0.0), h)),
+            score: box.score
+        )
     }
 
     // MARK: - 2. Line detection (det.onnx)
@@ -697,7 +885,35 @@ final class IndraTinyOCR: @unchecked Sendable {
         return batches
     }
 
-    private func splitLine(box: DetBox, rec: RecLine, gapFactor: Float) -> [(DetBox, RecLine)] {
+    private func gutterCuts(boxes: [DetBox], recs: [RecLine]) -> [[Float]] {
+        var cuts = [[Float]](repeating: [], count: boxes.count)
+        for i in boxes.indices {
+            let h = max(1.0, boxes[i].y1 - boxes[i].y0)
+            let xs = recs[i].tokens.compactMap { $0.id == spaceID ? nil : $0.x }
+            guard xs.count >= 2 else { continue }
+            var mine: [Float] = []
+            for k in 0..<(xs.count - 1) {
+                let a = xs[k], c = xs[k + 1]
+                if c - a <= Self.gutterGap * h { continue }
+                let gl = a + 0.35 * h
+                let gr = c - 0.35 * h
+                var near = 0
+                for j in boxes.indices where j != i {
+                    if abs(boxes[j].x1 - gl) < 0.5 * h || abs(boxes[j].x0 - gr) < 0.5 * h {
+                        near += 1
+                        if near >= Self.gutterEdges { break }
+                    }
+                }
+                if near >= Self.gutterEdges {
+                    mine.append(0.5 * (a + c))
+                }
+            }
+            cuts[i] = mine
+        }
+        return cuts
+    }
+
+    private func splitLine(box: DetBox, rec: RecLine, gapFactor: Float, extraCuts: [Float] = []) -> [(DetBox, RecLine)] {
         guard !rec.tokens.isEmpty else { return [] }
         let nonSpace = rec.tokens.filter { $0.id != spaceID }
         guard nonSpace.count >= 2 else { return [(box, rec)] }
@@ -708,6 +924,12 @@ final class IndraTinyOCR: @unchecked Sendable {
                 cuts.append(0.5 * (nonSpace[i].x + nonSpace[i + 1].x))
             }
         }
+        for c in extraCuts {
+            if !cuts.contains(where: { abs($0 - c) < 1e-3 }) {
+                cuts.append(c)
+            }
+        }
+        cuts.sort()
         guard !cuts.isEmpty else { return [(box, rec)] }
 
         var parts: [(DetBox, RecLine)] = []
@@ -735,6 +957,73 @@ final class IndraTinyOCR: @unchecked Sendable {
             parts.append((sb, RecLine(text: text, confidence: rec.confidence, tokens: Array(trimmedToks))))
         }
         return parts
+    }
+
+    private static func isListMarker(_ text: String) -> Bool {
+        if text.count == 1, let ch = text.first, bulletMarkers.contains(ch) { return true }
+        let range = NSRange(text.startIndex..<text.endIndex, in: text)
+        return enumeratorRegex.firstMatch(in: text, range: range) != nil
+    }
+
+    private static func tidyLines(boxes: [DetBox], recs: [RecLine], spaceID: Int?) -> ([DetBox], [RecLine]) {
+        guard !boxes.isEmpty else { return ([], []) }
+        var outBoxes = boxes
+        var outRecs = recs
+        var keep = [Bool](repeating: true, count: boxes.count)
+
+        for i in outRecs.indices {
+            let core = outRecs[i].text.filter { $0 != " " }
+            if !core.isEmpty && core.allSatisfy({ leaderChars.contains($0) }) {
+                let wide = outBoxes[i].width >= 3.0 * outBoxes[i].height
+                let hasDash = core.contains(where: { dashChars.contains($0) })
+                if core.count >= 3 || wide || !hasDash {
+                    keep[i] = false
+                }
+            }
+        }
+
+        for i in outRecs.indices where keep[i] {
+            let t = outRecs[i].text.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard isListMarker(t) else { continue }
+            let hi = outBoxes[i].height
+            var bestIdx: Int?
+            var bestGap: Float = .infinity
+            for j in outRecs.indices where j != i && keep[j] {
+                guard !outRecs[j].text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
+                let hj = outBoxes[j].height
+                let ov = min(outBoxes[i].y1, outBoxes[j].y1) - max(outBoxes[i].y0, outBoxes[j].y0)
+                if ov < 0.5 * min(hi, hj) { continue }
+                let gap = outBoxes[j].x0 - outBoxes[i].x1
+                if gap >= -0.3 * hi && gap <= markerGap * max(hi, hj) && gap < bestGap {
+                    bestGap = gap
+                    bestIdx = j
+                }
+            }
+            guard let best = bestIdx else { continue }
+            let tj = outRecs[best].text.trimmingCharacters(in: .whitespacesAndNewlines)
+            var mergedToks = outRecs[best].tokens
+            if let sp = spaceID, !outRecs[i].tokens.isEmpty, !mergedToks.isEmpty {
+                let midX = 0.5 * (outBoxes[i].x1 + outBoxes[best].x0)
+                mergedToks = outRecs[i].tokens + [(id: sp, x: midX)] + mergedToks
+            }
+            outRecs[best] = RecLine(text: "\(t) \(tj)", confidence: outRecs[best].confidence, tokens: mergedToks)
+            outBoxes[best] = DetBox(
+                x0: min(outBoxes[i].x0, outBoxes[best].x0),
+                y0: min(outBoxes[i].y0, outBoxes[best].y0),
+                x1: max(outBoxes[i].x1, outBoxes[best].x1),
+                y1: max(outBoxes[i].y1, outBoxes[best].y1),
+                score: outBoxes[best].score
+            )
+            keep[i] = false
+        }
+
+        var keptBoxes: [DetBox] = []
+        var keptRecs: [RecLine] = []
+        for i in keep.indices where keep[i] {
+            keptBoxes.append(outBoxes[i])
+            keptRecs.append(outRecs[i])
+        }
+        return (keptBoxes, keptRecs)
     }
 
     // MARK: - 4. Reading order (order.onnx)

@@ -1,0 +1,35 @@
+{
+  "_source": "W46.p26-indra-tiny-parity-and-bench-reg / W52.proc-local-indra-tiny-baseline: shipped Swift Core ML Indra Tiny (datalab-to/indra-tiny@3ad0f39b22b21028792139f257a80986b51ea51b, Apache-2.0) on frozen owner96 (96/96 ok) and public L8/L9/L4 (175/175 ok). Canonical receipt: ArchiveProcessor/segbench-results/indra-tiny-baseline-20261221.{json,md}.",
+  "status": "Shipped as optional built-in offline printed-Latin reader (ReaderChoice.indraTiny, apple vision|indra-tiny); Apple Vision remains fresh-install default.",
+  "hardware": "Apple M3 Pro, 18 GB, macOS 27.2, CPU-only Core ML mlprogram, sandbox-exec (deny network*), 3.0 MB bundled, 473.4 MB (0.46 GB) peak physical RAM.",
+  "routes": {
+    "indra-tiny": {
+      "model": "datalab-to/indra-tiny",
+      "revision": "3ad0f39b22b21028792139f257a80986b51ea51b",
+      "route": "native-coreml-swift",
+      "license": "Apache-2.0",
+      "bundle_mb": 3.0,
+      "peak_ram_gb": 0.46,
+      "owner96": {
+        "n": 96,
+        "ok": 96,
+        "strict_nes": 78.43,
+        "answered_nes": 78.43,
+        "word_f1": 72.73,
+        "median_s": 0.149,
+        "mean_s": 0.165,
+        "groups": {
+          "printed": {"n": 28, "ok": 28, "nes": 81.45, "word_f1": 83.53, "median_s": 0.186},
+          "typewritten": {"n": 50, "ok": 50, "nes": 90.24, "word_f1": 86.3, "median_s": 0.17},
+          "mixed": {"n": 2, "ok": 2, "nes": 45.89, "word_f1": 44.61, "median_s": 0.118},
+          "handwritten": {"n": 16, "ok": 16, "nes": 40.28, "word_f1": 14.95, "median_s": 0.114}
+        }
+      },
+      "public_subset": {
+        "L8": {"n": 80, "ok": 80, "strict_nes": 75.8, "s0_nes": 76.99, "mapped_nes": 77.18, "word_f1": 38.68, "median_s": 0.159},
+        "L9": {"n": 15, "ok": 15, "strict_nes": 35.58, "word_f1": 91.04, "median_s": 1.16, "mean_s": 1.174},
+        "L4": {"n": 80, "ok": 80, "strict_nes": 26.16, "word_f1": 6.04, "median_s": 0.15}
+      }
+    }
+  }
+}

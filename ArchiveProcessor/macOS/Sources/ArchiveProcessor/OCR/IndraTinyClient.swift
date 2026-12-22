@@ -3,9 +3,12 @@ import Foundation
 /// W52.proc-local-indra-tiny-baseline — bundled Datalab Indra Tiny (`datalab-to/indra-tiny`, Apache-2.0)
 /// as a zero-download, completely offline printed-Latin page reader running on CPU via Core ML.
 ///
-/// Benchmarked on the owner panel (82.16% NES on printed vs Vision 27.2's 80.75%; 90.83% on typewritten;
-/// 39.80% on handwriting — printed Latin only), public L8 early print (77.03% NES vs Vision's 72.8%),
-/// and 0/24 blank-page false positives. Runs in ~30–190 ms/page with ~475 MB peak footprint (safe on 8 GB Macs).
+/// Benchmarked with shipped Swift Core ML (`IndraTinyOCR`, Accelerate deskew + `gutterCuts` + `tidyLines`) on
+/// Owner 96 (78.43% overall NES, 81.45% printed vs Vision 27.2's 80.75%, 90.24% typewritten, 45.89% mixed,
+/// 40.28% handwritten — printed Latin only), public L8 early print (75.80% strict NES vs Vision's 72.8%),
+/// public L9 whole-page newspapers (35.58% NES / 91.04% Word F1), and 0/24 blank-page false positives.
+/// Runs in ~0.15–0.19 s/page on books/typed pages (~1.16 s/page on dense whole-page newspapers) with
+/// 473.4 MB peak footprint (safe on 8 GB Macs). See `segbench-results/indra-tiny-baseline-20261221.{md,json}`.
 struct IndraTinyClient: Sendable {
     static let modelID = "indra-tiny"
 

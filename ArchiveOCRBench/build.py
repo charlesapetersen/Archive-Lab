@@ -60,11 +60,13 @@ HYDROGEN_ROUTES = {"gemini4-hydrogen", "gemini4-hydrogen-app"}  # read after the
 # W46.ocr-new-open's Mac readers and W46.ocr-new-open-boxes's granite-docling, added after the difficulty fit was built:
 # on the headline and speed tables, not in the fit.
 LATE_MAC_ROUTES = {"xiaomi-ocr-0-bf16", "paddleocr-vl1.6-bf16", "granite-docling-258m-mlx", "apple-fm-27",
+                   "indra-tiny",  # W46.p26-indra-tiny-parity-and-bench-reg / W52.proc-local-indra-tiny-baseline
                    "hunyuanocr-1.5-bf16", "fastvlm-0.5b-bf16",  # these two: W46.licence-freed-sweep
                    "gemma3-12b-mlx4"}  # W46.ocr-gemma3-12b
 MAC_MD = RESULTS / "ocr-mac-local.md"
 MAC_CSV = RESULTS / "ocr-mac-local-groups.csv"
 FOUNDATION = RESULTS / "r1-foundation.json"  # W46.r1-foundation: fm_foundation.py report, Apple's on-device model
+INDRA_TINY = HERE / "data" / "indra-tiny-baseline-20261221.json"  # W46.p26-indra-tiny-parity-and-bench-reg: bundled Core ML Indra Tiny
 FARMSHARE = RESULTS / "farmshare" / "truth"
 PANEL_PY = HERE.parent / "ArchiveProcessor" / "scripts" / "segbench" / "ocr_panel.py"
 OPTIONS_MD = RESULTS / "options.md"
@@ -2597,7 +2599,7 @@ def build_world_era(built: dict) -> dict:
         "L68": ("west_europe_americas", "1500_1750", "1603–1784", "Latin (Fraktur)", "German", "Printed 17c–18c German Fraktur books", "extension", "Thirty-three pure-prose RGB pages (46,366 chars; literal long-s ſ on every page) across 15 non-canonical Baroque & Enlightenment German Fraktur books (1603–1784) from OCR-D/gt_structure_text @ 379f597a (CC BY-SA 4.0). Strictly line-level PAGE-XML ground truth; 0 non-prose regions, 0 PUA, 0 Latin Extended-D, 0 brackets, 0 underscores. Fills de-type-17c-18c-fraktur-book in Tier 1.a. 32/33 stems appear in CHURRO-DS train-00024-of-00101 (0 held-out dev/test perceptual matches); exclude CHURRO-3B, CHURRO-DS-trained models, and DTA-trained foliokestrel/folio-fraktur-line."),
         "L66": ("west_europe_americas", "1500_1750", "1721", "Latin (long-s Antiqua)", "French", "Printed 18c Early Modern French book", "extension", "Forty evenly spaced pure-prose, quote-free ProofreadPage quality-3 pages (26 even, 14 odd; DjVu leaves 32–473; 42,316 chars; 1,146 authentic long-s ſ) from Jean-Baptiste Bertrand's Relation historique de la peste de Marseille en 1720 (Cologne [Marseille]: Pierre Marteau, 1721) on French Wikisource (fr.wikisource.org). Tier 2 reference (external-human-unreviewed, single-reader quality-3). Preserves authentic 18c pre-reform orthography and long-s typography, keeps running headers ({{Nr}}), resolves page-boundary hyphenation to the visible fragment, and excludes signature marks ({{d}}), marginal quote marks („), {{Corr}}, headings, footnotes, and tables. Fills fr-type-16c-18c-print in Tier 1.a. Not in CHURRO-DS."),
         "L69": ("west_europe_americas", "1750_1900", "1800–1899", "Latin", "French", "Handwritten 19c French cursive manuscripts", "extension", "Twenty-four clean 19c French cursive manuscript pages (18,117 chars) across 6 non-canonical collections from HTR-United/CREMMA-MSS-19 @ d8f466de (CC BY 4.0; canonical Sand/Verne/Zola folders excluded). SegmOnto ALTO-XML ground truth with independent QC (Clérice & Chagué); strictly MainZone + MarginTextZone, 0 editorial brackets/angle brackets/underscores/superscript carets, 0 PUA, 0 Latin Extended-D. Fills fr-hw-19c-cursive in Tier 1.a. 23/24 exact image_byte_sha256 hits appear in CHURRO-DS train-00054-of-00101 (0 passage hits, 0/56,160 held-out dev/test perceptual matches); exclude CHURRO-3B and any CHURRO-DS-trained or CREMMA-MSS-19-trained models."),
-        "L71": ("west_europe_americas", "before_1500", "1400–1499", "Latin", "French", "Handwritten 15c Middle French vernacular manuscripts", "extension", "Thirty-three clean 15c Middle French vernacular manuscript pages (2,654 lines, 100,557 chars) across 7 non-canonical BnF Gallica codices from Gallicorpora/HTR-MSS-15e-Siecle @ 707a106f (GitHub LICENSE CC0-1.0, htr-united.yml CC BY 4.0; canonical Christine de Pizan, Chrétien de Troyes/Aimon de Varennes, and 16c Guillaume Budé excluded). Strictly MainZone ALTO-XML .chocomufin.xml ground truth preserving diplomatic medieval orthography and scribal abbreviations; 0 editorial/deletion brackets, 0 PUA, 0 control chars. Fills fr-hw-medieval in Tier 1.a. 33/33 exact image_byte_sha256 hits appear strictly in CHURRO-DS train-00056-of-00101 (0/77,220 held-out dev/test perceptual matches); exclude CHURRO-3B, CHURRO-DS-trained models, and Gallicorpora HTR-MSS-15e-Siecle-trained models."),
+        "L71": ("west_europe_americas", "1000_1500", "1400–1499", "Latin", "French", "Handwritten 15c Middle French vernacular manuscripts", "extension", "Thirty-three clean 15c Middle French vernacular manuscript pages (2,654 lines, 100,557 chars) across 7 non-canonical BnF Gallica codices from Gallicorpora/HTR-MSS-15e-Siecle @ 707a106f (GitHub LICENSE CC0-1.0, htr-united.yml CC BY 4.0; canonical Christine de Pizan, Chrétien de Troyes/Aimon de Varennes, and 16c Guillaume Budé excluded). Strictly MainZone ALTO-XML .chocomufin.xml ground truth preserving diplomatic medieval orthography and scribal abbreviations; 0 editorial/deletion brackets, 0 PUA, 0 control chars. Fills fr-hw-medieval in Tier 1.a. 33/33 exact image_byte_sha256 hits appear strictly in CHURRO-DS train-00056-of-00101 (0/77,220 held-out dev/test perceptual matches); exclude CHURRO-3B, CHURRO-DS-trained models, and Gallicorpora HTR-MSS-15e-Siecle-trained models."),
         "L72": ("caribbean", "1900_present", "1907", "Latin", "English (with French, Spanish & Taíno terms)", "Printed historical monograph", "extension", "All 40 consecutive ProofreadPage q4-validated pages (DjVu leaves 27–66, printed pp. 19–58, Chapters I–VI opening; 77,379 chars) from Jacques Nicolas Léger's Haiti: Her History and Her Detractors (New York & Washington: Neale Publishing Co., 1907; Wikimedia Commons public-domain DjVu), paired with pinned q4 ProofreadPage revisions on English Wikisource (en.wikisource.org, CC BY-SA 4.0). First Haiti stratum in ArchiveOCRBench (caribbean, HT). Tier 1 (external-human-verified, 40/40 q4 independently validated). Preserves original spellings, diacritics, quotation marks, and page-boundary hyphenated fragments verbatim; footnotes appended in source order. Not in CHURRO-DS."),
         "L49": ("central_eastern_europe", "1900_present", "1990–1991", "Latin", "Polish", "Daily newspapers", "extension", "Twenty full-page broadsheets from four issues. The reference uses validated transcriptions."),
         "L50": ("oceania", "1750_1900", "1878", "Latin", "Victorian Aboriginal languages / English", "Printed bilingual vocabularies and grammar", "extension", "Twenty-six printed pages of comparative Victorian Aboriginal dialect vocabularies, numerals, and wordlists printed in Melbourne in 1878. Tier 2 reference (proofread transcriptions)."),
@@ -3679,6 +3681,23 @@ def main():
                        "hw": {"seconds": fm96["seconds"]["median"], "peak_gb": None, "peak_max_gb": None}})
         for c in charts:
             c["scores"]["apple-fm-27"] = sc(fm96) if c["key"] == "overall" else sc(fm96["groups"][c["key"]])
+    # W46.p26-indra-tiny-parity-and-bench-reg: bundled Core ML Indra Tiny (printed Latin, 3.0 MB, CPU-only, 0.46 GB RAM).
+    indra_row = json.loads(INDRA_TINY.read_text())["routes"].get("indra-tiny") if INDRA_TINY.exists() else None
+    if indra_row:
+        i96 = indra_row["owner96"]
+        if i96["n"] != 96 or any(k not in i96["groups"] for k in inputs["kinds"]):
+            sys.exit(f"{INDRA_TINY.name}: owner96 must cover all 96 pages and every kind")
+        routes.append({"id": "indra-tiny", "name": "Indra Tiny (built-in Core ML)", "panel": "mac", "pair": None,
+                       "std": 0.0, "batch": None, "free_cluster": False,
+                       "machine": f"Apple M3 Pro, 18 GB; bundled 3.0 MB Core ML (CPU-only, offline); median {i96['median_s']:.3f} s/p "
+                                  f"(mean {i96['mean_s']:.3f} s/p; dense L9 newspapers 1.160 s/p); not in the ranking table (no per-page CSV)",
+                       "hw": {"seconds": i96["median_s"], "peak_gb": indra_row["peak_ram_gb"], "peak_max_gb": indra_row["peak_ram_gb"]}})
+        for c in charts:
+            if c["key"] == "overall":
+                c["scores"]["indra-tiny"] = [round(i96["strict_nes"], 2), int(i96["ok"]), int(i96["n"])]
+            else:
+                g = i96["groups"][c["key"]]
+                c["scores"]["indra-tiny"] = [round(g["nes"], 2), int(g["ok"]), int(g["n"])]
     # W46.ocr-time-like-for-like: Vision and every Mac reader timed on the same 16 owner pages in one session, model
     # load apart; shown beside each Mac route's own report figure, and as Vision's only seconds a page.
     lfl = json.loads(TIME_LFL.read_text())["mac"] if TIME_LFL.exists() else {}
@@ -3848,6 +3867,8 @@ def main():
     refreshed = {r["id"] for r in ranking["rows"] if r.get("word_f1") is not None}
     if fm96 and fm96.get("word_f1") is not None:
         refreshed.add("apple-fm-27")
+    if indra_row and indra_row["owner96"].get("word_f1") is not None:
+        refreshed.add("indra-tiny")
     for r in routes:
         r["prior_ocr_truth"] = r["id"] not in refreshed
         if r["prior_ocr_truth"]:

@@ -151,4 +151,22 @@ final class IndraTinyOCRTests: XCTestCase {
             // Expected
         }
     }
+
+    func testTiltedPrintedPageDeskewsAndReadsCleanly() async throws {
+        let ocr = try engine()
+        let img = try renderSyntheticPage(width: 1100, height: 700) { cg in
+            cg.translateBy(x: 550, y: 350)
+            cg.rotate(by: CGFloat(-2.2 * Double.pi / 180.0))
+            cg.translateBy(x: -550, y: -350)
+            self.drawLine("DEPARTMENT OF HISTORICAL ARCHIVES", at: CGPoint(x: 110, y: 120), size: 28, height: 700)
+            self.drawLine("Typewritten memorandum dated November 12, 1954", at: CGPoint(x: 110, y: 180), size: 22, height: 700)
+            self.drawLine("All catalogued correspondence remains in Box 14.", at: CGPoint(x: 110, y: 222), size: 22, height: 700)
+            self.drawLine("Please verify shelfmarks before returning folders.", at: CGPoint(x: 110, y: 264), size: 22, height: 700)
+        }
+        let page = try await ocr.recognize(cgImage: img)
+        XCTAssertTrue(page.text.contains("DEPARTMENT OF HISTORICAL ARCHIVES"), page.text)
+        XCTAssertTrue(page.text.contains("November 12, 1954"), page.text)
+        XCTAssertTrue(page.text.contains("Box 14"), page.text)
+        XCTAssertTrue(page.text.contains("shelfmarks"), page.text)
+    }
 }
