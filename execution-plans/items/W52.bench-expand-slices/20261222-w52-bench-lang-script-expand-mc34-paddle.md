@@ -1,0 +1,5 @@
+# PaddleOCR-VL-1.6 on Danish handwritten parish registers
+
+Scored the complete L15 stratum in the saved T4 Standard snapshot of `mc34-paddle-r400-20261220`. All 40 saved replies matched the staged and frozen page identifiers and image hashes. The scorer verified the image and published reference hashes locally. Mean normalized edit similarity was 7.68% (95% interval 6.14%–9.70%) and word F1 was 0.89%. All 40 openings returned text, 39 hit the output limit, and none returned a page error. The [measurement card](../../../ArchiveProcessor/segbench-results/bench-corpus/ext-mc34-paddle-r400-20261220-l15.md) records the settings, input fingerprint and reference tier.
+
+The original job `20261220-083550866-W52.bench-lang-script-expand-c53a64` lost its Colab session. Its saved snapshot includes 26/40 L38 replies, 1/37 N23 reply and zero replies for L16, N29, N67 and N94. Collect and verify those strata after the existing resume job `20261221-182932070-W52.bench-lang-script-expand-4f27e0` runs. Retain the frozen references, pack and saved replies for resumption and reproduction. Offline scoring used zero additional Colab units and $0 in API spend.
