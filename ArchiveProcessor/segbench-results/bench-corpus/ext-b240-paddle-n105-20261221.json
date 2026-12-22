@@ -1,0 +1,69 @@
+{
+  "report": "bench-corpus/ext-b240-paddle-n105-20261221.md",
+  "pack_name": "b240-paddle-n105-20261221",
+  "candidate": "paddle-vl16",
+  "model": "PaddlePaddle/PaddleOCR-VL-1.6",
+  "revision": "c5630abae1d940eafe0697512a0325494b02ab42",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4 Standard, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "d715a33c90db45b3c55e06be0210b87cbc9d97c0b84dc5d30edc331f8e65e2ff"
+  },
+  "input_manifest_sha256": "c6acfa661b36052aece5287446b449ac3589c95494a4f2a27fd6a8e08f0480b3",
+  "timing": {
+    "pages": 22,
+    "load_seconds": 152.1,
+    "wall_seconds": 70.9,
+    "counts": {
+      "ok": 21,
+      "cap": 1,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N105",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "setting": "paddle-vl16",
+      "pages": 22,
+      "with_text": 22,
+      "nes": 0.04602992786288293,
+      "word_f1": 2.2022551092318535e-05,
+      "chars_read": 8888,
+      "truth_chars": 2621,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.03494732713261871,
+        0.05684891611274676
+      ],
+      "word_f1_ci95": [
+        0.0,
+        6.60676532769556e-05
+      ],
+      "median_nes": 0.05590062111801242,
+      "cap_pages": 1,
+      "error_pages": 0,
+      "non_cap_nes": 0.04804305609634552,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 74.55,
+      "report": "bench-corpus/ext-b240-paddle-n105-20261221.md"
+    }
+  ]
+}
