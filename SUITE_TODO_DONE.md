@@ -25017,3 +25017,6 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 
 - [x] **W52.bench-expand-strata-americas-oceania-20261221-l74 — Freeze 40 Curaçao Papiamentu–Dutch dictionary pages** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Verified the DBNL page mapping and publisher-reviewed transcription, completed the pinned overlap audit and checked both private evaluation packs. Scoring is pending. [Slice note](execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-americas-oceania-l74-papiamentu-jansen.md).
   <!-- /W52.bench-expand-strata-americas-oceania-20261221-l74 -->
+
+- [x] **W52.bench-lang-script-expand-20261221-paddle-mc64-b224d — Score two completed PaddleOCR-VL-1.6 packs** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Verified and scored 106 frozen pages across L68, L69, L70 and N102. See the [slice record](execution-plans/items/W52.bench-expand-slices/20261221-w52-bench-lang-script-expand-paddle-mc64-b224d.md). Standing item remains open.
+  <!-- /W52.bench-lang-script-expand-20261221-paddle-mc64-b224d -->
