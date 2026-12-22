@@ -4728,9 +4728,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/GeneralInterviewView.swift` `SetupReader.readingOptions` (`L308–331`, `L351–356`, `L380–399`); `Settings/SettingsSolver+ReadingPlans.swift` `readingPlans` (`L60–78`) and `readingFrontier` (`L103–116`); `Settings/SettingsSheetTestDriver.swift` (`L425–434`, which passed `selectedPlanID: "gemini3.8-flash|||"` directly, masking frontier eviction). Introduced by `c346b076b` (`W49.proc-s380-verify`).
 - **Would confirm it:** call `SetupReader.readingOptions` with a Gemini API key, `preference = .bestMeasured`, and either pre-1850 Latin handwriting or German Kurrent (`L6`) / Hebrew (`N4`), with `selectedPlanID = nil`; observe `gemini3.8-flash` is absent from the returned frontier and `gemini3.5-flash-lite` wins **Best Quality** on `L6`/`N4` (while `preference = .lowerCost` returns `gemini3.8-flash`).
 - **Would clear it:** prevent unmeasured `accuracy == nil` Medium-thinking direct Gemini plans from being dominated by a weaker non-thinking Lite model in `readingFrontier` (e.g., either keep a measured Low-effort `gemini3.8-flash` candidate alongside or rank Medium conservatively using its measured Low floor for within-provider dominance without reporting that Low score as a measured Medium figure or letting it outrank higher-scoring measured rivals like Anthropic/OpenAI, preserving S-381's invariant).
-- **Status:** `open` · queued as `W49.proc-s399-verify`.
+- **Status:** Fixed · W49.proc-s399-verify.
 - **History:**
   - 2026-12-20 W49.proc-arch-review — raised.
+  - 2026-12-21 W49.proc-s399-verify (Codex gpt-6.2-sol, independent of the Gemini Neon finding) — Settings on 06d4fd6e0 omitted the Medium plan in the unpinned direct comparison. The fixed Settings harness protects the stronger plan with its Low-effort figures for Gemini-only comparison and keeps measured choices first across providers. The Hebrew VM journey showed the Medium plan and its unmeasured accuracy.
 
 ### S-400 · Untouched Step 2 document kinds with public strata `N1`–`N6` persist `documentKindShares = [:]`, inverting Gemini `agy` routing from Hydrogen to Helium Low
 
@@ -4739,9 +4740,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsInterviews.swift` `CollectionInterviewAnswers.apply(to:now:)` (`L755–761`); `Settings/SettingsLayers.swift` `setDocumentMix` (`L175–178`) and `SettingsResolver.answers` (`L621–626`); `Settings/SettingsSolver.swift` `SettingsAnswers.geminiRoutingMix` (`L109–117`); `ProcessorCore/Sources/ProcessorCore/QuickStart.swift` `WritingProfile.isHardHistoricalPaleography` (`L116–137`) and `geminiSubscriptionRoute` (`L160–189`). Introduced by `c346b076b` (`W49.proc-s380-verify`) and `ef0aedf44` (`W52.proc-gemini-helium-no-default-routing`).
 - **Would confirm it:** construct `CollectionInterviewAnswers` with `scripts = ["Cyrl"]` (or `["Arab"]`, `["Grek"]`, `["Hans"]`, `["Deva"]`) and untouched Step 2 shares, apply to a `SettingsLayer`, resolve `SettingsAnswers`, and check `profile.geminiSubscriptionRoute(preference: .bestMeasured, mix: answers.geminiRoutingMix, strata: answers.strata, hasRegisters: answers.hasRegisters)`; observe it returns `.helium` instead of `.hydrogenMedium` (or `.hydrogen`).
 - **Would clear it:** treat an empty `documentKindShares` when the user did not supply document kinds as unspecified (`nil` rather than `[:]`, falling back to the default mix for `geminiRoutingMix`), and treat an empty/unspecified `mix` in `WritingProfile.geminiSubscriptionRoute` as *not* positively identified print-only (so non-Latin without explicit print-only kinds stays on Hydrogen).
-- **Status:** `open` · queued as `W49.proc-s399-verify`.
+- **Status:** Fixed · W49.proc-s399-verify.
 - **History:**
   - 2026-12-20 W49.proc-arch-review — raised.
+  - 2026-12-21 W49.proc-s399-verify (Codex gpt-6.2-sol, independent of the Gemini Neon finding) — The unpatched Settings harness lost the default mix on all six untouched N1–N6 profiles. The fixed app passed those checks, including reopening saved empty shares and preserving Helium Low for explicit Cyrillic print. In the Tart VM the untouched Hebrew interview saved Hydrogen Medium and the existing registers journey saved Hydrogen Low.
 
 ### S-401 · `LanguageGuidanceTier` presents planned `bench_coverage_plan.json` expansion targets as already-measured scholarly coverage, contradicting Scripts and `SettingsSolver`
 

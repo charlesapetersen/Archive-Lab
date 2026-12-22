@@ -319,8 +319,11 @@ struct SetupReader {
             } else {
                 thinkingLevel = nil
             }
-            let score = thinkingLevel == .medium ? nil : readingScore(route, overall: overall, answers: answers)
-            let candidate = solver.cand(route, stage: "reading", value: score ?? 0, units: Double(answers.pages))
+            let baseline = readingScore(route, overall: overall, answers: answers)
+            let score = thinkingLevel == .medium ? nil : baseline
+            // A plan can assign every page by kind. Its fallback still needs a comparison score
+            // to choose the stronger reader for any unclassified pages.
+            let candidate = solver.cand(route, stage: "reading", value: baseline ?? 0, units: Double(answers.pages))
             guard candidate.blockers.isEmpty else { continue }
             prototypes.append(Suggestion(mode: mode, candidate: candidate, accuracy: score, pages: answers.pages, local: local,
                                          provider: provider, modelID: direct, thinkingLevel: thinkingLevel,
@@ -377,8 +380,20 @@ struct SetupReader {
                               thinkingLevel: template.thinkingLevel, withinLimits: plan.fits(state),
                               weeklyPercent: 0, plan: plan, readers: readers)
         }
-        let frontier = SettingsSolver.readingFrontier(plans.filter { $0.fits(state) })
-        let preferred = SettingsSolver.preferredReadingPlan(frontier, preference: input.preference)
+        let feasible = plans.filter { $0.fits(state) }
+        let frontier = SettingsSolver.readingFrontier(feasible)
+        // Medium estimates carry Low-effort figures. Compare those figures within Gemini only, so that a
+        // cheaper Lite model can't hide a stronger reader and measured options still lead across connections.
+        let geminiPlans = feasible.filter { byID[$0.fallback.id]?.provider == .gemini }
+        let geminiQuality = input.preference == .bestMeasured && geminiPlans.contains { $0.lowEffortBaseline != nil }
+            ? SettingsSolver.readingFrontier(geminiPlans, compareGeminiBaselines: true).first
+            : nil
+        let feasibleProviders = Set(feasible.compactMap { byID[$0.fallback.id]?.provider })
+        let measuredPreferred = SettingsSolver.preferredReadingPlan(frontier, preference: input.preference)
+        let preferred = measuredPreferred.map { plan in
+            guard feasibleProviders == [.gemini], byID[plan.fallback.id]?.provider == .gemini else { return plan }
+            return geminiQuality ?? plan
+        }
         let balanced = SettingsSolver.preferredReadingPlan(frontier, preference: .lessTime)
         let cheapest = SettingsSolver.preferredReadingPlan(frontier, preference: .lowerCost)
         let fastest = frontier.min { ($0.hours, -$0.accuracyForRanking, $0.usd) < ($1.hours, -$1.accuracyForRanking, $1.usd) }
@@ -392,7 +407,7 @@ struct SetupReader {
         }
         var displayed: Set<String> = []
         let selected = selectedPlanID.flatMap { id in plans.first { $0.id == id } }
-        return [preferred, fastest, balanced, frontier.first, cheapest, selected].compactMap { point in
+        return [preferred, fastest, balanced, frontier.first, cheapest, geminiQuality, selected].compactMap { point in
             guard let point, displayed.insert(point.id).inserted else { return nil }
             return suggestion(point)
         }

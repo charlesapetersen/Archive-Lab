@@ -181,7 +181,8 @@ public struct WritingProfile: Equatable, Sendable {
         }
 
         let isNonLatin = hasNonLatinMaterial(effectiveScripts: effectiveScripts, strata: strata)
-        if isNonLatin && (hasHandwriting || effectiveScripts.isEmpty) {
+        let isPrintOnly = (mix["printed"] ?? 0) > 0 && !mix.contains { $0.key != "printed" && $0.value > 0 }
+        if isNonLatin && (!isPrintOnly || hasHandwriting || effectiveScripts.isEmpty) {
             return .hydrogen
         }
 

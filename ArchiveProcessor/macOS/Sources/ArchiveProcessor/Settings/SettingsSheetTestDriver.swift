@@ -996,7 +996,7 @@ enum SettingsSheetTestDriver {
     private static func publicStrataRoutingChecks(table: SettingsRouteTable) {
         let resources = SettingsResources(macMemoryGB: 18, keys: ["gemini", "anthropic", "openai"])
         let timing = SetupProcessEstimate(features: .off, visionWorkers: 6, chip: "Apple M3 Pro")
-        let base = SettingsResolver(general: layer(.general, []))
+        let base = SettingsResolver(general: layer(.general, [(.moneyHabit, .string(MoneyHabit.noCeiling.rawValue))]))
         let target = SettingsAdvisor.Target.collection(FileManager.default.temporaryDirectory)
         func subscription(_ interview: CollectionInterviewAnswers, stratum: String) -> SetupReader.Suggestion? {
             let draft = SettingsAdvisor.Draft(answers: interview, pages: 200)
@@ -1007,6 +1007,36 @@ enum SettingsSheetTestDriver {
                                           profile: interview.writingProfile, available: [], localOnly: false,
                                           mode: .subscription, tool: .gemini, timing: timing)
         }
+
+        let nonLatinScripts: [CollectionScript] = [.arabic, .cyrillic, .greek, .hebrew, .chinese, .devanagari]
+        for script in nonLatinScripts {
+            var untouched = CollectionInterviewAnswers()
+            untouched.toggleScript(script)
+            let draft = SettingsAdvisor.Draft(answers: untouched, pages: 200)
+            let resolver = SettingsAdvisor.resolver(base, target: target, draft: draft)
+            let resolved = resolver.answers(pages: draft.pages)
+            let stratified = script.stratum.map { resolved.strata == [$0: 100] } ?? false
+            check("S-400 script-only \(script.rawValue) keeps the default routing mix without adding to the scoring mix",
+                  stratified && resolved.mix.isEmpty && resolver.documentKindShares == nil
+                      && resolved.geminiRoutingMix == SettingsAnswers().mix)
+            check("S-400 script-only \(script.rawValue) keeps Hydrogen Medium until the kinds are supplied",
+                  SetupReader.suggestion(table: table, resources: resources, answers: resolved,
+                                         profile: untouched.writingProfile, available: [], localOnly: false,
+                                         mode: .subscription, tool: .gemini, timing: timing)?.modelID == "gemini-4-hydrogen-medium")
+        }
+
+        var savedWithoutKinds = SettingsAnswers()
+        savedWithoutKinds.mix = [:]
+        savedWithoutKinds.strata = ["N2": 100]
+        savedWithoutKinds.documentKindShares = [:]
+        check("S-400 saved empty kind shares use the default routing mix",
+              savedWithoutKinds.geminiRoutingMix == SettingsAnswers().mix)
+        let cyrillicProfile = WritingProfile(languages: ["ru"], midpoint: nil, kurrent: false, fraktur: false,
+                                             vertical: false, nonLatin: true, scripts: ["cyrillic"])
+        check("S-400 an unknown mix cannot qualify as print-only",
+              cyrillicProfile.geminiSubscriptionRoute(mix: [:], strata: ["N2": 100]) == .hydrogen)
+        check("S-400 explicitly printed Cyrillic can still use Helium Low",
+              cyrillicProfile.geminiSubscriptionRoute(mix: ["printed": 100], strata: ["N2": 100]) == .helium)
 
         var hebrew = CollectionInterviewAnswers()
         hebrew.toggleScript(.hebrew)
@@ -1061,6 +1091,33 @@ enum SettingsSheetTestDriver {
         hands.mix = ["handwritten": 100]
         let profile = WritingProfile(languages: ["en"], midpoint: 1785, kurrent: false, fraktur: false,
                                      vertical: false, nonLatin: false)
+        var kurrent = CollectionInterviewAnswers()
+        kurrent.toggleScript(.kurrent)
+        kurrent.measuredShares = ["handwritten": 100]
+        let kurrentDraft = SettingsAdvisor.Draft(answers: kurrent, pages: 200)
+        let kurrentAnswers = SettingsAdvisor.resolver(base, target: target, draft: kurrentDraft).answers(pages: 200)
+        let hebrewAnswers = SettingsAdvisor.resolver(base, target: target,
+            draft: SettingsAdvisor.Draft(answers: hebrew, pages: 200)).answers(pages: 200)
+        for (name, answers, writing) in [("historical Latin", hands, profile),
+                                        ("Kurrent", kurrentAnswers, kurrent.writingProfile),
+                                        ("Hebrew", hebrewAnswers, hebrew.writingProfile)] {
+            let best = SetupReader.readingOptions(
+                table: table, resources: resources, answers: answers, profile: writing, available: [],
+                localOnly: false, mode: .cloudAPI, provider: .gemini, timing: timing, defaultShare: 1
+            ).first
+            check("S-399 \(name) recommends Medium Gemini Flash without claiming a Medium accuracy measurement",
+                  best?.candidate.id == "gemini3.8-flash" && best?.thinkingLevel == .medium && best?.accuracy == nil,
+                  best?.name ?? "no plan")
+        }
+
+        let routed = SetupReader.readingOptions(
+            table: table, resources: resources, answers: hands, profile: profile, available: [],
+            localOnly: false, mode: .cloudAPI, provider: .gemini, timing: timing, defaultShare: 0
+        ).first
+        check("S-399 fully classified handwriting retains the strongest Gemini fallback",
+              routed?.candidate.id == "gemini3.8-flash" && routed?.thinkingLevel == .medium && routed?.accuracy == nil,
+              routed?.name ?? "no plan")
+
         let mediumPlanID = "gemini3.8-flash|||"
         let medium = SetupReader.readingOptions(
             table: table, resources: resources, answers: hands, profile: profile, available: [], localOnly: false,

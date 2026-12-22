@@ -100,20 +100,24 @@ struct SettingsAnswers: Sendable {
     var documents: Int?
     /// The document mix as shares by kind (`typewritten`, `printed`, `handwritten`, `forms`, `newspapers`, …),
     /// the owner's 96 unless measured.
-    var mix: [String: Double] = ["typewritten": 50, "printed": 28, "handwritten": 16]
+    private static let defaultReadingMix: [String: Double] = ["typewritten": 50, "printed": 28, "handwritten": 16]
+    var mix = SettingsAnswers.defaultReadingMix
     /// Whether the forms share includes registers, which have their own subscription routing rule.
     var hasRegisters = false
-    /// The interview's original kinds, before assigning pages to public test sets.
+    /// The interview's original kinds, before assigning pages to public test sets. An empty dictionary means
+    /// a script-only interview left the kinds unspecified.
     var documentKindShares: [String: Double]?
 
     var geminiRoutingMix: [String: Double] {
-        if let documentKindShares { return documentKindShares }
+        if let documentKindShares, !documentKindShares.isEmpty { return documentKindShares }
         // Older answers can still recover the kinds named by Latin test sets.
         var kinds = mix
         let hands = ["L5", "L6", "L7"].reduce(0) { $0 + (strata[$1] ?? 0) }
         if hands > 0 { kinds["handwritten", default: 0] += hands }
         if let print = strata["L8"], print > 0 { kinds["printed", default: 0] += print }
-        return kinds
+        // Script-only answers, including saved empty kind shares, still use the standard mix for effort.
+        // The public strata continue to account for the pages separately in the accuracy estimate.
+        return kinds.isEmpty && documentKindShares?.isEmpty == true ? Self.defaultReadingMix : kinds
     }
 
     /// Public strata the period, languages and scripts select (`L5` … `N6`), each read by its own leader, with its

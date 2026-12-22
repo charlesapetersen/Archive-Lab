@@ -24,6 +24,9 @@ extension SettingsSolver {
         let usd: Double
         let weeklyPoints: Double
 
+        /// Only for comparing direct Gemini plans with each other. This score was measured at Low effort.
+        var lowEffortBaseline: Double?
+
         var accuracyForRanking: Double { accuracy ?? -.infinity }
 
         var id: String {
@@ -75,7 +78,8 @@ extension SettingsSolver {
                 guard index < parts.count else {
                     plans.append(ReadingPlan(fallback: fallback, byKind: byKind,
                                              accuracy: hasMeasuredAccuracy ? accuracy : nil,
-                                             hours: hours(fallback, readHours, visionShare), usd: usd, weeklyPoints: weekly))
+                                             hours: hours(fallback, readHours, visionShare), usd: usd, weeklyPoints: weekly,
+                                             lowEffortBaseline: !hasMeasuredAccuracy && publicScores != nil ? accuracy : nil))
                     return
                 }
                 let (kind, share) = parts[index]
@@ -100,10 +104,14 @@ extension SettingsSolver {
     }
 
     /// A frontier point cannot improve time or cost without giving up accuracy or another resource.
-    static func readingFrontier(_ plans: [ReadingPlan]) -> [ReadingPlan] {
+    static func readingFrontier(_ plans: [ReadingPlan], compareGeminiBaselines: Bool = false) -> [ReadingPlan] {
+        func comparisonScore(_ plan: ReadingPlan) -> Double {
+            if compareGeminiBaselines, let baseline = plan.lowEffortBaseline { return baseline }
+            return plan.accuracyForRanking
+        }
         let ordered = plans.sorted {
-            (-$0.accuracyForRanking, $0.hours, $0.usd, $0.weeklyPoints, -$0.fallback.value, $0.id)
-                < (-$1.accuracyForRanking, $1.hours, $1.usd, $1.weeklyPoints, -$1.fallback.value, $1.id)
+            (-comparisonScore($0), $0.hours, $0.usd, $0.weeklyPoints, -$0.fallback.value, $0.id)
+                < (-comparisonScore($1), $1.hours, $1.usd, $1.weeklyPoints, -$1.fallback.value, $1.id)
         }
         var frontier: [ReadingPlan] = []
         for plan in ordered {

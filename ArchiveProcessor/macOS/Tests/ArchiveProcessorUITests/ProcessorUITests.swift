@@ -1843,6 +1843,54 @@ final class ProcessorUITests: XCTestCase {
         XCTAssertEqual(model.value as? String, "gemini-4-hydrogen-low")
     }
 
+    func testHebrewSetupKeepsMediumThinkingWhenDocumentKindsAreUntouched() {
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestStandInKey", "Gemini"])
+        let sheet = app.sheets.firstMatch
+        let scroll = sheet.scrollViews.firstMatch
+        let scripts = element("ap.advisor.script")
+        revealWizardControl(scripts, in: scroll)
+        scripts.click()
+        let search = element("ap.advisor.script.search")
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.typeText("Hebrew")
+        element("ap.advisor.script.hebrew").click()
+        element("ap.advisor.script.done").click()
+        app.advanceAdvisor(to: "hours")
+        let budget = element("ap.advisor.budget")
+        revealWizardControl(budget, in: scroll)
+        budget.click()
+        budget.typeKey("a", modifierFlags: .command)
+        budget.typeText("50")
+        app.advanceAdvisor(to: "summary")
+
+        let plan = element("ap.advisor.readingPlan.gemini3.8-flash|||")
+        XCTAssertTrue(plan.waitForExistence(timeout: 5), sheet.debugDescription)
+        XCTAssertTrue(plan.label.contains("Medium thinking"), plan.label)
+        XCTAssertTrue(plan.label.contains("Accuracy unmeasured"), plan.label)
+        attachScreenshot("hebrew-setup-medium-gemini-plan")
+
+        let subscription = element("ap.quickStart.choice.subscription")
+        revealWizardControl(subscription, in: scroll)
+        subscription.click()
+        element("ap.advisor.next").click()
+        let tool = sheet.popUpButtons["ap.quickStart.subscription"]
+        XCTAssertTrue(tool.waitForExistence(timeout: 5), sheet.debugDescription)
+        revealWizardControl(tool, in: scroll)
+        tool.click()
+        app.menuItems["Antigravity CLI"].click()
+        element("ap.advisor.next").click()
+
+        let skip = element("ap.features.skip")
+        XCTAssertTrue(skip.waitForExistence(timeout: 8))
+        skip.click()
+        XCTAssertTrue(skip.waitForNonExistence(timeout: 5))
+        openSettings("Advanced")
+        let model = app.settingsWindow.textFields["CLI model"]
+        XCTAssertTrue(model.waitForExistence(timeout: 5))
+        scrollUntilHittable(model, in: app.settingsWindow)
+        XCTAssertEqual(model.value as? String, "gemini-4-hydrogen-medium")
+    }
+
     func testSetupWizardDetectsAndVerifiesAllThreeSubscriptionCLIs() throws {
         relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader"],
                  environment: try subscriptionCLIFixtureEnvironment())

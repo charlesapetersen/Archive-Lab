@@ -174,7 +174,7 @@ struct SettingsLayer: Codable, Equatable, Identifiable, Sendable {
 
     mutating func setDocumentMix(_ mix: [String: Double], kinds: [String: Double], source: SettingsSource) {
         guard SettingsValue.numbers(kinds).isFinite, set(.mix, .numbers(mix), source: source) else { return }
-        entries[SettingsKey.mix.rawValue]?.documentKindShares = kinds
+        entries[SettingsKey.mix.rawValue]?.documentKindShares = kinds.isEmpty ? nil : kinds
     }
 
     /// Remove this layer's own value; the inherited one shows again.
@@ -623,6 +623,9 @@ struct SettingsResolver: Sendable {
         // remainder must not add a second, default collection to the comparison.
         if let mix = resolve(.mix).value.numbers, !mix.isEmpty || !a.strata.isEmpty { a.mix = mix }
         a.documentKindShares = documentKindShares
+        if a.documentKindShares == nil, a.mix.isEmpty, !a.strata.isEmpty {
+            a.documentKindShares = [:]
+        }
         // Use forms and tables figures (public set L4) when scoring registers.
         if let registerShare = a.mix.removeValue(forKey: "registers") {
             a.mix["forms", default: 0] += registerShare
