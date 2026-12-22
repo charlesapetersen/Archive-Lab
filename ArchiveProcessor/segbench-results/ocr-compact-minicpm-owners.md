@@ -25,6 +25,12 @@ to −2.56 pp). On 28 printed pages it trailed Qwen3.5 9B by 7.13 points (−13.
 to −1.67 pp). Both intervals resample pages. The results support further
 testing as a compact choice for individual pages.
 
+The existing OvisOCR3 download is about 1.73 GB. Its earlier standalone Mac
+comparison on the same 96 photographs reported 92.07% NES and a 10.98 s
+median. That comparison used an earlier reference and a different model
+runtime and prompt. It puts the MiniCPM result in context alongside the
+within-reference comparisons above. [OvisOCR3 Mac measurements](bench-corpus/ovisocr3-full-20261129.md#mac-photographs)
+
 On 12 generated sparse pages MiniCPM read `Box 17` exactly every time. Of
 12 generated blanks, three returned no text and six hit the loop guard.
 The three blanks with a thick border produced characters without words.
@@ -48,6 +54,18 @@ The pinned BF16 snapshot contains 2,621,146,275 bytes of inference files
 The Nativ conversion card points back to the source terms and records the
 source archive digest. [Upstream license](https://huggingface.co/openbmb/MiniCPM-OCR-1.0#license) · [Pinned conversion](https://huggingface.co/nativ-community/MiniCPM-OCR-1.0-bf16/tree/e25a68a1434d6696b2ed98b4c6ef6746e1c7b405)
 
+## Processor smoke test
+
+A development build on the same 18 GiB M3 Pro read all four lines of a
+synthetic printed page. The first read took 15 seconds including model load,
+and the worker peaked at 4.19 GiB. Installation took 16 seconds with the
+runtime dependencies available and all weight files staged. The test also
+exercised the existing managed readers after the runtime upgrade and restored
+the earlier runtime by removing MiniCPM. A separate scratch batch used the
+Retry OCR model choice to create a searchable PDF. Improve OCR recorded
+MiniCPM in the replacement text-page header and restored the original PDF byte
+for byte. These are app measurements on synthetic fixtures.
+
 ## Measurement card
 
 - **Truth** uses the December 5 corrected owner references. Claude Opus 5.5
@@ -67,8 +85,8 @@ source archive digest. [Upstream license](https://huggingface.co/openbmb/MiniCPM
   rerun floor. Intervals across zero leave the overall differences against the
   three managed models unresolved. Two mixed pages are descriptive.
   [Rerun noise](ocr-rerun-noise.md)
-- **Scope** covers a standalone Mac reading with $0 in API fees. App memory,
-  runtime-upgrade compatibility, multilingual performance and structure
-  extraction need separate evidence.
+- **Scope** covers the standalone Mac panel and a separate app smoke test,
+  all with $0 in API fees. Multilingual performance and structure extraction
+  need separate evidence.
 
 [Per-kind aggregate data](ocr-compact-minicpm-owners-groups.csv)

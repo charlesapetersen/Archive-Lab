@@ -38,6 +38,9 @@ def read_jobs(manifest, panel):
         rows = [row for row in rows if row["id"] not in AGREEMENT_ONLY]
     rows.sort(key=lambda row: row["id"])
     random.Random("W52.proc-local-compact-managed-ocr").shuffle(rows)
+    if panel == "public895":
+        # Cover historical print in the first slice while retaining every frozen page.
+        rows.sort(key=lambda row: row["stratum"] != "L8")
     return rows
 
 
