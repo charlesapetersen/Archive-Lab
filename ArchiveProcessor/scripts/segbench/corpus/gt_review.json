@@ -72,8 +72,11 @@
     "l66_fr_marseille1721.py": "ef740f635ca24a14d03801badf436295ca03ae2c3c11bc0de8bfcf1577ce9dac",
     "l67_en_chicago_fieldnotes.py": "f386cded0ae85baf2d27380e7d98f53db6ff0ac1d90c91efcbb021b4f23efdd0",
     "l68_de_ocrd_fraktur.py": "5aaaaac29085346f9584bd0a44eae25c7436d531022fb4ba3d8e52143bdff89b",
+    "l69_fr_cremma19.py": "7b9ca759beaf61b645e8855c123dd5e7ce7989c9bcb649eafe241a6d3d951e10",
+    "l70_south_australia_1879.py": "8dee81f1232775ec2a115b894b39bb0a1b24d286d1d8f07f52835c606fb5c11f",
     "n100_sk_wikisource_print.py": "55530caae28e30d2f272b29c4700834649e0922ba2cf002ab45fe9003ce88a5d",
     "n101_berlpap_late_antique_greek_papyri.py": "8006cc8920ae5531cad2a7b57deedc6d4f509d582baac8df3fba8491408b9362",
+    "n102_ar_wikisource_bulaq_print.py": "b5d621dffaed6660710b282255c05133da4308fd2660859899c38aed7936cdf4",
     "n10_urdu_print.py": "a36780081847d05bb5a69d8b023f61db012c7efc4c0de99de38172ffeb446454",
     "n11_bengali.py": "5f539d2dbffb65d43984512a8856363911a8a395d417abdea486216b11aced57",
     "n12_vietnamese_survey.py": "46dad04cac8c4484e6e701f460a2505f22cc796900a7deeb6ae3f4fc12cb010d",
@@ -174,9 +177,7 @@
     "src_si.py": "9cad3ae5f015274a20d4ef7092c80769175de3a7679ce300beee6f6a58dfd8f1",
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l69_fr_cremma19.py": "7b9ca759beaf61b645e8855c123dd5e7ce7989c9bcb649eafe241a6d3d951e10",
-    "n102_ar_wikisource_bulaq_print.py": "b5d621dffaed6660710b282255c05133da4308fd2660859899c38aed7936cdf4"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "800572088cdebc4dfc876c514661d427386dc84fd0cd8588a512e4cb606dc0d1",
   "strata": {
@@ -839,6 +840,22 @@
       "sha256": "9c3e09acc9ba738aa6239c77fa3b9336b2a5672c8922be65e5ca1b98690c5cc0",
       "url_field": "reference_url"
     },
+    "L69": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "CREMMA / HTR-United / École nationale des chartes (HTR-United/CREMMA-MSS-19 @ d8f466de72561cd989f957d75a6743c5d8f0a262)",
+      "review_evidence": "Twenty-four clean 19c French cursive manuscript pages (18,117 chars; 6 non-canonical collections: Louise Michel trial archive, Boudreau-Tessier, Soeur Marie, Veuillot, Renée Vivien, Louise Trudelle; canonical Sand/Verne/Zola folders excluded). Produced in eScriptorium + Kraken by 4 transcribers (Davoury, Doat, Faure, Humeau) with independent quality control by Thibault Clérice and Alix Chagué (CC BY 4.0). Original archival JPEG bytes preserved untouched; strictly MainZone and MarginTextZone (MainZone before MarginTextZone) extracted from SegmOnto ALTO-XML, NFC-normalized (excluding NumberingZone, StampZone, StampZone:curatorial, QuireMarksZone, GraphicZone). 0 editorial brackets/angle brackets/underscores/superscript carets, 0 PUA, 0 Latin Extended-D, 0 control chars; exact image-to-XML pixel dimensions on 24/24 pages. Visual spot-checks on louise-michel-img142, veuillot-f204 (1 minor upstream typo: 'fut écrire' for 'fut écrite'), trudelle-01R_P1S8P1_003 (minor typos: 'partoout', missing 'à'), and rviven-f28 confirmed authentic legible cursive matching GT. Full pinned CHURRO-DS cbeaba69 audit (l69-fr-cremma19-churro-audit.json, pre-finalization draw_digest 4287a647...; identical image/text bytes; 107 shards / 99,491 rows, 18,275 French records, peak RSS 3,254.53 MB, --require-heldout-perceptual): 67 metadata cremma-mss-19/* hits and 23/24 exact image_byte_sha256 hits in train-00054-of-00101, 0 passage hits, 0/276 intra-draw matches (0 borderline), 0 manifest duplicates, 0/56,160 held-out dev/test perceptual matches (1 borderline). Exclude CHURRO-3B and any CHURRO-DS-trained or CREMMA-MSS-19-trained models.",
+      "sha256": "34f20019adc26abec07f0b736520c03f2ec13deb4e6f6fee6441b16d51735097",
+      "url_field": "reference_url"
+    },
+    "L70": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "en.wikisource.org",
+      "publisher": "English Wikisource (en.wikisource.org ProofreadPage q3 Proofread) + Wikimedia Commons DjVu (J. D. Woods, ed., The Native Tribes of South Australia, Adelaide: E. S. Wigg & Son, 1879)",
+      "review_evidence": "24 clean q3-proofread South Australian Aboriginal / English pages (DjVu leaves 117, 119, 209, 233-242, 259-262, 287, 300, 339, 342, 345, 347, 357; 48,309 chars; human-proofread by Misarxist / Hilohello / Mudbringer) from J. D. Woods (ed.), The Native Tribes of South Australia (Adelaide: E. S. Wigg & Son, 1879; Wikimedia Commons DjVu SHA-1 a546a6754af5763f152a5266a093835c55a4b3cc, SHA-256 33a4463624f20c0b227e4841401f2d5ef7e09a099344c2455530e356ec6c777a, public domain, publish_image=false) paired with pinned en.wikisource.org ProofreadPage revisions (CC BY-SA 4.0). Deterministic extraction via l70_south_australia_1879.py; NFC-normalized, zero <ref>/{{SIC}}/tables/images, zero LLM edits. Minor verbatim q3 typos retained: p. 235 'yure ilia' (scan: 'yure illa'), p. 342 running header 'THE DIETERIE TRIBE.' (scan: 'THE DIEYERIE TRIBE.'). Full pinned CHURRO-DS cbeaba69 audit: 0 metadata hits, 182 generic text hits, 0/1,884 passage hits, 0/99,491 image-byte hits (incl. full DjVu SHA-256), 0/276 intradraw (0 borderline), 0/56,160 heldout perceptual matches (0 borderline), 0 manifest duplicates. Audited 2026-12-21.",
+      "sha256": "d20e01f4b970d71c0cd8f8af9e748948e2dc1d0e7b11016947892ecc75bc7e04",
+      "url_field": "item_url"
+    },
     "N10": {
       "gt_origin": "external-human-verified",
       "host": "raw.githubusercontent.com",
@@ -862,6 +879,15 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Twenty-one dated 4th–5th century CE (302–492 CE, strictly n.Chr.) Late Antique documentary Greek papyri (431 lines, 16,116 chars; 1,921–8,057 × 2,521–8,572 px full-res museum photographs from Hermupolis, Antinoupolis, Philadelpheia, Arsinoiton Polis, Ptolemais Euergetis, Karanis, Arsinoites, and Askalon) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC verified all 31 passing candidates and excluded 4 modern Wilcken lithograph copies of burnt papyri (tm20083, tm20091, tm20085, tm20090), 5 masked/conservation-overlayed papyri (tm47245, tm219282, tm47243, tm47242, tm219280), and 1 ambiguous 'v.Chr.' date entry (tm33056). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,091.58 MB): 0/99,491 exact image SHA-256 hits, 0/633 passage hits, 0/49,140 heldout dev/test perceptual matches (0 borderline), 0/210 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 81 generic text hits.",
       "sha256": "6a0684357ccc45fe9ee2833fa82ef4c982622aedc9b81b44c90ba3996f525677",
+      "url_field": "reference_url"
+    },
+    "N102": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ar.wikisource.org",
+      "publisher": "Arabic Wikisource (ProofreadPage quality level 4 validated [p.8] and level 3 single-reader proofread [24 pages], CC BY-SA 4.0; human proofreaders Mohanad, NANöR, Mdktb) paired with public-domain 1305 AH / 1888 CE Cairo Bulaq Press scans from Wikimedia Commons",
+      "publisher_work": "https://ar.wikisource.org/wiki/فهرس:نتائج_الأفهام_في_تقويم_العرب_قبل_الإسلام_(1305_هـ)_-محمود_باشا_الفلكي،_ترجمة-أحمد_زكي_أفندي.pdf",
+      "review_evidence": "Twenty-five pure-prose single-page scans (85 paragraphs/lines, 27,528 chars; native 600 DPI 1,750x2,559 px JPEG q95) from Maḥmūd Ḥamdī al-Falakī's Natāʾij al-afhām fī taqwīm al-ʿArab qabl al-Islām (trans. Aḥmad Zakī Bāshā; Cairo: Bulaq Press, 1305 AH / 1888 CE; Commons PDF SHA-1 75a83ba84132f43ee65de0cbdfb02b2a6ce5392b). Visual contact-sheet inspection (sheet_1.jpg, sheet_2.jpg) confirmed crisp framed movable-type Naskh printing across all 25 pages; excluded pp. 21 and 37 (bottom quire signature marks) and p. 39 (inline footnote callout). Zero templates, zero HTML tags, zero brackets, zero tables, zero Latin letters; NFC-normalized verbatim body text with <noinclude> headers/page numbers/catchwords excluded. Byte-for-byte reproducible (stage-1 == stage-2, source-pairs.jsonl SHA-256 37c5e5275c80dcc39957fd4f68408b546517bd4755cb3c89d56771e75dc1bb9d). Full pinned CHURRO-DS cbeaba69 audit (n102-ar-wikisource-bulaq-print-churro-audit.json; 107 shards / 99,491 rows, 2,367 Arabic-language / 3,166 script-regex records, 58,500 held-out dev/test perceptual pairs, peak RSS 2,972.64 MB): 0 real Bulaq/Falaki/Ahmad Zaki metadata hits (5 unrelated bare-'1305' hits), 0/1,061 passage hits, 0/99,491 exact image SHA-256 hits (incl. PDF SHA-256), 0/300 intra-draw matches (33 borderline from shared Bulaq frame border), 0 manifest duplicates, and 0/58,500 held-out perceptual matches (5 borderline). Fills open Tier 1 slot ar-type-bulaq-movable.",
+      "sha256": "2ddb1358ed9844eef8001606b123334a8e6e3f08c466caa57da535a62c45809e",
       "url_field": "reference_url"
     },
     "N11": {
@@ -1541,23 +1567,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "L69": {
-      "gt_origin": "external-human-verified",
-      "host": "raw.githubusercontent.com",
-      "publisher": "CREMMA / HTR-United / École nationale des chartes (HTR-United/CREMMA-MSS-19 @ d8f466de72561cd989f957d75a6743c5d8f0a262)",
-      "review_evidence": "Twenty-four clean 19c French cursive manuscript pages (18,117 chars; 6 non-canonical collections: Louise Michel trial archive, Boudreau-Tessier, Soeur Marie, Veuillot, Renée Vivien, Louise Trudelle; canonical Sand/Verne/Zola folders excluded). Produced in eScriptorium + Kraken by 4 transcribers (Davoury, Doat, Faure, Humeau) with independent quality control by Thibault Clérice and Alix Chagué (CC BY 4.0). Original archival JPEG bytes preserved untouched; strictly MainZone and MarginTextZone (MainZone before MarginTextZone) extracted from SegmOnto ALTO-XML, NFC-normalized (excluding NumberingZone, StampZone, StampZone:curatorial, QuireMarksZone, GraphicZone). 0 editorial brackets/angle brackets/underscores/superscript carets, 0 PUA, 0 Latin Extended-D, 0 control chars; exact image-to-XML pixel dimensions on 24/24 pages. Visual spot-checks on louise-michel-img142, veuillot-f204 (1 minor upstream typo: 'fut écrire' for 'fut écrite'), trudelle-01R_P1S8P1_003 (minor typos: 'partoout', missing 'à'), and rviven-f28 confirmed authentic legible cursive matching GT. Full pinned CHURRO-DS cbeaba69 audit (l69-fr-cremma19-churro-audit.json, pre-finalization draw_digest 4287a647...; identical image/text bytes; 107 shards / 99,491 rows, 18,275 French records, peak RSS 3,254.53 MB, --require-heldout-perceptual): 67 metadata cremma-mss-19/* hits and 23/24 exact image_byte_sha256 hits in train-00054-of-00101, 0 passage hits, 0/276 intra-draw matches (0 borderline), 0 manifest duplicates, 0/56,160 held-out dev/test perceptual matches (1 borderline). Exclude CHURRO-3B and any CHURRO-DS-trained or CREMMA-MSS-19-trained models.",
-      "sha256": "34f20019adc26abec07f0b736520c03f2ec13deb4e6f6fee6441b16d51735097",
-      "url_field": "reference_url"
-    },
-    "N102": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "ar.wikisource.org",
-      "publisher": "Arabic Wikisource (ProofreadPage quality level 4 validated [p.8] and level 3 single-reader proofread [24 pages], CC BY-SA 4.0; human proofreaders Mohanad, NANöR, Mdktb) paired with public-domain 1305 AH / 1888 CE Cairo Bulaq Press scans from Wikimedia Commons",
-      "publisher_work": "https://ar.wikisource.org/wiki/فهرس:نتائج_الأفهام_في_تقويم_العرب_قبل_الإسلام_(1305_هـ)_-محمود_باشا_الفلكي،_ترجمة-أحمد_زكي_أفندي.pdf",
-      "review_evidence": "Twenty-five pure-prose single-page scans (85 paragraphs/lines, 27,528 chars; native 600 DPI 1,750x2,559 px JPEG q95) from Maḥmūd Ḥamdī al-Falakī's Natāʾij al-afhām fī taqwīm al-ʿArab qabl al-Islām (trans. Aḥmad Zakī Bāshā; Cairo: Bulaq Press, 1305 AH / 1888 CE; Commons PDF SHA-1 75a83ba84132f43ee65de0cbdfb02b2a6ce5392b). Visual contact-sheet inspection (sheet_1.jpg, sheet_2.jpg) confirmed crisp framed movable-type Naskh printing across all 25 pages; excluded pp. 21 and 37 (bottom quire signature marks) and p. 39 (inline footnote callout). Zero templates, zero HTML tags, zero brackets, zero tables, zero Latin letters; NFC-normalized verbatim body text with <noinclude> headers/page numbers/catchwords excluded. Byte-for-byte reproducible (stage-1 == stage-2, source-pairs.jsonl SHA-256 37c5e5275c80dcc39957fd4f68408b546517bd4755cb3c89d56771e75dc1bb9d). Full pinned CHURRO-DS cbeaba69 audit (n102-ar-wikisource-bulaq-print-churro-audit.json; 107 shards / 99,491 rows, 2,367 Arabic-language / 3,166 script-regex records, 58,500 held-out dev/test perceptual pairs, peak RSS 2,972.64 MB): 0 real Bulaq/Falaki/Ahmad Zaki metadata hits (5 unrelated bare-'1305' hits), 0/1,061 passage hits, 0/99,491 exact image SHA-256 hits (incl. PDF SHA-256), 0/300 intra-draw matches (33 borderline from shared Bulaq frame border), 0 manifest duplicates, and 0/58,500 held-out perceptual matches (5 borderline). Fills open Tier 1 slot ar-type-bulaq-movable.",
-      "sha256": "2ddb1358ed9844eef8001606b123334a8e6e3f08c466caa57da535a62c45809e",
       "url_field": "reference_url"
     }
   }
