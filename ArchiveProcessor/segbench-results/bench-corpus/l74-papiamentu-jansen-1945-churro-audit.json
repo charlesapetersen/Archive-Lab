@@ -1,0 +1,96 @@
+{
+  "stratum": "L73",
+  "draw_sha256": "7932ee47c1892536e3bd55e1d17dba4c61c330a371d5a8961391471d126a3a28",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1657,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 0,
+  "text_identifier_samples": [],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 780,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 125,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 93600,
+  "heldout_matches": [],
+  "heldout_borderline_count": 5,
+  "heldout_borderline_top": [
+    [
+      "dev-00000-of-00003.parquet",
+      222,
+      "jans550dicc01-p045",
+      "borderline",
+      6,
+      83,
+      0.4023
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      221,
+      "jans550dicc01-p016",
+      "borderline",
+      6,
+      80,
+      0.3894
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      376,
+      "jans550dicc01-p041",
+      "borderline",
+      6,
+      81,
+      0.3229
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      376,
+      "jans550dicc01-p025",
+      "borderline",
+      6,
+      78,
+      0.3038
+    ],
+    [
+      "test-00002-of-00003.parquet",
+      895,
+      "jans550dicc01-p036",
+      "borderline",
+      6,
+      97,
+      0.1118
+    ]
+  ],
+  "peak_rss_mb": 3028.97,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "papiamento_language_records": 0,
+  "registered_stratum": "L74",
+  "registered_draw_sha256": "c350c520c156385a2ed95bcff496b0e9a8b0ff06d6b7476b37431d6d1f5a8b11"
+}

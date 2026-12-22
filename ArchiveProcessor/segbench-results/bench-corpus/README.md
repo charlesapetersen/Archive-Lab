@@ -4425,3 +4425,16 @@ Full pinned CHURRO-DS `cbeaba69` streaming audit ([`l73-it-htrogene-churro-audit
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l73_it_htrogene_mercantesca.py --repo <HTRogene/italian> --stage <stage_dir>`. Kept 69 files (`31M`) in `kept/L73/` and mirrored byte-for-byte to `/Volumes/Archive Test/L73/` (`diff -rq` clean).
 
 [Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-depth-l73-it-htrogene.md).
+
+## L74 — 1945 Papiamentu–Dutch dictionary, Curaçao
+
+Forty consecutive printed dictionary pages (pp. 14–53) from G. P. Jansen's first edition,
+paired with DBNL's published human-transcribed and reviewed diplomatic TEI. The extraction
+preserves the printed Papiamentu headwords and Dutch glosses and splits entries at the TEI
+page markers. Two independent XML parsers agreed on page boundaries and character sequence
+after whitespace and NFC normalization. The original embedded JPEGs matched Poppler's
+native extraction on all 40 pages. DBNL flags possible copyright protection.
+
+[Pinned CHURRO-DS cbeaba69: 107 shards, 99,491 rows, 0/1,657 passage anchors, 0/99,491 exact image hits, 0/780 within-draw matches (125 borderline), 0/93,600 held-out matches (5 borderline), and zero existing-manifest duplicates.](l74-papiamentu-jansen-1945-churro-audit.json)
+The exact page pairs and pinned inputs are stored in the private benchmark directory and
+mirrored to Archive Test. [Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-americas-oceania-l74-papiamentu-jansen.md).
