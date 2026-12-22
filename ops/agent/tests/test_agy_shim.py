@@ -69,15 +69,25 @@ class TestAgyShim(unittest.TestCase):
         self.assertIn("REAL_AGY:-p audit --model gemini-4-carbon-high", r2.stdout)
 
     def test_unattended_meta_subcommands_pass_through(self):
-        for args in [["usage", "--json"], ["--version"], ["--help"], ["models"]]:
+        for args in [
+            ["usage", "--json"],
+            ["--log-file", "/dev/null", "usage", "--json"],
+            ["--log-file=/dev/null", "usage", "--json"],
+            ["conversations", "clean", "--yes", "conv-123"],
+            ["--log-file", "/dev/null", "conversations", "clean", "--yes", "conv-123"],
+            ["--version"],
+            ["--help"],
+            ["models"],
+        ]:
             r = self._run(args, unattended="1")
             self.assertEqual(r.returncode, 0, f"failed for {args}: {r.stderr}")
             self.assertIn("REAL_AGY:", r.stdout)
 
     def test_unattended_refuses_missing_model(self):
-        r = self._run(["-p", "audit"], unattended="1")
-        self.assertEqual(r.returncode, 2)
-        self.assertIn("explicit --model", r.stderr)
+        for args in [["-p", "audit"], ["--log-file", "/dev/null", "-p", "audit"]]:
+            r = self._run(args, unattended="1")
+            self.assertEqual(r.returncode, 2, f"should refuse {args}")
+            self.assertIn("explicit --model", r.stderr)
 
     def test_unattended_refuses_top_tier_models(self):
         for flag in [

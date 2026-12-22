@@ -23,7 +23,10 @@ import sys
 import tempfile
 import time
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+import agy_ephemeral
 from inventory import atomic_json, private_destination
 from phase2_audio import DEFAULT_OUT, DEFAULT_STATE
 
@@ -65,13 +68,21 @@ def cut(path: str, start: float, seconds: float, target: Path) -> None:
                     "-ac", "1", "-ar", "16000", str(target)], check=True)
 
 
-def agy(prompt: str, folder: Path) -> str | None:
-    result = subprocess.run(["agy", "-p", prompt, "--model", MODEL, "--output-format", "json"], cwd=folder,
-                            capture_output=True, text=True, timeout=900)
+def agy(prompt: str, folder: Path, *, cleaner: agy_ephemeral.ConversationCleaner | None = None) -> str | None:
+    cmd = agy_ephemeral.with_log_null(["agy", "-p", prompt, "--model", MODEL, "--output-format", "json"])
+    stdout = ""
+    try:
+        result = subprocess.run(cmd, cwd=folder, capture_output=True, text=True, timeout=900)
+        stdout = result.stdout or ""
+    except subprocess.TimeoutExpired as exc:
+        stdout = agy_ephemeral.extract_timeout_stdout(exc)
+        raise
+    finally:
+        agy_ephemeral.record_or_clean(stdout, cleaner=cleaner)
     if result.returncode != 0:
         return None
     try:
-        reply = json.loads(result.stdout)
+        reply = json.loads(stdout)
     except json.JSONDecodeError:
         return None
     return reply.get("response") if reply.get("status") == "SUCCESS" else None
@@ -92,45 +103,47 @@ def run(manifest_file: Path, out: Path, *, limit: int | None, ask=agy, cutter=cu
     if limit is not None:
         todo = todo[:limit]
     finished = failed = 0
-    for job in todo:
-        partial_file = folder / f"{job['target']}.{ROUTE}.partial.json"
-        chunks = json.loads(partial_file.read_text(encoding="utf-8"))["chunks"] if partial_file.is_file() else []
-        total_seconds = length(job["path"])
-        starts = [i * CHUNK_SECONDS for i in range(int(total_seconds // CHUNK_SECONDS) + 1)
-                  if i * CHUNK_SECONDS < total_seconds - 1]
-        ok = True
-        for n, start in enumerate(starts, 1):
-            if n <= len(chunks):
+    with agy_ephemeral.ConversationCleaner() as cleaner:
+        active_ask = (lambda p, f: agy(p, f, cleaner=cleaner)) if ask is agy else ask
+        for job in todo:
+            partial_file = folder / f"{job['target']}.{ROUTE}.partial.json"
+            chunks = json.loads(partial_file.read_text(encoding="utf-8"))["chunks"] if partial_file.is_file() else []
+            total_seconds = length(job["path"])
+            starts = [i * CHUNK_SECONDS for i in range(int(total_seconds // CHUNK_SECONDS) + 1)
+                      if i * CHUNK_SECONDS < total_seconds - 1]
+            ok = True
+            for n, start in enumerate(starts, 1):
+                if n <= len(chunks):
+                    continue
+                context = ""
+                if chunks and chunks[-1]["text"]:
+                    context = ("\n\nFor continuity, the previous part ended with:\n" + chunks[-1]["text"][-CONTEXT_CHARS:])
+                with tempfile.TemporaryDirectory(dir=scratch) as tmp:
+                    piece = Path(tmp) / f"part-{n:02d}.flac"
+                    cutter(job["path"], start, CHUNK_SECONDS, piece)
+                    text = active_ask(PROMPT.format(n=n, total=len(starts), start=clock(start), path=piece, context=context),
+                                      Path(tmp))
+                if text is None:
+                    ok = False
+                    break
+                text = text.strip()
+                chunks.append({"part": n, "start": start, "text": "" if text == "NO-SPEECH" else text,
+                               "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")})
+                atomic_json(partial_file, {"chunks": chunks})
+            if not ok:
+                failed += 1
+                print(json.dumps({"stopped": job["manifestPath"], "after": len(chunks), "of": len(starts)}), flush=True)
                 continue
-            context = ""
-            if chunks and chunks[-1]["text"]:
-                context = ("\n\nFor continuity, the previous part ended with:\n" + chunks[-1]["text"][-CONTEXT_CHARS:])
-            with tempfile.TemporaryDirectory(dir=scratch) as tmp:
-                piece = Path(tmp) / f"part-{n:02d}.flac"
-                cutter(job["path"], start, CHUNK_SECONDS, piece)
-                text = ask(PROMPT.format(n=n, total=len(starts), start=clock(start), path=piece, context=context),
-                           Path(tmp))
-            if text is None:
-                ok = False
-                break
-            text = text.strip()
-            chunks.append({"part": n, "start": start, "text": "" if text == "NO-SPEECH" else text,
-                           "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")})
-            atomic_json(partial_file, {"chunks": chunks})
-        if not ok:
-            failed += 1
-            print(json.dumps({"stopped": job["manifestPath"], "after": len(chunks), "of": len(starts)}), flush=True)
-            continue
-        record = {"documentUUID": job["target"], "sourceDocumentUUID": job["documentUUID"],
-                  "sourceManifestPath": job["manifestPath"], "sourceSHA256": job["sha256"], "route": ROUTE,
-                  "model": MODEL, "via": "agy -p (Gemini subscription)", "chunkSeconds": CHUNK_SECONDS,
-                  "durationSeconds": round(total_seconds, 1), "chunks": chunks}
-        text = "\n\n".join(f"[{clock(c['start'])}]\n{c['text']}" for c in chunks if c["text"])
-        (folder / f"{job['target']}.{ROUTE}.txt").write_text(text + "\n", encoding="utf-8")
-        atomic_json(folder / f"{job['target']}.{ROUTE}.json", record)
-        partial_file.unlink(missing_ok=True)
-        finished += 1
-        print(json.dumps({"done": job["manifestPath"], "parts": len(chunks)}), flush=True)
+            record = {"documentUUID": job["target"], "sourceDocumentUUID": job["documentUUID"],
+                      "sourceManifestPath": job["manifestPath"], "sourceSHA256": job["sha256"], "route": ROUTE,
+                      "model": MODEL, "via": "agy -p (Gemini subscription)", "chunkSeconds": CHUNK_SECONDS,
+                      "durationSeconds": round(total_seconds, 1), "chunks": chunks}
+            text = "\n\n".join(f"[{clock(c['start'])}]\n{c['text']}" for c in chunks if c["text"])
+            (folder / f"{job['target']}.{ROUTE}.txt").write_text(text + "\n", encoding="utf-8")
+            atomic_json(folder / f"{job['target']}.{ROUTE}.json", record)
+            partial_file.unlink(missing_ok=True)
+            finished += 1
+            print(json.dumps({"done": job["manifestPath"], "parts": len(chunks)}), flush=True)
     remaining = sum(1 for j in jobs(manifest) if not (folder / f"{j['target']}.{ROUTE}.json").is_file())
     return {"finished": finished, "stopped": failed, "remaining": remaining}
 

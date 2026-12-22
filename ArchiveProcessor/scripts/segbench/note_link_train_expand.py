@@ -19,10 +19,14 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import agy_ephemeral  # noqa: E402
 REPO = HERE.parents[2]
 MAINT = Path("/Users/cp1/Claude/Archive Suite/.maintenance")
 ZOTERO = Path.home() / "Zotero/storage"
@@ -101,22 +105,24 @@ def render_300dpi(key: str, idx: int) -> Path:
     return jpg
 
 
-def label_page(jpg: Path) -> dict:
+def label_page(jpg: Path, *, cleaner: agy_ephemeral.ConversationCleaner | None = None) -> dict:
     t0 = time.time()
     prompt = PROMPT.replace("{img_path}", str(jpg))
-    cmd = [
+    cmd = agy_ephemeral.with_log_null([
         AGY_BIN, "--model", MODEL,
         "--add-dir", str(jpg.parent),
         "--dangerously-skip-permissions",
         "--output-format", "json",
         "--disable-slash-commands",
         f"-p={prompt}",
-    ]
+    ])
     for attempt in range(2):
+        stdout = ""
         try:
             r = subprocess.run(cmd, cwd=str(jpg.parent), capture_output=True, text=True, timeout=120)
+            stdout = r.stdout or ""
             dt = time.time() - t0
-            raw_out = (r.stdout or "").strip()
+            raw_out = stdout.strip()
             js = None
             try:
                 js = json.loads(raw_out)
@@ -170,11 +176,19 @@ def label_page(jpg: Path) -> dict:
                     continue
                 clean.append({"label": lbl, "box_2d": coords})
             return {"ok": True, "markers": clean, "latency_s": round(dt, 2)}
+        except subprocess.TimeoutExpired as e:
+            stdout = agy_ephemeral.extract_timeout_stdout(e)
+            if attempt == 0:
+                time.sleep(2)
+                continue
+            return {"ok": False, "markers": [], "latency_s": round(time.time() - t0, 2), "err": str(e)}
         except Exception as e:
             if attempt == 0:
                 time.sleep(2)
                 continue
             return {"ok": False, "markers": [], "latency_s": round(time.time() - t0, 2), "err": str(e)}
+        finally:
+            agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, agy_bin=AGY_BIN)
     return {"ok": False, "markers": [], "latency_s": 0, "err": "unknown"}
 
 
@@ -231,20 +245,20 @@ def main():
     lbl_dir = CACHE / "labels"
     lbl_dir.mkdir(parents=True, exist_ok=True)
 
-    def run_one(item):
-        k, idx = item
-        out_p = lbl_dir / f"{k}_p{idx:04d}.json"
-        if out_p.exists():
-            d = json.loads(out_p.read_text())
-            if d.get("ok"):
-                return k, idx, d
-        res = label_page(jpgs[(k, idx)])
-        out_p.write_text(json.dumps(res, indent=2) + "\n")
-        return k, idx, res
-
     records = []
     pos_pages = neg_pages = tot_markers = failed = 0
-    with CF.ThreadPoolExecutor(max_workers=6) as ex:
+    with agy_ephemeral.ConversationCleaner(agy_bin=AGY_BIN) as cleaner, CF.ThreadPoolExecutor(max_workers=6) as ex:
+        def run_one(item):
+            k, idx = item
+            out_p = lbl_dir / f"{k}_p{idx:04d}.json"
+            if out_p.exists():
+                d = json.loads(out_p.read_text())
+                if d.get("ok"):
+                    return k, idx, d
+            res = label_page(jpgs[(k, idx)], cleaner=cleaner)
+            out_p.write_text(json.dumps(res, indent=2) + "\n")
+            return k, idx, res
+
         for i, (k, idx, res) in enumerate(ex.map(run_one, plan), 1):
             if res.get("ok"):
                 ms = res["markers"]

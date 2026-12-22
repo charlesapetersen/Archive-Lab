@@ -39,6 +39,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / "corpus")]
+import agy_ephemeral                # noqa: E402
 import ocr_hydrogen96 as H96          # noqa: E402
 import ocr_hydrogen_public as HP      # noqa: E402
 
@@ -112,24 +113,27 @@ def collect(arm, limit, workers):
     stop = threading.Event()
     failures = []
 
-    def one(j):
-        if stop.is_set():
-            return
-        image, prompt = request(arm, j)
-        t = time.monotonic()
-        try:
-            raw, usage = HP.ask_agy(image, prompt)
-        except Exception as e:  # noqa: BLE001 - one attempt per page, the reason is kept
-            if str(e) == "limit":
-                stop.set()
-            failures.append((j["id"], str(e)[:160]))
-            return
-        rec = {"id": j["id"], "raw": raw, "usage": usage, "model": MODEL, "route": "agy", "arm": arm,
-               "image_sha256": hashlib.sha256(image).hexdigest(), "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
-               "wall_s": time.monotonic() - t, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
-        (folder / (j["id"] + ".json")).write_text(json.dumps(rec, ensure_ascii=False))
+    with (
+        agy_ephemeral.ConversationCleaner(env=HP.child_env()) as cleaner,
+        ThreadPoolExecutor(max_workers=workers) as pool,
+    ):
+        def one(j):
+            if stop.is_set():
+                return
+            image, prompt = request(arm, j)
+            t = time.monotonic()
+            try:
+                raw, usage = HP.ask_agy(image, prompt, cleaner=cleaner)
+            except Exception as e:  # noqa: BLE001 - one attempt per page, the reason is kept
+                if str(e) == "limit":
+                    stop.set()
+                failures.append((j["id"], str(e)[:160]))
+                return
+            rec = {"id": j["id"], "raw": raw, "usage": usage, "model": MODEL, "route": "agy", "arm": arm,
+                   "image_sha256": hashlib.sha256(image).hexdigest(), "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+                   "wall_s": time.monotonic() - t, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+            (folder / (j["id"] + ".json")).write_text(json.dumps(rec, ensure_ascii=False))
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
         list(pool.map(one, todo))
     done = sum((folder / (j["id"] + ".json")).exists() for j in jobs())
     print(f"{arm}: {done}/{len(jobs())} saved; {len(failures)} failed this run"

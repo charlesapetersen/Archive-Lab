@@ -38,6 +38,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / "corpus")]
+import agy_ephemeral              # noqa: E402
 import ext_cloud_hydrogen as H        # noqa: E402
 import ocr_hydrogen96 as H96          # noqa: E402
 import ocr_hydrogen_app_request as HAR  # noqa: E402
@@ -95,28 +96,40 @@ def _decode_stream_json(stdout: str, attachment: Path, wall_s: float, attempt: i
     return result.get("response") or "", result.get("usage") or {}, init["model"], len(done)
 
 
-def _ask_helium(cli: Path, tmp_root: Path, env: dict[str, str], image: bytes, prompt: str, attempt: int) -> dict:
+def _ask_helium(
+    cli: Path,
+    tmp_root: Path,
+    env: dict[str, str],
+    image: bytes,
+    prompt: str,
+    attempt: int,
+    *,
+    cleaner: agy_ephemeral.ConversationCleaner | None = None,
+) -> dict:
     started = time.monotonic()
+    stdout = ""
     with tempfile.TemporaryDirectory(prefix="helium-app96-", dir=tmp_root) as scratch:
         page = Path(scratch, "page.jpg")
         page.write_bytes(image)
         instruction = H.WRAPPER.format(page=page) + prompt
-        cmd = [
-            str(cli),
-            "--model",
-            MODEL,
-            "--sandbox",
-            "--mode",
-            "auto",
-            "--disable-slash-commands",
-            "--add-dir",
-            scratch,
-            "--output-format",
-            "stream-json",
-            "--print-timeout",
-            "150s",
-            f"-p={instruction}",
-        ]
+        cmd = agy_ephemeral.with_log_null(
+            [
+                str(cli),
+                "--model",
+                MODEL,
+                "--sandbox",
+                "--mode",
+                "auto",
+                "--disable-slash-commands",
+                "--add-dir",
+                scratch,
+                "--output-format",
+                "stream-json",
+                "--print-timeout",
+                "150s",
+                f"-p={instruction}",
+            ]
+        )
         try:
             proc = subprocess.run(
                 cmd,
@@ -127,8 +140,11 @@ def _ask_helium(cli: Path, tmp_root: Path, env: dict[str, str], image: bytes, pr
                 timeout=180,
             )
             stdout, stderr, rc = proc.stdout, proc.stderr, proc.returncode
-        except subprocess.TimeoutExpired:
-            stdout, stderr, rc = "", "local subprocess timeout", -1
+        except subprocess.TimeoutExpired as exc:
+            stdout = agy_ephemeral.extract_timeout_stdout(exc)
+            stderr, rc = "local subprocess timeout", -1
+        finally:
+            agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, agy_bin=cli, env=env)
     wall = round(time.monotonic() - started, 3)
     if rc == 0:
         try:
@@ -207,7 +223,7 @@ def collect(limit: int | None, workers: int, cli: Path, skip_usage_check: bool) 
             if target > backoff_until:
                 backoff_until = target
 
-    def one(j: dict) -> None:
+    def one(j: dict, cleaner: agy_ephemeral.ConversationCleaner) -> None:
         jid = j["id"]
         out_path = APP_CACHE / (jid + ".json")
         if out_path.exists():
@@ -222,7 +238,7 @@ def collect(limit: int | None, workers: int, cli: Path, skip_usage_check: bool) 
             try:
                 with stats_lock:
                     stats["new"] += 1
-                res = _ask_helium(cli, tmp_root, env, image, prompt, attempt)
+                res = _ask_helium(cli, tmp_root, env, image, prompt, attempt, cleaner=cleaner)
                 rec = {
                     "id": jid,
                     "raw": res["raw"],
@@ -269,20 +285,21 @@ def collect(limit: int | None, workers: int, cli: Path, skip_usage_check: bool) 
                     stats["failures"].append((jid, str(exc)[:200]))
                 return
 
-    # Pilot check on page 0 first before fanning out.
-    pilot = todo[0]
-    one(pilot)
-    pilot_file = APP_CACHE / (pilot["id"] + ".json")
-    if not pilot_file.exists():
-        raise RuntimeError(f"Pilot page {pilot['id']} failed: {stats['failures']}")
-    pilot_rec = json.loads(pilot_file.read_text(encoding="utf-8"))
-    if pilot_rec.get("model_reported") != MODEL or pilot_rec.get("image_reads") != 1:
-        raise RuntimeError(f"Pilot verification failed for {pilot['id']}: {pilot_rec}")
+    with agy_ephemeral.ConversationCleaner(agy_bin=cli, env=env) as cleaner:
+        # Pilot check on page 0 first before fanning out.
+        pilot = todo[0]
+        one(pilot, cleaner)
+        pilot_file = APP_CACHE / (pilot["id"] + ".json")
+        if not pilot_file.exists():
+            raise RuntimeError(f"Pilot page {pilot['id']} failed: {stats['failures']}")
+        pilot_rec = json.loads(pilot_file.read_text(encoding="utf-8"))
+        if pilot_rec.get("model_reported") != MODEL or pilot_rec.get("image_reads") != 1:
+            raise RuntimeError(f"Pilot verification failed for {pilot['id']}: {pilot_rec}")
 
-    rest = todo[1:]
-    if rest and not halted.is_set():
-        with ThreadPoolExecutor(max_workers=max(1, min(workers, len(rest)))) as pool:
-            list(pool.map(one, rest))
+        rest = todo[1:]
+        if rest and not halted.is_set():
+            with ThreadPoolExecutor(max_workers=max(1, min(workers, len(rest)))) as pool:
+                list(pool.map(lambda j: one(j, cleaner), rest))
 
     if not skip_usage_check:
         quota_end = H.check_usage(cli, env, CACHE / "quota.jsonl", dispatch=False)

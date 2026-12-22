@@ -24,6 +24,9 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import agy_ephemeral  # noqa: E402
 REPO = HERE.parents[2]
 RESULTS = HERE.parents[1] / "segbench-results"
 BASE_CACHE = Path.home() / "Library/Caches/ArchiveSuiteRehearsal/W49.proc-note-links-whole-books"
@@ -59,10 +62,10 @@ PROMPT = (
 )
 
 
-def call_vlm(jpg: Path) -> dict:
+def call_vlm(jpg: Path, *, cleaner: agy_ephemeral.ConversationCleaner | None = None) -> dict:
     t0 = time.time()
     prompt = PROMPT.replace("{img_path}", str(jpg))
-    cmd = [
+    cmd = agy_ephemeral.with_log_null([
         AGY_BIN,
         "--model", MODEL,
         "--add-dir", str(jpg.parent),
@@ -70,12 +73,14 @@ def call_vlm(jpg: Path) -> dict:
         "--output-format", "json",
         "--disable-slash-commands",
         f"-p={prompt}",
-    ]
+    ])
     for attempt in range(2):
+        stdout = ""
         try:
             r = subprocess.run(cmd, cwd=str(jpg.parent), capture_output=True, text=True, timeout=120)
+            stdout = r.stdout or ""
             dt = time.time() - t0
-            raw_out = (r.stdout or "").strip()
+            raw_out = stdout.strip()
             js = None
             try:
                 js = json.loads(raw_out)
@@ -122,11 +127,19 @@ def call_vlm(jpg: Path) -> dict:
                 "latency_s": round(dt, 2),
                 "raw_text": text[:300] if not parse_ok else "",
             }
+        except subprocess.TimeoutExpired as e:
+            stdout = agy_ephemeral.extract_timeout_stdout(e)
+            if attempt == 0:
+                time.sleep(2)
+                continue
+            return {"finish": "ERR", "parse_ok": False, "markers": [], "usage": {}, "latency_s": round(time.time() - t0, 2), "raw_text": str(e)}
         except Exception as e:
             if attempt == 0:
                 time.sleep(2)
                 continue
             return {"finish": "ERR", "parse_ok": False, "markers": [], "usage": {}, "latency_s": round(time.time() - t0, 2), "raw_text": str(e)}
+        finally:
+            agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, agy_bin=AGY_BIN)
     return {"finish": "ERR", "parse_ok": False, "markers": [], "usage": {}, "latency_s": 0, "raw_text": ""}
 
 
@@ -227,17 +240,17 @@ def main():
     pred_dir = PILOT_CACHE / "preds" / "gemini-4-neon-low"
     pred_dir.mkdir(parents=True, exist_ok=True)
 
-    def run_one(item):
-        key, idx = item
-        out_p = pred_dir / f"{key}_p{idx:04d}.json"
-        if out_p.exists():
-            return key, idx, json.loads(out_p.read_text())
-        res = call_vlm(jpgs[(key, idx)])
-        out_p.write_text(json.dumps(res, indent=2) + "\n")
-        return key, idx, res
-
     preds = {}
-    with CF.ThreadPoolExecutor(max_workers=6) as ex:
+    with agy_ephemeral.ConversationCleaner(agy_bin=AGY_BIN) as cleaner, CF.ThreadPoolExecutor(max_workers=6) as ex:
+        def run_one(item):
+            key, idx = item
+            out_p = pred_dir / f"{key}_p{idx:04d}.json"
+            if out_p.exists():
+                return key, idx, json.loads(out_p.read_text())
+            res = call_vlm(jpgs[(key, idx)], cleaner=cleaner)
+            out_p.write_text(json.dumps(res, indent=2) + "\n")
+            return key, idx, res
+
         for i, (key, idx, res) in enumerate(ex.map(run_one, tasks), 1):
             preds[(key, idx)] = res
             if i % 15 == 0 or i == len(tasks):

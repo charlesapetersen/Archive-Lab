@@ -48,6 +48,7 @@ if str(HERE) not in sys.path:
 if str(SEGBENCH) not in sys.path:
     sys.path.insert(0, str(SEGBENCH))
 
+import agy_ephemeral              # noqa: E402
 import common as C                # noqa: E402
 import extension_manifest as E    # noqa: E402
 import n7_sol                     # noqa: E402
@@ -553,7 +554,7 @@ def check_usage(
 ) -> dict:
     """Run a single `agy usage --json` check, log it, and enforce headroom floors."""
     result = subprocess.run(
-        [str(cli), "usage", "--json"],
+        agy_ephemeral.with_log_null([str(cli), "usage", "--json"]),
         env=env,
         capture_output=True,
         text=True,
@@ -646,6 +647,7 @@ def make_agy_runner(
     env: dict[str, str],
     *,
     model: str = MODEL,
+    cleaner: agy_ephemeral.ConversationCleaner | None = None,
 ) -> Callable[[dict, Path, str, str, int], dict]:
     """Create the live subprocess runner calling `ops/autonomous/bin/agy --model <model>`."""
     resolve_model(model)
@@ -656,26 +658,29 @@ def make_agy_runner(
         image_bytes = image.read_bytes()
         if sha256_bytes(image_bytes) != row["image_sha256"]:
             raise RuntimeError(f"Scan digest changed after preflight for {page_slug(row)}.")
+        stdout = ""
         with tempfile.TemporaryDirectory(prefix="gemini-ocr-", dir=tmp_root) as scratch:
             page = Path(scratch, "page" + image.suffix)
             page.write_bytes(image_bytes)
             instruction = WRAPPER.format(page=page) + prompt
-            cmd = [
-                str(cli),
-                "--model",
-                model,
-                "--sandbox",
-                "--mode",
-                "auto",
-                "--disable-slash-commands",
-                "--add-dir",
-                scratch,
-                "--output-format",
-                "stream-json",
-                "--print-timeout",
-                "150s",
-                f"-p={instruction}",
-            ]
+            cmd = agy_ephemeral.with_log_null(
+                [
+                    str(cli),
+                    "--model",
+                    model,
+                    "--sandbox",
+                    "--mode",
+                    "auto",
+                    "--disable-slash-commands",
+                    "--add-dir",
+                    scratch,
+                    "--output-format",
+                    "stream-json",
+                    "--print-timeout",
+                    "150s",
+                    f"-p={instruction}",
+                ]
+            )
             try:
                 proc = subprocess.run(
                     cmd,
@@ -686,8 +691,11 @@ def make_agy_runner(
                     timeout=180,
                 )
                 stdout, stderr, rc = proc.stdout, proc.stderr, proc.returncode
-            except subprocess.TimeoutExpired:
-                stdout, stderr, rc = "", "local subprocess timeout", -1
+            except subprocess.TimeoutExpired as exc:
+                stdout = agy_ephemeral.extract_timeout_stdout(exc)
+                stderr, rc = "local subprocess timeout", -1
+            finally:
+                agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, agy_bin=cli, env=env)
         wall = round(time.monotonic() - started, 3)
         if rc == 0:
             try:
@@ -1226,14 +1234,17 @@ def run_batch(
             lambda dispatch: check_usage(cli, env, cache_dir / "quota.jsonl", dispatch=dispatch)
         )
 
-        with (cache_dir / "collect.lock").open("a", encoding="utf-8") as lock_handle:
+        with (
+            (cache_dir / "collect.lock").open("a", encoding="utf-8") as lock_handle,
+            agy_ephemeral.ConversationCleaner(agy_bin=cli, env=env) as cleaner,
+        ):
             fcntl.flock(lock_handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
             if not skip_usage_check:
                 quota_start = active_usage(True)
                 quota_checks += 1
             for sid, jobs, prompt_text, _prompt_name, _setting, p_sha, sid_model, route_reason in prepared:
                 print(f"Routing {sid} -> {sid_model} ({route_reason})", flush=True)
-                active_runner = runner or make_agy_runner(cli, tmp_dir, env, model=sid_model)
+                active_runner = runner or make_agy_runner(cli, tmp_dir, env, model=sid_model, cleaner=cleaner)
                 collection_by_stratum[sid] = collect_stratum(
                     sid,
                     jobs,

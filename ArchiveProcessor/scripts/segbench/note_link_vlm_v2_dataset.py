@@ -51,6 +51,7 @@ for _p in (str(HERE), str(COLAB_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+import agy_ephemeral
 import note_link_split as nls
 import note_link_strip_compare as strip_compare
 import note_link_vlm_common as common
@@ -2646,25 +2647,27 @@ def run_teacher_agy(
     agy_bin: str = AGY_BIN,
     timeout_s: int = 180,
     retries: int = 2,
+    cleaner: agy_ephemeral.ConversationCleaner | None = None,
 ) -> dict[str, Any]:
     """Run Gemini teacher via Antigravity CLI (`agy -p`) on a ruler copy ($0 subscription)."""
     rpath = Path(ruler_png).resolve()
     prompt = build_teacher_prompt(rpath, clean_size, use_read_file=True)
-    cmd = [
+    cmd = agy_ephemeral.with_log_null([
         agy_bin,
         "--model",
         model,
         "--add-dir",
         str(rpath.parent),
         "--output-format",
-        "text",
+        "json",
         "--disable-slash-commands",
         f"-p={prompt}",
-    ]
+    ])
     env = _subscription_env()
     last_err = ""
     t0 = time.monotonic()
     for attempt in range(max(1, int(retries) + 1)):
+        stdout = ""
         try:
             proc = subprocess.run(
                 cmd,
@@ -2674,9 +2677,10 @@ def run_teacher_agy(
                 text=True,
                 timeout=timeout_s,
             )
-            raw = (proc.stdout or "").strip()
+            stdout = proc.stdout or ""
+            raw = stdout.strip()
             if proc.returncode != 0 or not raw:
-                last_err = f"agy exit={proc.returncode}: {(proc.stderr or proc.stdout or '')[-300:]}"
+                last_err = f"agy exit={proc.returncode}: {(proc.stderr or stdout or '')[-300:]}"
                 if attempt < retries:
                     time.sleep(2 * (attempt + 1))
                     continue
@@ -2689,6 +2693,36 @@ def run_teacher_agy(
                     "error": last_err,
                     "latency_s": round(time.monotonic() - t0, 3),
                 }
+            js = None
+            try:
+                parsed_out = json.loads(raw)
+                if isinstance(parsed_out, dict):
+                    js = parsed_out
+            except ValueError:
+                json_lines = [ln for ln in raw.splitlines() if ln.strip().startswith("{")]
+                if json_lines:
+                    try:
+                        parsed_out = json.loads(json_lines[-1])
+                        if isinstance(parsed_out, dict):
+                            js = parsed_out
+                    except ValueError:
+                        pass
+            if isinstance(js, dict) and ("status" in js or "response" in js):
+                if js.get("status") not in (None, "SUCCESS"):
+                    last_err = f"agy status={js.get('status')!r}: {str(js.get('error', ''))[:200]}"
+                    if attempt < retries:
+                        time.sleep(2 * (attempt + 1))
+                        continue
+                    return {
+                        "teacher": "agy",
+                        "model": model,
+                        "ok": False,
+                        "boxes": [],
+                        "raw_text": raw,
+                        "error": last_err,
+                        "latency_s": round(time.monotonic() - t0, 3),
+                    }
+                raw = (js.get("response") or "").strip()
             boxes, ok, parse_err = parse_teacher_reply(raw, clean_size)
             if ok:
                 return {
@@ -2703,10 +2737,17 @@ def run_teacher_agy(
             last_err = str(parse_err)
             if attempt < retries:
                 time.sleep(2 * (attempt + 1))
+        except subprocess.TimeoutExpired as exc:
+            stdout = agy_ephemeral.extract_timeout_stdout(exc)
+            last_err = f"exception:{exc}"
+            if attempt < retries:
+                time.sleep(2 * (attempt + 1))
         except Exception as exc:
             last_err = f"exception:{exc}"
             if attempt < retries:
                 time.sleep(2 * (attempt + 1))
+        finally:
+            agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, agy_bin=agy_bin, env=env)
     return {
         "teacher": "agy",
         "model": model,
@@ -3013,84 +3054,89 @@ def label_strips(
     cache_a_dir.mkdir(parents=True, exist_ok=True)
     cache_b_dir.mkdir(parents=True, exist_ok=True)
 
-    run_a = teacher_a_runner or (lambda rpng, sz: run_teacher_agy(rpng, sz, model=agy_model))
-    run_b = teacher_b_runner or (lambda rpng, sz: run_teacher_codex(rpng, sz, model=codex_model))
-
-    def _process_one(idx: int, row: dict[str, Any]) -> tuple[int, dict[str, Any], dict[str, Any], dict[str, Any]]:
-        sid = v2_train.row_strip_id(row, idx)
-        clean_png = v2_train.resolve_image_path(pack_root, row)
-        img = common.load_image_rgb(clean_png)
-        img_sha = file_sha256(clean_png)
-        ruler_png = ruler_dir / f"{sid}_ruler.png"
-        if not ruler_png.is_file():
-            draw_pixel_ruler_copy(clean_png, ruler_png)
-
-        call_stats = {"codex_invoked": False, "tier1_shortcut": False, "codex_limit_error": False}
-
-        res_a = _load_or_run_teacher_cached(
-            cache_a_dir / f"{sid}.json",
-            image_sha256=img_sha,
-            model=agy_model,
-            runner_fn=lambda: run_a(ruler_png, img.size),
-        )
-        geom = v2_train.extract_geometry(row)
-
-        if hybrid_vision_tier1 and res_a.get("ok") and _eligible_for_hybrid_tier1(row):
-            t1 = reconcile_tier1_vision_agy(
-                img,
-                res_a["boxes"],
-                row["vision_crop_markers"],
-                center_tol_px=tier1_center_tol_px,
-                to_pdf=geom[3] if geom is not None else None,
-                crop_bounds=geom[0] if geom is not None else None,
-                scan_size=geom[1] if geom is not None else None,
-                frame=geom[2] if geom is not None else (0.0, 0.0, 1.0, 1.0),
-            )
-            if t1["accepted"]:
-                call_stats["tier1_shortcut"] = True
-                return idx, row, t1, call_stats
-
-        call_stats["codex_invoked"] = True
-        res_b = _load_or_run_teacher_cached(
-            cache_b_dir / f"{sid}.json",
-            image_sha256=img_sha,
-            model=codex_model,
-            runner_fn=lambda: run_b(ruler_png, img.size),
-        )
-        if not res_b.get("ok") and _LIMIT_ERROR_RE.search(str(res_b.get("error") or "")):
-            call_stats["codex_limit_error"] = True
-
-        if not res_a.get("ok") or not res_b.get("ok"):
-            rec = {
-                "status": "disagreed",
-                "accepted": False,
-                "crop_px_markers": [],
-                "gt_pdf_markers": [],
-                "reason": "teacher_call_failed",
-                "details": {"err_a": res_a.get("error"), "err_b": res_b.get("error")},
-            }
-        else:
-            rec = reconcile_teacher_boxes(
-                img,
-                res_a["boxes"],
-                res_b["boxes"],
-                vision_boxes=row.get("vision_crop_markers"),
-                center_tol_px=center_tol_px,
-                require_dual_teacher=True,
-                snap_to_component=snap_to_component,
-                min_w_pt=common.V2_MIN_INK_W_PT if snap_to_component else common.MIN_GLYPH_W_PT,
-                to_pdf=geom[3] if geom is not None else None,
-                crop_bounds=geom[0] if geom is not None else None,
-                scan_size=geom[1] if geom is not None else None,
-                frame=geom[2] if geom is not None else (0.0, 0.0, 1.0, 1.0),
-            )
-        return idx, row, rec, call_stats
-
     ordered_results: list[tuple[int, dict[str, Any], dict[str, Any], dict[str, Any]]] = []
-    with ThreadPoolExecutor(max_workers=max(1, int(workers))) as pool:
-        futs = [pool.submit(_process_one, idx, row) for idx, row in enumerate(rows)]
-        for fut in as_completed(futs):
-            ordered_results.append(fut.result())
+    with agy_ephemeral.ConversationCleaner(
+        agy_bin=AGY_BIN,
+        env=_subscription_env(),
+        enabled=(teacher_a_runner is None),
+    ) as cleaner:
+        run_a = teacher_a_runner or (lambda rpng, sz: run_teacher_agy(rpng, sz, model=agy_model, cleaner=cleaner))
+        run_b = teacher_b_runner or (lambda rpng, sz: run_teacher_codex(rpng, sz, model=codex_model))
+
+        def _process_one(idx: int, row: dict[str, Any]) -> tuple[int, dict[str, Any], dict[str, Any], dict[str, Any]]:
+            sid = v2_train.row_strip_id(row, idx)
+            clean_png = v2_train.resolve_image_path(pack_root, row)
+            img = common.load_image_rgb(clean_png)
+            img_sha = file_sha256(clean_png)
+            ruler_png = ruler_dir / f"{sid}_ruler.png"
+            if not ruler_png.is_file():
+                draw_pixel_ruler_copy(clean_png, ruler_png)
+
+            call_stats = {"codex_invoked": False, "tier1_shortcut": False, "codex_limit_error": False}
+
+            res_a = _load_or_run_teacher_cached(
+                cache_a_dir / f"{sid}.json",
+                image_sha256=img_sha,
+                model=agy_model,
+                runner_fn=lambda: run_a(ruler_png, img.size),
+            )
+            geom = v2_train.extract_geometry(row)
+
+            if hybrid_vision_tier1 and res_a.get("ok") and _eligible_for_hybrid_tier1(row):
+                t1 = reconcile_tier1_vision_agy(
+                    img,
+                    res_a["boxes"],
+                    row["vision_crop_markers"],
+                    center_tol_px=tier1_center_tol_px,
+                    to_pdf=geom[3] if geom is not None else None,
+                    crop_bounds=geom[0] if geom is not None else None,
+                    scan_size=geom[1] if geom is not None else None,
+                    frame=geom[2] if geom is not None else (0.0, 0.0, 1.0, 1.0),
+                )
+                if t1["accepted"]:
+                    call_stats["tier1_shortcut"] = True
+                    return idx, row, t1, call_stats
+
+            call_stats["codex_invoked"] = True
+            res_b = _load_or_run_teacher_cached(
+                cache_b_dir / f"{sid}.json",
+                image_sha256=img_sha,
+                model=codex_model,
+                runner_fn=lambda: run_b(ruler_png, img.size),
+            )
+            if not res_b.get("ok") and _LIMIT_ERROR_RE.search(str(res_b.get("error") or "")):
+                call_stats["codex_limit_error"] = True
+
+            if not res_a.get("ok") or not res_b.get("ok"):
+                rec = {
+                    "status": "disagreed",
+                    "accepted": False,
+                    "crop_px_markers": [],
+                    "gt_pdf_markers": [],
+                    "reason": "teacher_call_failed",
+                    "details": {"err_a": res_a.get("error"), "err_b": res_b.get("error")},
+                }
+            else:
+                rec = reconcile_teacher_boxes(
+                    img,
+                    res_a["boxes"],
+                    res_b["boxes"],
+                    vision_boxes=row.get("vision_crop_markers"),
+                    center_tol_px=center_tol_px,
+                    require_dual_teacher=True,
+                    snap_to_component=snap_to_component,
+                    min_w_pt=common.V2_MIN_INK_W_PT if snap_to_component else common.MIN_GLYPH_W_PT,
+                    to_pdf=geom[3] if geom is not None else None,
+                    crop_bounds=geom[0] if geom is not None else None,
+                    scan_size=geom[1] if geom is not None else None,
+                    frame=geom[2] if geom is not None else (0.0, 0.0, 1.0, 1.0),
+                )
+            return idx, row, rec, call_stats
+
+        with ThreadPoolExecutor(max_workers=max(1, int(workers))) as pool:
+            futs = [pool.submit(_process_one, idx, row) for idx, row in enumerate(rows)]
+            for fut in as_completed(futs):
+                ordered_results.append(fut.result())
     ordered_results.sort(key=lambda item: item[0])
 
     accepted_rows: list[dict[str, Any]] = []

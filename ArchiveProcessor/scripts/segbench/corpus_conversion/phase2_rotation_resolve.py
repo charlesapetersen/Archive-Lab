@@ -27,6 +27,7 @@ import time
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
+import agy_ephemeral
 from inventory import private_destination
 from phase2_kit import RESOLVED_SCHEMA
 from phase2_rotation import DEFAULT_STATE, PACK_EDGE, SCHEMA, page_sources
@@ -63,13 +64,21 @@ def write_candidates(path: Path, page: int, folder: Path) -> list[Path]:
     return out
 
 
-def agy(prompt: str, folder: Path) -> str | None:
-    result = subprocess.run(["agy", "-p", prompt, "--model", MODEL, "--output-format", "json"], cwd=folder,
-                            capture_output=True, text=True, timeout=300)
+def agy(prompt: str, folder: Path, *, cleaner: agy_ephemeral.ConversationCleaner | None = None) -> str | None:
+    cmd = agy_ephemeral.with_log_null(["agy", "-p", prompt, "--model", MODEL, "--output-format", "json"])
+    stdout = ""
+    try:
+        result = subprocess.run(cmd, cwd=folder, capture_output=True, text=True, timeout=300)
+        stdout = result.stdout or ""
+    except subprocess.TimeoutExpired as exc:
+        stdout = agy_ephemeral.extract_timeout_stdout(exc)
+        raise
+    finally:
+        agy_ephemeral.record_or_clean(stdout, cleaner=cleaner)
     if result.returncode != 0:
         return None
     try:
-        reply = json.loads(result.stdout)
+        reply = json.loads(stdout)
     except json.JSONDecodeError:
         return None
     return reply.get("response") if reply.get("status") == "SUCCESS" else None
@@ -93,21 +102,27 @@ def resolve(manifest_file: Path, state: Path, *, limit: int | None, concurrency:
     scratch = state / "rotation-scratch_NoBackup"
     scratch.mkdir(mode=0o700, exist_ok=True)
 
-    def one(row):
-        sha, page, vision = row
-        with tempfile.TemporaryDirectory(dir=scratch) as tmp:
-            try:
-                files = write_candidates(paths[(sha, page)], page, Path(tmp))
-            except Exception as error:
-                return sha, page, None, f"render: {type(error).__name__}"
-            found = ask(files, runner)
-        if found is not None:
-            return sha, page, found, ROUTE
-        # The app's fallback when the model gives no usable answer: Vision, else unturned.
-        return sha, page, vision if vision is not None else 0, f"{ROUTE}:no-answer:vision-fallback"
-
     counts = {"asked": 0, "answered": 0, "fallback": 0, "renderError": 0}
-    with closing(sqlite3.connect(state / "rotation.sqlite")) as db, ThreadPoolExecutor(concurrency) as pool:
+    with (
+        closing(sqlite3.connect(state / "rotation.sqlite")) as db,
+        agy_ephemeral.ConversationCleaner() as cleaner,
+        ThreadPoolExecutor(concurrency) as pool,
+    ):
+        active_runner = (lambda p, f: agy(p, f, cleaner=cleaner)) if runner is agy else runner
+
+        def one(row):
+            sha, page, vision = row
+            with tempfile.TemporaryDirectory(dir=scratch) as tmp:
+                try:
+                    files = write_candidates(paths[(sha, page)], page, Path(tmp))
+                except Exception as error:
+                    return sha, page, None, f"render: {type(error).__name__}"
+                found = ask(files, active_runner)
+            if found is not None:
+                return sha, page, found, ROUTE
+            # The app's fallback when the model gives no usable answer: Vision, else unturned.
+            return sha, page, vision if vision is not None else 0, f"{ROUTE}:no-answer:vision-fallback"
+
         db.execute("PRAGMA synchronous=FULL")
         db.execute(RESOLVED_SCHEMA)
         for sha, page, clockwise, route in pool.map(one, todo):

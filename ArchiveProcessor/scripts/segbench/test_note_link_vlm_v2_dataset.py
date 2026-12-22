@@ -1046,10 +1046,22 @@ class LabelingAndAuditTests(unittest.TestCase):
             Image.new("RGB", (200, 120), "white").save(ruler)
 
             captured_agy: list[tuple[list[str], dict]] = []
+            cleaned_cmds: list[list[str]] = []
 
             def fake_subproc_agy(cmd, **kw):
+                if "conversations" in cmd:
+                    cleaned_cmds.append(list(cmd))
+                    return SimpleNamespace(returncode=0, stdout="", stderr="")
                 captured_agy.append((list(cmd), dict(kw["env"])))
-                return SimpleNamespace(returncode=0, stdout='[{"bbox_2d":[10,12,24,30],"label":"3"}]', stderr="")
+                return SimpleNamespace(
+                    returncode=0,
+                    stdout=json.dumps({
+                        "status": "SUCCESS",
+                        "conversation_id": "conv-v2-teacher-1",
+                        "response": '[{"bbox_2d":[10,12,24,30],"label":"3"}]',
+                    }),
+                    stderr="",
+                )
 
             with patch.dict(
                 os.environ,
@@ -1067,10 +1079,15 @@ class LabelingAndAuditTests(unittest.TestCase):
                 cmd_a, env_a = captured_agy[0]
                 self.assertTrue(any(arg.startswith("-p=") for arg in cmd_a))
                 self.assertIn("gemini-4-neon-medium", cmd_a)
+                self.assertIn("--log-file", cmd_a)
+                self.assertEqual(cmd_a[cmd_a.index("--log-file") + 1], "/dev/null")
                 self.assertIn("--add-dir", cmd_a)
                 self.assertIn("--output-format", cmd_a)
-                self.assertIn("text", cmd_a)
+                self.assertIn("json", cmd_a)
                 self.assertIn("--disable-slash-commands", cmd_a)
+                self.assertEqual(len(cleaned_cmds), 1)
+                self.assertIn("conversations", cleaned_cmds[0])
+                self.assertIn("conv-v2-teacher-1", cleaned_cmds[0])
                 for var in ds.STRIPPED_API_ENV_VARS:
                     self.assertNotIn(var, env_a)
 

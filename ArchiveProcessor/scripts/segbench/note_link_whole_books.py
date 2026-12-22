@@ -35,6 +35,9 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import agy_ephemeral  # noqa: E402
 REPO = HERE.parents[2]
 RESULTS = HERE.parents[1] / "segbench-results"
 CACHE = Path.home() / "Library/Caches/ArchiveSuiteRehearsal/W49.proc-note-links-whole-books"
@@ -126,19 +129,27 @@ def parse_json_obj(raw: str):
         return None
 
 
-def ask_hydrogen(img_path: Path) -> dict:
+def ask_hydrogen(img_path: Path, *, cleaner: agy_ephemeral.ConversationCleaner | None = None) -> dict:
     drop = ("GEMINI_API_KEY", "GOOGLE_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY")
     env = {k: v for k, v in os.environ.items() if k not in drop}
     with tempfile.TemporaryDirectory(prefix="nl-truth-") as folder:
         prompt = TRUTH_PROMPT.format(img_path=str(img_path))
-        cmd = [
+        cmd = agy_ephemeral.with_log_null([
             "agy", "--model", MODEL, "--output-format", "json", "--disable-slash-commands",
             "--dangerously-skip-permissions", "--add-dir", str(img_path.parent), f"-p={prompt}",
-        ]
-        r = subprocess.run(cmd, cwd=folder, env=env, capture_output=True, text=True, timeout=300)
-        raw_out = (r.stdout or "").strip()
+        ])
+        stdout = ""
+        try:
+            r = subprocess.run(cmd, cwd=folder, env=env, capture_output=True, text=True, timeout=300)
+            stdout = r.stdout or ""
+        except subprocess.TimeoutExpired as exc:
+            stdout = agy_ephemeral.extract_timeout_stdout(exc)
+            raise
+        finally:
+            agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, env=env)
+        raw_out = stdout.strip()
         if r.returncode != 0 or not raw_out:
-            raise RuntimeError(f"agy exit {r.returncode}: {(r.stdout + r.stderr)[-200:]}")
+            raise RuntimeError(f"agy exit {r.returncode}: {(stdout + (r.stderr or ''))[-200:]}")
         js = json.loads(raw_out.splitlines()[-1])
         if js.get("status") != "SUCCESS":
             raise RuntimeError(f"agy status={js.get('status')}")
@@ -166,16 +177,16 @@ def cmd_freeze_truth(a):
                 jobs.append((w["key"], pdf, idx, png, out_json))
     print(f"freeze-truth: {sum(len(m['sampled_pages']) for m in manifest)} total sampled pages, {len(jobs)} to label", flush=True)
 
-    def one(job):
-        key, pdf, idx, png, out_json = job
-        render_page_png(pdf, idx, png)
-        res = ask_hydrogen(png)
-        out_json.parent.mkdir(parents=True, exist_ok=True)
-        out_json.write_text(json.dumps({"key": key, "page": idx, "model": MODEL, "truth": res}, indent=1))
-        return None
-
     errs = []
-    with CF.ThreadPoolExecutor(a.workers) as pool:
+    with agy_ephemeral.ConversationCleaner() as cleaner, CF.ThreadPoolExecutor(a.workers) as pool:
+        def one(job):
+            key, pdf, idx, png, out_json = job
+            render_page_png(pdf, idx, png)
+            res = ask_hydrogen(png, cleaner=cleaner)
+            out_json.parent.mkdir(parents=True, exist_ok=True)
+            out_json.write_text(json.dumps({"key": key, "page": idx, "model": MODEL, "truth": res}, indent=1))
+            return None
+
         futs = {pool.submit(one, j): j for j in jobs}
         done = 0
         for f in CF.as_completed(futs):

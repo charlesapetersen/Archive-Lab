@@ -17,6 +17,7 @@ import time
 
 from PIL import Image
 
+import agy_ephemeral
 import data
 import method_local as local
 import method_window as window
@@ -58,15 +59,26 @@ def ocr(panel):
     vision_guard.run(tool, jobs)
 
 
-def gemini(prompt, directory, files):
-    res = subprocess.run(
-        ["agy", "-p", prompt, "--model", GEMINI, "--effort", "low", "--mode", "plan",
-         "--sandbox", "--output-format", "stream-json", "--print-timeout", "120s"],
-        cwd=directory, text=True, capture_output=True, check=False, timeout=135,
-    )
+def gemini(prompt, directory, files, *, cleaner: agy_ephemeral.ConversationCleaner | None = None):
+    cmd = agy_ephemeral.with_log_null([
+        "agy", "-p", prompt, "--model", GEMINI, "--effort", "low", "--mode", "plan",
+        "--sandbox", "--output-format", "stream-json", "--print-timeout", "120s",
+    ])
+    stdout = ""
+    try:
+        res = subprocess.run(
+            cmd,
+            cwd=directory, text=True, capture_output=True, check=False, timeout=135,
+        )
+        stdout = res.stdout or ""
+    except subprocess.TimeoutExpired as exc:
+        stdout = agy_ephemeral.extract_timeout_stdout(exc)
+        raise
+    finally:
+        agy_ephemeral.record_or_clean(stdout, cleaner=cleaner)
     if res.returncode:
         raise RuntimeError(f"Gemini subscription request exited {res.returncode}")
-    events = [json.loads(line) for line in res.stdout.splitlines() if line.strip()]
+    events = [json.loads(line) for line in stdout.splitlines() if line.strip()]
     if not events or events[0].get("init", {}).get("model") != GEMINI:
         raise RuntimeError("Gemini did not acknowledge the pinned subscription model")
     observed = set()
@@ -86,7 +98,7 @@ def gemini(prompt, directory, files):
     return envelope["response"]
 
 
-def request_cloud(panel, route, col, start, end):
+def request_cloud(panel, route, col, start, end, *, cleaner: agy_ephemeral.ConversationCleaner | None = None):
     # Adjacent windows share thumbnails. Finish caching them before another worker can open them.
     with THUMBNAIL_LOCK:
         prompt, thumbs, nums = cues.build_request("codex" if route == "codex" else "claude", col, start, end)
@@ -114,7 +126,7 @@ def request_cloud(panel, route, col, start, end):
         if route == "codex":
             raw = cues.call_codex(prompt, directory, files, subscription_only=True)["result"]
         else:
-            raw = gemini(prompt, directory, files)
+            raw = gemini(prompt, directory, files, cleaner=cleaner)
 
     try:
         answer = window.parse_answer(raw, nums)
@@ -139,29 +151,42 @@ def cloud(panel, routes, pilot):
     if pilot:
         for route in routes:
             check_usage(route)
-            for col in cols[:2]:
-                lo, hi = window.windows(len(col.pages))[1]
-                request_cloud(panel, route, col, lo, hi)
-                receipt = panel / "cloud" / route / col.name / f"{lo + 1:04}-{hi:04}.json"
-                if not receipt.exists() or not read(receipt)["answer"]:
-                    raise ValueError(f"{route} image pilot did not return a valid segmentation reply")
+            with agy_ephemeral.ConversationCleaner(enabled=(route == "gemini")) as cleaner:
+                for col in cols[:2]:
+                    lo, hi = window.windows(len(col.pages))[1]
+                    request_cloud(panel, route, col, lo, hi, cleaner=cleaner if route == "gemini" else None)
+                    receipt = panel / "cloud" / route / col.name / f"{lo + 1:04}-{hi:04}.json"
+                    if not receipt.exists() or not read(receipt)["answer"]:
+                        raise ValueError(f"{route} image pilot did not return a valid segmentation reply")
             print(f"{route} pilot passed", flush=True)
         return
 
     for route in routes:
         check_usage(route)
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        with (
+            agy_ephemeral.ConversationCleaner(enabled=(route == "gemini")) as cleaner,
+            ThreadPoolExecutor(max_workers=2) as pool,
+        ):
             done = 0
             for col in cols:
                 check_usage(route)
                 for batch in batched(window.windows(len(col.pages)), 2):
-                    done += sum(pool.map(lambda job: request_cloud(panel, route, col, *job), batch))
+                    done += sum(
+                        pool.map(
+                            lambda job: request_cloud(
+                                panel, route, col, *job, cleaner=cleaner if route == "gemini" else None
+                            ),
+                            batch,
+                        )
+                    )
                 print(f"{route}: {col.name} complete, {done} new windows", flush=True)
 
 
 def check_usage(route):
     if route == "gemini":
-        lines = subprocess.run(["agy", "usage"], check=True, text=True, capture_output=True).stdout.splitlines()
+        lines = subprocess.run(
+            agy_ephemeral.with_log_null(["agy", "usage"]), check=True, text=True, capture_output=True
+        ).stdout.splitlines()
         readings = [line.split("\t") for line in lines if line.startswith("Gemini Models\t")]
         if not readings or any(float(row[2].strip("%")) <= 10 for row in readings):
             raise RuntimeError("Gemini subscription is at its pause floor or quota could not be verified")

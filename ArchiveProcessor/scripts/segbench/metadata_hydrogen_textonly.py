@@ -25,6 +25,7 @@ import subprocess
 import threading
 import time
 
+import agy_ephemeral
 import metadata_gateway_replay as R
 import metadata_gateway_score as S
 import metadata_unified_lead as Lead
@@ -85,25 +86,28 @@ def collect(limit, workers):
     lock = threading.Lock()
     failures = []
 
-    def one(ident):
-        if stop.is_set():
-            return
-        prompt = rs[ident]["unified"]
-        start = time.monotonic()
-        try:
-            raw, usage, _ = Lead.ask_agy(MODEL, prompt, [])
-        except Exception as e:  # noqa: BLE001 - one attempt per request, the reason is recorded
-            if str(e) == "limit":
-                stop.set()
-            with lock:
-                failures.append((ident, str(e)[:160]))
-            return
-        R.write(REPLIES / f"{ident}.json", {
-            "id": ident, "raw": raw, "usage": usage, "model": MODEL, "route": "agy",
-            "prompt_sha256": sha(prompt), "wrapper_sha256": sha(WRAPPER), "images": [],
-            "wall_s": time.monotonic() - start, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")})
+    with (
+        agy_ephemeral.ConversationCleaner(env=Lead.child_env("agy")) as cleaner,
+        ThreadPoolExecutor(max_workers=workers) as pool,
+    ):
+        def one(ident):
+            if stop.is_set():
+                return
+            prompt = rs[ident]["unified"]
+            start = time.monotonic()
+            try:
+                raw, usage, _ = Lead.ask_agy(MODEL, prompt, [], cleaner=cleaner)
+            except Exception as e:  # noqa: BLE001 - one attempt per request, the reason is recorded
+                if str(e) == "limit":
+                    stop.set()
+                with lock:
+                    failures.append((ident, str(e)[:160]))
+                return
+            R.write(REPLIES / f"{ident}.json", {
+                "id": ident, "raw": raw, "usage": usage, "model": MODEL, "route": "agy",
+                "prompt_sha256": sha(prompt), "wrapper_sha256": sha(WRAPPER), "images": [],
+                "wall_s": time.monotonic() - start, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")})
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
         list(pool.map(one, todo))
     done = sum((REPLIES / f"{i}.json").exists() for i in ids)
     print(f"{done}/{len(ids)} replies saved; {len(failures)} failed this run"

@@ -31,6 +31,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import agy_ephemeral  # noqa: E402
 import date_tagging as D  # noqa: E402
 import public_dates as P  # noqa: E402
 
@@ -69,10 +70,11 @@ def answer_file(doc) -> Path:
     return Path(P.answer_path(doc["prompt"], LABEL))
 
 
-def ask_agy(prompt: str):
+def ask_agy(prompt: str, *, cleaner: agy_ephemeral.ConversationCleaner | None = None):
     full_prompt = WRAPPER + prompt
+    env = child_env()
     with tempfile.TemporaryDirectory(prefix="date-h2-") as folder:
-        cmd = [
+        cmd = agy_ephemeral.with_log_null([
             "agy",
             "--model", MODEL,
             "--output-format", "json",
@@ -80,20 +82,28 @@ def ask_agy(prompt: str):
             "--dangerously-skip-permissions",
             "--add-dir", folder,
             f"-p={full_prompt}",
-        ]
+        ])
         t0 = time.monotonic()
-        r = subprocess.run(
-            cmd,
-            cwd=folder,
-            env=child_env(),
-            capture_output=True,
-            text=True,
-            timeout=TIMEOUT,
-        )
+        stdout = ""
+        try:
+            r = subprocess.run(
+                cmd,
+                cwd=folder,
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=TIMEOUT,
+            )
+            stdout = r.stdout or ""
+        except subprocess.TimeoutExpired as exc:
+            stdout = agy_ephemeral.extract_timeout_stdout(exc)
+            raise
+        finally:
+            agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, env=env)
         wall_s = time.monotonic() - t0
-        raw_out = (r.stdout or "").strip()
+        raw_out = stdout.strip()
         if r.returncode != 0 or not raw_out:
-            text = (r.stdout or "")[-2000:] + (r.stderr or "")[-2000:]
+            text = stdout[-2000:] + (r.stderr or "")[-2000:]
             if LIMIT.search(text):
                 raise RuntimeError("limit")
             raise RuntimeError(f"agy failed (exit {r.returncode}): {text[:240]}")
@@ -134,49 +144,50 @@ def cmd_collect(args):
     failures = []
     t_start = time.monotonic()
 
-    def one(doc):
-        if stop.is_set():
-            return
-        last_err = None
-        for attempt in range(1, RETRIES + 2):
+    with agy_ephemeral.ConversationCleaner(env=child_env()) as cleaner:
+        def one(doc):
             if stop.is_set():
                 return
-            try:
-                raw, usage, dur_s, wall_s = ask_agy(doc["prompt"])
-                rec = {
-                    "candidates": [{"content": {"parts": [{"text": raw}]}}],
-                    "id": doc["id"],
-                    "prompt_id": D.prompt_id(doc["prompt"]),
-                    "prompt_sha256": sha256(doc["prompt"]),
-                    "wrapper_sha256": sha256(WRAPPER),
-                    "model": MODEL,
-                    "route": "agy",
-                    "usage": usage,
-                    "duration_seconds": dur_s,
-                    "wall_s": round(wall_s, 3),
-                    "attempt": attempt,
-                    "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-                }
-                write_json_atomic(answer_file(doc), rec)
-                with lock:
-                    done_now[0] += 1
-                    n = done_now[0]
-                    if n % 25 == 0 or n == len(todo):
-                        elapsed = time.monotonic() - t_start
-                        print(f"  progress: {n}/{len(todo)} collected ({elapsed:.1f}s elapsed)", flush=True)
-                return
-            except Exception as exc:  # noqa: BLE001
-                last_err = str(exc)
-                if last_err == "limit":
-                    stop.set()
-                    break
-                if attempt <= RETRIES:
-                    time.sleep(2 * attempt)
-        with lock:
-            failures.append((doc["id"], (last_err or "unknown")[:180]))
+            last_err = None
+            for attempt in range(1, RETRIES + 2):
+                if stop.is_set():
+                    return
+                try:
+                    raw, usage, dur_s, wall_s = ask_agy(doc["prompt"], cleaner=cleaner)
+                    rec = {
+                        "candidates": [{"content": {"parts": [{"text": raw}]}}],
+                        "id": doc["id"],
+                        "prompt_id": D.prompt_id(doc["prompt"]),
+                        "prompt_sha256": sha256(doc["prompt"]),
+                        "wrapper_sha256": sha256(WRAPPER),
+                        "model": MODEL,
+                        "route": "agy",
+                        "usage": usage,
+                        "duration_seconds": dur_s,
+                        "wall_s": round(wall_s, 3),
+                        "attempt": attempt,
+                        "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                    }
+                    write_json_atomic(answer_file(doc), rec)
+                    with lock:
+                        done_now[0] += 1
+                        n = done_now[0]
+                        if n % 25 == 0 or n == len(todo):
+                            elapsed = time.monotonic() - t_start
+                            print(f"  progress: {n}/{len(todo)} collected ({elapsed:.1f}s elapsed)", flush=True)
+                    return
+                except Exception as exc:  # noqa: BLE001
+                    last_err = str(exc)
+                    if last_err == "limit":
+                        stop.set()
+                        break
+                    if attempt <= RETRIES:
+                        time.sleep(2 * attempt)
+            with lock:
+                failures.append((doc["id"], (last_err or "unknown")[:180]))
 
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        list(pool.map(one, todo))
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            list(pool.map(one, todo))
 
     cached = sum(answer_file(d).exists() for d in docs)
     print(

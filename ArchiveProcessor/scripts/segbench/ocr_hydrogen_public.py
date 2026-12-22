@@ -30,6 +30,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / "corpus")]
+import agy_ephemeral          # noqa: E402
 import gateway_gemini as G  # noqa: E402
 import ocr_panel as P       # noqa: E402
 import routes as R          # noqa: E402
@@ -91,7 +92,8 @@ def reply_path(jid):
     return CACHE / "responses" / (jid + ".json")
 
 
-def ask_agy(jpg_bytes: bytes, prompt: str):
+def ask_agy(jpg_bytes: bytes, prompt: str, *, cleaner: agy_ephemeral.ConversationCleaner | None = None):
+    env = child_env()
     with tempfile.TemporaryDirectory(prefix="ocr-h2-") as folder:
         img_path = Path(folder, "page.jpg")
         img_path.write_bytes(jpg_bytes)
@@ -101,14 +103,22 @@ def ask_agy(jpg_bytes: bytes, prompt: str):
             "any commentary outside the requested output format.\n\n"
             + prompt
         )
-        cmd = [
+        cmd = agy_ephemeral.with_log_null([
             "agy", "--model", MODEL, "--output-format", "json", "--disable-slash-commands",
             "--dangerously-skip-permissions", "--add-dir", folder, f"-p={full_prompt}",
-        ]
-        r = subprocess.run(cmd, cwd=folder, env=child_env(), capture_output=True, text=True, timeout=TIMEOUT)
-        raw_out = (r.stdout or "").strip()
+        ])
+        stdout = ""
+        try:
+            r = subprocess.run(cmd, cwd=folder, env=env, capture_output=True, text=True, timeout=TIMEOUT)
+            stdout = r.stdout or ""
+        except subprocess.TimeoutExpired as exc:
+            stdout = agy_ephemeral.extract_timeout_stdout(exc)
+            raise
+        finally:
+            agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, env=env)
+        raw_out = stdout.strip()
         if r.returncode != 0 or not raw_out:
-            text = (r.stdout[-2000:] + r.stderr[-2000:])
+            text = (stdout[-2000:] + (r.stderr or "")[-2000:])
             if LIMIT.search(text):
                 raise RuntimeError("limit")
             raise RuntimeError(f"agy exit {r.returncode}: {text[:200]}")
@@ -140,41 +150,44 @@ def cmd_collect(a):
     log = CACHE / "calls.jsonl"
     log_lock = threading.Lock()
 
-    def one(j):
-        if stop.is_set():
-            return None
-        jid = j["id"]
-        jpg = image_bytes(j)
-        t0 = time.monotonic()
-        try:
-            raw, usage = ask_agy(jpg, m["prompt"])
-        except RuntimeError as e:
-            if str(e) == "limit":
-                stop.set()
-            with log_lock, open(log, "a") as fh:
-                fh.write(json.dumps({"id": jid, "error": str(e), "at": time.time()}) + "\n")
-            return f"{jid}: {e}"
-        except subprocess.TimeoutExpired:
-            return f"{jid}: timeout"
-        wall = round(time.monotonic() - t0, 2)
-        parsed = P.T.parse_draft(raw)
-        rec = {
-            "meta": {
-                "id": jid, "model": MODEL, "route": "agy-subscription",
-                "image_sha256": j["sha256"], "finish": "stop", "wall_s": wall,
-                "usage": usage, "parsed": parsed is not None,
-            },
-            "raw": raw,
-        }
-        tmp = reply_path(jid).with_suffix(".tmp")
-        tmp.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
-        tmp.replace(reply_path(jid))
-        with log_lock, open(log, "a") as fh:
-            fh.write(json.dumps({"id": jid, "wall_s": wall, "parsed": parsed is not None, "at": time.time()}) + "\n")
-        return None
-
     failures = []
-    with CF.ThreadPoolExecutor(a.workers) as pool:
+    with (
+        agy_ephemeral.ConversationCleaner(env=child_env()) as cleaner,
+        CF.ThreadPoolExecutor(a.workers) as pool,
+    ):
+        def one(j):
+            if stop.is_set():
+                return None
+            jid = j["id"]
+            jpg = image_bytes(j)
+            t0 = time.monotonic()
+            try:
+                raw, usage = ask_agy(jpg, m["prompt"], cleaner=cleaner)
+            except RuntimeError as e:
+                if str(e) == "limit":
+                    stop.set()
+                with log_lock, open(log, "a") as fh:
+                    fh.write(json.dumps({"id": jid, "error": str(e), "at": time.time()}) + "\n")
+                return f"{jid}: {e}"
+            except subprocess.TimeoutExpired:
+                return f"{jid}: timeout"
+            wall = round(time.monotonic() - t0, 2)
+            parsed = P.T.parse_draft(raw)
+            rec = {
+                "meta": {
+                    "id": jid, "model": MODEL, "route": "agy-subscription",
+                    "image_sha256": j["sha256"], "finish": "stop", "wall_s": wall,
+                    "usage": usage, "parsed": parsed is not None,
+                },
+                "raw": raw,
+            }
+            tmp = reply_path(jid).with_suffix(".tmp")
+            tmp.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
+            tmp.replace(reply_path(jid))
+            with log_lock, open(log, "a") as fh:
+                fh.write(json.dumps({"id": jid, "wall_s": wall, "parsed": parsed is not None, "at": time.time()}) + "\n")
+            return None
+
         for n, err in enumerate(pool.map(one, todo), 1):
             if err:
                 failures.append(err)

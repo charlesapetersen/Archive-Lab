@@ -43,17 +43,36 @@ if [ "${ARCHIVE_UNATTENDED:-0}" != "1" ]; then
   exec "$REAL" "$@"
 fi
 
-# Allow read-only/meta subcommands and flags unconditionally.
-first="${1:-}"
+# Allow read-only/meta and conversation-cleanup subcommands and flags unconditionally,
+# even when preceded by global `--log-file` flags.
+first=""
+args=("$@")
+i=0
+while [ "$i" -lt "${#args[@]}" ]; do
+  a="${args[$i]}"
+  case "$a" in
+    --log-file)
+      i=$((i + 2))
+      continue
+      ;;
+    --log-file=*)
+      i=$((i + 1))
+      continue
+      ;;
+    *)
+      first="$a"
+      break
+      ;;
+  esac
+done
 case "$first" in
-  ""|usage|models|auth|version|help|-h|--help|-v|--version)
+  ""|usage|models|auth|conversations|version|help|-h|--help|-v|--version)
     exec "$REAL" "$@"
     ;;
 esac
 
 # Parse --model / -m from arguments.
 MODEL=""
-args=("$@")
 i=0
 while [ "$i" -lt "${#args[@]}" ]; do
   a="${args[$i]}"

@@ -47,6 +47,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import agy_ephemeral
 import note_link_exact_replay as exact_replay
 import note_link_split as nls
 import note_link_vlm_common as common
@@ -1268,6 +1269,7 @@ def run_annotator_agy(
     agy_bin: str = AGY_BIN,
     timeout_s: int = 180,
     retries: int = 2,
+    cleaner: agy_ephemeral.ConversationCleaner | None = None,
 ) -> dict[str, Any]:
     """Run Gemini pixel annotator via Antigravity CLI (`agy -p=...`, `$0` subscription)."""
     rpath = ruler_png.resolve()
@@ -1286,20 +1288,45 @@ def run_annotator_agy(
     cmd = [agy_bin, "--model", model]
     for d in sorted(add_dirs):
         cmd.extend(["--add-dir", d])
-    cmd.extend(["--output-format", "text", "--disable-slash-commands", f"-p={prompt}"])
+    cmd.extend(["--output-format", "json", "--disable-slash-commands", f"-p={prompt}"])
+    cmd = agy_ephemeral.with_log_null(cmd)
     env = _subscription_env()
     t0 = time.monotonic()
     last_err = ""
     for attempt in range(max(1, int(retries) + 1)):
+        stdout = ""
         try:
             proc = subprocess.run(cmd, cwd=str(rpath.parent), env=env, capture_output=True, text=True, timeout=timeout_s)
-            raw = (proc.stdout or "").strip()
+            stdout = proc.stdout or ""
+            raw = stdout.strip()
             if proc.returncode != 0 or not raw:
-                last_err = f"agy exit={proc.returncode}: {(proc.stderr or proc.stdout or '')[-300:]}"
+                last_err = f"agy exit={proc.returncode}: {(proc.stderr or stdout or '')[-300:]}"
                 if attempt < retries:
                     time.sleep(2 * (attempt + 1))
                     continue
                 break
+            js = None
+            try:
+                parsed_out = json.loads(raw)
+                if isinstance(parsed_out, dict):
+                    js = parsed_out
+            except ValueError:
+                json_lines = [ln for ln in raw.splitlines() if ln.strip().startswith("{")]
+                if json_lines:
+                    try:
+                        parsed_out = json.loads(json_lines[-1])
+                        if isinstance(parsed_out, dict):
+                            js = parsed_out
+                    except ValueError:
+                        pass
+            if isinstance(js, dict) and ("status" in js or "response" in js):
+                if js.get("status") not in (None, "SUCCESS"):
+                    last_err = f"agy status={js.get('status')!r}: {str(js.get('error', ''))[:200]}"
+                    if attempt < retries:
+                        time.sleep(2 * (attempt + 1))
+                        continue
+                    break
+                raw = (js.get("response") or "").strip()
             refs, ok, err = parse_annotation_reply(
                 raw, full_page_size, target_page_sizes=target_page_sizes
             )
@@ -1316,10 +1343,17 @@ def run_annotator_agy(
             last_err = str(err)
             if attempt < retries:
                 time.sleep(2 * (attempt + 1))
+        except subprocess.TimeoutExpired as exc:
+            stdout = agy_ephemeral.extract_timeout_stdout(exc)
+            last_err = f"exception:{exc}"
+            if attempt < retries:
+                time.sleep(2 * (attempt + 1))
         except Exception as exc:
             last_err = f"exception:{exc}"
             if attempt < retries:
                 time.sleep(2 * (attempt + 1))
+        finally:
+            agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, agy_bin=agy_bin, env=env)
     return {
         "teacher": "agy",
         "model": model,
@@ -1758,7 +1792,12 @@ def annotate_book_pages(
 
     geoms = list(pdf_geometries) if pdf_geometries is not None else load_pdf_geometries(pdf_path)
     render_fn = page_renderer or (lambda pdf, p, dst, d: render_pdf_page_png(pdf, p, dst, dpi=d))
-    run_agy = agy_runner or run_annotator_agy
+    agy_cleaner = agy_ephemeral.ConversationCleaner(
+        agy_bin=AGY_BIN,
+        env=_subscription_env(),
+        enabled=(agy_runner is None),
+    )
+    run_agy = agy_runner or (lambda *a, **kw: run_annotator_agy(*a, cleaner=agy_cleaner, **kw))
     run_codex = codex_runner or run_annotator_codex
 
     # Load optional explicit human visual adjudications
@@ -1921,15 +1960,16 @@ def annotate_book_pages(
         return rec
 
     page_results: list[dict[str, Any]] = []
-    if workers <= 1:
-        for p in sorted(set(int(x) for x in scored_pages)):
-            page_results.append(_annotate_one_page(p))
-    else:
-        with ThreadPoolExecutor(max_workers=int(workers)) as pool:
-            futs = {pool.submit(_annotate_one_page, p): p for p in sorted(set(int(x) for x in scored_pages))}
-            for fut in as_completed(futs):
-                page_results.append(fut.result())
-        page_results.sort(key=lambda r: int(r["page"]))
+    with agy_cleaner:
+        if workers <= 1:
+            for p in sorted(set(int(x) for x in scored_pages)):
+                page_results.append(_annotate_one_page(p))
+        else:
+            with ThreadPoolExecutor(max_workers=int(workers)) as pool:
+                futs = {pool.submit(_annotate_one_page, p): p for p in sorted(set(int(x) for x in scored_pages))}
+                for fut in as_completed(futs):
+                    page_results.append(fut.result())
+            page_results.sort(key=lambda r: int(r["page"]))
 
     agreed_pages = [r["page"] for r in page_results if r["status"] in ("agreed", "agreed_control", "adjudicated_accepted", "adjudicated_control")]
     disagreed = [r for r in page_results if r["status"] == "needs_adjudication"]

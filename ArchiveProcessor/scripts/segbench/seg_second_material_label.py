@@ -120,19 +120,24 @@ def collect(a):
         jobs += [(col, s, e) for s, e in wins]
     done = failed = 0
 
-    def one(job):
-        col, s, e = job
-        try:
-            if a.route == "claude":
-                return request_claude(a.work, col, s, e)
-            return R.request_cloud(a.work, a.route, col, s, e)
-        except Exception as exc:   # one window's transport failure must not stop the others; rerun resumes it
-            print(f"{a.route} {col.name} {s}-{e}: {type(exc).__name__}: {str(exc)[:160]}", flush=True)
-            if "UsageLimit" in type(exc).__name__:
-                raise
-            return None
+    import agy_ephemeral
 
-    with ThreadPoolExecutor(a.workers) as pool:
+    with (
+        agy_ephemeral.ConversationCleaner(enabled=(a.route == "gemini")) as cleaner,
+        ThreadPoolExecutor(a.workers) as pool,
+    ):
+        def one(job):
+            col, s, e = job
+            try:
+                if a.route == "claude":
+                    return request_claude(a.work, col, s, e)
+                return R.request_cloud(a.work, a.route, col, s, e, cleaner=cleaner if a.route == "gemini" else None)
+            except Exception as exc:   # one window's transport failure must not stop the others; rerun resumes it
+                print(f"{a.route} {col.name} {s}-{e}: {type(exc).__name__}: {str(exc)[:160]}", flush=True)
+                if "UsageLimit" in type(exc).__name__:
+                    raise
+                return None
+
         for made in pool.map(one, jobs):
             done += made is True
             failed += made is None

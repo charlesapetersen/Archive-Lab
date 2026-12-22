@@ -42,6 +42,7 @@ if str(HERE) not in sys.path:
 if str(SEGBENCH) not in sys.path:
     sys.path.insert(0, str(SEGBENCH))
 
+import agy_ephemeral              # noqa: E402
 import common as C                # noqa: E402
 import ext_cloud_hydrogen as H    # noqa: E402
 import ocr_panel_score as scorer  # noqa: E402
@@ -325,7 +326,7 @@ def check_live_quota(
     label: str = "",
 ) -> dict:
     result = subprocess.run(
-        [str(cli), "usage", "--json"],
+        agy_ephemeral.with_log_null([str(cli), "usage", "--json"]),
         env=env,
         capture_output=True,
         text=True,
@@ -417,6 +418,8 @@ def make_runner(
     tmp_root: Path,
     env: dict[str, str],
     print_timeout_s: int = 240,
+    *,
+    cleaner: agy_ephemeral.ConversationCleaner | None = None,
 ) -> Callable[[dict, Path, str, str, int], dict]:
     tmp_root.mkdir(parents=True, exist_ok=True)
     sub_timeout = print_timeout_s + 45
@@ -426,26 +429,29 @@ def make_runner(
         image_bytes = image.read_bytes()
         if H.sha256_bytes(image_bytes) != row["image_sha256"]:
             raise RuntimeError(f"Scan digest changed for {H.page_slug(row)}.")
+        stdout = ""
         with tempfile.TemporaryDirectory(prefix=f"{model}-", dir=tmp_root) as scratch:
             page = Path(scratch, "page" + image.suffix)
             page.write_bytes(image_bytes)
             instruction = H.WRAPPER.format(page=page) + prompt
-            cmd = [
-                str(cli),
-                "--model",
-                model,
-                "--sandbox",
-                "--mode",
-                "auto",
-                "--disable-slash-commands",
-                "--add-dir",
-                scratch,
-                "--output-format",
-                "stream-json",
-                "--print-timeout",
-                f"{print_timeout_s}s",
-                f"-p={instruction}",
-            ]
+            cmd = agy_ephemeral.with_log_null(
+                [
+                    str(cli),
+                    "--model",
+                    model,
+                    "--sandbox",
+                    "--mode",
+                    "auto",
+                    "--disable-slash-commands",
+                    "--add-dir",
+                    scratch,
+                    "--output-format",
+                    "stream-json",
+                    "--print-timeout",
+                    f"{print_timeout_s}s",
+                    f"-p={instruction}",
+                ]
+            )
             try:
                 proc = subprocess.run(
                     cmd,
@@ -456,8 +462,11 @@ def make_runner(
                     timeout=sub_timeout,
                 )
                 stdout, stderr, rc = proc.stdout, proc.stderr, proc.returncode
-            except subprocess.TimeoutExpired:
-                stdout, stderr, rc = "", "local subprocess timeout", -1
+            except subprocess.TimeoutExpired as exc:
+                stdout = agy_ephemeral.extract_timeout_stdout(exc)
+                stderr, rc = "local subprocess timeout", -1
+            finally:
+                agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, agy_bin=cli, env=env)
         wall = round(time.monotonic() - started, 3)
         if rc == 0:
             try:
@@ -733,45 +742,46 @@ def cmd_collect(args: argparse.Namespace) -> int:
         total_cached = 0
         total_new = 0
         total_errors = 0
-        for model in models:
-            runner = make_runner(cli, model, tmp_root, env, print_timeout_s=args.print_timeout)
-            for stratum in strata:
-                prompt, pname, psha = resolve_stratum_prompt(stratum)
-                jobs = select_jobs_for_stratum(stratum, manifest, args.limit, prefer_pilot=not args.no_prefer_pilot, stride=args.stride)
-                h_map, _ = load_hydrogen_low_cache(stratum)
-                uncached = sum(
-                    1
-                    for row, _, _ in jobs
-                    if load_any_cached_receipt(cache_root, model, row, psha, h_map) is None
-                )
-                print(
-                    f"--- [{model}] {stratum}: {len(jobs)} pages ({len(jobs) - uncached} cached, "
-                    f"{uncached} to run), prompt={pname} ({psha[:10]}) ---",
-                    flush=True,
-                )
-                if args.dry_run:
-                    total_cached += len(jobs) - uncached
-                    total_new += uncached
-                    continue
-                if uncached == 0:
-                    total_cached += len(jobs)
-                    continue
-                check_live_quota(cli, env, quota_log, dispatch=True, label=f"before:{model}:{stratum}:{uncached}p")
-                st = collect_pair(
-                    model,
-                    stratum,
-                    jobs,
-                    prompt,
-                    psha,
-                    cache_root,
-                    runner=runner,
-                    workers=args.workers,
-                    h_low_map=h_map,
-                )
-                check_live_quota(cli, env, quota_log, dispatch=False, label=f"after:{model}:{stratum}:new={st['new']}:err={st['errors']}")
-                total_cached += st["cached"]
-                total_new += st["new"]
-                total_errors += st["errors"]
+        with agy_ephemeral.ConversationCleaner(agy_bin=cli, env=env) as cleaner:
+            for model in models:
+                runner = make_runner(cli, model, tmp_root, env, print_timeout_s=args.print_timeout, cleaner=cleaner)
+                for stratum in strata:
+                    prompt, pname, psha = resolve_stratum_prompt(stratum)
+                    jobs = select_jobs_for_stratum(stratum, manifest, args.limit, prefer_pilot=not args.no_prefer_pilot, stride=args.stride)
+                    h_map, _ = load_hydrogen_low_cache(stratum)
+                    uncached = sum(
+                        1
+                        for row, _, _ in jobs
+                        if load_any_cached_receipt(cache_root, model, row, psha, h_map) is None
+                    )
+                    print(
+                        f"--- [{model}] {stratum}: {len(jobs)} pages ({len(jobs) - uncached} cached, "
+                        f"{uncached} to run), prompt={pname} ({psha[:10]}) ---",
+                        flush=True,
+                    )
+                    if args.dry_run:
+                        total_cached += len(jobs) - uncached
+                        total_new += uncached
+                        continue
+                    if uncached == 0:
+                        total_cached += len(jobs)
+                        continue
+                    check_live_quota(cli, env, quota_log, dispatch=True, label=f"before:{model}:{stratum}:{uncached}p")
+                    st = collect_pair(
+                        model,
+                        stratum,
+                        jobs,
+                        prompt,
+                        psha,
+                        cache_root,
+                        runner=runner,
+                        workers=args.workers,
+                        h_low_map=h_map,
+                    )
+                    check_live_quota(cli, env, quota_log, dispatch=False, label=f"after:{model}:{stratum}:new={st['new']}:err={st['errors']}")
+                    total_cached += st["cached"]
+                    total_new += st["new"]
+                    total_errors += st["errors"]
 
         if not args.dry_run:
             check_live_quota(cli, env, quota_log, dispatch=False)

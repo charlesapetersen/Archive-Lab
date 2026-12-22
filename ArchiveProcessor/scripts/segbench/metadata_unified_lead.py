@@ -41,6 +41,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import agy_ephemeral  # noqa: E402
 import metadata_unified as M  # noqa: E402
 
 IR = M.IR
@@ -169,9 +170,10 @@ def ask_codex(model, prompt, jpegs):
         return answer.read_text(), usage, [model]
 
 
-def ask_agy(model, prompt, jpegs):
+def ask_agy(model, prompt, jpegs, *, cleaner: agy_ephemeral.ConversationCleaner | None = None):
     """Run Gemini via Antigravity CLI subscription (`agy`, $0 real money). Stages any 1,600 px page JPEGs in a
     private temp directory and instructs the model to inspect them via `read_file` in page order before replying."""
+    env = child_env("agy")
     with tempfile.TemporaryDirectory(prefix="metadata-lead-agy-") as folder:
         paths = []
         for i, (_, b) in enumerate(jpegs):
@@ -188,14 +190,22 @@ def ask_agy(model, prompt, jpegs):
             )
         else:
             full_prompt = "Do not call any tools. Reply with ONLY the requested JSON object.\n\n" + prompt
-        cmd = [
+        cmd = agy_ephemeral.with_log_null([
             "agy", "--model", model, "--output-format", "json", "--disable-slash-commands",
             "--dangerously-skip-permissions", "--add-dir", folder, f"-p={full_prompt}",
-        ]
-        r = subprocess.run(cmd, cwd=folder, env=child_env("agy"), capture_output=True, text=True, timeout=TIMEOUT)
-        raw_out = (r.stdout or "").strip()
+        ])
+        stdout = ""
+        try:
+            r = subprocess.run(cmd, cwd=folder, env=env, capture_output=True, text=True, timeout=TIMEOUT)
+            stdout = r.stdout or ""
+        except subprocess.TimeoutExpired as exc:
+            stdout = agy_ephemeral.extract_timeout_stdout(exc)
+            raise
+        finally:
+            agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, env=env)
+        raw_out = stdout.strip()
         if r.returncode != 0 or not raw_out:
-            text = (r.stdout[-2000:] + r.stderr[-2000:])
+            text = (stdout[-2000:] + (r.stderr or "")[-2000:])
             if LIMIT.search(text):
                 raise RuntimeError("limit")
             raise RuntimeError(f"agy failed (exit {r.returncode}): {text[:200]}")
@@ -329,35 +339,40 @@ def cmd_collect(a):
     log = M.CACHE / "lead-calls.jsonl"
     log_lock = threading.Lock()
 
-    def one(job):
-        i, p, jpegs, meta = job
-        if stop.is_set():
-            return None
-        t0 = time.monotonic()
-        try:
-            raw, usage, returned = ask(model, p, jpegs)
-        except RuntimeError as e:
-            if str(e) == "limit":
-                stop.set()
-            with log_lock, open(log, "a") as fh:
-                fh.write(json.dumps({"arm": a.arm, "id": i, "error": str(e), "at": time.time()}) + "\n")
-            return f"{i}: {e}"
-        except subprocess.TimeoutExpired:
-            return f"{i}: timeout"
-        wall = round(time.monotonic() - t0, 2)
-        rec = {"meta": {**meta, "returned_models": returned, "wall_s": wall, "usage": usage},
-               "raw": raw, "parsed": M.parse(raw)}
-        tmp = dest / f".{i}.tmp"
-        tmp.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
-        tmp.replace(dest / f"{i}.json")
-        with log_lock, open(log, "a") as fh:
-            fh.write(json.dumps({"arm": a.arm, "id": i, "wall_s": wall, "usage": usage,
-                                 "parsed": rec["parsed"] is not None, "at": time.time()}) + "\n")
-        return None
-
     failures = []
-    with CF.ThreadPoolExecutor(a.workers) as pool:
-        for n, err in enumerate(pool.map(one, todo), 1):
+    with (
+        agy_ephemeral.ConversationCleaner(env=child_env("agy"), enabled=(route == "agy")) as cleaner,
+        CF.ThreadPoolExecutor(a.workers) as pool,
+    ):
+        active_ask = (lambda m, p, j: ask_agy(m, p, j, cleaner=cleaner)) if route == "agy" else ask
+
+        def run_job(job):
+            i, p, jpegs, meta = job
+            if stop.is_set():
+                return None
+            t0 = time.monotonic()
+            try:
+                raw, usage, returned = active_ask(model, p, jpegs)
+            except RuntimeError as e:
+                if str(e) == "limit":
+                    stop.set()
+                with log_lock, open(log, "a") as fh:
+                    fh.write(json.dumps({"arm": a.arm, "id": i, "error": str(e), "at": time.time()}) + "\n")
+                return f"{i}: {e}"
+            except subprocess.TimeoutExpired:
+                return f"{i}: timeout"
+            wall = round(time.monotonic() - t0, 2)
+            rec = {"meta": {**meta, "returned_models": returned, "wall_s": wall, "usage": usage},
+                   "raw": raw, "parsed": M.parse(raw)}
+            tmp = dest / f".{i}.tmp"
+            tmp.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
+            tmp.replace(dest / f"{i}.json")
+            with log_lock, open(log, "a") as fh:
+                fh.write(json.dumps({"arm": a.arm, "id": i, "wall_s": wall, "usage": usage,
+                                     "parsed": rec["parsed"] is not None, "at": time.time()}) + "\n")
+            return None
+
+        for n, err in enumerate(pool.map(run_job, todo), 1):
             if err:
                 failures.append(err)
             if n % 10 == 0:
