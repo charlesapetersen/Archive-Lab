@@ -25032,3 +25032,6 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 - 2026-12-21 — **W52.bench-expand-strata-africa** slice (stays `[ ]`). Audited Setswana, Northern Sotho, Kora and Ethiopic sources and recorded the Plaatje correspondence library lead. No pages frozen or scored. [Slice note](execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-africa-setswana-kora-audit.md). $0 spent, 0 Colab CU.
 
 - 2026-12-21 — **W52.bench-expand-strata-africa-north-sahel** slice (stays `[ ]`). Verified a pinned Coptic ostraca edition inventory, screened the Qasr Ibrim PDF and measured the Ottoman APD catalogue ceiling. Recorded TT 29 plate and MS O.778 access leads. Zero pages frozen or scored, $0 spent, 0 Colab CU. [Slice note](execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-africa-north-sahel-documentary-editions-audit.md).
+
+- [x] **W52.bench-lang-script-expand-20261221-mc02-ovis — Score the resumed OvisOCR3 comparison** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Scored 152 frozen pages across four strata with 62 output-limit caps and nine errors. [Slice record](execution-plans/items/W52.bench-expand-slices/20261221-w52-bench-lang-script-expand-mc02-ovis.md). Standing item remains open.
+  <!-- /W52.bench-lang-script-expand-20261221-mc02-ovis -->
