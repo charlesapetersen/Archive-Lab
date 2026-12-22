@@ -1,0 +1,40 @@
+{
+  "stratum": "N114",
+  "draw_sha256": "183ae83a57dc854b50be31c15821be92766a733249b681f11dd36ebaf21a95ad",
+  "frozen_artifacts": 20,
+  "audited_candidate_artifacts": 36,
+  "candidate_stage_sha256": "9fde0eaefab537bb9773676f980d6ea95dda620bb835ef5c07ff4a8bf835d111",
+  "private_full_audit_sha256": "3b3367365225df63ebaec10a01de2edc9a4b2889c66af66d256cce3ebec9900e",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 81,
+  "anchor_len": 6,
+  "anchor_stride": 1,
+  "image_byte_sha256_checked": 99491,
+  "intradraw_pairs": 630,
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 84240,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 0,
+  "passage_hit_count": 0,
+  "image_byte_sha256_hits": [],
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "korean_language_records": 0,
+  "scope": "The 20 frozen image and reference hash pairs are an unchanged subset of the 36 audited candidates. Six-character anchors omit shorter references. Held-out perceptual search covers dev and test; training images receive exact byte checks."
+}

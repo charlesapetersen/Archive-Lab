@@ -84,6 +84,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 - **Nepali** (Nepal) — N110
 - **Latvian** (Latvia) — N106
 - **Icelandic** (Iceland) — N98 print and N113 handwritten meeting minutes
+- **Korean** (East Asia) — N9 mixed-script print and N114 sixth-century Hanja handwriting on wood
 - **Slovak** (Slovakia) — N100
 - **Slovenian** (Slovenia) — N104 historical print and N111 Bohorič-alphabet handwriting
 - **Irish** (Ireland) — N107
