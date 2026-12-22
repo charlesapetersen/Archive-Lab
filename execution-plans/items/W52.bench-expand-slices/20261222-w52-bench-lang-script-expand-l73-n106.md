@@ -1,0 +1,9 @@
+# First PaddleOCR comparison for Italian manuscripts and Latvian blackletter
+
+Staged `l73-n106-paddle-r100-20261222` for the first laptop-scale benchmark comparison on 34 Italian vernacular manuscript pages (L73) and 40 Latvian blackletter print pages (N106). The live planner grouped these two rank-100 gaps for one T4 Standard run. The combined pack replaces the earlier standalone L73 staging for this comparison. Its three pilots include a middle-length reference from each stratum and a longer Italian example.
+
+The pack holds 44,534,943 image bytes and uses PaddleOCR-VL-1.6 at revision `c5630abae1d940eafe0697512a0325494b02ab42`. All 74 staged image hashes and all 74 locally held reference hashes matched the frozen rows. The selected manifest SHA-256 is `9f38400cbddb0d4e288ce8a4b6063832dcd8550fd169520c38caa56f7141e47f`. The candidate configuration SHA-256 is `fb0e9c8f2154730af49ca777303fbd6a456445b9146e43c34f15956d4088cd14`. The remote manifest carries page identifiers, strata and image hashes. Reference text stays on the Mac. All 12 batch-planner tests passed. The saved-results audit found no newly complete unscored stratum and the dry-run found no eligible queued packs to consolidate.
+
+The proposed private job is priority 3, rank 100, with ten-minute snapshots and a 60-minute remote execution limit. Plan for about 15–60 minutes of T4 Standard time, or roughly 0.33–1.32 compute units plus any setup or transfer time, subject to the scheduler's reserve. Staging used zero Colab units and $0 in API spend.
+
+Automatic approval review rejected the submission because it required explicit authorization in chat for these 74 scans and the owner's private personal Colab runtime. No job was queued. Keep the staged pack and its local selected manifest for scoring. Once submission is authorized, recheck both strata against the live queue and scores before submitting, then collect the pilot and score the complete strata.
