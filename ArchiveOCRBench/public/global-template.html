@@ -572,7 +572,7 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
       <p class="we-basemap-caption" id="we-basemap-caption" aria-live="polite">Basemap: Natural Earth 50m physical coastlines (very subtle contemporary boundaries appear on zoom; toggle Borders to hide).</p>
       <details class="carto-disclosure">
         <summary>Cartographic &amp; provenance notes</summary>
-        <p class="carto-note"><strong>Cartographic note:</strong> Following historical-linguistic atlases such as WALS and Glottolog, strata are plotted at georeferenced provenance loci (shape = document medium, color = reading accuracy) rather than filled nation-state polygons. Where multiple strata share a historic center or collide at the active zoom level, they arrange into an adaptive concentric rosette around their audited centroid anchor; hover any marker for full details or click to filter the table below. On-map labels show short place names only. A <em>provenance</em> pin names an evidenced creation place, imprint, or single archive; a <em>regional anchor</em> is a conventional point for a multi-origin corpus. Pre-0 BCE through 1500–1750 display physical coastlines only (Natural Earth 50m, Public Domain) to avoid anachronistic or low-resolution pre-modern borders. For 1750–1900 and 1900–Present, very subtle state boundaries from <em>CShapes 2.0</em> (Schvitz et al. 2022, ETH Zurich; 1886 and 1960 snapshots) are shown; on All eras, very subtle contemporary boundaries appear only as you zoom in. Use the <em>Polity boundaries</em> toggle to hide all boundaries. Scroll, double-click, or use +/− to zoom up to 120×; drag to pan.</p>
+        <p class="carto-note"><strong>Cartographic note:</strong> Following historical-linguistic atlases such as WALS and Glottolog, strata are plotted at georeferenced provenance loci (shape = document medium, color = reading accuracy) rather than filled nation-state polygons. Where multiple strata share a historic center or collide at the active zoom level, they arrange into an adaptive concentric rosette around their audited centroid anchor; brief stratum tags feature representative strata at low zoom and expand progressively as you zoom in, while hovering any marker shows full details and clicking filters the table below. A <em>provenance</em> pin names an evidenced creation place, imprint, or single archive; a <em>regional anchor</em> is a conventional point for a multi-origin corpus. Pre-0 BCE through 1500–1750 display physical coastlines only (Natural Earth 50m, Public Domain) to avoid anachronistic or low-resolution pre-modern borders. For 1750–1900 and 1900–Present, very subtle state boundaries from <em>CShapes 2.0</em> (Schvitz et al. 2022, ETH Zurich; 1886 and 1960 snapshots) are shown; on All eras, very subtle contemporary boundaries appear only as you zoom in. Use the <em>Polity boundaries</em> toggle to hide all boundaries. Scroll, double-click, or use +/− to zoom up to 120×; drag to pan.</p>
       </details>
       <details style="margin-top:.85rem">
         <summary>Show Region × Era stratum grid</summary>
@@ -1085,8 +1085,12 @@ const WE_ERA_TITLES = {
 };
 const weZoom = {x: 0, y: 0, w: MAP_W, h: MAP_H, zoom: 1, animId: 0, labelTimer: 0,
   wheelFrame: 0, wheelFactor: 1, wheelFx: .5, wheelFy: .5, dragging: false, moved: false,
-  visibleItems: [], hubs: [], singles: [], markersG: null, labelsG: null, svg: null};
+  visibleItems: [], hubs: [], singles: [], randRank: new Map(), markersG: null, labelsG: null, svg: null};
 const weClamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+function weRandRank(id) {
+  if (!weZoom.randRank.has(id)) weZoom.randRank.set(id, Math.random());
+  return weZoom.randRank.get(id);
+}
 
 function setMapMotion(active) {
   if (weZoom.svg) weZoom.svg.classList.toggle("is-motion", active);
@@ -1438,7 +1442,6 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
   const clusters = weBuildClusters(items, clusterDist);
 
   const hasDim = Boolean(weSelected);
-  const labelNodes = [];
   const plottedMarkers = [];
 
   for (const c of clusters) {
@@ -1461,7 +1464,7 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
       el.setAttribute("tabindex", "0");
       el.setAttribute("role", "button");
       el.setAttribute("aria-label", `${item.id}: ${item.languages} (${item.medium_label}, ${item.period_detail})`);
-      const pm = {item, dx: c.cx, dy: c.cy, r: baseR, el, cx: c.cx, cy: c.cy, inRosette: false, place: c.label, _setHover: null};
+      const pm = {item, dx: c.cx, dy: c.cy, r: baseR, el, cx: c.cx, cy: c.cy, inRosette: false, clusterKey: c.key, clusterSize: 1, place: c.label, _setHover: null};
       plottedMarkers.push(pm);
       el.addEventListener("mouseenter", () => { if (pm._setHover) pm._setHover(true); });
       el.addEventListener("mousemove", ev => {
@@ -1487,7 +1490,6 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
       el.addEventListener("click", pick);
       el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); } });
       markersG.append(el);
-      labelNodes.push({cx: c.cx, cy: c.cy, outerR: baseR, label: c.label, isSingle: true, isSelected: isSel, count: 1});
       continue;
     }
 
@@ -1513,12 +1515,10 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
     anchor.style.strokeWidth = (1.0 * px).toFixed(3) + "px";
     markersG.append(anchor);
 
-    let groupHasSelected = false;
     for (const pt of points) {
       const item = pt.item;
       const fill = markerFill(item);
       const isSel = weSelected === item.id;
-      if (isSel) groupHasSelected = true;
       const el = weCreateMediumShape(svgNS, item.medium, pt.dx, pt.dy, markerR);
       el.classList.add("we-locus");
       if (isSel) el.classList.add("we-selected");
@@ -1531,7 +1531,7 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
       el.setAttribute("tabindex", "0");
       el.setAttribute("role", "button");
       el.setAttribute("aria-label", `${item.id}: ${item.languages} (${item.medium_label}, ${item.period_detail}) — ${c.title} (${n} strata)`);
-      const pm = {item, dx: pt.dx, dy: pt.dy, r: markerR, el, cx: c.cx, cy: c.cy, inRosette: true, place: c.label, _setHover: null};
+      const pm = {item, dx: pt.dx, dy: pt.dy, r: markerR, el, cx: c.cx, cy: c.cy, inRosette: true, clusterKey: c.key, clusterSize: n, place: c.label, _setHover: null};
       plottedMarkers.push(pm);
       el.addEventListener("mouseenter", () => { if (pm._setHover) pm._setHover(true); });
       el.addEventListener("mousemove", ev => {
@@ -1558,7 +1558,6 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
       el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); } });
       markersG.append(el);
     }
-    labelNodes.push({cx: c.cx, cy: c.cy, outerR, label: `${c.label} (${n})`, isSingle: false, isSelected: groupHasSelected, count: n});
   }
 
   // Collision barriers: zoom bar + viewport bounds
@@ -1582,10 +1581,11 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
   measureEl.setAttribute("visibility", "hidden");
   labelsG.append(measureEl);
 
-  // Show brief identifying stratum tags with accurate non-crossing leader lines at EVERY zoom level.
+  // Show brief identifying stratum tags with accurate non-crossing leader lines at EVERY zoom level (no place names).
   const atMaxZoom = weZoom.zoom >= 95.0;
+  const lowZoom = weZoom.zoom < 3.0;
   const tagBudget = atMaxZoom ? Infinity
-    : (weZoom.zoom >= 40.0 ? 26 : (weZoom.zoom >= 14.0 ? 18 : (weZoom.zoom >= 6.0 ? 12 : (weZoom.zoom >= 2.5 ? 8 : 6))));
+    : (weZoom.zoom >= 40.0 ? 28 : (weZoom.zoom >= 14.0 ? 20 : (weZoom.zoom >= 6.0 ? 14 : 10)));
 
   const vcx = vb.x + vb.w / 2, vcy = vb.y + vb.h / 2;
   const inViewMarkers = plottedMarkers.filter(m =>
@@ -1605,14 +1605,14 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
     const aSel = a.item.id === weSelected ? 1 : 0;
     const bSel = b.item.id === weSelected ? 1 : 0;
     if (aSel !== bSel) return bSel - aSel;
+    if (lowZoom) {
+      // At low zoom, prioritize major multi-stratum rosettes (e.g. Cairo, Paris, London) and pick 1 random stratum per rosette
+      if (a.clusterSize !== b.clusterSize) return b.clusterSize - a.clusterSize;
+      return weRandRank(a.item.id) - weRandRank(b.item.id);
+    }
     const aScored = a.item.status === "scored" ? 1 : 0;
     const bScored = b.item.status === "scored" ? 1 : 0;
     if (aScored !== bScored) return bScored - aScored;
-    if (weZoom.zoom < 2.5) {
-      // At world zoom, prefer prominent scored strata by page count for diverse preview tags
-      const ap = Number(a.item.pages) || 0, bp = Number(b.item.pages) || 0;
-      if (ap !== bp) return bp - ap;
-    }
     const da = Math.hypot(a.dx - vcx, a.dy - vcy);
     const db = Math.hypot(b.dx - vcx, b.dy - vcy);
     return da - db;
@@ -1624,7 +1624,8 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
 
   const placedLeaders = [];
   const taggedPts = [];
-  const minTagSpacing = weZoom.zoom < 2.5 ? 110 * px : 0;
+  const featuredClusters = new Set();
+  const minTagSpacing = lowZoom ? 75 * px : 0;
   const tagScreenFs = Math.min(13.8, 11.5 + Math.max(0, zoomSteps - 1.0) * 0.45);
   const fs = tagScreenFs * px;
   const leaderW = 1.15 * px;
@@ -1664,6 +1665,7 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
   for (const m of candidates) {
     const isSel = m.item.id === weSelected;
     if (tagCount >= tagBudget && !isSel) break;
+    if (!isSel && lowZoom && featuredClusters.has(m.clusterKey)) continue;
     if (!isSel && minTagSpacing > 0 && taggedPts.some(p => Math.hypot(m.dx - p.x, m.dy - p.y) < minTagSpacing)) continue;
     const base = weBriefStratumTag(m.item, false);
     const withEra = weZoom.zoom >= 6.0 || (weZoom.zoom >= 2.5 && (baseCounts.get(base) || 0) > 1) || isSel;
@@ -1712,6 +1714,7 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
 
     placed.push(chosen.slot);
     taggedPts.push({x: m.dx, y: m.dy});
+    featuredClusters.add(m.clusterKey);
     tagCount += 1;
 
     const t = document.createElementNS(svgNS, "text");
@@ -1761,48 +1764,6 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
       });
     }
     labelsG.append(t);
-  }
-
-  // Place short place-name labels at low zoom (zoom < 2.5) where space remains
-  if (weZoom.zoom < 2.5) {
-    measureEl.setAttribute("class", "we-place-label");
-    labelNodes.sort((a, b) => (b.isSelected ? 10000 : 0) + b.count * 100 - ((a.isSelected ? 10000 : 0) + a.count * 100));
-    const maxLbl = 14;
-    for (const ln of labelNodes) {
-      if (placed.length >= maxLbl && !ln.isSelected) break;
-      if (ln.isSingle && !ln.isSelected) continue;
-      const screenFs = ln.isSelected ? 13.5 : 12.5;
-      const fs = screenFs * px;
-      measureEl.style.fontSize = fs.toFixed(3) + "px";
-      measureEl.textContent = ln.label;
-      const mw = typeof measureEl.getComputedTextLength === "function" ? measureEl.getComputedTextLength() : 0;
-      const w = Math.max(fs * 2.0, mw > 0 ? mw : ln.label.length * fs * 0.54);
-      const gap = ln.outerR + 3.5 * px;
-      const slots = [
-        {x: ln.cx, y: ln.cy + gap + fs * 0.84, anchor: "middle", x0: ln.cx - w / 2 - px, y0: ln.cy + gap, x1: ln.cx + w / 2 + px, y1: ln.cy + gap + fs * 1.08},
-        {x: ln.cx, y: ln.cy - gap - fs * 0.16, anchor: "middle", x0: ln.cx - w / 2 - px, y0: ln.cy - gap - fs * 1.05, x1: ln.cx + w / 2 + px, y1: ln.cy - gap},
-        {x: ln.cx + gap + px, y: ln.cy + fs * 0.34, anchor: "start", x0: ln.cx + gap, y0: ln.cy - fs * 0.56, x1: ln.cx + gap + w + 2 * px, y1: ln.cy + fs * 0.56},
-        {x: ln.cx - gap - px, y: ln.cy + fs * 0.34, anchor: "end", x0: ln.cx - gap - w - 2 * px, y0: ln.cy - fs * 0.56, x1: ln.cx - gap, y1: ln.cy + fs * 0.56},
-      ];
-      let chosen = null;
-      for (const s of slots) {
-        if (s.x0 < vx0 || s.x1 > vx1 || s.y0 < vy0 || s.y1 > vy1) continue;
-        if (blocked.some(o => overlaps(s, o)) || placed.some(o => overlaps(s, o))) continue;
-        chosen = s;
-        break;
-      }
-      if (!chosen) continue;
-      placed.push(chosen);
-      const t = document.createElementNS(svgNS, "text");
-      t.setAttribute("x", chosen.x.toFixed(3));
-      t.setAttribute("y", chosen.y.toFixed(3));
-      t.setAttribute("text-anchor", chosen.anchor);
-      t.setAttribute("class", "we-place-label" + (ln.isSingle ? " is-single" : "") + (ln.isSelected ? " is-selected" : ""));
-      t.style.fontSize = fs.toFixed(3) + "px";
-      t.style.strokeWidth = (3.2 * px).toFixed(3) + "px";
-      t.textContent = ln.label;
-      labelsG.append(t);
-    }
   }
   measureEl.remove();
 }
