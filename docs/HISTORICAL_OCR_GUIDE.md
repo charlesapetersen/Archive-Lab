@@ -167,6 +167,13 @@ search. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext
 
 **Historical Latin-script print, December 22, 2026.** For keyword search, check a few known words and names across the fonts in your collection. In whole-page Apple Vision trials, exact-word F1 reached 90.65% on Māori–English book print and 77.83% on French long-s letterpress, although both scored about 93% in character similarity. It reached 32.63% on Latvian blackletter and 45.01% on a periodical mixing Gaelic and Roman type. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-apple-vision-local-20261222.md). On 40 pages of a 1945 Papiamentu–Dutch dictionary, Vision reached 94.38% character similarity and 84.77% exact-word F1 across both languages. Try known headwords as search terms and verify the hits against the scans. [Dictionary measurement](../ArchiveProcessor/segbench-results/bench-corpus/ext-l74-apple-vision-20261222.md).
 
+**Arabic poetry and Māori–English print.** On 40 Arabic poetry pages, Apple
+Vision scored 80.63% exact-word F1 and 72.62% character similarity. Check verse
+order against the scan when using the OCR for quotation. On a separate
+22-page Māori–English volume, Apple Vision and PaddleOCR-VL 1.6 reached 97.92%
+and 98.83% exact-word F1. Check macrons and names against the print when exact
+spelling matters. [Paired measurement](../ArchiveProcessor/segbench-results/bench-corpus/ext-n44-l62-apple-vision-20261222.md).
+
 **Four historical manuscript draws, December 22, 2026.** Apple Vision returned text on every page, but mean exact-word F1 was 44.52% on the Muisca–Spanish vocabulary, 14.05% on English Civil War petitions, 1.26% on Finnish land law and 12.97% on the Slovenian beekeeping manuscript. On a similar manuscript, check known words against the page images before using whole-page Apple Vision for search. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-apple-vision-hands-20261222.md).
 
 **Nineteenth-century Slovenian print.** On the same 23 pages, OvisOCR3 reached 94.49% exact-word F1 and Apple Vision reached 82.96%. This single-volume comparison favours testing OvisOCR3 when exact spellings matter for search. [Paired measurement](../ArchiveProcessor/segbench-results/bench-corpus/ext-n104-apple-vision-20261222.md).
