@@ -9,13 +9,14 @@ This module provides Layer 1 (Source Prevention) for batch/benchmark scripts:
      `--log-file /dev/null` unless already specified by the caller.
   2. `extract_conversation_id()` -> extracts `conversation_id` from parsed JSON,
      `--output-format json`, or `--output-format stream-json` output (including
-     partial/failed/timed-out output).
+     partial/failed/timed-out/truncated JSON output).
   3. `clean_conversations()` -> runs `agy --log-file /dev/null conversations
-     clean --yes <ids...>` in chunks, failing open on errors/timeouts so a
-     cleanup glitch never aborts a benchmark run.
+     clean --yes <ids...>` in chunks, validating IDs strictly and failing open
+     on errors/timeouts so a cleanup glitch never aborts a benchmark run.
   4. `ConversationCleaner` -> thread-safe batcher and context manager that
      amortizes cleanup overhead across parallel worker pools and flushes on
-     every `flush_every` IDs plus on `__exit__`.
+     every `flush_every` IDs plus on `__exit__` (waiting for any detached
+     in-flight flushes to finish).
 """
 from __future__ import annotations
 
@@ -30,7 +31,14 @@ from typing import Any, Callable, Iterable, Mapping, Sequence
 LOG = logging.getLogger(__name__)
 
 LOG_NULL_FLAGS: tuple[str, str] = ("--log-file", "/dev/null")
+_CID_RE = re.compile(r"\A[A-Za-z0-9][A-Za-z0-9._-]{0,127}\Z", re.ASCII)
+_TRUNCATED_CID_RE = re.compile(
+    r'"conversation_id"\s*:\s*"([A-Za-z0-9][A-Za-z0-9._-]{7,127})"',
+    re.ASCII,
+)
 _NOT_FOUND_RE = re.compile(r'conversation\s+"([^"]+)"\s+not\s+found', re.IGNORECASE)
+_MAX_WALK_DEPTH = 16
+_MAX_WALK_NODES = 2048
 
 
 def _has_log_file_flag(cmd: Sequence[str] | None) -> bool:
@@ -63,43 +71,53 @@ def with_log_null(cmd: Sequence[str | Path]) -> list[str]:
     return [items[0], *LOG_NULL_FLAGS, *items[1:]]
 
 
+def is_valid_conversation_id(value: Any) -> bool:
+    """Return True iff `value` is a strict ASCII conversation ID safe for CLI argv."""
+    return isinstance(value, str) and bool(_CID_RE.fullmatch(value))
+
+
 def _clean_cid(value: Any) -> str | None:
     if not isinstance(value, str):
         return None
     cid = value.strip()
-    if not cid or cid.startswith("-") or any(ch.isspace() for ch in cid):
+    if not _CID_RE.fullmatch(cid):
         return None
     return cid
 
 
-def _extract_from_mapping(obj: Mapping[str, Any]) -> str | None:
-    cid = _clean_cid(obj.get("conversation_id"))
-    if cid:
-        return cid
-    for key in ("init", "result", "data"):
-        nested = obj.get(key)
-        if isinstance(nested, Mapping):
-            cid = _clean_cid(nested.get("conversation_id"))
+def _extract_from_object(root: Any) -> str | None:
+    """Bounded iterative walk over parsed JSON containers to find `conversation_id`."""
+    stack: list[tuple[Any, int]] = [(root, 0)]
+    visited = 0
+    while stack and visited < _MAX_WALK_NODES:
+        node, depth = stack.pop()
+        visited += 1
+        if isinstance(node, Mapping):
+            cid = _clean_cid(node.get("conversation_id"))
             if cid:
                 return cid
+            if depth < _MAX_WALK_DEPTH:
+                # Push in reverse priority order so init -> result -> data are popped first.
+                for key in ("data", "result", "init"):
+                    nested = node.get(key)
+                    if isinstance(nested, (Mapping, list, tuple)):
+                        stack.append((nested, depth + 1))
+        elif isinstance(node, (list, tuple)) and depth < _MAX_WALK_DEPTH:
+            for item in reversed(node):
+                if isinstance(item, (Mapping, list, tuple)):
+                    stack.append((item, depth + 1))
     return None
 
 
 def extract_conversation_id(text_or_obj: Any) -> str | None:
     """Extract `conversation_id` from a dict, list of events, or json/stream-json stdout.
 
-    Safe on empty, malformed, binary, or truncated output; never raises.
+    Safe on empty, malformed, binary, deeply nested, or truncated output; never raises.
     """
     if text_or_obj is None:
         return None
-    if isinstance(text_or_obj, Mapping):
-        return _extract_from_mapping(text_or_obj)
-    if isinstance(text_or_obj, (list, tuple)):
-        for item in text_or_obj:
-            cid = extract_conversation_id(item)
-            if cid:
-                return cid
-        return None
+    if isinstance(text_or_obj, (Mapping, list, tuple)):
+        return _extract_from_object(text_or_obj)
     if isinstance(text_or_obj, (bytes, bytearray)):
         text = bytes(text_or_obj).decode("utf-8", errors="replace")
     elif isinstance(text_or_obj, str):
@@ -115,10 +133,10 @@ def extract_conversation_id(text_or_obj: Any) -> str | None:
     if stripped.startswith("{") or stripped.startswith("["):
         try:
             parsed = json.loads(stripped)
-            cid = extract_conversation_id(parsed)
+            cid = _extract_from_object(parsed)
             if cid:
                 return cid
-        except ValueError:
+        except (ValueError, RecursionError):
             pass
 
     # Line-by-line scan (`--output-format stream-json`, noisy stdout, or partial/timed-out output).
@@ -128,11 +146,16 @@ def extract_conversation_id(text_or_obj: Any) -> str | None:
             continue
         try:
             parsed = json.loads(candidate)
-        except ValueError:
+        except (ValueError, RecursionError):
             continue
-        cid = extract_conversation_id(parsed)
+        cid = _extract_from_object(parsed)
         if cid:
             return cid
+
+    # Conservative regex fallback for truncated JSON stdout (e.g. timeout mid-JSON object).
+    match = _TRUNCATED_CID_RE.search(stripped)
+    if match:
+        return _clean_cid(match.group(1))
     return None
 
 
@@ -170,7 +193,8 @@ def clean_conversations(
 ) -> int:
     """Delete throwaway `agy` conversations in chunks using `agy conversations clean --yes`.
 
-    Fails open: warnings are logged on error/timeout and exceptions never propagate.
+    Validates all IDs strictly before chunking and fails open: warnings are logged
+    on error/timeout and exceptions never propagate.
     Returns the number of IDs in chunks that cleaned successfully.
     """
     valid = _normalize_ids(ids)
@@ -263,14 +287,16 @@ class ConversationCleaner:
         self._runner = runner
 
         self._pending_lock = threading.Lock()
+        self._state_cond = threading.Condition(self._pending_lock)
         self._clean_lock = threading.Lock()
         self._pending: list[str] = []
         self._pending_set: set[str] = set()
+        self._in_flight = 0
         self._cleaned_count = 0
 
     @property
     def pending_count(self) -> int:
-        with self._pending_lock:
+        with self._state_cond:
             return len(self._pending)
 
     @property
@@ -301,7 +327,7 @@ class ConversationCleaner:
         if not cid:
             return False
         batch_to_flush: list[str] | None = None
-        with self._pending_lock:
+        with self._state_cond:
             if cid in self._pending_set:
                 return False
             self._pending.append(cid)
@@ -310,8 +336,15 @@ class ConversationCleaner:
                 batch_to_flush = self._pending
                 self._pending = []
                 self._pending_set = set()
+                self._in_flight += 1
         if batch_to_flush:
-            self._run_clean(batch_to_flush)
+            try:
+                self._run_clean(batch_to_flush)
+            finally:
+                with self._state_cond:
+                    self._in_flight -= 1
+                    if self._in_flight == 0:
+                        self._state_cond.notify_all()
         return True
 
     def add_from_output(self, text_or_obj: Any) -> str | None:
@@ -322,16 +355,27 @@ class ConversationCleaner:
         return cid
 
     def flush(self) -> int:
-        """Flush all queued conversation IDs immediately. Always fail-open."""
-        with self._pending_lock:
-            batch = self._pending
-            self._pending = []
-            self._pending_set = set()
-        if not batch:
-            # Wait for any in-flight background flush triggered by add() to complete.
-            with self._clean_lock:
-                return 0
-        return self._run_clean(batch)
+        """Drain all queued IDs and wait until every in-flight cleanup has finished. Always fail-open."""
+        total = 0
+        while True:
+            with self._state_cond:
+                if self._pending:
+                    batch = self._pending
+                    self._pending = []
+                    self._pending_set = set()
+                    self._in_flight += 1
+                elif self._in_flight > 0:
+                    self._state_cond.wait()
+                    continue
+                else:
+                    return total
+            try:
+                total += self._run_clean(batch)
+            finally:
+                with self._state_cond:
+                    self._in_flight -= 1
+                    if self._in_flight == 0:
+                        self._state_cond.notify_all()
 
     def __enter__(self) -> ConversationCleaner:
         return self
@@ -349,12 +393,19 @@ def record_or_clean(
     env: Mapping[str, str] | None = None,
     timeout: float = 60,
 ) -> str | None:
-    """Extract `conversation_id` from `agy` output and queue it on `cleaner` (or clean immediately)."""
-    cid = extract_conversation_id(text_or_obj)
-    if not cid:
+    """Extract `conversation_id` from `agy` output and queue it on `cleaner` (or clean immediately).
+
+    Always fails open so calling from a `finally:` block can never mask a caller exception.
+    """
+    try:
+        cid = extract_conversation_id(text_or_obj)
+        if not cid:
+            return None
+        if cleaner is not None:
+            cleaner.add(cid)
+        else:
+            clean_conversations([cid], agy_bin=agy_bin, timeout=timeout, env=env)
+        return cid
+    except Exception as exc:  # noqa: BLE001 - cleanup must never mask caller exceptions
+        LOG.warning("agy_ephemeral: record_or_clean failed open: %s", exc)
         return None
-    if cleaner is not None:
-        cleaner.add(cid)
-    else:
-        clean_conversations([cid], agy_bin=agy_bin, timeout=timeout, env=env)
-    return cid

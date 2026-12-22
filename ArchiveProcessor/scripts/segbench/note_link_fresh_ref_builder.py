@@ -1292,6 +1292,7 @@ def run_annotator_agy(
     cmd = agy_ephemeral.with_log_null(cmd)
     env = _subscription_env()
     t0 = time.monotonic()
+    cleanup_s = 0.0
     last_err = ""
     for attempt in range(max(1, int(retries) + 1)):
         stdout = ""
@@ -1338,7 +1339,7 @@ def run_annotator_agy(
                     "items": refs,
                     "raw_text": raw,
                     "error": None,
-                    "latency_s": round(time.monotonic() - t0, 3),
+                    "latency_s": round(max(0.0, time.monotonic() - t0 - cleanup_s), 3),
                 }
             last_err = str(err)
             if attempt < retries:
@@ -1353,7 +1354,9 @@ def run_annotator_agy(
             if attempt < retries:
                 time.sleep(2 * (attempt + 1))
         finally:
+            t_clean = time.monotonic()
             agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, agy_bin=agy_bin, env=env)
+            cleanup_s += time.monotonic() - t_clean
     return {
         "teacher": "agy",
         "model": model,
@@ -1361,7 +1364,7 @@ def run_annotator_agy(
         "items": [],
         "raw_text": "",
         "error": last_err,
-        "latency_s": round(time.monotonic() - t0, 3),
+        "latency_s": round(max(0.0, time.monotonic() - t0 - cleanup_s), 3),
     }
 
 

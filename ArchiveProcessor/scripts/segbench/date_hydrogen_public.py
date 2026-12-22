@@ -85,6 +85,7 @@ def ask_agy(prompt: str, *, cleaner: agy_ephemeral.ConversationCleaner | None = 
         ])
         t0 = time.monotonic()
         stdout = ""
+        wall_s = 0.0
         try:
             r = subprocess.run(
                 cmd,
@@ -94,13 +95,14 @@ def ask_agy(prompt: str, *, cleaner: agy_ephemeral.ConversationCleaner | None = 
                 text=True,
                 timeout=TIMEOUT,
             )
+            wall_s = time.monotonic() - t0
             stdout = r.stdout or ""
         except subprocess.TimeoutExpired as exc:
+            wall_s = time.monotonic() - t0
             stdout = agy_ephemeral.extract_timeout_stdout(exc)
             raise
         finally:
             agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, env=env)
-        wall_s = time.monotonic() - t0
         raw_out = stdout.strip()
         if r.returncode != 0 or not raw_out:
             text = stdout[-2000:] + (r.stderr or "")[-2000:]

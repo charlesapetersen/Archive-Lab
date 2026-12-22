@@ -70,11 +70,12 @@ class TestAgyShim(unittest.TestCase):
 
     def test_unattended_meta_subcommands_pass_through(self):
         for args in [
+            [],
             ["usage", "--json"],
             ["--log-file", "/dev/null", "usage", "--json"],
             ["--log-file=/dev/null", "usage", "--json"],
             ["conversations", "clean", "--yes", "conv-123"],
-            ["--log-file", "/dev/null", "conversations", "clean", "--yes", "conv-123"],
+            ["--log-file", "/dev/null", "conversations", "clean", "--yes", "conv-123", "conv_456.abc"],
             ["--version"],
             ["--help"],
             ["models"],
@@ -82,6 +83,28 @@ class TestAgyShim(unittest.TestCase):
             r = self._run(args, unattended="1")
             self.assertEqual(r.returncode, 0, f"failed for {args}: {r.stderr}")
             self.assertIn("REAL_AGY:", r.stdout)
+
+    def test_unattended_refuses_unsafe_conversations_and_log_only_invocations(self):
+        for args in [
+            ["--log-file", "/dev/null"],
+            ["--log-file=/dev/null"],
+            ["--log-file"],
+            ["conversations"],
+            ["conversations", "list"],
+            ["conversations", "compact"],
+            ["conversations", "compact", "--delete-backups"],
+            ["conversations", "clean", "--yes"],
+            ["conversations", "clean", "--older-than", "1h", "--yes"],
+            ["conversations", "clean", "--yes", "--older-than", "1h"],
+            ["conversations", "clean", "--yes", "conv-123", "--min-size", "1MB"],
+            ["conversations", "clean", "--yes", "-badflag"],
+            ["conversations", "clean", "--yes", "bad id"],
+            ["conversations", "clean", "--yes", "a" * 129],
+            ["--log-file", "/dev/null", "conversations", "clean", "--older-than", "1h", "--yes"],
+        ]:
+            r = self._run(args, unattended="1")
+            self.assertEqual(r.returncode, 2, f"should refuse {args}, got rc={r.returncode} stdout={r.stdout!r}")
+            self.assertIn("explicit --model", r.stderr)
 
     def test_unattended_refuses_missing_model(self):
         for args in [["-p", "audit"], ["--log-file", "/dev/null", "-p", "audit"]]:

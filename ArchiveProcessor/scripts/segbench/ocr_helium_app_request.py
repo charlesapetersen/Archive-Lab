@@ -108,6 +108,8 @@ def _ask_helium(
 ) -> dict:
     started = time.monotonic()
     stdout = ""
+    cleanup_stdout = ""
+    wall = 0.0
     with tempfile.TemporaryDirectory(prefix="helium-app96-", dir=tmp_root) as scratch:
         page = Path(scratch, "page.jpg")
         page.write_bytes(image)
@@ -139,13 +141,15 @@ def _ask_helium(
                 text=True,
                 timeout=180,
             )
+            wall = round(time.monotonic() - started, 3)
             stdout, stderr, rc = proc.stdout, proc.stderr, proc.returncode
+            cleanup_stdout = stdout
         except subprocess.TimeoutExpired as exc:
-            stdout = agy_ephemeral.extract_timeout_stdout(exc)
-            stderr, rc = "local subprocess timeout", -1
+            wall = round(time.monotonic() - started, 3)
+            cleanup_stdout = agy_ephemeral.extract_timeout_stdout(exc)
+            stdout, stderr, rc = "", "local subprocess timeout", -1
         finally:
-            agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, agy_bin=cli, env=env)
-    wall = round(time.monotonic() - started, 3)
+            agy_ephemeral.record_or_clean(cleanup_stdout, cleaner=cleaner, agy_bin=cli, env=env)
     if rc == 0:
         try:
             raw, usage, model_reported, image_reads = _decode_stream_json(stdout, page, wall, attempt)

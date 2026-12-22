@@ -2666,6 +2666,7 @@ def run_teacher_agy(
     env = _subscription_env()
     last_err = ""
     t0 = time.monotonic()
+    cleanup_s = 0.0
     for attempt in range(max(1, int(retries) + 1)):
         stdout = ""
         try:
@@ -2691,7 +2692,7 @@ def run_teacher_agy(
                     "boxes": [],
                     "raw_text": raw,
                     "error": last_err,
-                    "latency_s": round(time.monotonic() - t0, 3),
+                    "latency_s": round(max(0.0, time.monotonic() - t0 - cleanup_s), 3),
                 }
             js = None
             try:
@@ -2720,7 +2721,7 @@ def run_teacher_agy(
                         "boxes": [],
                         "raw_text": raw,
                         "error": last_err,
-                        "latency_s": round(time.monotonic() - t0, 3),
+                        "latency_s": round(max(0.0, time.monotonic() - t0 - cleanup_s), 3),
                     }
                 raw = (js.get("response") or "").strip()
             boxes, ok, parse_err = parse_teacher_reply(raw, clean_size)
@@ -2732,7 +2733,7 @@ def run_teacher_agy(
                     "boxes": boxes,
                     "raw_text": raw,
                     "error": None,
-                    "latency_s": round(time.monotonic() - t0, 3),
+                    "latency_s": round(max(0.0, time.monotonic() - t0 - cleanup_s), 3),
                 }
             last_err = str(parse_err)
             if attempt < retries:
@@ -2747,7 +2748,9 @@ def run_teacher_agy(
             if attempt < retries:
                 time.sleep(2 * (attempt + 1))
         finally:
+            t_clean = time.monotonic()
             agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, agy_bin=agy_bin, env=env)
+            cleanup_s += time.monotonic() - t_clean
     return {
         "teacher": "agy",
         "model": model,
@@ -2755,7 +2758,7 @@ def run_teacher_agy(
         "boxes": [],
         "raw_text": "",
         "error": last_err,
-        "latency_s": round(time.monotonic() - t0, 3),
+        "latency_s": round(max(0.0, time.monotonic() - t0 - cleanup_s), 3),
     }
 
 

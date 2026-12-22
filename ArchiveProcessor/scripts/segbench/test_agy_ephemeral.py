@@ -9,6 +9,8 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -77,8 +79,11 @@ class AgyEphemeralUnitTests(unittest.TestCase):
         # Bytes (including invalid UTF-8)
         raw_bytes = b'\xff\xfe\n{"init":{"conversation_id":"conv-bytes-1"}}\n'
         self.assertEqual(E.extract_conversation_id(raw_bytes), "conv-bytes-1")
+        # Truncated single-object JSON timeout (cuts off before closing brace)
+        truncated = '{"conversation_id": "conv-trunc-1234", "status": "SUCCESS", "response": "cut off mid'
+        self.assertEqual(E.extract_conversation_id(truncated), "conv-trunc-1234")
 
-    def test_extract_conversation_id_malformed_and_unsafe(self):
+    def test_extract_conversation_id_malformed_unsafe_and_deeply_nested(self):
         for bad in (
             None,
             "",
@@ -90,9 +95,56 @@ class AgyEphemeralUnitTests(unittest.TestCase):
             json.dumps({"conversation_id": 12345}),
             json.dumps({"conversation_id": "--all"}),
             json.dumps({"conversation_id": "bad id with space"}),
+            json.dumps({"conversation_id": "conv-1\x00bad"}),
+            json.dumps({"conversation_id": "conv-1\nbad"}),
+            json.dumps({"conversation_id": "a" * 129}),
+            json.dumps({"conversation_id": "conv-é-nonascii"}),
             42,
         ):
             self.assertIsNone(E.extract_conversation_id(bad), f"expected None for {bad!r}")
+
+        # Deeply nested container must never raise RecursionError
+        deep: list = []
+        cur = deep
+        for _ in range(2500):
+            nxt: list = []
+            cur.append(nxt)
+            cur = nxt
+        self.assertIsNone(E.extract_conversation_id(deep))
+
+        # Deeply nested JSON string must never raise RecursionError
+        deep_json = "[" * 2500 + "]" * 2500
+        self.assertIsNone(E.extract_conversation_id(deep_json))
+
+    def test_clean_conversations_rejects_embedded_nul_and_control_chars_before_chunking(self):
+        seen_cmds: list[list[str]] = []
+
+        def fake_run(cmd, **kw):
+            for arg in cmd:
+                if "\x00" in arg:
+                    raise ValueError("embedded null byte")
+            seen_cmds.append(list(cmd))
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+        ids = ["conv-good-1", "conv-nul\x00bad", "conv-ctrl\x1fbad", "conv-good-2", "x" * 129]
+        cleaned = E.clean_conversations(ids, agy_bin="agy", chunk_size=50, runner=fake_run)
+        self.assertEqual(cleaned, 2)
+        self.assertEqual(
+            seen_cmds,
+            [["agy", "--log-file", "/dev/null", "conversations", "clean", "--yes", "conv-good-1", "conv-good-2"]],
+        )
+
+    def test_record_or_clean_never_masks_caller_exception(self):
+        class BrokenCleaner:
+            def add(self, cid):
+                raise RuntimeError("cleaner exploded")
+
+        with self.assertLogs(E.LOG, level="WARNING"):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                try:
+                    raise subprocess.TimeoutExpired(cmd=["agy"], timeout=5)
+                finally:
+                    E.record_or_clean({"conversation_id": "conv-mask-1"}, cleaner=BrokenCleaner())  # type: ignore[arg-type]
 
     def test_clean_conversations_chunking_dedup_and_not_found_recovery(self):
         calls: list[list[str]] = []
@@ -198,6 +250,43 @@ class AgyEphemeralUnitTests(unittest.TestCase):
         self.assertEqual(cleaner.cleaned_count, len(expected))
         self.assertEqual(cleaner.pending_count, 0)
 
+    def test_conversation_cleaner_flush_waits_for_detached_in_flight_batch(self):
+        started = threading.Event()
+        release = threading.Event()
+        finished = threading.Event()
+        cleaned: list[str] = []
+
+        def slow_run(cmd, **kw):
+            started.set()
+            release.wait(timeout=5)
+            cleaned.extend(cmd[cmd.index("--yes") + 1 :])
+            finished.set()
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+        cleaner = E.ConversationCleaner(agy_bin="agy", flush_every=2, runner=slow_run)
+        cleaner.add("conv-race-1")
+        # Trigger auto-flush on a background thread
+        t_add = threading.Thread(target=cleaner.add, args=("conv-race-2",))
+        t_add.start()
+        self.assertTrue(started.wait(timeout=2))
+
+        flush_returned = threading.Event()
+
+        def call_flush():
+            cleaner.flush()
+            flush_returned.set()
+
+        t_flush = threading.Thread(target=call_flush)
+        t_flush.start()
+        # flush() MUST block while the detached batch is still in flight
+        self.assertFalse(flush_returned.wait(timeout=0.1))
+        release.set()
+        t_add.join(timeout=2)
+        t_flush.join(timeout=2)
+        self.assertTrue(finished.is_set())
+        self.assertTrue(flush_returned.is_set())
+        self.assertEqual(cleaned, ["conv-race-1", "conv-race-2"])
+
 
 class AgyCallerIntegrationTests(unittest.TestCase):
     def test_ext_cloud_hydrogen_runner_passes_log_null_and_cleans_on_success_failure_and_timeout(self):
@@ -263,7 +352,14 @@ class AgyCallerIntegrationTests(unittest.TestCase):
                 if step == 1:
                     stdout = json.dumps({"init": {"model": EXT.MODEL, "conversation_id": "conv-ext-fail"}}) + "\n"
                     return SimpleNamespace(returncode=1, stdout=stdout, stderr="boom")
-                partial = json.dumps({"init": {"model": EXT.MODEL, "conversation_id": "conv-ext-timeout"}}) + "\n"
+                # TimeoutExpired with partial stream-json init AND transcription text saying "limit reached"
+                # Must clean conv-ext-timeout WITHOUT triggering HardQuotaError from partial stdout text!
+                partial = "\n".join(
+                    [
+                        json.dumps({"init": {"model": EXT.MODEL, "conversation_id": "conv-ext-timeout"}}),
+                        json.dumps({"delta": "The speaker declared that the limit reached the border"}),
+                    ]
+                )
                 raise subprocess.TimeoutExpired(cmd=cmd, timeout=180, output=partial)
 
             with E.ConversationCleaner(agy_bin=cli, env=env, flush_every=10, runner=fake_clean_run) as cleaner:
@@ -273,11 +369,69 @@ class AgyCallerIntegrationTests(unittest.TestCase):
                     self.assertEqual(rec["status"], "ok")
                     with self.assertRaises(RuntimeError):
                         runner(row, img, "Transcribe", "p" * 64, 2)
-                    with self.assertRaises(RuntimeError):
+                    # Timeout with "limit reached" in partial OCR stdout must NOT become HardQuotaError!
+                    with self.assertRaises(EXT.RateLimitError):
                         runner(row, img, "Transcribe", "p" * 64, 3)
 
             self.assertEqual(len(invoked_cmds), 3)
             self.assertEqual(cleaned_batches, [["conv-ext-ok", "conv-ext-fail", "conv-ext-timeout"]])
+
+    def test_wall_s_excludes_cleanup_flush_latency(self):
+        EXT = _import_or_skip("ext_cloud_hydrogen")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            img = root / "page.jpg"
+            img.write_bytes(b"wall-test-bytes")
+            row = {
+                "stratum": "N53",
+                "source": "src",
+                "page_id": "p01",
+                "image_sha256": EXT.sha256_bytes(b"wall-test-bytes"),
+                "truth_sha256": "0" * 64,
+            }
+            cli = Path("/fake/ops/autonomous/bin/agy")
+            env = {"PATH": "/usr/bin:/bin"}
+
+            def slow_clean_run(cmd, **kw):
+                time.sleep(0.25)
+                return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+            def fast_agy_run(cmd, **kw):
+                page_path = Path(kw["cwd"]) / "page.jpg"
+                stdout = "\n".join(
+                    [
+                        json.dumps({"init": {"model": EXT.MODEL, "conversation_id": "conv-wall-1"}}),
+                        json.dumps(
+                            {
+                                "step_update": {
+                                    "tool_name": "read_file",
+                                    "state": "DONE",
+                                    "tool_info": {"parameters": {"Path": str(page_path)}},
+                                }
+                            }
+                        ),
+                        json.dumps(
+                            {
+                                "result": {
+                                    "status": "SUCCESS",
+                                    "response": "KIND: printed\nTABLE: no\nTEXT:\nFast",
+                                    "duration_seconds": 0.05,
+                                    "usage": {"output_tokens": 2},
+                                }
+                            }
+                        ),
+                    ]
+                )
+                return SimpleNamespace(returncode=0, stdout=stdout, stderr="")
+
+            # flush_every=1 forces synchronous cleanup flush inside record_or_clean!
+            with E.ConversationCleaner(agy_bin=cli, env=env, flush_every=1, runner=slow_clean_run) as cleaner:
+                runner = EXT.make_agy_runner(cli, root / "tmp", env, model=EXT.MODEL, cleaner=cleaner)
+                with patch.object(EXT.subprocess, "run", side_effect=fast_agy_run):
+                    rec = runner(row, img, "Transcribe", "p" * 64, 1)
+
+            # wall_s must NOT include the 0.25s cleanup sleep!
+            self.assertLess(rec["wall_s"], 0.15)
 
     def test_helium_vs_hydrogen_runner_passes_log_null_and_cleans(self):
         EXT = _import_or_skip("ext_cloud_hydrogen")

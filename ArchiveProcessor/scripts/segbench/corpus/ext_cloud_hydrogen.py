@@ -659,6 +659,8 @@ def make_agy_runner(
         if sha256_bytes(image_bytes) != row["image_sha256"]:
             raise RuntimeError(f"Scan digest changed after preflight for {page_slug(row)}.")
         stdout = ""
+        cleanup_stdout = ""
+        wall = 0.0
         with tempfile.TemporaryDirectory(prefix="gemini-ocr-", dir=tmp_root) as scratch:
             page = Path(scratch, "page" + image.suffix)
             page.write_bytes(image_bytes)
@@ -690,13 +692,15 @@ def make_agy_runner(
                     text=True,
                     timeout=180,
                 )
+                wall = round(time.monotonic() - started, 3)
                 stdout, stderr, rc = proc.stdout, proc.stderr, proc.returncode
+                cleanup_stdout = stdout
             except subprocess.TimeoutExpired as exc:
-                stdout = agy_ephemeral.extract_timeout_stdout(exc)
-                stderr, rc = "local subprocess timeout", -1
+                wall = round(time.monotonic() - started, 3)
+                cleanup_stdout = agy_ephemeral.extract_timeout_stdout(exc)
+                stdout, stderr, rc = "", "local subprocess timeout", -1
             finally:
-                agy_ephemeral.record_or_clean(stdout, cleaner=cleaner, agy_bin=cli, env=env)
-        wall = round(time.monotonic() - started, 3)
+                agy_ephemeral.record_or_clean(cleanup_stdout, cleaner=cleaner, agy_bin=cli, env=env)
         if rc == 0:
             try:
                 return decode_agy_stdout(stdout, row, page, prompt_sha256, wall, attempt, model=model)

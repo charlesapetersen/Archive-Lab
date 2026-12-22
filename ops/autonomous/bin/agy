@@ -43,8 +43,28 @@ if [ "${ARCHIVE_UNATTENDED:-0}" != "1" ]; then
   exec "$REAL" "$@"
 fi
 
-# Allow read-only/meta and conversation-cleanup subcommands and flags unconditionally,
-# even when preceded by global `--log-file` flags.
+# Allow read-only/meta subcommands and flags unconditionally, plus strictly
+# `conversations clean --yes <id1> [<id2> ...]` with validated ASCII IDs only.
+# Leading `--log-file <path>` / `--log-file=<path>` global flags are skipped
+# when identifying the subcommand, but a log-file-only invocation never passes.
+if [ "$#" -eq 0 ]; then
+  exec "$REAL"
+fi
+
+valid_conversation_id() {
+  local s="$1"
+  local LC_ALL=C
+  [ -n "$s" ] && [ "${#s}" -le 128 ] || return 1
+  case "$s" in
+    [A-Za-z0-9]*) ;;
+    *) return 1 ;;
+  esac
+  case "$s" in
+    *[!A-Za-z0-9._-]*) return 1 ;;
+  esac
+  return 0
+}
+
 first=""
 args=("$@")
 i=0
@@ -65,9 +85,26 @@ while [ "$i" -lt "${#args[@]}" ]; do
       ;;
   esac
 done
+
 case "$first" in
-  ""|usage|models|auth|conversations|version|help|-h|--help|-v|--version)
+  usage|models|auth|version|help|-h|--help|-v|--version)
     exec "$REAL" "$@"
+    ;;
+  conversations)
+    if [ $((i + 3)) -lt "${#args[@]}" ] && [ "${args[$((i + 1))]}" = "clean" ] && [ "${args[$((i + 2))]}" = "--yes" ]; then
+      all_valid=1
+      j=$((i + 3))
+      while [ "$j" -lt "${#args[@]}" ]; do
+        if ! valid_conversation_id "${args[$j]}"; then
+          all_valid=0
+          break
+        fi
+        j=$((j + 1))
+      done
+      if [ "$all_valid" -eq 1 ]; then
+        exec "$REAL" "$@"
+      fi
+    fi
     ;;
 esac
 
