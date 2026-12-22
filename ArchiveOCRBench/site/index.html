@@ -61036,6 +61036,34 @@ true,
 "report":"bench-corpus/ext-mc40-lo-r100-20261221.md"
 },
 {
+"stratum":"N26",
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"setting":"vLLM greedy, page, 8k cap",
+"pages":40,
+"with_text":40,
+"nes":0.09275161107769067,
+"word_f1":0.0,
+"chars_read":90002,
+"truth_chars":21920,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.07996617845808174,
+0.10434301725270179
+],
+"word_f1_ci95":[
+0.0,
+0.0
+],
+"median_nes":0.10793650793650789,
+"cap_pages":5,
+"error_pages":0,
+"non_cap_nes":0.10532444667333252,
+"non_cap_word_f1":0.0,
+"wall_seconds":363.98,
+"report":"bench-corpus/ext-mc31-paddle-r300-20261220-n26.md"
+},
+{
 "stratum":"N27",
 "reader":"Gemini 4 Hydrogen (Low, Antigravity subscription)",
 "setting":"Colonial Valley Zapotec handwritten manuscript (diplomatic, abbreviations unexpanded, superscripts inline, Spanish notarial lines included), low effort",
@@ -120489,6 +120517,18 @@ true,
 ],
 "local":[
 {
+"nes":9.28,
+"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":9.28,
+"answered_pages":40,
+"refused_pages":0,
+"pages_scored":40,
+"completion":1.0,
+"metric":"strict"
+},
+{
 "nes":11.69,
 "reader":"LightOnOCR-3 4B (Colab L4)",
 "scope":"stratum",
@@ -147407,7 +147447,7 @@ true,
 "gemini_nes":0.7437,
 "codex_sol_nes":0.8307,
 "claude_nes":null,
-"local_readers":1,
+"local_readers":2,
 "best_cloud_nes":0.8307,
 "best_cloud_reader":"GPT-6.2 Sol (Codex subscription)",
 "best_local_nes":0.1169,
