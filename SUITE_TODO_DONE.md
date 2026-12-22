@@ -25020,3 +25020,6 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 
 - [x] **W52.bench-lang-script-expand-20261221-paddle-mc64-b224d — Score two completed PaddleOCR-VL-1.6 packs** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Verified and scored 106 frozen pages across L68, L69, L70 and N102. See the [slice record](execution-plans/items/W52.bench-expand-slices/20261221-w52-bench-lang-script-expand-paddle-mc64-b224d.md). Standing item remains open.
   <!-- /W52.bench-lang-script-expand-20261221-paddle-mc64-b224d -->
+
+- [x] **W52.bench-lang-script-expand-20261221-n104-ovis — Score the first N104 local-scale read** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Verified all 23 frozen Slovenian print pages and scored OvisOCR3 at 98.28% mean normalized edit similarity. See the [slice record](execution-plans/items/W52.bench-expand-slices/20261221-w52-bench-lang-script-expand-n104-ovis.md). Standing item remains open.
+  <!-- /W52.bench-lang-script-expand-20261221-n104-ovis -->
