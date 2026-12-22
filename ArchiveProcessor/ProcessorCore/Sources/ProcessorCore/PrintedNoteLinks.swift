@@ -47,15 +47,18 @@ public enum PrintedNoteLinks {
         public let raisedLabels: [Site]
         public let toPDF: CGAffineTransform
         public var rules: [CGFloat]
+        /// Original scan position when replaying a sparse sample of a book.
+        public let scanSlot: Int?
 
         public init(index: Int, lines: [Line], markers: [Site], raisedLabels: [Site],
-                    toPDF: CGAffineTransform, rules: [CGFloat] = []) {
+                    toPDF: CGAffineTransform, rules: [CGFloat] = [], scanSlot: Int? = nil) {
             self.index = index
             self.lines = lines
             self.markers = markers
             self.raisedLabels = raisedLabels
             self.toPDF = toPDF
             self.rules = rules
+            self.scanSlot = scanSlot
         }
 
         public var isSingleColumn: Bool {
@@ -498,9 +501,10 @@ public enum PrintedNoteLinks {
     private static func splitLogicalPages(in pages: [Page]) -> (isTwoUp: Bool, logical: [LogicalPage]) {
         let twoUpCount = pages.filter { splitColumns(in: $0).count == 2 }.count
         let isTwoUp = pages.count >= 4 && twoUpCount * 2 >= max(4, pages.count)
-        // Count scans in reading order. Page.index still addresses the physical PDF page,
-        // which may be followed by an OCR companion that is absent from this array.
-        let logical: [LogicalPage] = pages.enumerated().flatMap { scanSlot, page -> [LogicalPage] in
+        // Production counts scans in reading order because the PDF may contain OCR companions.
+        // Sparse replay can supply the original positions of scans in the sampled book.
+        let logical: [LogicalPage] = pages.enumerated().flatMap { position, page -> [LogicalPage] in
+            let scanSlot = page.scanSlot ?? position
             guard isTwoUp else {
                 return [LogicalPage(slot: scanSlot, page: withSortedMarkers(page))]
             }

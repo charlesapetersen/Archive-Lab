@@ -184,8 +184,7 @@ final class PrintedNoteLinksTests: XCTestCase {
         XCTAssertEqual(twoUpLinks.map(\.note.minX), [0.06, 0.56])
     }
 
-    func testEndnoteRecoveryArticleWideAndTwoUpPageRange() {
-        // 1. Article-wide single-sequence endnotes (no Chapter headings) with 1 garbled marker ignored
+    func testEndnoteRecoveryArticleWide() {
         let p0 = page(0, [line("Opening paragraph of an unchaptered article.", at: 0.25)],
                       markers: [marker("1", at: 0.25)])
         let p1 = page(1, [line("Middle paragraph with markers two and three.", at: 0.30)],
@@ -200,19 +199,32 @@ final class PrintedNoteLinksTests: XCTestCase {
         let articleLinks = PrintedNoteLinks.find(in: [p0, p1, p2])
         XCTAssertEqual(articleLinks.count, 3)
         XCTAssertEqual(articleLinks.map { [$0.source, $0.target] }, [[0, 2], [1, 2], [1, 2]])
+    }
 
-        // 2. 2-up facing-page monograph with running page-range headers ("Notes to pp. 3-4", "Notes to pp. 5-6")
+    func testTwoUpPageRangesWithOCRCompanions() {
+        assertTwoUpPageRanges(indices: [0, 2, 4, 6, 8, 10], scanSlots: nil)
+    }
+
+    func testTwoUpPageRangesWithSparseReplay() {
+        let samples = [0, 10, 20, 30, 40, 50]
+        assertTwoUpPageRanges(indices: samples, scanSlots: samples)
+    }
+
+    private func assertTwoUpPageRanges(indices: [Int], scanSlots: [Int]?) {
+        let folioSlots = scanSlots ?? Array(indices.indices)
         func colLine(_ text: String, x: CGFloat, y: CGFloat, w: CGFloat = 0.38, h: CGFloat = 0.018) -> PrintedNoteLinks.Line {
             PrintedNoteLinks.Line(text: text, box: CGRect(x: x, y: y, width: w, height: h))
         }
         func colMarker(_ s: String, x: CGFloat, y: CGFloat) -> PrintedNoteLinks.Site {
             PrintedNoteLinks.Site(label: PrintedNoteLinks.Label(s[...])!, box: CGRect(x: x, y: y, width: 0.01, height: 0.01))
         }
-        func spread(_ idx: Int, leftFolio: Int, rightFolio: Int,
+        func spread(_ position: Int,
                     leftMarks: [PrintedNoteLinks.Site] = [], rightMarks: [PrintedNoteLinks.Site] = []) -> PrintedNoteLinks.Page {
-            page(
-                idx,
-                [
+            let leftFolio = 2 * folioSlots[position] + 1
+            let rightFolio = leftFolio + 1
+            return PrintedNoteLinks.Page(
+                index: indices[position],
+                lines: [
                     colLine("\(leftFolio)", x: 0.04, y: 0.05, w: 0.04),
                     colLine("\(rightFolio)", x: 0.88, y: 0.05, w: 0.04),
                     colLine("Left body line one on folio \(leftFolio).", x: 0.05, y: 0.14),
@@ -222,21 +234,24 @@ final class PrintedNoteLinksTests: XCTestCase {
                     colLine("Left body line three on folio \(leftFolio).", x: 0.05, y: 0.26),
                     colLine("Right body line three on folio \(rightFolio).", x: 0.52, y: 0.26),
                 ],
-                markers: leftMarks + rightMarks
+                markers: leftMarks + rightMarks, raisedLabels: [], toPDF: .identity,
+                scanSlot: scanSlots?[position]
             )
         }
-        let s0 = spread(0, leftFolio: 1, rightFolio: 2)
-        let s1 = spread(1, leftFolio: 3, rightFolio: 4,
-                        leftMarks: [colMarker("1", x: 0.30, y: 0.14)],
+        func rangeHeader(_ position: Int, offset: Int = 0) -> String {
+            let first = 2 * folioSlots[position] + 1 + offset
+            return "Notes to pp. \(first)-\(first + 1)"
+        }
+        let s0 = spread(0)
+        let s1 = spread(1, leftMarks: [colMarker("1", x: 0.30, y: 0.14)],
                         rightMarks: [colMarker("2", x: 0.78, y: 0.20)])
-        let s2 = spread(2, leftFolio: 5, rightFolio: 6,
-                        leftMarks: [colMarker("3", x: 0.30, y: 0.14)])
-        let s3 = spread(3, leftFolio: 7, rightFolio: 8)
+        let s2 = spread(2, leftMarks: [colMarker("3", x: 0.30, y: 0.14)])
+        let s3 = spread(3)
         let notes0 = page(
-            4,
+            indices[4],
             [
-                colLine("Notes to pp. 3-4", x: 0.16, y: 0.05, w: 0.20),
-                colLine("Notes to pp. 5-6", x: 0.64, y: 0.05, w: 0.20),
+                colLine(rangeHeader(1), x: 0.16, y: 0.05, w: 0.20),
+                colLine(rangeHeader(2), x: 0.64, y: 0.05, w: 0.20),
                 colLine("1 First bare endnote citation.", x: 0.05, y: 0.14),
                 colLine("3 Third bare endnote citation.", x: 0.52, y: 0.14),
                 colLine("2 Second bare endnote citation.", x: 0.05, y: 0.20),
@@ -246,10 +261,10 @@ final class PrintedNoteLinksTests: XCTestCase {
             ]
         )
         let notes1 = page(
-            5,
+            indices[5],
             [
-                colLine("Notes to pp. 7-8", x: 0.16, y: 0.05, w: 0.20),
-                colLine("Notes to pp. 9-10", x: 0.64, y: 0.05, w: 0.20),
+                colLine(rangeHeader(3), x: 0.16, y: 0.05, w: 0.20),
+                colLine(rangeHeader(3, offset: 2), x: 0.64, y: 0.05, w: 0.20),
                 colLine("5 Fifth bare endnote citation.", x: 0.05, y: 0.14),
                 colLine("6 Sixth bare endnote citation.", x: 0.52, y: 0.14),
                 colLine("More text for note five.", x: 0.08, y: 0.20),
@@ -260,7 +275,8 @@ final class PrintedNoteLinksTests: XCTestCase {
         )
         let rangedLinks = PrintedNoteLinks.find(in: [s0, s1, s2, s3, notes0, notes1])
         XCTAssertEqual(rangedLinks.count, 3)
-        XCTAssertEqual(rangedLinks.map { [$0.source, $0.target] }, [[1, 4], [1, 4], [2, 4]])
+        XCTAssertEqual(rangedLinks.map { [$0.source, $0.target] },
+                       [[indices[1], indices[4]], [indices[1], indices[4]], [indices[2], indices[4]]])
         XCTAssertEqual(rangedLinks.map(\.note.minX), [0.05, 0.05, 0.52])
     }
 

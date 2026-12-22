@@ -27,7 +27,7 @@ Consistent with [`gpt-6-luna-subscription-ocr.md`](gpt-6-luna-subscription-ocr.m
 | **Deployed rotation — public charters & non-Latin** | 120 frozen pages × 4 turns = 480 turns (`L1,L4,L7,N1,N4,N5`) | **447/480 (93.12%, CI 89.38–96.25%)**; **447/472 (94.70%)** w/o 2 `N1` | **GPT-6.1 Terra** 468/480 (**97.50%**); **Gemini 3.7** 467/480 (**97.29%**) | **0/480** abstentions; 19 axis, 14 flip (`L7` 78.75%, `N4` 92.50%) | **3.33 s** (Terra 4.07 s) | −4.17 pp vs Gemini 3.7 (CI −7.08 to −1.67); weak on charters (`L7`) |
 | **Unified cloud metadata (text+1,600 px images)** | 150 frozen docs (110 base, 30 clippings, 10 handwritten) | **112/135** exact years, **70/85** exact titles (`ed2` 72/85, `too close`), **0.857** sender / **0.866** recip F1 | **GPT-6.1 Terra+img** 122/135 yr, 71/85 title (`fill`), 0.875 / 0.940 F1; **Astra+img** 121/135 yr, 73/85 title, 0.906 / 0.925 F1 | **0/150** unparsed; 9 false years; titles: 2 missed, 1 invented, 6 wrong; entities: 2 sender / 1 recip invented | **7.05 s** (Terra 7.00 s, Astra 9.44 s) | −10 exact years & −0.074 recip F1 vs Terra at identical speed |
 | **Unified cloud metadata (text-only)** | Same 150 frozen docs, Vision text only | **108/135** exact years, **45/85** exact titles (`below the bar`), **0.738** sender / **0.822** recip F1 | **GPT-6.1 Terra text** 115/135 yr, 52/85 title, 0.746 / 0.891 F1; **Astra text** 116/135 yr, 59/85 title, 0.762 / 0.892 F1 | **0/150** unparsed; 8 false years; titles: 12 missed, 0 invented, 22 wrong; entities: 2 sender / 0 recip invented | **6.05 s** (Terra 6.08 s, Astra 8.66 s) | Trails both Terra and Astra on every field |
-| **Printed note-link VLM detection** | 81 frozen dev pages, 144 reference markers | **134/144 (93.06%)** marker recall; **75/84 (89.29%)** backmatter; **75/76** links | **Astra / Gemini 4 Neon** 144/144 (**100.0%**); **Terra** 143/144 (**99.31%**) | **1/81** unparseable reply; 10 missed markers (9 backmatter); **0 wrong links** | **4.27 s** (Terra 4.09 s, Astra 6.20 s) | Slower and −6.25 pp less recall than Terra |
+| **Printed note-link VLM detection** | 81 frozen dev pages, 144 reference markers | **134/144 (93.06%)** marker recall; **75/84 (89.29%)** backmatter; **103/144** replay link matches | **Astra / Gemini 4 Neon** 144/144 (**100.0%**); **Terra** 143/144 (**99.31%**) | **1/81** unparseable reply; 10 missed markers (9 backmatter); **0 wrong links** | **4.27 s** (Terra 4.09 s, Astra 6.20 s) | Slower and −6.25 pp less recall than Terra |
 
 **Recommendation:** Do **not** route any Archive Suite workflow to `gpt-6-luna`. Keep `gpt-6.1-terra` as the fast/cost-efficient GPT tier and `gpt-6.2-sol` as the segmentation/OCR workhorse.
 
@@ -122,15 +122,15 @@ Scored on the exact same 150 frozen lead documents (110 base, 30 clippings, 10 h
 
 ### 5. Printed note-link VLM detection (`W52`, 81 frozen dev pages, 144 reference markers)
 
-| Model | Usable replies | Pooled markers matched (n=144) | Backmatter markers matched (n=84) | Pooled correct / wrong links | Backmatter correct / wrong links | Median s |
+| Model | Usable replies | Pooled markers matched (n=144) | Backmatter markers matched (n=84) | Pooled destination-kind matches / other links | Backmatter destination-kind matches / other links | Median s |
 |---|---:|---:|---:|---:|---:|---:|
-| **GPT-6 Luna** (low, Codex) | **80/81** | **134/144 (93.06%)** | **75/84 (89.29%)** | **75 / 0** | **45 / 0** | **4.27 s** |
-| **GPT-6.1 Terra** (low, Codex) | 81/81 | 143/144 (99.31%) | 84/84 (100.0%) | 75 / 0 | 45 / 0 | 4.09 s |
-| **GPT-6.2 Astra** (low, Codex) | 81/81 | **144/144 (100.0%)** | **84/84 (100.0%)** | **76 / 0** | **45 / 0** | 6.20 s |
-| **Gemini 4 Neon** (low) | 81/81 | **144/144 (100.0%)** | **84/84 (100.0%)** | **76 / 0** | **45 / 0** | — |
+| **GPT-6 Luna** (low, Codex) | **80/81** | **134/144 (93.06%)** | **75/84 (89.29%)** | **103 / 0** | **73 / 0** | **4.27 s** |
+| **GPT-6.1 Terra** (low, Codex) | 81/81 | 143/144 (99.31%) | 84/84 (100.0%) | 113 / 0 | 83 / 0 | 4.09 s |
+| **GPT-6.2 Astra** (low, Codex) | 81/81 | **144/144 (100.0%)** | **84/84 (100.0%)** | **114 / 0** | **83 / 0** | 6.20 s |
+| **Gemini 4 Neon** (low) | 81/81 | **144/144 (100.0%)** | **84/84 (100.0%)** | **114 / 0** | **83 / 0** | — |
 
 - **Usage:** 81 pages, p95 6.20 s, max 13.01 s; 1,445,465 input (770,688 cached) / 2,966 output; `$0.00`.
-- **Pass 26 replay caveat (2026-12-21):** On `2-up endnotes` (`B78DWR9G`), all four models dropped from `38/39` links in `gpt-note-link-vlm-pilot.json` (`42ddda8af`) to **`0/39`** links here despite Neon/Astra/Terra still matching `39/39` markers (`75–76` pooled links vs `113–114/144` previously; `"75/76"` in the summary table above is the arm range `75–76`, not a fraction). Diagnosing whether `PrintedNoteLinks.swift` regressed 2-up endnotes or the legacy `[PageIn]` replay driver drifted is queued in `W46.p26-notelink-2up-replay-and-dual-audit`; the verdict against `gpt-6-luna` stands on marker recall (`134/144` vs `143–144/144`) and `80/81` usable replies.
+- **Pass 26 replay correction (2026-12-21).** The legacy replay passed 45 sampled scans from a 214-scan book into the matcher. The matcher inferred consecutive scan positions and could no longer reconcile the printed folios with the note ranges. Preserving the original positions restored `38/39` destination-kind matches on `2-up endnotes` (`B78DWR9G`) for Neon, Astra and Terra, and yielded `28/39` for Luna. The pre-fix replay returned `0/39` for each arm. Marker recall came from the same cached replies, and link credit measures same-page versus cross-page destinations. Exact destination pages were outside the scoring contract.
 
 ---
 

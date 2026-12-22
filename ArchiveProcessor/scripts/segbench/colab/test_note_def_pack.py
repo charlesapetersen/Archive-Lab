@@ -250,6 +250,7 @@ class DefinitionReaderTests(unittest.TestCase):
                                lineage=["test fixture"])
                     if i >= 3:
                         row.update(task_id=task.BODY_TASK, prompt_sha256=task.PROMPT_HASHES[task.BODY_TASK],
+                                   parent_fingerprints=[parent[k] for k in ("png_sha256", "decoded_rgb_sha256", "dhash")],
                                    targets=[{"label": "1", "box": [40, 40, 50, 50]}] if row["targets"] else [])
                     row["id"] = packs.canonical_sha(row)
                     rows[role].append(row)
@@ -282,12 +283,20 @@ class DefinitionReaderTests(unittest.TestCase):
             self.assertEqual(packs.preflight(pack)["admission"]["train_val_pairs_per_domain"], 36)
 
             # The old receipt covered only definition rows and missed this body parent collision.
-            reserved["reserved"]["fingerprints"][0].update(rows["train"][3]["parent_fingerprints"])
+            reserved["reserved"]["fingerprints"][0]["dhash"] = rows["train"][3]["parent_fingerprints"][2]
             defs = {role: entries[:3] for role, entries in rows.items()}
             def_sources = {role: {r["work_key"]: sources[role][r["work_key"]] for r in entries}
                            for role, entries in defs.items()}
             seal(packs.dataset_audit(defs, def_sources, reserved))
             with self.assertRaisesRegex(ValueError, "train page collision with reserved"):
+                packs.preflight(pack)
+
+            rows["train"][3]["parent_fingerprints"] = None
+            row = rows["train"][3]
+            row["id"] = packs.canonical_sha({k: v for k, v in row.items() if k != "id"})
+            packs.write_rows(pack / "train.jsonl", rows["train"])
+            seal(packs.dataset_audit(defs, def_sources, reserved))
+            with self.assertRaisesRegex(ValueError, "missing or malformed parent-page fingerprint.*body_marker_v3"):
                 packs.preflight(pack)
 
     def test_processor_fields_stay_synchronized(self):

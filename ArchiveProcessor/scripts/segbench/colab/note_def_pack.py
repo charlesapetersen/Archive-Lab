@@ -79,14 +79,23 @@ def fingerprints(path: Path, image) -> dict:
 
 
 def signatures(record: dict) -> tuple[str, str, int]:
-    png = record.get("png_sha256") or record["image_sha256"]
-    rgb = record["decoded_rgb_sha256"]
-    perceptual = record["dhash"]
-    if (not re.fullmatch(r"[0-9a-f]{64}", png)
-            or not re.fullmatch(r"[0-9a-f]{64}", rgb)
-            or not re.fullmatch(r"[0-9a-f]{16}", perceptual)):
+    png = record.get("png_sha256") or record.get("image_sha256")
+    rgb = record.get("decoded_rgb_sha256")
+    perceptual = record.get("dhash")
+    if not all(isinstance(value, str) and re.fullmatch(pattern, value)
+               for value, pattern in ((png, r"[0-9a-f]{64}"), (rgb, r"[0-9a-f]{64}"), (perceptual, r"[0-9a-f]{16}"))):
         raise ValueError("invalid fingerprint")
     return png, rgb, int(perceptual, 16)
+
+
+def parent_signature(row: dict) -> tuple[str, str, int]:
+    parent = row.get("parent_fingerprints")
+    # Task A's original pack serialized the three fingerprint fields as a JSON array.
+    if isinstance(parent, list) and len(parent) == 3:
+        parent = dict(zip(("png_sha256", "decoded_rgb_sha256", "dhash"), parent))
+    if not isinstance(parent, dict) or not parent:
+        raise ValueError(f"UNVERIFIED: missing or malformed parent-page fingerprint for {row['split']} {row['task_id']}")
+    return signatures(parent)
 
 
 def pixel_overlap(left, right) -> bool:
@@ -166,6 +175,10 @@ def dataset_audit(rows: dict, sources: dict, reserved: dict, historical: dict | 
         needed = {"crop"} if name.endswith("_crops") else {"page", "crop"}
         if kinds != needed:
             raise ValueError(f"UNVERIFIED: incomplete pixel domains for {name}")
+    candidates = {
+        role: [(signatures(row), parent_signature(row)) for row in rows[role]]
+        for role in current
+    }
     counts = {}
     for name, pool in reserved.items():
         identities = {(kind, val) for work in pool["works"] for kind, val in split.identities(work)}
@@ -188,20 +201,20 @@ def dataset_audit(rows: dict, sources: dict, reserved: dict, historical: dict | 
         for role, works in current.items():
             if any(split.identities(work) & identities for work in works):
                 raise ValueError(f"{role} work-family collision with {name}")
-            for row in rows[role]:
-                for kind, candidate in (("crop", signatures(row)), ("page", signatures(row["parent_fingerprints"]))):
+            for crop, parent in candidates[role]:
+                for kind, candidate in (("crop", crop), ("page", parent)):
                     pairs[kind] += len(by_kind[kind])
                     if any(pixel_overlap(candidate, fp) for fp in by_kind[kind]):
                         raise ValueError(f"{role} {kind} collision with {name}")
         counts[name] = {"works": len(work_keys), "pages": len(by_kind["page"]),
                         "crops": len(by_kind["crop"]), "comparisons": dict(pairs)}
-    train, val = rows["train"], rows["val"]
-    for a in train:
-        for b in val:
-            for name in ("crop", "parent"):
-                left, right = (a, b) if name == "crop" else (a["parent_fingerprints"], b["parent_fingerprints"])
-                if pixel_overlap(signatures(left), signatures(right)):
-                    raise ValueError(f"train/val {name} collision")
+    train, val = candidates["train"], candidates["val"]
+    for train_crop, train_parent in train:
+        for val_crop, val_parent in val:
+            if pixel_overlap(train_crop, val_crop):
+                raise ValueError("train/val crop collision")
+            if pixel_overlap(train_parent, val_parent):
+                raise ValueError("train/val parent collision")
     result = {"status": "DISJOINT", "pools": counts, "train_val_pairs_per_domain": len(train) * len(val)}
     if historical is not None:
         page_fingerprints = {signatures(fp) for fp in reserved["v2_val"]["fingerprints"] if fp["kind"] == "page"}

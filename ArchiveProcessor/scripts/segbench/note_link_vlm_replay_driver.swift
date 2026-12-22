@@ -85,7 +85,9 @@ struct NoteLinkVLMReplay {
                 markers: markers,
                 raisedLabels: raised,
                 toPDF: transform,
-                rules: p.rules.map { CGFloat($0) }
+                rules: p.rules.map { CGFloat($0) },
+                // Legacy diagnostic arrays sample original scans, with their full-book indices.
+                scanSlot: legacy == nil ? nil : p.index
             )
         }
         let t0 = CFAbsoluteTimeGetCurrent()
