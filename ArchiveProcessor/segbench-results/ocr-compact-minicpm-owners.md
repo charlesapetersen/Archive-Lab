@@ -66,6 +66,31 @@ Retry OCR model choice to create a searchable PDF. Improve OCR recorded
 MiniCPM in the replacement text-page header and restored the original PDF byte
 for byte. These are app measurements on synthetic fixtures.
 
+## Matched Kraken transfer
+
+Kraken BLLA with the PP-OCRv6 medium recognizer read all 96 owner JPEGs on a
+Colab Tesla T4. The matched strict NES was 84.41%, and word F1 was 84.10%.
+MiniCPM scored 6.09 NES points higher over these pages, with a 95% paired
+page-bootstrap interval of +2.13 to +10.04 points.
+
+| Page kind | Pages | Kraken strict NES | Kraken word F1 | MiniCPM strict NES |
+|---|---:|---:|---:|---:|
+| Printed | 28 | 79.19% | 86.58% | 87.25% |
+| Typewritten | 50 | 92.61% | 93.74% | 94.72% |
+| Handwritten | 16 | 71.71% | 51.29% | 84.57% |
+| Mixed | 2 | 53.86% | 70.86% | 77.95% |
+| All | 96 | 84.41% | 84.10% | 90.50% |
+
+Kraken took 22.61 seconds per page at the median and 44.86 seconds at the
+95th percentile after image decoding. Median segmentation took 18.85 seconds,
+and median line recognition took 4.04 seconds. The detector's 4,257 proposed
+lines yielded 4,257 transcriptions. A second T4 session continued from 45
+checksum-matched receipts after the first connection dropped. The measured
+runtime used Kraken `3e6893a`, torch 2.13.0 with CUDA 13.0, and the pinned
+63,779,644-byte recognizer. This comparison evaluates transfer to photographs.
+The separate historical-print comparison tracked diplomatic fidelity, including
+long s and ligatures. [Kraken runner](../scripts/segbench/colab/kraken_ocr_run.py) · [Historical print comparison](external-benchmark-survey.md#december-16-2026--compact-bhl-ocr-routes)
+
 ## Measurement card
 
 - **Truth** uses the December 5 corrected owner references. Claude Opus 5.5
@@ -85,8 +110,8 @@ for byte. These are app measurements on synthetic fixtures.
   rerun floor. Intervals across zero leave the overall differences against the
   three managed models unresolved. Two mixed pages are descriptive.
   [Rerun noise](ocr-rerun-noise.md)
-- **Scope** covers the standalone Mac panel and a separate app smoke test,
-  all with $0 in API fees. Multilingual performance and structure extraction
-  need separate evidence.
+- **Scope** covers the matched Mac and T4 owner readings and a separate
+  Processor smoke test, all with $0 in API fees. Multilingual performance and
+  structure extraction need separate evidence.
 
 [Per-kind aggregate data](ocr-compact-minicpm-owners-groups.csv)
