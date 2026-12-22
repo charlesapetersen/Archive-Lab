@@ -975,6 +975,55 @@ elif cmd == "exec":
         self.assertEqual(colab_cli_run.read_remote_status(res), "COMPLETED")
         self.assertEqual(colab_cli_run._find_remote_status_path(res), seed_dir / "run_status.json")
 
+    def test_session_is_active_matches_bracketed_colab_sessions_output(self) -> None:
+        listing = (
+            "[colab] Pruned 1 stale local session(s).\n"
+            "[\x1b[32mwarm-l4-0eb484\x1b[0m] gpu-l4-s-ut-ase1b1-3azrze2pln5hp | Hardware: L4 | Shape: Standard | Variant: GPU\n"
+            "[warm-t4-standard-05a9ec] gpu-t4-s-ut-xyz | Hardware: T4 | Shape: Standard | Variant: GPU\n"
+            "[warm] trial] gpu-t4-s-ut-abc | Hardware: T4 | Shape: Standard | Variant: GPU\n"
+        )
+        proc = subprocess.CompletedProcess(
+            ["colab", "sessions"], 0, stdout=listing, stderr="WARN: no active cache for warm-l4-other\n",
+        )
+        with patch.object(colab_cli_run, "run_cmd", return_value=proc):
+            self.assertTrue(colab_cli_run.session_is_active("colab", "warm-l4-0eb484"))
+            self.assertTrue(colab_cli_run.session_is_active("colab", "warm-t4-standard-05a9ec"))
+            self.assertTrue(colab_cli_run.session_is_active("colab", "warm] trial"))
+            self.assertFalse(colab_cli_run.session_is_active("colab", "warm-l4-0eb4"))
+            self.assertFalse(colab_cli_run.session_is_active("colab", "warm-l4-other"))
+            self.assertFalse(colab_cli_run.session_is_active("colab", "colab"))
+            self.assertFalse(colab_cli_run.session_is_active("colab", "L4"))
+            self.assertTrue(colab_cli_run.session_is_active("colab", None))
+            self.assertEqual(colab_cli_run.probe_phantom_session("colab", "warm-l4-0eb484"), (True, 3))
+            self.assertEqual(colab_cli_run.probe_phantom_session("colab", "warm] trial"), (True, 3))
+            self.assertEqual(colab_cli_run.probe_phantom_session("colab", "colab"), (False, 3))
+            self.assertEqual(colab_cli_run.probe_phantom_session("colab", "L4"), (False, 3))
+
+    def test_session_is_active_matches_bare_token_and_empty_listing(self) -> None:
+        bare = subprocess.CompletedProcess(["colab", "sessions"], 0, stdout="warm-l4-bare  L4\n", stderr="")
+        with patch.object(colab_cli_run, "run_cmd", return_value=bare):
+            self.assertTrue(colab_cli_run.session_is_active("colab", "warm-l4-bare"))
+            self.assertFalse(colab_cli_run.session_is_active("colab", "warm-l4"))
+            self.assertFalse(colab_cli_run.session_is_active("colab", "L4"))
+        empty = subprocess.CompletedProcess(
+            ["colab", "sessions"], 0, stdout="[colab] No active sessions found on server.\n", stderr="",
+        )
+        with patch.object(colab_cli_run, "run_cmd", return_value=empty):
+            self.assertFalse(colab_cli_run.session_is_active("colab", "warm-l4-bare"))
+            self.assertFalse(colab_cli_run.session_is_active("colab", None))
+            self.assertEqual(colab_cli_run.probe_phantom_session("colab", "warm-l4-bare"), (False, 0))
+        blank = subprocess.CompletedProcess(["colab", "sessions"], 0, stdout="\n", stderr="")
+        with patch.object(colab_cli_run, "run_cmd", return_value=blank):
+            self.assertTrue(colab_cli_run.session_is_active("colab", "warm-l4-bare"))
+            self.assertTrue(colab_cli_run.session_is_active("colab", None))
+            self.assertEqual(colab_cli_run.probe_phantom_session("colab", "warm-l4-bare"), (False, None))
+        blank_warn = subprocess.CompletedProcess(
+            ["colab", "sessions"], 0, stdout="", stderr="WARN: no active cache for warm-l4-bare\n",
+        )
+        with patch.object(colab_cli_run, "run_cmd", return_value=blank_warn):
+            self.assertTrue(colab_cli_run.session_is_active("colab", "warm-l4-bare"))
+            self.assertEqual(colab_cli_run.probe_phantom_session("colab", "warm-l4-bare"), (False, None))
+
     def test_reuse_session_active_prunes_stale_content_packs(self) -> None:
         args = colab_cli_run.build_parser().parse_args([
             "run", "demo-pack", "--gpu", "L4", "--session", "warm-l4-abc",

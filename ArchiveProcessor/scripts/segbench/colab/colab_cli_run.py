@@ -280,11 +280,58 @@ def offpeak_scheduling_hint(now_utc: datetime | None = None) -> str | None:
     return None
 
 
+_ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+
+_EMPTY_SESSIONS_RE = re.compile(r"\b(?:no|0)\s+active\s+sessions?\b", re.I)
+
+
+def _parse_sessions_output(stdout: str, stderr: str = "") -> tuple[list[str], bool]:
+    """Parse `colab sessions` output into `(session_names, explicit_empty)`.
+
+    Only parses session rows from `stdout` (ignoring `[colab]` notices, headers, and `stderr`
+    warnings so `[colab] Pruned ...`, `Hardware: L4`, or stderr text can never spoof a session
+    name or hide live rows). `explicit_empty` is True only when no session rows exist and an
+    explicit `"no active session(s)"` / `"0 active session(s)"` notice is present.
+    """
+    names: list[str] = []
+    saw_empty_notice = False
+    for raw in (stdout or "").splitlines():
+        line = _ANSI_ESCAPE_RE.sub("", raw).strip()
+        if not line:
+            continue
+        low = line.lower()
+        is_row = " | " in line
+        if not is_row and _EMPTY_SESSIONS_RE.search(line):
+            saw_empty_notice = True
+            continue
+        if not is_row and (low.startswith("[colab]") or low.startswith("active sessions")):
+            continue
+        if line.startswith("["):
+            head = line.split(" | ", 1)[0]
+            end = head.rfind("] ")
+            if end < 0 and head.endswith("]"):
+                end = len(head) - 1
+            if end > 1:
+                names.append(head[1:end])
+                continue
+        names.append(line.split(None, 1)[0])
+    if not names and not saw_empty_notice and stderr:
+        for raw in stderr.splitlines():
+            line = _ANSI_ESCAPE_RE.sub("", raw).strip()
+            if _EMPTY_SESSIONS_RE.search(line) and (
+                line.lower().startswith("[colab]") or line.lower().startswith(("no active", "0 active"))
+            ):
+                saw_empty_notice = True
+                break
+    return names, (not names and saw_empty_notice)
+
+
 def probe_phantom_session(colab_bin: str, session: str) -> tuple[bool, int | None]:
     """Inspect `colab sessions` for an exact phantom remnant matching `session`.
 
     Returns `(exact_match, active_count)`. Never stops anything itself; `active_count` is None
-    when the session query fails or times out.
+    when the session query fails, times out, or returns unconfirmed blank output.
     """
     try:
         proc = run_cmd([colab_bin, "sessions"], check=False, capture=True, timeout=30)
@@ -292,19 +339,12 @@ def probe_phantom_session(colab_bin: str, session: str) -> tuple[bool, int | Non
         return False, None
     if proc.returncode != 0:
         return False, None
-    out = (proc.stdout or "") + "\n" + (proc.stderr or "")
-    lower = out.lower()
-    if "no active" in lower or "0 active" in lower:
+    names, explicit_empty = _parse_sessions_output(proc.stdout or "", proc.stderr or "")
+    if names:
+        return session in names, len(names)
+    if explicit_empty:
         return False, 0
-    matched = bool(re.search(rf"(?:^|\s|\[){re.escape(session)}(?:\s|\]|$)", out, flags=re.MULTILINE))
-    active_count = sum(
-        1
-        for raw in out.splitlines()
-        if (line := raw.strip())
-        and not line.lower().startswith("[colab]")
-        and not line.lower().startswith("active sessions")
-    )
-    return matched, active_count
+    return False, None
 
 
 def _apply_jitter(wait_s: float, *, rng) -> int:
@@ -411,12 +451,12 @@ def session_is_active(colab_bin: str, session: str | None) -> bool:
         return True
     if proc.returncode != 0:
         return True  # Conservative: assume active if query failed
-    out = (proc.stdout or "") + "\n" + (proc.stderr or "")
-    if "no active" in out.lower() or "0 active" in out.lower():
+    names, explicit_empty = _parse_sessions_output(proc.stdout or "", proc.stderr or "")
+    if names:
+        return True if session is None else (session in names)
+    if explicit_empty:
         return False
-    if session is None:
-        return True
-    return bool(re.search(rf"(?:^|\s){re.escape(session)}(?:\s|$)", out, flags=re.MULTILINE))
+    return True  # Conservative: unconfirmed blank output does not prove teardown succeeded
 
 
 def stop_session(colab_bin: str, session: str, *, verify_retries: int = 3, poll_sleep_s: float = 2.0,
