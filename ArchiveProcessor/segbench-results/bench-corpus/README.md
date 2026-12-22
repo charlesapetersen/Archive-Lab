@@ -4305,3 +4305,19 @@ Pinned CHURRO-DS `cbeaba69` audit ([`l66-fr-marseille1721-churro-audit.json`](l6
 Rebuild: `python3 ArchiveProcessor/scripts/segbench/corpus/l66_fr_marseille1721.py --djvu <djvu> --pinned <pinned-40.json> --stage <stage_dir>`.
 
 [Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261220-W52.bench-expand-depth-l66-fr-marseille1721.md).
+
+## L67 — Chicago ethnographic fieldnotes (1977)
+
+Forty original JPEGs from Philip George's fieldnotes in the Chicago Ethnic
+Arts Project collection, AFC 1981/004, box 8, folder 115. The [Library of
+Congress campaign](https://www.loc.gov/item/2023514954/) supplies page-aligned
+English transcriptions completed through its two-volunteer consensus process.
+The draw fills Tier 1.a slot `en-hw-20c-cursive`. Its `publish_image` flag is
+false. The campaign and its comprehensive export are public sources of the
+reference text, so models trained on either release or the collection are
+ineligible for this draw.
+
+The [CHURRO-DS audit](l67-en-chicago-fieldnotes-churro-audit.json) found zero
+metadata, passage, exact image or confirmed held-out perceptual matches.
+The [slice note](../../../execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-depth-l67-en-chicago-fieldnotes.md)
+records the two release hashes, sampling, rights and remaining exposure risk.

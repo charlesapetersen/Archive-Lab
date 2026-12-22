@@ -62,7 +62,7 @@
           "Oceania",
           "Africa"
         ],
-        "material_strategy": "Clean modern print is saturated (E1/E2/E3); remaining gaps focus on early modern blackletter print and the full paleographic arc of English handwriting (Middle English, Court Hand, 16c–17c Secretary, 18c Round Hand, and 20c everyday cursive).",
+        "material_strategy": "Clean modern print is saturated (E1/E2/E3). L67 covers 20c everyday cursive. Remaining gaps include early modern blackletter, Middle English bookhand, Court Hand, Secretary and Round Hand.",
         "slots": [
           {
             "slot_id": "en-type-em-print",
@@ -231,11 +231,13 @@
             "slot_id": "en-hw-20c-cursive",
             "title": "20c everyday English cursive (letters, diaries & field notes)",
             "modality": "handwriting",
-            "format_note": "letters & diaries",
+            "format_note": "letters, diaries & field notes",
             "script": "Latn",
             "period": "1910–1980",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L67"
+            ],
+            "status_hint": "covered",
             "lead": "LoC By the People / Smithsonian Transcription Center / Zooniverse",
             "notes": "Rapid modern fountain-pen/ballpoint cursive distinct from 19c copperplate (L1/L2)."
           }
@@ -6607,7 +6609,13 @@
       "language_id": "fr",
       "language_name": "French",
       "slot_id": "fr-type-16c-18c-print"
+    },
+    "L67": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-20c-cursive"
     }
   },
-  "updated_date": "2026-12-20"
+  "updated_date": "2026-12-21"
 }

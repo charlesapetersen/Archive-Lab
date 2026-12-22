@@ -70,6 +70,7 @@
     "l64_pt_traprinq.py": "bd30b0c217ceb827b940bc25529145331608502557e4dbd0c1e6d5cde08cf9fc",
     "l65_de_ratsprotokolle.py": "e592de7bb244831b368e6241e52c1d308a03ee4836dfbdf0e4d36754273c6ed9",
     "l66_fr_marseille1721.py": "ef740f635ca24a14d03801badf436295ca03ae2c3c11bc0de8bfcf1577ce9dac",
+    "l67_en_chicago_fieldnotes.py": "f386cded0ae85baf2d27380e7d98f53db6ff0ac1d90c91efcbb021b4f23efdd0",
     "n100_sk_wikisource_print.py": "55530caae28e30d2f272b29c4700834649e0922ba2cf002ab45fe9003ce88a5d",
     "n101_berlpap_late_antique_greek_papyri.py": "8006cc8920ae5531cad2a7b57deedc6d4f509d582baac8df3fba8491408b9362",
     "n10_urdu_print.py": "a36780081847d05bb5a69d8b023f61db012c7efc4c0de99de38172ffeb446454",
@@ -174,7 +175,7 @@
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "594b3fb4380cef3e7a6c525f6b8188fe4f5b1a3440fdb1f6c3d197007adb0434",
+  "readme_sha256": "4be0a13e14122f248fa1d7590e99a5345f4c8e3309b9fa22598a245b2600c4e2",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -809,6 +810,14 @@
       "publisher": "EU H2020 READ Project / Stadtarchiv Bozen (Zenodo 1297399; Toselli, Romero, Villegas, Vidal, Sánchez)",
       "review_evidence": "Forty clean full-page portrait RGB JPEG scans (1620–1621, 19,213 chars; min side 2,274–2,488 px, exact pixel match with PAGE-XML; 0 PUA, 0 Latin Extended-D, 0 unclear/gap/supplied tags, 0 brackets, 0 underscores, 0 tables) from Test-ICFHR-2016.tgz (58,636,060 bytes, MD5 894063b8abbe2f671dbb07a144738300, SHA-256 824da1bad46befa8c5cb4ffbc459bdbb5a6ee0ac1638e62f932af1b284e225b1) in Zenodo 10.5281/zenodo.1297399 (CC BY 4.0, private storage publish_image=false). Visual spot-checks on Seite0405 (7 Dec 1620) and Seite0430 confirmed exact line-for-line match including folio numbers and marginal rubrics. Full pinned CHURRO-DS cbeaba69 audit (l65-de-ratsprotokolle-churro-audit.json; 107 shards / 99,491 rows, 23,382 German records, peak RSS 3,197.89 MB, --require-heldout-perceptual): 0 metadata identifier hits, 0 text_identifier_hits, 0/695 passage hits (48-char, stride 20), 0/99,491 exact image SHA-256 hits, 0/780 intra-draw matches (143 borderline from shared bound-volume margins), 0 manifest duplicates, and 0/93,600 held-out dev/test perceptual matches (5 borderline). Rule 6: exclude READ/Transkribus models trained on ICFHR 2016 Ratsprotokolle and any model trained on Zenodo 1297399.",
       "sha256": "6989284a6ee466036352c2474b7f762e5adcd3048491f4c9f9d006c7b9aae884",
+      "url_field": "reference_url"
+    },
+    "L67": {
+      "gt_origin": "external-human-verified",
+      "host": "www.loc.gov",
+      "publisher": "Library of Congress, American Folklife Center and By the People",
+      "review_evidence": "March 25, 2025 Chicago 1977 campaign export, completion under consensus review by at least two volunteers. Forty page identifiers join publisher-provided text to original JPEGs from Philip George’s fieldnotes. Source archive and pair-list SHA-256 and all five admission checks are recorded in the L67 slice note.",
+      "sha256": "70eb1a9314317625a98846928d4997a35ba4ff0796f160433404a5ba7e501147",
       "url_field": "reference_url"
     },
     "L66": {

@@ -7,11 +7,11 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 - **Exclusions:** ledgers/forms/tables deferred to 2.0 (legacy `L4` baseline retained only); scripture excluded (Check 1); `W52.bench-expand-showcase` deferred behind `W50.v2-release`; `N70` withdrawn.
 - **Live status & next-slot selection:** `python3 ArchiveProcessor/scripts/segbench/corpus/bench_progress.py --summary`
 
-## Tier 1.a — Core Major Scholarly Languages (18 languages · 61/178 slots covered)
+## Tier 1.a — Core Major Scholarly Languages (18 languages · 66/179 slots covered)
 
 | Language | Scripts | Covered / Total Slots | Open Gaps |
 |---|---|---|---|
-| English | Latn | 7/13 | 16c–17c Tudor–Stuart blackletter & long-s printed book; 14c–15c Middle English vernacular bookhand (Anglicana / Secretary); 14c–18c English legal / Court Hand (Chancery & Common Pleas); 16c–17c Early Modern English Secretary & Italic hand; Late 17c–18c early Round Hand & colonial archival correspondence; 20c everyday English cursive (letters, diaries & field notes) |
+| English | Latn | 8/13 | 16c–17c Tudor–Stuart blackletter & long-s printed book; 14c–15c Middle English vernacular bookhand (Anglicana / Secretary); 14c–18c English legal / Court Hand (Chancery & Common Pleas); 16c–17c Early Modern English Secretary & Italic hand; Late 17c–18c early Round Hand & colonial archival correspondence |
 | German | Latn | 7/11 | 17c–18c Baroque/Enlightenment Fraktur printed book; 14c–15c Late Medieval German vernacular Bastarda / Kursive codex; Early–mid 20c Sütterlin & late Kurrent correspondence/diaries; 19c–20c German Lateinschrift (Latin-script) correspondence |
 | French | Latn | 5/10 | 16c–18c monolingual Early Modern French printed book; 13c–15c Old/Middle French vernacular manuscript (textualis / bâtarde); 15c–16c Renaissance gothique cursive / financière / ronde archival hand; 19c French cursive correspondence, diaries & administrative drafts; Mid-20c everyday French cursive notebooks & letters |
 | Spanish | Latn | 3/10 | 16c–17c Golden Age printed book (long-s/ligatures); 19c–early 20c Spanish or Latin American multi-column newspaper; 12c–14c Medieval Castilian manuscript (gótica / albalaes); 15c Letra cortesana / precortesana royal & municipal archival hand; 16c–early 17c Letra procesal / encadenada legal & notarial manuscript; 18c–19c Peninsular Spanish administrative & private cursive; 20c everyday Spanish / Latin American cursive |
