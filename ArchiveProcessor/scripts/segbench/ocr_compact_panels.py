@@ -21,7 +21,7 @@ from statistics import median, quantiles
 import sys
 from time import perf_counter
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 import ocr_bhl_mlx as pilot
 from ocr_mac_local import LOOP_WINDOW
@@ -65,6 +65,37 @@ def panel_pages(panel, datasets=DATASETS):
              truth=Path(jobs[row["id"]]["truth"]).read_bytes())
         for row in images
     ])
+
+
+def control_pages(out):
+    """Generated blanks and sparse text, independent of the owner draw's word threshold."""
+    images = out / "control-images"
+    images.mkdir(parents=True, exist_ok=True)
+    jobs = []
+    tones = (255, 240, 210)
+    for tone in tones:
+        for layout in ("plain", "ruled", "borders", "speckled"):
+            image = Image.new("L", (1000, 1400), tone)
+            draw = ImageDraw.Draw(image)
+            if layout == "ruled":
+                for y in range(140, 1300, 35):
+                    draw.line((100, y, 900, y), fill=tone - 28)
+            elif layout == "borders":
+                draw.rectangle((0, 0, 999, 1399), outline=50, width=20)
+            elif layout == "speckled":
+                for i in range(70):
+                    x, y = (i * 373) % 1000, (i * 179) % 1400
+                    draw.ellipse((x, y, x + 2, y + 3), fill=tone - 67)
+            for label, text in (("blank", ""), ("sparse", "Box 17")):
+                tile = image.copy()
+                if text:
+                    ImageDraw.Draw(tile).text((130, 110), text, fill=40, font=ImageFont.load_default(size=20))
+                key = f"{label}-{tone}-{layout}"
+                path = images / f"{key}.png"
+                tile.save(path)
+                jobs.append(dict(id=key, stratum="S0", group=label, sha256=P.digest(path.read_bytes()),
+                                 image=path, truth=text.encode()))
+    return jobs
 
 
 def summarize(rows):
@@ -154,7 +185,7 @@ def collect(args, jobs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("panel", choices=("owner96", "public895"))
+    parser.add_argument("panel", choices=("owner96", "public895", "controls"))
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--limit", type=int)
@@ -164,8 +195,10 @@ def main():
     args = parser.parse_args()
     if (args.limit is not None and args.limit < 1) or (args.minutes is not None and args.minutes <= 0):
         parser.error("limit and minutes must be positive")
-    jobs = panel_pages(args.panel, args.datasets)
     if args.audit_inputs:
+        if args.panel == "controls":
+            parser.error("controls are generated at collection time")
+        jobs = panel_pages(args.panel, args.datasets)
         if any(P.digest(job["image"].read_bytes()) != job["sha256"] for job in jobs):
             raise ValueError("image digest differs from frozen manifest")
         print(f"{args.panel}: {len(jobs)} images and references available")
@@ -173,6 +206,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     with (args.out / "run.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        jobs = control_pages(args.out) if args.panel == "controls" else panel_pages(args.panel, args.datasets)
         collect(args, jobs)
 
 

@@ -148,7 +148,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pack", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--datasets", type=Path, default=Path(os.environ.get("DRIVE_ROOT", "")) / "datasets")
+    parser.add_argument("--datasets", type=Path)
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--device", default="cuda", choices=("cuda", "mps", "cpu"))
     parser.add_argument("--validate", action="store_true")
@@ -157,7 +157,9 @@ def main():
     panel = config["panel"]
     if panel not in ("truth99", "public895") or not 0 < config["seconds"] <= 45 * 60:
         raise ValueError("invalid panel or slice duration")
-    root = args.datasets / panel
+    packed = args.pack / "datasets"
+    datasets = args.datasets or (packed if packed.is_dir() else Path(os.environ.get("DRIVE_ROOT", "")) / "datasets")
+    root = datasets / panel
     jobs = read_jobs(root / f"{panel}.jsonl", panel)
     if args.validate:
         for row in jobs:

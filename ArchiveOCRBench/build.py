@@ -62,7 +62,7 @@ HYDROGEN_ROUTES = {"gemini4-hydrogen", "gemini4-hydrogen-app"}  # read after the
 LATE_MAC_ROUTES = {"xiaomi-ocr-0-bf16", "paddleocr-vl1.6-bf16", "granite-docling-258m-mlx", "apple-fm-27",
                    "indra-tiny",  # W46.p26-indra-tiny-parity-and-bench-reg / W52.proc-local-indra-tiny-baseline
                    "hunyuanocr-1.5-bf16", "fastvlm-0.5b-bf16",  # these two: W46.licence-freed-sweep
-                   "gemma3-12b-mlx4"}  # W46.ocr-gemma3-12b
+                   "gemma3-12b-mlx4", "minicpm-ocr-1.0-mlx-bf16"}
 MAC_MD = RESULTS / "ocr-mac-local.md"
 MAC_CSV = RESULTS / "ocr-mac-local-groups.csv"
 FOUNDATION = RESULTS / "r1-foundation.json"  # W46.r1-foundation: fm_foundation.py report, Apple's on-device model
@@ -3897,6 +3897,7 @@ def main():
     ranking = headline(routes, family_rerun, printed_pilot, cache=cache)
     cache.save()
     refreshed = {r["id"] for r in ranking["rows"] if r.get("word_f1") is not None}
+    refreshed.update(rid for rid, spec in own["routes"].items() if spec.get("owner_truth_date") == "2026-12-05")
     if fm96 and fm96.get("word_f1") is not None:
         refreshed.add("apple-fm-27")
     if indra_row and indra_row["owner96"].get("word_f1") is not None:
