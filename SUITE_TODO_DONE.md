@@ -25051,3 +25051,5 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 
 - [x] **W52.bench-lang-script-expand-20261221-n106-n107 — Prepare the Latvian and Irish print comparisons** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Staged two local packs and verified 60 frozen image and reference pairs. [Slice record](execution-plans/items/W52.bench-expand-slices/20261221-w52-bench-lang-script-expand-n106-n107.md). GPU pilots and scores are pending.
   <!-- /W52.bench-lang-script-expand-20261221-n106-n107 -->
+
+- 2026-12-21 — **W52.bench-expand-strata-europe-diaspora** slice staged 40 Finnish legal manuscript pages from the 1640s with a named scholarly transcription. Overlap verification, freezing and scoring remain pending. [Source and verification record](execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-europe-diaspora-n108-finnish-aitolahti.md).
