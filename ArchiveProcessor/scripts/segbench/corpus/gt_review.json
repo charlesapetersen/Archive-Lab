@@ -174,9 +174,10 @@
     "src_si.py": "9cad3ae5f015274a20d4ef7092c80769175de3a7679ce300beee6f6a58dfd8f1",
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "l69_fr_cremma19.py": "7b9ca759beaf61b645e8855c123dd5e7ce7989c9bcb649eafe241a6d3d951e10"
   },
-  "readme_sha256": "a772e34b18732682952a85a9d303cae2a7cbb0eba65c155309c8714b3f446d69",
+  "readme_sha256": "6b6a8b3c6ff3c068422b7f788c1c1ec4398ea44e5580fd1af3ae65f3018a8e22",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1539,6 +1540,14 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "L69": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "CREMMA / HTR-United / École nationale des chartes (HTR-United/CREMMA-MSS-19 @ d8f466de72561cd989f957d75a6743c5d8f0a262)",
+      "review_evidence": "Twenty-four clean 19c French cursive manuscript pages (18,117 chars; 6 non-canonical collections: Louise Michel trial archive, Boudreau-Tessier, Soeur Marie, Veuillot, Renée Vivien, Louise Trudelle; canonical Sand/Verne/Zola folders excluded). Produced in eScriptorium + Kraken by 4 transcribers (Davoury, Doat, Faure, Humeau) with independent quality control by Thibault Clérice and Alix Chagué (CC BY 4.0). Original archival JPEG bytes preserved untouched; strictly MainZone and MarginTextZone (MainZone before MarginTextZone) extracted from SegmOnto ALTO-XML, NFC-normalized (excluding NumberingZone, StampZone, StampZone:curatorial, QuireMarksZone, GraphicZone). 0 editorial brackets/angle brackets/underscores/superscript carets, 0 PUA, 0 Latin Extended-D, 0 control chars; exact image-to-XML pixel dimensions on 24/24 pages. Visual spot-checks on louise-michel-img142, veuillot-f204 (1 minor upstream typo: 'fut écrire' for 'fut écrite'), trudelle-01R_P1S8P1_003 (minor typos: 'partoout', missing 'à'), and rviven-f28 confirmed authentic legible cursive matching GT. Full pinned CHURRO-DS cbeaba69 audit (l69-fr-cremma19-churro-audit.json, pre-finalization draw_digest 4287a647...; identical image/text bytes; 107 shards / 99,491 rows, 18,275 French records, peak RSS 3,254.53 MB, --require-heldout-perceptual): 67 metadata cremma-mss-19/* hits and 23/24 exact image_byte_sha256 hits in train-00054-of-00101, 0 passage hits, 0/276 intra-draw matches (0 borderline), 0 manifest duplicates, 0/56,160 held-out dev/test perceptual matches (1 borderline). Exclude CHURRO-3B and any CHURRO-DS-trained or CREMMA-MSS-19-trained models.",
+      "sha256": "34f20019adc26abec07f0b736520c03f2ec13deb4e6f6fee6441b16d51735097",
       "url_field": "reference_url"
     }
   }
