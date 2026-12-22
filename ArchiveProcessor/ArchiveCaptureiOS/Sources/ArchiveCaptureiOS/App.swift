@@ -4,6 +4,12 @@ import SwiftUI
 /// documents and streams them to the Mac (which does OCR + tagging); it holds no API keys.
 @main
 struct ArchiveCaptureiOSApp: App {
+    init() {
+        #if canImport(MetricKit) && os(iOS)
+        CaptureMetricKitSubscriber.shared.start()
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup { ContentView() }
     }

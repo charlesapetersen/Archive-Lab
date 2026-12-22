@@ -36,8 +36,20 @@ struct MacClient {
         return req
     }
 
+    private var transportLabel: String { endpoint.isCable ? "cable" : "wifi" }
+
     private static func isSuccess(_ resp: URLResponse?) -> Bool {
         (resp as? HTTPURLResponse).map { (200..<300).contains($0.statusCode) } ?? false
+    }
+
+    private func logFailure(_ op: String, response: URLResponse?) {
+        let code = (response as? HTTPURLResponse)?.statusCode ?? -1
+        CaptureLog.warning(.transport, "\(transportLabel) \(op) failed (HTTP \(code))")
+    }
+
+    private func logError(_ op: String, error: Error) {
+        let ns = error as NSError
+        CaptureLog.warning(.transport, "\(transportLabel) \(op) error (\(ns.domain) code \(ns.code))")
     }
 
     func ping() async -> Bool {
@@ -54,7 +66,11 @@ struct MacClient {
             let (_, resp) = try await session.data(for: req)
             guard let http = resp as? HTTPURLResponse else { return .refused }
             if (200..<300).contains(http.statusCode) { return .ok }
-            if http.statusCode == 401 { return .unauthorized }
+            if http.statusCode == 401 {
+                CaptureLog.warning(.transport, "\(transportLabel) /ping unauthorized (HTTP 401)")
+                return .unauthorized
+            }
+            CaptureLog.warning(.transport, "\(transportLabel) /ping refused (HTTP \(http.statusCode))")
             return .refused
         } catch {
             // A thrown URLError (timedOut / cannotConnectToHost / networkConnectionLost / no route) means
@@ -62,6 +78,7 @@ struct MacClient {
             // iOS can't reliably split "refused" from "unreachable" (a refused TCP connection also surfaces
             // as cannotConnectToHost), so we report unreachable, whose guidance also covers "start Live
             // Capture". `refused` is reserved for a reached-but-non-happy HTTP response.
+            logError("/ping", error: error)
             return .unreachable
         }
     }
@@ -84,14 +101,28 @@ struct MacClient {
         }
         if let y = year { req.setValue(String(y), forHTTPHeaderField: "X-Year") }
         if let m = month { req.setValue(String(m), forHTTPHeaderField: "X-Month") }
-        do { let (_, resp) = try await session.upload(for: req, from: jpeg); return Self.isSuccess(resp) }
-        catch { return false }
+        do {
+            let (_, resp) = try await session.upload(for: req, from: jpeg)
+            if Self.isSuccess(resp) { return true }
+            logFailure("/photo group=\(group) seq=\(seq)", response: resp)
+            return false
+        } catch {
+            logError("/photo group=\(group) seq=\(seq)", error: error)
+            return false
+        }
     }
 
     func sessionComplete() async -> Bool {
         guard let req = makeRequest("/session/complete", method: "POST") else { return false }
-        do { let (_, resp) = try await session.upload(for: req, from: Data()); return Self.isSuccess(resp) }
-        catch { return false }
+        do {
+            let (_, resp) = try await session.upload(for: req, from: Data())
+            if Self.isSuccess(resp) { return true }
+            logFailure("/session/complete", response: resp)
+            return false
+        } catch {
+            logError("/session/complete", error: error)
+            return false
+        }
     }
 
     /// End of a document segment: its pages already streamed in via `postPhoto`; this tells the Mac the
@@ -105,8 +136,15 @@ struct MacClient {
         if let y = year { req.setValue(String(y), forHTTPHeaderField: "X-Year") }
         if let m = month { req.setValue(String(m), forHTTPHeaderField: "X-Month") }
         if let s = seqs, !s.isEmpty { req.setValue(s, forHTTPHeaderField: "X-Seqs") }
-        do { let (_, resp) = try await session.upload(for: req, from: Data()); return Self.isSuccess(resp) }
-        catch { return false }
+        do {
+            let (_, resp) = try await session.upload(for: req, from: Data())
+            if Self.isSuccess(resp) { return true }
+            logFailure("/segment/complete group=\(group)", response: resp)
+            return false
+        } catch {
+            logError("/segment/complete group=\(group)", error: error)
+            return false
+        }
     }
 
     /// Best-effort notice that the phone is re-pairing, so the Mac re-shows the pairing QR instead of

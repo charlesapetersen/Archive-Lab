@@ -49,32 +49,54 @@ struct DriveRelayTransport: SegmentTransport {
         let repl = (replaces?.isEmpty == false) ? replaces : nil
         let fp = RelayObjectFormat.fingerprint(type: type, quality: quality, year: yearS, month: monthS, replaces: repl)
         let deadline = Date().addingTimeInterval(receiptWaitTimeout)
-        var folder: String?, wroteForEpoch: String?
+        var folder: String?, resolvedEpoch: String?, wroteForEpoch: String?
         repeat {
             if folder == nil { folder = folderId() }                       // resolve once (Mac's folder)
             guard let f = folder else { try? await Task.sleep(nanoseconds: 1_000_000_000); continue }  // Mac relay not up
             guard let e = epoch(f) else { try? await Task.sleep(nanoseconds: 1_000_000_000); continue } // re-read each iteration (epoch may change on Mac restart)
+            resolvedEpoch = e
             if validReceipt(f, group: group, seq: seq, epoch: e, fp: fp) { return true }                // receipt-first
             if wroteForEpoch != e {                                         // write-once per epoch (re-write if epoch changes)
-                try? upsert(f, RelayObjectFormat.jpegName(group: group, seq: seq), jpeg, "image/jpeg")
-                try? upsert(f, RelayObjectFormat.sidecarName(group: group, seq: seq),
-                       RelayObjectFormat.encodeSidecar(token: token, epoch: e, group: group, seq: seq, type: type,
-                           quality: quality, year: yearS, month: monthS, replaces: repl, device: device), "application/json")
+                do {
+                    try upsert(f, RelayObjectFormat.jpegName(group: group, seq: seq), jpeg, "image/jpeg")
+                } catch {
+                    let ns = error as NSError
+                    CaptureLog.warning(.transport, "cloud postPhoto jpeg upsert error group=\(group) seq=\(seq) (\(ns.domain) code \(ns.code))")
+                }
+                do {
+                    try upsert(f, RelayObjectFormat.sidecarName(group: group, seq: seq),
+                           RelayObjectFormat.encodeSidecar(token: token, epoch: e, group: group, seq: seq, type: type,
+                               quality: quality, year: yearS, month: monthS, replaces: repl, device: device), "application/json")
+                } catch {
+                    let ns = error as NSError
+                    CaptureLog.warning(.transport, "cloud postPhoto sidecar upsert error group=\(group) seq=\(seq) (\(ns.domain) code \(ns.code))")
+                }
                 wroteForEpoch = e
             }
             try? await Task.sleep(nanoseconds: UInt64(receiptPollInterval * 1_000_000_000))
         } while Date() < deadline && !Task.isCancelled   // Clear cancels: stop polling (the sleep returns at once)
+        if !Task.isCancelled {
+            let stage = folder == nil ? "no-folder" : (resolvedEpoch == nil ? "no-epoch" : "receipt-timeout")
+            CaptureLog.warning(.transport, "cloud postPhoto timed out group=\(group) seq=\(seq) stage=\(stage)")
+        }
         return false   // timeout → .failed → auto-retry re-enters (re-resolves epoch); local copy retained
     }
 
     func segmentComplete(group: String, quality: String?, year: Int?, month: Int?, seqs: String?) async -> Bool {
-        guard let f = folderId(), let e = epoch(f) else { return false }
+        guard let f = folderId(), let e = epoch(f) else {
+            CaptureLog.warning(.transport, "cloud segmentComplete skipped group=\(group) (folder or epoch unavailable)")
+            return false
+        }
         do {
             try upsert(f, RelayObjectFormat.segmentName(group: group),
                    RelayObjectFormat.encodeSegment(token: token, epoch: e, group: group,
                        quality: quality, year: year.map(String.init), month: month.map(String.init), seqs: seqs), "application/json")
             return true
-        } catch { return false }
+        } catch {
+            let ns = error as NSError
+            CaptureLog.warning(.transport, "cloud segmentComplete error group=\(group) (\(ns.domain) code \(ns.code))")
+            return false
+        }
     }
     func sessionComplete() async -> Bool {
         guard let f = folderId(), let e = epoch(f) else { return false }

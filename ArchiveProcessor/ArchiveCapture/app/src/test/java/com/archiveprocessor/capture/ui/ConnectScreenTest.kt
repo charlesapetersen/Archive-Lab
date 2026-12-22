@@ -61,6 +61,7 @@ class ConnectScreenTest {
         compose.onNodeWithText("Wired with USB debugging").assertIsDisplayed()
         compose.onNodeWithText("Wi-Fi (same network)").assertIsDisplayed()
         compose.onNodeWithText("Cloud (Google Drive)").assertIsDisplayed()
+        compose.onNodeWithText("Export logs").assertIsDisplayed()
     }
 
     @Test

@@ -16,6 +16,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.core.view.WindowCompat
 import com.archiveprocessor.capture.capture.CaptureViewModel
+import com.archiveprocessor.capture.data.CaptureLog
 import com.archiveprocessor.capture.net.DriveClient
 import com.archiveprocessor.capture.net.MacEndpoint
 import com.archiveprocessor.capture.net.OkHttpExecuting
@@ -47,6 +48,7 @@ class MainActivity : ComponentActivity() {
         // ConnectScreen is kept inside the safe area below so its title/QR don't slide under the bars.
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        CaptureLog.init(this)
         if (BuildConfig.DEBUG && Build.HARDWARE == "ranchu") {
             intent.getIntExtra("scratchDrivePort", 0).takeIf { it in 1025..65535 }?.let { port ->
                 val http = OkHttpExecuting()

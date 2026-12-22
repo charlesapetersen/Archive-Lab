@@ -72,6 +72,9 @@ final class CaptureViewModel: ObservableObject {
     @Published private(set) var connectPhase: ConnectPhase = .idle   // drives the pairing screen (P1)
     /// The cable relay's state (W40.i-usb-app): the Connect screen pre-selects Cable while a tunnel is open.
     @Published private(set) var cableStatus = USBRelay.Status()
+    @Published var exportedLogURL: URL?
+    @Published var logExportError: String?
+    private var isExportingLogs = false
 
     // Document segments the operator has ended whose segment-complete signal the Mac hasn't acked yet live in
     // `queue.endedSegments`, PERSISTED so an app-kill between End segment and the ack can't strand the document
@@ -190,8 +193,12 @@ final class CaptureViewModel: ObservableObject {
         case .ok:
             pair(ep, status: "Connected over the cable")
             return
-        case .unauthorized: connectPhase = .unauthorized(host: "", port: 0)
-        case .unreachable, .refused: connectPhase = .cableUnreachable
+        case .unauthorized:
+            CaptureLog.warning(.pairing, "cable pairing failed: unauthorized")
+            connectPhase = .unauthorized(host: "", port: 0)
+        case .unreachable, .refused:
+            CaptureLog.warning(.pairing, "cable pairing failed: unreachable")
+            connectPhase = .cableUnreachable
         }
         // Not paired: the relay holds no token, as before the attempt (the Connect screen shows only when unpaired).
         USBRelay.shared.setToken(endpoint?.isCable == true ? endpoint?.token : nil)
@@ -200,7 +207,10 @@ final class CaptureViewModel: ObservableObject {
     /// The app is back from the background: a suspended app's sockets are defunct and never say so, so the relay
     /// tears down and listens again (REFERENCE.md §Live Capture, USB local relay). Not on a return from `.inactive`, which suspends nothing and
     /// would only cut a request in flight.
-    func returnedFromBackground() { USBRelay.shared.restart() }
+    func returnedFromBackground() {
+        CaptureLog.info(.transport, "returned from background; restarting cable relay")
+        USBRelay.shared.restart()
+    }
 
     /// Wi-Fi only: preflight the endpoint with a short-timeout reachability probe, then pair on success or name
     /// the cause on failure. Sets `.connecting` first so the UI shows "connecting to <ip>:<port>…" immediately.
@@ -211,9 +221,15 @@ final class CaptureViewModel: ObservableObject {
         switch await MacClient(endpoint: ep).reachability() {
         case .ok:
             pair(ep, status: "")
-        case .unreachable:  connectPhase = .unreachable(host: ep.host, port: ep.port)
-        case .refused:      connectPhase = .refused(host: ep.host, port: ep.port)
-        case .unauthorized: connectPhase = .unauthorized(host: ep.host, port: ep.port)
+        case .unreachable:
+            CaptureLog.warning(.pairing, "wifi pairing failed: unreachable (port=\(ep.port))")
+            connectPhase = .unreachable(host: ep.host, port: ep.port)
+        case .refused:
+            CaptureLog.warning(.pairing, "wifi pairing failed: refused (port=\(ep.port))")
+            connectPhase = .refused(host: ep.host, port: ep.port)
+        case .unauthorized:
+            CaptureLog.warning(.pairing, "wifi pairing failed: unauthorized (port=\(ep.port))")
+            connectPhase = .unauthorized(host: ep.host, port: ep.port)
         }
     }
 
@@ -241,7 +257,11 @@ final class CaptureViewModel: ObservableObject {
         if !driveAuth.isSignedIn {
             connectPhase = .signingIn
             let r = await driveAuth.signIn(loginHint: ep.account)
-            guard r.success else { connectPhase = .cloudFailed(r.error ?? "Google sign-in failed"); return }
+            guard r.success else {
+                CaptureLog.warning(.pairing, "cloud sign-in failed")
+                connectPhase = .cloudFailed(r.error ?? "Google sign-in failed")
+                return
+            }
         }
         pair(ep, status: "Cloud relay ready — uploading to Google Drive")
     }
@@ -255,6 +275,8 @@ final class CaptureViewModel: ObservableObject {
 
     /// Make `ep` the pairing: the Mac paired before owns nothing from here on.
     private func pair(_ ep: MacEndpoint, status: String) {
+        let mode = ep.isCloud ? "cloud" : (ep.isCable ? "cable" : "wifi")
+        CaptureLog.info(.pairing, "paired mode=\(mode) queued=\(queue.items.count) ended=\(queue.endedSegments.count)")
         retirePreviousPairing()
         endpoint = ep
         client = Self.makeTransport(endpoint: ep, driveAuth: driveAuth)
@@ -266,6 +288,7 @@ final class CaptureViewModel: ObservableObject {
     }
 
     func disconnect() {
+        CaptureLog.info(.pairing, "disconnect requested queued=\(queue.items.count) ended=\(queue.endedSegments.count)")
         // Best-effort: tell the Mac we're re-pairing so it re-shows the QR (there's no persistent
         // connection for it to notice the drop). Fire before clearing the client; ignore failure.
         let c = client
@@ -314,6 +337,7 @@ final class CaptureViewModel: ObservableObject {
         if (try? data.write(to: primary, options: .atomic)) != nil { return primary }
         try? FileManager.default.createDirectory(at: sessionDir, withIntermediateDirectories: true)
         if (try? data.write(to: primary, options: .atomic)) != nil { return primary }
+        CaptureLog.error(.capture, "failed to persist captured JPEG (\(data.count) bytes)")
         captureError = "Couldn't save the last photo (is storage full?). It was NOT captured — free up space and retake it before moving the document."
         return nil
     }
@@ -326,9 +350,11 @@ final class CaptureViewModel: ObservableObject {
         case .stale:
             return
         case .missed(let message):
+            CaptureLog.warning(.capture, "missed camera capture")
             captureError = message
         case .photo(let jpeg):
             guard let url = persistCapturedJPEG(jpeg) else { return }
+            CaptureLog.info(.capture, "captured type=\(request.type.rawValue) bytes=\(jpeg.count)")
             if request.type == .document {
                 addDocumentPhoto(url)
             } else {
@@ -509,6 +535,7 @@ final class CaptureViewModel: ObservableObject {
         trySendSegmentComplete(group: gid)   // sends now iff all pages already uploaded; else deferred to upload/retry
         sendStatusReport()   // replace any queued zero and keep Finish waiting even if every photo already arrived
         // Confirm the segment ended on the phone.
+        CaptureLog.info(.capture, "segment ended group=\(gid) pages=\(pages) toUpload=\(end.toUpload.count) confirmed=\(end.confirmed.count)")
         statusMessage = "Segment ended · \(pages) page\(pages == 1 ? "" : "s")"
         if pages > 0 { flash("Segment → Mac · \(pages) page\(pages == 1 ? "" : "s")") }
     }
@@ -542,8 +569,11 @@ final class CaptureViewModel: ObservableObject {
             // Nothing if Clear took the session while this ran; an ack from a Mac since unpaired from must not drop
             // the segment either, since the Mac paired now never heard of it.
             if queue.ackForReply(ok: ok, generation: generation, pairing: pairing) == .confirm {
+                CaptureLog.info(.transport, "segment complete acked group=\(group) attempts=\(attempt)")
                 queue.acknowledgeSegment(group); persist()
                 sendStatusReport()
+            } else if !ok && !Task.isCancelled {
+                CaptureLog.warning(.transport, "segment complete failed group=\(group) attempts=\(attempt)")
             }
         }
     }
@@ -672,6 +702,7 @@ final class CaptureViewModel: ObservableObject {
                         resend = true
                     }
                 } else {
+                    CaptureLog.info(.transport, "photo uploaded group=\(item.groupId) seq=\(item.seq) type=\(item.type.rawValue)")
                     setState(item.id, .uploaded)
                     // Confirmed durably on the Mac → drop it from the phone shortly after (lets the strip
                     // animate it out), so photos transfer in segments instead of piling up.
@@ -682,6 +713,7 @@ final class CaptureViewModel: ObservableObject {
                     else { trySendSegmentComplete(group: item.groupId) }
                 }
             } else {
+                CaptureLog.warning(.transport, "photo upload failed group=\(item.groupId) seq=\(item.seq) type=\(item.type.rawValue)")
                 setState(item.id, .failed)
             }
             statusMessage = queue.uploadSummary
@@ -801,6 +833,7 @@ final class CaptureViewModel: ObservableObject {
     /// it to the Mac, under the cleared session's group, as it could before; the Mac's Finish closes that group.
     func clearSession() {
         let removed = queue.clear()
+        CaptureLog.info(.session, "cleared session removed=\(removed.count)")
         uploadTasks.values.forEach { $0.cancel() }
         segmentTasks.values.forEach { $0.cancel() }
         waitingUploadIds.removeAll()
@@ -853,6 +886,9 @@ final class CaptureViewModel: ObservableObject {
             }
             if !restored.missing.isEmpty || !restored.dropped.isEmpty || clearedChanged { persist() }
             if !items.isEmpty { statusMessage = "Restored \(items.count) photo(s) from last session" }
+            if !items.isEmpty || !restored.missing.isEmpty || !restored.dropped.isEmpty {
+                CaptureLog.info(.session, "restored items=\(items.count) dropped=\(restored.dropped.count) missing=\(restored.missing.count) stale=\(manifestWasStale)")
+            }
             restoreWarning = CaptureQueue.restoreMissingWarning(for: restored.missing)
         }
         // Self-heal orphans: photos on disk the session doesn't list (a crash between writing a photo and saving the
@@ -864,6 +900,7 @@ final class CaptureViewModel: ObservableObject {
         if held { queue.skipSeqsAfterStaleRestore() }
         let adopted = queue.adoptOrphans(onDisk, known: dropped, manifestStale: held)
         if !adopted.isEmpty {
+            CaptureLog.warning(.session, "adopted orphans count=\(adopted.count) held=\(held) unreadable=\(loaded.unreadable)")
             statusMessage = held
                 ? "Recovered \(adopted.count) photo(s) whose box/folder wasn't saved — tap Review to tag and send."
                 : "Recovered \(adopted.count) untracked photo(s)"
@@ -939,7 +976,14 @@ final class CaptureViewModel: ObservableObject {
                             pendingClearedFileNames.removeAll { removedNow.contains($0) }
                         }
                         let failed = saved == nil || !pendingClearedFileNames.isEmpty
-                        if sessionNotSaved != failed { sessionNotSaved = failed }
+                        if sessionNotSaved != failed {
+                            sessionNotSaved = failed
+                            if failed {
+                                CaptureLog.error(.session, "session save failed remainingCleared=\(pendingClearedFileNames.count)")
+                            } else {
+                                CaptureLog.info(.session, "session save recovered")
+                            }
+                        }
                         if let saved { resumeSavedWork(saved) }
                     }
                 case .clear:
@@ -968,6 +1012,41 @@ final class CaptureViewModel: ObservableObject {
                     }
                 }
             }
+        }
+    }
+
+    /// Build and write a diagnostics log file off the main actor, then publish its URL for the iOS share sheet.
+    func exportLogs() {
+        guard !isExportingLogs && exportedLogURL == nil else { return }
+        isExportingLogs = true
+        let queueCount = queue.items.count
+        let failedCount = queue.failedItems.count
+        let endedCount = queue.endedSegments.count
+        let mode = endpoint.map { $0.isCloud ? "cloud" : ($0.isCable ? "cable" : "wifi") } ?? "unpaired"
+        CaptureLog.info(.diagnostics, "exporting diagnostics log mode=\(mode) queued=\(queueCount) failed=\(failedCount) ended=\(endedCount)")
+        Task {
+            defer { isExportingLogs = false }
+            let result = await Task.detached(priority: .userInitiated) {
+                Result { try CaptureLog.shared.writeExportFile() }
+            }.value
+            switch result {
+            case .success(let url):
+                exportedLogURL = url
+            case .failure(let error):
+                let ns = error as NSError
+                CaptureLog.error(.diagnostics, "diagnostics log export failed (\(ns.domain) code \(ns.code))")
+                logExportError = "Could not create diagnostics log file (error \(ns.code))."
+            }
+        }
+    }
+
+    func clearExportedLog() {
+        guard let url = exportedLogURL else { return }
+        exportedLogURL = nil
+        let parentDir = url.deletingLastPathComponent()
+        guard parentDir.lastPathComponent.hasPrefix("export-") else { return }
+        Task.detached(priority: .utility) {
+            try? FileManager.default.removeItem(at: parentDir)
         }
     }
 

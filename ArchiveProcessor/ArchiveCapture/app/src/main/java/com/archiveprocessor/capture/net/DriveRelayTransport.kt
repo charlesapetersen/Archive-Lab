@@ -1,5 +1,7 @@
 package com.archiveprocessor.capture.net
 
+import com.archiveprocessor.capture.data.CaptureLog
+import com.archiveprocessor.capture.data.CaptureLogCategory
 import org.json.JSONObject
 
 /**
@@ -73,22 +75,38 @@ class DriveRelayTransport(
             if (e == null) { Thread.sleep(1000); continue }               // no epoch yet
             if (validReceipt(f, group, seq, e, fp)) return true           // receipt-first
             if (wroteForEpoch != e) {                                     // write-once per epoch (re-write if epoch changes)
-                upsert(f, RelayObjectFormat.jpegName(group, seq), jpeg, "image/jpeg")
-                upsert(f, RelayObjectFormat.sidecarName(group, seq),
+                val jpegOk = upsert(f, RelayObjectFormat.jpegName(group, seq), jpeg, "image/jpeg")
+                val sidecarOk = upsert(f, RelayObjectFormat.sidecarName(group, seq),
                     RelayObjectFormat.encodeSidecar(token, e, group, seq, type, quality, yearS, monthS, repl, device), "application/json")
+                if (!jpegOk || !sidecarOk) {
+                    CaptureLog.warn(CaptureLogCategory.TRANSPORT, "cloud postPhoto upsert failed group=$group seq=$seq jpegOk=$jpegOk sidecarOk=$sidecarOk")
+                }
                 wroteForEpoch = e
             }
             Thread.sleep(receiptPollMs)
         } while (System.currentTimeMillis() < deadline)
+        val stage = when {
+            folder == null -> "no-folder"
+            wroteForEpoch == null -> "no-epoch"
+            else -> "receipt-timeout"
+        }
+        CaptureLog.warn(CaptureLogCategory.TRANSPORT, "cloud postPhoto timed out group=$group seq=$seq stage=$stage")
         return false   // timeout → item stays FAILED → auto-retry re-enters (re-resolves epoch); local copy retained
     }
 
     override fun segmentComplete(group: String, quality: String?, year: Int?, month: Int?, seqs: String?): Boolean {
-        val f = folderId() ?: return false; val e = epoch(f) ?: return false
+        val f = folderId()
+        val e = f?.let { epoch(it) }
+        if (f == null || e == null) {
+            CaptureLog.warn(CaptureLogCategory.TRANSPORT, "cloud segmentComplete skipped group=$group (folder or epoch unavailable)")
+            return false
+        }
         // The phone keeps this completion queued until Drive accepts the write. Photos have a separate
         // receipt check, so their delivery still depends on the Mac's confirmation.
-        return upsert(f, RelayObjectFormat.segmentName(group),
+        val ok = upsert(f, RelayObjectFormat.segmentName(group),
             RelayObjectFormat.encodeSegment(token, e, group, quality, year?.toString(), month?.toString(), seqs), "application/json")
+        if (!ok) CaptureLog.warn(CaptureLogCategory.TRANSPORT, "cloud segmentComplete upsert failed group=$group")
+        return ok
     }
 
     override fun sessionComplete(): Boolean {

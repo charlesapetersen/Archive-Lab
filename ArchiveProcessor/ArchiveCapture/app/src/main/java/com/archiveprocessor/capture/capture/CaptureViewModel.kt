@@ -1,12 +1,16 @@
 package com.archiveprocessor.capture.capture
 
 import android.app.Application
+import android.net.Uri
+import android.provider.DocumentsContract
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.archiveprocessor.capture.data.CaptureLog
+import com.archiveprocessor.capture.data.CaptureLogCategory
 import com.archiveprocessor.capture.data.PhoneBackup
 import com.archiveprocessor.capture.data.Prefs
 import com.archiveprocessor.capture.data.SessionStore
@@ -206,6 +210,7 @@ class CaptureViewModel internal constructor(
     private val statusChannel = Channel<StatusSnapshot>(Channel.CONFLATED)
 
     init {
+        CaptureLog.init(app)
         // W23.m8 — read this BEFORE anything can persist. [resumeUploads] below reaches setState → persist(),
         // and the first successful save of this process clears the flag; reading it any later is a race whose
         // loser re-adopts recovered pages as if their classification were known.
@@ -229,7 +234,12 @@ class CaptureViewModel internal constructor(
                             if (!isClearing) {
                                 val remainingSet = remainingCleared.toSet()
                                 snap.clearedFiles.forEach { if (it !in remainingSet) pendingClearedFiles.remove(it) }
-                                sessionNotSaved = !durable || pendingClearedFiles.isNotEmpty()
+                                val failed = !durable || pendingClearedFiles.isNotEmpty()
+                                if (sessionNotSaved != failed) {
+                                    sessionNotSaved = failed
+                                    if (failed) CaptureLog.error(CaptureLogCategory.SESSION, "session save failed remainingCleared=${pendingClearedFiles.size}")
+                                    else CaptureLog.info(CaptureLogCategory.SESSION, "session save recovered")
+                                }
                                 if (saved != null) resumeSavedWork(saved)
                             }
                         }
@@ -317,6 +327,9 @@ class CaptureViewModel internal constructor(
                 runCatching { i.file.delete() }; items.remove(i)
             }
             if (items.isNotEmpty()) statusMessage = "Restored ${items.size} photo(s) from last session"
+            if (items.isNotEmpty() || r.missing.isNotEmpty()) {
+                CaptureLog.info(CaptureLogCategory.SESSION, "restored items=${items.size} missing=${r.missing.size} stale=$manifestWasStale")
+            }
             // S-253 / S-286: name what is gone, distinguishing confirmed Mac copies from unconfirmed/never-sent pages.
             restoreWarning = restoreMissingWarning(r.missing)
             // Restore the sheet target independently of the active capture group. Review can open the
@@ -349,6 +362,7 @@ class CaptureViewModel internal constructor(
         val adopted = adoptOrphans(onDisk, knownPaths,
             firstId = nextId, firstSeq = seqCounter + 1, groupId = newGroupId(), needsReview = needsReview)
         if (adopted.isNotEmpty()) {
+            CaptureLog.warn(CaptureLogCategory.SESSION, "adopted orphans count=${adopted.size} held=$needsReview unreadable=${loaded.unreadable}")
             items.addAll(adopted)
             nextId += adopted.size
             seqCounter += adopted.size
@@ -487,6 +501,7 @@ class CaptureViewModel internal constructor(
                 if (usbConnected) {
                     val result = withContext(Dispatchers.IO) { transport.reachability() }
                     if (result == Reachability.OK) {
+                        CaptureLog.info(CaptureLogCategory.PAIRING, "paired mode=aoa queued=${items.size} ended=${endedSegments.size}")
                         retirePreviousPairing()
                         endpoint = wired
                         client = transport
@@ -496,6 +511,7 @@ class CaptureViewModel internal constructor(
                         onResult(true)
                         return@launch
                     }
+                    CaptureLog.warn(CaptureLogCategory.PAIRING, "aoa pairing failed: $result")
                     statusMessage = "Live Capture did not answer. Check the Mac and scan its current QR."
                     onResult(false)
                     return@launch
@@ -516,6 +532,7 @@ class CaptureViewModel internal constructor(
         usbPairJob = viewModelScope.launch {
             val r = withContext(Dispatchers.IO) { MacClient(ep).reachability() }
             if (r == com.archiveprocessor.capture.net.Reachability.OK) {
+                CaptureLog.info(CaptureLogCategory.PAIRING, "paired mode=${if (host == "127.0.0.1") "usb-debug" else "wifi"} queued=${items.size} ended=${endedSegments.size}")
                 retirePreviousPairing()   // W23.m1: the Mac we were paired with owns nothing from here on
                 endpoint = ep
                 client = transportFor(ep)
@@ -523,6 +540,7 @@ class CaptureViewModel internal constructor(
                 statusMessage = ""   // connection status is owned by the endpoint-bound header; don't duplicate it here (re-pair showed two lines)
                 resumeUploads()
             } else {
+                CaptureLog.warn(CaptureLogCategory.PAIRING, "pairing failed mode=${if (host == "127.0.0.1") "usb-debug" else "wifi"} result=$r port=$port")
                 // Name the cause + the fix, so the operator isn't left staring at a dead scanner.
                 statusMessage = when (r) {
                     com.archiveprocessor.capture.net.Reachability.UNREACHABLE ->
@@ -561,6 +579,7 @@ class CaptureViewModel internal constructor(
     fun connectCloud(ep: MacEndpoint, onResult: (Boolean) -> Unit) {
         cancelPairingAttempt()
         usbPairJob = viewModelScope.launch {
+            CaptureLog.info(CaptureLogCategory.PAIRING, "paired mode=cloud queued=${items.size} ended=${endedSegments.size}")
             retirePreviousPairing()   // W23.m1: the Mac we were paired with owns nothing from here on
             endpoint = ep
             client = transportFor(ep)
@@ -572,6 +591,7 @@ class CaptureViewModel internal constructor(
     }
 
     fun disconnect() {
+        CaptureLog.info(CaptureLogCategory.PAIRING, "disconnect requested queued=${items.size} ended=${endedSegments.size}")
         // Best-effort: tell the Mac we're re-pairing so it re-shows the QR (there's no persistent
         // connection for it to notice the drop). Fire before clearing the client; ignore failure.
         val old = endpoint
@@ -622,11 +642,14 @@ class CaptureViewModel internal constructor(
         }
         if (request.type == GroupType.DOCUMENT) pendingDocumentCaptures--
         if (error != null) {
+            CaptureLog.warn(CaptureLogCategory.CAPTURE, "missed camera capture")
             runCatching { file.delete() }
             captureError = error
         } else if (request.type == GroupType.DOCUMENT) {
+            CaptureLog.info(CaptureLogCategory.CAPTURE, "captured type=document bytes=${file.length()}")
             addDocumentPhoto(file)
         } else {
+            CaptureLog.info(CaptureLogCategory.CAPTURE, "captured type=${request.type.wire} bytes=${file.length()}")
             captureMarker(file, request.type)
         }
     }
@@ -1005,6 +1028,7 @@ class CaptureViewModel internal constructor(
         // never silent. This changes NOTHING about what End segment sends to the Mac (the completion signal
         // + tags above are untouched).
         statusMessage = "Segment ended · $pages page${if (pages == 1) "" else "s"}"
+        CaptureLog.info(CaptureLogCategory.CAPTURE, "segment ended group=$gid pages=$pages toUpload=${toUpload.size}")
         if (pages > 0) flash("Segment → Mac · $pages page${if (pages == 1) "" else "s"}")
     }
 
@@ -1037,9 +1061,12 @@ class CaptureViewModel internal constructor(
                 // ack from a Mac we have since unpaired from must NOT drop the segment — the Mac paired now
                 // has never heard of it, and only [endedSegments] would still make it deliver.
                 if (sendAck(ok, pairing.isCurrent(token)) == SendAck.CONFIRM) {
+                    CaptureLog.info(CaptureLogCategory.TRANSPORT, "segment complete acked group=$group attempts=$attempt")
                     endedSegments.remove(group)
                     persist()
                     sendStatusReport()
+                } else if (!ok) {
+                    CaptureLog.warn(CaptureLogCategory.TRANSPORT, "segment complete failed group=$group attempts=$attempt")
                 }
             } finally {
                 inFlightSegments.release(group, token)
@@ -1132,6 +1159,7 @@ class CaptureViewModel internal constructor(
                 if (sendAck(ok, pairing.isCurrent(token)) == SendAck.REQUEUE_STALE) return@launch
                 setState(item.id, if (ok) UploadState.UPLOADED else UploadState.FAILED)
                 if (ok) {
+                    CaptureLog.info(CaptureLogCategory.TRANSPORT, "photo uploaded group=${item.groupId} seq=${item.seq} type=${item.type.wire}")
                     sentCount += 1
                     // A field changed while this upload was in flight (per-page Q3 / reclassify): the bytes
                     // just sent are stale. Re-send with the CURRENT fields instead of confirming — do NOT
@@ -1159,6 +1187,8 @@ class CaptureViewModel internal constructor(
                         if (replaces != null) resendEndedSegments()
                         else trySendSegmentComplete(item.groupId)
                     }
+                } else {
+                    CaptureLog.warn(CaptureLogCategory.TRANSPORT, "photo upload failed group=${item.groupId} seq=${item.seq} type=${item.type.wire}")
                 }
                 statusMessage = uploadSummary()
                 sendStatusReport()   // reflect the new un-sent count promptly (this upload just settled)
@@ -1222,6 +1252,7 @@ class CaptureViewModel internal constructor(
     /** Delete every captured photo (files + persisted session) and start a clean session. */
     fun clearSession() {
         if (isClearing) return
+        CaptureLog.info(CaptureLogCategory.SESSION, "cleared session removed=${items.size}")
         sessionGeneration += 1
         isClearing = true
         pendingDocumentCaptures = 0
@@ -1249,6 +1280,50 @@ class CaptureViewModel internal constructor(
         // The conflated writer cannot lose this barrier: persist() is gated by isClearing until Clear
         // completes, and old upload callbacks are cancelled/joined inside the same ordered operation.
         storeChannel.trySend(StoreOperation.Clear(filesToDelete, sessionJobsToJoin, emptySnapshot))
+    }
+
+    /** Write recent capture, transport, and crash diagnostics to a user-chosen document URI (no photos or document text). */
+    fun exportLogsTo(uri: Uri, onResult: ((Boolean, String) -> Unit)? = null) {
+        val app = getApplication<Application>()
+        val mode = endpoint?.let {
+            when {
+                it.isCloud -> "cloud"
+                it.isAoa -> "aoa"
+                it.host == "127.0.0.1" -> "usb-debug"
+                else -> "wifi"
+            }
+        } ?: "unpaired"
+        val failedCount = items.count { it.state == UploadState.FAILED }
+        CaptureLog.info(
+            CaptureLogCategory.DIAGNOSTICS,
+            "exporting diagnostics log mode=$mode queued=${items.size} failed=$failedCount ended=${endedSegments.size}"
+        )
+        viewModelScope.launch {
+            val outcome = withContext(Dispatchers.IO) {
+                runCatching {
+                    val payload = CaptureLog.collectRecentLogs(app).toByteArray(Charsets.UTF_8)
+                    val stream = app.contentResolver.openOutputStream(uri)
+                        ?: error("Could not open destination file")
+                    stream.use { out ->
+                        out.write(payload)
+                        out.flush()
+                    }
+                }.onFailure {
+                    runCatching { DocumentsContract.deleteDocument(app.contentResolver, uri) }
+                }
+            }
+            if (outcome.isSuccess) {
+                val msg = "Saved diagnostics log"
+                statusMessage = msg
+                onResult?.invoke(true, msg)
+            } else {
+                val errType = outcome.exceptionOrNull()?.javaClass?.simpleName ?: "UnknownError"
+                CaptureLog.error(CaptureLogCategory.DIAGNOSTICS, "diagnostics log export failed ($errType)")
+                val msg = "Could not export logs ($errType)"
+                statusMessage = msg
+                onResult?.invoke(false, msg)
+            }
+        }
     }
 
     private fun setState(id: Long, state: UploadState) {

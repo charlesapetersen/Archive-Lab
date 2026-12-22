@@ -37,7 +37,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
@@ -70,6 +73,7 @@ import com.archiveprocessor.capture.capture.CaptureViewModel
 import com.archiveprocessor.capture.capture.CapturedItem
 import com.archiveprocessor.capture.capture.GroupType
 import com.archiveprocessor.capture.capture.UploadState
+import com.archiveprocessor.capture.data.CaptureDiagnosticsInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -121,6 +125,10 @@ fun CaptureScreen(vm: CaptureViewModel) {
 
     var showClearConfirm by remember { mutableStateOf(false) }
     var showRepairConfirm by remember { mutableStateOf(false) }
+    var showMoreMenu by remember { mutableStateOf(false) }
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        if (uri != null) vm.exportLogsTo(uri)
+    }
 
     // NOTE: system-bar icon contrast is set centrally in MainActivity (light icons whenever the capture
     // screen — which is always black — is up), so there is no per-screen status-bar override to fight.
@@ -181,6 +189,23 @@ fun CaptureScreen(vm: CaptureViewModel) {
                     onClick = { showRepairConfirm = true },
                     modifier = Modifier.semantics { contentDescription = "Re-pair with a Mac" }
                 ) { Text("Re-pair", color = Color.White) }
+                Box {
+                    IconButton(
+                        onClick = { showMoreMenu = true },
+                        modifier = Modifier.semantics { contentDescription = "More options" }
+                    ) {
+                        Text("⋮", color = Color.White, style = MaterialTheme.typography.titleMedium)
+                    }
+                    DropdownMenu(expanded = showMoreMenu, onDismissRequest = { showMoreMenu = false }) {
+                        DropdownMenuItem(
+                            text = { Text("Export logs") },
+                            onClick = {
+                                showMoreMenu = false
+                                exportLauncher.launch(CaptureDiagnosticsInfo.exportFileName())
+                            }
+                        )
+                    }
+                }
             }
 
             if (vm.endpoint?.isAoa == true && !vm.usbConnected) {

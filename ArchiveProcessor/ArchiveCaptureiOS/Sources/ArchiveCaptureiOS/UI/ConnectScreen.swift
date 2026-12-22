@@ -52,11 +52,32 @@ struct ConnectScreen: View {
             }
 
             Spacer()
+
+            Button("Export Logs…") { vm.exportLogs() }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .padding(.bottom, 12)
         }
         // A tunnel open into the app means a Mac is on the cable: pick Cable for the operator, until they choose.
         // Before pairing the tunnel is unverified, so this only picks a default and grants nothing.
         .onAppear { preselectCable(vm.cableStatus.tunnelOpen) }
         .onChange(of: vm.cableStatus.tunnelOpen) { _, open in preselectCable(open) }
+        .sheet(isPresented: Binding(
+            get: { vm.exportedLogURL != nil },
+            set: { if !$0 { vm.clearExportedLog() } }
+        )) {
+            if let url = vm.exportedLogURL {
+                ActivityShareSheet(url: url)
+            }
+        }
+        .alert("Could Not Export Logs", isPresented: Binding(
+            get: { vm.logExportError != nil },
+            set: { if !$0 { vm.logExportError = nil } }
+        )) {
+            Button("OK", role: .cancel) { vm.logExportError = nil }
+        } message: {
+            Text(vm.logExportError ?? "")
+        }
         .sheet(isPresented: $showScanner) {
             ZStack(alignment: .topTrailing) {
                 QRScannerView { payload in

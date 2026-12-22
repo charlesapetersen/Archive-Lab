@@ -14,7 +14,7 @@ trap 'rm -rf "$W"' EXIT
 cp "$REPO/ArchiveCaptureiOS/HostTests/USBRelayTests.swift" "$W/main.swift"
 
 echo "=== iOS cable relay host tests (swiftc standalone) ==="
-if ! swiftc "$NET/USBRelay.swift" "$NET/MacEndpoint.swift" "$NET/MacClient.swift" "$NET/RelayObjectFormat.swift" \
+if ! swiftc "$NET/../Capture/CaptureDiagnostics.swift" "$NET/USBRelay.swift" "$NET/MacEndpoint.swift" "$NET/MacClient.swift" "$NET/RelayObjectFormat.swift" \
      "$W/main.swift" \
      -o "$W/run" 2>"$W/swiftc.err"; then
   echo "  [FAIL] swiftc:"; head -20 "$W/swiftc.err"; echo ""; echo "IOS USB RELAY: FAIL ❌"; exit 1

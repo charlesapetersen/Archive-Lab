@@ -41,6 +41,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.archiveprocessor.capture.capture.CaptureViewModel
+import com.archiveprocessor.capture.data.CaptureDiagnosticsInfo
 import com.archiveprocessor.capture.net.DriveAuth
 import com.archiveprocessor.capture.net.MacEndpoint
 import com.archiveprocessor.capture.net.QrAnalyzer
@@ -51,15 +52,29 @@ private enum class ConnMode { WIRED, DEBUGGING, WIFI, CLOUD }
 @Composable
 fun ConnectScreen(vm: CaptureViewModel, onConnected: () -> Unit) {
     var mode by remember { mutableStateOf<ConnMode?>(null) }
+    var exportNotice by remember { mutableStateOf<String?>(null) }
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        if (uri != null) {
+            vm.exportLogsTo(uri) { _, msg -> exportNotice = msg }
+        }
+    }
     when (mode) {
-        null -> ModeChooser { mode = it }
+        null -> ModeChooser(
+            exportNotice = exportNotice,
+            onExportLogs = { exportLauncher.launch(CaptureDiagnosticsInfo.exportFileName()) },
+            onChoose = { mode = it }
+        )
         ConnMode.CLOUD -> CloudPairing(vm = vm, onBack = { mode = null }, onConnected = onConnected)
         else -> Pairing(vm = vm, accessory = mode == ConnMode.WIRED, debugging = mode == ConnMode.DEBUGGING, onBack = { mode = null }, onConnected = onConnected)
     }
 }
 
 @Composable
-private fun ModeChooser(onChoose: (ConnMode) -> Unit) {
+private fun ModeChooser(
+    exportNotice: String?,
+    onExportLogs: () -> Unit,
+    onChoose: (ConnMode) -> Unit,
+) {
     Column(
         Modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
@@ -77,6 +92,10 @@ private fun ModeChooser(onChoose: (ConnMode) -> Unit) {
             "Wired uses a data cable on supported phones. Pair by scanning the Live Capture QR on the Mac.",
             style = MaterialTheme.typography.bodySmall
         )
+        TextButton(onClick = onExportLogs) { Text("Export logs") }
+        if (!exportNotice.isNullOrEmpty()) {
+            Text(exportNotice, style = MaterialTheme.typography.bodySmall)
+        }
     }
 }
 

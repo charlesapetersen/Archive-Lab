@@ -1458,6 +1458,90 @@ test("Save to phone marks only what was saved, changes no upload state, and pers
     }
 }
 
+test("W52.capture-log-export: sanitizer strips credentials, JSON secrets, emails, image data URIs and long blobs") {
+    let raw = "Authorization: Bearer secretTok123 {\"token\":\"short-secret\"} {\"secret\":\"esc\\\"tail-secret\"} token=mySecret relay=r999 user@example.com data:image/jpeg;base64,/9j/4AAQSkZJRg== "
+        + String(repeating: "A", count: 80) + "\nnext line"
+    let clean = CaptureLogSanitizer.sanitize(raw)
+    check(!clean.contains("secretTok123"), "bearer token redacted: \(clean)")
+    check(!clean.contains("short-secret"), "JSON token redacted: \(clean)")
+    check(!clean.contains("tail-secret"), "escaped JSON secret redacted: \(clean)")
+    check(!clean.contains("mySecret"), "token= redacted: \(clean)")
+    check(!clean.contains("r999"), "relay= redacted: \(clean)")
+    check(!clean.contains("user@example.com"), "email redacted: \(clean)")
+    check(!clean.contains("/9j/4AAQ"), "data URI redacted: \(clean)")
+    check(!clean.contains(String(repeating: "A", count: 64)), "long base64 blob redacted: \(clean)")
+    check(!clean.contains("\n"), "newlines collapsed: \(clean)")
+    check(clean.contains("Bearer [REDACTED]"), "bearer placeholder present")
+    check(clean.contains("\"token\":\"[REDACTED]\""), "JSON placeholder present")
+    check(clean.contains("[REDACTED-EMAIL]"), "email placeholder present")
+    check(clean.contains("[REDACTED-IMAGE]"), "image placeholder present")
+    check(clean.contains("[REDACTED-DATA]"), "blob placeholder present")
+}
+
+test("W52.capture-log-export: CaptureLogStore persists, bounds UTF-8 bytes, preserves unreadable file, and isolates exports") {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent("cap-log-test-\(UUID().uuidString)", isDirectory: true)
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+
+    let store = CaptureLogStore(directory: root, maxEntries: 5, maxBytes: 4096, emitToOSLog: false)
+    for i in 1...8 {
+        store.log(.info, category: .transport, "upload event \(i) token=secret\(i)")
+    }
+    _ = store.entries() // flush async writer before reading from fresh instance
+    let reloaded = CaptureLogStore(directory: root, maxEntries: 5, maxBytes: 4096, emitToOSLog: false)
+    let lines = reloaded.entries()
+    check(lines.count == 5, "bounded to maxEntries (got \(lines.count))")
+    check(lines.first?.contains("upload event 4") == true, "oldest entries trimmed: \(lines.first ?? "")")
+    check(lines.last?.contains("upload event 8") == true, "newest entry kept: \(lines.last ?? "")")
+    check(lines.allSatisfy { !$0.contains("secret") }, "secrets never persisted to disk")
+
+    // Overlapping exports write to distinct per-export directories and never touch unrelated files.
+    let exportDir = root.appendingPathComponent("exports", isDirectory: true)
+    try FileManager.default.createDirectory(at: exportDir, withIntermediateDirectories: true)
+    let unrelated = exportDir.appendingPathComponent("keep-me.txt")
+    try Data("keep".utf8).write(to: unrelated)
+    let fixedDate = Date(timeIntervalSince1970: 1_797_811_200) // 2026-12-21T00:00:00Z
+    let exported1 = try reloaded.writeExportFile(to: exportDir, date: fixedDate)
+    let exported2 = try reloaded.writeExportFile(to: exportDir, date: fixedDate)
+    check(exported1.lastPathComponent == "archive-capture-ios-diagnostics-2026-12-21.log", "filename matches pattern: \(exported1.lastPathComponent)")
+    check(exported1.deletingLastPathComponent().lastPathComponent.hasPrefix("export-"), "exporter prefix present")
+    check(exported1.deletingLastPathComponent() != exported2.deletingLastPathComponent(), "distinct export directories")
+    check(FileManager.default.fileExists(atPath: unrelated.path), "unrelated file untouched")
+    check(FileManager.default.fileExists(atPath: exported1.path), "first export still exists during second export")
+    check(FileManager.default.fileExists(atPath: exported2.path), "second export exists")
+
+    let text = try String(contentsOf: exported1, encoding: .utf8)
+    check(text.contains("=== Archive Capture Diagnostics Log ==="), "header present")
+    check(text.contains("App:"), "app line present")
+    check(text.contains("Version:"), "version line present")
+    check(text.contains("Exported:"), "exported timestamp present")
+    check(text.contains("No photographs, document text, or credentials are included."), "privacy note present")
+    check(text.contains("[INFO] [Transport] upload event 8"), "recent transport event present")
+    check(!text.contains("secret8"), "redacted in export")
+
+    // Multibyte UTF-8 oversized single entry stays <= maxBytes.
+    let tightDir = root.appendingPathComponent("tight", isDirectory: true)
+    let tight = CaptureLogStore(directory: tightDir, maxEntries: 10, maxBytes: 256, emitToOSLog: false)
+    tight.log(.info, category: .capture, String(repeating: "漢", count: 200))
+    _ = tight.entries()
+    let tightData = try Data(contentsOf: tightDir.appendingPathComponent("capture-diagnostics.log"))
+    check(tightData.count <= 256, "multibyte entry bounded to byte cap (got \(tightData.count))")
+    check(String(data: tightData, encoding: .utf8) != nil, "valid UTF-8 after truncation")
+
+    // Unreadable file is preserved on disk rather than overwritten with a single entry.
+    let badDir = root.appendingPathComponent("bad", isDirectory: true)
+    try FileManager.default.createDirectory(at: badDir, withIntermediateDirectories: true)
+    let badFile = badDir.appendingPathComponent("capture-diagnostics.log")
+    let rawInvalid = Data([0xFF, 0xFE, 0xFD, 0xFC])
+    try rawInvalid.write(to: badFile)
+    let badStore = CaptureLogStore(directory: badDir, emitToOSLog: false)
+    badStore.log(.info, category: .capture, "after unreadable")
+    let exportedBad = badStore.collectRecentLogs()
+    check((try? Data(contentsOf: badFile)) == rawInvalid, "unreadable file preserved on disk")
+    check(exportedBad.contains("could not be read"), "export notes unreadable disk file")
+    check(exportedBad.contains("after unreadable"), "in-memory entry still exported")
+}
+
 print("")
 print("\(passes) checks passed, \(failures) failed")
 exit(failures == 0 ? 0 : 1)

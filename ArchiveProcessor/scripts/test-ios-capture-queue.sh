@@ -14,7 +14,7 @@ REPO="$PWD"; CAP="$REPO/ArchiveCaptureiOS/Sources/ArchiveCaptureiOS/Capture"; W=
 trap 'rm -rf "$W"' EXIT
 HOST_TESTS="$REPO/ArchiveCaptureiOS/HostTests"
 QUEUE_SOURCES=(
-  "$CAP/../Camera/CaptureShutter.swift" "$CAP/CaptureQueue.swift" "$CAP/CaptureModels.swift" "$CAP/SessionStore.swift"
+  "$CAP/../Camera/CaptureShutter.swift" "$CAP/CaptureDiagnostics.swift" "$CAP/CaptureQueue.swift" "$CAP/CaptureModels.swift" "$CAP/SessionStore.swift"
   "$CAP/../Net/"{DriveOAuthConfig,MacEndpoint,RelayObjectFormat}.swift
 )
 cp "$HOST_TESTS/CaptureQueueTests.swift" "$W/main.swift"

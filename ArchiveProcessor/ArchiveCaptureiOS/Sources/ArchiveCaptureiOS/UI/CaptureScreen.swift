@@ -64,6 +64,17 @@ struct CaptureScreen: View {
                     if !vm.items.isEmpty { Button("Save to phone") { vm.saveToPhone() }.foregroundStyle(.white) }
                     Button("Re-pair") { showRepairConfirm = true }.foregroundStyle(.white)
                         .accessibilityLabel("Re-pair with a Mac")
+                    Menu {
+                        Button {
+                            vm.exportLogs()
+                        } label: {
+                            Label("Export Logs…", systemImage: "square.and.arrow.up")
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
+                            .foregroundStyle(.white)
+                    }
+                    .accessibilityLabel("More options")
                 }
                 // End segment is the ONLY "done" action: a document is finished when you tap it (there is
                 // no separate "Finish" — its pages already streamed to the Mac, so ending the segment sends
@@ -221,6 +232,22 @@ struct CaptureScreen: View {
             Button("OK", role: .cancel) { vm.restoreWarning = nil }
         } message: {
             Text(vm.restoreWarning ?? "")
+        }
+        .sheet(isPresented: Binding(
+            get: { vm.exportedLogURL != nil },
+            set: { if !$0 { vm.clearExportedLog() } }
+        )) {
+            if let url = vm.exportedLogURL {
+                ActivityShareSheet(url: url)
+            }
+        }
+        .alert("Could Not Export Logs", isPresented: Binding(
+            get: { vm.logExportError != nil },
+            set: { if !$0 { vm.logExportError = nil } }
+        )) {
+            Button("OK", role: .cancel) { vm.logExportError = nil }
+        } message: {
+            Text(vm.logExportError ?? "")
         }
     }
 

@@ -1,5 +1,7 @@
 package com.archiveprocessor.capture.net
 
+import com.archiveprocessor.capture.data.CaptureLog
+import com.archiveprocessor.capture.data.CaptureLogCategory
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -32,6 +34,8 @@ class MacClient internal constructor(
         .callTimeout(4, TimeUnit.SECONDS)
         .build()
 
+    private val transportLabel get() = if (wiredExchange != null) "aoa" else "wifi"
+
     private val baseUrl get() = if (wiredExchange == null) endpoint.baseUrl else "http://localhost"
     private fun execute(request: Request, pairing: Boolean = false): Int =
         wiredExchange?.invoke(request, if (pairing) 4000 else 30_000)
@@ -51,16 +55,26 @@ class MacClient internal constructor(
     fun reachability(): Reachability = try {
         val req = Request.Builder().url("$baseUrl/ping")
             .header("Authorization", auth()).get().build()
-        when (execute(req, pairing = true)) {
+        val code = execute(req, pairing = true)
+        when (code) {
             in 200..299 -> Reachability.OK
-            401 -> Reachability.UNAUTHORIZED
-            else -> Reachability.REFUSED
+            401 -> {
+                CaptureLog.warn(CaptureLogCategory.TRANSPORT, "$transportLabel /ping unauthorized (HTTP 401)")
+                Reachability.UNAUTHORIZED
+            }
+            else -> {
+                CaptureLog.warn(CaptureLogCategory.TRANSPORT, "$transportLabel /ping refused (HTTP $code)")
+                Reachability.REFUSED
+            }
         }
     } catch (e: java.net.SocketTimeoutException) {
+        CaptureLog.warn(CaptureLogCategory.TRANSPORT, "$transportLabel /ping timeout")
         Reachability.UNREACHABLE               // black-holed SYN — the AP-isolation signature
     } catch (e: java.net.ConnectException) {
+        CaptureLog.warn(CaptureLogCategory.TRANSPORT, "$transportLabel /ping connection refused")
         Reachability.REFUSED                   // RST — reachable host, nothing listening
     } catch (e: Exception) {
+        CaptureLog.warn(CaptureLogCategory.TRANSPORT, "$transportLabel /ping error (${e.javaClass.simpleName})")
         Reachability.UNREACHABLE               // no route / unknown host → treat as unreachable
     }
 
@@ -83,8 +97,14 @@ class MacClient internal constructor(
         if (month != null) b.header("X-Month", month.toString())
         // The old group this photo replaces (reclassify) — the Mac drops the orphaned old copy.
         if (!replaces.isNullOrBlank()) b.header("X-Replaces", replaces)
-        execute(b.post(body).build()) in 200..299
+        val code = execute(b.post(body).build())
+        if (code in 200..299) true
+        else {
+            CaptureLog.warn(CaptureLogCategory.TRANSPORT, "$transportLabel /photo failed group=$group seq=$seq (HTTP $code)")
+            false
+        }
     } catch (e: Exception) {
+        CaptureLog.warn(CaptureLogCategory.TRANSPORT, "$transportLabel /photo error group=$group seq=$seq (${e.javaClass.simpleName})")
         false
     }
 
@@ -107,8 +127,14 @@ class MacClient internal constructor(
         if (year != null) b.header("X-Year", year.toString())
         if (month != null) b.header("X-Month", month.toString())
         if (!seqs.isNullOrEmpty()) b.header("X-Seqs", seqs)
-        execute(b.post(CaptureBody(ByteArray(0), null)).build()) in 200..299
+        val code = execute(b.post(CaptureBody(ByteArray(0), null)).build())
+        if (code in 200..299) true
+        else {
+            CaptureLog.warn(CaptureLogCategory.TRANSPORT, "$transportLabel /segment/complete failed group=$group (HTTP $code)")
+            false
+        }
     } catch (e: Exception) {
+        CaptureLog.warn(CaptureLogCategory.TRANSPORT, "$transportLabel /segment/complete error group=$group (${e.javaClass.simpleName})")
         false
     }
 

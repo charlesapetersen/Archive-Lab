@@ -206,6 +206,14 @@ class CaptureScreenTest {
     }
 
     @Test
+    fun `more options menu exposes Export logs without cluttering the capture bar`() {
+        show()
+        compose.onNodeWithText("Export logs").assertDoesNotExist()
+        compose.onNodeWithContentDescription("More options").performClick()
+        compose.onNodeWithText("Export logs").assertIsDisplayed()
+    }
+
+    @Test
     fun `a restart mid-tagging reopens the tag sheet, and cancel keeps the segment open`() {
         seedSession(pendingTag = "gdoc")
         val vm = show()
