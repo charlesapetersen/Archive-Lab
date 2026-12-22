@@ -1613,7 +1613,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--no-release", action="store_true", help="Pass --no-release to colab_pack.py fetch")
     p_run.add_argument("--keep-session", action="store_true", help="Leave Colab runtime running after clean exit")
     p_run.add_argument("--reuse-session", action="store_true", help="Reuse an already-running named Colab session")
-    p_run.add_argument("--upload-results", action="store_true", help="Sync existing local results/<pack> to Colab before exec for --resume")
+    p_run.add_argument("--upload-results", action="store_true", help="Sync existing local results/<pack> to Colab before exec so the remote runner resumes from saved pages")
     p_run.add_argument("--no-upload-results", action="store_true", help="Do not auto-upload existing local partial results before exec")
     p_run.add_argument("--include-resume", action="store_true", help="Include resume.pt in downloaded results even on clean exit")
     p_run.add_argument(
