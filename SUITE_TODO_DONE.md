@@ -25038,3 +25038,6 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 
 - [x] **W52.bench-lang-script-expand-20261221-specialist-manifest — Repair the Ethiopic and Japanese specialist pack interface** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Verified the staged manifest fields with synthetic pilots, image hash checks, and resumed results. [Slice record](execution-plans/items/W52.bench-expand-slices/20261221-w52-bench-lang-script-expand-specialist-manifest.md). Colab pilots and scoring remain pending.
   <!-- /W52.bench-lang-script-expand-20261221-specialist-manifest -->
+
+- [x] **W52.bench-lang-script-expand-20261221-mc31-paddle-n26 — Score the complete Coptic stratum from interrupted mc31** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Verified 40 frozen N26 pages and scored PaddleOCR-VL-1.6 at 9.28% mean normalized edit similarity, with five output-limit caps. [Slice record](execution-plans/items/W52.bench-expand-slices/20261221-w52-bench-lang-script-expand-mc31-paddle-n26.md). The four incomplete strata remain pending.
+  <!-- /W52.bench-lang-script-expand-20261221-mc31-paddle-n26 -->
