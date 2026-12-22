@@ -840,6 +840,8 @@ class PublicPageTests(unittest.TestCase):
         for needle in (
             'id="we-map-stage" data-dossier-mode="slide" data-map-mode="rosette"',
             'id="we-dossier"',
+            'id="we-selected-card"',
+            "function renderSelectedCard()",
             '.we-map-stage[data-dossier-mode="slide"]',
             '.we-map-stage[data-dossier-mode="slide"].is-dossier-open .we-dossier',
             '.we-map-stage[data-map-mode="rosette"]',

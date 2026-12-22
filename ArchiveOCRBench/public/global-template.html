@@ -222,6 +222,7 @@ th[aria-sort=descending] button::after { content: " ↓"; }
 .we-tick[aria-pressed="true"] { color: var(--orange); font-weight: 800; }
 .we-map-stage { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(305px, 1fr); gap: 14px; align-items: stretch; }
 .we-map-stage[data-dossier-mode="slide"], .we-map-stage[data-map-mode="rosette"] { grid-template-columns: minmax(0, 1fr); gap: 0; overflow: hidden; }
+.we-map-stage[data-map-mode="rosette"] .we-dossier { display: none; }
 .we-map-wrap { position: relative; background: var(--bg); border: 1px solid var(--light-tan); height: 470px; overflow: hidden; cursor: grab; user-select: none; touch-action: none; }
 .we-map-stage[data-dossier-mode="slide"] .we-map-wrap, .we-map-stage[data-map-mode="rosette"] .we-map-wrap { height: 460px; }
 .we-map-wrap.is-dragging { cursor: grabbing; }
@@ -285,6 +286,20 @@ th[aria-sort=descending] button::after { content: " ↓"; }
 .we-dossier-hub-strip { display: flex; height: 6px; width: 72px; border: 1px solid var(--dark-tan); overflow: hidden; flex: none; }
 .we-dossier-hub-strip i { display: block; height: 100%; flex: 1 1 0; }
 .we-dossier-empty-note { padding: .7rem .85rem; color: var(--dim); font: 400 .82rem/1.5 var(--serif); border-bottom: 1px solid var(--rule); background: var(--tan); }
+.we-selected-card { margin-top: .7rem; padding: .72rem .95rem; background: var(--surface); border: 1px solid var(--dark-tan); border-left: 4px solid var(--orange); font-family: var(--sans); }
+.we-selected-card[hidden] { display: none; }
+.we-selected-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; }
+.we-selected-title { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .42rem; min-width: 0; }
+.we-selected-title strong { font: 800 .95rem/1.2 var(--sans); color: var(--ink); }
+.we-selected-sub { margin-top: .22rem; color: var(--dim); font: 400 .8rem/1.4 var(--serif); }
+.we-selected-scores { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.35rem; margin-top: .55rem; padding-top: .5rem; border-top: 1px solid var(--rule); font-size: .79rem; }
+.we-selected-metric { display: inline-flex; align-items: baseline; gap: .38rem; }
+.we-selected-metric .k { font: 700 .68rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.we-selected-metric .v { font: 600 .78rem/1.25 var(--mono); color: var(--ink); }
+@media (max-width: 47rem) {
+  .we-selected-scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .75rem; }
+  .we-selected-metric { flex-direction: column; gap: 1px; }
+}
 @media (max-width: 58rem) {
   .we-map-stage { grid-template-columns: minmax(0, 1fr); }
   .we-map-wrap, .we-map-stage[data-dossier-mode="slide"] .we-map-wrap { height: 390px; }
@@ -568,6 +583,7 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
           <div class="we-dossier-body" id="we-dossier-body"></div>
         </aside>
       </div>
+      <div class="we-selected-card" id="we-selected-card" hidden aria-live="polite"></div>
       <p class="we-basemap-caption" id="we-basemap-caption" aria-live="polite">Basemap: Natural Earth 50m physical coastlines (very subtle contemporary boundaries appear on zoom; toggle Borders to hide).</p>
       <details class="carto-disclosure">
         <summary>Cartographic &amp; provenance notes</summary>
@@ -1319,14 +1335,72 @@ function syncDossierStageClass() {
   stage.dataset.dossierMode = weDossierMode;
   stage.dataset.mapMode = weMapMode;
   const isRosette = weMapMode === "rosette";
-  const isOpen = weDossierMode === "slide" && weDossierOpen;
+  const isOpen = !isRosette && weDossierMode === "slide" && weDossierOpen;
   stage.classList.toggle("is-dossier-open", isOpen);
   if (hubLeg) hubLeg.hidden = isRosette;
   if (dossier) {
-    const hiddenSlide = weDossierMode === "slide" && !weDossierOpen;
+    const hiddenSlide = isRosette || (weDossierMode === "slide" && !weDossierOpen);
     dossier.inert = hiddenSlide;
     dossier.setAttribute("aria-hidden", String(hiddenSlide));
   }
+}
+
+function renderSelectedCard() {
+  const card = get("we-selected-card");
+  if (!card) return;
+  const selItem = weMapMode === "rosette" && weSelected
+    ? (worldEra?.items || []).find(i => i.id === weSelected)
+    : null;
+  if (!selItem) {
+    card.hidden = true;
+    card.replaceChildren();
+    return;
+  }
+  card.replaceChildren();
+  const head = node("div", null, "we-selected-head");
+  const titleWrap = node("div", null, "we-selected-title");
+  titleWrap.append(weInlineMediumSvg(selItem));
+  const titleText = selItem.script && selItem.script !== selItem.languages
+    ? `${selItem.languages} · ${selItem.script}`
+    : selItem.languages;
+  titleWrap.append(node("strong", titleText));
+  titleWrap.append(node("span", selItem.id, "we-dossier-sid"));
+  titleWrap.append(node("span", selItem.medium_label || selItem.medium, "we-dossier-med"));
+  const closeBtn = node("button", "Clear ×", "we-dossier-close");
+  closeBtn.type = "button";
+  closeBtn.addEventListener("click", () => {
+    weSelected = null;
+    weDossierOpen = false;
+    renderWorldEra();
+  });
+  head.append(titleWrap, closeBtn);
+  card.append(head);
+
+  const subParts = [selItem.place, selItem.period_detail, `${number(selItem.pages)} pages`];
+  const verdict = weVerdictLabel[selItem.verdict] || selItem.verdict;
+  if (verdict) subParts.push(verdict);
+  card.append(node("div", subParts.filter(Boolean).join(" · "), "we-selected-sub"));
+
+  const scores = node("div", null, "we-selected-scores");
+  const addMetric = (label, val) => {
+    const m = node("div", null, "we-selected-metric");
+    m.append(node("span", label, "k"), node("span", val, "v"));
+    scores.append(m);
+  };
+  addMetric("Best Cloud", selItem.best_cloud ? `${selItem.best_cloud.nes.toFixed(1)}% · ${selItem.best_cloud.reader}` : dash);
+  addMetric("Best Local", selItem.best_local ? `${selItem.best_local.nes.toFixed(1)}% · ${selItem.best_local.reader}` : dash);
+  if (selItem.best_app_local) {
+    addMetric("Local (in app)", `${selItem.best_app_local.nes.toFixed(1)}% · ${selItem.best_app_local.reader}`);
+  }
+  addMetric("Gap", selItem.cloud_local_gap != null ? `${selItem.cloud_local_gap >= 0 ? "+" : ""}${selItem.cloud_local_gap.toFixed(1)} pts` : dash);
+  if (!selItem.source_sealed && selItem.has_sample) {
+    const sampleBtn = node("button", "Compare sample page", "we-dossier-close");
+    sampleBtn.type = "button";
+    sampleBtn.addEventListener("click", () => openSample(selItem));
+    scores.append(sampleBtn);
+  }
+  card.append(scores);
+  card.hidden = false;
 }
 
 function setWeDossierMode(mode) {
@@ -1938,9 +2012,10 @@ function syncMapZoom(skipCluster = false) {
   if (weMapMode === "rosette") {
     const tip = get("we-tooltip");
     renderRosetteLayer(svg, wrap, tip, weZoom.visibleItems || [], {x: weZoom.x, y: weZoom.y, w: weZoom.w, h: weZoom.h});
-    renderSiteDossier();
+    renderSelectedCard();
     return;
   }
+  renderSelectedCard();
 
   const markersG = weZoom.markersG || svg.querySelector("g.we-markers");
   const labelsG = weZoom.labelsG || svg.querySelector("g.we-labels");
@@ -2492,14 +2567,13 @@ function initMapZoom() {
   });
   svg.addEventListener("click", ev => {
     if (weZoom.moved || ev.target.closest(".we-locus, .we-hub, .we-stratum-tag, .we-tag-leader, .we-zoom-bar")) return;
-    if (weDossierMode === "slide" && weDossierOpen) {
+    if (weMapMode === "rosette" && weSelected) {
+      weSelected = null;
       weDossierOpen = false;
-      if (weMapMode === "rosette" && weSelected) {
-        weSelected = null;
-        renderWorldEra();
-      } else {
-        syncDossierStageClass();
-      }
+      renderWorldEra();
+    } else if (weDossierMode === "slide" && weDossierOpen) {
+      weDossierOpen = false;
+      syncDossierStageClass();
     }
   });
   svg.addEventListener("keydown", ev => {
@@ -2509,12 +2583,13 @@ function initMapZoom() {
   });
   const stage = get("we-map-stage");
   stage?.addEventListener("keydown", ev => {
-    if (ev.key === "Escape" && weDossierMode === "slide" && weDossierOpen) {
-      weDossierOpen = false;
+    if (ev.key === "Escape") {
       if (weMapMode === "rosette" && weSelected) {
         weSelected = null;
+        weDossierOpen = false;
         renderWorldEra();
-      } else {
+      } else if (weDossierMode === "slide" && weDossierOpen) {
+        weDossierOpen = false;
         syncDossierStageClass();
       }
     }
