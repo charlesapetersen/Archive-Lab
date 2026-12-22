@@ -64774,6 +64774,34 @@
    },
    {
     "stratum": "N58",
+    "reader": "OvisOCR3 (Colab T4 High-RAM)",
+    "setting": "vLLM greedy, 8192 max",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.34931983255892257,
+    "word_f1": 0.10372337028981846,
+    "chars_read": 16609,
+    "truth_chars": 40241,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.2705602183609587,
+     0.4315917069992605
+    ],
+    "word_f1_ci95": [
+     0.08318110654875373,
+     0.1258788723983386
+    ],
+    "median_nes": 0.164090368608799,
+    "cap_pages": 21,
+    "error_pages": 0,
+    "non_cap_nes": 0.6230993907730324,
+    "non_cap_word_f1": 0.144554326036402,
+    "wall_seconds": 931.48,
+    "report": "bench-corpus/ext-mc44-ov-r300-20261221-n58.md"
+   },
+   {
+    "stratum": "N58",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "vLLM greedy, T4 Std, 8192 max",
     "pages": 40,
@@ -128553,7 +128581,18 @@
       "completion": 1.0,
       "metric": "strict"
      },
-     "best_app_local": null,
+     "best_app_local": {
+      "nes": 34.93,
+      "reader": "OvisOCR3 (Colab T4 High-RAM)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 34.93,
+      "answered_pages": 40,
+      "refused_pages": 0,
+      "pages_scored": 40,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
@@ -128589,6 +128628,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 61.15,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 34.93,
+        "reader": "OvisOCR3 (Colab T4 High-RAM)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 34.93,
         "answered_pages": 40,
         "refused_pages": 0,
         "pages_scored": 40,
@@ -144553,7 +144604,7 @@
           "gemini_nes": 0.8269,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": 0.8344,
           "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
           "best_local_nes": 0.6115,
