@@ -44,6 +44,8 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def slug_for_row(row: dict[str, Any]) -> str:
+    if row.get("id"):
+        return str(row["id"])
     if row.get("slug"):
         return str(row["slug"])
     return f"{row['stratum']}-{row['page_id']}"
@@ -354,8 +356,9 @@ def run_candidate(
     image_loader: Callable[[Path], Any] = _default_image_loader,
 ) -> int:
     key = entry["key"]
-    cand_out = out_dir / key
-    cand_out.mkdir(parents=True, exist_ok=True)
+    cand_out = out_dir / "ext" / key
+    res_dir = cand_out / "results" / "ocr" / key
+    res_dir.mkdir(parents=True, exist_ok=True)
     status_path = cand_out / "status.json"
 
     manifest_rows = load_jsonl(pack_dir / "ext_manifest.jsonl")
@@ -387,58 +390,55 @@ def run_candidate(
 
     for row in ordered_rows:
         slug = slug_for_row(row)
-        res_path = cand_out / f"{slug}.json"
-        if res_path.is_file():
-            existing = json.loads(res_path.read_text(encoding="utf-8"))
-            st = existing.get("status", "ok")
-            counts[st] = counts.get(st, 0) + 1
-            if slug in pilot_slugs:
-                pilot_done += 1
-                if st == "ok" and (existing.get("raw") or "").strip():
-                    pilot_ok += 1
-            continue
+        res_path = res_dir / f"{slug}.json"
+        expected_sha = row.get("sha256") or row.get("image_sha256")
+        rec = json.loads(res_path.read_text(encoding="utf-8")) if res_path.is_file() else {}
+        if not expected_sha or rec.get("sha256") != expected_sha or rec.get("status") not in ("ok", "cap", "error"):
+            img_path = pack_dir / row["image"]
+            actual_sha = sha256_file(img_path)
+            if expected_sha and actual_sha != expected_sha:
+                raise RuntimeError(f"Image SHA-256 mismatch for {slug}: {img_path}")
 
-        img_path = pack_dir / row["image"]
-        expected_sha = row.get("image_sha256")
-        if expected_sha and sha256_file(img_path) != expected_sha:
-            raise RuntimeError(f"Image SHA-256 mismatch for {slug}: {img_path}")
+            t0 = time.monotonic()
+            try:
+                image = image_loader(img_path)
+                crops = detect_crops(image)
+                lines = recognize_lines(crops)
+                raw = "\n".join(line for line in lines if line.strip())
+                status = "ok"
+                error_msg = None
+                n_lines = len(lines)
+                n_crops = len(crops)
+            except Exception as exc:  # noqa: BLE001
+                raw = ""
+                status = "error"
+                error_msg = f"{type(exc).__name__}: {exc}"
+                n_lines = 0
+                n_crops = 0
+            elapsed = round(time.monotonic() - t0, 3)
 
-        t0 = time.monotonic()
-        try:
-            image = image_loader(img_path)
-            crops = detect_crops(image)
-            lines = recognize_lines(crops)
-            raw = "\n".join(line for line in lines if line.strip())
-            status = "ok"
-            error_msg = None
-            n_lines = len(lines)
-            n_crops = len(crops)
-        except Exception as exc:  # noqa: BLE001
-            raw = ""
-            status = "error"
-            error_msg = f"{type(exc).__name__}: {exc}"
-            n_lines = 0
-            n_crops = 0
-        elapsed = round(time.monotonic() - t0, 3)
+            rec: dict[str, Any] = {
+                "slug": slug,
+                "stratum": row["stratum"],
+                "page_id": row.get("page_id") or slug.partition("__")[2] or slug,
+                "sha256": actual_sha,
+                "status": status,
+                "raw": raw,
+                "seconds": elapsed,
+                "wall_s": elapsed,
+                "tokens": n_lines,
+                "line_crops": n_crops,
+            }
+            if error_msg:
+                rec["error"] = error_msg
+            res_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-        rec: dict[str, Any] = {
-            "slug": slug,
-            "stratum": row["stratum"],
-            "page_id": row["page_id"],
-            "status": status,
-            "raw": raw,
-            "seconds": elapsed,
-            "tokens": n_lines,
-            "line_crops": n_crops,
-        }
-        if error_msg:
-            rec["error"] = error_msg
-        res_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        counts[status] = counts.get(status, 0) + 1
+        status = rec["status"]
+        counts[status] += 1
 
         if slug in pilot_slugs:
             pilot_done += 1
-            if status == "ok" and raw.strip():
+            if status == "ok" and rec["raw"].strip():
                 pilot_ok += 1
             if pilot_done == len(pilot_slugs):
                 counts["pilot_passed"] = pilot_ok
@@ -488,7 +488,7 @@ def run_candidate(
                 load_s=load_s,
                 wall_s=time.monotonic() - t_wall,
                 counts=counts,
-                terminal=0 if final_state == "done" else 1,
+                terminal=len(manifest_rows),
             ),
             indent=2,
         )

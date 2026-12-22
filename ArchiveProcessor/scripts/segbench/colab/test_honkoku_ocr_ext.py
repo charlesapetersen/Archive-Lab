@@ -89,9 +89,9 @@ class TestHonkokuOcrExt(unittest.TestCase):
                 img.write_bytes(data)
                 rows.append({
                     "stratum": "E13",
-                    "page_id": f"p{idx}",
+                    "id": f"source__p{idx}",
                     "image": f"images/p{idx}.png",
-                    "image_sha256": hashlib.sha256(data).hexdigest(),
+                    "sha256": hashlib.sha256(data).hexdigest(),
                 })
             (pack / "ext_manifest.jsonl").write_text(
                 "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
@@ -131,12 +131,16 @@ class TestHonkokuOcrExt(unittest.TestCase):
             )
             self.assertEqual(rc, 0)
             self.assertEqual(len(calls), 4)
-            st = json.loads((out / "honkoku-ocr" / "status.json").read_text(encoding="utf-8"))
+            st = json.loads((out / "ext" / "honkoku-ocr" / "status.json").read_text(encoding="utf-8"))
             self.assertEqual(st["state"], "done")
             self.assertEqual(st["counts"]["ok"], 4)
             self.assertEqual(st["counts"]["pilot_passed"], 3)
             self.assertEqual(st["settings"]["revision"], "b0bc83884980826b884a2cfde5ca4275b7d911db")
-            rec = json.loads((out / "honkoku-ocr" / "E13-p1.json").read_text(encoding="utf-8"))
+            res_path = out / "ext" / "honkoku-ocr" / "results" / "ocr" / "honkoku-ocr" / "source__p1.json"
+            rec = json.loads(res_path.read_text(encoding="utf-8"))
+            self.assertEqual(st["terminal"], 4)
+            self.assertEqual(rec["page_id"], "p1")
+            self.assertEqual(rec["sha256"], rows[0]["sha256"])
             self.assertEqual(rec["raw"], "翻刻:p1-line1\n翻刻:p1-line2")
             self.assertEqual(rec["line_crops"], 2)
 
@@ -150,6 +154,16 @@ class TestHonkokuOcrExt(unittest.TestCase):
                 image_loader=lambda p: p.stem,
             )
             self.assertEqual(rc2, 0)
+            self.assertEqual(calls, [])
+
+            # A stale cached fingerprint cannot be reused, and changed scan bytes fail before OCR.
+            rec["sha256"] = "0" * 64
+            res_path.write_text(json.dumps(rec), encoding="utf-8")
+            (img_dir / "p1.png").write_bytes(b"changed")
+            with self.assertRaisesRegex(RuntimeError, "Image SHA-256 mismatch"):
+                H.run_candidate(
+                    entry, pack, out, pipeline_factory=fake_factory, image_loader=lambda p: p.stem,
+                )
             self.assertEqual(calls, [])
 
     def test_pilot_gate_fails_on_empty_output(self) -> None:
@@ -200,9 +214,16 @@ class TestHonkokuOcrExt(unittest.TestCase):
             )
             self.assertEqual(rc, 1)
             self.assertEqual(len(calls), 3)
-            st = json.loads((out / "honkoku-ocr" / "status.json").read_text(encoding="utf-8"))
+            st = json.loads((out / "ext" / "honkoku-ocr" / "status.json").read_text(encoding="utf-8"))
             self.assertEqual(st["state"], "failed")
             self.assertEqual(st["terminal"], 1)
+
+            # Cached blank pilot replies still stop the rerun before it attempts the fourth page.
+            calls.clear()
+            self.assertEqual(H.run_candidate(
+                entry, pack, out, pipeline_factory=empty_factory, image_loader=lambda p: p.stem,
+            ), 1)
+            self.assertEqual(calls, [])
 
 
 if __name__ == "__main__":

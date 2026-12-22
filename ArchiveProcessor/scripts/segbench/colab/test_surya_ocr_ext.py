@@ -59,9 +59,9 @@ class TestSuryaOcrExt(unittest.TestCase):
                 img.write_bytes(data)
                 rows.append({
                     "stratum": "N14",
-                    "page_id": f"p{idx}",
+                    "id": f"source__p{idx}",
                     "image": f"images/p{idx}.png",
-                    "image_sha256": hashlib.sha256(data).hexdigest(),
+                    "sha256": hashlib.sha256(data).hexdigest(),
                 })
             (pack / "ext_manifest.jsonl").write_text(
                 "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
@@ -103,11 +103,12 @@ class TestSuryaOcrExt(unittest.TestCase):
             self.assertEqual(st["settings"]["settings"]["reduce"], "surya-lines")
             self.assertIn("vllm", st["settings"]["versions"])
             res_p1 = json.loads(
-                (out / "ext" / entry["key"] / "results" / "ocr" / entry["key"] / "N14-p1.json").read_text(encoding="utf-8")
+                (out / "ext" / entry["key"] / "results" / "ocr" / entry["key"] / "source__p1.json").read_text(encoding="utf-8")
             )
             self.assertEqual(res_p1["status"], "ok")
             self.assertEqual(res_p1["raw"], "ሰላም")
-            self.assertEqual(res_p1["sha256"], rows[0]["image_sha256"])
+            self.assertEqual(res_p1["page_id"], "p1")
+            self.assertEqual(res_p1["sha256"], rows[0]["sha256"])
 
             # Resume: zero new calls when re-run
             before = len(calls)
@@ -170,9 +171,9 @@ class TestSuryaOcrExt(unittest.TestCase):
             img.write_bytes(b"actual-bytes")
             row = {
                 "stratum": "N14",
-                "page_id": "p1",
+                "id": "source__p1",
                 "image": "images/p1.png",
-                "image_sha256": "0" * 64,
+                "sha256": "0" * 64,
             }
             (pack / "ext_manifest.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
             entry = {

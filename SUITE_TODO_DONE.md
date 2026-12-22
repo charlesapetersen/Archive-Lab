@@ -25035,3 +25035,6 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 
 - [x] **W52.bench-lang-script-expand-20261221-mc02-ovis — Score the resumed OvisOCR3 comparison** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Scored 152 frozen pages across four strata with 62 output-limit caps and nine errors. [Slice record](execution-plans/items/W52.bench-expand-slices/20261221-w52-bench-lang-script-expand-mc02-ovis.md). Standing item remains open.
   <!-- /W52.bench-lang-script-expand-20261221-mc02-ovis -->
+
+- [x] **W52.bench-lang-script-expand-20261221-specialist-manifest — Repair the Ethiopic and Japanese specialist pack interface** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Verified the staged manifest fields with synthetic pilots, image hash checks, and resumed results. [Slice record](execution-plans/items/W52.bench-expand-slices/20261221-w52-bench-lang-script-expand-specialist-manifest.md). Colab pilots and scoring remain pending.
+  <!-- /W52.bench-lang-script-expand-20261221-specialist-manifest -->

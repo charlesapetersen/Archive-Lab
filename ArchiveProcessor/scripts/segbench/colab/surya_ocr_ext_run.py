@@ -33,9 +33,15 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def slug_for_row(row: dict[str, Any]) -> str:
+    if row.get("id"):
+        return str(row["id"])
     if row.get("slug"):
         return str(row["slug"])
     return f"{row['stratum']}-{row['page_id']}"
+
+
+def expected_image_sha(row: dict[str, Any]) -> str | None:
+    return row.get("sha256") or row.get("image_sha256")
 
 
 def sort_and_join_lines(text_lines: list[Any]) -> tuple[str, int]:
@@ -144,7 +150,7 @@ def _run_page(
     image_loader: Callable[[Path], Any],
 ) -> dict[str, Any]:
     sl = slug_for_row(row)
-    expected_sha = str(row.get("image_sha256") or "")
+    expected_sha = expected_image_sha(row)
     actual_sha = sha256_file(img_path)
     if expected_sha and actual_sha != expected_sha:
         raise ValueError(f"Image SHA-256 mismatch for {sl}: expected {expected_sha}, got {actual_sha}")
@@ -169,7 +175,7 @@ def _run_page(
     rec: dict[str, Any] = {
         "slug": sl,
         "stratum": row["stratum"],
-        "page_id": row["page_id"],
+        "page_id": row.get("page_id") or sl.partition("__")[2] or sl,
         "sha256": actual_sha,
         "status": status,
         "raw": raw,
@@ -214,7 +220,8 @@ def run_candidate(
         pfile = pilot_dir / f"{sl}.json"
         if pfile.is_file():
             existing = json.loads(pfile.read_text(encoding="utf-8"))
-            if existing.get("sha256") == row.get("image_sha256"):
+            expected_sha = expected_image_sha(row)
+            if expected_sha and existing.get("sha256") == expected_sha:
                 if existing.get("status") == "ok" and (existing.get("raw") or "").strip():
                     pilot_ok += 1
                 continue
@@ -245,7 +252,8 @@ def run_candidate(
         rfile = res_dir / f"{sl}.json"
         if rfile.is_file():
             existing = json.loads(rfile.read_text(encoding="utf-8"))
-            if existing.get("sha256") == row.get("image_sha256") and existing.get("status") in ("ok", "error"):
+            expected_sha = expected_image_sha(row)
+            if expected_sha and existing.get("sha256") == expected_sha and existing.get("status") in ("ok", "error"):
                 counts[existing["status"]] = counts.get(existing["status"], 0) + 1
                 continue
         rec = _run_page(row, _resolve_image_path(pack_dir, row), det_predictor, rec_predictor, langs, image_loader)
