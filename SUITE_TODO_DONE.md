@@ -25048,3 +25048,6 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
   <!-- /W52.bench-expand-strata-oceania-pacific-20261221-samoa-yap -->
 
 - 2026-12-21 — **W52.bench-expand-strata-ancient** slice (stays `[ ]`). Verified the downloadable Boud’hors edition and decoded 62 object photographs. The layout screen identified 24 initial pottery candidates for the documentary Coptic handwriting slot. Face-specific text extraction and the overlap audit remain pending. Yoruba remains open. Zero pages frozen or scored and $0 spent. [Slice note](execution-plans/items/W52.bench-expand-slices/20261221-W52.bench-expand-strata-ancient-gurna-letters-audit.md).
+
+- [x] **W52.bench-lang-script-expand-20261221-n106-n107 — Prepare the Latvian and Irish print comparisons** · §Bench expansion · SHIPPED 2026-12-21 (this commit). Staged two local packs and verified 60 frozen image and reference pairs. [Slice record](execution-plans/items/W52.bench-expand-slices/20261221-w52-bench-lang-script-expand-n106-n107.md). GPU pilots and scores are pending.
+  <!-- /W52.bench-lang-script-expand-20261221-n106-n107 -->
