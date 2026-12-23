@@ -25449,3 +25449,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-ancient-n140 -->
 
 - 2026-12-23 · W52.bench-lang-script-expand (standing slice) scored 200 pages across 11 frozen strata with PaddleOCR-VL-1.6 (38 output caps, zero runtime errors), and combined two waiting packs into one 90-page job. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-l92-n131-paddle.md)
+- 2026-12-23 · **W52.bench-expand-strata-oceania-pacific** (standing slice) registered seven previously frozen draws and added Dharug L88 to the live Tier 3 roster. Identified the 30-image Nafsan manuscript and its keyboarding record. Page alignment awaits the archive files. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-nafsan-and-coverage.md)
+  <!-- /W52.bench-expand-strata-oceania-pacific-nafsan-and-coverage -->

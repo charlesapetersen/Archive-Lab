@@ -95,7 +95,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 
 ## Tier 3 — Smaller & Very Small World Languages (Global Breadth)
 
-- **Active Tier 3 strata:** 27
-- **Unique languages:** 23
-- **Distinct countries/territories:** 15
+- **Active Tier 3 strata:** 42
+- **Unique languages:** 34
+- **Distinct countries/territories:** 21
 - **Distinct scripts:** Arab, Bali, Cher, Latn, Newa
