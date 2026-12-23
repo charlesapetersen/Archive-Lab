@@ -25726,3 +25726,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-asia-mena (standing slice) checked six Uzbek, Pashto and Mongolian source leads for access, whole-page coverage and original-script transcription provenance. Zero pages cleared intake. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-reference-provenance.md) · §Bench
   <!-- /W52.bench-expand-strata-asia-mena-reference-provenance -->
+
+- 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) verified 12 Galician charter scan and XML joins and the Friulian Tricesimo manuscript facsimile. Zero pages cleared admission. [Source screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-poio-tricesimo.md) · §Bench
+  <!-- /W52.bench-expand-strata-europe-diaspora-poio-tricesimo -->
