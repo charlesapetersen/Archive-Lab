@@ -4775,3 +4775,7 @@ stay sealed and reader scores are pending.
 
 [Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l104-fuero-de-bejar.md) ·
 [Pinned overlap audit](l104-fuero-de-bejar-churro-audit.json).
+
+## L105 — Yine OCR-Peru booklets (1958–2000)
+
+Seventy-three complete scanned pages (58,052 chars, min 424 chars/page, `draw_sha256=aca5ebc4fab595733d6e656c4751a125fe175a3e2f176aca70031b4dd200b6c0`) across 10 secular Yine (Arawak, `pib`, `Latn`) booklets (1958–2000) manually annotated in `iapucp/OCR-Peru` (AmericasNLP 2024, Sánchez Carrera, Zariquiey & Oncevay, commit `5908db480ec23d689cfbcb9826bff0ef758d160c`): L102, L76, L82, L65, L81, L78, L60, L61, L74, L101. These are the 10 densest secular books whose every page has at least 200 characters. First Yine stratum in ArchiveOCRBench. Human `.txt` transcriptions are NFC-normalized and otherwise verbatim. One page per book was checked against its image for alignment and secular content. Pinned CHURRO-DS `cbeaba69` audit (107 shards, 99,491 records) is clean: 0 Yine records, 0 metadata hits, 0 passage hits across 2,241 anchors, 0 exact image hits, 0 intra-draw matches (4 borderline), 0 manifest duplicates, 0 held-out perceptual matches (2 borderline). Its 15 text identifier hits are unrelated strings (the surname Piro, French `piro-gues`, Latin and OCR noise). A Hugging Face search on 2026-12-23 found no Yine OCR model. Private benchmark storage only (`publish_image=false`). Reader scores are pending.

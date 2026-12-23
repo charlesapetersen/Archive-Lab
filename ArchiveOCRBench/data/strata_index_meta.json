@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 233,
-    "tier1_strata": 196,
-    "clusters_total": 780,
-    "pages_total": 7191,
+    "strata_total": 234,
+    "tier1_strata": 197,
+    "clusters_total": 790,
+    "pages_total": 7264,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -32,7 +32,8 @@
       "Nahuatl|Latn",
       "Shipibo-Konibo|Latn",
       "Woleaian / English|Latn",
-      "Yanesha|Latn"
+      "Yanesha|Latn",
+      "Yine|Latn"
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 141,
@@ -42,18 +43,18 @@
       "5_pre_modern_paleography": 74,
       "6_underrepresented_languages_scripts": 356,
       "excluded_atlas_only": 104,
-      "unmapped_pending_audit": 34
+      "unmapped_pending_audit": 44
     },
     "by_eligibility_clusters": {
       "eligible": 634,
       "excluded": 104,
-      "pending": 42
+      "pending": 52
     },
     "by_convention_flags_status": {
-      "pending_audit": 780
+      "pending_audit": 790
     },
     "by_difficulty_rating": {
-      "pending": 780
+      "pending": 790
     }
   },
   "strata": {
@@ -426,6 +427,24 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L104:osta-fbe-fuero-de-bejar"
+      ]
+    },
+    "L105": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 73,
+      "cluster_count": 10,
+      "source_cluster_ids": [
+        "L105:piro-crtl10-pdf",
+        "L105:piro-lhspru-pdf",
+        "L105:piro-ll12-pdf",
+        "L105:piro-lle-pdf",
+        "L105:piro-lle4-pdf",
+        "L105:piro-lle5-pdf",
+        "L105:piro-nocag-pdf",
+        "L105:piro-nvs2-pdf",
+        "L105:piro-nvs3-pdf",
+        "L105:piro-vjlma-pdf"
       ]
     },
     "L106": {
@@ -6515,6 +6534,326 @@
         "spa_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L105:piro-crtl10-pdf": {
+      "source_cluster_id": "L105:piro-crtl10-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yine|Latn."
+      },
+      "stratum": "L105",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Latn",
+      "lang_script_family": "yine_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yine|Latn"
+      ]
+    },
+    "L105:piro-lhspru-pdf": {
+      "source_cluster_id": "L105:piro-lhspru-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yine|Latn."
+      },
+      "stratum": "L105",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Latn",
+      "lang_script_family": "yine_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yine|Latn"
+      ]
+    },
+    "L105:piro-ll12-pdf": {
+      "source_cluster_id": "L105:piro-ll12-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yine|Latn."
+      },
+      "stratum": "L105",
+      "gt_tier": "Tier 1",
+      "page_count": 7,
+      "script_family": "Latn",
+      "lang_script_family": "yine_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yine|Latn"
+      ]
+    },
+    "L105:piro-lle-pdf": {
+      "source_cluster_id": "L105:piro-lle-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yine|Latn."
+      },
+      "stratum": "L105",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Latn",
+      "lang_script_family": "yine_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yine|Latn"
+      ]
+    },
+    "L105:piro-lle4-pdf": {
+      "source_cluster_id": "L105:piro-lle4-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yine|Latn."
+      },
+      "stratum": "L105",
+      "gt_tier": "Tier 1",
+      "page_count": 11,
+      "script_family": "Latn",
+      "lang_script_family": "yine_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yine|Latn"
+      ]
+    },
+    "L105:piro-lle5-pdf": {
+      "source_cluster_id": "L105:piro-lle5-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yine|Latn."
+      },
+      "stratum": "L105",
+      "gt_tier": "Tier 1",
+      "page_count": 11,
+      "script_family": "Latn",
+      "lang_script_family": "yine_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yine|Latn"
+      ]
+    },
+    "L105:piro-nocag-pdf": {
+      "source_cluster_id": "L105:piro-nocag-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yine|Latn."
+      },
+      "stratum": "L105",
+      "gt_tier": "Tier 1",
+      "page_count": 7,
+      "script_family": "Latn",
+      "lang_script_family": "yine_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yine|Latn"
+      ]
+    },
+    "L105:piro-nvs2-pdf": {
+      "source_cluster_id": "L105:piro-nvs2-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yine|Latn."
+      },
+      "stratum": "L105",
+      "gt_tier": "Tier 1",
+      "page_count": 7,
+      "script_family": "Latn",
+      "lang_script_family": "yine_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yine|Latn"
+      ]
+    },
+    "L105:piro-nvs3-pdf": {
+      "source_cluster_id": "L105:piro-nvs3-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yine|Latn."
+      },
+      "stratum": "L105",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Latn",
+      "lang_script_family": "yine_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yine|Latn"
+      ]
+    },
+    "L105:piro-vjlma-pdf": {
+      "source_cluster_id": "L105:piro-vjlma-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yine|Latn."
+      },
+      "stratum": "L105",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Latn",
+      "lang_script_family": "yine_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yine|Latn"
+      ]
     },
     "L106:uvic-stow-1598-gates": {
       "source_cluster_id": "L106:uvic-stow-1598-gates",
