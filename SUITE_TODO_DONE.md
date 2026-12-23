@@ -25508,3 +25508,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-depth-l116 -->
 - 2026-12-23 · **W52.bench-expand-strata-europe-diaspora** (standing slice) froze **N147**, 40 Eastern Yiddish printed-book pages (1908–1945) from the Jochre test split; `$0`. Scores pending; published benchmark page is behind. · §ArchiveOCRBench
   <!-- /W52.bench-expand-strata-europe-diaspora-n147 -->
+
+- 2026-12-23 · **W52.bench-expand-depth** (standing slice) scored L116 with exact GPT-6.2 Sol at low effort. Text on 10/10 pages, 89.34% mean NES and 89.29% mean word F1. $0. [Measurement card](ArchiveProcessor/segbench-results/bench-corpus/ext-l116-gpt-6.2-sol.md).
+  <!-- /W52.bench-expand-depth-l116-sol -->

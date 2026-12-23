@@ -1,0 +1,109 @@
+{
+ "report": "bench-corpus/ext-l116-gpt-6.2-sol.md",
+ "rows": [
+  {
+   "stratum": "L116",
+   "reader": "GPT-6.2 Sol (Codex subscription)",
+   "setting": "Panel prompt, low effort",
+   "pages": 10,
+   "with_text": 10,
+   "nes": 0.8934260667721989,
+   "word_f1": 0.8929466501046859,
+   "chars_read": 7069,
+   "truth_chars": 8519,
+   "terms_found": 0,
+   "terms": 0
+  }
+ ],
+ "speed": {
+  "read": 10,
+  "failed": 0,
+  "median_s": 12.353000000000002,
+  "total_min": 2.2,
+  "output_tokens": 4660
+ },
+ "pages": {
+  "gpt-6.2-sol-low-panel": [
+   {
+    "page": "ll1-1-fol-1v",
+    "ok": true,
+    "chars": 853,
+    "nes": 0.9037328094302554,
+    "word_f1": 0.8727272727272727,
+    "terms": 0
+   },
+   {
+    "page": "ll1-4-fol-1r",
+    "ok": true,
+    "chars": 1310,
+    "nes": 0.9462025316455697,
+    "word_f1": 0.9033457249070632,
+    "terms": 0
+   },
+   {
+    "page": "ll1-5-fol-1r",
+    "ok": true,
+    "chars": 1089,
+    "nes": 0.9247720364741642,
+    "word_f1": 0.9247787610619469,
+    "terms": 0
+   },
+   {
+    "page": "ll1-5-fol-1v",
+    "ok": true,
+    "chars": 632,
+    "nes": 0.7423230974632844,
+    "word_f1": 0.9072164948453608,
+    "terms": 0
+   },
+   {
+    "page": "ll1-6-fol-1v",
+    "ok": true,
+    "chars": 404,
+    "nes": 0.9696356275303644,
+    "word_f1": 0.9050279329608939,
+    "terms": 0
+   },
+   {
+    "page": "ll1-8-fol-1v",
+    "ok": true,
+    "chars": 397,
+    "nes": 0.9020833333333333,
+    "word_f1": 0.9212121212121213,
+    "terms": 0
+   },
+   {
+    "page": "ll1-11-fol-1v",
+    "ok": true,
+    "chars": 636,
+    "nes": 0.9009126466753585,
+    "word_f1": 0.8957528957528957,
+    "terms": 0
+   },
+   {
+    "page": "ll1-11-fol-2r",
+    "ok": true,
+    "chars": 600,
+    "nes": 0.8951612903225806,
+    "word_f1": 0.8648648648648649,
+    "terms": 0
+   },
+   {
+    "page": "ll1-13-ii-fol-1v",
+    "ok": true,
+    "chars": 870,
+    "nes": 0.7759078830823738,
+    "word_f1": 0.7871720116618076,
+    "terms": 0
+   },
+   {
+    "page": "ll1-16-fol-1r",
+    "ok": true,
+    "chars": 278,
+    "nes": 0.9735294117647059,
+    "word_f1": 0.9473684210526315,
+    "terms": 0
+   }
+  ]
+ }
+}
