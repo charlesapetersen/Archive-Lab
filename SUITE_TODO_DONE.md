@@ -25494,3 +25494,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · **W52.bench-expand-strata-oceania-pacific** (standing slice) retained a 26-page Tongan legal scan privately and traced the Fijian gazette, anthology, and Fison dialect witnesses. No eligible page-aligned reference was established. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-tonga-fiji-print.md). $0.
   <!-- /W52.bench-expand-strata-oceania-pacific-tonga-fiji-print -->
+- 2026-12-23 · **W52.bench-expand-strata-americas-oceania** (standing slice) matched 21 Smithsonian Ojibwe notebook sides to the published workbook and verified Oberlin's Ojibwe archive and two Nunavik issue files. The Bottineau workbook still needs full-page coverage and overlap checks. Zero pages frozen. [Source screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-ojibwe-nunavik.md). $0.
+  <!-- /W52.bench-expand-strata-americas-oceania-ojibwe-nunavik -->
