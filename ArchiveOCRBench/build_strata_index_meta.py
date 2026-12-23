@@ -432,7 +432,10 @@ def infer_exposure_status(
         if overlap_n > 0:
             return "known_overlap"
     blob = " ".join(str(r.get("contamination") or "") for r in rows[:3]).lower()
-    if any(k in blob for k in ("known overlap", "exact image match", "held-out overlap", "direct overlap", "training split")):
+    if any(k in blob for k in (
+        "known overlap", "exact image match", "held-out overlap", "direct overlap", "training split",
+        "uses a train split with no independent holdout",
+    )):
         return "known_overlap"
     if any(k in blob for k in ("suspected overlap", "possible overlap", "near-duplicate", "perceptual match")):
         return "suspected"

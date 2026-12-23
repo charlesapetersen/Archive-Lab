@@ -41,6 +41,7 @@ from build_strata_index_meta import (
     build_all,
     classify_category_and_eligibility,
     gt_tier_from_origin,
+    infer_exposure_status,
 )
 
 REQUIRED_CLUSTER_FIELDS = (
@@ -63,6 +64,12 @@ class StrataIndexMetaTests(unittest.TestCase):
         cls.panel_data = json.loads(PANEL_DATA_PATH.read_text(encoding="utf-8"))
         cls.gt_review = json.loads(GT_REVIEW_PATH.read_text(encoding="utf-8"))
         cls.coverage_plan = json.loads(COVERAGE_PLAN_PATH.read_text(encoding="utf-8"))
+
+    def test_training_release_and_untouched_train_split_have_different_exposure(self) -> None:
+        released_for_training = [{"contamination": "Source deposit uses a train split with no independent holdout."}]
+        held_out = [{"contamination": "Held-out test and validation splits only (train split untouched)."}]
+        self.assertEqual(infer_exposure_status("N138", released_for_training, {}), "known_overlap")
+        self.assertEqual(infer_exposure_status("L44", held_out, {}), "none_known")
 
     def test_files_match_generator_output_and_check_flag(self) -> None:
         self.assertNotIn("generated_date", self.meta)

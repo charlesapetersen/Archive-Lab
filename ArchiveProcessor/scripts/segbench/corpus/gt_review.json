@@ -143,6 +143,7 @@
     "n12_vietnamese_survey.py": "46dad04cac8c4484e6e701f460a2505f22cc796900a7deeb6ae3f4fc12cb010d",
     "n132_wolof_ajami_manafiu.py": "2bfaa1e4c1981299ec01224fb1b8d293dbabc66e32b8fb463613625527d3aa88",
     "n133_bg_punco.py": "cb18c798265c4c6beb54ff14225c25f849a24b74542988cb18b414324d09cefa",
+    "n138_lv_presidential_orders.py": "bc3d558c02e7adbdadbff6e45932829c4fb4ab4d32050bdf67061ed727d6ab47",
     "n139_jawi_khutbah.py": "1d77f0cc71faebe00b99f5255aae8ddc31dd491bc303482080cca95d369dc6fd",
     "n14_ethiopic_manuscript.py": "2ff4b9410b3bd5d2e2796a0929fb55cb1dbe9f52a1793d7bd2de7789c8e76b53",
     "n15_hausa_ajami.py": "4890a434bfe0778d1e1c2eac02ac64874aaeaa86a2caa35e31faed2568d9b4a4",
@@ -1613,6 +1614,15 @@
       "publisher_work": "https://doi.org/10.5281/zenodo.4333916",
       "review_evidence": "14 ancient Greek stone inscriptions (150 BCE-550 CE) from the I.Sicily v1.0.1 EpiDoc primary editions, extracted deterministically and paired with Oxford IIIF photographs. Pages were included or excluded by visual comparison of photograph and edition; no truth text was changed. Any doubtful or mismatched reading excluded the whole page.",
       "sha256": "9486a1ad17fc2d1545c9addc1068feaa6862da8d0face71c5a9e50beb24714e4",
+      "url_field": "reference_url"
+    },
+    "N138": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "huggingface.co",
+      "publisher": "National Archives of Latvia (Latvian State Historical Archives), CC BY 4.0",
+      "publisher_work": "https://huggingface.co/datasets/LatvijasNacionalaisArhivs/latvian-htr/blob/dfeb8e670fe1570b78f4a11647037ee9992c7ec8/README.md",
+      "review_evidence": "Publisher marks the selected records manual and GT and supplies both the image and its PAGE XML with indexed regions and line annotations. Publisher checks dimensions, coordinates, checksums and consistency with the original Transkribus export, then independently validates the Parquet conversion. A second human reading is undocumented, so reference status is Tier 2. The schema documents the export-level XML checksum warning. The builder verifies the pinned deposit, the checksums for the released XML and source images, and the publisher's line counts. It uses the published main-text-plus text field.",
+      "sha256": "114d5fa85abd71186ad689cabfaa2efec43856ee2bb00c63029c9a9140e62f5f",
       "url_field": "reference_url"
     },
     "N139": {

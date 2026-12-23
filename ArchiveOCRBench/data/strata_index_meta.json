@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 239,
+    "strata_total": 240,
     "tier1_strata": 201,
-    "clusters_total": 795,
-    "pages_total": 7352,
+    "clusters_total": 796,
+    "pages_total": 7376,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -44,19 +44,19 @@
       "4_historical_handwriting_cursive": 63,
       "5_pre_modern_paleography": 75,
       "6_underrepresented_languages_scripts": 358,
-      "excluded_atlas_only": 105,
+      "excluded_atlas_only": 106,
       "unmapped_pending_audit": 45
     },
     "by_eligibility_clusters": {
       "eligible": 637,
-      "excluded": 105,
+      "excluded": 106,
       "pending": 53
     },
     "by_convention_flags_status": {
-      "pending_audit": 795
+      "pending_audit": 796
     },
     "by_difficulty_rating": {
-      "pending": 795
+      "pending": 796
     }
   },
   "strata": {
@@ -1741,6 +1741,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N137:default-jpg"
+      ]
+    },
+    "N138": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 24,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N138:lna-lvva-presidential-orders"
       ]
     },
     "N139": {
@@ -15586,6 +15595,37 @@
         "grc_Grek"
       ],
       "fineweb2_below_100m": true
+    },
+    "N138:lna-lvva-presidential-orders": {
+      "source_cluster_id": "N138:lna-lvva-presidential-orders",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N138",
+      "gt_tier": "Tier 2",
+      "page_count": 24,
+      "script_family": "Latn",
+      "lang_script_family": "lvs_Latn",
+      "fineweb2_pairs": [
+        "lvs_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N139:commons-wm-id-010-0031-khutbah": {
       "source_cluster_id": "N139:commons-wm-id-010-0031-khutbah",

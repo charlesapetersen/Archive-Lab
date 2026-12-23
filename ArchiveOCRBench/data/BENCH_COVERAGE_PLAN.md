@@ -82,7 +82,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 - **Macedonian** (North Macedonia) — N91
 - **Khmer** (Cambodia) — N94
 - **Nepali** (Nepal) — N110
-- **Latvian** (Latvia) — N106
+- **Latvian** (Latvia) — N106 blackletter print and N138 interwar handwritten administrative orders
 - **Icelandic** (Iceland) — N98 print and N113 handwritten meeting minutes
 - **Korean** (East Asia) — N9 mixed-script print and N114 sixth-century Hanja handwriting on wood
 - **Hebrew / Aramaic / Judaeo-Arabic** (MENA / Egypt) — N115 explicitly dated pre-1001 CE (`836–999 CE`) Cairo Genizah documentary leaves (alongside medieval N51/N59/N64)
