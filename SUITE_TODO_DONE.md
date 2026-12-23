@@ -25535,3 +25535,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-ancient-n148 -->
 - [x] **W52.bench-expand-depth-20261223-source-screen — Verify the Hamilton reprint and acquire the Florentine statutes edition** · §Bench expansion · SHIPPED 2026-12-23. L89 already covers the English roundhand slot. The Italian source checkpoint pins the scholarly edition and the archive folio inventory for Statuti 19. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-firenze-statuti-1355.md)
   <!-- /W52.bench-expand-depth-20261223-source-screen -->
+
+- [x] **W52.bench-expand-depth-20261223-l119-freeze — Freeze medieval Florentine notarial handwriting** · §Bench expansion · SHIPPED 2026-12-23. L119 adds 13 folio sides from Andrea Lancia’s 1355–1356 vernacular municipal statutes, paired to the 2023 critical edition. Overlap, manifest, map, backup and index checks verified. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-firenze-statuti-1355.md)
+  <!-- /W52.bench-expand-depth-20261223-l119-freeze -->

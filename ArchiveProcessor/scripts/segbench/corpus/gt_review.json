@@ -266,7 +266,8 @@
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "openiti_ottoman_nesih.py": "8419f4306d3ae511a53449c929abe50b611fcb43af676b2ec0e1a8dbfdefaf8f"
+    "openiti_ottoman_nesih.py": "8419f4306d3ae511a53449c929abe50b611fcb43af676b2ec0e1a8dbfdefaf8f",
+    "it_florentine_statutes.py": "287f6f304dd87922cbc4ab652949e0aab97da97f806806a8baeb80119a761102"
   },
   "readme_sha256": "a5c5b3094ed32a5538b78263925977f978ad70b0e15926771f4fb1a8cbe92fd3",
   "strata": {
@@ -2399,6 +2400,14 @@
       "publisher": "OpenITI MAKHZAN v2026.1.2 (Zenodo 19861912)",
       "review_evidence": "Eleven original-script Ottoman Turkish Nesih manuscript pages. The pinned release metadata identifies named manual transcribers, marks every selected page clean and once vetted, and gives matching counts for all segmented and transcribed lines. The dataset paper (DOI 10.5334/johd.465) documents different segmentation scopes and vetting levels. These pages have no identified second reviewer, so the draw uses Tier 2. The frozen text is deterministically extracted from the publisher ALTO.",
       "sha256": "4251287e23dec5186271087d0c001ff18e0c868d638dc69303ecfcf0cf34b1f2",
+      "url_field": "reference_url"
+    },
+    "L119": {
+      "gt_origin": "external-human-verified",
+      "host": "flore.unifi.it",
+      "publisher": "Leo S. Olschki, 2023. Federigo Bambi, Francesco Salvestrini and Lorenzo Tanzini, editors. Gli Statuti della Repubblica fiorentina del 1355 in volgare, vol. II.",
+      "review_evidence": "The critical edition is based on ASFi Statuti 19. Its folio transitions follow the corrected foliation documented on p. 73. Joined to the official archive facsimile labels with the documented offset at 42 through 257. Deterministically extracted the published original-script diplomatic-interpretative body and excluded pages with ambiguous boundaries or unresolved editorial markup. The publisher expands abbreviations and modernizes separation and punctuation. No local readings were supplied.",
+      "sha256": "ac8235fbb54957ea4583a2ccdae2c519514b8a4b6bfb2fd2c77e798f6db4234d",
       "url_field": "reference_url"
     }
   }
