@@ -34,9 +34,12 @@ arms also include a diagnostic second replay.
 
 On the 168-page split-spread book `fresh-backmatter_2up-2`, the fixed matcher found the audited Notes
 opener at prepared page index 151 and mapped 70 definitions. Both VLM arms raised sampled marker-centre
-recall from 7/16 to 16/16. All four arms emitted zero links across the book, with 0/16 exact, zero wrong
-links, zero duplicates, and zero earlier exact links lost. The cause of the gap between marker detection
-and linking is unresolved.
+recall from 7/16 to 16/16. All four arms emitted zero links across the book, with 0/16 exact and zero
+earlier exact links to lose. The fixed Vision and both VLM matcher receipts have the same Notes opener,
+70 mapped definitions, and the same unresolved labels on each of 151 body pages. The VLM arms produced
+zero links before PDF writing and scoring. None of the 240 tiles added by whole-book routing yielded a
+marker. These receipts place the failure in matching or accepting markers with the definitions. The
+specific condition that suppressed linking remains unresolved.
 
 | Arm | Selected pages | Pages with tiles | VLM tiles | Inference (min) | Benchmark elapsed (min) | Model process peak (GB) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -51,9 +54,10 @@ fingerprints. Five endnote books still need complete replays.
 
 Both rows used the scripts at the parent of `82290a383`. That commit added tile reply reuse and
 changed the arm order while keeping the routing, decoding settings and scorer. Their elapsed times
-were measured directly. For later rows with reused tiles, reconstructed elapsed includes time from
-the original tile inference. An arm with only cached tiles reports no live inference peak. A
-partially cached arm can include allocation peaks from earlier inference.
+were measured directly. For later rows with reused tiles, estimated elapsed adds the original tile
+inference time to the current replay's measured time. An arm that reused every reply omits the
+inference memory peak. A partially cached arm reports the peak from the process that ran the remaining
+tiles, which may differ from the peak of an uninterrupted run.
 
 This book holds 16 of the panel's 105 reference links. With none of them linked, the pooled result cannot
 exceed 89 of 105 (84.8%), so the 90% exact-link bar is already out of reach on this panel.
