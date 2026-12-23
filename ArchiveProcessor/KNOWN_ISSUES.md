@@ -192,7 +192,7 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 ## DEFERRED TO 2.0 (2026-12-18) — Scanned PDFs mode: rotated-page annotations and direct Zotero library sweep
 
 - **Annotations on rotated pages:** When *Keep highlights and notes* (`preserveAnnotations`) is enabled in Scanned PDFs mode, `Annotations.transplant` refuses PDFs carrying copiable marks on rotated pages (and split facing-page spreads carrying copiable marks) rather than risking silent misplacement (accepted: owner decision 2026-12-17, deferred to 2.0; `W52.proc-pdf-closeout`).
-- **Direct Zotero library sweep / attachment replacement:** Scanned PDFs mode writes outputs beside originals or into a chosen folder without modifying Zotero's storage directly (queued: W49.zotero-library-sweep).
+- **Direct Zotero library sweep / attachment replacement:** Scanned PDFs mode writes outputs beside originals or into a chosen folder without modifying Zotero's storage directly. The read-only survey finished on 2026-12-23 (asked: W49.zotero-library-sweep-owner-ok).
 
 ## FIXED (2026-12-18) — Scanned PDFs: Archival Photos menu commands, quitting mid-run and hidden run prompts
 
