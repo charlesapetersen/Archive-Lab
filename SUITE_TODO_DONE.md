@@ -25481,3 +25481,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-depth slice (standing item stays open) · froze L114, ODE peninsular Spanish manuscripts 1720–1827 (20 pages, 17 documents); not yet scored. Note: `execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l114-ode-peninsular.md`. · §ArchiveOCRBench
   <!-- /W52.bench-expand-depth-l114 -->
+- 2026-12-23 · **W52.bench-expand-strata-ancient** (standing slice) traced Old Turkic photo and edition locators and queued the pinned Türik Bitig source bundle. The Yoruba check identified exact Olókun and Irohin Yoruba issues with human page references still unverified. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-old-turkic.md). $0.
+  <!-- /W52.bench-expand-strata-ancient-old-turkic -->
