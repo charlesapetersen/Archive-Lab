@@ -43308,6 +43308,22 @@
     "pages": 30
    },
    {
+    "stratum": "L128",
+    "language": "Turrubul / English",
+    "script": "Latn",
+    "era": "1875",
+    "kind": "Printed grammar, vocabulary, names and dialogue",
+    "pages": 12
+   },
+   {
+    "stratum": "L129",
+    "language": "Russian",
+    "script": "Cyrl",
+    "era": "1922 (early Soviet print, post-1918 orthography)",
+    "kind": "Early Soviet letterpress booklet (1922)",
+    "pages": 30
+   },
+   {
     "stratum": "L13",
     "language": "Spanish",
     "script": "Latn",
@@ -45306,6 +45322,22 @@
     "era": "1945",
     "kind": "Printed verse",
     "pages": 30
+   },
+   {
+    "stratum": "N161",
+    "language": "Arabic",
+    "script": "Arab",
+    "era": "West African manuscript (date not stated)",
+    "kind": "Handwritten Arabic devotional prose and versified creed",
+    "pages": 16
+   },
+   {
+    "stratum": "N162",
+    "language": "Arabic",
+    "script": "Arab",
+    "era": "1151\u20131200 CE",
+    "kind": "Handwritten documentary correspondence on paper",
+    "pages": 15
    },
    {
     "stratum": "N20",
@@ -54089,6 +54121,34 @@
     ]
    },
    {
+    "stratum": "L114",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.624782873951387,
+    "word_f1": 0.3470740414335152,
+    "chars_read": 27192,
+    "truth_chars": 16289,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.5425960888814843,
+     0.6916680575535809
+    ],
+    "word_f1_ci95": [
+     0.28694994037607235,
+     0.4041367978469309
+    ],
+    "median_nes": 0.6688741721854304,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.6557477639763553,
+    "non_cap_word_f1": 0.36353400340641084,
+    "wall_seconds": 62.08,
+    "report": "bench-corpus/ext-mc124-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "L115",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -54108,6 +54168,34 @@
      0.4987622802852626,
      0.6122086415101967
     ]
+   },
+   {
+    "stratum": "L115",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 27,
+    "with_text": 27,
+    "nes": 0.8134287531093762,
+    "word_f1": 0.6499080890732715,
+    "chars_read": 31216,
+    "truth_chars": 14968,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7396632516494402,
+     0.8636615921194627
+    ],
+    "word_f1_ci95": [
+     0.5845927901885642,
+     0.7000962651162576
+    ],
+    "median_nes": 0.8660508083140878,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.844062693822088,
+    "non_cap_word_f1": 0.6747302833604122,
+    "wall_seconds": 120.61,
+    "report": "bench-corpus/ext-mc124-paddle-r100-20261223.md"
    },
    {
     "stratum": "L116",
@@ -54238,6 +54326,34 @@
     "truth_chars": 17368,
     "terms_found": 0,
     "terms": 0
+   },
+   {
+    "stratum": "L118",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.9537312921996961,
+    "word_f1": 0.949183588975851,
+    "chars_read": 14861,
+    "truth_chars": 14580,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9434568876393687,
+     0.9622028069968913
+    ],
+    "word_f1_ci95": [
+     0.938226322342579,
+     0.9597948596925149
+    ],
+    "median_nes": 0.9609310058187863,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9537312921996961,
+    "non_cap_word_f1": 0.949183588975851,
+    "wall_seconds": 25.02,
+    "report": "bench-corpus/ext-mc124-paddle-r100-20261223.md"
    },
    {
     "stratum": "L119",
@@ -54471,6 +54587,34 @@
     ]
    },
    {
+    "stratum": "L121",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.9657002744542297,
+    "word_f1": 0.9607557151233787,
+    "chars_read": 34863,
+    "truth_chars": 34775,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9579647450384398,
+     0.972691244112613
+    ],
+    "word_f1_ci95": [
+     0.9514422554004004,
+     0.967944403146503
+    ],
+    "median_nes": 0.9698841698841699,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9657002744542297,
+    "non_cap_word_f1": 0.9607557151233787,
+    "wall_seconds": 49.58,
+    "report": "bench-corpus/ext-mc124-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "L122",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -54554,6 +54698,34 @@
     "terms": 0
    },
    {
+    "stratum": "L123",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 28,
+    "with_text": 28,
+    "nes": 0.6865455750292898,
+    "word_f1": 0.25986025550109737,
+    "chars_read": 65897,
+    "truth_chars": 52225,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6035614169845241,
+     0.7558647397996312
+    ],
+    "word_f1_ci95": [
+     0.21453406426692664,
+     0.30375398236054674
+    ],
+    "median_nes": 0.7495652173913043,
+    "cap_pages": 3,
+    "error_pages": 0,
+    "non_cap_nes": 0.75620622048905,
+    "non_cap_word_f1": 0.2901431314705524,
+    "wall_seconds": 142.89,
+    "report": "bench-corpus/ext-mc125-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "L124",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -54575,6 +54747,34 @@
     ]
    },
    {
+    "stratum": "L126",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.8756276546662018,
+    "word_f1": 0.9368258353659018,
+    "chars_read": 18715,
+    "truth_chars": 17945,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8099933325980914,
+     0.931293819733729
+    ],
+    "word_f1_ci95": [
+     0.9302259285896272,
+     0.9439296013164412
+    ],
+    "median_nes": 0.9337748344370861,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8756276546662018,
+    "non_cap_word_f1": 0.9368258353659018,
+    "wall_seconds": 36.41,
+    "report": "bench-corpus/ext-mc125-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "L127",
     "reader": "GPT-6.2 Sol (Codex subscription)",
     "setting": "Panel prompt, low effort",
@@ -54586,6 +54786,34 @@
     "truth_chars": 56237,
     "terms_found": 0,
     "terms": 0
+   },
+   {
+    "stratum": "L128",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.5102072083519088,
+    "word_f1": 0.7793532978638508,
+    "chars_read": 11353,
+    "truth_chars": 8823,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.36172537638609015,
+     0.6699180388035614
+    ],
+    "word_f1_ci95": [
+     0.6491249853772437,
+     0.867344040961142
+    ],
+    "median_nes": 0.5153751537515375,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.5454660904039736,
+    "non_cap_word_f1": 0.8362949256964672,
+    "wall_seconds": 43.69,
+    "report": "bench-corpus/ext-mc125-paddle-r100-20261223.md"
    },
    {
     "stratum": "L13",
@@ -65882,6 +66110,34 @@
     ]
    },
    {
+    "stratum": "N146",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 11,
+    "with_text": 11,
+    "nes": 0.6389229901570131,
+    "word_f1": 0.15735887436621812,
+    "chars_read": 8420,
+    "truth_chars": 9571,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6030877708437737,
+     0.6706336732864588
+    ],
+    "word_f1_ci95": [
+     0.13787135896243752,
+     0.1773650324512844
+    ],
+    "median_nes": 0.6508042895442359,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.6389229901570131,
+    "non_cap_word_f1": 0.15735887436621812,
+    "wall_seconds": 33.85,
+    "report": "bench-corpus/ext-mc124-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "N147",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -65901,6 +66157,34 @@
      0.006282229394075331,
      0.010513351490053053
     ]
+   },
+   {
+    "stratum": "N147",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.03352421399674275,
+    "word_f1": 0.0018081623730319654,
+    "chars_read": 329040,
+    "truth_chars": 50913,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.021944996014646997,
+     0.04701022308856957
+    ],
+    "word_f1_ci95": [
+     0.0005958990709972354,
+     0.003389593639721549
+    ],
+    "median_nes": 0.016945700435862965,
+    "cap_pages": 31,
+    "error_pages": 0,
+    "non_cap_nes": 0.0660873010858649,
+    "non_cap_word_f1": 0.00728878719807571,
+    "wall_seconds": 788.56,
+    "report": "bench-corpus/ext-mc124-paddle-r100-20261223.md"
    },
    {
     "stratum": "N148",
@@ -65984,6 +66268,34 @@
     "truth_chars": 18555,
     "terms_found": 0,
     "terms": 0
+   },
+   {
+    "stratum": "N149",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.7954769052275787,
+    "word_f1": 0.39466601224184295,
+    "chars_read": 15516,
+    "truth_chars": 15608,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7849697059077558,
+     0.8047755657813465
+    ],
+    "word_f1_ci95": [
+     0.37194840352296343,
+     0.4163859231214713
+    ],
+    "median_nes": 0.7937321937321937,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7954769052275787,
+    "non_cap_word_f1": 0.39466601224184295,
+    "wall_seconds": 23.33,
+    "report": "bench-corpus/ext-mc125-paddle-r100-20261223.md"
    },
    {
     "stratum": "N15",
@@ -66244,6 +66556,34 @@
     "terms": 0
    },
    {
+    "stratum": "N150",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 23,
+    "with_text": 23,
+    "nes": 0.9807842698396828,
+    "word_f1": 0.964414574812641,
+    "chars_read": 18582,
+    "truth_chars": 18390,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9788679919951042,
+     0.9825782302583291
+    ],
+    "word_f1_ci95": [
+     0.9552706272172711,
+     0.9722069017037933
+    ],
+    "median_nes": 0.9810756972111554,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9807842698396828,
+    "non_cap_word_f1": 0.964414574812641,
+    "wall_seconds": 33.53,
+    "report": "bench-corpus/ext-mc124-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "N151",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -66286,6 +66626,34 @@
     ]
    },
    {
+    "stratum": "N152",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 10,
+    "with_text": 0,
+    "nes": 0.0,
+    "word_f1": 0.0,
+    "chars_read": 0,
+    "truth_chars": 169,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.0,
+     0.0
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.0,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.0,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 41.32,
+    "report": "bench-corpus/ext-mc124-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "N153",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -66305,6 +66673,62 @@
      0.3196093354920979,
      0.4732203773126784
     ]
+   },
+   {
+    "stratum": "N154",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.5041000949965115,
+    "word_f1": 0.11691733868767898,
+    "chars_read": 7998,
+    "truth_chars": 8037,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.4226007257417833,
+     0.5667453660965565
+    ],
+    "word_f1_ci95": [
+     0.08051406681222885,
+     0.1540912037343417
+    ],
+    "median_nes": 0.5545112781954887,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.5041000949965115,
+    "non_cap_word_f1": 0.11691733868767898,
+    "wall_seconds": 16.87,
+    "report": "bench-corpus/ext-mc125-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "N155",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 10,
+    "with_text": 6,
+    "nes": 0.009984449838618292,
+    "word_f1": 0.0,
+    "chars_read": 31445,
+    "truth_chars": 1380,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     5.7921376830238905e-05,
+     0.0245042202110499
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.00012207776353534427,
+    "cap_pages": 3,
+    "error_pages": 0,
+    "non_cap_nes": 0.014163315264906455,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 46.27,
+    "report": "bench-corpus/ext-mc125-paddle-r100-20261223.md"
    },
    {
     "stratum": "N156",
@@ -66331,6 +66755,34 @@
     "truth_chars": 8342,
     "terms_found": 0,
     "terms": 0
+   },
+   {
+    "stratum": "N158",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.653850225281329,
+    "word_f1": 0.15878914140802666,
+    "chars_read": 6299,
+    "truth_chars": 6906,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6332552403062292,
+     0.6756866453072614
+    ],
+    "word_f1_ci95": [
+     0.13063198307967822,
+     0.19576517099763083
+    ],
+    "median_nes": 0.6610360360360361,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.653850225281329,
+    "non_cap_word_f1": 0.15878914140802666,
+    "wall_seconds": 35.72,
+    "report": "bench-corpus/ext-mc125-paddle-r100-20261223.md"
    },
    {
     "stratum": "N16",
@@ -66477,6 +66929,34 @@
     "truth_chars": 29256,
     "terms_found": 0,
     "terms": 0
+   },
+   {
+    "stratum": "N160",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.8955018207287083,
+    "word_f1": 0.6127979407325798,
+    "chars_read": 28512,
+    "truth_chars": 24964,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8338554110870366,
+     0.9287589107460427
+    ],
+    "word_f1_ci95": [
+     0.5616114162006952,
+     0.649186928517159
+    ],
+    "median_nes": 0.9227683049147443,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.9252078674769965,
+    "non_cap_word_f1": 0.6339289042061169,
+    "wall_seconds": 127.1,
+    "report": "bench-corpus/ext-mc125-paddle-r100-20261223.md"
    },
    {
     "stratum": "N20",
@@ -165656,11 +166136,11 @@
      "y": 135.54,
      "best_cloud": null,
      "best_local": {
-      "nes": 51.01,
-      "reader": "Apple Vision",
+      "nes": 62.48,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 51.01,
+      "nes_strict": 62.48,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -165683,6 +166163,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 62.48,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 62.48,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 51.01,
         "reader": "Apple Vision",
@@ -165807,11 +166299,11 @@
      "y": 100.72,
      "best_cloud": null,
      "best_local": {
-      "nes": 68.54,
-      "reader": "Apple Vision",
+      "nes": 81.34,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 68.54,
+      "nes_strict": 81.34,
       "answered_pages": 27,
       "refused_pages": 0,
       "pages_scored": 27,
@@ -165835,6 +166327,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 81.34,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 81.34,
+        "answered_pages": 27,
+        "refused_pages": 0,
+        "pages_scored": 27,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 68.54,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -165850,7 +166354,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "verdict": "awaiting_cloud",
      "note": "27 pages of 1939\u20131940 Spanish refugee letters written in France, one writer per page. Private scans and references.",
      "source_links": [
       {
@@ -166189,6 +166693,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 3.35,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 3.35,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 4.48,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -166523,6 +167039,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 63.89,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 63.89,
+        "answered_pages": 11,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 82.68,
         "reader": "Apple Vision",
@@ -167089,11 +167617,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 73.65,
-      "reader": "Apple Vision",
+      "nes": 79.55,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 73.65,
+      "nes_strict": 79.55,
       "answered_pages": 13,
       "refused_pages": 0,
       "pages_scored": 13,
@@ -167130,6 +167658,18 @@
       ],
       "local": [
        {
+        "nes": 79.55,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 79.55,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 73.65,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -167144,7 +167684,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 20.29,
+     "cloud_local_gap": 14.39,
      "verdict": "cloud_leads",
      "note": "Tier 2 ground truth. The institutional transcription preserves the original spelling, with no title-specific review record.",
      "source_links": [
@@ -167252,11 +167792,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 95.08,
-      "reader": "Apple Vision",
+      "nes": 95.37,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 95.08,
+      "nes_strict": 95.37,
       "answered_pages": 13,
       "refused_pages": 0,
       "pages_scored": 13,
@@ -167293,6 +167833,18 @@
       ],
       "local": [
        {
+        "nes": 95.37,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 95.37,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 95.08,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -167307,7 +167859,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 0.39,
+     "cloud_local_gap": 0.1,
      "verdict": "local_ready",
      "note": "Late twentieth-century original Latin-script print with numbered examples and glosses.",
      "source_links": [
@@ -167527,11 +168079,11 @@
      "y": 236.36,
      "best_cloud": null,
      "best_local": {
-      "nes": 88.28,
-      "reader": "Apple Vision",
+      "nes": 96.57,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 88.28,
+      "nes_strict": 96.57,
       "answered_pages": 12,
       "refused_pages": 0,
       "pages_scored": 12,
@@ -167554,6 +168106,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 96.57,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.57,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 88.28,
         "reader": "Apple Vision",
@@ -167801,11 +168365,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 91.29,
-      "reader": "Apple Vision",
+      "nes": 98.08,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 91.29,
+      "nes_strict": 98.08,
       "answered_pages": 23,
       "refused_pages": 0,
       "pages_scored": 23,
@@ -167842,6 +168406,18 @@
       ],
       "local": [
        {
+        "nes": 98.08,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 98.08,
+        "answered_pages": 23,
+        "refused_pages": 0,
+        "pages_scored": 23,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 91.29,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -167856,7 +168432,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 6.94,
+     "cloud_local_gap": 0.15,
      "verdict": "local_ready",
      "note": "Tier 1 reference from independently validated Breton Wikisource pages.",
      "source_links": [
@@ -167998,6 +168574,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 0.0,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 0.0,
+        "answered_pages": 0,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 0.0,
+        "metric": "strict"
+       },
        {
         "nes": 0.0,
         "reader": "Apple Vision",
@@ -168449,6 +169037,18 @@
       ],
       "local": [
        {
+        "nes": 68.65,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 68.65,
+        "answered_pages": 28,
+        "refused_pages": 0,
+        "pages_scored": 28,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 73.41,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -168871,7 +169471,20 @@
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 1.0,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 1.0,
+        "answered_pages": 6,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 0.6,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
@@ -169119,7 +169732,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "mena",
      "region_label": "Middle East & North Africa",
      "era": "1000_1500",
@@ -169142,16 +169755,40 @@
      "x": 625.71,
      "y": 145.1,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 50.41,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 50.41,
+      "answered_pages": 10,
+      "refused_pages": 0,
+      "pages_scored": 10,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 50.41,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 50.41,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "One manuscript of a Persian biographical work, with manually transcribed text in the original script. Tier 2 reference (vetted by a second person; scholarly review undocumented).",
      "source_links": [
       {
@@ -169175,7 +169812,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "oceania",
      "region_label": "Oceania",
      "era": "1900_present",
@@ -169198,16 +169835,40 @@
      "x": 854.43,
      "y": 339.81,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 87.56,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 87.56,
+      "answered_pages": 10,
+      "refused_pages": 0,
+      "pages_scored": 10,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 87.56,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 87.56,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "open_ready",
      "note": "Ten early-20th-century language-bearing print pages with English glosses and analysis. Tier 2 reference provenance.",
      "source_links": [
       {
@@ -169645,7 +170306,18 @@
       "completion": 1.0,
       "metric": "strict"
      },
-     "best_local": null,
+     "best_local": {
+      "nes": 65.39,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 65.39,
+      "answered_pages": 10,
+      "refused_pages": 0,
+      "pages_scored": 10,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
@@ -169663,11 +170335,24 @@
         "metric": "strict"
        }
       ],
-      "local": []
+      "local": [
+       {
+        "nes": 65.39,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 65.39,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
-     "verdict": "awaiting_local",
+     "cloud_local_gap": 19.42,
+     "verdict": "cloud_leads",
      "note": "",
      "source_links": [
       {
@@ -169761,7 +170446,18 @@
       "completion": 1.0,
       "metric": "strict"
      },
-     "best_local": null,
+     "best_local": {
+      "nes": 89.55,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 89.55,
+      "answered_pages": 30,
+      "refused_pages": 0,
+      "pages_scored": 30,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
@@ -169779,11 +170475,24 @@
         "metric": "strict"
        }
       ],
-      "local": []
+      "local": [
+       {
+        "nes": 89.55,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 89.55,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
-     "verdict": "awaiting_local",
+     "cloud_local_gap": 6.59,
+     "verdict": "open_ready",
      "note": "Kazakh Cyrillic narrative poem, 30 pages",
      "source_links": [
       {
@@ -169917,20 +170626,541 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "L128",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "scored",
+     "region": "oceania",
+     "region_label": "Oceania",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1875",
+     "script": "Latin",
+     "languages": "Turrubul, English",
+     "kind": "Printed grammar, vocabulary, names and dialogue",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 12,
+     "countries": [
+      "AU"
+     ],
+     "place": "Brisbane River, Queensland, Australia",
+     "place_precision": "regional_anchor",
+     "place_basis": "Regional anchor for the language community described in the draw.",
+     "lon": 153.03,
+     "lat": -27.47,
+     "x": 865.74,
+     "y": 331.18,
+     "best_cloud": null,
+     "best_local": {
+      "nes": 51.02,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 51.02,
+      "answered_pages": 12,
+      "refused_pages": 0,
+      "pages_scored": 12,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": [
+       {
+        "nes": 51.02,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 51.02,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "both_struggle",
+     "note": "Twelve nineteenth-century print pages of Turrubul with English glosses. Tier 2 reference provenance.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archival.sl.nsw.gov.au/Details/archive/110368574"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20250425092928id_/https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-89"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20250421205642id_/https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-90"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20250421210311id_/https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-91"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20250421210929id_/https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-92"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20250421211439id_/https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-93"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20250421212150id_/https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-94"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20250425091420id_/https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-95"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20250421212945id_/https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-96"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20250421213409id_/https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-97"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20250421213800id_/https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-98"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20250425093247id_/https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-99"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20250425085253id_/https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-100"
+      }
+     ],
+     "licences": [
+      "1875 print, public domain by age. State Library of NSW scans and volunteer transcription; portal reuse terms not reviewed. Private benchmark use."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N161",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "west_africa",
+     "region_label": "West Africa",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "undated (West African manuscript; era assigned broadly)",
+     "script": "Arabic",
+     "languages": "Arabic",
+     "kind": "Handwritten Arabic devotional prose and versified creed",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 16,
+     "countries": [
+      "GN",
+      "ML"
+     ],
+     "place": "West Africa (per-manuscript origin not stated)",
+     "place_precision": "regional_anchor",
+     "place_basis": "Fulfulde part of Ajami HTR Dataset v2 (Zenodo 20392539), which the record sources to institutions in Guinea, Mali and elsewhere; no per-manuscript origin or date is given. Anchor is regional only.",
+     "lon": -12.2833,
+     "lat": 11.3183,
+     "x": 448.08,
+     "y": 213.76,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Sixteen sides of an Arabic creed manuscript in a West African hand, with manual diplomatic ALTO transcription (CC BY 4.0). Sides with markup-like characters or under 500 characters are excluded.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/20392539/files/Fulfulde.zip?member=ELIT_WAN_00130"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://zenodo.org/records/20392539#description"
+      }
+     ],
+     "licences": [
+      "Yousuf et al., Ajami Handwritten Text Recognition Dataset v2, CC BY 4.0."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L129",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "central_eastern_europe",
+     "region_label": "Central & Eastern Europe",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1922",
+     "script": "Cyrillic",
+     "languages": "Russian",
+     "kind": "Early Soviet printed essay booklet",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 30,
+     "countries": [
+      "RU"
+     ],
+     "place": "Petrograd",
+     "place_precision": "provenance",
+     "place_basis": "Imprint names Petersburg/Petrograd.",
+     "lon": 30.31,
+     "lat": 59.94,
+     "x": 544.85,
+     "y": 68.09,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Post-1918 orthography letterpress with soft, speckled scan.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:\u0413\u043e\u0440\u043d\u0444\u0435\u043b\u044c\u0434_\u0410._\u0413._\u041d\u043e\u0432\u044b\u0435_\u0441\u043b\u043e\u0432\u0435\u0447\u043a\u0438_\u0438_\u0441\u0442\u0430\u0440\u044b\u0435_\u0441\u043b\u043e\u0432\u0430._1922.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597863"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597867"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597876"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597878"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597879"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597880"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597882"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597884"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597885"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597887"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597889"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597891"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597893"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597905"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597907"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597913"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597916"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597918"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597919"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597937"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597940"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597941"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597944"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597948"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597949"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597951"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597952"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597953"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597954"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5597955"
+      }
+     ],
+     "licences": [
+      "Scan: 1922 edition on Wikimedia Commons, author died 1941 (public domain). Transcription: Russian Wikisource, CC BY-SA 4.0."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N162",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "1000_1500",
+     "era_label": "1000\u20131500 CE (High & Late Medieval)",
+     "period_detail": "1151\u20131200 CE (catalogue dating)",
+     "script": "Arabic",
+     "languages": "Arabic",
+     "kind": "Handwritten documentary correspondence on paper",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 15,
+     "countries": [
+      "EG"
+     ],
+     "place": "Lower Nubia, southern Egypt",
+     "place_precision": "regional_anchor",
+     "place_basis": "Approximate Lower Nubia find-region anchor. The letters record correspondence across the region and need not have been written at the findspot.",
+     "lon": 32.15,
+     "lat": 22.85,
+     "x": 561.98,
+     "y": 178.81,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=721"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=P_Cair_IslArt_inv_23973_66"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=727"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=_Sartain_Add_01_recto_and_verso"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=738"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=P_Cair_IslArt_inv_23973_44_recto_and_verso"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=748"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=P_Cair_IslArt_inv_23973_63_recto_and_verso"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=750"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=P_Cair_IslArt_inv_23973_67_recto_and_verso"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=752"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=P_Cair_IslArt_inv_23973_69_recto_and_verso"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=758"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=P_Cair_IslArt_inv_23973_22"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=760"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=P_Cair_IslArt_inv_23973_25"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=763"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=P_Cair_IslArt_inv_23973_26"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=765"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=P_Cair_IslArt_inv_23973_36"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=781"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=P_Cair_IslArt_inv_23973_24"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=783"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=P_Cair_IslArt_inv_23973_95"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=790"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=_Object_number_74_1_29_11_7"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=795"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=_Object_number_74_1_29_11_1"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://books.openbookpublishers.com/10.11647/obp.0391.pdf#page=801"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.apd.gwi.uni-muenchen.de/apd/papyrustext.jsp?papname=_Sartain_inv_Add_Add_03_recto_and_verso"
+      }
+     ],
+     "licences": [
+      "Open Book Publishers CC BY-NC 4.0 volume; photographic rights as credited in the volume. LMU Arabic Papyrology Database scholarly edition. Sealed evaluation."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 290,
-    "captured_pages": 8806,
+    "captured_strata": 294,
+    "captured_pages": 8879,
     "frozen_pages": 895,
-    "extension_pages": 7916,
-    "total_pages": 8811,
+    "extension_pages": 7989,
+    "total_pages": 8884,
     "local_ready": 86,
-    "open_ready": 16,
-    "cloud_leads": 58,
-    "both_struggle": 103,
-    "awaiting_local": 4,
-    "awaiting_cloud": 10
+    "open_ready": 18,
+    "cloud_leads": 59,
+    "both_struggle": 104,
+    "awaiting_local": 2,
+    "awaiting_cloud": 11
    }
   },
   "coverage_progress": {
@@ -169980,21 +171210,21 @@
     }
    },
    "totals": {
-    "live_strata": 287,
+    "live_strata": 291,
     "base_strata": 15,
-    "ext_strata": 272,
+    "ext_strata": 276,
     "gemini_scored": 163,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 255
+    "local_any_scored": 260
    },
    "tier1": {
     "summary": {
      "1.a": {
       "total": 18,
       "complete": 5,
-      "covered_slots": 109,
-      "total_slots": 184
+      "covered_slots": 110,
+      "total_slots": 185
      },
      "1.b": {
       "total": 21,
@@ -171510,11 +172740,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.5101,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.6248,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
           "verdict": "both_struggle"
          }
         ],
@@ -171539,12 +172769,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.6854,
-          "best_local_reader": "Apple Vision",
-          "verdict": "both_struggle"
+          "best_local_nes": 0.8134,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "verdict": "awaiting_cloud"
          }
         ],
         "lead": "",
@@ -172090,7 +173320,7 @@
           "gemini_nes": null,
           "codex_sol_nes": 0.8872,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": 0.8872,
           "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
           "best_local_nes": 0.7341,
@@ -172162,12 +173392,12 @@
           "gemini_nes": null,
           "codex_sol_nes": 0.8481,
           "claude_nes": null,
-          "local_readers": 0,
+          "local_readers": 1,
           "best_cloud_nes": 0.8481,
           "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
-          "best_local_nes": null,
-          "best_local_reader": null,
-          "verdict": "awaiting_local"
+          "best_local_nes": 0.6539,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "verdict": "cloud_leads"
          }
         ],
         "lead": "BAV / Bodleian / Zenodo Latin HTR",
@@ -172238,7 +173468,7 @@
       "codex_sol_scored": 4,
       "claude_scored": 0,
       "cloud_scored": 11,
-      "local_scored": 10,
+      "local_scored": 11,
       "best_gemini_nes": 0.9348,
       "best_cloud_nes": 0.9947,
       "best_local_nes": 0.9194
@@ -172862,9 +174092,9 @@
       ],
       "headroom_note": "Early Arabic papyrus (N87 0.266) and Genizah cursive (N59 0.313) are very hard; modern Naskh books (E6/N49) are saturated; diverse book, chancery, and regional hands remain open.",
       "material_strategy": "Expand across Arabic's major distinct book, chancery, and regional handwriting traditions (Early Abbasid, Mashriqi Islamic Naskh, Mamluk Tawq\u012b\u02bf, West African S\u016bd\u0101n\u012b, Persianate/Indian Nasta\u02bfl\u012bq, Ottoman provincial sijill\u0101t) plus Bulaq movable type, lithographs, and 20c newspapers.",
-      "covered_slots": 9,
+      "covered_slots": 10,
       "open_slots": 7,
-      "total_slots": 16,
+      "total_slots": 17,
       "complete": false,
       "slots": [
        {
@@ -173112,6 +174342,35 @@
         "notes": "N59=0.313, N87=0.266, N95 (Fatimid/Ayyubid/Mamluk documentary paper, 1032\u20131500)."
        },
        {
+        "slot_id": "ar-hw-lower-nile-correspondence",
+        "title": "Medieval Lower Nile frontier correspondence",
+        "modality": "handwriting",
+        "format_note": "letters on paper",
+        "script": "Arab",
+        "period": "1151\u20131200 CE",
+        "status": "covered",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [
+         {
+          "stratum": "N162",
+          "origin": "ext",
+          "pages": 15,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
+        "lead": "",
+        "notes": "Twelfth-century commercial and diplomatic letter rectos from Lower Nubia, with contemporary regional documentary cursive."
+       },
+       {
         "slot_id": "ar-hw-tukharistan-chancery",
         "title": "Early Abbasid Arabic chancery handwriting from Tukharistan",
         "modality": "handwriting",
@@ -173297,8 +174556,8 @@
         "notes": "Sharia court registers (sijill\u0101t), waqf deeds, and provincial petitions distinct from modern Levantine N1."
        }
       ],
-      "strata_count": 14,
-      "pages_total": 388,
+      "strata_count": 15,
+      "pages_total": 403,
       "gemini_scored": 12,
       "codex_sol_scored": 3,
       "claude_scored": 0,
@@ -174166,12 +175425,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 0,
+          "local_readers": 1,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": null,
-          "best_local_reader": null,
-          "verdict": "frozen_unscored"
+          "best_local_nes": 0.5041,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "verdict": "both_struggle"
          }
         ],
         "lead": "BnF / Bodleian / Staatsbibliothek zu Berlin / OpenITI",
@@ -174241,7 +175500,7 @@
       "codex_sol_scored": 1,
       "claude_scored": 1,
       "cloud_scored": 1,
-      "local_scored": 2,
+      "local_scored": 3,
       "best_gemini_nes": 0.9156,
       "best_cloud_nes": 0.9339,
       "best_local_nes": 0.6826
@@ -174369,7 +175628,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.8268,
@@ -176686,7 +177945,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.0448,
@@ -178243,6 +179502,7 @@
        "N102",
        "N153",
        "N159",
+       "N162",
        "N40",
        "N44",
        "N49",
@@ -178255,8 +179515,8 @@
       ],
       "covered": true,
       "covered_via": "tier1",
-      "strata_count": 14,
-      "pages_total": 388,
+      "strata_count": 15,
+      "pages_total": 403,
       "gemini_scored": 12,
       "codex_sol_scored": 3,
       "claude_scored": 0,
@@ -178647,7 +179907,7 @@
       "codex_sol_scored": 1,
       "claude_scored": 1,
       "cloud_scored": 1,
-      "local_scored": 2,
+      "local_scored": 3,
       "best_cloud_nes": 0.9339,
       "best_local_nes": 0.6826
      },
@@ -178733,7 +179993,7 @@
       "local_scored": 2,
       "best_gemini_nes": 0.0398,
       "best_cloud_nes": 0.9547,
-      "best_local_nes": 0.9508
+      "best_local_nes": 0.9537
      },
      {
       "rank": 25,
@@ -179657,10 +180917,10 @@
       "codex_sol_scored": 1,
       "claude_scored": 0,
       "cloud_scored": 1,
-      "local_scored": 0,
+      "local_scored": 1,
       "best_gemini_nes": null,
       "best_cloud_nes": 0.9614,
-      "best_local_nes": null
+      "best_local_nes": 0.8955
      },
      {
       "id": "ky",
@@ -181100,11 +182360,11 @@
       "gemini_nes": null,
       "codex_sol_nes": 0.9394,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": 0.9394,
       "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
-      "best_local_nes": 0.7365,
-      "best_local_reader": "Apple Vision",
+      "best_local_nes": 0.7955,
+      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "verdict": "cloud_leads"
      },
      {
@@ -181118,11 +182378,11 @@
       "gemini_nes": null,
       "codex_sol_nes": 0.9823,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": 0.9823,
       "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
-      "best_local_nes": 0.9129,
-      "best_local_reader": "Apple Vision",
+      "best_local_nes": 0.9808,
+      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "verdict": "local_ready"
      },
      {
@@ -183630,6 +184890,41 @@
      "language_id": "bo",
      "language_name": "Tibetan",
      "slot_id": "bo-hw-ume"
+    },
+    "L128": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "yxg",
+     "language_name": "Turrubul",
+     "script": "Latn",
+     "region": "Oceania",
+     "country": "Australia"
+    },
+    "N161": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "ar",
+     "language_name": "Arabic",
+     "script": "Arab",
+     "region": "Africa",
+     "country": "Guinea"
+    },
+    "L129": {
+     "tier": "1.a",
+     "language_id": "ru",
+     "language_name": "Russian",
+     "slot_id": "ru-type-modern-post1918"
+    },
+    "N162": {
+     "tier": "1.a",
+     "subgroup": "core",
+     "language_id": "ar",
+     "language_name": "Arabic",
+     "script": "Arab",
+     "region": "North Africa",
+     "country": "Egypt",
+     "slot_id": "ar-hw-lower-nile-correspondence",
+     "modality": "handwriting"
     }
    }
   }
