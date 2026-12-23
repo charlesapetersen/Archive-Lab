@@ -1,0 +1,181 @@
+{
+  "stratum": "N158",
+  "draw_sha256": "eaf623c48b70915ab9e2a014c0d012135cf73c0bc40f35e2d0217216457fd67e",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 301,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b525060135-f75"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b525060135-f76"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b525060135-f77"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b525060135-f78"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b525060135-f80"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b525060135-f79"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b525060135-f81"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b525060135-f82"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b525060135-f84"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b525060135-f83"
+    ]
+  ],
+  "text_identifier_hits": 0,
+  "text_identifier_samples": [],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [
+    {
+      "shard": "train-00058-of-00101",
+      "row_index": 520,
+      "image_sha256": "474b5e4ec718dd45a77aadbdf1abea9fe5d00f70052fdc639e72fe7db44213a5",
+      "candidate_page_id": "nal-632-f75"
+    },
+    {
+      "shard": "train-00058-of-00101",
+      "row_index": 521,
+      "image_sha256": "7634e033441998f21e9ee44d8ff2f784aa8b8cd6a3042e18b396b3cf1db2a3c6",
+      "candidate_page_id": "nal-632-f76"
+    },
+    {
+      "shard": "train-00058-of-00101",
+      "row_index": 527,
+      "image_sha256": "9197423aefe1bc066c2801a47917606a8c2a97faa419ac9a1baf5a3ead2f4603",
+      "candidate_page_id": "nal-632-f77"
+    },
+    {
+      "shard": "train-00058-of-00101",
+      "row_index": 528,
+      "image_sha256": "5c9963f427a7d85aea683324d0d396a4973a0a34152ba46749ef624bf2fdbaa3",
+      "candidate_page_id": "nal-632-f78"
+    },
+    {
+      "shard": "train-00058-of-00101",
+      "row_index": 532,
+      "image_sha256": "ef3dc45ef44a81bed6cdb8c347a405199b56739a7600df92696f531f864eb498",
+      "candidate_page_id": "nal-632-f80"
+    },
+    {
+      "shard": "train-00058-of-00101",
+      "row_index": 534,
+      "image_sha256": "ba1c4bc5c79acf64f6d163f0638c897b691eae17a44ddc0d5805b8beffc9e43e",
+      "candidate_page_id": "nal-632-f79"
+    },
+    {
+      "shard": "train-00058-of-00101",
+      "row_index": 535,
+      "image_sha256": "19aa782c5c2bcab1a8f24882774c7caf5a797eb21274dc41bb26ae5c1e588cd7",
+      "candidate_page_id": "nal-632-f81"
+    },
+    {
+      "shard": "train-00058-of-00101",
+      "row_index": 536,
+      "image_sha256": "fdeacbbf04ffb1ca8f5cd2b74a8d5a2adc7cbfc4e8212c675971cca0b3e42245",
+      "candidate_page_id": "nal-632-f82"
+    },
+    {
+      "shard": "train-00058-of-00101",
+      "row_index": 537,
+      "image_sha256": "5775906dcf3762bd98c07ab00ad65f6551d8c02be799fd33324d5cdcf295b75a",
+      "candidate_page_id": "nal-632-f84"
+    },
+    {
+      "shard": "train-00058-of-00101",
+      "row_index": 538,
+      "image_sha256": "cb8f5cac4abf0333397719e0e0d149b8d08310dd29aabf94d36dfee75bed16f2",
+      "candidate_page_id": "nal-632-f83"
+    }
+  ],
+  "intradraw_pairs": 45,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 10,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 23400,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "test-00001-of-00003.parquet",
+      543,
+      "nal-632-f82",
+      "borderline",
+      6,
+      79,
+      0.1319
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      570,
+      "nal-632-f82",
+      "borderline",
+      4,
+      92,
+      0.1229
+    ]
+  ],
+  "peak_rss_mb": 126.81,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "latin_language_records": 6754
+}

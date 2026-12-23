@@ -1,0 +1,109 @@
+{
+ "report": "bench-corpus/ext-n158-gpt-6.2-sol.md",
+ "rows": [
+  {
+   "stratum": "N158",
+   "reader": "GPT-6.2 Sol (Codex subscription)",
+   "setting": "Humanistic Latin book hand prompt, low effort",
+   "pages": 10,
+   "with_text": 10,
+   "nes": 0.8481473645139171,
+   "word_f1": 0.5006459499732552,
+   "chars_read": 7089,
+   "truth_chars": 8342,
+   "terms_found": 0,
+   "terms": 0
+  }
+ ],
+ "speed": {
+  "read": 10,
+  "failed": 0,
+  "median_s": 25.7715,
+  "total_min": 4.3,
+  "output_tokens": 8086
+ },
+ "pages": {
+  "gpt-6.2-sol-low-panel": [
+   {
+    "page": "nal-632-f75",
+    "ok": true,
+    "chars": 630,
+    "nes": 0.8786279683377308,
+    "word_f1": 0.5757575757575758,
+    "terms": 0
+   },
+   {
+    "page": "nal-632-f76",
+    "ok": true,
+    "chars": 760,
+    "nes": 0.8633333333333333,
+    "word_f1": 0.5317220543806647,
+    "terms": 0
+   },
+   {
+    "page": "nal-632-f77",
+    "ok": true,
+    "chars": 772,
+    "nes": 0.84994640943194,
+    "word_f1": 0.4892966360856269,
+    "terms": 0
+   },
+   {
+    "page": "nal-632-f78",
+    "ok": true,
+    "chars": 760,
+    "nes": 0.8765571913929785,
+    "word_f1": 0.5379746835443038,
+    "terms": 0
+   },
+   {
+    "page": "nal-632-f79",
+    "ok": true,
+    "chars": 789,
+    "nes": 0.8361581920903955,
+    "word_f1": 0.5104895104895105,
+    "terms": 0
+   },
+   {
+    "page": "nal-632-f80",
+    "ok": true,
+    "chars": 752,
+    "nes": 0.8368055555555556,
+    "word_f1": 0.41379310344827586,
+    "terms": 0
+   },
+   {
+    "page": "nal-632-f81",
+    "ok": true,
+    "chars": 701,
+    "nes": 0.8678090575275398,
+    "word_f1": 0.5068493150684932,
+    "terms": 0
+   },
+   {
+    "page": "nal-632-f82",
+    "ok": true,
+    "chars": 685,
+    "nes": 0.8575063613231553,
+    "word_f1": 0.5447470817120622,
+    "terms": 0
+   },
+   {
+    "page": "nal-632-f83",
+    "ok": true,
+    "chars": 749,
+    "nes": 0.8078703703703703,
+    "word_f1": 0.42214532871972316,
+    "terms": 0
+   },
+   {
+    "page": "nal-632-f84",
+    "ok": true,
+    "chars": 491,
+    "nes": 0.8068592057761733,
+    "word_f1": 0.47368421052631576,
+    "terms": 0
+   }
+  ]
+ }
+}

@@ -1045,10 +1045,12 @@
             "format_note": "manuscript & letter",
             "script": "Latn",
             "period": "1420–1560",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N158"
+            ],
+            "status_hint": "covered",
             "lead": "BAV / Bodleian / Zenodo Latin HTR",
-            "notes": "Renaissance humanistic book and chancery hand."
+            "notes": "Renaissance humanistic book and chancery hand. N158 is one book hand (c. 1484); chancery italic remains untested."
           },
           {
             "slot_id": "la-hw-neolatin-16c-18c",
@@ -7998,6 +8000,12 @@
       "language_id": "bo",
       "language_name": "Tibetan",
       "slot_id": "bo-type-modern-print"
+    },
+    "N158": {
+      "tier": "1.a",
+      "language_id": "la",
+      "language_name": "Latin",
+      "slot_id": "la-hw-humanist-15c"
     }
   },
   "updated_date": "2026-12-23"

@@ -222,7 +222,7 @@
     "n78_onb2160_collatio.py": "c778f2ea6ef7c9131b6654acb07ce09b28db05aae3d6d723b6197788e1b748b9",
     "n79_uk_kravs.py": "325cc5f563585e636c911235209c2ae891fd18d74ce3342aed592570241ce6c3",
     "n7_kokkaron.py": "1529ea50a96c83700927833c127f7c7082d041f4d203fcd7156bb41069524cc6",
-    "n7_sol.py": "778cbed4a679d85e6d89a3c8d4b0aae1ee561af146b323da9dc344f3be0c4ffd",
+    "n7_sol.py": "472b590764983322d98ce805de1dad8a94b53424db0360babc33da253e5110aa",
     "n80_ru_starina.py": "725e7a896d8722944d4d840139d364d39cfd562e39d4b43b79607a0fde9a4b8e",
     "n81_agapet_sa418.py": "5e13d7500e5b52726ff8a477f984a5110bcb59a2323aa9dc01fc38f9e1cf2102",
     "n82_et_wikisource_print.py": "443ffad23acc250b487c4d1de10f180de67165cd1ad5bca6fbc530a886ea57f9",
@@ -286,7 +286,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l127_volksalmanak_soenda_1930.py": "e95ace77f1328a0ad9a213efbad1cd9891c37bbabdfd8be153723d8ad558ff30"
+    "l127_volksalmanak_soenda_1930.py": "e95ace77f1328a0ad9a213efbad1cd9891c37bbabdfd8be153723d8ad558ff30",
+    "la_htromance_nal632.py": "381f007e0de81b4e5f49123c47fef009794b2d7913a02cc43f7b697eb9588d16"
   },
   "readme_sha256": "e635a00517c79f9732fd951b56cb81ca813d1dd5dec7a2dab7418a8b6df0cdb4",
   "strata": {
@@ -2589,6 +2590,16 @@
       "publisher": "Sundanese Wikisource (Wikipabukon)",
       "review_evidence": "Pinned ProofreadPage level-4 (Validated) body for each of 30 leaves, the level MediaWiki grants only after a second contributor validates a proofread page. Each permalink identifies the same PDF filename and leaf as its scan. The extraction preserves the visible page body with numbered lists and row order; only presentation and whitespace are flattened.",
       "sha256": "e0c9e2774db242c56766d4e1fec75a0af4a8931ef62c25c69e3d2ebcf1200602",
+      "url_field": "reference_url"
+    },
+    "N158": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "HTRomance Medieval Latin corpus (transcriptions Anthony Glaise; supervision Thibault Clerice, Federico Boschetti, Franz Fischer)",
+      "publisher_work": "https://github.com/HTRomance-Project/medieval-latin",
+      "review_evidence": "Versioned research-data deposit (Zenodo 8288817) with a named transcriber, named supervisors and published CREMMA-based graphematic guidelines; no per-page review record. ALTO extracted deterministically at pinned commit fe25eb9; all 10 pages of the manuscript's sample taken.",
+      "sha256": "eaf623c48b70915ab9e2a014c0d012135cf73c0bc40f35e2d0217216457fd67e",
+      "track": "depth",
       "url_field": "reference_url"
     }
   }
