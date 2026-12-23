@@ -80,6 +80,73 @@ class Bundle(unittest.TestCase):
         W.run_group(bundle, root, res, "ovis", runner)
         self.assertEqual(seen, ["ov"])
 
+    def test_rerun_sets_the_failed_record_aside_and_reads_without_the_gate(self):
+        root, res = self.tmp / "root", self.tmp / "res"
+        for folder in (root / "results/ov", res / "results/ov", root / "results/lo"):
+            self.state(folder, "FAILED")
+        made = []
+
+        def prepare_one(pack, ext, r):
+            made.append((pack.parent.name, json.loads((pack / "candidates.json").read_text())[0].get("pilot_min_ok")))
+            return True
+
+        self.assertEqual(W.rerun_prepare(self.bundle, root, res, ["ov:no-gate", "lo"], prepare_one), 0)
+        self.assertEqual(made, [("rerun-packs", 0), ("packs", None)])
+        self.assertEqual(W.run_state(root / "failed/ov"), "FAILED")
+        self.assertEqual(W.run_state(res / "failed/ov"), "FAILED")
+        self.assertIsNone(json.loads((self.bundle / "packs/ov/candidates.json").read_text())[0].get("pilot_min_ok"))
+        self.state(root / "results/ov", "FAILED")
+        W.set_aside(root / "results/ov", root / "failed/ov")
+        self.assertTrue((root / "failed/ov.2").is_dir())
+        seen = []
+
+        def runner(pack, out):
+            seen.append(pack.parent.name)
+            self.state(out, "COMPLETED")
+
+        self.assertEqual(W.rerun(self.bundle, root, res, ["ov:no-gate", "lo"], runner), 0)
+        self.assertEqual(seen, ["rerun-packs", "packs"])
+        self.assertEqual(W.run_state(res / "results/ov"), "COMPLETED")
+
+    def test_processor_patch_changes_only_the_signature_and_survives_as_the_snapshot(self):
+        name, old, new = W.PROCESSOR_PATCHES["bandit-ocr"]
+        snap = self.tmp / "snap"
+        snap.mkdir()
+        (snap / name).write_text("def __init__(self, %s, **kwargs):" % old)
+        (snap / "weights.safetensors").write_bytes(b"w")
+        pack, ext, root = self.tmp / "p", self.tmp / "ext", self.tmp / "root"
+        pack.mkdir()
+        ext.mkdir()
+        (pack / "candidates.json").write_text(json.dumps([{"key": "bandit-ocr", "ref": "576c6217c9"}]))
+        ran = []
+
+        def call(cmd):
+            ran.append(json.loads(Path(cmd[-2]).read_text())[0]["check_processor"])
+            (ext / "bandit-ocr").mkdir(exist_ok=True)
+            (ext / "bandit-ocr/prepared.json").write_text(json.dumps({"state": "ready", "snapshot": str(snap)}))
+            return 0
+
+        self.assertTrue(W.prepare_pack(pack, ext, root, check=lambda d: None, call=call))
+        rec = json.loads((ext / "bandit-ocr/prepared.json").read_text())
+        dest = Path(rec["snapshot"])
+        self.assertEqual(ran, [False])
+        self.assertIn("processor-patch", dest.name)
+        self.assertEqual((dest / name).read_text(), "def __init__(self, %s, **kwargs):" % new)
+        self.assertEqual((dest / "weights.safetensors").read_bytes(), b"w")
+        self.assertIn(old, (snap / name).read_text())
+        (snap / name).write_text("changed upstream")
+        with self.assertRaises(ValueError):
+            W.patch_snapshot("bandit-ocr", snap, root / "other")
+
+    def test_rerun_script_dry_run_prints_two_jobs_and_refuses_unattended(self):
+        script = str(self.bundle / "support/sherlock/weekly-vllm/rerun.sh")
+        env = dict(os.environ, ARCHIVE_UNATTENDED="1")
+        p = subprocess.run(["bash", script, str(self.bundle), "--dry-run", "ov:no-gate"],
+                           capture_output=True, text=True, env=env)
+        self.assertEqual((p.returncode, p.stderr.count("sbatch")), (0, 2), p.stderr)
+        p = subprocess.run(["bash", script, str(self.bundle), "ov"], capture_output=True, text=True, env=env)
+        self.assertEqual(p.returncode, 2)
+
     def test_importing_colab_runner_keeps_the_jobs_model_cache(self):
         code = ("import os, sys, weekly_vllm as W; os.environ['HF_HOME']='/mine'; os.environ.pop('XDG_CACHE_HOME', None);"
                 "W.HERE = W.HERE.parents[1] / 'colab'; W.colab_runner('/r');"

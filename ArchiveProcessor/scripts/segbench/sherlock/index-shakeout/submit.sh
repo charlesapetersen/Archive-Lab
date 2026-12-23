@@ -3,6 +3,7 @@
 # Submits 1 CPU prepare job + 3 GPU jobs (1x L40S, 1x H100, 4x H100; 8.25 GPU-h ceiling total).
 #   bash <pack>/support/sherlock/index-shakeout/submit.sh <pack> [--dry-run]
 # Owner-started Sherlock sessions only; --dry-run (the engine's only mode) checks the pack and prints sbatch lines.
+# SKIP_PREPARE=1 submits the three GPU jobs alone, when the snapshots are already in $HF_HOME.
 set -euo pipefail
 PACK="${1:?PACK required}"; DRY="${2:-}"
 [ -z "$DRY" ] || [ "$DRY" = --dry-run ] || { echo 'expected --dry-run'; exit 2; }
@@ -28,20 +29,24 @@ record() {
   if [ "$DRY" = --dry-run ]; then printf '%s\t%s\n' "$1" "$2" >&2; else printf '%s\t%s\n' "$1" "$2" >> "$ROOT/jobs.tsv"; fi
 }
 J="$SH_DIR/index-shakeout/job.sh"
-setup=$(run sbatch --parsable --partition=normal --cpus-per-task=4 --mem=32G --time=02:00:00 --job-name=idx-shake-prep \
-  --output="$ROOT/logs/prepare-%j.out" "$J" "$PACK" prepare)
-record prepare "$setup"
+dep=()
+if [ "${SKIP_PREPARE:-0}" != 1 ]; then
+  setup=$(run sbatch --parsable --partition=normal --cpus-per-task=4 --mem=32G --time=02:00:00 --job-name=idx-shake-prep \
+    --output="$ROOT/logs/prepare-%j.out" "$J" "$PACK" prepare)
+  record prepare "$setup"
+  dep=(--dependency="afterok:$setup")
+fi
 
 l40s=$(run sbatch --parsable --partition=gpu -G 1 -C GPU_MEM:48GB --cpus-per-task=8 --mem=64G --time=00:45:00 \
-  --dependency="afterok:$setup" --job-name=idx-shake-l40s --output="$ROOT/logs/l40s-1x-%j.out" "$J" "$PACK" run l40s-1x)
+  ${dep[@]+"${dep[@]}"} --job-name=idx-shake-l40s --output="$ROOT/logs/l40s-1x-%j.out" "$J" "$PACK" run l40s-1x)
 record l40s-1x "$l40s"
 
 h100_1=$(run sbatch --parsable --partition=gpu -G 1 -C GPU_MEM:80GB --cpus-per-task=8 --mem=64G --time=01:30:00 \
-  --dependency="afterok:$setup" --job-name=idx-shake-h100-1 --output="$ROOT/logs/h100-1x-%j.out" "$J" "$PACK" run h100-1x)
+  ${dep[@]+"${dep[@]}"} --job-name=idx-shake-h100-1 --output="$ROOT/logs/h100-1x-%j.out" "$J" "$PACK" run h100-1x)
 record h100-1x "$h100_1"
 
-h100_4=$(run sbatch --parsable --partition=gpu -G 4 -C GPU_MEM:80GB --cpus-per-task=16 --mem=220G --time=01:30:00 \
-  --dependency="afterok:$setup" --job-name=idx-shake-h100-4 --output="$ROOT/logs/h100-4x-%j.out" "$J" "$PACK" run h100-4x)
+h100_4=$(run sbatch --parsable --partition=gpu -N 1 -G 4 -C GPU_MEM:80GB --cpus-per-task=16 --mem=220G --time=01:30:00 \
+  ${dep[@]+"${dep[@]}"} --job-name=idx-shake-h100-4 --output="$ROOT/logs/h100-4x-%j.out" "$J" "$PACK" run h100-4x)
 record h100-4x "$h100_4"
 
 echo "submitted; results: \$GROUP_HOME/\$USER/archive-suite/sherlock-results/$NAME"

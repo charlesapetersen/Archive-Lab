@@ -7,8 +7,12 @@ Tests untested ECI-linked open-weight multimodal VLMs in Sherlock's $SH_IMG
 from __future__ import annotations
 
 import argparse
+import base64
+import io
 import json
 import os
+import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -188,8 +192,98 @@ def cmd_prepare(pack: Path, root: Path, groups: list[str]) -> int:
     return 0 if any(s["status"] == "ok" for s in status) else 1
 
 
-def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], out_file: Path) -> dict[str, Any]:
-    """Load a single model with vLLM and measure startup + 6-page smoke timing."""
+SERVER = "http://127.0.0.1:18000"
+SMOKE_MAX_TOKENS = 2048
+LOAD_DEADLINE_S = 1500.0
+
+
+def smoke_image(page: dict[str, Any], size: tuple[int, int] = (1700, 2200)) -> bytes:
+    """A synthetic page (PNG), not an ArchiveOCR-Dev scan: those are not fetched or pinned yet (dev_manifest.json,
+    fetch_status awaiting_fetch). It tests that the server takes an image and answers; nothing here is scored."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    img = Image.new("RGB", size, "white")
+    draw = ImageDraw.Draw(img)
+    font = ImageFont.load_default(size=40)
+    draw.text((120, 100), "Smoke page: " + page["category"], fill="black", font=font)
+    if page["prompt_mode"] == "html_table":
+        for r in range(8):
+            for c in range(4):
+                x, y = 120 + c * 360, 240 + r * 110
+                draw.rectangle([x, y, x + 360, y + 110], outline="black", width=3)
+                draw.text((x + 30, y + 30), "row %d col %d" % (r + 1, c + 1), fill="black", font=font)
+    else:
+        for n in range(20):
+            draw.text((120, 240 + n * 80), "Line %d: the ledger was closed on 14 March 1887." % (n + 1),
+                      fill="black", font=font)
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def chat_request(cand: dict[str, Any], page: dict[str, Any], png: bytes) -> dict[str, Any]:
+    url = "data:image/png;base64," + base64.b64encode(png).decode()
+    body: dict[str, Any] = {
+        "model": cand["repo_id"],
+        "temperature": 0,
+        "max_tokens": SMOKE_MAX_TOKENS,
+        "messages": [{"role": "user", "content": [
+            {"type": "image_url", "image_url": {"url": url}},
+            {"type": "text", "text": page["prompt_text"]},
+        ]}],
+    }
+    if "mistral" not in cand.get("extra_args", []):  # the mistral tokenizer mode takes no template arguments
+        body["chat_template_kwargs"] = {"enable_thinking": False}
+    return body
+
+
+def read_pages(cand: dict[str, Any], pages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Send each page to the running server. A page that raises is recorded and the rest are still sent."""
+    import urllib.request
+
+    out = []
+    for page in pages:
+        t0 = time.monotonic()
+        rec: dict[str, Any] = {"page_id": page["page_id"], "image": "synthetic"}
+        try:
+            data = json.dumps(chat_request(cand, page, smoke_image(page))).encode()
+            req = urllib.request.Request(SERVER + "/v1/chat/completions", data=data,
+                                         headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=600) as resp:
+                reply = json.loads(resp.read())
+            choice = reply["choices"][0]
+            text = choice["message"].get("content") or ""
+            rec.update(finish_reason=choice.get("finish_reason"), usage=reply.get("usage"), chars=len(text),
+                       text_head=text[:500], answered=bool(text.strip()))
+        except Exception as exc:  # noqa: BLE001 — per-page isolation is intentional
+            body = getattr(exc, "read", None)
+            detail = body().decode(errors="replace")[:500] if body else ""
+            rec.update(answered=False, error=f"{type(exc).__name__}: {exc} {detail}".strip())
+        rec["seconds"] = round(time.monotonic() - t0, 1)
+        out.append(rec)
+    return out
+
+
+def stop_server(proc: subprocess.Popen) -> None:
+    """The server and its engine workers, which hold the cards after the parent goes."""
+    try:
+        os.killpg(proc.pid, signal.SIGTERM)
+        proc.wait(timeout=60)
+    except ProcessLookupError:
+        return
+    except subprocess.TimeoutExpired:
+        pass
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+
+
+def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], out_file: Path,
+                   log_file: Path) -> dict[str, Any]:
+    """Load a single model with vLLM, measure startup, then send it the smoke pages. The whole server log goes to
+    log_file: the error tail alone lost the cause of gemma-4-31b-it's failure (job 56814560), and an undrained
+    pipe would stall a server that logs more than the pipe holds."""
     t0 = time.monotonic()
     cmd = [
         sys.executable, "-m", "vllm.entrypoints.openai.api_server",
@@ -212,16 +306,19 @@ def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], out_file: 
         import vllm  # noqa: F401
         rec["vllm_version"] = getattr(vllm, "__version__", "unknown")
         # Actual server startup + HTTP smoke probe runs inside GPU jobs on Sherlock.
-        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        log_file.parent.mkdir(parents=True, exist_ok=True)
+        with log_file.open("wb") as log:
+            proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        rec["server_log"] = str(log_file)
         try:
             import urllib.request
-            deadline = time.monotonic() + 900.0
+            deadline = time.monotonic() + LOAD_DEADLINE_S
             ready = False
             while time.monotonic() < deadline:
                 if proc.poll() is not None:
                     break
                 try:
-                    with urllib.request.urlopen("http://127.0.0.1:18000/health", timeout=2) as resp:
+                    with urllib.request.urlopen(SERVER + "/health", timeout=2) as resp:
                         if resp.status == 200:
                             ready = True
                             break
@@ -229,16 +326,13 @@ def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], out_file: 
                     time.sleep(5)
             rec["load_seconds"] = round(time.monotonic() - t0, 1)
             rec["status"] = "server_ready" if ready else "server_failed"
-            if not ready:
-                tail = (proc.stdout.read() if proc.stdout else "")[-2000:]
-                rec["error_tail"] = tail
+            if ready:
+                rec["pages"] = read_pages(cand, pages)
+                rec["pages_answered"] = sum(p["answered"] for p in rec["pages"])
+            else:
+                rec["error_tail"] = log_file.read_text(errors="replace")[-2000:]
         finally:
-            if proc.poll() is None:
-                proc.terminate()
-                try:
-                    proc.wait(timeout=20)
-                except subprocess.TimeoutExpired:
-                    proc.kill()
+            stop_server(proc)
     except Exception as exc:  # noqa: BLE001 — isolate per-model failures
         rec["status"] = "failed"
         rec["error"] = f"{type(exc).__name__}: {exc}"
@@ -255,7 +349,12 @@ def cmd_run(pack: Path, root: Path, res: Path, group: str) -> int:
     results = []
     for cand in cands:
         out = res / "shakeout" / f"{cand['model_id']}.json"
-        results.append(_run_one_model(cand, pages, out))
+        # Written on $SCRATCH while the server runs, then copied beside the record.
+        log = root / "server-logs" / f"{cand['model_id']}-{os.environ.get('SLURM_JOB_ID', 'local')}.log"
+        results.append(_run_one_model(cand, pages, out, log))
+        if log.is_file():
+            (res / "shakeout" / "logs").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(log, res / "shakeout" / "logs" / log.name)
     summary = {"group": group, "results": results}
     (res / "shakeout" / f"summary-{group}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return 0 if any(r["status"] == "server_ready" for r in results) else 1

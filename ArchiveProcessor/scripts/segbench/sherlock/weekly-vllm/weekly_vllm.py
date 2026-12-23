@@ -6,6 +6,8 @@
     import BUNDLE                  Mac, after `batch_mac.py fetch`: move the results where Colab's would be
     prepare BUNDLE ROOT GROUP...   Sherlock CPU job: pinned snapshots and checks, in the vLLM image
     run BUNDLE ROOT RESULTS GROUP  Sherlock GPU job: each pack of GROUP, by Colab's own runner
+    rerun-prepare BUNDLE ROOT RESULTS PACK[:no-gate]...   CPU job before a rerun of failed packs (rerun.sh)
+    rerun BUNDLE ROOT RESULTS PACK[:no-gate]...           GPU job: only the named packs
 
 build, presubmit and import take --colab DIR (the Colab folder) and --queue DIR (the queue).
 """
@@ -22,6 +24,13 @@ ITEM = "W52.bench-lang-script-expand"
 # stays on Colab.
 GROUPS = {"lightonocr3-4b": "lighton", "ovisocr3": "ovis", "bandit-ocr": "ovis"}
 MAX_SEQS = 64
+# Remote code that does not load under the image's transformers, patched in a copy of the snapshot. bandit-ocr's
+# DotsVLProcessor lists video_processor in its signature but never passes it on, which transformers 5 refuses
+# (Sherlock job 56794966). dots.ocr's own processor has no such parameter. Only the signature changes: the image
+# processor, tokenizer and weights are untouched, and the patched folder's name is recorded in the run's settings.
+PROCESSOR_PATCHES = {"bandit-ocr": ("configuration_dots.py",
+                                    "image_processor=None, tokenizer=None, video_processor=None, chat_template=None",
+                                    "image_processor=None, tokenizer=None, chat_template=None")}
 PACK_FILES = ("candidates.json", "pack-type.json", "ext_manifest.jsonl", "pilot3.jsonl", "colab_support", "images")
 HOME = Path.home()
 COLAB = HOME / "Library/Application Support/Archive Suite/ArchiveSuite-Colab"
@@ -95,7 +104,7 @@ def build(bundle, colab, queue):
     (support / "weekly-vllm").mkdir()
     shutil.copy2(sherlock / "sh.env", support / "sh.env")
     shutil.copy2(sherlock / "bin/py", support / "bin/py")
-    for f in ("weekly_vllm.py", "submit.sh", "job.sh"):
+    for f in ("weekly_vllm.py", "submit.sh", "job.sh", "rerun.sh"):
         shutil.copy2(HERE / f, support / "weekly-vllm" / f)
     shutil.copy2(sherlock.parent / "colab/run_pack_remote.py", support / "weekly-vllm/run_pack_remote.py")
     (bundle / "bundle.json").write_text(json.dumps({"packs": packs}, indent=1) + "\n")
@@ -155,6 +164,126 @@ def selected(bundle, groups):
             if p["group"] in groups and p["pack"] not in skipped]
 
 
+def patch_snapshot(key, snapshot, dest):
+    """A copy of the snapshot (links to every file) with one file of its remote code patched. The cache is not written."""
+    name, old, new = PROCESSOR_PATCHES[key]
+    text = (snapshot / name).read_text(encoding="utf-8")
+    if text.count(old) != 1:
+        raise ValueError("%s: %s no longer matches the patch" % (key, name))
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in snapshot.iterdir():
+        link = dest / f.name
+        if f.name != name and not link.exists():
+            link.symlink_to(f.resolve())
+    (dest / name).write_text(text.replace(old, new), encoding="utf-8")
+
+
+def check_processor(snapshot):
+    from transformers import AutoProcessor
+    AutoProcessor.from_pretrained(str(snapshot), local_files_only=True, trust_remote_code=True)
+
+
+def prepare_pack(pack, ext, root, check=check_processor, call=subprocess.call):
+    """The pack's own colab_prepare.py, then any processor patch. True when every candidate is ready. The runner's
+    later colab_prepare leaves a ready record alone, so the patched path is the one that runs."""
+    cands = json.loads((pack / "candidates.json").read_text())
+    patched = [c["key"] for c in cands if c["key"] in PROCESSOR_PATCHES]
+    path = pack / "candidates.json"
+    if patched:  # download and record the prompt first; the unpatched processor would fail the check
+        path = ext / "candidates.unchecked.json"
+        path.write_text(json.dumps([dict(c, check_processor=False) if c["key"] in patched else c for c in cands]))
+    rc = call([sys.executable, "-u", str(pack / "colab_support/colab_prepare.py"), str(path), str(ext)])
+    ok = rc == 0
+    for c in cands:
+        record = ext / c["key"] / "prepared.json"
+        rec = json.loads(record.read_text()) if record.is_file() else {}
+        if ok and rec.get("state") == "ready" and c["key"] in patched and not rec.get("processor_patch"):
+            dest = root / "patched" / ("%s-%s-processor-patch" % (c["key"], c["ref"][:8]))
+            try:
+                patch_snapshot(c["key"], Path(rec["snapshot"]), dest)
+                check(dest)
+                rec.update(snapshot=str(dest), processor_patch=" -> ".join(PROCESSOR_PATCHES[c["key"]][1:]))
+            except Exception as exc:  # noqa: BLE001  recorded, like any other failed check
+                rec.update(state="skipped", reason="processor patch failed: %s: %s" % (type(exc).__name__, exc))
+                print(c["key"], rec["reason"], flush=True)
+            record.write_text(json.dumps(rec, indent=1) + "\n")
+        ok = ok and rec.get("state") == "ready"
+    return ok
+
+
+def set_aside(folder, failed):
+    """Move a failed run's records to failed/<name>, once; an earlier set-aside record is never replaced."""
+    if not folder.exists() or run_state(folder) == "COMPLETED":
+        return
+    failed.parent.mkdir(parents=True, exist_ok=True)
+    dest, n = failed, 1
+    while dest.exists():
+        n += 1
+        dest = failed.with_name("%s.%d" % (failed.name, n))
+    folder.rename(dest)
+
+
+def rerun_packs(specs):
+    for spec in specs:
+        name, _, flag = spec.partition(":")
+        if flag not in ("", "no-gate"):
+            raise SystemExit("unknown flag in " + spec)
+        yield name, flag == "no-gate"
+
+
+def rerun_prepare(bundle, root, results, specs, prepare_one=prepare_pack):
+    """Sets the failed records aside, then prepares. `no-gate` writes a copy of the pack with pilot_min_ok 0, so every
+    page is read whatever the three pilot pages do (as b16-ov-n24 was retried). No page or model setting changes."""
+    ready = 0
+    specs = list(rerun_packs(specs))
+    for name, no_gate in specs:
+        pack = bundle / "packs" / name
+        if not (pack / "candidates.json").is_file():
+            raise SystemExit("no pack " + name)
+        if no_gate:
+            copy = root / "rerun-packs" / name
+            if not copy.exists():
+                shutil.copytree(pack, copy)
+            cands = [dict(c, pilot_min_ok=0) for c in json.loads((pack / "candidates.json").read_text())]
+            (copy / "candidates.json").write_text(json.dumps(cands, indent=2) + "\n")
+            pack = copy
+        set_aside(root / "results" / name, root / "failed" / name)
+        set_aside(results / "results" / name, results / "failed" / name)
+        ext = root / "results" / name / "ext"
+        ext.mkdir(parents=True, exist_ok=True)
+        ok = prepare_one(pack, ext, root)
+        print("%s: %s" % (name, "ready" if ok else "NOT ready"), flush=True)
+        ready += ok
+    return 0 if ready == len(specs) else 3
+
+
+def run_packs(root, results, packs, runner):
+    """Each (name, pack folder) in turn. A completed one is skipped, a failed one is recorded and the next goes on."""
+    failed = []
+    for name, pack in packs:
+        res = root / "results" / name
+        if run_state(res) == "COMPLETED":
+            print("%s: completed already" % name, flush=True)
+        else:
+            res.mkdir(parents=True, exist_ok=True)
+            try:
+                runner(pack, res)
+            except Exception as exc:  # noqa: BLE001  one pack's failure does not cost the others
+                print("%s: FAILED %s: %s" % (name, type(exc).__name__, exc), flush=True)
+                failed.append(name)
+        # After every pack, so a job that times out has its finished packs in $GROUP_HOME.
+        shutil.copytree(res, results / "results" / name, dirs_exist_ok=True)
+    return failed
+
+
+def rerun(bundle, root, results, specs, runner=None):
+    packs = [(name, (root / "rerun-packs" if no_gate else bundle / "packs") / name)
+             for name, no_gate in rerun_packs(specs)]
+    failed = run_packs(root, results, packs, runner or colab_runner(root / "runners/rerun"))
+    print("rerun done; failed: %s" % (" ".join(failed) or "none"))
+    return 1 if failed else 0
+
+
 def prepare(bundle, root, groups):
     """Every pinned snapshot downloaded and checked, per pack, by the pack's own colab_prepare.py. Exit 3: none ready."""
     ready = 0
@@ -162,9 +291,7 @@ def prepare(bundle, root, groups):
         pack = bundle / "packs" / p["pack"]
         ext = root / "results" / p["pack"] / "ext"
         ext.mkdir(parents=True, exist_ok=True)
-        rc = subprocess.call([sys.executable, "-u", str(pack / "colab_support/colab_prepare.py"),
-                              str(pack / "candidates.json"), str(ext)])
-        ok = rc == 0 and all(json.loads((ext / k / "prepared.json").read_text())["state"] == "ready" for k in p["keys"])
+        ok = prepare_pack(pack, ext, root)
         print("%s: %s" % (p["pack"], "ready" if ok else "NOT ready"), flush=True)
         ready += ok
     return 0 if ready else 3
@@ -187,20 +314,8 @@ def colab_runner(runners_root):
 def run_group(bundle, root, results, group, runner=None):
     """Each pack in turn. A completed one is skipped, a failed one is recorded and the next goes on."""
     runner = runner or colab_runner(root / "runners" / group)
-    failed = []
-    for p in selected(bundle, [group]):
-        res = root / "results" / p["pack"]
-        if run_state(res) == "COMPLETED":
-            print("%s: completed already" % p["pack"], flush=True)
-        else:
-            res.mkdir(parents=True, exist_ok=True)
-            try:
-                runner(bundle / "packs" / p["pack"], res)
-            except Exception as exc:  # noqa: BLE001  one pack's failure does not cost the others
-                print("%s: FAILED %s: %s" % (p["pack"], type(exc).__name__, exc), flush=True)
-                failed.append(p["pack"])
-        # After every pack, so a job that times out has its finished packs in $GROUP_HOME.
-        shutil.copytree(res, results / "results" / p["pack"], dirs_exist_ok=True)
+    packs = [(p["pack"], bundle / "packs" / p["pack"]) for p in selected(bundle, [group])]
+    failed = run_packs(root, results, packs, runner)
     print("group %s done; failed: %s" % (group, " ".join(failed) or "none"))
     return 1 if failed else 0
 
@@ -222,6 +337,10 @@ def main(argv):
         import_results(Path(rest[0]), opts["--colab"])
     elif cmd == "prepare":
         return prepare(Path(rest[0]).resolve(), Path(rest[1]), rest[2:])
+    elif cmd == "rerun-prepare":
+        return rerun_prepare(Path(rest[0]).resolve(), Path(rest[1]), Path(rest[2]), rest[3:])
+    elif cmd == "rerun":
+        return rerun(Path(rest[0]).resolve(), Path(rest[1]), Path(rest[2]), rest[3:])
     elif cmd == "run":
         return run_group(Path(rest[0]).resolve(), Path(rest[1]), Path(rest[2]), rest[3])
     else:
