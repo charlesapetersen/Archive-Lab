@@ -10,6 +10,7 @@
     rerun BUNDLE ROOT RESULTS PACK[:no-gate]...           GPU job: only the named packs
 
 build, presubmit and import take --colab DIR (the Colab folder) and --queue DIR (the queue).
+build also takes repeatable --include-pack DIR for frozen local packs with no Colab job.
 """
 import json
 import os
@@ -77,12 +78,18 @@ def clone(src, dst):
         shutil.copy2(src, dst)
 
 
-def build(bundle, colab, queue):
+def build(bundle, colab, queue, include_packs=()):
     if bundle.exists():
         raise SystemExit("%s exists; a new week gets a new folder" % bundle)
+    sources = {name: (colab / "packs" / name, job["id"]) for name, job in queued(queue).items()}
+    for src in include_packs:
+        if src.name in sources:
+            raise SystemExit("duplicate bundle pack " + src.name)
+        if pack_group(src) is None:
+            raise SystemExit("not an eligible vLLM pack: " + str(src))
+        sources[src.name] = (src, None)
     packs = []
-    for name, job in sorted(queued(queue).items()):
-        src = colab / "packs" / name
+    for name, (src, job_id) in sorted(sources.items()):
         group = pack_group(src)
         if group is None:
             continue
@@ -94,10 +101,10 @@ def build(bundle, colab, queue):
                 shutil.copytree(s, dst / item, copy_function=clone, ignore=shutil.ignore_patterns("__pycache__"))
             elif s.is_file():
                 clone(s, dst / item)
-        packs.append({"pack": name, "job": job["id"], "group": group, "pages": len(rows(dst / "ext_manifest.jsonl")),
+        packs.append({"pack": name, "job": job_id, "group": group, "pages": len(rows(dst / "ext_manifest.jsonl")),
                       "keys": [c["key"] for c in json.loads((dst / "candidates.json").read_text())]})
     if not packs:
-        raise SystemExit("no queued vLLM pack")
+        raise SystemExit("no eligible vLLM pack")
     sherlock = HERE.parent
     support = bundle / "support/sherlock"
     (support / "bin").mkdir(parents=True)
@@ -321,16 +328,20 @@ def run_group(bundle, root, results, group, runner=None):
 
 
 def main(argv):
-    opts, args = {"--colab": COLAB, "--queue": QUEUE}, []
+    opts, args, includes = {"--colab": COLAB, "--queue": QUEUE}, [], []
     it = iter(argv)
     for a in it:
         if a in opts:
             opts[a] = Path(next(it))
+        elif a == "--include-pack":
+            includes.append(Path(next(it)))
         else:
             args.append(a)
     cmd, rest = args[0], args[1:]
+    if includes and cmd != "build":
+        raise SystemExit("--include-pack is only valid for build")
     if cmd == "build":
-        build(Path(rest[0]), opts["--colab"], opts["--queue"])
+        build(Path(rest[0]), opts["--colab"], opts["--queue"], includes)
     elif cmd == "presubmit":
         presubmit(Path(rest[0]), opts["--colab"], opts["--queue"])
     elif cmd == "import":

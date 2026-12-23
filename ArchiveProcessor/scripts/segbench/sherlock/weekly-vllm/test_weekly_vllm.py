@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import ovis_max_pixels_probe as P
 import weekly_vllm as W
 
 
@@ -19,6 +20,26 @@ def make_pack(colab, queue, name, key="ovisocr3", adapter="vllm", extra_pip=None
     (pack / "colab-pack.json").write_text('{"source": "a Mac path"}')
     (queue / (name + ".json")).write_text(json.dumps(
         {"id": "job-" + name, "item": W.ITEM, "argv": ["python3", "cli.py", "run", name, "--gpu", "T4"]}))
+
+
+class Probe(unittest.TestCase):
+    def test_draw_cycles_strata_before_reusing_one(self):
+        pages = [
+            dict(stratum="B", sha256="4", id="b2"),
+            dict(stratum="A", sha256="2", id="a2"),
+            dict(stratum="A", sha256="1", id="a1"),
+            dict(stratum="B", sha256="3", id="b1"),
+        ]
+        self.assertEqual([p["id"] for p in P.round_robin(pages, 3)], ["a1", "b1", "a2"])
+
+    def test_summary_bootstraps_paired_differences_and_keeps_errors(self):
+        pairs = [("error", "ok", 0.0, 0.75, None, 8), ("ok", "cap", 1.0, 0.75, 10, 7)]
+        summary = P.summarize(pairs, lambda deltas: [min(deltas), max(deltas)])
+        self.assertEqual(summary["baseline_counts"], {"error": 1, "ok": 1})
+        self.assertEqual(summary["limited_counts"], {"ok": 1, "cap": 1})
+        self.assertEqual(summary["delta_nes"], 0.25)
+        self.assertEqual(summary["delta_ci95"], [-0.25, 0.75])
+        self.assertEqual(summary["median_prompt_token_delta"], -3)
 
 
 class Bundle(unittest.TestCase):
@@ -50,6 +71,24 @@ class Bundle(unittest.TestCase):
         self.assertEqual([(p["pack"], p["group"]) for p in packs], [("lo", "lighton"), ("ov", "ovis")])
         self.assertFalse((self.bundle / "packs/ov/colab-pack.json").exists())
         self.assertTrue((self.bundle / "support/sherlock/weekly-vllm/run_pack_remote.py").is_file())
+
+    def test_adds_an_explicit_probe_without_a_colab_job(self):
+        make_pack(self.colab, self.queue, "probe")
+        (self.queue / "probe.json").unlink()
+        probe = self.colab / "packs/probe"
+        bundle = self.tmp / "with-probe"
+        W.main(["build", str(bundle), "--colab", str(self.colab), "--queue", str(self.queue),
+                "--include-pack", str(probe)])
+        entries = json.loads((bundle / "bundle.json").read_text())["packs"]
+        self.assertIn({"pack": "probe", "job": None, "group": "ovis", "pages": 1, "keys": ["ovisocr3"]},
+                      entries)
+        self.assertEqual((bundle / "packs/probe/images/a.jpg").read_bytes(), b"x")
+
+    def test_rejects_duplicate_or_ineligible_explicit_packs(self):
+        for name in ("ov", "paddle", "does-not-exist"):
+            with self.subTest(name=name), self.assertRaises(SystemExit):
+                W.build(self.tmp / "rejected", self.colab, self.queue, [self.colab / "packs" / name])
+        self.assertFalse((self.tmp / "rejected").exists())
 
     def test_dry_run_prints_three_jobs(self):
         p = self.submit("--dry-run")
