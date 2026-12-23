@@ -1330,8 +1330,10 @@
             "format_note": "periodical / typescript",
             "script": "Cyrl",
             "period": "1920–1975",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L129"
+            ],
+            "status_hint": "covered",
             "lead": "Open: Russian Wikisource ProofreadPage post-1918 or open archival typescripts",
             "notes": "Lower priority than 19c cursive."
           },
@@ -1342,8 +1344,10 @@
             "format_note": "printed book",
             "script": "Cyrl",
             "period": "1650–1795",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L130"
+            ],
+            "status_hint": "covered",
             "lead": "Russian State Library (RSL) / Wikisource / Runivers",
             "notes": "Tests early Petrine grazhdanka or poluustav metal type distinct from 19c pre-reform print (E7/N80)."
           },
@@ -4036,8 +4040,10 @@
             "format_note": "printed book",
             "script": "Latn",
             "period": "1850–1920",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L132"
+            ],
+            "status_hint": "covered",
             "lead": "Open: Czech Wikisource (cs.wikisource) ProofreadPage / Kramerius verified scans",
             "notes": "Covers 19c Czech print diacritics; early modern & 19c–20c Czech handwriting are tracked separately."
           },
@@ -8108,6 +8114,12 @@
       "country": "Mali",
       "slot_id": "ar-hw-niger-bend-epitaphs",
       "modality": "handwriting"
+    },
+    "L132": {
+      "tier": "1.b",
+      "language_id": "cs",
+      "language_name": "Czech",
+      "slot_id": "cs-type-19c-book"
     }
   },
   "updated_date": "2026-12-23"

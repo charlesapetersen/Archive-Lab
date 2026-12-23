@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 278,
-    "tier1_strata": 227,
-    "clusters_total": 996,
-    "pages_total": 8029,
+    "strata_total": 279,
+    "tier1_strata": 228,
+    "clusters_total": 997,
+    "pages_total": 8059,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -55,19 +55,19 @@
       "4_historical_handwriting_cursive": 133,
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 116,
-      "excluded_atlas_only": 151,
+      "excluded_atlas_only": 152,
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
       "eligible": 761,
-      "excluded": 151,
+      "excluded": 152,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 996
+      "pending_audit": 997
     },
     "by_difficulty_rating": {
-      "pending": 996
+      "pending": 997
     }
   },
   "strata": {
@@ -769,6 +769,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L130:ru-wikisource-gamaleya-1792"
+      ]
+    },
+    "L132": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L132:cs-wikisource-simacek-1901"
       ]
     },
     "L14": {
@@ -10381,6 +10390,37 @@
       "lang_script_family": "rus_Cyrl",
       "fineweb2_pairs": [
         "rus_Cyrl"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L132:cs-wikisource-simacek-1901": {
+      "source_cluster_id": "L132:cs-wikisource-simacek-1901",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Post-1850 mainstream Latin print (1901); retained in Historian Atlas."
+      },
+      "stratum": "L132",
+      "gt_tier": "Tier 1",
+      "page_count": 30,
+      "script_family": "Latn",
+      "lang_script_family": "ces_Latn",
+      "fineweb2_pairs": [
+        "ces_Latn"
       ],
       "fineweb2_below_100m": false
     },
