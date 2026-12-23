@@ -2763,6 +2763,7 @@ def build_world_era(built: dict, *, include_scores=True) -> dict:
     split_counts = Counter(world_era_split_id(row) for row in manifest_pages.values())
     items = []
     gt_strata = gt_integrity.review_record().get("strata", {})
+    public_export.validate_tier2_notes(provenance, gt_strata, WORLD_ERA_SPLIT_PARENTS)
     for sid, entry in provenance.items():
         if sid not in active:
             continue
@@ -3229,6 +3230,11 @@ def main():
         except (OSError, ValueError, KeyError, TypeError) as exc:
             sys.exit(f"ArchiveOCRBench validation failed: {exc}")
         return
+    if {"-h", "--help"} & set(sys.argv[1:]):
+        print(__doc__)
+        return
+    if sys.argv[1:] not in ([], ["--check"]):  # anything else used to run a full build and rewrite the outputs
+        sys.exit(f"build.py: unknown arguments {' '.join(sys.argv[1:])} (use --check, --validate or none)")
     import difficulty
 
     check = "--check" in sys.argv[1:]

@@ -254,7 +254,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--languages", help="Language label(s) (e.g. 'English', 'French, Latin')")
     parser.add_argument("--kind", help="Document kind description")
     parser.add_argument("--corpus", choices=public_export.WORLD_ERA_CORPORA, help="Corpus bucket (default: extension)")
-    parser.add_argument("--note", help="Internal/display note (default: empty string)")
+    parser.add_argument("--note", help="Internal/display note (default: empty string); "
+                        "a Tier 2 reference must be disclosed here, e.g. 'Tier 2 reference (<reason>).'")
     parser.add_argument("--countries", help="Comma-separated ISO-2 uppercase country codes (e.g. GB,US)")
     parser.add_argument("--lat", help="Latitude in [-60, 85]")
     parser.add_argument("--lon", help="Longitude in [-180, 180]")

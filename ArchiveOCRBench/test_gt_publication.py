@@ -168,4 +168,8 @@ class PublicationTests(unittest.TestCase):
                     sid,
                 )
                 if expected_origin == 'external-human-unreviewed':
-                    self.assertIn('Tier 2', item['note'], sid)
+                    self.assertTrue(build.public_export.discloses_tier2(item['note']), sid)
+
+
+if __name__ == "__main__":
+    unittest.main()

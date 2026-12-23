@@ -1242,3 +1242,7 @@ class PublicPageTests(unittest.TestCase):
         self.assertEqual(public_export.seal_extension_era("Early Modern (1651–1698)"), "Early Modern (1651–1698)")
         self.assertEqual(public_export.seal_extension_era("1938–1946 (WWII & postwar archives)"), "1938–1946")
         self.assertEqual(public_export.seal_extension_period_detail("1915 (Wikisource MS 123)"), "1915")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,15 +1,19 @@
 """Keep the public world-era map tied to an auditable, export-safe registry."""
 
 import copy
+from contextlib import redirect_stdout
+import io
 import json
 from pathlib import Path
 import sys
 import unittest
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+import build
 from build import WORLD_ERA_SPLIT_PARENTS
 import public_export
 PANEL = HERE / "data" / "panel-data.json"
@@ -114,6 +118,35 @@ class WorldEraProvenance(unittest.TestCase):
         extra_key["strata"][first_sid]["unexpected"] = True
         with self.assertRaises(ValueError):
             public_export.validate_world_era_provenance(extra_key)
+
+    def test_validation_refuses_an_undisclosed_tier2_reference(self):
+        gt = {"N1": {"gt_origin": "external-human-unreviewed"}, "N2": {"gt_origin": "external-human-verified"},
+              "P": {"gt_origin": "external-human-unreviewed"}}
+
+        def check(sid, note, corpus="extension", parents=None):
+            public_export.validate_tier2_notes({sid: {"corpus": corpus, "note": note}}, gt, parents or {})
+
+        for note in ("", "Ten stones.", "Fills the UN National Tier 2 language gap."):
+            with self.subTest(note=note), self.assertRaisesRegex(ValueError, "N1"):
+                check("N1", note)
+        with self.assertRaisesRegex(ValueError, "P1"):
+            check("P1", "", parents={"P1": "P"})
+        check("N1", "Ten stones. Tier 2 reference (independent review undocumented).")
+        check("N1", "Fills the UN National Tier 2 gap. Tier 2 reference (single proofreader).")
+        check("N2", "")
+        check("N1", "", corpus="frozen_895")
+
+    def test_build_rejects_unknown_arguments_without_building(self):
+        for args, code in ((["--help"], 0), (["--chekc"], 1), (["--check", "extra"], 1)):
+            with self.subTest(args=args), mock.patch.object(build.sys, "argv", ["build.py", *args]), \
+                    mock.patch.object(build, "INPUTS") as inputs, redirect_stdout(io.StringIO()):
+                try:
+                    build.main()
+                    got = 0
+                except SystemExit as exc:
+                    got = 1 if exc.code else 0
+                self.assertEqual(got, code)
+                inputs.read_text.assert_not_called()
 
     def test_captured_strata_cannot_use_planned_anchors(self):
         for item in self.world_era.get("items", []):

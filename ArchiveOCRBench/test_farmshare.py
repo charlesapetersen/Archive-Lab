@@ -64,3 +64,7 @@ class FarmSharePrices(unittest.TestCase):
         self.throughput["mean_completion_tokens"] = 500
         with self.assertRaisesRegex(SystemExit, "tokens over the answered pages"):
             self.build_run()
+
+
+if __name__ == "__main__":
+    unittest.main()

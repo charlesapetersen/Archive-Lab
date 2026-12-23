@@ -609,6 +609,15 @@ The hook runs the same validation on Git's staged snapshot whenever a commit tou
 `manifest-ext-v1.jsonl`, or `gt_review.json`. Fix validation errors and stage the corrected inputs. The
 validator reads the manifests and source templates and leaves generated files and caches alone.
 `build.py --check` compares the built outputs and reports them as stale until the separate rebuild lands.
+The validation also refuses an extension stratum whose reference is Tier 2 in `gt_review.json` and whose note does
+not say so (nine strata landed without the disclosure on 22 and 23 December 2026).
+
+To serve a page for review, send the server's log to a file. A server left logging to a terminal answers nothing
+once that terminal closes, although its port stays open:
+
+```bash
+nohup python3 -m http.server 8771 --bind 127.0.0.1 --directory ArchiveOCRBench/public > /tmp/ocrbench-public.log 2>&1 &
+```
 
 Open [the public preview](public/index.html) directly in a browser to review it offline. It embeds its
 aggregate data, Chart.js 4.4.1, and Latin font subsets of Bitter, Source Sans 3, and JetBrains Mono.

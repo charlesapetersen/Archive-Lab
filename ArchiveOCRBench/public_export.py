@@ -606,6 +606,28 @@ def validate_world_era_provenance(doc):
     return strata
 
 
+def discloses_tier2(note):
+    """Whether a note states the reference is Tier 2. "UN National Tier 2 language gap" names a language list."""
+    return "Tier 2" in note.replace("National Tier 2", "")
+
+
+def validate_tier2_notes(provenance, gt_strata, parents):
+    """Refuse an extension stratum whose reviewed reference is Tier 2 and whose note does not say so."""
+    missing = sorted(
+        sid for sid, entry in provenance.items()
+        if entry["corpus"] == "extension"
+        and gt_strata.get(parents.get(sid, sid), {}).get("gt_origin") == "external-human-unreviewed"
+        and not discloses_tier2(entry["note"])
+    )
+    if missing:
+        raise ValueError(
+            f"the note must disclose the Tier 2 reference for {', '.join(missing)} (gt_review.json: "
+            "external-human-unreviewed). Say what the pages are, then the reason from review_evidence, e.g. "
+            "\"... Tier 2 reference (independent proofreading undocumented).\" Set it with register_stratum.py "
+            "--id <ID> --update --note, or register.note in freeze_stratum.py's --meta"
+        )
+
+
 def validate_map_date_tags(template, items, eras):
     """Exercise the template's actual date and tag formatters on the public map data."""
     match = re.search(r"function weBriefStratumDate[\s\S]*?\n(?=function weShowBriefTooltip)", template)
