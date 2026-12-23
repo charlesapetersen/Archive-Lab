@@ -25772,3 +25772,7 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-asia-mena (standing slice) · Verified four Abkhaz newspaper scans and screened Azerbaijani and Dhivehi references. No source supplied ten verified page pairs. Zero pages frozen, $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-apsny-thaana.md).
   <!-- /W52.bench-expand-strata-asia-mena-apsny-thaana -->
+
+- [x] **W52.bench-index-dev-disjoint — List which ArchiveOCR-Dev sources to replace so the Dev and private sets stay disjoint [XS]** · §ArchiveOCR-Index v1.0 · SHIPPED 2026-12-23 (this commit)
+  Local handoff written and verified.
+  <!-- /W52.bench-index-dev-disjoint -->
