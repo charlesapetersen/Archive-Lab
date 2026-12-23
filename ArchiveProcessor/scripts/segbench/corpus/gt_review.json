@@ -71,6 +71,7 @@
     "l130_ru_wikisource_18c.py": "0b037df517390fc348d5770604950fe0b945e9dd272a388cc5056165fdcc0270",
     "l132_cs_wikisource_simacek.py": "3e8bb18197cb1bda12ec1243c5178e4e14db4b6295e8732c898b63c0664524da",
     "l133_nl_wikisource_tijdinghen.py": "5c1bc1489ae013264fbd22fafd060b3d1c16abd9a62f27744c10b31b789207af",
+    "l135_cs_sspt1_gellert.py": "10606fff8feb7a0afd4c709bfbeafd3a189122e3184c97604ec58606a32644c5",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
@@ -830,6 +831,14 @@
       "publisher": "Huygens Institute (KNAW), edited by Ineke Huysman, Ton van Kalmthout and colleagues",
       "review_evidence": "Named-editor 2017 scholarly edition of Dagboekjaar 1831 and the publisher's one-to-one transcription guidelines. Each original scan index maps to two publisher XML page bodies with the identical scan label. Fixed selection: volume XVIII scans 050–063, omitting 059 and 060 (only one substantial side each). Original scan and XML bytes pinned by a source bundle; square-bracketed editorial supplies omitted, with the edition's punctuation, case and spelling conventions retained. No unreadable markers on the selected sides.",
       "sha256": "06c9a11864cb76bd72ab3b1585960c3abbea1de83df100a0b90c7a89981ea327",
+      "url_field": "reference_url"
+    },
+    "L135": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "zenodo.org",
+      "publisher": "SSPT1 ground truth, Katuščák et al. (Zenodo record 11218527, 2024)",
+      "review_evidence": "Tier 2: human transcription in Transkribus, PAGE XML marked GT, no documented review and no peer-reviewed dataset paper. All 16 pages of the 1787 Czech Gellert hymnal in the set (PDF pages 154-169), fixed non-text selection, deterministic extraction by l135_cs_sspt1_gellert.py from MD5-pinned Zenodo files; no text amended. source-pairs.jsonl SHA-256 8a9e10bf49c0a52c48c8e4022b3882547279b92fb1bd17f2b88f84d3f950a9fb. The two CHURRO held-out perceptual flags (p159, p167) were opened and are unrelated document-edition pages; no passage or image-byte hit.",
+      "sha256": "0407f9b5bd778d86072707108bdd92dc2a9950139a2d887c5e012ee3bfc1a675",
       "url_field": "reference_url"
     },
     "L14": {

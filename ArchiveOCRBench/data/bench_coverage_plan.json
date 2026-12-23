@@ -1164,7 +1164,12 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Open: Greek Wikisource / National Library of Greece digital newspaper archive (human-verified subset)",
-            "notes": "Only worthwhile remaining Greek slot."
+            "notes": "Only worthwhile remaining Greek slot.",
+            "set_aside": {
+              "date": "2026-12-23",
+              "reason": "Screened 2026-12-20 and 2026-12-23: no open, page-paired human transcription of 1920-1985 Greek newspapers (el.wikisource has none; the GRPOLY-DB gazette subset is 5 pages; the National Library portal offers OCR search only).",
+              "reopen": "A human-transcribed Greek newspaper set with page images and at least 10 pages appears."
+            }
           },
           {
             "slot_id": "el-type-early-modern-venice",
@@ -8199,6 +8204,12 @@
       "language_id": "he",
       "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
       "slot_id": "he-epig-ancient"
+    },
+    "L135": {
+      "tier": "1.b",
+      "language_id": "cs",
+      "language_name": "Czech",
+      "slot_id": "cs-type-16c-18c-schwabacher"
     }
   },
   "updated_date": "2026-12-23"
