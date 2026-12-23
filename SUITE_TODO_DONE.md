@@ -25632,3 +25632,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-asia-mena-n154-persian-naskh -->
 - 2026-12-23 · W52.bench-expand-strata-africa (standing slice) screened One More Voice's Sechele documents and six uncovered languages by web search; no lead. Zero pages frozen. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-onemorevoice-thin-languages.md) · §Bench
   <!-- /W52.bench-expand-strata-africa-onemorevoice-thin-languages -->
+
+- 2026-12-23 · W52.bench-expand-strata-oceania-pacific (standing slice) froze L126, ten pages of 1903 Gamilaraay grammar and wordlists with 21,286 reference characters. The Tier 2 ANU edition, training-overlap audit and restoration from both private backups are documented. Reader scoring is pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-l126-gamilaraay.md).
+  <!-- /W52.bench-expand-strata-oceania-pacific-l126 -->
