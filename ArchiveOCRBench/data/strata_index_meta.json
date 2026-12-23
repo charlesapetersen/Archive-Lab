@@ -18,34 +18,35 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 204,
-    "tier1_strata": 168,
-    "clusters_total": 727,
-    "pages_total": 6630,
+    "strata_total": 206,
+    "tier1_strata": 170,
+    "clusters_total": 729,
+    "pages_total": 6671,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
-      "Dharug (Sydney language) with English|Latn"
+      "Dharug (Sydney language) with English|Latn",
+      "Fulfulde|Arab"
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 133,
       "2_degraded_microfilm": 2,
       "4_historical_handwriting_cursive": 57,
       "5_pre_modern_paleography": 72,
-      "6_underrepresented_languages_scripts": 351,
+      "6_underrepresented_languages_scripts": 352,
       "excluded_atlas_only": 103,
-      "unmapped_pending_audit": 9
+      "unmapped_pending_audit": 10
     },
     "by_eligibility_clusters": {
-      "eligible": 613,
+      "eligible": 614,
       "excluded": 103,
-      "pending": 11
+      "pending": 12
     },
     "by_convention_flags_status": {
-      "pending_audit": 727
+      "pending_audit": 729
     },
     "by_difficulty_rating": {
-      "pending": 727
+      "pending": 729
     }
   },
   "strata": {
@@ -1391,6 +1392,24 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N120:ajami-htr-bakandamiya"
+      ]
+    },
+    "N122": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N122:atmo-jarring-prov24"
+      ]
+    },
+    "N124": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 11,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N124:ajami-htr-gandal-fii-rewugol-alla"
       ]
     },
     "N14": {
@@ -13112,6 +13131,69 @@
         "hau_Arab"
       ],
       "fineweb2_below_100m": true
+    },
+    "N122:atmo-jarring-prov24": {
+      "source_cluster_id": "N122:atmo-jarring-prov24",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (chg_Arab)."
+      },
+      "stratum": "N122",
+      "gt_tier": "Tier 1",
+      "page_count": 30,
+      "script_family": "Arab",
+      "lang_script_family": "chg_Arab",
+      "fineweb2_pairs": [
+        "chg_Arab"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N124:ajami-htr-gandal-fii-rewugol-alla": {
+      "source_cluster_id": "N124:ajami-htr-gandal-fii-rewugol-alla",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Fulfulde|Arab."
+      },
+      "stratum": "N124",
+      "gt_tier": "Tier 1",
+      "page_count": 11,
+      "script_family": "Arab",
+      "lang_script_family": "fulfulde_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Fulfulde|Arab"
+      ]
     },
     "N14:bl-or718": {
       "source_cluster_id": "N14:bl-or718",

@@ -259,7 +259,7 @@ def stage_draw(
                     "stratum": stratum,
                     "truth_chars": s["truth_chars"],
                     "truth_sha256": s["truth_sha256"],
-                    "work_url": ATMO_INDEX_ARCHIVE_URL,
+                    "work_url": TRANSCRIPT_ARCHIVE_URL,
                 }
             )
         if out_dir.exists():

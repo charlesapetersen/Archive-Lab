@@ -1,0 +1,323 @@
+{
+  "stratum": "N122",
+  "draw_sha256": "84004c701b01f42f0e3bbb40702a90a483df941131b2a5852d0e025daac321f4",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 855,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 1628,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00675392"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00675344"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762384"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762785"
+    ],
+    [
+      "dev-00002-of-00003",
+      "norhand",
+      "norhand/faeg004_2"
+    ],
+    [
+      "test-00000-of-00003",
+      "gado",
+      "gado/Mani_0013"
+    ],
+    [
+      "test-00000-of-00003",
+      "finlam",
+      "finlam/train_382"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00761889"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663534"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00665928"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00666844"
+    ],
+    [
+      "train-00003-of-00101",
+      "slovensky",
+      "slovensky/2386879_0404_70958210"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arrhenius_planeten_1911_page_13"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arrhenius_planeten_1911_page_14"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arrhenius_planeten_1911_page_21"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arrhenius_planeten_1911_page_48"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arrhenius_planeten_1911_page_52"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_naturgeschichte_1814_page_55"
+    ],
+    [
+      "train-00006-of-00101",
+      "dta",
+      "dta/boerne_paris01_1832_page_4"
+    ],
+    [
+      "train-00006-of-00101",
+      "dta",
+      "dta/brockes_vergnuegen03_1730_page_681"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 435,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 9,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 70200,
+  "heldout_matches": [],
+  "heldout_borderline_count": 19,
+  "heldout_borderline_top": [
+    [
+      "dev-00000-of-00003.parquet",
+      350,
+      "prov24_20a",
+      "borderline",
+      6,
+      97,
+      0.5244
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      345,
+      "prov24_19a",
+      "borderline",
+      5,
+      95,
+      0.3811
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      345,
+      "prov24_3a",
+      "borderline",
+      5,
+      107,
+      0.3604
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      350,
+      "prov24_16a",
+      "borderline",
+      5,
+      119,
+      0.3482
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      650,
+      "prov24_18a",
+      "borderline",
+      6,
+      99,
+      0.3089
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      649,
+      "prov24_18a",
+      "borderline",
+      5,
+      95,
+      0.2835
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      650,
+      "prov24_17a",
+      "borderline",
+      6,
+      104,
+      0.2642
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      650,
+      "prov24_20a",
+      "borderline",
+      6,
+      108,
+      0.2576
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      649,
+      "prov24_20a",
+      "borderline",
+      5,
+      110,
+      0.2457
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      763,
+      "prov24_18a",
+      "borderline",
+      5,
+      107,
+      0.2332
+    ],
+    [
+      "dev-00002-of-00003.parquet",
+      1067,
+      "prov24_20a",
+      "borderline",
+      6,
+      109,
+      0.1431
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      162,
+      "prov24_18a",
+      "borderline",
+      4,
+      95,
+      0.1018
+    ],
+    [
+      "dev-00002-of-00003.parquet",
+      1067,
+      "prov24_7a",
+      "borderline",
+      6,
+      114,
+      0.0952
+    ],
+    [
+      "test-00002-of-00003.parquet",
+      1053,
+      "prov24_15a",
+      "borderline",
+      6,
+      117,
+      0.0851
+    ],
+    [
+      "test-00002-of-00003.parquet",
+      1053,
+      "prov24_18a",
+      "borderline",
+      6,
+      98,
+      0.0774
+    ],
+    [
+      "test-00002-of-00003.parquet",
+      798,
+      "prov24_13a",
+      "borderline",
+      6,
+      123,
+      0.0581
+    ],
+    [
+      "test-00002-of-00003.parquet",
+      1053,
+      "prov24_14a",
+      "borderline",
+      5,
+      111,
+      0.0576
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      370,
+      "prov24_14a",
+      "borderline",
+      6,
+      136,
+      -0.0518
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      615,
+      "prov24_18a",
+      "borderline",
+      6,
+      133,
+      -0.0646
+    ]
+  ],
+  "peak_rss_mb": 442.53,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "uyghur_language_records": 0
+}

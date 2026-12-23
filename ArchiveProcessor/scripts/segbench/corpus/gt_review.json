@@ -1,6 +1,6 @@
 {
   "modules": {
-    "atmo_jarring_prov24.py": "b611f73b25ea5cd47f2ab6f0c3d12437b90f72cb3387c1c262d3c60c4d1b165d",
+    "atmo_jarring_prov24.py": "436277d66e7d3c6ca97ef7350e333506ae22ad72d63149b8023f22c399b4033a",
     "atmo_jarring_prov9.py": "5bd822fd0b327232c1694ce4cc63168419fe48c65d48ead04fea0c94bb9b39a5",
     "bawit_clackson.py": "888c2bc8d9cd57bef936d6642567efaf5c9e41973871cfe3b6f21f5800ac47a4",
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
@@ -1298,6 +1298,15 @@
       "review_evidence": "23 complete calligraphic offset-lithograph pages (printed pp. 1-23, PDF pp. 3-25; 352 lines, 20,995 chars, 4167x2767 px, Arabic/Ajami script) of Bakandamiya (Wakar karshen zamani), printed at Yan Tandu, Kano, Nigeria in 1393 AH / 1973 CE, extracted via HTTP Range + ZIP CRC32 verification from Hausa.zip (MD5 16a4453e6a8192c88b6a071bcb79e2d9) in Zenodo 20392539 (CC BY 4.0; upstream zip filenames erroneously read Infiraji_9.pdf_page_*.png; cover confirms Bakandamiya). Pink outer cover (PDF p. 1) and monochrome title page (PDF p. 2) excluded. Original PNGs byte-for-byte, NFC-normalized diplomatic manual ALTO XML preserving extended Hausa Ajami Unicode (e.g. U+069F, U+06A2, U+06A7, U+0752, U+08BD, U+08F8). Zero markup chars (<>[]_?). Disjoint from N15 (Infiraji 4), N74 (Nana Asma'u Sokoto), and N77 (Arewa House AH/MSS/MAF 286). Visual inspection confirmed PDF p01 (pink cover excluded), p02 (monochrome title page excluded), p03 (printed p. 1), p05 (printed p. 3), p10 (printed p. 8), and p25 (printed p. 23 colophon). Pinned CHURRO-DS cbeaba69 audit: 0 Hausa records, unrelated German DTA hits from loose sa.?d regex, 0/492 passage hits, 0/99,491 exact image SHA-256 hits, 0/253 intradraw matches, 0 manifest duplicates across 7,352 existing rows, 0/53,820 heldout dev/test perceptual matches (0 borderline). Exclude Hausa/Ajami HTR models trained on Zenodo 20392539 or 15691686.",
       "sha256": "99b58bd3622f5f6b571f99292030c5ed806b3d0542e7d2fa502061ed2a5be272",
       "url_field": "reference_url"
+    },
+    "N122": {
+      "gt_origin": "external-human-verified",
+      "host": "wayback.archive-it.org",
+      "publisher": "ATMO — Annotated Turki Manuscripts from the Jarring Collection Online (Lund University Library)",
+      "publisher_work": "https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/manuscripts/index.xhtml",
+      "review_evidence": "Scholarly line-by-line diplomatic TEI P5 edition transcribed by Gülnar Eziz and Ali Mömin (CC BY-SA 4.0) retrieved from the institutional Archive-It snapshot 20260916124811id_ (XML SHA-256 5c9f46104ae87c07ea2a6ef5b711c6be252fcd296c97c361cd986f6d8876673b). 30 strictly clean folio sides (2a-20a of 45 clean surfaces in the 80-surface XML; 22,531 chars), zero add/del/gap/unclear/margin, every side >=10 lines & >=400 chars. Full pinned CHURRO-DS audit (107 shards, 99,491 rows, 70,200 held-out perceptual pairs via fast index) found 0 metadata, passage, image-SHA, duplicate, or held-out perceptual matches. Visual spot-checks verified 2a, 2b, 9b, 14a, and 20a.",
+      "sha256": "84004c701b01f42f0e3bbb40702a90a483df941131b2a5852d0e025daac321f4",
+      "url_field": "reference_archive_url"
     },
     "N124": {
       "gt_origin": "external-human-verified",
