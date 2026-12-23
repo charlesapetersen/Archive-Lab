@@ -25693,3 +25693,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · **W52.bench-lang-script-expand** · Queued 185 private Colab model-page reads across seven frozen strata for PaddleOCR and Qari. Scores pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-l117-n159-paddle-qari.md).
 
 - 2026-12-23 · **W52.bench-lang-script-expand** · Added 48 first PaddleOCR reads from four frozen strata to a waiting private Colab job. Verified the 164-page replacement and both private copies of the new inputs. Scores pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-paddle-l120-l125.md).
+
+- 2026-12-23 · **W52.bench-lang-script-expand** · Queued PaddleOCR first reads on 51 frozen Latin and Lower Sorbian pages. Verified both private input copies, staged hashes and the live job. Scores pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-l123-n158-n149-paddle.md).
