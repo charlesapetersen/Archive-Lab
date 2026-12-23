@@ -38,5 +38,8 @@ Dante to show why a search using modern spelling can miss a passage.
 The [French decree date exercise](french-decree-date-evidence.md) uses two calendar
 headings and the source catalogue to distinguish a decree date from an edition year.
 
+The [Turner footnote exercise](turner-footnote-context.md) shows how to match two
+printed notes to their markers before citing the passages in a research note.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
