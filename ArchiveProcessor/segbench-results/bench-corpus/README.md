@@ -4714,3 +4714,10 @@ Twenty visually verified German Lateinschrift (Latin-script cursive) corresponde
 
 [Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l95-de-lateinschrift.md) ·
 [Overlap receipt](l95-de-lateinschrift-churro-audit.json).
+
+### L91 — Shipibo-Konibo printed & mimeographed educational booklets (Peru, 1960–1992)
+
+Forty-five complete scanned pages (40,157 chars, min 376 chars/page, `draw_sha256=bc141e602fdbf4b6605759eb7d8839480ef4ce3cfe7279d64d2d4e4d40a9dc91`) across 10 secular Shipibo-Konibo (Pano, `shp`, `Latn`) historical booklets originally published by SIL Peru in Yarinacocha (1960–1992) and manually annotated in `iapucp/OCR-Peru` (AmericasNLP 2024, Sánchez Carrera, Zariquiey & Oncevay, commit `5908db480ec23d689cfbcb9826bff0ef758d160c`): `L146`, `L133`, `L155`, `L154`, `L132`, `L143`, `L148`, `L137`, `L138`, `L140`. Renumbered from draft `L90` to avoid colliding with a parallel `W52.bench-expand-depth` session auditing `L90`. First Shipibo-Konibo stratum in ArchiveOCRBench (`south_america`, `PE`). Single embedded 1-bit CCITT TIFF scans per page saved losslessly as 1-bit PNGs (1663–1882 × 2227–2561 px) and paired 1-to-1 with NFC-normalized human `.txt` transcriptions preserving original orthography, diacritics (including combining diaeresis on `s̈h` and precomposed `ë`), punctuation, line-break hyphens, and line breaks verbatim. Visual spot-checks verified 1-to-1 alignment on `L146 p0` and `L143 p0`. Pinned CHURRO-DS `cbeaba69` audit (107 shards, 99,491 records, 105,300 held-out perceptual pairs) is clean: 0 Shipibo-Konibo records, 0 metadata hits, 0 text identifier hits, 0 passage hits across 1,551 anchors, 0 exact image hits, 0 intra-draw matches (0 borderline), 0 manifest duplicates, 0 held-out perceptual matches (2 benign borderline at cosine `0.2467` and `0.2020`). Private benchmark storage only (`publish_image=false`). Reader scores are pending.
+
+[Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-l91-shipibo-ocr-peru.md) ·
+[Overlap receipt](l91-shipibo-churro-audit.json).

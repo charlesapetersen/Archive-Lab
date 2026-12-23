@@ -235,9 +235,10 @@
     "tables_scaleup.py": "750e70c8b9f26fdd96df3e9781dfa9a1f84a9430379f90ede253a16198f4b610",
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "l91_shipibo_ocr_peru.py": "1bdcc8e63d7dc7c7c03d42d67a17098d86424568616b8f9bb79a222236706974"
   },
-  "readme_sha256": "e772aca273305bb2bf4f5b2cc689cc227a891a95d928b8e55069266be1d11bf4",
+  "readme_sha256": "33d151d6ca3b3cee8940b5e72e2eb8a236c8dca1af764277a6a2ae9f6d407890",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -2076,6 +2077,15 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "L91": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "publisher": "Sánchez Carrera, Zariquiey & Oncevay (AmericasNLP 2024, iapucp/OCR-Peru), drawing on SIL Peru bilingual educational booklets (1960–1992).",
+      "publisher_work": "https://aclanthology.org/2024.americasnlp-1.11",
+      "review_evidence": "Manually annotated scanned pages from iapucp/OCR-Peru commit 5908db480ec23d689cfbcb9826bff0ef758d160c. Forty-five complete pages across 10 secular Shipibo-Konibo booklets (L146, L133, L155, L154, L132, L143, L148, L137, L138, L140; 1960–1992; 40,157 chars; min 376 chars/page). Visual spot-checks verified 1-to-1 alignment on L146 p0 and L143 p0 preserving original orthography, diacritics (s̈h, ë), and line-break hyphens. Pinned CHURRO-DS audit (107 shards, 99,491 records, 105,300 held-out perceptual pairs) found 0 Shipibo-Konibo records, 0 metadata/text identifier hits, 0 passage, 0 exact-image, 0 intradraw, 0 manifest-duplicate, and 0 held-out perceptual matches.",
+      "sha256": "bc141e602fdbf4b6605759eb7d8839480ef4ce3cfe7279d64d2d4e4d40a9dc91",
       "url_field": "reference_url"
     }
   }
