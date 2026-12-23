@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 260,
+    "strata_total": 261,
     "tier1_strata": 216,
-    "clusters_total": 931,
-    "pages_total": 7698,
+    "clusters_total": 932,
+    "pages_total": 7717,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -29,6 +29,7 @@
       "Fulfulde|Arab",
       "Imperial Aramaic|Hebr",
       "K'iche' and Spanish|Latn",
+      "Kaytetye / English|Latn",
       "Menominee and English|Latn",
       "Moriori|Latn",
       "Nahuatl|Latn",
@@ -50,19 +51,19 @@
       "4_historical_handwriting_cursive": 131,
       "5_pre_modern_paleography": 76,
       "6_underrepresented_languages_scripts": 382,
-      "excluded_atlas_only": 116,
+      "excluded_atlas_only": 117,
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
       "eligible": 731,
-      "excluded": 116,
+      "excluded": 117,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 931
+      "pending_audit": 932
     },
     "by_difficulty_rating": {
-      "pending": 931
+      "pending": 932
     }
   },
   "strata": {
@@ -677,6 +678,15 @@
         "L122:edizione-nazionale-dell-epistolar-9c35db",
         "L122:edizione-nazionale-dell-epistolar-a724cb",
         "L122:edizione-nazionale-dell-epistolar-f38731"
+      ]
+    },
+    "L124": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 19,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L124:nyingarn-kaytetye-ross-1997-1998"
       ]
     },
     "L13": {
@@ -9697,6 +9707,38 @@
         "ita_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L124:nyingarn-kaytetye-ross-1997-1998": {
+      "source_cluster_id": "L124:nyingarn-kaytetye-ross-1997-1998",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L124",
+      "gt_tier": "Tier 2",
+      "page_count": 19,
+      "script_family": "Latn",
+      "lang_script_family": "kaytetye-english_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Kaytetye / English|Latn"
+      ]
     },
     "L13:revista-del-jard-n-zool-gico-de-b-313c3a": {
       "source_cluster_id": "L13:revista-del-jard-n-zool-gico-de-b-313c3a",

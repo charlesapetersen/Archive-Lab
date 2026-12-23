@@ -25589,3 +25589,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-europe-diaspora-occitan-and-estonian-press -->
 - 2026-12-23 · W52.bench-lang-script-expand slice · Scored 60 PaddleOCR-VL-1.6 replies across five strata. Tahitian legislative print reached 97.32% mean normalized edit similarity and Old Turkic inscriptions scored 0.00%. [Measurement card](ArchiveProcessor/segbench-results/bench-corpus/ext-l113-n148-paddle-r100-20261223.md).
 - 2026-12-23 · W52.bench-lang-script-expand slice · Queued 67 verified pages for PaddleOCR-VL-1.6 across Spanish peninsular cursive, Ottoman Turkish nesih, Javanese print and Breton print. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-l114-n150-paddle.md).
+
+- 2026-12-23 · **W52.bench-expand-strata-oceania-pacific** · Froze L124, 19 pages of 1997–1998 Kaytetye and English handwriting with Nyingarn's Tier 2 reference. Verified the training-overlap audit and restoration from both private copies. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-l124-kaytetye.md).
+  <!-- /W52.bench-expand-strata-oceania-pacific-l124 -->
