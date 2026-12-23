@@ -30,11 +30,11 @@ SCORES = [{"stratum": "X2", "reader": "M (T4)", "nes": 0.8, "pages": 40, "report
 class Rule(unittest.TestCase):
     def test_every_check_must_pass_both_marks(self):
         good = entry()["checks"][0]
-        self.assertEqual(in_domain.verdict(entry(checks=[])), in_domain.UNVERIFIED)
-        self.assertEqual(in_domain.verdict(entry()), in_domain.VERIFIED)
-        self.assertEqual(in_domain.verdict(entry(checks=[{**good, "best_other_local": None}])), in_domain.VERIFIED)
+        self.assertEqual(in_domain.verdict(entry(checks=[]), {}), in_domain.UNVERIFIED)
+        self.assertEqual(in_domain.verdict(entry(), {}), in_domain.VERIFIED)
+        self.assertEqual(in_domain.verdict(entry(checks=[{**good, "best_other_local": None}]), {}), in_domain.VERIFIED)
         for bad in ({"nes": 49.9, "best_other_local": None}, {"nes": 78.9}):
-            self.assertEqual(in_domain.verdict(entry(checks=[good, {**good, **bad}])), in_domain.FAILED)
+            self.assertEqual(in_domain.verdict(entry(checks=[good, {**good, **bad}]), {}), in_domain.FAILED)
 
     def test_a_sound_ledger_has_no_problems(self):
         self.assertEqual(in_domain.problems(ledger(entry()), SCORES, []), [])
@@ -89,6 +89,20 @@ class Views(unittest.TestCase):
         rows = in_domain.app_view(ledger(entry(), failed))
         self.assertEqual([row["id"] for row in rows], ["a"])
         self.assertEqual((rows[0]["tested_pages"], rows[0]["nes_low"], rows[0]["click_through"]), (40, 80.0, True))
+        self.assertEqual(rows[0]["media"], ["print"])
+
+    def test_unknown_training_overlap_retains_scores_without_verifying_transfer(self):
+        note = "Edition overlap is unknown."
+        model = {"training_overlap": note}
+        self.assertEqual(in_domain.verdict(entry(), model), in_domain.OVERLAP_UNKNOWN)
+        self.assertEqual(in_domain.verdict(entry(checks=[]), model), in_domain.UNVERIFIED)
+        self.assertTrue(in_domain.problems(ledger(entry(), **model), SCORES, []))
+        data = ledger(entry(transfer=in_domain.OVERLAP_UNKNOWN), **model)
+        self.assertEqual(in_domain.problems(data, SCORES, []), [])
+        rows = in_domain.public_view(data, {}, self.ITEMS) + in_domain.app_view(data)
+        for row in rows:
+            self.assertEqual((row["transfer"], row["training_overlap"], row["tested_pages"], row["nes_low"]),
+                             (in_domain.OVERLAP_UNKNOWN, note, 40, 80.0))
 
 
 class Committed(unittest.TestCase):

@@ -122,27 +122,32 @@ struct InDomainCandidate: Decodable, Sendable, Identifiable {
     let scripts: [String]
     let languages: [String]
     let years: [Int]?
-    /// Pages from sources the reader was not trained on; 0 when no such check exists yet.
+    let media: [String]
+    /// Pages scored in the ledger. Training overlap can be unknown.
     let testedPages: Int
     let nesLow: Double?
     let nesHigh: Double?
     let note: String?
+    let trainingOverlap: String?
 
     enum CodingKeys: String, CodingKey {
-        case id, reader, url, licence, material, scripts, languages, years, note
+        case id, reader, url, licence, material, scripts, languages, years, media, note
         case clickThrough = "click_through"
         case testedPages = "tested_pages"
         case nesLow = "nes_low"
         case nesHigh = "nes_high"
+        case trainingOverlap = "training_overlap"
     }
 
     var evidence: String {
         let caveat = note.map { " " + $0 } ?? ""
         guard testedPages > 0, let nesLow, let nesHigh else {
-            return "Not yet tested on pages separate from its training material." + caveat
+            return "No independent test is listed." + caveat
         }
         let low = String(format: "%.1f", nesLow), high = String(format: "%.1f", nesHigh)
-        return "Scored \(low == high ? low : low + "–" + high)% on \(testedPages) test pages separate from its training material." + caveat
+        let score = "Scored \(low == high ? low : low + "–" + high)% on \(testedPages) test pages"
+        let scope = trainingOverlap.map { ". " + $0 } ?? " separate from its training material."
+        return score + scope + caveat
     }
 
     var terms: String {
@@ -161,20 +166,34 @@ struct InDomainCandidate: Decodable, Sendable, Identifiable {
         return "Unavailable on this Mac."
     }
 
-    /// The candidates for the answers given, tested ones first. Chosen scripts decide; without any, the languages'
-    /// usual scripts do. The Latin alphabet covers too much, so those entries also need a matching language and dates.
-    static func matching(_ all: [Self], scripts: Set<String>, languages: [String], from: Int?, to: Int?) -> [Self] {
+    /// Match the known media and scripts. The Latin alphabet also needs matching language and dates.
+    static func matching(_ all: [Self], scripts: Set<String>, languages: [String], from: Int?, to: Int?,
+                         kindShares: [String: Double]) -> [Self] {
         let written = scripts.isEmpty ? WritingCatalog.typicalScripts(for: languages) : scripts
+        let kinds = kindShares.filter { $0.value > 0 }.keys
+        let mediaByKind: [String: String] = [
+            PageKindName.printed.rawValue: "print",
+            PageKindName.handwritten.rawValue: "handwriting",
+            PageKindName.typewritten.rawValue: "typescript",
+            PageKindName.newspapers.rawValue: "newspaper",
+            PageKindName.clippings.rawValue: "newspaper"
+        ]
+        let knownMedia = kinds.compactMap { mediaByKind[$0] }
+        // Mixed pages, forms and registers do not identify the writing medium.
+        let media = knownMedia.count == kinds.count ? Set(knownMedia) : []
         let dated = from != nil || to != nil
         let found = all.filter { candidate in
             let latin = candidate.scripts.contains("latin")
+            guard media.isEmpty || !media.isDisjoint(with: candidate.media) else { return false }
             guard !written.isDisjoint(with: candidate.scripts), dated || !latin else { return false }
             if !candidate.languages.isEmpty, latin || !languages.isEmpty,
                Set(languages).isDisjoint(with: candidate.languages) { return false }
             guard dated, let years = candidate.years, years.count == 2 else { return true }
             return (from ?? .min) <= years[1] && (to ?? .max) >= years[0]
         }
-        return found.filter { $0.testedPages > 0 } + found.filter { $0.testedPages == 0 }
+        return found.filter { $0.testedPages > 0 && $0.trainingOverlap == nil }
+            + found.filter { $0.testedPages > 0 && $0.trainingOverlap != nil }
+            + found.filter { $0.testedPages == 0 }
     }
 }
 
@@ -193,6 +212,7 @@ struct InDomainCandidateNotes: View {
                         .accessibilityIdentifier("ap.advisor.similarMaterial." + candidate.id)
                     Text("\(candidate.material). \(candidate.evidence) \(candidate.terms)")
                         .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("ap.advisor.similarMaterial." + candidate.id + ".evidence")
                     Text(candidate.availabilityNote(managedRepositories: managedRepositories,
                                                     offeredRepositories: offeredRepositories))
                         .fixedSize(horizontal: false, vertical: true)

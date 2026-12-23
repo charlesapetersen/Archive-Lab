@@ -2244,6 +2244,40 @@ final class ProcessorUITests: XCTestCase {
                                     screenshot: "setup-writing-similar-material-8gb")
     }
 
+    func testSimilarMaterialUsesStatedMediumAndQualifiesIndicEvidence() {
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestManagedOCR"])
+        chooseSetupLanguage("Kannada", code: "kn")
+        let sheet = app.sheets.firstMatch
+        let scroll = sheet.scrollViews.firstMatch
+        let disclosure = element("ap.advisor.similarMaterial")
+        XCTAssertTrue(disclosure.exists, "The reader is suggested while material is unspecified.")
+
+        app.advanceAdvisor(to: "pages")
+        let handwriting = element("ap.advisor.kind.handwritten")
+        revealWizardControl(handwriting, in: scroll)
+        handwriting.click()
+        element("ap.advisor.back").click()
+        XCTAssertFalse(disclosure.exists, "Print evidence does not match handwriting.")
+
+        app.advanceAdvisor(to: "pages")
+        revealWizardControl(handwriting, in: scroll)
+        handwriting.click()
+        let print = element("ap.advisor.kind.printed")
+        revealWizardControl(print, in: scroll)
+        print.click()
+        element("ap.advisor.back").click()
+        revealWizardControl(disclosure, in: scroll)
+        disclosure.click()
+        let evidence = element("ap.advisor.similarMaterial.emem-indic-print.evidence")
+        XCTAssertTrue(evidence.waitForExistence(timeout: 5))
+        let description = renderedText(of: evidence)
+        XCTAssertTrue(description.contains("160 test pages"), description)
+        XCTAssertTrue(description.contains("Edition overlap is unknown"), description)
+        XCTAssertTrue(description.contains("transfer unverified"), description)
+        revealWizardControl(evidence, in: scroll)
+        attachScreenshot("setup-kannada-print-evidence")
+    }
+
     private func checkSimilarMaterialReaders(memoryArgument: String, churroGuidance: String, screenshot: String) {
         relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", memoryArgument])
         chooseSetupLanguage("German", code: "de")

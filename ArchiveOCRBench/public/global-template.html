@@ -3111,7 +3111,11 @@ function renderWorldEra() {
       similar.forEach((reader, index) => {
         const link = node("a", reader.reader);
         link.href = reader.url; link.target = "_blank"; link.rel = "noreferrer noopener";
-        const tested = reader.transfer === "transfer-verified" ? "held up on separate pages" : "not yet tested on separate pages";
+        const tested = {
+          "transfer-verified": "held up on separate pages",
+          "training-overlap-unknown": "tested, training overlap unknown",
+          "unverified-transfer": "no independent test listed",
+        }[reader.transfer];
         p.append(document.createTextNode(index ? " · " : ""), link,
           document.createTextNode(` (${tested}${reader.terms === "non-commercial" ? "; non-commercial use only" : ""})`));
       });

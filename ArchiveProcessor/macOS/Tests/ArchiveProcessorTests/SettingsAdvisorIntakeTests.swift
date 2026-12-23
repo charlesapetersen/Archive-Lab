@@ -30,15 +30,18 @@ final class SettingsAdvisorIntakeTests: XCTestCase {
         return (try? JSONDecoder().decode(Table.self, from: Data(contentsOf: file)).in_domain_candidates) ?? []
     }()
 
-    private func similar(_ scripts: Set<String> = [], _ languages: [String] = [], _ from: Int? = nil, _ to: Int? = nil) -> [String] {
-        InDomainCandidate.matching(Self.similar, scripts: scripts, languages: languages, from: from, to: to).map(\.id)
+    private func similar(_ scripts: Set<String> = [], _ languages: [String] = [], _ from: Int? = nil, _ to: Int? = nil,
+                         kinds: [String: Double] = [:]) -> [String] {
+        InDomainCandidate.matching(Self.similar, scripts: scripts, languages: languages, from: from, to: to,
+                                   kindShares: kinds).map(\.id)
     }
 
     func testSimilarMaterialReadersFollowTheScriptLanguageAndDates() {
         XCTAssertFalse(Self.similar.isEmpty)
         XCTAssertEqual(similar(["Mlym"]), ["emem-indic-print"])
         XCTAssertEqual(similar([], ["ml"]), ["emem-indic-print"], "a language brings its usual script")
-        let german = InDomainCandidate.matching(Self.similar, scripts: [], languages: ["de"], from: nil, to: nil)
+        let german = InDomainCandidate.matching(Self.similar, scripts: [], languages: ["de"], from: nil, to: nil,
+                                                kindShares: [:])
         XCTAssertTrue(Set(german.map(\.id)).isSuperset(of: ["mannheim-german-hands", "churro-german-hands"]))
         let testedCount = german.filter { $0.testedPages > 0 }.count
         XCTAssertTrue(german.prefix(testedCount).allSatisfy { $0.testedPages > 0 }, "tested readers come first")
@@ -46,6 +49,21 @@ final class SettingsAdvisorIntakeTests: XCTestCase {
         XCTAssertEqual(similar(["fraktur"], ["de"], 1950, 1960), [])
         XCTAssertTrue(similar(["arabic"]).contains("churro-arabic-hands"))
         XCTAssertFalse(similar([], ["fa"]).contains("churro-arabic-hands"))
+    }
+
+    func testSimilarMaterialUsesKnownKindsWithTheSameLanguageAndDates() {
+        let all = similar(["latin"], ["es"], 1700, 1850)
+        XCTAssertTrue(all.contains("churro-iberian-hands"))
+        XCTAssertTrue(all.contains("churro-spanish-print"))
+        XCTAssertEqual(similar(["latin"], ["es"], 1700, 1850, kinds: ["printed": 100]), ["churro-spanish-print"])
+        XCTAssertEqual(similar(["latin"], ["es"], 1700, 1850, kinds: ["newspapers": 100]), ["churro-spanish-print"])
+        let handwriting = similar(["latin"], ["es"], 1700, 1850, kinds: ["handwritten": 100, "printed": 0])
+        XCTAssertTrue(handwriting.contains("churro-iberian-hands"))
+        XCTAssertFalse(handwriting.contains("churro-spanish-print"))
+        XCTAssertEqual(similar(["latin"], ["es"], 1700, 1850, kinds: ["typewritten": 100]), [])
+        XCTAssertEqual(similar(["latin"], ["fr"], 1850, 1950, kinds: ["typewritten": 100]), ["churro-typescripts"])
+        XCTAssertEqual(similar(["latin"], ["es"], 1700, 1850, kinds: ["handwritten": 50, "printed": 50]), all)
+        XCTAssertEqual(similar(["latin"], ["es"], 1700, 1850, kinds: ["mixed": 100]), all)
     }
 
     func testLatinAlphabetNeedsALanguageAndDatesSoOrdinaryEnglishStaysQuiet() {
@@ -60,11 +78,16 @@ final class SettingsAdvisorIntakeTests: XCTestCase {
         let german = try XCTUnwrap(Self.similar.first { $0.id == "churro-german-hands" })
         XCTAssertTrue(german.terms.contains("non-commercial or research use only"))
         for candidate in Self.similar {
-            XCTAssertEqual(candidate.evidence.hasPrefix("Not yet tested"), candidate.testedPages == 0, candidate.id)
+            XCTAssertEqual(candidate.evidence.hasPrefix("No independent test"), candidate.testedPages == 0, candidate.id)
             XCTAssertEqual(candidate.url.scheme, "https")
         }
         let odia = try XCTUnwrap(Self.similar.first { $0.id == "emem-indic-odia" })
-        XCTAssertEqual(odia.evidence, "Scored 53.8% on 40 test pages separate from its training material. It misreads about half the text, so check every page.")
+        XCTAssertTrue(odia.evidence.hasPrefix("Scored 53.8% on 40 test pages."))
+        XCTAssertTrue(odia.evidence.contains("Edition overlap is unknown"))
+        XCTAssertTrue(odia.evidence.hasSuffix("It misreads about half the text, so check every page."))
+        let indic = try XCTUnwrap(Self.similar.first { $0.id == "emem-indic-print" })
+        XCTAssertTrue(indic.evidence.hasPrefix("Scored 78.9–90.1% on 160 test pages."))
+        XCTAssertTrue(indic.evidence.contains("transfer unverified"))
     }
 
     @MainActor

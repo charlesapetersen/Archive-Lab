@@ -1,9 +1,9 @@
 {
  "version": 1,
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "item": "W52.bench-indomain-candidate-recs",
  "about": "Readers likely to do well on a kind of material because they were trained on similar pages. Kept apart from the leaderboards: a score on an exposed stratum is never quoted here as evidence. Exposure notes are internal; in_domain.public_view drops them.",
- "rule": "transfer-verified: every check on a clean, source-disjoint stratum scored at least 50% NES and no more than 5 points below the best other local reader. did-not-hold-up: a check missed either mark. unverified-transfer: no such check yet.",
+ "rule": "transfer-verified: every check on source-disjoint material scored at least 50% NES and came within 5 points of the best other local reader where measured. training-overlap-unknown: the measured scores met those marks and training separation is unverified. did-not-hold-up: a check missed a mark. unverified-transfer: no check is listed.",
  "models": {
   "churro-3b": {
    "name": "CHURRO-3B",
@@ -16,19 +16,22 @@
    "name": "emem Indic OCR",
    "url": "https://huggingface.co/ememdev/emem-indic-ocr-v1",
    "licence": "Apache-2.0",
-   "terms": "open"
+   "terms": "open",
+   "training_overlap": "Wikisource was used in training. Edition overlap is unknown, so these scores leave transfer unverified."
   },
   "altslate-indic": {
    "name": "Indic-OCR 0.9B",
    "url": "https://huggingface.co/altslate/indic-ocr-0.9b",
    "licence": "Apache-2.0",
-   "terms": "open"
+   "terms": "open",
+   "training_overlap": "Wikisource was used in training. Edition overlap is unknown, so these scores leave transfer unverified."
   },
   "qari-2b": {
    "name": "Qari-OCR 2B",
    "url": "https://huggingface.co/NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct",
    "licence": "Apache-2.0",
-   "terms": "open"
+   "terms": "open",
+   "training_overlap": "Training sources are incompletely documented, so overlap is unknown."
   },
   "mannheim-german": {
    "name": "Mannheim German handwriting (Kraken)",
@@ -272,8 +275,8 @@
      "pages": 34,
      "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
      "best_other_local": {
-      "reader": "Apple Vision",
-      "nes": 52.6
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 68.06
      }
     }
    ],
@@ -805,8 +808,8 @@
     "newspaper"
    ],
    "exposed_strata": [],
-   "exposure": "None found. Trained on modern Indic print",
-   "transfer": "transfer-verified",
+   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+   "transfer": "training-overlap-unknown",
    "checks": [
     {
      "stratum": "N29",
@@ -819,8 +822,9 @@
      "pages": 40,
      "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
      "best_other_local": {
-      "reader": "OvisOCR3 (Colab T4)",
-      "nes": 2.4
+      "reader": "IndicOCR-0.9B (Colab T4)",
+      "nes": 75.23,
+      "relationship": "parent model"
      }
     },
     {
@@ -834,8 +838,9 @@
      "pages": 40,
      "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
      "best_other_local": {
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
-      "nes": 18.6
+      "reader": "IndicOCR-0.9B (Colab T4)",
+      "nes": 83.8,
+      "relationship": "parent model"
      }
     },
     {
@@ -848,7 +853,11 @@
      ],
      "pages": 40,
      "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
-     "best_other_local": null
+     "best_other_local": {
+      "reader": "IndicOCR-0.9B (Colab T4)",
+      "nes": 86.79,
+      "relationship": "parent model"
+     }
     },
     {
      "stratum": "N22",
@@ -861,8 +870,9 @@
      "pages": 40,
      "report": "bench-corpus/ext-b6-spec-emem-indic-20261217.md",
      "best_other_local": {
-      "reader": "LightOnOCR-3-4B (Colab L4)",
-      "nes": 68.2
+      "reader": "Indic-OCR-0.9B (Colab T4)",
+      "nes": 89.99,
+      "relationship": "parent model"
      }
     }
    ],
@@ -888,8 +898,8 @@
     "newspaper"
    ],
    "exposed_strata": [],
-   "exposure": "None found. Trained on modern Indic print",
-   "transfer": "transfer-verified",
+   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+   "transfer": "training-overlap-unknown",
    "checks": [
     {
      "stratum": "N89",
@@ -902,8 +912,8 @@
      "pages": 40,
      "report": "bench-corpus/ext-mc22-emem-indic-n20-n89-20261220.md",
      "best_other_local": {
-      "reader": "LightOnOCR-3 4B (Colab L4)",
-      "nes": 91.4
+      "reader": "Apple Vision",
+      "nes": 93.14
      }
     }
    ],
@@ -927,8 +937,8 @@
     "newspaper"
    ],
    "exposed_strata": [],
-   "exposure": "None found. Trained on modern Indic print",
-   "transfer": "transfer-verified",
+   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+   "transfer": "training-overlap-unknown",
    "checks": [
     {
      "stratum": "N32",
@@ -941,8 +951,9 @@
      "pages": 40,
      "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
      "best_other_local": {
-      "reader": "OvisOCR3 (Colab T4)",
-      "nes": 1.7
+      "reader": "IndicOCR-0.9B (Colab T4)",
+      "nes": 77.07,
+      "relationship": "parent model"
      }
     }
    ],
@@ -966,8 +977,8 @@
     "newspaper"
    ],
    "exposed_strata": [],
-   "exposure": "None found. Trained on modern Indic print",
-   "transfer": "transfer-verified",
+   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+   "transfer": "training-overlap-unknown",
    "checks": [
     {
      "stratum": "N30",
@@ -980,8 +991,9 @@
      "pages": 40,
      "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
      "best_other_local": {
-      "reader": "LightOnOCR-3 4B (Colab L4)",
-      "nes": 3.8
+      "reader": "IndicOCR-0.9B (Colab T4)",
+      "nes": 36.22,
+      "relationship": "parent model"
      }
     }
    ],
@@ -1005,8 +1017,8 @@
     "newspaper"
    ],
    "exposed_strata": [],
-   "exposure": "None found. Trained on modern Indic print",
-   "transfer": "transfer-verified",
+   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+   "transfer": "training-overlap-unknown",
    "checks": [
     {
      "stratum": "N11",
@@ -1044,8 +1056,8 @@
     "newspaper"
    ],
    "exposed_strata": [],
-   "exposure": "None found. Trained on modern Indic print",
-   "transfer": "transfer-verified",
+   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+   "transfer": "training-overlap-unknown",
    "checks": [
     {
      "stratum": "N32",
@@ -1058,8 +1070,9 @@
      "pages": 40,
      "report": "bench-corpus/ext-mc24-indic-n29-n33-20261220.md",
      "best_other_local": {
-      "reader": "OvisOCR3 (Colab T4)",
-      "nes": 1.7
+      "reader": "emem-indic-ocr-v1 (Colab T4)",
+      "nes": 75.86,
+      "relationship": "fine-tune of this model"
      }
     }
    ],
@@ -1080,7 +1093,7 @@
     "newspaper"
    ],
    "exposed_strata": [],
-   "exposure": "None found. Trained on modern Indic print",
+   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
    "transfer": "did-not-hold-up",
    "checks": [
     {
@@ -1094,8 +1107,8 @@
      "pages": 36,
      "report": "bench-corpus/ext-mc21-indic-n20-n89-20261220.md",
      "best_other_local": {
-      "reader": "LightOnOCR-3-4B (Colab L4)",
-      "nes": 47.7
+      "reader": "Apple Vision",
+      "nes": 49.76
      }
     }
    ],
@@ -1167,7 +1180,7 @@
     }
    ],
    "queued": [],
-   "note": "Its full training list is unpublished, so some of these pages may not be separate."
+   "note": null
   },
   {
    "id": "mannheim-german-hands",

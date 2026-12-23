@@ -950,7 +950,7 @@ footer p { font-size: 13px; }
 
   <section class="panel" id="in-domain" hidden>
     <div class="head"><h2>Trained on similar material: worth trying</h2><span class="meta">W52.bench-indomain-candidate-recs · not ranked</span></div>
-    <div class="tbl"><table><thead><tr><th>Material</th><th>Model</th><th>Status</th><th>Clean checks (NES %, best other local reader)</th><th>Exposed or unaudited strata</th><th>Checks waiting</th><th>Licence</th></tr></thead><tbody id="in-domain-rows"></tbody></table></div>
+    <div class="tbl"><table><thead><tr><th>Material</th><th>Model</th><th>Status</th><th>Checks (NES %, best other local reader)</th><th>Training exposure</th><th>Checks waiting</th><th>Licence</th></tr></thead><tbody id="in-domain-rows"></tbody></table></div>
     <p class="note" id="in-domain-note"></p>
   </section>
 
@@ -3358,7 +3358,12 @@ if (PB) {
     document.getElementById('in-domain-rows').innerHTML = ID.entries.map(e => {
       const m = ID.models[e.model];
       return '<tr><td>' + e.material + '</td><td><a href="' + m.url + '">' + m.name + '</a></td><td>' + e.transfer + '</td><td>' +
-        (e.checks.map(c => c.stratum + ' ' + c.nes.toFixed(1) + ' on ' + c.pages + (c.best_other_local ? ' (' + c.best_other_local.reader + ' ' + c.best_other_local.nes.toFixed(1) + ')' : '')).join('; ') || '–') +
+        (e.checks.map(c => {
+          const other = c.best_other_local;
+          const comparator = other ? ' (' + other.reader + ' ' + other.nes.toFixed(1) +
+            (other.relationship ? ', ' + other.relationship : '') + ')' : '';
+          return c.stratum + ' ' + c.nes.toFixed(1) + ' on ' + c.pages + comparator;
+        }).join('; ') || '–') +
         '</td><td>' + (e.exposed_strata.length ? e.exposed_strata.join(', ') + ': ' : '') + e.exposure + '</td><td>' + (e.queued.map(q => q.stratum).join(', ') || '–') +
         '</td><td>' + m.licence + (m.terms === 'non-commercial' ? ' (click-through)' : '') + '</td></tr>';
     }).join('');

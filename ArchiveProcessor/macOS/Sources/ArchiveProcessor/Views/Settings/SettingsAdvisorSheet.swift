@@ -396,7 +396,8 @@ struct SettingsAdvisorSheet: View {
         return InDomainCandidate.matching(
             Self.routeTable?.inDomainCandidates ?? [],
             scripts: Set(answers.latinForms.map(\.rawValue) + answers.scriptShares.filter { $0.value > 0 }.map(\.key.rawValue)),
-            languages: answers.languages, from: answers.periodFrom, to: answers.periodTo)
+            languages: answers.languages, from: answers.periodFrom, to: answers.periodTo,
+            kindShares: answers.documentKindShares)
     }
 
     private func readerName(_ choice: QuickStartChoice?, estimate: SetupReader.Suggestion?) -> String {

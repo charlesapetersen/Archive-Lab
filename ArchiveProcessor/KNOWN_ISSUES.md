@@ -15,6 +15,9 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 
 ## FIXED (2026-12-23) — Similar-material readers in Setup
 
+- Setup matches specialist advice to the stated medium as well as writing and dates. Mixed pages and
+  unspecified media retain broad suggestions. The Indic readers show their measured scores with unknown
+  training overlap and remain available for manual selection. (accepted: W46.p27-advisor-material-evidence)
 - Setup points to Step 4 (Model setup) and Settings › Models when CHURRO-3B is available on the Mac.
   On a Mac below the model’s requirements, Setup says it is unavailable there. External readers have separate download instructions.
   [Verification](../verification/evidence/processor/W49.proc-s414-verify.md). (accepted: S-414, W49.proc-s414-verify)

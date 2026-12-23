@@ -10,6 +10,7 @@ from pathlib import Path
 
 LEDGER = Path(__file__).resolve().parent / "data" / "in_domain_candidates.json"
 VERIFIED, UNVERIFIED, FAILED = "transfer-verified", "unverified-transfer", "did-not-hold-up"
+OVERLAP_UNKNOWN = "training-overlap-unknown"
 FLOOR, MARGIN = 50.0, 5.0
 TERMS = ("open", "non-commercial")
 # The Processor's script and language ids, as the public map words them.
@@ -30,8 +31,8 @@ def load():
     return json.loads(LEDGER.read_text(encoding="utf-8"))
 
 
-def verdict(entry):
-    """The ledger's `rule`: every clean check must pass both marks."""
+def verdict(entry, model):
+    """The ledger's `rule`: every check must pass both marks before assessing transfer."""
     if not entry["checks"]:
         return UNVERIFIED
 
@@ -39,7 +40,9 @@ def verdict(entry):
         other = check["best_other_local"]
         return check["nes"] >= FLOOR and (other is None or check["nes"] >= other["nes"] - MARGIN)
 
-    return VERIFIED if all(map(passes, entry["checks"])) else FAILED
+    if not all(map(passes, entry["checks"])):
+        return FAILED
+    return OVERLAP_UNKNOWN if model.get("training_overlap") else VERIFIED
 
 
 def problems(ledger, scores, baseline):
@@ -71,8 +74,9 @@ def problems(ledger, scores, baseline):
             continue
         if not entry["scripts"] or ("latin" in entry["scripts"] and not (entry["languages"] and entry["years"])):
             out.append(f"{name}: needs a script, and languages and years when the script is the Latin alphabet")
-        if entry["transfer"] != verdict(entry):
-            out.append(f"{name}: says {entry['transfer']}, its checks give {verdict(entry)}")
+        expected = verdict(entry, ledger["models"][entry["model"]])
+        if entry["transfer"] != expected:
+            out.append(f"{name}: says {entry['transfer']}, its checks give {expected}")
         for row in entry["checks"] + entry["queued"]:
             if row["stratum"] in exposed[entry["model"]]:
                 out.append(f"{name}: {row['stratum']} is exposed for this model, so it is no transfer check")
@@ -94,6 +98,7 @@ def _card(ledger, entry):
     return {"id": entry["id"], "reader": model["name"], "url": model["url"], "licence": model["licence"],
             "terms": model["terms"], "click_through": model["terms"] == "non-commercial", "material": entry["material"],
             "transfer": entry["transfer"], "note": entry["note"],
+            "training_overlap": model.get("training_overlap"),
             "tested_pages": sum(check["pages"] for check in entry["checks"]),
             "nes_low": min((check["nes"] for check in entry["checks"]), default=None),
             "nes_high": max((check["nes"] for check in entry["checks"]), default=None)}
@@ -144,7 +149,7 @@ def public_view(ledger, frozen, items):
 
 
 def app_view(ledger):
-    """The Processor's rows: what may be worth trying, matched on the Advisor's own script and language ids. A reader
-    whose transfer check failed is left out."""
-    return [{**_card(ledger, entry), "scripts": entry["scripts"], "languages": entry["languages"], "years": entry["years"]}
+    """The Processor's rows for matching by script, language, dates and medium."""
+    return [{**_card(ledger, entry), "scripts": entry["scripts"], "languages": entry["languages"],
+             "years": entry["years"], "media": entry["media"]}
             for entry in ledger["entries"] if entry["transfer"] != FAILED]
