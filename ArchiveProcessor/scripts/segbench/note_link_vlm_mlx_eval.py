@@ -58,6 +58,23 @@ DEFAULT_MIN_PIXELS = getattr(common, "V2_MIN_PIXELS", 3136)
 DEFAULT_MAX_PIXELS = getattr(common, "V2_MAX_PIXELS", 500_192)
 VALID_NON_ERROR_STATUSES = frozenset({"accepted", "none"})
 VALID_PARITY_MODES = ("b7_strict", "b13_quant", "b13_v3_strict")
+MARKER_JSON_SCHEMA = {
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "bbox_2d": {
+                "type": "array",
+                "items": {"type": "integer"},
+                "minItems": 4,
+                "maxItems": 4,
+            },
+            "label": {"type": "string"},
+        },
+        "required": ["bbox_2d", "label"],
+        "additionalProperties": False,
+    },
+}
 B13_MAX_MEDIAN_BOX_DELTA_PT = 1.5
 B13_MAX_P90_BOX_DELTA_PT = 3.5
 B13_MIN_CENTER_F1_DELTA = -0.05
@@ -2129,6 +2146,9 @@ def cmd_eval(args: argparse.Namespace) -> int:
         max_pixels = int(args.max_pixels if args.max_pixels is not None else DEFAULT_MAX_PIXELS)
         enable_thinking = bool(args.enable_thinking)
 
+    if args.constrain_marker_json and enable_thinking:
+        raise ValueError("Constrained marker JSON requires thinking to be disabled")
+
     import mlx.core as mx
     from mlx_vlm import load, stream_generate
     from mlx_vlm.utils import prepare_inputs
@@ -2155,6 +2175,11 @@ def cmd_eval(args: argparse.Namespace) -> int:
         image_token_index = getattr(model.config, "image_token_index", None)
         tokenizer = getattr(processor, "tokenizer", processor)
         prompt_str = c.build_prompt(coord_mode=coord_mode)
+        marker_grammar = None
+        if args.constrain_marker_json:
+            from mlx_vlm.structured import build_json_schema_logits_processor
+
+            marker_grammar = build_json_schema_logits_processor(tokenizer, MARKER_JSON_SCHEMA)
 
         receipts: list[dict[str, Any]] = []
         strip_latencies: list[float] = []
@@ -2188,6 +2213,9 @@ def cmd_eval(args: argparse.Namespace) -> int:
                 proc_w, proc_h = img.size
             input_tokens = int(tensors["input_ids"].size)
 
+            generation_options = {}
+            if marker_grammar is not None:
+                generation_options["logits_processors"] = [marker_grammar.clone()]
             gen_token_ids, streamed_text, gen_tokens, capped, finish_reason = collect_mlx_stream_output(
                 stream_generate(
                     model,
@@ -2199,6 +2227,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
                     verbose=False,
                     mask=tensors.pop("attention_mask", None),
                     **tensors,
+                    **generation_options,
                 ),
                 max_tokens=int(args.max_tokens),
             )
@@ -2374,6 +2403,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
         "max_pixels": max_pixels,
         "enable_thinking": enable_thinking,
         "max_tokens": int(args.max_tokens),
+        "constrain_marker_json": args.constrain_marker_json,
         "latency": latency,
         "memory": memory,
         "metrics": metrics,
@@ -2439,6 +2469,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p_ev.add_argument("--min-pixels", type=int, default=None, help="min_pixels (default: manifest or V2_MIN_PIXELS)")
     p_ev.add_argument("--max-pixels", type=int, default=None, help="max_pixels (default: manifest or V2_MAX_PIXELS)")
     p_ev.add_argument("--max-tokens", type=int, default=512)
+    p_ev.add_argument(
+        "--constrain-marker-json",
+        action="store_true",
+        help="Experiment with JSON-schema-constrained decoding (requires llguidance); keep strict marker validation",
+    )
     p_ev.add_argument("--limit", type=int, default=None)
     p_ev.add_argument("--compare-torch", default=None, help="Torch receipts JSON path for B7/B13 parity comparison")
     p_ev.add_argument(

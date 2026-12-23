@@ -21,7 +21,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from PIL import Image
 
@@ -845,7 +845,9 @@ class Blocker2MlxParityTests(unittest.TestCase):
             self.assertEqual(rc_fail, 1)
             self.assertEqual(captured_gen_kw["temperature"], 0.0)
             self.assertIsNone(captured_gen_kw["repetition_penalty"])
+            self.assertNotIn("logits_processors", captured_gen_kw)
             rep = json.loads(out_bad.read_text())
+            self.assertFalse(rep["constrain_marker_json"])
             self.assertFalse(rep["parity_passed"])
             self.assertEqual(rep["receipts"][0]["raw_text"], '[{"bbox_2d":[50,50,75,78],"label":"1"}]')
             self.assertEqual(rep["receipts"][0]["raw_with_special_tokens"], '[{"bbox_2d":[50,50,75,78],"label":"1"}]<|im_end|>')
@@ -874,6 +876,28 @@ class Blocker2MlxParityTests(unittest.TestCase):
                     ]
                 )
             self.assertEqual(rc_ok, 0)
+
+            structured = types.ModuleType("mlx_vlm.structured")
+            per_reply_processor = object()
+            structured.build_json_schema_logits_processor = Mock(
+                return_value=Mock(clone=Mock(return_value=per_reply_processor))
+            )
+            out_constrained = root / "out_constrained.json"
+            with patch.dict(sys.modules, {**stub_mods, "mlx_vlm.structured": structured}):
+                self.assertEqual(
+                    mlx_eval.main([
+                        "eval", "--model", str(model_dir), "--pack", str(pack),
+                        "--out", str(out_constrained), "--constrain-marker-json",
+                    ]),
+                    0,
+                )
+            structured.build_json_schema_logits_processor.assert_called_once_with(
+                fake_proc.tokenizer, mlx_eval.MARKER_JSON_SCHEMA
+            )
+            self.assertEqual(captured_gen_kw.pop("logits_processors"), [per_reply_processor])
+            constrained = json.loads(out_constrained.read_text())
+            self.assertTrue(constrained["constrain_marker_json"])
+            self.assertEqual(constrained["receipts"][0]["pdf_markers"], rep["receipts"][0]["pdf_markers"])
 
             # Manifest mismatch fails BEFORE loading model
             with patch.dict(sys.modules, stub_mods):
