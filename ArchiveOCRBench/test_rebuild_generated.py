@@ -228,6 +228,26 @@ class ScratchRepoTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(hook.read_text(), "#!/bin/sh\nexit 0\n")
 
+    def test_coverage_guard_refuses_new_unmapped_stratum(self):
+        manifest = self.root / rg.EXT_MANIFEST
+        plan = self.root / "ArchiveOCRBench/data/bench_coverage_plan.json"
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        plan.parent.mkdir(parents=True, exist_ok=True)
+        manifest.write_text(json.dumps({"stratum": "E1"}) + "\n")  # already in HEAD and unmapped
+        plan.write_text(json.dumps({"stratum_assignments": {}}))
+        self.git("add", "-A")
+        self.git("commit", "-q", "--no-verify", "-m", "base")
+        manifest.write_text(manifest.read_text() + json.dumps({"stratum": "E2"}) + "\n")
+        self.git("add", "-A")
+
+        def verdict():
+            return rg.coverage_guard_verdict([rg.EXT_MANIFEST], cwd=self.root, env=self.env)
+
+        self.assertIn(": E2\n", verdict())
+        plan.write_text(json.dumps({"stratum_assignments": {"E2": {"tier": "3"}}}))
+        self.git("add", "-A")
+        self.assertIsNone(verdict())
+
     def test_gt_guard_refuses_unpinned_script_and_wrong_digest(self):
         from hashlib import sha256
 

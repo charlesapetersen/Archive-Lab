@@ -284,6 +284,43 @@ def gt_guard_verdict(paths, cwd=None, env=None):
     )
 
 
+def coverage_guard_verdict(paths, cwd=None, env=None):
+    """Refuse a commit that adds a stratum to the extension manifest without mapping it in the coverage plan.
+
+    Only strata new against HEAD are checked: an older unmapped one is bench_progress.py --audit's to report.
+    """
+    if EXT_MANIFEST not in paths:
+        return None
+    import json
+
+    run_env = dict(os.environ) if env is None else env
+
+    def strata(spec):
+        res = subprocess.run(["git", "show", spec], capture_output=True, env=run_env, cwd=cwd)
+        if res.returncode != 0:
+            return set()
+        return {json.loads(line).get("stratum") for line in res.stdout.decode("utf-8").splitlines() if line.strip()}
+
+    plan_path = f"{BENCH}/data/bench_coverage_plan.json"
+    plan = _staged_blob(plan_path, run_env, cwd=cwd)
+    if plan is None:  # a tree with no coverage plan has nothing to map into
+        return None
+    try:
+        added = strata(f":{EXT_MANIFEST}") - strata(f"HEAD:{EXT_MANIFEST}") - {None}
+        mapped = json.loads(plan.decode("utf-8"))["stratum_assignments"]
+    except (ValueError, KeyError) as exc:
+        return f"ArchiveOCRBench coverage-guard: cannot read the staged manifest or {plan_path}: {exc}\n"
+    missing = sorted(added - set(mapped))
+    if not missing:
+        return None
+    return (
+        f"ArchiveOCRBench coverage-guard: new strata have no stratum_assignments entry in {plan_path}: "
+        f"{', '.join(missing)}\n"
+        "Pass --coverage-assignment to register_stratum.py (freeze_stratum.py: coverage_assignment in --meta),\n"
+        "add the stratum to its slot or tier list, and stage the plan.\n"
+    )
+
+
 def validate_staged_bench():
     """Run the validator in a temporary checkout of the index, including partial-commit indexes."""
     corpus_modules = ("bench_progress.py", "common.py", "extension_manifest.py", "gt_integrity.py")
@@ -335,6 +372,9 @@ def cmd_guard():
                 sys.stderr.write("ArchiveOCRBench: fix the validation errors and stage the corrected files.\n")
                 return 1
         # Retain the historical exemption for the split-commit and GT checks only.
+        if not in_progress and (verdict := coverage_guard_verdict(paths)):
+            sys.stderr.write(verdict)
+            return 1
         if not in_progress and (verdict := gt_guard_verdict(paths)):
             sys.stderr.write(verdict)
             return 1

@@ -94,6 +94,20 @@
             "notes": "Baseline NewsBench newspaper (15 pp)."
           },
           {
+            "slot_id": "en-type-book-19c-20c",
+            "title": "Late 19c–early 20c English printed book",
+            "modality": "type",
+            "format_note": "printed book",
+            "script": "Latn",
+            "period": "1850–1930",
+            "strata": [
+              "L72"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "L72 (Léger, Haiti, 1907; 40 q4-validated pages). No earlier English slot covers a printed book after 1820."
+          },
+          {
             "slot_id": "en-type-ts",
             "title": "Degraded 20c government typescripts",
             "modality": "type",
@@ -175,7 +189,8 @@
             "script": "Latn",
             "period": "1520–1660",
             "strata": [
-              "L83"
+              "L83",
+              "L106"
             ],
             "status_hint": "covered",
             "lead": "EEBO-TCP / Internet Archive blackletter books paired with double-keyed TCP XML",
@@ -1169,8 +1184,10 @@
             "format_note": "manuscript codex",
             "script": "Grek",
             "period": "1250–1453",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N135"
+            ],
+            "status_hint": "covered",
             "lead": "Pinakes / Vat. gr. / Zenodo Byzantine HTR",
             "notes": "Ligature- and tachygraphy-heavy late Byzantine scholarly hand distinct from 10c–12c Perlschrift (N3/N73)."
           },
@@ -1949,7 +1966,8 @@
             "script": "Jpan",
             "period": "1890–1915",
             "strata": [
-              "N7"
+              "N7",
+              "L103"
             ],
             "status_hint": "covered",
             "lead": "",
@@ -3038,7 +3056,8 @@
             "script": "Tibt",
             "period": "1920–1985",
             "strata": [
-              "N103"
+              "N103",
+              "N145"
             ],
             "status_hint": "covered",
             "lead": "BDRC / Tibet Mirror (Yul phyogs so so'i gsar 'gyur me long)",
@@ -3073,6 +3092,21 @@
             "status_hint": "covered",
             "lead": "",
             "notes": "0.940."
+          },
+          {
+            "slot_id": "ur-type-20c-litho-book",
+            "title": "Mid-20c Urdu Nastaliq lithographed book",
+            "modality": "type",
+            "format_note": "lithographed book",
+            "script": "Aran",
+            "period": "1930–1975",
+            "strata": [
+              "N127",
+              "N128"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "N127 (1956, India) and N128 (1966, Pakistan), OpenITI MAKHZAN. Distinct from the 19c manual (N10) and the newspaper slot."
           },
           {
             "slot_id": "ur-hw-nastaliq",
@@ -5326,9 +5360,10 @@
         "region": "South Asia",
         "tier1_ref": null,
         "strata": [
-          "N110"
+          "N110",
+          "N131"
         ],
-        "lead": "N110 covers Devanagari administrative correspondence and orders (1775–1848).",
+        "lead": "N110 covers Devanagari administrative correspondence and orders (1775–1848). N131 adds a 1793 war report on microfilm.",
         "priority": false
       },
       {
@@ -5837,6 +5872,55 @@
         "script": "Latn",
         "region": "Southeast Asia",
         "country": "Indonesia"
+      },
+      {
+        "stratum": "L108",
+        "language": "K'iche'",
+        "script": "Latn",
+        "region": "Latin America",
+        "country": "Guatemala"
+      },
+      {
+        "stratum": "L109",
+        "language": "Classical Nahuatl",
+        "script": "Latn",
+        "region": "North America",
+        "country": "Mexico"
+      },
+      {
+        "stratum": "L111",
+        "language": "Menominee",
+        "script": "Latn",
+        "region": "North America",
+        "country": "United States"
+      },
+      {
+        "stratum": "N118",
+        "language": "Eastern Turki (late Chagatai)",
+        "script": "Arab",
+        "region": "Central Asia",
+        "country": "China"
+      },
+      {
+        "stratum": "N122",
+        "language": "Eastern Turki (late Chagatai)",
+        "script": "Arab",
+        "region": "Central Asia",
+        "country": "China"
+      },
+      {
+        "stratum": "N124",
+        "language": "Fulfulde (Ajami)",
+        "script": "Arab",
+        "region": "Africa",
+        "country": "Guinea"
+      },
+      {
+        "stratum": "N132",
+        "language": "Wolof (Ajami)",
+        "script": "Arab",
+        "region": "Africa",
+        "country": "Senegal"
       }
     ]
   },
@@ -7792,6 +7876,128 @@
       "country": "Afghanistan",
       "slot_id": "ar-hw-tukharistan-chancery",
       "modality": "handwriting"
+    },
+    "L72": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-type-book-19c-20c"
+    },
+    "L103": {
+      "tier": "1.a",
+      "language_id": "ja",
+      "language_name": "Japanese",
+      "slot_id": "ja-type-meiji-book"
+    },
+    "L106": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-type-blackletter-16c-17c"
+    },
+    "L108": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "kiche",
+      "language_name": "K'iche'",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Guatemala"
+    },
+    "L109": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "classical-nahuatl",
+      "language_name": "Classical Nahuatl",
+      "script": "Latn",
+      "region": "North America",
+      "country": "Mexico"
+    },
+    "L111": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "menominee",
+      "language_name": "Menominee",
+      "script": "Latn",
+      "region": "North America",
+      "country": "United States"
+    },
+    "N102": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "slot_id": "ar-type-bulaq-movable"
+    },
+    "N118": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "eastern-turki",
+      "language_name": "Eastern Turki (late Chagatai)",
+      "script": "Arab",
+      "region": "Central Asia",
+      "country": "China"
+    },
+    "N122": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "eastern-turki",
+      "language_name": "Eastern Turki (late Chagatai)",
+      "script": "Arab",
+      "region": "Central Asia",
+      "country": "China"
+    },
+    "N124": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "fulfulde",
+      "language_name": "Fulfulde (Ajami)",
+      "script": "Arab",
+      "region": "Africa",
+      "country": "Guinea"
+    },
+    "N127": {
+      "tier": "1.b",
+      "language_id": "ur",
+      "language_name": "Urdu",
+      "slot_id": "ur-type-20c-litho-book"
+    },
+    "N128": {
+      "tier": "1.b",
+      "language_id": "ur",
+      "language_name": "Urdu",
+      "slot_id": "ur-type-20c-litho-book"
+    },
+    "N131": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "ne",
+      "language_name": "Nepali",
+      "script": "Deva",
+      "region": "South Asia",
+      "country": "Nepal",
+      "slot_id": "t2-un-ne-hw-documentary",
+      "modality": "handwriting"
+    },
+    "N132": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "wolof-ajami",
+      "language_name": "Wolof (Ajami)",
+      "script": "Arab",
+      "region": "Africa",
+      "country": "Senegal"
+    },
+    "N135": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-hw-palaeologan-scholarly"
+    },
+    "N145": {
+      "tier": "1.b",
+      "language_id": "bo",
+      "language_name": "Tibetan",
+      "slot_id": "bo-type-modern-print"
     }
   },
   "updated_date": "2026-12-23"
