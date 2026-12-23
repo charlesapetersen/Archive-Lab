@@ -44,5 +44,8 @@ printed notes to their markers before citing the passages in a research note.
 The [Fraktur line break exercise](fraktur-line-break-search.md) uses the Chicago
 World’s Fair front page to find a headline word split across two lines.
 
+The [polytonic Greek search exercise](polytonic-greek-search.md) uses the Xenophon pages
+to show when two searches that look alike give different results.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
