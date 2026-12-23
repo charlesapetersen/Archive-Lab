@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 202,
-    "tier1_strata": 166,
-    "clusters_total": 725,
-    "pages_total": 6590,
+    "strata_total": 204,
+    "tier1_strata": 168,
+    "clusters_total": 727,
+    "pages_total": 6630,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -30,22 +30,22 @@
     "by_category_clusters": {
       "1_historical_print_complex_layout": 133,
       "2_degraded_microfilm": 2,
-      "4_historical_handwriting_cursive": 56,
+      "4_historical_handwriting_cursive": 57,
       "5_pre_modern_paleography": 72,
-      "6_underrepresented_languages_scripts": 350,
+      "6_underrepresented_languages_scripts": 351,
       "excluded_atlas_only": 103,
       "unmapped_pending_audit": 9
     },
     "by_eligibility_clusters": {
-      "eligible": 611,
+      "eligible": 613,
       "excluded": 103,
       "pending": 11
     },
     "by_convention_flags_status": {
-      "pending_audit": 725
+      "pending_audit": 727
     },
     "by_difficulty_rating": {
-      "pending": 725
+      "pending": 727
     }
   },
   "strata": {
@@ -1071,6 +1071,24 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L90:sbb-inzigkofen-de-bastarda"
+      ]
+    },
+    "L92": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L92:hawaii-state-archives-g11-meles"
+      ]
+    },
+    "L93": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L93:adv-forms-de-1930s"
       ]
     },
     "N10": {
@@ -9606,6 +9624,68 @@
         "reason": "Pre-modern paleography (c. 1420–1430 (15th-century Early New High German Bastarda))."
       },
       "stratum": "L90",
+      "gt_tier": "Tier 1",
+      "page_count": 20,
+      "script_family": "Latn",
+      "lang_script_family": "deu_Latn",
+      "fineweb2_pairs": [
+        "deu_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L92:hawaii-state-archives-g11-meles": {
+      "source_cluster_id": "L92:hawaii-state-archives-g11-meles",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (haw_Latn)."
+      },
+      "stratum": "L92",
+      "gt_tier": "Tier 1",
+      "page_count": 20,
+      "script_family": "Latn",
+      "lang_script_family": "haw_Latn",
+      "fineweb2_pairs": [
+        "haw_Latn"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "L93:adv-forms-de-1930s": {
+      "source_cluster_id": "L93:adv-forms-de-1930s",
+      "category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (Early 1930s (20th-century German Kurrent/Lateinschrift & Fraktur forms))."
+      },
+      "stratum": "L93",
       "gt_tier": "Tier 1",
       "page_count": 20,
       "script_family": "Latn",

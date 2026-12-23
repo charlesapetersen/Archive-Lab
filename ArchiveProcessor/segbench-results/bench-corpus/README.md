@@ -4694,3 +4694,10 @@ Twenty consecutive single-region 15th-century German Bastarda codex pages (`fol.
 
 [Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l90-de-bastarda.md) ·
 [Overlap receipt](l90-de-bastarda-inzigkofen-churro-audit.json).
+
+### L93 — 1930s German ADV Questionnaire Forms (Kurrent/Sütterlin/Lateinschrift + Fraktur, Zenodo 20682016)
+
+Twenty held-out early-1930s *Atlas der deutschen Volkskunde* (ADV) questionnaire forms (1 page per distinct template `q001`–`q045` strictly from `split/test.csv`, 310 lines, 10,909 chars incl. 217 handwritten items / 3,928 handwritten chars; Ortbauer, Schmidt, Doppler & Rehbein, 2026-06-15; DOI `10.5281/zenodo.20682016`, CC BY-NC-ND 4.0). Fills Tier 1.a `de-hw-20c-suetterlin` (German coverage **10/11**; remaining: `de-hw-lateinschrift-20c`) and adds hard tabular/form diversity (`medium: ledger_form`). Full-page reading-order ground truth built from human Label Studio annotations (`ADV-FORMS_ls.json`), retaining Fraktur `pre-print`, `answer_handwritten` (Kurrent/Sütterlin/Lateinschrift), `answer_typewritten`, `location_region_ID`, and `location_ID_full` (skipping `location_ID_part*` duplicates and non-text `mark_*`/drawing boxes); NFC-normalized, zero PUA, zero U+FFFD. Visual spot-checks on `q034_034_1523_R.jpg` and `q031_031_1279_R.jpg` confirmed accurate reading order and mixed Kurrent/Sütterlin/Lateinschrift responses over Fraktur forms. Pinned CHURRO-DS `cbeaba69` fast-index audit (107 shards, 99,491 records, 46,800 held-out perceptual pairs, peak RSS 139.98 MB) is clean: 0 passage hits (376 anchors), 0 exact image SHA-256 hits, 0 intra-draw matches (0 borderline), 0 manifest duplicates, 0 held-out perceptual matches (0 borderline), 0 metadata hits, 0 text hits. Exclude any model trained/fine-tuned on ADV-FORMS / Zenodo `20682016` from scoring on L93. Private benchmark storage only (`publish_image=false`). Reader scores are pending.
+
+[Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l93-de-adv-forms.md) ·
+[Overlap receipt](l93-de-adv-forms-churro-audit.json).

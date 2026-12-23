@@ -101,6 +101,9 @@
     "l87_ashaninka_ocr_peru.py": "3002bab9f9a4f7af6c70ac33a22141fe7a2c85d1102b0a4c0310145dd3bfd672",
     "l88_dawes_notebook_b.py": "77bd4db8a0753f1588784b508e82599ee8d04f4f2cf84216254010af7ad6238b",
     "l89_en_roundhand_revcity.py": "1428ca6a02397b946a6967df15ef620a35e8dbbc69b65f50c32477c92c969296",
+    "l90_de_bastarda_inzigkofen.py": "93dcab5dce6ef5cc55f7e7e026e44b028be11e49cdb04f16a202c589ba04f8a8",
+    "l92_hawaii_g11_meles.py": "d7840b3417a1305b420ab13c5ff20e445f80d5ac215bcaf1d9a63b841a4fc1a5",
+    "l93_de_adv_forms.py": "aec9a42b95b97e457122e6f7588d4dc57ca06c8e202b5a0d79782770bd37760d",
     "layout_by_reader_size.py": "b361ffc97251bfb3750ec815f5ebb8a14b2b2f67df2e20b8be8b5b479201d316",
     "layout_by_reader_size_cloud.py": "c7e2fffb20065eb7ce1e28fdca6c5043353bdbb809cf73f46306a2ced7efe8e5",
     "layout_by_reader_size_score.py": "0b673e55c8b9e458451a365d6fe8e7f3e740d34dba74f913ab2eb147def8450c",
@@ -224,11 +227,9 @@
     "tables_scaleup.py": "750e70c8b9f26fdd96df3e9781dfa9a1f84a9430379f90ede253a16198f4b610",
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l90_de_bastarda_inzigkofen.py": "93dcab5dce6ef5cc55f7e7e026e44b028be11e49cdb04f16a202c589ba04f8a8",
-    "l92_hawaii_g11_meles.py": "d7840b3417a1305b420ab13c5ff20e445f80d5ac215bcaf1d9a63b841a4fc1a5"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "44d663c6cbdcef082a82af562bdc1d004dc52c8f8cb0a72020a1b7937229e3ce",
+  "readme_sha256": "867ee01bf1f532616934d141484027a41ffdb3052b886b40bd6b6a17ea81638d",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1066,6 +1067,31 @@
       "publisher_work": "https://zenodo.org/records/15776323",
       "review_evidence": "20 dated 1768–1780 English Round Hand manuscripts (10 APS, 9 HSP, 1 LCP; 719 lines, 30,786 chars) with peer-reviewed eScriptorium ALTO-XML transcriptions from APS staff and interns. Visual spot-checks on apsrevcity_1159, apsrevcity_8141, hsprevcity_4272, and lcprevcity_2969 confirmed exact full-opening 1-to-1 line alignment. Full pinned CHURRO-DS cbeaba69 audit clean (0 metadata, passage, image-SHA, intra-draw, duplicate, or held-out perceptual matches).",
       "sha256": "249fb80ed54a83ab850fd78b457caca0b1bdc2757d63c497b4c9db71e16f4092",
+      "url_field": "reference_url"
+    },
+    "L90": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "publisher": "Staatsbibliothek zu Berlin, Ms. germ. fol. 1045 (Inzigkofen convent, Swabia); Nicole Eichenberger (2025-12-18), DOI 10.5281/zenodo.17978574 (CC BY 4.0).",
+      "publisher_work": "https://zenodo.org/records/17978574",
+      "review_evidence": "20 consecutive single-region 15th-century German Bastarda codex pages (fol. 2v–12r, SBB images 8–27, 906 lines, 55,054 chars; Jos von Pfullendorf, d. ca. 1430) with graphematic eScriptorium PAGE-XML transcriptions verified by intellectual quality control (0 PUA codepoints, 0 bracketed gaps). Visual spot-checks on images 7, 13, 21, and 31 confirmed 1-to-1 line alignment and crisp Bastarda hand; image 7 (fol. 2r) excluded for modern library stamp and shelfmark header. Pinned CHURRO-DS cbeaba69 audit clean: 0 passage hits (2,098 anchors), 0 exact image SHA hits, 0 intra-draw matches (2 borderline), 0 manifest duplicates, 0 held-out perceptual matches (0 borderline); 14 metadata hits are benign substring collisions on bare digits '1045'.",
+      "sha256": "1a62a33a1baff568e90a370221477e45b99cd230a2cf0baf20867540358967cb",
+      "url_field": "reference_url"
+    },
+    "L92": {
+      "gt_origin": "external-human-verified",
+      "host": "hawaiinuiakea.contentdm.oclc.org",
+      "publisher": "Moʻopono Hawaiʻinuiākea / Hawaiʻi State Archives (MFL 42, Book No. 11)",
+      "review_evidence": "Hawaiʻi State Archives Hawaiian Genealogy Books MFL 42, G-Book 11 (Mele for the Aliʻi, 1855–1874). Human transcription by Kalani Simeona, vetted by Kawohi Adversalo, Kāwika Aspili, Mililani Magee, and Kamalu Abad (CONTENTdm p16093coll6/748). Deterministic extraction across unbroken MS pp. 33–61 (pdf_page = ms_page - 5), stripping only inline ASCII bracketed search glosses while preserving line breaks, poetic headers, stanza numbers, and original orthography. Both source PDF and transcript SHA-256 hashes are pinned in the 20-page draw.",
+      "sha256": "01ea9fa09442f4492b1e6b4e58e4193e2a4df4bcc586fbde2ba4afe1ae00485a",
+      "url_field": "reference_url"
+    },
+    "L93": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "notes": "20 held-out early-1930s German questionnaire forms (1 per distinct template q001–q045 from split/test.csv), Label Studio human annotations (pre-print Fraktur + answer_handwritten Kurrent/Sütterlin/Lateinschrift + stamped IDs). CC BY-NC-ND 4.0, publish_image=false.",
+      "publisher": "Ortbauer, Schmidt, Doppler & Rehbein (Zenodo 20682016, ADV-FORMS, 2026-06-15)",
+      "sha256": "63f23b4a352785a97f5333fad1e74f3b1f3a1c7158954aeb3438dbf500b2cd2d",
       "url_field": "reference_url"
     },
     "N10": {
@@ -1933,23 +1959,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "L90": {
-      "gt_origin": "external-human-verified",
-      "host": "zenodo.org",
-      "publisher": "Staatsbibliothek zu Berlin, Ms. germ. fol. 1045 (Inzigkofen convent, Swabia); Nicole Eichenberger (2025-12-18), DOI 10.5281/zenodo.17978574 (CC BY 4.0).",
-      "publisher_work": "https://zenodo.org/records/17978574",
-      "review_evidence": "20 consecutive single-region 15th-century German Bastarda codex pages (fol. 2v–12r, SBB images 8–27, 906 lines, 55,054 chars; Jos von Pfullendorf, d. ca. 1430) with graphematic eScriptorium PAGE-XML transcriptions verified by intellectual quality control (0 PUA codepoints, 0 bracketed gaps). Visual spot-checks on images 7, 13, 21, and 31 confirmed 1-to-1 line alignment and crisp Bastarda hand; image 7 (fol. 2r) excluded for modern library stamp and shelfmark header. Pinned CHURRO-DS cbeaba69 audit clean: 0 passage hits (2,098 anchors), 0 exact image SHA hits, 0 intra-draw matches (2 borderline), 0 manifest duplicates, 0 held-out perceptual matches (0 borderline); 14 metadata hits are benign substring collisions on bare digits '1045'.",
-      "sha256": "1a62a33a1baff568e90a370221477e45b99cd230a2cf0baf20867540358967cb",
-      "url_field": "reference_url"
-    },
-    "L92": {
-      "gt_origin": "external-human-verified",
-      "host": "hawaiinuiakea.contentdm.oclc.org",
-      "publisher": "Moʻopono Hawaiʻinuiākea / Hawaiʻi State Archives (MFL 42, Book No. 11)",
-      "review_evidence": "Hawaiʻi State Archives Hawaiian Genealogy Books MFL 42, G-Book 11 (Mele for the Aliʻi, 1855–1874). Human transcription by Kalani Simeona, vetted by Kawohi Adversalo, Kāwika Aspili, Mililani Magee, and Kamalu Abad (CONTENTdm p16093coll6/748). Deterministic extraction across unbroken MS pp. 33–61 (pdf_page = ms_page - 5), stripping only inline ASCII bracketed search glosses while preserving line breaks, poetic headers, stanza numbers, and original orthography. Both source PDF and transcript SHA-256 hashes are pinned in the 20-page draw.",
-      "sha256": "01ea9fa09442f4492b1e6b4e58e4193e2a4df4bcc586fbde2ba4afe1ae00485a",
       "url_field": "reference_url"
     }
   }
