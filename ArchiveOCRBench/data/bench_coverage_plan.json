@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "created_date": "2026-12-20",
-  "authority": "execution-plans/bench-expand-goals-plan.md",
+  "authority": "execution-plans/items/W52.bench-lang-script-expand.md",
   "policy": {
     "effort_split": {
       "tier1": 0.7,
@@ -38,7 +38,7 @@
       }
     },
     "exclusions": {
-      "tables_ledgers_forms": "deferred_to_2.0",
+      "tables_ledgers_forms": "active_in_1.0_via_archiveocr_index_v1 (non-tabular forms outside Cat 3 grid metric)",
       "showcase_mini_archives": "W52.bench-expand-showcase deferred behind W50.v2-release",
       "withdrawn_strata": [
         "N70"
@@ -165,7 +165,7 @@
             ],
             "status_hint": "covered",
             "lead": "",
-            "notes": "Retained as baseline; new ledgers/forms/tables deferred to 2.0."
+            "notes": "Retained as baseline; Tables & Ledgers acquisition is active in 1.0 via execution-plans/archiveocr-index-v1-plan.md."
           },
           {
             "slot_id": "en-type-blackletter-16c-17c",
