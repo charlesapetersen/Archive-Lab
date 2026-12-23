@@ -25533,3 +25533,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · **W52.bench-expand-strata-ancient** (standing slice) froze N148, ten seventh- to ninth-century Old Turkic stone inscriptions from Mongolia. The CHURRO-DS audit and both private copy checks passed. Reader scores are pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-tbyk.md). $0.
   <!-- /W52.bench-expand-strata-ancient-n148 -->
+- [x] **W52.bench-expand-depth-20261223-source-screen — Verify the Hamilton reprint and acquire the Florentine statutes edition** · §Bench expansion · SHIPPED 2026-12-23. L89 already covers the English roundhand slot. The Italian source checkpoint pins the scholarly edition and the archive folio inventory for Statuti 19. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-firenze-statuti-1355.md)
+  <!-- /W52.bench-expand-depth-20261223-source-screen -->
