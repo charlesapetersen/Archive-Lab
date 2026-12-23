@@ -25822,3 +25822,4 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) · §bench · Replayed 28 staged Basque school-reader pages. Clean CHURRO-DS audit. Held on source exposure. Identified Basque letters written in 1757 for a future page inventory. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-basque.md)
   <!-- /W52.bench-expand-strata-europe-diaspora-basque -->
+- 2026-12-23 · W52.bench-lang-script-expand slice · Scored 450 PaddleOCR-VL-1.6 replies across 15 frozen strata. Strict mean normalized edit similarity ranged from 0.94% to 98.55%, with 88 capped replies. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-mc19-mc103-paddle-score.md).

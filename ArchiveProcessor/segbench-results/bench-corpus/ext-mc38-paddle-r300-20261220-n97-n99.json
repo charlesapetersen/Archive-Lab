@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-mc38-paddle-r300-20261220-n97-n99.md",
+  "pack_name": "mc38-paddle-r300-20261220",
+  "candidate": "paddle-vl16",
+  "model": "PaddlePaddle/PaddleOCR-VL-1.6",
+  "revision": "c5630abae1d940eafe0697512a0325494b02ab42",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4 Standard, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "d715a33c90db45b3c55e06be0210b87cbc9d97c0b84dc5d30edc331f8e65e2ff"
+  },
+  "input_manifest_sha256": "92e58e0cd962578d568bd55ef9f9bf70bbf812e115d059f84affac4330f23303",
+  "timing": {
+    "pages": 160,
+    "load_seconds": 88.2,
+    "wall_seconds": 722.8,
+    "counts": {
+      "ok": 113,
+      "cap": 47,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N97",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "setting": "8k whole-page",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.04714778752622265,
+      "word_f1": 0.0,
+      "chars_read": 11639,
+      "truth_chars": 4775,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.04002315935657197,
+        0.054557240340280824
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_nes": 0.045112781954887216,
+      "cap_pages": 1,
+      "error_pages": 0,
+      "non_cap_nes": 0.04828575253267036,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 197.96,
+      "report": "bench-corpus/ext-mc38-paddle-r300-20261220-n97-n99.md"
+    },
+    {
+      "stratum": "N99",
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "setting": "8k whole-page",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.009418744825481634,
+      "word_f1": 0.0,
+      "chars_read": 297745,
+      "truth_chars": 26308,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.006519870378657417,
+        0.012780998394444165
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_nes": 0.0049261083743842304,
+      "cap_pages": 24,
+      "error_pages": 0,
+      "non_cap_nes": 0.010770434631694012,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 579.48,
+      "report": "bench-corpus/ext-mc38-paddle-r300-20261220-n97-n99.md"
+    }
+  ]
+}
