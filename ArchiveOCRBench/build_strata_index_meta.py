@@ -201,6 +201,7 @@ RAW_LANG_TO_FINEWEB2: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("Vietnamese (Chữ Nôm) / Literary Chinese", "Hani"): [("vie", "Hani"), ("cmn", "Hani")],
     ("Welsh", "Latn"): [("cym", "Latn")],
     ("Wendat (Huron) and French", "Latn"): [("wdt", "Latn"), ("fra", "Latn")],
+    ("Eastern Yiddish", "Hebr"): [("ydd", "Hebr")],
     ("Western Yiddish", "Hebr"): [("yih", "Hebr")],
     ("Wiradjuri / English", "Latn"): [("wrh", "Latn"), ("eng", "Latn")],
     ("Wolof", "Arab"): [("wol", "Arab")],

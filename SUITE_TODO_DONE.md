@@ -25506,3 +25506,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · **W52.bench-expand-depth** (standing slice) froze L116, ten nineteenth-century Italian autograph letter sides from eight Bellini letters. The CHURRO-DS audit found no overlap. Both private input copies are verified. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l116-bellini.md).
   <!-- /W52.bench-expand-depth-l116 -->
+- 2026-12-23 · **W52.bench-expand-strata-europe-diaspora** (standing slice) froze **N147**, 40 Eastern Yiddish printed-book pages (1908–1945) from the Jochre test split; `$0`. Scores pending; published benchmark page is behind. · §ArchiveOCRBench
+  <!-- /W52.bench-expand-strata-europe-diaspora-n147 -->

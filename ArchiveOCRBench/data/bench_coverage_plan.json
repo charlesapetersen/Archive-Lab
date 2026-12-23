@@ -3682,9 +3682,9 @@
             "format_note": "book / newspaper",
             "script": "Hebr",
             "period": "1900–1945",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Open: Yiddish Book Center / Historical Jewish Press / OCR4all Yiddish datasets",
+            "strata": ["N147"],
+            "status_hint": "covered",
+            "lead": "",
             "notes": "Distinct dialect & typeface vs Vaybertaytsh."
           },
           {
@@ -7515,6 +7515,17 @@
       "modality": "handwriting",
       "script": "Latn",
       "notes": "Ten autograph letter sides in nineteenth-century Italian cursive, 1819–1834, from the Catania Bellini collection."
+    },
+    "N147": {
+      "tier": "1.b",
+      "subgroup": "recommended_scholarly",
+      "language_id": "yi",
+      "language_name": "Yiddish",
+      "script": "Hebr",
+      "region": "Europe",
+      "country": "Lithuania",
+      "slot_id": "yi-type-modern-east",
+      "modality": "type"
     }
   },
   "updated_date": "2026-12-23"
