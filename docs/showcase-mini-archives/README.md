@@ -59,5 +59,8 @@ printed page to distinguish an issue date, a performance date and box-office inf
 The [cholera name search exercise](cholera-name-search.md) uses the Meiji publications to
 show why a list of search hits needs checking against the printed page and its reading guides.
 
+The [Butler signature exercise](butler-signature-search.md) uses the Louisiana front
+pages to show how one misread letter can hide most of a general's orders from a search.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
