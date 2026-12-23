@@ -25706,3 +25706,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-oceania-pacific-capelle-grimble -->
 - 2026-12-23 · §Bench · W52.bench-expand-strata-africa (standing, stays open): froze N161, a West African Arabic creed manuscript (16 sides, CC BY 4.0, Zenodo 20392539); reader scores pending.
   <!-- /W52.bench-expand-strata-africa-n161 -->
+
+- 2026-12-23 · **W52.bench-expand-strata-americas-oceania** (standing slice) traced 16 Zeeje folio markers to the Spanish row and screened the Guaraní dialogues and Old Tupi Camarão editions. Zero pages frozen. $0. [Source screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-zeeje-boundaries.md).
