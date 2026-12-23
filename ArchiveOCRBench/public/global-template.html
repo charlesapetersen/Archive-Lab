@@ -1475,7 +1475,82 @@ function wePointSegDist(p, a, b) {
   return Math.hypot(p.x - (a.x + t * vx), p.y - (a.y + t * vy));
 }
 
-function weBriefStratumTag(item, withEra = false) {
+function weBriefStratumDate(item, compact = true) {
+  const eraFallback = {
+    pre0: "BCE",
+    "0_1000": "1c–10c",
+    "1000_1500": "11c–15c",
+    "1500_1750": "16c–18c",
+    "1750_1900": "18c–19c",
+    "1900_present": "20c–21c",
+  };
+  let per = String(item.period_detail || "")
+    .replace(/\s*\([^)]*\)/g, "")
+    .replace(/^\d+\s*AH\s*\/\s*/i, "")
+    .replace(/^Texts dated\s+/i, "")
+    .replace(/\s+composition$/i, "")
+    .replace(/\s+\bCE\b/gi, "")
+    .replace(/\b(?:Around|circa|ca\.?|c\.)\s*(?=\d)/gi, "c.")
+    .replace(/\s*[–-]\s*/g, "–")
+    .trim();
+  if (!per) return eraFallback[item.era] || "";
+  if (/^Undated\b/i.test(per)) return compact ? "und." : "undated";
+  if (/^Historical$/i.test(per)) return compact ? "hist." : "historical";
+  if (/^Colonial\b/i.test(per)) return compact ? "col." : "colonial";
+  if (/^Modern$/i.test(per)) return compact ? "mod." : "modern";
+  if (/^Medieval\s*–\s*present$/i.test(per)) return compact ? "med.–pres." : "med.–present";
+  if (/^Pre–(\d{4})$/i.test(per)) return compact ? per.replace(/^Pre–/i, "<") : per.replace(/^Pre–/i, "pre-");
+
+  const startCent = y => Math.floor(y / 100) + 1;
+  const endCent = y => (y % 100 === 0 ? y / 100 : Math.floor(y / 100) + 1);
+
+  // Dual ranges like "1431–1434 & 1746–1755"
+  const dualRange = per.match(/^(\d{4})–(\d{4})\s*&\s*(\d{4})–(\d{4})$/);
+  if (dualRange) {
+    const [, a, b, c, d] = dualRange;
+    if (compact) return `${startCent(+a)}c, ${startCent(+c)}c`;
+    const r1 = a.slice(0, 2) === b.slice(0, 2) ? `${a}–${b.slice(2)}` : `${a}–${b}`;
+    const r2 = c.slice(0, 2) === d.slice(0, 2) ? `${c}–${d.slice(2)}` : `${c}–${d}`;
+    return `${r1}, ${r2}`;
+  }
+
+  per = per
+    .replace(/\b(\d{4})\s+or\s+later\b/gi, "$1+")
+    .replace(/\b(\d+)(?:st|nd|rd|th)\s*–\s*(?:early|mid|late)\s*(\d+)(?:st|nd|rd|th)\s*(?:c\.|centur(?:y|ies))(?!\w)/gi,
+      (_, a, b) => (compact ? `${a}c–${b}c` : `${a}c–early ${b}c`))
+    .replace(/\b(\d+)(?:st|nd|rd|th)\s*–\s*(\d+)(?:st|nd|rd|th)\s*(?:c\.|centur(?:y|ies))(?!\w)/gi, "$1c–$2c")
+    .replace(/\b(\d+)(?:st|nd|rd|th)\s*(?:c\.|centur(?:y|ies))(?!\w)/gi, "$1c")
+    .replace(/\b(\d{4})\s+(?:and|&)\s+(\d{4})\b/gi, (_, a, b) =>
+      (a.slice(0, 2) === b.slice(0, 2) ? `${a}/${b.slice(2)}` : `${a}/${b}`))
+    .replace(/\b(\d{4})\s*\/\s*(\d{4})\b/g, (_, a, b) =>
+      (compact ? `${startCent(+a)}c/${startCent(+b)}c` : `${a}/${b}`));
+
+  if (compact) {
+    per = per
+      .replace(/^Early\s+(\d{2})00s$/i, (_, cc) => `${Number(cc) + 1}c`)
+      .replace(/^(?:Early–mid|Early|Mid|Late)\s+/i, "")
+      .replace(/\b(\d{4})s–(\d{4})s\b/g, (_, a, b) =>
+        (a.slice(0, 2) === b.slice(0, 2) ? `${a}s–${b.slice(2)}s` : `${a}s–${b}s`))
+      .replace(/^(c\.)?(\d{4})–(\d{4})$/, (_, ca, a, b) => {
+        const na = Number(a), nb = Number(b);
+        if (a.slice(0, 2) === b.slice(0, 2)) return `${ca || ""}${a}–${b.slice(2)}`;
+        if (nb - na >= 40) return `${startCent(na)}c–${endCent(nb)}c`;
+        return `${ca || ""}${a}–${b}`;
+      });
+  } else {
+    per = per
+      .replace(/^Early\s+(\d{4}s)$/i, "early $1")
+      .replace(/^(Early–mid|Early|Mid|Late)\s+/i, m => m.toLowerCase());
+  }
+
+  per = per.trim();
+  const maxDate = compact ? 11 : 18;
+  if (per.length > maxDate) per = per.split(/[;,]/)[0].trim();
+  if (per.length > maxDate) per = per.slice(0, maxDate - 1).trimEnd() + "…";
+  return per || eraFallback[item.era] || "";
+}
+
+function weBriefStratumTag(item, compact = true) {
   const med = {
     handwriting: "MS",
     print: "print",
@@ -1491,22 +1566,13 @@ function weBriefStratumTag(item, withEra = false) {
     .replace(/^Sahidic\s+/i, "")
     .replace(/^Latin & vernaculars/i, "Med. Latin");
   const base = item.medium === "ledger_form" ? "Ledger" : [lang, med].filter(Boolean).join(" ");
-  if (!withEra) return base.length > 22 ? base.slice(0, 21) + "…" : base;
-  let per = String(item.period_detail || "")
-    .replace(/\s*\([^)]*\)/g, "")
-    .replace(/^\d+\s*AH\s*\/\s*/i, "")
-    .replace(/^Texts dated\s+/i, "")
-    .replace(/^Undated.*$/i, "undated")
-    .replace(/^Early[-–]mid\s+/i, "")
-    .replace(/Around\s+|circa\s+/i, "c.")
-    .replace(/\b(\d+)(?:st|nd|rd|th)\s*([–-])\s*(\d+)(?:st|nd|rd|th)\s*(?:c\.|centur(?:y|ies))\b/gi, "$1c$2$3c")
-    .replace(/\b(\d+)(?:st|nd|rd|th)\s*(?:c\.|centur(?:y|ies))\b/gi, "$1c")
-    .replace(/\s*CE\b/g, "")
-    .trim();
-  if (per.length > 14) per = per.split(/[;,]/)[0].trim();
-  if (per.length > 14) per = per.slice(0, 13).trimEnd() + "…";
-  const full = per ? `${base} (${per})` : base;
-  return full.length > 30 ? full.slice(0, 29).trimEnd() + "…" : full;
+  const per = weBriefStratumDate(item, compact);
+  const maxTotal = compact ? 28 : 34;
+  if (!per) return base.length > maxTotal ? base.slice(0, maxTotal - 1).trimEnd() + "…" : base;
+  const suffix = ` (${per})`;
+  const maxBase = Math.max(8, maxTotal - suffix.length);
+  const shortBase = base.length > maxBase ? base.slice(0, maxBase - 1).trimEnd() + "…" : base;
+  return shortBase + suffix;
 }
 
 function weShowBriefTooltip(tip, wrap, item, ev) {
@@ -1681,11 +1747,11 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
   );
   const candidates = [...inViewMarkers];
 
-  // Disambiguate strata that share the same brief base tag in the current view
-  const baseCounts = new Map();
+  // Disambiguate strata that share the same compact tag in the current view
+  const compactCounts = new Map();
   for (const m of candidates) {
-    const b = weBriefStratumTag(m.item, false);
-    baseCounts.set(b, (baseCounts.get(b) || 0) + 1);
+    const c = weBriefStratumTag(m.item, true);
+    compactCounts.set(c, (compactCounts.get(c) || 0) + 1);
   }
 
   candidates.sort((a, b) => {
@@ -1756,9 +1822,9 @@ function renderRosetteLayer(svg, wrap, tip, items, vb) {
     if (tagCount >= tagBudget && !isSel) break;
     if (!isSel && lowZoom && featuredClusters.has(m.clusterKey)) continue;
     if (!isSel && minTagSpacing > 0 && taggedPts.some(p => Math.hypot(m.dx - p.x, m.dy - p.y) < minTagSpacing)) continue;
-    const base = weBriefStratumTag(m.item, false);
-    const withEra = weZoom.zoom >= 6.0 || (weZoom.zoom >= 2.5 && (baseCounts.get(base) || 0) > 1) || isSel;
-    const label = weBriefStratumTag(m.item, withEra);
+    const compactTag = weBriefStratumTag(m.item, true);
+    const useCompact = weZoom.zoom < 6.0 && !isSel && !(weZoom.zoom >= 2.5 && (compactCounts.get(compactTag) || 0) > 1);
+    const label = useCompact ? compactTag : weBriefStratumTag(m.item, false);
     measureEl.textContent = label;
     const mw = typeof measureEl.getComputedTextLength === "function" ? measureEl.getComputedTextLength() : 0;
     const w = Math.max(fs * 2.2, mw > 0 ? mw : label.length * fs * 0.54);

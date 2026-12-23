@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import unittest
@@ -853,6 +854,7 @@ class PublicPageTests(unittest.TestCase):
             "function setWeMapMode(mode)",
             "window.setWeMapMode = setWeMapMode",
             "function weRosettePositions(",
+            "function weBriefStratumDate(",
             "function weBriefStratumTag(",
             "we-stratum-tag",
             "we-tag-leader",
@@ -870,6 +872,37 @@ class PublicPageTests(unittest.TestCase):
         self.assertNotIn("world_era_provenance.json", page)
         self.assertNotIn("we-rosette-insets", page)
         self.assertNotIn("we-inset-extent", page)
+
+    def test_world_map_stratum_tags_always_carry_brief_parenthetical_dates(self):
+        tpl = (HERE / "public" / "global-template.html").read_text()
+        self.assertIn("function weBriefStratumDate(item, compact = true)", tpl)
+        self.assertIn("const compactTag = weBriefStratumTag(m.item, true);", tpl)
+        node_bin = shutil.which("node")
+        if not node_bin:
+            return
+        match = re.search(r"function weBriefStratumDate[\s\S]*?\n(?=function weShowBriefTooltip)", tpl)
+        self.assertIsNotNone(match)
+        items = self.global_public["public_corpus"]["world_era"]["items"]
+        script = (
+            match.group(0)
+            + "\nconst items = JSON.parse(require('fs').readFileSync(0, 'utf8'));\n"
+            + "const bad = [];\n"
+            + "let brieferCount = 0;\n"
+            + "for (const it of items) {\n"
+            + "  const dc = weBriefStratumDate(it, true), df = weBriefStratumDate(it, false);\n"
+            + "  const tc = weBriefStratumTag(it, true), tf = weBriefStratumTag(it, false);\n"
+            + "  if (!dc || !df || !tc.endsWith(')') || !tf.endsWith(')') || dc.length > df.length) {\n"
+            + "    bad.push({id: it.id, dc, df, tc, tf});\n"
+            + "  }\n"
+            + "  if (dc.length < df.length) brieferCount += 1;\n"
+            + "}\n"
+            + "console.log(JSON.stringify({count: items.length, bad, brieferCount}));\n"
+        )
+        out = subprocess.run([node_bin, "-e", script], input=json.dumps(items), text=True,
+                             capture_output=True, check=True)
+        report = json.loads(out.stdout)
+        self.assertEqual(report["bad"], [])
+        self.assertGreater(report["brieferCount"], 0)
 
     def test_focused_public_pages_and_progressive_disclosure(self):
         self.assertNotIn('id="collections"', self.global_html)
