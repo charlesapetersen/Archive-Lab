@@ -57,6 +57,9 @@ HYDROGEN_CSV = RESULTS / "gemini4-hydrogen-96-groups.csv"
 HYDROGEN_APP_MD = RESULTS / "hydrogen-app-request-96.md"
 HYDROGEN_APP_CSV = RESULTS / "hydrogen-app-request-96-groups.csv"
 HYDROGEN_ROUTES = {"gemini4-hydrogen", "gemini4-hydrogen-app"}  # read after the cascades were built, like the gateway's
+SONNET56_MD = RESULTS / "claude-5-6-screen.md"  # W46.claude-5-6-bench-screen: the 96 only
+SONNET56_CSV = RESULTS / "claude-5-6-screen-groups.csv"
+SONNET56_ROUTES = {"claude-sonnet5.6"}  # read after the cascades were built, like Hydrogen's
 # W46.ocr-new-open's Mac readers and W46.ocr-new-open-boxes's granite-docling, added after the difficulty fit was built:
 # on the headline and speed tables, not in the fit.
 LATE_MAC_ROUTES = {"xiaomi-ocr-0-bf16", "paddleocr-vl1.6-bf16", "granite-docling-258m-mlx", "apple-fm-27",
@@ -3656,6 +3659,12 @@ def main():
         overall[rid] = [float(cells[2]), int(done), int(total)]
         std[rid] = dollars_per_1000(cells[-1])  # an estimate: the subscription bills nothing (the report's cell says so)
         panel[rid] = "cloud"
+    for cells in table_after(SONNET56_MD.read_text(), "## Original pages"):
+        rid = route_id(cells[0])
+        done, _, total = cells[1].split("/")
+        overall[rid] = [float(cells[2]), int(done), int(total)]
+        std[rid] = dollars_per_1000(cells[-1])  # an estimate: the subscription bills nothing
+        panel[rid] = "cloud"
     for cells in table_after(local_md, "## Original pages"):
         rid = route_id(cells[0])
         done, _, total = cells[1].split("/")
@@ -3676,7 +3685,7 @@ def main():
     ratio = inputs["batch"]["ratio"]
     kinds, kind_price = {}, {}
     for path, key in ((CLOUD_CSV, "route"), (LOCAL_CSV, "model"), (GATEWAY_CSV, "route"), (HYDROGEN_CSV, "route"),
-                      (HYDROGEN_APP_CSV, "route")):
+                      (HYDROGEN_APP_CSV, "route"), (SONNET56_CSV, "route")):
         with path.open(newline="") as f:
             for row in csv.DictReader(f):
                 if row["attribute"] == "kind" and row[key] in names:
@@ -3825,7 +3834,7 @@ def main():
 
     # The difficulty and cascade analysis reads ocr-pages.csv's per-page rows. Its cascades are built from the routes
     # an app user could run; the later gateway reading of Gemini 3.7 Flash and the late Mac readers are left out of them.
-    app_routes = [r["id"] for r in routes if r["panel"] != "farmshare" and r["id"] not in GATEWAY_ROUTES | HYDROGEN_ROUTES | LATE_MAC_ROUTES
+    app_routes = [r["id"] for r in routes if r["panel"] != "farmshare" and r["id"] not in GATEWAY_ROUTES | HYDROGEN_ROUTES | SONNET56_ROUTES | LATE_MAC_ROUTES
                   and r["id"] != GEMINI38_REGION_ROUTE
                   and not r["id"].startswith(("gw-regions-", "dewarp-", "enh-", "colour-"))]
     # ocr-pages.csv now holds every whole-page route (W46.ocr-rescore-offline); the difficulty fit keeps the 28 routes
@@ -3933,6 +3942,7 @@ def main():
     cache.save()
     refreshed = {r["id"] for r in ranking["rows"] if r.get("word_f1") is not None}
     refreshed.update(rid for rid, spec in own["routes"].items() if spec.get("owner_truth_date") == "2026-12-05")
+    refreshed.update(SONNET56_ROUTES)  # its report scores the current truth; it has no per-page headline row
     if fm96 and fm96.get("word_f1") is not None:
         refreshed.add("apple-fm-27")
     if indra_row and indra_row["owner96"].get("word_f1") is not None:

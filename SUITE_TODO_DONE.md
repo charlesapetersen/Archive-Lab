@@ -25213,3 +25213,11 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
 - 2026-12-22 — W52.bench-expand-strata-asia-mena (continuing): verified the Tokyo Uzbek and Ferghana editions and the Afghan Gazette typesetting, and recorded the exact Tajik facsimile and reference to acquire. No pages met admission. [Slice record](execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-asia-mena-bukhara-ferghana.md).
 - 2026-12-22 — **W52.bench-expand-strata-africa** slice (standing): ruled out *Ityala Lama-Wele* (transcription modernizes printed letters) and the Kwangali PDF (machine OCR only), and asked for the Rubusana transcription. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-africa-ityala-orthography.md).
 - 2026-12-22 — **W52.bench-expand-depth** froze L79, 20 French handwritten notebook pages by Lucien Péraire (Tier 1.a). Standing item stays open. [Slice record](execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-depth-peraire-l79-freeze.md).
+- [x] **W46.claude-5-6-bench-screen — Claude Sonnet 5.6 subscription screen** · §Nice-to-have (1.1 release) & 2.0 release — W46 / W50 (owner, 2026-10-22; split 2026-11-24)
+  SHIPPED 2026-12-22 (this commit; $0 real money). Report: `ArchiveProcessor/segbench-results/claude-5-6-screen.md`.
+  Owner-96 NES 96.38 vs Sonnet 5.5 95.96 (tie); N8 Persian 91.75 vs 81.24 (better); Lincoln c1 pages exact 97.32 vs
+  90.42 (tie); metadata text-only 50 docs: item cells 76/90, level with Fable 5.1 text, above Haiku 4.5 text. Owner-96
+  and N8 rows added to `ArchiveOCRBench` sources; the published copy is behind. No follow-up queued: the owner is asked
+  in the Daemon Report. Kept in `~/Library/Caches/ArchiveSuiteRehearsal/W46.claude-5-6-bench-screen/`: replies, scored
+  aggregates and scripts.
+  <!-- /W46.claude-5-6-bench-screen -->

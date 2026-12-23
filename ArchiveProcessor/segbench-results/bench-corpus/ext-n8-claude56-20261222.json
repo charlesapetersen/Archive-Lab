@@ -1,0 +1,67 @@
+{
+ "report": "bench-corpus/ext-n8-claude56-20261222.md",
+ "selected_pages": 37,
+ "spend": {
+  "api_usd": 0.0
+ },
+ "rows": [
+  {
+   "stratum": "N8",
+   "reader": "Claude Sonnet 5.6 (Claude subscription)",
+   "setting": "Panel prompt, claude -p default effort",
+   "pages": 37,
+   "with_text": 37,
+   "nes": 0.9174888146791331,
+   "nes_answered": 0.9174888146791331,
+   "median_nes": 0.9298308744152572,
+   "word_f1": 0.8070908126667967,
+   "chrf": 0.8940031809255932,
+   "nes_ci95": [
+    0.895302415954449,
+    0.9339702187942794
+   ],
+   "word_f1_ci95": [
+    0.7715404209710094,
+    0.840822187724668
+   ],
+   "chrf_ci95": [
+    0.8680575514330194,
+    0.914722826605568
+   ],
+   "chars_read": 59548,
+   "truth_chars": 59107,
+   "terms_found": 0,
+   "terms": 0,
+   "report": "bench-corpus/ext-n8-claude56-20261222.md"
+  },
+  {
+   "stratum": "N8",
+   "reader": "Claude Sonnet 5.5 (Claude subscription)",
+   "setting": "Panel prompt, claude -p default effort",
+   "pages": 37,
+   "with_text": 37,
+   "nes": 0.812438243257656,
+   "nes_answered": 0.812438243257656,
+   "median_nes": 0.8828894564027727,
+   "word_f1": 0.6816340930544417,
+   "chrf": 0.7382463837504042,
+   "nes_ci95": [
+    0.7323533665151782,
+    0.8805894180636095
+   ],
+   "word_f1_ci95": [
+    0.6092318590125292,
+    0.7488724094269249
+   ],
+   "chrf_ci95": [
+    0.6583201161627243,
+    0.8103238871547098
+   ],
+   "chars_read": 51784,
+   "truth_chars": 59107,
+   "terms_found": 0,
+   "terms": 0,
+   "report": "bench-corpus/ext-n8-claude56-20261222.md"
+  }
+ ]
+}
