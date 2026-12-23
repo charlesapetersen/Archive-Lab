@@ -4873,3 +4873,15 @@ Twenty-six pages from 17 short Arabic works in [OpenITI MAKHZAN 2026.1.2](https:
 - **Comparison:** No reader has been scored. Margin notes, facing-page slivers, folio marks, stamps and library labels visible in some scans are outside the transcription.
 - **Noise:** Not yet measured.
 - **Scope:** Scholarly and literary book hands, not documentary or chancery originals. Several libraries' scans differ in size and quality. [Pinned overlap audit](n153-openiti-arabic-naskh-churro-audit.json): no identifier, passage, image or held-out perceptual match. Exclude OpenITI/MAKHZAN-trained readers (including OpenITI Kraken Arabic manuscript models) and their descendants. General-model pretraining exposure is unknown.
+
+## N154 — Persian manuscript, Naskh (1478)
+
+Ten pages from one manuscript of Jāmī's Nafaḥāt al-uns (Berlin, Hs. or. 2721) in [OpenITI MAKHZAN 2026.1.2](https://doi.org/10.5281/zenodo.19861912), CC BY-NC-SA 4.0. The publisher's ALTO supplies 193 lines and 10,335 characters.
+
+### Measurement card
+
+- **Truth:** Tier 2. The release marks all ten pages clean and twice vetted and names a transcriber and a second person as vetter. No owner check. No tested route drafted it. Text is extracted from the publisher ALTO with NFC and whitespace normalization; a fixed rule removes the transcriber's `(؟)` uncertainty notes and three ellipsis gap markers, keeping the uncertain words. A reader that reads the words in those gaps is charged for them. Lines keep the publisher's ALTO order: on three pages short overflow word fragments are separate lines whose order is debatable, a few characters per page.
+- **Selection:** Ten fixed, consecutive pages, chosen from release metadata with no reader output.
+- **Comparison:** No reader has been scored.
+- **Noise:** Not yet measured.
+- **Scope:** One work and one manuscript hand. The date 1478 is the release's; it is also the year usually given for the work's composition, and the copy date was not checked independently. The work is a well-known prose classic with printed and electronic texts, so general-model pretraining exposure is plausible. [Pinned overlap audit](n154-openiti-persian-nafahat-churro-audit.json): no identifier, passage, image or held-out perceptual match. Exclude OpenITI/MAKHZAN-trained readers and their descendants.

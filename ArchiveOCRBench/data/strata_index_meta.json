@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 266,
+    "strata_total": 267,
     "tier1_strata": 218,
-    "clusters_total": 965,
-    "pages_total": 7812,
+    "clusters_total": 966,
+    "pages_total": 7822,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -53,19 +53,19 @@
       "4_historical_handwriting_cursive": 132,
       "5_pre_modern_paleography": 76,
       "6_underrepresented_languages_scripts": 382,
-      "excluded_atlas_only": 148,
+      "excluded_atlas_only": 149,
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
       "eligible": 733,
-      "excluded": 148,
+      "excluded": 149,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 965
+      "pending_audit": 966
     },
     "by_difficulty_rating": {
-      "pending": 965
+      "pending": 966
     }
   },
   "strata": {
@@ -2136,6 +2136,15 @@
         "N153:openiti-makhzan-qi-at-jawd-r-ibn-96f2fc",
         "N153:openiti-makhzan-ris-lah-f-ilm-al-e00c7b",
         "N153:openiti-makhzan-waj-z-al-ni-m-f-i-d3447b"
+      ]
+    },
+    "N154": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N154:openiti-makhzan-nafahat-al-uns-be-f233be"
       ]
     },
     "N155": {
@@ -21041,6 +21050,37 @@
       "lang_script_family": "arb_Arab",
       "fineweb2_pairs": [
         "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N154:openiti-makhzan-nafahat-al-uns-be-f233be": {
+      "source_cluster_id": "N154:openiti-makhzan-nafahat-al-uns-be-f233be",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N154",
+      "gt_tier": "Tier 2",
+      "page_count": 10,
+      "script_family": "Arab",
+      "lang_script_family": "fas_Arab",
+      "fineweb2_pairs": [
+        "fas_Arab"
       ],
       "fineweb2_below_100m": false
     },

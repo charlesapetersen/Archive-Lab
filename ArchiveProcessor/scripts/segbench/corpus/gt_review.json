@@ -246,6 +246,7 @@
     "openiti_arabic_naskh.py": "5e7228747428762d45fff40b28c0eb77a47b657026d62b5838d9a1aa03691a0a",
     "openiti_indo_persian.py": "ce0978aa8a77ef6a5891018fdd011660ba9f208805e4c019074783ae5dcd5bfe",
     "openiti_ottoman_nesih.py": "8419f4306d3ae511a53449c929abe50b611fcb43af676b2ec0e1a8dbfdefaf8f",
+    "openiti_persian_nafahat.py": "bd9cf86d8708849d4e5716f6042e751ffcae12b2962b8dbd5c699b3dc03cced5",
     "openiti_urdu_kitabat.py": "d9012bd63a9c9149e8756ba3fcecc4b5efdfa987d9ef8a2500db0c25734ddc6b",
     "printed_panel.py": "f8076b16c9dc76121ade2369f441b32c11b9120fc807486b99c6a64c6213d838",
     "prompt_contract.py": "38d841ea7d4a09d421e4604dc578ab387e541dd86bec98d1a91d1ed1449f4c9f",
@@ -283,7 +284,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "96a2459de8cd0d1b7b87c0919e8d3e956beaa0c77825767def007f41e84ffc19",
+  "readme_sha256": "4e0145bec81e6f7301c8779c6c75843cec5f85387696f118c93f7e9abd92a898",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1877,6 +1878,14 @@
       "publisher": "OpenITI MAKHZAN v2026.1.2 (Zenodo 19861912)",
       "review_evidence": "Twenty-six original-script Arabic manuscript pages. The pinned release metadata marks every page clean and at least once vetted, names a human transcriber for every page and a vetter for 22, and gives matching counts for segmented and transcribed lines. The release does not document two independent contributors on every page, so the draw uses Tier 2. The frozen text is deterministically extracted from the publisher ALTO.",
       "sha256": "9e1024e7c32beb21eb6c42ef2fa93df3bc0b7e561e140e70c3e3ef4e5bd7b556",
+      "url_field": "reference_url"
+    },
+    "N154": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "zenodo.org",
+      "publisher": "OpenITI MAKHZAN v2026.1.2 (Zenodo 19861912)",
+      "review_evidence": "Ten original-script Persian manuscript pages. The pinned release metadata marks every page clean and twice vetted, names a human transcriber and a second person as vetter, and gives matching counts for segmented and transcribed lines. Scholarly review standing is not documented beyond that, so the draw uses Tier 2. The text is extracted from the publisher ALTO; a fixed rule removes the transcriber's (؟) uncertainty notes and [...] / (...) gap markers, keeping the uncertain words.",
+      "sha256": "d68571f97013428ca4d49cdceb0113f226cca04f153f7ed2e134d88ad8164fed",
       "url_field": "reference_url"
     },
     "N155": {

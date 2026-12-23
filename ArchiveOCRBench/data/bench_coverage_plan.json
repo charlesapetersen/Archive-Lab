@@ -2126,8 +2126,10 @@
             "format_note": "manuscript codex",
             "script": "Arab",
             "period": "1050–1480",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N154"
+            ],
+            "status_hint": "covered",
             "lead": "BnF / Bodleian / Staatsbibliothek zu Berlin / OpenITI",
             "notes": "Pre-Nastaʿlīq Persian histories, science, and chancery taʿlīq manuscripts."
           },
@@ -7726,6 +7728,12 @@
       "modality": "handwriting",
       "script": "Latn",
       "notes": "Twenty holograph pages of one scholarly treatise. Correspondence and register hands remain untested."
+    },
+    "N154": {
+      "tier": "1.a",
+      "language_id": "fa",
+      "language_name": "Persian",
+      "slot_id": "fa-hw-naskh-taliq"
     }
   },
   "updated_date": "2026-12-23"
