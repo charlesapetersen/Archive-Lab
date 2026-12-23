@@ -990,8 +990,10 @@
             "format_note": "incunable",
             "script": "Latn",
             "period": "1460–1500",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L123"
+            ],
+            "status_hint": "covered",
             "lead": "OCR-D / Bavarian State Library (MDZ) / Wikisource Latin incunabula",
             "notes": "Dense gothic type and heavy Latin abbreviation ligatures distinct from 16c Roman Neo-Latin (L45)."
           },
@@ -1038,8 +1040,10 @@
             "format_note": "letters & notes",
             "script": "Latn",
             "period": "1550–1780",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N156"
+            ],
+            "status_hint": "covered",
             "lead": "EMLO / Bullinger Digital / Zenodo",
             "notes": "Early modern Republic of Letters Latin cursive and ecclesiastical registers."
           },
@@ -1532,8 +1536,10 @@
             "format_note": "scholarly codex",
             "script": "Arab",
             "period": "1150–1880",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N153"
+            ],
+            "status_hint": "covered",
             "lead": "OpenITI / Qatar Digital Library / Leipzig Refaiya / Zenodo Arabic HTR",
             "notes": "Mainstream Islamic scholarly bookhand (fiqh, history, science, with rubrication/marginalia), distinct from Sinai Christian Arabic (N69/N81)."
           },
@@ -4426,7 +4432,8 @@
             "period": "550–850 CE",
             "strata": [
               "N109",
-              "N112"
+              "N112",
+              "N116"
             ],
             "status_hint": "covered",
             "lead": "Papyri.info / ÖNB / Bodleian / Brussels Coptic Database",
@@ -7709,6 +7716,16 @@
       "country": "Türkiye",
       "slot_id": "lyc-epig-stone",
       "modality": "handwriting"
+    },
+    "N156": {
+      "tier": "1.a",
+      "language_id": "la",
+      "language_name": "Latin",
+      "primary_slot": "la-hw-neolatin-16c-18c",
+      "secondary_slots": [],
+      "modality": "handwriting",
+      "script": "Latn",
+      "notes": "Twenty holograph pages of one scholarly treatise. Correspondence and register hands remain untested."
     }
   },
   "updated_date": "2026-12-23"
