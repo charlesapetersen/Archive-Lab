@@ -38,16 +38,16 @@ CANDIDATES: list[dict[str, Any]] = [
     },
     {
         "model_id": "gemma-4-31b-it",
-        "group": "h100-1x",
+        # Four cards: on one H100 80 GB the weights leave 9.88 GiB of the 13.76 GiB of KV cache that 16,384 tokens
+        # need (jobs 56851208 and 56851946; limiting video changed nothing).
+        "group": "h100-4x",
         "repo_id": "google/gemma-4-31b-it",
-        "tp": 1,
+        "tp": 4,
         "max_model_len": 16384,
         "gpu_memory_utilization": 0.92,
-        # One image and no video: by default vLLM profiles three video items, which left 9.88 GiB of the 13.76 GiB
-        # of KV cache that 16,384 tokens need (job 56851208).
-        "extra_args": ["--reasoning-parser", "gemma4", "--limit-mm-per-prompt", '{"image":1,"video":0}'],
+        "extra_args": ["--reasoning-parser", "gemma4"],
         "license": "Apache-2.0",
-        "notes": "Dense flagship multimodal VLM; 1x H100 80 GB.",
+        "notes": "Dense flagship multimodal VLM; 4x H100 80 GB TP=4.",
     },
     {
         "model_id": "mistral-small-3.2-24b",
