@@ -310,7 +310,7 @@ def load_any_cached_receipt(
                     "provider_s": pdoc.get("wall_s"),
                     "model_reported": model,
                     "image_reads": 1,
-                    "status": "copyright_refusal" if H.REFUSAL_RE.search(cleaned) else ("ok" if cleaned else "empty"),
+                    "status": "copyright_refusal" if H.is_refusal_reply(cleaned) else ("ok" if cleaned else "empty"),
                     "attempts": 1,
                     "source_cache": "gemini-helium-pilot",
                 }
@@ -398,7 +398,7 @@ def decode_stdout(
         raise H.ImageReadError(f"CLI read unexpected path: {read_path}")
     raw = result.get("response") or ""
     cleaned = H.extract_text(raw)
-    status = "copyright_refusal" if H.REFUSAL_RE.search(cleaned) else ("ok" if cleaned else "empty")
+    status = "copyright_refusal" if H.is_refusal_reply(cleaned) else ("ok" if cleaned else "empty")
     return {
         "fingerprint": build_fp(row, model, prompt_sha256),
         "raw": raw,

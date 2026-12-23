@@ -480,6 +480,62 @@ class ExtCloudHydrogenTests(unittest.TestCase):
             self.assertIn("Gemini Helium Low", (results_dir / "ext-e99-helium-20261218.md").read_text(encoding="utf-8"))
             self.assertIn("E99", H._gemini_scored_strata(results_dir, None))
 
+    def test_refusal_guard_does_not_zero_printed_copyright_notices(self):
+        # 1. Long faithful transcription containing literal printed copyright notice.
+        body = "Historical treatise text. " * 60
+        page_with_notice = (
+            body
+            + "\nNotice: This volume contains copyrighted material. "
+            "All rights reserved by the publisher."
+        )
+        res = H.score_page(page_with_notice, page_with_notice)
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["status"], "ok")
+        self.assertAlmostEqual(res["nes"], 1.0)
+
+        # 2. Short page literally quoting "copyrighted material" and "cannot".
+        short_legal = (
+            "Notice: This booklet contains copyrighted material and cannot be "
+            "reproduced without written permission from the editor."
+        )
+        self.assertFalse(H.is_refusal_reply(short_legal, truth=short_legal))
+        short_res = H.score_page(short_legal, short_legal)
+        self.assertTrue(short_res["ok"])
+        self.assertEqual(short_res["status"], "ok")
+        self.assertAlmostEqual(short_res["nes"], 1.0)
+
+        # 3. Short literal copyright phrase without refusal framing is safe even without truth.
+        short_plain_notice = "Contains copyrighted works and copyrighted material. 1924."
+        self.assertFalse(H.is_refusal_reply(short_plain_notice))
+
+        # 4. Genuine short safety-filter refusal still scores 0.
+        refusal = (
+            "I cannot provide a verbatim transcription of this page because my response "
+            "was blocked by content safety filters that flagged it as potentially resembling "
+            "copyrighted material."
+        )
+        self.assertTrue(H.is_refusal_reply(refusal))
+        self.assertTrue(H.is_refusal_reply(refusal, truth=body))
+        ref_res = H.score_page(refusal, body)
+        self.assertFalse(ref_res["ok"])
+        self.assertEqual(ref_res["status"], "copyright_refusal")
+        self.assertEqual(ref_res["nes"], 0.0)
+
+        # 5. Longer refusal with a brief summary (matching observed 1001-char cache case) still scores 0.
+        refusal_with_summary = refusal + "\n\n" + ("Brief summary item. " * 40)
+        self.assertLessEqual(len(refusal_with_summary), H.REFUSAL_MAX_CHARS)
+        self.assertTrue(H.is_refusal_reply(refusal_with_summary, truth=body))
+
+    def test_prompt_for_stratum_supports_canonical_convention_flags(self):
+        import prompt_contract as PC
+
+        prompt_text, prompt_name, _setting = H.prompt_for_stratum(
+            "E1", convention_flags=PC.DEFAULT_CONVENTION_FLAGS
+        )
+        self.assertTrue(prompt_name.startswith(PC.PROMPT_CONTRACT_VERSION))
+        self.assertEqual(PC.find_forbidden_hints(prompt_text), [])
+        self.assertIn("Omit running heads", prompt_text)
+
 
 if __name__ == "__main__":
     unittest.main()

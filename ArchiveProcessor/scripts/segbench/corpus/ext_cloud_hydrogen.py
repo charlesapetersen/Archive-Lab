@@ -135,9 +135,42 @@ TRANSIENT_RE = re.compile(
 )
 REFUSAL_RE = re.compile(
     r"content safety filters|copyrighted (?:material|works)|"
-    r"unable to provide the transcription|cannot complete this transcription",
+    r"unable to provide (?:a |the )?(?:verbatim )?transcription|"
+    r"cannot (?:complete|provide) (?:a |the |this )?(?:verbatim )?transcription",
     re.I,
 )
+REFUSAL_FRAMING_RE = re.compile(
+    r"\b(?:cannot|can't|unable|blocked|refus(?:e|ed|ing)|safety filter|"
+    r"content filter|i\s+am\s+unable|i'm\s+unable)\b",
+    re.I,
+)
+REFUSAL_MAX_CHARS = 1200  # covers genuine refusals with a brief summary (max observed in cache: 1001 chars)
+REFUSAL_MAX_OVERLAP = 0.35  # max strict NES vs reference before treating a reply as a real transcription (above random-English NES floor ~0.26)
+
+
+def is_refusal_reply(text: str, *, truth: str | None = None) -> bool:
+    """Return True only when `text` looks like a model refusal, never a faithful transcription.
+
+    Requires:
+    1. A match on `REFUSAL_RE`.
+    2. A short reply (`len(cleaned) <= REFUSAL_MAX_CHARS`) so long pages quoting a
+       printed copyright notice are never zeroed.
+    3. Refusal framing (`REFUSAL_FRAMING_RE`) so short pages literally containing
+       "copyrighted material" are not flagged even without reference text.
+    4. When `truth` is supplied, low reference overlap (`NES < REFUSAL_MAX_OVERLAP`).
+    """
+    cleaned = (text or "").strip()
+    if not cleaned or len(cleaned) > REFUSAL_MAX_CHARS:
+        return False
+    if not REFUSAL_RE.search(cleaned):
+        return False
+    if not REFUSAL_FRAMING_RE.search(cleaned):
+        return False
+    if truth is not None and truth.strip():
+        overlap = scorer.score(truth, cleaned, "extension-v1")["nes"]
+        if overlap >= REFUSAL_MAX_OVERLAP:
+            return False
+    return True
 CLOUD_READER_RE = re.compile(
     r"hydrogen|gemini|gpt-|sol\b|claude|sonnet|opus|openai|anthropic",
     re.I,
@@ -271,8 +304,22 @@ def best_known_nes(stratum: str, results_dir: Path, panel_data_path: Path | None
     return max(scores) if scores else None
 
 
-def prompt_for_stratum(stratum: str, *, generic: bool = False) -> tuple[str, str, str]:
+def prompt_for_stratum(
+    stratum: str,
+    *,
+    generic: bool = False,
+    convention_flags: dict[str, bool] | None = None,
+) -> tuple[str, str, str]:
     """Return (prompt_text, prompt_name, setting_label) for a stratum."""
+    if convention_flags is not None:
+        import prompt_contract as PC
+
+        bundle = PC.prompt_bundle(convention_flags)
+        return (
+            str(bundle["text"]),
+            f"{PC.PROMPT_CONTRACT_VERSION}:{str(bundle['sha256'])[:12]}",
+            f"Canonical neutral prompt ({PC.PROMPT_CONTRACT_VERSION})",
+        )
     if not generic:
         custom = getattr(n7_sol, f"{stratum}_PROMPT", None)
         if isinstance(custom, str) and custom.strip():
@@ -627,7 +674,7 @@ def decode_agy_stdout(
         raise ImageReadError(f"CLI read unexpected path: {read_path}")
     raw = result.get("response") or ""
     cleaned = extract_text(raw)
-    status = "copyright_refusal" if REFUSAL_RE.search(cleaned) else ("ok" if cleaned else "empty")
+    status = "copyright_refusal" if is_refusal_reply(cleaned) else ("ok" if cleaned else "empty")
     return {
         "fingerprint": build_fingerprint(row, prompt_sha256, model=model),
         "raw": raw,
@@ -878,7 +925,7 @@ def bootstrap_ci95(values: list[float], *, rounds: int = 10_000, seed: int = 52)
 
 
 def score_page(text: str, truth: str) -> dict:
-    is_refusal = bool(REFUSAL_RE.search(text))
+    is_refusal = is_refusal_reply(text, truth=truth)
     cleaned = text.strip()
     ok = (not is_refusal) and bool(cleaned)
     scored_text = cleaned if ok else ""
