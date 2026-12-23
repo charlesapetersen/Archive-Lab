@@ -123,6 +123,43 @@ real scans need separate calibration. The public controls use the same
 staged JPEGs and frozen references with their established runtimes,
 prompts and preprocessing. [Public panel and strata](../../execution-plans/benchmark-corpus/00-plan.md) · [Paired scorer](../scripts/segbench/ocr_compact_compare.py)
 
+### Kraken historical-print diagnostic on the same 895 pages
+
+Kraken BLLA with PP-OCRv6 medium returned text on 890 pages, returned five
+empty outputs and recorded zero runtime errors. The paired scorer matched
+895 unique page receipts across 14 Colab result directories to the frozen
+JPEG digests and checked one shared run configuration. Reference digests
+matched the MiniCPM run. All Kraken slices used the Tesla T4, Kraken revision
+`3e6893a`, CUDA with torch 2.13.0, FP32 and a recognition batch size of 32.
+Inference took 19.82 seconds per page at the median and 43.64 at the 95th
+percentile, excluding image decoding, startup and transfer.
+
+| Public group | Pages | Kraken with text | Kraken strict NES | Kraken word F1 | MiniCPM strict NES |
+|---|---:|---:|---:|---:|---:|
+| Typescript (L3) | 80 | 80 | 89.04% | 89.29% | 94.27% |
+| German handwriting (L6) | 80 | 80 | 85.21% | 66.37% | 38.90% |
+| Historical print (L8) | 80 | 80 | 91.83% | 91.77% | 85.78% |
+| Newspapers (L9) | 15 | 15 | 35.33% | 59.72% | 9.25% |
+| Chinese print (N5) | 40 | 40 | 7.44% | 1.63% | 63.13% |
+| Devanagari print (N6) | 40 | 40 | 11.64% | 0.00% | 63.96% |
+| All | 895 | 890 | 60.83% | 51.39% | 53.50% |
+
+The paired difference was +7.33 strict NES points overall (95% page
+bootstrap +5.18 to +9.38) and +6.05 for L8 (+4.00 to +8.64).
+LightOnOCR 4B scored 62.88% overall and 87.76% on L8 on these inputs.
+OCR-D supplies L8 and appears among the recognizer's published sources,
+as do iForal (L5), Königsfelden (L7), Muharaf (N1) and EPARCHOS (N3).
+Source exposure is known and exact page membership is unresolved. Use
+these scores as diagnostics, outside independent transfer rankings.
+The high L8 score supports testing a diplomatic historical-print reader.
+On the Mac the full CPU path took 140.30 seconds per page at the median
+over the separate 12-page pilot. The MPS probe exceeded its 11.7 GB
+memory allowance before its first page receipt. The T4 timings cover a
+different runtime. A shorter Mac route needs fixed-line parity and separate
+geometry and recognizer resource measurements before packaging.
+[Training-source audit](bench-corpus/specialists.md#the-candidates-survey-before-the-farmshare-measurements-2026-10-17) ·
+[Mac pilot](indra-bhl-compact-20261216.md#matched-pilot-draw)
+
 ## Measurement card
 
 - **Truth** uses the December 5 corrected owner references. Claude Opus 5.5
@@ -142,7 +179,8 @@ prompts and preprocessing. [Public panel and strata](../../execution-plans/bench
   rerun floor. Intervals across zero leave the overall differences against the
   three managed models unresolved. Two mixed pages are descriptive.
   [Rerun noise](ocr-rerun-noise.md)
-- **Scope** covers the matched Mac and T4 owner readings, the standalone
-  Mac public run, and separate Processor smoke tests, all with $0 in API fees.
+- **Scope** covers the matched Mac and T4 owner readings, the Mac MiniCPM
+  and T4 Kraken public runs, and separate Processor smoke tests, all with
+  $0 in API fees.
 
 [Per-kind aggregate data](ocr-compact-minicpm-owners-groups.csv)
