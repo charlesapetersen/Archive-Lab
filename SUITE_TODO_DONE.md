@@ -25421,3 +25421,4 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · W52.bench-lang-script-expand (standing slice): queued the PaddleOCR-VL-1.6 reads for N139, L105, L106, L107 and the Qari-OCR read for N139; `$0`. Scores pending. Staged packs and pack work folders kept for scoring.
 
 - 2026-12-23 · W52.bench-lang-script-expand (standing slice): scored the mc107 PaddleOCR-VL-1.6 pack (218 pages; N115, L85, N118, L86, N116, L87, L88, L89, N120); `$0`. Scoring scratch and its venv moved to the Trash; staged pack and results kept.
+- 2026-12-23 · W52.bench-expand-depth standing slice L110 · 15 royal Castilian chancery sheets (1467–1495) in *letra cortesana*, paired with the Toledo municipal archive's published transcriptions. One candidate with a CHURRO-DS passage match was excluded. Spanish Tier 1.a reaches 7/10. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l110-toledo-cortesana.md).

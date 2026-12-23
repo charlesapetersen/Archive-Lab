@@ -252,9 +252,10 @@
     "tables_scaleup.py": "750e70c8b9f26fdd96df3e9781dfa9a1f84a9430379f90ede253a16198f4b610",
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "es_toledo_cortesana.py": "9194221ce17d2a2643b26097589f4e4bc760717ef9a61cff628ac2684cc50652"
   },
-  "readme_sha256": "cd2cf0582ebcfc3105544c44ce0ee34908f79321ed64ee139fd560b70d077118",
+  "readme_sha256": "aa766b2a9b726ad6b34e9e00c7105807c6ad421b1b1996dfba4d3898689be7f3",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -2251,6 +2252,14 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
+    },
+    "L110": {
+      "gt_origin": "external-human-verified",
+      "host": "www.toledo.es",
+      "publisher": "Archivo Municipal de Toledo",
+      "sha256": "f65103dcc3fb156c2e8a87b475119c3b6ea49784703cf42747df27788ccac545",
+      "url_field": "reference_url",
+      "review_evidence": "15 original Castilian chancery documents in letra cortesana (1467–1495). Historical hand identified by the municipal exhibit. Original-sheet scans paired by date with the 2018 Laminario editions credited to Mariano García Ruipérez and María del Prado Olivares Sánchez. Both PDFs of every pair are SHA-256 pinned. Transcription PDF text layers supply the references. The separate editorial footnotes and descriptions of graphical marks are omitted. Scans and references remain private. Known textual exposure and model exclusions are recorded in the slice note. Both private copies passed checksum verification. Pinned training audit: 107 shards, no final matches."
     }
   }
 }

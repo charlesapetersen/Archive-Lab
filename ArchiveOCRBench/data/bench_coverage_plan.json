@@ -691,10 +691,12 @@
             "format_note": "archival charter",
             "script": "Latn",
             "period": "1400–1515",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "PARES / Archivo de Simancas / HTR-United Spanish",
-            "notes": "Canonical 15c Castilian chancery hand bridging medieval gótica and procesal."
+            "strata": [
+              "L110"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "L110 covers 15 late-fifteenth-century Castilian royal orders and letters to Toledo in letra cortesana."
           },
           {
             "slot_id": "es-hw-procesal-16c",
@@ -7218,6 +7220,16 @@
       "language_id": "id-ms",
       "language_name": "Indonesian / Malay (incl. Jawi)",
       "slot_id": "id-ms-hw-jawi-20c"
+    },
+    "L110": {
+      "tier": "1.a",
+      "language_id": "es",
+      "language_name": "Spanish",
+      "primary_slot": "es-hw-cortesana-15c",
+      "secondary_slots": [],
+      "modality": "handwriting",
+      "script": "Latn",
+      "notes": "15 dated royal orders and letters to Toledo in fifteenth-century letra cortesana, 1467–1495."
     }
   },
   "updated_date": "2026-12-23"

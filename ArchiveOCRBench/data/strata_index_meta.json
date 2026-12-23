@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 236,
-    "tier1_strata": 198,
-    "clusters_total": 792,
-    "pages_total": 7289,
+    "strata_total": 237,
+    "tier1_strata": 199,
+    "clusters_total": 793,
+    "pages_total": 7304,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -41,21 +41,21 @@
       "2_degraded_microfilm": 5,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 63,
-      "5_pre_modern_paleography": 74,
+      "5_pre_modern_paleography": 75,
       "6_underrepresented_languages_scripts": 357,
       "excluded_atlas_only": 105,
       "unmapped_pending_audit": 44
     },
     "by_eligibility_clusters": {
-      "eligible": 635,
+      "eligible": 636,
       "excluded": 105,
       "pending": 52
     },
     "by_convention_flags_status": {
-      "pending_audit": 792
+      "pending_audit": 793
     },
     "by_difficulty_rating": {
-      "pending": 792
+      "pending": 793
     }
   },
   "strata": {
@@ -482,6 +482,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L109:codex-sierra-terraciano"
+      ]
+    },
+    "L110": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L110:amt-toledo-cortesana"
       ]
     },
     "L12": {
@@ -7000,6 +7009,37 @@
       "unmapped_language_scripts": [
         "Nahuatl|Latn"
       ]
+    },
+    "L110:amt-toledo-cortesana": {
+      "source_cluster_id": "L110:amt-toledo-cortesana",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "suspected",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1467–1495)."
+      },
+      "stratum": "L110",
+      "gt_tier": "Tier 1",
+      "page_count": 15,
+      "script_family": "Latn",
+      "lang_script_family": "spa_Latn",
+      "fineweb2_pairs": [
+        "spa_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "L12:index-php": {
       "source_cluster_id": "L12:index-php",

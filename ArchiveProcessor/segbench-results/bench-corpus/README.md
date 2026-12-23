@@ -4800,3 +4800,14 @@ revisions pinned, with a different proofreader and validator on every drawn page
 - **Scope:** one notebook and hand, and only its fully legible pages, so it is likely easier than the notebook as a
   whole. The pencil is faint. The transcription keeps each page as continuous text. Images and transcriptions are
   public (2023 onward), so exposure in model pretraining cannot be ruled out. Sermons quote the Quran and hadith.
+
+## L110 — Castilian royal chancery handwriting (15 sheets, 1467–1495)
+
+The Toledo municipal archive's *Laminario* pairs native scans of royal letters
+and orders in *letra cortesana* with the archive's named scholarly transcriptions.
+The pinned CHURRO-DS audit found a passage overlap in a candidate dropped before
+freezing. The final 15 pages had no pinned overlap or existing-manifest duplicates.
+Scans and references are sealed. Reader scores are pending.
+
+[Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l110-toledo-cortesana.md) ·
+[Pinned overlap audit](l110-toledo-cortesana-churro-audit.json).
