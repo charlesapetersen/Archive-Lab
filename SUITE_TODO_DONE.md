@@ -25737,3 +25737,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) pinned the TITUS Old Persian edition, verified the six surviving Bisitun JPEGs, and screened Hatran and Yoruba sources. Zero artifacts frozen. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-titus-hatra.md) · §Bench
   <!-- /W52.bench-expand-strata-ancient-titus-hatra -->
+- 2026-12-23 · W52.bench-expand-strata-asia-mena (standing slice) located the Mongolian Greenstone folio interface, verified 14 reader-page records and two scan endpoints, and screened Lao and Khmer manuscripts. Reference provenance and exposure checks remain open. Zero pages frozen. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-asragch.md) · §Bench
+  <!-- /W52.bench-expand-strata-asia-mena-asragch -->
