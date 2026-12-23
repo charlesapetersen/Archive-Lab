@@ -25601,3 +25601,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · W52.bench-expand-strata-americas-oceania checkpoint · Located colonial Mixtec edition and scan routes and screened the reordered Alvarado dictionary. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-mixtec-editions.md).
 - 2026-12-23 · **W52.bench-expand-strata-asia-mena** (standing slice) froze N153, 26 Arabic Mashriqi Naskh manuscript pages (1227–1750) from 17 works, filling an open Arabic slot. Tier 2 reference, no CHURRO-DS overlap found, private copies checked on both backup roots. Reader scores pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-n153-arabic-naskh.md). $0. · §ArchiveOCRBench
   <!-- /W52.bench-expand-strata-asia-mena-n153 -->
+
+- 2026-12-23 · W52.bench-lang-script-expand (checkpoint) — Restaged and queued the 140-page Coptic Calamari rerun with isolated checkpoint conversion. All image hashes, the three original pilots and the pinned candidate match the previous pack. Colab results pending.
