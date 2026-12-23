@@ -65,5 +65,8 @@ pages to show how one misread letter can hide most of a general's orders from a 
 The [Mercer enclosure exercise](mercer-enclosure-evidence.md) uses a handwritten letter
 and its enclosure to check two dates that the searchable text misreads.
 
+The [Shakespeare name variants exercise](shakespeare-name-variants.md) compares
+a 1598 quarto and a handwritten letter in their institutions' online records.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
