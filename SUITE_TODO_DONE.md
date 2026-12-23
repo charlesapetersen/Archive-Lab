@@ -25641,3 +25641,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-depth-20261223-n156-newton -->
 - 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) reviewed the published Leimanis notebook reference workflow and screened three Sardinian source routes. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-romani-sardinian.md) · §Bench
   <!-- /W52.bench-expand-strata-europe-diaspora-romani-sardinian -->
+- 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) pinned the Phaistos Linear A Unicode edition and verified 15 distinct tablet photographs. Physical line and damage-mark provenance remains open. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-phaistos.md).
+  <!-- /W52.bench-expand-strata-ancient-phaistos -->
