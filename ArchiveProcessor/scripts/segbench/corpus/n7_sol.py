@@ -472,13 +472,13 @@ ETHIOPIC_LINE_WRAP = re.compile(r'(?<=[\u1200-\u135a])[^\S\n]*\n[^\S\n]*(?=[\u12
 def extension_pages(stratum, root=None, manifest=RESULTS / extension.NAME):
     if root is None:
         root = extension.kept_root() / stratum
-        if stratum in ('N148', 'L129'):
+        if stratum in ('N148', 'L129', 'L135'):
             root = root / 'pages'
     for row in extension.read(manifest, corpus.read_jsonl(RESULTS / 'manifest.jsonl')):
         if row['stratum'] == stratum:
             stem = f"{row['source']}__{row['page_id']}"
             is_jpeg = stratum in ('E1', 'E2', 'E3', 'E5', 'E11', 'E13', 'E16', 'E18', 'L15', 'L16', 'L19', 'L34',
-                                   'N10', 'N14', 'N22', 'N40', 'N48', 'L123', 'N148', 'N156', 'N158', 'L129')
+                                   'N10', 'N14', 'N22', 'N40', 'N48', 'L123', 'N148', 'N156', 'N158', 'L129', 'L135')
             suffix = '.jpg' if is_jpeg else '.png'
             yield row, root / f'{stem}{suffix}', root / f'{stem}.txt'
 
