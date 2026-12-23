@@ -216,9 +216,10 @@
     "tables_scaleup.py": "750e70c8b9f26fdd96df3e9781dfa9a1f84a9430379f90ede253a16198f4b610",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l87_ashaninka_ocr_peru.py": "3002bab9f9a4f7af6c70ac33a22141fe7a2c85d1102b0a4c0310145dd3bfd672"
+    "l87_ashaninka_ocr_peru.py": "3002bab9f9a4f7af6c70ac33a22141fe7a2c85d1102b0a4c0310145dd3bfd672",
+    "l89_en_roundhand_revcity.py": "1428ca6a02397b946a6967df15ef620a35e8dbbc69b65f50c32477c92c969296"
   },
-  "readme_sha256": "0cf94caefaab78ad8ecf31beb3c5f6f99b6e5c76a3658d3679b09b255f3e0cda",
+  "readme_sha256": "6026881070f3da7aba419beb001759b0dd4dea28b46b94bb2037b3a492a89216",
   "strata": {
     "L88": {
       "gt_origin": "external-human-verified",
@@ -1902,10 +1903,19 @@
     "L87": {
       "gt_origin": "external-human-verified",
       "host": "github.com",
-      "publisher": "Sánchez Carrera, Zariquiey & Oncevay (AmericasNLP 2024, iapucp/OCR-Peru), drawing on SIL Peru bilingual educational booklets (1964–1988).",
+      "publisher": "S\u00e1nchez Carrera, Zariquiey & Oncevay (AmericasNLP 2024, iapucp/OCR-Peru), drawing on SIL Peru bilingual educational booklets (1964\u20131988).",
       "publisher_work": "https://aclanthology.org/2024.americasnlp-1.11",
-      "review_evidence": "Manually annotated scanned pages from iapucp/OCR-Peru commit 5908db480ec23d689cfbcb9826bff0ef758d160c. Forty-five complete pages across 8 secular Asháninka booklets (L25, L22, L5, L27, L10, L37, L3, L9; 1964–1988; 37,845 chars; min 410 chars/page). Visual spot-checks verified 1-to-1 alignment on L22 p0 and L25 p0 preserving original orthography, diacritics, and line-break hyphens. Pinned CHURRO-DS audit (107 shards, 99,491 records, 105,300 held-out perceptual pairs) found 0 Asháninka records, 0 passage, 0 exact-image, 0 intradraw, 0 manifest-duplicate, and 0 held-out perceptual matches.",
+      "review_evidence": "Manually annotated scanned pages from iapucp/OCR-Peru commit 5908db480ec23d689cfbcb9826bff0ef758d160c. Forty-five complete pages across 8 secular Ash\u00e1ninka booklets (L25, L22, L5, L27, L10, L37, L3, L9; 1964\u20131988; 37,845 chars; min 410 chars/page). Visual spot-checks verified 1-to-1 alignment on L22 p0 and L25 p0 preserving original orthography, diacritics, and line-break hyphens. Pinned CHURRO-DS audit (107 shards, 99,491 records, 105,300 held-out perceptual pairs) found 0 Ash\u00e1ninka records, 0 passage, 0 exact-image, 0 intradraw, 0 manifest-duplicate, and 0 held-out perceptual matches.",
       "sha256": "92a892450cb9e7e8aceec13820362daa81e339c89515e069f8511278681ad8ec",
+      "url_field": "reference_url"
+    },
+    "L89": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "publisher": "The Revolutionary City Corpus (1758\u20131805), American Philosophical Society (APS), Historical Society of Pennsylvania (HSP), and Library Company of Philadelphia (LCP); Nelson et al. (2025-06-30), DOI 10.5281/zenodo.15776323 (CC BY 4.0).",
+      "publisher_work": "https://zenodo.org/records/15776323",
+      "review_evidence": "20 dated 1768\u20131780 English Round Hand manuscripts (10 APS, 9 HSP, 1 LCP; 719 lines, 30,786 chars) with peer-reviewed eScriptorium ALTO-XML transcriptions from APS staff and interns. Visual spot-checks on apsrevcity_1159, apsrevcity_8141, hsprevcity_4272, and lcprevcity_2969 confirmed exact full-opening 1-to-1 line alignment. Full pinned CHURRO-DS cbeaba69 audit clean (0 metadata, passage, image-SHA, intra-draw, duplicate, or held-out perceptual matches).",
+      "sha256": "249fb80ed54a83ab850fd78b457caca0b1bdc2757d63c497b4c9db71e16f4092",
       "url_field": "reference_url"
     }
   }

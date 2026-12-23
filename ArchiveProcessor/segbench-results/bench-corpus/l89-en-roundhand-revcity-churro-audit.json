@@ -1,0 +1,159 @@
+{
+  "stratum": "L89",
+  "draw_sha256": "4411c965c485cd7dca28883d1a54296c69fd1e1769b27acb9861f6c95deea9c0",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1172,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 83,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0435"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/576474_0003_23676390"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00673298"
+    ],
+    [
+      "train-00003-of-00101",
+      "ahisto",
+      "ahisto/944_435"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon07_1913_page_9"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_versuch_1842_page_4"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/loeber_heuschrecken_1693_page_7"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_badener105_1896_page_6"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische113_1850_page_3"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische133_1850_page_3"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_685"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_marburger141_1910_page_3"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz102_1848_page_3"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz114_1848_page_3"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz122_1848_page_1"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz153ii_1848_page_2"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz173_1848_page_1"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz186_1849_page_3"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz223_1849_page_1"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz291i_1849_page_2"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "test-00002-of-00003.parquet",
+      789,
+      "rc-hsprevcity-15679",
+      "borderline",
+      6,
+      97,
+      0.0424
+    ]
+  ],
+  "peak_rss_mb": 2640.92,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "english_language_records": 5943
+}

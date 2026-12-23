@@ -62,7 +62,7 @@
           "Oceania",
           "Africa"
         ],
-        "material_strategy": "Clean modern print is saturated (E1/E2/E3). L67 covers 20c everyday cursive and L77 covers early modern petitions. Open slots include blackletter, Middle English bookhand, Court Hand and Round Hand.",
+        "material_strategy": "All 13 English slots are covered: clean modern print (E1/E2/E3), newspaper (L9), degraded typescript (L3/E15), 18c–19c correspondence (L1/L2), 19c colonial cursive (L19/L21), medieval/Old English codex (N68), legacy ledger (L4), 16c blackletter (L83), Middle English bookhand (L84), Court Hand (L86), 17c Secretary petitions (L77), 18c Round Hand correspondence & diaries (L89), and 20c cursive (L67).",
         "slots": [
           {
             "slot_id": "en-type-em-print",
@@ -230,10 +230,12 @@
             "format_note": "letters & notebooks",
             "script": "Latn",
             "period": "1680–1780",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L89"
+            ],
+            "status_hint": "covered",
             "lead": "Founders Online / Massachusetts Historical Society / LoC By the People",
-            "notes": "Transitional hand between Secretary and 19c copperplate."
+            "notes": "Filled 2026-12-23 by L89 (The Revolutionary City Corpus, Zenodo 15776323, CC BY 4.0; 20 dated 1768–1780 English Round Hand manuscripts across APS [10], HSP [9], and LCP [1], 719 lines, 30,786 chars; peer-reviewed eScriptorium ALTO-XML; publish_image=false)."
           },
           {
             "slot_id": "en-hw-20c-cursive",
