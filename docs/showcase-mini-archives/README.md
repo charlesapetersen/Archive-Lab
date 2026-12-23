@@ -50,5 +50,8 @@ to show when two searches that look alike give different results.
 The [Yiddish headline exercise](yiddish-headline-counts.md) shows how to keep
 reported counts with the right headline when extracted text mixes columns.
 
+The [newspaper continuation exercise](earthquake-story-continuation.md) uses the San
+Francisco joint edition to follow a story across a page break and cite the right column.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
