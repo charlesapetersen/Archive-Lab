@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 249,
-    "tier1_strata": 208,
-    "clusters_total": 890,
-    "pages_total": 7551,
+    "strata_total": 250,
+    "tier1_strata": 209,
+    "clusters_total": 891,
+    "pages_total": 7571,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -41,7 +41,7 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 141,
+      "1_historical_print_complex_layout": 142,
       "2_degraded_microfilm": 6,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 119,
@@ -51,15 +51,15 @@
       "unmapped_pending_audit": 55
     },
     "by_eligibility_clusters": {
-      "eligible": 716,
+      "eligible": 717,
       "excluded": 110,
       "pending": 64
     },
     "by_convention_flags_status": {
-      "pending_audit": 890
+      "pending_audit": 891
     },
     "by_difficulty_rating": {
-      "pending": 890
+      "pending": 891
     }
   },
   "strata": {
@@ -601,6 +601,15 @@
         "L116:bellini-digital-correspondence-cn-8920ac",
         "L116:bellini-digital-correspondence-cn-8ab1fe",
         "L116:bellini-digital-correspondence-cn-d78bc6"
+      ]
+    },
+    "L117": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L117:lindahl-caroso-nobilta"
       ]
     },
     "L12": {
@@ -9031,6 +9040,37 @@
       "stratum": "L116",
       "gt_tier": "Tier 1",
       "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "ita_Latn",
+      "fineweb2_pairs": [
+        "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L117:lindahl-caroso-nobilta": {
+      "source_cluster_id": "L117:lindahl-caroso-nobilta",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (Early Modern)."
+      },
+      "stratum": "L117",
+      "gt_tier": "Tier 1",
+      "page_count": 20,
       "script_family": "Latn",
       "lang_script_family": "ita_Latn",
       "fineweb2_pairs": [
