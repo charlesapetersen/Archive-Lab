@@ -25835,3 +25835,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   Pack B's retry finished with all 201 pages and 62 capped. The import copied all artifacts before the plan release step reported that the item had no owner hold. Offline scoring and app settings drift checks passed. Regenerated and tested the benchmark locally. The unrelated Git-amend guard test also fails on the unchanged baseline.
   Preserved both staged packs and exact scoring references in `~/Models/archive-suite/bench-corpus/pack/` and verified both local Archive Test copies. Kept the predecessor's named work folders and the private raw responses for reproduction. The pass incurred $0 API spend.
   <!-- /W52.bench-indomain-transfer-score -->
+
+- 2026-12-23 · W52.bench-lang-script-expand slice · Scored 462 imported Sherlock L40S replies across 12 frozen strata, including 187 capped and eight failed replies. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-sherlock-mc05-mc15-mc18.md).
