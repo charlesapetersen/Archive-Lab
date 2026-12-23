@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 276,
-    "tier1_strata": 225,
-    "clusters_total": 994,
-    "pages_total": 7989,
+    "strata_total": 277,
+    "tier1_strata": 226,
+    "clusters_total": 995,
+    "pages_total": 8019,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -49,7 +49,7 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 144,
+      "1_historical_print_complex_layout": 145,
       "2_degraded_microfilm": 6,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 133,
@@ -59,15 +59,15 @@
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
-      "eligible": 759,
+      "eligible": 760,
       "excluded": 151,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 994
+      "pending_audit": 995
     },
     "by_difficulty_rating": {
-      "pending": 994
+      "pending": 995
     }
   },
   "strata": {
@@ -760,6 +760,15 @@
         "L13:revista-del-jard-n-zool-gico-de-b-91f28c",
         "L13:revista-del-jard-n-zool-gico-de-b-a23bc6",
         "L13:revista-del-jard-n-zool-gico-de-b-c1e338"
+      ]
+    },
+    "L130": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L130:ru-wikisource-gamaleya-1792"
       ]
     },
     "L14": {
@@ -10332,6 +10341,37 @@
       "lang_script_family": "spa_Latn",
       "fineweb2_pairs": [
         "spa_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L130:ru-wikisource-gamaleya-1792": {
+      "source_cluster_id": "L130:ru-wikisource-gamaleya-1792",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1792 (civil script, pre-reform orthography))."
+      },
+      "stratum": "L130",
+      "gt_tier": "Tier 1",
+      "page_count": 30,
+      "script_family": "Cyrl",
+      "lang_script_family": "rus_Cyrl",
+      "fineweb2_pairs": [
+        "rus_Cyrl"
       ],
       "fineweb2_below_100m": false
     },

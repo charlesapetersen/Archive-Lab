@@ -67,6 +67,7 @@
     "l128_ridley_turrubul.py": "76b8c76cfe48e130f00c6a7d9d1078817a5511555f008f9c50ed836e1433e85a",
     "l129_ru_wikisource_print.py": "e515894f1c5dbdc708d29a91fd669ca75706a0aa0027f47a96ed315c23d5cabb",
     "l12_corcolombia_letters.py": "ac6adaefcec5876032bab1b38c1e7bf59a9d15ce4b0d489fd4d4754e57645a99",
+    "l130_ru_wikisource_18c.py": "0b037df517390fc348d5770604950fe0b945e9dd272a388cc5056165fdcc0270",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
@@ -167,7 +168,6 @@
     "n129_sq_matranga.py": "77500e49822ee31b929eafd7d55c15c65ee159307c8121bac2e2c73d40e567ef",
     "n12_vietnamese_survey.py": "46dad04cac8c4484e6e701f460a2505f22cc796900a7deeb6ae3f4fc12cb010d",
     "n132_wolof_ajami_manafiu.py": "2bfaa1e4c1981299ec01224fb1b8d293dbabc66e32b8fb463613625527d3aa88",
-    "n161_west_african_arabic_creed.py": "a913b75561f66e68e538743fb7bfe1f8219dbc3c4ac7ce037e6abef594a01268",
     "n133_bg_punco.py": "cb18c798265c4c6beb54ff14225c25f849a24b74542988cb18b414324d09cefa",
     "n138_lv_presidential_orders.py": "bc3d558c02e7adbdadbff6e45932829c4fb4ab4d32050bdf67061ed727d6ab47",
     "n139_jawi_khutbah.py": "1d77f0cc71faebe00b99f5255aae8ddc31dd491bc303482080cca95d369dc6fd",
@@ -177,6 +177,7 @@
     "n14_ethiopic_manuscript.py": "2ff4b9410b3bd5d2e2796a0929fb55cb1dbe9f52a1793d7bd2de7789c8e76b53",
     "n15_hausa_ajami.py": "4890a434bfe0778d1e1c2eac02ac64874aaeaa86a2caa35e31faed2568d9b4a4",
     "n160_aqbope_1945.py": "fec240d900151de68093a70bb40b1a76257839d5d762a42bf98fbb28ab2059eb",
+    "n161_west_african_arabic_creed.py": "a913b75561f66e68e538743fb7bfe1f8219dbc3c4ac7ce037e6abef594a01268",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -790,6 +791,14 @@
       "publisher": "Spanish Wikisource contributors",
       "review_evidence": "35 level 4 revisions matched to issue, page and published folio. No footnote pages.",
       "sha256": "8f685e5d2556b3f412144c72f1ededbed9c563c783e56c09150aa13ce90d4e6d",
+      "url_field": "reference_url"
+    },
+    "L130": {
+      "gt_origin": "external-human-verified",
+      "host": "ru.wikisource.org",
+      "publisher": "Russian Wikisource (ru.wikisource.org ProofreadPage, quality level 4 Проверена) + Wikimedia Commons scan",
+      "review_evidence": "30 two-contributor validated (level 4) pages, scan pages 4-33 of M. Gamaleia, O sibirskoi iazve (Perm, 1792). Fixed non-text selection. Revisions pinned by PermanentLink; templates expanded by a strict allowlist in l130_ru_wikisource_18c.py, keeping the original-spelling argument. source-pairs.jsonl SHA-256 f0fcf72daa882ccb3656a7353bf3132c79058edab925417388e2db41dbf1b5fa. Spot-checked p004 and p032 against the scan; no text amended.",
+      "sha256": "b9e7ed78e9f5b6fd4469a81fc70e5c7fe71ed2163621ef2e404f0c543112ddc2",
       "url_field": "reference_url"
     },
     "L14": {
@@ -1985,6 +1994,22 @@
       "sha256": "6cdb0ea8868877e60535354fe27c483ed607f0dbb5bd6a6cf6e41bc9a74f13c1",
       "url_field": "reference_url"
     },
+    "N161": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "publisher": "Yousuf et al., Ajami Handwritten Text Recognition Dataset v2 (Zenodo 20392539, CC BY 4.0) — ELIT_WAN_00130 (West African Arabic manuscript)",
+      "review_evidence": "16 complete handwritten Arabic manuscript sides in a West African hand (214 lines, 9,600 chars, JPEG) from ELIT_WAN_00130, extracted from Fulfulde.zip (MD5 4621cd99a1edbb6cab22dd024bb4dd27) in Zenodo 20392539 (CC BY 4.0). Original JPEGs byte-for-byte; manual ALTO only (model-output folders unused), sorted by VPOS, NFC, unedited. Of 38 transcribed sides, those with '<>[]_?' or under 500 chars are excluded, not corrected; this removes the sides where the transcriber typed '>'. Visual inspection of frozen folios 4r and 14v found text and image aligned line for line, with the pencil folio number and catchword; folio 1r was viewed as an image. CHURRO-DS cbeaba69 audit (99,491 rows, 37,440 held-out perceptual pairs): 0 metadata, 0/346 passage, 0 exact image, 0 intra-draw, 0 held-out perceptual matches (19 weak borderlines, correlation <= 0.31), 0 manifest duplicates. Exclude Ajami HTR models trained on Zenodo 20392539 or 15691686.",
+      "sha256": "d926c18fb101cd63bc1e2caa61133392cf4fbe834a4fc745b15284f4a5c8f676",
+      "url_field": "reference_url"
+    },
+    "N162": {
+      "gt_origin": "external-human-verified",
+      "host": "www.apd.gwi.uni-muenchen.de",
+      "publisher": "Geoffrey Khan, Open Book Publishers (2024); Arabic Papyrology Database, LMU München",
+      "review_evidence": "Named scholarly edition, APD manuscript-line HTML snapshot per edition number, inventory and face. Source bytes and deterministic staging module SHA-256 pinned. The PDF contributes only photographic JPEGs.",
+      "sha256": "44ecdf1a9869220e542f63624c3d3a94e08086e0148a99b4c641710671a07bab",
+      "url_field": "reference_url"
+    },
     "N20": {
       "gt_origin": "external-human-unreviewed",
       "host": "ta.wikisource.org",
@@ -2622,22 +2647,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N161": {
-      "gt_origin": "external-human-verified",
-      "host": "zenodo.org",
-      "publisher": "Yousuf et al., Ajami Handwritten Text Recognition Dataset v2 (Zenodo 20392539, CC BY 4.0) — ELIT_WAN_00130 (West African Arabic manuscript)",
-      "review_evidence": "16 complete handwritten Arabic manuscript sides in a West African hand (214 lines, 9,600 chars, JPEG) from ELIT_WAN_00130, extracted from Fulfulde.zip (MD5 4621cd99a1edbb6cab22dd024bb4dd27) in Zenodo 20392539 (CC BY 4.0). Original JPEGs byte-for-byte; manual ALTO only (model-output folders unused), sorted by VPOS, NFC, unedited. Of 38 transcribed sides, those with '<>[]_?' or under 500 chars are excluded, not corrected; this removes the sides where the transcriber typed '>'. Visual inspection of frozen folios 4r and 14v found text and image aligned line for line, with the pencil folio number and catchword; folio 1r was viewed as an image. CHURRO-DS cbeaba69 audit (99,491 rows, 37,440 held-out perceptual pairs): 0 metadata, 0/346 passage, 0 exact image, 0 intra-draw, 0 held-out perceptual matches (19 weak borderlines, correlation <= 0.31), 0 manifest duplicates. Exclude Ajami HTR models trained on Zenodo 20392539 or 15691686.",
-      "sha256": "d926c18fb101cd63bc1e2caa61133392cf4fbe834a4fc745b15284f4a5c8f676",
-      "url_field": "reference_url"
-    },
-    "N162": {
-      "gt_origin": "external-human-verified",
-      "host": "www.apd.gwi.uni-muenchen.de",
-      "publisher": "Geoffrey Khan, Open Book Publishers (2024); Arabic Papyrology Database, LMU München",
-      "review_evidence": "Named scholarly edition, APD manuscript-line HTML snapshot per edition number, inventory and face. Source bytes and deterministic staging module SHA-256 pinned. The PDF contributes only photographic JPEGs.",
-      "sha256": "44ecdf1a9869220e542f63624c3d3a94e08086e0148a99b4c641710671a07bab",
       "url_field": "reference_url"
     }
   }
