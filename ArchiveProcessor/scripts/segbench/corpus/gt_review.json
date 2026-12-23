@@ -104,6 +104,7 @@
     "l90_de_bastarda_inzigkofen.py": "93dcab5dce6ef5cc55f7e7e026e44b028be11e49cdb04f16a202c589ba04f8a8",
     "l92_hawaii_g11_meles.py": "d7840b3417a1305b420ab13c5ff20e445f80d5ac215bcaf1d9a63b841a4fc1a5",
     "l93_de_adv_forms.py": "aec9a42b95b97e457122e6f7588d4dc57ca06c8e202b5a0d79782770bd37760d",
+    "l94_hawaii_lca_book2.py": "ebae719a44bca60df1f60d63e3c9953db4a5219ccfa785ae51d1be10c3d9a859",
     "layout_by_reader_size.py": "b361ffc97251bfb3750ec815f5ebb8a14b2b2f67df2e20b8be8b5b479201d316",
     "layout_by_reader_size_cloud.py": "c7e2fffb20065eb7ce1e28fdca6c5043353bdbb809cf73f46306a2ced7efe8e5",
     "layout_by_reader_size_score.py": "0b673e55c8b9e458451a365d6fe8e7f3e740d34dba74f913ab2eb147def8450c",
@@ -124,6 +125,7 @@
     "n121_lt_milkus.py": "830a1a6852cf620b6415f89e0940f6fd651885d383e08433a69906dffe7afc8a",
     "n124_fulfulde_ajami_gandal.py": "02b708a1c8bb575ce3469b6ec727761941260a10c5eef57a9278a7f9c380893c",
     "n126_syriac_smmj36.py": "99c851322aaebd6e598c7ad6b2255d94919dde26c7a6371f613e98d53c53db1f",
+    "n129_sq_matranga.py": "77500e49822ee31b929eafd7d55c15c65ee159307c8121bac2e2c73d40e567ef",
     "n12_vietnamese_survey.py": "46dad04cac8c4484e6e701f460a2505f22cc796900a7deeb6ae3f4fc12cb010d",
     "n14_ethiopic_manuscript.py": "2ff4b9410b3bd5d2e2796a0929fb55cb1dbe9f52a1793d7bd2de7789c8e76b53",
     "n15_hausa_ajami.py": "4890a434bfe0778d1e1c2eac02ac64874aaeaa86a2caa35e31faed2568d9b4a4",
@@ -231,8 +233,7 @@
     "tables_scaleup.py": "750e70c8b9f26fdd96df3e9781dfa9a1f84a9430379f90ede253a16198f4b610",
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l94_hawaii_lca_book2.py": "ebae719a44bca60df1f60d63e3c9953db4a5219ccfa785ae51d1be10c3d9a859"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "88019f7fec4fe763e415b18d4a828993534ee35edac746b7b01170810a209e4c",
   "strata": {
@@ -2039,6 +2040,14 @@
       "publisher": "AVAKonohiki / Hawaiʻi State Archives (Land Commission Awards, Book 2)",
       "review_evidence": "Hawaiʻi Land Commission Awards, Book 2 (c. 1847–1850; 20 clean Hawaiian pages: 19 Part 1 printed legal award forms with cursive handwritten fill-ins and dotted-leader fee tables, including pure cursive disallowed claim p. 200, plus Part 2 p. 861 with filled-in fee ledger; 21,470 chars). AVAKonohiki human transcription and team proofreading by University of Hawaiʻi students (vol_2_proofread_combined_for_weebly_part{1,2}_reduced.pdf). Deterministic pdftotext -layout extraction collapsing only intra-line alignment whitespace and excluding any page with editorial brackets, parentheses, question marks, or illegible tags. Visual verification confirmed exact scan offsets (Part 1 pdf_page = ms_page + 3 on pp. 165, 200, 227, 383, 443; Part 2 p. 861 = scan 73, transcript 76) and faithful transcription of marginalia (p. 227 'Nana aoao 388 Vol. 10', p. 383 'See 1358 page') and fee values (pp. 200, 861). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 136.41 MB): 0 Hawaiian-language records, 0 metadata hits, 0/387 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/190 intra-draw matches (106 borderline from shared printed form boilerplate), 0 manifest duplicates, 0/46,800 held-out perceptual matches (0 borderline); 6 unrelated text hits in notarial/* records.",
       "sha256": "b37b4d5f77f4dcb9347eb76ee17349804710054e99196fb1a069dc79cc3ee1d6",
+      "url_field": "reference_url"
+    },
+    "N129": {
+      "gt_origin": "external-human-verified",
+      "host": "titus.uni-frankfurt.de",
+      "publisher": "TITUS (Goethe-Universität Frankfurt; Michiel de Vaan / Jost Gippert) from Matteo Sciambra (1964), Città del Vaticano",
+      "review_evidence": "16 clean, bracket-free, predominantly Albanian folio sides (10r, 11v, 12r, 16v, 17r, 24v, 28r, 29v, 31v, 35v, 39v, 42v, 43v, 45r, 46v, 47r; 6,615 chars) from Luca Matranga's autograph Old Albanian (Arbëreshë) catechism E Mbsuame e Krështerë (1592), BAV Barb. lat. 3454, paired with Matteo Sciambra's (1964) diplomatic edition via TITUS (bual* layer with original interleaved Italian lines; interlinear modern Albanian buto* gloss excluded; spacing acute U+00B4 normalized to combining acute U+0301 + NFC). Folios 8v, 20r, 26r, 30v, 32v, and 38v excluded due to editorial brackets or asterisks. Visual spot-checks of 11v, 12r, 16v, 24v, 28r, 30v, 35v, 42v, 45r, and 47r verified upright legible italic handwriting and line-for-line alignment; Vatican Library circular watermark and bottom copyright banner are outside the reference. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 37,440 held-out perceptual pairs, peak RSS 56.67 MB) found 0 Albanian records and 0 metadata, text-identifier, passage (231 anchors), image-SHA, duplicate, intradraw (120 pairs), or held-out perceptual matches.",
+      "sha256": "5bb48160a60813064f38e1e6eec100fe1be5a1f015b904d035c6082503c66507",
       "url_field": "reference_url"
     }
   }

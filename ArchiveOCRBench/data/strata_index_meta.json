@@ -18,11 +18,12 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 213,
-    "tier1_strata": 177,
-    "clusters_total": 737,
-    "pages_total": 6779,
+    "strata_total": 214,
+    "tier1_strata": 178,
+    "clusters_total": 738,
+    "pages_total": 6795,
     "unmapped_language_script_pairs": [
+      "Albanian|Latn",
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
       "Dharug (Sydney language) with English|Latn",
@@ -39,18 +40,18 @@
       "5_pre_modern_paleography": 73,
       "6_underrepresented_languages_scripts": 352,
       "excluded_atlas_only": 103,
-      "unmapped_pending_audit": 14
+      "unmapped_pending_audit": 15
     },
     "by_eligibility_clusters": {
       "eligible": 616,
       "excluded": 103,
-      "pending": 18
+      "pending": 19
     },
     "by_convention_flags_status": {
-      "pending_audit": 737
+      "pending_audit": 738
     },
     "by_difficulty_rating": {
-      "pending": 737
+      "pending": 738
     }
   },
   "strata": {
@@ -1478,6 +1479,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N128:openiti-makhzan-rostam-o-sohrab-1966"
+      ]
+    },
+    "N129": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 16,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N129:digivatlib-titus-matranga"
       ]
     },
     "N14": {
@@ -13513,6 +13523,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Urdu|Arab"
+      ]
+    },
+    "N129:digivatlib-titus-matranga": {
+      "source_cluster_id": "N129:digivatlib-titus-matranga",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Albanian|Latn."
+      },
+      "stratum": "N129",
+      "gt_tier": "Tier 1",
+      "page_count": 16,
+      "script_family": "Latn",
+      "lang_script_family": "albanian_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Albanian|Latn"
       ]
     },
     "N14:bl-or718": {
