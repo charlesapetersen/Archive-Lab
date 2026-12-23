@@ -25472,3 +25472,4 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-americas-oceania (standing, checkpoint): nothing frozen; screened Kwak'wala OCR data, Caribbean creole and North American Indigenous leads, and retired the used-up Smithsonian download. · §Archive Processor
   <!-- /W52.bench-expand-strata-americas-oceania-20261223-kwakwala -->
+- 2026-12-23 · W52.bench-lang-script-expand (standing slice) queued the first PaddleOCR-VL-1.6 read for 22 Spanish manuscript sides (L112) in a verified 178-page Colab batch. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-l112-paddle.md).
