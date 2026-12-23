@@ -46066,6 +46066,14 @@ true,
 "pages":18
 },
 {
+"stratum":"N146",
+"language":"Ottoman Turkish",
+"script":"Arab",
+"era":"1600\u20131700",
+"kind":"Ottoman Nesih manuscript bookhand",
+"pages":11
+},
+{
 "stratum":"N147",
 "language":"Eastern Yiddish",
 "script":"Hebr",
@@ -165833,14 +165841,66 @@ true,
 "has_sample":false,
 "sample_url":null,
 "sample_image_url":null
+},
+{
+"id":"N146",
+"corpus":"extension",
+"gt_origin":"external-human-unreviewed",
+"gt_tier":"Tier 2",
+"status":"frozen_unscored",
+"region":"mena",
+"region_label":"Middle East & North Africa",
+"era":"1500_1750",
+"era_label":"1500\u20131750 (Early Modern)",
+"period_detail":"1600\u20131700",
+"script":"Arabic (Ottoman Nesih)",
+"languages":"Ottoman Turkish",
+"kind":"Nesih manuscript bookhand",
+"medium":"handwriting",
+"medium_label":"Handwriting",
+"pages":11,
+"countries":[
+"TR"
+],
+"place":"Ottoman Anatolia (regional anchor)",
+"place_precision":"regional_anchor",
+"place_basis":"Ottoman manuscript tradition. The coordinates represent the region of the writing tradition, with exact copying locations unspecified.",
+"lon":35.0,
+"lat":39.0,
+"x":564.78,
+"y":130.07,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"Three Ottoman Turkish scholarly manuscript witnesses, with manually transcribed text in the original script.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://zenodo.org/records/19861912"
+}
+],
+"licences":[
+"OpenITI MAKHZAN v2026.1.2 (CC BY-NC-SA 4.0)."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
 }
 ],
 "summary":{
-"captured_strata":266,
-"captured_pages":8430,
+"captured_strata":267,
+"captured_pages":8441,
 "frozen_pages":895,
-"extension_pages":7540,
-"total_pages":8435,
+"extension_pages":7551,
+"total_pages":8446,
 "local_ready":81,
 "open_ready":16,
 "cloud_leads":54,
@@ -165895,9 +165955,9 @@ true,
 }
 },
 "totals":{
-"live_strata":263,
+"live_strata":264,
 "base_strata":15,
-"ext_strata":248,
+"ext_strata":249,
 "gemini_scored":163,
 "codex_sol_scored":52,
 "claude_scored":1,
@@ -165908,7 +165968,7 @@ true,
 "1.a":{
 "total":18,
 "complete":4,
-"covered_slots":94,
+"covered_slots":95,
 "total_slots":182
 },
 "1.b":{
@@ -169910,8 +169970,8 @@ true,
 ],
 "headroom_note":"Republican Latin print (L36 0.982) is saturated; Ottoman Arabic-script print & rika/siyakat handwriting are completely open!",
 "material_strategy":"Latin-script Republican Turkish is saturated (L36). The critical scholarly gap is **Ottoman Turkish in Arabic script** \u2014 both movable-type print (M\u00fcteferrika/19c\u20131928) and handwritten rika/divani/defter documents.",
-"covered_slots":1,
-"open_slots":8,
+"covered_slots":2,
+"open_slots":7,
 "total_slots":9,
 "complete":false,
 "slots":[
@@ -170007,10 +170067,25 @@ true,
 "format_note":"manuscript codex",
 "script":"Arab",
 "period":"1450\u20131880",
-"status":"open",
+"status":"covered",
 "saturated":false,
 "hard_flag":false,
-"strata":[],
+"strata":[
+{
+"stratum":"N146",
+"origin":"ext",
+"pages":11,
+"gemini_nes":null,
+"codex_sol_nes":null,
+"claude_nes":null,
+"local_readers":0,
+"best_cloud_nes":null,
+"best_cloud_reader":null,
+"best_local_nes":null,
+"best_local_reader":null,
+"verdict":"frozen_unscored"
+}
+],
 "lead":"S\u00fcleymaniye / BnF / Staatsbibliothek zu Berlin / Zenodo",
 "notes":"Canonical Ottoman bookhand for histories, literature, and scholarly works."
 },
@@ -170057,8 +170132,8 @@ true,
 "notes":"Post-1928 Latin-script Turkish cursive."
 }
 ],
-"strata_count":1,
-"pages_total":24,
+"strata_count":2,
+"pages_total":35,
 "gemini_scored":1,
 "codex_sol_scored":0,
 "claude_scored":0,
@@ -174054,12 +174129,13 @@ true,
 "tier1_ref":"tr",
 "strata":[],
 "live_strata":[
-"L36"
+"L36",
+"N146"
 ],
 "covered":true,
 "covered_via":"tier1",
-"strata_count":1,
-"pages_total":24,
+"strata_count":2,
+"pages_total":35,
 "gemini_scored":1,
 "codex_sol_scored":0,
 "claude_scored":0,
@@ -178580,6 +178656,12 @@ true,
 "country":"Lithuania",
 "slot_id":"yi-type-modern-east",
 "modality":"type"
+},
+"N146":{
+"tier":"1.a",
+"language_id":"tr",
+"language_name":"Ottoman / Turkish",
+"slot_id":"tr-hw-ottoman-nesih"
 }
 }
 }
