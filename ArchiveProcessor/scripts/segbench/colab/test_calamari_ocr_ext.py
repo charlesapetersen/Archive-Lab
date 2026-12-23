@@ -259,6 +259,68 @@ class TestCalamariOcrExt(unittest.TestCase):
             self.assertEqual(rec["stratum"], "N26")
             self.assertEqual(rec["raw"], "ⲁⲃⲅ")
 
+    def test_checkpoint_upgrade_is_isolated_from_warm_cache(self) -> None:
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pack = root / "pack"
+            pack.mkdir()
+            rows = [
+                {"id": f"p{i}", "image": f"p{i}.png", "stratum": "N26"} for i in range(2)
+            ]
+            (pack / "ext_manifest.jsonl").write_text(
+                "\n".join(json.dumps(row) for row in rows), encoding="utf-8"
+            )
+            entry = {
+                "key": "test",
+                "model": "example/model",
+                "ref": "pinned",
+                "files": [{"name": name} for name in ("0.ckpt.json", "0.ckpt.h5")],
+            }
+            cache = root / "cache" / "test" / "pinned"
+            cache.mkdir(parents=True)
+            cached_metadata = cache / "0.ckpt.json"
+            cached_metadata.write_text("original", encoding="utf-8")
+            cached_weights = cache / "0.ckpt.h5"
+            cached_weights.write_bytes(b"weights")
+            # A pre-fix pack left this converted directory in the warm cache.
+            (cache / "0.ckpt").mkdir()
+            invocations = []
+
+            def fake_predict(_predict_bin, checkpoints, _crops):
+                (checkpoint,) = checkpoints
+                metadata = checkpoint.with_suffix(".ckpt.json")
+                weights = checkpoint.with_suffix(".ckpt.h5")
+                invocations.append((checkpoint, metadata.read_text(encoding="utf-8")))
+                if weights.exists():
+                    checkpoint.mkdir()
+                    weights.unlink()
+                    metadata.write_text("converted", encoding="utf-8")
+                return ["synthetic reply"]
+
+            with (
+                patch.dict(C.os.environ, {"CALAMARI_MODEL_DIR": str(root / "cache")}),
+                patch.object(C, "ensure_calamari_venv", return_value=Path("calamari-predict")),
+                patch.object(C, "predict_crops_calamari", side_effect=fake_predict),
+            ):
+                for attempt in range(2):
+                    rc = C.run_candidate(
+                        entry, pack, root / f"result-{attempt}",
+                        segment_fn=lambda _: [((0, 0, 1, 1), "crop")],
+                        image_loader=lambda _: None,
+                    )
+                    self.assertEqual(rc, 0)
+
+            checkpoints, states = zip(*invocations)
+            self.assertEqual(states, ("original", "converted", "original", "converted"))
+            self.assertEqual(checkpoints[0], checkpoints[1])
+            self.assertEqual(checkpoints[2], checkpoints[3])
+            self.assertNotEqual(checkpoints[0], checkpoints[2])
+            self.assertTrue(all(not checkpoint.parent.exists() for checkpoint in checkpoints))
+            self.assertEqual(cached_metadata.read_text(encoding="utf-8"), "original")
+            self.assertEqual(cached_weights.read_bytes(), b"weights")
+
     def test_predict_crops_calamari_uses_v2_pred_extension_flag(self) -> None:
         from unittest.mock import patch  # noqa: PLC0415
 

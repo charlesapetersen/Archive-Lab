@@ -471,6 +471,26 @@ def run_candidate(
     predict_fn: Callable[[list[Any]], list[str]] | None = None,
     image_loader: Callable[[Path], Any] | None = None,
 ) -> int:
+    # Calamari upgrades older checkpoints in place. Each run gets a clean
+    # copy, reused across pages, so a warm runtime cannot reuse a partial
+    # conversion or rewrite the pinned download cache.
+    with tempfile.TemporaryDirectory(prefix="calamari-model-") as model_work_dir:
+        return _run_candidate(
+            entry, pack_dir, out_dir, Path(model_work_dir),
+            segment_fn=segment_fn, predict_fn=predict_fn, image_loader=image_loader,
+        )
+
+
+def _run_candidate(
+    entry: dict[str, Any],
+    pack_dir: Path,
+    out_dir: Path,
+    model_work_dir: Path,
+    *,
+    segment_fn: Callable[[Any], list[tuple[tuple[int, int, int, int], Any]]] | None,
+    predict_fn: Callable[[list[Any]], list[str]] | None,
+    image_loader: Callable[[Path], Any] | None,
+) -> int:
     key = str(entry["key"])
     cand_out = out_dir / key
     cand_out.mkdir(parents=True, exist_ok=True)
@@ -498,7 +518,11 @@ def run_candidate(
         model_dir = Path(os.environ.get("CALAMARI_MODEL_DIR") or "/content/cache/calamari") / key / resolved_rev[:12]
         try:
             print(f"[{key}] Downloading pinned ensemble to {model_dir}...", flush=True)
-            ckpts = download_pinned_ensemble(entry, model_dir)
+            cached_ckpts = download_pinned_ensemble(entry, model_dir)
+            for spec in entry["files"]:
+                name = str(spec["name"]).strip()
+                shutil.copyfile(model_dir / name, model_work_dir / name)
+            ckpts = [model_work_dir / ckpt.name for ckpt in cached_ckpts]
             print(f"[{key}] Ensuring isolated Calamari venv...", flush=True)
             predict_bin = ensure_calamari_venv(entry)
         except Exception as exc:  # noqa: BLE001

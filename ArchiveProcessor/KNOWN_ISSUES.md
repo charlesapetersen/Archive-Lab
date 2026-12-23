@@ -2,6 +2,10 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## 2026-12-23 — Coptic Calamari on reused Colab runtimes
+
+- The older checkpoint format is converted on a temporary copy for each run. A local regression reproduces the previous pilot failure and verifies the fix across two runs using the same cache. The Colab pilot remains pending. [Slice record](../execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-calamari-warm-cache.md).
+
 ## FIXED (2026-12-23) — Active Apple Vision results were missing from the benchmark
 
 - The extension sweep applied diagnostic labels from older receipts that reused the L16 and N27 stratum IDs.
