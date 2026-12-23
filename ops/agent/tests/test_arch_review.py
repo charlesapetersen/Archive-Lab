@@ -48,7 +48,8 @@ class TestArchReviewCadence(unittest.TestCase):
             "# Plan\n\n## WORK QUEUE\n\n## RECURRING\n\n"
             "- [ ] **W49.proc-arch-review-due** — Processor architecture review cadence.\n"
             "- [ ] **W46.eval-new-models-due** — New-model sweep cadence.\n"
-            "- [ ] **W52.bench-expand-hygiene-due** — Bench-expand weekly hygiene cadence.\n\n"
+            "- [ ] **W52.bench-expand-hygiene-due** — Bench-expand weekly hygiene cadence.\n"
+            "- [ ] **W52.bench-strata-efficiency-due** — Strata-freezing every-3-days efficiency audit cadence.\n\n"
             "## Daemon Report\n\n"
         )
 
@@ -150,6 +151,53 @@ class TestArchReviewCadence(unittest.TestCase):
             capture_output=True, text=True, check=True,
         )
         self.assertIn("bench-hygiene: DUE", r.stdout)
+
+    def test_strata_efficiency_triggers_after_3_days_and_rearms(self):
+        t0 = 1796227200.0
+        env0 = self._env(now=t0)
+        self.mod.done(env0, self.seed)
+        self.mod.eval_done(env0)
+        self.mod.strata_efficiency_done(env0)
+
+        env_early = self._env(now=t0 + 2.5 * 86400)
+        self.mod.upkeep(env_early)
+        self.assertFalse(self.mod.gate_ticked(env_early, self.mod.STRATA_EFFICIENCY_GATE))
+
+        env_due = self._env(now=t0 + 3.1 * 86400)
+        self.mod.upkeep(env_due)
+        self.assertTrue(self.mod.gate_ticked(env_due, self.mod.STRATA_EFFICIENCY_GATE))
+
+        rc = self.mod.main([
+            "--repo", str(self.repo),
+            "--state", str(self.state),
+            "--plan", str(self.plan),
+            "--now", str(t0 + 3.1 * 86400),
+            "strata-efficiency-done",
+        ])
+        self.assertEqual(rc, 0)
+        ok, why, _, _ = self.mod.strata_efficiency_due(self._env(now=t0 + 5.5 * 86400))
+        self.assertFalse(ok, why)
+        ok2, _, _, _ = self.mod.strata_efficiency_due(self._env(now=t0 + 6.2 * 86400))
+        self.assertTrue(ok2)
+
+    def test_strata_efficiency_cli_status_prints_state(self):
+        t0 = 1796227200.0
+        env0 = self._env(now=t0)
+        self.mod.done(env0, self.seed)
+        self.mod.eval_done(env0)
+        self.mod.strata_efficiency_done(env0)
+        r = subprocess.run(
+            [
+                "python3", str(MOD_PATH),
+                "--repo", str(self.repo),
+                "--state", str(self.state),
+                "--plan", str(self.plan),
+                "--now", str(t0 + 3.5 * 86400),
+                "status",
+            ],
+            capture_output=True, text=True, check=True,
+        )
+        self.assertIn("strata-efficiency: DUE", r.stdout)
 
     def test_clickthrough_batch_alerts_at_20_and_rearms(self):
         env = self._env(now=1796227200.0)
