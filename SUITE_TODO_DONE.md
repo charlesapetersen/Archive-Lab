@@ -25655,3 +25655,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-ancient-tang-rubbings -->
 - 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) pinned the Aberdeen register edition, counted page labels and documented the unavailable scan routes. Screened Asloan and Svabo's Faroese ballads for page alignment. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-scots-faroese.md) · §Bench
   <!-- /W52.bench-expand-strata-europe-diaspora-scots-faroese -->
+
+- 2026-12-23 · W52.bench-expand-strata-oceania-pacific (standing slice) pinned the 1875 Ridley scan and Giacon’s working edition, mapped a 12-page Yagara candidate to the State Library portal, and checked the Tongan and Western Fijian journal routes. No source cleared the ten-page reference gate. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-ridley-jps.md)
+  <!-- /W52.bench-expand-strata-oceania-pacific-ridley-jps -->
