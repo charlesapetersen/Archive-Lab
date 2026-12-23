@@ -161,10 +161,127 @@ class BenchProgressUnitTests(unittest.TestCase):
         state = bp.build_state()
         pub = bp.public_state(state)
         self.assertFalse(any(k.startswith("_") for k in pub))
+        self.assertNotIn("ai_index_hints", pub)
         self.assertEqual(len(state["tier1"]["languages"]), 39)
         self.assertEqual(state["tier2"]["top_40_total"], 40)
         self.assertIn("ArchiveOCRBench Coverage Progress", bp.format_summary(state))
         self.assertIn("Turkish", bp.format_language(state, "tr"))
+
+    def test_ai_index_hints_separate_from_build_state(self) -> None:
+        import io
+        from contextlib import redirect_stdout
+
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            plan_path, bench = self._make_fixture(root)
+            targets_path = root / "ai_index_targets.json"
+            targets_path.write_text(json.dumps({
+                "schema_version": 2,
+                "categories": {
+                    "2_degraded_microfilm": {
+                        "label": "Degraded & Microfilm Sources",
+                        "conditional": False,
+                        "target_clusters": 15,
+                        "normal_minimum": 12,
+                        "hard_floor": 10,
+                        "eligible_clusters_10plus_pages_capped_by_script": 0,
+                        "pending_clusters_10plus_pages": 2,
+                        "shortfall_to_target": 15,
+                        "shortfall_to_normal_min": 12,
+                        "shortfall_to_hard_floor": 10,
+                        "meets_difficulty_floors": False,
+                        "difficulty_pending_clusters_10plus_pages": 0,
+                        "category_status": "below_floor",
+                    },
+                    "3_tables_ledgers": {
+                        "label": "Tables & Ledgers",
+                        "conditional": True,
+                        "target_clusters": 15,
+                        "normal_minimum": 12,
+                        "hard_floor": 10,
+                        "eligible_clusters_10plus_pages_capped_by_script": 1,
+                        "pending_clusters_10plus_pages": 0,
+                        "shortfall_to_target": 14,
+                        "shortfall_to_normal_min": 11,
+                        "shortfall_to_hard_floor": 9,
+                        "meets_difficulty_floors": False,
+                        "difficulty_pending_clusters_10plus_pages": 1,
+                        "category_status": "pilot_pending",
+                    },
+                },
+            }), encoding="utf-8")
+            meta_path = root / "strata_index_meta.json"
+            meta_path.write_text(json.dumps({
+                "clusters": {
+                    "A:1": {
+                        "page_count": 12,
+                        "eligibility": {"status": "eligible"},
+                        "convention_flags": {"include_marginalia": True},
+                        "convention_flags_status": "verified",
+                        "fineweb2_pairs": ["tam_Taml", "eng_Latn"],
+                    },
+                    "A:2": {
+                        "page_count": 12,
+                        "eligibility": {"status": "eligible"},
+                        "convention_flags": {"include_marginalia": None},
+                        "convention_flags_status": "pending_audit",
+                        "fineweb2_pairs": ["mfe_Latn", "fra_Latn"],
+                    },
+                },
+            }), encoding="utf-8")
+
+            state = bp.build_state(plan_path, bench)
+            self.assertNotIn("ai_index_hints", state)
+            self.assertNotIn("ai_index_hints", bp.public_state(state))
+
+            hints = bp.load_ai_index_hints(targets_path, meta_path)
+            self.assertIsNotNone(hints)
+            assert hints is not None
+            self.assertEqual([c["category_id"] for c in hints["categories"]], ["2_degraded_microfilm", "3_tables_ledgers"])
+            pg = hints["priority_gaps"]
+            self.assertEqual(pg["marginalia_commentaries"]["flagged_clusters"], 1)
+            self.assertEqual(pg["marginalia_commentaries"]["pending_audit_clusters"], 1)
+            self.assertEqual(pg["mixed_script"]["clusters_total"], 1)
+            self.assertEqual(pg["mixed_script"]["bilingual_multi_pair_clusters"], 2)
+            self.assertEqual(pg["typed_with_handwritten_edits"]["status"], "untracked_in_sidecar")
+
+            # CLI --next --json keeps pick_next keys and adds sibling ai_index_hints
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = bp.main([
+                    "--plan", str(plan_path),
+                    "--bench-dir", str(bench),
+                    "--ai-targets", str(targets_path),
+                    "--ai-meta", str(meta_path),
+                    "--next", "tier1",
+                    "--json",
+                ])
+            self.assertEqual(rc, 0)
+            payload = json.loads(buf.getvalue())
+            self.assertEqual(payload["slot_id"], "ur-2")
+            self.assertIn("ai_index_hints", payload)
+
+            # CLI --next text mode prints JSON pick_next plus separate hints panel
+            buf2 = io.StringIO()
+            with redirect_stdout(buf2):
+                rc2 = bp.main([
+                    "--plan", str(plan_path),
+                    "--bench-dir", str(bench),
+                    "--ai-targets", str(targets_path),
+                    "--ai-meta", str(meta_path),
+                    "--next", "tier1",
+                ])
+            self.assertEqual(rc2, 0)
+            text = buf2.getvalue()
+            self.assertIn("Acquisition Hints", text)
+            self.assertIn("degraded/microfilm", text)
+            self.assertIn("Tables & Ledgers", text)
+            self.assertIn("marginalia/commentaries", text)
+            self.assertIn("typed-with-handwritten-edits", text)
+            self.assertIn("mixed-script", text)
+
+            # Missing targets file degrades cleanly
+            self.assertIsNone(bp.load_ai_index_hints(root / "missing.json", meta_path))
 
 
 if __name__ == "__main__":

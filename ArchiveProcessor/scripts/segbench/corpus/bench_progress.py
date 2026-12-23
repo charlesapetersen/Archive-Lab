@@ -29,6 +29,8 @@ from typing import Any
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[4]
 DEFAULT_PLAN = REPO_ROOT / "ArchiveOCRBench" / "data" / "bench_coverage_plan.json"
+DEFAULT_AI_TARGETS = REPO_ROOT / "ArchiveOCRBench" / "data" / "ai_index_targets.json"
+DEFAULT_AI_META = REPO_ROOT / "ArchiveOCRBench" / "data" / "strata_index_meta.json"
 DEFAULT_BENCH_DIR = REPO_ROOT / "ArchiveProcessor" / "segbench-results" / "bench-corpus"
 
 # Scripts already covered by Tier 1/2 languages (for Tier 3 "outside T1/T2" metric)
@@ -522,6 +524,207 @@ def format_language(state: dict[str, Any], query: str) -> str:
     return "\n".join(lines)
 
 
+def load_ai_index_hints(
+    targets_path: pathlib.Path = DEFAULT_AI_TARGETS,
+    meta_path: pathlib.Path = DEFAULT_AI_META,
+) -> dict[str, Any] | None:
+    """Load ArchiveOCR-Index v1.0 acquisition shortfalls separately from build_state.
+
+    Returns None when targets_path is absent so callers without sidecar metadata
+    keep working unchanged.
+    """
+    if not targets_path.exists():
+        return None
+    try:
+        targets = json.loads(targets_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(targets, dict) or not isinstance(targets.get("categories"), dict):
+        return None
+
+    categories: list[dict[str, Any]] = []
+    by_id: dict[str, dict[str, Any]] = {}
+    for cid, info in targets["categories"].items():
+        if not isinstance(info, dict):
+            continue
+        row = {
+            "category_id": cid,
+            "label": info.get("label", cid),
+            "status": info.get("category_status", "unknown"),
+            "conditional": bool(info.get("conditional", False)),
+            "capped_clusters": int(info.get("eligible_clusters_10plus_pages_capped_by_script", 0)),
+            "target_clusters": int(info.get("target_clusters", 0)),
+            "normal_minimum": int(info.get("normal_minimum", 0)),
+            "hard_floor": int(info.get("hard_floor", 0)),
+            "pending_clusters_10plus_pages": int(info.get("pending_clusters_10plus_pages", 0)),
+            "shortfall_to_target": int(info.get("shortfall_to_target", 0)),
+            "shortfall_to_normal_min": int(info.get("shortfall_to_normal_min", 0)),
+            "shortfall_to_hard_floor": int(info.get("shortfall_to_hard_floor", 0)),
+            "meets_difficulty_floors": bool(info.get("meets_difficulty_floors", False)),
+            "difficulty_pending_clusters_10plus_pages": int(
+                info.get("difficulty_pending_clusters_10plus_pages", 0)
+            ),
+        }
+        categories.append(row)
+        by_id[cid] = row
+
+    categories.sort(
+        key=lambda r: (
+            -r["shortfall_to_hard_floor"],
+            -r["shortfall_to_normal_min"],
+            -r["shortfall_to_target"],
+            r["category_id"],
+        )
+    )
+
+    marginalia_flagged = 0
+    marginalia_pending = 0
+    mixed_script_total = 0
+    mixed_script_10p_eligible = 0
+    bilingual_multi_pair_total = 0
+    meta_loaded = False
+    if meta_path.exists():
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            meta = None
+        if isinstance(meta, dict) and isinstance(meta.get("clusters"), dict):
+            meta_loaded = True
+            for cl in meta["clusters"].values():
+                if not isinstance(cl, dict):
+                    continue
+                flags = cl.get("convention_flags") or {}
+                if flags.get("include_marginalia") is True:
+                    marginalia_flagged += 1
+                if cl.get("convention_flags_status") == "pending_audit":
+                    marginalia_pending += 1
+                pairs = cl.get("fineweb2_pairs") or []
+                if isinstance(pairs, list):
+                    if len(pairs) > 1:
+                        bilingual_multi_pair_total += 1
+                    scripts = {
+                        str(p).rsplit("_", 1)[-1]
+                        for p in pairs
+                        if isinstance(p, str) and "_" in p
+                    }
+                    if len(scripts) > 1:
+                        mixed_script_total += 1
+                        elig = cl.get("eligibility") or {}
+                        if elig.get("status") == "eligible" and int(cl.get("page_count") or 0) >= 10:
+                            mixed_script_10p_eligible += 1
+
+    deg = by_id.get("2_degraded_microfilm")
+    tbl = by_id.get("3_tables_ledgers")
+    priority_gaps = {
+        "degraded_microfilm": {
+            "status": deg["status"] if deg else "missing",
+            "capped_clusters": deg["capped_clusters"] if deg else 0,
+            "target_clusters": deg["target_clusters"] if deg else 0,
+            "shortfall_to_hard_floor": deg["shortfall_to_hard_floor"] if deg else None,
+            "shortfall_to_normal_min": deg["shortfall_to_normal_min"] if deg else None,
+            "shortfall_to_target": deg["shortfall_to_target"] if deg else None,
+            "pending_clusters_10plus_pages": deg["pending_clusters_10plus_pages"] if deg else 0,
+        },
+        "tables_ledgers": {
+            "status": tbl["status"] if tbl else "missing",
+            "capped_clusters": tbl["capped_clusters"] if tbl else 0,
+            "target_clusters": tbl["target_clusters"] if tbl else 0,
+            "shortfall_to_hard_floor": tbl["shortfall_to_hard_floor"] if tbl else None,
+            "shortfall_to_normal_min": tbl["shortfall_to_normal_min"] if tbl else None,
+            "shortfall_to_target": tbl["shortfall_to_target"] if tbl else None,
+            "pending_clusters_10plus_pages": tbl["pending_clusters_10plus_pages"] if tbl else 0,
+        },
+        "marginalia_commentaries": {
+            "status": (
+                "sidecar_missing"
+                if not meta_loaded
+                else ("pending_audit" if marginalia_pending > 0 and marginalia_flagged == 0 else "tracked")
+            ),
+            "flagged_clusters": marginalia_flagged if meta_loaded else None,
+            "pending_audit_clusters": marginalia_pending if meta_loaded else None,
+        },
+        "typed_with_handwritten_edits": {
+            "status": "untracked_in_sidecar",
+            "tagged_clusters": None,
+            "note": "No dedicated sidecar field yet in strata_index_meta.json.",
+        },
+        "mixed_script": {
+            "status": "sidecar_missing" if not meta_loaded else "tracked",
+            "clusters_total": mixed_script_total if meta_loaded else None,
+            "eligible_10plus_pages": mixed_script_10p_eligible if meta_loaded else None,
+            "bilingual_multi_pair_clusters": bilingual_multi_pair_total if meta_loaded else None,
+        },
+    }
+
+    return {
+        "schema_version": targets.get("schema_version"),
+        "source": str(targets_path.name),
+        "meta_source": str(meta_path.name) if meta_loaded else None,
+        "categories": categories,
+        "priority_gaps": priority_gaps,
+    }
+
+
+def format_ai_index_hints(hints: dict[str, Any]) -> str:
+    """Format ArchiveOCR-Index v1.0 acquisition hints as a separate text block."""
+    lines = [
+        "ArchiveOCR-Index v1.0 Acquisition Hints (separate from build_state / public site):",
+    ]
+    for c in hints.get("categories", []):
+        sf = (
+            f"shortfall target={c['shortfall_to_target']}"
+            f" min={c['shortfall_to_normal_min']}"
+            f" floor={c['shortfall_to_hard_floor']}"
+        )
+        pending = f" pending_10p={c['pending_clusters_10plus_pages']}" if c["pending_clusters_10plus_pages"] else ""
+        diff = ""
+        if not c["meets_difficulty_floors"] and c["difficulty_pending_clusters_10plus_pages"]:
+            diff = f" diff_pending={c['difficulty_pending_clusters_10plus_pages']}"
+        lines.append(
+            f"  [{c['status']:16s}] {c['label']}: "
+            f"{c['capped_clusters']}/{c['target_clusters']} capped-10p "
+            f"({sf}{pending}{diff})"
+        )
+
+    pg = hints.get("priority_gaps", {})
+    lines.append("  Priority coverage gaps:")
+    deg = pg.get("degraded_microfilm", {})
+    lines.append(
+        f"    - degraded/microfilm: {deg.get('status')} "
+        f"({deg.get('capped_clusters', 0)}/{deg.get('target_clusters', 0)} capped-10p, "
+        f"shortfall floor={deg.get('shortfall_to_hard_floor')}, "
+        f"pending_10p={deg.get('pending_clusters_10plus_pages', 0)})"
+    )
+    tbl = pg.get("tables_ledgers", {})
+    lines.append(
+        f"    - Tables & Ledgers: {tbl.get('status')} "
+        f"({tbl.get('capped_clusters', 0)}/{tbl.get('target_clusters', 0)} capped-10p, "
+        f"shortfall floor={tbl.get('shortfall_to_hard_floor')})"
+    )
+    marg = pg.get("marginalia_commentaries", {})
+    if marg.get("status") == "sidecar_missing":
+        lines.append("    - marginalia/commentaries: sidecar_missing")
+    else:
+        lines.append(
+            f"    - marginalia/commentaries: {marg.get('status')} "
+            f"(flagged={marg.get('flagged_clusters')}, pending_audit={marg.get('pending_audit_clusters')})"
+        )
+    typed = pg.get("typed_with_handwritten_edits", {})
+    lines.append(
+        f"    - typed-with-handwritten-edits: {typed.get('status')} ({typed.get('note', '')})"
+    )
+    mx = pg.get("mixed_script", {})
+    if mx.get("status") == "sidecar_missing":
+        lines.append("    - mixed-script: sidecar_missing")
+    else:
+        lines.append(
+            f"    - mixed-script: {mx.get('clusters_total')} clusters "
+            f"({mx.get('eligible_10plus_pages')} eligible-10p; "
+            f"{mx.get('bilingual_multi_pair_clusters')} bilingual multi-pair total)"
+        )
+    return "\n".join(lines)
+
+
 def public_state(state: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in state.items() if not k.startswith("_")}
 
@@ -530,6 +733,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=pathlib.Path, default=DEFAULT_PLAN)
     parser.add_argument("--bench-dir", type=pathlib.Path, default=DEFAULT_BENCH_DIR)
+    parser.add_argument("--ai-targets", type=pathlib.Path, default=DEFAULT_AI_TARGETS)
+    parser.add_argument("--ai-meta", type=pathlib.Path, default=DEFAULT_AI_META)
     parser.add_argument("--summary", action="store_true")
     parser.add_argument("--language", type=str)
     parser.add_argument("--next", dest="next_tier", choices=["tier1", "tier2", "tier3"])
@@ -555,10 +760,17 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.next_tier:
         nxt = pick_next(state, args.next_tier)
+        hints = load_ai_index_hints(args.ai_targets, args.ai_meta)
         if args.json:
-            print(json.dumps(nxt, indent=2, ensure_ascii=False))
+            payload = dict(nxt)
+            if hints is not None:
+                payload["ai_index_hints"] = hints
+            print(json.dumps(payload, indent=2, ensure_ascii=False))
         else:
             print(json.dumps(nxt, indent=2, ensure_ascii=False))
+            if hints is not None:
+                print()
+                print(format_ai_index_hints(hints))
         return 0
 
     if args.next_cloud_eow:
