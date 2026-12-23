@@ -97,10 +97,11 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 
 ## Tier 3 — Smaller & Very Small World Languages (Global Breadth)
 
-- **Active Tier 3 strata:** 47
-- **Unique languages:** 39
+- **Active Tier 3 strata:** 48
+- **Unique languages:** 40
 - **Distinct countries/territories:** 25
-- **Distinct scripts:** Arab, Bali, Cher, Latn, Newa
+- **Distinct scripts:** Arab, Bali, Beng, Cher, Latn, Newa
+- **Assamese:** N167, 30 pages of a 1905 printed prose reader.
 - **Sundanese:** L127, 30 pages of a 1930 Latin-script printed almanac.
 - **Breton:** N150, 23 pages of validated nineteenth-century regional prose print.
 - **Venetian:** N165, 25 pages of validated Venetian and Veronese verse print, 1866–1905.

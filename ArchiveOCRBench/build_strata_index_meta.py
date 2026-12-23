@@ -182,6 +182,7 @@ RAW_LANG_TO_FINEWEB2: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("Slovak", "Latn"): [("slk", "Latn")],
     ("Slovenian", "Latn"): [("slv", "Latn")],
     ("Spanish", "Latin"): [("spa", "Latn")],
+    ("Assamese", "Beng"): [("asm", "Beng")],
     ("Spanish", "Latn"): [("spa", "Latn")],
     ("Spanish (19th-century Colombian)", "Latn"): [("spa", "Latn")],
     ("St. Lawrence Island Yupik", "Latn"): [("ess", "Latn")],

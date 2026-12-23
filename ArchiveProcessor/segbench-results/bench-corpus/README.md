@@ -4859,6 +4859,14 @@ returned text on all 30 pages and scored 96.07% mean normalized edit
 similarity.
 [Score and measurement card](ext-l127-gpt-6.2-sol.md) · [Source review and reconstruction](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-l127-volksalmanak-soenda.md).
 
+### N167 · Assamese prose print
+
+Thirty full scans from a 1905 Assamese examination reader published at
+Guwahati, paired with level-4 Assamese Wikisource references: the first
+Assamese stratum. The page images and reference text are stored privately.
+It has not been scored yet.
+[Source review and reconstruction](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-n167-assamese-reader.md).
+
 ### N160 · Kazakh Cyrillic verse print
 
 Thirty pages of *Aqbope* (Almaty, 1945) paired with level-4 multilingual

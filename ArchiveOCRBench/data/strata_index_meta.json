@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 282,
-    "tier1_strata": 231,
-    "clusters_total": 1005,
-    "pages_total": 8128,
+    "strata_total": 283,
+    "tier1_strata": 232,
+    "clusters_total": 1006,
+    "pages_total": 8158,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -54,20 +54,20 @@
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 134,
       "5_pre_modern_paleography": 367,
-      "6_underrepresented_languages_scripts": 118,
+      "6_underrepresented_languages_scripts": 119,
       "excluded_atlas_only": 152,
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
-      "eligible": 769,
+      "eligible": 770,
       "excluded": 152,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 1005
+      "pending_audit": 1006
     },
     "by_difficulty_rating": {
-      "pending": 1005
+      "pending": 1006
     }
   },
   "strata": {
@@ -2342,6 +2342,15 @@
       "source_cluster_ids": [
         "N165:berto-barbarani-giulieta-e-romeo-bd2c5b",
         "N165:francesco-dall-ongaro-alghe-della-aabec5"
+      ]
+    },
+    "N167": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N167:assamese-reader-1905"
       ]
     },
     "N20": {
@@ -22835,6 +22844,37 @@
       "lang_script_family": "vec_Latn",
       "fineweb2_pairs": [
         "vec_Latn"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N167:assamese-reader-1905": {
+      "source_cluster_id": "N167:assamese-reader-1905",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (asm_Beng)."
+      },
+      "stratum": "N167",
+      "gt_tier": "Tier 1",
+      "page_count": 30,
+      "script_family": "Beng",
+      "lang_script_family": "asm_Beng",
+      "fineweb2_pairs": [
+        "asm_Beng"
       ],
       "fineweb2_below_100m": true
     },
