@@ -3644,6 +3644,9 @@ def main():
         )
         if row[1] == "44"
     ]
+    built["note_link_fresh_endnotes"] = table_after(
+        (RESULTS / "note-link-def-and-router.md").read_text(), "## Completed fresh-book comparisons"
+    )
     vision_gap_placement = RESULTS / "place-print-vision-hybrid.json"
     if vision_gap_placement.exists():
         built["vision_gap_placement"] = json.loads(vision_gap_placement.read_text())["summary"]

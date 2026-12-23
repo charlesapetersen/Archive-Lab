@@ -422,6 +422,12 @@ footer p { font-size: 13px; }
       <div class="tbl"><table><thead><tr><th scope="col">Reader</th><th scope="col">Raw labels / 95</th><th scope="col">Grounded starts / 95</th><th scope="col">Exact links / 95</th><th scope="col">Wrong / emitted</th><th scope="col">Worker peak GB</th><th scope="col">Inference seconds</th></tr></thead><tbody id="note-link-mac-reader-rows"></tbody></table></div>
       <p class="note">A grounded start requires the right label on the right first line. Peak memory covers the reader worker. <a href="../../ArchiveProcessor/segbench-results/note-link-6plus1-eval.md">Gate verdict and measurement card</a></p>
     </div>
+    <div id="note-link-fresh-endnotes" hidden>
+      <h3>Numbered endnote links on fresh books</h3>
+      <div class="tbl"><table><thead><tr><th scope="col">Work</th><th scope="col">Prepared pages</th><th scope="col">Reference links</th><th scope="col">Pinned Vision exact</th><th scope="col">Fixed Vision exact</th><th scope="col">Target-gated exact</th><th scope="col">Whole-book exact</th><th scope="col">Target-gated pages with tiles</th><th scope="col">Whole-book pages with tiles</th><th scope="col">Target-gated tiles</th><th scope="col">Whole-book tiles</th></tr></thead><tbody id="note-link-fresh-endnote-rows"></tbody></table></div>
+      <p class="note" id="note-link-fresh-endnote-count"></p>
+      <p class="note">An exact link lands on the corresponding Notes entry. The control has no reference links and produced zero links in all four arms. <a href="../../ArchiveProcessor/segbench-results/note-link-def-and-router.md">Results and measurement card</a></p>
+    </div>
   </section>
   <section class="panel" id="note-link-vlm-pilot" aria-labelledby="note-link-vlm-title" hidden>
     <div class="head"><h2 id="note-link-vlm-title">Finding printed note references from page images</h2><span class="meta">81 development pages · 5 works · 144 reference markers</span></div>
@@ -1773,6 +1779,22 @@ for (const [name, , raw, grounded, , exact, wrong, peak, seconds] of DATA.note_l
   reader.textContent = name;
   row.append(reader);
   for (const value of [raw, grounded, exact, wrong, peak, seconds]) row.insertCell().textContent = value;
+}
+
+const freshEndnotes = DATA.note_link_fresh_endnotes;
+if (freshEndnotes?.length) {
+  const rows = document.getElementById('note-link-fresh-endnote-rows');
+  for (const [work, ...values] of freshEndnotes) {
+    const row = rows.insertRow();
+    const label = document.createElement('th');
+    label.scope = 'row';
+    label.textContent = work;
+    row.append(label);
+    for (const value of values) row.insertCell().textContent = value;
+  }
+  document.getElementById('note-link-fresh-endnote-count').textContent =
+    `${freshEndnotes.length} of 7 completed book comparisons`;
+  document.getElementById('note-link-fresh-endnotes').hidden = false;
 }
 
 const noteLinkPilot = DATA.note_link_vlm_pilot;

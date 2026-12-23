@@ -19,12 +19,12 @@ or VLM inference. The prepared PDFs have 1,745 pages, all with Vision evidence. 
 passed the duplicate Notes scan check. All seven blind references are frozen. The six endnote books
 carry 105 reference links.
 
-| No-notes control arm | Routed pages | VLM tiles | Inference (s) | Benchmark elapsed (s) | Links emitted on all 43 pages |
-|---|---:|---:|---:|---:|---:|
-| Pinned Vision | — | — | — | 49.63 | 0 |
-| Fixed Vision | — | — | — | 49.99 | 0 |
-| Target-gated VLM | 0 | 0 | 0 | 51.61 | 0 |
-| Whole-book VLM | 43 | 496 | 447.05 | 565.90 | 0 |
+| No-notes control arm | Selected pages | Pages with tiles | VLM tiles | Inference (s) | Benchmark elapsed (s) | Links emitted on all 43 pages |
+|---|---:|---:|---:|---:|---:|---:|
+| Pinned Vision | — | — | — | — | 49.63 | 0 |
+| Fixed Vision | — | — | — | — | 49.99 | 0 |
+| Target-gated VLM | 0 | 0 | 0 | 0 | 51.61 | 0 |
+| Whole-book VLM | 43 | 43 | 496 | 447.05 | 565.90 | 0 |
 
 The older heuristic selector would have routed 18 pages on this control. The whole-book model process
 peaked at 4.78 GB. Benchmark elapsed includes shared PDF preparation and Vision capture, and the VLM
@@ -38,19 +38,32 @@ recall from 7/16 to 16/16. All four arms emitted zero links across the book, wit
 links, zero duplicates, and zero earlier exact links lost. The cause of the gap between marker detection
 and linking is unresolved.
 
-| Arm | Routed pages | VLM tiles | Inference (min) | Benchmark elapsed (min) | Model process peak (GB) |
-|---|---:|---:|---:|---:|---:|
-| Pinned Vision | — | — | — | 0.91 | — |
-| Fixed Vision | — | — | — | 0.98 | — |
-| Target-gated VLM | 151 | 2,283 | 42.27 | 44.49 | 4.85 |
-| Whole-book VLM | 168 | 2,523 | 46.35 | 48.71 | 4.85 |
+| Arm | Selected pages | Pages with tiles | VLM tiles | Inference (min) | Benchmark elapsed (min) | Model process peak (GB) |
+|---|---:|---:|---:|---:|---:|---:|
+| Pinned Vision | — | — | — | — | 0.91 | — |
+| Fixed Vision | — | — | — | — | 0.98 | — |
+| Target-gated VLM | 151 | 148 | 2,283 | 42.27 | 44.49 | 4.85 |
+| Whole-book VLM | 168 | 165 | 2,523 | 46.35 | 48.71 | 4.85 |
 
 Gating saved 240 tiles (9.5%) and 4.07 inference minutes on this book. Both completed books' rows match
 the prepared PDFs, captured evidence, frozen references, model configuration, binaries and replay
 fingerprints. Five endnote books still need complete replays.
 
+Both rows used the scripts at the parent of `82290a383`. That commit added tile reply reuse and
+changed the arm order while keeping the routing, decoding settings and scorer. Their elapsed times
+were measured directly. For later rows with reused tiles, reconstructed elapsed includes time from
+the original tile inference. An arm with only cached tiles reports no live inference peak. A
+partially cached arm can include allocation peaks from earlier inference.
+
 This book holds 16 of the panel's 105 reference links. With none of them linked, the pooled result cannot
 exceed 89 of 105 (84.8%), so the 90% exact-link bar is already out of reach on this panel.
+
+## Completed fresh-book comparisons
+
+| Work | Prepared pages | References | Pinned Vision exact | Fixed Vision exact | Target-gated exact | Whole-book exact | Target-gated pages with tiles | Whole-book pages with tiles | Target-gated tiles | Whole-book tiles |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Split-spread endnote book 2 | 168 | 16 | 0 | 0 | 0 | 0 | 148 | 165 | 2,283 | 2,523 |
+| No-notes control | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 43 | 0 | 496 |
 
 ## What changed in the matcher
 
