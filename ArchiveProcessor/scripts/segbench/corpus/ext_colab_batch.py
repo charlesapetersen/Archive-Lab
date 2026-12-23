@@ -131,6 +131,15 @@ SPECIALIST_PILOT_HOLDS: dict[tuple[str, str], str] = {
 }
 
 
+# Holds documented in the L124 and N162 benchmark slice records.
+COLAB_SOURCE_HOLDS = {
+    'L124': 'Nyingarn access conditions require local processing until cloud permission is established',
+}
+COLAB_EXPOSURE_HOLDS = {
+    ('N162', 'qari-ocr-v03-2b'): 'Qari training exposure to the edition and Geniza text mirrors needs review',
+}
+
+
 def _canonical_candidate_key(key: str) -> str:
     return SPECIALIST_KEY_ALIASES.get(key, key)
 
@@ -206,6 +215,9 @@ def jsonl(path: Path, rows: list[dict]) -> None:
 
 def build(args: argparse.Namespace) -> int:
     strata = [s.strip() for s in args.strata.split(',') if s.strip()]
+    for stratum in strata:
+        if stratum in COLAB_SOURCE_HOLDS:
+            raise SystemExit(f'{stratum}: {COLAB_SOURCE_HOLDS[stratum]}')
     work = Path(args.work or CACHE / f'W52.bench-lang-script-expand-{args.name}')
     if (work / MANIFEST.name).resolve() == MANIFEST.resolve():
         raise SystemExit(f'--work cannot resolve to the canonical manifest directory ({MANIFEST.parent})')
@@ -223,6 +235,17 @@ def build(args: argparse.Namespace) -> int:
     for r in rows:
         if not (r['licence'] and r['contamination'] and r['convention']) or r['publish_image'] is not False:
             raise SystemExit(f"{slug(r)}: frozen row lacks licence/contamination/convention or allows publication")
+
+    candidate_bytes = Path(args.candidates).read_bytes()
+    cands = json.loads(candidate_bytes)
+    if not isinstance(cands, list) or not cands:
+        raise SystemExit('candidates must be a non-empty list')
+    for stratum in strata:
+        for candidate in cands:
+            key = _canonical_candidate_key(candidate['key'])
+            hold = COLAB_EXPOSURE_HOLDS.get((stratum, key))
+            if hold:
+                raise SystemExit(f'{stratum} / {key}: {hold}')
 
     dirs = default_search() + [Path(d) for d in args.search] if args.search else default_search()
     names = index_names(dirs, {r['page_id'] for r in rows} | {slug(r) for r in rows})
@@ -244,10 +267,7 @@ def build(args: argparse.Namespace) -> int:
     if len(pilot) != 3 or len({p['id'] for p in pilot}) != 3:
         raise SystemExit('give exactly three distinct --pilot STRATUM:RANK pages')
 
-    cands = json.loads(Path(args.candidates).read_text())
-    if not isinstance(cands, list) or not cands:
-        raise SystemExit('candidates must be a non-empty list')
-    shutil.copyfile(args.candidates, source / 'candidates.json')
+    (source / 'candidates.json').write_bytes(candidate_bytes)
     pack_type = getattr(args, 'pack_type', 'vllm-ocr-ext') or 'vllm-ocr-ext'
     (source / 'pack-type.json').write_text(json.dumps({'pack_type': pack_type}) + '\n', encoding='utf-8')
     ext_runners = {
@@ -479,12 +499,15 @@ def compute_plan(
 
     items: list[dict] = []
     pilot_holds_active: list[str] = []
+    exposure_holds_active: list[str] = []
     core_keys = {k for k, _ in CORE_COLAB_READERS}
     # Rotate GPU slots across 0-, 1-, and 2-core strata so L4, T4-hm, and T4-std drain in parallel.
     zero_idx = 0
     one_idx = 0
     two_idx = 0
     for s in sorted(strata_meta):
+        if s in COLAB_SOURCE_HOLDS:
+            continue
         meta = strata_meta[s]
         n_local = len(cov[s]['all_local'])
         scored_core = cov[s]['core'] & core_keys
@@ -518,6 +541,8 @@ def compute_plan(
             spec_reader, spec_gpu = spec
             if (s, spec_reader) in SPECIALIST_PILOT_HOLDS:
                 pilot_holds_active.append(f'{s}:{spec_reader}')
+            elif (s, spec_reader) in COLAB_EXPOSURE_HOLDS:
+                exposure_holds_active.append(f'{s}:{spec_reader}')
             elif (s, spec_reader) not in inflight and not _is_specialist_excluded(spec_reader, meta['contamination']):
                 items.append({
                     'rank': RANK_SPECIALIST,
@@ -592,6 +617,8 @@ def compute_plan(
     items.sort(key=sort_key)
     summary['pilot_holds'] = len(pilot_holds_active)
     summary['pilot_hold_pairs'] = pilot_holds_active
+    summary['source_hold_strata'] = sorted(COLAB_SOURCE_HOLDS.keys() & strata_meta.keys())
+    summary['exposure_hold_pairs'] = exposure_holds_active
     return summary, items
 
 
@@ -1166,6 +1193,11 @@ def plan(args: argparse.Namespace) -> int:
         f"2-local: {summary['two_local']}, 3+: {summary['three_plus_local']}, "
         f"specialists: {summary['with_specialist']})"
     )
+    for stratum in summary['source_hold_strata']:
+        print(f'Colab source hold for {stratum}: {COLAB_SOURCE_HOLDS[stratum]}')
+    for pair in summary['exposure_hold_pairs']:
+        stratum, key = pair.split(':', 1)
+        print(f'Colab exposure hold for {pair}: {COLAB_EXPOSURE_HOLDS[stratum, key]}')
     if summary.get('pilot_holds'):
         print(f"Pilot holds (excluded from plan): {', '.join(summary.get('pilot_hold_pairs') or [])}")
     if batches is not None:

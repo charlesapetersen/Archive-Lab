@@ -39,6 +39,45 @@ class ExtColabBatchPlanTests(unittest.TestCase):
             [('N75', 'ovisocr3', ecb.RANK_TWO_LOCAL)],
         )
 
+    def test_existing_colab_holds_preserve_coverage_and_other_readers(self):
+        rows = [
+            {'stratum': 'L124', 'script': 'Latn'},
+            {'stratum': 'N162', 'script': 'Arab'},
+            {'stratum': 'N161', 'script': 'Arab'},
+        ]
+        summary, jobs = ecb.compute_plan(rows, [], set())
+
+        self.assertEqual(summary['active_strata'], 3)
+        self.assertEqual(summary['source_hold_strata'], ['L124'])
+        self.assertEqual(summary['exposure_hold_pairs'], ['N162:qari-ocr-v03-2b'])
+        self.assertFalse(any(job['stratum'] == 'L124' for job in jobs))
+        self.assertTrue(any(job['stratum'] == 'N162' and job['rank'] == ecb.RANK_ZERO_LOCAL for job in jobs))
+        self.assertEqual(
+            [job['stratum'] for job in jobs if job['reader'] == 'qari-ocr-v03-2b'],
+            ['N161'],
+        )
+
+    def test_build_rejects_held_selections_before_staging(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / 'manifest-ext-v1.jsonl'
+            manifest.write_text(json.dumps({
+                'stratum': 'N162', 'source': 'fixture', 'page_id': '1',
+                'publish_image': False, 'licence': 'fixture', 'contamination': 'fixture',
+                'convention': 'fixture',
+            }) + '\n')
+            candidates = root / 'candidates.json'
+            candidates.write_text(json.dumps([{'key': 'qari-ocr-v03-2b'}]))
+            work = root / 'work'
+            args = argparse.Namespace(strata='N162', work=str(work), candidates=str(candidates))
+            with patch.object(ecb, 'MANIFEST', manifest):
+                with self.assertRaisesRegex(SystemExit, 'N162 / qari-ocr-v03-2b'):
+                    ecb.build(args)
+                args.strata = 'N162,L124'
+                with self.assertRaisesRegex(SystemExit, 'L124: Nyingarn'):
+                    ecb.build(args)
+            self.assertFalse(work.exists())
+
     def test_queued_specialists_use_candidate_keys(self):
         manifest = [{'stratum': 'N8', 'script': 'Arab'}, {'stratum': 'N11', 'script': 'Beng'}]
         batch_dir = Path(ecb.__file__).parent / 'ext-batches'
