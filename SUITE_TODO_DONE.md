@@ -25438,3 +25438,8 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   **Rejected, do not re-acquire:** Europeana German newspapers (raw FineReader), SBB eynollah (machine OCR), EPARCHOS (in CHURRO-DS), Jing bao April 1939 (21 passage matches; N136 stays unused), McGill marginalia (line crops only), NDL pdmocr vertical (at most 8 pages per title), REID Bengali (3 pages per title).
   **Bench cache** (`W52.bench-index-gap-fill/`): moved to the Trash the re-downloadable public archives (`downloads/`, `downloads-batch2/`, `dd-tibetan/`, `reid2019/`) and the frozen or superseded staging (`n126-`, `n127-`, `n128-`, `greek-`, `sengo-`, `stow-`, `n145-stage`, `n145-overlay`, `N145-superseded-archive`). Kept: draft builders, screening samples, audit logs, `ecpo-jingbao/`, `downloads-batch3/`, `19861912-urdu/` and the small source metadata, for the follow-up and `I10`.
   <!-- /W52.bench-index-gap-fill -->
+
+- [x] **W52.bench-gt-review-evidence-gap-2 — Record extension review evidence for L111 [XS]** · §Benchmarks — SHIPPED 2026-12-23 (this commit)
+  `gt_review.json` now records L111's evidence from the pinned Smithsonian Transcription Center export (PDF SHA-256
+  checked against the manifest); truth unchanged. No cache scratch was made.
+  <!-- /W52.bench-gt-review-evidence-gap-2 -->
