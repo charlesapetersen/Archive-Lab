@@ -25530,3 +25530,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   EMEM's 78.9–90.1% on 160 print pages remains visible with unknown edition overlap. The ledger also qualifies its Indic parent and labels related-model comparisons. CHURRO's L73 comparison now uses Paddle at 68.06% on the same 34 pages.
   Setup filters similar-material suggestions using explicit print, handwriting and typescript. Mixed and unspecified material retain broad suggestions, and readers remain available manually. Verified the Debug build, settings smoke, 16 focused unit tests, 42 bench tests, the generated appendix and map, and three Tart Setup tests including the Kannada example. No bench scratch inputs or paid calls.
   <!-- /W46.p27-advisor-material-evidence -->
+
+- 2026-12-23 · **W52.bench-expand-strata-ancient** (standing slice) froze N148, ten seventh- to ninth-century Old Turkic stone inscriptions from Mongolia. The CHURRO-DS audit and both private copy checks passed. Reader scores are pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-tbyk.md). $0.
+  <!-- /W52.bench-expand-strata-ancient-n148 -->

@@ -262,6 +262,7 @@
     "table_scorer.py": "e4bd671488082b785593f9357ff31eaebbbfcc1dbfcde259d7ac55737ada16df",
     "tables_pilot.py": "a352722e07b45186db6ce1539a30e43ba3aa71658af4f13cc64aa5c1711a8f92",
     "tables_scaleup.py": "750e70c8b9f26fdd96df3e9781dfa9a1f84a9430379f90ede253a16198f4b610",
+    "tbyk_old_turkic_stone.py": "238297591ded46e60579d96cbe95e44e10aae5a05ba9727f1d19402a455ecddd",
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
@@ -1726,6 +1727,15 @@
       "publisher_work": "https://arxiv.org/html/2501.08442v1",
       "review_evidence": "The publisher's methodology states that one person annotated each page and a different person reviewed it. The adapter copies the unsimplified ALTO text export of the pinned revision unchanged.",
       "sha256": "aca80b8a15bb42bed7664081af6eaaa78d922f2e851ca0451ce115132cc8cec5",
+      "url_field": "reference_url"
+    },
+    "N148": {
+      "gt_origin": "external-human-verified",
+      "host": "turkicacademy.org",
+      "publisher": "Turkic Academy, Napil Bazylkhan and Nurdin Useev",
+      "publisher_work": "https://turkicacademy.org/izdaniya/kniga/turk-bitig-yazitlari-katalogu-i-cilt-i-bolum",
+      "review_evidence": "Named scholarly original-script edition and photographs in Türk Bitig Yazıtları Katalogu I/1, ed. Şahin Mustafayev (2025). Link each entry to the publisher PDF image object. Use the pinned Belgü mapping of that edition’s TurikBitik font keys with unambiguous values in Unicode Old Turkic. Match the published line count, remove editorial supplements, lacuna marks and punctuation deterministically, and retain the catalogue line order. One photograph of each catalogue artifact, with the close-up isolated in TB-29.",
+      "sha256": "680a74147c05ea582ca15acb3eb844920334dab30078715ef514582f85d37c73",
       "url_field": "reference_url"
     },
     "N15": {
