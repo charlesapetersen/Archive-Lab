@@ -25523,3 +25523,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W46.p27-gemini-effort-evidence -->
 - [x] **W52.bench-expand-depth-20261223-l117-freeze — Freeze 20 pages of early Venetian Italian print** · §Bench expansion · SHIPPED 2026-12-23. L117 covers pages 15–34 of a 1600 dance treatise with twice-proofread original-script reference text. Corpus audit, private backup checks, manifest, public-map and index sidecar validation passed. The standing item stays open. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l117-caroso.md)
   <!-- /W52.bench-expand-depth-20261223-l117-freeze -->
+
+- [x] **W52.bench-expand-depth-20261223-l117-sol — Score early Venetian print with GPT-6.2 Sol** · §Bench expansion · SHIPPED 2026-12-23. Text on 20/20 pages, mean edit similarity 98.19%, mean word F1 92.71%, $0 in paid API spend. Two offline scoring passes produced identical results. [Measurement card](ArchiveProcessor/segbench-results/bench-corpus/ext-l117-gpt-6.2-sol.md)
+  <!-- /W52.bench-expand-depth-20261223-l117-sol -->
