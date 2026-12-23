@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "plan": "execution-plans/archiveocr-index-v1-plan.md",
+  "authorization": "OWNER_AUTHORIZATIONS.md (2026-12-22)",
+  "shared_hard_stop_usd": 50.0,
+  "item_caps_usd": {
+    "W52.bench-index-dev-parity": 5.0,
+    "W52.bench-index-eval-final": 40.0
+  },
+  "total_estimate_usd": 2.235341,
+  "total_gateway_cost_usd": 0.921803,
+  "total_charged_usd": 2.235341,
+  "remaining_shared_usd": 47.764659,
+  "updated_at": "2026-12-23T07:51:54.850321+00:00",
+  "entries": [
+    {
+      "item": "W52.bench-index-dev-parity",
+      "date": "2026-12-22",
+      "route": "Stanford AI API Gateway (December PTA)",
+      "calls": 151,
+      "gateway_cost_calls": 151,
+      "estimate_usd": 2.235341,
+      "gateway_cost_usd": 0.921803,
+      "charged_usd": 2.235341,
+      "by_arm": {
+        "n8_s55_legacy": {
+          "calls": 37,
+          "estimate_usd": 0.93354,
+          "gateway_calls": 37,
+          "gateway_cost_usd": 0.31118,
+          "charged_usd": 0.93354,
+          "truncated_length": 0
+        },
+        "n8_s55_canonical": {
+          "calls": 37,
+          "estimate_usd": 1.036767,
+          "gateway_calls": 37,
+          "gateway_cost_usd": 0.345589,
+          "charged_usd": 1.036767,
+          "truncated_length": 0
+        },
+        "n8_gemini37_canonical": {
+          "calls": 37,
+          "estimate_usd": 0.126424,
+          "gateway_calls": 37,
+          "gateway_cost_usd": 0.126424,
+          "charged_usd": 0.126424,
+          "truncated_length": 0
+        },
+        "n10_gemini37_canonical": {
+          "calls": 40,
+          "estimate_usd": 0.13861,
+          "gateway_calls": 40,
+          "gateway_cost_usd": 0.13861,
+          "charged_usd": 0.13861,
+          "truncated_length": 0
+        }
+      }
+    }
+  ]
+}

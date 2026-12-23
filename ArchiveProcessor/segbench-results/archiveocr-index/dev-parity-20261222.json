@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "item": "W52.bench-index-dev-parity",
+  "generated_at": "2026-12-23T07:51:54.850844+00:00",
+  "prompt_contract_version": "archiveocr-index-prompt-v1",
+  "hand_checked_convention_flags": {
+    "N8:yek-kalameh": {
+      "include_running_heads": false,
+      "include_folios": true,
+      "include_marginalia": false,
+      "include_footnotes": false,
+      "join_line_wrap_hyphens": false,
+      "expand_abbreviations": false,
+      "include_deletions": false
+    },
+    "N8:vaqaye": {
+      "include_running_heads": true,
+      "include_folios": false,
+      "include_marginalia": false,
+      "include_footnotes": false,
+      "join_line_wrap_hyphens": false,
+      "expand_abbreviations": false,
+      "include_deletions": false
+    },
+    "N8:sharaf": {
+      "include_running_heads": false,
+      "include_folios": false,
+      "include_marginalia": false,
+      "include_footnotes": false,
+      "join_line_wrap_hyphens": false,
+      "expand_abbreviations": false,
+      "include_deletions": false
+    },
+    "N8:firman": {
+      "include_running_heads": false,
+      "include_folios": false,
+      "include_marginalia": false,
+      "include_footnotes": false,
+      "join_line_wrap_hyphens": false,
+      "expand_abbreviations": false,
+      "include_deletions": false
+    },
+    "N10:duti": {
+      "include_running_heads": false,
+      "include_folios": false,
+      "include_marginalia": false,
+      "include_footnotes": false,
+      "join_line_wrap_hyphens": false,
+      "expand_abbreviations": false,
+      "include_deletions": false
+    }
+  },
+  "cluster_meta_notes": {
+    "N8:yek-kalameh": "18/18 GT files begin with parenthesized Persian folio number, e.g. (۲)–(۲۸).",
+    "N8:vaqaye": "14/15 GT files begin with issue header line نمرهٔ ۱۱–نمرهٔ ۲۹.",
+    "N8:sharaf": "3/3 GT files are continuous body text without running heads, folios, or marginalia.",
+    "N8:firman": "1/1 single-sheet manuscript decree beginning العزةلله without folio or running head.",
+    "N10:duti": "40/40 DUTI pages explicitly omit running heads, folios, and marginal notes (single-line main text)."
+  },
+  "billing": {
+    "total_calls": 151,
+    "gateway_cost_calls": 151,
+    "estimate_usd": 2.235341,
+    "gateway_cost_usd": 0.921803,
+    "charged_usd": 2.235341,
+    "cap_usd": 5.0,
+    "by_arm": {
+      "n8_s55_legacy": {
+        "calls": 37,
+        "estimate_usd": 0.93354,
+        "gateway_calls": 37,
+        "gateway_cost_usd": 0.31118,
+        "charged_usd": 0.93354,
+        "truncated_length": 0
+      },
+      "n8_s55_canonical": {
+        "calls": 37,
+        "estimate_usd": 1.036767,
+        "gateway_calls": 37,
+        "gateway_cost_usd": 0.345589,
+        "charged_usd": 1.036767,
+        "truncated_length": 0
+      },
+      "n8_gemini37_canonical": {
+        "calls": 37,
+        "estimate_usd": 0.126424,
+        "gateway_calls": 37,
+        "gateway_cost_usd": 0.126424,
+        "charged_usd": 0.126424,
+        "truncated_length": 0
+      },
+      "n10_gemini37_canonical": {
+        "calls": 40,
+        "estimate_usd": 0.13861,
+        "gateway_calls": 40,
+        "gateway_cost_usd": 0.13861,
+        "charged_usd": 0.13861,
+        "truncated_length": 0
+      }
+    }
+  },
+  "arms": {
+    "n8_s55_legacy": {
+      "pages": 37,
+      "answered": 37,
+      "refused": 0,
+      "micro_nes": 0.694398,
+      "micro_nes_ci95": [
+        0.588194,
+        0.800602
+      ],
+      "median_nes": 0.870235,
+      "macro_cluster_nes": 0.516819,
+      "word_f1": 0.595388,
+      "cer": 0.423638,
+      "nes_ge_90_rate": 0.432432,
+      "by_cluster_nes": {
+        "N8:firman": 0.0,
+        "N8:sharaf": 0.674089,
+        "N8:vaqaye": 0.468977,
+        "N8:yek-kalameh": 0.924212
+      }
+    },
+    "n8_s55_canonical": {
+      "pages": 37,
+      "answered": 37,
+      "refused": 0,
+      "micro_nes": 0.805886,
+      "micro_nes_ci95": [
+        0.733778,
+        0.877995
+      ],
+      "median_nes": 0.8729,
+      "macro_cluster_nes": 0.620849,
+      "word_f1": 0.628096,
+      "cer": 0.232933,
+      "nes_ge_90_rate": 0.351351,
+      "by_cluster_nes": {
+        "N8:firman": 0.0,
+        "N8:sharaf": 0.849285,
+        "N8:vaqaye": 0.714698,
+        "N8:yek-kalameh": 0.919415
+      }
+    },
+    "n8_gemini37_canonical": {
+      "pages": 37,
+      "answered": 36,
+      "refused": 0,
+      "micro_nes": 0.864408,
+      "micro_nes_ci95": [
+        0.79725,
+        0.931566
+      ],
+      "median_nes": 0.923538,
+      "macro_cluster_nes": 0.752156,
+      "word_f1": 0.761658,
+      "cer": 0.184242,
+      "nes_ge_90_rate": 0.594595,
+      "by_cluster_nes": {
+        "N8:firman": 0.359244,
+        "N8:sharaf": 0.91576,
+        "N8:vaqaye": 0.776202,
+        "N8:yek-kalameh": 0.957419
+      }
+    },
+    "n10_gemini37_canonical": {
+      "pages": 40,
+      "answered": 38,
+      "refused": 0,
+      "micro_nes": 0.885775,
+      "micro_nes_ci95": [
+        0.821289,
+        0.95026
+      ],
+      "median_nes": 0.937029,
+      "macro_cluster_nes": 0.885775,
+      "word_f1": 0.759455,
+      "cer": 0.129053,
+      "nes_ge_90_rate": 0.775,
+      "by_cluster_nes": {
+        "N10:duti": 0.885775
+      }
+    },
+    "sub_n8_s55_legacy": {
+      "pages": 37,
+      "answered": 37,
+      "refused": 0,
+      "micro_nes": 0.812438,
+      "micro_nes_ci95": [
+        0.736013,
+        0.888864
+      ],
+      "median_nes": 0.882889,
+      "macro_cluster_nes": 0.641317,
+      "word_f1": 0.679652,
+      "cer": 0.23537,
+      "nes_ge_90_rate": 0.486486,
+      "by_cluster_nes": {
+        "N8:firman": 0.035014,
+        "N8:sharaf": 0.893047,
+        "N8:vaqaye": 0.707891,
+        "N8:yek-kalameh": 0.929316
+      }
+    },
+    "sub_n8_hydrogen_legacy": {
+      "pages": 37,
+      "answered": 37,
+      "refused": 0,
+      "micro_nes": 0.91907,
+      "micro_nes_ci95": [
+        0.868626,
+        0.969514
+      ],
+      "median_nes": 0.937811,
+      "macro_cluster_nes": 0.710109,
+      "word_f1": 0.819037,
+      "cer": 0.083983,
+      "nes_ge_90_rate": 0.918919,
+      "by_cluster_nes": {
+        "N8:firman": 0.014006,
+        "N8:sharaf": 0.940913,
+        "N8:vaqaye": 0.923483,
+        "N8:yek-kalameh": 0.962034
+      }
+    },
+    "sub_n10_hydrogen_legacy": {
+      "pages": 40,
+      "answered": 40,
+      "refused": 0,
+      "micro_nes": 0.940916,
+      "micro_nes_ci95": [
+        0.934626,
+        0.947207
+      ],
+      "median_nes": 0.943178,
+      "macro_cluster_nes": 0.940916,
+      "word_f1": 0.803722,
+      "cer": 0.060311,
+      "nes_ge_90_rate": 0.975,
+      "by_cluster_nes": {
+        "N10:duti": 0.940916
+      }
+    }
+  },
+  "paired_comparisons": [
+    {
+      "pair": "n8_s55_legacy - sub_n8_s55_legacy",
+      "n_pages": 37,
+      "mean_nes_diff": -0.11804,
+      "diff_ci95": [
+        -0.19793,
+        -0.03815
+      ],
+      "median_nes_diff": -0.004342,
+      "a_wins": 15,
+      "b_wins": 22,
+      "ties": 0,
+      "max_abs_diff": 0.842444
+    },
+    {
+      "pair": "n8_s55_canonical - n8_s55_legacy",
+      "n_pages": 37,
+      "mean_nes_diff": 0.111488,
+      "diff_ci95": [
+        0.029243,
+        0.193733
+      ],
+      "median_nes_diff": 0.002655,
+      "a_wins": 21,
+      "b_wins": 14,
+      "ties": 2,
+      "max_abs_diff": 0.796222
+    },
+    {
+      "pair": "n8_s55_canonical - sub_n8_s55_legacy",
+      "n_pages": 37,
+      "mean_nes_diff": -0.006552,
+      "diff_ci95": [
+        -0.057692,
+        0.044588
+      ],
+      "median_nes_diff": 0.003337,
+      "a_wins": 20,
+      "b_wins": 17,
+      "ties": 0,
+      "max_abs_diff": 0.601046
+    },
+    {
+      "pair": "n8_gemini37_canonical - sub_n8_hydrogen_legacy",
+      "n_pages": 37,
+      "mean_nes_diff": -0.054662,
+      "diff_ci95": [
+        -0.116662,
+        0.007338
+      ],
+      "median_nes_diff": -0.02299,
+      "a_wins": 6,
+      "b_wins": 31,
+      "ties": 0,
+      "max_abs_diff": 0.926669
+    },
+    {
+      "pair": "n10_gemini37_canonical - sub_n10_hydrogen_legacy",
+      "n_pages": 40,
+      "mean_nes_diff": -0.055141,
+      "diff_ci95": [
+        -0.117904,
+        0.007621
+      ],
+      "median_nes_diff": -0.008944,
+      "a_wins": 13,
+      "b_wins": 26,
+      "ties": 1,
+      "max_abs_diff": 0.928136
+    }
+  ]
+}
