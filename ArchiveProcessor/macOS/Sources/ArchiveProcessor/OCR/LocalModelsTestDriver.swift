@@ -988,6 +988,40 @@ enum LocalModelsTestDriver {
 
     private static func streamChecks(wire: Wire, image: URL, local: GatewayConfig, remote: GatewayConfig,
                                      reply: (String, String) -> String) async {
+        let miniCPM = GatewayConfig(baseURL: local.baseURL, modelID: ManagedOCRModel.miniCPMOCR.rawValue,
+                                    displayName: "MiniCPM test server", localModel: true)
+        let miniCPMClient = OpenAICompatibleClient.gateway(miniCPM)
+        wire.reset(["local-mac": events(["# **Public accounts**\n<b>Ledger</b><|end_of_query|>"])])
+        let markdown = try? await miniCPMClient.ocr(imageURL: image)
+        eq("S-413 custom MiniCPM transcribes without Markdown or HTML", markdown?.text, "Public accounts\nLedger")
+        wire.reset(["local-mac": events(["<b></b><|end_of_query|>"])])
+        let markupOnly = try? await miniCPMClient.ocr(imageURL: image)
+        check("S-413 custom MiniCPM rejects markup-only replies",
+              markupOnly?.text == nil && markupOnly?.errorCode == OCRFailureCode.unparsable
+                && markupOnly?.errorMessage == LocalModelRoute.emptyReply.errorMessage,
+              "text=\(String(describing: markupOnly?.text)), code=\(String(describing: markupOnly?.errorCode))")
+
+        let suite = ThrowawayDefaults.name("minicpm-server")
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { ThrowawayDefaults.discard(suite) }
+        defaults.set(true, forKey: DefaultsKeys.gatewayLocalModel)
+        defaults.set("http://127.0.0.1:8080/v1", forKey: DefaultsKeys.gatewayBaseURL)
+        defaults.set(miniCPM.modelID, forKey: DefaultsKeys.gatewayModelID)
+        check("S-413 custom MiniCPM stays configured and is absent from per-page choices",
+              PageKindRouting.externalLocalServerGateway(defaults)?.gateway.modelID == miniCPM.modelID
+                && PageKindRouting.localCandidates(offered: [], defaults: defaults).isEmpty)
+        do {
+            let previous = PageKindRouting.managedGatewayOverride
+            PageKindRouting.managedGatewayOverride = { $0 == .qwen3VL8B ? local : nil }
+            defer { PageKindRouting.managedGatewayOverride = previous }
+            let candidates = PageKindRouting.localCandidates(offered: [.qwen3VL8B], defaults: defaults)
+            let qwen = PageKindRouting.Candidate(provider: .appleVision, modelID: ManagedOCRModel.qwen3VL8B.rawValue)
+            check("S-413 supported managed per-page choices stay available beside custom MiniCPM",
+                  candidates == [qwen])
+        }
+        check("S-413 an old MiniCPM page override is ignored",
+              !PageKindRouting.allowsLocalChoice(modelID: miniCPM.modelID, runModelID: LLMModel.appleVisionModels[0].id))
+
         let client = OpenAICompatibleClient.gateway(local)
         let good = events(["[document_start]\n", "Dear Sir,\n", "the committee ", "met on Tuesday."])
         wire.reset(["local-mac": good])

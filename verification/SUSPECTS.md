@@ -4872,9 +4872,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/LocalModelSupervisor.swift` `install(_:step:)` (`L463-560`); `LocalModels/LocalModelWorker.py` `download()` (`L51-88`). Introduced by `f58a4beea`.
 - **Would confirm it:** (a) inspect or test `LocalModelSupervisor.install` with `quantizeBits != nil` while a worker is resident (`busy == true` or `process != nil`): `install` spawns `LocalModelWorker.py download` immediately without unloading the active worker; (b) feed decreasing `downloadedBytes` values into the progress calculation and verify the reported fraction drops backwards.
 - **Would clear it:** for `model.quantizeBits != nil`, coordinate the conversion/load phase with `busy || removing || stage != nil` and `unload()` (e.g. split network `snapshot` from a `busy`-guarded `convert`/validate step, or drain + unload before running quantized `download`), call `mx.set_cache_limit` + `mx.clear_cache()` between `convert()` and `load()` in `LocalModelWorker.py`, and enforce a monotonic high-water mark on `report(...)` in `LocalModelSupervisor.install`.
-- **Status:** Open · queued `W49.proc-s411-verify`.
+- **Status:** Fixed · `W49.proc-s411-verify`.
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
+  - 2026-12-23 W49.proc-s411-verify — Codex gpt-6.2-sol reproduced overlap with one resident worker and a 99% to 60% drop on `dd757a23c`. The scratch app now downloads during the reading stage and converts alone while the percentage stays level. Worker tests verify the MLX cache limit and release before validation. The Tart setup journey verified the progress display and cancellation. Gemini 4 Neon reviewed the implementation.
 
 ### S-412 · Retrying CHURRO-3B install after quantization permanently orphans the 7.53 GB staging cache
 
@@ -4883,9 +4884,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/LocalModelWorker.py` `download()` (`L58-88`). Introduced by `f58a4beea`.
 - **Would confirm it:** in `test-local-model-worker.py`, pre-populate a valid `qdir` alongside a non-empty `staging-<REVISION>` directory (and `qdir + ".tmp"`) and invoke `download()` with `QUANTIZE_BITS=8`; on unpatched code, `download()` returns 0 while leaving `staging-<REVISION>` intact on disk.
 - **Would clear it:** clean up `staging_cache` and `qdir + ".tmp"` inside the `has_quantized_weights(qdir)` fast-path (after `load(qdir)` succeeds) as well as the conversion path, and log/retry rather than silently discarding `rmtree` errors; add a regression test in `ArchiveProcessor/scripts/test-local-model-worker.py`.
-- **Status:** Open · queued `W49.proc-s411-verify`.
+- **Status:** Fixed · `W49.proc-s411-verify`.
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
+  - 2026-12-23 W49.proc-s411-verify — Codex gpt-6.2-sol reproduced a retry that returned success with both staging paths still present on `dd757a23c`. Worker tests now verify cleanup after fresh conversion and retry, recovery after a deletion error, and preservation of staging when validation fails. Gemini 4 Neon reviewed the implementation.
 
 ### S-413 · Custom local server serving MiniCPM-OCR requests Markdown but skips Markdown stripping and leaks into PageKindRouting.localCandidates
 
@@ -4894,9 +4896,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OpenAICompatibleClient.swift` `ocr` (`L55-82`), `completedReply` (`L255-268`); `Models/LocalModelRoute.swift` `Pick`; `OCR/PageKindRouting.swift` `localCandidates` (`L196-204`). Introduced by `af6c0c452` (contrast `f58a4beea`).
 - **Would confirm it:** call `OpenAICompatibleClient.completedReply` with `localModel: true, managed: nil, modelID: ManagedOCRModel.miniCPMOCR.rawValue` on a Markdown-wrapped reply (and on a markup-only reply); on unpatched code, raw Markdown passes through unchanged and markup-only replies are not rejected as `emptyReply`. Call `PageKindRouting.localCandidates` with an external local gateway serving `miniCPMOCR`; on unpatched code, it is returned in `localCandidates`.
 - **Would clear it:** add `stripsMarkdown: Bool` to `LocalModelRoute.Pick` (mirroring `stripsChurroXML`), key `OpenAICompatibleClient.completedReply` on `pick?.stripsMarkdown == true`, and require `LocalModelRoute.automaticPicks.contains(ext.pick)` in `PageKindRouting.localCandidates`; add regression checks to `LocalModelsTestDriver` / `PageKindRouting` tests.
-- **Status:** Open · queued `W49.proc-s411-verify`.
+- **Status:** Fixed · `W49.proc-s411-verify`.
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
+  - 2026-12-23 W49.proc-s411-verify — Codex gpt-6.2-sol reproduced literal Markdown, an accepted markup-only reply, and an unwanted page-kind candidate on `dd757a23c`. The scratch app now returns plain text, rejects markup-only replies, keeps the direct custom reader, and removes MiniCPM from per-page and batch choices. Gemini 4 Neon reviewed the implementation.
 
 ### S-414 · InDomainCandidateNotes tells users Archive Processor cannot run CHURRO-3B yet
 

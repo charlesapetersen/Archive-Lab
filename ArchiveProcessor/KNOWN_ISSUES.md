@@ -16,6 +16,17 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 - Antigravity uses Helium Low for explicit Fraktur print and Hydrogen Low for modern German Roman print.
   [Verification](../verification/evidence/processor/W49.proc-s409-verify.md). (accepted: S-410, W49.proc-s409-verify)
 
+## FIXED (2026-12-23) — CHURRO setup and custom MiniCPM OCR
+
+- CHURRO-3B can download while OCR is running. Its 8-bit conversion waits for the reading stage
+  and worker to exit, releases unused MLX buffers before validation, and holds the progress bar at its
+  highest value through cleanup. (S-411, W49.proc-s411-verify)
+- Retrying a CHURRO-3B install after publishing the converted weights validates them and removes
+  that revision's leftover staging files before marking the model installed. (S-412, W49.proc-s411-verify)
+- A custom MiniCPM-OCR server strips Markdown and HTML and rejects markup-only replies. MiniCPM
+  remains usable as the configured reader and stays out of per-page and batch reader choices.
+  (S-413, W49.proc-s411-verify)
+
 ## FIXED (2026-12-23) — Indra Tiny processing
 
 - Process Files turns photos upright before Indra Tiny reads them when rotation supplies a correction.

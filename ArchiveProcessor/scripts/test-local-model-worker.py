@@ -116,14 +116,20 @@ class WorkerTests(unittest.TestCase):
             other_rev.mkdir(parents=True)
             (other_rev / "config.json").write_text("{}")
 
-            def fake_snapshot(local_only=False, cache_dir=None):
+            def fake_snapshot(local_only=False, cache_dir=None, verify_files=True):
                 self.assertIsNotNone(cache_dir)
                 snap_dir = Path(cache_dir) / "snap"
-                snap_dir.mkdir(parents=True, exist_ok=True)
-                (snap_dir / "big").write_bytes(b"bf16")
+                if local_only:
+                    self.assertTrue(verify_files)
+                    self.assertEqual((snap_dir / "big").read_bytes(), b"bf16")
+                else:
+                    self.assertFalse(verify_files)
+                    snap_dir.mkdir(parents=True, exist_ok=True)
+                    (snap_dir / "big").write_bytes(b"bf16")
                 return str(snap_dir)
 
             def fake_convert(hf_path, mlx_path, quantize, q_bits, trust_remote_code):
+                self.mx.set_cache_limit.assert_called_once_with(128 * 2**20)
                 self.assertTrue(quantize)
                 self.assertEqual(q_bits, 8)
                 self.assertFalse(trust_remote_code)
@@ -132,23 +138,78 @@ class WorkerTests(unittest.TestCase):
                 (out / "config.json").write_text("{}")
                 (out / "model.safetensors").write_bytes(b"q8")
 
-            load_mock = Mock(return_value=(object(), object()))
+            def fake_load(path, trust_remote_code):
+                self.mx.clear_cache.assert_called_once()
+                self.assertFalse(trust_remote_code)
+                self.assertTrue((Path(path) / "model.safetensors").is_file())
+                return object(), object()
+
+            load_mock = Mock(side_effect=fake_load)
             mlx_mod = SimpleNamespace(load=load_mock, stream_generate=Mock(), convert=fake_convert)
             with patch.dict(os.environ, HF_HOME=tmp), \
-                 patch.dict(sys.modules, {"mlx_vlm": mlx_mod}), \
+                 patch.dict(sys.modules, {"mlx_vlm": mlx_mod, "mlx": SimpleNamespace(core=self.mx),
+                                          "mlx.core": self.mx}), \
                  patch.object(self.worker, "MODEL", "org/model"), \
                  patch.object(self.worker, "REVISION", "rev1"), \
                  patch.object(self.worker, "QUANTIZE_BITS", 8), \
                  patch.object(self.worker, "snapshot", side_effect=fake_snapshot):
-                self.worker.download()
+                self.worker.stage_quantized_weights()
+                self.assertFalse(load_mock.called)
+                self.mx.set_cache_limit.assert_not_called()
+                with patch.object(self.worker.shutil, "rmtree", side_effect=PermissionError("busy")):
+                    with self.assertRaises(PermissionError):
+                        self.worker.download()
                 qdir = Path(self.worker.quantized_dir())
                 self.assertTrue((qdir / ".complete").is_file())
                 self.assertTrue((qdir / "config.json").is_file())
                 self.assertTrue((qdir / "model.safetensors").is_file())
-                self.assertTrue(load_mock.called)
+                self.assertTrue(Path(self.worker.quantization_staging_cache()).is_dir())
+                self.worker.download()
+                self.assertEqual(load_mock.call_count, 2)
                 self.assertFalse(Path(self.worker.quantization_staging_cache()).exists())
                 # Sibling revision in the shared store is untouched.
                 self.assertTrue((other_rev / "config.json").is_file())
+
+    def test_retry_cleans_staging_after_quantized_weights_were_published(self):
+        with TemporaryDirectory() as tmp, patch.dict(os.environ, HF_HOME=tmp), \
+                patch.object(self.worker, "QUANTIZE_BITS", 8):
+            qdir = Path(self.worker.quantized_dir())
+            qdir.mkdir(parents=True)
+            (qdir / ".complete").touch()
+            (qdir / "config.json").write_text("{}")
+            (qdir / "model.safetensors").write_bytes(b"q8")
+            staging = Path(self.worker.quantization_staging_cache())
+            staging.mkdir()
+            (staging / "source.safetensors").write_bytes(b"bf16")
+            partial = Path(str(qdir) + ".tmp")
+            partial.mkdir()
+            (partial / "partial.safetensors").touch()
+            load = Mock(return_value=(object(), object()))
+            with patch.dict(sys.modules, {"mlx_vlm": SimpleNamespace(load=load, stream_generate=Mock())}):
+                self.worker.stage_quantized_weights()
+                load.side_effect = ValueError("invalid published weights")
+                with self.assertRaises(ValueError):
+                    self.worker.download()
+                self.assertTrue(staging.is_dir())
+                self.assertTrue(partial.is_dir())
+                load.side_effect = None
+                with patch.object(self.worker.shutil, "rmtree", side_effect=PermissionError("busy")):
+                    with self.assertRaises(PermissionError):
+                        self.worker.download()
+                self.assertTrue(staging.is_dir())
+                self.assertTrue(partial.is_dir())
+                self.worker.download()
+                self.assertFalse(staging.exists())
+                self.assertFalse(partial.exists())
+
+                partial.symlink_to(qdir, target_is_directory=True)
+                staging.write_text("stale entry")
+                self.worker.download()
+            self.assertFalse(staging.exists())
+            self.assertFalse(partial.is_symlink())
+            self.assertEqual((qdir / "model.safetensors").read_bytes(), b"q8")
+            load.assert_called_with(str(qdir), trust_remote_code=False)
+            self.worker.snapshot.assert_not_called()
 
     def test_interrupted_stream(self):
         self.post("/v1/chat/completions", {"messages": [{"content": "words"}], "stream": True}, True)

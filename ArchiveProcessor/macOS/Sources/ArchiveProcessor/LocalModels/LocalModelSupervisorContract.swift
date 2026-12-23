@@ -21,10 +21,34 @@ enum LocalModelSupervisorContract {
     static let stub = #"""
     import json, os, signal, sys, threading, time
     from http.server import BaseHTTPRequestHandler, HTTPServer
-    if sys.argv[-1] == "download":
+    if sys.argv[-1] in ("stage", "download"):
         repo = os.environ["ARCHIVE_MODEL_REPO"]
         blobs = os.path.join(os.environ["HF_HOME"], "hub", "models--" + repo.replace("/", "--"), "blobs")
         os.makedirs(blobs, exist_ok=True)
+        if os.environ.get("ARCHIVE_MODEL_QUANTIZE_BITS"):
+            home = os.environ["HOME"]
+            def await_poll(name):
+                deadline = time.monotonic() + 10
+                while not os.path.exists(os.path.join(home, name)):
+                    if time.monotonic() >= deadline:
+                        sys.exit(1)
+                    time.sleep(0.01)
+
+            staged = os.path.join(blobs, "bf16")
+            if sys.argv[-1] == "stage" or not os.path.exists(staged):
+                with open(staged, "wb") as f:
+                    f.write(b"x" * 1_000_000)
+            if sys.argv[-1] == "download":
+                await_poll("staging-polled")
+                alive = os.path.join(home, "alive")
+                with open(os.path.join(home, "conversion-workers"), "w") as f:
+                    f.write(str(len(os.listdir(alive))))
+                os.remove(staged)
+                with open(os.path.join(blobs, "quantized"), "wb") as f:
+                    f.write(b"x" * 600_000)
+                open(os.path.join(home, "staging-shrunk"), "w").close()
+                await_poll("conversion-polled")
+            sys.exit(0)
         for i in range(4):
             with open(os.path.join(blobs, "part%d" % i), "wb") as f:
                 f.write(b"x" * 250000)
@@ -200,6 +224,55 @@ enum LocalModelSupervisorContract {
         let order = s.events.filter { $0.hasPrefix("load") || $0.hasPrefix("unload") }
         check("2 load A, unload A, load B, in that order", order == ["load A", "unload A", "load B"], "\(order)")
         check("2 the stopped worker's peak memory was read", s.lastPeakBytes > 0, "\(s.lastPeakBytes)")
+
+        // Start the real install while a reading stage holds a resident worker.
+        let quantized = LocalModelSupervisor.Model(name: "Quantized", repo: "quantized-fixture", revision: "1",
+                                                   peakGB: 5.8, downloadGB: 0.001, quantizeBits: 8)
+        let conversionWorkers = root.appending(path: "conversion-workers")
+        let shrunk = root.appending(path: "staging-shrunk")
+        var fractions: [Double] = []
+        var reducedSamples = 0
+        do {
+            let uv = root.appending(path: "uv-aarch64-apple-darwin/uv")
+            let fm = FileManager.default
+            try fm.createDirectory(at: uv.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try Data("#!/bin/sh\nexit 0\n".utf8).write(to: uv)
+            try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: uv.path)
+            let install = try await s.withStage(b) {
+                _ = await read(b)
+                let task = Task {
+                    try await s.install(quantized) { step in
+                        guard case .model(let fraction) = step else { return }
+                        fractions.append(fraction)
+                        if fraction >= 0.95 {
+                            try? Data().write(to: root.appending(path: "staging-polled"))
+                        }
+                        if fm.fileExists(atPath: shrunk.path) {
+                            reducedSamples += 1
+                            // The first poll can start just before the fixture finishes replacing the files.
+                            if reducedSamples == 2 { try? Data().write(to: root.appending(path: "conversion-polled")) }
+                        }
+                    }
+                }
+                for _ in 0..<200 {
+                    if s.waitingTurnCount > 0 || fm.fileExists(atPath: conversionWorkers.path) { break }
+                    try? await Task.sleep(for: .milliseconds(25))
+                }
+                check("S-411 weights download during the reading stage",
+                      fractions.contains { $0 >= 0.95 } && s.residentModel == b, "\(fractions)")
+                check("S-411 conversion waits for the active reading stage",
+                      s.waitingTurnCount > 0 && !fm.fileExists(atPath: conversionWorkers.path))
+                return task
+            }
+            try await install.value
+            let workers = try String(contentsOf: conversionWorkers, encoding: .utf8)
+            check("S-411 conversion starts after the old worker exits", workers == "0", workers)
+            check("S-411 install progress stays level as staging shrinks",
+                  reducedSamples >= 2 && fractions == fractions.sorted(), "\(fractions)")
+        } catch {
+            check("S-411 scratch quantized install", false, "\(error)")
+        }
+        _ = await read(b)
 
         // 3. A model over the memory ceiling is refused, and the loaded one is not stopped for it.
         //    Adaptive RAM tiers (W52.proc-mac-adaptive-ram-profiles): <16 GB refuses all models; 16–18 GB caps at

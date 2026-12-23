@@ -479,8 +479,10 @@ final class LocalModelSupervisor: ObservableObject {
             wakeAll()
         }
         func report(_ fraction: Double) {
-            downloadFraction = fraction
-            step(.model(fraction))
+            // Quantization replaces the larger source cache with smaller weights.
+            let highWater = max(downloadFraction ?? 0, fraction)
+            downloadFraction = highWater
+            step(.model(highWater))
         }
 #if DEBUG
         // UI tests take the real install turn, but never fetch software or weights.
@@ -543,7 +545,19 @@ final class LocalModelSupervisor: ObservableObject {
             }
         }
         defer { progress.cancel() }
-        try await run(installerPython, ["-I", script.path, "download"], model: model, timeout: 7200, failure: .model)
+        let finishDownload: @MainActor @Sendable () async throws -> Void = {
+            try await self.run(installerPython, ["-I", script.path, "download"],
+                               model: model, timeout: 7200, failure: .model)
+        }
+        if let bits = model.quantizeBits, bits > 0 {
+            // The network phase can overlap reads. Conversion and validation load weights, so both need the
+            // exclusive model turn after any active stage or request, even when resuming published weights.
+            try await run(installerPython, ["-I", script.path, "stage"], model: model, timeout: 7200, failure: .model)
+            report(share())
+            try await withExclusiveInstallTurn(started: started, finishDownload)
+        } else {
+            try await finishDownload()
+        }
         progress.cancel()
         try Task.checkCancellation()
         guard started == generation else { throw Failure.stopped }
@@ -571,18 +585,25 @@ final class LocalModelSupervisor: ObservableObject {
     /// Prepare the new environment without modifying the running worker's libraries.
     /// Switch only after a validated install and after an active reading stage ends.
     private func activateCompactRuntime(_ environment: URL, model: Model, started: Int) async throws {
+        try await withExclusiveInstallTurn(started: started) {
+            try markInstalled(model)
+            try Data().write(to: environment.appending(path: "ready"), options: .atomic)
+        }
+    }
+
+    private func withExclusiveInstallTurn(started: Int, _ work: @MainActor () async throws -> Void) async throws {
         while busy || removing || stage != nil {
             guard started == generation else { throw Failure.stopped }
             try await wait()
         }
+        try Task.checkCancellation()
         guard started == generation else { throw Failure.stopped }
         busy = true
         defer { release() }
         try await unload()
         try Task.checkCancellation()
         guard started == generation else { throw Failure.stopped }
-        try markInstalled(model)
-        try Data().write(to: environment.appending(path: "ready"), options: .atomic)
+        try await work()
     }
 
     /// Removes only this store's weights and marker, stopping the model first if loaded.

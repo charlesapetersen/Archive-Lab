@@ -195,12 +195,17 @@ enum PageKindRouting {
     /// provider is Apple Vision ("on this Mac"). Reads the disk/defaults: call it off a view body, as `keyedCandidates`.
     static func localCandidates(offered: [ManagedOCRModel] = ManagedOCRModel.offered(),
                                 defaults d: UserDefaults = .standard) -> Set<Candidate> {
-        var out = Set(offered.filter { $0 != .miniCPMOCR && $0 != .churro3B && managedGateway($0) != nil }
+        var out = Set(offered.filter { offersPageKindChoice($0.pick) && managedGateway($0) != nil }
             .map { Candidate(provider: .appleVision, modelID: $0.rawValue) })
-        if let ext = externalLocalServerGateway(d), ext.pick.handwrittenNES > LocalModelRoute.visionHandwrittenNES {
+        if let ext = externalLocalServerGateway(d), offersPageKindChoice(ext.pick),
+           ext.pick.handwrittenNES > LocalModelRoute.visionHandwrittenNES {
             out.insert(Candidate(provider: .appleVision, modelID: ext.gateway.modelID))
         }
         return out
+    }
+
+    private static func offersPageKindChoice(_ pick: LocalModelRoute.Pick) -> Bool {
+        pick != LocalModelRoute.miniCPMOCR && pick != LocalModelRoute.churro3B8
     }
 
     /// Test seam: the gateway a managed model reads through, in place of its install (headless tests download nothing).
@@ -240,7 +245,8 @@ enum PageKindRouting {
 
     /// The managed OvisOCR3 override was measured with Apple Vision as the run's reader and fallback.
     static func allowsLocalChoice(modelID: String, runModelID: String) -> Bool {
-        modelID != ManagedOCRModel.ovisOCR3.rawValue || runModelID == LLMModel.appleVisionModels[0].id
+        if let pick = LocalModelRoute.pick(forModelID: modelID), !offersPageKindChoice(pick) { return false }
+        return modelID != ManagedOCRModel.ovisOCR3.rawValue || runModelID == LLMModel.appleVisionModels[0].id
     }
 
     /// Every built-in model of a provider the user has a key for, as candidates. Reads the Keychain: call it off a

@@ -254,17 +254,17 @@ struct OpenAICompatibleClient: Sendable {
         }
         let pick = localModel ? LocalModelRoute.pick(forModelID: modelID) : nil
         let literal = pick?.literalOCRPrompt != nil || pick?.plainOCRPrompt == true || pick?.systemOCRPrompt != nil
-        let managedMarkdown = managed != nil && modelID == ManagedOCRModel.miniCPMOCR.rawValue
+        let stripsMarkdown = pick?.stripsMarkdown == true
         let extracted: String
         if pick?.stripsChurroXML == true {
             extracted = LocalModelRoute.extractChurroXML(content)
-        } else if managedMarkdown {
+        } else if stripsMarkdown {
             extracted = Recogniser.modelText(content)
         } else {
             extracted = content
         }
         let clean = extracted.trimmingCharacters(in: .whitespacesAndNewlines)
-        if (managedMarkdown || pick?.stripsChurroXML == true) && clean.isEmpty { return LocalModelRoute.emptyReply }
+        if (stripsMarkdown || pick?.stripsChurroXML == true) && clean.isEmpty { return LocalModelRoute.emptyReply }
         let (classification, rotationDegrees, ocrText): (DocumentClassification?, Int, String?) = literal
             ? (nil, 0, clean.isEmpty ? nil : clean)
             : OCRPrompt.parseResponse(content)

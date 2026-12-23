@@ -66,12 +66,15 @@ enum LocalModelRoute {
         let systemOCRPrompt: String?
         /// True when the model returns CHURRO XML (`<HistoricalDocument>`) that must be stripped to plain text.
         let stripsChurroXML: Bool
+        /// True when the model's OCR prompt requests Markdown that must be stripped to plain text.
+        let stripsMarkdown: Bool
         /// Optional longest-side pixel cap from the model card (LightOnOCR-3 4B: 2048 px).
         let maxImageSide: Int?
 
         init(name: String, precision: String, memoryGiB: Double, secondsPerPage: Double,
              ids: [Server: String], handwrittenNES: Double, plainOCRPrompt: Bool = false, maxImageSide: Int? = nil,
-             literalOCRPrompt: String? = nil, systemOCRPrompt: String? = nil, stripsChurroXML: Bool = false) {
+             literalOCRPrompt: String? = nil, systemOCRPrompt: String? = nil, stripsChurroXML: Bool = false,
+             stripsMarkdown: Bool = false) {
             self.name = name
             self.precision = precision
             self.memoryGiB = memoryGiB
@@ -83,6 +86,7 @@ enum LocalModelRoute {
             self.literalOCRPrompt = literalOCRPrompt
             self.systemOCRPrompt = systemOCRPrompt
             self.stripsChurroXML = stripsChurroXML
+            self.stripsMarkdown = stripsMarkdown
         }
 
         var id: String { "\(name) \(precision)" }
@@ -133,7 +137,7 @@ enum LocalModelRoute {
     static let miniCPMOCR = Pick(
         name: "MiniCPM-OCR 1.0", precision: "BF16", memoryGiB: 5.0, secondsPerPage: 8.29,
         ids: [.mlxVLM: "nativ-community/MiniCPM-OCR-1.0-bf16"], handwrittenNES: 84.57,
-        maxImageSide: 2048, literalOCRPrompt: "Convert this page to markdown.")
+        maxImageSide: 2048, literalOCRPrompt: "Convert this page to markdown.", stripsMarkdown: true)
 
     /// W52.proc-local-compact-managed-ocr (owner, 2026-12-22): CHURRO-3B quantized to 8-bit MLX on device (~5.8 GB peak
     /// on 16 GB+ Macs), using its system-message-only XML prompt and XML-stripping adapter. Opt-in non-commercial only.

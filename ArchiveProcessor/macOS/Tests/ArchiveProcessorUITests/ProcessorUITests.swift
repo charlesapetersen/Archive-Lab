@@ -1527,6 +1527,8 @@ final class ProcessorUITests: XCTestCase {
         let progress = element("ap.ocr.modelProgress")
         XCTAssertTrue(progress.waitForExistence(timeout: 5))
         XCTAssertTrue(renderedText(of: progress).contains("CHURRO-3B"))
+        XCTAssertTrue(waitUntil(10) { self.renderedText(of: progress).contains("%") })
+        attachScreenshot("processor-wizard-churro-progress")
         openSettings("Models")
         app.showIndividualModels()
         let cancel = element("ap.managedOCR.cancel.churro-3b")

@@ -24,6 +24,7 @@ REVISION = os.environ["ARCHIVE_MODEL_REVISION"]
 SUBPATH = (os.environ.get("ARCHIVE_MODEL_SUBPATH") or "").strip("/")
 FILES = json.loads(os.environ.get("ARCHIVE_MODEL_FILES", "{}"))
 QUANTIZE_BITS = int(os.environ.get("ARCHIVE_MODEL_QUANTIZE_BITS") or "0")
+MLX_CACHE_LIMIT_BYTES = 128 * 2**20
 # The request names its own cap (a label reply is one short JSON object); this bounds what it may ask for.
 MAX_TOKENS_CEILING = 8192
 # A chat request may carry a page and the page before it, as base64 JPEGs.
@@ -48,6 +49,15 @@ def has_quantized_weights(path):
     )
 
 
+def stage_quantized_weights():
+    # Fetch without importing MLX. A retry after publication needs only validation and cleanup.
+    if not has_quantized_weights(quantized_dir()):
+        cache = quantization_staging_cache()
+        if os.path.islink(cache) or not os.path.isdir(cache):
+            remove_quantization_path(cache)
+        snapshot(cache_dir=cache, verify_files=False)
+
+
 def download():
     # Check the installed inference software before marking the download complete.
     from mlx_vlm import load, stream_generate  # noqa: F401
@@ -57,20 +67,22 @@ def download():
         import_module(f"mlx_vlm.models.{required_module}")
     if QUANTIZE_BITS > 0:
         qdir = quantized_dir()
+        tmp_dir = qdir + ".tmp"
+        staging_cache = quantization_staging_cache()
         if os.path.isdir(qdir) and has_quantized_weights(qdir):
             model, processor = load(qdir, trust_remote_code=False)
             del model, processor
+            clean_quantization_staging(tmp_dir, staging_cache)
             return
-        staging_cache = quantization_staging_cache()
-        os.makedirs(staging_cache, exist_ok=True)
-        model_path = snapshot(cache_dir=staging_cache)
+        model_path = snapshot(local_only=True, cache_dir=staging_cache)
+        import mlx.core as mx
         from mlx_vlm import convert
 
-        tmp_dir = qdir + ".tmp"
-        if os.path.exists(tmp_dir):
-            shutil.rmtree(tmp_dir)
+        remove_quantization_path(tmp_dir)
         os.makedirs(os.path.dirname(qdir), exist_ok=True)
+        mx.set_cache_limit(MLX_CACHE_LIMIT_BYTES)
         convert(hf_path=model_path, mlx_path=tmp_dir, quantize=True, q_bits=QUANTIZE_BITS, trust_remote_code=False)
+        mx.clear_cache()
         # Verify the staged quantized directory loads cleanly before publishing or removing the source cache.
         model, processor = load(tmp_dir, trust_remote_code=False)
         del model, processor
@@ -82,14 +94,26 @@ def download():
         if os.path.exists(qdir):
             shutil.rmtree(qdir)
         os.replace(tmp_dir, qdir)
-        # Drop only this revision's staging cache; never touch other revisions in the shared store.
-        if os.path.isdir(staging_cache) and not os.path.islink(staging_cache):
-            shutil.rmtree(staging_cache, ignore_errors=True)
+        clean_quantization_staging(tmp_dir, staging_cache)
         return
     snapshot()
 
 
-def snapshot(local_only=False, cache_dir=None):
+def clean_quantization_staging(tmp_dir, staging_cache):
+    # Drop only this revision's temporary files, after its published weights have been validated.
+    # A cleanup error fails the install so a retry will finish it before Swift writes the installed marker.
+    for directory in (tmp_dir, staging_cache):
+        remove_quantization_path(directory)
+
+
+def remove_quantization_path(path):
+    if os.path.isdir(path) and not os.path.islink(path):
+        shutil.rmtree(path)
+    elif os.path.lexists(path):
+        os.unlink(path)
+
+
+def snapshot(local_only=False, cache_dir=None, verify_files=True):
     from huggingface_hub import snapshot_download
 
     patterns = list(FILES) or ["*.jinja", "*.json", "*.model", "*.safetensors", "*.txt"]
@@ -108,10 +132,11 @@ def snapshot(local_only=False, cache_dir=None):
         kwargs["cache_dir"] = cache_dir
     path = snapshot_download(MODEL, **kwargs)
     model_path = os.path.join(path, SUBPATH) if SUBPATH else path
-    for filename, expected in FILES.items():
-        with open(os.path.join(model_path, filename), "rb") as stream:
-            if os.fstat(stream.fileno()).st_size != expected["bytes"] or file_digest(stream, "sha256").hexdigest() != expected["sha256"]:
-                raise ValueError("the cached model file differs from the pinned release")
+    if verify_files:
+        for filename, expected in FILES.items():
+            with open(os.path.join(model_path, filename), "rb") as stream:
+                if os.fstat(stream.fileno()).st_size != expected["bytes"] or file_digest(stream, "sha256").hexdigest() != expected["sha256"]:
+                    raise ValueError("the cached model file differs from the pinned release")
     return model_path
 
 
@@ -137,7 +162,7 @@ def serve(secret):
 
     # Reusable buffers only. Weights and the current request's attention
     # cache are live allocations. Never truncate prompt context to meet this cap.
-    mx.set_cache_limit(128 * 2**20)
+    mx.set_cache_limit(MLX_CACHE_LIMIT_BYTES)
     if QUANTIZE_BITS > 0:
         local_path = quantized_dir()
         if not (os.path.isdir(local_path) and has_quantized_weights(local_path)):
@@ -317,5 +342,7 @@ def serve(secret):
 if __name__ == "__main__":
     if sys.argv[1] == "download":
         download()
+    elif sys.argv[1] == "stage":
+        stage_quantized_weights()
     elif sys.argv[1] == "serve":
         serve(os.environ.pop("ARCHIVE_MODEL_SECRET"))
