@@ -206,9 +206,10 @@
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n119_mt_nomocrat.py": "bae01fa4476a48eb657be9413d8964b69e4eee2168a2b0297b8a9a1cf16bb867"
   },
-  "readme_sha256": "48dccfb918ad64f7eb25a8e973a83b2fb08384f090ece2f8a8bd76df393a47d5",
+  "readme_sha256": "b154038ad2f75b9b4f023d5855c286202599d1f432f6a90437f6b8d223958229",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1854,6 +1855,14 @@
       "publisher_work": "https://auchinleck.nls.uk/",
       "review_evidence": "Twenty complete two-column folios (44+44 lines, 43+43 on f.162r) across 8 texts of Adv.MS.19.2.1 (c. 1330-1340, London), selected for zero transcriber popup notes, zero lacuna dots, and zero editorial brackets/braces/parentheses. Visual spot-checks on 12r, 162r, 184v, and 283r confirmed exact 1-to-1 line and column-break alignment across distinct hands (Scribe 1, Guy stanzas, Scribe 5). Full pinned CHURRO-DS cbeaba69 audit clean (0 metadata, passage, image-SHA, duplicate, or held-out perceptual hits).",
       "sha256": "1fa9349496eaa6e32c6701d964cd386acc9986bc419c3dbbdce9c32a6980966d",
+      "url_field": "reference_url"
+    },
+    "N119": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "zenodo.org",
+      "publisher": "University of Malta — NOMOCRAT project (Marc Tanti, Alexandra Bonnici, Stefania Cristina; Zenodo record 21891001, MIT License, 2026-08-11).",
+      "review_evidence": "Twenty-three pure-Maltese OCR evaluation pages (63,382 chars NFC across 17 document IDs) drawn from readingorder_data_no_tables.json (MD5 21a0447a17109f1b89b88e012a3bf01c). Every annotated box across Text, Caption, and Footnote has language=='Maltese' and cleaned NFC length >= 400 chars. Explicitly released for evaluation only. Visual spot-checks on 0005-012, 0057-060, 0060-043, and 0070-001 confirmed crisp Maltese PDFs matching GT (minor case typo on 0057-060: 'Ġorġ peresso' vs 'Ġorġ Peresso'; historical 'Il Ħaỹa' on 0060-043 matches the printed 1846 citation). Full pinned 107-shard CHURRO-DS audit (including held-out perceptual matching) found 0 Maltese records, 0 metadata, text, passage, image-SHA, duplicate, or held-out matches (1 benign borderline at cosine 0.5142).",
+      "sha256": "762f01ad62302be614b73016c8e2ae7ada3bd177b0da6051425aceb68264be8a",
       "url_field": "reference_url"
     }
   }

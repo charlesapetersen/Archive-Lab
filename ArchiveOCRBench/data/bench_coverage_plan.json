@@ -5256,8 +5256,10 @@
         ],
         "script": "Latn",
         "region": "Europe",
-        "strata": [],
-        "lead": "Open: Maltese Wikisource / Melitensia",
+        "strata": [
+          "N119"
+        ],
+        "lead": "",
         "priority": false
       },
       {
@@ -6978,6 +6980,15 @@
       "language_id": "en",
       "language_name": "English",
       "slot_id": "en-hw-middle-english"
+    },
+    "N119": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "mt",
+      "language_name": "Maltese",
+      "script": "Latn",
+      "region": "Europe",
+      "country": "Malta"
     }
   },
   "updated_date": "2026-12-22"

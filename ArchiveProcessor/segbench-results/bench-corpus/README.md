@@ -4629,6 +4629,23 @@ variants (silver synthetic data cites Menota), hold MEDUSA 0.1 pending Bifrost
 witness check, and note Menotec treebank as a potential text exposure route.
 [Source verification and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-europe-diaspora-old-norwegian-dg8.md)
 
+### N119 — Maltese institutional and literary PDFs (NOMOCRAT, Zenodo 21891001)
+
+Twenty-three pure-Maltese OCR evaluation pages (63,382 Unicode chars NFC,
+1166–1654 × 1654–2339 px RGB) from Marc Tanti, Alexandra Bonnici, and Stefania
+Cristina's MIT-licensed *NOMOCRAT Maltese OCR data set* (Zenodo 21891001,
+University of Malta, 2026-08-11; source PDFs from `dokumenti.mt`), explicitly
+released for evaluation. Fixed non-text rule selects every page in
+`readingorder_data_no_tables.json` whose annotated boxes across `Text`,
+`Caption`, and `Footnote` are all labelled `Maltese` with cleaned NFC length
+`>= 400` chars. Fills the completely uncovered Maltese (`mt`, `Latn`) Tier 2
+UN national language slot. Full pinned 107-shard CHURRO-DS audit (including
+held-out perceptual matching) found 0 Maltese records, 0 metadata, text,
+passage, image-SHA, duplicate, or held-out matches (1 benign borderline at
+cosine 0.5142). Tier 2 `external-human-unreviewed`.
+[Source verification and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-europe-diaspora-n119-mt-nomocrat.md) ·
+[Overlap receipt](n119-mt-nomocrat-churro-audit.json).
+
 ### N118 — Eastern Turki (Late Chagatai) Tales, Jarring Prov. 9 (ca. 1930)
 
 Twenty-four clean full-page manuscript folio sides (`2a`–`14a`, excluding `9b`; 21,065 characters, `draw_sha256=f17e5011735ea4a13f576d44a3b5af554598718e87b03eb411b3fbce2080fcdb`) from *Jarring Prov. 9* (*Collection of tales*, Yarkand, ca. 1930; Lund University Library, Alvin record `30225`). Paired with the ATMO CC BY-SA 4.0 line-by-line diplomatic TEI P5 edition (transcribed by Gülnar Eziz) retrieved from the institutional Archive-It snapshot `20260916124811id_`, because `uyghur.linguistics.indiana.edu` now redirects there. Excludes `1a`/`1b` (`<tei:add>`), `9b` (`<tei:del>`), and `14b` (short colophon). All 107 pinned CHURRO-DS shards (99,491 rows) and 56,160 held-out perceptual pairs are clean (0 metadata, passage, image-SHA, duplicate, or held-out perceptual hits; 0 Chagatai records). Does not close the Uzbek (`uz`) national slot. Scans and text stay private (`publish_image=false`). Reader scores are pending.
