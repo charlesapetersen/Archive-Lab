@@ -18,16 +18,17 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 230,
-    "tier1_strata": 193,
-    "clusters_total": 777,
-    "pages_total": 7140,
+    "strata_total": 231,
+    "tier1_strata": 194,
+    "clusters_total": 778,
+    "pages_total": 7165,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
       "Dharug (Sydney language) with English|Latn",
       "Fulfulde|Arab",
       "Imperial Aramaic|Hebr",
+      "K'iche' and Spanish|Latn",
       "Shipibo-Konibo|Latn",
       "Woleaian / English|Latn",
       "Yanesha|Latn"
@@ -40,18 +41,18 @@
       "5_pre_modern_paleography": 74,
       "6_underrepresented_languages_scripts": 356,
       "excluded_atlas_only": 104,
-      "unmapped_pending_audit": 32
+      "unmapped_pending_audit": 33
     },
     "by_eligibility_clusters": {
       "eligible": 633,
       "excluded": 104,
-      "pending": 40
+      "pending": 41
     },
     "by_convention_flags_status": {
-      "pending_audit": 777
+      "pending_audit": 778
     },
     "by_difficulty_rating": {
-      "pending": 777
+      "pending": 778
     }
   },
   "strata": {
@@ -424,6 +425,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L104:osta-fbe-fuero-de-bejar"
+      ]
+    },
+    "L108": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 25,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L108:iai-y2997-kiche-vocabulario"
       ]
     },
     "L12": {
@@ -6486,6 +6496,38 @@
         "spa_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L108:iai-y2997-kiche-vocabulario": {
+      "source_cluster_id": "L108:iai-y2997-kiche-vocabulario",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: K'iche' and Spanish|Latn."
+      },
+      "stratum": "L108",
+      "gt_tier": "Tier 1",
+      "page_count": 25,
+      "script_family": "Latn",
+      "lang_script_family": "k-iche-and-spanish_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "K'iche' and Spanish|Latn"
+      ]
     },
     "L12:index-php": {
       "source_cluster_id": "L12:index-php",

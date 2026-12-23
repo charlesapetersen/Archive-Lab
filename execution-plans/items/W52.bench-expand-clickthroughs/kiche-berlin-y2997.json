@@ -1,6 +1,6 @@
 {
   "id": "kiche-berlin-y2997",
-  "stratum": "unassigned",
+  "stratum": "L108",
   "language_script": "K’iche’ / Spanish (Latin)",
   "title": "Vocabulario en lengua Quiche Otlatecas (IAI Y 2997 [8])",
   "url": "https://digital.iai.spk-berlin.de/viewer/image/806974893/23/",
@@ -8,13 +8,14 @@
   "blocker": "The library returned bot-challenge HTML for all 44 IIIF image requests and HTTP 403 for all 44 plain-text requests even though the viewer record, METS and IIIF manifest downloaded.",
   "what_to_download": "From library record 806974893, save the IIIF manifest plus images and the library’s scholarly Full text for 40 or more corresponding vocabulary sides beginning at canvas 23 (2r). The trial window is canvases 23–66, manuscript folios 2r–13v and 21r–30v. Save into ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/kiche-berlin-y2997/ and retain IIIF canvas identifiers.",
   "notes": "The library viewer credits Michael Dürr and Frauke Sachse (eds.), Diccionario k’iche’ de Berlín, 2017, ISBN 9783786127826. Use only the publisher’s folio transcription (Part II or the per-canvas scholarly text) and preserve the edition’s conventions. The modern reference dictionary in Part III is unsuitable. Staged 2026-12-22 (3 entries in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/kiche-berlin-y2997/): Downloaded and verified via Chrome session.",
-  "status": "downloaded",
+  "status": "frozen",
   "added_by": "W52.bench-expand-strata-americas-oceania",
   "added_date": "2026-12-22",
   "downloaded_date": "2026-12-22",
   "triage": {
-    "bucket": "ready",
+    "bucket": "already_frozen",
     "checked_date": "2026-12-23",
-    "summary": "Scans/plates and target-script text present: 89 files (29.1 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 44 img files, 2,005,499 text chars [Latin 100% (1,177,761), Cyrillic 0% (105), Modifier 0% (3)]."
-  }
+    "summary": "Frozen as L108 (25 pp.)."
+  },
+  "frozen_stratum": "L108"
 }
