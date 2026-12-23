@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 218,
-    "tier1_strata": 182,
-    "clusters_total": 751,
-    "pages_total": 6893,
+    "strata_total": 220,
+    "tier1_strata": 184,
+    "clusters_total": 762,
+    "pages_total": 6949,
     "unmapped_language_script_pairs": [
       "Albanian|Latn",
       "Asháninka|Latn",
@@ -32,7 +32,9 @@
       "Lithuanian|Latn",
       "Shipibo-Konibo|Latn",
       "Syriac|Syre",
-      "Urdu|Arab"
+      "Urdu|Arab",
+      "Woleaian / English|Latn",
+      "Yanesha|Latn"
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 133,
@@ -42,18 +44,18 @@
       "5_pre_modern_paleography": 73,
       "6_underrepresented_languages_scripts": 352,
       "excluded_atlas_only": 103,
-      "unmapped_pending_audit": 26
+      "unmapped_pending_audit": 37
     },
     "by_eligibility_clusters": {
       "eligible": 617,
       "excluded": 103,
-      "pending": 31
+      "pending": 42
     },
     "by_convention_flags_status": {
-      "pending_audit": 751
+      "pending_audit": 762
     },
     "by_difficulty_rating": {
-      "pending": 751
+      "pending": 762
     }
   },
   "strata": {
@@ -1134,6 +1136,33 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L95:schnitzler-briefe-de-lateinschrift"
+      ]
+    },
+    "L96": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L96:woleaian-dictionary-1976"
+      ]
+    },
+    "L97": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 36,
+      "cluster_count": 10,
+      "source_cluster_ids": [
+        "L97:yane-clc6-pdf",
+        "L97:yane-clc7-pdf",
+        "L97:yane-clc8-pdf",
+        "L97:yane-clc9-pdf",
+        "L97:yane-derech-pdf",
+        "L97:yane-ll10-pdf",
+        "L97:yane-ll11-pdf",
+        "L97:yane-lle5-pdf",
+        "L97:yane-lle7-pdf",
+        "L97:yane-nvs3-pdf"
       ]
     },
     "N10": {
@@ -10251,6 +10280,358 @@
         "deu_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L96:woleaian-dictionary-1976": {
+      "source_cluster_id": "L96:woleaian-dictionary-1976",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Woleaian / English|Latn."
+      },
+      "stratum": "L96",
+      "gt_tier": "Tier 1",
+      "page_count": 20,
+      "script_family": "Latn",
+      "lang_script_family": "woleaian-english_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Woleaian / English|Latn"
+      ]
+    },
+    "L97:yane-clc6-pdf": {
+      "source_cluster_id": "L97:yane-clc6-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yanesha|Latn."
+      },
+      "stratum": "L97",
+      "gt_tier": "Tier 1",
+      "page_count": 3,
+      "script_family": "Latn",
+      "lang_script_family": "yanesha_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yanesha|Latn"
+      ]
+    },
+    "L97:yane-clc7-pdf": {
+      "source_cluster_id": "L97:yane-clc7-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yanesha|Latn."
+      },
+      "stratum": "L97",
+      "gt_tier": "Tier 1",
+      "page_count": 3,
+      "script_family": "Latn",
+      "lang_script_family": "yanesha_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yanesha|Latn"
+      ]
+    },
+    "L97:yane-clc8-pdf": {
+      "source_cluster_id": "L97:yane-clc8-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yanesha|Latn."
+      },
+      "stratum": "L97",
+      "gt_tier": "Tier 1",
+      "page_count": 3,
+      "script_family": "Latn",
+      "lang_script_family": "yanesha_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yanesha|Latn"
+      ]
+    },
+    "L97:yane-clc9-pdf": {
+      "source_cluster_id": "L97:yane-clc9-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yanesha|Latn."
+      },
+      "stratum": "L97",
+      "gt_tier": "Tier 1",
+      "page_count": 3,
+      "script_family": "Latn",
+      "lang_script_family": "yanesha_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yanesha|Latn"
+      ]
+    },
+    "L97:yane-derech-pdf": {
+      "source_cluster_id": "L97:yane-derech-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yanesha|Latn."
+      },
+      "stratum": "L97",
+      "gt_tier": "Tier 1",
+      "page_count": 3,
+      "script_family": "Latn",
+      "lang_script_family": "yanesha_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yanesha|Latn"
+      ]
+    },
+    "L97:yane-ll10-pdf": {
+      "source_cluster_id": "L97:yane-ll10-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yanesha|Latn."
+      },
+      "stratum": "L97",
+      "gt_tier": "Tier 1",
+      "page_count": 3,
+      "script_family": "Latn",
+      "lang_script_family": "yanesha_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yanesha|Latn"
+      ]
+    },
+    "L97:yane-ll11-pdf": {
+      "source_cluster_id": "L97:yane-ll11-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yanesha|Latn."
+      },
+      "stratum": "L97",
+      "gt_tier": "Tier 1",
+      "page_count": 3,
+      "script_family": "Latn",
+      "lang_script_family": "yanesha_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yanesha|Latn"
+      ]
+    },
+    "L97:yane-lle5-pdf": {
+      "source_cluster_id": "L97:yane-lle5-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yanesha|Latn."
+      },
+      "stratum": "L97",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Latn",
+      "lang_script_family": "yanesha_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yanesha|Latn"
+      ]
+    },
+    "L97:yane-lle7-pdf": {
+      "source_cluster_id": "L97:yane-lle7-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yanesha|Latn."
+      },
+      "stratum": "L97",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Latn",
+      "lang_script_family": "yanesha_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yanesha|Latn"
+      ]
+    },
+    "L97:yane-nvs3-pdf": {
+      "source_cluster_id": "L97:yane-nvs3-pdf",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yanesha|Latn."
+      },
+      "stratum": "L97",
+      "gt_tier": "Tier 1",
+      "page_count": 3,
+      "script_family": "Latn",
+      "lang_script_family": "yanesha_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yanesha|Latn"
+      ]
     },
     "N10:fann-i-zir-at-k-pahl-kit-b-j-b-fu-3295cc": {
       "source_cluster_id": "N10:fann-i-zir-at-k-pahl-kit-b-j-b-fu-3295cc",

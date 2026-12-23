@@ -4721,3 +4721,10 @@ Forty-five complete scanned pages (40,157 chars, min 376 chars/page, `draw_sha25
 
 [Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-l91-shipibo-ocr-peru.md) ·
 [Overlap receipt](l91-shipibo-churro-audit.json).
+
+### L97 — Yanesha printed & mimeographed educational booklets (Peru, 1971–1999)
+
+Thirty-six complete scanned pages (32,898 chars, min 341 chars/page, `draw_sha256=ebf27f1f1c9302b91d52baffe42f4a57229a924b262454d566551364db750b89`) across 10 secular Yanesha (Arawak, `ame`, `Latn`) historical booklets originally published by SIL Peru in Yarinacocha (1971–1999) and manually annotated in `iapucp/OCR-Peru` (AmericasNLP 2024, Sánchez Carrera, Zariquiey & Oncevay, commit `5908db480ec23d689cfbcb9826bff0ef758d160c`): `L190`, `L197`, `L211`, `L194`, `L195`, `L171`, `L205`, `L206`, `L221`, `L165`. First Yanesha stratum in ArchiveOCRBench (`south_america`, `PE`). Single embedded 1-bit CCITT TIFF scans per page saved losslessly as 1-bit PNGs (1693–1918 × 2391–2517 px) and paired 1-to-1 with NFC-normalized human `.txt` transcriptions preserving original orthography, diacritics (including combining tildes/diaereses on `ñam̃a`, `c̈h`, `t̃`, `p̃`, `m̃`, `b̃`), punctuation, line-break hyphens, and line breaks verbatim. Visual spot-checks verified 1-to-1 alignment on `L190 p00` and `L197 p00`. Pinned CHURRO-DS `cbeaba69` audit (107 shards, 99,491 records, 84,240 held-out perceptual pairs; fast index, peak RSS 131.66 MB) is clean: 0 Yanesha records, 0 metadata hits, 0 text identifier hits, 0 passage hits across 1,178 anchors, 0 exact image hits, 0 intra-draw matches (1 borderline), 0 manifest duplicates, 0 held-out perceptual matches (2 benign borderline at cosine `0.3516` and `0.3095` against `ocrperu_l195_p02`). Private benchmark storage only (`publish_image=false`). Reader scores are pending.
+
+[Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-l97-yanesha-ocr-peru.md) ·
+[Overlap receipt](l97-yanesha-churro-audit.json).
