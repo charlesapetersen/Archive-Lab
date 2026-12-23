@@ -36,6 +36,7 @@ E1_WORKS: frozenset[str] = frozenset({"A28355", "A48974", "A55526", "A58271", "A
 
 _OMIT_TEI_TAGS = frozenset({"note", "fw", "figure", "del"})
 _RR_SYNTHETIC_ROW_LABELS = frozenset({"calc annual", "difference"})
+_HISCLIMA_MODALITY_RE = re.compile(r"!(?:print|manuscript|blank)\b")
 
 
 def _local_tag(tag: str) -> str:
@@ -232,12 +233,15 @@ def convert_hisclima_page_xml(
             c = int(tc.get("col", "0"))
             rs = max(1, int(tc.get("rowSpan", "1") or "1"))
             cs = max(1, int(tc.get("colSpan", "1") or "1"))
-            # Collect Unicode text from direct/nested TextEquiv elements.
+            # Collect Unicode text from direct/nested TextEquiv elements, stripping
+            # Transkribus inline modality markers (!print, !manuscript, !blank).
             texts: list[str] = []
             for el in tc.iter():
                 if _local_tag(el.tag) == "Unicode" and el.text:
-                    texts.append(el.text.strip())
-            text = TS.normalize_cell_text(" ".join(t for t in texts if t))
+                    cleaned = _HISCLIMA_MODALITY_RE.sub("", el.text).strip()
+                    if cleaned:
+                        texts.append(cleaned)
+            text = TS.normalize_cell_text(" ".join(texts))
             cells.append(TS.Cell(
                 row=r,
                 col=c,
@@ -357,11 +361,27 @@ def main(argv: list[str] | None = None) -> int:
         for xp in hc_xmls:
             hc_recs.extend(convert_hisclima_page_xml(xp, f"hisclima:{xp.stem}"))
         t_conv = time.perf_counter() - t0
+        t1 = time.perf_counter()
+        verified = 0
+        for rec in hc_recs:
+            if verified >= args.verify_limit:
+                break
+            if rec["n_cells"] <= 300:
+                verify_roundtrip(rec)
+                verified += 1
+        t_ver = time.perf_counter() - t1
         summary["sources"]["hisclima"] = {
             "xml_files": len(hc_xmls),
             "tables": len(hc_recs),
+            "rows": sum(r["n_rows"] for r in hc_recs),
             "cells": sum(r["n_cells"] for r in hc_recs),
+            "nonempty_cells": sum(r["n_nonempty"] for r in hc_recs),
+            "blank_cells": sum(r["n_blank"] for r in hc_recs),
+            "numeric_cells": sum(r["n_numeric"] for r in hc_recs),
             "convert_s": round(t_conv, 4),
+            "roundtrip_verified": verified,
+            "verify_s": round(t_ver, 4),
+            "tables_per_s": round(len(hc_recs) / max(t_conv, 1e-6), 1),
         }
     else:
         summary["sources"]["hisclima"] = {

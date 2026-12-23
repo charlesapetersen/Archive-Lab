@@ -102,10 +102,10 @@ class TablesPilotConverterTests(unittest.TestCase):
           <Page imageFilename="albatross_001.jpg" imageWidth="2000" imageHeight="3000">
             <TableRegion id="t1">
               <TableCell id="c00" row="0" col="0" rowSpan="1" colSpan="2">
-                <TextEquiv><Unicode>Barometer</Unicode></TextEquiv>
+                <TextLine id="l1"><TextEquiv><Unicode>Barometer!print</Unicode></TextEquiv></TextLine>
               </TableCell>
               <TableCell id="c10" row="1" col="0" rowSpan="1" colSpan="1">
-                <TextEquiv><Unicode>29.85</Unicode></TextEquiv>
+                <TextLine id="l2"><TextEquiv><Unicode>29.85!manuscript</Unicode></TextEquiv></TextLine>
               </TableCell>
               <TableCell id="c11" row="1" col="1" rowSpan="1" colSpan="1">
                 <TextEquiv><Unicode></Unicode></TextEquiv>
@@ -124,6 +124,10 @@ class TablesPilotConverterTests(unittest.TestCase):
             self.assertEqual(r["n_cols"], 2)
             self.assertEqual(r["n_nonempty"], 2)
             self.assertEqual(r["n_blank"], 1)
+            texts = [c["text"] for c in r["table"]["cells"]]
+            self.assertIn("Barometer", texts)
+            self.assertIn("29.85", texts)
+            self.assertFalse(any("!" in t for t in texts))
             rt = TP.verify_roundtrip(r)
             self.assertEqual(rt["f1_cell"], 1.0)
 

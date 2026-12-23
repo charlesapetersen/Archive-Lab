@@ -12,7 +12,7 @@ closeout: W52.bench-condensed-index
 items:
   - P1-prompt: DONE (W52.bench-index-prompt-and-refusal-fix, 481ddaaa4)
   - P2-meta: DONE (W52.bench-index-metadata-audit, a7ce1985f)
-  - P3-tables-pilot: W52.bench-index-tables-pilot (OPEN)
+  - P3-tables-pilot: DONE (W52.bench-index-tables-pilot, this commit)
   - I01-dev-parity: W52.bench-index-dev-parity (OPEN)
   - I02-guards: W52.bench-index-guards (OPEN)
   - I03-cluster-audit: W52.bench-index-cluster-audit (OPEN)
@@ -180,7 +180,7 @@ Neither Layer A nor Layer B blocks strata acquisition, metadata work, tables sca
 |---|---|---:|---|---|---|
 | P1 | `W52.bench-index-prompt-and-refusal-fix` | S | `bench` | — | **DONE (`481ddaaa4`)** |
 | P2 | `W52.bench-index-metadata-audit` | S-M | `bench` | — | **DONE (`a7ce1985f`)** |
-| P3 | `W52.bench-index-tables-pilot` | M | `bench` | — | **In flight** — 3-source pilot + Aligned Nonempty-Cell F1 + 6 fixtures |
+| P3 | `W52.bench-index-tables-pilot` | M | `bench` | — | **DONE (this commit)** — 3-source pilot + Aligned Nonempty-Cell F1 + 6 fixtures |
 | I01 | `W52.bench-index-dev-parity` | S | `bench` `(uses: light,paid)` | — | Hand-checked gateway parity read before Dec 31 (Dec Stanford Gateway budget, shared ledger) |
 | I02 | `W52.bench-index-guards` | S | `ops,bench` | `P3` | Live-queue check in `plan_manifest.py`, no-2.0-tables coherence rule, health-gate tests |
 | I03 | `W52.bench-index-cluster-audit` | M | `bench` | — | Fix P2 draft bugs (flags, Tier-2 fallback, unmapped langs, date drift), apply caps & floors |
