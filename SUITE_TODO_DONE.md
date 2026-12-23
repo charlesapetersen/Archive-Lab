@@ -25540,3 +25540,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-depth-20261223-l119-freeze -->
 - 2026-12-23 · **W52.bench-expand-strata-asia-mena** (standing slice) froze L118, 13 validated pages of 1977 Javanese Latin-script instructional print. The CHURRO-DS audit and both private copies passed verification. GPT-6.2 Sol returned text on 13/13 pages at 95.47% mean NES and 92.48% mean word F1. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-l118-negesi-wacan.md). $0.
   <!-- /W52.bench-expand-strata-asia-mena-l118 -->
+
+- 2026-12-23 · **W52.bench-expand-strata-oceania-pacific** (standing slice) traced the 1799 Garrido manuscript to reel 3 and staged its scholarly edition and the Fritz exercise-book scan. The Garrido tables are rasterized and the Fritz edition covers one tale. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-chamorro-witnesses.md). $0.
+  <!-- /W52.bench-expand-strata-oceania-pacific-chamorro-witnesses -->
