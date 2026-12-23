@@ -43,6 +43,14 @@ The 10-page floor (owner, 2026-12-23) reopened candidates previously screened at
 - **Not licensed at Stanford:** the De Gruyter Brill copies of `oceania-pohnpeian-rehg-sohl-1979`, `oceania-rapanui-manuscript-e` and `tenek-conversacion-hurch-melendez`. Section B's proxy download route does not work for the first two.
 - **New hub, University of Hawaiʻi Press open books** (https://manifold.uhpress.hawaii.edu/projects/all?keyword=dictionary): the Woleaian (L96) and Palauan EPUBs from this program carry original print page markers. The same search lists Mokilese, Kusaiean (Kosraean) and Carolinian dictionaries for Oceania, and Bikol, Ilokano, Hiligaynon, Pangasinan and Kapampangan dictionaries for the Philippines. Their EPUBs, licences and page markers are unchecked, and each still needs a scan of the original printing and the full five checks.
 
+**Second round, same day**
+
+- **Library requests placed:** Stanford scan #459965 (`ancient-ravenna-tjader-pital`), and interlibrary scans #459966 (`africa-north-magribi-o778`) and #459967 (`lt-avizonis-hectograph`). The reference texts for all three are digital already. Twelve requests from 22 December are also still with staff.
+- **Borrow, not scan:** `ancient-zoumalou-wooden-contracts`. Stanford's copy can only be picked up.
+- **Downloaded:** `mixtec-monterrey-durr-2025`, from the Wayback Machine while the Berlin server is down, and the reference text for `lt-avizonis-hectograph`.
+- **New lead:** `sk-skriptor-sspt1`, 483 openly licensed ground-truth pages of Slovak, Czech and Upper Sorbian print.
+- **Still blocked:** Harvard Dataverse and TACT are offline. `sk-kmet-skriptor` is embargoed until May 2028 unless the project agrees to share it.
+
 ---
 
 ## 0. Already-Logged-In Owner Portals (Zero-Friction Multi-Stratum Mining)

@@ -1,0 +1,19 @@
+{
+  "id": "sk-skriptor-sspt1",
+  "stratum": "Slovak, Czech and Upper Sorbian historical print (open ground truth)",
+  "language_script": "Slovak, Czech, Upper Sorbian, German, Latin and Hungarian (Latin, including blackletter)",
+  "title": "Slovenský Supermodel P&T1 (SSPT1), SKRIPTOR project ground truth, Matej Bel University",
+  "url": "https://zenodo.org/records/11218527",
+  "access": "known-digitized-text",
+  "blocker": "None for the download. The set mixes many sources in one document with no source list by page, so each source has to be separated and identified.",
+  "what_to_download": "SSPT1.pdf.zip (page images) and page.zip (PAGE XML) from Zenodo record 11218527 into ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/sk-skriptor-sspt1/.",
+  "status": "downloaded",
+  "added_by": "interactive click-through session",
+  "added_date": "2026-12-23",
+  "notes": "CC BY 4.0. 483 PAGE XML files, all marked GT; the record says the pages were transcribed or corrected by hand in the SKRIPTOR project and at the Silesian University in Opava. Sampled text shows Slovak print including Hurban 1861 and Jánošík 1862, Czech blackletter, the 1798 four-language Orbis Pictus (92 pages by the record), the Upper Sorbian magazine Łužica (1909), and 20th-century Czech and German typescripts. Those typescripts may name private people; leave them out unless that is checked. Before any draw: match images to XML, split by source, count distinct pages per source against the 10-page minimum, and confirm from each source that the text was human-checked rather than corrected machine output passed through.",
+  "triage": {
+    "bucket": "ready",
+    "checked_date": "2026-12-23",
+    "summary": "Scans/plates and target-script text present: 3 files (830.3 MB), 484 PDF pp. (483 pp. w/ 483 imgs), 0 img files, 1,208,188 text chars [Latin 100% (1,087,021)]."
+  }
+}
