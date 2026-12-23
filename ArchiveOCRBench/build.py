@@ -820,6 +820,24 @@ def seg_general_train():
             "error_overlap": overlap}
 
 
+def seg_scale_96win():
+    path = RESULTS / "seg-scale-96win.json"
+    if not path.exists():
+        return None
+    report = json.loads(path.read_text())
+    rows = [
+        {
+            "label": model["label"],
+            "flagged": [model["flagged"]["correct"], model["flagged"]["known_gaps"]],
+            "all": [model["all_covered"]["correct"], model["all_covered"]["known_gaps"]],
+            "answered": model["all_covered"]["answered_gaps"],
+            "valid_windows": model["run"]["windows_ok"],
+        }
+        for model in report["models"].values()
+    ]
+    return {"windows": report["selected_windows"], "rows": rows}
+
+
 def seg_general_eval_ship():
     """W46.seg-general-eval-ship: sealed five-box subscription-reference replay and Mac challenger decision."""
     path = RESULTS / "seg-general-eval-ship.json"
@@ -3571,6 +3589,7 @@ def main():
              "seg_kit_c3_gemini": seg_kit_c3_teacher("seg-kit-c3-gemini.json"),
              "seg_general_train": seg_general_train(),
              "seg_1c1_kernel_sizing": json.loads((HERE / "data" / "seg-1c1-kernel-sizing.json").read_text()),
+             "seg_scale_96win": seg_scale_96win(),
              "seg_general_eval_ship": seg_general_eval_ship(),
              "seg_magazine_rule": seg_magazine_rule(),
              "seg_magazine_c1": seg_magazine_c1(),

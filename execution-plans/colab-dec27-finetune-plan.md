@@ -27,7 +27,7 @@ items:
   - 1C-1-ArmA: DONE (W52.seg-1c1-mlx-convert-and-gate, 8b3a65f5c; gate failed, kept shipped-c1)
   - 1C-1-ArmB: SUPERSEDED (periodicals 1.2-1.3%, P0-2 >28 CU)
   - 1C-2: DONE (W46.seg-adapt-second-material-colab-pilot, 1365ddd1a; NO-GO on Seed 41 Box B transfer, 10.62/12 CU)
-  - 1C-3: W46.seg-scale-96win-probe (OPEN, diagnostic)
+  - 1C-3: DONE (W46.seg-scale-96win-probe; Sherlock, 0 CU, 9B gate missed)
   - 1D: W52.colab-dec27-archive-close (OPEN, closeout gate)
   - 2A-1: W52.bench-expand-cloud-hydrogen (STANDING)
   - 2A-2: W52.bench-lang-script-expand (STANDING)
@@ -51,7 +51,7 @@ items:
 | 1B-2 & 1B-3 *(dual-prompt + seed)* | DONE (`fba1ea536`: 1B-2 NOT PROMOTED; 1B-3 seed-137 val250 confirmed; Pass 26 downstream riders open) | `W52.note-link-def-reader-1b2-1b3` | 0.00 CU |
 | 1C-1 Arm A / Arm B | DONE *(failed)* / SUPERSEDED | `W52.seg-1c1-mlx-convert-and-gate` (`8b3a65f5c`) | 0.00 CU |
 | 1C-2 *(non-Lincoln continuation)* | DONE *(NO-GO)* | `W46.seg-adapt-second-material-colab-pilot` (`1365ddd1a`) | 0.00 CU |
-| 1C-3 *(96-win scale probe)* | QUEUED | `W46.seg-scale-96win-probe` | ≤8.00 CU |
+| 1C-3 *(96-win scale probe)* | DONE *(Sherlock fallback)* | [Measurement card](../ArchiveProcessor/segbench-results/seg-scale-96win.md) | 0.00 CU |
 | 2C-1 & 2C-2 *(backfill + teacher cache)* | QUEUED | `W52.colab-jan15-p2-surplus` | ≤50.00 CU |
 | 1D *(archive & closeout gate)* | QUEUED *(blocked on all above)* | `W52.colab-dec27-archive-close` | 0.00 CU |
 | 2A-1 / 2A-2 / 2B-1 | STANDING | `W52.bench-expand-cloud-hydrogen`, `W52.bench-lang-script-expand`, `W46.eval-new-models` | Standing *(keep ≥350 CU floor)* |
@@ -301,6 +301,7 @@ Because `build_prompt` (`note_link_vlm_common.py:167`) explicitly **excludes** f
 - **Execution:** Train on the **exact merged parent checkpoint** (`merged-shipped-c1`, archived offline for `train_seg.py merge`!), using either patched resumable multi-epoch or validated 1-epoch continuation (`r=16, lr=1e-4, --max-len 20480`, 2 seeds `41`/`47`, unique result dirs). Score Box B (separating internal vs catalogue starts), Box A tail, and Lincoln anchor (`RUNS_NEEDED=2`, asserting `gate.passed == True`). Go/no-go transfer signal: both seeds cut Box B errors/100 by `>= 5.0` pts, lose `<= 1` internal start and `<= 1` catalogue start after flagged review, and hold Lincoln anchor within `< 3.2 pp`.
 
 ### 5.4 Experiment 1C-3: Optional 96-Window Scale Diagnostic Probe (Cap: 8.0 CU)
+- **Completed on Sherlock, 2026-12-23 (0 Colab CU).** Strict-all 2B and 27B-FP8 tied at 312/358 overall. Strict-all led on flagged gaps, 37/54 to 34/54. The 9B base got 13/54 flagged gaps right, below the training gate. [Measurement card](../ArchiveProcessor/segbench-results/seg-scale-96win.md).
 - Per `seg-general-scale.md:107-115`: bounded G4/A100 inference comparison on 96 fixed 2B-flagged dev windows (`2B` winner vs `Qwen3.5-9B` base vs `Qwen3.6-27B-FP8`). Priced honestly at **8.00 CU** cap (25 min G4 = 5.18 CU + setup/model-load margin; fixing the prior 5.0 CU under-budget!). Full 9B fine-tuning stays **OFF** unless 1C-1 fails, probe shows `>= +8 pp`, and owner approves Mac 4-bit 9B footprint.
 
 ---
@@ -454,7 +455,7 @@ run_l4 wave4b-l4
 7. **`W52.note-link-def-reader-lora`** `[M]` `(lane: colab)` `(uses: light,long-clock)` `(cluster: colab)` `(blocked-on: W52.note-link-diag-and-reader-screen, W52.proc-note-link-def-and-router)` — **Conditional (`<= 45.0 CU`):** 3-way gate (`TRIGGER` / `SKIP` / `INCONCLUSIVE`). If triggered by proven oracle-substitution headroom, implement distinct `note_def_first_line_v1` task + identical-crop cross-task test, train standalone + optional dual-prompt (`ΔF1 >= -0.005`) + confirmation seed on L4, with separate Mac conversion/parity receipt before final freeze.
 8. **`W46.seg-general-label-expand-gpu`** `[M]` `(lane: colab)` `(uses: light,long-clock)` `(cluster: colab)` `(blocked-on: W52.colab-dec27-gpu-pilots)` — **Pilot-sized GPU stage (`<= 64.0 CU`):** After verified eligible-window audit (`§5.1`) and `P0-2` forecast admission, run 1C-1 Arm A (+ Arm B only if forecast fits cap!) + vLLM logprob screen, releasing `colab` immediately on download/teardown (local Mac 8-bit MLX conversion, `train_seg.py check` with `RUNS_NEEDED=2` + `gate.passed == True`, and blind `box-01..03` replay run on `lane: segbench` under `W46.seg-general-label-expand`!).
 9. **`W46.seg-adapt-second-material-colab-pilot`** `[S]` `(lane: colab)` `(uses: light,long-clock)` `(cluster: colab)` `(blocked-on: W52.colab-dec27-gpu-pilots)` — **Separate GPU pre-study (`<= 12.0 CU`; does NOT auto-close 2.0-gated `W46.seg-adapt-second-material`):** Non-Lincoln box pair with internal starts, `k=200` corrections-only continuation on verified merged parent checkpoint (unique result dirs, resumable recipe, 2 seeds + vLLM eval + `train_seg.py check`).
-10. **`W46.seg-scale-96win-probe`** `[S]` `(lane: colab)` `(uses: light)` `(cluster: colab)` `(blocked-on: W46.seg-general-label-expand-gpu)` — Optional `<= 8.0 CU` G4/A100 inference diagnostic comparing winning 2B vs `9B` base vs `27B-FP8` on 96 2B-flagged dev windows.
+10. **`W46.seg-scale-96win-probe`** — Done on Sherlock with 0 Colab CU. [Frozen 96-window accuracy and paired scores](../ArchiveProcessor/segbench-results/seg-scale-96win.md).
 11. **`W52.colab-dec27-p2-surplus`** `[M]` `(lane: colab)` `(uses: light,long-clock)` `(cluster: colab)` `(blocked-on: W52.colab-dec27-gpu-pilots)` — Priority `2C-1` non-duplicate deep-dive (`<= 20 CU`, written non-duplication check), `2C-2` **quarantined non-holdout** 27B seg teacher cache (`<= 30 CU`), and `2C-3` early-rollover audited extension strata (dispatched strictly through Dec 25 22:00 PT!).
 12. **`W52.colab-dec27-archive-close`** `[S]` `(lane: segbench)` `(uses: light,machine)` `(blocked-on: W52.note-link-vlm-v3-mac-eval, W52.note-link-def-reader-lora, W46.seg-general-label-expand, W46.seg-adapt-second-material-colab-pilot, W46.seg-scale-96win-probe, W52.colab-dec27-p2-surplus)` — **Dec 26 Archive Lock (waits for EVERY retained or skipped/inconclusive producer!):** Verify complete per-experiment reproducibility manifests + merged parents + zero dangling HF symlinks + `SHA256SUMS.txt` for the local archive and a read-back of the Drive copy, run **isolated empty-cache offline restore & re-merge proofs**, verify `colab sessions == 0`, reconcile ledger, and commit final aggregate reports.
 

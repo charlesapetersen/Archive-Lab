@@ -365,6 +365,13 @@ footer p { font-size: 13px; }
     </div>
   </section>
 
+  <section class="panel" id="seg-scale-96win" hidden>
+    <div class="head"><h2>Segmentation on windows selected for 2B disagreement</h2><span class="meta" id="seg-scale-support"></span></div>
+    <p class="note">The five development boxes supplied 82 windows with overlapping 2B votes that disagreed and 14 control windows. Strict-all 2B and 27B-FP8 got the same number of known gaps right overall. Strict-all got three more right on flagged gaps. The 9B arm had four unparseable replies, leaving three known gaps unanswered across the overlapping windows.</p>
+    <div class="tbl"><table><thead><tr><th>Model</th><th>Flagged gaps correct / known</th><th>All gaps correct / known</th><th>All gaps answered</th><th>Valid windows</th></tr></thead><tbody id="seg-scale-rows"></tbody></table></div>
+    <p class="note"><a href="https://github.com/charlesapetersen/Archive-Lab/blob/main/ArchiveProcessor/segbench-results/seg-scale-96win.md">Measurement card and paired results</a></p>
+  </section>
+
   <section class="panel" id="seg-general-eval-ship" hidden>
     <div class="head"><h2>Sealed five-box Mac segmentation replay</h2><span class="meta" id="sges-support"></span></div>
     <p class="note" id="sges-decision"></p>
@@ -1627,6 +1634,20 @@ if (generalSeg) {
     document.getElementById('sgt-overlap').hidden = false;
   }
   document.getElementById('seg-general-train').hidden = false;
+}
+
+const segScale = DATA.seg_scale_96win;
+if (segScale) {
+  document.getElementById('seg-scale-support').textContent = segScale.windows + ' frozen development windows';
+  const body = document.getElementById('seg-scale-rows');
+  for (const model of segScale.rows) {
+    const row = body.insertRow();
+    for (const value of [model.label, model.flagged.join(' / '), model.all.join(' / '),
+                         model.answered, model.valid_windows + ' / ' + segScale.windows]) {
+      row.insertCell().textContent = value;
+    }
+  }
+  document.getElementById('seg-scale-96win').hidden = false;
 }
 
 const shippedEval = DATA.seg_general_eval_ship;

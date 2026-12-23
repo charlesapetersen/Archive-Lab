@@ -134,6 +134,11 @@ on the same six boxes, with coverage, false splits, missed starts, and exact gro
 The paired table counts each model's errors on the known gaps both models answered.
 The shared-error table reads the cached-reply replay counts from `segbench-results/seg-general-scale.json`.
 
+The 96-window scale diagnostic (W46.seg-scale-96win-probe) reads `segbench-results/seg-scale-96win.json`.
+The panel reports flagged and overall correct gaps alongside coverage for both 2B adapters and the 9B and
+27B-FP8 bases. Sherlock used two GPU types. Timing and paired accuracy are in the
+[measurement card](../ArchiveProcessor/segbench-results/seg-scale-96win.md).
+
 The sealed five-box replay (W46.seg-general-eval-ship) reads `segbench-results/seg-general-eval-ship.json`.
 It compares the shipped c1 weights, the shipped weights with the c3 prompt, and the seed-47 c3 challenger
 against agreement between private GPT-6.2 Sol and Gemini 4 Hydrogen subscription replays. Seed 47 cut the

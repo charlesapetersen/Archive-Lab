@@ -1,0 +1,960 @@
+{
+  "tag": "W46.seg-scale-96win-probe",
+  "generated": "2026-12-23T02:58:22",
+  "freeze_sha256": "7fdb0b18d26b4e7b2be1d1ddd51862783f0df922118457913cca2405db6c6aa4",
+  "selected_windows": 96,
+  "flagged_windows": 82,
+  "control_windows": 14,
+  "queue_wait_s": null,
+  "cu_used": 0.0,
+  "flag_rule_audit": {
+    "per_box": {
+      "Stanton": {
+        "known_gaps": 238,
+        "flagged_known_gaps": 16,
+        "2b_errors": 24,
+        "errors_caught_by_flag": 11,
+        "errors_missed_by_flag": 13
+      },
+      "RG165": {
+        "known_gaps": 75,
+        "flagged_known_gaps": 1,
+        "2b_errors": 1,
+        "errors_caught_by_flag": 1,
+        "errors_missed_by_flag": 0
+      },
+      "Sasha": {
+        "known_gaps": 175,
+        "flagged_known_gaps": 18,
+        "2b_errors": 18,
+        "errors_caught_by_flag": 13,
+        "errors_missed_by_flag": 5
+      },
+      "CREST": {
+        "known_gaps": 123,
+        "flagged_known_gaps": 3,
+        "2b_errors": 4,
+        "errors_caught_by_flag": 1,
+        "errors_missed_by_flag": 3
+      },
+      "Lincoln": {
+        "known_gaps": 257,
+        "flagged_known_gaps": 16,
+        "2b_errors": 45,
+        "errors_caught_by_flag": 12,
+        "errors_missed_by_flag": 33
+      }
+    },
+    "total": {
+      "known_gaps": 868,
+      "flagged_known_gaps": 54,
+      "2b_errors": 92,
+      "errors_caught_by_flag": 38,
+      "errors_missed_by_flag": 54
+    }
+  },
+  "models": {
+    "scale-seg-2b-shipped": {
+      "label": "2B shipped-c1 (bf16 vLLM)",
+      "model": "scale-seg-2b-shipped",
+      "run": {
+        "windows_ok": 96,
+        "windows_failed": 0,
+        "windows_missing": 0,
+        "metrics": {
+          "model": "scale-seg-2b-shipped",
+          "gpu": "NVIDIA L40S",
+          "load_s": 186,
+          "run_s": 50,
+          "rc": 0,
+          "answers_before": 0,
+          "answers_after": 96,
+          "job_id": "56722489",
+          "status": "ok",
+          "model_load_gpu_gib": 4.25
+        },
+        "summary": {
+          "label": "scale-seg-2b-shipped",
+          "windows": 96,
+          "sent": 96,
+          "ok": 96,
+          "failed": 0,
+          "rejected": [],
+          "left": 0,
+          "wall_s": 47.9,
+          "concurrency": 16,
+          "pages_per_hour_per_gpu": 29909.8,
+          "mean_prompt_tokens": 8979.729166666666,
+          "mean_gen_tokens": 393.7708333333333,
+          "t": "2026-12-22T08:25:25"
+        }
+      },
+      "flagged": {
+        "known_gaps": 54,
+        "answered_gaps": 54,
+        "unanswered_gaps": 0,
+        "correct": 20,
+        "false_splits": 33,
+        "missed_starts": 1,
+        "gap_accuracy_pct": 37.04
+      },
+      "unflagged": {
+        "known_gaps": 304,
+        "answered_gaps": 304,
+        "unanswered_gaps": 0,
+        "correct": 280,
+        "false_splits": 19,
+        "missed_starts": 5,
+        "gap_accuracy_pct": 92.11
+      },
+      "control_windows": {
+        "known_gaps": 48,
+        "answered_gaps": 48,
+        "unanswered_gaps": 0,
+        "correct": 46,
+        "false_splits": 1,
+        "missed_starts": 1,
+        "gap_accuracy_pct": 95.83
+      },
+      "all_covered": {
+        "known_gaps": 358,
+        "answered_gaps": 358,
+        "unanswered_gaps": 0,
+        "correct": 300,
+        "false_splits": 52,
+        "missed_starts": 6,
+        "gap_accuracy_pct": 83.8
+      },
+      "per_box": {
+        "Stanton": {
+          "flagged": {
+            "known_gaps": 16,
+            "answered_gaps": 16,
+            "unanswered_gaps": 0,
+            "correct": 8,
+            "false_splits": 8,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 50.0
+          },
+          "all_covered": {
+            "known_gaps": 98,
+            "answered_gaps": 98,
+            "unanswered_gaps": 0,
+            "correct": 81,
+            "false_splits": 15,
+            "missed_starts": 2,
+            "gap_accuracy_pct": 82.65
+          }
+        },
+        "RG165": {
+          "flagged": {
+            "known_gaps": 1,
+            "answered_gaps": 1,
+            "unanswered_gaps": 0,
+            "correct": 0,
+            "false_splits": 1,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 0.0
+          },
+          "all_covered": {
+            "known_gaps": 15,
+            "answered_gaps": 15,
+            "unanswered_gaps": 0,
+            "correct": 14,
+            "false_splits": 1,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 93.33
+          }
+        },
+        "Sasha": {
+          "flagged": {
+            "known_gaps": 18,
+            "answered_gaps": 18,
+            "unanswered_gaps": 0,
+            "correct": 8,
+            "false_splits": 10,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 44.44
+          },
+          "all_covered": {
+            "known_gaps": 99,
+            "answered_gaps": 99,
+            "unanswered_gaps": 0,
+            "correct": 87,
+            "false_splits": 11,
+            "missed_starts": 1,
+            "gap_accuracy_pct": 87.88
+          }
+        },
+        "CREST": {
+          "flagged": {
+            "known_gaps": 3,
+            "answered_gaps": 3,
+            "unanswered_gaps": 0,
+            "correct": 2,
+            "false_splits": 1,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 66.67
+          },
+          "all_covered": {
+            "known_gaps": 34,
+            "answered_gaps": 34,
+            "unanswered_gaps": 0,
+            "correct": 32,
+            "false_splits": 1,
+            "missed_starts": 1,
+            "gap_accuracy_pct": 94.12
+          }
+        },
+        "Lincoln": {
+          "flagged": {
+            "known_gaps": 16,
+            "answered_gaps": 16,
+            "unanswered_gaps": 0,
+            "correct": 2,
+            "false_splits": 13,
+            "missed_starts": 1,
+            "gap_accuracy_pct": 12.5
+          },
+          "all_covered": {
+            "known_gaps": 112,
+            "answered_gaps": 112,
+            "unanswered_gaps": 0,
+            "correct": 86,
+            "false_splits": 24,
+            "missed_starts": 2,
+            "gap_accuracy_pct": 76.79
+          }
+        }
+      },
+      "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+    },
+    "scale-seg-2b-strict-all": {
+      "label": "2B strict-all (bf16 vLLM)",
+      "model": "scale-seg-2b-strict-all",
+      "run": {
+        "windows_ok": 96,
+        "windows_failed": 0,
+        "windows_missing": 0,
+        "metrics": {
+          "model": "scale-seg-2b-strict-all",
+          "gpu": "NVIDIA L40S",
+          "load_s": 151,
+          "run_s": 43,
+          "rc": 0,
+          "answers_before": 0,
+          "answers_after": 96,
+          "job_id": "56722489",
+          "status": "ok",
+          "model_load_gpu_gib": 4.25
+        },
+        "summary": {
+          "label": "scale-seg-2b-strict-all",
+          "windows": 96,
+          "sent": 96,
+          "ok": 96,
+          "failed": 0,
+          "rejected": [],
+          "left": 0,
+          "wall_s": 41.7,
+          "concurrency": 16,
+          "pages_per_hour_per_gpu": 34363.9,
+          "mean_prompt_tokens": 8979.729166666666,
+          "mean_gen_tokens": 292.1770833333333,
+          "t": "2026-12-22T08:28:42"
+        }
+      },
+      "flagged": {
+        "known_gaps": 54,
+        "answered_gaps": 54,
+        "unanswered_gaps": 0,
+        "correct": 37,
+        "false_splits": 14,
+        "missed_starts": 3,
+        "gap_accuracy_pct": 68.52
+      },
+      "unflagged": {
+        "known_gaps": 304,
+        "answered_gaps": 304,
+        "unanswered_gaps": 0,
+        "correct": 275,
+        "false_splits": 21,
+        "missed_starts": 8,
+        "gap_accuracy_pct": 90.46
+      },
+      "control_windows": {
+        "known_gaps": 48,
+        "answered_gaps": 48,
+        "unanswered_gaps": 0,
+        "correct": 45,
+        "false_splits": 1,
+        "missed_starts": 2,
+        "gap_accuracy_pct": 93.75
+      },
+      "all_covered": {
+        "known_gaps": 358,
+        "answered_gaps": 358,
+        "unanswered_gaps": 0,
+        "correct": 312,
+        "false_splits": 35,
+        "missed_starts": 11,
+        "gap_accuracy_pct": 87.15
+      },
+      "per_box": {
+        "Stanton": {
+          "flagged": {
+            "known_gaps": 16,
+            "answered_gaps": 16,
+            "unanswered_gaps": 0,
+            "correct": 15,
+            "false_splits": 0,
+            "missed_starts": 1,
+            "gap_accuracy_pct": 93.75
+          },
+          "all_covered": {
+            "known_gaps": 98,
+            "answered_gaps": 98,
+            "unanswered_gaps": 0,
+            "correct": 87,
+            "false_splits": 8,
+            "missed_starts": 3,
+            "gap_accuracy_pct": 88.78
+          }
+        },
+        "RG165": {
+          "flagged": {
+            "known_gaps": 1,
+            "answered_gaps": 1,
+            "unanswered_gaps": 0,
+            "correct": 0,
+            "false_splits": 1,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 0.0
+          },
+          "all_covered": {
+            "known_gaps": 15,
+            "answered_gaps": 15,
+            "unanswered_gaps": 0,
+            "correct": 14,
+            "false_splits": 1,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 93.33
+          }
+        },
+        "Sasha": {
+          "flagged": {
+            "known_gaps": 18,
+            "answered_gaps": 18,
+            "unanswered_gaps": 0,
+            "correct": 11,
+            "false_splits": 7,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 61.11
+          },
+          "all_covered": {
+            "known_gaps": 99,
+            "answered_gaps": 99,
+            "unanswered_gaps": 0,
+            "correct": 86,
+            "false_splits": 10,
+            "missed_starts": 3,
+            "gap_accuracy_pct": 86.87
+          }
+        },
+        "CREST": {
+          "flagged": {
+            "known_gaps": 3,
+            "answered_gaps": 3,
+            "unanswered_gaps": 0,
+            "correct": 2,
+            "false_splits": 0,
+            "missed_starts": 1,
+            "gap_accuracy_pct": 66.67
+          },
+          "all_covered": {
+            "known_gaps": 34,
+            "answered_gaps": 34,
+            "unanswered_gaps": 0,
+            "correct": 31,
+            "false_splits": 0,
+            "missed_starts": 3,
+            "gap_accuracy_pct": 91.18
+          }
+        },
+        "Lincoln": {
+          "flagged": {
+            "known_gaps": 16,
+            "answered_gaps": 16,
+            "unanswered_gaps": 0,
+            "correct": 9,
+            "false_splits": 6,
+            "missed_starts": 1,
+            "gap_accuracy_pct": 56.25
+          },
+          "all_covered": {
+            "known_gaps": 112,
+            "answered_gaps": 112,
+            "unanswered_gaps": 0,
+            "correct": 94,
+            "false_splits": 16,
+            "missed_starts": 2,
+            "gap_accuracy_pct": 83.93
+          }
+        }
+      },
+      "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+    },
+    "scale-qwen3.5-9b": {
+      "label": "Qwen3.5-9B base (bf16 vLLM)",
+      "model": "Qwen/Qwen3.5-9B",
+      "run": {
+        "windows_ok": 92,
+        "windows_failed": 4,
+        "windows_missing": 0,
+        "metrics": {
+          "model": "Qwen/Qwen3.5-9B",
+          "gpu": "NVIDIA L40S",
+          "load_s": 165,
+          "run_s": 243,
+          "rc": 0,
+          "answers_before": 0,
+          "answers_after": 96,
+          "job_id": "56722489",
+          "status": "ok",
+          "model_load_gpu_gib": 17.66
+        },
+        "summary": {
+          "label": "scale-qwen3.5-9b",
+          "windows": 96,
+          "sent": 96,
+          "ok": 92,
+          "failed": 4,
+          "rejected": [],
+          "left": 0,
+          "wall_s": 236.6,
+          "concurrency": 16,
+          "pages_per_hour_per_gpu": 6056.2,
+          "mean_prompt_tokens": 8979.729166666666,
+          "mean_gen_tokens": 469.6770833333333,
+          "t": "2026-12-22T08:35:34"
+        }
+      },
+      "flagged": {
+        "known_gaps": 54,
+        "answered_gaps": 54,
+        "unanswered_gaps": 0,
+        "correct": 13,
+        "false_splits": 41,
+        "missed_starts": 0,
+        "gap_accuracy_pct": 24.07
+      },
+      "unflagged": {
+        "known_gaps": 304,
+        "answered_gaps": 301,
+        "unanswered_gaps": 3,
+        "correct": 136,
+        "false_splits": 165,
+        "missed_starts": 0,
+        "gap_accuracy_pct": 45.18
+      },
+      "control_windows": {
+        "known_gaps": 48,
+        "answered_gaps": 45,
+        "unanswered_gaps": 3,
+        "correct": 16,
+        "false_splits": 29,
+        "missed_starts": 0,
+        "gap_accuracy_pct": 35.56
+      },
+      "all_covered": {
+        "known_gaps": 358,
+        "answered_gaps": 355,
+        "unanswered_gaps": 3,
+        "correct": 149,
+        "false_splits": 206,
+        "missed_starts": 0,
+        "gap_accuracy_pct": 41.97
+      },
+      "per_box": {
+        "Stanton": {
+          "flagged": {
+            "known_gaps": 16,
+            "answered_gaps": 16,
+            "unanswered_gaps": 0,
+            "correct": 4,
+            "false_splits": 12,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 25.0
+          },
+          "all_covered": {
+            "known_gaps": 98,
+            "answered_gaps": 98,
+            "unanswered_gaps": 0,
+            "correct": 47,
+            "false_splits": 51,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 47.96
+          }
+        },
+        "RG165": {
+          "flagged": {
+            "known_gaps": 1,
+            "answered_gaps": 1,
+            "unanswered_gaps": 0,
+            "correct": 0,
+            "false_splits": 1,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 0.0
+          },
+          "all_covered": {
+            "known_gaps": 15,
+            "answered_gaps": 12,
+            "unanswered_gaps": 3,
+            "correct": 1,
+            "false_splits": 11,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 8.33
+          }
+        },
+        "Sasha": {
+          "flagged": {
+            "known_gaps": 18,
+            "answered_gaps": 18,
+            "unanswered_gaps": 0,
+            "correct": 4,
+            "false_splits": 14,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 22.22
+          },
+          "all_covered": {
+            "known_gaps": 99,
+            "answered_gaps": 99,
+            "unanswered_gaps": 0,
+            "correct": 17,
+            "false_splits": 82,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 17.17
+          }
+        },
+        "CREST": {
+          "flagged": {
+            "known_gaps": 3,
+            "answered_gaps": 3,
+            "unanswered_gaps": 0,
+            "correct": 2,
+            "false_splits": 1,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 66.67
+          },
+          "all_covered": {
+            "known_gaps": 34,
+            "answered_gaps": 34,
+            "unanswered_gaps": 0,
+            "correct": 29,
+            "false_splits": 5,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 85.29
+          }
+        },
+        "Lincoln": {
+          "flagged": {
+            "known_gaps": 16,
+            "answered_gaps": 16,
+            "unanswered_gaps": 0,
+            "correct": 3,
+            "false_splits": 13,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 18.75
+          },
+          "all_covered": {
+            "known_gaps": 112,
+            "answered_gaps": 112,
+            "unanswered_gaps": 0,
+            "correct": 55,
+            "false_splits": 57,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 49.11
+          }
+        }
+      },
+      "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "scale-qwen3.6-27b-fp8": {
+      "label": "Qwen3.6-27B-FP8 base (vLLM)",
+      "model": "Qwen/Qwen3.6-27B-FP8",
+      "run": {
+        "windows_ok": 96,
+        "windows_failed": 0,
+        "windows_missing": 0,
+        "metrics": {
+          "model": "Qwen/Qwen3.6-27B-FP8",
+          "gpu": "NVIDIA H100 80GB HBM3",
+          "load_s": 305,
+          "run_s": 114,
+          "rc": 0,
+          "answers_before": 0,
+          "answers_after": 96,
+          "job_id": "56772605",
+          "status": "ok",
+          "model_load_gpu_gib": 28.51
+        },
+        "summary": {
+          "label": "scale-qwen3.6-27b-fp8",
+          "windows": 96,
+          "sent": 96,
+          "ok": 96,
+          "failed": 0,
+          "rejected": [],
+          "left": 0,
+          "wall_s": 109.9,
+          "concurrency": 16,
+          "pages_per_hour_per_gpu": 13032.9,
+          "mean_prompt_tokens": 8979.729166666666,
+          "mean_gen_tokens": 467.0208333333333,
+          "t": "2026-12-22T16:34:42"
+        }
+      },
+      "flagged": {
+        "known_gaps": 54,
+        "answered_gaps": 54,
+        "unanswered_gaps": 0,
+        "correct": 34,
+        "false_splits": 18,
+        "missed_starts": 2,
+        "gap_accuracy_pct": 62.96
+      },
+      "unflagged": {
+        "known_gaps": 304,
+        "answered_gaps": 304,
+        "unanswered_gaps": 0,
+        "correct": 278,
+        "false_splits": 23,
+        "missed_starts": 3,
+        "gap_accuracy_pct": 91.45
+      },
+      "control_windows": {
+        "known_gaps": 48,
+        "answered_gaps": 48,
+        "unanswered_gaps": 0,
+        "correct": 45,
+        "false_splits": 2,
+        "missed_starts": 1,
+        "gap_accuracy_pct": 93.75
+      },
+      "all_covered": {
+        "known_gaps": 358,
+        "answered_gaps": 358,
+        "unanswered_gaps": 0,
+        "correct": 312,
+        "false_splits": 41,
+        "missed_starts": 5,
+        "gap_accuracy_pct": 87.15
+      },
+      "per_box": {
+        "Stanton": {
+          "flagged": {
+            "known_gaps": 16,
+            "answered_gaps": 16,
+            "unanswered_gaps": 0,
+            "correct": 12,
+            "false_splits": 4,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 75.0
+          },
+          "all_covered": {
+            "known_gaps": 98,
+            "answered_gaps": 98,
+            "unanswered_gaps": 0,
+            "correct": 85,
+            "false_splits": 13,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 86.73
+          }
+        },
+        "RG165": {
+          "flagged": {
+            "known_gaps": 1,
+            "answered_gaps": 1,
+            "unanswered_gaps": 0,
+            "correct": 1,
+            "false_splits": 0,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 100.0
+          },
+          "all_covered": {
+            "known_gaps": 15,
+            "answered_gaps": 15,
+            "unanswered_gaps": 0,
+            "correct": 15,
+            "false_splits": 0,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 100.0
+          }
+        },
+        "Sasha": {
+          "flagged": {
+            "known_gaps": 18,
+            "answered_gaps": 18,
+            "unanswered_gaps": 0,
+            "correct": 12,
+            "false_splits": 5,
+            "missed_starts": 1,
+            "gap_accuracy_pct": 66.67
+          },
+          "all_covered": {
+            "known_gaps": 99,
+            "answered_gaps": 99,
+            "unanswered_gaps": 0,
+            "correct": 85,
+            "false_splits": 12,
+            "missed_starts": 2,
+            "gap_accuracy_pct": 85.86
+          }
+        },
+        "CREST": {
+          "flagged": {
+            "known_gaps": 3,
+            "answered_gaps": 3,
+            "unanswered_gaps": 0,
+            "correct": 3,
+            "false_splits": 0,
+            "missed_starts": 0,
+            "gap_accuracy_pct": 100.0
+          },
+          "all_covered": {
+            "known_gaps": 34,
+            "answered_gaps": 34,
+            "unanswered_gaps": 0,
+            "correct": 33,
+            "false_splits": 0,
+            "missed_starts": 1,
+            "gap_accuracy_pct": 97.06
+          }
+        },
+        "Lincoln": {
+          "flagged": {
+            "known_gaps": 16,
+            "answered_gaps": 16,
+            "unanswered_gaps": 0,
+            "correct": 6,
+            "false_splits": 9,
+            "missed_starts": 1,
+            "gap_accuracy_pct": 37.5
+          },
+          "all_covered": {
+            "known_gaps": 112,
+            "answered_gaps": 112,
+            "unanswered_gaps": 0,
+            "correct": 94,
+            "false_splits": 16,
+            "missed_starts": 2,
+            "gap_accuracy_pct": 83.93
+          }
+        }
+      },
+      "base_revision": "a56219b8202864dc6d3e565be5ff1eea01f54cb4"
+    }
+  },
+  "paired": {
+    "scale-seg-2b-strict-all_vs_scale-seg-2b-shipped": {
+      "flagged": {
+        "common_gaps": 54,
+        "ref_correct": 20,
+        "cand_correct": 37,
+        "fixed": 20,
+        "regressed": 3,
+        "net": 17,
+        "delta_pp": 31.48
+      },
+      "unflagged": {
+        "common_gaps": 304,
+        "ref_correct": 280,
+        "cand_correct": 275,
+        "fixed": 2,
+        "regressed": 7,
+        "net": -5,
+        "delta_pp": -1.64
+      },
+      "control": {
+        "common_gaps": 48,
+        "ref_correct": 46,
+        "cand_correct": 45,
+        "fixed": 0,
+        "regressed": 1,
+        "net": -1,
+        "delta_pp": -2.08
+      },
+      "all": {
+        "common_gaps": 358,
+        "ref_correct": 300,
+        "cand_correct": 312,
+        "fixed": 22,
+        "regressed": 10,
+        "net": 12,
+        "delta_pp": 3.35
+      }
+    },
+    "scale-qwen3.5-9b_vs_scale-seg-2b-shipped": {
+      "flagged": {
+        "common_gaps": 54,
+        "ref_correct": 20,
+        "cand_correct": 13,
+        "fixed": 1,
+        "regressed": 8,
+        "net": -7,
+        "delta_pp": -12.96
+      },
+      "unflagged": {
+        "common_gaps": 301,
+        "ref_correct": 277,
+        "cand_correct": 136,
+        "fixed": 5,
+        "regressed": 146,
+        "net": -141,
+        "delta_pp": -46.84
+      },
+      "control": {
+        "common_gaps": 45,
+        "ref_correct": 43,
+        "cand_correct": 16,
+        "fixed": 1,
+        "regressed": 28,
+        "net": -27,
+        "delta_pp": -60.0
+      },
+      "all": {
+        "common_gaps": 355,
+        "ref_correct": 297,
+        "cand_correct": 149,
+        "fixed": 6,
+        "regressed": 154,
+        "net": -148,
+        "delta_pp": -41.69
+      }
+    },
+    "scale-qwen3.6-27b-fp8_vs_scale-seg-2b-shipped": {
+      "flagged": {
+        "common_gaps": 54,
+        "ref_correct": 20,
+        "cand_correct": 34,
+        "fixed": 19,
+        "regressed": 5,
+        "net": 14,
+        "delta_pp": 25.93
+      },
+      "unflagged": {
+        "common_gaps": 304,
+        "ref_correct": 280,
+        "cand_correct": 278,
+        "fixed": 14,
+        "regressed": 16,
+        "net": -2,
+        "delta_pp": -0.66
+      },
+      "control": {
+        "common_gaps": 48,
+        "ref_correct": 46,
+        "cand_correct": 45,
+        "fixed": 2,
+        "regressed": 3,
+        "net": -1,
+        "delta_pp": -2.08
+      },
+      "all": {
+        "common_gaps": 358,
+        "ref_correct": 300,
+        "cand_correct": 312,
+        "fixed": 33,
+        "regressed": 21,
+        "net": 12,
+        "delta_pp": 3.35
+      }
+    },
+    "scale-qwen3.5-9b_vs_scale-seg-2b-strict-all": {
+      "flagged": {
+        "common_gaps": 54,
+        "ref_correct": 37,
+        "cand_correct": 13,
+        "fixed": 3,
+        "regressed": 27,
+        "net": -24,
+        "delta_pp": -44.44
+      },
+      "unflagged": {
+        "common_gaps": 301,
+        "ref_correct": 272,
+        "cand_correct": 136,
+        "fixed": 8,
+        "regressed": 144,
+        "net": -136,
+        "delta_pp": -45.18
+      },
+      "control": {
+        "common_gaps": 45,
+        "ref_correct": 42,
+        "cand_correct": 16,
+        "fixed": 2,
+        "regressed": 28,
+        "net": -26,
+        "delta_pp": -57.78
+      },
+      "all": {
+        "common_gaps": 355,
+        "ref_correct": 309,
+        "cand_correct": 149,
+        "fixed": 11,
+        "regressed": 171,
+        "net": -160,
+        "delta_pp": -45.07
+      }
+    },
+    "scale-qwen3.6-27b-fp8_vs_scale-seg-2b-strict-all": {
+      "flagged": {
+        "common_gaps": 54,
+        "ref_correct": 37,
+        "cand_correct": 34,
+        "fixed": 10,
+        "regressed": 13,
+        "net": -3,
+        "delta_pp": -5.56
+      },
+      "unflagged": {
+        "common_gaps": 304,
+        "ref_correct": 275,
+        "cand_correct": 278,
+        "fixed": 17,
+        "regressed": 14,
+        "net": 3,
+        "delta_pp": 0.99
+      },
+      "control": {
+        "common_gaps": 48,
+        "ref_correct": 45,
+        "cand_correct": 45,
+        "fixed": 2,
+        "regressed": 2,
+        "net": 0,
+        "delta_pp": 0.0
+      },
+      "all": {
+        "common_gaps": 358,
+        "ref_correct": 312,
+        "cand_correct": 312,
+        "fixed": 27,
+        "regressed": 27,
+        "net": 0,
+        "delta_pp": 0.0
+      }
+    }
+  },
+  "execution": {
+    "cluster": "Sherlock",
+    "vllm": "0.31.0+cu129",
+    "pack_sha256": "1a2aa04b5d5a6dc9fb82a58fb07a558e78c0338ae8825312b7d2277bde8d8914",
+    "collection_tar_sha256": "bd520913d4c5ee68558efb9a976ee61d5b23aa3aab4c9fbb0efad966d9480b42",
+    "first_job_elapsed_s": 1069,
+    "client_concurrency": 16,
+    "first_job_max_num_seqs": 256,
+    "retry_max_num_seqs": 64
+  }
+}
