@@ -3688,7 +3688,9 @@
             "format_note": "book / newspaper",
             "script": "Hebr",
             "period": "1900–1945",
-            "strata": ["N147"],
+            "strata": [
+              "N147"
+            ],
             "status_hint": "covered",
             "lead": "",
             "notes": "Distinct dialect & typeface vs Vaybertaytsh."
@@ -4765,9 +4767,10 @@
         "region": "Southeast Asia",
         "tier1_ref": null,
         "strata": [
-          "N25"
+          "N25",
+          "L118"
         ],
-        "lead": "Javanese script hard (0.040)."
+        "lead": "N25 covers Aksara Jawa book print. L118 covers original Latin-script instructional print."
       },
       {
         "rank": 25,
@@ -7586,6 +7589,13 @@
       "region": "Europe",
       "country": "Germany",
       "modality": "type"
+    },
+    "L118": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "jv",
+      "language_name": "Javanese",
+      "slot_id": "t2-top40-jv-latn-print"
     }
   },
   "updated_date": "2026-12-23"

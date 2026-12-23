@@ -52,6 +52,7 @@
     "l105_yine_ocr_peru.py": "eb2292dd2167bd88c86af7d06072e5023577a57a2d7a534ed5d47704ed25802a",
     "l107_moriori_jps_shand.py": "31e2bd450f7eef4c9b3fb80ddbe511af368a0239319312f7e79843135afe8ba8",
     "l113_tahitian_assembly_1866.py": "237f1300e078b58f497a9c333f11a26a1adbf7d47c7270cf36ecb0c08db4c2ea",
+    "l118_negesi_wacan.py": "e6ebbfcb3cef4c73ce82bc68bef8506c75349ad8a43ea650114ce5c3a31c5799",
     "l12_corcolombia_letters.py": "ac6adaefcec5876032bab1b38c1e7bf59a9d15ce4b0d489fd4d4754e57645a99",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
@@ -270,7 +271,7 @@
     "openiti_ottoman_nesih.py": "8419f4306d3ae511a53449c929abe50b611fcb43af676b2ec0e1a8dbfdefaf8f",
     "it_florentine_statutes.py": "287f6f304dd87922cbc4ab652949e0aab97da97f806806a8baeb80119a761102"
   },
-  "readme_sha256": "a5c5b3094ed32a5538b78263925977f978ad70b0e15926771f4fb1a8cbe92fd3",
+  "readme_sha256": "5bf57cebd8da172cd3f205d4097c41fe210ad1df3501d674f68ad64d6a5ed8fb",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -648,6 +649,14 @@
       "publisher": "Gregory Lindahl and contributors, Nobiltà di Dame transcription project",
       "review_evidence": "Lindahl's published study documents two human proofreadings against the original for this edition. The pinned raw source identifies scan filenames, page breaks and printed page numbers, linked to the project's Library of Congress facsimiles. The deterministic extractor decodes only published transcription and layout markup.",
       "sha256": "e6196c41b1b1a1ee303b476681aa10793e9c80686a5568f15f139fe8857193d3",
+      "url_field": "reference_url"
+    },
+    "L118": {
+      "gt_origin": "external-human-verified",
+      "host": "jv.wikisource.org",
+      "publisher": "Javanese Wikisource (Wikisumber)",
+      "review_evidence": "Pinned ProofreadPage level-4 body for each of 13 leaves, indicating human proofreading and independent validation. Each page permalink identifies the same PDF filename and leaf as its scan. The extraction preserves the visible body in the printed Latin script, including the publisher HTML's list numbering and table cell order, with only presentation and whitespace flattened.",
+      "sha256": "b2a7f8aff548a6941d7404dedc622659b142ad0a1eb1c3ad9c3041bb7d5a57f8",
       "url_field": "reference_url"
     },
     "L12": {

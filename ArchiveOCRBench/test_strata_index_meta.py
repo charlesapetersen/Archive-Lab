@@ -207,6 +207,13 @@ class StrataIndexMetaTests(unittest.TestCase):
                     f"{cid} has a <100M FineWeb-2 pair and should enter Category 6 by precedence",
                 )
 
+    def test_javanese_latin_uses_pinned_high_resource_count(self) -> None:
+        cluster = self.meta["clusters"]["L118:negesi-wacan-1977"]
+        self.assertEqual(cluster["fineweb2_pairs"], ["jav_Latn"])
+        self.assertFalse(cluster.get("unmapped_language_scripts"))
+        self.assertFalse(cluster["fineweb2_below_100m"])
+        self.assertEqual(cluster["category"], "excluded_atlas_only")
+
     def test_ai_index_targets_additive_and_consistent(self) -> None:
         self.assertFalse(self.targets["historian_plan_modified"])
         self.assertTrue(self.targets["tie_breaker_only"])

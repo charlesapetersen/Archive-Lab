@@ -1,0 +1,133 @@
+{
+ "report": "bench-corpus/ext-l118-gpt-6.2-sol.md",
+ "rows": [
+  {
+   "stratum": "L118",
+   "reader": "GPT-6.2 Sol (Codex subscription)",
+   "setting": "Panel prompt, low effort",
+   "pages": 13,
+   "with_text": 13,
+   "nes": 0.9547210282993335,
+   "word_f1": 0.9247918796649777,
+   "chars_read": 14952,
+   "truth_chars": 17368,
+   "terms_found": 0,
+   "terms": 0
+  }
+ ],
+ "speed": {
+  "read": 13,
+  "failed": 0,
+  "median_s": 10.424,
+  "total_min": 2.3,
+  "output_tokens": 7092
+ },
+ "pages": {
+  "gpt-6.2-sol-low-panel": [
+   {
+    "page": "nw-08",
+    "ok": true,
+    "chars": 1208,
+    "nes": 0.937979094076655,
+    "word_f1": 0.9173333333333333,
+    "terms": 0
+   },
+   {
+    "page": "nw-09",
+    "ok": true,
+    "chars": 1020,
+    "nes": 0.9623567921440261,
+    "word_f1": 0.9287749287749287,
+    "terms": 0
+   },
+   {
+    "page": "nw-10",
+    "ok": true,
+    "chars": 1154,
+    "nes": 0.94164265129683,
+    "word_f1": 0.938337801608579,
+    "terms": 0
+   },
+   {
+    "page": "nw-11",
+    "ok": true,
+    "chars": 1047,
+    "nes": 0.9661150512214342,
+    "word_f1": 0.9333333333333333,
+    "terms": 0
+   },
+   {
+    "page": "nw-13",
+    "ok": true,
+    "chars": 1037,
+    "nes": 0.9193173002327386,
+    "word_f1": 0.9222797927461139,
+    "terms": 0
+   },
+   {
+    "page": "nw-15",
+    "ok": true,
+    "chars": 1037,
+    "nes": 0.949085123309467,
+    "word_f1": 0.9079754601226994,
+    "terms": 0
+   },
+   {
+    "page": "nw-17",
+    "ok": true,
+    "chars": 1180,
+    "nes": 0.9560595322466336,
+    "word_f1": 0.8985507246376812,
+    "terms": 0
+   },
+   {
+    "page": "nw-18",
+    "ok": true,
+    "chars": 1304,
+    "nes": 0.9675535366645036,
+    "word_f1": 0.9382151029748284,
+    "terms": 0
+   },
+   {
+    "page": "nw-20",
+    "ok": true,
+    "chars": 1136,
+    "nes": 0.9651335311572701,
+    "word_f1": 0.912,
+    "terms": 0
+   },
+   {
+    "page": "nw-21",
+    "ok": true,
+    "chars": 1278,
+    "nes": 0.9632020658489348,
+    "word_f1": 0.9256900212314225,
+    "terms": 0
+   },
+   {
+    "page": "nw-23",
+    "ok": true,
+    "chars": 1210,
+    "nes": 0.9680555555555556,
+    "word_f1": 0.9363867684478372,
+    "terms": 0
+   },
+   {
+    "page": "nw-24",
+    "ok": true,
+    "chars": 1181,
+    "nes": 0.9560283687943263,
+    "word_f1": 0.923469387755102,
+    "terms": 0
+   },
+   {
+    "page": "nw-27",
+    "ok": true,
+    "chars": 1160,
+    "nes": 0.9588447653429603,
+    "word_f1": 0.9399477806788512,
+    "terms": 0
+   }
+  ]
+ }
+}

@@ -59,6 +59,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 ## Tier 2 — World's 40 Largest Languages & UN National Languages
 
 - **World's 40 Largest Languages:** 36/40 covered.
+  Javanese print now includes Aksara Jawa (N25) and original Latin-script instruction (L118).
 - **Other UN-recognized national/official languages (not in Top 40 / Tier 1):** 19/39 covered.
 
 ### Remaining Open Top-40 Languages

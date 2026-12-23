@@ -4839,3 +4839,13 @@ Eleven manuscript pages from three witnesses in [OpenITI MAKHZAN 2026.1.2](https
 - **Selection:** Five pages of each of two practical works and one page of a Baghdad chronicle. Each scan has a full set of publisher-transcribed lines according to the ALTO and the published line counts. Research pages primarily cover the main text. Foliation, stray marks and other paratext outside the documented transcription scope may appear in the images.
 - **Training exposure:** [Pinned overlap audit](n146-openiti-ottoman-nesih-churro-audit.json). Older print editions and catalogue excerpts may have circulated. General-model pretraining exposure remains unknown. Exclude OpenITI/MAKHZAN-trained readers and descendants, including `gusta-bib/ottoman-htr`, the MAKHZAN-initialized RikaOCR branch and the Kutlu24 manuscript HTR model. Hold Azra 1-Mini until its training records establish source disjointness.
 - **Comparison:** Reader scores and reference noise are pending. This draw represents a single bookhand tradition across three manuscripts. It does not establish performance for Ottoman chancery scripts or print.
+
+### L118 · Javanese Latin-script instructional print
+
+Thirteen full scans from a 1977 Jakarta edition paired with level-4
+Wikisumber references. The printed Latin script fills a different slot
+from N25's Aksara Jawa. References retain the edition's visible body,
+including the numbered examples and glosses. The page images and
+reference text are stored privately. GPT-6.2 Sol returned text on all 13
+pages and scored 95.47% mean normalized edit similarity.
+[Score and measurement card](ext-l118-gpt-6.2-sol.md) · [Source review and reconstruction](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-l118-negesi-wacan.md).

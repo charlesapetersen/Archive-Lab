@@ -128,6 +128,7 @@ RAW_LANG_TO_FINEWEB2: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("Italian", "Latn"): [("ita", "Latn")],
     ("Japanese", "Jpan"): [("jpn", "Jpan")],
     ("Javanese", "Java"): [("jav", "Java")],
+    ("Javanese", "Latn"): [("jav", "Latn")],
     ("Judaeo-Arabic", "Hebr"): [("jrb", "Hebr")],
     ("Kanak languages (New Caledonia) / French", "Latn"): [("fra", "Latn"), ("kdk", "Latn")],
     ("Kannada", "Knda"): [("kan", "Knda")],
@@ -741,7 +742,12 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
     panel_data = json.loads(PANEL_DATA_PATH.read_text(encoding="utf-8"))
     gt_strata = json.loads(GT_REVIEW_PATH.read_text(encoding="utf-8")).get("strata", {})
     fw_pin = json.loads(FINEWEB2_PIN_PATH.read_text(encoding="utf-8"))
-    fw_audited = fw_pin["audited_pairs"]
+    # A pair can have a pinned high-resource count before it has a detailed audit row.
+    fw_audited = fw_pin["audited_pairs"] | {
+        pair: {"below_100m": False}
+        for pair in fw_pin["pairs_at_or_above_100m"]
+        if pair not in fw_pin["audited_pairs"]
+    }
 
     we_items = {item["id"]: item for item in panel_data["public"]["world_era"]["items"]}
     churro_by_stratum = panel_data["public"].get("churro_overlap", {}).get("by_stratum", {}) or {}

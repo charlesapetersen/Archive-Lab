@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 253,
-    "tier1_strata": 211,
-    "clusters_total": 903,
-    "pages_total": 7607,
+    "strata_total": 254,
+    "tier1_strata": 212,
+    "clusters_total": 904,
+    "pages_total": 7620,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -48,19 +48,19 @@
       "4_historical_handwriting_cursive": 119,
       "5_pre_modern_paleography": 76,
       "6_underrepresented_languages_scripts": 381,
-      "excluded_atlas_only": 111,
+      "excluded_atlas_only": 112,
       "unmapped_pending_audit": 65
     },
     "by_eligibility_clusters": {
       "eligible": 718,
-      "excluded": 111,
+      "excluded": 112,
       "pending": 74
     },
     "by_convention_flags_status": {
-      "pending_audit": 903
+      "pending_audit": 904
     },
     "by_difficulty_rating": {
-      "pending": 903
+      "pending": 904
     }
   },
   "strata": {
@@ -611,6 +611,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L117:lindahl-caroso-nobilta"
+      ]
+    },
+    "L118": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L118:negesi-wacan-1977"
       ]
     },
     "L119": {
@@ -9112,6 +9121,37 @@
       "lang_script_family": "ita_Latn",
       "fineweb2_pairs": [
         "ita_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L118:negesi-wacan-1977": {
+      "source_cluster_id": "L118:negesi-wacan-1977",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Post-1850 mainstream Latin print (1977); retained in Historian Atlas."
+      },
+      "stratum": "L118",
+      "gt_tier": "Tier 1",
+      "page_count": 13,
+      "script_family": "Latn",
+      "lang_script_family": "jav_Latn",
+      "fineweb2_pairs": [
+        "jav_Latn"
       ],
       "fineweb2_below_100m": false
     },
