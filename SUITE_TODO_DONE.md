@@ -25819,3 +25819,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   **Evidence.** The Tart logs, result bundles and inspected screenshots are under `$AGENT_STATE/r7-app-check-20261223-9e0fd79ef/primary/processor/` and `$AGENT_STATE/r7-app-check-20261223-7b6158179/second/processor/`. The unavailable-reader screenshot was exported from the second result bundle into `attachments/`. The five successful host tests are in `$AGENT_STATE/r7-app-check-20261223-7b6158179/processor-unit.log`.
   <!-- /W50.beta2-proc-r7-combined-app-check -->
 - 2026-12-23 · W52.bench-lang-script-expand slice · Scored 343 replies across eight frozen strata in Sherlock packs mc70 (OvisOCR3) and mc71 (LightOnOCR-3). [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-sherlock-mc70-mc71.md).
+
+- 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) · §bench · Replayed 28 staged Basque school-reader pages. Clean CHURRO-DS audit. Held on source exposure. Identified Basque letters written in 1757 for a future page inventory. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-basque.md)
+  <!-- /W52.bench-expand-strata-europe-diaspora-basque -->
