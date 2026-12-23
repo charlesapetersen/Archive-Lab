@@ -25653,3 +25653,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-africa-mozambique-creole-venda -->
 - 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) verified two Tang epitaph rubbing and catalogue joins in a public mirror. The mirror rate-limited further retrieval. Screened the Yoruba *Alawiye* editions. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-tang-rubbings.md).
   <!-- /W52.bench-expand-strata-ancient-tang-rubbings -->
+- 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) pinned the Aberdeen register edition, counted page labels and documented the unavailable scan routes. Screened Asloan and Svabo's Faroese ballads for page alignment. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-scots-faroese.md) · §Bench
+  <!-- /W52.bench-expand-strata-europe-diaspora-scots-faroese -->
