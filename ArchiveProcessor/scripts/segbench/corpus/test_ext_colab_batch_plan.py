@@ -176,7 +176,8 @@ class ExtColabBatchPlanTests(unittest.TestCase):
             {'stratum': 'N9', 'language': 'Korean', 'script': 'Hang', 'kind': 'print'},
             {'stratum': 'N38', 'language': 'Sinhala', 'script': 'Sinh', 'kind': 'print'},
         ]
-        _, items = ecb.compute_plan(manifest, [], set())
+        with patch.object(ecb, 'SPECIALIST_PILOT_HOLDS', {}):
+            _, items = ecb.compute_plan(manifest, [], set())
         specs = {it['stratum']: it for it in items if it['rank'] == ecb.RANK_SPECIALIST}
         self.assertEqual(specs['N10']['fallback_gpu'], 'T4:high-mem')
         self.assertEqual(specs['N38']['fallback_gpu'], 'T4:high-mem')
@@ -426,6 +427,23 @@ class ExtColabBatchPlanTests(unittest.TestCase):
             with patch.object(ecb.subprocess, 'check_output', return_value=json.dumps(status)):
                 pairs = ecb._load_inflight_pairs(cache_dir=cache, colab_bin=colab_bin)
             self.assertIn(('N10', 'urdu-nastaliq-qwen3vl-2b'), pairs)
+
+    def test_compute_plan_skips_specialist_pilot_holds(self):
+        manifest = [
+            {'stratum': 'N38', 'language': 'Sinhala', 'script': 'Sinh', 'contamination': ''},
+            {'stratum': 'N40', 'language': 'Arabic', 'script': 'Arab', 'contamination': ''},
+            {'stratum': 'N45', 'language': 'Wolof', 'script': 'Arab', 'contamination': ''},
+        ]
+        summary, items = ecb.compute_plan(manifest, [], set())
+        spec_pairs = {(it['stratum'], it['reader']) for it in items if it['rank'] == ecb.RANK_SPECIALIST}
+        self.assertNotIn(('N38', 'sinhala-pali-lightonocr-1b'), spec_pairs)
+        self.assertNotIn(('N40', 'qari-ocr-v03-2b'), spec_pairs)
+        self.assertIn(('N45', 'qari-ocr-v03-2b'), spec_pairs)
+        self.assertEqual(summary['pilot_holds'], 2)
+        self.assertEqual(
+            summary['pilot_hold_pairs'],
+            ['N38:sinhala-pali-lightonocr-1b', 'N40:qari-ocr-v03-2b'],
+        )
 
 
 if __name__ == '__main__':

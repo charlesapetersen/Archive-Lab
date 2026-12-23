@@ -108,6 +108,19 @@ SPECIALIST_KEY_ALIASES: dict[str, str] = {
     'urdu-nastaliq': 'urdu-nastaliq-qwen3vl-2b',
 }
 
+# Verified (stratum, specialist) pilot holds — do not re-offer unchanged in `plan`.
+# Remove an entry only when switching models or changing runner/sampling parameters.
+SPECIALIST_PILOT_HOLDS: dict[tuple[str, str], str] = {
+    (
+        'N38',
+        'sinhala-pali-lightonocr-1b',
+    ): 'b203b pilot 0/3 collapsed into "lock" loop (6144 tokens, 24576 chars); Sinhala-script Pali model vs. modern Sinhala legal acts',
+    (
+        'N40',
+        'qari-ocr-v03-2b',
+    ): 'mc23/mc23b pilot 0/3 looped Arabic HTML to 8192 tokens even at repetition_penalty=1.05 (images already 1800x2292..2328, prompt_tokens ~5316-5380)',
+}
+
 
 def _canonical_candidate_key(key: str) -> str:
     return SPECIALIST_KEY_ALIASES.get(key, key)
@@ -456,6 +469,7 @@ def compute_plan(
     }
 
     items: list[dict] = []
+    pilot_holds_active: list[str] = []
     core_keys = {k for k, _ in CORE_COLAB_READERS}
     # Rotate GPU slots across 0-, 1-, and 2-core strata so L4, T4-hm, and T4-std drain in parallel.
     zero_idx = 0
@@ -492,7 +506,9 @@ def compute_plan(
         spec = SCRIPT_SPECIALISTS.get(meta['script'])
         if spec and not cov[s]['specialist']:
             spec_reader, spec_gpu = spec
-            if (s, spec_reader) not in inflight and not _is_specialist_excluded(spec_reader, meta['contamination']):
+            if (s, spec_reader) in SPECIALIST_PILOT_HOLDS:
+                pilot_holds_active.append(f'{s}:{spec_reader}')
+            elif (s, spec_reader) not in inflight and not _is_specialist_excluded(spec_reader, meta['contamination']):
                 items.append({
                     'rank': RANK_SPECIALIST,
                     'tier': 'specialist',
@@ -562,6 +578,8 @@ def compute_plan(
         return (not_ready, it['rank'], tier_sort, nes_sort, it['stratum'])
 
     items.sort(key=sort_key)
+    summary['pilot_holds'] = len(pilot_holds_active)
+    summary['pilot_hold_pairs'] = pilot_holds_active
     return summary, items
 
 
@@ -1136,6 +1154,8 @@ def plan(args: argparse.Namespace) -> int:
         f"2-local: {summary['two_local']}, 3+: {summary['three_plus_local']}, "
         f"specialists: {summary['with_specialist']})"
     )
+    if summary.get('pilot_holds'):
+        print(f"Pilot holds (excluded from plan): {', '.join(summary.get('pilot_hold_pairs') or [])}")
     if batches is not None:
         shown_b = batches[: args.limit] if args.limit > 0 else batches
         print(f"{'RANK':>4}  {'GPU':<6}  {'FALLBACK':<12}  {'PGS':>3}  {'READER':<28}  {'STRATA'}")
