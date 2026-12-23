@@ -25651,3 +25651,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.proc-local-compact-managed-ocr -->
 - 2026-12-23 · W52.bench-expand-strata-africa (standing, stays open) froze nothing: the Mozambique Historical Archives Ajami letters have only Latin transliteration, and single searches found no paired source for Cape Verdean, Seychellois, Tshivenda, Tshiluba or Fon texts. [Screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-mozambique-creole-venda.md) · §Bench
   <!-- /W52.bench-expand-strata-africa-mozambique-creole-venda -->
+- 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) verified two Tang epitaph rubbing and catalogue joins in a public mirror. The mirror rate-limited further retrieval. Screened the Yoruba *Alawiye* editions. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-tang-rubbings.md).
+  <!-- /W52.bench-expand-strata-ancient-tang-rubbings -->
