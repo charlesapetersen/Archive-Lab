@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "plan": "execution-plans/archiveocr-index-v1-plan.md",
+  "protocol_section": "3.3",
+  "prep_item": "W52.bench-index-degradation-sheet-prep",
+  "status": "pending_two_rater_review",
+  "candidate_ceiling_capped_by_script_family": 15,
+  "candidate_ceiling_excluding_conditional_clusters": 13,
+  "candidates": [
+    {
+      "source_cluster_id": "E3:2022482299-john-a-lomax-and-alan-9236a5",
+      "script_family": "Latn",
+      "available_pages": 11,
+      "current_category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "screening_status": "already_pending",
+      "sample_page_ids": [
+        "afc1933001_ms261os-12",
+        "afc1933001_ms261os-6",
+        "afc1933001_ms263-32"
+      ],
+      "screening_note": "Existing pending LOC typescript cluster."
+    },
+    {
+      "source_cluster_id": "E3:2023446314-legal-reports-publicat-ffb3fc",
+      "script_family": "Latn",
+      "available_pages": 29,
+      "current_category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "screening_status": "already_pending",
+      "sample_page_ids": [
+        "2019668582-25",
+        "2019668725-25",
+        "2019670870-2"
+      ],
+      "screening_note": "Existing pending LOC degraded government typescript cluster."
+    },
+    {
+      "source_cluster_id": "N127:openiti-makhzan-babak-khurrami-1956",
+      "script_family": "Arab",
+      "available_pages": 14,
+      "current_category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "screening_status": "already_pending",
+      "sample_page_ids": [
+        "6737_1542723",
+        "6737_1542728",
+        "6737_1542732"
+      ],
+      "screening_note": "Bleed-through and library stamp on lithographic print."
+    },
+    {
+      "source_cluster_id": "N128:openiti-makhzan-rostam-o-sohrab-1966",
+      "script_family": "Arab",
+      "available_pages": 10,
+      "current_category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "screening_status": "already_pending",
+      "sample_page_ids": [
+        "7510_1713443",
+        "7510_1713451",
+        "7510_1713454"
+      ],
+      "screening_note": "Vetted lithographic print from a second book and edition."
+    },
+    {
+      "source_cluster_id": "N131:nepalica-e2730-0028",
+      "script_family": "Deva",
+      "available_pages": 13,
+      "current_category": "2_degraded_microfilm",
+      "acquisition_medium": "microfilm",
+      "screening_status": "already_pending",
+      "sample_page_ids": [
+        "e2730_0028-13r",
+        "e2730_0028-3v",
+        "e2730_0028-7v"
+      ],
+      "screening_note": "One Documenta Nepalica witness with a named page-aligned edition."
+    },
+    {
+      "source_cluster_id": "E18:ndl-yosano-paris-dispatches",
+      "script_family": "Jpan",
+      "available_pages": 40,
+      "current_category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "screening_status": "screened",
+      "sample_page_ids": [
+        "p120",
+        "p134",
+        "p147"
+      ],
+      "screening_note": "At least two previews contain faint sections."
+    },
+    {
+      "source_cluster_id": "E8:panagiotis-axiotis-diigimata-athens-1899",
+      "script_family": "Grek",
+      "available_pages": 18,
+      "current_category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "screening_status": "screened",
+      "sample_page_ids": [
+        "axiotis-029",
+        "axiotis-078",
+        "axiotis-120"
+      ],
+      "screening_note": "Broken ink and an overlapping stamp in the previews."
+    },
+    {
+      "source_cluster_id": "N9:department-of-education-editorial-1ab633",
+      "script_family": "Hang",
+      "available_pages": 10,
+      "current_category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "screening_status": "screened",
+      "sample_page_ids": [
+        "geography-007",
+        "geography-020",
+        "geography-035"
+      ],
+      "screening_note": "Washed or broken strokes. Check that the crop still contains all annotated text."
+    },
+    {
+      "source_cluster_id": "N9:kyemongpyeon-eonhae-kyujanggak-gi-feefb5",
+      "script_family": "Hang",
+      "available_pages": 10,
+      "current_category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "screening_status": "screened",
+      "sample_page_ids": [
+        "kyemong-007",
+        "kyemong-011",
+        "kyemong-016"
+      ],
+      "screening_note": "Weak woodblock impressions and stains."
+    },
+    {
+      "source_cluster_id": "N32:telugu-wikisource",
+      "script_family": "Telu",
+      "available_pages": 40,
+      "current_category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "screening_status": "screened",
+      "sample_page_ids": [
+        "p132",
+        "p322",
+        "p452"
+      ],
+      "screening_note": "Faded or interrupted strokes at several positions in the samples."
+    },
+    {
+      "source_cluster_id": "N22:bardoli-satyagrahno-itihas",
+      "script_family": "Gujr",
+      "available_pages": 20,
+      "current_category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "screening_status": "screened",
+      "sample_page_ids": [
+        "bardoli-035",
+        "bardoli-044",
+        "bardoli-055"
+      ],
+      "screening_note": "Uneven print impression and contrast."
+    },
+    {
+      "source_cluster_id": "N41:bnf-ethiopien-616",
+      "script_family": "Ethi",
+      "available_pages": 40,
+      "current_category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "screening_status": "screened",
+      "sample_page_ids": [
+        "016r",
+        "045v",
+        "084r"
+      ],
+      "screening_note": "Ink voids and uneven paper. Test the impairment threshold and Category 4 displacement."
+    },
+    {
+      "source_cluster_id": "N55:zenodo-pinkas-frankfurt-hebrew-mss",
+      "script_family": "Hebr",
+      "available_pages": 22,
+      "current_category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "screening_status": "screened",
+      "sample_page_ids": [
+        "p112-1",
+        "p122-2",
+        "p133-1"
+      ],
+      "screening_note": "Ink ghosts and stains. Test the impairment threshold and Category 4 displacement."
+    },
+    {
+      "source_cluster_id": "N110:dna-0013-0072",
+      "script_family": "Deva",
+      "available_pages": 21,
+      "current_category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "microfilm",
+      "screening_status": "check_source_independence",
+      "sample_page_ids": [
+        "dna_0001_0066-1r",
+        "dna_0004_0034-1r",
+        "dna_0013_0072-1r"
+      ],
+      "screening_note": "Thresholded and broken strokes. Confirm that separate documents grouped under one archival series meet the source-cluster rule."
+    },
+    {
+      "source_cluster_id": "N60:rukopys-v3-tsdavo-ukrainian",
+      "script_family": "Cyrl",
+      "available_pages": 21,
+      "current_category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "screening_status": "check_source_independence",
+      "sample_page_ids": [
+        "tsdavo-0c3a5c00-b135-48c0-9f46-a3d152c68e2e",
+        "tsdavo-56d2fff8-7789-436a-bde0-66572f6198a7",
+        "tsdavo-99680234-73e0-4696-a6b1-44f884eb9dec"
+      ],
+      "screening_note": "One visibly faint sample. Confirm that separate documents grouped under one archive meet the source-cluster rule."
+    },
+    {
+      "source_cluster_id": "E16:duta-masjarakat",
+      "script_family": "Latn",
+      "available_pages": 13,
+      "current_category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "screening_status": "family_reserve",
+      "sample_page_ids": [
+        "newspaper-014",
+        "newspaper-018",
+        "newspaper-022"
+      ],
+      "screening_note": "Newsprint reserve for the capped Latin family."
+    },
+    {
+      "source_cluster_id": "E16:indonesia-merdeka",
+      "script_family": "Latn",
+      "available_pages": 18,
+      "current_category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "screening_status": "family_reserve",
+      "sample_page_ids": [
+        "newspaper-038",
+        "newspaper-044",
+        "newspaper-050"
+      ],
+      "screening_note": "Newsprint reserve for the capped Latin family."
+    },
+    {
+      "source_cluster_id": "L17:index-html",
+      "script_family": "Latn",
+      "available_pages": 40,
+      "current_category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "screening_status": "family_reserve",
+      "sample_page_ids": [
+        "1884-12-29-p2",
+        "1885-04-20-p3",
+        "1885-10-07-p2"
+      ],
+      "screening_note": "Uneven newsprint reserve for the capped Latin family."
+    },
+    {
+      "source_cluster_id": "N69:zenodo-agapet-sinai-423",
+      "script_family": "Arab",
+      "available_pages": 20,
+      "current_category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "microfilm",
+      "screening_status": "family_reserve",
+      "sample_page_ids": [
+        "sin423-0082",
+        "sin423-0150",
+        "sin423-0204"
+      ],
+      "screening_note": "Grainy microfilm with one weak half-page. Reserve for the capped Arabic-script family. Check Category 4 displacement."
+    }
+  ]
+}

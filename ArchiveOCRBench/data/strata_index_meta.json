@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 227,
-    "tier1_strata": 190,
-    "clusters_total": 774,
-    "pages_total": 7083,
+    "strata_total": 228,
+    "tier1_strata": 191,
+    "clusters_total": 775,
+    "pages_total": 7101,
     "unmapped_language_script_pairs": [
       "Albanian|Latn",
       "Asháninka|Latn",
@@ -40,20 +40,20 @@
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 61,
       "5_pre_modern_paleography": 73,
-      "6_underrepresented_languages_scripts": 355,
+      "6_underrepresented_languages_scripts": 356,
       "excluded_atlas_only": 104,
       "unmapped_pending_audit": 34
     },
     "by_eligibility_clusters": {
-      "eligible": 628,
+      "eligible": 629,
       "excluded": 104,
       "pending": 42
     },
     "by_convention_flags_status": {
-      "pending_audit": 774
+      "pending_audit": 775
     },
     "by_difficulty_rating": {
-      "pending": 774
+      "pending": 775
     }
   },
   "strata": {
@@ -1630,6 +1630,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N134:ochala-ghazali-coptic-sandstone"
+      ]
+    },
+    "N135": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 18,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N135:onb-phil-gr-130"
       ]
     },
     "N14": {
@@ -14832,6 +14841,37 @@
       "lang_script_family": "cop_Copt",
       "fineweb2_pairs": [
         "cop_Copt"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N135:onb-phil-gr-130": {
+      "source_cluster_id": "N135:onb-phil-gr-130",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N135",
+      "gt_tier": "Tier 1",
+      "page_count": 18,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
       ],
       "fineweb2_below_100m": true
     },
