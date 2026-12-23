@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 269,
-    "tier1_strata": 219,
-    "clusters_total": 968,
-    "pages_total": 7846,
+    "strata_total": 270,
+    "tier1_strata": 220,
+    "clusters_total": 969,
+    "pages_total": 7876,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -53,20 +53,20 @@
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 133,
       "5_pre_modern_paleography": 76,
-      "6_underrepresented_languages_scripts": 382,
+      "6_underrepresented_languages_scripts": 383,
       "excluded_atlas_only": 150,
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
-      "eligible": 734,
+      "eligible": 735,
       "excluded": 150,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 968
+      "pending_audit": 969
     },
     "by_difficulty_rating": {
-      "pending": 968
+      "pending": 969
     }
   },
   "strata": {
@@ -720,6 +720,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L126:mathews-gamilaraay-1903"
+      ]
+    },
+    "L127": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L127:volksalmanak-soenda-1930"
       ]
     },
     "L13": {
@@ -10033,6 +10042,37 @@
       "unmapped_language_scripts": [
         "Gamilaraay / Darkinyung / English|Latn"
       ]
+    },
+    "L127:volksalmanak-soenda-1930": {
+      "source_cluster_id": "L127:volksalmanak-soenda-1930",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (sun_Latn)."
+      },
+      "stratum": "L127",
+      "gt_tier": "Tier 1",
+      "page_count": 30,
+      "script_family": "Latn",
+      "lang_script_family": "sun_Latn",
+      "fineweb2_pairs": [
+        "sun_Latn"
+      ],
+      "fineweb2_below_100m": true
     },
     "L13:revista-del-jard-n-zool-gico-de-b-313c3a": {
       "source_cluster_id": "L13:revista-del-jard-n-zool-gico-de-b-313c3a",
