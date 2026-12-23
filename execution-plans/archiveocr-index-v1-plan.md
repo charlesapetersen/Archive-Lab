@@ -11,7 +11,7 @@ plan: execution-plans/archiveocr-index-v1-plan.md
 closeout: W52.bench-condensed-index
 items:
   - P1-prompt: W52.bench-index-prompt-and-refusal-fix (DONE)
-  - P2-meta: W52.bench-index-metadata-audit (OPEN)
+  - P2-meta: W52.bench-index-metadata-audit (DONE)
   - P3-tables: W52.bench-index-tables-pilot (OPEN)
   - P4-release: W52.bench-condensed-index (OPEN, closeout gate)
   - H1-hygiene: W52.bench-expand-hygiene (STANDING)

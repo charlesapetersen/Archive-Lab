@@ -1,0 +1,998 @@
+{
+  "schema_version": 1,
+  "dataset": "HuggingFaceFW/fineweb-2",
+  "hf_revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
+  "source_csv_url": "https://raw.githubusercontent.com/huggingface/fineweb-2/main/fineweb2-language-distribution.csv",
+  "source_csv_sha256": "0c6e6fbcef62cb034aff493187dee8d327c6bb2c08bb14a81a9c7221b091e0a5",
+  "threshold_words": 100000000,
+  "english_override": "high_resource_excluded_from_fineweb2",
+  "note": "Pinned FineWeb-2 train-split word counts (filtered subset, excluding *_removed). Absent (iso_639_3, script) pairs count as below 100M words except eng_Latn (excluded from FineWeb-2, handled as high-resource per ArchiveOCR-Index v1.0 plan §3.1).",
+  "pairs_at_or_above_100m_count": 110,
+  "pairs_at_or_above_100m": {
+    "afr_Latn": 1598352868,
+    "als_Latn": 3454387059,
+    "amh_Ethi": 239936286,
+    "arb_Arab": 32812858120,
+    "ars_Arab": 269942711,
+    "ary_Arab": 843523994,
+    "arz_Arab": 345040810,
+    "azj_Latn": 3894255826,
+    "bel_Cyrl": 1166541148,
+    "ben_Beng": 6153579265,
+    "bew_Latn": 327075482,
+    "bod_Tibt": 143822443,
+    "bos_Latn": 9086837979,
+    "bul_Cyrl": 16074326712,
+    "cat_Latn": 8348091726,
+    "ceb_Latn": 132571464,
+    "ces_Latn": 35479428809,
+    "ckb_Arab": 236342609,
+    "cmn_Hani": 543543038750,
+    "cym_Latn": 523226616,
+    "dan_Latn": 28055948840,
+    "deu_Latn": 262271052199,
+    "ekk_Latn": 6564292000,
+    "ell_Grek": 22827957288,
+    "epo_Latn": 239172962,
+    "eus_Latn": 711939889,
+    "fao_Latn": 101180563,
+    "fas_Arab": 39705799658,
+    "fil_Latn": 1636238017,
+    "fin_Latn": 20343096672,
+    "fra_Latn": 220662584640,
+    "fry_Latn": 130312086,
+    "gla_Latn": 166633652,
+    "gle_Latn": 415191949,
+    "glg_Latn": 1236233473,
+    "gmh_Latn": 506396917,
+    "guj_Gujr": 934124052,
+    "hat_Latn": 135191283,
+    "hau_Latn": 273435030,
+    "heb_Hebr": 8462976117,
+    "hif_Latn": 211649862,
+    "hin_Deva": 11173681651,
+    "hin_Latn": 100975057,
+    "hrv_Latn": 6609299440,
+    "hun_Latn": 30919839164,
+    "hye_Armn": 634273060,
+    "ind_Latn": 60264322142,
+    "isl_Latn": 1696354360,
+    "ita_Latn": 139116026491,
+    "jav_Latn": 139560458,
+    "jpn_Jpan": 331144301801,
+    "kan_Knda": 748850327,
+    "kat_Geor": 1439572993,
+    "kaz_Cyrl": 1876843453,
+    "khk_Cyrl": 824211882,
+    "khm_Khmr": 667495692,
+    "kin_Latn": 127575978,
+    "kir_Cyrl": 397449282,
+    "kmr_Latn": 221161002,
+    "kor_Hang": 48613120582,
+    "lao_Laoo": 189562362,
+    "lat_Latn": 714764848,
+    "lit_Latn": 9132828961,
+    "ltz_Latn": 179951556,
+    "lvs_Latn": 5371151279,
+    "mal_Mlym": 1054187581,
+    "mar_Deva": 1541225070,
+    "mkd_Cyrl": 1611392841,
+    "mlt_Latn": 286548586,
+    "mri_Latn": 121260744,
+    "mww_Latn": 130993837,
+    "mya_Mymr": 854400671,
+    "nld_Latn": 74634633118,
+    "nno_Latn": 522740774,
+    "nob_Latn": 32008904934,
+    "npi_Deva": 1642856349,
+    "nrm_Latn": 296301638,
+    "ory_Orya": 333760951,
+    "pan_Guru": 522788467,
+    "pap_Latn": 107697692,
+    "pbt_Arab": 337138269,
+    "plt_Latn": 164135353,
+    "pol_Latn": 73119437217,
+    "por_Latn": 109536087117,
+    "ron_Latn": 35017893659,
+    "rus_Cyrl": 588579493780,
+    "sin_Sinh": 512453069,
+    "slk_Latn": 14808010769,
+    "slv_Latn": 7688373264,
+    "snd_Arab": 164645639,
+    "som_Latn": 368770065,
+    "spa_Latn": 261523749595,
+    "srp_Cyrl": 2858500314,
+    "srp_Latn": 433683268,
+    "swe_Latn": 35745969364,
+    "swh_Latn": 569542024,
+    "tam_Taml": 1937150898,
+    "tat_Cyrl": 152282780,
+    "tel_Telu": 891002487,
+    "tgk_Cyrl": 396209383,
+    "tha_Thai": 24662748945,
+    "tur_Latn": 41933799420,
+    "ukr_Cyrl": 25586457655,
+    "urd_Arab": 2733266493,
+    "uzn_Cyrl": 544866919,
+    "uzn_Latn": 687002994,
+    "vie_Latn": 50886874358,
+    "xho_Latn": 115932287,
+    "yue_Hani": 157119499,
+    "zsm_Latn": 5648387840
+  },
+  "audited_pairs": {
+    "amh_Ethi": {
+      "iso_639_3": "amh",
+      "script": "Ethi",
+      "words": 239936286,
+      "documents": 428373,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "ang_Latn": {
+      "iso_639_3": "ang",
+      "script": "Latn",
+      "words": 1062583,
+      "documents": 2001,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "arb_Arab": {
+      "iso_639_3": "arb",
+      "script": "Arab",
+      "words": 32812858120,
+      "documents": 61977525,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "arc_Hebr": {
+      "iso_639_3": "arc",
+      "script": "Hebr",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "arn_Latn": {
+      "iso_639_3": "arn",
+      "script": "Latn",
+      "words": 1327974,
+      "documents": 1927,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "ban_Bali": {
+      "iso_639_3": "ban",
+      "script": "Bali",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "bel_Cyrl": {
+      "iso_639_3": "bel",
+      "script": "Cyrl",
+      "words": 1166541148,
+      "documents": 2100873,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "ben_Beng": {
+      "iso_639_3": "ben",
+      "script": "Beng",
+      "words": 6153579265,
+      "documents": 15185742,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "bod_Tibt": {
+      "iso_639_3": "bod",
+      "script": "Tibt",
+      "words": 143822443,
+      "documents": 161076,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "cat_Latn": {
+      "iso_639_3": "cat",
+      "script": "Latn",
+      "words": 8348091726,
+      "documents": 17136414,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "ces_Latn": {
+      "iso_639_3": "ces",
+      "script": "Latn",
+      "words": 35479428809,
+      "documents": 66067904,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "chb_Latn": {
+      "iso_639_3": "chb",
+      "script": "Latn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "chg_Arab": {
+      "iso_639_3": "chg",
+      "script": "Arab",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "chr_Cher": {
+      "iso_639_3": "chr",
+      "script": "Cher",
+      "words": 32507,
+      "documents": 13,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "chu_Cyrs": {
+      "iso_639_3": "chu",
+      "script": "Cyrs",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "cmn_Hani": {
+      "iso_639_3": "cmn",
+      "script": "Hani",
+      "words": 543543038750,
+      "documents": 636058984,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "cop_Copt": {
+      "iso_639_3": "cop",
+      "script": "Copt",
+      "words": 1125404,
+      "documents": 1569,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "cym_Latn": {
+      "iso_639_3": "cym",
+      "script": "Latn",
+      "words": 523226616,
+      "documents": 831878,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "dak_Latn": {
+      "iso_639_3": "dak",
+      "script": "Latn",
+      "words": 1457397,
+      "documents": 412,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "dan_Latn": {
+      "iso_639_3": "dan",
+      "script": "Latn",
+      "words": 28055948840,
+      "documents": 45391655,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "deu_Latn": {
+      "iso_639_3": "deu",
+      "script": "Latn",
+      "words": 262271052199,
+      "documents": 495964485,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "ekk_Latn": {
+      "iso_639_3": "ekk",
+      "script": "Latn",
+      "words": 6564292000,
+      "documents": 10218587,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "ell_Grek": {
+      "iso_639_3": "ell",
+      "script": "Grek",
+      "words": 22827957288,
+      "documents": 47421073,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "eng_Latn": {
+      "iso_639_3": "eng",
+      "script": "Latn",
+      "words": null,
+      "documents": null,
+      "absent_from_fineweb2": true,
+      "english_high_resource_override": true,
+      "below_100m": false
+    },
+    "ess_Latn": {
+      "iso_639_3": "ess",
+      "script": "Latn",
+      "words": 1296,
+      "documents": 4,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "fas_Arab": {
+      "iso_639_3": "fas",
+      "script": "Arab",
+      "words": 39705799658,
+      "documents": 58843652,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "fil_Latn": {
+      "iso_639_3": "fil",
+      "script": "Latn",
+      "words": 1636238017,
+      "documents": 2349050,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "fin_Latn": {
+      "iso_639_3": "fin",
+      "script": "Latn",
+      "words": 20343096672,
+      "documents": 36710816,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "fra_Latn": {
+      "iso_639_3": "fra",
+      "script": "Latn",
+      "words": 220662584640,
+      "documents": 360058973,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "gcr_Latn": {
+      "iso_639_3": "gcr",
+      "script": "Latn",
+      "words": 182590,
+      "documents": 897,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "gdh_Latn": {
+      "iso_639_3": "gdh",
+      "script": "Latn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "gez_Ethi": {
+      "iso_639_3": "gez",
+      "script": "Ethi",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "gle_Latn": {
+      "iso_639_3": "gle",
+      "script": "Latn",
+      "words": 415191949,
+      "documents": 646842,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "grc_Grek": {
+      "iso_639_3": "grc",
+      "script": "Grek",
+      "words": 33850484,
+      "documents": 28539,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "guj_Gujr": {
+      "iso_639_3": "guj",
+      "script": "Gujr",
+      "words": 934124052,
+      "documents": 2127094,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "hau_Arab": {
+      "iso_639_3": "hau",
+      "script": "Arab",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "haw_Latn": {
+      "iso_639_3": "haw",
+      "script": "Latn",
+      "words": 75251668,
+      "documents": 95507,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "heb_Hebr": {
+      "iso_639_3": "heb",
+      "script": "Hebr",
+      "words": 8462976117,
+      "documents": 14491748,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "hin_Guru": {
+      "iso_639_3": "hin",
+      "script": "Guru",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "hrv_Latn": {
+      "iso_639_3": "hrv",
+      "script": "Latn",
+      "words": 6609299440,
+      "documents": 6195824,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "hun_Latn": {
+      "iso_639_3": "hun",
+      "script": "Latn",
+      "words": 30919839164,
+      "documents": 49935986,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "hye_Armn": {
+      "iso_639_3": "hye",
+      "script": "Armn",
+      "words": 634273060,
+      "documents": 1757415,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "ind_Latn": {
+      "iso_639_3": "ind",
+      "script": "Latn",
+      "words": 60264322142,
+      "documents": 100238529,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "isl_Latn": {
+      "iso_639_3": "isl",
+      "script": "Latn",
+      "words": 1696354360,
+      "documents": 3014429,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "ita_Latn": {
+      "iso_639_3": "ita",
+      "script": "Latn",
+      "words": 139116026491,
+      "documents": 238984437,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "jav_Java": {
+      "iso_639_3": "jav",
+      "script": "Java",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "jpn_Jpan": {
+      "iso_639_3": "jpn",
+      "script": "Jpan",
+      "words": 331144301801,
+      "documents": 400138563,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "jrb_Hebr": {
+      "iso_639_3": "jrb",
+      "script": "Hebr",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "kan_Knda": {
+      "iso_639_3": "kan",
+      "script": "Knda",
+      "words": 748850327,
+      "documents": 2390982,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "kdk_Latn": {
+      "iso_639_3": "kdk",
+      "script": "Latn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "khm_Khmr": {
+      "iso_639_3": "khm",
+      "script": "Khmr",
+      "words": 667495692,
+      "documents": 1586460,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "kor_Hang": {
+      "iso_639_3": "kor",
+      "script": "Hang",
+      "words": 48613120582,
+      "documents": 60874355,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "kzw_Latn": {
+      "iso_639_3": "kzw",
+      "script": "Latn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "lat_Latn": {
+      "iso_639_3": "lat",
+      "script": "Latn",
+      "words": 714764848,
+      "documents": 1473541,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "lvs_Latn": {
+      "iso_639_3": "lvs",
+      "script": "Latn",
+      "words": 5371151279,
+      "documents": 8030316,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "mal_Mlym": {
+      "iso_639_3": "mal",
+      "script": "Mlym",
+      "words": 1054187581,
+      "documents": 3322526,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "mar_Deva": {
+      "iso_639_3": "mar",
+      "script": "Deva",
+      "words": 1541225070,
+      "documents": 3912702,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "mfe_Latn": {
+      "iso_639_3": "mfe",
+      "script": "Latn",
+      "words": 6037499,
+      "documents": 8899,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "mkd_Cyrl": {
+      "iso_639_3": "mkd",
+      "script": "Cyrl",
+      "words": 1611392841,
+      "documents": 4150902,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "mlt_Latn": {
+      "iso_639_3": "mlt",
+      "script": "Latn",
+      "words": 286548586,
+      "documents": 489190,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "mri_Latn": {
+      "iso_639_3": "mri",
+      "script": "Latn",
+      "words": 121260744,
+      "documents": 166938,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "mtt_Latn": {
+      "iso_639_3": "mtt",
+      "script": "Latn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "mya_Mymr": {
+      "iso_639_3": "mya",
+      "script": "Mymr",
+      "words": 854400671,
+      "documents": 1558304,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "nay_Latn": {
+      "iso_639_3": "nay",
+      "script": "Latn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "nci_Latn": {
+      "iso_639_3": "nci",
+      "script": "Latn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "new_Newa": {
+      "iso_639_3": "new",
+      "script": "Newa",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "nld_Latn": {
+      "iso_639_3": "nld",
+      "script": "Latn",
+      "words": 74634633118,
+      "documents": 147301270,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "nob_Latn": {
+      "iso_639_3": "nob",
+      "script": "Latn",
+      "words": 32008904934,
+      "documents": 38144343,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "non_Latn": {
+      "iso_639_3": "non",
+      "script": "Latn",
+      "words": 10189509,
+      "documents": 2331,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "npi_Deva": {
+      "iso_639_3": "npi",
+      "script": "Deva",
+      "words": 1642856349,
+      "documents": 4888163,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "nrk_Latn": {
+      "iso_639_3": "nrk",
+      "script": "Latn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "oko_Hani": {
+      "iso_639_3": "oko",
+      "script": "Hani",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "ory_Orya": {
+      "iso_639_3": "ory",
+      "script": "Orya",
+      "words": 333760951,
+      "documents": 1298188,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "pap_Latn": {
+      "iso_639_3": "pap",
+      "script": "Latn",
+      "words": 107697692,
+      "documents": 181759,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "plt_Latn": {
+      "iso_639_3": "plt",
+      "script": "Latn",
+      "words": 164135353,
+      "documents": 272871,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "pol_Latn": {
+      "iso_639_3": "pol",
+      "script": "Latn",
+      "words": 73119437217,
+      "documents": 151966724,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "por_Latn": {
+      "iso_639_3": "por",
+      "script": "Latn",
+      "words": 109536087117,
+      "documents": 199737979,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "quz_Latn": {
+      "iso_639_3": "quz",
+      "script": "Latn",
+      "words": 928961,
+      "documents": 1528,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "ron_Latn": {
+      "iso_639_3": "ron",
+      "script": "Latn",
+      "words": 35017893659,
+      "documents": 58303671,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "rus_Cyrl": {
+      "iso_639_3": "rus",
+      "script": "Cyrl",
+      "words": 588579493780,
+      "documents": 699083579,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "sin_Sinh": {
+      "iso_639_3": "sin",
+      "script": "Sinh",
+      "words": 512453069,
+      "documents": 1185323,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "slk_Latn": {
+      "iso_639_3": "slk",
+      "script": "Latn",
+      "words": 14808010769,
+      "documents": 29991521,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "slv_Latn": {
+      "iso_639_3": "slv",
+      "script": "Latn",
+      "words": 7688373264,
+      "documents": 12059130,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "spa_Latn": {
+      "iso_639_3": "spa",
+      "script": "Latn",
+      "words": 261523749595,
+      "documents": 441287261,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "srp_Cyrl": {
+      "iso_639_3": "srp",
+      "script": "Cyrl",
+      "words": 2858500314,
+      "documents": 4146124,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "swe_Latn": {
+      "iso_639_3": "swe",
+      "script": "Latn",
+      "words": 35745969364,
+      "documents": 59485306,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "swh_Arab": {
+      "iso_639_3": "swh",
+      "script": "Arab",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "swh_Latn": {
+      "iso_639_3": "swh",
+      "script": "Latn",
+      "words": 569542024,
+      "documents": 1206300,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "tam_Taml": {
+      "iso_639_3": "tam",
+      "script": "Taml",
+      "words": 1937150898,
+      "documents": 5528854,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "tel_Telu": {
+      "iso_639_3": "tel",
+      "script": "Telu",
+      "words": 891002487,
+      "documents": 1964395,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "tha_Thai": {
+      "iso_639_3": "tha",
+      "script": "Thai",
+      "words": 24662748945,
+      "documents": 35897202,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "tpw_Latn": {
+      "iso_639_3": "tpw",
+      "script": "Latn",
+      "words": 1762,
+      "documents": 2,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "tur_Latn": {
+      "iso_639_3": "tur",
+      "script": "Latn",
+      "words": 41933799420,
+      "documents": 95129129,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "ukr_Cyrl": {
+      "iso_639_3": "ukr",
+      "script": "Cyrl",
+      "words": 25586457655,
+      "documents": 53101726,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "unm_Latn": {
+      "iso_639_3": "unm",
+      "script": "Latn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "urd_Arab": {
+      "iso_639_3": "urd",
+      "script": "Arab",
+      "words": 2733266493,
+      "documents": 4809542,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "vie_Hani": {
+      "iso_639_3": "vie",
+      "script": "Hani",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "vie_Latn": {
+      "iso_639_3": "vie",
+      "script": "Latn",
+      "words": 50886874358,
+      "documents": 61064248,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "wdt_Latn": {
+      "iso_639_3": "wdt",
+      "script": "Latn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "wol_Arab": {
+      "iso_639_3": "wol",
+      "script": "Arab",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "wrh_Latn": {
+      "iso_639_3": "wrh",
+      "script": "Latn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "xcl_Armn": {
+      "iso_639_3": "xcl",
+      "script": "Armn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "xdk_Latn": {
+      "iso_639_3": "xdk",
+      "script": "Latn",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "xho_Latn": {
+      "iso_639_3": "xho",
+      "script": "Latn",
+      "words": 115932287,
+      "documents": 254164,
+      "absent_from_fineweb2": false,
+      "below_100m": false
+    },
+    "yih_Hebr": {
+      "iso_639_3": "yih",
+      "script": "Hebr",
+      "words": 0,
+      "documents": 0,
+      "absent_from_fineweb2": true,
+      "below_100m": true
+    },
+    "yua_Latn": {
+      "iso_639_3": "yua",
+      "script": "Latn",
+      "words": 3217442,
+      "documents": 3937,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "zab_Latn": {
+      "iso_639_3": "zab",
+      "script": "Latn",
+      "words": 104763,
+      "documents": 151,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "zsm_Arab": {
+      "iso_639_3": "zsm",
+      "script": "Arab",
+      "words": 2186,
+      "documents": 12,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    },
+    "zul_Latn": {
+      "iso_639_3": "zul",
+      "script": "Latn",
+      "words": 71666844,
+      "documents": 127335,
+      "absent_from_fineweb2": false,
+      "below_100m": true
+    }
+  }
+}
