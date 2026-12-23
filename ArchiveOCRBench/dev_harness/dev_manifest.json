@@ -13,15 +13,42 @@
       "metric_primary": "nes_strict_grapheme",
       "sources": [
         {
-          "source_id": "dev-c1-eebo-tcp-a11127",
-          "work_id": "A11127",
-          "archive": "textcreationpartnership/eebo-tcp-phase1",
-          "title": "EEBO-TCP Phase I Public Domain print sample (strictly disjoint from E1 and A41827)",
-          "url": "https://github.com/textcreationpartnership/A11127",
-          "license": "CC0-1.0",
-          "language_script": "eng_Latn",
-          "page_count": 10,
+          "source_id": "dev-c1-mannheim-bambergensis-1507",
+          "work_id": "mannheim-ppn506281272",
+          "archive": "Universitätsbibliothek Mannheim",
+          "title": "Bambergische halszgerichts ordenung (1507)",
+          "url": "https://digi.bib.uni-mannheim.de/urn/urn:nbn:de:bsz:180-digad-32443",
+          "language_script": "deu_Latn",
           "acquisition_medium": "direct_scan",
+          "shelfmark": "Ha O 037",
+          "download_url": "https://github.com/UB-Mannheim/digi-gt/archive/77a9c3ed7417e6c438837c7c9c767dd6f4cfb594.zip",
+          "source_commit": "77a9c3ed7417e6c438837c7c9c767dd6f4cfb594",
+          "license": "CC0-1.0",
+          "page_count": 10,
+          "license_evidence": {
+            "image": {
+              "license": "PDM-1.0",
+              "url": "https://digi.bib.uni-mannheim.de/en/service/"
+            },
+            "transcription": {
+              "license": "CC0-1.0",
+              "url": "https://github.com/UB-Mannheim/digi-gt/blob/77a9c3ed7417e6c438837c7c9c767dd6f4cfb594/LICENSE"
+            }
+          },
+          "page_ids": [
+            "506281272_0023",
+            "506281272_0024",
+            "506281272_0025",
+            "506281272_0027",
+            "506281272_0028",
+            "506281272_0029",
+            "506281272_0031",
+            "506281272_0032",
+            "506281272_0033",
+            "506281272_0035"
+          ],
+          "sha256": "a03272b5c837c75821afab3df04daba9c7f8036fa15bdca3df07faadc50438a5",
+          "fetch_status": "fetched",
           "convention_flags": {
             "include_running_heads": false,
             "include_folios": false,
@@ -30,20 +57,45 @@
             "join_line_wrap_hyphens": false,
             "expand_abbreviations": false,
             "include_deletions": false
-          },
-          "sha256": null,
-          "fetch_status": "awaiting_fetch"
+          }
         },
         {
-          "source_id": "dev-c1-eebo-tcp-a00112",
-          "work_id": "A00112",
-          "archive": "textcreationpartnership/eebo-tcp-phase1",
-          "title": "EEBO-TCP Phase I second disjoint print sample (strictly disjoint from E1 and A41827)",
-          "url": "https://github.com/textcreationpartnership/A00112",
-          "license": "CC0-1.0",
-          "language_script": "eng_Latn",
-          "page_count": 10,
+          "source_id": "dev-c1-mannheim-confucius-1688",
+          "work_id": "mannheim-ppn1890801038",
+          "archive": "Universitätsbibliothek Mannheim",
+          "title": "La Morale de Confucius, philosophe de la Chine (Amsterdam, 1688)",
+          "url": "https://digi.bib.uni-mannheim.de/urn/urn:nbn:de:bsz:180-digad-36775",
+          "language_script": "fra_Latn",
           "acquisition_medium": "direct_scan",
+          "shelfmark": "Sch 104/248",
+          "download_url": "https://github.com/UB-Mannheim/digi-gt/archive/77a9c3ed7417e6c438837c7c9c767dd6f4cfb594.zip",
+          "source_commit": "77a9c3ed7417e6c438837c7c9c767dd6f4cfb594",
+          "license": "CC0-1.0",
+          "page_count": 10,
+          "license_evidence": {
+            "image": {
+              "license": "PDM-1.0",
+              "url": "https://digi.bib.uni-mannheim.de/en/service/"
+            },
+            "transcription": {
+              "license": "CC0-1.0",
+              "url": "https://github.com/UB-Mannheim/digi-gt/blob/77a9c3ed7417e6c438837c7c9c767dd6f4cfb594/LICENSE"
+            }
+          },
+          "page_ids": [
+            "1890801038_0011",
+            "1890801038_0012",
+            "1890801038_0014",
+            "1890801038_0015",
+            "1890801038_0016",
+            "1890801038_0017",
+            "1890801038_0018",
+            "1890801038_0024",
+            "1890801038_0035",
+            "1890801038_0039"
+          ],
+          "sha256": "d592f9af53f4234c9b40be5822a3a0bff484e98a62cd360bfc28fda2b3f27d7f",
+          "fetch_status": "fetched",
           "convention_flags": {
             "include_running_heads": false,
             "include_folios": false,
@@ -52,9 +104,7 @@
             "join_line_wrap_hyphens": false,
             "expand_abbreviations": false,
             "include_deletions": false
-          },
-          "sha256": null,
-          "fetch_status": "awaiting_fetch"
+          }
         }
       ]
     },
@@ -64,15 +114,42 @@
       "metric_primary": "nes_strict_grapheme",
       "sources": [
         {
-          "source_id": "dev-c2-chronicling-america-newsprint",
-          "work_id": "chronicling-america-dev-01",
-          "archive": "loc-chronicling-america",
-          "title": "Chronicling America public-domain historical newspaper microfilm sample",
-          "url": "https://chroniclingamerica.loc.gov/",
-          "license": "CC0-1.0",
-          "language_script": "eng_Latn",
-          "page_count": 10,
+          "source_id": "dev-c2-reichsanzeiger-microfilm",
+          "work_id": "reichsanzeiger-1870s-mannheim",
+          "title": "Deutscher Reichsanzeiger und Preußischer Staatsanzeiger, selected 1870s microfilm leaves",
+          "archive": "Universitätsbibliothek Mannheim",
+          "url": "https://digi.bib.uni-mannheim.de/periodika/reichsanzeiger/ausgaben",
+          "language_script": "deu_Latn",
           "acquisition_medium": "microfilm",
+          "shelfmark": "Z 9043",
+          "download_url": "https://github.com/UB-Mannheim/reichsanzeiger-gt/archive/4481981456350ae9ae93bc3eb3740ce9024a4178.zip",
+          "source_commit": "4481981456350ae9ae93bc3eb3740ce9024a4178",
+          "license": "CC0-1.0",
+          "page_count": 10,
+          "license_evidence": {
+            "image": {
+              "license": "PDM-1.0",
+              "url": "https://www.bib.uni-mannheim.de/lehren-und-forschen/forschungsdatenzentrum/datenangebot-des-fdz/"
+            },
+            "transcription": {
+              "license": "CC0-1.0",
+              "url": "https://github.com/UB-Mannheim/reichsanzeiger-gt/blob/4481981456350ae9ae93bc3eb3740ce9024a4178/LICENSE"
+            }
+          },
+          "page_ids": [
+            "reichsanzeiger-1870_244_0431-left",
+            "reichsanzeiger-1871_104_0417-right",
+            "reichsanzeiger-1871_155_0279-left",
+            "reichsanzeiger-1871_19_0143-left",
+            "reichsanzeiger-1871_65_0046-right",
+            "reichsanzeiger-1873_1_0017-right",
+            "reichsanzeiger-1875_2_0020-right",
+            "reichsanzeiger-1876_174_0602-right",
+            "reichsanzeiger-1877_115_0136-right",
+            "reichsanzeiger-1879_2_0016-right"
+          ],
+          "sha256": "05c89b4e8afc32b30c94aa3a4e72c21c1ebe6bd2ae23628d42e27fd9b92a8734",
+          "fetch_status": "fetched",
           "convention_flags": {
             "include_running_heads": false,
             "include_folios": false,
@@ -81,20 +158,44 @@
             "join_line_wrap_hyphens": true,
             "expand_abbreviations": false,
             "include_deletions": false
-          },
-          "sha256": null,
-          "fetch_status": "awaiting_fetch"
+          }
         },
         {
-          "source_id": "dev-c2-europeana-newspapers-dev",
-          "work_id": "europeana-newspapers-dev-01",
-          "archive": "europeana-newspapers",
-          "title": "Europeana Newspapers public-domain degraded newsprint sample",
-          "url": "https://www.europeana.eu/en/collections/topic/18-newspapers",
-          "license": "CC0-1.0",
+          "source_id": "dev-c2-neue-freie-presse-18730705",
+          "work_id": "onb-nfp-18730705-newseye",
+          "title": "Neue Freie Presse, 5 July 1873 (NewsEye)",
+          "archive": "Austrian National Library",
+          "url": "https://zenodo.org/records/3387369",
           "language_script": "deu_Latn",
+          "acquisition_medium": "degraded_print",
+          "shelfmark": "Neue Freie Presse, 1873-07-05",
+          "download_url": "https://zenodo.org/records/3387369/files/TrainingSet_ONB_Newseye_GT_M1%2B.zip",
+          "license": "CC-BY-4.0",
           "page_count": 10,
-          "acquisition_medium": "microfilm",
+          "license_evidence": {
+            "image": {
+              "license": "CC-BY-4.0",
+              "url": "https://zenodo.org/records/3387369"
+            },
+            "transcription": {
+              "license": "CC-BY-4.0",
+              "url": "https://zenodo.org/records/3387369"
+            }
+          },
+          "page_ids": [
+            "ONB_nfp_18730705_002",
+            "ONB_nfp_18730705_004",
+            "ONB_nfp_18730705_005",
+            "ONB_nfp_18730705_006",
+            "ONB_nfp_18730705_007",
+            "ONB_nfp_18730705_009",
+            "ONB_nfp_18730705_012",
+            "ONB_nfp_18730705_013",
+            "ONB_nfp_18730705_014",
+            "ONB_nfp_18730705_016"
+          ],
+          "sha256": "ff1edb09ebd560515e5882cc718b8773ccab39b05716311e60e0a391ff477ad1",
+          "fetch_status": "fetched",
           "convention_flags": {
             "include_running_heads": false,
             "include_folios": false,
@@ -103,9 +204,7 @@
             "join_line_wrap_hyphens": true,
             "expand_abbreviations": false,
             "include_deletions": false
-          },
-          "sha256": null,
-          "fetch_status": "awaiting_fetch"
+          }
         }
       ]
     },
@@ -133,8 +232,21 @@
             "expand_abbreviations": false,
             "include_deletions": false
           },
-          "sha256": null,
-          "fetch_status": "awaiting_fetch"
+          "sha256": "5fc701fe2336e2ccdf7644655deeb5af1245d2680600eeeb789b9e2133640ced",
+          "fetch_status": "fetched",
+          "url_images": "https://zenodo.org/records/6581158",
+          "page_ids": [
+            "AD075DP_D2M8_307_0018_right_page",
+            "AD075DP_D2M8_307_0020_right_page",
+            "AD075DP_D2M8_307_0021_right_page",
+            "AD075DP_D2M8_307_0023_left_page",
+            "AD075DP_D2M8_307_0024_left_page",
+            "AD075DP_D2M8_307_0025_left_page",
+            "AD075DP_D2M8_307_0025_right_page",
+            "AD075DP_D2M8_307_0031_right_page",
+            "AD075DP_D2M8_307_0034_right_page",
+            "AD075DP_D2M8_307_0039_right_page"
+          ]
         },
         {
           "source_id": "dev-c3-popp-chaussee-antin",
@@ -155,8 +267,21 @@
             "expand_abbreviations": false,
             "include_deletions": false
           },
-          "sha256": null,
-          "fetch_status": "awaiting_fetch"
+          "sha256": "0c40eb076e7aea48c1bbd4ea83f02fc0c627c1310aa4738b1ffd2acfa44a92cc",
+          "fetch_status": "fetched",
+          "url_images": "https://zenodo.org/records/6581158",
+          "page_ids": [
+            "AD075DP_D2M8_244_0022_left_page",
+            "AD075DP_D2M8_244_0023_left_page",
+            "AD075DP_D2M8_244_0025_left_page",
+            "AD075DP_D2M8_244_0025_right_page",
+            "AD075DP_D2M8_244_0111_left_page",
+            "AD075DP_D2M8_244_0140_right_page",
+            "AD075DP_D2M8_244_0168_left_page",
+            "AD075DP_D2M8_244_0204_right_page",
+            "AD075DP_D2M8_244_0210_right_page",
+            "AD075DP_D2M8_244_0214_left_page"
+          ]
         }
       ]
     },
@@ -184,19 +309,57 @@
             "expand_abbreviations": false,
             "include_deletions": false
           },
-          "sha256": null,
-          "fetch_status": "awaiting_fetch"
+          "sha256": "5355fd7b3a0039fd799767f70fc17d8bbe6fcc1bdfc9e970adf241a311adea57",
+          "fetch_status": "fetched",
+          "page_ids": [
+            "071_185_004",
+            "072_054_002",
+            "072_103_004",
+            "096_028_001",
+            "096_098_002",
+            "096_098_004",
+            "096_100_001",
+            "115_073_001",
+            "115_087_004",
+            "116_633_001"
+          ]
         },
         {
-          "source_id": "dev-c4-lectaurep-notarial",
-          "work_id": "lectaurep-paris-notarial-dev",
-          "archive": "htr-united/lectaurep",
-          "title": "LECTAUREP Paris notarial cursive registers sample",
-          "url": "https://github.com/HTR-United/lectaurep",
-          "license": "CC-BY-4.0",
-          "language_script": "fra_Latn",
-          "page_count": 10,
+          "source_id": "dev-c4-greifswald-konzilsprotokolle",
+          "work_id": "greifswald-council-minutes-1794-95",
+          "title": "Greifswald university council minutes, 1794–95 (READ)",
+          "archive": "Universitätsarchiv Greifswald",
+          "url": "https://zenodo.org/records/215383",
+          "language_script": "deu_Latn",
           "acquisition_medium": "direct_scan",
+          "shelfmark": "Copy of 1794-95",
+          "download_url": "https://zenodo.org/records/215383/files/german_konzilsprotokolle.tar.gz",
+          "license": "CC-BY-4.0",
+          "page_count": 10,
+          "license_evidence": {
+            "image": {
+              "license": "CC-BY-4.0",
+              "url": "https://zenodo.org/records/215383"
+            },
+            "transcription": {
+              "license": "CC-BY-4.0",
+              "url": "https://zenodo.org/records/215383"
+            }
+          },
+          "page_ids": [
+            "greifswald-konzil-1794-95-00000008",
+            "greifswald-konzil-1794-95-00000025",
+            "greifswald-konzil-1794-95-00000029",
+            "greifswald-konzil-1794-95-00000033",
+            "greifswald-konzil-1794-95-00000035",
+            "greifswald-konzil-1794-95-00000052",
+            "greifswald-konzil-1794-95-00000058",
+            "greifswald-konzil-1794-95-00000060",
+            "greifswald-konzil-1794-95-00000091",
+            "greifswald-konzil-1794-95-00000098"
+          ],
+          "sha256": "22efd2e964c143eebbbcf2a354beae8f8cc8c81e770d79aa828b7122358ae276",
+          "fetch_status": "fetched",
           "convention_flags": {
             "include_running_heads": false,
             "include_folios": false,
@@ -205,9 +368,7 @@
             "join_line_wrap_hyphens": false,
             "expand_abbreviations": false,
             "include_deletions": false
-          },
-          "sha256": null,
-          "fetch_status": "awaiting_fetch"
+          }
         }
       ]
     },
@@ -217,15 +378,41 @@
       "metric_primary": "nes_strict_grapheme",
       "sources": [
         {
-          "source_id": "dev-c5-cremma-medieval-fr",
-          "work_id": "cremma-medieval-fr-dev",
-          "archive": "htr-united/cremma-medieval",
-          "title": "CREMMA Medieval French manuscripts sample (13th-15th c. Gothic/hybrid)",
-          "url": "https://github.com/HTR-United/cremma-medieval",
-          "license": "CC-BY-4.0",
-          "language_script": "fro_Latn",
-          "page_count": 10,
+          "source_id": "dev-c5-flos-vu73",
+          "work_id": "flos-unde-blankeflos-stockholm-vu73",
+          "archive": "Stockholm, Kungliga biblioteket (National Library of Sweden)",
+          "title": "Flos unde Blankeflos (Stockholm, Kungliga biblioteket, Vu 73)",
+          "url": "https://zenodo.org/records/14869908",
+          "language_script": "nds_Latn",
           "acquisition_medium": "direct_scan",
+          "shelfmark": "Vu 73",
+          "license": "CC-BY-4.0",
+          "page_count": 10,
+          "license_evidence": {
+            "image": {
+              "license": "PDM-1.0",
+              "url": "https://www.manuscripta.se/ms/101037"
+            },
+            "transcription": {
+              "license": "CC-BY-4.0",
+              "url": "https://zenodo.org/records/14869908",
+              "supporting_url": "https://staff.germanistik.rub.de/bastert/wp-content/uploads/sites/12/2025/07/Bastert_Bernd_Vollstaendiges_Schriftenverzeichnis_2025-1.pdf#page=2"
+            }
+          },
+          "page_ids": [
+            "0001_94",
+            "0006_99",
+            "0012_105",
+            "0013_106",
+            "0014_107",
+            "0017_110",
+            "0018_111",
+            "0024_117",
+            "0025_118",
+            "0030_123"
+          ],
+          "sha256": "f465f0ef55edec063a40c0b44f36f84e27b04259fbc65b9080dddfc05749760c",
+          "fetch_status": "fetched",
           "convention_flags": {
             "include_running_heads": false,
             "include_folios": false,
@@ -234,20 +421,45 @@
             "join_line_wrap_hyphens": false,
             "expand_abbreviations": false,
             "include_deletions": false
-          },
-          "sha256": null,
-          "fetch_status": "awaiting_fetch"
+          }
         },
         {
-          "source_id": "dev-c5-cremma-medieval-lat",
-          "work_id": "cremma-medieval-lat-dev",
-          "archive": "htr-united/CREMMA-Medieval-LAT",
-          "title": "CREMMA Medieval Latin manuscripts sample",
-          "url": "https://github.com/HTR-United/CREMMA-Medieval-LAT",
-          "license": "CC-BY-4.0",
+          "source_id": "dev-c5-endp-ll123",
+          "work_id": "endp-notre-dame-chapter-register-ll123",
+          "archive": "Paris, Archives nationales",
+          "title": "Notre-Dame de Paris chapter register LL 123 (e-NDP ground truth)",
+          "url": "https://zenodo.org/records/7575693",
           "language_script": "lat_Latn",
-          "page_count": 10,
           "acquisition_medium": "direct_scan",
+          "shelfmark": "LL 123",
+          "license": "CC-BY-4.0",
+          "page_count": 10,
+          "license_evidence": {
+            "image": {
+              "license": "CC-BY-4.0",
+              "url": "https://zenodo.org/records/7575693",
+              "supporting_url": "https://www.archives-nationales.culture.gouv.fr/quelles-sont-les-modalites-de-reproduction-et-de-reutilisation"
+            },
+            "transcription": {
+              "license": "CC-BY-4.0",
+              "url": "https://zenodo.org/records/7575693",
+              "supporting_url": "https://endp.chartes.psl.eu/endp/ressources"
+            }
+          },
+          "page_ids": [
+            "LL123_0002_Right",
+            "LL123_0005_Left",
+            "LL123_0008_Right",
+            "LL123_0012_Right",
+            "LL123_0013_Left",
+            "LL123_0014_Right",
+            "LL123_0015_Left",
+            "LL123_0018_Right",
+            "LL123_0019_Left",
+            "LL123_0020_Right"
+          ],
+          "sha256": "4341c2f7b35063d66981eb968b412648121d0139fc356d48c5b219dd67451a90",
+          "fetch_status": "fetched",
           "convention_flags": {
             "include_running_heads": false,
             "include_folios": false,
@@ -256,9 +468,7 @@
             "join_line_wrap_hyphens": false,
             "expand_abbreviations": false,
             "include_deletions": false
-          },
-          "sha256": null,
-          "fetch_status": "awaiting_fetch"
+          }
         }
       ]
     },
@@ -268,16 +478,41 @@
       "metric_primary": "nes_strict_grapheme",
       "sources": [
         {
-          "source_id": "dev-c6-syriac-dev",
-          "work_id": "syc-syrc-dev-01",
-          "archive": "open-syriac-corpus",
-          "title": "Classical Syriac open manuscript/print dev sample (FineWeb-2 <100M)",
-          "url": "https://syriaca.org/",
+          "source_id": "dev-c6-nenets-sjudub",
+          "work_id": "castren-mc-vii-2-js1-sjudub",
+          "archive": "National Library of Finland, Manuscripta Castreniana",
+          "title": "Tundra Nenets epic Sjudub (Epic Poem 7), Samoiedica line-aligned ground truth",
+          "url": "https://zenodo.org/records/5759599",
+          "language_script": "yrk_Latn",
+          "acquisition_medium": "microfilm",
+          "shelfmark": "KK MC VII.2.js1",
+          "download_url": "https://zenodo.org/api/records/5759599/files/s2js1.zip/content",
           "license": "CC-BY-4.0",
-          "language_script": "syc_Syrc",
-          "fineweb2_below_100m": true,
           "page_count": 10,
-          "acquisition_medium": "direct_scan",
+          "license_evidence": {
+            "image": {
+              "license": "CC-BY-4.0",
+              "url": "https://zenodo.org/records/5759599"
+            },
+            "transcription": {
+              "license": "CC-BY-4.0",
+              "url": "https://zenodo.org/records/5759599"
+            }
+          },
+          "page_ids": [
+            "s2js1_epic07_296",
+            "s2js1_epic07_298",
+            "s2js1_epic07_304",
+            "s2js1_epic07_306",
+            "s2js1_epic07_307",
+            "s2js1_epic07_308",
+            "s2js1_epic07_309",
+            "s2js1_epic07_313",
+            "s2js1_epic07_316",
+            "s2js1_epic07_317"
+          ],
+          "sha256": "f0b80ff028417605cc88477d7f863ea174e79252e324ca4d6ae49296855fc0ee",
+          "fetch_status": "fetched",
           "convention_flags": {
             "include_running_heads": false,
             "include_folios": false,
@@ -287,20 +522,46 @@
             "expand_abbreviations": false,
             "include_deletions": false
           },
-          "sha256": null,
-          "fetch_status": "awaiting_fetch"
+          "fineweb2_below_100m": true
         },
         {
-          "source_id": "dev-c6-geez-dev",
-          "work_id": "gez-ethi-dev-01",
-          "archive": "open-ethiopic-corpus",
-          "title": "Ge'ez / Classical Ethiopic open dev sample (FineWeb-2 <100M)",
-          "url": "https://betamasaheft.eu/",
-          "license": "CC-BY-4.0",
-          "language_script": "gez_Ethi",
-          "fineweb2_below_100m": true,
-          "page_count": 10,
+          "source_id": "dev-c6-qimin-yaoshu",
+          "work_id": "bihec-vi22-qimin-yaoshu-1896",
+          "archive": "Bibliotheque de l'Institut des hautes etudes chinoises (College de France)",
+          "title": "Qimin yaoshu (1896 printing), selected leaves, CHI-KNOW-PO ground truth",
+          "url": "https://zenodo.org/records/14452717",
+          "language_script": "lzh_Hani",
           "acquisition_medium": "direct_scan",
+          "shelfmark": "V I 22 (1-4)",
+          "download_url": "https://zenodo.org/api/records/14452717/files/GT-chiknowpo.zip/content",
+          "license": "CC-BY-4.0",
+          "page_count": 10,
+          "license_evidence": {
+            "image": {
+              "license": "CC-BY-4.0",
+              "url": "https://zenodo.org/records/14452717",
+              "supporting_url": "https://procurex.bulac.fr/chi-know-po-corpus-poesie-et-economie-des-savoirs-dans-la-chine-medievale/index.html"
+            },
+            "transcription": {
+              "license": "CC-BY-4.0",
+              "url": "https://zenodo.org/records/14452717",
+              "supporting_url": "https://github.com/HTR-United/htr-united/blob/master/htr-united.yml"
+            }
+          },
+          "page_ids": [
+            "CDF_IHEC_VI22_1_01_0026",
+            "CDF_IHEC_VI22_1_01_0047",
+            "CDF_IHEC_VI22_1_01_0069",
+            "CDF_IHEC_VI22_1_01_0070",
+            "CDF_IHEC_VI22_1_01_0082",
+            "CDF_IHEC_VI22_1_02_0031",
+            "CDF_IHEC_VI22_1_02_0045",
+            "CDF_IHEC_VI22_1_02_0062",
+            "CDF_IHEC_VI22_1_03_0016",
+            "CDF_IHEC_VI22_1_04_0005"
+          ],
+          "sha256": "34f60e544810cac33105d94a13176f2b1103321e9d0194c71f59570c325f29bf",
+          "fetch_status": "fetched",
           "convention_flags": {
             "include_running_heads": false,
             "include_folios": false,
@@ -310,8 +571,7 @@
             "expand_abbreviations": false,
             "include_deletions": false
           },
-          "sha256": null,
-          "fetch_status": "awaiting_fetch"
+          "fineweb2_below_100m": true
         }
       ]
     }

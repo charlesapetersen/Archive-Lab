@@ -241,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--dest",
         type=Path,
-        default=Path.home() / "Library/Caches/ArchiveSuiteRehearsal/W52.bench-index-dev-harness/data",
+        default=Path.home() / "Models/archive-suite/archiveocr-dev-v1.0",
     )
     ap.add_argument("--dry-run", action="store_true", help="Print deterministic fetch plan without network access.")
     ap.add_argument("--check-disjoint", action="store_true", help="Check strict disjointness against holdout manifests.")
