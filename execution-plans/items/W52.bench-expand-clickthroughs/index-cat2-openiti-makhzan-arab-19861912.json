@@ -7,8 +7,12 @@
   "access": "waf-clickthrough",
   "blocker": "Large open Zenodo zip (OpenITI-Makhzan_Data_2026-1-2.zip, 5826.82 MB, cc-by-nc-sa-4.0); requires fetch-job download (--max-wall-s 21600) and selection of vetted Urdu Nastaliq kitabat/lithograph publication subset + CHURRO-DS audit",
   "what_to_download": "Fetch https://zenodo.org/api/records/19861912/files/OpenITI-Makhzan_Data_2026-1-2.zip/content (5826.82 MB) via fetch-job to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat2-openiti-makhzan-arab-19861912/ and extract the 74 vetted Urdu Nastaliq 'publication (kitabat)' rows (10 purely manual Rostam o Sohrab 1966 + 64 human-vetted kraken-assisted rows).",
-  "status": "pending",
+  "status": "frozen",
   "added_by": "W52.bench-index-gap-fill",
   "added_date": "2026-12-22",
-  "notes": "Metadata TSV inspected 2026-12-22 (v2026.1.2, 1,497 rows total): 932 manual rows, 74 'publication (kitabat)' rows — ALL 74 are Urdu (73 Nastaliq, 1 Naskh, Transcription Complete=TRUE, vetted by named humans Sohail Liaqat / Taimoor Shahid / Moqueet Afzal / Madiha Asghar), including 10 purely manual rows of Rostam o Sohrab (1966, Doc ID 7510). Since urd_Arab >= 100M in FineWeb-2, qualifying degraded/lithograph Urdu prints route to Category 2 (Degraded & Microfilm) rather than Category 6."
+  "notes": "Metadata TSV inspected 2026-12-22 (v2026.1.2, 1,497 rows total): 932 manual rows, 74 'publication (kitabat)' rows — ALL 74 are Urdu (73 Nastaliq, 1 Naskh, Transcription Complete=TRUE, vetted by named humans Sohail Liaqat / Taimoor Shahid / Moqueet Afzal / Madiha Asghar), including 10 purely manual rows of Rostam o Sohrab (1966, Doc ID 7510). Since urd_Arab >= 100M in FineWeb-2, qualifying degraded/lithograph Urdu prints route to Category 2 (Degraded & Microfilm) rather than Category 6. Frozen 2026-12-23 as N127 (Doc 6737 Babak Khurrami 1956, 14 pp., 316 lines, visible bleed-through) and N128 (Doc 7510 Rostam o Sohrab 1966, 10 pp., 144 lines, purely manual); both CHURRO-DS cbeaba69 clean (0 Urdu records, 0 passage hits, 0 held-out perceptual matches). Backup Doc 7145 (1921, 11 pp.) and Doc 6778 (1946, 19 pp.) remain extracted locally in cache if needed.",
+  "frozen_strata": [
+    "N127",
+    "N128"
+  ]
 }

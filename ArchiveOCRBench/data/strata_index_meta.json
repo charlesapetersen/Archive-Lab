@@ -18,36 +18,39 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 207,
-    "tier1_strata": 171,
-    "clusters_total": 730,
-    "pages_total": 6684,
+    "strata_total": 212,
+    "tier1_strata": 176,
+    "clusters_total": 736,
+    "pages_total": 6768,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
       "Dharug (Sydney language) with English|Latn",
       "Fulfulde|Arab",
-      "Lithuanian|Latn"
+      "Lithuanian|Latn",
+      "Syriac|Syre",
+      "Urdu|Arab"
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 133,
       "2_degraded_microfilm": 2,
+      "3_tables_ledgers": 2,
       "4_historical_handwriting_cursive": 57,
-      "5_pre_modern_paleography": 72,
+      "5_pre_modern_paleography": 73,
       "6_underrepresented_languages_scripts": 352,
       "excluded_atlas_only": 103,
-      "unmapped_pending_audit": 11
+      "unmapped_pending_audit": 14
     },
     "by_eligibility_clusters": {
-      "eligible": 614,
+      "eligible": 615,
       "excluded": 103,
-      "pending": 13
+      "pending": 18
     },
     "by_convention_flags_status": {
-      "pending_audit": 730
+      "pending_audit": 736
     },
     "by_difficulty_rating": {
-      "pending": 730
+      "pending": 736
     }
   },
   "strata": {
@@ -1093,6 +1096,16 @@
         "L93:adv-forms-de-1930s"
       ]
     },
+    "L94": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 2,
+      "source_cluster_ids": [
+        "L94:pdf-8bcc09a5ab31",
+        "L94:pdf-e852434f2f53"
+      ]
+    },
     "N10": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -1420,6 +1433,42 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N124:ajami-htr-gandal-fii-rewugol-alla"
+      ]
+    },
+    "N125": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N125:default-jpg"
+      ]
+    },
+    "N126": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N126:htr-ws-2025-syriac-smmj36"
+      ]
+    },
+    "N127": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 14,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N127:openiti-makhzan-babak-khurrami-1956"
+      ]
+    },
+    "N128": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N128:openiti-makhzan-rostam-o-sohrab-1966"
       ]
     },
     "N14": {
@@ -9724,6 +9773,68 @@
       ],
       "fineweb2_below_100m": false
     },
+    "L94:pdf-8bcc09a5ab31": {
+      "source_cluster_id": "L94:pdf-8bcc09a5ab31",
+      "category": "3_tables_ledgers",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Tables & Ledgers candidate pending Stage P3 scorer validation."
+      },
+      "stratum": "L94",
+      "gt_tier": "Tier 1",
+      "page_count": 19,
+      "script_family": "Latn",
+      "lang_script_family": "haw_Latn",
+      "fineweb2_pairs": [
+        "haw_Latn"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "L94:pdf-e852434f2f53": {
+      "source_cluster_id": "L94:pdf-e852434f2f53",
+      "category": "3_tables_ledgers",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Tables & Ledgers candidate pending Stage P3 scorer validation."
+      },
+      "stratum": "L94",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "haw_Latn",
+      "fineweb2_pairs": [
+        "haw_Latn"
+      ],
+      "fineweb2_below_100m": true
+    },
     "N10:fann-i-zir-at-k-pahl-kit-b-j-b-fu-3295cc": {
       "source_cluster_id": "N10:fann-i-zir-at-k-pahl-kit-b-j-b-fu-3295cc",
       "category": "1_historical_print_complex_layout",
@@ -13235,6 +13346,133 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Fulfulde|Arab"
+      ]
+    },
+    "N125:default-jpg": {
+      "source_cluster_id": "N125:default-jpg",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "suspected",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1 CE–200 CE)."
+      },
+      "stratum": "N125",
+      "gt_tier": "Tier 1",
+      "page_count": 20,
+      "script_family": "Latn",
+      "lang_script_family": "lat_Latn",
+      "fineweb2_pairs": [
+        "lat_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N126:htr-ws-2025-syriac-smmj36": {
+      "source_cluster_id": "N126:htr-ws-2025-syriac-smmj36",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Syriac|Syre."
+      },
+      "stratum": "N126",
+      "gt_tier": "Tier 1",
+      "page_count": 20,
+      "script_family": "Syre",
+      "lang_script_family": "syriac_Syre",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Syriac|Syre"
+      ]
+    },
+    "N127:openiti-makhzan-babak-khurrami-1956": {
+      "source_cluster_id": "N127:openiti-makhzan-babak-khurrami-1956",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Urdu|Arab."
+      },
+      "stratum": "N127",
+      "gt_tier": "Tier 1",
+      "page_count": 14,
+      "script_family": "Arab",
+      "lang_script_family": "urdu_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Urdu|Arab"
+      ]
+    },
+    "N128:openiti-makhzan-rostam-o-sohrab-1966": {
+      "source_cluster_id": "N128:openiti-makhzan-rostam-o-sohrab-1966",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Urdu|Arab."
+      },
+      "stratum": "N128",
+      "gt_tier": "Tier 1",
+      "page_count": 10,
+      "script_family": "Arab",
+      "lang_script_family": "urdu_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Urdu|Arab"
       ]
     },
     "N14:bl-or718": {

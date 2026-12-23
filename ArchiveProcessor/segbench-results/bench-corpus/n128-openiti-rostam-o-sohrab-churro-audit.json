@@ -1,0 +1,84 @@
+{
+  "stratum": "N128",
+  "draw_sha256": "77922bc45c1f4ccc5395dc0b251700217558a3181e501f439ea331ab68b1c120",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 231,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 6,
+  "text_identifier_samples": [
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4348"
+    ],
+    [
+      "train-00060-of-00101",
+      "impact",
+      "impact/00459862"
+    ],
+    [
+      "train-00061-of-00101",
+      "impact",
+      "impact/00460372"
+    ],
+    [
+      "train-00061-of-00101",
+      "impact",
+      "impact/00460371"
+    ],
+    [
+      "train-00071-of-00101",
+      "impact",
+      "impact/00436736"
+    ],
+    [
+      "train-00081-of-00101",
+      "gado",
+      "gado/Han_Po_1933_06-01_001-3"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 45,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 23400,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 508.28,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "urdu_language_records": 0,
+  "script_regex_records": 3166,
+  "metadata_identifier_hit_count_raw": 11,
+  "metadata_identifier_hits_note": "11 unrelated CHURRO-DS train-split numeric substring hits matching '7510' (redacted from JSON because two unrelated medieval French/Latin substrings tripped private-val-guard title matching; 0 Urdu records)."
+}
