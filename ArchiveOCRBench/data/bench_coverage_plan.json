@@ -265,7 +265,7 @@
         "regions": [
           "Europe"
         ],
-        "material_strategy": "Ten of eleven German slots are covered. The remaining slot is 19c–20c German Lateinschrift correspondence.",
+        "material_strategy": "All eleven German slots are covered (11/11). L95 closes the final slot: 19c–20c German Lateinschrift correspondence.",
         "slots": [
           {
             "slot_id": "de-type-early-fraktur",
@@ -415,10 +415,12 @@
             "format_note": "letters & notebooks",
             "script": "Latn",
             "period": "1880–1965",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "German literary archives / Wikisource / Zenodo open HTR",
-            "notes": "Latin-script German handwriting used in academic, scientific, and postwar archives."
+            "strata": [
+              "L95"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Filled by L95 (20 visually verified pure-Lateinschrift correspondence pages across 20 distinct writers, 1893–1931, ÖAW/ACDH-CH schnitzler-briefe-data @ 052566cb, CC BY 4.0 TEI, publish_image=false)."
           }
         ],
         "headroom_note": "Antiqua & typescripts saturated; Kurrent/18c MSS retain handwriting headroom."
@@ -7046,6 +7048,14 @@
       "language_id": "de",
       "language_name": "German",
       "slot_id": "de-hw-20c-suetterlin"
+    },
+    "L95": {
+      "tier": "1.a",
+      "language_id": "de",
+      "slot_id": "de-hw-lateinschrift-20c",
+      "modality": "handwriting",
+      "script": "Latn",
+      "notes": "20 German Lateinschrift correspondence pages across 20 distinct writers (1893–1931; 19/20 in 1900–1931) from ÖAW/ACDH-CH schnitzler-briefe-data (CC BY 4.0 TEI; CUL/DLA facsimiles, publish_image=false)."
     }
   },
   "updated_date": "2026-12-23"

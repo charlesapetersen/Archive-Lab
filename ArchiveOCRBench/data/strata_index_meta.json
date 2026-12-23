@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 216,
-    "tier1_strata": 180,
-    "clusters_total": 740,
-    "pages_total": 6828,
+    "strata_total": 217,
+    "tier1_strata": 181,
+    "clusters_total": 741,
+    "pages_total": 6848,
     "unmapped_language_script_pairs": [
       "Albanian|Latn",
       "Asháninka|Latn",
@@ -37,22 +37,22 @@
       "1_historical_print_complex_layout": 133,
       "2_degraded_microfilm": 3,
       "3_tables_ledgers": 2,
-      "4_historical_handwriting_cursive": 58,
+      "4_historical_handwriting_cursive": 59,
       "5_pre_modern_paleography": 73,
       "6_underrepresented_languages_scripts": 352,
       "excluded_atlas_only": 103,
       "unmapped_pending_audit": 16
     },
     "by_eligibility_clusters": {
-      "eligible": 616,
+      "eligible": 617,
       "excluded": 103,
       "pending": 21
     },
     "by_convention_flags_status": {
-      "pending_audit": 740
+      "pending_audit": 741
     },
     "by_difficulty_rating": {
-      "pending": 740
+      "pending": 741
     }
   },
   "strata": {
@@ -1106,6 +1106,15 @@
       "source_cluster_ids": [
         "L94:pdf-8bcc09a5ab31",
         "L94:pdf-e852434f2f53"
+      ]
+    },
+    "L95": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L95:schnitzler-briefe-de-lateinschrift"
       ]
     },
     "N10": {
@@ -9872,6 +9881,37 @@
         "haw_Latn"
       ],
       "fineweb2_below_100m": true
+    },
+    "L95:schnitzler-briefe-de-lateinschrift": {
+      "source_cluster_id": "L95:schnitzler-briefe-de-lateinschrift",
+      "category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (1893–1931 (late 19c–early 20c German/Austrian literary correspondence))."
+      },
+      "stratum": "L95",
+      "gt_tier": "Tier 1",
+      "page_count": 20,
+      "script_family": "Latn",
+      "lang_script_family": "deu_Latn",
+      "fineweb2_pairs": [
+        "deu_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N10:fann-i-zir-at-k-pahl-kit-b-j-b-fu-3295cc": {
       "source_cluster_id": "N10:fann-i-zir-at-k-pahl-kit-b-j-b-fu-3295cc",
