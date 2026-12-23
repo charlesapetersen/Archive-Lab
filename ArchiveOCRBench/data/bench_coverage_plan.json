@@ -1026,6 +1026,20 @@
             "status_hint": "open",
             "lead": "EMLO / Bullinger Digital / Zenodo",
             "notes": "Early modern Republic of Letters Latin cursive and ecclesiastical registers."
+          },
+          {
+            "slot_id": "la-epig-stone",
+            "title": "Roman monumental Latin stone inscriptions",
+            "modality": "handwriting",
+            "format_note": "carved stone",
+            "script": "Latn",
+            "period": "21 BCE–421 CE",
+            "strata": [
+              "N125"
+            ],
+            "status_hint": "covered",
+            "lead": "I.Sicily v1.0.1 EpiDoc + Oxford IIIF",
+            "notes": "Twenty carved Sicilian inscriptions."
           }
         ],
         "headroom_note": "Caroline/medieval MSS range 0.68–0.83; Neo-Latin 16c print needs scoring."
@@ -1173,7 +1187,8 @@
               "N96",
               "N97",
               "N99",
-              "N101"
+              "N101",
+              "N105"
             ],
             "status_hint": "covered",
             "lead": "Berlpap + papyri/idp.data (DDbDP)",
@@ -1701,6 +1716,20 @@
             "status_hint": "open",
             "lead": "NLI / Central Zionist Archives / Zenodo",
             "notes": "Modern Hebrew cursive distinct from 17c early-modern cursive (N55)."
+          },
+          {
+            "slot_id": "he-hw-aramaic-ostraca",
+            "title": "Imperial Aramaic ink ostraca",
+            "modality": "handwriting",
+            "format_note": "ink on pottery",
+            "script": "Hebr",
+            "period": "5th–4th century BCE",
+            "strata": [
+              "N130"
+            ],
+            "status_hint": "covered",
+            "lead": "Porten & Yardeni, Textbook of Aramaic Ostraca from Idumea 4",
+            "notes": "Twenty Idumean ostraca; reference in Hebrew square Unicode."
           }
         ],
         "headroom_note": "Print saturated (E9 0.959); early-modern cursive (N55 0.417) and Genizah Judaeo-Arabic (N51 0.584) have headroom."
@@ -7404,6 +7433,24 @@
       "script": "Latn",
       "region": "Oceania",
       "country": "New Zealand"
+    },
+    "N105": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-hw-papyri-byzantine"
+    },
+    "N125": {
+      "tier": "1.a",
+      "language_id": "la",
+      "language_name": "Latin",
+      "slot_id": "la-epig-stone"
+    },
+    "N130": {
+      "tier": "1.a",
+      "language_id": "he",
+      "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
+      "slot_id": "he-hw-aramaic-ostraca"
     }
   },
   "updated_date": "2026-12-23"

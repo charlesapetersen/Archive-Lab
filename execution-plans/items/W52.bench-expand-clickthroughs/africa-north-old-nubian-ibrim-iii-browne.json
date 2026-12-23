@@ -8,7 +8,7 @@
   "blocker": "None — owner-supplied PDF staged directly.",
   "what_to_download": "Staged in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/africa-north-old-nubian-ibrim-iii-browne/ (184 pp., 552 images).",
   "notes": "Owner-supplied companion volume (P.QI. III) to pending P.QI. IV lead (africa-north-old-nubian-ibrim). Verify >=20 distinct Old Nubian photographic plates paired with Browne original-script transcriptions.",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "W52.bench-expand-strata-africa-north-sahel",
   "added_date": "2026-12-22",
   "downloaded_date": "2026-12-22",
@@ -16,5 +16,7 @@
     "bucket": "needs_pair",
     "checked_date": "2026-12-23",
     "summary": "Has >=10 scan/plate pages but 0 Unicode target-script chars (legacy font or transliteration-only; needs Unicode transcript pair or drop): 1 files (7.7 MB), 184 PDF pp. (80 pp. w/ 240 imgs), 0 img files, 143,041 text chars [Latin 100% (110,502)]."
-  }
+  },
+  "dropped_reason": "No usable reference: the edition is a page scan whose text layer is scanner OCR, and one web search and a medievalnubia.info page found no independent Unicode edition of P.QI III. Reopen if a born-digital or published Unicode text appears. Keep the cached PDF.",
+  "dropped_date": "2026-12-23"
 }

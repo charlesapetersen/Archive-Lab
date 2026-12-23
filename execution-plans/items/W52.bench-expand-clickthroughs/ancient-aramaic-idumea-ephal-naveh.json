@@ -8,7 +8,7 @@
   "blocker": "None — owner-supplied PDF staged directly.",
   "what_to_download": "Staged in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/ancient-aramaic-idumea-ephal-naveh/ (104 pp., 312 images).",
   "notes": "Owner-supplied bonus Pre-0 BCE (4th c. BCE) Aramaic ostraca edition with photographs and scholarly transcriptions. Verify >=20 distinct ostraca photographs + original-script Aramaic transcriptions before freezing.",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "W52.bench-expand-strata-ancient",
   "added_date": "2026-12-22",
   "downloaded_date": "2026-12-22",
@@ -16,5 +16,7 @@
     "bucket": "needs_pair",
     "checked_date": "2026-12-23",
     "summary": "Has >=10 scan/plate pages but 0 Unicode target-script chars (legacy font or transliteration-only; needs Unicode transcript pair or drop): 1 files (12.3 MB), 104 PDF pp. (104 pp. w/ 312 imgs), 0 img files, 75,540 text chars [Latin 100% (54,103)]."
-  }
+  },
+  "dropped_reason": "Slot already covered: Imperial Aramaic Idumea ostraca are frozen as N130. No Unicode text layer either. Keep the cached PDF.",
+  "dropped_date": "2026-12-23"
 }
