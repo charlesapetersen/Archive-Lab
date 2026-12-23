@@ -663,10 +663,12 @@
             "format_note": "newspaper",
             "script": "Latn",
             "period": "1850–1935",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Hemeroteca Digital BNE / Chronicling America Spanish-language / Wikisource",
-            "notes": "Dense multi-column press layout distinct from clean 19c books (E23/L13)."
+            "strata": [
+              "L102"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "L102 measures dense multicolumn newspaper layout in 1924 Havana, distinct from E23/L13 clean print."
           },
           {
             "slot_id": "es-hw-medieval",
@@ -7122,6 +7124,16 @@
       "modality": "type",
       "script": "Latn",
       "notes": "1573 Valencia commercial-law print with long s and original abbreviation glyphs. Twenty publisher-matched pages."
+    },
+    "L102": {
+      "tier": "1.a",
+      "language_id": "es",
+      "language_name": "Spanish",
+      "primary_slot": "es-type-19c-20c-news",
+      "secondary_slots": [],
+      "modality": "type",
+      "script": "Latn",
+      "notes": "15 GT-status pages from four dated issues of a 1924 multicolumn Havana labor newspaper."
     }
   },
   "updated_date": "2026-12-23"

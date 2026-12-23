@@ -4753,3 +4753,13 @@ private kept stores. The draw is sealed and OCR scoring is pending.
 
 [Admission and scoring record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l101-albornoz.md) ·
 [Pinned overlap audit](l101-albornoz1573-churro-audit.json).
+
+## L102 — Spanish multicolumn labor newspaper (15 pages, 1924)
+
+Fifteen pages from four Havana issues of *Acción Libertaria*, paired with the
+GRESEL-UNED manually curated PAGE XML release (DOI `10.5281/zenodo.21076010`,
+CC BY 4.0 references and public-domain scans). Only complete GT-status pages
+enter the draw. Publisher reading order is preserved. The pinned CHURRO-DS
+audit found no matches. Exclude adapted PressMint layout checkpoints trained
+on these sources. The extension holdout remains sealed. Reader scores are
+pending. [Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l102-accion-libertaria.md).
