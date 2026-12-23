@@ -7,6 +7,7 @@ struct IndividualModelDownloads: View {
     @AppStorage(DefaultsKeys.useGateway) private var useGateway = false
     @AppStorage(DefaultsKeys.gatewayManagedModel) private var gatewayManagedModel = ""
     @State private var confirmOCRDownload: ManagedOCRModel?
+    @State private var confirmNCDownload: ManagedOCRModel?
     @State private var confirmOCRRemove: ManagedOCRModel?
     @State private var confirmGemmaDownload = false
 
@@ -33,6 +34,14 @@ struct IndividualModelDownloads: View {
         } message: { m in
             Text(m.downloadNote)
         }
+        .sheet(item: $confirmNCDownload) { m in
+            NonCommercialLicenseSheet(models: [m], summary: m.downloadNote) {
+                confirmNCDownload = nil
+                managedOCR.download(m)
+            } onCancel: {
+                confirmNCDownload = nil
+            }
+        }
         .confirmationDialog("Remove \(confirmOCRRemove?.model.name ?? "the model")?",
                             isPresented: Binding(get: { confirmOCRRemove != nil }, set: { if !$0 { confirmOCRRemove = nil } }),
                             titleVisibility: .visible, presenting: confirmOCRRemove) { m in
@@ -51,7 +60,10 @@ struct IndividualModelDownloads: View {
                 HStack(spacing: 8) {
                     switch state {
                     case .notInstalled, .failed:
-                        Button(state == .notInstalled ? "Download…" : "Try Again…") { confirmOCRDownload = m }
+                        Button(state == .notInstalled ? "Download…" : "Try Again…") {
+                            if m.license.requiresClickThrough { confirmNCDownload = m }
+                            else { confirmOCRDownload = m }
+                        }
                             .accessibilityIdentifier("ap.managedOCR.download.\(m.shortID)")
                         if managedOCR.partial.contains(m) {
                             Button("Remove…") { confirmOCRRemove = m }
@@ -92,6 +104,18 @@ struct IndividualModelDownloads: View {
                     .font(.caption)
                 Link("MiniCPM-OCR license", destination: ManagedOCRModel.miniCPMTermsURL).font(.caption)
             }
+            if m == .churro3B {
+                Text("Historical print & manuscripts (non-commercial / research use only). Choose CHURRO-3B in Retry OCR or Improve OCR.")
+                    .font(.caption)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let caveat = m.license.caveat {
+                    Text(caveat)
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("ap.managedOCR.churro-3b.caveat")
+                }
+                Link("CHURRO-3B license (\(m.license.category.rawValue))", destination: m.license.termsURL).font(.caption)
+            }
             Group {
                 switch state {
                 case .installing(let status, _): Text(status)
@@ -113,17 +137,25 @@ struct IndividualModelDownloads: View {
         let score: Double? = switch model {
         case .ovisOCR3: 92.07
         case .miniCPMOCR: 90.50
+        case .churro3B: nil
         default: SettingsRouteTable.bundled?.stage("reading")?.route(model.benchmarkRouteID)?.strict("overall")
         }
         return HStack(spacing: 16) {
             readerMetric("Download", systemImage: "arrow.down.circle",
                          value: "\(model.model.downloadGB.formatted(.number.precision(.fractionLength(0...1)))) GB")
                 .accessibilityIdentifier("ap.managedOCR.metric.download")
+            if model.model.installedGB != model.model.downloadGB {
+                readerMetric("Disk", systemImage: "internaldrive",
+                             value: "\(model.model.installedGB.formatted(.number.precision(.fractionLength(0...1)))) GB")
+                    .accessibilityIdentifier("ap.managedOCR.metric.disk")
+            }
             readerMetric("Speed", systemImage: "speedometer", value: "\(Int(model.pick.secondsPerPage.rounded())) s/page")
                 .accessibilityIdentifier("ap.managedOCR.metric.speed")
             readerMetric("Quality", systemImage: "text.badge.checkmark",
-                         value: score.map { "\(Int($0.rounded()))/100" } ?? "Unavailable")
-                .help("Overall text match on test pages. Failed pages score zero.")
+                         value: score.map { "\(Int($0.rounded()))/100" } ?? (model == .churro3B ? "Historical" : "Unavailable"))
+                .help(model == .churro3B
+                      ? "Historical specialist trained on CHURRO-DS; scores on overlapping sources are disclosed separately."
+                      : "Overall text match on test pages. Failed pages score zero.")
                 .accessibilityIdentifier("ap.managedOCR.metric.quality")
         }
         .accessibilityElement(children: .contain)
@@ -293,5 +325,66 @@ private struct SpecialistDownloadRow: View {
         } message: {
             Text("Removes \(title) from this folder and frees up to \(size).")
         }
+    }
+}
+
+/// Reusable in-app click-through confirmation for opt-in non-commercial / research-use-only model downloads
+/// (`qwen-research`, `CC BY-NC`, `CC BY-NC-SA`, `Modified OpenRAIL-M`; owner, 2026-12-22).
+struct NonCommercialLicenseSheet: View {
+    let models: [ManagedOCRModel]
+    let summary: String
+    let onConfirm: () -> Void
+    let onCancel: () -> Void
+    @State private var accepted = false
+
+    private var title: String {
+        models.count == 1 ? "Non-Commercial License — \(models[0].model.name)" : "Non-Commercial Model Licenses"
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(title)
+                .font(.title3.weight(.semibold))
+                .accessibilityIdentifier("ap.models.ncTermsTitle")
+            Text(summary)
+                .font(.callout)
+                .fixedSize(horizontal: false, vertical: true)
+            Divider()
+            ForEach(models) { model in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("\(model.model.name) · \(model.license.category.rawValue)")
+                        .font(.headline)
+                    Text(model.license.notice)
+                        .font(.callout)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let caveat = model.license.caveat {
+                        Label(caveat, systemImage: "info.circle")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Link("View \(model.model.name) license terms", destination: model.license.termsURL)
+                        .font(.caption)
+                }
+            }
+            Divider()
+            Toggle("I confirm this download is for non-commercial or research use under these license terms.", isOn: $accepted)
+                .toggleStyle(.checkbox)
+                .accessibilityIdentifier("ap.models.ncTermsAccept")
+            HStack {
+                Spacer()
+                Button("Cancel", role: .cancel, action: onCancel)
+                    .keyboardShortcut(.cancelAction)
+                    .accessibilityIdentifier("ap.models.ncTermsCancel")
+                Button("Download", action: onConfirm)
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!accepted)
+                    .accessibilityIdentifier("ap.models.ncTermsDownload")
+            }
+        }
+        .padding(20)
+        .frame(width: 520)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("ap.models.ncTermsSheet")
     }
 }

@@ -36,18 +36,28 @@ final class LocalModelSupervisor: ObservableObject {
         let peakGB: Double
         /// What its pinned weights take to download, in GB (the download's progress is measured against it).
         let downloadGB: Double
+        /// Installed disk footprint in GB when local quantization shrinks the upstream download. Defaults to `downloadGB`.
+        let installedGB: Double
+        /// Temporary disk headroom required during download/conversion in GB. Defaults to `downloadGB`.
+        let stagingGB: Double
         let requiresCompactRuntime: Bool
+        /// Optional on-device MLX quantization bit width (e.g. 8 for CHURRO-3B).
+        let quantizeBits: Int?
         let files: [String: PinnedFile]
 
         init(name: String, repo: String, revision: String, peakGB: Double, downloadGB: Double, subpath: String? = nil,
-             requiresCompactRuntime: Bool = false, files: [String: PinnedFile] = [:]) {
+             requiresCompactRuntime: Bool = false, quantizeBits: Int? = nil, installedGB: Double? = nil,
+             stagingGB: Double? = nil, files: [String: PinnedFile] = [:]) {
             self.name = name
             self.repo = repo
             self.revision = revision
             self.subpath = subpath
             self.peakGB = peakGB
             self.downloadGB = downloadGB
+            self.installedGB = installedGB ?? downloadGB
+            self.stagingGB = stagingGB ?? downloadGB
             self.requiresCompactRuntime = requiresCompactRuntime
+            self.quantizeBits = quantizeBits
             self.files = files
         }
     }
@@ -275,6 +285,9 @@ final class LocalModelSupervisor: ObservableObject {
         if !model.files.isEmpty {
             env["ARCHIVE_MODEL_FILES"] = String(decoding: try JSONEncoder().encode(model.files), as: UTF8.self)
         }
+        if let bits = model.quantizeBits, bits > 0 {
+            env["ARCHIVE_MODEL_QUANTIZE_BITS"] = String(bits)
+        }
         if model.requiresCompactRuntime { env["ARCHIVE_MODEL_REQUIRED_MODULE"] = "minicpm_ocr" }
 #if DEBUG
         if useOfflineWeightFixture { env["HF_HUB_OFFLINE"] = "1" }
@@ -421,7 +434,9 @@ final class LocalModelSupervisor: ObservableObject {
         let softwareMB = model.requiresCompactRuntime && !Self.compactRuntimeInstalled(at: root)
             ? Self.compactRuntimeMB
             : (FileManager.default.isExecutableFile(atPath: python.path) ? 0 : Int(ManagedOCRModel.softwareGB * 1000))
-        let weightsMB = Self.hasDownloadedWeights(model, storage: storage) ? 0 : Int((model.downloadGB * 1000).rounded(.up))
+        let totalStagingMB = Int((model.stagingGB * 1000).rounded(.up))
+        let alreadyOnDiskMB = Int(downloadedBytes(model) / 1_000_000)
+        let weightsMB = Self.hasDownloadedWeights(model, storage: storage) ? 0 : max(0, totalStagingMB - alreadyOnDiskMB)
         return Self.checkDiskSpace(weightsMB: weightsMB, softwareMB: softwareMB,
                                    internalDisk: root, weightsLocation: weights,
                                    sharedDisk: Self.sharesVolume(weights, root),

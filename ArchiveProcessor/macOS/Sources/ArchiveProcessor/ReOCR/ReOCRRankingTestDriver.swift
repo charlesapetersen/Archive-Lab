@@ -112,6 +112,15 @@ enum ReOCRRankingTestDriver {
               compact?.readiness == .ready && compact?.estimateUSD == 0
               && readyCompact.suggestedID == "apple-vision")
         check("1 an absent compact reader is omitted", !typed.rows.contains { $0.managedOCR == .miniCPMOCR })
+        let readyHistorical = ReOCRRanking.rank(kind: .handwritten, pages: 1, table: table, pairs: pairs,
+                                                resources: localResources, staysOnMac: true,
+                                                historicalOCRInstalled: true)
+        let churro = readyHistorical.rows.first { $0.managedOCR == .churro3B }
+        check("1 a downloaded CHURRO-3B specialist is a keyless manual choice with overlap caveat",
+              churro?.readiness == .ready && churro?.estimateUSD == 0
+              && churro?.caveats.contains(where: { $0.contains("CHURRO-DS") }) == true
+              && readyHistorical.suggestedID != churro?.id)
+        check("1 an absent CHURRO-3B specialist is omitted", !typed.rows.contains { $0.managedOCR == .churro3B })
         let hand = rank(.handwritten)
         eq("1 handwriting ranks on the 16 hands", hand.metric.key, "hands16")
         check("1 handwriting leaves Apple Vision out (owner call 4)",

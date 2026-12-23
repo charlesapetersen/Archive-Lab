@@ -195,7 +195,7 @@ enum PageKindRouting {
     /// provider is Apple Vision ("on this Mac"). Reads the disk/defaults: call it off a view body, as `keyedCandidates`.
     static func localCandidates(offered: [ManagedOCRModel] = ManagedOCRModel.offered(),
                                 defaults d: UserDefaults = .standard) -> Set<Candidate> {
-        var out = Set(offered.filter { $0 != .miniCPMOCR && managedGateway($0) != nil }
+        var out = Set(offered.filter { $0 != .miniCPMOCR && $0 != .churro3B && managedGateway($0) != nil }
             .map { Candidate(provider: .appleVision, modelID: $0.rawValue) })
         if let ext = externalLocalServerGateway(d), ext.pick.handwrittenNES > LocalModelRoute.visionHandwrittenNES {
             out.insert(Candidate(provider: .appleVision, modelID: ext.gateway.modelID))

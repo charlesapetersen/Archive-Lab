@@ -26,6 +26,18 @@ final class LocalAIPlanTests: XCTestCase {
         XCTAssertFalse(LocalAIPlan.Model.miniCPM.batchReader)
     }
 
+    func testHistoricalSpecialistIsAnExplicitStandaloneDownload() {
+        let size = 4_000_000_000
+        let prices: [LocalAIPlan.Model: Int] = [.churro: size, .qwen9: 6_000_000_000]
+        XCTAssertEqual(LocalAIPlan(budgetBytes: size, enabled: [], sizes: prices, installed: []).downloads, [])
+        XCTAssertEqual(LocalAIPlan(budgetBytes: size - 1, enabled: [.historicalOCR], sizes: prices, installed: []).downloads, [])
+        let request = LocalAIPlan(budgetBytes: size, enabled: [.historicalOCR], sizes: prices, installed: [])
+        XCTAssertEqual(request.downloads, [.churro])
+        XCTAssertEqual(request.downloadBytes, size)
+        XCTAssertTrue(request.wantsHistoricalOCR)
+        XCTAssertFalse(LocalAIPlan.Model.churro.batchReader)
+    }
+
     typealias Model = LocalAIPlan.Model
     typealias Feature = LocalAIPlan.Capability
     private let sizes: [Model: Int] = [.qwen9: 6000, .qwenVL: 5800, .lightOn: 5200, .ovis: 1700,

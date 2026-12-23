@@ -1134,6 +1134,44 @@ enum LocalModelsTestDriver {
                   !ManagedOCRModel.offered(memoryGB: 16).contains(.miniCPMOCR)
                   && ManagedOCRModel.offered(memoryGB: 18).contains(.miniCPMOCR)
                   && !ManagedOCRModel.miniCPMOCR.canBeDefaultReader)
+            check("1 CHURRO-3B is a non-commercial manual choice on 16 GB+ Macs",
+                  !ManagedOCRModel.offered(memoryGB: 8).contains(.churro3B)
+                  && ManagedOCRModel.offered(memoryGB: 16).contains(.churro3B)
+                  && !ManagedOCRModel.churro3B.canBeDefaultReader
+                  && ManagedOCRModel.churro3B.license.requiresClickThrough
+                  && ManagedOCRModel.churro3B.license.category == .qwenResearch
+                  && ManagedOCRModel.churro3B.license.caveat != nil)
+            // CHURRO XML extraction parity with family_parse.churro / farmshare_results.churro_text
+            let xmlSample = """
+            <HistoricalDocument>
+              <Description>A 17th-century charter</Description>
+              <Page>
+                <Header>Fol. 12r</Header>
+                <Body>Anno Domini <Deletion>1641</Deletion>1642.<Gap/>readable text<Gap>omitted</Gap><Illegible/> First line.</Body>
+                <Footer>Page 12</Footer>
+              </Page>
+              <Page>
+                <Body><Line>Second page</Line><Line>line two.</Line></Body>
+              </Page>
+            </HistoricalDocument>
+            """
+            eq("1 CHURRO XML extraction strips metadata/deletions and preserves text between self-closing and paired Gap tags",
+               LocalModelRoute.extractChurroXML(xmlSample),
+               "Fol. 12r\nAnno Domini\n1642.\nreadable text\nFirst line.\nPage 12\n\nSecond page\nline two.")
+            let customChurro = OCRRetryBackend(
+                id: "gateway", name: "Local · CHURRO", group: .local, provider: .anthropic,
+                model: LLMModel.appleVisionModels[0],
+                gateway: GatewayConfig(baseURL: "http://127.0.0.1:8080/v1", modelID: ManagedOCRModel.churro3B.rawValue,
+                                       displayName: "mlx-vlm", localModel: true)
+            )
+            check("1 CHURRO-3B on a custom local gateway is excluded from automatic retry ranking",
+                  OCRRetryBackend.localRank(customChurro) == nil)
+            eq("1 CHURRO XML extraction passes through plain non-XML text",
+               LocalModelRoute.extractChurroXML("  Plain transcription  "),
+               "Plain transcription")
+            eq("1 CHURRO XML extraction returns empty on malformed HistoricalDocument XML",
+               LocalModelRoute.extractChurroXML("<HistoricalDocument><Page><Body>unclosed"),
+               "")
             let suite = ThrowawayDefaults.name("ovisocr3-preset")
             let defaults = UserDefaults(suiteName: suite)!
             defer { ThrowawayDefaults.discard(suite) }

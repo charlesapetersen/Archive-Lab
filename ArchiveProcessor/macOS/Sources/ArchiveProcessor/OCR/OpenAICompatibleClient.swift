@@ -58,23 +58,32 @@ struct OpenAICompatibleClient: Sendable {
             throw OCRError.imageLoadFailed
         }
         let base64 = jpegData.base64EncodedString()
-        let plainPrompt = localPick?.literalOCRPrompt ?? (localPick?.plainOCRPrompt == true ? "" : nil)
-        let prompt = plainPrompt
-            ?? OCRPrompt.build(previousText: previousText, previousImageIncluded: previousImageURL != nil, customPrompt: customPrompt)
-
+        let messages: [[String: Any]]
         var contentParts: [[String: Any]] = []
+        if let systemPrompt = localPick?.systemOCRPrompt {
+            contentParts = [["type": "image_url", "image_url": imageField(base64)]]
+            messages = [
+                ["role": "system", "content": systemPrompt],
+                ["role": "user", "content": contentParts],
+            ]
+        } else {
+            let plainPrompt = localPick?.literalOCRPrompt ?? (localPick?.plainOCRPrompt == true ? "" : nil)
+            let prompt = plainPrompt
+                ?? OCRPrompt.build(previousText: previousText, previousImageIncluded: previousImageURL != nil, customPrompt: customPrompt)
 
-        if plainPrompt == nil, let prevURL = previousImageURL,
-           let prevData = ImageEncoding.loadImageAsJPEG(url: prevURL, scale: imageScale, maxDimension: maxDim) {
-            contentParts.append(["type": "image_url", "image_url": imageField(prevData.base64EncodedString())])
+            if plainPrompt == nil, let prevURL = previousImageURL,
+               let prevData = ImageEncoding.loadImageAsJPEG(url: prevURL, scale: imageScale, maxDimension: maxDim) {
+                contentParts.append(["type": "image_url", "image_url": imageField(prevData.base64EncodedString())])
+            }
+
+            contentParts.append(["type": "image_url", "image_url": imageField(base64)])
+            contentParts.append(["type": "text", "text": prompt])
+            messages = [["role": "user", "content": contentParts]]
         }
-
-        contentParts.append(["type": "image_url", "image_url": imageField(base64)])
-        contentParts.append(["type": "text", "text": prompt])
 
         var body: [String: Any] = [
             "model": modelID,
-            "messages": [["role": "user", "content": contentParts]]
+            "messages": messages
         ]
         body[maxTokensParam] = localModel ? LocalModelRoute.maxTokens : 8192
         if localModel {
@@ -244,10 +253,18 @@ struct OpenAICompatibleClient: Sendable {
             return LocalModelRoute.emptyReply
         }
         let pick = localModel ? LocalModelRoute.pick(forModelID: modelID) : nil
-        let literal = pick?.literalOCRPrompt != nil || pick?.plainOCRPrompt == true
+        let literal = pick?.literalOCRPrompt != nil || pick?.plainOCRPrompt == true || pick?.systemOCRPrompt != nil
         let managedMarkdown = managed != nil && modelID == ManagedOCRModel.miniCPMOCR.rawValue
-        let clean = (managedMarkdown ? Recogniser.modelText(content) : content).trimmingCharacters(in: .whitespacesAndNewlines)
-        if managedMarkdown && clean.isEmpty { return LocalModelRoute.emptyReply }
+        let extracted: String
+        if pick?.stripsChurroXML == true {
+            extracted = LocalModelRoute.extractChurroXML(content)
+        } else if managedMarkdown {
+            extracted = Recogniser.modelText(content)
+        } else {
+            extracted = content
+        }
+        let clean = extracted.trimmingCharacters(in: .whitespacesAndNewlines)
+        if (managedMarkdown || pick?.stripsChurroXML == true) && clean.isEmpty { return LocalModelRoute.emptyReply }
         let (classification, rotationDegrees, ocrText): (DocumentClassification?, Int, String?) = literal
             ? (nil, 0, clean.isEmpty ? nil : clean)
             : OCRPrompt.parseResponse(content)

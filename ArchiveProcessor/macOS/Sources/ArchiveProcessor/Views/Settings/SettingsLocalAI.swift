@@ -26,8 +26,11 @@ struct LocalAISettings: View {
     @AppStorage(DefaultsKeys.localAIWeightBudget) private var budget = 10.0
     @AppStorage(DefaultsKeys.localAIOmissions) private var omissions = ""
     @State private var compactOCR = false
+    @State private var historicalOCR = false
 
-    var body: some View { LocalAIPlanner(budget: $budget, omissions: $omissions, compactOCR: $compactOCR) }
+    var body: some View {
+        LocalAIPlanner(budget: $budget, omissions: $omissions, compactOCR: $compactOCR, historicalOCR: $historicalOCR)
+    }
 }
 
 struct LocalAIPlanner: View {
@@ -37,22 +40,29 @@ struct LocalAIPlanner: View {
     @Binding var budget: Double
     @Binding var omissions: String
     @Binding var compactOCR: Bool
+    @Binding var historicalOCR: Bool
     @ObservedObject private var storage = LocalAIStorageStatus.shared
     private var localAI = LocalAIObservation()
     @State private var confirmation: LocalAIDownload?
+    @State private var ncConfirmation: LocalAIDownload?
     @State private var problem: String?
 
     private var enabled: Set<Feature> {
-        let defaultCapabilities = compactOnly ? Set<Feature>() : LocalAIInventory.enabled(omissions: omissions)
-        return compactOCR ? defaultCapabilities.union([.compactOCR]) : defaultCapabilities
+        var caps = compactOnly ? Set<Feature>() : LocalAIInventory.enabled(omissions: omissions)
+        if compactOCR { caps.insert(.compactOCR) }
+        if historicalOCR { caps.insert(.historicalOCR) }
+        return caps
     }
 
     private func binding(_ feature: Feature) -> Binding<Bool> {
         if feature == .compactOCR { return $compactOCR }
+        if feature == .historicalOCR { return $historicalOCR }
         return Binding(get: { enabled.contains(feature) }, set: { include in
             var next = enabled
             if include { next.insert(feature) } else { next.remove(feature) }
-            omissions = Feature.allCases.filter { $0 != .compactOCR && !next.contains($0) }.map(\.rawValue).joined(separator: ",")
+            omissions = Feature.allCases
+                .filter { $0 != .compactOCR && $0 != .historicalOCR && !next.contains($0) }
+                .map(\.rawValue).joined(separator: ",")
         })
     }
 
@@ -60,9 +70,17 @@ struct LocalAIPlanner: View {
         let inventory = localAI.inventory
         let plan = inventory.plan(budgetGB: budget, enabled: enabled)
         Group {
-            if compactOnly && !compactOCR {
-                Toggle("MiniCPM-OCR for individual pages", isOn: $compactOCR).toggleStyle(.checkbox)
-                    .accessibilityIdentifier("ap.models.compactOCR")
+            if compactOnly && !compactOCR && !historicalOCR {
+                VStack(alignment: .leading, spacing: 6) {
+                    if inventory.sizes[.miniCPM] != nil {
+                        Toggle("MiniCPM-OCR for individual pages", isOn: $compactOCR).toggleStyle(.checkbox)
+                            .accessibilityIdentifier("ap.models.compactOCR")
+                    }
+                    if inventory.sizes[.churro] != nil {
+                        Toggle("CHURRO-3B for historical documents (non-commercial)", isOn: $historicalOCR).toggleStyle(.checkbox)
+                            .accessibilityIdentifier("ap.models.historicalOCR")
+                    }
+                }
             } else if inWizard {
                 VStack(alignment: .leading, spacing: 10) { sections(plan, inventory) }
             } else {
@@ -79,6 +97,16 @@ struct LocalAIPlanner: View {
             } message: { approved in
                 Text(approved.summary)
             }
+        .sheet(isPresented: Binding(get: { ncConfirmation != nil }, set: { if !$0 { ncConfirmation = nil } })) {
+            if let approved = ncConfirmation {
+                NonCommercialLicenseSheet(models: approved.nonCommercialModels, summary: approved.summary) {
+                    ncConfirmation = nil
+                    problem = approved.confirm(budgetGB: budget, enabled: enabled)
+                } onCancel: {
+                    ncConfirmation = nil
+                }
+            }
+        }
         .alert("Local AI on this Mac", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
             Button("OK") { problem = nil }
         } message: { Text(problem ?? "") }
@@ -137,7 +165,10 @@ struct LocalAIPlanner: View {
                 if inventory.busy {
                     Text("Cancel in Advanced").font(.caption)
                 } else {
-                    Button("Download…") { confirmation = download }
+                    Button("Download…") {
+                        if !download.nonCommercialModels.isEmpty { ncConfirmation = download }
+                        else { confirmation = download }
+                    }
                         .disabled(!download.hasWork || storage.switching)
                         .accessibilityIdentifier("ap.models.download")
                 }
@@ -156,6 +187,9 @@ struct LocalAIPlanner: View {
             if plan.downloads.contains(.miniCPM) {
                 Link("MiniCPM-OCR license", destination: ManagedOCRModel.miniCPMTermsURL).font(.caption)
             }
+            if plan.downloads.contains(.churro) {
+                Link("CHURRO-3B license (non-commercial / research use)", destination: ManagedOCRModel.churro3BTermsURL).font(.caption)
+            }
             if !inventory.busy, let failure = inventory.failures.first {
                 Text(failure + " See Advanced for details.").font(.caption).fixedSize(horizontal: false, vertical: true)
             }
@@ -164,6 +198,7 @@ struct LocalAIPlanner: View {
 
     private func show(_ feature: Feature, in inventory: LocalAIInventory) -> Bool {
         if feature == .compactOCR { return inventory.sizes[.miniCPM] != nil }
+        if feature == .historicalOCR { return inventory.sizes[.churro] != nil }
         return !compactOnly && (feature != .alternatives || enabled.contains(.reading))
     }
 
@@ -209,6 +244,7 @@ struct LocalAIPlanner: View {
         case .labels: return ("Box & folder labels", status(.gemma))
         case .alternatives: return ("Additional readers", "Read handwriting or try another reader on a photo")
         case .compactOCR: return ("MiniCPM-OCR for individual pages", status(.miniCPM))
+        case .historicalOCR: return ("CHURRO-3B for historical documents (non-commercial)", status(.churro))
         }
     }
 

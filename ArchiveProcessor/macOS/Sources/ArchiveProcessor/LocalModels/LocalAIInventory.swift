@@ -48,6 +48,7 @@ extension LocalAIPlan.Model {
         case .lightOn: .lightOnOCR3_4B
         case .ovis: .ovisOCR3
         case .miniCPM: .miniCPMOCR
+        case .churro: .churro3B
         default: nil
         }
     }
@@ -80,7 +81,7 @@ struct LocalAIInventory {
     init() {
         let offered = ManagedOCRModel.offered()
         func record(_ model: Model, _ managed: LocalModelSupervisor.Model, _ state: ManagedLocalOCR.State) {
-            sizesInBytes[model] = Int((managed.downloadGB * 1_000_000_000).rounded())
+            sizesInBytes[model] = Int((managed.installedGB * 1_000_000_000).rounded())
             let hasSoftware = managed.requiresCompactRuntime
                 ? LocalModelSupervisor.compactRuntimeInstalled : LocalModelSupervisor.runtimeInstalled
             if (model == .miniCPM || LocalModelStorage.shared.externalPath != nil), !hasSoftware,
@@ -137,7 +138,7 @@ struct LocalAIInventory {
     static func enabled(omissions: String) -> Set<LocalAIPlan.Capability> {
         Set(LocalAIPlan.Capability.allCases).subtracting(
             omissions.split(separator: ",").compactMap { LocalAIPlan.Capability(rawValue: String($0)) })
-            .subtracting([.compactOCR])
+            .subtracting([.compactOCR, .historicalOCR])
     }
 
     /// Called synchronously after preflight and a successful save, on the main actor.
@@ -183,6 +184,33 @@ struct LocalAIDownload: Equatable {
 
     var hasWork: Bool { !plan.downloads.isEmpty || softwareSetup != nil }
     var destination: String { folder ?? "this Mac’s Application Support folder" }
+    /// Downloads in this plan that carry non-commercial or research-use-only terms requiring explicit click-through.
+    var nonCommercialModels: [ManagedOCRModel] {
+        plan.downloads.compactMap(\.reader).filter { $0.license.requiresClickThrough }
+    }
+    /// Remaining weights + temporary staging headroom required on disk, accounting for reusable partial files.
+    private var requiredWeightsMB: Int {
+        var total = 0
+        var maxExtraStaging = 0
+        for model in plan.downloads {
+            let managed: LocalModelSupervisor.Model? = switch model {
+            case .gemma: ManagedGemma.model
+            case .publication: ManagedSpecialist.publication.model
+            case .segmenter: ManagedSpecialist.segmenter.model
+            default: model.reader?.model
+            }
+            if let managed {
+                let alreadyMB = Int(LocalModelSupervisor.serving.downloadedBytes(managed) / 1_000_000)
+                let installedMB = Int((managed.installedGB * 1000).rounded(.up))
+                let stagingMB = Int((managed.stagingGB * 1000).rounded(.up))
+                total += max(0, installedMB - alreadyMB)
+                maxExtraStaging = max(maxExtraStaging, max(0, stagingMB - max(installedMB, alreadyMB)))
+            } else if let mb = LocalAIInventory().sizes[model] {
+                total += mb
+            }
+        }
+        return total + maxExtraStaging
+    }
 
     var summary: String {
         let details = plan.downloads.isEmpty ? "The existing model files will be reused."
@@ -231,7 +259,7 @@ struct LocalAIDownload: Equatable {
         let location = folder == nil ? internalDisk : root
         let sharedDisk = LocalModelStorage.sharesRuntimeVolume(location)
         if let spaceIssue = LocalModelSupervisor.checkDiskSpace(
-            weightsMB: plan.downloadMB, softwareMB: softwareMB,
+            weightsMB: requiredWeightsMB, softwareMB: softwareMB,
             internalDisk: internalDisk, weightsLocation: location, sharedDisk: sharedDisk,
             insufficientWeightsMessage: "There isn’t enough space for these models. Reduce the limit or choose another drive.",
             availableBytes: LocalModelSupervisor.serving.availableBytes(at:)

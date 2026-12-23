@@ -93,6 +93,63 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(self.model.stream_generate.call_args.kwargs["max_tokens"], 4096)
         self.assertEqual(self.events, ["closed", "cleared"])
 
+    def test_chat_preserves_system_message_role(self):
+        img = "data:image/jpeg;base64," + base64.b64encode(b"photo").decode()
+        self.post("/v1/chat/completions", {
+            "messages": [
+                {"role": "system", "content": "Transcribe the entirety of this historical document to XML format."},
+                {"role": "user", "content": [{"type": "image_url", "image_url": {"url": img}}]},
+            ],
+            "max_tokens": 4096,
+        })
+        self.assertEqual(self.template.call_args.args[2], [
+            {"role": "system", "content": "Transcribe the entirety of this historical document to XML format."},
+            {"role": "user", "content": ""},
+        ])
+        self.assertEqual(self.template.call_args.kwargs["num_images"], 1)
+        self.assertEqual(self.events, ["closed", "cleared"])
+
+    def test_quantized_download_converts_validates_and_cleans_only_staging_cache(self):
+        with TemporaryDirectory() as tmp:
+            repo_dir = Path(tmp) / "hub" / "models--org--model"
+            other_rev = repo_dir / "snapshots" / "other-rev"
+            other_rev.mkdir(parents=True)
+            (other_rev / "config.json").write_text("{}")
+
+            def fake_snapshot(local_only=False, cache_dir=None):
+                self.assertIsNotNone(cache_dir)
+                snap_dir = Path(cache_dir) / "snap"
+                snap_dir.mkdir(parents=True, exist_ok=True)
+                (snap_dir / "big").write_bytes(b"bf16")
+                return str(snap_dir)
+
+            def fake_convert(hf_path, mlx_path, quantize, q_bits, trust_remote_code):
+                self.assertTrue(quantize)
+                self.assertEqual(q_bits, 8)
+                self.assertFalse(trust_remote_code)
+                out = Path(mlx_path)
+                out.mkdir(parents=True, exist_ok=True)
+                (out / "config.json").write_text("{}")
+                (out / "model.safetensors").write_bytes(b"q8")
+
+            load_mock = Mock(return_value=(object(), object()))
+            mlx_mod = SimpleNamespace(load=load_mock, stream_generate=Mock(), convert=fake_convert)
+            with patch.dict(os.environ, HF_HOME=tmp), \
+                 patch.dict(sys.modules, {"mlx_vlm": mlx_mod}), \
+                 patch.object(self.worker, "MODEL", "org/model"), \
+                 patch.object(self.worker, "REVISION", "rev1"), \
+                 patch.object(self.worker, "QUANTIZE_BITS", 8), \
+                 patch.object(self.worker, "snapshot", side_effect=fake_snapshot):
+                self.worker.download()
+                qdir = Path(self.worker.quantized_dir())
+                self.assertTrue((qdir / ".complete").is_file())
+                self.assertTrue((qdir / "config.json").is_file())
+                self.assertTrue((qdir / "model.safetensors").is_file())
+                self.assertTrue(load_mock.called)
+                self.assertFalse(Path(self.worker.quantization_staging_cache()).exists())
+                # Sibling revision in the shared store is untouched.
+                self.assertTrue((other_rev / "config.json").is_file())
+
     def test_interrupted_stream(self):
         self.post("/v1/chat/completions", {"messages": [{"content": "words"}], "stream": True}, True)
         self.assertEqual(self.events, ["closed", "cleared"])

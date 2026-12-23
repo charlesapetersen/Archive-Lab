@@ -35,6 +35,14 @@ struct SettingsAdvisorSheet: View {
     @State private var weightBudget = 10.0
     @State private var modelOmissions = ""
     @State private var compactOCR = false
+    @State private var historicalOCR = false
+    @State private var pendingNCDownloadFinish: PendingNCDownloadFinish?
+
+    private struct PendingNCDownloadFinish {
+        let skipFeatures: Bool
+        let estimate: SetupReader.Suggestion?
+        let download: LocalAIDownload
+    }
     @State private var sampleByPercent = false
     @State private var samplePageCount = String(KindMeasurement.sampleLimit)
     @State private var samplePercent = "10"
@@ -150,12 +158,19 @@ struct SettingsAdvisorSheet: View {
     }
 
     private var modelCapabilities: Set<LocalAIPlan.Capability> {
-        let enabled = LocalAIInventory.enabled(omissions: modelOmissions)
-        return compactOCR ? enabled.union([.compactOCR]) : enabled
+        var enabled = LocalAIInventory.enabled(omissions: modelOmissions)
+        if compactOCR { enabled.insert(.compactOCR) }
+        if historicalOCR { enabled.insert(.historicalOCR) }
+        return enabled
     }
 
     private var downloadCapabilities: Set<LocalAIPlan.Capability> {
-        if reader.choice == .fastFree { return compactOCR ? [.compactOCR] : [] }
+        if reader.choice == .fastFree {
+            var caps: Set<LocalAIPlan.Capability> = []
+            if compactOCR { caps.insert(.compactOCR) }
+            if historicalOCR { caps.insert(.historicalOCR) }
+            return caps
+        }
         return modelCapabilities
     }
 
@@ -267,6 +282,7 @@ struct SettingsAdvisorSheet: View {
                                                    weeklyPlanLimit: draft.answers.weeklyPlanLimit,
                                                    modelBudget: $weightBudget, modelOmissions: $modelOmissions,
                                                    compactOCR: $compactOCR,
+                                                   historicalOCR: $historicalOCR,
                                                    keys: inventory?.keys ?? [], refreshKeys: refreshKeys,
                                                    connectionEdited: { manuallySelectedReader = true }) { mode in
                                     manuallySelectedReader = true
@@ -322,6 +338,17 @@ struct SettingsAdvisorSheet: View {
             Button("Cancel", role: .cancel) { pendingOverLimitFinish = nil }
         } message: { pending in
             Text(SetupReader.overLimitConfirmationMessage(for: pending.estimate) ?? "")
+        }
+        .sheet(isPresented: Binding(get: { pendingNCDownloadFinish != nil }, set: { if !$0 { pendingNCDownloadFinish = nil } })) {
+            if let pending = pendingNCDownloadFinish {
+                NonCommercialLicenseSheet(models: pending.download.nonCommercialModels, summary: pending.download.summary) {
+                    pendingNCDownloadFinish = nil
+                    finish(skipFeatures: pending.skipFeatures, estimate: pending.estimate,
+                           download: pending.download, allowOverLimit: true, allowNonCommercial: true)
+                } onCancel: {
+                    pendingNCDownloadFinish = nil
+                }
+            }
         }
     }
 
@@ -430,7 +457,7 @@ struct SettingsAdvisorSheet: View {
         let review: LocalAIDownload? = if wizard.canFinish && wizard.advancedTab == nil {
             switch reader.choice {
             case .higherAccuracyMac: LocalAIDownload(plan: plan)
-            case .fastFree where compactOCR:
+            case .fastFree where compactOCR || historicalOCR:
                 LocalAIDownload(plan: localAI.inventory.plan(budgetGB: weightBudget, enabled: downloadCapabilities))
             default: nil
             }
@@ -1096,7 +1123,7 @@ struct SettingsAdvisorSheet: View {
     }
 
     private func finish(skipFeatures: Bool, estimate: SetupReader.Suggestion?, download: LocalAIDownload?,
-                        allowOverLimit: Bool = false) {
+                        allowOverLimit: Bool = false, allowNonCommercial: Bool = false) {
         let local = estimate?.local
         if localOnly && (reader.choice == .cloudAPI || reader.choice == .subscription) {
             problem = "Keep pages on this Mac is on. Go back and choose a reader that runs here."
@@ -1121,6 +1148,10 @@ struct SettingsAdvisorSheet: View {
         }
         if !allowOverLimit, let estimate, SetupReader.overLimitConfirmationMessage(for: estimate) != nil {
             pendingOverLimitFinish = OverLimitConfirmation(skipFeatures: skipFeatures, estimate: estimate, download: download)
+            return
+        }
+        if !allowNonCommercial, let download, !download.nonCommercialModels.isEmpty {
+            pendingNCDownloadFinish = PendingNCDownloadFinish(skipFeatures: skipFeatures, estimate: estimate, download: download)
             return
         }
         func save() -> String? {

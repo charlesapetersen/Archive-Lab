@@ -1164,7 +1164,7 @@ struct GatewayConfig: Codable, Equatable {
         guard LocalModelSupervisor.isInstalled(m.model, root: root) else { return nil }
         return GatewayConfig(baseURL: ManagedOCRModel.baseURL, modelID: m.rawValue, displayName: m.pick.displayName,
                              localModel: true,
-                             localEscalates: m != .miniCPMOCR && d.bool(forKey: DefaultsKeys.gatewayLocalEscalates) ? true : nil,
+                             localEscalates: !m.isOptInOnly && d.bool(forKey: DefaultsKeys.gatewayLocalEscalates) ? true : nil,
                              managedModel: m.rawValue)
     }
 

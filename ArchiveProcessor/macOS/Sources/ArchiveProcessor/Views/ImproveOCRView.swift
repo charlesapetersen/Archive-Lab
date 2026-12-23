@@ -124,7 +124,9 @@ final class ImproveOCRController: ObservableObject {
                                      placeHandFiles: prepared.switches.placeHandFiles,
                                      readerSettings: prepared.switches.readerSettings,
                                      compactOCRInstalled: ManagedOCRModel.offered().contains(.miniCPMOCR)
-                                         && GatewayConfig.managed(.miniCPMOCR) != nil)
+                                         && GatewayConfig.managed(.miniCPMOCR) != nil,
+                                     historicalOCRInstalled: ManagedOCRModel.offered().contains(.churro3B)
+                                         && GatewayConfig.managed(.churro3B) != nil)
         await model.loadFiles(files) { loadedFileCount = $0 }
         guard !Task.isCancelled else { return }
         self.model = model

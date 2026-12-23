@@ -14,6 +14,7 @@ from importlib import import_module
 import io
 import json
 import os
+import shutil
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -22,10 +23,29 @@ MODEL = os.environ["ARCHIVE_MODEL_REPO"]
 REVISION = os.environ["ARCHIVE_MODEL_REVISION"]
 SUBPATH = (os.environ.get("ARCHIVE_MODEL_SUBPATH") or "").strip("/")
 FILES = json.loads(os.environ.get("ARCHIVE_MODEL_FILES", "{}"))
+QUANTIZE_BITS = int(os.environ.get("ARCHIVE_MODEL_QUANTIZE_BITS") or "0")
 # The request names its own cap (a label reply is one short JSON object); this bounds what it may ask for.
 MAX_TOKENS_CEILING = 8192
 # A chat request may carry a page and the page before it, as base64 JPEGs.
 MAX_CHAT_BYTES = 40_000_000
+
+
+def quantized_dir():
+    hf_home = os.environ.get("HF_HOME") or os.path.expanduser("~/.cache/huggingface")
+    repo_dir = os.path.join(hf_home, "hub", "models--" + MODEL.replace("/", "--"))
+    return os.path.join(repo_dir, f"mlx-{QUANTIZE_BITS}bit-{REVISION}")
+
+
+def quantization_staging_cache():
+    return os.path.join(os.path.dirname(quantized_dir()), f"staging-{REVISION}")
+
+
+def has_quantized_weights(path):
+    return (
+        os.path.isfile(os.path.join(path, ".complete"))
+        and os.path.isfile(os.path.join(path, "config.json"))
+        and any(name.endswith(".safetensors") for name in os.listdir(path))
+    )
 
 
 def download():
@@ -35,10 +55,41 @@ def download():
     required_module = os.environ.get("ARCHIVE_MODEL_REQUIRED_MODULE")
     if required_module:
         import_module(f"mlx_vlm.models.{required_module}")
+    if QUANTIZE_BITS > 0:
+        qdir = quantized_dir()
+        if os.path.isdir(qdir) and has_quantized_weights(qdir):
+            model, processor = load(qdir, trust_remote_code=False)
+            del model, processor
+            return
+        staging_cache = quantization_staging_cache()
+        os.makedirs(staging_cache, exist_ok=True)
+        model_path = snapshot(cache_dir=staging_cache)
+        from mlx_vlm import convert
+
+        tmp_dir = qdir + ".tmp"
+        if os.path.exists(tmp_dir):
+            shutil.rmtree(tmp_dir)
+        os.makedirs(os.path.dirname(qdir), exist_ok=True)
+        convert(hf_path=model_path, mlx_path=tmp_dir, quantize=True, q_bits=QUANTIZE_BITS, trust_remote_code=False)
+        # Verify the staged quantized directory loads cleanly before publishing or removing the source cache.
+        model, processor = load(tmp_dir, trust_remote_code=False)
+        del model, processor
+        with open(os.path.join(tmp_dir, ".complete"), "w", encoding="utf-8") as sentinel:
+            sentinel.write("ok\n")
+        if not has_quantized_weights(tmp_dir):
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+            raise ValueError("local quantization produced incomplete weights")
+        if os.path.exists(qdir):
+            shutil.rmtree(qdir)
+        os.replace(tmp_dir, qdir)
+        # Drop only this revision's staging cache; never touch other revisions in the shared store.
+        if os.path.isdir(staging_cache) and not os.path.islink(staging_cache):
+            shutil.rmtree(staging_cache, ignore_errors=True)
+        return
     snapshot()
 
 
-def snapshot(local_only=False):
+def snapshot(local_only=False, cache_dir=None):
     from huggingface_hub import snapshot_download
 
     patterns = list(FILES) or ["*.jinja", "*.json", "*.model", "*.safetensors", "*.txt"]
@@ -52,10 +103,10 @@ def snapshot(local_only=False):
                 url = hf_hub_url(MODEL, filename, revision=REVISION)
                 if get_hf_file_metadata(url, token=False).size != expected["bytes"]:
                     raise ValueError("the remote model file differs in size from the pinned release")
-    path = snapshot_download(
-        MODEL, revision=REVISION, token=False, local_files_only=local_only,
-        allow_patterns=patterns,
-    )
+    kwargs = {"revision": REVISION, "token": False, "local_files_only": local_only, "allow_patterns": patterns}
+    if cache_dir is not None:
+        kwargs["cache_dir"] = cache_dir
+    path = snapshot_download(MODEL, **kwargs)
     model_path = os.path.join(path, SUBPATH) if SUBPATH else path
     for filename, expected in FILES.items():
         with open(os.path.join(model_path, filename), "rb") as stream:
@@ -87,17 +138,29 @@ def serve(secret):
     # Reusable buffers only. Weights and the current request's attention
     # cache are live allocations. Never truncate prompt context to meet this cap.
     mx.set_cache_limit(128 * 2**20)
-    local_path = snapshot(local_only=True)
-    model, processor = load(local_path, trust_remote_code=False) if FILES else load(local_path)
+    if QUANTIZE_BITS > 0:
+        local_path = quantized_dir()
+        if not (os.path.isdir(local_path) and has_quantized_weights(local_path)):
+            raise FileNotFoundError(f"quantized weights missing at {local_path}")
+        model, processor = load(local_path, trust_remote_code=False)
+    else:
+        local_path = snapshot(local_only=True)
+        model, processor = load(local_path, trust_remote_code=False) if FILES else load(local_path)
 
     def chat_inputs(data):
-        """The prompt text and the images of the request's messages, in order."""
-        texts, images = [], []
-        for message in data.get("messages") or []:
+        """The prompt text (or structured messages when a system role is present) and images, in order."""
+        messages = data.get("messages") or []
+        has_system = any((m.get("role") == "system") for m in messages if isinstance(m, dict))
+        texts, structured, images = [], [], []
+        for message in messages:
+            role = message.get("role") or "user"
             content = message.get("content")
+            msg_texts = []
             for part in [{"type": "text", "text": content}] if isinstance(content, str) else content or []:
                 if part.get("type") == "text":
-                    texts.append(part.get("text") or "")
+                    piece = part.get("text") or ""
+                    texts.append(piece)
+                    msg_texts.append(piece)
                 elif part.get("type") == "image_url":
                     field = part.get("image_url")
                     url = field.get("url") if isinstance(field, dict) else field
@@ -106,7 +169,9 @@ def serve(secret):
                     raw = base64.b64decode(url.split(",", 1)[1], validate=True)
                     with Image.open(io.BytesIO(raw)) as photo:
                         images.append(photo.convert("RGB"))
-        return "\n".join(texts), images
+            if has_system:
+                structured.append({"role": role, "content": "\n".join(msg_texts)})
+        return (structured if has_system else "\n".join(texts)), images
 
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):

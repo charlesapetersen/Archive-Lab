@@ -62,12 +62,16 @@ enum LocalModelRoute {
         let plainOCRPrompt: Bool
         /// A publisher prompt whose reply is all transcription, including anything that resembles an app tag.
         let literalOCRPrompt: String?
+        /// A system-message-only OCR prompt (sent as role "system" with an image-only user turn, e.g. CHURRO-3B).
+        let systemOCRPrompt: String?
+        /// True when the model returns CHURRO XML (`<HistoricalDocument>`) that must be stripped to plain text.
+        let stripsChurroXML: Bool
         /// Optional longest-side pixel cap from the model card (LightOnOCR-3 4B: 2048 px).
         let maxImageSide: Int?
 
         init(name: String, precision: String, memoryGiB: Double, secondsPerPage: Double,
              ids: [Server: String], handwrittenNES: Double, plainOCRPrompt: Bool = false, maxImageSide: Int? = nil,
-             literalOCRPrompt: String? = nil) {
+             literalOCRPrompt: String? = nil, systemOCRPrompt: String? = nil, stripsChurroXML: Bool = false) {
             self.name = name
             self.precision = precision
             self.memoryGiB = memoryGiB
@@ -77,6 +81,8 @@ enum LocalModelRoute {
             self.plainOCRPrompt = plainOCRPrompt
             self.maxImageSide = maxImageSide
             self.literalOCRPrompt = literalOCRPrompt
+            self.systemOCRPrompt = systemOCRPrompt
+            self.stripsChurroXML = stripsChurroXML
         }
 
         var id: String { "\(name) \(precision)" }
@@ -129,6 +135,14 @@ enum LocalModelRoute {
         ids: [.mlxVLM: "nativ-community/MiniCPM-OCR-1.0-bf16"], handwrittenNES: 84.57,
         maxImageSide: 2048, literalOCRPrompt: "Convert this page to markdown.")
 
+    /// W52.proc-local-compact-managed-ocr (owner, 2026-12-22): CHURRO-3B quantized to 8-bit MLX on device (~5.8 GB peak
+    /// on 16 GB+ Macs), using its system-message-only XML prompt and XML-stripping adapter. Opt-in non-commercial only.
+    static let churro3B8 = Pick(
+        name: "CHURRO-3B", precision: "8-bit", memoryGiB: 5.8, secondsPerPage: 9.37,
+        ids: [.mlxVLM: "stanford-oval/churro-3B"], handwrittenNES: 0,
+        systemOCRPrompt: "Transcribe the entirety of this historical document to XML format.",
+        stripsChurroXML: true)
+
     /// Apple Vision's NES on the same 16 handwritten pages (`apple-vision`'s `handwritten` figure, the same table): a
     /// local reader takes a free run's handwritten pages only when it reads them better than this.
     static let visionHandwrittenNES = 60.58
@@ -141,7 +155,7 @@ enum LocalModelRoute {
         let trimmed = modelID.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
         let lower = trimmed.lowercased()
-        let recognized = automaticPicks + [ovisOCR3, miniCPMOCR]
+        let recognized = automaticPicks + [ovisOCR3, miniCPMOCR, churro3B8]
         if let exact = recognized.first(where: { $0.ids.values.contains { $0.lowercased() == lower } }) { return exact }
         if lower == "prithivmlmods/lightonocr-3-4b-mlx" || lower == "lightonocr-3-4b-mlx8" { return lightOnOCR3_4B8 }
         // mlx_vlm.server may serve a local snapshot path whose tail names the repo (or repo/8bit).
@@ -230,6 +244,105 @@ enum LocalModelRoute {
     }
 
     static let noTextAnswer = "The local model's reply held no answer (all reasoning, or cut at its token budget)"
+
+    /// CHURRO-3B reference XML extraction: Page Header/Body/Footer, excluding descriptive metadata.
+    /// Matches `ArchiveProcessor/scripts/segbench/sherlock/family-coverage/family_parse.py:churro`
+    /// and `farmshare_results.py:churro_text`, skipping excluded subtrees in the XML parser so
+    /// self-closing tags like `<Gap/>` never swallow following text.
+    static func extractChurroXML(_ raw: String) -> String {
+        guard raw.contains("HistoricalDocument") else {
+            return raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        let delegate = ChurroXMLDelegate()
+        let parser = XMLParser(data: Data(raw.utf8))
+        parser.shouldResolveExternalEntities = false
+        parser.delegate = delegate
+        guard parser.parse() else { return "" }
+        return delegate.result
+    }
+
+    private final class ChurroXMLDelegate: NSObject, XMLParserDelegate {
+        private static let excludedTags: Set<String> = ["Description", "Deletion", "Illegible", "Gap"]
+        private static let sectionTags: Set<String> = ["Header", "Body", "Footer"]
+
+        private var pageDepth = 0
+        private var sectionDepth = 0
+        private var excludedDepth = 0
+        private var currentLines: [String] = []
+        private var currentBuffer = ""
+        private var currentSections: [String] = []
+        private var pages: [String] = []
+
+        var result: String {
+            pages.joined(separator: "\n\n").trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+
+        private static func localName(_ name: String) -> String {
+            if let idx = name.lastIndex(of: "}") { return String(name[name.index(after: idx)...]) }
+            if let idx = name.lastIndex(of: ":") { return String(name[name.index(after: idx)...]) }
+            return name
+        }
+
+        private func flushBuffer() {
+            let trimmed = currentBuffer.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !trimmed.isEmpty { currentLines.append(trimmed) }
+            currentBuffer = ""
+        }
+
+        func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?,
+                    qualifiedName qName: String?, attributes attributeDict: [String: String] = [:]) {
+            let local = Self.localName(elementName)
+            if excludedDepth > 0 || Self.excludedTags.contains(local) {
+                if excludedDepth == 0 && sectionDepth > 0 { flushBuffer() }
+                excludedDepth += 1
+                return
+            }
+            if local == "Page" {
+                pageDepth += 1
+                if pageDepth == 1 { currentSections = [] }
+            } else if pageDepth > 0 && Self.sectionTags.contains(local) {
+                sectionDepth += 1
+                if sectionDepth == 1 {
+                    currentLines = []
+                    currentBuffer = ""
+                }
+            } else if sectionDepth > 0 {
+                flushBuffer()
+            }
+        }
+
+        func parser(_ parser: XMLParser, foundCharacters string: String) {
+            guard sectionDepth > 0, excludedDepth == 0 else { return }
+            currentBuffer += string
+        }
+
+        func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?,
+                    qualifiedName qName: String?) {
+            if excludedDepth > 0 {
+                excludedDepth -= 1
+                return
+            }
+            let local = Self.localName(elementName)
+            if pageDepth > 0 && Self.sectionTags.contains(local) {
+                if sectionDepth == 1 {
+                    flushBuffer()
+                    if !currentLines.isEmpty {
+                        currentSections.append(currentLines.joined(separator: "\n"))
+                    }
+                    currentLines = []
+                }
+                sectionDepth = max(0, sectionDepth - 1)
+            } else if local == "Page" {
+                if pageDepth == 1 && !currentSections.isEmpty {
+                    pages.append(currentSections.joined(separator: "\n"))
+                    currentSections = []
+                }
+                pageDepth = max(0, pageDepth - 1)
+            } else if sectionDepth > 0 {
+                flushBuffer()
+            }
+        }
+    }
 
     // MARK: Reply guards
 

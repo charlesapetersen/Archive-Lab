@@ -45,6 +45,7 @@ final class ReOCRDialogModel {
     let resources: SettingsResources
     let staysOnMac: Bool
     private let compactOCRInstalled: Bool
+    private let historicalOCRInstalled: Bool
     /// Reader selection covers the whole dialog. Each file's requests use its own collection's switch.
     private let trainingProtectedFiles: Set<URL>
     private let selectedPairs: [URL: [Int]]
@@ -59,7 +60,8 @@ final class ReOCRDialogModel {
     init(selectedPairs: [URL: [Int]] = [:], textPages: [URL: [Int]] = [:], table: SettingsRouteTable, pairs: OCRPairMatrix?,
          resources: SettingsResources, staysOnMac: Bool, trainingProtectedFiles: Set<URL> = [],
          scanDetectors: [URL: NewspaperDetector] = [:], placeHandFiles: Set<URL> = [],
-         readerSettings: [URL: ReaderSettings] = [:], compactOCRInstalled: Bool = false) {
+         readerSettings: [URL: ReaderSettings] = [:], compactOCRInstalled: Bool = false,
+         historicalOCRInstalled: Bool = false) {
         self.selectedPairs = selectedPairs
         self.textPages = textPages
         self.table = table
@@ -71,6 +73,7 @@ final class ReOCRDialogModel {
         self.placeHandFiles = placeHandFiles
         self.readerSettings = readerSettings
         self.compactOCRInstalled = compactOCRInstalled
+        self.historicalOCRInstalled = historicalOCRInstalled
     }
 
     func loadFiles(_ urls: [URL], progress: (Int) -> Void = { _ in }) async {
@@ -168,7 +171,8 @@ final class ReOCRDialogModel {
         }
         return ReOCRRanking.rank(kind: kind, pages: count, table: table, pairs: pairs, resources: resources,
                                  staysOnMac: staysOnMac, noTraining: !trainingProtectedFiles.isEmpty, current: current,
-                                 compactOCRInstalled: compactOCRInstalled)
+                                 compactOCRInstalled: compactOCRInstalled,
+                                 historicalOCRInstalled: historicalOCRInstalled)
     }
 
     // MARK: Choice and estimate

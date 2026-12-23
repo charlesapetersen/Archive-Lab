@@ -93,7 +93,7 @@ struct ReOCRRanking: Sendable {
                      resources: SettingsResources, staysOnMac: Bool, noTraining: Bool = false, readingFallback: Bool = true,
                      current: PDFReaderProvenance? = nil, level: RouteTier = .current(),
                      builtInModels: [LLMModel] = OCRCascade.candidates + LLMModel.appleVisionModels,
-                     compactOCRInstalled: Bool = false) -> ReOCRRanking {
+                     compactOCRInstalled: Bool = false, historicalOCRInstalled: Bool = false) -> ReOCRRanking {
         let metric = metric(for: kind, table: table, readingFallback: readingFallback, builtInModels: builtInModels)
         var answers = SettingsAnswers()
         answers.pages = max(1, pages)
@@ -155,6 +155,20 @@ struct ReOCRRanking: Sendable {
                             provider: .openai, modelID: model.rawValue,
                             figure: kind == .printed ? 87.25 : 94.72, sample: kind == .printed ? "28" : "50",
                             caveats: ["Manual choice for printed or typed pages. The model primarily reads English and Chinese."],
+                            usdPer1000: 0, estimateUSD: 0, readiness: .ready, tie: .notMeasured, isCurrent: false,
+                            managedOCR: model))
+        }
+        if historicalOCRInstalled, [.printed, .typewritten, .handwritten, .forms].contains(kind) {
+            let model = ManagedOCRModel.churro3B
+            lower.insert(model.benchmarkRouteID)
+            let caveats = [
+                "Manual historical specialist (non-commercial / Qwen Research License).",
+                "Trained on CHURRO-DS; scores on overlapping historical archives may reflect training exposure rather than verified transfer.",
+            ]
+            rows.append(Row(id: model.benchmarkRouteID, name: model.pick.name + " (this Mac)", appRoute: nil,
+                            provider: .openai, modelID: model.rawValue,
+                            figure: nil, sample: nil,
+                            caveats: caveats,
                             usdPer1000: 0, estimateUSD: 0, readiness: .ready, tie: .notMeasured, isCurrent: false,
                             managedOCR: model))
         }

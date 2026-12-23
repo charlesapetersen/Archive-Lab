@@ -7,15 +7,40 @@ import ProcessorCore
 /// read: Qwen3.5 9B (91.95 NES on the owner's 96, the best reader measured on a Mac) and Qwen3-VL 8B (89.68), against
 /// Apple Vision's 83.07. Gemma 3 12B is not offered: it read the 96 at 52.5 (`segbench-results/ocr-gemma3-12b.md`).
 /// The raw value is stored in `DefaultsKeys.gatewayManagedModel`.
+/// License and research-use disclosure for opt-in downloadable local models (owner, 2026-12-22).
+/// Models with non-commercial or research-only terms stay out of silent/default installs and bundled
+/// archives, and require an explicit in-app click-through before user-initiated direct download.
+struct ManagedModelLicense: Equatable, Sendable {
+    enum Category: String, Sendable {
+        case apache2 = "Apache 2.0"
+        case qwenResearch = "Qwen Research License"
+        case ccByNC = "CC BY-NC"
+        case ccByNCSA = "CC BY-NC-SA"
+        case modifiedOpenRAILM = "Modified OpenRAIL-M"
+
+        var requiresNonCommercialClickThrough: Bool { self != .apache2 }
+    }
+
+    let category: Category
+    let termsURL: URL
+    let notice: String
+    /// Training-overlap, unverified-transfer, or wrong-script caveat disclosed in UI and Advisor.
+    let caveat: String?
+
+    var requiresClickThrough: Bool { category.requiresNonCommercialClickThrough }
+}
+
 enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
     case qwen35_9B = "mlx-community/Qwen3.5-9B-4bit"
     case qwen3VL8B = "mlx-community/Qwen3-VL-8B-Instruct-4bit"
     case lightOnOCR3_4B = "prithivMLmods/LightOnOCR-3-4B-MLX/8bit"
     case ovisOCR3 = "ATH-MaaS/OvisOCR3"
     case miniCPMOCR = "nativ-community/MiniCPM-OCR-1.0-bf16"
+    case churro3B = "stanford-oval/churro-3B"
 
     var id: String { rawValue }
     var canBeDefaultReader: Bool { LocalModelRoute.automaticPicks.contains(pick) }
+    var isOptInOnly: Bool { !canBeDefaultReader }
     /// For accessibility identifiers.
     var shortID: String {
         switch self {
@@ -24,6 +49,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         case .lightOnOCR3_4B: "lightonocr3-4b"
         case .ovisOCR3: "ovisocr3"
         case .miniCPMOCR: "minicpm-ocr"
+        case .churro3B: "churro-3b"
         }
     }
 
@@ -37,6 +63,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         case .lightOnOCR3_4B: "lightonocr-3-4b-mlx8"
         case .ovisOCR3: "ovisocr3-bf16"
         case .miniCPMOCR: "minicpm-ocr-1.0-mlx-bf16"
+        case .churro3B: "churro-3b-mlx8"
         }
     }
 
@@ -47,6 +74,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         case .lightOnOCR3_4B: LocalModelRoute.lightOnOCR3_4B8
         case .ovisOCR3: LocalModelRoute.ovisOCR3
         case .miniCPMOCR: LocalModelRoute.miniCPMOCR
+        case .churro3B: LocalModelRoute.churro3B8
         }
     }
 
@@ -76,6 +104,12 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
                                        revision: "e25a68a1434d6696b2ed98b4c6ef6746e1c7b405",
                                        peakGB: pick.memoryGiB, downloadGB: 2.621146275,
                                        requiresCompactRuntime: true, files: Self.miniCPMFiles)
+        case .churro3B:
+            LocalModelSupervisor.Model(name: "CHURRO-3B", repo: rawValue,
+                                       revision: "ca2150ea465d5a3d67818c50e234b9422619c75d",
+                                       peakGB: pick.memoryGiB, downloadGB: 7.525292232,
+                                       quantizeBits: 8, installedGB: 4.630904456, stagingGB: 12.2,
+                                       files: Self.churro3BFiles)
         }
     }
 
@@ -97,7 +131,54 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         "video_preprocessor_config.json": .init(bytes: 340, sha256: "e64a82b0663a284c1bc27ede70d1fe51f1e60628b6df725a581e5609f1432153"),
     ]
 
+    /// Pinned runtime files at `stanford-oval/churro-3B@ca2150ea465d5a3d67818c50e234b9422619c75d`.
+    private static let churro3BFiles: [String: LocalModelSupervisor.PinnedFile] = [
+        "LICENSE": .init(bytes: 7_387, sha256: "b5c0e5cf74cf51af1ecbc4af597cfcd13fd9925611838884a681070838a14a50"),
+        "added_tokens.json": .init(bytes: 605, sha256: "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"),
+        "chat_template.json": .init(bytes: 1_049, sha256: "94174d7176c52a7192f96fc34eb2cf23c7c2059d63cdbfadca1586ba89731fb7"),
+        "config.json": .init(bytes: 1_489, sha256: "01013e158ab7f6b1edb02783dabcec35739085e653a4601886b83f6c8f0e03dd"),
+        "generation_config.json": .init(bytes: 260, sha256: "90e92cbc8634d6f5b1cb1ae58a3c48724a1ce1f11f8b7aecb5b9b3fd5d5a06bf"),
+        "merges.txt": .init(bytes: 1_671_853, sha256: "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"),
+        "model-00001-of-00002.safetensors": .init(bytes: 4_997_750_760, sha256: "e2841a6d79d847b123e125c3128cbfcf8cb9ed95ff9398e23361f6299482ec2a"),
+        "model-00002-of-00002.safetensors": .init(bytes: 2_511_587_184, sha256: "03129b299615ba7beecbe6e352f17d53bd2ad2e428e1b8fbd08031af07bbef35"),
+        "model.safetensors.index.json": .init(bytes: 65_448, sha256: "eafcf7eb80f0e63f73ef902b792726372d9a5ac90f7c724898006882705360da"),
+        "preprocessor_config.json": .init(bytes: 793, sha256: "20a94dc2abc27a53422220b7c951892f3bf3e73ebcff56fb75080820b3836367"),
+        "special_tokens_map.json": .init(bytes: 613, sha256: "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"),
+        "tokenizer.json": .init(bytes: 11_422_064, sha256: "ba0c439f7be467bf47d12a7e6f9adc6116201056fc60c67f431c679b7c16afc8"),
+        "tokenizer_config.json": .init(bytes: 4_904, sha256: "6af9d7650bd290792021b04092c3e0321b9681f35c844ca2c2452a39d046af9d"),
+        "video_preprocessor_config.json": .init(bytes: 990, sha256: "992ac059269fd032c197ea295c9cf987f27c26eb4418231f206204ce939f932c"),
+        "vocab.json": .init(bytes: 2_776_833, sha256: "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"),
+    ]
+
     static let miniCPMTermsURL = URL(string: "https://huggingface.co/openbmb/MiniCPM-OCR-1.0#license")!
+    static let churro3BTermsURL = URL(string: "https://huggingface.co/stanford-oval/churro-3B/blob/ca2150ea465d5a3d67818c50e234b9422619c75d/LICENSE")!
+
+    var license: ManagedModelLicense {
+        switch self {
+        case .churro3B:
+            ManagedModelLicense(
+                category: .qwenResearch,
+                termsURL: Self.churro3BTermsURL,
+                notice: "CHURRO-3B is licensed under the Qwen Research License for non-commercial and research use only. "
+                    + "Weights download directly from stanford-oval/churro-3B on Hugging Face (7.53 GB) and convert on this Mac to 4.63 GB 8-bit MLX.",
+                caveat: "Trained on CHURRO-DS across many historical archives; strong scores on overlapping sources may reflect training exposure rather than verified out-of-distribution transfer. Best for historical print and manuscripts."
+            )
+        case .miniCPMOCR:
+            ManagedModelLicense(
+                category: .apache2,
+                termsURL: Self.miniCPMTermsURL,
+                notice: "OpenBMB Apache 2.0 weights. MLX conversion by Nativ.",
+                caveat: "Manual choice for printed or typed pages. Primarily reads English and Chinese."
+            )
+        default:
+            ManagedModelLicense(
+                category: .apache2,
+                termsURL: URL(string: "https://huggingface.co/\(model.repo)")!,
+                notice: "From Hugging Face (Apache 2.0).",
+                caveat: nil
+            )
+        }
+    }
 
     /// What it needs, said before the download starts.
     var sizeNote: String {
@@ -113,6 +194,11 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
             return "2.621 GB of weights · English and Chinese page OCR · runs on this Mac. "
                 + "OpenBMB Apache 2.0 weights. MLX conversion by Nativ." + software
         }
+        if self == .churro3B {
+            let software = LocalModelSupervisor.runtimeInstalled ? "" : " Allow \(Self.gb(Self.softwareGB)) GB more on this Mac for shared software."
+            return "7.53 GB download (converts locally to 4.63 GB 8-bit MLX; needs 12.2 GB temporary space) · \(Self.gb(model.peakGB)) GB memory in use. "
+                + license.notice + software
+        }
         return sizeNote + " From Hugging Face (Apache 2.0)."
     }
 
@@ -120,7 +206,8 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         value.rounded() == value ? String(Int(value)) : String(format: "%.1f", value)
     }
 
-    /// The models this Mac can run, recommended first. OvisOCR3 is a page choice on the measured 18 GB class and up.
+    /// The models this Mac can run, recommended first. CHURRO-3B (8-bit MLX, ~5.8 GB peak) is an opt-in specialist on 16 GB+ Macs;
+    /// OvisOCR3 and MiniCPM-OCR are opt-in page choices on the measured 18 GB class and up.
     static func offered(memoryGB: Double? = nil) -> [ManagedOCRModel] {
         guard ManagedGemma.supportedArchitecture else { return [] }
 #if DEBUG
@@ -129,7 +216,10 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         let memoryGB = memoryGB ?? LocalModelRoute.thisMacMemoryGB
 #endif
         let suggested = LocalModelRoute.picks(memoryGB: memoryGB).compactMap { p in allCases.first { $0.pick == p } }
-        return memoryGB >= 18 ? suggested + [.ovisOCR3, .miniCPMOCR] : suggested
+        var extras: [ManagedOCRModel] = []
+        if memoryGB >= 18 { extras.append(contentsOf: [.ovisOCR3, .miniCPMOCR]) }
+        if memoryGB >= 16 { extras.append(.churro3B) }
+        return suggested + extras
     }
 
     static func stored(_ d: UserDefaults = .standard) -> ManagedOCRModel? {
