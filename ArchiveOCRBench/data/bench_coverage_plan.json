@@ -1016,10 +1016,12 @@
             "format_note": "parchment codex",
             "script": "Latn",
             "period": "1220–1450",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N157"
+            ],
+            "status_hint": "covered",
             "lead": "CREMMA / e-codices / Himanis / Zenodo",
-            "notes": "Formal scholastic/legal bookhand with abbreviations, distinct from cursive/notarial L5 & N63."
+            "notes": "Formal scholastic/legal bookhand with abbreviations, distinct from cursive/notarial L5 & N63. N157 is an Italian textualis verse fragment; northern and glossed scholastic hands remain untested."
           },
           {
             "slot_id": "la-hw-humanist-15c",
@@ -7743,6 +7745,12 @@
       "script": "Latn",
       "region": "Oceania",
       "country": "Australia"
+    },
+    "N157": {
+      "tier": "1.a",
+      "language_id": "la",
+      "language_name": "Latin",
+      "slot_id": "la-hw-gothic-textualis"
     }
   },
   "updated_date": "2026-12-23"

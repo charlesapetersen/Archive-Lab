@@ -25660,3 +25660,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-oceania-pacific-ridley-jps -->
 - 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) verified three Neo-Assyrian tablet photograph joins and found seven tablets with the published line and face records needed for a reading-order audit. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-neo-assyrian.md).
   <!-- /W52.bench-expand-strata-ancient-neo-assyrian -->
+- 2026-12-23 · §Benchmark expansion — W52.bench-expand-depth slice: froze N157 (14 pages of the Latin Dalimil fragment, Gothic textualis, Tier 1; unscored). Standing item stays open.
+  <!-- /W52.bench-expand-depth-n157 -->
