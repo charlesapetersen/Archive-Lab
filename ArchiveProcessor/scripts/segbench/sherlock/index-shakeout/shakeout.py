@@ -43,7 +43,9 @@ CANDIDATES: list[dict[str, Any]] = [
         "tp": 1,
         "max_model_len": 16384,
         "gpu_memory_utilization": 0.92,
-        "extra_args": ["--reasoning-parser", "gemma4"],
+        # One image and no video: by default vLLM profiles three video items, which left 9.88 GiB of the 13.76 GiB
+        # of KV cache that 16,384 tokens need (job 56851208).
+        "extra_args": ["--reasoning-parser", "gemma4", "--limit-mm-per-prompt", '{"image":1,"video":0}'],
         "license": "Apache-2.0",
         "notes": "Dense flagship multimodal VLM; 1x H100 80 GB.",
     },
