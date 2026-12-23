@@ -25688,3 +25688,4 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-asia-mena-n160 -->
 
 - 2026-12-23 · **W52.bench-lang-script-expand** · Consolidated two PaddleOCR jobs into one 156-page pack across eight strata. Verified all image hashes and the live replacement job. Scores are pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-mc124-paddle.md).
+- 2026-12-23 · **W52.bench-expand-strata-americas-oceania** (standing, stays open) froze nothing: the Kabā Saghanughu Jamaica Arabic article has no Arabic text or facsimiles. [Screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-kaba-jamaica.md).
