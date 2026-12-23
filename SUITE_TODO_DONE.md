@@ -25745,3 +25745,4 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-africa (standing slice) inventoried the seven Ham edition sections and documented conflicting folio markers. Identified 25 candidate Sorabe sides in the HB6 manuscript inventory and screened the Kano and Dillmann editions. Zero pages frozen or scored. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-ham-hb6-kano.md) · §Bench
   <!-- /W52.bench-expand-strata-africa-ham-hb6-kano -->
+- 2026-12-23 · W52.bench-lang-script-expand slice · Scored 279 PaddleOCR-VL-1.6 replies across 16 frozen strata. Strict mean normalized edit similarity ranged from 0.00% to 98.08%. The scorer included 41 capped and 14 empty replies. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-mc124-mc125-score.md).
