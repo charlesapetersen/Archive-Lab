@@ -45188,6 +45188,14 @@
     "pages": 23
    },
    {
+    "stratum": "N151",
+    "language": "Persian",
+    "script": "Arab",
+    "era": "1625\u2013late 18th century",
+    "kind": "Indo-Persian Nastaliq and Shikasta manuscript",
+    "pages": 13
+   },
+   {
     "stratum": "N152",
     "language": "Primitive Irish",
     "script": "Ogam",
@@ -53936,6 +53944,34 @@
     ]
    },
    {
+    "stratum": "L113",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 17,
+    "with_text": 17,
+    "nes": 0.9732145195511864,
+    "word_f1": 0.9263469354946653,
+    "chars_read": 33910,
+    "truth_chars": 33773,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.969220856928132,
+     0.9765449731929079
+    ],
+    "word_f1_ci95": [
+     0.919839559535065,
+     0.9326183391265623
+    ],
+    "median_nes": 0.9749826268241835,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9732145195511864,
+    "non_cap_word_f1": 0.9263469354946653,
+    "wall_seconds": 86.7,
+    "report": "bench-corpus/ext-l113-n148-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "L114",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -54012,6 +54048,34 @@
     "terms": 0
    },
    {
+    "stratum": "L116",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.5499697571515172,
+    "word_f1": 0.2515839582760074,
+    "chars_read": 20728,
+    "truth_chars": 7071,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.411572126595908,
+     0.6480200547897098
+    ],
+    "word_f1_ci95": [
+     0.17811567396406583,
+     0.3165890062338529
+    ],
+    "median_nes": 0.5935114503816794,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.609010151748085,
+    "non_cap_word_f1": 0.279537731417786,
+    "wall_seconds": 52.09,
+    "report": "bench-corpus/ext-l113-n148-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "L117",
     "reader": "GPT-6.2 Sol (Codex subscription)",
     "setting": "Panel prompt, low effort",
@@ -54036,6 +54100,34 @@
     "truth_chars": 17368,
     "terms_found": 0,
     "terms": 0
+   },
+   {
+    "stratum": "L119",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.35464608775340883,
+    "word_f1": 0.10199433994633944,
+    "chars_read": 59196,
+    "truth_chars": 36219,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.25611754589339875,
+     0.44343351924775337
+    ],
+    "word_f1_ci95": [
+     0.06979505800446692,
+     0.13176222333712378
+    ],
+    "median_nes": 0.4307941653160454,
+    "cap_pages": 4,
+    "error_pages": 0,
+    "non_cap_nes": 0.46478422318080587,
+    "non_cap_word_f1": 0.12117853287934749,
+    "wall_seconds": 62.41,
+    "report": "bench-corpus/ext-l113-n148-paddle-r100-20261223.md"
    },
    {
     "stratum": "L12",
@@ -54176,6 +54268,34 @@
     "non_cap_word_f1": 0.46953820319337747,
     "wall_seconds": 176.1,
     "report": "bench-corpus/ext-mc09-paddle-r300-20261219.md"
+   },
+   {
+    "stratum": "L122",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.786964732625106,
+    "word_f1": 0.5450313263975544,
+    "chars_read": 8167,
+    "truth_chars": 8354,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7296568517976166,
+     0.8440904690357053
+    ],
+    "word_f1_ci95": [
+     0.45162600789933655,
+     0.63379455509476
+    ],
+    "median_nes": 0.823937554206418,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.786964732625106,
+    "non_cap_word_f1": 0.5450313263975544,
+    "wall_seconds": 46.34,
+    "report": "bench-corpus/ext-l113-n148-paddle-r100-20261223.md"
    },
    {
     "stratum": "L13",
@@ -63678,6 +63798,34 @@
     ]
    },
    {
+    "stratum": "N110",
+    "reader": "IndicOCR-0.9B (Colab T4)",
+    "setting": "vLLM, max_new_tokens 8192, max_model_len 16384, plain",
+    "pages": 21,
+    "with_text": 21,
+    "nes": 0.02441924379434641,
+    "word_f1": 0.0,
+    "chars_read": 129884,
+    "truth_chars": 17398,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.0072443781048157335,
+     0.048311575472997775
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.0071567989590111125,
+    "cap_pages": 14,
+    "error_pages": 0,
+    "non_cap_nes": 0.06097177267271871,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 459.0,
+    "report": "bench-corpus/ext-mc108-indic-ocr-09b-r200-20261223.md"
+   },
+   {
     "stratum": "N111",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -64749,6 +64897,34 @@
    },
    {
     "stratum": "N131",
+    "reader": "IndicOCR-0.9B (Colab T4)",
+    "setting": "vLLM, max_new_tokens 8192, max_model_len 16384, plain",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.007408263296971614,
+    "word_f1": 0.0,
+    "chars_read": 61109,
+    "truth_chars": 13455,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.00016532084090817086,
+     0.017840301285515538
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.0001832844574780612,
+    "cap_pages": 13,
+    "error_pages": 0,
+    "non_cap_nes": 0.0,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 282.33,
+    "report": "bench-corpus/ext-mc108-indic-ocr-09b-r200-20261223.md"
+   },
+   {
+    "stratum": "N131",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 13,
@@ -65442,6 +65618,34 @@
     "non_cap_word_f1": 0.0,
     "wall_seconds": 348.41,
     "report": "bench-corpus/ext-mc123-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "N148",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "8k whole-page",
+    "pages": 10,
+    "with_text": 6,
+    "nes": 0.0,
+    "word_f1": 0.0,
+    "chars_read": 24,
+    "truth_chars": 170,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.0,
+     0.0
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.0,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.0,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 45.06,
+    "report": "bench-corpus/ext-l113-n148-paddle-r100-20261223.md"
    },
    {
     "stratum": "N149",
@@ -153236,6 +153440,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 2.44,
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 2.44,
+        "answered_pages": 21,
+        "refused_pages": 0,
+        "pages_scored": 21,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 19.3,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -160119,11 +160335,11 @@
      "y": 164.07,
      "best_cloud": null,
      "best_local": {
-      "nes": 0.36,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 0.74,
+      "reader": "IndicOCR-0.9B (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 0.36,
+      "nes_strict": 0.74,
       "answered_pages": 13,
       "refused_pages": 0,
       "pages_scored": 13,
@@ -160141,6 +160357,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 0.36,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 0.74,
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 0.74,
         "answered_pages": 13,
         "refused_pages": 0,
         "pages_scored": 13,
@@ -164993,11 +165221,11 @@
      "y": 301.09,
      "best_cloud": null,
      "best_local": {
-      "nes": 94.15,
-      "reader": "Apple Vision",
+      "nes": 97.32,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 94.15,
+      "nes_strict": 97.32,
       "answered_pages": 17,
       "refused_pages": 0,
       "pages_scored": 17,
@@ -165020,6 +165248,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 97.32,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 97.32,
+        "answered_pages": 17,
+        "refused_pages": 0,
+        "pages_scored": 17,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 94.15,
         "reader": "Apple Vision",
@@ -165501,11 +165741,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 41.4,
-      "reader": "Apple Vision",
+      "nes": 55.0,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 41.4,
+      "nes_strict": 55.0,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -165542,6 +165782,18 @@
       ],
       "local": [
        {
+        "nes": 55.0,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 55.0,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 41.4,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -165556,7 +165808,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 47.94,
+     "cloud_local_gap": 34.34,
      "verdict": "cloud_leads",
      "note": "Ten single sides from eight Vincenzo Bellini autograph letters. One writer, several recipients. The draw includes the author's transcribed deletions and additions.",
      "source_links": [
@@ -166153,7 +166405,20 @@
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 0.0,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 0.0,
+        "answered_pages": 6,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 0.6,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
@@ -166253,7 +166518,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "west_europe_americas",
      "region_label": "Western Europe & Americas",
      "era": "1000_1500",
@@ -166276,16 +166541,40 @@
      "x": 506.68,
      "y": 115.83,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 35.46,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 35.46,
+      "answered_pages": 13,
+      "refused_pages": 0,
+      "pages_scored": 13,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 35.46,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 35.46,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Full folio sides from one manuscript and one notarial hand. Ground truth is the 2023 diplomatic-interpretative edition. It expands abbreviations and uses modern editorial punctuation.",
      "source_links": [
       {
@@ -166801,7 +167090,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "west_europe_americas",
      "region_label": "Western Europe & Americas",
      "era": "1900_present",
@@ -166825,16 +167114,40 @@
      "x": 507.14,
      "y": 108.27,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 78.7,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 78.7,
+      "answered_pages": 10,
+      "refused_pages": 0,
+      "pages_scored": 10,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 78.7,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 78.7,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "awaiting_cloud",
      "note": "Ten manuscript sides from seven personal and wartime letters in the De Gasperi national edition, four writing hands.",
      "source_links": [
       {
@@ -167172,20 +167485,84 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N151",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "south_asia",
+     "region_label": "South Asia",
+     "era": "1500_1750",
+     "era_label": "1500\u20131750 (Early Modern)",
+     "period_detail": "1625\u2013late 18th century",
+     "script": "Arabic (Persian Nastaliq and Shikasta)",
+     "languages": "Persian",
+     "kind": "Indo-Persian manuscript",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 13,
+     "countries": [
+      "IN"
+     ],
+     "place": "South Asia (regional anchor)",
+     "place_precision": "regional_anchor",
+     "place_basis": "Indo-Persian manuscript tradition. The coordinates represent the region of the writing tradition, with exact copying locations unspecified.",
+     "lon": 78.0,
+     "lat": 24.0,
+     "x": 678.36,
+     "y": 175.33,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Three South Asian copies of one Persian prose romance, with manually transcribed text in the original script.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.loc.gov/item/2017406046/"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://zenodo.org/records/19861912"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.loc.gov/item/2016496956/"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://escriptorium.openiti.org/document/137/"
+      }
+     ],
+     "licences": [
+      "OpenITI MAKHZAN v2026.1.2 (CC BY-NC-SA 4.0)."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 277,
-    "captured_pages": 8575,
+    "captured_strata": 278,
+    "captured_pages": 8588,
     "frozen_pages": 895,
-    "extension_pages": 7685,
-    "total_pages": 8580,
+    "extension_pages": 7698,
+    "total_pages": 8593,
     "local_ready": 82,
     "open_ready": 16,
     "cloud_leads": 56,
-    "both_struggle": 98,
+    "both_struggle": 99,
     "awaiting_local": 4,
-    "awaiting_cloud": 8
+    "awaiting_cloud": 9
    }
   },
   "coverage_progress": {
@@ -167234,20 +167611,20 @@
     }
    },
    "totals": {
-    "live_strata": 274,
+    "live_strata": 275,
     "base_strata": 15,
-    "ext_strata": 259,
+    "ext_strata": 260,
     "gemini_scored": 163,
     "codex_sol_scored": 56,
     "claude_scored": 1,
-    "local_any_scored": 242
+    "local_any_scored": 244
    },
    "tier1": {
     "summary": {
      "1.a": {
       "total": 18,
       "complete": 5,
-      "covered_slots": 99,
+      "covered_slots": 100,
       "total_slots": 182
      },
      "1.b": {
@@ -168896,11 +169273,11 @@
           "gemini_nes": null,
           "codex_sol_nes": 0.8934,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": 0.8934,
           "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
-          "best_local_nes": 0.414,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.55,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
           "verdict": "cloud_leads"
          }
         ],
@@ -168983,12 +169360,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 0,
+          "local_readers": 1,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": null,
-          "best_local_reader": null,
-          "verdict": "frozen_unscored"
+          "best_local_nes": 0.3546,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "verdict": "both_struggle"
          }
         ],
         "lead": "",
@@ -169041,12 +169418,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 0,
+          "local_readers": 1,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": null,
-          "best_local_reader": null,
-          "verdict": "frozen_unscored"
+          "best_local_nes": 0.787,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "verdict": "awaiting_cloud"
          }
         ],
         "lead": "",
@@ -169059,7 +169436,7 @@
       "codex_sol_scored": 2,
       "claude_scored": 0,
       "cloud_scored": 4,
-      "local_scored": 5,
+      "local_scored": 7,
       "best_gemini_nes": 0.9791,
       "best_cloud_nes": 0.9819,
       "best_local_nes": 0.9721
@@ -171136,8 +171513,8 @@
       ],
       "headroom_note": "Qajar Shikasta Nastaliq (N8 0.934) is surprisingly strong; printed Naskh & lithograph are still missing.",
       "material_strategy": "We already have a strong Qajar Shikasta Nastaliq manuscript (N8); the biggest Persian gaps are printed/lithographed Qajar-era Persian books and modern Persian Naskh print/newspaper.",
-      "covered_slots": 1,
-      "open_slots": 8,
+      "covered_slots": 2,
+      "open_slots": 7,
       "total_slots": 9,
       "complete": false,
       "slots": [
@@ -171247,10 +171624,25 @@
         "format_note": "archival/literary MS",
         "script": "Aran",
         "period": "1550\u20131880",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N151",
+          "origin": "ext",
+          "pages": 13,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
         "lead": "British Library / Rampur Raza / Qatar Digital Library",
         "notes": "Massive Indo-Persian archival and literary corpus with distinct regional ductus."
        },
@@ -171283,8 +171675,8 @@
         "notes": "Modern ballpoint/fountain-pen Persian everyday cursive."
        }
       ],
-      "strata_count": 1,
-      "pages_total": 37,
+      "strata_count": 2,
+      "pages_total": 50,
       "gemini_scored": 1,
       "codex_sol_scored": 1,
       "claude_scored": 1,
@@ -175590,12 +175982,13 @@
       "tier1_ref": "fa",
       "strata": [],
       "live_strata": [
+       "N151",
        "N8"
       ],
       "covered": true,
       "covered_via": "tier1",
-      "strata_count": 1,
-      "pages_total": 37,
+      "strata_count": 2,
+      "pages_total": 50,
       "gemini_scored": 1,
       "codex_sol_scored": 1,
       "claude_scored": 1,
@@ -175715,7 +176108,7 @@
       "codex_sol_scored": 2,
       "claude_scored": 0,
       "cloud_scored": 4,
-      "local_scored": 5,
+      "local_scored": 7,
       "best_cloud_nes": 0.9819,
       "best_local_nes": 0.9721
      },
@@ -178020,11 +178413,11 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": 0.9415,
-      "best_local_reader": "Apple Vision",
+      "best_local_nes": 0.9732,
+      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "verdict": "local_ready"
      },
      {
@@ -180151,6 +180544,12 @@
      "country": "Ireland",
      "slot_id": "pgl-epig-stone",
      "modality": "handwriting"
+    },
+    "N151": {
+     "tier": "1.a",
+     "language_id": "fa",
+     "language_name": "Persian",
+     "slot_id": "fa-hw-indo-persian"
     }
    }
   }
