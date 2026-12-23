@@ -83,9 +83,13 @@ What the bench has measured, as one page you can read and share. It has seven pa
    The [script-specialist catalog](../ArchiveProcessor/segbench-results/bench-corpus/script-specialist-catalog.md)
    records the weak map strata, open-weight candidates, training overlap and evaluation queue.
 
-   Map placement is maintained separately in [`data/world_era_provenance.json`](data/world_era_provenance.json), the
-   single source of truth for each stratum's coordinates, human-readable place, precision tier, and auditable basis.
-   Run `python3 -m unittest discover -s ArchiveOCRBench -p "test_world_era_provenance.py"` after changing a manifest or
+   Per-stratum metadata and map placement live in the single unified registry
+   [`data/world_era_provenance.json`](data/world_era_provenance.json) (`schema_version: 2`): each stratum entry holds
+   `region`, `era`, `period_detail`, `script`, `languages`, `kind`, `corpus`, `note`, `countries`, `medium`,
+   coordinates (`lon`, `lat`), human-readable `place`, `precision` tier, and auditable `basis` (plus optional
+   `geonames_id`). `public_export.validate_world_era_provenance` validates every field against the allowed `region`,
+   `era`, `medium`, and `corpus` enums. Run
+   `python3 -m unittest discover -s ArchiveOCRBench -p "test_world_era_provenance.py"` after changing a manifest or
    adding a stratum. The gate checks map coverage against the registry and active inventory. It also checks
    coordinates, public field content, and that every mapped stratum has a documented location or regional anchor.
 

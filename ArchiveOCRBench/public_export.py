@@ -510,15 +510,68 @@ def export_in_domain(public):
     return in_domain.public_view(ledger, public["strata"], items)
 
 
+WORLD_ERA_REGIONS = (
+    {"id": "west_europe_americas", "label": "Western Europe & Americas"},
+    {"id": "mesoamerica", "label": "Mesoamerica"},
+    {"id": "caribbean", "label": "Caribbean"},
+    {"id": "south_america", "label": "South America"},
+    {"id": "northern_europe", "label": "Northern Europe"},
+    {"id": "central_eastern_europe", "label": "Central & Eastern Europe"},
+    {"id": "mena", "label": "Middle East & North Africa"},
+    {"id": "west_africa", "label": "West Africa"},
+    {"id": "central_africa", "label": "Central Africa"},
+    {"id": "east_africa", "label": "East Africa"},
+    {"id": "southern_africa", "label": "Southern Africa"},
+    {"id": "east_asia", "label": "East Asia"},
+    {"id": "himalayas_tibetan_plateau", "label": "Himalayas & Tibetan Plateau"},
+    {"id": "south_asia", "label": "South Asia"},
+    {"id": "se_asia_other", "label": "Southeast Asia & Other"},
+    {"id": "oceania", "label": "Oceania"},
+)
+WORLD_ERA_ERAS = (
+    {"id": "pre0", "label": "Pre-0 BCE (Antiquity)"},
+    {"id": "0_1000", "label": "0–1000 CE (1st Millennium)"},
+    {"id": "1000_1500", "label": "1000–1500 CE (High & Late Medieval)"},
+    {"id": "1500_1750", "label": "1500–1750 (Early Modern)"},
+    {"id": "1750_1900", "label": "1750–1900 (18th–19th c.)"},
+    {"id": "1900_present", "label": "1900–Present (20th–21st c.)"},
+)
+WORLD_ERA_MEDIA = (
+    {"id": "handwriting", "label": "Handwriting"},
+    {"id": "print", "label": "Print"},
+    {"id": "newspaper", "label": "Newspapers"},
+    {"id": "typescript", "label": "Typescripts"},
+    {"id": "ledger_form", "label": "Ledgers & Forms"},
+)
+WORLD_ERA_CORPORA = ("frozen_895", "extension")
+WORLD_ERA_REGION_IDS = frozenset(r["id"] for r in WORLD_ERA_REGIONS)
+WORLD_ERA_ERA_IDS = frozenset(e["id"] for e in WORLD_ERA_ERAS)
+WORLD_ERA_MEDIUM_IDS = frozenset(m["id"] for m in WORLD_ERA_MEDIA)
+
+
 def validate_world_era_provenance(doc):
     if not isinstance(doc, dict) or set(doc) != {"schema_version", "policy", "strata"}:
         raise ValueError("world_era_provenance.json must have only schema_version, policy and strata at the top level")
+    if doc["schema_version"] != 2:
+        raise ValueError(f"world_era_provenance.json schema_version must be 2, got {doc['schema_version']!r}")
     strata = doc["strata"]
     if not isinstance(strata, dict):
         raise ValueError("world_era_provenance.json must contain a 'strata' object")
+    required_keys = {
+        "lon", "lat", "place", "precision", "basis",
+        "region", "era", "period_detail", "script", "languages", "kind", "corpus", "note",
+        "countries", "medium",
+    }
+    optional_keys = {"geonames_id"}
     for sid, entry in strata.items():
         if not isinstance(entry, dict):
             raise ValueError(f"world_era provenance {sid}: expected an object")
+        missing_keys = required_keys - set(entry)
+        if missing_keys:
+            raise ValueError(f"world_era provenance {sid}: missing keys {', '.join(sorted(missing_keys))}")
+        extra_keys = set(entry) - required_keys - optional_keys
+        if extra_keys:
+            raise ValueError(f"world_era provenance {sid}: unknown keys {', '.join(sorted(extra_keys))}")
         for field, low, high in (("lon", -180, 180), ("lat", -60, 85)):
             value = entry.get(field)
             if type(value) not in (int, float) or not low <= value <= high:
@@ -531,6 +584,25 @@ def validate_world_era_provenance(doc):
                 raise ValueError(f"world_era provenance {sid}: missing {field}")
             if PRIVATE_TEXT.search(value) or WAVE_TAG.search(value) or sanitize_text(value) != value:
                 raise ValueError(f"world_era provenance {sid}: {field} is not public-safe")
+        if entry.get("region") not in WORLD_ERA_REGION_IDS:
+            raise ValueError(f"world_era stratum {sid}: unknown region ID {entry.get('region')!r}")
+        if entry.get("era") not in WORLD_ERA_ERA_IDS:
+            raise ValueError(f"world_era stratum {sid}: unknown era ID {entry.get('era')!r}")
+        if entry.get("medium") not in WORLD_ERA_MEDIUM_IDS:
+            raise ValueError(f"world_era stratum {sid}: unknown medium ID {entry.get('medium')!r}")
+        if entry.get("corpus") not in WORLD_ERA_CORPORA:
+            raise ValueError(f"world_era stratum {sid}: unknown corpus {entry.get('corpus')!r}")
+        for field in ("period_detail", "script", "languages", "kind"):
+            value = entry.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"world_era stratum {sid}: missing {field}")
+        if not isinstance(entry.get("note"), str):
+            raise ValueError(f"world_era stratum {sid}: note must be a string")
+        countries = entry.get("countries")
+        if not isinstance(countries, list) or not countries or any(
+            not isinstance(code, str) or not re.fullmatch(r"[A-Z]{2}", code) for code in countries
+        ):
+            raise ValueError(f"world_era stratum {sid}: missing or invalid country codes")
     return strata
 
 

@@ -1,5 +1,6 @@
 """Keep the public world-era map tied to an auditable, export-safe registry."""
 
+import copy
 import json
 from pathlib import Path
 import sys
@@ -14,6 +15,12 @@ import public_export
 PANEL = HERE / "data" / "panel-data.json"
 REGISTRY = HERE / "data" / "world_era_provenance.json"
 PRECISIONS = {"provenance", "regional_anchor", "planned_anchor"}
+REQUIRED_ENTRY_KEYS = {
+    "lon", "lat", "place", "precision", "basis",
+    "region", "era", "period_detail", "script", "languages", "kind", "corpus", "note",
+    "countries", "medium",
+}
+OPTIONAL_ENTRY_KEYS = {"geonames_id"}
 
 
 class WorldEraProvenance(unittest.TestCase):
@@ -42,8 +49,12 @@ class WorldEraProvenance(unittest.TestCase):
             {"schema_version", "policy", "strata"},
             "stratum entries must live under 'strata', not at the top level of world_era_provenance.json",
         )
+        self.assertEqual(self.registry_doc["schema_version"], 2)
+        public_export.validate_world_era_provenance(self.registry_doc)
         for sid, entry in self.registry.items():
             with self.subTest(stratum=sid):
+                self.assertEqual(REQUIRED_ENTRY_KEYS - set(entry), set())
+                self.assertEqual(set(entry) - REQUIRED_ENTRY_KEYS - OPTIONAL_ENTRY_KEYS, set())
                 self.assertIsInstance(entry.get("lon"), (int, float))
                 self.assertNotIsInstance(entry.get("lon"), bool)
                 self.assertGreaterEqual(entry["lon"], -180)
@@ -55,12 +66,54 @@ class WorldEraProvenance(unittest.TestCase):
                 self.assertTrue(isinstance(entry.get("place"), str) and entry["place"].strip())
                 self.assertIn(entry.get("precision"), PRECISIONS)
                 self.assertTrue(isinstance(entry.get("basis"), str) and entry["basis"].strip())
+                self.assertIn(entry.get("region"), public_export.WORLD_ERA_REGION_IDS)
+                self.assertIn(entry.get("era"), public_export.WORLD_ERA_ERA_IDS)
+                self.assertIn(entry.get("medium"), public_export.WORLD_ERA_MEDIUM_IDS)
+                self.assertIn(entry.get("corpus"), public_export.WORLD_ERA_CORPORA)
+                for field in ("period_detail", "script", "languages", "kind"):
+                    self.assertTrue(isinstance(entry.get(field), str) and entry[field].strip())
+                self.assertIsInstance(entry.get("note"), str)
+                countries = entry.get("countries")
+                self.assertTrue(isinstance(countries, list) and countries)
+                for code in countries:
+                    self.assertRegex(code, r"^[A-Z]{2}$")
                 for field in ("place", "basis"):
                     value = entry[field]
                     self.assertIsNone(public_export.WAVE_TAG.search(value), f"{sid} {field} contains a wave tag")
                     self.assertIsNone(public_export.PRIVATE_TEXT.search(value), f"{sid} {field} contains private text")
                     self.assertEqual(public_export.sanitize_text(value), value,
                                      f"{sid} {field} would be changed by public export sanitization")
+
+    def test_validator_rejects_invalid_enums_and_schema(self):
+        for field, bad_value in (
+            ("region", "unknown_region"),
+            ("era", "pre_1500"),
+            ("medium", "stone"),
+            ("corpus", "other"),
+            ("countries", ["usa"]),
+            ("countries", []),
+            ("period_detail", ""),
+            ("note", None),
+        ):
+            with self.subTest(field=field, bad_value=bad_value):
+                doc = copy.deepcopy(self.registry_doc)
+                first_sid = next(iter(doc["strata"]))
+                doc["strata"][first_sid][field] = bad_value
+                with self.assertRaises(ValueError):
+                    public_export.validate_world_era_provenance(doc)
+        bad_schema = copy.deepcopy(self.registry_doc)
+        bad_schema["schema_version"] = 1
+        with self.assertRaises(ValueError):
+            public_export.validate_world_era_provenance(bad_schema)
+        missing_key = copy.deepcopy(self.registry_doc)
+        first_sid = next(iter(missing_key["strata"]))
+        del missing_key["strata"][first_sid]["medium"]
+        with self.assertRaises(ValueError):
+            public_export.validate_world_era_provenance(missing_key)
+        extra_key = copy.deepcopy(self.registry_doc)
+        extra_key["strata"][first_sid]["unexpected"] = True
+        with self.assertRaises(ValueError):
+            public_export.validate_world_era_provenance(extra_key)
 
     def test_captured_strata_cannot_use_planned_anchors(self):
         for item in self.world_era.get("items", []):

@@ -312,18 +312,27 @@ class ScratchRepoTests(unittest.TestCase):
         original_template = (self.root / template_path).read_text()
         original_manifest = (self.root / rg.BASE_MANIFEST).read_text()
         registry = json.loads(original_registry)
+
+        def mutate_stratum(sid, **updates):
+            doc = json.loads(original_registry)
+            doc["strata"][sid].update(updates)
+            return json.dumps(doc)
+
+        def delete_field(sid, field):
+            doc = json.loads(original_registry)
+            del doc["strata"][sid][field]
+            return json.dumps(doc)
+
         malformed = (
-            (build_path, original_build.replace('"L84": ("west_europe_americas", "1000_1500"',
-                                                '"L84": ("west_europe_americas", "pre_1500"'), "unknown era ID"),
-            (build_path, original_build.replace('"L84": ("west_europe_americas"', '"L84": ("southern_europe"'),
-             "unknown region ID"),
-            (build_path, original_build.replace('"L84": "handwriting"', '"L84": "manuscript"'), "unknown medium ID"),
-            (build_path, original_build.replace('"L1": "handwriting", ', ""), "L1: missing medium"),
-            (build_path, original_build.replace('"L84": ["GB"]', '"L84": []'), "L84: missing or invalid country codes"),
+            (registry_path, mutate_stratum("L84", era="pre_1500"), "unknown era ID"),
+            (registry_path, mutate_stratum("L84", region="southern_europe"), "unknown region ID"),
+            (registry_path, mutate_stratum("L84", medium="manuscript"), "unknown medium ID"),
+            (registry_path, delete_field("L1", "medium"), "L1: missing keys medium"),
+            (registry_path, mutate_stratum("L84", countries=[]), "L84: missing or invalid country codes"),
             (registry_path, json.dumps({**registry, "L0": {}}), "at the top level"),
             (registry_path, json.dumps({**registry, "strata": {
                 sid: entry for sid, entry in registry["strata"].items() if sid != "L84"
-            }}), "provenance missing strata: L84"),
+            }}), "metadata missing active strata: L84"),
             (registry_path, original_registry.replace('"London, United Kingdom"', '"W52.private"'), "not public-safe"),
             (template_path, original_template.replace('return shortBase + suffix;', 'return shortBase;'),
              "malformed world map date tags"),
