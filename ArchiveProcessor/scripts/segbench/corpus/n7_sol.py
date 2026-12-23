@@ -37,6 +37,17 @@ KIND: printed
 TABLE: no
 TEXT:
 <the transcription>"""
+N156_PROMPT = """This is one page of a handwritten Latin scholarly notebook.
+Transcribe the text in order. Keep original spelling, accents, punctuation and abbreviations.
+Include words added between the lines where they belong.
+Omit crossed-out text, page and folio numbers and catchwords.
+Keep line breaks. Use [illegible] for unreadable text. Do not translate or expand.
+
+Answer in exactly this form:
+KIND: handwritten
+TABLE: no
+TEXT:
+<the transcription>"""
 N10_PROMPT = """Transcribe the main text of this historical Urdu page in Nastaliq.
 Read from right to left, proceeding down the page. Include headings and section numbers
 inside the main text and any printed form headings in right-to-left order. Omit running
@@ -398,7 +409,7 @@ PROMPTS = {'E1': E1_PROMPT, 'E2': E2_PROMPT, 'L14': L14_PROMPT,
            'N29': N29_PROMPT, 'N30': N30_PROMPT,
            'N31': N31_PROMPT, 'N32': N32_PROMPT, 'N33': N33_PROMPT, 'N34': N34_PROMPT,
            'N35': N35_PROMPT, 'N36': N36_PROMPT, 'N37': N37_PROMPT, 'N38': N38_PROMPT,
-           'N39': N39_PROMPT, 'N40': N40_PROMPT, 'N45': N45_PROMPT}
+           'N39': N39_PROMPT, 'N40': N40_PROMPT, 'N45': N45_PROMPT, 'N156': N156_PROMPT}
 SETTINGS = {'E1': 'Early modern English main text prompt, low effort',
             'E2': 'English letterpress notices and reports prompt, low effort',
             'L14': 'Historical Hawaiian body text prompt, low effort',
@@ -427,7 +438,8 @@ SETTINGS = {'E1': 'Early modern English main text prompt, low effort',
             'N38': 'Sinhala legislative page prompt, low effort',
             'N39': 'Historical Tagalog civic history prompt, low effort',
             'N40': 'Maghrebi Arabic main column prompt, low effort',
-            'N45': 'Wolof Ajami manuscript prompt, low effort'}
+            'N45': 'Wolof Ajami manuscript prompt, low effort',
+            'N156': 'Handwritten Latin notebook prompt, low effort'}
 ETHIOPIC_PUNCTUATION = re.compile(r'[\u1360-\u1368]+')
 ETHIOPIC_LINE_WRAP = re.compile(r'(?<=[\u1200-\u135a])[^\S\n]*\n[^\S\n]*(?=[\u1200-\u135a])')
 

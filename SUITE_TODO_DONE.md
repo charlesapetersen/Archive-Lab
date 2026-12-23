@@ -25635,3 +25635,7 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-oceania-pacific (standing slice) froze L126, ten pages of 1903 Gamilaraay grammar and wordlists with 21,286 reference characters. The Tier 2 ANU edition, training-overlap audit and restoration from both private backups are documented. Reader scoring is pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-l126-gamilaraay.md).
   <!-- /W52.bench-expand-strata-oceania-pacific-l126 -->
+
+### W52.bench-expand-depth slice, 2026-12-23: N156 neo-Latin holograph · §Archive Processor
+- Froze and scored 20 pages of Newton's MS Add. 4003 (Sol low 99.47% NES; recall of the online text not ruled out). Listed L123, N153 and N116 in their coverage slots. The standing item stays open. Note: `execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-n156-newton.md`.
+  <!-- /W52.bench-expand-depth-20261223-n156-newton -->
