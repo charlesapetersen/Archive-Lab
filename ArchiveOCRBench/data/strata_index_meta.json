@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 252,
+    "strata_total": 253,
     "tier1_strata": 211,
-    "clusters_total": 902,
-    "pages_total": 7594,
+    "clusters_total": 903,
+    "pages_total": 7607,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -48,19 +48,19 @@
       "4_historical_handwriting_cursive": 119,
       "5_pre_modern_paleography": 76,
       "6_underrepresented_languages_scripts": 381,
-      "excluded_atlas_only": 110,
+      "excluded_atlas_only": 111,
       "unmapped_pending_audit": 65
     },
     "by_eligibility_clusters": {
       "eligible": 718,
-      "excluded": 110,
+      "excluded": 111,
       "pending": 74
     },
     "by_convention_flags_status": {
-      "pending_audit": 902
+      "pending_audit": 903
     },
     "by_difficulty_rating": {
-      "pending": 902
+      "pending": 903
     }
   },
   "strata": {
@@ -1974,6 +1974,15 @@
         "N148:tb-69",
         "N148:tb-74",
         "N148:tb-77"
+      ]
+    },
+    "N149": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N149:slub-sorbian-institute-jordan-1891"
       ]
     },
     "N15": {
@@ -19204,6 +19213,37 @@
       "unmapped_language_scripts": [
         "Old Turkic|Orkh"
       ]
+    },
+    "N149:slub-sorbian-institute-jordan-1891": {
+      "source_cluster_id": "N149:slub-sorbian-institute-jordan-1891",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N149",
+      "gt_tier": "Tier 2",
+      "page_count": 13,
+      "script_family": "Latn",
+      "lang_script_family": "dsb_Latn",
+      "fineweb2_pairs": [
+        "dsb_Latn"
+      ],
+      "fineweb2_below_100m": true
     },
     "N15:ajami-htr-infiraji-4": {
       "source_cluster_id": "N15:ajami-htr-infiraji-4",
