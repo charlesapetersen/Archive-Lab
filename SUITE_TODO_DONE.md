@@ -25460,3 +25460,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-oceania-pacific-palau-cheke-holo -->
 - 2026-12-23 · **W52.bench-expand-strata-ancient** (standing slice) froze nothing. P.QI III Old Nubian has no extractable Unicode reference, so that lead and three downloaded leads whose slots are already held were dropped. Registered the earlier N105, N125 and N130 freezes in the coverage plan. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-old-nubian.md). $0.
   <!-- /W52.bench-expand-strata-ancient-old-nubian -->
+
+- 2026-12-23 · W52.bench-expand-strata-americas-oceania (standing, checkpoint): nothing frozen; screened the Vienna Yucatec *Bocabulario* (facsimile present, no admissible page-bounded reference) and several Indigenous-language Wikisource leads. · §Archive Processor
+  <!-- /W52.bench-expand-strata-americas-oceania-20261223-acuna -->
