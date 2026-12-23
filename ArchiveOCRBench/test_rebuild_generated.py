@@ -1,5 +1,7 @@
 """Tests for rebuild_generated.py: the generated-output list, the pre-commit guard and --discard."""
+import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -138,6 +140,9 @@ class ScratchRepoTests(unittest.TestCase):
         self.parent.mkdir()
 
     FAKE_BUILD = (
+        "import sys\n"
+        "if sys.argv[1:] == ['--validate']:\n"
+        "    sys.exit(0)\n"
         "from pathlib import Path\n"
         "h = Path(__file__).resolve().parent\n"
         f"for p in {list(rg.GENERATED_FILES)!r}:\n"
@@ -221,7 +226,6 @@ class ScratchRepoTests(unittest.TestCase):
         self.assertEqual(hook.read_text(), "#!/bin/sh\nexit 0\n")
 
     def test_gt_guard_refuses_unpinned_script_and_wrong_digest(self):
-        import json
         from hashlib import sha256
 
         run(self.root, *self.script, "--install", env=self.env)
@@ -280,6 +284,94 @@ class ScratchRepoTests(unittest.TestCase):
         (corpus / "gt_review.json").write_text(json.dumps(review, indent=2) + "\n")
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "valid corpus commit")
+
+    def test_installed_hook_validates_staged_map_inputs(self):
+        registry_path = "ArchiveOCRBench/data/world_era_provenance.json"
+        template_path = "ArchiveOCRBench/public/global-template.html"
+        build_path = "ArchiveOCRBench/build.py"
+        paths = [
+            build_path, registry_path, template_path, "ArchiveOCRBench/in_domain.py",
+            "ArchiveOCRBench/public_export.py", rg.BASE_MANIFEST, rg.EXT_MANIFEST, rg.GT_REVIEW,
+            *(str(p.relative_to(HERE.parent)) for p in (HERE / "public" / "vendor").iterdir() if p.is_file()),
+            *(rg.CORPUS_DIR + name for name in ("bench_progress.py", "common.py", "extension_manifest.py",
+                                               "gt_integrity.py")),
+        ]
+        for path in paths:
+            target = self.root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(HERE.parent / path, target)
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "fixture")
+        run(self.root, *self.script, "--install", env=self.env)
+
+        original_build = (self.root / build_path).read_text()
+        original_registry = (self.root / registry_path).read_text()
+        original_template = (self.root / template_path).read_text()
+        original_manifest = (self.root / rg.BASE_MANIFEST).read_text()
+        registry = json.loads(original_registry)
+        malformed = (
+            (build_path, original_build.replace('"L84": ("west_europe_americas", "1000_1500"',
+                                                '"L84": ("west_europe_americas", "pre_1500"'), "unknown era ID"),
+            (build_path, original_build.replace('"L84": ("west_europe_americas"', '"L84": ("southern_europe"'),
+             "unknown region ID"),
+            (build_path, original_build.replace('"L84": "handwriting"', '"L84": "manuscript"'), "unknown medium ID"),
+            (build_path, original_build.replace('"L1": "handwriting", ', ""), "L1: missing medium"),
+            (build_path, original_build.replace('"L84": ["GB"]', '"L84": []'), "L84: missing or invalid country codes"),
+            (registry_path, json.dumps({**registry, "L0": {}}), "at the top level"),
+            (registry_path, json.dumps({**registry, "strata": {
+                sid: entry for sid, entry in registry["strata"].items() if sid != "L84"
+            }}), "provenance missing strata: L84"),
+            (registry_path, original_registry.replace('"London, United Kingdom"', '"W52.private"'), "not public-safe"),
+            (template_path, original_template.replace('return shortBase + suffix;', 'return shortBase;'),
+             "malformed world map date tags"),
+        )
+        for path, invalid, diagnostic in malformed:
+            with self.subTest(diagnostic=diagnostic):
+                target = self.root / path
+                original = target.read_text()
+                self.assertNotEqual(invalid, original)
+                target.write_text(invalid)
+                self.git("add", "--", path)
+                target.write_text(original)  # An unstaged correction must not hide the staged error.
+                rejected = self.git("commit", "-q", "-m", "invalid staged benchmark", check=False)
+                self.assertNotEqual(rejected.returncode, 0)
+                self.assertIn(diagnostic, rejected.stderr)
+                self.git("add", "--", path)
+
+        # The baseline manifest is an input even when only the extension manifest or review triggers the hook.
+        unknown = original_manifest.replace('"stratum":"L1"', '"stratum":"L999"')
+        if unknown == original_manifest:
+            unknown = original_manifest.replace('"stratum": "L1"', '"stratum": "L999"')
+        self.assertNotEqual(unknown, original_manifest)
+        baseline = self.root / rg.BASE_MANIFEST
+        baseline.write_text(unknown)
+        self.git("commit", "-q", "-am", "unrelated baseline-only commit")
+        for path in (rg.EXT_MANIFEST, rg.GT_REVIEW):
+            with self.subTest(trigger=path):
+                target = self.root / path
+                original = target.read_text()
+                target.write_text(original + "\n")
+                self.git("add", "--", path)
+                rejected = self.git("commit", "-q", "-m", "trigger map validation", check=False)
+                self.assertNotEqual(rejected.returncode, 0)
+                self.assertIn("metadata missing active strata: L999", rejected.stderr)
+                target.write_text(original)
+                self.git("add", "--", path)
+
+        # In a path-limited commit Git supplies a separate index. Leave an invalid template
+        # staged in the main index and commit only the corrected baseline and valid build edit.
+        (self.root / template_path).write_text("# invalid unstaged template for path-limited commit\n")
+        self.git("add", "--", template_path)
+        baseline.write_text(original_manifest)
+        (self.root / build_path).write_text(original_build + "\n# harmless edit\n")
+        self.git("commit", "-q", "-m", "correct inputs in partial commit", "--", rg.BASE_MANIFEST, build_path)
+        self.assertEqual(self.git("diff", "--cached", "--name-only").stdout.split(), [template_path])
+
+        (self.root / template_path).write_text(original_template)
+        before = {p: p.stat().st_mtime_ns for p in self.root.rglob("*") if p.is_file()}
+        run(self.root, sys.executable, build_path, "--validate", env=self.env)
+        after = {p: p.stat().st_mtime_ns for p in self.root.rglob("*") if p.is_file()}
+        self.assertEqual(before, after)
 
 
 if __name__ == "__main__":

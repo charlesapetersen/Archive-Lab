@@ -14,7 +14,10 @@ the Vision OCR lab's handwriting figures in data/vision-ocr-handwriting.json, an
 
 Run from anywhere:  python3 ArchiveOCRBench/build.py
 Add --check to fail instead of writing when either output is out of date.
+Use --validate to check map inputs and public export without reading generated outputs or writing files.
 """
+from __future__ import annotations
+
 import copy
 import csv
 import hashlib
@@ -31,7 +34,9 @@ from collections import Counter, defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-import difficulty
+if __name__ == "__main__" and sys.argv[1:] == ["--validate"]:
+    sys.dont_write_bytecode = True
+
 import in_domain
 import public_export
 
@@ -1081,6 +1086,8 @@ def _bootstrap_cache_key(d, rounds, seed):
 
 
 def _difficulty_cache_key(prices, names, app_routes, fitted):
+    import difficulty
+
     payload = {
         "v": BASELINE_CACHE_VERSION,
         "py": [sys.version_info.major, sys.version_info.minor],
@@ -1101,6 +1108,8 @@ def _difficulty_cache_key(prices, names, app_routes, fitted):
 
 
 def cached_difficulty_analyse(prices, names, app_routes, fitted=None, cache=None):
+    import difficulty
+
     own_cache = cache is None
     if own_cache:
         cache = _BaselineCache(baseline_cache_path())
@@ -2500,7 +2509,7 @@ def build_world_era_samples(world_era):
     return outputs, image_outputs
 
 
-def build_world_era(built: dict) -> dict:
+def build_world_era(built: dict, *, include_scores=True) -> dict:
     """W52.bench-world-era-pane: organize the frozen 895 and captured extension strata
     by world region/script and historical era, pairing best cloud/frontier vs. best local/open-weight
     performance from the same panel-data sources."""
@@ -2836,7 +2845,7 @@ def build_world_era(built: dict) -> dict:
     wave_hydrogen_keys: set[tuple[str, str]] = set()
     wave_hydrogen_best: dict[tuple[str, str], tuple[int, int, tuple]] = {}
     ext_file_rows: list[tuple[Path, dict]] = []
-    for path in sorted(PUBLIC.glob("ext-*.json")):
+    for path in sorted(PUBLIC.glob("ext-*.json")) if include_scores else ():
         for row in json.loads(path.read_text()).get("rows") or []:
             if row.get("eligibility") == "recall-diagnostic":
                 continue
@@ -2901,7 +2910,7 @@ def build_world_era(built: dict) -> dict:
         (PUBLIC / "open-sweep-20261019-pages.csv", "local"),
         (PUBLIC / "farmshare-pages.csv", "local"),
     )
-    for score_path, panel_kind in score_files:
+    for score_path, panel_kind in score_files if include_scores else ():
         if not score_path.exists():
             continue
         with score_path.open(newline="") as fh:
@@ -3172,9 +3181,7 @@ def build_world_era(built: dict) -> dict:
         provenance_doc = json.loads(WORLD_ERA_PROVENANCE.read_text())
     except (OSError, json.JSONDecodeError) as exc:
         raise SystemExit(f"cannot load world-era provenance registry {WORLD_ERA_PROVENANCE}: {exc}") from exc
-    provenance = provenance_doc.get("strata")
-    if not isinstance(provenance, dict):
-        raise SystemExit("world_era_provenance.json must contain a 'strata' object")
+    provenance = public_export.validate_world_era_provenance(provenance_doc)
     catalogue_ids = set(catalogue)
     registry_ids = set(provenance)
     missing = sorted(catalogue_ids - registry_ids)
@@ -3238,10 +3245,30 @@ def build_world_era(built: dict) -> dict:
     }
 
     frozen_strata = pub.get("strata") or {}
+    active_parents = {sid for sid, row in frozen_strata.items() if row["pages"] > 0}
+    active_parents.update(row["stratum"] for row in pub.get("extension_coverage", []) if row["pages"] > 0)
+    split_parents = set(WORLD_ERA_SPLIT_PARENTS.values())
+    active = (active_parents - split_parents) | {
+        sid for sid, parent in WORLD_ERA_SPLIT_PARENTS.items() if parent in active_parents
+    }
+    missing = sorted(active - catalogue_ids)
+    if missing:
+        raise ValueError("world_era metadata missing active strata: " + ", ".join(missing))
+    for sid, (region, era, *_fields) in catalogue.items():
+        if region not in region_labels:
+            raise ValueError(f"world_era stratum {sid}: unknown region ID {region!r}")
+        if era not in era_labels:
+            raise ValueError(f"world_era stratum {sid}: unknown era ID {era!r}")
+    for sid, medium in stratum_medium.items():
+        if medium not in medium_labels:
+            raise ValueError(f"world_era stratum {sid}: unknown medium ID {medium!r}")
+
     split_counts = Counter(world_era_split_id(row) for row in manifest_pages.values())
     items = []
     gt_strata = gt_integrity.review_record().get("strata", {})
     for sid, (region, era, period_detail, script, languages, kind, corpus, note) in catalogue.items():
+        if sid not in active:
+            continue
         if sid in WORLD_ERA_SPLIT_PAGES:
             pages = WORLD_ERA_SPLIT_PAGES[sid]
         elif sid in WORLD_ERA_SPLIT_PARENTS:
@@ -3254,7 +3281,19 @@ def build_world_era(built: dict) -> dict:
         else:
             continue
         if pages == 0:
-            continue
+            raise ValueError(f"world_era active stratum {sid} has no mapped pages")
+        for field, value in (("period_detail", period_detail), ("script", script),
+                             ("languages", languages), ("kind", kind)):
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"world_era stratum {sid}: missing {field}")
+        countries = stratum_countries.get(sid)
+        if not isinstance(countries, list) or not countries or any(
+            not isinstance(code, str) or not re.fullmatch(r"[A-Z]{2}", code) for code in countries
+        ):
+            raise ValueError(f"world_era stratum {sid}: missing or invalid country codes")
+        if sid not in stratum_medium:
+            raise ValueError(f"world_era stratum {sid}: missing medium")
+        medium = stratum_medium[sid]
 
         parent = WORLD_ERA_SPLIT_PARENTS.get(sid)
         inherited_scope = "parent_stratum" if parent else "stratum"
@@ -3348,11 +3387,6 @@ def build_world_era(built: dict) -> dict:
             "Tier 2" if gt_origin == "external-human-unreviewed"
             else ("Tier 1" if gt_origin == "external-human-verified" else None)
         )
-        if corpus == "extension":
-            if not stratum_countries.get(sid):
-                raise SystemExit(f"world_era extension stratum {sid} is missing from stratum_countries")
-            if sid not in stratum_medium:
-                raise SystemExit(f"world_era extension stratum {sid} is missing from stratum_medium")
         items.append({
             "id": sid,
             "corpus": corpus,
@@ -3367,10 +3401,10 @@ def build_world_era(built: dict) -> dict:
             "script": script,
             "languages": languages,
             "kind": kind,
-            "medium": stratum_medium.get(sid, "print"),
-            "medium_label": medium_labels[stratum_medium.get(sid, "print")],
+            "medium": medium,
+            "medium_label": medium_labels[medium],
             "pages": pages,
-            "countries": stratum_countries.get(sid, []),
+            "countries": countries,
             "place": place,
             "place_precision": precision,
             "place_basis": locus["basis"],
@@ -3669,7 +3703,39 @@ def build_coverage_progress(built: dict) -> dict:
     return raw
 
 
+def validate():
+    """Check the frozen map and its public projection directly from source inputs."""
+    def read_manifest(name):
+        with (PUBLIC / name).open(encoding="utf-8") as source:
+            return [json.loads(line) for line in source if line.strip()]
+
+    baseline = read_manifest("manifest.jsonl")
+    if not baseline:
+        raise ValueError("manifest.jsonl has no frozen baseline pages")
+    extension = read_manifest(extension_manifest.NAME)
+    extension_manifest.validate(extension, baseline, complete=True)
+    public = {
+        "strata": {sid: {"pages": pages} for sid, pages in Counter(row["stratum"] for row in baseline).items()},
+        "extension_coverage": extension_manifest.coverage(extension),
+    }
+    world_era = public_export.export_world_era(build_world_era({"public": public}, include_scores=False))
+    template = PUBLIC_GLOBAL_TEMPLATE.read_text()
+    public_export.render_public_page(template, {"public_corpus": {"world_era": world_era}})
+    public_export.validate_map_date_tags(template, world_era["items"], world_era["eras"])
+    print(f"validated world-era metadata and public map for {len(world_era['items'])} strata")
+
+
 def main():
+    if "--validate" in sys.argv[1:]:
+        if sys.argv[1:] != ["--validate"]:
+            sys.exit("usage: build.py --validate (run by itself)")
+        try:
+            validate()
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            sys.exit(f"ArchiveOCRBench validation failed: {exc}")
+        return
+    import difficulty
+
     check = "--check" in sys.argv[1:]
     inputs = json.loads(INPUTS.read_text())
     names = inputs["routes"]

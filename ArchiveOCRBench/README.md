@@ -391,8 +391,8 @@ records the six-page smoke, a 30-page comparison across six strata, and the Dece
 
 | Path | What it is |
 |---|---|
-| `build.py` | Builds both pages, panel data, and the difficulty report from committed results. `--check` verifies all four outputs. |
-| `rebuild_generated.py` | Commits the generated outputs on their own, rebuilt from origin/main, and installs the pre-commit guard against mixing them with sources (see Rebuilding). `test_rebuild_generated.py` covers it. |
+| `build.py` | Builds the pages, panel data, and the difficulty report. `--check` compares generated outputs. `--validate` checks the map inputs and public export in memory. |
+| `rebuild_generated.py` | Rebuilds and commits generated outputs on their own. Its pre-commit hook validates staged benchmark inputs and enforces the separate commits. |
 | `data/inputs.json` | The figures the panel reports do not hold, each with its source: route display names, the API price for Claude Sonnet 5.5 (input tokens counted, output from the subscription run), which routes have a batch price, and the names and machines of the routes on our own hardware (`own_hardware`). |
 | `data/in_domain_candidates.json` | Readers trained on material like a stratum's, kept apart from every ranking (W52.bench-indomain-candidate-recs). Each entry gives the material, scripts, languages, years, licence terms, the strata that are exposed or unaudited for that model, and any check on separate pages. `transfer-verified`: every clean check scored at least 50% NES and came within 5 points of the best other local reader. `unverified-transfer`: no clean check yet. `did-not-hold-up`: a clean check failed a mark. |
 | `in_domain.py` | Checks that ledger against the results (`build.py` stops on a wrong figure, or a check on an exposed stratum) and makes its two views: the public page's, which links a sealed stratum only by the script, language, medium and dates the map already shows, never by what a reader saw, and the Processor's, which `settings_routes.py` puts in `settings-routes-app.json`. `test_in_domain.py` covers it. After a new transfer check, edit the ledger, then run `settings_routes.py` and `build.py`. |
@@ -586,9 +586,16 @@ publishes through `agent-workflow publish-main`. If main moves first, it drops i
 the new main, so it never merges a generated file; any other refusal stops it. It does nothing when the outputs
 already match, `--dry-run` lists what would change, and it refuses to run without the public-sample cache in
 `~/Library/Caches/ArchiveSuiteRehearsal/bench-corpus/routes/`, since the build would otherwise drop the samples. A
-pre-commit guard (`rebuild_generated.py --install`, also installed by every rebuild) refuses any commit that mixes
-generated outputs with other files, an amend included; finishing a merge, cherry-pick, revert or rebase is exempt. Between a source commit and its rebuild, `build.py --check` reports the outputs
-stale; that window is normally a minute, and the next rebuild by anyone closes it.
+pre-commit guard (`rebuild_generated.py --install`, also installed by every rebuild) refuses commits that mix
+generated outputs with other files, including amends. Finishing a merge, cherry-pick, revert or rebase retains
+the exemption from this split-commit rule.
+
+Run `python3 ArchiveOCRBench/build.py --validate` to check map metadata, provenance, public export, and date
+labels before staging. It needs Node.js or macOS JavaScriptCore to exercise the template's date formatter.
+The hook runs the same validation on Git's staged snapshot whenever a commit touches `ArchiveOCRBench/`,
+`manifest-ext-v1.jsonl`, or `gt_review.json`. Fix validation errors and stage the corrected inputs. The
+validator reads the manifests and source templates and leaves generated files and caches alone.
+`build.py --check` compares the built outputs and reports them as stale until the separate rebuild lands.
 
 Open [the public preview](public/index.html) directly in a browser to review it offline. It embeds its
 aggregate data, Chart.js 4.4.1, and Latin font subsets of Bitter, Source Sans 3, and JetBrains Mono.

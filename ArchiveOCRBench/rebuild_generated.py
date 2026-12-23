@@ -14,8 +14,8 @@ and builds again from the new main, so two workers cannot conflict on the output
   python3 ArchiveOCRBench/rebuild_generated.py --discard    put the generated files back to HEAD (before staging)
   python3 ArchiveOCRBench/rebuild_generated.py --list       print the generated paths
   python3 ArchiveOCRBench/rebuild_generated.py --install    install the pre-commit guard in this repository
-  python3 ArchiveOCRBench/rebuild_generated.py --guard      the pre-commit check: refuse a commit that mixes
-                                                            generated outputs with anything else
+  python3 ArchiveOCRBench/rebuild_generated.py --guard      check staged bench inputs and refuse commits that
+                                                            mix generated outputs with anything else
 
 The rebuild runs in a throwaway detached worktree of origin/main, so nothing in the caller's worktree (uncommitted
 results, untracked files) can reach the published outputs, and the caller's worktree is never touched.
@@ -113,16 +113,15 @@ def amending():
 
 def staged_paths():
     env = dict(os.environ)
-    def g(*args):
-        return subprocess.run(["git", *args], capture_output=True, text=True, env=env)
-    base = None
-    if amending() and g("rev-parse", "--verify", "-q", "HEAD^").returncode == 0:
-        base = "HEAD^"  # an amend replaces HEAD, so the new commit's changes are measured from its parent
-    elif g("rev-parse", "--verify", "-q", "HEAD").returncode == 0:
-        base = "HEAD"
-    else:
-        base = g("hash-object", "-t", "tree", "/dev/null").stdout.strip()
-    out = g("diff", "--cached", "--no-renames", "--name-only", "-z", base).stdout
+
+    def g(*args, check=False):
+        return subprocess.run(["git", *args], capture_output=True, text=True, env=env, check=check)
+
+    # An amend replaces HEAD, so measure its changes from its parent (empty for a root commit).
+    base = "HEAD^" if amending() else "HEAD"
+    if g("rev-parse", "--verify", "-q", base).returncode != 0:
+        base = g("hash-object", "-t", "tree", "/dev/null", check=True).stdout.strip()
+    out = g("diff", "--cached", "--no-renames", "--name-only", "-z", base, check=True).stdout
     return [p for p in out.split("\0") if p]
 
 
@@ -285,18 +284,50 @@ def gt_guard_verdict(paths, cwd=None, env=None):
     )
 
 
+def validate_staged_bench():
+    """Run the validator in a temporary checkout of the index, including partial-commit indexes."""
+    corpus_modules = ("bench_progress.py", "common.py", "extension_manifest.py", "gt_integrity.py")
+    inputs = [f"{BENCH}/", BASE_MANIFEST, EXT_MANIFEST, GT_REVIEW,
+              *(CORPUS_DIR + name for name in corpus_modules)]
+    with tempfile.TemporaryDirectory(prefix="ocrbench-validate-") as tmp:
+        entries = subprocess.check_output(["git", "ls-files", "--stage", "-z", "--", *inputs])
+        paths = []
+        for entry in entries.split(b"\0")[:-1]:
+            info, path = entry.split(b"\t", 1)
+            name = os.fsdecode(path)
+            if is_generated(name):
+                continue
+            mode, _, stage = info.split()
+            if mode not in (b"100644", b"100755") or stage != b"0":
+                raise ValueError(f"expected a regular, resolved staged file at {name}")
+            paths.append(path)
+        build = f"{BENCH}/build.py"
+        if os.fsencode(build) not in paths:
+            raise ValueError(f"{build} is missing from the index")
+        subprocess.run(["git", "checkout-index", "--ignore-skip-worktree-bits", "--stdin", "-z",
+                        "--prefix", tmp + os.sep], input=b"\0".join(paths) + b"\0", check=True)
+        return subprocess.run([sys.executable, "-B", build, "--validate"], cwd=tmp,
+                              env=clean_env(), check=False).returncode
+
+
 def cmd_guard():
     gitdir = Path(subprocess.run(["git", "rev-parse", "--git-dir"], capture_output=True, text=True).stdout.strip())
-    if any((gitdir / marker).exists() for marker in IN_PROGRESS):
-        return 0  # finishing a merge, cherry-pick, revert or rebase of commits made before the guard
-    paths = staged_paths()
-    verdict = guard_verdict(paths)
-    if verdict:
-        sys.stderr.write(verdict)
-        return 1
-    gt_verdict = gt_guard_verdict(paths)
-    if gt_verdict:
-        sys.stderr.write(gt_verdict)
+    try:
+        paths = staged_paths()
+        in_progress = any((gitdir / marker).exists() for marker in IN_PROGRESS)
+        if not in_progress and (verdict := guard_verdict(paths)):
+            sys.stderr.write(verdict)
+            return 1
+        if any(p.startswith(f"{BENCH}/") or p in (EXT_MANIFEST, GT_REVIEW) for p in paths):
+            if validate_staged_bench():
+                sys.stderr.write("ArchiveOCRBench: fix the validation errors and stage the corrected files.\n")
+                return 1
+        # Retain the historical exemption for the split-commit and GT checks only.
+        if not in_progress and (verdict := gt_guard_verdict(paths)):
+            sys.stderr.write(verdict)
+            return 1
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        sys.stderr.write(f"ArchiveOCRBench pre-commit validation could not complete: {exc}\n")
         return 1
     return 0
 

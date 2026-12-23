@@ -3,6 +3,8 @@
 import base64
 import json
 import re
+import shutil
+import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -506,6 +508,71 @@ def export_in_domain(public):
         return []
     items = (export_world_era(public.get("world_era")) or {}).get("items", [])
     return in_domain.public_view(ledger, public["strata"], items)
+
+
+def validate_world_era_provenance(doc):
+    if not isinstance(doc, dict) or set(doc) != {"schema_version", "policy", "strata"}:
+        raise ValueError("world_era_provenance.json must have only schema_version, policy and strata at the top level")
+    strata = doc["strata"]
+    if not isinstance(strata, dict):
+        raise ValueError("world_era_provenance.json must contain a 'strata' object")
+    for sid, entry in strata.items():
+        if not isinstance(entry, dict):
+            raise ValueError(f"world_era provenance {sid}: expected an object")
+        for field, low, high in (("lon", -180, 180), ("lat", -60, 85)):
+            value = entry.get(field)
+            if type(value) not in (int, float) or not low <= value <= high:
+                raise ValueError(f"world_era provenance {sid}: invalid {field}")
+        if entry.get("precision") not in ("provenance", "regional_anchor", "planned_anchor"):
+            raise ValueError(f"world_era provenance {sid}: invalid precision")
+        for field in ("place", "basis"):
+            value = entry.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"world_era provenance {sid}: missing {field}")
+            if PRIVATE_TEXT.search(value) or WAVE_TAG.search(value) or sanitize_text(value) != value:
+                raise ValueError(f"world_era provenance {sid}: {field} is not public-safe")
+    return strata
+
+
+def validate_map_date_tags(template, items, eras):
+    """Exercise the template's actual date and tag formatters on the public map data."""
+    match = re.search(r"function weBriefStratumDate[\s\S]*?\n(?=function weShowBriefTooltip)", template)
+    if not match or not all(
+        call in template for call in ("weBriefStratumTag(m.item, true)", "weBriefStratumTag(m.item, false)")
+    ):
+        raise ValueError("global-template.html is missing the world map date tag formatters or their calls")
+    cases = [{key: item[key] for key in ("id", "era", "period_detail", "medium", "languages")} for item in items]
+    cases.extend({"id": f"fallback:{era['id']}", "era": era["id"], "medium": "print", "languages": "Latin"}
+                 for era in eras)
+    node = shutil.which("node")
+    jsc = Path("/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc")
+    if not node and not jsc.is_file():
+        raise ValueError("global-template.html date tag validation requires Node.js or macOS JavaScriptCore")
+    read_input = "require('fs').readFileSync(0, 'utf8')" if node else "readline()"
+    script = match.group(0) + f"\nconst cases = JSON.parse({read_input});\n" + """
+const bad = [];
+let briefer = 0;
+for (const item of cases) {
+  const compact = weBriefStratumDate(item, true);
+  const full = weBriefStratumDate(item, false);
+  if (!compact || !full || compact.length > 11 || full.length > 18 || compact.length > full.length ||
+      !weBriefStratumTag(item, true).endsWith(` (${compact})`) ||
+      !weBriefStratumTag(item, false).endsWith(` (${full})`)) bad.push(item.id);
+  if (compact.length < full.length) briefer++;
+}
+(typeof print === "function" ? print : console.log)(JSON.stringify({bad, briefer}));
+"""
+    try:
+        result = subprocess.run([node or str(jsc), "-e", script], input=json.dumps(cases) + "\n",
+                                capture_output=True, text=True, timeout=10)
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError("global-template.html world map date tag formatters timed out") from exc
+    if result.returncode:
+        raise ValueError("global-template.html world map date tag formatters failed to run")
+    report = json.loads(result.stdout)
+    if report["bad"]:
+        raise ValueError("global-template.html malformed world map date tags for " + ", ".join(report["bad"]))
+    return report["briefer"]
 
 
 def export_world_era(world_era):
