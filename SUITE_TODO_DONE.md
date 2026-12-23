@@ -25658,3 +25658,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-oceania-pacific (standing slice) pinned the 1875 Ridley scan and Giacon’s working edition, mapped a 12-page Yagara candidate to the State Library portal, and checked the Tongan and Western Fijian journal routes. No source cleared the ten-page reference gate. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-ridley-jps.md)
   <!-- /W52.bench-expand-strata-oceania-pacific-ridley-jps -->
+- 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) verified three Neo-Assyrian tablet photograph joins and found seven tablets with the published line and face records needed for a reading-order audit. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-neo-assyrian.md).
+  <!-- /W52.bench-expand-strata-ancient-neo-assyrian -->
