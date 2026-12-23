@@ -25463,3 +25463,4 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-americas-oceania (standing, checkpoint): nothing frozen; screened the Vienna Yucatec *Bocabulario* (facsimile present, no admissible page-bounded reference) and several Indigenous-language Wikisource leads. · §Archive Processor
   <!-- /W52.bench-expand-strata-americas-oceania-20261223-acuna -->
+- 2026-12-23 · W52.bench-expand-depth standing slice L112 · 22 sides of Spanish *letra procesal* (1590–1617), four Toledo city-council documents paired with the municipal archive's published transcriptions. Spanish Tier 1.a reaches 8/10. Reader scores pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l112-toledo-procesal.md).

@@ -30,6 +30,7 @@
     "es_albornoz1573.py": "b66ceb35ce4afcc3c025305c29bd006250f5b6debabc4810a93db0a5e0ce9ad2",
     "es_fuero_de_bejar.py": "98c3c5b3dce75866e5b93277daca4f1465ecd9cbf2b5a80ec5b2211d51e43da3",
     "es_toledo_cortesana.py": "9194221ce17d2a2643b26097589f4e4bc760717ef9a61cff628ac2684cc50652",
+    "es_toledo_procesal.py": "7c3fe22b165259a9e3278cbd979e1038b62ee03c6f7081db65f0a7572b63c70f",
     "extension_manifest.py": "d5f0645a63e7b2c106e1d5c7172785687ecab2491685f3fd8d04a5a7f99b4a84",
     "extract_htr_united.py": "096fea71432701df94be3dee8a71a519f25e4d0e79c7b9af9760963c3f6b02c9",
     "extract_pagexml.py": "0cb279bdce8103005bb6327763be94eb8cab8cf6bb0ed13959064088512f00db",
@@ -259,7 +260,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "aa766b2a9b726ad6b34e9e00c7105807c6ad421b1b1996dfba4d3898689be7f3",
+  "readme_sha256": "11ac0b2654ea3340e7f1895849e84c8c7c5147be22a0758817a2bd8ffa33db5e",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -589,6 +590,14 @@
       "publisher": "Smithsonian Transcription Center (volunteer transcription and review)",
       "review_evidence": "Smithsonian Transcription Center project 8324 export of NAA MS 2797 (Truman Michelson's 1910 Menominee notes and texts). The export PDF (SHA-256 f5a6721d0361461d542d3fe5da701eaac87b810ade1498dfb51dc8ea40ba32d6, current as of 4 August 2026) thanks the digital volunteers who transcribed and reviewed the material. 34 of 77 records pair with their scans by asset identifier; records with queried or editorial readings or no Menominee phonetic letter are skipped. Markup is removed deterministically; no model authored, checked or corrected the text. Scans and references remain private. Exposure cannot be excluded.",
       "sha256": "07d1b3ff736ccecb09b31a6ac75946155b62eca877451d94ec72828a0b07f777",
+      "url_field": "reference_url"
+    },
+    "L112": {
+      "gt_origin": "external-human-verified",
+      "host": "www.toledo.es",
+      "publisher": "Archivo Municipal de Toledo",
+      "review_evidence": "22 manuscript sides from four municipal documents (1590–1617) whose hand the Laminario's document index labels letra procesal. Born-digital edition text paired by document and publisher folio marker with the archive's scans; the Laminario is credited to Mariano García Ruipérez and María del Prado Olivares Sánchez. Both PDFs of each pair are SHA-256 pinned. Folios in other hands or with untranscribed notes are excluded. Each side's opening and closing words were compared with its scan for alignment only; no text was amended.",
+      "sha256": "c8e4d0eb5624785a0248bf1909a37c2f59f61df6953bf25aa4cd252c5b536153",
       "url_field": "reference_url"
     },
     "L12": {

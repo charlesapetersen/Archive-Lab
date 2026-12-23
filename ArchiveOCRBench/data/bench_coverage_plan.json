@@ -705,10 +705,12 @@
             "format_note": "notarial manuscript",
             "script": "Latn",
             "period": "1520–1630",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "PARES / Archivo General de Indias / Zenodo procesal HTR",
-            "notes": "Infamously continuous, unspaced legal hand distinct from colonial humanística (L33)."
+            "strata": [
+              "L112"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "L112 covers 22 sides of Toledo municipal petitions and guild ordinances in letra procesal, 1590–1617; no notarial instrument."
           },
           {
             "slot_id": "es-hw-peninsular-18c-19c",
@@ -7451,6 +7453,16 @@
       "language_id": "he",
       "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
       "slot_id": "he-hw-aramaic-ostraca"
+    },
+    "L112": {
+      "tier": "1.a",
+      "language_id": "es",
+      "language_name": "Spanish",
+      "primary_slot": "es-hw-procesal-16c",
+      "secondary_slots": [],
+      "modality": "handwriting",
+      "script": "Latn",
+      "notes": "22 sides of municipal petitions and guild ordinances in letra procesal, 1590–1617."
     }
   },
   "updated_date": "2026-12-23"

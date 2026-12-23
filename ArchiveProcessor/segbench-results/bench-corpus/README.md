@@ -4811,3 +4811,20 @@ Scans and references are sealed. Reader scores are pending.
 
 [Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l110-toledo-cortesana.md) ·
 [Pinned overlap audit](l110-toledo-cortesana-churro-audit.json).
+
+## L112 — Spanish *letra procesal* (22 sides, 1590–1617)
+
+Four Toledo city-council documents from the municipal archive's *Laminario*, native scans paired
+with its born-digital transcriptions. 18 sides come from one 1617 ordinance file. Scans and
+references are sealed. Reader scores are pending.
+
+## Measurement card
+
+- **Truth:** the archive's named scholarly transcriptions; no model drafted or checked them.
+- **Selection:** by hand label in the publisher's index, never by a reader or ABBYY text.
+- **Comparison:** no reader run yet.
+- **Noise:** none measured; 22 sides from four documents, so the effective sample is small.
+- **Scope:** municipal petitions and guild proceedings, not notarial instruments.
+
+[Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l112-toledo-procesal.md) ·
+[Pinned overlap audit](l112-toledo-procesal-churro-audit.json).

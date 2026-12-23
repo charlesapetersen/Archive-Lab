@@ -1,0 +1,151 @@
+{
+  "stratum": "L112",
+  "draw_sha256": "c8e4d0eb5624785a0248bf1909a37c2f59f61df6953bf25aa4cd252c5b536153",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 872,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 681,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "spain",
+      "spain/bnf-esp-480_titre_hopital_burgos_v100"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674547"
+    ],
+    [
+      "dev-00001-of-00003",
+      "salamanca",
+      "salamanca/W0010_page563"
+    ],
+    [
+      "test-00000-of-00003",
+      "codea",
+      "codea/CODEA-0264"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/achenwall_staatswissenschaft_1749_page_75"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/beatus_amphitheatrum_1614_page_78"
+    ],
+    [
+      "train-00013-of-00101",
+      "dta",
+      "dta/heine_lieder_1827_page_71"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/huebner_staatslexicon_1704_page_284"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/huebner_staatslexicon_1704_page_545"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/huebner_staatslexicon_1704_page_596"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/ludovici_grundriss_1756_page_9"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_627"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/nn_reichspost041b_1896_page_3"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/schiller_domkarlos_1787_page_6"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00674401"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0177"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0031"
+    ],
+    [
+      "train-00029-of-00101",
+      "salamanca",
+      "salamanca/W0019_page087"
+    ],
+    [
+      "train-00030-of-00101",
+      "aldicam",
+      "aldicam/ALDICAM-0010"
+    ],
+    [
+      "train-00030-of-00101",
+      "aldicam",
+      "aldicam/ALDICAM-0011"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 231,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 51480,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 92.3,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "spanish_language_records": 12938
+}
