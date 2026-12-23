@@ -59,7 +59,7 @@
 ## 3. Shakeout Pack (`W52.bench-index-vllm-shakeout`)
 
 Located in `ArchiveProcessor/scripts/segbench/sherlock/index-shakeout/`:
-- `shakeout.py`: builds a 6-page smoke manifest (1 page per category) from `ArchiveOCRBench/dev_harness/dev_manifest.json` using frozen canonical prompts from `canonical_prompts.json` (`plain_text` + `html_table`, 0 overlap with holdouts or `PV-01`..`PV-12`). Records per-model load time, throughput (pages/hr, tok/s), peak VRAM, loop/cap rate, and pass/fail status without letting one incompatible architecture abort the group.
+- `shakeout.py` stages six source slots with canonical text/table prompt metadata. The GPU runner starts each server, records load time and polls its health endpoint. Image inference, throughput, peak VRAM, caps and table output still need per-model measurements on pinned Dev pages before Wave 1.
 - `job.sh` / `submit.sh`: owner-only submit wrapper (refuses when `ARCHIVE_UNATTENDED=1` unless `--dry-run`). Submits:
   - 1 CPU `prepare` job (`normal`, 4 CPU, 32 GB RAM, 2 h ceiling)
   - 1 `1× L40S` GPU job (`gemma-4-12b-it`, 45 min ceiling = `0.75` GPU-h)
