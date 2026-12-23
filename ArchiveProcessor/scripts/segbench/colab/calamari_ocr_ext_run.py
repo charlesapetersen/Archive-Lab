@@ -247,6 +247,32 @@ def _find_runs(mask: Any, *, min_len: int = 1, max_gap: int = 0) -> list[tuple[i
     return runs
 
 
+def clear_edge_bands(ink: Any, *, edge_frac: float = 0.10, solid_frac: float = 0.6) -> Any:
+    """Blank mostly-dark rows/columns near the page edge (scan shadows), which otherwise glue a page into one line."""
+    out = ink.copy()
+    h, w = ink.shape
+    cols = ink.mean(axis=0) > solid_frac
+    rows = ink.mean(axis=1) > solid_frac
+    mx, my = int(w * edge_frac), int(h * edge_frac)
+    cols[mx : w - mx] = False
+    rows[my : h - my] = False
+    out[:, cols] = False
+    out[rows, :] = False
+    return out
+
+
+def binarize_line(crop: Any, *, height: int = 96) -> Any:
+    """Upscale a grayscale line crop and Otsu-binarize it; the OCR4all-trained ensemble reads only blank or dots on grayscale."""
+    import numpy as np  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+
+    gray = crop.convert("L")
+    if gray.height < height:
+        gray = gray.resize((max(1, round(gray.width * height / gray.height)), height), Image.LANCZOS)
+    arr = np.asarray(gray, dtype=np.uint8)
+    return Image.fromarray(np.where(arr <= otsu_threshold(arr), 0, 255).astype(np.uint8))
+
+
 def detect_column_bounds(ink: Any, *, min_col_frac: float = 0.18) -> list[tuple[int, int]]:
     """Detect 1 or 2 vertical columns via a clear central gutter valley in ink projection."""
     h, w = ink.shape
@@ -310,7 +336,7 @@ def segment_lines_projection(
     thr = otsu_threshold(gray)
     # Clamp threshold away from degenerate extremes on blank/inverted scans.
     thr = max(20, min(235, thr))
-    ink = gray <= thr
+    ink = clear_edge_bands(gray <= thr)
     if not np.any(ink):
         return []
 
@@ -360,7 +386,7 @@ def predict_crops_calamari(
         img_paths: list[Path] = []
         for idx, crop in enumerate(crops):
             p = tdir / f"line_{idx:04d}.png"
-            crop.save(p, format="PNG")
+            binarize_line(crop).save(p, format="PNG")
             img_paths.append(p)
 
         cmd = [

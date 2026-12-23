@@ -57,6 +57,27 @@ class TestCalamariOcrExt(unittest.TestCase):
         ys = [bbox[1] for bbox, _ in segs]
         self.assertEqual(ys, sorted(ys))
 
+    def test_dark_scan_edge_does_not_glue_lines(self) -> None:
+        from PIL import Image, ImageDraw  # noqa: PLC0415
+
+        img = Image.new("L", (320, 140), 245)
+        draw = ImageDraw.Draw(img)
+        for y in (20, 56, 92):
+            draw.rectangle((30, y, 280, y + 14), fill=20)
+        draw.rectangle((308, 0, 319, 139), fill=10)
+        segs = C.segment_lines_projection(img, min_line_height=8)
+        self.assertEqual(len(segs), 3)
+        self.assertTrue(all(bbox[2] < 308 for bbox, _ in segs))
+
+    def test_binarize_line_upscales_and_keeps_faint_ink(self) -> None:
+        from PIL import Image, ImageDraw  # noqa: PLC0415
+
+        crop = Image.new("L", (60, 24), 245)
+        ImageDraw.Draw(crop).rectangle((10, 6, 50, 18), fill=190)
+        out = C.binarize_line(crop)
+        self.assertEqual(out.size, (240, 96))
+        self.assertEqual({v for _, v in out.getcolors()}, {0, 255})
+
     def test_segment_two_column_gutter(self) -> None:
         from PIL import Image, ImageDraw  # noqa: PLC0415
 
@@ -241,9 +262,7 @@ class TestCalamariOcrExt(unittest.TestCase):
     def test_predict_crops_calamari_uses_v2_pred_extension_flag(self) -> None:
         from unittest.mock import patch  # noqa: PLC0415
 
-        class FakeCrop:
-            def save(self, path: Path, format: str = "PNG") -> None:
-                path.write_bytes(b"png")
+        from PIL import Image  # noqa: PLC0415
 
         captured: list[str] = []
 
@@ -260,7 +279,7 @@ class TestCalamariOcrExt(unittest.TestCase):
             return Proc()
 
         with patch.object(C.subprocess, "run", side_effect=fake_run):
-            lines = C.predict_crops_calamari(Path("calamari-predict"), [Path("m.ckpt")], [FakeCrop()])
+            lines = C.predict_crops_calamari(Path("calamari-predict"), [Path("m.ckpt")], [Image.new("L", (40, 20), 245)])
 
         self.assertEqual(lines, ["ⲁⲃⲅ"])
         self.assertNotIn("--pred_ext", captured)
