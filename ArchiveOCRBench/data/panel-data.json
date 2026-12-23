@@ -43180,6 +43180,14 @@
     "pages": 10
    },
    {
+    "stratum": "L117",
+    "language": "Italian",
+    "script": "Latn",
+    "era": "Early Modern",
+    "kind": "Venetian printed dance rules and etiquette",
+    "pages": 20
+   },
+   {
     "stratum": "L12",
     "language": "Spanish (19th-century Colombian)",
     "script": "Latn",
@@ -53571,6 +53579,19 @@
     "terms": 0
    },
    {
+    "stratum": "L117",
+    "reader": "GPT-6.2 Sol (Codex subscription)",
+    "setting": "Panel prompt, low effort",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.9818835595269999,
+    "word_f1": 0.9270975491395166,
+    "chars_read": 26905,
+    "truth_chars": 32570,
+    "terms_found": 0,
+    "terms": 0
+   },
+   {
     "stratum": "L12",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -54287,6 +54308,27 @@
     "non_cap_word_f1": 0.1032258064516129,
     "wall_seconds": 901.64,
     "report": "bench-corpus/ext-mc34-paddle-r400-20261220-l15.md"
+   },
+   {
+    "stratum": "L16",
+    "reader": "Apple Vision",
+    "setting": "Automatic language (macOS 27.2.1)",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.5211995427323115,
+    "word_f1": 0.24482863811300853,
+    "chars_read": 22138,
+    "truth_chars": 38043,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.4856835722953473,
+     0.5547562607617718
+    ],
+    "word_f1_ci95": [
+     0.2029756222290419,
+     0.2869832814516241
+    ]
    },
    {
     "stratum": "L16",
@@ -66316,6 +66358,27 @@
     "non_cap_word_f1": 0.0,
     "wall_seconds": 363.98,
     "report": "bench-corpus/ext-mc31-paddle-r300-20261220-n26.md"
+   },
+   {
+    "stratum": "N27",
+    "reader": "Apple Vision",
+    "setting": "Automatic language (macOS 27.2.1)",
+    "pages": 23,
+    "with_text": 23,
+    "nes": 0.4018826768722475,
+    "word_f1": 0.11611165337132358,
+    "chars_read": 11693,
+    "truth_chars": 24665,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.3395555572492554,
+     0.46346284976652835
+    ],
+    "word_f1_ci95": [
+     0.08951288903036268,
+     0.14442414311697419
+    ]
    },
    {
     "stratum": "N27",
@@ -90298,10 +90361,10 @@
   },
   "in_domain_candidates": {
    "version": 1,
-   "updated": "2026-12-22",
+   "updated": "2026-12-23",
    "item": "W52.bench-indomain-candidate-recs",
    "about": "Readers likely to do well on a kind of material because they were trained on similar pages. Kept apart from the leaderboards: a score on an exposed stratum is never quoted here as evidence. Exposure notes are internal; in_domain.public_view drops them.",
-   "rule": "transfer-verified: every check on a clean, source-disjoint stratum scored at least 50% NES and no more than 5 points below the best other local reader. did-not-hold-up: a check missed either mark. unverified-transfer: no such check yet.",
+   "rule": "transfer-verified: every check on source-disjoint material scored at least 50% NES and came within 5 points of the best other local reader where measured. training-overlap-unknown: the measured scores met those marks and training separation is unverified. did-not-hold-up: a check missed a mark. unverified-transfer: no check is listed.",
    "models": {
     "churro-3b": {
      "name": "CHURRO-3B",
@@ -90314,19 +90377,22 @@
      "name": "emem Indic OCR",
      "url": "https://huggingface.co/ememdev/emem-indic-ocr-v1",
      "licence": "Apache-2.0",
-     "terms": "open"
+     "terms": "open",
+     "training_overlap": "Wikisource was used in training. Edition overlap is unknown, so these scores leave transfer unverified."
     },
     "altslate-indic": {
      "name": "Indic-OCR 0.9B",
      "url": "https://huggingface.co/altslate/indic-ocr-0.9b",
      "licence": "Apache-2.0",
-     "terms": "open"
+     "terms": "open",
+     "training_overlap": "Wikisource was used in training. Edition overlap is unknown, so these scores leave transfer unverified."
     },
     "qari-2b": {
      "name": "Qari-OCR 2B",
      "url": "https://huggingface.co/NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct",
      "licence": "Apache-2.0",
-     "terms": "open"
+     "terms": "open",
+     "training_overlap": "Training sources are incompletely documented, so overlap is unknown."
     },
     "mannheim-german": {
      "name": "Mannheim German handwriting (Kraken)",
@@ -90570,8 +90636,8 @@
        "pages": 34,
        "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
        "best_other_local": {
-        "reader": "Apple Vision",
-        "nes": 52.6
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "nes": 68.06
        }
       }
      ],
@@ -91103,8 +91169,8 @@
       "newspaper"
      ],
      "exposed_strata": [],
-     "exposure": "None found. Trained on modern Indic print",
-     "transfer": "transfer-verified",
+     "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+     "transfer": "training-overlap-unknown",
      "checks": [
       {
        "stratum": "N29",
@@ -91117,8 +91183,9 @@
        "pages": 40,
        "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
        "best_other_local": {
-        "reader": "OvisOCR3 (Colab T4)",
-        "nes": 2.4
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "nes": 75.23,
+        "relationship": "parent model"
        }
       },
       {
@@ -91132,8 +91199,9 @@
        "pages": 40,
        "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
        "best_other_local": {
-        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
-        "nes": 18.6
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "nes": 83.8,
+        "relationship": "parent model"
        }
       },
       {
@@ -91146,7 +91214,11 @@
        ],
        "pages": 40,
        "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
-       "best_other_local": null
+       "best_other_local": {
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "nes": 86.79,
+        "relationship": "parent model"
+       }
       },
       {
        "stratum": "N22",
@@ -91159,8 +91231,9 @@
        "pages": 40,
        "report": "bench-corpus/ext-b6-spec-emem-indic-20261217.md",
        "best_other_local": {
-        "reader": "LightOnOCR-3-4B (Colab L4)",
-        "nes": 68.2
+        "reader": "Indic-OCR-0.9B (Colab T4)",
+        "nes": 89.99,
+        "relationship": "parent model"
        }
       }
      ],
@@ -91186,8 +91259,8 @@
       "newspaper"
      ],
      "exposed_strata": [],
-     "exposure": "None found. Trained on modern Indic print",
-     "transfer": "transfer-verified",
+     "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+     "transfer": "training-overlap-unknown",
      "checks": [
       {
        "stratum": "N89",
@@ -91200,8 +91273,8 @@
        "pages": 40,
        "report": "bench-corpus/ext-mc22-emem-indic-n20-n89-20261220.md",
        "best_other_local": {
-        "reader": "LightOnOCR-3 4B (Colab L4)",
-        "nes": 91.4
+        "reader": "Apple Vision",
+        "nes": 93.14
        }
       }
      ],
@@ -91225,8 +91298,8 @@
       "newspaper"
      ],
      "exposed_strata": [],
-     "exposure": "None found. Trained on modern Indic print",
-     "transfer": "transfer-verified",
+     "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+     "transfer": "training-overlap-unknown",
      "checks": [
       {
        "stratum": "N32",
@@ -91239,8 +91312,9 @@
        "pages": 40,
        "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
        "best_other_local": {
-        "reader": "OvisOCR3 (Colab T4)",
-        "nes": 1.7
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "nes": 77.07,
+        "relationship": "parent model"
        }
       }
      ],
@@ -91264,8 +91338,8 @@
       "newspaper"
      ],
      "exposed_strata": [],
-     "exposure": "None found. Trained on modern Indic print",
-     "transfer": "transfer-verified",
+     "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+     "transfer": "training-overlap-unknown",
      "checks": [
       {
        "stratum": "N30",
@@ -91278,8 +91352,9 @@
        "pages": 40,
        "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
        "best_other_local": {
-        "reader": "LightOnOCR-3 4B (Colab L4)",
-        "nes": 3.8
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "nes": 36.22,
+        "relationship": "parent model"
        }
       }
      ],
@@ -91303,8 +91378,8 @@
       "newspaper"
      ],
      "exposed_strata": [],
-     "exposure": "None found. Trained on modern Indic print",
-     "transfer": "transfer-verified",
+     "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+     "transfer": "training-overlap-unknown",
      "checks": [
       {
        "stratum": "N11",
@@ -91342,8 +91417,8 @@
       "newspaper"
      ],
      "exposed_strata": [],
-     "exposure": "None found. Trained on modern Indic print",
-     "transfer": "transfer-verified",
+     "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+     "transfer": "training-overlap-unknown",
      "checks": [
       {
        "stratum": "N32",
@@ -91356,8 +91431,9 @@
        "pages": 40,
        "report": "bench-corpus/ext-mc24-indic-n29-n33-20261220.md",
        "best_other_local": {
-        "reader": "OvisOCR3 (Colab T4)",
-        "nes": 1.7
+        "reader": "emem-indic-ocr-v1 (Colab T4)",
+        "nes": 75.86,
+        "relationship": "fine-tune of this model"
        }
       }
      ],
@@ -91378,7 +91454,7 @@
       "newspaper"
      ],
      "exposed_strata": [],
-     "exposure": "None found. Trained on modern Indic print",
+     "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
      "transfer": "did-not-hold-up",
      "checks": [
       {
@@ -91392,8 +91468,8 @@
        "pages": 36,
        "report": "bench-corpus/ext-mc21-indic-n20-n89-20261220.md",
        "best_other_local": {
-        "reader": "LightOnOCR-3-4B (Colab L4)",
-        "nes": 47.7
+        "reader": "Apple Vision",
+        "nes": 49.76
        }
       }
      ],
@@ -91465,7 +91541,7 @@
       }
      ],
      "queued": [],
-     "note": "Its full training list is unpublished, so some of these pages may not be separate."
+     "note": null
     },
     {
      "id": "mannheim-german-hands",
@@ -108150,8 +108226,30 @@
       "completion": 1.0,
       "metric": "strict"
      },
-     "best_local": null,
-     "best_app_local": null,
+     "best_local": {
+      "nes": 52.12,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 52.12,
+      "answered_pages": 40,
+      "refused_pages": 0,
+      "pages_scored": 40,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "best_app_local": {
+      "nes": 52.12,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 52.12,
+      "answered_pages": 40,
+      "refused_pages": 0,
+      "pages_scored": 40,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [
@@ -108204,12 +108302,24 @@
         "pages_scored": 40,
         "completion": 0.875,
         "metric": "strict"
+       },
+       {
+        "nes": 52.12,
+        "reader": "Apple Vision",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 52.12,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
        }
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
-     "verdict": "awaiting_local",
+     "cloud_local_gap": 38.48,
+     "verdict": "cloud_leads",
      "note": "Forty sides from the Ocotelolco census and a Teotihuacan land and lordship record. The references use the Amoxcalli transcriptions.",
      "source_links": [
       {
@@ -133189,6 +133299,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 57.55,
+        "answered_pages": 23,
+        "refused_pages": 0,
+        "pages_scored": 23,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 40.19,
+        "reader": "Apple Vision",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 40.19,
         "answered_pages": 23,
         "refused_pages": 0,
         "pages_scored": 23,
@@ -164887,17 +165009,173 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "L117",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "scored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1500_1750",
+     "era_label": "1500\u20131750 (Early Modern)",
+     "period_detail": "1600",
+     "script": "Latin",
+     "languages": "Italian",
+     "kind": "Early Venetian printed dance treatise",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 20,
+     "countries": [
+      "IT"
+     ],
+     "place": "Venice, Italy",
+     "place_precision": "provenance",
+     "place_basis": "Place of publication in the 1600 Presso il Muschio imprint and the Library of Congress catalogue.",
+     "lon": 12.3327,
+     "lat": 45.4371,
+     "x": 508.99,
+     "y": 110.87,
+     "best_cloud": {
+      "nes": 98.19,
+      "reader": "GPT-6.2 Sol (Codex subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 98.19,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [
+       {
+        "nes": 98.19,
+        "reader": "GPT-6.2 Sol (Codex subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 98.19,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "awaiting_local",
+     "note": "Twenty consecutive first-book pages of printed prose, headings and decorative initials from one Venetian imprint.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0037.html"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/transcription/all.in"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0038.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0039.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0040.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0041.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0042.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0043.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0044.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0045.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0046.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0047.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0048.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0049.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0050.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0051.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0052.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0053.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0054.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0055.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.pbm.com/~lindahl/caroso2/facsimile/0056.html"
+      }
+     ],
+     "licences": [
+      "Historical imprint in the public domain. Library of Congress scans via Lindahl. No explicit licence located for the modern transcription. Inputs kept private."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 267,
-    "captured_pages": 8441,
+    "captured_strata": 268,
+    "captured_pages": 8461,
     "frozen_pages": 895,
-    "extension_pages": 7551,
-    "total_pages": 8446,
+    "extension_pages": 7571,
+    "total_pages": 8466,
     "local_ready": 81,
     "open_ready": 16,
-    "cloud_leads": 54,
+    "cloud_leads": 55,
     "both_struggle": 94,
     "awaiting_local": 2,
     "awaiting_cloud": 8
@@ -164949,20 +165227,20 @@
     }
    },
    "totals": {
-    "live_strata": 264,
+    "live_strata": 265,
     "base_strata": 15,
-    "ext_strata": 249,
+    "ext_strata": 250,
     "gemini_scored": 163,
-    "codex_sol_scored": 52,
+    "codex_sol_scored": 53,
     "claude_scored": 1,
-    "local_any_scored": 235
+    "local_any_scored": 236
    },
    "tier1": {
     "summary": {
      "1.a": {
       "total": 18,
       "complete": 4,
-      "covered_slots": 95,
+      "covered_slots": 96,
       "total_slots": 182
      },
      "1.b": {
@@ -166501,8 +166779,8 @@
       ],
       "headroom_note": "20c print saturated (E25 0.979); Renaissance handwriting already strong (E21 0.907).",
       "material_strategy": "Modern print saturated and Renaissance chancery covered; add one pre-1800 printed book or 19c newspaper only if spare Tier 1.a capacity, otherwise treat near-complete.",
-      "covered_slots": 5,
-      "open_slots": 4,
+      "covered_slots": 6,
+      "open_slots": 3,
       "total_slots": 9,
       "complete": false,
       "slots": [
@@ -166629,12 +166907,27 @@
         "format_note": "printed book",
         "script": "Latn",
         "period": "1480\u20131680",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
-        "lead": "Wikisource Italian early print / BEIC / Internet Archive",
-        "notes": "Tests Aldine italic, Venetian roman, early abbreviations, and long-s."
+        "strata": [
+         {
+          "stratum": "L117",
+          "origin": "ext",
+          "pages": 20,
+          "gemini_nes": null,
+          "codex_sol_nes": 0.9819,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": 0.9819,
+          "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "awaiting_local"
+         }
+        ],
+        "lead": "",
+        "notes": "L117 covers twenty consecutive first-book pages of Venetian dance prose, printed in 1600."
        },
        {
         "slot_id": "it-hw-mercantesca-14c-15c",
@@ -166708,15 +167001,15 @@
         "notes": "Modern 20c pen cursive."
        }
       ],
-      "strata_count": 5,
-      "pages_total": 114,
+      "strata_count": 6,
+      "pages_total": 134,
       "gemini_scored": 2,
-      "codex_sol_scored": 1,
+      "codex_sol_scored": 2,
       "claude_scored": 0,
-      "cloud_scored": 3,
+      "cloud_scored": 4,
       "local_scored": 4,
       "best_gemini_nes": 0.9791,
-      "best_cloud_nes": 0.9791,
+      "best_cloud_nes": 0.9819,
       "best_local_nes": 0.9721
      },
      {
@@ -173353,19 +173646,20 @@
        "E21",
        "E25",
        "L116",
+       "L117",
        "L73",
        "L82"
       ],
       "covered": true,
       "covered_via": "tier1",
-      "strata_count": 5,
-      "pages_total": 114,
+      "strata_count": 6,
+      "pages_total": 134,
       "gemini_scored": 2,
-      "codex_sol_scored": 1,
+      "codex_sol_scored": 2,
       "claude_scored": 0,
-      "cloud_scored": 3,
+      "cloud_scored": 4,
       "local_scored": 4,
-      "best_cloud_nes": 0.9791,
+      "best_cloud_nes": 0.9819,
       "best_local_nes": 0.9721
      },
      {
@@ -174945,12 +175239,12 @@
       "gemini_nes": 0.8995,
       "codex_sol_nes": 0.876,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": 0.906,
       "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
-      "best_local_nes": null,
-      "best_local_reader": null,
-      "verdict": "awaiting_local"
+      "best_local_nes": 0.5212,
+      "best_local_reader": "Apple Vision",
+      "verdict": "cloud_leads"
      },
      {
       "stratum": "L20",
@@ -175215,7 +175509,7 @@
       "gemini_nes": 0.7425,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 3,
+      "local_readers": 4,
       "best_cloud_nes": 0.7857,
       "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
       "best_local_nes": 0.7031,
@@ -177656,6 +177950,16 @@
      "language_id": "tr",
      "language_name": "Ottoman / Turkish",
      "slot_id": "tr-hw-ottoman-nesih"
+    },
+    "L117": {
+     "tier": "1.a",
+     "language_id": "it",
+     "language_name": "Italian",
+     "primary_slot": "it-type-15c-17c-print",
+     "secondary_slots": [],
+     "modality": "type",
+     "script": "Latn",
+     "notes": "Twenty pages of early Venetian print from a 1600 courtly-dance treatise."
     }
    }
   }
