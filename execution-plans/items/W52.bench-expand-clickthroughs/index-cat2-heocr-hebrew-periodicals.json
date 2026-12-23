@@ -1,0 +1,14 @@
+{
+  "id": "index-cat2-heocr-hebrew-periodicals",
+  "stratum": "INDEX-CAT2",
+  "language_script": "Hebrew (Hebrew)",
+  "title": "HeOCR — Historical Hebrew Print & Periodicals Ground Truth",
+  "url": "https://heocr.org/",
+  "access": "waf-clickthrough",
+  "blocker": "External repository browse/download needed to select >=20 full-page historical periodical scans (not line crops only) with CC0/CC BY-SA human GT",
+  "what_to_download": "From heocr.org (and linked Zenodo/Hugging Face deposits), save >=20 full-page degraded/aged historical Hebrew periodical pages + aligned human transcriptions to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat2-heocr-hebrew-periodicals/",
+  "status": "pending",
+  "added_by": "W52.bench-index-gap-fill",
+  "added_date": "2026-12-22",
+  "notes": "Public-pool Category 2 (Degraded & Microfilm) candidate filling the missing Hebr script family (currently 0 in Category 2). CC0 / CC BY-SA licensed. Verify full-page scans and run CHURRO-DS overlap check before freezing."
+}

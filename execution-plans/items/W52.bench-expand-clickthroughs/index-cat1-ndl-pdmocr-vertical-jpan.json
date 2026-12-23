@@ -1,0 +1,14 @@
+{
+  "id": "index-cat1-ndl-pdmocr-vertical-jpan",
+  "stratum": "INDEX-CAT1",
+  "language_script": "Japanese (Japanese)",
+  "title": "NDL Lab pdmocrdataset-part1 — Public-Domain Historical Vertical Print (Meiji+)",
+  "url": "https://github.com/ndl-lab/pdmocrdataset-part1",
+  "access": "waf-clickthrough",
+  "blocker": "GitHub dataset download + selection of >=20 full-page vertical-print/periodical scans disjoint from E18 (Yosano Paris dispatches)",
+  "what_to_download": "Download JSON/VOC annotations and paired public-domain vertical-print scans from https://github.com/ndl-lab/pdmocrdataset-part1 to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat1-ndl-pdmocr-vertical-jpan/",
+  "status": "pending",
+  "added_by": "W52.bench-index-gap-fill",
+  "added_date": "2026-12-22",
+  "notes": "Public-pool Category 1 (vertical print) / Category 2 (if degraded/low-contrast Meiji newsprint qualifies under §3.3) candidate. Also verify ndl-lab/ndl-minhon-ocrdataset if pre-modern kotenseki vertical/marginalia pages are desired. Check disjointness from E18 and run CHURRO-DS audit."
+}

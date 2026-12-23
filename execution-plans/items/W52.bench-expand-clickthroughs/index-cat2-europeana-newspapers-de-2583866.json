@@ -1,0 +1,14 @@
+{
+  "id": "index-cat2-europeana-newspapers-de-2583866",
+  "stratum": "INDEX-CAT2",
+  "language_script": "German (Latin)",
+  "title": "Europeana Newspapers — Historical Newspapers Ground Truth (Berlin State Library, 50 pp.)",
+  "url": "https://doi.org/10.5281/zenodo.2583866",
+  "access": "waf-clickthrough",
+  "blocker": "Open Zenodo download (large multi-zip archive); requires fetch-job download + CHURRO-DS overlap check before freezing",
+  "what_to_download": "Download gt_page.zip and img_full.zip from Zenodo 10.5281/zenodo.2583866 to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat2-europeana-newspapers-de-2583866/",
+  "status": "pending",
+  "added_by": "W52.bench-index-gap-fill",
+  "added_date": "2026-12-22",
+  "notes": "Public-pool Category 2 (Degraded & Microfilm) candidate. 50 historical German newspaper pages with PAGE-XML human ground truth and full-resolution scans. MUST run ArchiveProcessor/scripts/segbench/corpus/churro_audit_stream.py before freezing to check for any CHURRO-DS Europeana Newspapers overlap."
+}
