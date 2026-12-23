@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 238,
-    "tier1_strata": 200,
-    "clusters_total": 794,
-    "pages_total": 7318,
+    "strata_total": 239,
+    "tier1_strata": 201,
+    "clusters_total": 795,
+    "pages_total": 7352,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -29,6 +29,7 @@
       "Fulfulde|Arab",
       "Imperial Aramaic|Hebr",
       "K'iche' and Spanish|Latn",
+      "Menominee and English|Latn",
       "Moriori|Latn",
       "Nahuatl|Latn",
       "Shipibo-Konibo|Latn",
@@ -44,18 +45,18 @@
       "5_pre_modern_paleography": 75,
       "6_underrepresented_languages_scripts": 358,
       "excluded_atlas_only": 105,
-      "unmapped_pending_audit": 44
+      "unmapped_pending_audit": 45
     },
     "by_eligibility_clusters": {
       "eligible": 637,
       "excluded": 105,
-      "pending": 52
+      "pending": 53
     },
     "by_convention_flags_status": {
-      "pending_audit": 794
+      "pending_audit": 795
     },
     "by_difficulty_rating": {
-      "pending": 794
+      "pending": 795
     }
   },
   "strata": {
@@ -491,6 +492,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L110:amt-toledo-cortesana"
+      ]
+    },
+    "L111": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 34,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L111:michelson-menominee-ms2797"
       ]
     },
     "L12": {
@@ -7049,6 +7059,38 @@
         "spa_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L111:michelson-menominee-ms2797": {
+      "source_cluster_id": "L111:michelson-menominee-ms2797",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Menominee and English|Latn."
+      },
+      "stratum": "L111",
+      "gt_tier": "Tier 1",
+      "page_count": 34,
+      "script_family": "Latn",
+      "lang_script_family": "menominee-and-english_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Menominee and English|Latn"
+      ]
     },
     "L12:index-php": {
       "source_cluster_id": "L12:index-php",

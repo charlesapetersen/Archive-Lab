@@ -25427,3 +25427,4 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - [x] **W52.bench-gt-review-evidence-gap — Record review evidence for extension strata L93, L95, L98, L101, L102, L104, L108 and L109 [XS]** · §Archive OCR Bench · SHIPPED 2026-12-23 (this commit)
   Recorded the source editions and review evidence for all eight frozen strata. The hybrid review-evidence test passes. No benchmark scratch or source files were created.
   <!-- /W52.bench-gt-review-evidence-gap -->
+- 2026-12-23 · W52.bench-lang-script-expand (standing slice): froze L111, 34 pages of 1910 Menominee field notes (first Menominee stratum), and queued the L110/L111 PaddleOCR-VL-1.6 read; `$0`. Scores pending; published benchmark page is behind. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-lang-script-expand-l111-menominee.md)
