@@ -85,6 +85,19 @@ for a in json.loads(sys.argv[1]): print(a)' "$args_json")
     mapfile -t extra_args <<< "$args_raw"
   fi
   echo "=== Fallback candidate $PACK_NAME/$key ($model) ==="
+  if [ -f "$OUT/$key-metrics.json" ] && "$FS_PY" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("status") == "ok" else 1)' "$OUT/$key-metrics.json" 2>/dev/null; then
+    echo "skipping $PACK_NAME/$key: already completed (status=ok in $OUT/$key-metrics.json)"
+    continue
+  fi
+  has_max_num_seqs=0
+  for a in "${extra_args[@]}"; do
+    case "$a" in
+      --max-num-seqs|--max-num-seqs=*) has_max_num_seqs=1; break ;;
+    esac
+  done
+  if [ "$has_max_num_seqs" -eq 0 ]; then
+    extra_args+=(--max-num-seqs 64)
+  fi
   if [ "$has_adapter" = "1" ]; then
     served_path="$FB_ROOT/merged/$PACK_NAME/$key"
   else
