@@ -31,7 +31,8 @@ with an interval of **59.22%–65.02%**.
 - **Scope.** The pages are in **CHURRO-DS**: the pinned audit found exact image
   matches for all 28, including one in its test split, and 48 passage matches. This
   set must not score CHURRO-trained readers, the BLB or Transkribus Reichenau
-  models, or any other reader trained on this deposit. The wider training exposure
+  models, Kraken Party, the PP-OCRv6 family (both list this deposit in their
+  training inventories), or any other reader trained on this deposit. The wider training exposure
   of general models, this one included, is unknown.
 
 [Score data](ext-l123-gpt-6.2-sol.json) · [Audit](l123-reichenau-churro-audit.json)
