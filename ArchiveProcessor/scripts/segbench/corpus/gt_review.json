@@ -1,6 +1,6 @@
 {
   "modules": {
-    "nepalica_pairs.py": "5478dc08547624cc8658e9753375946a28eb4d56d4cc7e8031ea771b570e218f",
+    "bawit_clackson.py": "888c2bc8d9cd57bef936d6642567efaf5c9e41973871cfe3b6f21f5800ac47a4",
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "f6bdb21cba563605539a1a3dd75ba3285f4592c756bf7aa08b6f9e408ed5aaad",
     "cells_l4_draft.py": "5ffc531ad00cae9cb60af93c5a91f1251b1c682723b16406851959f133fcb325",
@@ -28,6 +28,8 @@
     "ghtree.py": "a8c81e6978cc7422d9391d76015613dfcb9e2674099f1d189203fb87217ad491",
     "gt_integrity.py": "e6d676bf7ef4f8ec2ab76d8ae491c609911dcdbbca679febbec31ddc51db811a",
     "gurna_coptic_ostraca.py": "b2ca3b5bde9ca251a51711a0d2e11e1cb12cd4ec4f0373156e6e9a2d6dd5ca34",
+    "is_evening_society.py": "f3db3ade45e5fe9b99bc6a157dc88a8656df6c59bbe37bd787a7abed87a8ac0f",
+    "kulusiinkut.py": "73c5b0ad321eb94d1884f41c3a2c80609f2457ac8c13cecd86b56c406e40eb72",
     "l12_corcolombia_letters.py": "ac6adaefcec5876032bab1b38c1e7bf59a9d15ce4b0d489fd4d4754e57645a99",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
@@ -77,9 +79,13 @@
     "l69_fr_cremma19.py": "7b9ca759beaf61b645e8855c123dd5e7ce7989c9bcb649eafe241a6d3d951e10",
     "l70_south_australia_1879.py": "8dee81f1232775ec2a115b894b39bb0a1b24d286d1d8f07f52835c606fb5c11f",
     "l72_haiti_leger_1907.py": "9f61fba21eeabfc1c6904a4bf6db51b26a6f55cb3c5d85b7d69ed79fee428ed6",
+    "l73_it_htrogene_mercantesca.py": "dd09c659358a68a5c296fcc9d1ab92cda9c6e2788bfd8676cff806a917fb9fc2",
     "l74_papiamentu_jansen_1945.py": "76267ff734e3aaf731472eec156a0d006cd26165f713185dc84b88d3ca64c428",
     "l75_nl_gekaapte_brieven.py": "858cce9868efe38d713160de02e421fdbb3f48ee8c617a2966d5b1478ec8b400",
     "l76_muisca_vocabulario.py": "55db6dbde6f0b4ec1fd2ce91fabbac006d43066bc18051f416c5394f99d1cf07",
+    "l77_civil_war_petitions.py": "0fc33b14a8091d6be321f650ad014af3d9e65babbacd5ff3ec3927bff437d540",
+    "l79_fr_peraire.py": "8e67869deb8d608da64a6431930a454fe3038a738bae71495cb2e1fc6e5ab60e",
+    "l80_maori_ngakorero_1885.py": "983c448fe650262a80fd68e7c2563ac044197c8af9dab5efd42313a2a9c240a5",
     "layout_by_reader_size.py": "b361ffc97251bfb3750ec815f5ebb8a14b2b2f67df2e20b8be8b5b479201d316",
     "layout_by_reader_size_cloud.py": "c7e2fffb20065eb7ce1e28fdca6c5043353bdbb809cf73f46306a2ced7efe8e5",
     "layout_by_reader_size_score.py": "0b673e55c8b9e458451a365d6fe8e7f3e740d34dba74f913ab2eb147def8450c",
@@ -88,6 +94,10 @@
     "n102_ar_wikisource_bulaq_print.py": "b5d621dffaed6660710b282255c05133da4308fd2660859899c38aed7936cdf4",
     "n103_divergent_tibetan_newspapers.py": "fea300cf3a8e2077892758272faa137615f0444b8674baa94d8524da3f8a0b7c",
     "n104_sl_wikisource_print.py": "6b012c309548fddd81c6ccf3e203646e3357657512c934e500ffe8825ab3f64c",
+    "n105_berlpap_late_roman_byzantine_ostraca.py": "c4d7b020980757ae0ae1def90a5647bb4474c3a279065a9c4ec1fcd3cbcd7280",
+    "n106_lv_senie_agricultural_print.py": "e0a7344c8256732b9c38a3beb90a18a1d55b7caf9cf30e538fec35cfb517b696",
+    "n107_gaelic_journal.py": "8fde4de9e2e0cf8568df32191320f0d1cb0f3b8850028629dc938a03001b1d67",
+    "n108_fi_aitolahti.py": "422e2d46666e2710b92d5dbf129a36cac06490f136612a03ec79e3f675ef1b58",
     "n10_urdu_print.py": "a36780081847d05bb5a69d8b023f61db012c7efc4c0de99de38172ffeb446454",
     "n11_bengali.py": "5f539d2dbffb65d43984512a8856363911a8a395d417abdea486216b11aced57",
     "n12_vietnamese_survey.py": "46dad04cac8c4484e6e701f460a2505f22cc796900a7deeb6ae3f4fc12cb010d",
@@ -165,10 +175,12 @@
     "n97_berlpap_roman_greek_ostraca.py": "cc0143e9dcf5ab5498d43b22d16abf85beb311349c3797123d7c45f1cce95116",
     "n98_is_wikisource_print.py": "d38e2541fbdbc8a10fc2ace5dfcb3f66d0bdfe64e02ab7e14a2cd8730d30065a",
     "n99_berlpap_roman_greek_papyri.py": "01f75a436e33692aba63e8ce27388e7d2d6f59ca2e2e1e12d8dc9a0e94060d28",
+    "nepalica_pairs.py": "5478dc08547624cc8658e9753375946a28eb4d56d4cc7e8031ea771b570e218f",
     "printed_panel.py": "f8076b16c9dc76121ade2369f441b32c11b9120fc807486b99c6a64c6213d838",
     "regions_cells.py": "68eec11c4162c3db294f82f6698783e2accc86037c989c0f1d86f2e6aa793605",
     "sample.py": "44d2fa140ca98a566b4b86db7e34678c770dfd4908b0162d4e8338fa181b34e6",
     "sevenz.py": "e9544d17f768b442199edfc6f55e029275dab6289817c4220382b96fe4b2b33d",
+    "sl_glavar.py": "40ea645dbf47239000542444ce6d85eaee447dbe0fa8f48bad729b6886279d80",
     "src_bentham.py": "d62da62913e8971151ea758fa9c0ebe516630aaaee5d1e53c08af3b1f47732f5",
     "src_biblia.py": "64abe26887b7f868c2381aa9eac07f164f8f75b089581e9bd9d75a9ce62b6329",
     "src_btp.py": "6fed1effe008b4f912ad7ca864c8f3df58b39848c343256271c3f23069444c13",
@@ -188,18 +200,7 @@
     "src_si.py": "9cad3ae5f015274a20d4ef7092c80769175de3a7679ce300beee6f6a58dfd8f1",
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n105_berlpap_late_roman_byzantine_ostraca.py": "c4d7b020980757ae0ae1def90a5647bb4474c3a279065a9c4ec1fcd3cbcd7280",
-    "l73_it_htrogene_mercantesca.py": "dd09c659358a68a5c296fcc9d1ab92cda9c6e2788bfd8676cff806a917fb9fc2",
-    "n106_lv_senie_agricultural_print.py": "e0a7344c8256732b9c38a3beb90a18a1d55b7caf9cf30e538fec35cfb517b696",
-    "n107_gaelic_journal.py": "8fde4de9e2e0cf8568df32191320f0d1cb0f3b8850028629dc938a03001b1d67",
-    "n108_fi_aitolahti.py": "422e2d46666e2710b92d5dbf129a36cac06490f136612a03ec79e3f675ef1b58",
-    "sl_glavar.py": "40ea645dbf47239000542444ce6d85eaee447dbe0fa8f48bad729b6886279d80",
-    "l77_civil_war_petitions.py": "0fc33b14a8091d6be321f650ad014af3d9e65babbacd5ff3ec3927bff437d540",
-    "bawit_clackson.py": "888c2bc8d9cd57bef936d6642567efaf5c9e41973871cfe3b6f21f5800ac47a4",
-    "kulusiinkut.py": "73c5b0ad321eb94d1884f41c3a2c80609f2457ac8c13cecd86b56c406e40eb72",
-    "is_evening_society.py": "f3db3ade45e5fe9b99bc6a157dc88a8656df6c59bbe37bd787a7abed87a8ac0f",
-    "l79_fr_peraire.py": "8e67869deb8d608da64a6431930a454fe3038a738bae71495cb2e1fc6e5ab60e"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "de24efe312b3d3e1677d2ac199794d29325dbd33635d8e6c0e5175cdd92334b3",
   "strata": {
@@ -894,12 +895,29 @@
       "sha256": "fc3cfc988e8e3117a8e27423edd0e2cbcc1607fc4d928c20783ac3661b61c087",
       "url_field": "reference_url"
     },
+    "L73": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Biblissima+ HTRogène (HTRogene/italian @ 617dd9f2c653795545ac735a755aa63f151ce24d; Alba & Rubin, Zenodo 10.5281/zenodo.8272728; CC BY 4.0)",
+      "review_evidence": "34 clean 15th-century Italian vernacular manuscript pages (1,062 lines, 48,200 chars; source-pairs.jsonl SHA-256 5d71e4a3b7a0a8859b3834f52ffea45cc78257604eed02795a1ea0b4e3c60e84, draw_digest f6359d1c7bec5042e956b1b74ee844c6bdb5f5dd554dbff0f84e87bfbdeb5143) across 5 non-canonical codices (Cambridge Harvard Typ 316, Oxford Bodleian Canon. Ital. 260, Oxford Bodleian Digby 94, Rouen Ms. Leber 1158, Firenze BNCF Palatino 343; excluding canonical Petrarch BnF it. 1019 and 16c epistolary BnF it. 1729). Original archival JPEG bytes preserved untouched; pixel-exact match to ALTO-XML Page WIDTH/HEIGHT (34/34) and 0 EXIF rotation overrides. Strictly MainZone (sorted left-to-right by HPOS) TextLine/String/@CONTENT extracted from SegmOnto ALTO-XML .chocomufin.xml, NFC-normalized, following upstream chocomufin normalization while preserving medieval abbreviations. Dropped 11 of 45 candidate pages containing PUA U+F1AC. 0 PUA, 0 editorial markers, 0 control chars. Visual spot-checks on harvard-typ316/seq-10 (same codex/hand as kept pages), bodl-canon260/fol-1r, bodl-digby94/1r, rouen-leber1158/27, and bncf-pal343/Palatino 343_0127 confirmed legible authentic 15c Italian vernacular manuscripts matching GT. Full pinned CHURRO-DS cbeaba69 streaming audit (l73-it-htrogene-churro-audit.json, run on pre-finalization draw 8264a223... with identical image/text bytes; 107 shards / 99,491 rows, 480 Italian records, peak RSS 2,997.56 MB, --require-heldout-perceptual): 0 metadata identifier hits, 83 generic text_identifier_hits, 0/1,871 passage hits, 0/99,491 exact image_byte_sha256 hits, 0/561 intra-draw matches (14 borderline), 0 manifest duplicates, 0/79,560 held-out dev/test perceptual matches (1 borderline). Not in CHURRO-DS; CHURRO-3B is eligible.",
+      "sha256": "f6359d1c7bec5042e956b1b74ee844c6bdb5f5dd554dbff0f84e87bfbdeb5143",
+      "url_field": "reference_url"
+    },
     "L74": {
       "gt_origin": "external-human-verified",
       "host": "www.dbnl.org",
       "publisher": "DBNL / National Library of the Netherlands (KB), using the diplomatic transcription supplied by Stichting Vrijwilligersnetwerk Nederlandse Taal under Nicoline van der Sijs and Hans Beelen.",
       "review_evidence": "DBNL edition jans550dicc01_01 credits SVNT’s human transcription and the KB documents manual checking and correction of DBNL texts. Printed pp. 14–53 of the 1945 first edition, PDF leaves 18–57, with 40 corresponding TEI page markers. Deterministic NFC extraction from the published diplomatic TEI. Original embedded JPEGs and both pinned source files kept privately. Pinned CHURRO-DS cbeaba69: 107 shards, 99,491 rows, 0/1,657 passage anchors, 0/99,491 exact image hits, 0/780 within-draw matches (125 borderline), 0/93,600 held-out matches (5 borderline), and zero existing-manifest duplicates.",
       "sha256": "c350c520c156385a2ed95bcff496b0e9a8b0ff06d6b7476b37431d6d1f5a8b11",
+      "url_field": "reference_url"
+    },
+    "L75": {
+      "gt_origin": "external-human-verified",
+      "host": "gekaaptebrieven.ivdnt.org",
+      "publisher": "Dutch Language Institute (INT), Gekaapte Brieven v1.0; Meertens Institute project led by Nicoline van der Sijs",
+      "publisher_work": "https://hdl.handle.net/10032/tm-a3-f7",
+      "review_evidence": "20 Dutch manuscript pages from 20 letters (1662–1672; 527 lines, 23,349 characters). The INT credits document diplomatic volunteer transcription and correction. The project lead describes a separate expert correction group. The pinned original ZIP provides page-specific TEI sourceID; each original INT JPEG matches its delivered scan ID and receipt digest. Extraction retains published surface words, line breaks and punctuation and omits explicitly tagged expansions. Comparison passed the Brieven als Buit inventory and Brieven als Buit-2 passage screen. The CHURRO-DS audit and specialist exclusions are documented in the Gekaapte Brieven slice note.",
+      "sha256": "135b95234e121f359038a02273077ebb296218b3ae8a8605cdb6b69576a037ba",
       "url_field": "reference_url"
     },
     "L76": {
@@ -909,6 +927,41 @@
       "review_evidence": "Forty numbered folio transcriptions from the named scholarly edition. Publisher revisions and HTML bytes pinned. Real Biblioteca II/2923 spreads 0013–0032 mapped by original folio numbers; no transcription amendments. Pinned CHURRO-DS cbeaba69 audit found zero title or metadata hits, zero matches to 2,042 passage anchors, zero exact image matches across 99,491 records, no confirmed matches in 780 within-draw comparisons, and no manifest duplicates. Optional held-out perceptual comparison pending.",
       "sha256": "4eac6812eba6b1aee363e34d87ecf877ba7235137285f449e685f9bc0ddba998",
       "url_field": "reference_url"
+    },
+    "L77": {
+      "gt_origin": "external-human-verified",
+      "host": "www.civilwarpetitions.ac.uk",
+      "publisher": "Civil War Petitions AHRC project, University of Nottingham edition",
+      "publisher_work": "https://doi.org/10.3389/fsoc.2025.1495269",
+      "review_evidence": "Project staff transcribed original archive photographs individually and the project manager checked the transcriptions. Each original transcript is published beside its source image and archive shelfmark. Twenty visually reviewed petition sides have 20,940 characters. Publisher HTML and image bytes are pinned. Documented independent reprint and CHURRO-DS checks passed.",
+      "sha256": "2f754d308e6700be133c9f7a1ebff55c85606aacc44731360e6e9fe96e7d573a",
+      "url_field": "reference_url"
+    },
+    "L78": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Akuzipigelta archival digital edition (2023), Principal Investigator Lane Schwartz.",
+      "publisher_work": "https://akuzipik.info/books/Kulusiinkut/",
+      "review_evidence": "Named scholarly edition of the 1972 reader, with explicit Yupik page numbers and image identifiers in the pinned TEI. The project paper describes the digitization of this reader. Its 22 captions contain 342 characters. The locked overlap audit found zero source, passage, exact image or held-out perceptual matches. See the slice record for provenance, pairing checks and scope.",
+      "sha256": "e427063716b6b1a1eb8ae49936af0ed58a5cf92acece2e8194341dbe016522dd",
+      "url_field": "reference_url"
+    },
+    "L79": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "publisher": "Peraire Ground Truth 2.1.0, edited by Alix Chagué and Gilles Pérez (HTR-United).",
+      "publisher_work": "https://doi.org/10.5281/zenodo.7185907",
+      "review_evidence": "The release's htr-united.yml credits Chagué with transcription, alignment and quality control and Pérez with transcription; the editor's production account describes checking alignment and line order. The review's depth is not documented further. Twenty single-hand pages reproduce from the pinned release ZIP.",
+      "sha256": "0782c7edd38cd3c40271b194f519986c57bf83c6a566993cd36d1bd90e764cfd",
+      "url_field": "reference_url"
+    },
+    "L80": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "nzetc.victoria.ac.nz",
+      "publisher": "New Zealand Electronic Text Collection (Victoria University of Wellington, 2008; keyboarded by Planman Technologies) — Nga Korero Paramete: 1881-1885 (Poneke, 1885; Alexander Turnbull Library 328.9305 22; Books in Maori S24)",
+      "review_evidence": "40 complete two-column Maori parliamentary debate pages (n008-n011, n013-n048; n012 is a blank verso; 160,251 chars; 650-720 x 1066-1194 grayscale PNGs from original NZETC GIF scans, unique SHA-256s; EPUB SHA-256 391f40452acc390035048f8c7fda93e431749599d5cc4996d04330850dd5232c, public domain print, NZETC CC BY-SA 3.0 NZ, publish_image=false). Deterministic extraction via l80_maori_ngakorero_1885.py from OPF spine leaf HTMLs splitting on <span class=\"pb\"> and <p class=\"pb\"> anchors; NFC-normalized, zero LLM edits. Original 19th-c. unmacronized print verified visually against EPUB (0 macrons in both). Running headers (L.C.], H.R.], page digits) excluded to match NZETC TEI. Spot-check vs viewed scans n010 & n040 (~1,500 chars each): ~99.7% char accuracy; minor verbatim Planman keying typos retained (n010: '(4)' for '(4.)', 'e hara' for 'ehara', 'hunga' for 'hanga'; n040: 'ti te' for 'ki te', 'an' for 'au', 'katoa,' for 'katoa.'). Full pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 records): 0 Maori records, 0 metadata hits, 46 generic text hits (ocr-data/fondue-cat/laliberte), 0/2,705 passage hits (48-char, stride 45), 0/99,491 image-byte hits (incl. EPUB SHA-256), 0/780 intradraw matches (1 borderline), 0/93,600 heldout perceptual matches (0 borderline), 0 manifest duplicates. Audited 2026-12-22.",
+      "sha256": "96f5e0fb47bb13c078e56138225a24e15a61b52e079dbf7ca479cd9b976f3b32",
+      "url_field": "item_url"
     },
     "N10": {
       "gt_origin": "external-human-verified",
@@ -961,6 +1014,50 @@
       "sha256": "7a547250e4e893bd0d71709f4b8c797ff1a7258f801aa7747e1913378a3bf5c0",
       "url_field": "reference_url"
     },
+    "N105": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Duke Databank of Documentary Papyri (DDbDP) via papyri/idp.data (CC BY 3.0), paired with Staatliche Museen zu Berlin — Berliner Papyrusdatenbank (Berlpap) museum photographs",
+      "publisher_work": "https://berlpap.smb.museum/",
+      "review_evidence": "22 dated 3rd–7th century CE (201–695 CE, strictly n.Chr., 0_1000 era bucket) Late Roman & Byzantine documentary Greek ceramic ostraca (154 lines, 3,268 chars; 1,762–4,047 × 1,427–4,203 px original museum photographs; source-pairs.jsonl SHA-256 e9899b0203cce13378962fc5a9e9a12e7f2468dc582b84e0a509075cafbcecc4; gt.draw_digest 393208f5d454469aca23b9f9c001ecde6a5125c1cf896e432ad2386c989f521c) from Thebes/Diospolis/Memnoneia (17: Charax 8, Notos 2, Diospolis 3, Memnoneia 2, Charax/Notos/Nesoi 1, Nesoi 1), Arsinoites/Fayum (4: Philadelpheia 2, Aithiopon Chorion 1, Ibion Eikosipentaruron 1), and Egypt (1), held in Berlin. Extends the documentary Greek ostraca sequence after Hellenistic/Ptolemaic N93 (3rd–1st c. BCE) and Roman-period N97 (1st–2nd c. CE), strictly disjoint from all 231 existing TM IDs in manifest-ext-v1.jsonl. Deterministic Leiden stripping from DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0; papyri.info Anubis PoW gate untouched), NFC-normalized, >=80% Greek vs Latin, 0 PUA, >=100 chars, >=4 lines, zero LLM edits. Visual contact-sheet QC inspected all 27 candidates and excluded 5 extremely faint/illegible shards (tm77461, tm34718, tm32971, tm77469, tm77478). Pinned CHURRO-DS cbeaba69 audit (churro_audit_stream.py with --require-heldout-perceptual; 107 shards / 99,491 rows, peak RSS 2,997.33 MB): 0/99,491 SHA-256 hits, 0/87 passage hits, 0/51,480 heldout dev/test perceptual matches (0 borderline), 0/231 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated p_cair_zen_* metadata hits matching generic 'papyri'.",
+      "sha256": "393208f5d454469aca23b9f9c001ecde6a5125c1cf896e432ad2386c989f521c",
+      "url_field": "reference_url"
+    },
+    "N106": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "senie.korpuss.lv",
+      "publisher": "University of Latvia (SENIE), CLARIN-LV 2025 deposit, CC BY-SA 4.0",
+      "publisher_work": "https://senie.korpuss.lv/biblio/Lop1800_SDLS",
+      "review_evidence": "University of Latvia SENIE scholarly diplomatic edition, with page and line structure and editorial variants. The corpus publication documents a proofreading and structural markup workflow. Independent second review of this edition is undocumented. Draw covers 40 Latvian blackletter agricultural advice pages from the Riga 1800 imprint, with the Unicode member SHA-256 pinned in the builder and numbered original JPEGs preserved. See the slice record. All 40 publisher pages link the exact staged facsimile and match the pinned body text. Zero private-use or control characters within lines. CHURRO-DS cbeaba69 returned zero exact-image, passage, and held-out perceptual matches (99,491 images, 1,519 anchors, 93,600 held-out comparisons), and zero manifest duplicates.",
+      "sha256": "bf513e84b73644720af40b6bc412bb85ead85ffd4e611a4cea88d688abff4f90",
+      "url_field": "reference_url"
+    },
+    "N107": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "wikisource.org",
+      "publisher": "Wikisource ProofreadPage volunteers (CC BY-SA 4.0); Wikimedia Commons facsimiles (public domain)",
+      "publisher_work": "https://wikisource.org/wiki/Irisleabhar_na_Gaedhilge",
+      "review_evidence": "Twenty single-reader proofread (level 3, Jimregan) Wikisource leaves from the Dublin Gaelic Journal (1882–1895), matched to the two pinned Wikimedia scan files using the exact title, leaf number and revision ID. Body markup removed deterministically. Published text preserves printed dotted lenition and Tironian et. Running matter and the digitizer watermark are outside the reference. The Royal Irish Academy edition uses h-lenition and is an independent text mirror. No Level-4 references in this draw. See the slice audit. Pinned CHURRO-DS cbeaba69 audit found zero image, passage, held-out perceptual or manifest duplicates (107 shards, 99,491 images, 2,912 anchors and 46,800 held-out comparisons).",
+      "sha256": "e2a46979b2a77dd5f3ec3e6d0acba7917b7626e55bd4a7285f62b205aed425ba",
+      "url_field": "reference_url"
+    },
+    "N108": {
+      "gt_origin": "external-human-verified",
+      "host": "editiot.finlit.fi",
+      "publisher": "Finnish Literature Society (SKS), Codex Aitolahti digital edition by Harri Uusitalo.",
+      "review_evidence": "Named scholarly diplomatic edition based on the editor's 2019 philological dissertation. Publisher TEI SHA-256 and page marker facsimile links are pinned. The deterministic draw uses 40 complete folio sides and reproduces their image and extracted body-text hashes. The pinned overlap receipt and slice record document admission and specialist eligibility. Exclude the National Archives of Finland Multicentury PP-OCRv6 and Multicentury TrOCR models pending title-level inventory separation.",
+      "sha256": "004a315d16ffe428688367f7d7bd7eb4d8174d7103da81c5551d4dc89871fab2",
+      "url_field": "reference_url"
+    },
+    "N109": {
+      "gt_origin": "external-human-verified",
+      "host": "cejsh.icm.edu.pl",
+      "publisher": "The Journal of Juristic Papyrology 47 (2017), Anne Boud’hors",
+      "publisher_work": "https://cejsh.icm.edu.pl/cejsh/element/bwmeta1.element.desklight-f58bdf5d-1944-4ace-83ac-a6ae799a2f86/c/Boud_hors_JJP_47.pdf",
+      "review_evidence": "Named scholarly edition of the Coptic letters O. Gurna Górecki 12–68. Twenty-five separate pottery inventories each pair one original embedded photograph with its separately numbered main edition block. The pinned PDF’s Unicode text layer is extracted deterministically with the documented Leiden normalization. The draw contains 174 lines and 1,727 characters. See the N109 source and overlap audit.",
+      "sha256": "db45d68a90c286b289b41bcfdfcf6a1f159a6c1a8f713410c0e670d14dfd7563",
+      "url_field": "reference_url"
+    },
     "N11": {
       "gt_origin": "external-human-verified",
       "host": "bn.wikisource.org",
@@ -968,6 +1065,48 @@
       "review_evidence": "40 pinned Bengali Wikisource level 4 (Validated, two-contributor) revisions (20 Hitadeep 1887, 20 Katha-chatustay 1894), mechanically verified for <pagequality level=\"4\"> on every leaf.",
       "sha256": "3c7d818b2275e1424fb6b4a5a41179637aaaf6be4f58c16a6a7350931fbbc424",
       "url_field": "item_url"
+    },
+    "N110": {
+      "gt_origin": "external-human-verified",
+      "host": "digi.ub.uni-heidelberg.de",
+      "publisher": "Heidelberg Academy of Sciences and Humanities and Heidelberg University Library, Documenta Nepalica",
+      "publisher_work": "https://www.hadw-bw.de/en/nepal",
+      "review_evidence": "Twenty-one distinct dated manuscripts paired by OAI witness, IIIF painting target and original-script edition folio. Named scholarly editors. Each source response, scan and derived reference is pinned. The staging record documents exclusions, specialist overlap and publisher-only reproduction.",
+      "sha256": "6d75ecba0698ce9efaa0edadb972561f9a12d96e6c3d3d238fda2fd0010e7c62",
+      "url_field": "reference_url"
+    },
+    "N111": {
+      "gt_origin": "external-human-verified",
+      "host": "nl.ijs.si",
+      "publisher": "Jožef Stefan Institute, IMP 1.1 digital edition. Simon Atelšek, diplomatic transcription and facsimile.",
+      "review_evidence": "The IMP TEI credits Atelšek for the facsimile and transcription. Wikivir documents multiple-editor review. Atelšek’s 2017 scholarly edition identifies the archive witness and describes its diplomatic Bohorič orthography and marginal heading order. The pinned IMP PDF and TEI link 105 numbered pages. Forty original publisher JPEG and diplomatic text pairs reproduce byte for byte. The slice record documents exposure, overlap and specialist eligibility.",
+      "sha256": "5657ca59975c7c39b767e05698ea80a13ce0ba575a003353d1272ce3bb37b4fa",
+      "url_field": "reference_url"
+    },
+    "N112": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Sarah J. Clackson, It Is Our Father Who Writes (American Society of Papyrologists, 2008), and Papyri.info DDbDP EpiDoc.",
+      "review_evidence": "Named scholarly edition. Twenty-one distinct inventory objects are joined by plate label, edition number and Trismegistos ID. The pinned Historical EpiDoc revision and plate scan produce identical pairs on repeat staging. The CHURRO audit binds the staged image and reference hashes. See the Bawit slice record for exclusions and model eligibility.",
+      "sha256": "19b5644f6c096a8b892159567d3fcd3f22cf669b9927fa75d820f6ceaa91a0bc",
+      "url_field": "reference_url"
+    },
+    "N113": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "sigurdurmalari.hi.is",
+      "publisher": "University of Iceland Inventing Culture project, Reykjavík Evening Society digital edition.",
+      "review_evidence": "The 2019 project report credits student transcription and annotation and identifies the meeting minutes. Independent GT review and orthographic policy for this volume are undocumented. Thirty-four sides follow the pinned edition links. Source HTML revisions and image bytes are fixed, and ambiguous or incomplete links are excluded.",
+      "sha256": "b4ae46b0aef15341cb0959c39ef1cd4b0fe94cfa79dd517626e35024ff420efa",
+      "url_field": "reference_url"
+    },
+    "N114": {
+      "gt_origin": "external-human-verified",
+      "host": "portal.nrich.go.kr",
+      "publisher": "National Gaya Research Institute of Cultural Heritage, 2017 Haman catalogue and online inventory",
+      "publisher_work": "https://portal.nrich.go.kr/kor/originalUsrView.do?info_idx=8281&menuIdx=1046&totalYn=Y",
+      "review_evidence": "The 2017 scholarly edition credits five named readers and 12 reading conferences. Join online accession to the PDF catalogue and its scholarly transcription. Keep exact normalized agreement and exclude printed square annotations and duplicate reference strings. The 20 accession-matched first-face infrared photographs correspond to 20 distinct shipping tags.",
+      "sha256": "183ae83a57dc854b50be31c15821be92766a733249b681f11dd36ebaf21a95ad",
+      "url_field": "reference_url"
     },
     "N12": {
       "gt_origin": "external-human-verified",
@@ -1638,136 +1777,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N105": {
-      "gt_origin": "external-human-verified",
-      "host": "raw.githubusercontent.com",
-      "publisher": "Duke Databank of Documentary Papyri (DDbDP) via papyri/idp.data (CC BY 3.0), paired with Staatliche Museen zu Berlin — Berliner Papyrusdatenbank (Berlpap) museum photographs",
-      "publisher_work": "https://berlpap.smb.museum/",
-      "review_evidence": "22 dated 3rd–7th century CE (201–695 CE, strictly n.Chr., 0_1000 era bucket) Late Roman & Byzantine documentary Greek ceramic ostraca (154 lines, 3,268 chars; 1,762–4,047 × 1,427–4,203 px original museum photographs; source-pairs.jsonl SHA-256 e9899b0203cce13378962fc5a9e9a12e7f2468dc582b84e0a509075cafbcecc4; gt.draw_digest 393208f5d454469aca23b9f9c001ecde6a5125c1cf896e432ad2386c989f521c) from Thebes/Diospolis/Memnoneia (17: Charax 8, Notos 2, Diospolis 3, Memnoneia 2, Charax/Notos/Nesoi 1, Nesoi 1), Arsinoites/Fayum (4: Philadelpheia 2, Aithiopon Chorion 1, Ibion Eikosipentaruron 1), and Egypt (1), held in Berlin. Extends the documentary Greek ostraca sequence after Hellenistic/Ptolemaic N93 (3rd–1st c. BCE) and Roman-period N97 (1st–2nd c. CE), strictly disjoint from all 231 existing TM IDs in manifest-ext-v1.jsonl. Deterministic Leiden stripping from DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0; papyri.info Anubis PoW gate untouched), NFC-normalized, >=80% Greek vs Latin, 0 PUA, >=100 chars, >=4 lines, zero LLM edits. Visual contact-sheet QC inspected all 27 candidates and excluded 5 extremely faint/illegible shards (tm77461, tm34718, tm32971, tm77469, tm77478). Pinned CHURRO-DS cbeaba69 audit (churro_audit_stream.py with --require-heldout-perceptual; 107 shards / 99,491 rows, peak RSS 2,997.33 MB): 0/99,491 SHA-256 hits, 0/87 passage hits, 0/51,480 heldout dev/test perceptual matches (0 borderline), 0/231 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated p_cair_zen_* metadata hits matching generic 'papyri'.",
-      "sha256": "393208f5d454469aca23b9f9c001ecde6a5125c1cf896e432ad2386c989f521c",
-      "url_field": "reference_url"
-    },
-    "L73": {
-      "gt_origin": "external-human-verified",
-      "host": "raw.githubusercontent.com",
-      "publisher": "Biblissima+ HTRogène (HTRogene/italian @ 617dd9f2c653795545ac735a755aa63f151ce24d; Alba & Rubin, Zenodo 10.5281/zenodo.8272728; CC BY 4.0)",
-      "review_evidence": "34 clean 15th-century Italian vernacular manuscript pages (1,062 lines, 48,200 chars; source-pairs.jsonl SHA-256 5d71e4a3b7a0a8859b3834f52ffea45cc78257604eed02795a1ea0b4e3c60e84, draw_digest f6359d1c7bec5042e956b1b74ee844c6bdb5f5dd554dbff0f84e87bfbdeb5143) across 5 non-canonical codices (Cambridge Harvard Typ 316, Oxford Bodleian Canon. Ital. 260, Oxford Bodleian Digby 94, Rouen Ms. Leber 1158, Firenze BNCF Palatino 343; excluding canonical Petrarch BnF it. 1019 and 16c epistolary BnF it. 1729). Original archival JPEG bytes preserved untouched; pixel-exact match to ALTO-XML Page WIDTH/HEIGHT (34/34) and 0 EXIF rotation overrides. Strictly MainZone (sorted left-to-right by HPOS) TextLine/String/@CONTENT extracted from SegmOnto ALTO-XML .chocomufin.xml, NFC-normalized, following upstream chocomufin normalization while preserving medieval abbreviations. Dropped 11 of 45 candidate pages containing PUA U+F1AC. 0 PUA, 0 editorial markers, 0 control chars. Visual spot-checks on harvard-typ316/seq-10 (same codex/hand as kept pages), bodl-canon260/fol-1r, bodl-digby94/1r, rouen-leber1158/27, and bncf-pal343/Palatino 343_0127 confirmed legible authentic 15c Italian vernacular manuscripts matching GT. Full pinned CHURRO-DS cbeaba69 streaming audit (l73-it-htrogene-churro-audit.json, run on pre-finalization draw 8264a223... with identical image/text bytes; 107 shards / 99,491 rows, 480 Italian records, peak RSS 2,997.56 MB, --require-heldout-perceptual): 0 metadata identifier hits, 83 generic text_identifier_hits, 0/1,871 passage hits, 0/99,491 exact image_byte_sha256 hits, 0/561 intra-draw matches (14 borderline), 0 manifest duplicates, 0/79,560 held-out dev/test perceptual matches (1 borderline). Not in CHURRO-DS; CHURRO-3B is eligible.",
-      "sha256": "f6359d1c7bec5042e956b1b74ee844c6bdb5f5dd554dbff0f84e87bfbdeb5143",
-      "url_field": "reference_url"
-    },
-    "N106": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "senie.korpuss.lv",
-      "publisher": "University of Latvia (SENIE), CLARIN-LV 2025 deposit, CC BY-SA 4.0",
-      "publisher_work": "https://senie.korpuss.lv/biblio/Lop1800_SDLS",
-      "review_evidence": "University of Latvia SENIE scholarly diplomatic edition, with page and line structure and editorial variants. The corpus publication documents a proofreading and structural markup workflow. Independent second review of this edition is undocumented. Draw covers 40 Latvian blackletter agricultural advice pages from the Riga 1800 imprint, with the Unicode member SHA-256 pinned in the builder and numbered original JPEGs preserved. See the slice record. All 40 publisher pages link the exact staged facsimile and match the pinned body text. Zero private-use or control characters within lines. CHURRO-DS cbeaba69 returned zero exact-image, passage, and held-out perceptual matches (99,491 images, 1,519 anchors, 93,600 held-out comparisons), and zero manifest duplicates.",
-      "sha256": "bf513e84b73644720af40b6bc412bb85ead85ffd4e611a4cea88d688abff4f90",
-      "url_field": "reference_url"
-    },
-    "N107": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "wikisource.org",
-      "publisher": "Wikisource ProofreadPage volunteers (CC BY-SA 4.0); Wikimedia Commons facsimiles (public domain)",
-      "publisher_work": "https://wikisource.org/wiki/Irisleabhar_na_Gaedhilge",
-      "review_evidence": "Twenty single-reader proofread (level 3, Jimregan) Wikisource leaves from the Dublin Gaelic Journal (1882–1895), matched to the two pinned Wikimedia scan files using the exact title, leaf number and revision ID. Body markup removed deterministically. Published text preserves printed dotted lenition and Tironian et. Running matter and the digitizer watermark are outside the reference. The Royal Irish Academy edition uses h-lenition and is an independent text mirror. No Level-4 references in this draw. See the slice audit. Pinned CHURRO-DS cbeaba69 audit found zero image, passage, held-out perceptual or manifest duplicates (107 shards, 99,491 images, 2,912 anchors and 46,800 held-out comparisons).",
-      "sha256": "e2a46979b2a77dd5f3ec3e6d0acba7917b7626e55bd4a7285f62b205aed425ba",
-      "url_field": "reference_url"
-    },
-    "L75": {
-      "gt_origin": "external-human-verified",
-      "host": "gekaaptebrieven.ivdnt.org",
-      "publisher": "Dutch Language Institute (INT), Gekaapte Brieven v1.0; Meertens Institute project led by Nicoline van der Sijs",
-      "publisher_work": "https://hdl.handle.net/10032/tm-a3-f7",
-      "review_evidence": "20 Dutch manuscript pages from 20 letters (1662–1672; 527 lines, 23,349 characters). The INT credits document diplomatic volunteer transcription and correction. The project lead describes a separate expert correction group. The pinned original ZIP provides page-specific TEI sourceID; each original INT JPEG matches its delivered scan ID and receipt digest. Extraction retains published surface words, line breaks and punctuation and omits explicitly tagged expansions. Comparison passed the Brieven als Buit inventory and Brieven als Buit-2 passage screen. The CHURRO-DS audit and specialist exclusions are documented in the Gekaapte Brieven slice note.",
-      "sha256": "135b95234e121f359038a02273077ebb296218b3ae8a8605cdb6b69576a037ba",
-      "url_field": "reference_url"
-    },
-    "N108": {
-      "gt_origin": "external-human-verified",
-      "host": "editiot.finlit.fi",
-      "publisher": "Finnish Literature Society (SKS), Codex Aitolahti digital edition by Harri Uusitalo.",
-      "review_evidence": "Named scholarly diplomatic edition based on the editor's 2019 philological dissertation. Publisher TEI SHA-256 and page marker facsimile links are pinned. The deterministic draw uses 40 complete folio sides and reproduces their image and extracted body-text hashes. The pinned overlap receipt and slice record document admission and specialist eligibility. Exclude the National Archives of Finland Multicentury PP-OCRv6 and Multicentury TrOCR models pending title-level inventory separation.",
-      "sha256": "004a315d16ffe428688367f7d7bd7eb4d8174d7103da81c5551d4dc89871fab2",
-      "url_field": "reference_url"
-    },
-    "N109": {
-      "gt_origin": "external-human-verified",
-      "host": "cejsh.icm.edu.pl",
-      "publisher": "The Journal of Juristic Papyrology 47 (2017), Anne Boud’hors",
-      "publisher_work": "https://cejsh.icm.edu.pl/cejsh/element/bwmeta1.element.desklight-f58bdf5d-1944-4ace-83ac-a6ae799a2f86/c/Boud_hors_JJP_47.pdf",
-      "review_evidence": "Named scholarly edition of the Coptic letters O. Gurna Górecki 12–68. Twenty-five separate pottery inventories each pair one original embedded photograph with its separately numbered main edition block. The pinned PDF’s Unicode text layer is extracted deterministically with the documented Leiden normalization. The draw contains 174 lines and 1,727 characters. See the N109 source and overlap audit.",
-      "sha256": "db45d68a90c286b289b41bcfdfcf6a1f159a6c1a8f713410c0e670d14dfd7563",
-      "url_field": "reference_url"
-    },
-    "N110": {
-      "gt_origin": "external-human-verified",
-      "host": "digi.ub.uni-heidelberg.de",
-      "publisher": "Heidelberg Academy of Sciences and Humanities and Heidelberg University Library, Documenta Nepalica",
-      "publisher_work": "https://www.hadw-bw.de/en/nepal",
-      "review_evidence": "Twenty-one distinct dated manuscripts paired by OAI witness, IIIF painting target and original-script edition folio. Named scholarly editors. Each source response, scan and derived reference is pinned. The staging record documents exclusions, specialist overlap and publisher-only reproduction.",
-      "sha256": "6d75ecba0698ce9efaa0edadb972561f9a12d96e6c3d3d238fda2fd0010e7c62",
-      "url_field": "reference_url"
-    },
-    "N111": {
-      "gt_origin": "external-human-verified",
-      "host": "nl.ijs.si",
-      "publisher": "Jožef Stefan Institute, IMP 1.1 digital edition. Simon Atelšek, diplomatic transcription and facsimile.",
-      "review_evidence": "The IMP TEI credits Atelšek for the facsimile and transcription. Wikivir documents multiple-editor review. Atelšek’s 2017 scholarly edition identifies the archive witness and describes its diplomatic Bohorič orthography and marginal heading order. The pinned IMP PDF and TEI link 105 numbered pages. Forty original publisher JPEG and diplomatic text pairs reproduce byte for byte. The slice record documents exposure, overlap and specialist eligibility.",
-      "sha256": "5657ca59975c7c39b767e05698ea80a13ce0ba575a003353d1272ce3bb37b4fa",
-      "url_field": "reference_url"
-    },
-    "L77": {
-      "gt_origin": "external-human-verified",
-      "host": "www.civilwarpetitions.ac.uk",
-      "publisher": "Civil War Petitions AHRC project, University of Nottingham edition",
-      "publisher_work": "https://doi.org/10.3389/fsoc.2025.1495269",
-      "review_evidence": "Project staff transcribed original archive photographs individually and the project manager checked the transcriptions. Each original transcript is published beside its source image and archive shelfmark. Twenty visually reviewed petition sides have 20,940 characters. Publisher HTML and image bytes are pinned. Documented independent reprint and CHURRO-DS checks passed.",
-      "sha256": "2f754d308e6700be133c9f7a1ebff55c85606aacc44731360e6e9fe96e7d573a",
-      "url_field": "reference_url"
-    },
-    "N112": {
-      "gt_origin": "external-human-verified",
-      "host": "raw.githubusercontent.com",
-      "publisher": "Sarah J. Clackson, It Is Our Father Who Writes (American Society of Papyrologists, 2008), and Papyri.info DDbDP EpiDoc.",
-      "review_evidence": "Named scholarly edition. Twenty-one distinct inventory objects are joined by plate label, edition number and Trismegistos ID. The pinned Historical EpiDoc revision and plate scan produce identical pairs on repeat staging. The CHURRO audit binds the staged image and reference hashes. See the Bawit slice record for exclusions and model eligibility.",
-      "sha256": "19b5644f6c096a8b892159567d3fcd3f22cf669b9927fa75d820f6ceaa91a0bc",
-      "url_field": "reference_url"
-    },
-    "N113": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "sigurdurmalari.hi.is",
-      "publisher": "University of Iceland Inventing Culture project, Reykjavík Evening Society digital edition.",
-      "review_evidence": "The 2019 project report credits student transcription and annotation and identifies the meeting minutes. Independent GT review and orthographic policy for this volume are undocumented. Thirty-four sides follow the pinned edition links. Source HTML revisions and image bytes are fixed, and ambiguous or incomplete links are excluded.",
-      "sha256": "b4ae46b0aef15341cb0959c39ef1cd4b0fe94cfa79dd517626e35024ff420efa",
-      "url_field": "reference_url"
-    },
-    "L78": {
-      "gt_origin": "external-human-verified",
-      "host": "raw.githubusercontent.com",
-      "publisher": "Akuzipigelta archival digital edition (2023), Principal Investigator Lane Schwartz.",
-      "publisher_work": "https://akuzipik.info/books/Kulusiinkut/",
-      "review_evidence": "Named scholarly edition of the 1972 reader, with explicit Yupik page numbers and image identifiers in the pinned TEI. The project paper describes the digitization of this reader. Its 22 captions contain 342 characters. The locked overlap audit found zero source, passage, exact image or held-out perceptual matches. See the slice record for provenance, pairing checks and scope.",
-      "sha256": "e427063716b6b1a1eb8ae49936af0ed58a5cf92acece2e8194341dbe016522dd",
-      "url_field": "reference_url"
-    },
-    "N114": {
-      "gt_origin": "external-human-verified",
-      "host": "portal.nrich.go.kr",
-      "publisher": "National Gaya Research Institute of Cultural Heritage, 2017 Haman catalogue and online inventory",
-      "publisher_work": "https://portal.nrich.go.kr/kor/originalUsrView.do?info_idx=8281&menuIdx=1046&totalYn=Y",
-      "review_evidence": "The 2017 scholarly edition credits five named readers and 12 reading conferences. Join online accession to the PDF catalogue and its scholarly transcription. Keep exact normalized agreement and exclude printed square annotations and duplicate reference strings. The 20 accession-matched first-face infrared photographs correspond to 20 distinct shipping tags.",
-      "sha256": "183ae83a57dc854b50be31c15821be92766a733249b681f11dd36ebaf21a95ad",
-      "url_field": "reference_url"
-    },
-    "L79": {
-      "gt_origin": "external-human-verified",
-      "host": "github.com",
-      "publisher": "Peraire Ground Truth 2.1.0, edited by Alix Chagué and Gilles Pérez (HTR-United).",
-      "publisher_work": "https://doi.org/10.5281/zenodo.7185907",
-      "review_evidence": "The release's htr-united.yml credits Chagué with transcription, alignment and quality control and Pérez with transcription; the editor's production account describes checking alignment and line order. The review's depth is not documented further. Twenty single-hand pages reproduce from the pinned release ZIP.",
-      "sha256": "0782c7edd38cd3c40271b194f519986c57bf83c6a566993cd36d1bd90e764cfd",
       "url_field": "reference_url"
     }
   }
