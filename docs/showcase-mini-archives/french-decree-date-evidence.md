@@ -24,6 +24,9 @@ the decree date in two calendars. The book has a publication year of its own.
 | An X | 16 thermidor an 10 | 1802-08-04 | 1821 | PDF page 1, printed p. 205 |
 | An XII | 28 floréal an 12 | 1804-05-18 | 1821 | PDF page 1, printed p. 217 |
 
+Both date pairs are legible in the scans and present in the downloadable PDFs’
+searchable text. The dates appear together on the line directly below the title.
+
 If an extraction tool gives you two document dates for a decree, check
 whether it counted the two calendars separately. If it gives you 1821 as
 the document date, check whether it used the date of the book instead
