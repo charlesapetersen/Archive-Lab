@@ -25415,3 +25415,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   scratch (PDF, extracted scans) went to the Trash; the pages, pairs and revision histories are kept in `~/Models`
   and on Archive Test.
   <!-- /W52.bench-expand-strata-asia-mena-jawi-khutbah -->
+
+- 2026-12-23 · W52.bench-lang-script-expand (standing slice): scored the mc105 PaddleOCR-VL-1.6 pack (225 pages; L78, L79, L80, L82, L83, N117, L84, N119, L90); `$0`. Scoring scratch and its venv moved to the Trash; staged pack and results kept.
