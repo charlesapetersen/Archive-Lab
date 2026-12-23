@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 259,
+    "strata_total": 260,
     "tier1_strata": 216,
-    "clusters_total": 928,
-    "pages_total": 7685,
+    "clusters_total": 931,
+    "pages_total": 7698,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -50,19 +50,19 @@
       "4_historical_handwriting_cursive": 131,
       "5_pre_modern_paleography": 76,
       "6_underrepresented_languages_scripts": 382,
-      "excluded_atlas_only": 113,
+      "excluded_atlas_only": 116,
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
       "eligible": 731,
-      "excluded": 113,
+      "excluded": 116,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 928
+      "pending_audit": 931
     },
     "by_difficulty_rating": {
-      "pending": 928
+      "pending": 931
     }
   },
   "strata": {
@@ -2049,6 +2049,17 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N150:br-wikisource-istor-breiz-1893"
+      ]
+    },
+    "N151": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 13,
+      "cluster_count": 3,
+      "source_cluster_ids": [
+        "N151:openiti-makhzan-saif-al-muluk-iol-f272a9",
+        "N151:openiti-makhzan-saif-al-muluk-pk6-7efed8",
+        "N151:openiti-makhzan-saif-al-muluk-pk6-b2b580"
       ]
     },
     "N152": {
@@ -19816,6 +19827,99 @@
         "bre_Latn"
       ],
       "fineweb2_below_100m": true
+    },
+    "N151:openiti-makhzan-saif-al-muluk-iol-f272a9": {
+      "source_cluster_id": "N151:openiti-makhzan-saif-al-muluk-iol-f272a9",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N151",
+      "gt_tier": "Tier 2",
+      "page_count": 4,
+      "script_family": "Arab",
+      "lang_script_family": "fas_Arab",
+      "fineweb2_pairs": [
+        "fas_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N151:openiti-makhzan-saif-al-muluk-pk6-7efed8": {
+      "source_cluster_id": "N151:openiti-makhzan-saif-al-muluk-pk6-7efed8",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N151",
+      "gt_tier": "Tier 2",
+      "page_count": 5,
+      "script_family": "Arab",
+      "lang_script_family": "fas_Arab",
+      "fineweb2_pairs": [
+        "fas_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N151:openiti-makhzan-saif-al-muluk-pk6-b2b580": {
+      "source_cluster_id": "N151:openiti-makhzan-saif-al-muluk-pk6-b2b580",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N151",
+      "gt_tier": "Tier 2",
+      "page_count": 4,
+      "script_family": "Arab",
+      "lang_script_family": "fas_Arab",
+      "fineweb2_pairs": [
+        "fas_Arab"
+      ],
+      "fineweb2_below_100m": false
     },
     "N152:i-cor-003": {
       "source_cluster_id": "N152:i-cor-003",

@@ -4849,3 +4849,15 @@ including the numbered examples and glosses. The page images and
 reference text are stored privately. GPT-6.2 Sol returned text on all 13
 pages and scored 95.47% mean normalized edit similarity.
 [Score and measurement card](ext-l118-gpt-6.2-sol.md) · [Source review and reconstruction](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-l118-negesi-wacan.md).
+
+## N151 — Indo-Persian manuscript, Nastaliq and Shikasta (1625–late 18th century)
+
+Thirteen pages from three South Asian copies of the Persian prose romance of Sayf al-Muluk in [OpenITI MAKHZAN 2026.1.2](https://doi.org/10.5281/zenodo.19861912), CC BY-NC-SA 4.0: five from a late 18th-century copy and four from a 1625 copy (both Library of Congress), and four from a 1736 copy (British Library, India Office). The publisher's ALTO supplies 178 lines and 10,090 characters.
+
+### Measurement card
+
+- **Truth:** Tier 2. The release marks all 13 pages clean and twice vetted, but names one person (Taimoor Shahid) as both transcriber and vetter. No owner check. Text is extracted from the publisher ALTO with whitespace and NFC normalization. No tested route drafted it. The release gives the 1625 copy a different shelfmark year on each page (1626–1628 in the pages drawn); the manifest uses its first value, PK6470 .S29 1625.
+- **Selection:** Fixed pages, chosen from the release metadata and ALTO structure, with no reader output. Pages have complete line counts and a strictly top-to-bottom line order. One page with an untranscribed margin note was replaced by a neighbour after visual inspection. An 18th-century Deccani witness with marginal commentary and glyphs the transcriber reports as not encodable was left out.
+- **Comparison:** No reader has been scored. Catchwords, folio marks and stamps visible in the scans are outside the transcription. The 1736 pages are handheld photographs, taken through the publisher's reduced-size PDF.
+- **Noise:** Not yet measured.
+- **Scope:** One work, three hands; the 1625 and 1736 pages overlap in text. It does not measure documentary (administrative) Indo-Persian hands. [Pinned overlap audit](n151-openiti-indo-persian-churro-audit.json): no identifier, passage or image match; one borderline visual similarity to a Hebrew Bible page was checked and is unrelated. Exclude OpenITI/MAKHZAN-trained readers and their descendants. General-model pretraining exposure is unknown.

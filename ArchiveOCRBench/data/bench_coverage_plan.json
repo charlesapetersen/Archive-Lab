@@ -2132,8 +2132,10 @@
             "format_note": "archival/literary MS",
             "script": "Aran",
             "period": "1550–1880",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N151"
+            ],
+            "status_hint": "covered",
             "lead": "British Library / Rampur Raza / Qatar Digital Library",
             "notes": "Massive Indo-Persian archival and literary corpus with distinct regional ductus."
           },
@@ -7657,6 +7659,12 @@
       "country": "Ireland",
       "slot_id": "pgl-epig-stone",
       "modality": "handwriting"
+    },
+    "N151": {
+      "tier": "1.a",
+      "language_id": "fa",
+      "language_name": "Persian",
+      "slot_id": "fa-hw-indo-persian"
     }
   },
   "updated_date": "2026-12-23"
