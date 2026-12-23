@@ -1,0 +1,180 @@
+{
+  "stratum": "L101",
+  "draw_sha256": "49b8098df2bce472b75b8a96096272ec87ab8e21e4e69d4e76c70b623b61163e",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 3551,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 13,
+  "text_identifier_samples": [
+    [
+      "train-00030-of-00101",
+      "salamanca",
+      "salamanca/W0070_page025"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0201"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_698"
+    ],
+    [
+      "train-00074-of-00101",
+      "impact",
+      "impact/00442032"
+    ],
+    [
+      "train-00076-of-00101",
+      "impact",
+      "impact/00444518"
+    ],
+    [
+      "train-00076-of-00101",
+      "impact",
+      "impact/00445144"
+    ],
+    [
+      "train-00076-of-00101",
+      "impact",
+      "impact/00445250"
+    ],
+    [
+      "train-00077-of-00101",
+      "impact",
+      "impact/00447205"
+    ],
+    [
+      "train-00080-of-00101",
+      "salamanca",
+      "salamanca/W0010_page299"
+    ],
+    [
+      "train-00080-of-00101",
+      "salamanca",
+      "salamanca/W0010_page298"
+    ],
+    [
+      "train-00081-of-00101",
+      "salamanca",
+      "salamanca/W0010_page331"
+    ],
+    [
+      "train-00081-of-00101",
+      "salamanca",
+      "salamanca/W0010_page472"
+    ],
+    [
+      "train-00081-of-00101",
+      "salamanca",
+      "salamanca/W0010_page746"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 29,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 7,
+  "heldout_borderline_top": [
+    [
+      "dev-00000-of-00003.parquet",
+      69,
+      "albornoz1573-w0017-0072",
+      "borderline",
+      2,
+      103,
+      0.4924
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      690,
+      "albornoz1573-w0017-0104",
+      "borderline",
+      6,
+      68,
+      0.4216
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      348,
+      "albornoz1573-w0017-0281",
+      "borderline",
+      6,
+      109,
+      0.4049
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      348,
+      "albornoz1573-w0017-0141",
+      "borderline",
+      5,
+      83,
+      0.402
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      690,
+      "albornoz1573-w0017-0328",
+      "borderline",
+      6,
+      94,
+      0.3755
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      690,
+      "albornoz1573-w0017-0186",
+      "borderline",
+      6,
+      96,
+      0.3281
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      168,
+      "albornoz1573-w0017-0072",
+      "borderline",
+      6,
+      120,
+      -0.358
+    ]
+  ],
+  "peak_rss_mb": 195.12,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "spanish_language_records": 12938
+}

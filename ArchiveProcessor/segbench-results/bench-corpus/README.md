@@ -4743,3 +4743,13 @@ Pinned CHURRO-DS `cbeaba69` fast-index audit ([`l98-fr-renaissance-churro-audit.
 - **Source & licence:** 18 complete handwritten Wolof Ajami medical/healing manual pages (`pp. 1–18`; `260` lines, `13,407` chars, `2690–2782 × 3766–3806 px`, RGBA PNG; `p. 19` 107-char abjad table excluded) extracted via HTTP Range from `Wolof.zip` (MD5 `94bead235f1ebf305699e89e7c7b1697`) in [`Ajami Handwritten Text Recognition Dataset v2`](https://zenodo.org/records/20392539) (Yousuf et al., CC BY 4.0). Disjoint from `N45` (*Serigne Mor Kayre*), `N48` (*Touba / Yoonu Murid*), and `N83` (*Maam Jaaratul Laahi*).
 - **Ground truth:** Diplomatic manual ALTO XML sorted by `VPOS`, NFC-normalized, zero markup chars (`[]_?<>`), preserving extended Wolof Ajami Unicode (`U+0670`, `U+068E`, `U+06A1`, `U+06A2`, `U+06A7`, `U+06A9`, `U+087A`, `U+08AE`, `U+08BD`, `U+08C5`, `U+08CC`, `U+08F6`, `U+08F8`, `U+08FB`, `U+08FD`). Draw digest `e12c27c77490c135e8ab5d53f2dbc330c059a88833a0983230be298854f96977`.
 - **Contamination / audit:** [CHURRO-DS `cbeaba69` audit](n132-wolof-ajami-manafiu-churro-audit.json) (`107` shards, `99,491` rows, `42,120` held-out perceptual pairs, peak RSS `390.92` MB): `0` Wolof records, `0` metadata hits, `0/270` passage hits, `0/99,491` exact image SHA-256 hits, `0/153` intra-draw matches (`0` borderline), `0` manifest duplicates, `0/42,120` held-out perceptual matches (`1` unrelated borderline: `dev-00002-of-00003` row `1055` vs `manafiu_p08`, dhash=6, corr=`0.0242`). Exclude Wolof/Ajami HTR models trained on Zenodo `20392539` or `15691686`.
+
+## L101 — Spanish Golden Age commercial-law print (20 pages, 1573)
+
+Twenty two-column pages of Spanish commercial-law print paired with the School of
+Salamanca's reviewed W0017 diplomatic TEI. Fills the Tier 1.a Golden Age
+typography slot. The 20 pairs and manifest were checksum-verified in both
+private kept stores. The draw is sealed and OCR scoring is pending.
+
+[Admission and scoring record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l101-albornoz.md) ·
+[Pinned overlap audit](l101-albornoz1573-churro-audit.json).

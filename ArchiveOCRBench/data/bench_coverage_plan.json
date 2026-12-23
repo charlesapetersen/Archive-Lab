@@ -649,10 +649,12 @@
             "format_note": "printed book",
             "script": "Latn",
             "period": "1550–1700",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Open: Biblioteca Nacional de España / IMPACT-es / e23_fondue_es_print early-modern Spanish print",
-            "notes": "Covers pre-reform orthography and early typefaces."
+            "strata": [
+              "L101"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "L101 covers pre-reform orthography and type in a 1573 Valencia commercial-law book."
           },
           {
             "slot_id": "es-type-19c-20c-news",
@@ -7110,6 +7112,16 @@
       "modality": "handwriting",
       "region": "North Africa",
       "country": "Sudan"
+    },
+    "L101": {
+      "tier": "1.a",
+      "language_id": "es",
+      "language_name": "Spanish",
+      "primary_slot": "es-type-em-golden",
+      "secondary_slots": [],
+      "modality": "type",
+      "script": "Latn",
+      "notes": "1573 Valencia commercial-law print with long s and original abbreviation glyphs. Twenty publisher-matched pages."
     }
   },
   "updated_date": "2026-12-23"
