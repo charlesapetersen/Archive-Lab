@@ -202,9 +202,10 @@
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "l82_it_gazzetta_musicale.py": "0dd289bdf6e1f07ab59192adc33c4c65d6a58a6be3b50c9cb6f1ec27fd21557d"
+    "l82_it_gazzetta_musicale.py": "0dd289bdf6e1f07ab59192adc33c4c65d6a58a6be3b50c9cb6f1ec27fd21557d",
+    "l83_en_bullein_1564.py": "4f8d4412ae0bd60ce68e9b369eada7b5c37af84daf4261ffa4c94f4c2370383c"
   },
-  "readme_sha256": "58aa01db2ce4ee84783905cce440ff7478e81db2b1d21ca55b17d9949c1f8a8f",
+  "readme_sha256": "6092ecacadcc021c6cc88d4f591235efceb805d36cf43382980d1767873f6e46",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1806,6 +1807,15 @@
       "publisher_work": "https://doi.org/10.5281/zenodo.24723829",
       "review_evidence": "Published scholarly editions (Friedman 1980, Gil 1997, Assaf, Mann, Goitein, Krakowski, Ackerman-Lieberman, Elbaum) mirrored in PGP v1.3 Digital Editions. Twenty single-leaf explicitly dated 836-999 CE fragments with deterministic per-line Leiden cleanup, zero overlap with N51/N59/N64, and full pinned CHURRO-DS audit (0 metadata, passage, image-SHA, duplicate, or held-out perceptual hits). Visual spot-checks verified T-S 8G7.1, T-S 12.154, T-S 8J39.9 and 180-deg-rotated T-S 12.710.",
       "sha256": "248abff42754ba240a9e0180c9a33507c357dcb5657bb70027d00941145a9575",
+      "url_field": "reference_url"
+    },
+    "L83": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Text Creation Partnership (EEBO-TCP Phase 1, CC0) / Huntington Library & ProQuest EEBO (images).",
+      "publisher_work": "https://github.com/textcreationpartnership/A17158",
+      "review_evidence": "EEBO-TCP Phase 1 (A17158, CC0 1.0 Universal) provides double-keyed diplomatic transcriptions with Oxford/Michigan editorial QA (at least 5% or 5 pages proofread per text; legible characters resolved up to 100 per text). All 20 selected <body> <pb> pages after frame 5 have zero <gap>, zero <note>, zero <expan>/<am>/<ex>, and zero editorial brackets/bullets. Source PDF SHA-256 (Huntington STC 4036.5 / reel 1747:26) and A17158.xml SHA-256 are pinned in l83_en_bullein_1564.py.",
+      "sha256": "d0e535e65dea209aed138abd2849e67a1b3ff42a15da5e4f862e22e712a50f7e",
       "url_field": "reference_url"
     }
   }

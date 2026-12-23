@@ -1,0 +1,168 @@
+{
+  "stratum": "L83",
+  "draw_sha256": "d0e535e65dea209aed138abd2849e67a1b3ff42a15da5e4f862e22e712a50f7e",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 703,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 30,
+  "text_identifier_samples": [
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_aequinoktial01_1859_page_294"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_bogota_1853_page_9"
+    ],
+    [
+      "train-00016-of-00101",
+      "dta",
+      "dta/kuernberger_amerikamuede_1855_page_336"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/mueller_kunst_1830_page_296"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_auswanderer07_1848_page_8"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00674317"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0394"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0031"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0043"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0079"
+    ],
+    [
+      "train-00024-of-00101",
+      "nzz",
+      "nzz/19090430_0_0_a1_p1_1"
+    ],
+    [
+      "train-00024-of-00101",
+      "nzz",
+      "nzz/19180430_0_0_a1_p1_1"
+    ],
+    [
+      "train-00024-of-00101",
+      "nzz",
+      "nzz/19410930_0_0_a1_p1_1"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichsanzeiger",
+      "reichsanzeiger/1918_268_0135"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1584"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2390"
+    ],
+    [
+      "train-00043-of-00101",
+      "laliberte",
+      "laliberte/train_5163"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/train_7638"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/train_7826"
+    ],
+    [
+      "train-00051-of-00101",
+      "scribble",
+      "scribble/brouwer_chili_19"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 2,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      429,
+      "bullein1564-f008v",
+      "borderline",
+      6,
+      116,
+      0.3262
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      429,
+      "bullein1564-f006v",
+      "borderline",
+      6,
+      107,
+      0.2889
+    ]
+  ],
+  "peak_rss_mb": 2322.41,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "english_language_records": 5943
+}

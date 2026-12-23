@@ -174,10 +174,12 @@
             "format_note": "printed book",
             "script": "Latn",
             "period": "1520–1660",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L83"
+            ],
+            "status_hint": "covered",
             "lead": "EEBO-TCP / Internet Archive blackletter books paired with double-keyed TCP XML",
-            "notes": "Tests blackletter type, long-s, and archaic spelling distinct from 18c letterpress pamphlets (E1/E2)."
+            "notes": "Filled 2026-12-22 by L83 (Bullein 1564, Huntington STC 4036.5 / EEBO-TCP A17158.xml, 20 clean blackletter body pages, 18,868 chars; long-s transcribed as modern s per TCP Phase 1 convention). Tests blackletter type, nasal macrons, and 16c orthography distinct from 18c letterpress pamphlets (E1/E2)."
           },
           {
             "slot_id": "en-hw-middle-english",
@@ -6953,6 +6955,12 @@
       "language_id": "he",
       "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
       "slot_id": "he-hw-medieval"
+    },
+    "L83": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-type-blackletter-16c-17c"
     }
   },
   "updated_date": "2026-12-22"
