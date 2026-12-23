@@ -32,5 +32,8 @@ Classic scans to show how a tool can copy every character and still scramble the
 The [newspaper tally exercise](newspaper-tally-rows.md) uses two *El Fronterizo* front pages
 to check whether copied vote totals stay with the right candidate as the printed order changes.
 
+The [Aldine spelling exercise](aldine-spelling-search.md) uses three phrases from the 1502
+Dante to show why a search using modern spelling can miss a passage.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
