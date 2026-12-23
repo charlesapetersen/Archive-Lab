@@ -52,6 +52,7 @@ TARGETS=(
   ops/autonomous/README.md ops/autonomous/resume-prompt.txt ops/autonomous/CODEX_RUNBOOK.md ops/autonomous/codex-preamble.txt
   verification/README.md execution-plans/verification-phase/01-daemon-plan.md
   execution-plans/items/W52.bench-lang-script-expand.md
+  execution-plans/archiveocr-index-v1-plan.md
   execution-plans/colab-dec27-finetune-plan.md execution-plans/colab-access.md
   ArchiveProcessor/scripts/E2E-PHONE-MAC.md
   REFERENCE.md ArchiveProcessor/REFERENCE.md ArchiveReader/REFERENCE.md ArchiveNotes/REFERENCE.md
@@ -299,6 +300,21 @@ if grep -qF 'Single Source of Truth (Owner, 2026-12-19' "$expansion_plan" \
   printf '  %s bench-expand-charter\n' "$(green '✓')"
 else
   printf '  %s bench-expand-charter — restore unified charter & 70/15/15 Tier rotation in hooks.py\n' "$(red '✗')"
+  fails=$((fails+1))
+fi
+
+# W52.bench-condensed-index: ArchiveOCR-Index v1.0 SSOT & anti-drift wiring (owner, 2026-12-22).
+index_plan=execution-plans/archiveocr-index-v1-plan.md
+if [ -f "$index_plan" ] \
+   && grep -qF 'Single Source of Truth (Owner Approved, 2026-12-22' "$index_plan" \
+   && grep -qF '<!-- plan-manifest' "$index_plan" \
+   && grep -qF 'archiveocr-index-v1-plan.md' SUITE_TODO.md \
+   && grep -qF 'archiveocr-index-v1-plan.md' "$expansion_plan" \
+   && grep -qF 'check-plan-sync.sh' SUITE_TODO.md \
+   && grep -qF 'strata_index_meta.json' SUITE_TODO.md; then
+  printf '  %s archiveocr-index-v1-ssot\n' "$(green '✓')"
+else
+  printf '  %s archiveocr-index-v1-ssot — restore ArchiveOCR-Index v1.0 SSOT, plan-manifest, and hygiene links\n' "$(red '✗')"
   fails=$((fails+1))
 fi
 
