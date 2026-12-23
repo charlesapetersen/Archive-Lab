@@ -25478,3 +25478,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-ancient-ravenna -->
 - 2026-12-23 · **W52.bench-expand-strata-ancient** (standing slice) screened 660 Armenian epigraphy records and verified the searchable layer of Greenwood’s plate edition. Yoruba remains open after the dictionary and Ajami primer checks. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-armenian-epigraphy.md). $0.
   <!-- /W52.bench-expand-strata-ancient-armenian-epigraphy -->
+
+- 2026-12-23 · W52.bench-expand-depth slice (standing item stays open) · froze L114, ODE peninsular Spanish manuscripts 1720–1827 (20 pages, 17 documents); not yet scored. Note: `execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l114-ode-peninsular.md`. · §ArchiveOCRBench
+  <!-- /W52.bench-expand-depth-l114 -->

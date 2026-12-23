@@ -7,14 +7,14 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 - **Exclusions & 1.0 AI-index scope:** `Tables & Ledgers` acquisition is active in 1.0 via [`execution-plans/archiveocr-index-v1-plan.md`](../../execution-plans/archiveocr-index-v1-plan.md) (legacy `L4` baseline retained; non-tabular forms remain outside Category 3's grid metric); scripture excluded (Check 1); `W52.bench-expand-showcase` deferred behind `W50.v2-release`; `N70` withdrawn.
 - **Live status & next-slot selection:** `python3 ArchiveProcessor/scripts/segbench/corpus/bench_progress.py --summary`
 
-## Tier 1.a — Core Major Scholarly Languages (18 languages · 87/180 slots covered)
+## Tier 1.a — Core Major Scholarly Languages (18 languages · 88/180 slots covered)
 
 | Language | Scripts | Covered / Total Slots | Open Gaps |
 |---|---|---|---|
 | English | Latn | 13/13 | — (all slots covered; L89 Round Hand added 2026-12-23) |
 | German | Latn | 11/11 | All slots covered (Lateinschrift closed by L95; Bastarda L90, Sütterlin L93). |
 | French | Latn | 6/10 | 16c–18c monolingual Early Modern French printed book; 13c–15c Old/Middle French vernacular manuscript (textualis / bâtarde); 15c–16c Renaissance gothique cursive / financière / ronde archival hand; 19c French cursive correspondence, diaries & administrative drafts |
-| Spanish | Latn | 8/10 | 18c–19c Peninsular Spanish administrative & private cursive; 20c everyday Spanish / Latin American cursive |
+| Spanish | Latn | 9/10 | 20c everyday Spanish / Latin American cursive |
 | Italian | Latn | 4/9 | 19c Italian private correspondence/diaries; 15c–17c Renaissance/Early Modern Italian printed book (Aldine/Venetian); 13c–15c Italian Notarile / Bastarda archival charters; 17c–18c Baroque/Enlightenment state, ecclesiastical & Inquisition cursive; 20c everyday Italian cursive correspondence & notebooks |
 | Latin | Latn | 5/11 | Late antique uncial / half-uncial Latin MS; 15c Latin incunable (blackletter/gothic type with scribal abbreviations); 8c–12c Pre-Caroline / national hand (Beneventan or Visigothic non-scriptural); 13c–15c formal Gothic Textualis scholarly bookhand; 15c–16c Humanistic minuscule & papal/chancery italic manuscript; 16c–18c Early Modern Neo-Latin scholarly correspondence & registers |
 | Greek (Ancient / Byzantine / Modern) | Grek | 4/10 | 20c Modern Greek newspaper (Katharevousa/Demotic); 16c–18c Early Modern Greek printed book (Venetian/Aldine ligatures); 4c–9c CE Late Antique Greek Majuscule / Uncial non-scriptural codex; 13c–15c Late Byzantine Fettaugen & Palaeologan scholarly cursive; 16c–18c Post-Byzantine / Cretan–Venetian & Ottoman-era Greek cursive; 19c–20c Modern Greek correspondence, Independence-era & archival cursive |
