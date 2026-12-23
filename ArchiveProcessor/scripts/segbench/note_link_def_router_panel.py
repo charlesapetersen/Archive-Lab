@@ -44,7 +44,7 @@ PRIMARY_MAINT = Path("/Users/cp1/Claude/Archive Suite/.maintenance")
 ZOTERO_DB = ITEM / "_zotero_ro.sqlite"  # read-only copy of the owner's catalog
 ZOTERO_STORAGE = Path.home() / "Zotero/storage"
 CLAUDE = shutil.which("claude") or "/opt/homebrew/bin/claude"
-SCOUT_MODEL = "claude-sonnet-5-5"  # model ceiling (owner, 2026-12-10): below Opus
+SCOUT_MODEL = "claude-sonnet-5-6"  # model ceiling (owner, 2026-12-10; updated 2026-12-21): below Opus
 STYLES = ("numeric_footnotes", "symbol_footnotes", "backmatter_endnotes", "mixed_notes", "no_notes_control",
           "unclear")
 # (stratum label used in the report, scout note styles, scout layouts, books)
@@ -83,7 +83,7 @@ def exclusions(library: nls.Library | None, extra_manifests: Sequence[Path] = ()
     """(keys, bibliographic identities) of every work an earlier note-link set used."""
     maint = _maint()
     keys: set[str] = set()
-    for path in [*sorted(maint.glob("zotero-*note*.json")), *extra_manifests]:
+    for path in [*sorted(maint.glob("zotero-*note*.json")), *sorted(maint.glob("note-link-*.json")), *extra_manifests]:
         _keys_in(json.loads(path.read_text()), keys)
     _keys_in(json.loads(SPLIT_MANIFEST.read_text())["splits"], keys)
     _keys_in(json.loads(SEALED.read_text()), keys)
@@ -253,7 +253,7 @@ def scout(out: Path, *, seed: str, max_candidates: int, min_pages: int, max_page
         with tempfile.TemporaryDirectory(prefix="w52-scout-") as td:
             try:
                 cls = _classify(pdf, pages, Path(td))
-                row = {"ok": True, "key": key, "pool": "def-router scout (Claude Sonnet 5.5)",
+                row = {"ok": True, "key": key, "pool": "def-router scout (Claude Sonnet 5.6)",
                        "meta": {"key": key, "kind": meta["kind"], "year": year, "pages": pages, "w": w, "h": h,
                                 "two_up": w > h * 1.15, "bucket": None}, "cls": cls}
             except Exception as exc:  # noqa: BLE001 - recorded and skipped

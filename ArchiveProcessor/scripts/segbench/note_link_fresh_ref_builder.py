@@ -65,7 +65,7 @@ DEFAULT_AGY_MODEL = "gemini-4-neon-medium"
 DEFAULT_CODEX_MODEL = "gpt-6.2-astra"
 CLAUDE_BIN = shutil.which("claude") or "/opt/homebrew/bin/claude"
 # Model ceiling (owner, 2026-12-10): reference drafters stay below Opus.
-DEFAULT_CLAUDE_MODEL = "claude-sonnet-5-5"
+DEFAULT_CLAUDE_MODEL = "claude-sonnet-5-6"
 CLAUDE_CHECK_MODEL = "claude-haiku-4-5-20251001"
 DEFAULT_DPI = 300
 DEFAULT_DHASH_THRESHOLD = 6
