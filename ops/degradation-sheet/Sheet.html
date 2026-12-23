@@ -1,0 +1,188 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; background: #ede4d5; color: rgba(0,0,0,.8); font: 16px/1.5 Adelle, Bitter, Rockwell, Georgia, serif; }
+  header { background: #242424; color: #fff; border-bottom: 3px solid #ce4f25; padding: 12px 20px; }
+  h1 { margin: 0; font: 800 22px "Adelle Sans", "Source Sans 3", "Helvetica Neue", Arial, sans-serif; }
+  main { padding: 12px 20px 60px; }
+  button, .file { font: 700 15px "Helvetica Neue", Arial, sans-serif; border: 1px solid #333; background: #f6f2eb; padding: 8px 14px; border-radius: 4em; cursor: pointer; }
+  button.on { background: #ce4f25; border-color: #ce4f25; color: #fff; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  details { background: #f6f2eb; border: 1px solid #d9d3c7; border-left: 4px solid #ce4f25; padding: 8px 14px; max-width: 46em; }
+  textarea { width: 100%; max-width: 46em; font: inherit; }
+  #pane { height: 70vh; overflow: auto; background: #333; border: 1px solid #bcb5a7; cursor: grab; }
+  #pane img { display: block; margin: 0 auto; user-select: none; -webkit-user-drag: none; }
+  #status.bad { color: #9a5512; font-weight: bold; }
+</style>
+<header><h1>How damaged is the lettering?</h1></header>
+<main>
+  <details open>
+    <summary><b>Why this matters, and what to do (read once)</b></summary>
+    <p>We are testing how well computers read old documents. To test them fairly on damaged pages, two people
+    must independently agree which pages really are damaged. You do not need to read the language.</p>
+    <p>For each page, look at the <b>strokes that make up the writing</b> and estimate what share of them is
+    broken, filled in, faded or covered (by stains, ink showing through from the back, poor microfilm and so on).</p>
+    <ul>
+      <li><b>Under 5%</b>: nearly every stroke is clear.</li>
+      <li><b>5 to 25%</b>: a noticeable part is damaged, but most is clear.</li>
+      <li><b>Over 25%</b>: more than a quarter is damaged.</li>
+      <li><b>Not sure</b>: you cannot tell. Please say why in the note.</li>
+    </ul>
+    <p>Judge only the writing. Yellow paper, pictures and margins do not count if the letters are clear.
+    Look at the whole page first, then the close-up, moving around it. Please leave your browser zoom as it is,
+    so that everyone sees the pages at the same size. Do not compare answers with the other rater.</p>
+    <p>Your work saves by itself. You can close the page and come back with the same link.</p>
+  </details>
+  <div class="bar">
+    <span id="progress">Loading…</span>
+    <span id="status" role="status"></span>
+    <button id="retry" hidden>Try saving again</button>
+  </div>
+  <div class="bar">
+    <button id="whole" class="on">Whole page</button><button id="close">Close-up</button>
+    <button id="prev">Back</button><button id="next">Next</button><button id="todo">Next unrated page</button>
+  </div>
+  <div id="pane"><img id="page" alt="Page to rate"></div>
+  <div class="bar" id="choices">
+    <button data-v="under5">Under 5%</button><button data-v="5to25">5 to 25%</button>
+    <button data-v="over25">Over 25%</button><button data-v="unsure">Not sure</button>
+  </div>
+  <label>Note (optional)<br><textarea id="note" rows="2"></textarea></label>
+  <div class="bar">
+    <button id="download">Download backup</button>
+    <label class="file">Restore backup<input type="file" id="restore" accept=".json" hidden></label>
+  </div>
+</main>
+<script>
+(function () {
+  var TOKEN = <?!= JSON.stringify(token) ?>;
+  var $ = function (id) { return document.getElementById(id); };
+  var pages = [], ratings = {}, rev = 0, index = 0, images = {}, closeUp = false;
+  var dirty = false, saving = false, timer = null, ready = false;
+  var STORE = 'damage-rating-' + TOKEN.slice(0, 12);
+
+  function call(name, args, ok, fail) {
+    var run = google.script.run.withSuccessHandler(ok).withFailureHandler(fail);
+    run[name].apply(run, args);
+  }
+  function say(text, bad) { $('status').textContent = text; $('status').className = bad ? 'bad' : ''; }
+  function cache() { try { localStorage.setItem(STORE, JSON.stringify({ rev: rev, ratings: ratings, dirty: dirty })); } catch (e) {} }
+  function changed(now) {
+    dirty = true; cache(); say('Saving…');
+    clearTimeout(timer);
+    timer = setTimeout(save, now ? 0 : 1000);
+  }
+  function save(force) {
+    if (saving || !dirty) return;
+    saving = true; dirty = false; $('retry').hidden = true;
+    call('saveRatings', [TOKEN, ratings, rev, force === true], function (r) {
+      saving = false;
+      if (r.conflict) { dirty = true; return conflict(r.server); }
+      rev = r.rev; cache();
+      if (dirty) return save();
+      say('Saved to cloud at ' + new Date(r.savedAt).toLocaleTimeString());
+    }, function () {
+      saving = false; dirty = true; cache();
+      say('NOT saved to the cloud. Check your connection, then try again.', true);
+      $('retry').hidden = false;
+    });
+  }
+  function conflict(server) {
+    var mine = confirm('These answers were changed in another window or on another computer.\n\n' +
+      'OK: keep what is on THIS screen.\nCancel: use the other, saved copy.');
+    if (mine) return save(true);
+    ratings = server.ratings; rev = server.rev; dirty = false; cache(); show(); say('Loaded the saved copy.');
+  }
+
+  function size() {
+    var img = $('page');
+    if (!img.naturalWidth) return;
+    var width = closeUp ? Math.max(img.naturalWidth, 1400)
+      : Math.min($('pane').clientWidth, ($('pane').clientHeight * img.naturalWidth) / img.naturalHeight);
+    img.style.width = Math.floor(width) + 'px';
+  }
+  function load(i, done) {
+    var code = pages[i];
+    if (!code) return;
+    if (images[code]) return done && done(images[code], code);
+    call('getImage', [TOKEN, code], function (url) { images[code] = url; if (done) done(url, code); },
+      function () { if (done) say('That page did not load. Press Back, then Next.', true); });
+  }
+  function show() {
+    var code = pages[index], r = ratings[code] || {};
+    var rated = pages.filter(function (c) { return ratings[c] && ratings[c].value; }).length;
+    $('progress').textContent = 'Page ' + (index + 1) + ' of ' + pages.length + ' · ' +
+      (rated === pages.length ? 'all pages rated. Thank you.' : (pages.length - rated) + ' left to rate');
+    Array.prototype.forEach.call($('choices').children, function (b) { b.classList.toggle('on', b.dataset.v === r.value); });
+    $('note').value = r.note || '';
+    var img = $('page');
+    if (img.dataset.code !== code) {
+      img.removeAttribute('src'); img.dataset.code = code; ready = false;
+      load(index, function (url, got) {
+        if (got !== pages[index]) return;
+        img.onload = function () { ready = true; size(); $('pane').scrollTo(0, 0); load(index + 1); };
+        img.src = url;
+      });
+    }
+  }
+  function go(i) { index = Math.max(0, Math.min(pages.length - 1, i)); show(); }
+  function entry() { var c = pages[index]; return ratings[c] || (ratings[c] = { value: '', note: '' }); }
+  function view(close) {
+    closeUp = close; $('close').classList.toggle('on', close); $('whole').classList.toggle('on', !close); size();
+  }
+
+  $('choices').addEventListener('click', function (e) {
+    if (!e.target.dataset.v || !ready) return;
+    entry().value = e.target.dataset.v; changed(true); show();
+  });
+  $('note').addEventListener('input', function () { entry().note = $('note').value; changed(false); });
+  $('prev').onclick = function () { go(index - 1); };
+  $('next').onclick = function () { go(index + 1); };
+  $('todo').onclick = function () {
+    for (var n = 1; n <= pages.length; n++) {
+      var i = (index + n) % pages.length;
+      if (!(ratings[pages[i]] || {}).value) return go(i);
+    }
+  };
+  $('whole').onclick = function () { view(false); };
+  $('close').onclick = function () { view(true); };
+  $('retry').onclick = function () { save(); };
+  window.addEventListener('resize', size);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
+  window.addEventListener('beforeunload', function (e) { if (dirty || saving) { e.preventDefault(); e.returnValue = ''; } });
+
+  var drag = null;
+  $('pane').addEventListener('mousedown', function (e) { drag = { x: e.clientX + $('pane').scrollLeft, y: e.clientY + $('pane').scrollTop }; e.preventDefault(); });
+  window.addEventListener('mouseup', function () { drag = null; });
+  window.addEventListener('mousemove', function (e) { if (drag) $('pane').scrollTo(drag.x - e.clientX, drag.y - e.clientY); });
+
+  $('download').onclick = function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ schema: 'archive-degradation-ratings/1', ratings: ratings }, null, 1)], { type: 'application/json' }));
+    a.download = 'page-damage-ratings.json';
+    a.click();
+  };
+  $('restore').onchange = function () {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var doc;
+      try { doc = JSON.parse(reader.result); } catch (e) { doc = null; }
+      if (!doc || doc.schema !== 'archive-degradation-ratings/1') return alert('That is not a backup from this page.');
+      Object.keys(doc.ratings).forEach(function (c) { ratings[c] = doc.ratings[c]; });
+      changed(true); show();
+    };
+    if (this.files[0]) reader.readAsText(this.files[0]);
+    this.value = '';
+  };
+
+  call('getState', [TOKEN], function (state) {
+    pages = state.pages; ratings = state.doc.ratings; rev = state.doc.rev;
+    var local = null;
+    try { local = JSON.parse(localStorage.getItem(STORE)); } catch (e) {}
+    // Answers typed here that never reached the cloud; an older base still raises the conflict question.
+    if (local && local.dirty) { ratings = local.ratings; rev = local.rev; changed(true); }
+    var first = pages.findIndex(function (c) { return !(ratings[c] || {}).value; });
+    go(first < 0 ? 0 : first);
+  }, function () { say('The sheet did not load. Please reload the page.', true); });
+})();
+</script>
