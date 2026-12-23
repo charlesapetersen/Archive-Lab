@@ -1,0 +1,56 @@
+{
+  "stratum": "L88",
+  "draw_sha256": "1559f1e0ea4b2687ccbf80e3c246231032dd039916c8d6358058228c638a3611",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 570,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 1,
+  "text_identifier_samples": [
+    [
+      "train-00041-of-00101",
+      "laliberte",
+      "laliberte/train_3404"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 300,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 2,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 58500,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 2703.7,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20). The comparison ran under the provisional L87 label. All 25 image and reference checksums were verified after relabelling to L88.",
+  "dharug_language_records": 0,
+  "audited_as": {
+    "stratum": "L87",
+    "draw_sha256": "e753e2fc812d17d9e3001d3958fc0a66706521fe67cb5b7b6d6b807546e6c682"
+  }
+}
