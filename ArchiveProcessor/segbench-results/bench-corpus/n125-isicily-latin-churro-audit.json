@@ -1,0 +1,152 @@
+{
+  "stratum": "N125",
+  "draw_sha256": "a6d3409c912faf0c7a3c1cf16f2c5f47c703ae2b2bd3978759403c6146f58ef0",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 20,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 2147,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "ahisto",
+      "ahisto/822_189"
+    ],
+    [
+      "dev-00000-of-00003",
+      "ahisto",
+      "ahisto/792_201"
+    ],
+    [
+      "dev-00000-of-00003",
+      "newseye-aus",
+      "newseye-aus/ONB_krz_19330701_010"
+    ],
+    [
+      "dev-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0435"
+    ],
+    [
+      "dev-00000-of-00003",
+      "ahisto",
+      "ahisto/119_169"
+    ],
+    [
+      "dev-00000-of-00003",
+      "ahisto",
+      "ahisto/818_498"
+    ],
+    [
+      "dev-00000-of-00003",
+      "stories",
+      "stories/0004"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673251"
+    ],
+    [
+      "dev-00001-of-00003",
+      "impact",
+      "impact/00537963"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674591"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00675331"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674547"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762178"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762784"
+    ],
+    [
+      "dev-00001-of-00003",
+      "impact",
+      "impact/00433543"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762180"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762144"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762134"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00761972"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00761880"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 487.06,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "latin_language_records": 6754,
+  "staging_draw_sha256": "c073ec136723ad73e6b66781df4ba6bfcb2963d179a03ef333ff3e99686e3908"
+}
