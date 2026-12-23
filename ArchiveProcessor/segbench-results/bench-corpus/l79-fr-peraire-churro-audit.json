@@ -1,0 +1,98 @@
+{
+  "stratum": "L79",
+  "draw_sha256": "0782c7edd38cd3c40271b194f519986c57bf83c6a566993cd36d1bd90e764cfd",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1546,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "dev-00000-of-00003",
+      "peraire",
+      "peraire/b_30_tdm_0023"
+    ],
+    [
+      "test-00000-of-00003",
+      "peraire",
+      "peraire/B.1b.europe-centrale_0005"
+    ],
+    [
+      "train-00055-of-00101",
+      "peraire",
+      "peraire/b_10_chine2_0020"
+    ],
+    [
+      "train-00055-of-00101",
+      "peraire",
+      "peraire/b_11_japon2_0043"
+    ],
+    [
+      "train-00055-of-00101",
+      "peraire",
+      "peraire/b_12_japon3_0014"
+    ]
+  ],
+  "text_identifier_hits": 5,
+  "text_identifier_samples": [
+    [
+      "train-00035-of-00101",
+      "europeana",
+      "europeana/00674785"
+    ],
+    [
+      "train-00036-of-00101",
+      "fondue-cat",
+      "fondue-cat/IMAGO_Cat_Inde_1923_Cat_Inde_1923_typo_0001"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2986"
+    ],
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/19000115_1-0005"
+    ],
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/Le_Matin_0558051_T0000005"
+    ]
+  ],
+  "passage_hit_count": 159,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 2608.81,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "french_language_records": 18275,
+  "metadata_identifier_hit_count": 75
+}

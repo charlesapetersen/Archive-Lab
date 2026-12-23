@@ -4576,3 +4576,7 @@ The draw is sealed for public display. Reader scores are pending.
 
 [Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-americas-oceania-l78-kulusiinkut.md) ·
 [Overlap receipt](l78-kulusiinkut-churro-audit.json).
+
+### L79 — Péraire's French travel notebooks
+
+Twenty handwritten pages from the Peraire Ground Truth 2.1.0 release (Alix Chagué and Gilles Pérez; images courtesy Bibliothèque Sébert, Espéranto-France). The publisher records separate transcription, alignment and quality-control roles. All pages are in one hand, from Series D. The extractor takes the published ALTO lines, leaves out page numbers and pages with a crossed-out-word placeholder, and removes the insertion and superscript markup. CHURRO-DS contains this release's text, so CHURRO models are excluded from this stratum. Scans and ground truth remain sealed. Reader scores are pending.
