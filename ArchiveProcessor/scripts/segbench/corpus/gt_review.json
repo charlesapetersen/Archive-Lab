@@ -28,7 +28,9 @@
     "ecg_georgian_stone.py": "17ef6acdfa8dd9a638e40b83960dedef535a413319b9da061cff025c5ef7939e",
     "es_accion_libertaria1924.py": "33d0a86f5d992568667332b612b12f6075d9d954816f068a7d4aba86c8691c4d",
     "es_albornoz1573.py": "b66ceb35ce4afcc3c025305c29bd006250f5b6debabc4810a93db0a5e0ce9ad2",
+    "es_carexil_exile_letters.py": "285c440e062e177d57dc37cc9aad0f8320235b60ee943b472735501bcfbf7119",
     "es_fuero_de_bejar.py": "98c3c5b3dce75866e5b93277daca4f1465ecd9cbf2b5a80ec5b2211d51e43da3",
+    "es_ode_peninsular.py": "0215ba244f1ba9ee7a451886a03ce34fd7346a25f1d04aba349c5e8a6bbdc0df",
     "es_toledo_cortesana.py": "9194221ce17d2a2643b26097589f4e4bc760717ef9a61cff628ac2684cc50652",
     "es_toledo_procesal.py": "7c3fe22b165259a9e3278cbd979e1038b62ee03c6f7081db65f0a7572b63c70f",
     "extension_manifest.py": "d5f0645a63e7b2c106e1d5c7172785687ecab2491685f3fd8d04a5a7f99b4a84",
@@ -259,9 +261,7 @@
     "tables_scaleup.py": "750e70c8b9f26fdd96df3e9781dfa9a1f84a9430379f90ede253a16198f4b610",
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "es_ode_peninsular.py": "0215ba244f1ba9ee7a451886a03ce34fd7346a25f1d04aba349c5e8a6bbdc0df",
-    "es_carexil_exile_letters.py": "285c440e062e177d57dc37cc9aad0f8320235b60ee943b472735501bcfbf7119"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "11ac0b2654ea3340e7f1895849e84c8c7c5147be22a0758817a2bd8ffa33db5e",
   "strata": {
@@ -609,6 +609,22 @@
       "publisher": "Multilingual Wikisource (Tahitian): Proces verbaux de l'assemblee legislative, session de 1866 (Papeete, Imprimerie du gouvernement)",
       "review_evidence": "17 pinned ProofreadPage revisions of the Tahitian edition (DjVu odd pages 7-23 and 31-45): page 7 quality level 4, the rest level 3 (single proofreader), so Tier 2. Table pages 25, 27 and 29 excluded. Pages 7, 9, 21 and 33 viewed against the scan; text extracted deterministically by l113_tahitian_assembly_1866.py and not edited, small keying slips included.",
       "sha256": "1024d5b0cf0e21cb5876761c66f6abae8c4a50ee5503bd0d29b72514a250de85",
+      "url_field": "reference_url"
+    },
+    "L114": {
+      "gt_origin": "external-human-verified",
+      "host": "corpora.ugr.es",
+      "publisher": "Universidad de Granada, Oralia Diacrónica del Español (ODE)",
+      "review_evidence": "20 manuscript pages from 17 documents in ODE, the University of Granada corpus directed by Miguel Calderón Campos and María Teresa García-Godoy; each TEI header names its transcribers and reviser. Text is extracted deterministically from the SHA-256 pinned TEITOK XML, diplomatic form layer. Each image was checked by eye for eligibility and alignment only (printed headings, omitted lines or amount columns, orientation); no text was amended.",
+      "sha256": "4be3d92e843dae9f393e377bfa96f49df93579d87482cdf1d99ad4a777a70efc",
+      "url_field": "reference_url"
+    },
+    "L115": {
+      "gt_origin": "external-human-verified",
+      "host": "carexil.huma-num.fr",
+      "publisher": "Université Paris 8, CAREXIL-FR",
+      "review_evidence": "27 manuscript pages, one letter per writer, from CAREXIL-FR, the Université Paris 8 electronic edition directed by Marta López Izquierdo with Mercedes Yusta Rodrigo (history). Text is extracted deterministically from the SHA-256 pinned saved edition page, paleographic layer. Images were checked by eye for eligibility only; pages with repeated token IDs, near-duplicate letters or facsimiles under 600 px were left out; no text was amended.",
+      "sha256": "f6804871c933c053c91235da047b6ea00fd6c5af409eca24fb75b7e487865920",
       "url_field": "reference_url"
     },
     "L12": {
@@ -2336,14 +2352,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "L114": {
-      "gt_origin": "external-human-verified",
-      "host": "corpora.ugr.es",
-      "publisher": "Universidad de Granada, Oralia Diacrónica del Español (ODE)",
-      "review_evidence": "20 manuscript pages from 17 documents in ODE, the University of Granada corpus directed by Miguel Calderón Campos and María Teresa García-Godoy; each TEI header names its transcribers and reviser. Text is extracted deterministically from the SHA-256 pinned TEITOK XML, diplomatic form layer. Each image was checked by eye for eligibility and alignment only (printed headings, omitted lines or amount columns, orientation); no text was amended.",
-      "sha256": "4be3d92e843dae9f393e377bfa96f49df93579d87482cdf1d99ad4a777a70efc",
       "url_field": "reference_url"
     }
   }

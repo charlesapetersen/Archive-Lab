@@ -25497,3 +25497,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · **W52.bench-expand-strata-americas-oceania** (standing slice) matched 21 Smithsonian Ojibwe notebook sides to the published workbook and verified Oberlin's Ojibwe archive and two Nunavik issue files. The Bottineau workbook still needs full-page coverage and overlap checks. Zero pages frozen. [Source screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-ojibwe-nunavik.md). $0.
   <!-- /W52.bench-expand-strata-americas-oceania-ojibwe-nunavik -->
 - 2026-12-23 · **W52.bench-expand-strata-africa** (standing slice) screened Katanga Swahili and Otjiherero sources and traced the ten Northern Sotho OCR4all pilot pages to the published methods. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-katanga-otjiherero.md). $0.
+
+- 2026-12-23 · W52.bench-expand-depth slice (standing item stays open) · froze L115, CAREXIL-FR Spanish refugee letters 1939–1940 (27 pages, 27 writers); not yet scored. Note: `execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l115-carexil.md`. · §ArchiveOCRBench
+  <!-- /W52.bench-expand-depth-l115 -->
