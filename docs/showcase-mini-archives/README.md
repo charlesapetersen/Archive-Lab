@@ -71,5 +71,8 @@ a 1598 quarto and a handwritten letter in their institutions' online records.
 The [casualty table exercise](typescript-casualty-table.md) uses the typed minutes of
 a 1945 White House meeting, linked online, to keep figures with their column headings.
 
+The [Declaration draft exercise](declaration-draft-revisions.md) uses Jefferson's
+rough draft, linked online, to keep crossed-out and inserted words apart.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
