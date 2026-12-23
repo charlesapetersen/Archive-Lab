@@ -25754,3 +25754,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · W52.bench-lang-script-expand slice · Scored 440 imported Sherlock L40S replies across 15 frozen strata. All 175 capped and nine failed replies count toward the strict scores. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-sherlock-reruns.md).
 
 - 2026-12-23 · W52.bench-lang-script-expand slice · Verified and queued the first PaddleOCR read for 15 frozen medieval Arabic letter rectos (N162). [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-n162-paddle.md).
+
+- 2026-12-23 · W52.bench-lang-script-expand slice · Added 16 frozen West African Arabic manuscript pages to the waiting Qari batch. Verified the 85-page replacement. Pilot and scores pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-n161-qari.md).
