@@ -2596,7 +2596,10 @@ def build_world_era(built: dict, *, include_scores=True) -> dict:
     for row in pub.get("extension_coverage") or []:
         ext_cov_by_stratum.setdefault(row["stratum"], []).append(row)
 
-    local_tokens = ("apple vision", "mac", "mlx", "local", "paddleocr", "qwen3-vl", "qwen3.5", "lighton", "ovis", "churro", "xiaomi", "qari", "indic-ocr", "indicocr", "emem-indic", "calamari", "colab")
+    local_tokens = (
+        "apple vision", "mac", "mlx", "local", "paddleocr", "qwen3-vl", "qwen3.5", "lighton", "ovis",
+        "churro", "xiaomi", "qari", "indic-ocr", "indicocr", "emem-indic", "calamari", "bandit", "colab",
+    )
     # Deduplicate ext-wave* and ext-clean-print* Hydrogen rows against redundant per-stratum
     # ext-*-hydrogen-*.json re-runs (same stratum + reader). Non-wave pairs with distinct settings
     # (e.g. distinct reader names) are preserved verbatim.

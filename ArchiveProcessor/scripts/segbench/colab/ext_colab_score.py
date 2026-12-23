@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Offline scorer for fetched `vllm-ocr-ext` Colab batch results (W52.bench-lang-script-expand).
+"""Offline scorer for fetched `vllm-ocr-ext` batch results (W52.bench-lang-script-expand).
 
-Verifies every page's frozen manifest row, image SHA-256, truth SHA-256, and Colab result SHA-256,
+Verifies every page's frozen manifest row, image SHA-256, truth SHA-256, and result SHA-256,
 then scores `raw` against the frozen reference using `ocr_panel_score.score(..., 'extension-v1')`
 and 10,000-iteration page bootstrap CIs (seed 52). Writes aggregate JSON only (no private text).
 """
@@ -128,7 +128,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--candidate", required=True, help="Candidate key under ext/, e.g. churro-3b")
     ap.add_argument("--reader", required=True, help="Display reader name, e.g. 'CHURRO-3B (Colab L4)'")
     ap.add_argument("--setting", required=True, help="Short setting label")
-    ap.add_argument("--gpu", default="L4", help="Colab GPU the job ran on, e.g. L4 or T4 (runtime label)")
+    ap.add_argument("--platform", choices=("Google Colab", "Sherlock"), default="Google Colab",
+                    help="Where the OCR actually ran, regardless of where results were imported")
+    ap.add_argument("--gpu", help="GPU the job ran on (defaults to L4 for Google Colab)")
     ap.add_argument("--report", required=True, help="Relative report path under segbench-results/, e.g. bench-corpus/ext-....md")
     ap.add_argument("--out", type=Path, required=True, help="Output aggregate JSON path")
     ap.add_argument("--report-md", type=Path, default=None, help="Optional Markdown report path to write with ## Measurement card and Tier-2 disclosures")
@@ -136,6 +138,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--work-dir", type=Path, default=None, help="Override staged batch work directory")
     ap.add_argument("--calamari-pack", type=Path, default=None, help="Staged pack directory; reads a calamari-ocr-ext result layout")
     args = ap.parse_args(argv)
+    if args.gpu is None and args.platform != "Google Colab":
+        ap.error("--gpu is required for Sherlock results")
+    runtime = f"{args.platform} {args.gpu or 'L4'}"
 
     art_root = args.artifact_dir or (ARTIFACTS / args.pack_name)
     cand_root = art_root / "ext" / args.candidate
@@ -250,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
             "model": status["model"],
             "revision": status["resolved_revision"],
             "versions": status["versions"],
-            "runtime": f"Google Colab {args.gpu}, Calamari line ensemble",
+            "runtime": f"{runtime}, Calamari line ensemble",
             "settings": {"adapter": status["adapter"], "reduce": status["reduce"]},
             "input_manifest_sha256": input_hasher.hexdigest(),
             "timing": {
@@ -271,7 +276,7 @@ def main(argv: list[str] | None = None) -> int:
             "model": status["settings"]["model"],
             "revision": status["settings"]["revision"],
             "versions": status["settings"]["versions"],
-            "runtime": f"Google Colab {args.gpu}, vLLM {status['settings']['versions'].get('vllm')}, torch {status['settings']['versions'].get('torch')}, transformers {status['settings']['versions'].get('transformers')}",
+            "runtime": f"{runtime}, vLLM {status['settings']['versions'].get('vllm')}, torch {status['settings']['versions'].get('torch')}, transformers {status['settings']['versions'].get('transformers')}",
             "settings": {
                 "adapter": status["settings"]["adapter"],
                 "greedy": status["settings"]["greedy"],
