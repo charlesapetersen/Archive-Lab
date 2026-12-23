@@ -1178,6 +1178,20 @@
             "status_hint": "covered",
             "lead": "Berlpap + papyri/idp.data (DDbDP)",
             "notes": "Byzantine cursive documentary papyri from Egypt, distinct from Ptolemaic papyri (N57, N84), Hellenistic/Roman ostraca (N93, N97), and Late Antique uncial codex (el-hw-majuscule-late-ant)."
+          },
+          {
+            "slot_id": "el-epig-stone",
+            "title": "Ancient Greek stone inscriptions",
+            "modality": "handwriting",
+            "format_note": "carved stone",
+            "script": "Grek",
+            "period": "150 BCE–550 CE",
+            "strata": [
+              "N137"
+            ],
+            "status_hint": "covered",
+            "lead": "I.Sicily v1.0.1 EpiDoc + Oxford IIIF",
+            "notes": "Epigraphic witness, distinct from the papyrus and ostraca slots; 14 pages."
           }
         ],
         "headroom_note": "Documentary Greek papyri (N57 0.112, N84 0.093) and Byzantine minuscule (N73 0.404) show major headroom; polytonic modern print (E8 0.974) is saturated."
@@ -7230,6 +7244,12 @@
       "modality": "handwriting",
       "script": "Latn",
       "notes": "15 dated royal orders and letters to Toledo in fifteenth-century letra cortesana, 1467–1495."
+    },
+    "N137": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-epig-stone"
     }
   },
   "updated_date": "2026-12-23"

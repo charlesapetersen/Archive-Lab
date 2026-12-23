@@ -28,6 +28,7 @@
     "es_accion_libertaria1924.py": "33d0a86f5d992568667332b612b12f6075d9d954816f068a7d4aba86c8691c4d",
     "es_albornoz1573.py": "b66ceb35ce4afcc3c025305c29bd006250f5b6debabc4810a93db0a5e0ce9ad2",
     "es_fuero_de_bejar.py": "98c3c5b3dce75866e5b93277daca4f1465ecd9cbf2b5a80ec5b2211d51e43da3",
+    "es_toledo_cortesana.py": "9194221ce17d2a2643b26097589f4e4bc760717ef9a61cff628ac2684cc50652",
     "extension_manifest.py": "d5f0645a63e7b2c106e1d5c7172785687ecab2491685f3fd8d04a5a7f99b4a84",
     "extract_htr_united.py": "096fea71432701df94be3dee8a71a519f25e4d0e79c7b9af9760963c3f6b02c9",
     "extract_pagexml.py": "0cb279bdce8103005bb6327763be94eb8cab8cf6bb0ed13959064088512f00db",
@@ -40,6 +41,7 @@
     "gt_integrity.py": "9600819098a3c4b8918ca8fac85b9c6a45cd0a8008530cb08efe6abf7e944016",
     "gurna_coptic_ostraca.py": "b2ca3b5bde9ca251a51711a0d2e11e1cb12cd4ec4f0373156e6e9a2d6dd5ca34",
     "is_evening_society.py": "f3db3ade45e5fe9b99bc6a157dc88a8656df6c59bbe37bd787a7abed87a8ac0f",
+    "isicily_greek_stone.py": "43a804faf1f97a1b16d77d12ea4ef6e5f9b85481f2bbb154edcf372ceb9f4598",
     "kulusiinkut.py": "73c5b0ad321eb94d1884f41c3a2c80609f2457ac8c13cecd86b56c406e40eb72",
     "l105_yine_ocr_peru.py": "eb2292dd2167bd88c86af7d06072e5023577a57a2d7a534ed5d47704ed25802a",
     "l107_moriori_jps_shand.py": "31e2bd450f7eef4c9b3fb80ddbe511af368a0239319312f7e79843135afe8ba8",
@@ -252,8 +254,7 @@
     "tables_scaleup.py": "750e70c8b9f26fdd96df3e9781dfa9a1f84a9430379f90ede253a16198f4b610",
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "es_toledo_cortesana.py": "9194221ce17d2a2643b26097589f4e4bc760717ef9a61cff628ac2684cc50652"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "aa766b2a9b726ad6b34e9e00c7105807c6ad421b1b1996dfba4d3898689be7f3",
   "strata": {
@@ -563,6 +564,14 @@
       "notes": "Sixteenth-century Nahuatl community account book from Texupan, Oaxaca, with pictorial columns. Colour plates and transcription from Kevin Terraciano (ed.), Codex Sierra, University of Oklahoma Press, 2021. Plates with bracketed text are skipped. Exposure cannot be excluded. Private use.",
       "publisher": "University of Oklahoma Press (Kevin Terraciano, ed.)",
       "sha256": "b4daf380b6fe8e26c0ee0d0799a002ca2059df11dc9b936fc97fa03584def5cc",
+      "url_field": "reference_url"
+    },
+    "L110": {
+      "gt_origin": "external-human-verified",
+      "host": "www.toledo.es",
+      "publisher": "Archivo Municipal de Toledo",
+      "review_evidence": "15 original Castilian chancery documents in letra cortesana (1467–1495). Historical hand identified by the municipal exhibit. Original-sheet scans paired by date with the 2018 Laminario editions credited to Mariano García Ruipérez and María del Prado Olivares Sánchez. Both PDFs of every pair are SHA-256 pinned. Transcription PDF text layers supply the references. The separate editorial footnotes and descriptions of graphical marks are omitted. Scans and references remain private. Known textual exposure and model exclusions are recorded in the slice note. Both private copies passed checksum verification. Pinned training audit: 107 shards, no final matches.",
+      "sha256": "f65103dcc3fb156c2e8a87b475119c3b6ea49784703cf42747df27788ccac545",
       "url_field": "reference_url"
     },
     "L12": {
@@ -1581,6 +1590,15 @@
       "sha256": "96da839a650d9076e01ed3e223b8010a8636e4aab7b6106c74b6d81ba75e9afc",
       "url_field": "reference_url"
     },
+    "N137": {
+      "gt_origin": "external-human-verified",
+      "host": "sicily.classics.ox.ac.uk",
+      "publisher": "I.Sicily (University of Oxford / Centre for the Study of Ancient Documents; Jonathan R. W. Prag et al.)",
+      "publisher_work": "https://doi.org/10.5281/zenodo.4333916",
+      "review_evidence": "14 ancient Greek stone inscriptions (150 BCE-550 CE) from the I.Sicily v1.0.1 EpiDoc primary editions, extracted deterministically and paired with Oxford IIIF photographs. Pages were included or excluded by visual comparison of photograph and edition; no truth text was changed. Any doubtful or mismatched reading excluded the whole page.",
+      "sha256": "9486a1ad17fc2d1545c9addc1068feaa6862da8d0face71c5a9e50beb24714e4",
+      "url_field": "reference_url"
+    },
     "N139": {
       "gt_origin": "external-human-verified",
       "host": "id.wikisource.org",
@@ -2252,14 +2270,6 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
-    },
-    "L110": {
-      "gt_origin": "external-human-verified",
-      "host": "www.toledo.es",
-      "publisher": "Archivo Municipal de Toledo",
-      "sha256": "f65103dcc3fb156c2e8a87b475119c3b6ea49784703cf42747df27788ccac545",
-      "url_field": "reference_url",
-      "review_evidence": "15 original Castilian chancery documents in letra cortesana (1467–1495). Historical hand identified by the municipal exhibit. Original-sheet scans paired by date with the 2018 Laminario editions credited to Mariano García Ruipérez and María del Prado Olivares Sánchez. Both PDFs of every pair are SHA-256 pinned. Transcription PDF text layers supply the references. The separate editorial footnotes and descriptions of graphical marks are omitted. Scans and references remain private. Known textual exposure and model exclusions are recorded in the slice note. Both private copies passed checksum verification. Pinned training audit: 107 shards, no final matches."
     }
   }
 }

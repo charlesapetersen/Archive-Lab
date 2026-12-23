@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 237,
-    "tier1_strata": 199,
-    "clusters_total": 793,
-    "pages_total": 7304,
+    "strata_total": 238,
+    "tier1_strata": 200,
+    "clusters_total": 794,
+    "pages_total": 7318,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -42,20 +42,20 @@
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 63,
       "5_pre_modern_paleography": 75,
-      "6_underrepresented_languages_scripts": 357,
+      "6_underrepresented_languages_scripts": 358,
       "excluded_atlas_only": 105,
       "unmapped_pending_audit": 44
     },
     "by_eligibility_clusters": {
-      "eligible": 636,
+      "eligible": 637,
       "excluded": 105,
       "pending": 52
     },
     "by_convention_flags_status": {
-      "pending_audit": 793
+      "pending_audit": 794
     },
     "by_difficulty_rating": {
-      "pending": 793
+      "pending": 794
     }
   },
   "strata": {
@@ -1722,6 +1722,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N135:onb-phil-gr-130"
+      ]
+    },
+    "N137": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 14,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N137:default-jpg"
       ]
     },
     "N139": {
@@ -15498,6 +15507,37 @@
       "stratum": "N135",
       "gt_tier": "Tier 1",
       "page_count": 18,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N137:default-jpg": {
+      "source_cluster_id": "N137:default-jpg",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "suspected",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N137",
+      "gt_tier": "Tier 1",
+      "page_count": 14,
       "script_family": "Grek",
       "lang_script_family": "grc_Grek",
       "fineweb2_pairs": [
