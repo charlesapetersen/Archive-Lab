@@ -1,12 +1,34 @@
 # Printed-note definitions and target-gated VLM routing
 
-**W52.proc-note-link-def-and-router · 2026-12-10 · in progress (diagnostic results; the fresh untouched-book check is pending)**
+**W52.proc-note-link-def-and-router · In progress through 2026-12-23**
 
 The 4-bit local VLM found 228 of 307 body markers on the sealed 8-book panel, but only 95 became exact
 links, because the matcher could not read the note definitions on four books
 ([earlier results](note-link-vlm-localize.md)). This item fixes the definition side in
 `PrintedNoteLinks.swift`, sends the VLM only to pages that have a parsed note waiting for a marker, and
 checks both on fresh books nobody tuned on.
+
+The [December 10 target](../../execution-plans/note-link-endnote-target.md) limits release verification to
+numbered endnotes in a single one-column Notes section. The historical footnote and multi-column results
+below are diagnostic.
+
+## Fresh panel and whole-book control
+
+The panel has six endnote books and a no-notes control. Both facing-page PDFs were split before Vision
+or VLM inference. The prepared PDFs have 1,745 pages, all with Vision evidence. The six endnote books
+passed the duplicate Notes scan check. Five blind references are frozen, covering 63 sampled pages
+and 30 reference links. Two endnote references still need to be completed.
+
+| No-notes control arm | Routed pages | VLM tiles | Inference (s) | Benchmark elapsed (s) | Links emitted on all 43 pages |
+|---|---:|---:|---:|---:|---:|
+| Pinned Vision | — | — | — | 49.63 | 0 |
+| Fixed Vision | — | — | — | 49.99 | 0 |
+| Target-gated VLM | 0 | 0 | 0 | 51.61 | 0 |
+| Whole-book VLM | 43 | 496 | 447.05 | 565.90 | 0 |
+
+The older heuristic selector would have routed 18 pages on this control. The whole-book model process
+peaked at 4.78 GB. Benchmark elapsed includes shared PDF preparation and Vision capture, and the VLM
+arms also include a diagnostic second replay.
 
 ## What changed in the matcher
 
@@ -88,8 +110,10 @@ upper bound until the fresh-book check.
 ## Measurement card
 
 **Truth.** Diagnostic: the sealed panel's frozen reference (dual-model pixel consensus, checksums checked on
-every replay). Final: pending — a fresh reference drafted by Claude Sonnet 5.5 (owner, 2026-12-10), blind to
-the teacher reference and to every matcher and VLM output, with Claude Haiku 4.5 as the second reading.
+every replay). Fresh panel: Claude Sonnet 5.6 drafts blind to the teacher-convention reference and all
+matcher and VLM outputs, with Claude Haiku 4.5 as the second reader. Two books await completed references.
 **Selection.** Fresh books: hash-ranked within scout strata before any run (`note_link_def_router_panel.py`).
 **Comparison.** Same evidence, same scorer, pinned versus fixed matcher. **Noise.** Single deterministic
-replay. **Scope.** Diagnostic figures do not settle the item; see the fresh-book section when it lands.
+replay. **Scope.** The fresh control measures routing overhead and false links on one book. The release
+criteria also require exact links, wrong links, duplicates, Vision losses, and Notes recognition across
+the complete untouched panel.
