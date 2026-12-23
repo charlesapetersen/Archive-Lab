@@ -6,16 +6,16 @@
   "url": "https://www.openbookpublishers.com/books/10.11647/obp.0391",
   "doi": "10.11647/obp.0391",
   "access": "known-digitized-text",
-  "blocker": "None — owner-supplied open-access PDF staged directly.",
+  "blocker": "Local freeze pending plate staging and overlap audit.",
   "what_to_download": "Staged in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/africa-north-arabic-medieval-nubia-khan/Khan_2024_Arabic_Documents_from_Medieval_Nubia_obp0391.pdf (50.9 MB, 856 pp., 186 images across 154 pages, CC BY-NC 4.0).",
-  "notes": "Owner downloaded 2026-12-22: complete Open Book Publishers 2024 monograph by Geoffrey Khan (in consultation with Grzegorz Ochała, Pamela Rose, Robin Seignobos, and Naïm Vanthieghem) containing scholarly Arabic transcriptions and 186 document photographs from Qasr Ibrim (medieval Nubia).",
+  "notes": "Owner downloaded 2026-12-22: complete Open Book Publishers 2024 monograph by Geoffrey Khan (in consultation with Grzegorz Ochała, Pamela Rose, Robin Seignobos, and Naïm Vanthieghem) containing scholarly Arabic transcriptions and 186 document photographs from Qasr Ibrim (medieval Nubia). The same cache directory contains the 15 pinned Arabic Papyrology Database HTML files in apd-pinned/.",
   "status": "downloaded",
   "added_by": "W52.bench-expand-strata-africa-north-sahel",
   "added_date": "2026-12-22",
   "downloaded_date": "2026-12-22",
   "triage": {
-    "bucket": "needs_pair",
+    "bucket": "ready",
     "checked_date": "2026-12-23",
-    "summary": "Plates present (134 full-page JPEG plates, ~960x1400 px, pp. 721-856), but PDF Arabic text layer is severely corrupted by Adobe Acrobat Word-to-PDF visual-order/ligature bugs (e.g., الله -> هالل, في -> ىف, dropped glyphs + U+FFFD). Do NOT freeze extracted PDF text as ground truth; pair the plates with Open Book Publishers HTML/XML/EPUB edition (DOI 10.11647/obp.0391) for logical-order Arabic GT."
+    "summary": "APD supplies named, original-script edition records, independently checked against the edition numbers and inventories for 15 rectos. The staged publisher PDF supplies one JPEG per selected plate. The PDF text layer is unsuitable for reference text."
   }
 }
