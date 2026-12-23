@@ -25232,4 +25232,5 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
   (3) The 14 checked entries rest on existing results; 12 more strata (375 pages) are queued on Colab for `W52.bench-indomain-transfer-score`.
   Verified: 89 bench tests, the Processor unit bundle, settings routes/solver/sheet tests, two XCUITests in the VM with the screenshot read, and headless renders of both public pages. Also corrected the solver test's lower-scoring count, stale since Indra Tiny was added.
   Bench cache: kept the two `indom-ch-hands-*` work folders for the follow-up; nothing else was written there.
+  Correction, 2026-12-22: the 89 bench tests passed before the rebase onto main. After it, three failed because `23415f07b` had frozen L80 without its map entry, and this item was published before that was noticed. The next commit registers L80 on the map, and all 89 pass.
   <!-- /W52.bench-indomain-candidate-recs -->
