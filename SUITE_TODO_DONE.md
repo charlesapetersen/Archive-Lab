@@ -25714,3 +25714,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) verified the proofread-page inventories for Berlin's Kāva and London's Qānūn. Zero pages cleared admission. [Source screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-persian-press.md) · §Bench
   <!-- /W52.bench-expand-strata-europe-diaspora-persian-press -->
+
+- 2026-12-23 · W52.bench-expand-strata-asia-mena (standing slice) verified scan and text-layer provenance for Uzbek, Mongolian, and Tajik print. Zero pages cleared intake. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-cyrillic-press.md) · §Bench
+  <!-- /W52.bench-expand-strata-asia-mena-cyrillic-press -->
