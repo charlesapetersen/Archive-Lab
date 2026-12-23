@@ -25680,3 +25680,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-europe-diaspora-emsingo-luxembourgish -->
 
 - 2026-12-23 · W52.bench-expand-strata-africa (standing slice) traced the 1938 Polis Kintandu typescript and counted 16 potential sides in the Ham Geʿez archival quire. Both need verified image-to-text page maps. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-polis-hald.md).
+- 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) pinned the 2,141-row Zoumalou scholarly edition, logged the photographic plates for retrieval, and screened 12 Egyptian accession joins and a Yoruba scan edition. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-zoumalou-oraec.md).
+  <!-- /W52.bench-expand-strata-ancient-zoumalou-oraec -->
