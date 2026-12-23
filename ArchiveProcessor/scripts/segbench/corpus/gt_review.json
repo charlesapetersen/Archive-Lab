@@ -203,9 +203,10 @@
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "l82_it_gazzetta_musicale.py": "0dd289bdf6e1f07ab59192adc33c4c65d6a58a6be3b50c9cb6f1ec27fd21557d",
-    "l83_en_bullein_1564.py": "4f8d4412ae0bd60ce68e9b369eada7b5c37af84daf4261ffa4c94f4c2370383c"
+    "l83_en_bullein_1564.py": "4f8d4412ae0bd60ce68e9b369eada7b5c37af84daf4261ffa4c94f4c2370383c",
+    "menota_dg8.py": "f0d37905a602ddc120c99a07bc8a3dcc0c81030d656b0d2957eee46be6535789"
   },
-  "readme_sha256": "6092ecacadcc021c6cc88d4f591235efceb805d36cf43382980d1767873f6e46",
+  "readme_sha256": "5bbab75b1f3beb133294a530646419fca11d95aff70ddb9bd8239ce91bf436fa",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1816,6 +1817,14 @@
       "publisher_work": "https://github.com/textcreationpartnership/A17158",
       "review_evidence": "EEBO-TCP Phase 1 (A17158, CC0 1.0 Universal) provides double-keyed diplomatic transcriptions with Oxford/Michigan editorial QA (at least 5% or 5 pages proofread per text; legible characters resolved up to 100 per text). All 20 selected <body> <pb> pages after frame 5 have zero <gap>, zero <note>, zero <expan>/<am>/<ex>, and zero editorial brackets/bullets. Source PDF SHA-256 (Huntington STC 4036.5 / reel 1747:26) and A17158.xml SHA-256 are pinned in l83_en_bullein_1564.py.",
       "sha256": "d0e535e65dea209aed138abd2849e67a1b3ff42a15da5e4f862e22e712a50f7e",
+      "url_field": "reference_url"
+    },
+    "N117": {
+      "gt_origin": "external-human-verified",
+      "host": "clarino.uib.no",
+      "publisher": "Medieval Nordic Text Archive (Menota Ms. 21 v0.9.5, CC BY-SA 4.0) & Uppsala University Library (Alvin/Manuscripta IIIF, PDM 1.0).",
+      "review_evidence": "Edited by Anna C. Horn (University of Oslo) and proofread by Anna C. Horn and Oliver Blomqvist (University of Oslo); TEI encodingDesc declares correction status='high' and dual-level facs/dipl encoding. Forty complete folio sides exclude OICEN-HTR's 34r-41r footprint, blank 33v, 57v, 58r, and any side with <am> in <me:dipl>, <sic>, <note>, <abbr>, or <space>. Visual spot-checks on 14v and 27v confirmed word-for-word alignment. Pinned 107-shard CHURRO-DS audit found 0 metadata, passage, image-SHA, duplicate, or held-out perceptual matches.",
+      "sha256": "d38e27ec7290a85b3fc4da2ffb9926b087865d5cefdec33d86ce973dbdfc75d9",
       "url_field": "reference_url"
     }
   }

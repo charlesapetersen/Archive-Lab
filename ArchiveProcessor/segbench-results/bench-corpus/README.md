@@ -4610,3 +4610,21 @@ Twenty clean Tudor blackletter dialogue body pages (18,868 chars) from William B
 
 [Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-depth-l83-bullein-1564.md) ·
 [Overlap receipt](l83-en-bullein-1564-churro-audit.json).
+
+### N117 — Old Norwegian legal manuscript (Uppsala DG 8 I, c. 1300–1350)
+
+Forty folio sides from Uppsala University Library DG 8 I (*Landslǫg Magnúss
+Hákonarsonar ok Farmannalǫg*, part 1), paired with the Menota Ms. 21 v0.9.5
+diplomatic edition (`<me:dipl>`, 2017-02-26), edited by Anna C. Horn and
+proofread by Anna C. Horn and Oliver Blomqvist (University of Oslo;
+`<correction status="high">`). Scans are Public Domain Mark 1.0 (Uppsala
+University Library via Alvin/Manuscripta IIIF at 1400 px width); the edition
+XML is CC BY-SA 4.0. Deterministic selection excludes the 15-side OICEN-HTR
+model-card footprint (`34r`–`41r`), blank `33v`, `57v`, empty `58r`, and any
+side containing `<am>` inside `<me:dipl>`, `<sic>`, `<note>`, `<abbr>`, or
+`<space>`, keeping 40 complete sides (19,362 words, 91,108 Unicode chars NFC)
+with MUFI PUA and medieval presentation glyphs simplified to standard Unicode.
+Exclude OICEN-HTR releases unless verified disjoint, exclude MEDUSA 0.2
+variants (silver synthetic data cites Menota), hold MEDUSA 0.1 pending Bifrost
+witness check, and note Menotec treebank as a potential text exposure route.
+[Source verification and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-europe-diaspora-old-norwegian-dg8.md)
