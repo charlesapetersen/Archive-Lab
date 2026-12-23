@@ -58,11 +58,27 @@ inference time to the current replay's measured time. An arm that reused every r
 inference memory peak. A partially cached arm reports the peak from the process that ran the remaining
 tiles, which may differ from the peak of an uninterrupted run.
 
+## One-column endnote book 1
+
+Both Vision arms emitted zero links. The fixed matcher found the audited Notes opener at prepared
+page index 143 and produced candidate targets for all 143 preceding pages. Its report counted zero
+mapped definitions. Both VLM arms mapped 97 definitions and emitted 96 links across the book. On the
+scored pages, both raised marker-centre recall from 25/40 to 37/40. They landed the same 7 of 40 clicks
+with zero wrong links and zero duplicates.
+
+| VLM arm | Selected pages | Pages with tiles | Tiles | Cached replies | Inference (min) | Benchmark elapsed (min) | Model process peak (GB) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Target-gated | 143 | 141 | 1,821 | 1,821 | 31.64 | 33.48 estimated | — |
+| Whole-book | 207 | 204 | 2,549 | 0 | 42.22 | 44.24 measured | 4.83 |
+
+Gating saved 728 tiles (28.6%) and 10.57 inference minutes with the same exact links.
+
 ## One-column endnote book 3
 
 Both Vision arms landed 1 of 12 sampled clicks on the right note and got 3 of their 4 emitted clicks
-wrong. Both VLM arms landed the same 8 of 12, with 3 wrong clicks out of 11. They retained the one exact
-Vision link and produced zero duplicate links on the scored pages. The fixed matcher found the audited
+wrong. Both VLM arms landed the same 8 of 12, with 3 wrong clicks out of 11. In all four arms, the
+same three click areas covered none of the frozen reference markers. Both VLM arms retained the one
+exact Vision link and produced zero duplicate links on the scored pages. The fixed matcher found the audited
 Notes opener at prepared page index 227 and mapped 200 definitions. At the book level, pinned Vision
 emitted 58 links, fixed Vision emitted 66 and each VLM arm emitted 188. Link accuracy uses the frozen
 sample of 12 pages.
@@ -73,18 +89,19 @@ sample of 12 pages.
 | Whole-book | 260 | 255 | 3,109 | 1,709 | 49.79 | 54.36 | 4.81 |
 
 Gating saved 575 tiles (18.5%) and 8.88 inference minutes with the same exact links. The whole-book
-memory peak covers the replay process that inferred the remaining 1,400 tiles. The three completed
-comparisons account for 28 of the 105 reference links. With 20 missed links across the two endnote
-books, neither VLM arm can exceed 85 of 105 exact links (81.0%) on this panel. Four endnote books
-still need complete replays.
+memory peak covers the replay process that inferred the remaining 1,400 tiles.
 
 ## Completed fresh-book comparisons
 
 | Work | Prepared pages | References | Pinned Vision exact | Fixed Vision exact | Target-gated exact | Whole-book exact | Target-gated pages with tiles | Whole-book pages with tiles | Target-gated tiles | Whole-book tiles |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| One-column endnote book 1 | 207 | 40 | 0 | 0 | 7 | 7 | 141 | 204 | 1,821 | 2,549 |
 | One-column endnote book 3 | 260 | 12 | 1 | 1 | 8 | 8 | 202 | 255 | 2,534 | 3,109 |
 | Split-spread endnote book 2 | 168 | 16 | 0 | 0 | 0 | 0 | 148 | 165 | 2,283 | 2,523 |
 | No-notes control | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 43 | 0 | 496 |
+
+The completed comparisons account for 68 of 105 reference links. Both VLM arms landed 15 of those
+68, so the full-panel exact score cannot exceed 52 of 105 (49.5%). Three books remain.
 
 ## What changed in the matcher
 
