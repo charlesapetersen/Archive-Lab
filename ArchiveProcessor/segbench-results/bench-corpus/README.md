@@ -4861,3 +4861,15 @@ Thirteen pages from three South Asian copies of the Persian prose romance of Say
 - **Comparison:** No reader has been scored. Catchwords, folio marks and stamps visible in the scans are outside the transcription. The 1736 pages are handheld photographs, taken through the publisher's reduced-size PDF.
 - **Noise:** Not yet measured.
 - **Scope:** One work, three hands; the 1625 and 1736 pages overlap in text. It does not measure documentary (administrative) Indo-Persian hands. [Pinned overlap audit](n151-openiti-indo-persian-churro-audit.json): no identifier, passage or image match; one borderline visual similarity to a Hebrew Bible page was checked and is unrelated. Exclude OpenITI/MAKHZAN-trained readers and their descendants. General-model pretraining exposure is unknown.
+
+## N153 — Arabic manuscript, Mashriqi Naskh (1227–1750)
+
+Twenty-six pages from 17 short Arabic works in [OpenITI MAKHZAN 2026.1.2](https://doi.org/10.5281/zenodo.19861912), CC BY-NC-SA 4.0, at most three pages per work: law, history, hadith scholarship, popular narrative, travel, preaching, theology, mathematics, Sufism, biography, music and chancery practice. The publisher's ALTO supplies 454 lines and 27,508 characters.
+
+### Measurement card
+
+- **Truth:** Tier 2. The release marks every page clean and vetted and names a human transcriber for each; 23 pages also name a vetter, not always a second person. No owner check. Text is extracted from the publisher ALTO with whitespace and NFC normalization. No tested route drafted it. The publisher includes a foot-of-page catchword on some pages and leaves it out on others; this is left as published, is a few characters per page, and should be allowed for when a small gap between readers is read.
+- **Selection:** Fixed pages, chosen from release metadata and ALTO structure with no reader output. Kept: Arabic naskh, manual transcription layer, complete line counts, strictly top-to-bottom line order. Left out: heavily copied works (devotional books, dictionaries), pages whose line order was not monotonic, one title page with mixed hands and one TIFF scan.
+- **Comparison:** No reader has been scored. Margin notes, facing-page slivers, folio marks, stamps and library labels visible in some scans are outside the transcription.
+- **Noise:** Not yet measured.
+- **Scope:** Scholarly and literary book hands, not documentary or chancery originals. Several libraries' scans differ in size and quality. [Pinned overlap audit](n153-openiti-arabic-naskh-churro-audit.json): no identifier, passage, image or held-out perceptual match. Exclude OpenITI/MAKHZAN-trained readers (including OpenITI Kraken Arabic manuscript models) and their descendants. General-model pretraining exposure is unknown.
