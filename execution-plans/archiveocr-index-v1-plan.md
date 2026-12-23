@@ -13,7 +13,8 @@ items:
   - P1-prompt: DONE (W52.bench-index-prompt-and-refusal-fix, 481ddaaa4)
   - P2-meta: DONE (W52.bench-index-metadata-audit, a7ce1985f)
   - P3-tables-pilot: DONE (W52.bench-index-tables-pilot, this commit)
-  - I00-sherlock-early: W52.bench-index-sherlock-early-plan (OPEN)
+  - I00-sherlock-early: DONE (W52.bench-index-sherlock-early-plan, 2026-12-23)
+  - I00a-vllm-shakeout: W52.bench-index-vllm-shakeout (OPEN)
   - I01-dev-parity: DONE (W52.bench-index-dev-parity, 2026-12-22)
   - I02-guards: W52.bench-index-guards (OPEN)
   - I03-cluster-audit: W52.bench-index-cluster-audit (OPEN)
@@ -29,6 +30,7 @@ items:
   - I13-freeze: W52.bench-index-freeze (OPEN)
   - I14-layer-a-prep: W52.bench-index-layer-a-sheet-prep (OPEN)
   - I15-layer-a-fold: W52.bench-index-layer-a-fold (OPEN)
+  - I16a-eval-sherlock-wave1: W52.bench-index-eval-sherlock-wave1 (OPEN)
   - I16-eval-sherlock: W52.bench-index-eval-sherlock (OPEN)
   - I17-eval-colab: W52.bench-index-eval-colab (OPEN)
   - I18-eval-final: W52.bench-index-eval-final (OPEN)
@@ -182,7 +184,8 @@ Neither Layer A nor Layer B blocks strata acquisition, metadata work, tables sca
 | P1 | `W52.bench-index-prompt-and-refusal-fix` | S | `bench` | — | **DONE (`481ddaaa4`)** |
 | P2 | `W52.bench-index-metadata-audit` | S-M | `bench` | — | **DONE (`a7ce1985f`)** |
 | P3 | `W52.bench-index-tables-pilot` | M | `bench` | — | **DONE (this commit)** — 3-source pilot + Aligned Nonempty-Cell F1 + 6 fixtures |
-| I00 | `W52.bench-index-sherlock-early-plan` | S-M | `bench,segbench-ocr` | — | Evaluate likely ECI open VLMs, prep Sherlock vLLM shakeout on Dev v1.0 if warranted, and place early Sherlock eval item(s) in queue |
+| I00 | `W52.bench-index-sherlock-early-plan` | S-M | `bench,segbench-ocr` | — | **DONE (2026-12-23)** — 14-model ECI matrix, shakeout kit, Wave 1 placement |
+| I00a | `W52.bench-index-vllm-shakeout` | XS | `bench,segbench-ocr` `(cluster: sherlock)` | — | Stage & hold 6-page `ArchiveOCR-Dev v1.0` vLLM shakeout pack (4 jobs, 8.25 GPU-h ceiling) |
 | I01 | `W52.bench-index-dev-parity` | S | `bench` `(uses: light,paid)` | — | **DONE (2026-12-22)** — 77p Gateway parity read (`$2.24` conservative / `$0.92` gw) + `spend-ledger.json` |
 | I02 | `W52.bench-index-guards` | S | `ops,bench` | `P3` | Live-queue check in `plan_manifest.py`, no-2.0-tables coherence rule, health-gate tests |
 | I03 | `W52.bench-index-cluster-audit` | M | `bench` | — | Fix P2 draft bugs (flags, Tier-2 fallback, unmapped langs, date drift), apply caps & floors |
@@ -198,7 +201,8 @@ Neither Layer A nor Layer B blocks strata acquisition, metadata work, tables sca
 | I13 | `W52.bench-index-freeze` | S | `bench` | `I01`, `I06`, `I09`, `I11`, `I12`, Strata Gate | Lock 15×10 clusters, canonical prompts, seed, main & private manifest SHA-256s |
 | I14 | `W52.bench-index-layer-a-sheet-prep` | S | `bench` | `I13` | Build 60-page Layer A mechanical audit Apps Script sheet + `(needs you)` Daemon Report |
 | I15 | `W52.bench-index-layer-a-fold` | XS | `bench` | `I14`, Gate B | Record defects (≤5/60) and repair systematic convention causes |
-| I16 | `W52.bench-index-eval-sherlock` | S | `bench` `(cluster: sherlock)` | `I13` | Prep open-weight ECI-linked vLLM pack; plain `plan-edit.sh hold` for Duo submit |
+| I16a | `W52.bench-index-eval-sherlock-wave1` | S | `bench` `(cluster: sherlock)` | `I03`, `I00a` | Prep early Wave 1 multi-GPU H100 + Gemma 4 / Mistral pass over verified stable clusters |
+| I16 | `W52.bench-index-eval-sherlock` | S | `bench` `(cluster: sherlock)` | `I13` | Prep delta open-weight ECI-linked vLLM pack (skips `I16a` cached pairs); plain `plan-edit.sh hold` for Duo submit |
 | I17 | `W52.bench-index-eval-colab` | S | `bench` `(cluster: colab)` `(uses: light,long-clock)` | `I13` | Run remaining open-weight & specialist models; write under `segbench-results/archiveocr-index/` |
 | I18 | `W52.bench-index-eval-final` | M | `bench` `(uses: light,paid,long-clock)` | `I15`, `I16`, `I17` | Run proprietary ECI-linked models + single private-set pass (within `$25–$50` est. API / late-stage or EOW subscriptions) |
 | I19 | `W52.bench-condensed-index` | M | `bench` | `I02`, `I04`, `I18` | Compute cluster-bootstrap + t-intervals + NES floors + public–private gap; publish Benchmark Card (`closes: execution-plans/archiveocr-index-v1-plan.md`) |

@@ -1,0 +1,28 @@
+{
+  "tag": "W52.bench-index-vllm-shakeout",
+  "pack": "index-vllm-shakeout-20261223",
+  "mac": "artifacts/index-vllm-shakeout-20261223",
+  "submit": "support/sherlock/index-shakeout/submit.sh",
+  "jobs": 4,
+  "gpu_hours": 8.25,
+  "review": "execution-plans/items/W52.bench-index-vllm-shakeout.md",
+  "imports": [
+    {
+      "modules": [
+        "vllm",
+        "huggingface_hub"
+      ]
+    }
+  ],
+  "creates": [
+    "$HF_HOME",
+    "$FS_ROOT/index-vllm-shakeout-20261223",
+    "$GROUP_HOME/$USER/archive-suite/sherlock-results/index-vllm-shakeout-20261223"
+  ],
+  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/index-vllm-shakeout-20261223",
+  "collect": [
+    "$FS_ROOT/index-vllm-shakeout-20261223/jobs.tsv",
+    "$FS_ROOT/index-vllm-shakeout-20261223/logs"
+  ],
+  "release": "shakeout results collected: inspect shakeout/summary-*.json for $SH_IMG compatibility and startup timings before W52.bench-index-eval-sherlock-wave1"
+}
