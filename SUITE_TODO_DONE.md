@@ -25708,3 +25708,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-africa-n161 -->
 
 - 2026-12-23 · **W52.bench-expand-strata-americas-oceania** (standing slice) traced 16 Zeeje folio markers to the Spanish row and screened the Guaraní dialogues and Old Tupi Camarão editions. Zero pages frozen. $0. [Source screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-zeeje-boundaries.md).
+
+- 2026-12-23 · W52.bench-expand-strata-oceania-pacific (standing slice) identified the exact Larmer notebook and its human-keyed transcript, then screened the Watkin and Duncan Māori witnesses. Zero complete page pairs cleared intake. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-larmer-watkin.md) · §Bench
+  <!-- /W52.bench-expand-strata-oceania-pacific-larmer-watkin -->
