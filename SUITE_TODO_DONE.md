@@ -25447,3 +25447,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-europe-diaspora-jochre-vakk -->
 - 2026-12-23 · **W52.bench-expand-strata-ancient** (standing slice) froze **N140**, ten Old Georgian Asomtavruli stone inscriptions with 54 lines and 720 letters. Both private copies passed checksum verification. Yoruba sourcing and reader scoring remain open. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-georgian.md)
   <!-- /W52.bench-expand-strata-ancient-n140 -->
+
+- 2026-12-23 · W52.bench-lang-script-expand (standing slice) scored 200 pages across 11 frozen strata with PaddleOCR-VL-1.6 (38 output caps, zero runtime errors), and combined two waiting packs into one 90-page job. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-l92-n131-paddle.md)
