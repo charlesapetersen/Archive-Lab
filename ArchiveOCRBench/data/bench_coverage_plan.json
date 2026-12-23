@@ -546,10 +546,12 @@
             "format_note": "notarial & royal MS",
             "script": "Latn",
             "period": "1470–1600",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L98"
+            ],
+            "status_hint": "covered",
             "lead": "HTR-United / Archives nationales / École nationale des chartes",
-            "notes": "Dense Renaissance notarial and royal chancery hand distinct from 17c–18c bâtarde (L58)."
+            "notes": "Filled by L98 (20 pp., 723 lines, 41,209 chars across CREMMA-MSS-16 @ fcc97294 [7], ENC HN2021-ChateauChavigny @ 033b0193 [4, 1568–1569 Touraine], and HTR-Jean-Calvin @ 28288fd4 [9, 1541–1564 Geneva]; CHURRO-DS dev/test strictly excluded). Completes French 10/10 in Tier 1.a."
           },
           {
             "slot_id": "fr-hw-19c-cursive",
@@ -7074,6 +7076,16 @@
       "script": "Latn",
       "region": "South America",
       "country": "Peru"
+    },
+    "L98": {
+      "tier": "1.a",
+      "language_id": "fr",
+      "language_name": "French",
+      "primary_slot": "fr-hw-renaissance-financiere",
+      "secondary_slots": [],
+      "modality": "handwriting",
+      "script": "Latn",
+      "notes": "20 pp. across CREMMA-MSS-16 (7), ENC HN2021-ChateauChavigny (4), and HTR-Jean-Calvin (9). Fills French 10/10 in Tier 1.a."
     }
   },
   "updated_date": "2026-12-23"

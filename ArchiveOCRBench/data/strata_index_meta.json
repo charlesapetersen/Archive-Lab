@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 220,
-    "tier1_strata": 184,
-    "clusters_total": 762,
-    "pages_total": 6949,
+    "strata_total": 221,
+    "tier1_strata": 185,
+    "clusters_total": 765,
+    "pages_total": 6969,
     "unmapped_language_script_pairs": [
       "Albanian|Latn",
       "Asháninka|Latn",
@@ -40,22 +40,22 @@
       "1_historical_print_complex_layout": 133,
       "2_degraded_microfilm": 3,
       "3_tables_ledgers": 2,
-      "4_historical_handwriting_cursive": 59,
+      "4_historical_handwriting_cursive": 62,
       "5_pre_modern_paleography": 73,
       "6_underrepresented_languages_scripts": 352,
       "excluded_atlas_only": 103,
       "unmapped_pending_audit": 37
     },
     "by_eligibility_clusters": {
-      "eligible": 617,
+      "eligible": 620,
       "excluded": 103,
       "pending": 42
     },
     "by_convention_flags_status": {
-      "pending_audit": 762
+      "pending_audit": 765
     },
     "by_difficulty_rating": {
-      "pending": 762
+      "pending": 765
     }
   },
   "strata": {
@@ -1163,6 +1163,17 @@
         "L97:yane-lle5-pdf",
         "L97:yane-lle7-pdf",
         "L97:yane-nvs3-pdf"
+      ]
+    },
+    "L98": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 3,
+      "source_cluster_ids": [
+        "L98:htr-united-cremma-mss-16-recueil-f952db",
+        "L98:pippajeanne-htr-jean-calvin-corre-7f6884",
+        "L98:psl-chartes-htr-students-hn2021-c-2995e1"
       ]
     },
     "N10": {
@@ -10632,6 +10643,99 @@
       "unmapped_language_scripts": [
         "Yanesha|Latn"
       ]
+    },
+    "L98:htr-united-cremma-mss-16-recueil-f952db": {
+      "source_cluster_id": "L98:htr-united-cremma-mss-16-recueil-f952db",
+      "category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (1500–1599 (16c French Renaissance chancery/diplomatic correspondence))."
+      },
+      "stratum": "L98",
+      "gt_tier": "Tier 1",
+      "page_count": 7,
+      "script_family": "Latn",
+      "lang_script_family": "fra_Latn",
+      "fineweb2_pairs": [
+        "fra_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L98:pippajeanne-htr-jean-calvin-corre-7f6884": {
+      "source_cluster_id": "L98:pippajeanne-htr-jean-calvin-corre-7f6884",
+      "category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (1541–1564 (16c French Renaissance correspondence, Geneva))."
+      },
+      "stratum": "L98",
+      "gt_tier": "Tier 1",
+      "page_count": 9,
+      "script_family": "Latn",
+      "lang_script_family": "fra_Latn",
+      "fineweb2_pairs": [
+        "fra_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L98:psl-chartes-htr-students-hn2021-c-2995e1": {
+      "source_cluster_id": "L98:psl-chartes-htr-students-hn2021-c-2995e1",
+      "category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (1568–1569 (French Wars of Religion judicial deposition register))."
+      },
+      "stratum": "L98",
+      "gt_tier": "Tier 1",
+      "page_count": 4,
+      "script_family": "Latn",
+      "lang_script_family": "fra_Latn",
+      "fineweb2_pairs": [
+        "fra_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N10:fann-i-zir-at-k-pahl-kit-b-j-b-fu-3295cc": {
       "source_cluster_id": "N10:fann-i-zir-at-k-pahl-kit-b-j-b-fu-3295cc",

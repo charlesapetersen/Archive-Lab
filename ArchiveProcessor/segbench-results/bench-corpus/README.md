@@ -4728,3 +4728,11 @@ Thirty-six complete scanned pages (32,898 chars, min 341 chars/page, `draw_sha25
 
 [Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-l97-yanesha-ocr-peru.md) ·
 [Overlap receipt](l97-yanesha-churro-audit.json).
+
+## L98 — 16c French Renaissance archival cursive, judicial inquest & correspondence (20 pp., 1500–1599)
+
+Twenty human-verified 16th-century French archival/correspondence manuscript pages (`723` lines, `41,209` chars; original untouched archival images; `draw_sha256` `15cc96f19ffad2d51b0848d19cea1534facc9defec2d3108ec270cc154dcb482`; `publish_image=false`) across three pinned GitHub eScriptorium ALTO-XML deposits: `HTR-United/CREMMA-MSS-16` @ `fcc97294` (7 pp., CC BY 4.0; *recueil-de-lettres-originales*, BnF/CREMMA), `PSL-Chartes-HTR-Students/HN2021-ChateauChavigny` @ `033b0193` (4 pp., CC BY 4.0; 1568–1569 Touraine judicial inquest, ENC), and `pippaJeanne/HTR-Jean-Calvin` @ `28288fd4` (9 pp., CC BY-SA 4.0; 1541–1564 personal French correspondence, BGE Ms. fr. 194/196). Fills Tier 1.a slot `fr-hw-renaissance-financiere` (*15c–16c Renaissance gothique cursive / financière / ronde archival hand*, completing French `10/10` in Tier 1.a).
+
+Pinned CHURRO-DS `cbeaba69` fast-index audit ([`l98-fr-renaissance-churro-audit.json`](l98-fr-renaissance-churro-audit.json); 107 shards, 99,491 rows, peak RSS `662.08` MB, `--require-heldout-perceptual`): all 4 CHURRO-DS dev/test pages strictly excluded (`cremma-mss-16` `f196` dev & `f141` test; `hn-chavigny` `1` dev & `6` test); the 11 included CREMMA-MSS-16 (7) and ChateauChavigny (4) pages appear only in `train-00054/00055-of-00101`, and `HTR-Jean-Calvin` (9 pp.) has **0** CHURRO-DS hits. **Exclude `CHURRO-3B` and any CHURRO-DS-trained model from scoring on `L98`.** 41 files (`79,370,810` bytes) mirrored and SHA-256 verified in both `~/Models` and `/Volumes/Archive Test`.
+
+[Slice note](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l98-fr-renaissance.md).
