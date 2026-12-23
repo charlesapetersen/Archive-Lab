@@ -25617,3 +25617,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-africa-oshiwambo-ndebele-sources -->
 - 2026-12-23 · W52.bench-expand-strata-oceania-pacific (standing slice) froze L125: 11 Samoan print pages (John Fraser, Journal of the Polynesian Society 1892–1900), Tier 2 keyed edition, held out; not yet scored. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-samoan-print.md).
   <!-- /W52.bench-expand-strata-oceania-pacific-samoan-print -->
+- 2026-12-23 · W52.bench-expand-depth (standing slice) verified 142 Gwalther image–reference joins and excluded all 142 on the non-scriptural source gate. The private validation guard excluded the separate Gothic follow-up. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-gwalther-intake.md).
+  <!-- /W52.bench-expand-depth-20261223-gwalther-intake -->
