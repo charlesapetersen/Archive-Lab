@@ -593,7 +593,7 @@ final class MessageJourneyUITests: XCTestCase {
         launch("vertical-ocr", extra: visionArguments)
         start()
         // A page read to nothing is a failed file: the OCR Failures sheet names it with the vertical reason first.
-        XCTAssertTrue(text("This page looks like vertical Japanese or Chinese").waitForExistence(timeout: 35),
+        XCTAssertTrue(text("This page looks like vertical Chinese, Japanese or Korean").waitForExistence(timeout: 35),
                       app.debugDescription)
         continueAfterFailures()
         waitForDone(succeeded: 2, failed: 1)
@@ -601,11 +601,11 @@ final class MessageJourneyUITests: XCTestCase {
         let warning = element("ap.ocr.verticalScript")
         XCTAssertTrue(warning.waitForExistence(timeout: 10), app.debugDescription)
         let label = [warning.label, warning.value as? String ?? ""].joined(separator: " ")
-        XCTAssertTrue(label.contains("2 files look like vertical Japanese or Chinese, which Apple Vision cannot read"), label)
+        XCTAssertTrue(label.contains("2 files look like vertical Chinese, Japanese or Korean, which Apple Vision cannot read"), label)
         XCTAssertTrue(label.contains("Claude Sonnet 5.5") && label.contains("Qwen3-VL 8B"), label)
         XCTAssertTrue(label.contains("Settings › Processing › Reader"), label)
         reveal(warning, in: app.scrollViews.firstMatch)
-        XCTAssertTrue(text("Looks like vertical Japanese or Chinese").exists, app.debugDescription)
+        XCTAssertTrue(text("Looks like vertical Chinese, Japanese or Korean").exists, app.debugDescription)
         let hint = element("ap.files.remediationHint")
         XCTAssertTrue(hint.exists, app.debugDescription)
         XCTAssertTrue([hint.label, hint.value as? String ?? ""].contains { $0.contains("Why failed: On vertical Meiji print") },

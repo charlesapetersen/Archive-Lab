@@ -4,9 +4,9 @@ import CoreText
 import ImageIO
 import UniformTypeIdentifiers
 
-// W50.rc-proc-vertical-cjk-warning — the real VisionClient and VerticalScript on rendered pages: vertical Japanese and
-// Chinese get the vertical message, a sparse page and one with its columns set close among them; horizontal Japanese and
-// Chinese, an English page, the same pages stored sideways and a blank page do not. The app-domain types below are the minimal shape VisionClient returns (as vision-ocr-headless).
+// W50.rc-proc-vertical-cjk-warning — the real VisionClient and VerticalScript on rendered pages: vertical Japanese,
+// Chinese and Korean get the vertical message, a sparse page and one with its columns set close among them; horizontal Japanese,
+// Chinese and Korean, an English page, the same pages stored sideways and a blank page do not. The app-domain types below are the minimal shape VisionClient returns (as vision-ocr-headless).
 enum DocumentClassification: Sendable {}
 
 struct OCRResult: Sendable {
@@ -56,6 +56,8 @@ struct VerticalScriptHeadlessDriver {
         check("1 the page's message gives the reason only; the advice names the readers and where to choose them",
               !V.message.contains("Sonnet") && V.advice.contains("Claude Sonnet 5.5") && V.advice.contains("Qwen3-VL 8B")
               && V.advice.contains("Settings › Processing › Reader") && V.failureHint.hasPrefix("Why failed: "))
+        check("1 the message, the row and the summary name all three scripts", [V.message, V.rowNote, V.summary(files: 2)]
+              .allSatisfy { $0.contains("vertical Chinese, Japanese or Korean, which Apple Vision cannot read") })
         check("1 the summary counts files and carries the advice", V.summary(files: 1).hasPrefix("1 file looks like")
               && V.summary(files: 3).hasPrefix("3 files look like") && V.summary(files: 3).hasSuffix(V.advice))
         check("1 marks: the message or the flag", V.marks(OCRResult(text: nil, errorMessage: V.message))
@@ -73,6 +75,8 @@ struct VerticalScriptHeadlessDriver {
             + "病毒は飲食の不潔より伝はるもの多ければ、井戸の水を煮沸し、腐敗せる魚肉を食ふこと勿れ。"
         let zh = "光緒二十年夏，廣州疫氣大作，死者相枕藉。地方官設局施藥，延醫診治，然民間多信巫祝，不肯就醫。"
             + "紳士集議，以為宜清溝渠，禁售腐肉，並勸居民勤於灑掃，庶幾疫癘可息。"
+        let ko = "대한민국 임시정부는 오늘 위원회를 열고 각 지방의 형편을 조사하기로 결정하였다. "
+            + "회원들은 기록을 먼저 정리한 뒤에 도서관에 빌려주기로 하였으며, 다음 모임은 삼월에 열기로 하였다. "
         let ar = "اجتمعت اللجنة في الرابع من شهر آذار للنظر في تقرير اللجنة الفرعية عن المحفوظات، واتفق الأعضاء على فهرسة "
             + "الأوراق قبل إعارة أي منها إلى مكتبة الجامعة. "
         let en = "The committee met on the fourth of March to consider the report of the subcommittee on archives. "
@@ -83,13 +87,17 @@ struct VerticalScriptHeadlessDriver {
             // W52.proc-vertical-cjk-floor: a few columns on an empty page, and columns close enough to read as rows.
             ("sparse-vertical-chinese", zh, "STSongti-TC-Regular", true, false, true),
             ("dense-vertical-japanese", ja, "HiraMinProN-W3", true, false, true),
+            // W52.proc-vertical-floor-korean: the message names Korean too.
+            ("vertical-korean", ko, "AppleMyungjo", true, false, true),
             ("horizontal-japanese", ja, "HiraMinProN-W3", false, false, false),
             ("horizontal-chinese", zh, "STSongti-TC-Regular", false, false, false),
+            ("horizontal-korean", ko, "AppleMyungjo", false, false, false),
             ("english", en, "Times-Roman", false, false, false),
             ("sideways-english", en, "Times-Roman", false, true, false),
             // Stored a quarter turn off, a horizontal page has a vertical page's geometry; the turned read rules it out.
             ("sideways-horizontal-japanese", ja, "HiraMinProN-W3", false, true, false),
             ("sideways-horizontal-chinese", zh, "STSongti-TC-Regular", false, true, false),
+            // The same page stored sideways is called vertical under English (W52.proc-vertical-false-rows).
             ("sideways-arabic", ar, "GeezaPro", false, true, false),
             ("blank", "", "Times-Roman", false, false, false),
         ]

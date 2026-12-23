@@ -1,10 +1,11 @@
-# The vertical Japanese and Chinese check on Apple Vision's readings (W50.rc-proc-vertical-cjk-warning, 2026-12-09; W52.proc-vertical-cjk-floor, 2026-12-23)
+# The vertical Japanese and Chinese check on Apple Vision's readings (W50.rc-proc-vertical-cjk-warning, 2026-12-09; W52.proc-vertical-cjk-floor and W52.proc-vertical-floor-korean, 2026-12-23)
 
 **Verdict.** When Apple Vision reads almost nothing of a page, the app checks whether the page is set in vertical
 columns, and says so. The 1.0 check caught all 40 N7 Meiji spreads but few other vertical pages: of 221 near-empty
 vertical pages from seven other sources, its geometry fired on 54. The new check catches **175**. It still catches all
 80 N7 readings and now all five vertical OmniDocBench pages (the 1.0 check caught two). It called no horizontal page
-vertical: the five new upright pages it called outside the vertical sets are all set in columns, judged by eye. A
+vertical when it shipped: the five new upright pages it called outside the vertical sets are all set in columns,
+judged by eye. A later, larger run found one, a horizontal Thai page (*The lower floor*, below). A
 page stored a quarter turn off in a script Vision cannot read is now rarely called vertical: 14 of 414 near-empty
 readings, where the 1.0 geometry fired on 128.
 
@@ -65,15 +66,43 @@ recognizer passes (one in 1.0) where the layout fires. On the vertical sets a ca
 seconds in all, including the test's own repeats of every one of those passes, so the app's cost is below that.
 
 **What it still misses.** 46 of the 221 near-empty vertical pages outside N7 and OmniDocBench. Most have under 1.8
-page widths of detected columns. On the pages the rule was tuned on, a floor of 1.0 would catch 19 more, still with no
-horizontal page called and four more sideways ones; that is not shipped, because it has not been tried on pages it was
-not chosen from (`W52.proc-vertical-floor-korean`).
+page widths of detected columns.
 
 **What it still calls wrongly.** 14 of 414 near-empty sideways readings: handwritten and printed pages in scripts
 Vision cannot read upright either, so each was already a failed page and only the stated reason is wrong. Asking for
 0.2 character widths of spacing gain on every page would clear two of the eight in the tuning set and lose two vertical
-ones. Vertical Korean print is called "vertical Japanese or Chinese", as it was in 1.0; the wording is queued with
-the floor.
+ones. In the later run, 13 of 190 sideways readings and one upright horizontal Thai page. A rendered page of horizontal
+Korean stored sideways is also called vertical while only English is chosen: none of the three reads is in Korean.
+
+## The lower floor: tried and not shipped (W52.proc-vertical-floor-korean, 2026-12-23)
+
+On the pages the rule was tuned on, a floor of 1.0 looked better than 1.8. It was written down, then tried on pages not
+used before. **It called five more horizontal pages vertical, so the floor stays at 1.8.** All 80 N7 readings were kept
+at both.
+
+| Pages, English default | Pages | Near-empty | Called at 1.8 (shipped) | Called at 1.0 |
+|---|---|---|---|---|
+| **New pages** | | | | |
+| Upright pages of 84 other strata | 1,882 | 976 | **1, horizontal Thai** | **6, all horizontal Thai** |
+| A sample of them stored a quarter turn off | 336 | 190 | 13 | 15 |
+| Eight Japanese books in columns, NDL | 46 | 34 | 22 | 23 |
+| Stratum E10, Chinese in columns | 34 | 34 | 12 | 12 |
+| **Pages the rule was tuned on or confirmed on** | | | | |
+| N7 (the same with Japanese named) | 40 | 40 | 40 | 40 |
+| E12, E13, E18, N65, L103 | 169 | 169 | 132 | 151 |
+| N9, vertical Korean print | 40 | 33 | 24 | 29 |
+
+The gain did not carry over either: 19 more pages on the tuned sets, but one more on the 68 new near-empty vertical pages.
+
+The six Thai pages are from one book (stratum N23, 31 pages, 30 near-empty). Each has 13 page widths of rows upright and
+only 1.1 to 1.8 turned. They are called because Thai letters stand wide apart along the row, which the spacing rule
+takes for columns. The turned page has 0.08 to 0.13 of the upright page's lines there; the lowest share on any vertical page
+called is 0.23. A least share of about 0.2 for the spacing rule would clear all six and lose no vertical page measured
+here, and might let the floor come down. That limit was read off these pages, so it needs new ones
+(`W52.proc-vertical-false-rows`).
+
+Rows: [`vertical-script-check-floor-trial.tsv`](vertical-script-check-floor-trial.tsv) (the new pages that were checked;
+`under-floor` is a page called at 1.0 only).
 
 ## Measurement card
 
@@ -86,6 +115,11 @@ the floor.
   so the rows above not marked as the confirmation set flatter it. The confirmation set (three unused pages of each
   other stratum, the same pages turned a quarter, and the 37 unused N9 pages) was read once, after the thresholds were
   written down. No OCR route or ABBYY text chose any page.
+  The floor trial's new pages: every page not used before in the strata that had given a near-empty page or were new, a
+  random sample of up to four a stratum turned a quarter, the unused E10 pages, and a fixed-step draw of NDL
+  book numbers (46 of 96 images could be downloaded). The floor of 1.0 was written down before any was read. The six upright pages called were
+  all judged by eye; the NDL pages were looked at on a contact sheet, and all but two (photographs,
+  a chart) are columns.
 - **Comparison.** The shipped `VisionClient` and `VerticalScript`, compiled from the app's sources into
   `scripts/segbench/vertical_script_check.swift`, under the shipped default (`en-US`, accurate), and with Japanese
   named on N7, OmniDocBench, XFUND and the Japanese and Chinese strata. macOS 27.2, under the heavy lock.
@@ -93,6 +127,8 @@ the floor.
   pages that are not set in columns: 0 of 143 in the confirmation set (95% upper bound about 2.1%) and 0 of 249 in the
   other new pages. Sideways: 6 of 153 in the confirmation set (3.9%, 95% interval about 1.5% to 8.3%). N9: 22 of 30
   (73%, about 54% to 88%).
+  Floor trial, upright pages not in columns: 1 of 976 at 1.8 and 6 of 976 at 1.0, all from one book, so the rate
+  depends on whether such a book is in the draw.
 - **Scope.** It does not measure the readers the message names, or vertical pages of which Vision reads more than 40
   characters (they are not checked). Pages from one source are alike, so the counts say more about sources than about
   pages.

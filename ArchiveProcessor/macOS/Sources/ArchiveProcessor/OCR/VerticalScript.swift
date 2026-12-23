@@ -18,7 +18,8 @@ enum VerticalScript {
     /// Vision's reading is checked only when it kept at most this many non-space characters.
     static let checkAtOrBelow = 40
     /// The turned page's long text lines, summed and counted in page heights. Low enough for a sparse page
-    /// (W52.proc-vertical-cjk-floor: one measured 1.88); the reads below keep horizontal pages out.
+    /// (W52.proc-vertical-cjk-floor: one measured 1.88). A floor of 1.0 called five more horizontal Thai pages
+    /// vertical (W52.proc-vertical-floor-korean).
     static let minimumTurnedLines = 1.8
     /// How many times the upright page's line length the turned page's must be. Columns set close together also read
     /// as rows: a dense spread measured 1.38. Not needed when the characters' spacing says columns.
@@ -40,7 +41,7 @@ enum VerticalScript {
 
     /// What the page's result says. It is written into the output PDF's text page and the run's journal, so it
     /// carries the reason only; the readers and settings path, which change, are `advice`, shown in the app.
-    static let message = "This page looks like vertical Japanese or Chinese, which Apple Vision cannot read."
+    static let message = "This page looks like vertical Chinese, Japanese or Korean, which Apple Vision cannot read."
 
     /// Readers that read vertical columns, named without figures: the N7 scores once quoted here were withdrawn by the
     /// 2026-12-14 integrity audit (owner, 2026-12-16: drop the N7 numbers until a rebuilt figure returns).
@@ -48,7 +49,7 @@ enum VerticalScript {
         + "which runs on this Mac. Choose one under Settings › Processing › Reader and process the page again."
 
     /// A file's row when Vision kept a few characters of a vertical page.
-    static let rowNote = "Looks like vertical Japanese or Chinese, which Apple Vision cannot read"
+    static let rowNote = "Looks like vertical Chinese, Japanese or Korean, which Apple Vision cannot read"
 
     /// A failed file's row: why, and what to do.
     static let failureHint = "Why failed: " + advice
@@ -56,7 +57,7 @@ enum VerticalScript {
     /// The run summary's line for `count` such files.
     static func summary(files count: Int) -> String {
         (count == 1 ? "1 file looks like" : "\(count) files look like")
-            + " vertical Japanese or Chinese, which Apple Vision cannot read. " + advice
+            + " vertical Chinese, Japanese or Korean, which Apple Vision cannot read. " + advice
     }
 
     /// Whether `result` is a page this check called vertical: read to nothing (the message) or to a few characters

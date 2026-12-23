@@ -34,7 +34,7 @@ struct FlaggedOCRPage: Identifiable {
         }
     }
 
-    /// W50.rc-proc-vertical-cjk-warning: how many of these jobs' files look like vertical Japanese or Chinese, whether
+    /// W50.rc-proc-vertical-cjk-warning: how many of these jobs' files look like vertical Chinese, Japanese or Korean, whether
     /// Vision read a few characters (the flag) or none (the page's message). A multi-page PDF counts once.
     static func verticalScriptFiles(in jobs: [OCRJob]) -> Int {
         jobs.filter { job in job.result.map(VerticalScript.marks) ?? false }.count
