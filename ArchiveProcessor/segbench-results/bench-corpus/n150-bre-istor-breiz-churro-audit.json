@@ -1,0 +1,105 @@
+{
+  "stratum": "N150",
+  "draw_sha256": "a687c6337710fa9a2df3a7454fd30841b2c1110b8bdd98150a14471f58f70561",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 829,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 0,
+  "text_identifier_samples": [],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 253,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 17,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 53820,
+  "heldout_matches": [],
+  "heldout_borderline_count": 6,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      429,
+      "f276",
+      "borderline",
+      6,
+      96,
+      0.3982
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      429,
+      "f294",
+      "borderline",
+      6,
+      90,
+      0.3507
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      429,
+      "f204",
+      "borderline",
+      5,
+      102,
+      0.3387
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      429,
+      "f238",
+      "borderline",
+      4,
+      107,
+      0.3111
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      429,
+      "f240",
+      "borderline",
+      6,
+      113,
+      0.2885
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      347,
+      "f204",
+      "borderline",
+      4,
+      98,
+      0.0527
+    ]
+  ],
+  "peak_rss_mb": 66.56,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "breton_language_records": 0
+}
