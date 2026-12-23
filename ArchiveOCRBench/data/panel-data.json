@@ -43340,6 +43340,14 @@
     "pages": 6
    },
    {
+    "stratum": "L130",
+    "language": "Russian",
+    "script": "Cyrl",
+    "era": "1792 (civil script, pre-reform orthography)",
+    "kind": "18th-century provincial civil-script letterpress",
+    "pages": 30
+   },
+   {
     "stratum": "L14",
     "language": "Hawaiian",
     "script": "Latn",
@@ -62175,6 +62183,34 @@
     ]
    },
    {
+    "stratum": "L74",
+    "reader": "OvisOCR3 (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.9340524784666954,
+    "word_f1": 0.8621264795391145,
+    "chars_read": 41203,
+    "truth_chars": 40258,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9297190909953418,
+     0.9385153359940137
+    ],
+    "word_f1_ci95": [
+     0.8469002402575011,
+     0.8778588238994042
+    ],
+    "median_nes": 0.9311562224183584,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9340524784666954,
+    "non_cap_word_f1": 0.8621264795391145,
+    "wall_seconds": 40.51,
+    "report": "bench-corpus/ext-mc86-ov-r100-20261222-sherlock.md"
+   },
+   {
     "stratum": "L75",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -62222,6 +62258,34 @@
     "non_cap_word_f1": 0.4954598159122155,
     "wall_seconds": 1267.66,
     "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md"
+   },
+   {
+    "stratum": "L75",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 19,
+    "nes": 0.28810018721551783,
+    "word_f1": 0.149721599019997,
+    "chars_read": 7220,
+    "truth_chars": 19097,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.22803875513860977,
+     0.35084691036566434
+    ],
+    "word_f1_ci95": [
+     0.09919298101523297,
+     0.20302174872330894
+    ],
+    "median_nes": 0.29166666666666663,
+    "cap_pages": 12,
+    "error_pages": 0,
+    "non_cap_nes": 0.29247363295264106,
+    "non_cap_word_f1": 0.08504348407018889,
+    "wall_seconds": 65.17,
+    "report": "bench-corpus/ext-l75-n107-n110-lighton-r100-20261222-sherlock.md"
    },
    {
     "stratum": "L75",
@@ -62320,6 +62384,34 @@
      0.10463458042267364,
      0.1820898304288942
     ]
+   },
+   {
+    "stratum": "L77",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.7889870762854193,
+    "word_f1": 0.6329721729138417,
+    "chars_read": 16979,
+    "truth_chars": 17202,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7570880812834955,
+     0.8208841521847907
+    ],
+    "word_f1_ci95": [
+     0.5976509245563012,
+     0.6727835845220147
+    ],
+    "median_nes": 0.7873227689741451,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7889870762854193,
+    "non_cap_word_f1": 0.6329721729138417,
+    "wall_seconds": 22.86,
+    "report": "bench-corpus/ext-l77-n112-lighton-r100-20261222-sherlock.md"
    },
    {
     "stratum": "L77",
@@ -62537,6 +62629,34 @@
      0.43686706795916547,
      0.6131765762673201
     ]
+   },
+   {
+    "stratum": "L81",
+    "reader": "OvisOCR3 (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.7598315338044169,
+    "word_f1": 0.5310721667803959,
+    "chars_read": 27375,
+    "truth_chars": 12418,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6272025359651126,
+     0.8674903991002486
+    ],
+    "word_f1_ci95": [
+     0.42035111236499806,
+     0.6286920920195231
+    ],
+    "median_nes": 0.8972772277227723,
+    "cap_pages": 2,
+    "error_pages": 0,
+    "non_cap_nes": 0.8421109698121829,
+    "non_cap_word_f1": 0.5896747785383882,
+    "wall_seconds": 32.27,
+    "report": "bench-corpus/ext-mc86-ov-r100-20261222-sherlock.md"
    },
    {
     "stratum": "L82",
@@ -64083,6 +64203,34 @@
    },
    {
     "stratum": "N107",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.7863209166133227,
+    "word_f1": 0.521507944511864,
+    "chars_read": 63396,
+    "truth_chars": 62536,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7181152439069451,
+     0.8433357009401983
+    ],
+    "word_f1_ci95": [
+     0.41323710653332874,
+     0.6319354645104973
+    ],
+    "median_nes": 0.7907260524710189,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7863209166133227,
+    "non_cap_word_f1": 0.521507944511864,
+    "wall_seconds": 65.17,
+    "report": "bench-corpus/ext-l75-n107-n110-lighton-r100-20261222-sherlock.md"
+   },
+   {
+    "stratum": "N107",
     "reader": "OvisOCR3 (Sherlock L40S)",
     "setting": "8k whole-page, pilot disabled",
     "pages": 20,
@@ -64569,6 +64717,34 @@
    },
    {
     "stratum": "N110",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 21,
+    "with_text": 20,
+    "nes": 0.2768251221348945,
+    "word_f1": 0.010168742363819292,
+    "chars_read": 18338,
+    "truth_chars": 17398,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.21562881547040283,
+     0.33757234185802654
+    ],
+    "word_f1_ci95": [
+     0.003898457528566113,
+     0.017594441208795282
+    ],
+    "median_nes": 0.2836970474967908,
+    "cap_pages": 4,
+    "error_pages": 0,
+    "non_cap_nes": 0.30621330573683786,
+    "non_cap_word_f1": 0.00932125276622729,
+    "wall_seconds": 151.96,
+    "report": "bench-corpus/ext-l75-n107-n110-lighton-r100-20261222-sherlock.md"
+   },
+   {
+    "stratum": "N110",
     "reader": "OvisOCR3 (Sherlock L40S)",
     "setting": "8k whole-page, pilot disabled",
     "pages": 21,
@@ -64695,6 +64871,34 @@
    },
    {
     "stratum": "N112",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 21,
+    "with_text": 12,
+    "nes": 0.02798121596622944,
+    "word_f1": 0.0,
+    "chars_read": 4813,
+    "truth_chars": 2745,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.017108074383676192,
+     0.03934951637590959
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.03474903474903479,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.02798121596622944,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 24.48,
+    "report": "bench-corpus/ext-l77-n112-lighton-r100-20261222-sherlock.md"
+   },
+   {
+    "stratum": "N112",
     "reader": "OvisOCR3 (Sherlock L40S)",
     "setting": "8k whole-page, pilot disabled",
     "pages": 21,
@@ -64743,6 +64947,34 @@
     ]
    },
    {
+    "stratum": "N113",
+    "reader": "OvisOCR3 (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 34,
+    "with_text": 34,
+    "nes": 0.03856155191738496,
+    "word_f1": 0.005015427672247726,
+    "chars_read": 311299,
+    "truth_chars": 27512,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.022910181238665724,
+     0.06515705526006413
+    ],
+    "word_f1_ci95": [
+     0.00174580869524422,
+     0.010561947390542593
+    ],
+    "median_nes": 0.025624207442389246,
+    "cap_pages": 32,
+    "error_pages": 0,
+    "non_cap_nes": 0.27140626831138964,
+    "non_cap_word_f1": 0.04924128228318762,
+    "wall_seconds": 44.43,
+    "report": "bench-corpus/ext-mc86-ov-r100-20261222-sherlock.md"
+   },
+   {
     "stratum": "N114",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -64762,6 +64994,34 @@
      0.0,
      0.039285714285714285
     ]
+   },
+   {
+    "stratum": "N114",
+    "reader": "OvisOCR3 (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.07954240204240204,
+    "word_f1": 0.06391806722689075,
+    "chars_read": 109,
+    "truth_chars": 148,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.03551948051948052,
+     0.12882811632811633
+    ],
+    "word_f1_ci95": [
+     0.025,
+     0.10836251167133519
+    ],
+    "median_nes": 0.0,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.07954240204240204,
+    "non_cap_word_f1": 0.06391806722689075,
+    "wall_seconds": 31.02,
+    "report": "bench-corpus/ext-mc86-ov-r100-20261222-sherlock.md"
    },
    {
     "stratum": "N115",
@@ -125821,6 +126081,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 75.98,
+        "reader": "OvisOCR3 (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 75.98,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 78.91,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -126181,6 +126453,18 @@
         "pages_scored": 40,
         "completion": 1.0,
         "metric": "strict"
+       },
+       {
+        "nes": 93.41,
+        "reader": "OvisOCR3 (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 93.41,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
        }
       ]
      },
@@ -126390,27 +126674,27 @@
      "y": 92.9,
      "best_cloud": null,
      "best_local": {
-      "nes": 13.05,
-      "reader": "Apple Vision",
+      "nes": 28.81,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 13.05,
-      "answered_pages": 20,
+      "nes_strict": 28.81,
+      "answered_pages": 19,
       "refused_pages": 0,
       "pages_scored": 20,
-      "completion": 1.0,
+      "completion": 0.95,
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 13.05,
-      "reader": "Apple Vision",
+      "nes": 28.81,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 13.05,
-      "answered_pages": 20,
+      "nes_strict": 28.81,
+      "answered_pages": 19,
       "refused_pages": 0,
       "pages_scored": 20,
-      "completion": 1.0,
+      "completion": 0.95,
       "metric": "strict"
      },
      "score_scope": "stratum",
@@ -126451,6 +126735,18 @@
         "refused_pages": 0,
         "pages_scored": 20,
         "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 28.81,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 28.81,
+        "answered_pages": 19,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 0.95,
         "metric": "strict"
        }
       ]
@@ -127911,23 +128207,23 @@
      "y": 89.97,
      "best_cloud": null,
      "best_local": {
-      "nes": 60.29,
-      "reader": "PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
+      "nes": 78.9,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 60.29,
-      "answered_pages": 18,
+      "nes_strict": 78.9,
+      "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
-      "completion": 0.9,
+      "completion": 1.0,
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 55.34,
-      "reader": "OvisOCR3 (Sherlock L40S)",
+      "nes": 78.9,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 55.34,
+      "nes_strict": 78.9,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -127963,6 +128259,18 @@
         "metric": "strict"
        },
        {
+        "nes": 78.9,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 78.9,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 60.29,
         "reader": "PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
         "scope": "stratum",
@@ -127978,7 +128286,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "verdict": "awaiting_cloud",
      "note": "Twenty separate archival petitions with independently reviewed original-spelling transcriptions.",
      "source_links": [
       {
@@ -154466,11 +154774,11 @@
      "y": 87.52,
      "best_cloud": null,
      "best_local": {
-      "nes": 52.67,
-      "reader": "OvisOCR3 (Sherlock L40S)",
+      "nes": 78.63,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 52.67,
+      "nes_strict": 78.63,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -154478,11 +154786,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 52.67,
-      "reader": "OvisOCR3 (Sherlock L40S)",
+      "nes": 78.63,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 52.67,
+      "nes_strict": 78.63,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -154516,12 +154824,24 @@
         "pages_scored": 20,
         "completion": 1.0,
         "metric": "strict"
+       },
+       {
+        "nes": 78.63,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 78.63,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
        }
       ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "verdict": "awaiting_cloud",
      "note": "Twenty historical periodical leaves in Irish and English, paired with single-reader proofread Wikisource references (Tier 2). The reference preserves printed dotted consonants.",
      "source_links": [
       {
@@ -154904,27 +155224,27 @@
      "y": 164.12,
      "best_cloud": null,
      "best_local": {
-      "nes": 20.65,
-      "reader": "OvisOCR3 (Sherlock L40S)",
+      "nes": 27.68,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 20.65,
-      "answered_pages": 21,
+      "nes_strict": 27.68,
+      "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 21,
-      "completion": 1.0,
+      "completion": 0.9524,
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 20.65,
-      "reader": "OvisOCR3 (Sherlock L40S)",
+      "nes": 27.68,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 20.65,
-      "answered_pages": 21,
+      "nes_strict": 27.68,
+      "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 21,
-      "completion": 1.0,
+      "completion": 0.9524,
       "metric": "strict"
      },
      "score_scope": "stratum",
@@ -154941,6 +155261,18 @@
         "refused_pages": 0,
         "pages_scored": 21,
         "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 27.68,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 27.68,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 21,
+        "completion": 0.9524,
         "metric": "strict"
        },
        {
@@ -155278,7 +155610,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "east_asia",
      "region_label": "East Asia",
      "era": "0_1000",
@@ -155301,12 +155633,46 @@
      "x": 795.71,
      "y": 141.32,
      "best_cloud": null,
-     "best_local": null,
-     "best_app_local": null,
+     "best_local": {
+      "nes": 7.95,
+      "reader": "OvisOCR3 (Sherlock L40S)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 7.95,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "best_app_local": {
+      "nes": 7.95,
+      "reader": "OvisOCR3 (Sherlock L40S)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 7.95,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 7.95,
+        "reader": "OvisOCR3 (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 7.95,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 1.43,
         "reader": "Apple Vision",
@@ -155323,7 +155689,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Twenty distinct tags photographed in infrared and paired with scholarly original-script readings.",
      "source_links": [
       {
@@ -155645,6 +156011,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 3.86,
+        "reader": "OvisOCR3 (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 3.86,
+        "answered_pages": 34,
+        "refused_pages": 0,
+        "pages_scored": 34,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 21.1,
         "reader": "Apple Vision",
@@ -156152,6 +156530,18 @@
         "refused_pages": 0,
         "pages_scored": 21,
         "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 2.8,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 2.8,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 21,
+        "completion": 0.5714,
         "metric": "strict"
        },
        {
@@ -171769,20 +172159,192 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "L130",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "central_eastern_europe",
+     "region_label": "Central & Eastern Europe",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1792",
+     "script": "Cyrillic",
+     "languages": "Russian",
+     "kind": "18th-century civil-script medical booklet",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 30,
+     "countries": [
+      "RU"
+     ],
+     "place": "Perm",
+     "place_precision": "provenance",
+     "place_basis": "Imprint names Perm.",
+     "lon": 56.25,
+     "lat": 58.01,
+     "x": 602.17,
+     "y": 73.76,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Provincial civil-type letterpress with pre-reform spelling and uneven inking.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:\u041e_\u0441\u0438\u0431\u0438\u0440\u0441\u043a\u043e\u0439_\u044f\u0437\u0432\u0435_\u0438_\u0435\u0451_\u043d\u0430\u0440\u043e\u0434\u043d\u043e\u043c_\u043b\u0435\u0447\u0435\u043d\u0438\u0438_(\u0413\u0430\u043c\u0430\u043b\u0435\u044f_1792).pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153911"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5152801"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5152942"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153204"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153188"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153205"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153206"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153207"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153209"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153218"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153564"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153817"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153818"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153819"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153851"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153821"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153822"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153823"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153852"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153825"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153826"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153827"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153828"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153829"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153830"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153831"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153832"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153840"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153841"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ru.wikisource.org/wiki/Special:PermanentLink/5153842"
+      }
+     ],
+     "licences": [
+      "Scan: 1792 edition on Wikimedia Commons (public domain). Transcription: Russian Wikisource, CC BY-SA 4.0."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 294,
-    "captured_pages": 8879,
+    "captured_strata": 295,
+    "captured_pages": 8909,
     "frozen_pages": 895,
-    "extension_pages": 7989,
-    "total_pages": 8884,
+    "extension_pages": 8019,
+    "total_pages": 8914,
     "local_ready": 87,
     "open_ready": 18,
     "cloud_leads": 58,
-    "both_struggle": 105,
+    "both_struggle": 104,
     "awaiting_local": 2,
-    "awaiting_cloud": 11
+    "awaiting_cloud": 13
    }
   },
   "coverage_progress": {
@@ -171832,13 +172394,13 @@
     }
    },
    "totals": {
-    "live_strata": 291,
+    "live_strata": 292,
     "base_strata": 15,
-    "ext_strata": 276,
+    "ext_strata": 277,
     "gemini_scored": 163,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 261
+    "local_any_scored": 262
    },
    "tier1": {
     "summary": {
@@ -172298,12 +172860,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 3,
+          "local_readers": 4,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.6029,
-          "best_local_reader": "PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
-          "verdict": "both_struggle"
+          "best_local_nes": 0.789,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
+          "verdict": "awaiting_cloud"
          }
         ],
         "lead": "Folger / Early Modern Manuscripts Online (EMMO) / Bess of Hardwick Letters",
@@ -177003,11 +177565,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 3,
+          "local_readers": 4,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.1305,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.2881,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "both_struggle"
          }
         ],
@@ -178478,12 +179040,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": null,
-          "best_local_reader": null,
-          "verdict": "frozen_unscored"
+          "best_local_nes": 0.0795,
+          "best_local_reader": "OvisOCR3 (Sherlock L40S)",
+          "verdict": "both_struggle"
          }
         ],
         "lead": "",
@@ -179750,7 +180312,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.0404,
@@ -181745,7 +182307,7 @@
       "local_scored": 2,
       "best_gemini_nes": null,
       "best_cloud_nes": null,
-      "best_local_nes": 0.2065
+      "best_local_nes": 0.2768
      },
      {
       "id": "dz",
@@ -181954,7 +182516,7 @@
       "local_scored": 1,
       "best_gemini_nes": null,
       "best_cloud_nes": null,
-      "best_local_nes": 0.5267
+      "best_local_nes": 0.7863
      },
      {
       "id": "cy",
@@ -182748,7 +183310,7 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
       "best_local_nes": 0.9438,
@@ -182802,7 +183364,7 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
       "best_local_nes": 0.7891,
@@ -185547,6 +186109,12 @@
      "country": "Egypt",
      "slot_id": "ar-hw-lower-nile-correspondence",
      "modality": "handwriting"
+    },
+    "L130": {
+     "tier": "1.a",
+     "language_id": "ru",
+     "language_name": "Russian",
+     "slot_id": "ru-type-18c-grazhdanka"
     }
    }
   }
@@ -222529,6 +223097,47 @@
    "2/21",
    "8.116",
    "1089.3"
+  ]
+ ],
+ "note_link_fresh_endnotes": [
+  [
+   "One-column endnote book 3",
+   "260",
+   "12",
+   "1",
+   "1",
+   "8",
+   "8",
+   "202",
+   "255",
+   "2,534",
+   "3,109"
+  ],
+  [
+   "Split-spread endnote book 2",
+   "168",
+   "16",
+   "0",
+   "0",
+   "0",
+   "0",
+   "148",
+   "165",
+   "2,283",
+   "2,523"
+  ],
+  [
+   "No-notes control",
+   "43",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "43",
+   "0",
+   "496"
   ]
  ],
  "vision_gap_placement": [
