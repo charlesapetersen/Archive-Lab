@@ -9,14 +9,23 @@ Runs VNRecognizeTextRequest (revision 3, .accurate, usesLanguageCorrection = tru
   2. explicit recognitionLanguages = [lang] on the retained languages supported by macOS 27.2.1 Vision
      as a diagnostic comparison (reported in the measurement card and JSON metadata).
 
+Batch mode (W52.bench-expand-local) covers every frozen stratum with no Vision score:
+  python3 ops/autonomous/heavy-run.py run -- python3 ArchiveProcessor/scripts/segbench/corpus/ext_vision_sweep.py run --name NAME
+  python3 ArchiveProcessor/scripts/segbench/corpus/ext_vision_sweep.py report --name NAME
+It resumes past finished pages, writes bench-corpus/ext-NAME.json and .md, and pairs PaddleOCR only where every
+cached receipt matches the frozen image and reproduces its published mean.
+
 All image and truth SHA-256 digests are verified against manifest-ext-v1.jsonl before inference and scoring.
 Per-page TSV replies remain in the private ArchiveSuiteRehearsal cache under extension-v1/routes/.
 """
 from __future__ import annotations
 
 import argparse
+import collections
+import datetime
 import hashlib
 import json
+import os
 import platform
 import random
 import subprocess
@@ -28,6 +37,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import common as C               # noqa: E402
+import ext_colab_batch as B      # noqa: E402
 import extension_manifest as E   # noqa: E402
 
 RESULTS = HERE.parents[2] / 'segbench-results' / 'bench-corpus'
@@ -253,12 +263,239 @@ def report(out_path: Path | None = None):
               f'WF1 {100*r["word_f1"]:6.2f}% | chars {r["chars_read"]}/{r["truth_chars"]}{nc_str}')
 
 
+# Strata whose conventions read vertical columns right to left.
+VERTICAL = {'E18', 'N65', 'L103'}
+
+
+def work_dir(name: str) -> Path:
+    return C.CACHE / f'W52.bench-expand-local-{name}_NoBackup'
+
+
+def result_rows():
+    for path in sorted(RESULTS.glob('ext-*.json')):
+        data = json.loads(path.read_text())
+        for row in (data.get('rows') or []) if isinstance(data, dict) else []:
+            if row.get('stratum'):
+                yield path, data, row
+
+
+def manifest_by_stratum() -> dict[str, list[dict]]:
+    out = collections.defaultdict(list)
+    for r in E.read(RESULTS / E.NAME, C.read_jsonl(RESULTS / 'manifest.jsonl')):
+        out[r['stratum']].append(r)
+    return out
+
+
+def missing_strata() -> list[str]:
+    done = {row['stratum'] for _, _, row in result_rows() if 'vision' in row.get('reader', '').lower()}
+    return [s for s in manifest_by_stratum() if s not in done]
+
+
+def locate_all(rows: list[dict]) -> list[tuple[dict, Path, Path]]:
+    by_stem = collections.defaultdict(list)
+    for top in B.default_search():
+        for dirpath, dirnames, filenames in os.walk(top, followlinks=True):
+            dirnames[:] = [d for d in dirnames if d not in B.SKIP_DIRS and not d.startswith('.')]
+            for name in filenames:
+                by_stem[os.path.splitext(name)[0]].append(Path(dirpath) / name)
+    out, lost = [], []
+    for r in rows:
+        image, text = B.find(r, by_stem.get(B.slug(r), []) + by_stem.get(r['page_id'], []))
+        if image is None or text is None:
+            lost.append(f"{r['stratum']} {B.slug(r)}")
+        else:
+            out.append((r, image, text))
+    if lost:
+        print(f'{len(lost)} pages without a hash-verified image and reference, e.g. {lost[:5]}')
+    return out
+
+
+def run_slice(name: str, strata: list[str] | None):
+    work = work_dir(name)
+    work.mkdir(parents=True, exist_ok=True)
+    plan_path = work / 'plan.json'
+    plan = json.loads(plan_path.read_text()) if plan_path.exists() else {'strata': strata or missing_strata()}
+    by_stratum = manifest_by_stratum()
+    located = collections.defaultdict(list)
+    for entry in locate_all([r for s in plan['strata'] for r in by_stratum[s]]):
+        located[entry[0]['stratum']].append(entry)
+    # A draw is scored whole or not at all.
+    plan['inputs'] = {s: [[str(i), str(t)] for _, i, t in located[s]]
+                      for s in plan['strata'] if len(located[s]) == len(by_stratum[s])}
+    plan['skipped'] = [s for s in plan['strata'] if s not in plan['inputs']]
+    plan.setdefault('timing', {})
+    plan_path.write_text(json.dumps(plan, indent=1) + '\n')
+    print(f"{len(plan['inputs'])} strata ready, skipped: {plan['skipped']}")
+
+    binary = work / 'segbench-ocr-auto-boxes'
+    subprocess.run(['swiftc', '-O', str(HERE.parent / 'ocr_auto_boxes.swift'), '-o', str(binary)], check=True)
+    for s, pairs in plan['inputs'].items():
+        out = work / 'replies' / s
+        out.mkdir(parents=True, exist_ok=True)
+        todo = [(i, out / (Path(i).stem + '.tsv')) for i, _ in pairs]
+        todo = [(i, t) for i, t in todo if not t.exists()]
+        if not todo:
+            continue
+        jobs = out / '_jobs.tsv'
+        jobs.write_text(''.join(f'{i}\t{t}\n' for i, t in todo))
+        start = time.monotonic()
+        with (work / f'inference-{s}.log').open('a') as log:
+            try:   # Vision can hang on a page; finished pages are kept and a rerun resumes.
+                code = subprocess.run([str(binary), str(jobs), 'auto'], stdout=log, stderr=log,
+                                      timeout=max(300, 10 * len(todo))).returncode
+            except subprocess.TimeoutExpired:
+                code = 'timeout'
+        prior = plan['timing'].get(s, {'pages': 0, 'wall_seconds': 0})
+        plan['timing'][s] = {'pages': prior['pages'] + len(todo),
+                             'wall_seconds': round(prior['wall_seconds'] + time.monotonic() - start, 2)}
+        plan_path.write_text(json.dumps(plan, indent=1) + '\n')
+        print(f'{s}: {len(todo)} pages, exit {code}, {plan["timing"][s]["wall_seconds"]}s', flush=True)
+
+
+def paddle_pairs(S, sid: str, entries) -> tuple[str, dict] | None:
+    """(result file, page_id -> scores) for the newest PaddleOCR run that can be re-scored exactly."""
+    artifacts = Path(os.environ.get('AGENT_STATE', Path.home() / '.local/state/archive-autonomous')) / 'artifacts'
+    found = [(p, d, r) for p, d, r in result_rows()
+             if r['stratum'] == sid and 'paddle' in r.get('reader', '').lower() and d.get('pack_name')]
+    for path, data, row in sorted(found, key=lambda f: f[0].name.split('-')[-1], reverse=True):
+        cand = data.get('candidate')
+        base = artifacts / data['pack_name'] / 'ext' / str(cand) / 'results' / 'ocr' / str(cand)
+        scores = {}
+        for r, _, truth in entries:
+            receipt_path = base / f'{B.slug(r)}.json'
+            if not receipt_path.exists():
+                break
+            receipt = json.loads(receipt_path.read_text())
+            if receipt.get('sha256') != r['image_sha256']:
+                break
+            scores[r['page_id']] = S.score(truth.read_text(), receipt.get('raw') or '', 'extension-v1')
+        if len(scores) == len(entries) and all(
+                abs(sum(x[m] for x in scores.values()) / len(scores) - row[m]) < 1e-9 for m in ('nes', 'word_f1')):
+            return path.name, scores
+    return None
+
+
+def report_slice(name: str):
+    import ocr_panel_score as S   # noqa: E402
+    work = work_dir(name)
+    plan = json.loads((work / 'plan.json').read_text())
+    by_stratum = manifest_by_stratum()
+    review = json.loads((HERE / 'gt_review.json').read_text())['strata']
+    diagnostic = {row['stratum'] for _, _, row in result_rows() if row.get('eligibility') == 'recall-diagnostic'}
+    rows, pages_out, paired, digests, tiers = [], {}, {}, {}, {}
+    for sid, pairs in plan['inputs'].items():
+        manifest = by_stratum[sid]
+        E.gt.verify_draws(manifest)
+        entries = [(r, Path(i), Path(t)) for r, (i, t) in zip(manifest, pairs, strict=True)]
+        for r, image, truth in entries:
+            if hashlib.sha256(truth.read_bytes()).hexdigest() != r['truth_sha256']:
+                raise ValueError(f'Truth changed: {sid} {B.slug(r)}')
+        VERTICAL_STRATA.update(VERTICAL)
+        row, pages = _score_stratum(S, sid, entries, work / 'replies' / sid)
+        row['setting'] = f'Automatic language (macOS {platform.mac_ver()[0]})'
+        if sid in diagnostic:
+            row['eligibility'] = 'recall-diagnostic'
+        rows.append(row)
+        pages_out[sid] = pages
+        digests[sid] = E.gt.draw_digest(manifest)
+        tiers[sid] = {'external-human-verified': 1, 'external-human-unreviewed': 2}.get(
+            review.get(sid, {}).get('gt_origin'))
+        match = paddle_pairs(S, sid, entries)
+        if match:
+            source, scores = match
+            paired[sid] = {'comparison': source}
+            for metric in ('nes', 'word_f1'):
+                diffs = [p[metric] - scores[p['page']][metric] for p in pages]
+                paired[sid][metric] = {'paddle': sum(x[metric] for x in scores.values()) / len(scores),
+                                       'delta': sum(diffs) / len(diffs), 'ci95': bootstrap_ci(diffs)}
+
+    build = subprocess.check_output(['sw_vers', '-buildVersion'], text=True).strip()
+    out = {
+        'report': f'bench-corpus/ext-{name}.md',
+        'runtime': f'Apple Vision VNRecognizeTextRequest, system default revision, macOS {platform.mac_ver()[0]} ({build})',
+        'settings': {'recognition': 'accurate', 'language': 'automatic', 'language_correction': True,
+                     'input': 'whole frozen page',
+                     'text_order': f'observation order; right-to-left columns for {sorted(VERTICAL)}'},
+        'input_draw_sha256': digests,
+        'runner_sha256': hashlib.sha256((HERE.parent / 'ocr_auto_boxes.swift').read_bytes()).hexdigest(),
+        'timing': plan['timing'], 'gt_tier': tiers, 'skipped_strata': plan['skipped'],
+        'real_spend_usd': 0, 'colab_units': 0,
+        'bootstrap': {'unit': 'page', 'iterations': 10000, 'seed': 52},
+        'paired_vision_minus_paddle': paired, 'rows': rows,
+    }
+    (RESULTS / f'ext-{name}.json').write_text(json.dumps(out, indent=1) + '\n')
+    (work / 'page-scores.json').write_text(json.dumps(pages_out, indent=1) + '\n')
+    (RESULTS / f'ext-{name}.md').write_text(card(out))
+    print(f'{len(rows)} strata, {sum(r["pages"] for r in rows)} pages, {len(paired)} paired')
+
+
+def verdict(pair: dict) -> str:
+    low, high = pair['nes']['ci95']
+    return 'Vision' if low > 0 else 'PaddleOCR' if high < 0 else 'tie'
+
+
+def card(out: dict) -> str:
+    rows, paired = out['rows'], out['paired_vision_minus_paddle']
+    pages = sum(r['pages'] for r in rows)
+    tally = collections.Counter(verdict(p) for p in paired.values())
+    pct = lambda x: f'{100 * x:.2f}%'
+    lines = [
+        f'# Apple Vision on {len(rows)} frozen extension strata', '',
+        f'{datetime.date.today():%B %-d, %Y} · {pages:,} frozen pages · macOS {platform.mac_ver()[0]} · $0', '',
+        f'Apple Vision returned text on {sum(r["with_text"] for r in rows):,} of {pages:,} pages. {len(paired)} strata could be paired page by page with cached PaddleOCR-VL-1.6: '
+        f'on character similarity PaddleOCR led on {tally["PaddleOCR"]}, Vision led on {tally["Vision"]} and '
+        f'{tally["tie"]} were ties (95% paired interval includes zero). '
+        'Strata differ in language, script and size, so no pooled average is given.', '',
+        '| Stratum | Tier | Pages (with text) | Vision character similarity | Vision exact-word F1 | '
+        'PaddleOCR character similarity | Vision minus PaddleOCR, points (95%) |',
+        '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
+    ]
+    for r in rows:
+        sid = r['stratum']
+        p = paired.get(sid)
+        other = pct(p['nes']['paddle']) if p else 'not paired'
+        delta = (f'{100 * p["nes"]["delta"]:+.2f} ({100 * p["nes"]["ci95"][0]:+.2f} to '
+                 f'{100 * p["nes"]["ci95"][1]:+.2f})') if p else ''
+        note = ' (recall diagnostic)' if r.get('eligibility') else ''
+        lines.append(f'| {sid}{note} | {out["gt_tier"][sid]} | {r["pages"]} ({r["with_text"]}) | {pct(r["nes"])} | '
+                     f'{pct(r["word_f1"])} | {other} | {delta} |')
+    name = Path(out['report']).stem
+    lines += [
+        '', f'[Aggregate scores, settings and comparator files]({name}.json). '
+        '[Runner](../../scripts/segbench/corpus/ext_vision_sweep.py).', '',
+        '## Measurement card', '',
+        '- **Truth.** Pinned external human references, Tier 1 or Tier 2 as listed (`gt_review.json`). No model '
+        'authored or corrected them. Recall-diagnostic strata keep that flag and are not accuracy scores.',
+        '- **Selection.** Every frozen extension stratum that had no Apple Vision result, whole draws only. '
+        f'Skipped for missing hash-verified inputs: {", ".join(out["skipped_strata"]) or "none"}. '
+        'Images and references matched their registered SHA-256.',
+        '- **Comparison.** Accurate whole-page recognition, language correction, automatic language detection. '
+        'PaddleOCR used its recorded Colab T4 runs on the same image bytes, scored by the same extension scorer; '
+        'a pair is shown only where the cached receipts reproduce the published mean.',
+        '- **Noise.** Vision ran once. Intervals resample paired pages 10,000 times (seed 52) within a stratum; '
+        'they are not corrected for the number of strata compared.',
+        '- **Speed.** Not measured. The run shared the Mac with other work and stalled at least once; the '
+        'per-stratum wall times in the JSON are not reader speed.',
+        '- **Scope.** Whole-page text only. A low score can reflect reading order or transcription convention '
+        'as well as character recognition. On vertical East Asian print, a near-zero score can be a layout failure: '
+        'one N7 page was checked, correct input, and Vision returned scattered fragments. '
+        'No layout or per-language breakdown within a stratum.', '',
+    ]
+    return '\n'.join(lines)
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('command', choices=['run', 'report'])
     ap.add_argument('--out', type=Path, default=None)
+    ap.add_argument('--name', help='batch mode: result name under bench-corpus/ext-NAME')
+    ap.add_argument('--strata', help='comma-separated; default: every stratum without a Vision score')
     args = ap.parse_args()
-    if args.command == 'run':
+    if args.name and args.command == 'run':
+        run_slice(args.name, args.strata.split(',') if args.strata else None)
+    elif args.name:
+        report_slice(args.name)
+    elif args.command == 'run':
         run()
     else:
         report(args.out)

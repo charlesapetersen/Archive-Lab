@@ -25500,3 +25500,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-depth slice (standing item stays open) · froze L115, CAREXIL-FR Spanish refugee letters 1939–1940 (27 pages, 27 writers); not yet scored. Note: `execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l115-carexil.md`. · §ArchiveOCRBench
   <!-- /W52.bench-expand-depth-l115 -->
+
+- 2026-12-23 — **W52.bench-expand-local** slice (standing). Measured Apple Vision on 177 frozen extension strata (5,155 pages, text on 4,962); against cached PaddleOCR-VL-1.6 on 116 paired strata, PaddleOCR led 39, Vision 33, with 44 ties. $0. [Measurement card](ArchiveProcessor/segbench-results/bench-corpus/ext-vision-sweep-20261223.md) · [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-expand-local-vision-sweep.md).
+  <!-- /W52.bench-expand-local-vision-sweep-20261223 -->

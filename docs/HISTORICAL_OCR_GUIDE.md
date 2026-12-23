@@ -403,3 +403,5 @@ A December 18, 2026 paired study compared **Gemini Helium** against **Gemini 4 H
 2. **Keep untouched originals on.** Leave **Keep untouched originals** enabled in Processor so your preservation scans are never altered and you can always re-read a collection later as models improve.
 3. **Audit high-stakes tokens, not every word.** When reading for research, verify **proper nouns, dates, monetary figures, and archaic terms** directly against the scan image—those are the exact tokens most affected by Prior-Driven Errors.
 4. **Keep provenance linked.** Copy page links from Archive Reader into Archive Notebook so every quote or data point in your notes stays one click away from the original archival image.
+
+**Apple Vision across the extension strata, December 23, 2026.** Neither free local reader is better everywhere: on 116 paired strata, PaddleOCR-VL-1.6 led on 39, Apple Vision on 33 and 44 were ties. Check the row for your language and period before choosing. [Measurement card](../ArchiveProcessor/segbench-results/bench-corpus/ext-vision-sweep-20261223.md).
