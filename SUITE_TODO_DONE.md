@@ -25699,3 +25699,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-oceania-pacific-l128 -->
 
 - 2026-12-23 · **W52.bench-lang-script-expand** · Added 72 frozen pages from five strata to the waiting Latin and Lower Sorbian PaddleOCR job. Verified the 123-page replacement. Scores pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-n154-l128-paddle.md).
+
+- 2026-12-23 · **W52.bench-expand-strata-americas-oceania** (standing slice) verified the Haitian Creole play’s edition and witness routes and screened the Henderson–Berendt Garifuna dictionary. No complete page pairs verified. $0. [Screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-kew-garifuna.md).
