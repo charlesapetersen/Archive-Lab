@@ -165,6 +165,7 @@
     "n129_sq_matranga.py": "77500e49822ee31b929eafd7d55c15c65ee159307c8121bac2e2c73d40e567ef",
     "n12_vietnamese_survey.py": "46dad04cac8c4484e6e701f460a2505f22cc796900a7deeb6ae3f4fc12cb010d",
     "n132_wolof_ajami_manafiu.py": "2bfaa1e4c1981299ec01224fb1b8d293dbabc66e32b8fb463613625527d3aa88",
+    "n161_west_african_arabic_creed.py": "a913b75561f66e68e538743fb7bfe1f8219dbc3c4ac7ce037e6abef594a01268",
     "n133_bg_punco.py": "cb18c798265c4c6beb54ff14225c25f849a24b74542988cb18b414324d09cefa",
     "n138_lv_presidential_orders.py": "bc3d558c02e7adbdadbff6e45932829c4fb4ab4d32050bdf67061ed727d6ab47",
     "n139_jawi_khutbah.py": "1d77f0cc71faebe00b99f5255aae8ddc31dd491bc303482080cca95d369dc6fd",
@@ -291,7 +292,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "39e787491d5060573f988d2c8fe0b3123632252b1e9b6b7f060c2bf4918d9b75",
+  "readme_sha256": "4dfa4b13f29ffd4790442f29849730692bbde84844fe6a6551288b12a61b880e",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -2611,6 +2612,14 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N161": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "publisher": "Yousuf et al., Ajami Handwritten Text Recognition Dataset v2 (Zenodo 20392539, CC BY 4.0) — ELIT_WAN_00130 (West African Arabic manuscript)",
+      "review_evidence": "16 complete handwritten Arabic manuscript sides in a West African hand (214 lines, 9,600 chars, JPEG) from ELIT_WAN_00130, extracted from Fulfulde.zip (MD5 4621cd99a1edbb6cab22dd024bb4dd27) in Zenodo 20392539 (CC BY 4.0). Original JPEGs byte-for-byte; manual ALTO only (model-output folders unused), sorted by VPOS, NFC, unedited. Of 38 transcribed sides, those with '<>[]_?' or under 500 chars are excluded, not corrected; this removes the sides where the transcriber typed '>'. Visual inspection of frozen folios 4r and 14v found text and image aligned line for line, with the pencil folio number and catchword; folio 1r was viewed as an image. CHURRO-DS cbeaba69 audit (99,491 rows, 37,440 held-out perceptual pairs): 0 metadata, 0/346 passage, 0 exact image, 0 intra-draw, 0 held-out perceptual matches (19 weak borderlines, correlation <= 0.31), 0 manifest duplicates. Exclude Ajami HTR models trained on Zenodo 20392539 or 15691686.",
+      "sha256": "d926c18fb101cd63bc1e2caa61133392cf4fbe834a4fc745b15284f4a5c8f676",
       "url_field": "reference_url"
     }
   }

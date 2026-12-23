@@ -4932,3 +4932,7 @@ recorded in the `ext-*.json` files. Draw digest `f6356ae113a981f34712d9a3f62c588
 
 To reverse: the 20 manifest rows, the registry entry and the `gt_review.json` record are in Git at `8d10c6e46`; restore
 them and remove `N126` from `policy.exclusions.withdrawn_strata` in `bench_coverage_plan.json`.
+
+## N161 — West African Arabic creed manuscript (ELIT_WAN_00130)
+
+Sixteen manuscript sides (214 lines, 9,600 chars, JPEG) of Arabic devotional prose and a versified creed in a West African hand, from the Fulfulde part of [Ajami HTR Dataset v2](https://zenodo.org/records/20392539) (Yousuf et al., CC BY 4.0). The pages read are Arabic, not Fulfulde. The record gives no per-manuscript place or date. Truth is the unedited manual ALTO XML. Of 38 transcribed sides, those with markup-like characters or under 500 characters are left out, which drops the sides where the transcriber typed `>`; results do not cover that letter form. Draw digest `d926c18fb101cd63bc1e2caa61133392cf4fbe834a4fc745b15284f4a5c8f676`. [CHURRO-DS audit](n161-west-african-arabic-creed-churro-audit.json): no matches. Held out (`publish_image=false`). Reader scores are pending.

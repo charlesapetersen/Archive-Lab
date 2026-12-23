@@ -25704,3 +25704,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-oceania-pacific (standing slice) pinned Capelle’s revised Marshallese print and web editions and verified the scan layers in two Grimble Gilbertese PDFs. No eligible historical page pairs cleared intake. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-capelle-grimble.md) · §Bench
   <!-- /W52.bench-expand-strata-oceania-pacific-capelle-grimble -->
+- 2026-12-23 · §Bench · W52.bench-expand-strata-africa (standing, stays open): froze N161, a West African Arabic creed manuscript (16 sides, CC BY 4.0, Zenodo 20392539); reader scores pending.
+  <!-- /W52.bench-expand-strata-africa-n161 -->
