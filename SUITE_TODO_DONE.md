@@ -25469,3 +25469,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · W52.bench-lang-script-expand (standing slice) scored PaddleOCR-VL-1.6 on 193 frozen pages across nine strata, with 20 output caps and zero runtime errors. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-mc110-paddle.md).
 - 2026-12-23 · **W52.bench-expand-strata-oceania-pacific** (standing slice) acquired the 330-page Cheke Holo dictionary scan and ruled out its searchable layer as reference text. Excluded the modernized E Mā transcriptions and located the 1875 Ruatapu manuscript and Reedy's edition. No pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-maori-handwriting.md)
   <!-- /W52.bench-expand-strata-oceania-pacific-maori-handwriting -->
+
+- 2026-12-23 · W52.bench-expand-strata-americas-oceania (standing, checkpoint): nothing frozen; screened Kwak'wala OCR data, Caribbean creole and North American Indigenous leads, and retired the used-up Smithsonian download. · §Archive Processor
+  <!-- /W52.bench-expand-strata-americas-oceania-20261223-kwakwala -->
