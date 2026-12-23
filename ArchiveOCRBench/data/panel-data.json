@@ -43212,6 +43212,62 @@
     "pages": 40
    },
    {
+    "stratum": "L120",
+    "language": "Italian",
+    "script": "Latn",
+    "era": "1615\u20131616",
+    "kind": "Seventeenth- and eighteenth-century Italian political, ecclesiastical and legal cursive",
+    "pages": 2
+   },
+   {
+    "stratum": "L120",
+    "language": "Italian",
+    "script": "Latn",
+    "era": "1641",
+    "kind": "Seventeenth- and eighteenth-century Italian political, ecclesiastical and legal cursive",
+    "pages": 1
+   },
+   {
+    "stratum": "L120",
+    "language": "Italian",
+    "script": "Latn",
+    "era": "1665",
+    "kind": "Seventeenth- and eighteenth-century Italian political, ecclesiastical and legal cursive",
+    "pages": 1
+   },
+   {
+    "stratum": "L120",
+    "language": "Italian",
+    "script": "Latn",
+    "era": "c. 1640",
+    "kind": "Seventeenth- and eighteenth-century Italian political, ecclesiastical and legal cursive",
+    "pages": 2
+   },
+   {
+    "stratum": "L120",
+    "language": "Italian",
+    "script": "Latn",
+    "era": "c. 1775",
+    "kind": "Seventeenth- and eighteenth-century Italian political, ecclesiastical and legal cursive",
+    "pages": 4
+   },
+   {
+    "stratum": "L121",
+    "language": "Nukuoro / English",
+    "script": "Latn",
+    "era": "1965",
+    "kind": "Printed journal narrative with inline translation and linguistic glosses",
+    "pages": 12
+   },
+   {
+    "stratum": "L122",
+    "language": "Italian",
+    "script": "Latn",
+    "era": "1920\u20131944",
+    "kind": "Twentieth-century Italian personal and wartime correspondence in cursive",
+    "pages": 10
+   },
+   {
     "stratum": "L13",
     "language": "Spanish",
     "script": "Latn",
@@ -53472,6 +53528,34 @@
     ]
    },
    {
+    "stratum": "L105",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 73,
+    "with_text": 73,
+    "nes": 0.9565412332466322,
+    "word_f1": 0.8728146267836788,
+    "chars_read": 61305,
+    "truth_chars": 50626,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9256792962361438,
+     0.9755917198885979
+    ],
+    "word_f1_ci95": [
+     0.8421908711867083,
+     0.894713756993632
+    ],
+    "median_nes": 0.9824198552223371,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.969313064444369,
+    "non_cap_word_f1": 0.8847413650984164,
+    "wall_seconds": 215.12,
+    "report": "bench-corpus/ext-mc120-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "L106",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -53491,6 +53575,34 @@
      0.6043561396081526,
      0.6445920790277803
     ]
+   },
+   {
+    "stratum": "L106",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.8233833114720222,
+    "word_f1": 0.6670387433489269,
+    "chars_read": 18835,
+    "truth_chars": 19840,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8053871971967235,
+     0.8407697776255526
+    ],
+    "word_f1_ci95": [
+     0.6538378225024064,
+     0.680117366844857
+    ],
+    "median_nes": 0.8298555377207062,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8233833114720222,
+    "non_cap_word_f1": 0.6670387433489269,
+    "wall_seconds": 34.78,
+    "report": "bench-corpus/ext-mc120-paddle-r100-20261223.md"
    },
    {
     "stratum": "L107",
@@ -53514,6 +53626,34 @@
     ]
    },
    {
+    "stratum": "L107",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.9548386878303976,
+    "word_f1": 0.9018361412407447,
+    "chars_read": 26267,
+    "truth_chars": 25860,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9492690200504619,
+     0.9599892765976659
+    ],
+    "word_f1_ci95": [
+     0.8866231751794454,
+     0.9156784189848004
+    ],
+    "median_nes": 0.9538852578068264,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9548386878303976,
+    "non_cap_word_f1": 0.9018361412407447,
+    "wall_seconds": 33.08,
+    "report": "bench-corpus/ext-mc120-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "L108",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -53533,6 +53673,34 @@
      0.16680685075201068,
      0.21277551256001315
     ]
+   },
+   {
+    "stratum": "L108",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 25,
+    "with_text": 25,
+    "nes": 0.7238066693576711,
+    "word_f1": 0.279339571806224,
+    "chars_read": 13271,
+    "truth_chars": 13527,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7124650764166592,
+     0.7350230446873462
+    ],
+    "word_f1_ci95": [
+     0.2533004880382092,
+     0.30371470403435147
+    ],
+    "median_nes": 0.720414201183432,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7238066693576711,
+    "non_cap_word_f1": 0.279339571806224,
+    "wall_seconds": 44.85,
+    "report": "bench-corpus/ext-mc123-paddle-r100-20261223.md"
    },
    {
     "stratum": "L109",
@@ -53556,6 +53724,34 @@
     ]
    },
    {
+    "stratum": "L109",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 16,
+    "with_text": 16,
+    "nes": 0.5506333924460904,
+    "word_f1": 0.11436666107946698,
+    "chars_read": 9258,
+    "truth_chars": 7403,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.47245987610844675,
+     0.601910239929837
+    ],
+    "word_f1_ci95": [
+     0.0860752453589352,
+     0.14087950550814796
+    ],
+    "median_nes": 0.5920634920634921,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.585685558967016,
+    "non_cap_word_f1": 0.12185243293787625,
+    "wall_seconds": 90.01,
+    "report": "bench-corpus/ext-mc123-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "L110",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -53577,6 +53773,34 @@
     ]
    },
    {
+    "stratum": "L110",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.15639794841531202,
+    "word_f1": 0.06549734178788286,
+    "chars_read": 85497,
+    "truth_chars": 11814,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.07652442275675618,
+     0.2403466655812764
+    ],
+    "word_f1_ci95": [
+     0.034484069117685534,
+     0.10273558599221874
+    ],
+    "median_nes": 0.043610291016448754,
+    "cap_pages": 8,
+    "error_pages": 0,
+    "non_cap_nes": 0.3130456568947376,
+    "non_cap_word_f1": 0.11508564799746568,
+    "wall_seconds": 143.55,
+    "report": "bench-corpus/ext-mc123-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "L111",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -53596,6 +53820,62 @@
      0.2024294499288413,
      0.28832388010953763
     ]
+   },
+   {
+    "stratum": "L111",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 34,
+    "with_text": 34,
+    "nes": 0.4456588764975365,
+    "word_f1": 0.37894141199467574,
+    "chars_read": 19193,
+    "truth_chars": 7900,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.3850236180784373,
+     0.5088517941923782
+    ],
+    "word_f1_ci95": [
+     0.3128583519957071,
+     0.4470190167837731
+    ],
+    "median_nes": 0.4204946996466431,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.4587252517802533,
+    "non_cap_word_f1": 0.38496000421110654,
+    "wall_seconds": 121.68,
+    "report": "bench-corpus/ext-mc123-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "L112",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 22,
+    "with_text": 22,
+    "nes": 0.13038189978097653,
+    "word_f1": 0.06131421348801305,
+    "chars_read": 180206,
+    "truth_chars": 18631,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.05937872089393448,
+     0.2065521715881279
+    ],
+    "word_f1_ci95": [
+     0.027054367339472144,
+     0.10159153202220232
+    ],
+    "median_nes": 0.03138738370309779,
+    "cap_pages": 16,
+    "error_pages": 0,
+    "non_cap_nes": 0.4148929559544407,
+    "non_cap_word_f1": 0.19232543449739237,
+    "wall_seconds": 453.1,
+    "report": "bench-corpus/ext-mc123-paddle-r100-20261223.md"
    },
    {
     "stratum": "L116",
@@ -64592,6 +64872,34 @@
     ]
    },
    {
+    "stratum": "N137",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 14,
+    "with_text": 14,
+    "nes": 0.1488240972575828,
+    "word_f1": 0.0,
+    "chars_read": 1074,
+    "truth_chars": 1150,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.08780083173630213,
+     0.22475034786569054
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.08771929824561409,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.1488240972575828,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 42.97,
+    "report": "bench-corpus/ext-mc123-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "N138",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -64613,6 +64921,34 @@
     ]
    },
    {
+    "stratum": "N138",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 24,
+    "with_text": 24,
+    "nes": 0.44353458721431976,
+    "word_f1": 0.27912396534295414,
+    "chars_read": 61739,
+    "truth_chars": 32404,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.3524473314011611,
+     0.5262874916425397
+    ],
+    "word_f1_ci95": [
+     0.2190336164151867,
+     0.334340273879912
+    ],
+    "median_nes": 0.5196156925540432,
+    "cap_pages": 5,
+    "error_pages": 0,
+    "non_cap_nes": 0.5417349191780092,
+    "non_cap_word_f1": 0.3444079046112014,
+    "wall_seconds": 160.51,
+    "report": "bench-corpus/ext-mc123-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "N139",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -64632,6 +64968,34 @@
      0.22965095976572206,
      0.3436886106754899
     ]
+   },
+   {
+    "stratum": "N139",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.29344185463456024,
+    "word_f1": 0.049023423840112414,
+    "chars_read": 58400,
+    "truth_chars": 19142,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.18033837818106457,
+     0.4020148826220306
+    ],
+    "word_f1_ci95": [
+     0.02604802759297202,
+     0.07122242851357302
+    ],
+    "median_nes": 0.41860465116279066,
+    "cap_pages": 5,
+    "error_pages": 0,
+    "non_cap_nes": 0.45792266963179806,
+    "non_cap_word_f1": 0.08211203728276828,
+    "wall_seconds": 83.87,
+    "report": "bench-corpus/ext-mc120-paddle-r100-20261223.md"
    },
    {
     "stratum": "N14",
@@ -64882,6 +65246,34 @@
     ]
    },
    {
+    "stratum": "N140",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.019162440557757798,
+    "word_f1": 0.0,
+    "chars_read": 13842,
+    "truth_chars": 720,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.004966801379911345,
+     0.03514283555833757
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.0010986328125,
+    "cap_pages": 2,
+    "error_pages": 0,
+    "non_cap_nes": 0.02378524122499344,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 155.56,
+    "report": "bench-corpus/ext-mc123-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "N145",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -64901,6 +65293,47 @@
      0.049959315000840214,
      0.17052446348860253
     ]
+   },
+   {
+    "stratum": "N145",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 18,
+    "with_text": 18,
+    "nes": 0.1286842594842051,
+    "word_f1": 0.004860226210558791,
+    "chars_read": 107011,
+    "truth_chars": 114663,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.0772138561128589,
+     0.1817293972830022
+    ],
+    "word_f1_ci95": [
+     0.0025677755077042667,
+     0.007357428189281161
+    ],
+    "median_nes": 0.06081328611552084,
+    "cap_pages": 18,
+    "error_pages": 0,
+    "non_cap_nes": 0.0,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 348.41,
+    "report": "bench-corpus/ext-mc123-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "N149",
+    "reader": "GPT-6.2 Sol (Codex subscription)",
+    "setting": "Panel prompt, low effort",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.9394384907518869,
+    "word_f1": 0.7267401934171502,
+    "chars_read": 15663,
+    "truth_chars": 18555,
+    "terms_found": 0,
+    "terms": 0
    },
    {
     "stratum": "N15",
@@ -162171,11 +162604,11 @@
      "y": 380.71,
      "best_cloud": null,
      "best_local": {
-      "nes": 94.86,
-      "reader": "Apple Vision",
+      "nes": 95.48,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 94.86,
+      "nes_strict": 95.48,
       "answered_pages": 13,
       "refused_pages": 0,
       "pages_scored": 13,
@@ -162198,6 +162631,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 95.48,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 95.48,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 94.86,
         "reader": "Apple Vision",
@@ -162306,11 +162751,11 @@
      "y": 202.52,
      "best_cloud": null,
      "best_local": {
-      "nes": 54.82,
-      "reader": "Apple Vision",
+      "nes": 72.38,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 54.82,
+      "nes_strict": 72.38,
       "answered_pages": 25,
       "refused_pages": 0,
       "pages_scored": 25,
@@ -162333,6 +162778,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 72.38,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 72.38,
+        "answered_pages": 25,
+        "refused_pages": 0,
+        "pages_scored": 25,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 54.82,
         "reader": "Apple Vision",
@@ -162489,11 +162946,11 @@
      "y": 194.58,
      "best_cloud": null,
      "best_local": {
-      "nes": 38.58,
-      "reader": "Apple Vision",
+      "nes": 55.06,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 38.58,
+      "nes_strict": 55.06,
       "answered_pages": 16,
       "refused_pages": 0,
       "pages_scored": 16,
@@ -162516,6 +162973,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 55.06,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 55.06,
+        "answered_pages": 16,
+        "refused_pages": 0,
+        "pages_scored": 16,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 38.58,
         "reader": "Apple Vision",
@@ -162576,11 +163045,11 @@
      "y": 92.9,
      "best_cloud": null,
      "best_local": {
-      "nes": 78.61,
-      "reader": "Apple Vision",
+      "nes": 82.34,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 78.61,
+      "nes_strict": 82.34,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -162603,6 +163072,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 82.34,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 82.34,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 78.61,
         "reader": "Apple Vision",
@@ -162694,6 +163175,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 95.65,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 95.65,
+        "answered_pages": 73,
+        "refused_pages": 0,
+        "pages_scored": 73,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 97.84,
         "reader": "Apple Vision",
@@ -163110,6 +163603,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 29.34,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 29.34,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 63.11,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -163217,11 +163722,11 @@
      "y": 127.5,
      "best_cloud": null,
      "best_local": {
-      "nes": 8.63,
-      "reader": "Apple Vision",
+      "nes": 15.64,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 8.63,
+      "nes_strict": 15.64,
       "answered_pages": 15,
       "refused_pages": 0,
       "pages_scored": 15,
@@ -163244,6 +163749,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 15.64,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 15.64,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 8.63,
         "reader": "Apple Vision",
@@ -163420,15 +163937,15 @@
      "y": 134.27,
      "best_cloud": null,
      "best_local": {
-      "nes": 7.26,
-      "reader": "Apple Vision",
+      "nes": 14.88,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 7.26,
-      "answered_pages": 13,
+      "nes_strict": 14.88,
+      "answered_pages": 14,
       "refused_pages": 0,
       "pages_scored": 14,
-      "completion": 0.9286,
+      "completion": 1.0,
       "metric": "strict"
      },
      "best_app_local": {
@@ -163447,6 +163964,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 14.88,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 14.88,
+        "answered_pages": 14,
+        "refused_pages": 0,
+        "pages_scored": 14,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 7.26,
         "reader": "Apple Vision",
@@ -163570,11 +164099,11 @@
      "y": 112.52,
      "best_cloud": null,
      "best_local": {
-      "nes": 38.92,
-      "reader": "Apple Vision",
+      "nes": 44.57,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 38.92,
+      "nes_strict": 44.57,
       "answered_pages": 34,
       "refused_pages": 0,
       "pages_scored": 34,
@@ -163597,6 +164126,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 44.57,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 44.57,
+        "answered_pages": 34,
+        "refused_pages": 0,
+        "pages_scored": 34,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 38.92,
         "reader": "Apple Vision",
@@ -163821,6 +164362,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 44.35,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 44.35,
+        "answered_pages": 24,
+        "refused_pages": 0,
+        "pages_scored": 24,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 52.85,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -163884,11 +164437,11 @@
      "y": 137.21,
      "best_cloud": null,
      "best_local": {
-      "nes": 3.97,
-      "reader": "Apple Vision",
+      "nes": 12.87,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 3.97,
+      "nes_strict": 12.87,
       "answered_pages": 18,
       "refused_pages": 0,
       "pages_scored": 18,
@@ -163911,6 +164464,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 12.87,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 12.87,
+        "answered_pages": 18,
+        "refused_pages": 0,
+        "pages_scored": 18,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 3.97,
         "reader": "Apple Vision",
@@ -164019,7 +164584,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "mena",
      "region_label": "Middle East & North Africa",
      "era": "0_1000",
@@ -164042,12 +164607,35 @@
      "x": 584.7,
      "y": 121.1,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 1.92,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 1.92,
+      "answered_pages": 10,
+      "refused_pages": 0,
+      "pages_scored": 10,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 1.92,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 1.92,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 2.31,
         "reader": "Apple Vision",
@@ -164064,7 +164652,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Ten photographed Asomtavruli building and memorial inscriptions paired with the scholarly EpiDoc edition. Letters-only scoring with expansions and restorations omitted.",
      "source_links": [
       {
@@ -164120,7 +164708,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "west_europe_americas",
      "region_label": "Western Europe & Americas",
      "era": "1500_1750",
@@ -164143,16 +164731,40 @@
      "x": 470.29,
      "y": 127.5,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 13.04,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 13.04,
+      "answered_pages": 22,
+      "refused_pages": 0,
+      "pages_scored": 22,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 13.04,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 13.04,
+        "answered_pages": 22,
+        "refused_pages": 0,
+        "pages_scored": 22,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "22 sides from four municipal documents in letra procesal, paired with named municipal archive transcriptions from the 2018 Laminario. Public archive exhibits reproduce some of them. Private scans and references.",
      "source_links": [
       {
@@ -165448,7 +166060,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "west_europe_americas",
      "region_label": "Western Europe & Americas",
      "era": "1750_1900",
@@ -165470,17 +166082,41 @@
      "lat": 51.43787,
      "x": 512.34,
      "y": 93.1,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 93.94,
+      "reader": "GPT-6.2 Sol (Codex subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 93.94,
+      "answered_pages": 13,
+      "refused_pages": 0,
+      "pages_scored": 13,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": null,
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 93.94,
+        "reader": "GPT-6.2 Sol (Codex subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 93.94,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": []
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "awaiting_local",
      "note": "Tier 2 ground truth. The institutional transcription preserves the original spelling, with no title-specific review record.",
      "source_links": [
       {
@@ -165674,19 +166310,288 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "L120",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1500_1750",
+     "era_label": "1500\u20131750 (Early Modern)",
+     "period_detail": "1615\u2013c. 1775",
+     "script": "Latin",
+     "languages": "Italian",
+     "kind": "Handwritten political, ecclesiastical and legal prose",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 10,
+     "countries": [
+      "IT"
+     ],
+     "place": "Italian states",
+     "place_precision": "regional_anchor",
+     "place_basis": "Siena is the documented origin of one witness and anchors a draw from several Italian locations including Turin and Venice. Six sides are seventeenth century and four are from a late-eighteenth-century Venetian register.",
+     "lon": 11.3308,
+     "lat": 43.3188,
+     "x": 506.92,
+     "y": 117.17,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 1 scholarly edition. Ten full manuscript sides in Italian cursive from five witnesses, with six sides written in the seventeenth century. The draw excludes MEDUSA 0.2 as an independent reader because the model's synthetic training used this edition with undisclosed record coverage.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://italian.newberry.t-pen.org/essay/055"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://italian.newberry.t-pen.org/transcription/055"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://italian.newberry.t-pen.org/essay/057"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://italian.newberry.t-pen.org/transcription/057"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://italian.newberry.t-pen.org/essay/058"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://italian.newberry.t-pen.org/transcription/058"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://italian.newberry.t-pen.org/essay/065"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://italian.newberry.t-pen.org/transcription/065"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://italian.newberry.t-pen.org/essay/072"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://italian.newberry.t-pen.org/transcription/072"
+      }
+     ],
+     "licences": [
+      "Italian Paleography website CC BY-NC-ND 4.0. Newberry facsimiles delivered by University of Toronto Libraries. Raw images and references retained privately."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L121",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "oceania",
+     "region_label": "Oceania",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1965",
+     "script": "Latin",
+     "languages": "Nukuoro / English",
+     "kind": "Single-column journal narrative with inline English translation and grammatical glosses",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 12,
+     "countries": [
+      "FM"
+     ],
+     "place": "Nukuoro Atoll, Federated States of Micronesia",
+     "place_precision": "regional_anchor",
+     "place_basis": "Location of the narrative's language community. The Journal of the Polynesian Society published the article in Wellington, New Zealand.",
+     "lon": 154.9,
+     "lat": 3.85,
+     "x": 884.6,
+     "y": 236.36,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 manually keyed and institutionally edited reference. A second review of the selected pages is undocumented.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.jstor.org/stable/20704327"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210105742id_/http://www.jps.auckland.ac.nz/document//Volume_74_1965/Volume_74%2C_No._4/An_outline_of_the_structure_of_the_language_of_Nukuoro%2C_by_Vern_Carroll%2C_p_451_-_472/p1#n453"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210105742id_/http://www.jps.auckland.ac.nz/document//Volume_74_1965/Volume_74%2C_No._4/An_outline_of_the_structure_of_the_language_of_Nukuoro%2C_by_Vern_Carroll%2C_p_451_-_472/p1#n454"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210105742id_/http://www.jps.auckland.ac.nz/document//Volume_74_1965/Volume_74%2C_No._4/An_outline_of_the_structure_of_the_language_of_Nukuoro%2C_by_Vern_Carroll%2C_p_451_-_472/p1#n455"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210105742id_/http://www.jps.auckland.ac.nz/document//Volume_74_1965/Volume_74%2C_No._4/An_outline_of_the_structure_of_the_language_of_Nukuoro%2C_by_Vern_Carroll%2C_p_451_-_472/p1#n456"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210105742id_/http://www.jps.auckland.ac.nz/document//Volume_74_1965/Volume_74%2C_No._4/An_outline_of_the_structure_of_the_language_of_Nukuoro%2C_by_Vern_Carroll%2C_p_451_-_472/p1#n457"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210105742id_/http://www.jps.auckland.ac.nz/document//Volume_74_1965/Volume_74%2C_No._4/An_outline_of_the_structure_of_the_language_of_Nukuoro%2C_by_Vern_Carroll%2C_p_451_-_472/p1#n458"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210105742id_/http://www.jps.auckland.ac.nz/document//Volume_74_1965/Volume_74%2C_No._4/An_outline_of_the_structure_of_the_language_of_Nukuoro%2C_by_Vern_Carroll%2C_p_451_-_472/p1#n459"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210105742id_/http://www.jps.auckland.ac.nz/document//Volume_74_1965/Volume_74%2C_No._4/An_outline_of_the_structure_of_the_language_of_Nukuoro%2C_by_Vern_Carroll%2C_p_451_-_472/p1#n460"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210105742id_/http://www.jps.auckland.ac.nz/document//Volume_74_1965/Volume_74%2C_No._4/An_outline_of_the_structure_of_the_language_of_Nukuoro%2C_by_Vern_Carroll%2C_p_451_-_472/p1#n461"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210105742id_/http://www.jps.auckland.ac.nz/document//Volume_74_1965/Volume_74%2C_No._4/An_outline_of_the_structure_of_the_language_of_Nukuoro%2C_by_Vern_Carroll%2C_p_451_-_472/p1#n462"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210105742id_/http://www.jps.auckland.ac.nz/document//Volume_74_1965/Volume_74%2C_No._4/An_outline_of_the_structure_of_the_language_of_Nukuoro%2C_by_Vern_Carroll%2C_p_451_-_472/p1#n463"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210105742id_/http://www.jps.auckland.ac.nz/document//Volume_74_1965/Volume_74%2C_No._4/An_outline_of_the_structure_of_the_language_of_Nukuoro%2C_by_Vern_Carroll%2C_p_451_-_472/p1#n464"
+      }
+     ],
+     "licences": [
+      "1965 journal print and University of Auckland scans and text. No open redistribution licence verified."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L122",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1920\u20131944",
+     "script": "Latin",
+     "languages": "Italian",
+     "kind": "Twentieth-century Italian personal and wartime cursive correspondence",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 10,
+     "countries": [
+      "IT",
+      "VA"
+     ],
+     "place": "Predazzo, Italy",
+     "place_precision": "provenance",
+     "place_basis": "The edition identifies Predazzo as the place of writing for two selected 1920 letters. The draw also includes correspondence from other places.",
+     "lon": 11.5996,
+     "lat": 46.3114,
+     "x": 507.14,
+     "y": 108.27,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Ten manuscript sides from seven personal and wartime letters in the De Gasperi national edition, four writing hands.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.epistolariodegasperi.it/#/archivio_digitale/lettera?id=2f036aae-a8cf-49ae-b97a-ac786bcbddc9"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.epistolariodegasperi.it/EpistolarioDeGasperi/get_pub_trascription"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.epistolariodegasperi.it/#/archivio_digitale/lettera?id=3413fc3e-a0a2-441d-b1d4-1b9ba392a645"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.epistolariodegasperi.it/#/archivio_digitale/lettera?id=4b94357b-b46d-4841-92ed-e9ba3346f8a3"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.epistolariodegasperi.it/#/archivio_digitale/lettera?id=74e42a4e-23de-4be0-a3db-2a283e74dc32"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.epistolariodegasperi.it/#/archivio_digitale/lettera?id=7b2bf721-02ad-442d-9912-3231cfef1ee4"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.epistolariodegasperi.it/#/archivio_digitale/lettera?id=ac1427c9-d637-48db-b3c6-d9862cba17cc"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.epistolariodegasperi.it/#/archivio_digitale/lettera?id=fab273f2-55d7-401a-9c5a-a738b5d2b07c"
+      }
+     ],
+     "licences": [
+      "The national edition reserves image rights to the respective owners. Retained privately."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 272,
-    "captured_pages": 8510,
+    "captured_strata": 275,
+    "captured_pages": 8542,
     "frozen_pages": 895,
-    "extension_pages": 7620,
-    "total_pages": 8515,
+    "extension_pages": 7652,
+    "total_pages": 8547,
     "local_ready": 81,
     "open_ready": 16,
     "cloud_leads": 55,
-    "both_struggle": 94,
-    "awaiting_local": 3,
+    "both_struggle": 96,
+    "awaiting_local": 4,
     "awaiting_cloud": 8
    }
   },
@@ -165736,20 +166641,20 @@
     }
    },
    "totals": {
-    "live_strata": 269,
+    "live_strata": 272,
     "base_strata": 15,
-    "ext_strata": 254,
+    "ext_strata": 257,
     "gemini_scored": 163,
-    "codex_sol_scored": 54,
+    "codex_sol_scored": 55,
     "claude_scored": 1,
-    "local_any_scored": 236
+    "local_any_scored": 238
    },
    "tier1": {
     "summary": {
      "1.a": {
       "total": 18,
-      "complete": 4,
-      "covered_slots": 97,
+      "complete": 5,
+      "covered_slots": 99,
       "total_slots": 182
      },
      "1.b": {
@@ -167165,11 +168070,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.0863,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.1564,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
           "verdict": "both_struggle"
          }
         ],
@@ -167194,12 +168099,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 0,
+          "local_readers": 1,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": null,
-          "best_local_reader": null,
-          "verdict": "frozen_unscored"
+          "best_local_nes": 0.1304,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "verdict": "both_struggle"
          }
         ],
         "lead": "",
@@ -167270,7 +168175,7 @@
       "codex_sol_scored": 1,
       "claude_scored": 0,
       "cloud_scored": 4,
-      "local_scored": 8,
+      "local_scored": 9,
       "best_gemini_nes": 0.9743,
       "best_cloud_nes": 0.9777,
       "best_local_nes": 0.9773
@@ -167288,10 +168193,10 @@
       ],
       "headroom_note": "20c print saturated (E25 0.979); Renaissance handwriting already strong (E21 0.907).",
       "material_strategy": "Modern print saturated and Renaissance chancery covered; add one pre-1800 printed book or 19c newspaper only if spare Tier 1.a capacity, otherwise treat near-complete.",
-      "covered_slots": 7,
-      "open_slots": 2,
+      "covered_slots": 9,
+      "open_slots": 0,
       "total_slots": 9,
-      "complete": false,
+      "complete": true,
       "slots": [
        {
         "slot_id": "it-type-20c",
@@ -167503,12 +168408,27 @@
         "format_note": "archival manuscript",
         "script": "Latn",
         "period": "1600\u20131795",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
-        "lead": "Archivio di Stato di Venezia / In Codice Ratio / Zenodo",
-        "notes": "Bridges Renaissance E21 and 19c Risorgimento correspondence."
+        "strata": [
+         {
+          "stratum": "L120",
+          "origin": "ext",
+          "pages": 10,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
+        "lead": "",
+        "notes": "L120 pairs ten sides from five 1615\u2013c. 1775 political, ecclesiastical and legal manuscripts with Newberry scholarly transcriptions."
        },
        {
         "slot_id": "it-hw-20c-cursive",
@@ -167517,16 +168437,31 @@
         "format_note": "letters & notebooks",
         "script": "Latn",
         "period": "1915\u20131975",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
-        "lead": "Italian digital archives / Zenodo open HTR",
-        "notes": "Modern 20c pen cursive."
+        "strata": [
+         {
+          "stratum": "L122",
+          "origin": "ext",
+          "pages": 10,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
+        "lead": "",
+        "notes": "L122 covers ten sides of original private and wartime Italian letters, 1920\u20131944, in four hands."
        }
       ],
-      "strata_count": 7,
-      "pages_total": 147,
+      "strata_count": 9,
+      "pages_total": 167,
       "gemini_scored": 2,
       "codex_sol_scored": 2,
       "claude_scored": 0,
@@ -168202,11 +169137,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.0726,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.1488,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
           "verdict": "both_struggle"
          }
         ],
@@ -171740,7 +172675,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.6311,
@@ -172236,12 +173171,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": null,
-          "best_local_reader": null,
-          "verdict": "frozen_unscored"
+          "best_local_nes": 0.0192,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "verdict": "both_struggle"
          }
         ],
         "lead": "Pinned scholarly epigraphic edition with linked photographs",
@@ -172327,7 +173262,7 @@
       "local_scored": 1,
       "best_gemini_nes": null,
       "best_cloud_nes": null,
-      "best_local_nes": null
+      "best_local_nes": 0.0192
      },
      {
       "id": "uk",
@@ -173624,7 +174559,7 @@
       "codex_sol_scored": 1,
       "claude_scored": 0,
       "cloud_scored": 4,
-      "local_scored": 8,
+      "local_scored": 9,
       "best_cloud_nes": 0.9777,
       "best_local_nes": 0.9773
      },
@@ -174174,13 +175109,15 @@
        "L116",
        "L117",
        "L119",
+       "L120",
+       "L122",
        "L73",
        "L82"
       ],
       "covered": true,
       "covered_via": "tier1",
-      "strata_count": 7,
-      "pages_total": 147,
+      "strata_count": 9,
+      "pages_total": 167,
       "gemini_scored": 2,
       "codex_sol_scored": 2,
       "claude_scored": 0,
@@ -176470,11 +177407,11 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": 0.9486,
-      "best_local_reader": "Apple Vision",
+      "best_local_nes": 0.9548,
+      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "verdict": "local_ready"
      },
      {
@@ -176504,14 +177441,14 @@
       "origin": "ext",
       "pages": 13,
       "gemini_nes": null,
-      "codex_sol_nes": null,
+      "codex_sol_nes": 0.9394,
       "claude_nes": null,
       "local_readers": 0,
-      "best_cloud_nes": null,
-      "best_cloud_reader": null,
+      "best_cloud_nes": 0.9394,
+      "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
       "best_local_nes": null,
       "best_local_reader": null,
-      "verdict": "frozen_unscored"
+      "verdict": "awaiting_local"
      }
     ],
     "by_region": [
@@ -178548,6 +179485,35 @@
      "language_id": "jv",
      "language_name": "Javanese",
      "slot_id": "t2-top40-jv-latn-print"
+    },
+    "L120": {
+     "tier": "1.a",
+     "language_id": "it",
+     "language_name": "Italian",
+     "primary_slot": "it-hw-baroque-17c-18c",
+     "secondary_slots": [],
+     "modality": "handwriting",
+     "script": "Latn",
+     "notes": "Ten sides of Baroque and Enlightenment Italian documentary cursive, 1615\u2013c. 1775, across five political, ecclesiastical and legal manuscripts."
+    },
+    "L121": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "nukuoro",
+     "language_name": "Nukuoro",
+     "script": "Latn",
+     "region": "Oceania",
+     "country": "Federated States of Micronesia"
+    },
+    "L122": {
+     "tier": "1.a",
+     "language_id": "it",
+     "language_name": "Italian",
+     "primary_slot": "it-hw-20c-cursive",
+     "secondary_slots": [],
+     "modality": "handwriting",
+     "script": "Latn",
+     "notes": "Ten sides from seven original personal and wartime Italian letters, 1920\u20131944, in four handwriting styles."
     }
    }
   }
