@@ -23,6 +23,48 @@ final class SettingsAdvisorIntakeTests: XCTestCase {
         XCTAssertTrue(CollectionScript(rawValue: "fraktur")?.isLatinForm == true)
     }
 
+    private static let similar: [InDomainCandidate] = {
+        struct Table: Decodable { let in_domain_candidates: [InDomainCandidate] }
+        let root = (0..<5).reduce(URL(fileURLWithPath: #filePath)) { url, _ in url.deletingLastPathComponent() }
+        let file = root.appendingPathComponent("ArchiveProcessor/segbench-results/settings-routes-app.json")
+        return (try? JSONDecoder().decode(Table.self, from: Data(contentsOf: file)).in_domain_candidates) ?? []
+    }()
+
+    private func similar(_ scripts: Set<String> = [], _ languages: [String] = [], _ from: Int? = nil, _ to: Int? = nil) -> [String] {
+        InDomainCandidate.matching(Self.similar, scripts: scripts, languages: languages, from: from, to: to).map(\.id)
+    }
+
+    func testSimilarMaterialReadersFollowTheScriptLanguageAndDates() {
+        XCTAssertFalse(Self.similar.isEmpty)
+        XCTAssertEqual(similar(["Mlym"]), ["emem-indic-print"])
+        XCTAssertEqual(similar([], ["ml"]), ["emem-indic-print"], "a language brings its usual script")
+        XCTAssertEqual(similar([], ["de"]).first, "mannheim-german-hands", "tested readers come first")
+        XCTAssertTrue(similar([], ["de"]).contains("churro-german-hands"))
+        XCTAssertEqual(similar(["fraktur"], ["de"]), ["churro-fraktur"], "a chosen script replaces the usual ones")
+        XCTAssertEqual(similar(["fraktur"], ["de"], 1950, 1960), [])
+        XCTAssertTrue(similar(["arabic"]).contains("churro-arabic-hands"))
+        XCTAssertFalse(similar([], ["fa"]).contains("churro-arabic-hands"))
+    }
+
+    func testLatinAlphabetNeedsALanguageAndDatesSoOrdinaryEnglishStaysQuiet() {
+        XCTAssertEqual(similar(), [])
+        XCTAssertEqual(similar([], ["en"]), [])
+        XCTAssertEqual(similar(["latin"], ["en"], 1750, 1850), [])
+        XCTAssertEqual(similar(["latin"], [], 1500, 1900), [])
+        XCTAssertEqual(similar(["latin"], ["es"], 1850, nil), ["churro-spanish-print"])
+    }
+
+    func testSimilarMaterialWordingSaysWhatWasTestedAndTheTerms() throws {
+        let german = try XCTUnwrap(Self.similar.first { $0.id == "churro-german-hands" })
+        XCTAssertTrue(german.terms.contains("non-commercial or research use only"))
+        for candidate in Self.similar {
+            XCTAssertEqual(candidate.evidence.hasPrefix("Not yet tested"), candidate.testedPages == 0, candidate.id)
+            XCTAssertEqual(candidate.url.scheme, "https")
+        }
+        let odia = try XCTUnwrap(Self.similar.first { $0.id == "emem-indic-odia" })
+        XCTAssertEqual(odia.evidence, "Scored 53.8% on 40 test pages separate from its training material. It misreads about half the text, so check every page.")
+    }
+
     func testJapanesePilotSeparatesMeijiPrintFromKuzushiji() {
         let local = caveats([.japanese: 100], staysOnMac: true)
         XCTAssertEqual(local.count, 1)

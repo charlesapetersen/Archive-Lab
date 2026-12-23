@@ -361,6 +361,14 @@ struct SettingsAdvisorSheet: View {
         SettingsAdvisor.intakeCaveats(draft.answers, runningRouteID: nil)
     }
 
+    private var similarMaterialReaders: [InDomainCandidate] {
+        let answers = previewDraft.answers
+        return InDomainCandidate.matching(
+            Self.routeTable?.inDomainCandidates ?? [],
+            scripts: Set(answers.latinForms.map(\.rawValue) + answers.scriptShares.filter { $0.value > 0 }.map(\.key.rawValue)),
+            languages: answers.languages, from: answers.periodFrom, to: answers.periodTo)
+    }
+
     private func readerName(_ choice: QuickStartChoice?, estimate: SetupReader.Suggestion?) -> String {
         if let estimate { return estimate.name }
         return switch choice {
@@ -558,6 +566,11 @@ struct SettingsAdvisorSheet: View {
         } else {
             Link(SettingsAdvisorIntake.guideTitle, destination: SettingsAdvisorIntake.guideURL)
                 .accessibilityIdentifier("ap.advisor.historicalOCRGuide")
+        }
+        if !similarMaterialReaders.isEmpty {
+            SheetDisclosure("Trained on similar material: worth trying", identifier: "ap.advisor.similarMaterial") {
+                InDomainCandidateNotes(candidates: similarMaterialReaders)
+            }
         }
     }
 

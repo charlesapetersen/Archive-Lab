@@ -365,6 +365,21 @@ and indexing treat `፡` as a word boundary.
 **South Asian non-Latin book print and legislation (`N20` Tamil–English, `N29` Malayalam, `N30` Odia, `N31` Kannada, `N32` Telugu, `N33` Gurmukhi, `N38` Sinhala), Swedish print (`L27`), Welsh print (`N34`), and Australian handwritten correspondence (`L21`).** Under exact prompt-matched runs against GPT-6.2 Sol Low, Gemini 4 Hydrogen Low took `best_cloud` on **N20** (1840 Tamil–English bilingual vocabulary, 36p: **66.92%** / **78.58% WF1** vs. Sol's **63.90%** / **77.58%**, **+3.02 pp** NES) and **L27** (1923 Swedish *Nordiska essayer*, 40p: **99.90%** / **99.84% WF1**, **25/40** exact `100.00%`, **0.10% CER** vs. Sol's **99.76%** / **99.82%**, **+0.13 pp** NES), alongside six of seven South Asian / Welsh strata (**N38** **98.48%** vs. **98.30%**; **N29** **94.31%** vs. **93.34%**; **N30** **88.36%** vs. **88.31%**; **N31** **97.73%** vs. **96.89%**; **N32** **86.37%** vs. **84.33%**; **N34** **99.76%** vs. **99.73%**; near-tie on **N33** **97.52%** vs. Sol's **97.64%**). On **L21** (1827–1832 Australian English Hassall letterbook, 40p), however, Gemini 4 Hydrogen hit **19/40** false-positive copyright refusals on public-domain 19th-century manuscripts, pulling its full-stratum score down to **48.18% strict NES** (**91.77%** on the 21 answered pages) while GPT-6.2 Sol Low read all **40/40** at **93.62% strict NES** / **95.59% WF1** — a reminder to keep a fallback cloud reader (or local reader) when a provider's safety filter false-triggers on historical correspondence.
 [Hydrogen L21 card](../ArchiveProcessor/segbench-results/bench-corpus/ext-l21-hydrogen-20261217.md) · [Hydrogen L27 card](../ArchiveProcessor/segbench-results/bench-corpus/ext-l27-hydrogen-20261217.md) · [Hydrogen N20 card](../ArchiveProcessor/segbench-results/bench-corpus/ext-n20-hydrogen-20261217.md) · [Hydrogen N29 card](../ArchiveProcessor/segbench-results/bench-corpus/ext-n29-hydrogen-20261217.md) · [Hydrogen N30 card](../ArchiveProcessor/segbench-results/bench-corpus/ext-n30-hydrogen-20261217.md) · [Hydrogen N31 card](../ArchiveProcessor/segbench-results/bench-corpus/ext-n31-hydrogen-20261217.md) · [Hydrogen N32 card](../ArchiveProcessor/segbench-results/bench-corpus/ext-n32-hydrogen-20261217.md) · [Hydrogen N33 card](../ArchiveProcessor/segbench-results/bench-corpus/ext-n33-hydrogen-20261217.md) · [Hydrogen N34 card](../ArchiveProcessor/segbench-results/bench-corpus/ext-n34-hydrogen-20261217.md) · [Hydrogen N38 card](../ArchiveProcessor/segbench-results/bench-corpus/ext-n38-hydrogen-20261217.md).
 
+### Readers trained on material like yours
+
+Some readers learned from pages much like yours: CHURRO-3B on early modern print and handwriting, for example, or
+Kraken models on German archival hands. They may read your pages well. A high score on pages a reader may have learned
+from proves little, so these readers are kept out of the rankings.
+
+The Setup Wizard lists them under **Trained on similar material: worth trying**, below the language and script choices.
+The list appears only when a reader matches your language, script and years. For material in the Latin alphabet, enter
+approximate years to see all the matches. Each entry says whether the reader has been tested on separate pages, and how
+it scored.
+
+Archive Processor can't run these readers yet. You would download one from its own page and run it yourself. Some
+licences allow only non-commercial or research use, so read the licence first. Then try five of your own pages and check
+them against the originals.
+
 ### Choosing between Gemini Helium and Gemini 4 Hydrogen — and when to raise thinking effort
 
 A December 18, 2026 paired study compared **Gemini Helium** against **Gemini 4 Hydrogen** at `Low` effort across **260 pages in 24 extension strata** (12 scripts, plus the **96-page** owner panel = 356 paired pages) and tested **`Low` vs. `Medium` vs. `High`** thinking effort across **6 difficult strata** (`N55` 17th-c. Hebrew cursive, `N54` Jawi calligraphy, `N42` Cherokee syllabary, `N57` Ptolemaic Greek papyrus, `E19` WWI French wills, and `L34` Wiradjuri–English handwritten tables; 210 page-arm runs, with `N55` expanded to 10 pages per arm). [Full paired measurement card](../ArchiveProcessor/segbench-results/bench-corpus/helium-vs-hydrogen-effort.md).

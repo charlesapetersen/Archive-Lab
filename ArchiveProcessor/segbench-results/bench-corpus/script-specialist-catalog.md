@@ -8,6 +8,11 @@ W52.bench-script-specialist-models · Release audit and evaluation queue · Dece
 > Specialist cap is **1–2 per matching stratum**; `L4` ledgers/forms/tables are **deferred to 2.0** (do not add new table/ledger strata).
 > `W52.bench-expand-showcase` is decoupled behind `W50.v2-release`.
 
+> **Practical recommendations (2026-12-22):** a specialist excluded from scoring for training overlap may still be the
+> best reader for a scholar's own pages. Those are listed, with their transfer checks and licence terms, in
+> [`in_domain_candidates.json`](../../../ArchiveOCRBench/data/in_domain_candidates.json). Update it when a specialist is
+> audited or scored here.
+
 ## What the benchmark flagged
 
 After the [reference audit](gt-audit.md), 20 flagged rows remain on the

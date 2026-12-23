@@ -50,6 +50,13 @@ struct SettingsRouteTable: Decodable, Sendable {
     let version: Int
     let built: String
     let stages: [Stage]
+    /// Readers trained on similar material (W52.bench-indomain-candidate-recs): advice, never a route the solver ranks.
+    let inDomainCandidates: [InDomainCandidate]?
+
+    enum CodingKeys: String, CodingKey {
+        case version, built, stages
+        case inDomainCandidates = "in_domain_candidates"
+    }
 
     struct Stage: Decodable, Sendable {
         let id: String

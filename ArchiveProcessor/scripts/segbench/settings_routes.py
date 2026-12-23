@@ -10,6 +10,8 @@ The schema is execution-plans/processing-review/13-stage-rules/00-index.md §"Th
 - Every other row, the reading stage's cascade rows, and the stage objects the notes give: the JSON blocks of each
   stage note's section 4 (13-stage-rules/NN-*.md), each figure carrying its `source`. Stage headers a note gives only in
   prose (01's geometry, 04, 07, 08, 10, 12) are written below from that note's section 3, each rule with its source.
+- The app copy's `in_domain_candidates`: readers trained on similar material, from ArchiveOCRBench/data/in_domain_candidates.json
+  (W52.bench-indomain-candidate-recs). Advice for the Advisor's writing step, never a route the solver ranks.
 - Normalised on the way: `needs` to one shape (below), the gateway key to one name, figures whose only source was the
   2026-11-04 prototype's hand-entered tables (settings-design/figures.json, build_figures.py) marked as unmeasured
   estimates with `source: null`, since that prototype now reads this table.
@@ -31,6 +33,8 @@ R = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 NOTES = "execution-plans/processing-review/13-stage-rules"
 OUT = "ArchiveProcessor/segbench-results/settings-routes.json"
 ITEM = "W46.settings-routes-table"
+sys.path.append(os.path.join(R, "ArchiveOCRBench"))
+import in_domain  # noqa: E402
 SEARCH = ["", "ArchiveProcessor/segbench-results", "ArchiveProcessor", "execution-plans/processing-review", NOTES,
           "ArchiveOCRBench"]
 PROTOTYPE_FILES = ("settings-design/figures.json", "settings-design/build_figures.py")
@@ -1174,7 +1178,8 @@ def app_runs(stage, r):
 
 
 def app_table(t):
-    """OUT with only the rows the app runs, and only the pairs between them; the rest of each stage unchanged."""
+    """OUT with only the rows the app runs, and only the pairs between them; the rest of each stage unchanged.
+    It also carries the readers trained on similar material, which are advice and no row."""
     out = dict(t)
     out["app_subset"] = ("the Processor's copy: only the rows it can run or use (owner, 2026-11-24, "
                          "W49.proc-pipeline-prune-ok 3); every row is in settings-routes.json and on ArchiveOCRBench")
@@ -1187,6 +1192,7 @@ def app_table(t):
             st["pairs"] = [p for p in st["pairs"] if p["a"] in kept and p["b"] in kept]
         stages.append(st)
     out["stages"] = stages
+    out["in_domain_candidates"] = in_domain.app_view(in_domain.load())
     return out
 
 

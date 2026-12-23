@@ -109,6 +109,85 @@ enum SettingsAdvisorIntake {
     }
 }
 
+/// A reader trained on material like the collection's (`ArchiveOCRBench/data/in_domain_candidates.json`, through
+/// `settings_routes.py`). It stays out of every ranking: its score on pages it may have learned from proves little.
+struct InDomainCandidate: Decodable, Sendable, Identifiable {
+    let id: String
+    let reader: String
+    let url: URL
+    let licence: String
+    /// The licence allows only non-commercial or research use, so the reader's page asks for agreement first.
+    let clickThrough: Bool
+    let material: String
+    let scripts: [String]
+    let languages: [String]
+    let years: [Int]?
+    /// Pages from sources the reader was not trained on; 0 when no such check exists yet.
+    let testedPages: Int
+    let nesLow: Double?
+    let nesHigh: Double?
+    let note: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id, reader, url, licence, material, scripts, languages, years, note
+        case clickThrough = "click_through"
+        case testedPages = "tested_pages"
+        case nesLow = "nes_low"
+        case nesHigh = "nes_high"
+    }
+
+    var evidence: String {
+        let caveat = note.map { " " + $0 } ?? ""
+        guard testedPages > 0, let nesLow, let nesHigh else {
+            return "Not yet tested on pages separate from its training material." + caveat
+        }
+        let low = String(format: "%.1f", nesLow), high = String(format: "%.1f", nesHigh)
+        return "Scored \(low == high ? low : low + "–" + high)% on \(testedPages) test pages separate from its training material." + caveat
+    }
+
+    var terms: String {
+        clickThrough ? "For non-commercial or research use only (\(licence)). Read the licence before you download it."
+            : "Licence: \(licence)."
+    }
+
+    /// The candidates for the answers given, tested ones first. Chosen scripts decide; without any, the languages'
+    /// usual scripts do. The Latin alphabet covers too much, so those entries also need a matching language and dates.
+    static func matching(_ all: [Self], scripts: Set<String>, languages: [String], from: Int?, to: Int?) -> [Self] {
+        let written = scripts.isEmpty ? WritingCatalog.typicalScripts(for: languages) : scripts
+        let dated = from != nil || to != nil
+        let found = all.filter { candidate in
+            let latin = candidate.scripts.contains("latin")
+            guard !written.isDisjoint(with: candidate.scripts), dated || !latin else { return false }
+            if !candidate.languages.isEmpty, latin || !languages.isEmpty,
+               Set(languages).isDisjoint(with: candidate.languages) { return false }
+            guard dated, let years = candidate.years, years.count == 2 else { return true }
+            return (from ?? .min) <= years[1] && (to ?? .max) >= years[0]
+        }
+        return found.filter { $0.testedPages > 0 } + found.filter { $0.testedPages == 0 }
+    }
+}
+
+struct InDomainCandidateNotes: View {
+    let candidates: [InDomainCandidate]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("These readers learned from pages like yours, so they may do well. Archive Processor can’t run them yet. You would download and run them yourself. Try five pages first.")
+                .fixedSize(horizontal: false, vertical: true)
+            ForEach(candidates) { candidate in
+                VStack(alignment: .leading, spacing: 2) {
+                    Link(candidate.reader, destination: candidate.url)
+                        .accessibilityIdentifier("ap.advisor.similarMaterial." + candidate.id)
+                    Text("\(candidate.material). \(candidate.evidence) \(candidate.terms)")
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+        .font(.callout)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 struct SettingsAdvisorIntakeNotes: View {
     let caveats: [String]
 

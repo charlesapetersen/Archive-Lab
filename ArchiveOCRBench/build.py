@@ -32,6 +32,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import difficulty
+import in_domain
 import public_export
 
 HERE = Path(__file__).resolve().parent
@@ -1340,6 +1341,12 @@ def public(family_rerun):
         if _row.get("script") == "Latin":
             _row["script"] = "Latn"
     raw_scores = extension_manifest.read_scores(PUBLIC, extension)
+    sweep = open_sweep(num, family_rerun)
+    candidates = in_domain.load()  # W52.bench-indomain-candidate-recs: beside the scores, never in them
+    wrong = in_domain.problems(candidates, raw_scores, (specialists or []) + [
+        row for row in (sweep or {}).get("rows", []) if row["subset"] == "full895"])
+    if wrong:
+        sys.exit("in_domain_candidates.json: " + "; ".join(wrong))
     _reader_aliases = {
         "LightOnOCR-3 4B (Colab L4)": "LightOnOCR-3-4B (Colab L4)",
         "PaddleOCR-VL 1.6 (Colab T4)": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -1368,7 +1375,8 @@ def public(family_rerun):
             "strata": {k: {**v, "sources": sorted(v["sources"])} for k, v in sorted(strata.items())},
             "extension_coverage": extension_manifest.coverage(extension),
             "extension_scores": scores,
-            "specialists": specialists, "open_sweep": open_sweep(num, family_rerun), "churro_overlap": churro_ov,
+            "specialists": specialists, "open_sweep": sweep, "churro_overlap": churro_ov,
+            "in_domain_candidates": candidates,
             "inkling_pilot": json.loads(inkling.read_text())["summary"] if inkling.exists() else None,
             "colab_model_sweep_pilot": json.loads(colab.read_text())["summary"] if colab.exists() else None,
             "reading_followups": reading_followups,

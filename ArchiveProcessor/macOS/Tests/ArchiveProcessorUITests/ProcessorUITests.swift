@@ -1929,8 +1929,23 @@ final class ProcessorUITests: XCTestCase {
         relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader"])
         chooseSetupLanguage("English", code: "en")
         XCTAssertFalse(element("ap.advisor.languageGuidance").exists)
+        XCTAssertFalse(element("ap.advisor.similarMaterial").exists)
         app.showSetupRecommendations()
         XCTAssertFalse(element("ap.advisor.reviewLanguageGuidance").exists)
+    }
+
+    func testReadersTrainedOnSimilarMaterialAppearForAMatchingLanguage() {
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader"])
+        chooseSetupLanguage("German", code: "de")
+        let scroll = app.sheets.firstMatch.scrollViews.firstMatch
+        let disclosure = element("ap.advisor.similarMaterial")
+        revealWizardControl(disclosure, in: scroll)
+        XCTAssertFalse(element("ap.advisor.similarMaterial.churro-german-hands").exists, "closed until asked for")
+        disclosure.click()
+        XCTAssertTrue(element("ap.advisor.similarMaterial.mannheim-german-hands").waitForExistence(timeout: 5))
+        let churro = element("ap.advisor.similarMaterial.churro-german-hands")
+        revealWizardControl(churro, in: scroll)
+        attachScreenshot("setup-writing-similar-material")
     }
 
     func testLanguagePilotNoteAppearsOnceAndFollowsAppleVision() {

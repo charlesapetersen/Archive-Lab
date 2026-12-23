@@ -6,6 +6,8 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import in_domain
+
 
 ABLATION_PREFIXES = ("enh-", "dewarp-", "regions-", "layout-photo-", "colour-", "gw-regions-")
 CHART_KEYS = {"overall", "typewritten", "printed", "handwritten"}
@@ -487,6 +489,7 @@ def public_corpus(public, scorers, vision, names, *, sol_run=None, luna_run=None
         ],
         "open_sweep": sorted(models, key=lambda row: -row["nes"]),
         "references": references, "specialists": specialists,
+        "in_domain_candidates": export_in_domain(public),
         "hydrogen": select(hydrogen or {}, "pages", "read", "strict_nes", "answered_nes",
                            "paired_vs_38_on_440", "paired_vs_37_on_895"),
         "churro_overlap": select(public.get("churro_overlap") or {}, "churro_test_pages", "bench_pages",
@@ -495,6 +498,14 @@ def public_corpus(public, scorers, vision, names, *, sol_run=None, luna_run=None
         "world_era": export_world_era(public.get("world_era")),
         "coverage_progress": export_coverage_progress(public.get("coverage_progress")),
     }
+
+
+def export_in_domain(public):
+    ledger = public.get("in_domain_candidates")
+    if not ledger:
+        return []
+    items = (export_world_era(public.get("world_era")) or {}).get("items", [])
+    return in_domain.public_view(ledger, public["strata"], items)
 
 
 def export_world_era(world_era):

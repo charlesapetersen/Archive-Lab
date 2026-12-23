@@ -941,6 +941,12 @@ footer p { font-size: 13px; }
     <p class="note">Open line recognisers for the hardest strata (W43.script-specialists), read on our Mac with kraken: its default blla segmenter cuts each page into lines once, and every model reads the same lines, so a model's score includes the segmenter's reading order. That costs a line model against a whole-page reader, which chrF, nearly blind to order, shows. "Unknown" means the model's record gives no training list to check against our sources; a named source means the model was trained on that test source, so its score is an upper bound, not a specialist's. BiblIA's model writes lines in visual order and is reversed to logical order before scoring. Same pages and scorer as the table above; no money. FarmShare now supplies CHURRO-3B (its own XML prompt), Qari and Fanar on Arabic pages, and the Bern Qwen model on the same German line crops. Capped or malformed replies count as failures; any missing or capped German line fails its page. CHURRO has known source overlap on L5, L7 and L8. The German adapter has an unstated licence and possible Hufeland overlap, so it is scored only; the survey is <code>ArchiveProcessor/segbench-results/bench-corpus/specialists.md</code>.</p>
   </section>
 
+  <section class="panel" id="in-domain" hidden>
+    <div class="head"><h2>Trained on similar material: worth trying</h2><span class="meta">W52.bench-indomain-candidate-recs · not ranked</span></div>
+    <div class="tbl"><table><thead><tr><th>Material</th><th>Model</th><th>Status</th><th>Clean checks (NES %, best other local reader)</th><th>Exposed or unaudited strata</th><th>Checks waiting</th><th>Licence</th></tr></thead><tbody id="in-domain-rows"></tbody></table></div>
+    <p class="note" id="in-domain-note"></p>
+  </section>
+
   <section class="panel" id="container-labels" aria-labelledby="container-labels-heading" hidden>
     <div class="head"><h2 id="container-labels-heading">Reading archive labels with Gemma on a Mac</h2><span class="meta">Gemma 3 12B, 4-bit MLX · $0</span></div>
     <p class="note">These raw-reader results compare each reader with eligible reference cells, including fields the app omits on folders. Gaps are in percentage points, paired on the same photos. The held-out run used the Processor’s 1,600 px JPEG encoder. The 60-photo pilot used Pillow to approximate the encoding.</p>
@@ -3325,6 +3331,19 @@ if (PB) {
         d(r.vs_qwen, r.vs_qwen_lo, r.vs_qwen_hi) + '</td></tr>';
     }).join('');
     document.getElementById('pub-spec').hidden = false;
+  }
+  if (PB.in_domain_candidates) {
+    const ID = PB.in_domain_candidates;
+    document.getElementById('in-domain-rows').innerHTML = ID.entries.map(e => {
+      const m = ID.models[e.model];
+      return '<tr><td>' + e.material + '</td><td><a href="' + m.url + '">' + m.name + '</a></td><td>' + e.transfer + '</td><td>' +
+        (e.checks.map(c => c.stratum + ' ' + c.nes.toFixed(1) + ' on ' + c.pages + (c.best_other_local ? ' (' + c.best_other_local.reader + ' ' + c.best_other_local.nes.toFixed(1) + ')' : '')).join('; ') || '–') +
+        '</td><td>' + (e.exposed_strata.length ? e.exposed_strata.join(', ') + ': ' : '') + e.exposure + '</td><td>' + (e.queued.map(q => q.stratum).join(', ') || '–') +
+        '</td><td>' + m.licence + (m.terms === 'non-commercial' ? ' (click-through)' : '') + '</td></tr>';
+    }).join('');
+    document.getElementById('in-domain-note').textContent = ID.about + ' ' + ID.rule + ' Not listed: ' +
+      Object.entries(ID.not_listed).map(([k, v]) => k + ' (' + v + ')').join('; ') + '.';
+    document.getElementById('in-domain').hidden = false;
   }
 }
 

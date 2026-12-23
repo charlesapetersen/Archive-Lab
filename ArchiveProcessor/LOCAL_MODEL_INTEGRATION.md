@@ -180,7 +180,8 @@ the existing path for external servers without treating that path as an offline 
 
 Use the [ArchiveOCRBench route catalog](../ArchiveOCRBench/data/inputs.json),
 [scored routes and specialists](../ArchiveOCRBench/data/panel-data.json), and the
-[release-by-script inventory](segbench-results/bench-corpus/script-specialist-catalog.md) as the complete
+[release-by-script inventory](segbench-results/bench-corpus/script-specialist-catalog.md) (readers trained on similar
+material: [`in_domain_candidates.json`](../ArchiveOCRBench/data/in_domain_candidates.json)) as the complete
 evaluation index. Group repeated quantizations, tilings and infrastructure runs with their underlying model
 while keeping their measurements distinct.
 

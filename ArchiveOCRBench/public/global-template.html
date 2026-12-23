@@ -3101,6 +3101,22 @@ function renderWorldEra() {
       p.append(document.createTextNode(scores?.length ? scores.map(score => `${score.reader} ${score.nes.toFixed(1)}%${weAnswered(score)}${score.scope === "parent_stratum" ? " (parent aggregate)" : ""}`).join(" · ") : "No scored reader"));
       body.append(p);
     }
+    const matches = (data.public_corpus.in_domain_candidates || [])
+      .filter(reader => reader.strata.includes(row.id) || reader.strata.includes(row.parent_stratum))
+      .sort((a, b) => (b.transfer === "transfer-verified") - (a.transfer === "transfer-verified"));
+    const similar = matches.filter((reader, index) => matches.findIndex(other => other.reader === reader.reader) === index);
+    if (similar.length) {
+      const p = node("p", null, "we-similar");
+      p.append(node("strong", "Trained on similar material, worth trying (not ranked): "));
+      similar.forEach((reader, index) => {
+        const link = node("a", reader.reader);
+        link.href = reader.url; link.target = "_blank"; link.rel = "noreferrer noopener";
+        const tested = reader.transfer === "transfer-verified" ? "held up on separate pages" : "not yet tested on separate pages";
+        p.append(document.createTextNode(index ? " · " : ""), link,
+          document.createTextNode(` (${tested}${reader.terms === "non-commercial" ? "; non-commercial use only" : ""})`));
+      });
+      body.append(p);
+    }
     if (row.source_sealed) {
       body.append(node("p", "Sealed holdout stratum: source titles, shelfmarks, and archive links are withheld on the public site to prevent benchmark contamination.", "note"));
     } else {

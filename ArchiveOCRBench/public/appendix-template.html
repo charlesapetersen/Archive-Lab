@@ -375,6 +375,12 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
           <h4>Readers trained for particular scripts</h4><div id="specialists"></div><h4>Automatic language detection</h4><div id="language"></div>
         </details>
       </article>
+      <article class="card" id="in-domain">
+        <h3>Trained on similar material: worth trying</h3>
+        <p class="note">These readers learned from pages like the ones described, so they may do well on yours. They are kept out of the rankings because some of our test pages may be among the pages they learned from. A percentage here comes only from separate pages the reader’s published training sources do not include. “Held up” means the reader scored at least 50% there and came within 5 points of the best other reader that runs on your own computer. Try five of your own pages first.</p>
+        <p class="note">Some licences allow only non-commercial or research use. Read the licence before you download a reader.</p>
+        <details><summary>Show readers to try</summary><div id="in-domain-table"></div></details>
+      </article>
       <article class="card">
         <h3>Page preparation on published collections</h3><p class="note">On published scans we also tested reading cropped sections, correcting page rotation and finishing pages where the first reader got stuck.</p>
         <details><summary>Show whole-page and cropped-section results</summary><div id="published-regions"></div></details>
@@ -795,6 +801,24 @@ showTable("specialists", [
   ["Pages finished", row => fraction(row.ok, row.n), true],
   ["Possible overlap with training material", row => row.overlap || dash],
 ], corpus.specialists, {className: "limit", label: "Script specialist results"});
+const candidateOrder = ["transfer-verified", "unverified-transfer", "did-not-hold-up"];
+const candidateResult = row => {
+  const note = row.note ? `. ${row.note}` : "";
+  if (row.transfer === "unverified-transfer") return "Not yet tested on separate pages" + note;
+  const low = row.nes_low.toFixed(1), high = row.nes_high.toFixed(1);
+  const score = `${low === high ? low : `${low}–${high}`}% on ${number(row.tested_pages)} separate pages`;
+  return (row.transfer === "transfer-verified" ? "Held up: " : "Did not hold up: ") + score + note;
+};
+showTable("in-domain-table", [
+  ["Material", row => row.material],
+  ["Reader", row => {
+    const link = node("a", row.reader);
+    link.href = row.url; link.target = "_blank"; link.rel = "noreferrer noopener";
+    return link;
+  }],
+  ["Result on separate pages", candidateResult],
+  ["Licence", row => row.licence + (row.terms === "non-commercial" ? " (non-commercial use only)" : "")],
+], [...corpus.in_domain_candidates].sort((a, b) => candidateOrder.indexOf(a.transfer) - candidateOrder.indexOf(b.transfer)), {className: "limit", label: "Readers trained on similar material"});
 const language = corpus.vision_language_auto.filter(row => !row.reading_room);
 const nonEnglish = language.find(row => row.group === "Public non-English");
 get("language-note").textContent = nonEnglish ?

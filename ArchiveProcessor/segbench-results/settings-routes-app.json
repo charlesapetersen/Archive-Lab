@@ -1,6 +1,6 @@
 {
  "version": 1,
- "built": "2026-12-21",
+ "built": "2026-12-22",
  "item": "W46.settings-routes-table",
  "method": "ArchiveProcessor/scripts/segbench/settings_routes.py",
  "schema": "execution-plans/processing-review/13-stage-rules/00-index.md §The table schema",
@@ -12827,5 +12827,894 @@
    ]
   }
  ],
- "app_subset": "the Processor's copy: only the rows it can run or use (owner, 2026-11-24, W49.proc-pipeline-prune-ok 3); every row is in settings-routes.json and on ArchiveOCRBench"
+ "app_subset": "the Processor's copy: only the rows it can run or use (owner, 2026-11-24, W49.proc-pipeline-prune-ok 3); every row is in settings-routes.json and on ArchiveOCRBench",
+ "in_domain_candidates": [
+  {
+   "id": "churro-german-hands",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "German handwriting, 16th–19th century",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "kurrent"
+   ],
+   "languages": [],
+   "years": [
+    1500,
+    1900
+   ]
+  },
+  {
+   "id": "churro-french-hands",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "French handwriting, 17th–20th century",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "latin"
+   ],
+   "languages": [
+    "fr"
+   ],
+   "years": [
+    1600,
+    1920
+   ]
+  },
+  {
+   "id": "churro-medieval-vernacular",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "French and Italian vernacular manuscripts, 14th–16th century",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "latin"
+   ],
+   "languages": [
+    "fr",
+    "it"
+   ],
+   "years": [
+    1300,
+    1599
+   ]
+  },
+  {
+   "id": "churro-iberian-hands",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Spanish and Portuguese archival handwriting, 15th–18th century",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "latin"
+   ],
+   "languages": [
+    "es",
+    "pt"
+   ],
+   "years": [
+    1400,
+    1800
+   ]
+  },
+  {
+   "id": "churro-dutch-hands",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Dutch archival handwriting, 17th–18th century",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "latin"
+   ],
+   "languages": [
+    "nl"
+   ],
+   "years": [
+    1600,
+    1800
+   ]
+  },
+  {
+   "id": "churro-charters",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Medieval Latin charters",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "latin"
+   ],
+   "languages": [
+    "la"
+   ],
+   "years": [
+    1000,
+    1599
+   ]
+  },
+  {
+   "id": "churro-caroline",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Latin manuscripts in Caroline minuscule, 9th–10th century",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "latin"
+   ],
+   "languages": [
+    "la"
+   ],
+   "years": [
+    700,
+    1100
+   ]
+  },
+  {
+   "id": "churro-arabic-hands",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Arabic manuscripts",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "arabic"
+   ],
+   "languages": [
+    "ar"
+   ],
+   "years": null
+  },
+  {
+   "id": "churro-hebrew-hands",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Hebrew manuscripts",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "hebrew"
+   ],
+   "languages": [],
+   "years": null
+  },
+  {
+   "id": "churro-greek-papyri",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Greek documentary papyri",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "greek"
+   ],
+   "languages": [
+    "grc"
+   ],
+   "years": [
+    -400,
+    700
+   ]
+  },
+  {
+   "id": "churro-greek-minuscule",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Greek manuscripts in minuscule",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "greek"
+   ],
+   "languages": [
+    "grc"
+   ],
+   "years": [
+    800,
+    1600
+   ]
+  },
+  {
+   "id": "churro-devanagari",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Devanagari documents, 18th–20th century",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "devanagari"
+   ],
+   "languages": [],
+   "years": [
+    1700,
+    1960
+   ]
+  },
+  {
+   "id": "churro-fraktur",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Books and newspapers in Fraktur or blackletter",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "fraktur"
+   ],
+   "languages": [],
+   "years": [
+    1500,
+    1945
+   ]
+  },
+  {
+   "id": "churro-spanish-print",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Spanish books and periodicals, 19th century",
+   "transfer": "transfer-verified",
+   "note": null,
+   "tested_pages": 35,
+   "nes_low": 91.2,
+   "nes_high": 91.2,
+   "scripts": [
+    "latin"
+   ],
+   "languages": [
+    "es"
+   ],
+   "years": [
+    1800,
+    1920
+   ]
+  },
+  {
+   "id": "churro-typescripts",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "English and French typescripts, 20th century",
+   "transfer": "transfer-verified",
+   "note": null,
+   "tested_pages": 40,
+   "nes_low": 93.8,
+   "nes_high": 93.8,
+   "scripts": [
+    "latin"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "years": [
+    1890,
+    1990
+   ]
+  },
+  {
+   "id": "churro-newar",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Newar manuscripts",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "Newa"
+   ],
+   "languages": [],
+   "years": null
+  },
+  {
+   "id": "churro-khmer",
+   "reader": "CHURRO-3B",
+   "url": "https://huggingface.co/stanford-oval/churro-3B",
+   "licence": "Qwen research licence",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Khmer palm-leaf manuscripts",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "Khmr"
+   ],
+   "languages": [],
+   "years": null
+  },
+  {
+   "id": "emem-indic-print",
+   "reader": "emem Indic OCR",
+   "url": "https://huggingface.co/ememdev/emem-indic-ocr-v1",
+   "licence": "Apache-2.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Printed books in Malayalam, Kannada, Gurmukhi and Gujarati",
+   "transfer": "transfer-verified",
+   "note": null,
+   "tested_pages": 160,
+   "nes_low": 78.9,
+   "nes_high": 90.1,
+   "scripts": [
+    "Mlym",
+    "Knda",
+    "Guru",
+    "Gujr"
+   ],
+   "languages": [],
+   "years": [
+    1800,
+    2026
+   ]
+  },
+  {
+   "id": "emem-indic-marathi",
+   "reader": "emem Indic OCR",
+   "url": "https://huggingface.co/ememdev/emem-indic-ocr-v1",
+   "licence": "Apache-2.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Printed Marathi books",
+   "transfer": "transfer-verified",
+   "note": null,
+   "tested_pages": 40,
+   "nes_low": 90.7,
+   "nes_high": 90.7,
+   "scripts": [
+    "devanagari"
+   ],
+   "languages": [
+    "mr"
+   ],
+   "years": [
+    1800,
+    2026
+   ]
+  },
+  {
+   "id": "emem-indic-telugu",
+   "reader": "emem Indic OCR",
+   "url": "https://huggingface.co/ememdev/emem-indic-ocr-v1",
+   "licence": "Apache-2.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Printed Telugu books",
+   "transfer": "transfer-verified",
+   "note": null,
+   "tested_pages": 40,
+   "nes_low": 75.9,
+   "nes_high": 75.9,
+   "scripts": [
+    "Telu"
+   ],
+   "languages": [],
+   "years": [
+    1800,
+    2026
+   ]
+  },
+  {
+   "id": "emem-indic-odia",
+   "reader": "emem Indic OCR",
+   "url": "https://huggingface.co/ememdev/emem-indic-ocr-v1",
+   "licence": "Apache-2.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Printed Odia books",
+   "transfer": "transfer-verified",
+   "note": "It misreads about half the text, so check every page.",
+   "tested_pages": 40,
+   "nes_low": 53.8,
+   "nes_high": 53.8,
+   "scripts": [
+    "Orya"
+   ],
+   "languages": [],
+   "years": [
+    1800,
+    2026
+   ]
+  },
+  {
+   "id": "altslate-indic-bengali",
+   "reader": "Indic-OCR 0.9B",
+   "url": "https://huggingface.co/altslate/indic-ocr-0.9b",
+   "licence": "Apache-2.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Printed Bengali books",
+   "transfer": "transfer-verified",
+   "note": null,
+   "tested_pages": 40,
+   "nes_low": 89.3,
+   "nes_high": 89.3,
+   "scripts": [
+    "Beng"
+   ],
+   "languages": [],
+   "years": [
+    1800,
+    2026
+   ]
+  },
+  {
+   "id": "altslate-indic-telugu",
+   "reader": "Indic-OCR 0.9B",
+   "url": "https://huggingface.co/altslate/indic-ocr-0.9b",
+   "licence": "Apache-2.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Printed Telugu books",
+   "transfer": "transfer-verified",
+   "note": null,
+   "tested_pages": 40,
+   "nes_low": 77.1,
+   "nes_high": 77.1,
+   "scripts": [
+    "Telu"
+   ],
+   "languages": [],
+   "years": [
+    1800,
+    2026
+   ]
+  },
+  {
+   "id": "mannheim-german-hands",
+   "reader": "Mannheim German handwriting (Kraken)",
+   "url": "https://zenodo.org/records/7933463",
+   "licence": "CC BY-SA 4.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "German handwriting, 16th–19th century",
+   "transfer": "transfer-verified",
+   "note": null,
+   "tested_pages": 80,
+   "nes_low": 72.6,
+   "nes_high": 72.6,
+   "scripts": [
+    "kurrent"
+   ],
+   "languages": [],
+   "years": [
+    1500,
+    1900
+   ]
+  },
+  {
+   "id": "catmus-iberian-hands",
+   "reader": "CATMuS Medieval (Kraken)",
+   "url": "https://zenodo.org/records/12743230",
+   "licence": "CC BY 4.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Spanish and Portuguese archival handwriting, 15th–18th century",
+   "transfer": "transfer-verified",
+   "note": null,
+   "tested_pages": 80,
+   "nes_low": 65.6,
+   "nes_high": 65.6,
+   "scripts": [
+    "latin"
+   ],
+   "languages": [
+    "es",
+    "pt"
+   ],
+   "years": [
+    1400,
+    1800
+   ]
+  },
+  {
+   "id": "bbaw-greek-minuscule",
+   "reader": "BBAW Greek minuscule (Kraken)",
+   "url": "https://zenodo.org/records/15838142",
+   "licence": "CC BY-SA 4.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Greek manuscripts in minuscule",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "greek"
+   ],
+   "languages": [
+    "grc"
+   ],
+   "years": [
+    800,
+    1600
+   ]
+  },
+  {
+   "id": "muharaf-arabic",
+   "reader": "Muharaf Arabic handwriting (Kraken)",
+   "url": "https://zenodo.org/records/14295489",
+   "licence": "CC BY 4.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Arabic handwriting, 19th–20th century",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "arabic"
+   ],
+   "languages": [
+    "ar"
+   ],
+   "years": [
+    1800,
+    1950
+   ]
+  },
+  {
+   "id": "midrash-hebrew-documents",
+   "reader": "MiDRASH Hebrew documentary hands (Kraken)",
+   "url": "https://zenodo.org/records/17931017",
+   "licence": "CC BY-NC-SA 4.0",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Medieval Hebrew and Judaeo-Arabic documents",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "hebrew"
+   ],
+   "languages": [],
+   "years": [
+    900,
+    1500
+   ]
+  },
+  {
+   "id": "biblia-hebrew",
+   "reader": "BiblIA Hebrew manuscripts (Kraken)",
+   "url": "https://zenodo.org/records/5468286",
+   "licence": "CC BY-SA 4.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Medieval Hebrew book hands",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "hebrew"
+   ],
+   "languages": [],
+   "years": [
+    1000,
+    1550
+   ]
+  },
+  {
+   "id": "old-cyrillic-uncial",
+   "reader": "Old Cyrillic uncial and semi-uncial (Kraken)",
+   "url": "https://zenodo.org/records/7755483",
+   "licence": "CC BY 2.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Church Slavonic manuscripts",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "cyrillic"
+   ],
+   "languages": [
+    "cu"
+   ],
+   "years": [
+    900,
+    1700
+   ]
+  },
+  {
+   "id": "bdrc-tibetan",
+   "reader": "BDRC Tibetan OCR",
+   "url": "https://huggingface.co/BDRC/tibetan-ocr",
+   "licence": "Apache-2.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Tibetan pecha and woodblock prints",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "Tibt"
+   ],
+   "languages": [],
+   "years": null
+  },
+  {
+   "id": "honkoku-kuzushiji",
+   "reader": "Honkoku OCR",
+   "url": "https://huggingface.co/yuta1984/honkoku-ocr",
+   "licence": "CC BY-SA 4.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Japanese kuzushiji",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "japanese"
+   ],
+   "languages": [],
+   "years": [
+    1600,
+    1900
+   ]
+  },
+  {
+   "id": "qoruyo-syriac-print",
+   "reader": "Qoruyo Eastern Syriac print (Kraken)",
+   "url": "https://zenodo.org/records/17406690",
+   "licence": "CC BY 4.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Printed Eastern Syriac",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "Syrc"
+   ],
+   "languages": [],
+   "years": null
+  },
+  {
+   "id": "surya-fidel-ethiopic",
+   "reader": "Surya Fidel Ethiopic",
+   "url": "https://huggingface.co/kiyam/surya-fidel-hhd-ethiopic",
+   "licence": "CC BY-NC-SA 4.0",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Ge’ez and Amharic manuscripts",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "Ethi"
+   ],
+   "languages": [],
+   "years": null
+  },
+  {
+   "id": "calfa-armenian-print",
+   "reader": "Calfa Armenian (Tesseract)",
+   "url": "https://huggingface.co/calfa-ai/hye-tesseract",
+   "licence": "CC BY-NC 4.0",
+   "terms": "non-commercial",
+   "click_through": true,
+   "material": "Printed Armenian",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "Armn"
+   ],
+   "languages": [],
+   "years": null
+  },
+  {
+   "id": "sinhala-print",
+   "reader": "Sinhala–Pali LightOnOCR",
+   "url": "https://huggingface.co/pathnirvana/sinhala-pali-ocr-lightonocr-1b",
+   "licence": "Apache-2.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Printed Sinhala, and Pali in Sinhala script",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "Sinh"
+   ],
+   "languages": [],
+   "years": null
+  },
+  {
+   "id": "urdu-nastaliq",
+   "reader": "Urdu Nastaliq OCR 2B",
+   "url": "https://huggingface.co/OmgItsAmmer/urdu-nastaliq-ocr-qwen3vl-2b-GGUF",
+   "licence": "Apache-2.0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Urdu in Nastaliq",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "persianOttomanUrdu"
+   ],
+   "languages": [
+    "ur"
+   ],
+   "years": null
+  },
+  {
+   "id": "openiti-persian-print",
+   "reader": "OpenITI printed Persian (Kraken)",
+   "url": "https://zenodo.org/records/7050336",
+   "licence": "CC0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Printed Persian",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "persianOttomanUrdu"
+   ],
+   "languages": [
+    "fa"
+   ],
+   "years": null
+  },
+  {
+   "id": "openiti-ottoman-print",
+   "reader": "OpenITI printed Ottoman (Kraken)",
+   "url": "https://zenodo.org/records/7050342",
+   "licence": "CC0",
+   "terms": "open",
+   "click_through": false,
+   "material": "Printed Ottoman Turkish",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "persianOttomanUrdu"
+   ],
+   "languages": [
+    "ota",
+    "tr"
+   ],
+   "years": null
+  },
+  {
+   "id": "bandit-hanja",
+   "reader": "Bandit OCR",
+   "url": "https://huggingface.co/dhchoi/bandit-ocr",
+   "licence": "MIT, with the dots.mocr licence for the base model",
+   "terms": "open",
+   "click_through": false,
+   "material": "Korean historical records in Hanja columns",
+   "transfer": "unverified-transfer",
+   "note": null,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
+   "scripts": [
+    "korean"
+   ],
+   "languages": [],
+   "years": null
+  }
+ ]
 }

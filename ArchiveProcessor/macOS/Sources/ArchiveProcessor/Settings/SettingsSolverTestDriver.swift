@@ -923,9 +923,10 @@ enum SettingsSolverTestDriver {
         // a cluster, at any batch size; chosen on its card, it is what the stage reads with.
         let lowerIDs = Set(table.stage("reading")?.routes.filter(\.lowerScoring).map(\.id) ?? [])
         // W47.wh-readers-lost-vendors-read measured Azure and Textract on all 96; they are not offered, so they stay on the
-        // bench and out of the app's table (W49.proc-pipeline-prune-ok 3), leaving sixteen of the eighteen.
-        check("G6 the sixteen lower-scoring readers the app offers are rows",
-              lowerIDs.count == 16 && lowerIDs.contains("apple-fm-27") && lowerIDs.contains("qwen3-vl-8b")
+        // bench and out of the app's table (W49.proc-pipeline-prune-ok 3), leaving sixteen of the eighteen;
+        // Indra Tiny (W46.p26-indra-tiny-parity-and-bench-reg) makes seventeen.
+        check("G6 the seventeen lower-scoring readers the app offers are rows",
+              lowerIDs.count == 17 && lowerIDs.contains("apple-fm-27") && lowerIDs.contains("qwen3-vl-8b")
                 && lowerIDs.contains("ppocrv6-medium-farmshare") && !lowerIDs.contains("azure-di-layout")
                 && !lowerIDs.contains("textract-layout"), lowerIDs.sorted().joined(separator: ", "))
         var everything = SettingsResources(macMemoryGB: 128)
