@@ -201,6 +201,7 @@
     "n97_berlpap_roman_greek_ostraca.py": "cc0143e9dcf5ab5498d43b22d16abf85beb311349c3797123d7c45f1cce95116",
     "n98_is_wikisource_print.py": "d38e2541fbdbc8a10fc2ace5dfcb3f66d0bdfe64e02ab7e14a2cd8730d30065a",
     "n99_berlpap_roman_greek_papyri.py": "01f75a436e33692aba63e8ce27388e7d2d6f59ca2e2e1e12d8dc9a0e94060d28",
+    "nepalica_e2730_0028.py": "fd470a2bab625c577ef7d5f33e746fadeb9983358bd47579cc06484a3b02183f",
     "nepalica_pairs.py": "5478dc08547624cc8658e9753375946a28eb4d56d4cc7e8031ea771b570e218f",
     "openiti_urdu_kitabat.py": "d9012bd63a9c9149e8756ba3fcecc4b5efdfa987d9ef8a2500db0c25734ddc6b",
     "printed_panel.py": "f8076b16c9dc76121ade2369f441b32c11b9120fc807486b99c6a64c6213d838",
@@ -1394,6 +1395,15 @@
       "publisher_work": "https://www.psupress.org/books/titles/978-1-57506-734-6.html",
       "review_evidence": "20 visually verified single-face 5th-4th c. BCE Imperial Aramaic ink-on-pottery ostraca (126 lines, 981 image-visible original-script Aramaic chars in Hebrew square Unicode U+05D0-U+05EA) extracted from owner-supplied Porten & Yardeni, Textbook of Aramaic Ostraca from Idumea, Vol. 4 (Eisenbrauns 2020), Dossiers E (name lists) & G (letters). Native-resolution color photographs extracted via pdfimages (no line drawings, captions, or translations). Excluded 3 faint/dark candidates (g2-5-isap105, g4-8-isap1115, e1-7-isap1646). Stripped bidi controls, epigraphic under-dot (U+05B4), line numbers, and editorial restorations/brackets; zero Western Arabic numerals. Full pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 46,800 held-out perceptual pairs) found 0 Aramaic records, 0 metadata identifier hits, 0/12 passage hits, 0/99,491 exact image SHA-256 hits, 0 manifest duplicates, 0/190 intra-draw matches, and 0/46,800 held-out perceptual matches.",
       "sha256": "7d8b76afa8cbe2d0206c633908d3aba9bc6baa1e8b7705b913376ba1fdd8cee2",
+      "url_field": "reference_url"
+    },
+    "N131": {
+      "gt_origin": "external-human-verified",
+      "host": "web.archive.org",
+      "publisher": "Heidelberg Academy of Sciences and Humanities, Documenta Nepalica (edition 18746, Bajracharya, Bajracharya & Khatiwoda eds.)",
+      "publisher_work": "https://nepalica.hadw-bw.de/nepal/editions/show/18746",
+      "review_evidence": "13 clean single-folio NGMPP microfilm crops from E 2730/28 (1793 / VS 1850 report on the Sino-Nepalese War; 9 distinct microfilm spreads; 16,069 NFC chars, 13,148 Devanagari chars) paired with Documenta Nepalica's named-editor diplomatic Devanagari edition (Wayback snapshot 2024-11-21; CC BY-SA 4.0). Excluded cover 1r and all folios with [...] lacunae (4v, 5v, 12v, 13v) or >3 [?] marks (3r, 5r, 6r, 9r, 9v, 10r, 11r, 12r, 13v). Soft hyphens normalized to spaces, editorial interpuncts/dividers/line-numbers/footnotes/angle-brackets/rare [?] removed (18 total [?] across 13,148 Devanagari chars = 0.14%). Visual spot-checks verified 2r, 2v, 8r, and 14r crops have zero text clipping and match the diplomatic text.",
+      "sha256": "091125dc334199a335708f76ed6d24de3b95632317e47ec01fe12e7b458746cf",
       "url_field": "reference_url"
     },
     "N14": {

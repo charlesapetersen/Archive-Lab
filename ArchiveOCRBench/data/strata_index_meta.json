@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 215,
-    "tier1_strata": 179,
-    "clusters_total": 739,
-    "pages_total": 6815,
+    "strata_total": 216,
+    "tier1_strata": 180,
+    "clusters_total": 740,
+    "pages_total": 6828,
     "unmapped_language_script_pairs": [
       "Albanian|Latn",
       "Asháninka|Latn",
@@ -35,7 +35,7 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 133,
-      "2_degraded_microfilm": 2,
+      "2_degraded_microfilm": 3,
       "3_tables_ledgers": 2,
       "4_historical_handwriting_cursive": 58,
       "5_pre_modern_paleography": 73,
@@ -46,13 +46,13 @@
     "by_eligibility_clusters": {
       "eligible": 616,
       "excluded": 103,
-      "pending": 20
+      "pending": 21
     },
     "by_convention_flags_status": {
-      "pending_audit": 739
+      "pending_audit": 740
     },
     "by_difficulty_rating": {
-      "pending": 739
+      "pending": 740
     }
   },
   "strata": {
@@ -1498,6 +1498,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N130:idumea-aramaic-ostraca"
+      ]
+    },
+    "N131": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N131:nepalica-e2730-0028"
       ]
     },
     "N14": {
@@ -13598,6 +13607,37 @@
       "unmapped_language_scripts": [
         "Imperial Aramaic|Hebr"
       ]
+    },
+    "N131:nepalica-e2730-0028": {
+      "source_cluster_id": "N131:nepalica-e2730-0028",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N131",
+      "gt_tier": "Tier 1",
+      "page_count": 13,
+      "script_family": "Deva",
+      "lang_script_family": "npi_Deva",
+      "fineweb2_pairs": [
+        "npi_Deva"
+      ],
+      "fineweb2_below_100m": false
     },
     "N14:bl-or718": {
       "source_cluster_id": "N14:bl-or718",
