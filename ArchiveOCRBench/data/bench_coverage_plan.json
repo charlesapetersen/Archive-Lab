@@ -3701,8 +3701,22 @@
           "Western Asia",
           "Europe"
         ],
-        "material_strategy": "Open Tier 1.b gap: add one Mkhedruli printed book (19c–20c) and optionally one medieval Nuskhuri/Asomtavruli manuscript.",
+        "material_strategy": "Keep Asomtavruli stone, medieval bookhands and later Mkhedruli print and handwriting in distinct slots.",
         "slots": [
+          {
+            "slot_id": "ka-epig-asomtavruli",
+            "title": "5c–10c Old Georgian Asomtavruli stone inscriptions",
+            "modality": "handwriting",
+            "format_note": "Carved stone inscriptions",
+            "script": "Geor",
+            "period": "400–1000 CE",
+            "strata": [
+              "N140"
+            ],
+            "status_hint": "frozen",
+            "lead": "Pinned scholarly epigraphic edition with linked photographs",
+            "notes": "Documentary building and memorial inscriptions in Asomtavruli."
+          },
           {
             "slot_id": "ka-type-mkhedruli",
             "title": "19c–early 20c Georgian Mkhedruli printed book",
@@ -3764,7 +3778,7 @@
             "notes": "Dense multi-column Georgian press."
           }
         ],
-        "headroom_note": "Georgian is currently 0 strata!"
+        "headroom_note": "Asomtavruli stone frozen. Bookhands and Mkhedruli remain open."
       },
       {
         "id": "uk",
@@ -7261,6 +7275,15 @@
       "region": "Europe",
       "country": "Latvia",
       "slot_id": "t2-un-lv-hw-interwar-administrative",
+      "modality": "handwriting"
+    },
+    "N140": {
+      "tier": "1.b",
+      "subgroup": "recommended_scholarly",
+      "language_id": "ka",
+      "language_name": "Georgian",
+      "script": "Geor",
+      "slot_id": "ka-epig-asomtavruli",
       "modality": "handwriting"
     }
   },
