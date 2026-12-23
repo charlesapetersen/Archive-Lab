@@ -25234,3 +25234,5 @@ Gemini Neon (High) reviewed the 15 Processor source commits after `0ecd25512` (a
   Bench cache: kept the two `indom-ch-hands-*` work folders for the follow-up; nothing else was written there.
   Correction, 2026-12-22: the 89 bench tests passed before the rebase onto main. After it, three failed because `23415f07b` had frozen L80 without its map entry, and this item was published before that was noticed. The next commit registers L80 on the map, and all 89 pass.
   <!-- /W52.bench-indomain-candidate-recs -->
+
+- 2026-12-22 — **W52.bench-expand-strata-ancient** froze N115, 20 explicitly dated pre-1001 CE (`836–999 CE`) Cairo Genizah Hebrew/Aramaic/Judaeo-Arabic documentary leaves (473 lines, 18,315 chars, draw digest `248abff42754ba240a9e0180c9a33507c357dcb5657bb70027d00941145a9575`) after deterministic per-line Leiden cleanup, full pinned CHURRO-DS audit (0 hits across 107 shards / 46,800 held-out pairs), and 40/40 checksum verification in both private copies. Reader scoring remains pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-ancient-early-geniza.md).

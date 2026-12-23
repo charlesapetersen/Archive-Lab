@@ -1,0 +1,150 @@
+{
+  "stratum": "N115",
+  "draw_sha256": "248abff42754ba240a9e0180c9a33507c357dcb5657bb70027d00941145a9575",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 879,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 228,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "impact",
+      "impact/00435360"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00761972"
+    ],
+    [
+      "dev-00002-of-00003",
+      "spain",
+      "spain/bnf-esp-563_avicenne_canon_v86"
+    ],
+    [
+      "dev-00002-of-00003",
+      "spain",
+      "spain/bnf-esp-563_avicenne_canon_v85"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00761970"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00762251"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00761889"
+    ],
+    [
+      "test-00001-of-00003",
+      "jcsr",
+      "jcsr/B002_01_0106_0107_007"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon02_1913_page_5"
+    ],
+    [
+      "train-00016-of-00101",
+      "dta",
+      "dta/kuernberger_amerikamuede_1855_page_81"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/moltke_zustaende_1841_page_9"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_czernowitzer2040_1910_page_3"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_marburger19_1905_page_1"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/nn_reichspost495_1913_page_7"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/woyt_gazophylacium_1737_page_5"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00674402"
+    ],
+    [
+      "train-00024-of-00101",
+      "newseye-aus",
+      "newseye-aus/ONB_nfp_18730705_012"
+    ],
+    [
+      "train-00024-of-00101",
+      "newseye-aus",
+      "newseye-aus/ONB_nfp_19110701_002"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichsanzeiger",
+      "reichsanzeiger/1918_71_0779"
+    ],
+    [
+      "train-00025-of-00101",
+      "dta",
+      "dta/valentini_museum_1704_page_5"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 2820.95,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "hebrew_language_records": 155,
+  "script_regex_records": 379
+}
