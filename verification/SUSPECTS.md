@@ -4812,9 +4812,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+OCR.swift` `performOCRCall` (`L2534-2547`); `OCR/IndraTinyOCR.swift` `deskewMax` / `recognizeGrayscale` (`L114`, `L236-245`). Introduced by `c94f83f51` (and `1716decdb`).
 - **Would confirm it:** run `IndraTinyOCR` or `OCRProcessor.performOCRCall` on a 90° or 180° rotated printed English scratch photo with `rotationMode != .off` and `model.id == IndraTinyClient.modelID`; on unpatched code, `readsOnThisMac` is `false`, `writeUprightCopy` is skipped, and Indra Tiny fails or returns garbled text.
 - **Would clear it:** include `provider == .appleVision && model.id == IndraTinyClient.modelID` in `readsOnThisMac` (and verify `prepareLocalRotations` also runs upright preparation for Indra Tiny runs), with a scratch-image regression test verifying 90°/180°/270° printed pages read cleanly via Indra Tiny.
-- **Status:** Open · queued `W49.proc-s406-verify`.
+- **Status:** Fixed · `W49.proc-s406-verify`.
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
+  - 2026-12-23 W49.proc-s406-verify — Codex gpt-6.2-sol reproduced garbled text for synthetic 90°, 180° and 270° photos on 0a526c4c9. The corrected Process Files calls read all three and kept their output rotation corrections.
 
 ### S-407 · Scanned PDFs with Indra Tiny aborts the whole PDF on any blank or illustration page
 
@@ -4823,9 +4824,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/IndraTinyClient.swift` `ocr` (`L43-50`); `OCR/ScannedPDF/ScannedPDFReaderRoute.swift` `resolve` (`L102, L128-136`), `route` (`L336`), `read` (`L356-358`); `OCR/ScannedPDF/ScannedPDFEngine.swift` `readPages` (`L735`); `OCR/IndraTinyOCR.swift` `resizeGray` / `rotateGray` (`L366`, `L403`). Introduced by `c94f83f51` (and `1716decdb`).
 - **Would confirm it:** run `ScannedPDFReaderRoute.read` (or a scratch 2-page PDF containing one printed page and one blank page through `ScannedPDFEngine`) with `.indraTiny`; on unpatched code, the blank page returns `reading.failure != nil` (`indra_no_text`) and aborts the entire PDF.
 - **Would clear it:** treat `result.errorCode == "indra_no_text"` in `ScannedPDFReaderRoute.read` as an empty-text page (`ScannedPDFPageReading(text: "", handwritten: false)`), omit `languagePrompt` from `.indraTiny`'s checkpoint identity, avoid blocking `@MainActor` on first Core ML load if practical (or document/move load off main thread), and propagate/handle non-`kvImageNoError` returns from `vImageScale_Planar8` / `vImageRotate_Planar8` in `IndraTinyOCR`.
-- **Status:** Open · queued `W49.proc-s406-verify`.
+- **Status:** Fixed · `W49.proc-s406-verify`.
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
+  - 2026-12-23 W49.proc-s406-verify — Codex gpt-6.2-sol reproduced a page-2 abort on a two-page synthetic PDF on 0a526c4c9. The corrected engine published both pages, including the blank sheet, with searchable text on page 1.
 
 ### S-408 · Process Files and Settings UI, scheduling, and time estimates still treat Indra Tiny as parallel Apple Vision
 

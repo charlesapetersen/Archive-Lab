@@ -25,6 +25,7 @@ struct IndraTinyPage: Equatable, Sendable {
 enum IndraTinyError: LocalizedError, Sendable {
     case missingResource(String)
     case missingModelOutput(String)
+    case imagePreparation(String, vImage_Error)
 
     var errorDescription: String? {
         switch self {
@@ -32,6 +33,8 @@ enum IndraTinyError: LocalizedError, Sendable {
             "Bundled Indra Tiny resource missing: \(name)."
         case .missingModelOutput(let stage):
             "Indra Tiny Core ML model returned a missing or malformed output at \(stage)."
+        case .imagePreparation(let operation, let code):
+            "Indra Tiny could not \(operation) the page image (Accelerate error \(code))."
         }
     }
 }
@@ -233,11 +236,11 @@ final class IndraTinyOCR: @unchecked Sendable {
 
         // Deskew tilted scans before detection so horizontal line crops do not cut across adjacent rows
         // (matching upstream indra_ocr.pipeline.estimate_skew / rotate_page).
-        let skewAngle = Self.estimateSkew(gray)
+        let skewAngle = try Self.estimateSkew(gray)
         let workingGray: GrayImage
         let appliedSkew: Double
         if abs(skewAngle) >= Self.deskewMin {
-            workingGray = Self.rotateGray(gray, degreesCCW: skewAngle, edgeExtend: true)
+            workingGray = try Self.rotateGray(gray, degreesCCW: skewAngle, edgeExtend: true)
             appliedSkew = skewAngle
         } else {
             workingGray = gray
@@ -349,11 +352,11 @@ final class IndraTinyOCR: @unchecked Sendable {
     }
 
     /// Resize a grayscale byte buffer using Accelerate (`vImageScale_Planar8` — area/Lanczos for downscale, linear for upscale).
-    private static func resizeGray(_ src: [UInt8], srcW: Int, srcH: Int, dstW: Int, dstH: Int, linearOnly: Bool = false) -> [UInt8] {
+    private static func resizeGray(_ src: [UInt8], srcW: Int, srcH: Int, dstW: Int, dstH: Int, linearOnly: Bool = false) throws -> [UInt8] {
         if srcW == dstW && srcH == dstH { return src }
         var dst = [UInt8](repeating: 255, count: dstW * dstH)
         let flags: vImage_Flags = linearOnly ? vImage_Flags(kvImageNoFlags) : vImage_Flags(kvImageHighQualityResampling)
-        src.withUnsafeBytes { srcBuf in
+        let error = src.withUnsafeBytes { srcBuf in
             dst.withUnsafeMutableBytes { dstBuf in
                 var s = vImage_Buffer(
                     data: UnsafeMutableRawPointer(mutating: srcBuf.baseAddress!),
@@ -363,19 +366,20 @@ final class IndraTinyOCR: @unchecked Sendable {
                     data: dstBuf.baseAddress!,
                     height: vImagePixelCount(dstH), width: vImagePixelCount(dstW), rowBytes: dstW
                 )
-                _ = vImageScale_Planar8(&s, &d, nil, flags)
+                return vImageScale_Planar8(&s, &d, nil, flags)
             }
         }
+        guard error == kvImageNoError else { throw IndraTinyError.imagePreparation("resize", error) }
         return dst
     }
 
     // MARK: - 1b. Deskew (matching indra_ocr.pipeline.estimate_skew / rotate_page / unrotate_box)
 
-    private static func inkThumb(_ gray: GrayImage, side: Int) -> GrayImage {
+    private static func inkThumb(_ gray: GrayImage, side: Int) throws -> GrayImage {
         let s = Double(side) / Double(max(gray.width, gray.height))
         let nw = max(1, Int((Double(gray.width) * s).rounded(.toNearestOrEven)))
         let nh = max(1, Int((Double(gray.height) * s).rounded(.toNearestOrEven)))
-        let small = resizeGray(gray.pixels, srcW: gray.width, srcH: gray.height, dstW: nw, dstH: nh)
+        let small = try resizeGray(gray.pixels, srcW: gray.width, srcH: gray.height, dstW: nw, dstH: nh)
         var ink = [UInt8](repeating: 0, count: small.count)
         for i in 0..<small.count {
             ink[i] = 255 &- small[i]
@@ -383,14 +387,14 @@ final class IndraTinyOCR: @unchecked Sendable {
         return GrayImage(width: nw, height: nh, pixels: ink)
     }
 
-    private static func rotateGray(_ gray: GrayImage, degreesCCW: Double, edgeExtend: Bool) -> GrayImage {
+    private static func rotateGray(_ gray: GrayImage, degreesCCW: Double, edgeExtend: Bool) throws -> GrayImage {
         let w = gray.width, h = gray.height
         var dst = [UInt8](repeating: 0, count: w * h)
         let rad = Float(degreesCCW * Double.pi / 180.0)
         let flags: vImage_Flags = edgeExtend
             ? vImage_Flags(kvImageEdgeExtend)
             : vImage_Flags(kvImageBackgroundColorFill)
-        gray.pixels.withUnsafeBytes { sb in
+        let error = gray.pixels.withUnsafeBytes { sb in
             dst.withUnsafeMutableBytes { db in
                 var s = vImage_Buffer(
                     data: UnsafeMutableRawPointer(mutating: sb.baseAddress!),
@@ -400,14 +404,15 @@ final class IndraTinyOCR: @unchecked Sendable {
                     data: db.baseAddress!,
                     height: vImagePixelCount(h), width: vImagePixelCount(w), rowBytes: w
                 )
-                _ = vImageRotate_Planar8(&s, &d, nil, rad, 0, flags)
+                return vImageRotate_Planar8(&s, &d, nil, rad, 0, flags)
             }
         }
+        guard error == kvImageNoError else { throw IndraTinyError.imagePreparation("rotate", error) }
         return GrayImage(width: w, height: h, pixels: dst)
     }
 
-    private static func rowSharpness(_ ink: GrayImage, degreesCCW: Double) -> Double {
-        let rot = degreesCCW == 0.0 ? ink : rotateGray(ink, degreesCCW: degreesCCW, edgeExtend: false)
+    private static func rowSharpness(_ ink: GrayImage, degreesCCW: Double) throws -> Double {
+        let rot = degreesCCW == 0.0 ? ink : try rotateGray(ink, degreesCCW: degreesCCW, edgeExtend: false)
         let w = rot.width, h = rot.height
         guard h >= 2 else { return 0.0 }
         var prevSum: Int64 = 0
@@ -424,33 +429,33 @@ final class IndraTinyOCR: @unchecked Sendable {
         return total
     }
 
-    private static func estimateSkew(_ gray: GrayImage) -> Double {
+    private static func estimateSkew(_ gray: GrayImage) throws -> Double {
         let small: GrayImage
         let maxDim = max(gray.width, gray.height)
         if maxDim > previewSide {
             let s = Double(previewSide) / Double(maxDim)
             let nw = max(1, Int((Double(gray.width) * s).rounded(.toNearestOrEven)))
             let nh = max(1, Int((Double(gray.height) * s).rounded(.toNearestOrEven)))
-            small = GrayImage(width: nw, height: nh, pixels: resizeGray(gray.pixels, srcW: gray.width, srcH: gray.height, dstW: nw, dstH: nh))
+            small = GrayImage(width: nw, height: nh, pixels: try resizeGray(gray.pixels, srcW: gray.width, srcH: gray.height, dstW: nw, dstH: nh))
         } else {
             small = gray
         }
 
-        let fine = inkThumb(small, side: skewSide)
+        let fine = try inkThumb(small, side: skewSide)
         var inkSum: UInt64 = 0
         for p in fine.pixels { inkSum += UInt64(p) }
         if Double(inkSum) / Double(max(1, fine.pixels.count)) < 0.003 * 255.0 {
             return 0.0
         }
 
-        let coarse = inkThumb(small, side: (skewSide * 3) / 16)
+        let coarse = try inkThumb(small, side: (skewSide * 3) / 16)
         var coarseGrid: [Double] = []
         var a = -deskewMax
         while a <= deskewMax + 1e-6 {
             coarseGrid.append(a)
             a += 2.0
         }
-        let coarseScores = coarseGrid.map { rowSharpness(coarse, degreesCCW: $0) }
+        let coarseScores = try coarseGrid.map { try rowSharpness(coarse, degreesCCW: $0) }
         let top2 = coarseScores.indices.sorted { coarseScores[$0] < coarseScores[$1] }.suffix(2)
         var starts: [Double] = [0.0]
         for idx in top2 {
@@ -468,7 +473,7 @@ final class IndraTinyOCR: @unchecked Sendable {
                 let key = Int((cur * 10.0).rounded())
                 if nearMap[key] == nil {
                     nearKeys.append(key)
-                    nearMap[key] = rowSharpness(fine, degreesCCW: Double(key) / 10.0)
+                    nearMap[key] = try rowSharpness(fine, degreesCCW: Double(key) / 10.0)
                 }
                 cur += 0.5
             }
@@ -480,7 +485,7 @@ final class IndraTinyOCR: @unchecked Sendable {
         var bestScore = -1.0
         for step in -5...5 {
             let cand = a1 + Double(step) * 0.1
-            let sc = rowSharpness(fine, degreesCCW: cand)
+            let sc = try rowSharpness(fine, degreesCCW: cand)
             if sc > bestScore {
                 bestScore = sc
                 bestAngle = cand
@@ -553,7 +558,7 @@ final class IndraTinyOCR: @unchecked Sendable {
         let scale = Double(longSide) / Double(max(gray.height, gray.width))
         let nh = max(1, Int((Double(gray.height) * scale).rounded(.toNearestOrEven)))
         let nw = max(1, Int((Double(gray.width) * scale).rounded(.toNearestOrEven)))
-        let resized = Self.resizeGray(gray.pixels, srcW: gray.width, srcH: gray.height, dstW: nw, dstH: nh)
+        let resized = try Self.resizeGray(gray.pixels, srcW: gray.width, srcH: gray.height, dstW: nw, dstH: nh)
 
         let ph = ((nh + Self.inputMultiple - 1) / Self.inputMultiple) * Self.inputMultiple
         let pw = ((nw + Self.inputMultiple - 1) / Self.inputMultiple) * Self.inputMultiple
@@ -686,7 +691,7 @@ final class IndraTinyOCR: @unchecked Sendable {
     }
 
     private func recognizeLines(_ gray: GrayImage, boxes: [DetBox], cancel: CancellationFlag) throws -> [RecLine] {
-        let crops = boxes.map { cropLine(gray, box: $0) }
+        let crops = try boxes.map { try cropLine(gray, box: $0) }
         var out = Array(repeating: RecLine(text: "", confidence: 0, tokens: []), count: boxes.count)
         let batches = Self.widthBatches(widths: crops.map(\.width))
 
@@ -797,7 +802,7 @@ final class IndraTinyOCR: @unchecked Sendable {
         return out
     }
 
-    private func cropLine(_ gray: GrayImage, box: DetBox) -> LineCrop {
+    private func cropLine(_ gray: GrayImage, box: DetBox) throws -> LineCrop {
         let dark = Self.isDarkLine(gray, box: box)
         let window = config.rec_window
         let effPadY = (Float(window) * (1.0 + 2.0 * Self.padY) - 1.0) / 2.0
@@ -825,7 +830,7 @@ final class IndraTinyOCR: @unchecked Sendable {
         }
 
         let outW = max(Self.widthMultiple, min(Self.maxCropWidth, Int((Double(cw) * Double(targetH) / Double(ch)).rounded(.toNearestOrEven))))
-        let resized = Self.resizeGray(crop, srcW: cw, srcH: ch, dstW: outW, dstH: targetH, linearOnly: ch <= targetH)
+        let resized = try Self.resizeGray(crop, srcW: cw, srcH: ch, dstW: outW, dstH: targetH, linearOnly: ch <= targetH)
         var ink = [Float](repeating: 0, count: outW * targetH)
         if dark {
             for i in 0..<resized.count { ink[i] = Float(resized[i]) / 255.0 }
@@ -1086,7 +1091,7 @@ final class IndraTinyOCR: @unchecked Sendable {
         let thNStride = thumbsArr.strides[1].intValue
         let thYStride = thumbsArr.strides[3].intValue
         let thXStride = thumbsArr.strides[4].intValue
-        thumbsArr.withUnsafeMutableBufferPointer(ofType: Float.self) { buf, _ in
+        try thumbsArr.withUnsafeMutableBufferPointer(ofType: Float.self) { buf, _ in
             buf.initialize(repeating: 0)
             for (i, b) in boxes.enumerated() {
                 let h = max(2.0, b.y1 - b.y0)
@@ -1102,7 +1107,7 @@ final class IndraTinyOCR: @unchecked Sendable {
                     crop[(y * cw)..<((y + 1) * cw)] = gray.pixels[srcOff..<(srcOff + cw)]
                 }
                 let outW = max(1, min(tw, Int((Double(cw) * Double(th) / Double(ch)).rounded(.toNearestOrEven))))
-                let resized = Self.resizeGray(crop, srcW: cw, srcH: ch, dstW: outW, dstH: th, linearOnly: true)
+                let resized = try Self.resizeGray(crop, srcW: cw, srcH: ch, dstW: outW, dstH: th, linearOnly: true)
                 let base = i * thNStride
                 for y in 0..<th {
                     let dstRow = base + y * thYStride

@@ -1738,8 +1738,11 @@ extension OCRProcessor {
 
     func prepareLocalRotations(_ files: [URL], mode: RotationMode, provider: LLMProvider,
                                model: LLMModel) async -> [URL: PreparedRotation]? {
-        guard let gateway = currentGateway, gateway.managedOCR != nil, currentLocalAgent == nil,
-              mode == .agreement || mode == .localVision, !files.isEmpty else { return [:] }
+        let gateway = currentGateway
+        guard currentLocalAgent == nil, mode == .agreement || mode == .localVision, !files.isEmpty,
+              gateway?.managedOCR != nil
+                || (gateway == nil && provider == .appleVision && model.id == IndraTinyClient.modelID)
+        else { return [:] }
         let originalJobs = jobs.map(\.id)
         let metrics = StageMetrics.current
         metrics?.transition(to: "orientation")
@@ -2534,10 +2537,12 @@ extension OCRProcessor {
         // W50.beta2-proc-r5-local-pipeline-parity: a reader on this Mac gets the page upright. The correction is known
         // before the read (the run's pre-pass, else detected now), so a sideways or upside-down page is not handed over
         // as photographed. The record of the correction for the PDF is unchanged and still comes from the original.
-        let readsOnThisMac = localGatewayRoute != nil || gatewayConfig?.isLocalModel == true
+        let readsWithIndraTiny = readAgent == nil && pageGateway == nil && localGatewayRoute == nil
+            && provider == .appleVision && model.id == IndraTinyClient.modelID
+        let needsUprightCopy = localGatewayRoute != nil || gatewayConfig?.isLocalModel == true || readsWithIndraTiny
         var earlyVerdict: RotationVerdict?
         var readURL = imageURL
-        if readsOnThisMac, rotationMode != .off {
+        if needsUprightCopy, rotationMode != .off {
             let verdict = await rotationCorrection
             earlyVerdict = verdict
             if let turn = verdict.correction, turn % 360 != 0, let upright = writeUprightCopy(of: imageURL, degrees: turn) {
@@ -2595,16 +2600,17 @@ extension OCRProcessor {
             }
         }
 
-        // A free run keeps every page it can: a page its reader on this Mac failed (a loop, a cut reply, a worker that
-        // would not start) is read by the run's own Apple Vision, and its record says so. A run through a downloaded
+        // A free run keeps every page it can: a page its other local reader failed is read by the run's built-in
+        // reader. A run through a downloaded
         // model leaves the failed page for the run's batched fallback pass instead, which tries the other downloads
         // first and reads each model once.
         if adoptsRoute, localGatewayRoute != nil, networkResult.text == nil, !Task.isCancelled, let first = routedRecord {
-            NSLog("[OCR] \(imageURL.lastPathComponent): the reader on this Mac failed (\(networkResult.errorMessage ?? "no text")); Apple Vision reads it")
+            let fallbackURL = runModel.id == IndraTinyClient.modelID ? readURL : imageURL
+            NSLog("[OCR] \(imageURL.lastPathComponent): the reader on this Mac failed (\(networkResult.errorMessage ?? "no text")); \(runModel.displayName) reads it")
             if let vision = try? PageReaders.reader(provider: runProvider, model: runModel, apiKey: runKey,
                                                     thinkingLevel: runThinking, visionSettings: visionSettings),
                let reading = try? await vision.read(PageReaderInput(
-                   imageURL: imageURL, previousText: previousText, previousImageURL: previousImageURL,
+                   imageURL: fallbackURL, previousText: previousText, previousImageURL: previousImageURL,
                    customPrompt: customPrompt, imageScale: scale, costScale: imageScale)).detail {
                 networkResult = reading
                 routedRecord = PageReaderRecord(kind: first.kind, confidence: first.confidence, reason: .localFailed,

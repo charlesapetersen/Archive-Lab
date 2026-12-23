@@ -1,6 +1,9 @@
 #if DEBUG // W40.a5: a test driver/contract, compiled out of Release
 import AppKit
+import CoreText
 import Foundation
+import PDFKit
+import VisionOCRKit
 
 /// Key-free, no-network contract for W46.rotation-default: the agreement rule's verdicts, which backends escalate to
 /// the gateway's model and with what request, the bundled PP-LCNet loading in the app, the unsure page reaching the
@@ -265,6 +268,12 @@ enum RotationRuleTestDriver {
         }
         check("4 the bundled Indra Tiny model produces orientation probabilities", indra?.count == 5)
 
+        do {
+            try await checkIndraTiny(in: root, check: check)
+        } catch {
+            check("S-406/S-407 Indra Tiny integration: \(error.localizedDescription)", false)
+        }
+
         // 5. The unsure page in the result, the summary and the history.
         let read = OCRResult(text: "t", classification: .documentStart, rotationDegrees: 90, errorMessage: nil, errorCode: nil)
         let unsure = OCRProcessor.mergeRotation(into: read, verdict: V(correction: 0, unsure: true))
@@ -407,6 +416,90 @@ enum RotationRuleTestDriver {
               let data = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.9]) else { return nil }
         try? data.write(to: url)
         return FileManager.default.fileExists(atPath: url.path) ? url : nil
+    }
+
+    /// App-only contract: the bundled reader through both production entry points, with generated files.
+    private static func checkIndraTiny(in scratch: URL, check: (String, Bool) -> Void) async throws {
+        let page = try printedPage()
+        let photo = scratch.appendingPathComponent("upright.png")
+        let bitmap = NSBitmapImageRep(cgImage: page)
+        guard let png = bitmap.representation(using: .png, properties: [:]),
+              let model = LLMProvider.appleVision.models.first(where: { $0.id == IndraTinyClient.modelID }) else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        try png.write(to: photo)
+        for turn in [90, 180, 270] {
+            guard let rotated = OCRProcessor.writeUprightCopy(of: photo, degrees: turn) else {
+                throw CocoaError(.fileWriteUnknown)
+            }
+            defer { try? FileManager.default.removeItem(at: rotated) }
+            guard let identity = PageVisionCache.FileIdentity(rotated) else { throw CocoaError(.fileReadUnknown) }
+            let correction = 360 - turn
+            let result = await OCRProcessor.performOCRCall(
+                imageURL: rotated, provider: .appleVision, model: model, thinkingLevel: nil, apiKey: "",
+                previousText: nil, previousImageURL: nil, rotationMode: .localVision,
+                preparedRotation: .init(file: identity, verdict: .init(correction: correction)),
+                standardImageMB: 4, cascade: .off, refusalFallback: false, checksReading: false
+            )
+            let reading = (result.text ?? result.errorMessage ?? "no reading").replacingOccurrences(of: "\n", with: " / ")
+            check("S-406 Indra Tiny Process Files \(turn)° (correction \(result.rotationDegrees)): \(reading)",
+                  result.rotationDegrees == correction && result.text?.contains("UNIVERSITY ARCHIVES") == true)
+        }
+
+        let source = scratch.appendingPathComponent("source.pdf")
+        var box = CGRect(x: 0, y: 0, width: 432, height: 288)
+        guard let context = CGContext(source as CFURL, mediaBox: &box, nil) else { throw CocoaError(.fileWriteUnknown) }
+        context.beginPDFPage(nil)
+        context.draw(page, in: box)
+        context.endPDFPage()
+        context.beginPDFPage(nil)
+        context.setFillColor(gray: 1, alpha: 1)
+        context.fill(box)
+        context.endPDFPage()
+        context.closePDF()
+
+        let tag = ReaderChoice.indraTiny.tag
+        let scratchDefaults = ThrowawayDefaults.make("indra-tiny-reader")
+        defer { ThrowawayDefaults.discard(scratchDefaults.name) }
+        let route = try ScannedPDFReaderRoute.resolve(tag, defaults: scratchDefaults.defaults, pagesStayOnMac: true)
+        scratchDefaults.defaults.set(["fr"], forKey: DefaultsKeys.readerLanguages)
+        let withLanguage = try ScannedPDFReaderRoute.resolve(tag, defaults: scratchDefaults.defaults, pagesStayOnMac: true)
+        check("S-407 Indra Tiny Scanned PDFs can reuse the checkpoint after a language change", route.identity == withLanguage.identity)
+        var settings = ScannedPDFSettings(readerTag: tag)
+        settings.rebuildImages = false
+        settings.useJBIG2 = false
+        let destination = scratch.appendingPathComponent("searchable.pdf")
+        let outcome = await ScannedPDFEngine.run(
+            .init(source: source, destination: destination, password: nil, settings: settings),
+            control: RunControl(), reader: route.pageReader
+        )
+        let output = PDFDocument(url: destination)
+        let firstPage = output?.page(at: 0)?.string ?? ""
+        let secondPage = output?.page(at: 1)?.string ?? ""
+        check("S-407 Indra Tiny Scanned PDFs publishes printed and blank pages: \(outcome.message)",
+              outcome.status == .succeeded && output?.pageCount == 2 && firstPage.contains("UNIVERSITY ARCHIVES")
+                  && secondPage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+    }
+
+    private static func printedPage() throws -> CGImage {
+        let width = 900, height = 600
+        guard let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                      bytesPerRow: 0, space: CGColorSpaceCreateDeviceGray(),
+                                      bitmapInfo: CGImageAlphaInfo.none.rawValue) else { throw CocoaError(.fileWriteUnknown) }
+        context.setFillColor(gray: 1, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        let font = CTFontCreateWithName("Times New Roman" as CFString, 30, nil)
+        for (index, line) in ["STANFORD UNIVERSITY ARCHIVES", "October 14, 1968",
+                              "Enclosed please find the printed minutes."].enumerated() {
+            let text = NSAttributedString(string: line, attributes: [
+                NSAttributedString.Key(kCTFontAttributeName as String): font,
+                NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(gray: 0, alpha: 1)
+            ])
+            context.textPosition = CGPoint(x: 85, y: 475 - index * 65)
+            CTLineDraw(CTLineCreateWithAttributedString(text), context)
+        }
+        guard let image = context.makeImage() else { throw CocoaError(.fileWriteUnknown) }
+        return image
     }
 
     private static func finish(_ results: [String]) {

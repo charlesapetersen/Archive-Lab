@@ -11,6 +11,10 @@ import Foundation
 /// 473.4 MB peak footprint (safe on 8 GB Macs). See `segbench-results/indra-tiny-baseline-20261221.{md,json}`.
 struct IndraTinyClient: Sendable {
     static let modelID = "indra-tiny"
+    static let noTextCode = "indra_no_text"
+    // Measured median for books and typed pages. Dense newspapers can take about six times longer.
+    static let secondsPerPage = 0.18
+    static let workerCount = 1
 
     /// Whether the bundled Core ML models and vocabulary loaded cleanly from `Bundle.main`.
     static var isAvailable: Bool { unavailableReason == nil }
@@ -45,7 +49,7 @@ struct IndraTinyClient: Sendable {
                     text: nil,
                     classification: nil,
                     errorMessage: "Indra Tiny found no readable printed Latin text on this page.",
-                    errorCode: "indra_no_text"
+                    errorCode: Self.noTextCode
                 )
             }
             return OCRResult(text: trimmed, classification: nil, errorMessage: nil, errorCode: nil)

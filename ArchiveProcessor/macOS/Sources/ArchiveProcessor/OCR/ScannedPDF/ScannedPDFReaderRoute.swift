@@ -126,14 +126,12 @@ struct ScannedPDFReaderRoute: Sendable {
         case .appleVision:
             return ScannedPDFReaderRoute(name: "Apple Vision", builtIn: true, worker: nil, pageReader: nil)
         case .indraTiny:
-            if let why = IndraTinyClient.unavailableReason {
-                throw Failure.unavailable(why)
-            }
+            // The async page reader loads Core ML on first use, outside this main-actor route lookup.
             guard let model = LLMProvider.appleVision.models.first(where: { $0.id == IndraTinyClient.modelID }) else {
                 throw Failure.unavailable("Bundled Indra Tiny is not available in this build.")
             }
             return try route(model.displayName, provider: .appleVision, model: model, apiKey: "", worker: nil,
-                             customPrompt: prompt, identity: "indra-tiny|\(model.id)")
+                             identity: IndraTinyClient.modelID)
         case .onDevice:
             // Offered in Setup only with experimental readers on (`ScannedPDFReaderSection.available`).
             guard d.bool(forKey: DefaultsKeys.offerExperimentalRoutes) else {
@@ -326,20 +324,22 @@ struct ScannedPDFReaderRoute: Sendable {
             try PageReaders.reader(provider: provider, model: model, apiKey: apiKey, thinkingLevel: nil,
                                    gateway: gateway, localAgent: localAgent)
         }
+        let readsWithIndraTiny = provider == .appleVision && model.id == IndraTinyClient.modelID
         return ScannedPDFReaderRoute(name: name, builtIn: false, worker: worker,
                                      pageReader: { image, number in
                                          if let remoteGuard { try await remoteGuard() }
-                                         return try await read(image, page: number, with: reader, customPrompt: customPrompt)
+                                         return try await read(image, page: number, with: reader, customPrompt: customPrompt,
+                                                               acceptsIndraNoText: readsWithIndraTiny)
                                      },
                                      // Include an empty marker as well: older identities did not record whether a
                                      // language hint was used, so they cannot establish a match even for nil.
-                                     identity: identity + "|language-prompt:" + (customPrompt ?? ""))
+                                     identity: readsWithIndraTiny ? identity : identity + "|language-prompt:" + (customPrompt ?? ""))
     }
 
     /// One page through the reader: the render handed over as a JPEG in a private scratch folder (removed after), and
     /// the reply's page kind (or, when the reader names none, the page-kind check) deciding whether it is handwriting.
     static func read(_ image: CGImage, page: Int, with reader: any PageReader<OCRResult>,
-                     customPrompt: String? = nil) async throws -> ScannedPDFPageReading {
+                     customPrompt: String? = nil, acceptsIndraNoText: Bool = false) async throws -> ScannedPDFPageReading {
         let fm = FileManager.default
         let dir = fm.temporaryDirectory.appendingPathComponent("ap-scannedpdf-" + UUID().uuidString, isDirectory: true)
         try fm.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -352,6 +352,9 @@ struct ScannedPDFReaderRoute: Sendable {
         guard CGImageDestinationFinalize(dest) else { throw Failure.unavailable("the page could not be prepared for the reader") }
         let result = try await ReadQualityDisagreement.$enabled.withValue(false) {
             try await reader.read(PageReaderInput(imageURL: url, customPrompt: customPrompt)).detail
+        }
+        if acceptsIndraNoText, result.errorCode == IndraTinyClient.noTextCode {
+            return ScannedPDFPageReading(text: "", handwritten: false)
         }
         guard let text = result.text else {
             return ScannedPDFPageReading(text: nil, failure: result.errorMessage ?? "the reader returned no text")
