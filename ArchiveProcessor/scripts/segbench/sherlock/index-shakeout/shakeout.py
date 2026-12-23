@@ -8,13 +8,17 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
 import sys
+import tarfile
+from tempfile import TemporaryDirectory
 import time
 from pathlib import Path
 from typing import Any
@@ -111,66 +115,132 @@ def candidates_for_group(group: str) -> list[dict[str, Any]]:
     return [c for c in CANDIDATES if c["group"] == group]
 
 
-def build_smoke_manifest(dev_manifest_path: Path, prompts_path: Path) -> dict[str, Any]:
-    """Select 1 source slot per category (6 slots = 6 pages at run time) from ArchiveOCR-Dev v1.0."""
-    dev = json.loads(dev_manifest_path.read_text(encoding="utf-8"))
-    prompts = json.loads(prompts_path.read_text(encoding="utf-8"))
-    bundles = prompts["bundles"]
-    plain_prompt = bundles["plain_text_default"]
-    table_prompt = bundles["html_table_default"]
+IMAGE_TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
+               ".tif": "image/tiff", ".tiff": "image/tiff"}
 
-    categories = dev.get("categories", {})
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def stage_image(page: dict[str, Any], source: dict[str, Any], dev_root: Path, staging: Path) -> None:
+    from fetch_dev import ALLOWED_LICENSES, sha256_file
+
+    sid = source["source_id"]
+    archive = dev_root / f"{sid}.tar.gz"
+    image_license = source.get("license_evidence", {}).get("image", {}).get("license", source["license"])
+    if source["license"] not in ALLOWED_LICENSES or image_license not in ALLOWED_LICENSES:
+        raise ValueError(f"{sid}: expected an openly licensed Dev image")
+    if source.get("fetch_status") != "fetched" or sha256_file(archive) != source["sha256"]:
+        raise ValueError(f"{sid}: Dev archive does not match its pin")
+
+    with tarfile.open(archive) as tf:
+        def read_member(name: str) -> bytes:
+            member = tf.getmember(f"{sid}/{name}")
+            if not member.isfile():
+                raise ValueError(f"{sid}: expected a regular file for {name}")
+            with tf.extractfile(member) as fh:
+                return fh.read()
+
+        evidence = json.loads(read_member("source.json"))
+        if evidence["source_id"] != sid:
+            raise ValueError(f"{sid}: wrong source.json")
+        matches = [row for row in evidence["pages"] if row["page_id"] == page["page_id"]]
+        if len(matches) != 1:
+            raise ValueError(f"{sid}: expected one source record for {page['page_id']}")
+        images = [name for name in matches[0]["files"] if Path(name).suffix.lower() in IMAGE_TYPES]
+        if len(images) != 1 or Path(images[0]).name != images[0]:
+            raise ValueError(f"{sid}: expected one image filename for {page['page_id']}")
+        name = images[0]
+        original = read_member(name)
+        file_pin = matches[0]["files"][name]
+        if len(original) != file_pin["bytes"] or digest(original) != file_pin["sha256"]:
+            raise ValueError(f"{sid}/{name}: image does not match its member pin")
+
+    suffix = Path(name).suffix.lower()
+    payload = original
+    if IMAGE_TYPES[suffix] == "image/tiff":
+        from PIL import Image
+
+        # Preserve the source pixels while using a format accepted by the image endpoint.
+        with Image.open(io.BytesIO(original)) as img, io.BytesIO() as buf:
+            img.convert("RGB").save(buf, format="PNG")
+            payload = buf.getvalue()
+        suffix = ".png"
+    path = f"images/{page['category']}{suffix}"
+    (staging / path).write_bytes(payload)
+    page.update(
+        image=path, image_media_type=IMAGE_TYPES[suffix], image_sha256=digest(payload),
+        image_license=image_license, archive_sha256=source["sha256"],
+        source_image=name, source_image_sha256=file_pin["sha256"],
+    )
+
+
+def stage_pack(pack_dir: Path, dev_root: Path, dev_harness: Path = DEV_HARNESS) -> Path:
+    """Stage one pinned page per category, without including reference text."""
+    if pack_dir.exists():
+        raise FileExistsError(f"Pack already exists: {pack_dir}")
+    dev = json.loads((dev_harness / "dev_manifest.json").read_text(encoding="utf-8"))
+    prompts = json.loads((dev_harness / "canonical_prompts.json").read_text(encoding="utf-8"))["bundles"]
+    categories = dev["categories"]
     if len(categories) != 6:
-        raise ValueError(f"Expected 6 categories in dev manifest, found {len(categories)}: {sorted(categories)}")
-
-    pages: list[dict[str, Any]] = []
-    for cat_key in sorted(categories):
-        cat_info = categories[cat_key]
-        sources = cat_info.get("sources", [])
-        if not sources:
-            raise ValueError(f"Category {cat_key} has no sources in dev manifest")
-        src = sources[0]
-        mode = cat_info.get("output_mode") or ("html_table" if cat_key == "3_tables_ledgers" else "plain_text")
-        pinfo = table_prompt if mode == "html_table" else plain_prompt
-        pages.append({
-            "page_id": f"{src['source_id']}-p01",
-            "category": cat_key,
-            "source_id": src["source_id"],
-            "archive": src.get("archive"),
-            "license": src.get("license"),
-            "prompt_mode": mode,
-            "prompt_sha256": pinfo["sha256"],
-            "prompt_text": pinfo["text"],
-        })
-    return {
-        "schema_version": 1,
-        "pack_kind": "archiveocr-index-vllm-shakeout",
-        "source_manifest": "ArchiveOCRBench/dev_harness/dev_manifest.json",
-        "source_prompts": "ArchiveOCRBench/dev_harness/canonical_prompts.json",
-        "page_count": len(pages),
-        "pages": pages,
-        "candidates": CANDIDATES,
-    }
-
-
-def stage_pack(pack_dir: Path, dev_harness: Path = DEV_HARNESS) -> Path:
-    """Create a self-contained dry-run/batch.check_pack-ready shakeout pack directory."""
-    pack_dir.mkdir(parents=True, exist_ok=True)
-    manifest = build_smoke_manifest(dev_harness / "dev_manifest.json", dev_harness / "canonical_prompts.json")
-    (pack_dir / "shakeout.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-
-    # Copy Sherlock support scripts needed by submit.sh & job.sh.
-    sh_dst = pack_dir / "support" / "sherlock"
-    (sh_dst / "bin").mkdir(parents=True, exist_ok=True)
-    (sh_dst / "index-shakeout").mkdir(parents=True, exist_ok=True)
-    sh_src = HERE.parent
-    for rel in ("sh.env", "bin/py", "index-shakeout/job.sh", "index-shakeout/submit.sh", "index-shakeout/shakeout.py"):
-        src = sh_src / rel
-        dst = sh_dst / rel
-        dst.write_bytes(src.read_bytes())
-        if src.suffix == ".sh" or rel == "bin/py":
-            os.chmod(dst, 0o755)
+        raise ValueError(f"Expected 6 Dev categories, found {len(categories)}")
+    pack_dir.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".index-shakeout-", dir=pack_dir.parent) as scratch:
+        staging = Path(scratch) / pack_dir.name
+        (staging / "images").mkdir(parents=True)
+        pages = []
+        for category, cat in sorted(categories.items()):
+            src = cat["sources"][0]
+            mode = cat["output_mode"]
+            prompt = prompts[{"html_table": "html_table_default", "plain_text": "plain_text_default"}[mode]]
+            page = {
+                "page_id": src["page_ids"][0],
+                "category": category,
+                "source_id": src["source_id"],
+                "archive": src["archive"],
+                "source_url": src["url"],
+                "prompt_mode": mode,
+                "prompt_sha256": prompt["sha256"],
+                "prompt_text": prompt["text"],
+            }
+            stage_image(page, src, dev_root, staging)
+            pages.append(page)
+        manifest = {
+            "schema_version": 2,
+            "pack_kind": "archiveocr-index-vllm-shakeout",
+            "source_manifest_sha256": digest((dev_harness / "dev_manifest.json").read_bytes()),
+            "page_count": len(pages),
+            "pages": pages,
+            "candidates": CANDIDATES,
+        }
+        (staging / "shakeout.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        sh_dst = staging / "support" / "sherlock"
+        for rel in ("sh.env", "bin/py", "index-shakeout/job.sh", "index-shakeout/submit.sh",
+                    "index-shakeout/shakeout.py"):
+            dst = sh_dst / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(HERE.parent / rel, dst)
+        check_pack(staging)
+        staging.rename(pack_dir)
     return pack_dir
+
+
+def check_pack(pack: Path) -> dict[str, Any]:
+    manifest = json.loads((pack / "shakeout.json").read_text(encoding="utf-8"))
+    pages = manifest["pages"]
+    if (manifest["schema_version"] != 2 or manifest["page_count"] != 6 or len(pages) != 6
+            or len({page["category"] for page in pages}) != 6
+            or len({page["image_sha256"] for page in pages}) != 6
+            or sum(page["prompt_mode"] == "html_table" for page in pages) != 1):
+        raise ValueError("Expected six distinct pinned Dev images, including one table page")
+    for page in pages:
+        image = Path(page["image"])
+        if (image.parts[:1] != ("images",) or len(image.parts) != 2 or image.name == ".."
+                or page["image_media_type"] not in {"image/png", "image/jpeg"}
+                or digest((pack / image).read_bytes()) != page["image_sha256"]):
+            raise ValueError(f"{page['page_id']}: staged image does not match its pin")
+    return manifest
 
 
 def cmd_prepare(pack: Path, root: Path, groups: list[str]) -> int:
@@ -199,32 +269,8 @@ SMOKE_MAX_TOKENS = 2048
 LOAD_DEADLINE_S = 1500.0
 
 
-def smoke_image(page: dict[str, Any], size: tuple[int, int] = (1700, 2200)) -> bytes:
-    """A synthetic page (PNG), not an ArchiveOCR-Dev scan: those are not fetched or pinned yet (dev_manifest.json,
-    fetch_status awaiting_fetch). It tests that the server takes an image and answers; nothing here is scored."""
-    from PIL import Image, ImageDraw, ImageFont
-
-    img = Image.new("RGB", size, "white")
-    draw = ImageDraw.Draw(img)
-    font = ImageFont.load_default(size=40)
-    draw.text((120, 100), "Smoke page: " + page["category"], fill="black", font=font)
-    if page["prompt_mode"] == "html_table":
-        for r in range(8):
-            for c in range(4):
-                x, y = 120 + c * 360, 240 + r * 110
-                draw.rectangle([x, y, x + 360, y + 110], outline="black", width=3)
-                draw.text((x + 30, y + 30), "row %d col %d" % (r + 1, c + 1), fill="black", font=font)
-    else:
-        for n in range(20):
-            draw.text((120, 240 + n * 80), "Line %d: the ledger was closed on 14 March 1887." % (n + 1),
-                      fill="black", font=font)
-    buf = io.BytesIO()
-    img.save(buf, format="PNG")
-    return buf.getvalue()
-
-
-def chat_request(cand: dict[str, Any], page: dict[str, Any], png: bytes) -> dict[str, Any]:
-    url = "data:image/png;base64," + base64.b64encode(png).decode()
+def chat_request(cand: dict[str, Any], page: dict[str, Any], image: bytes) -> dict[str, Any]:
+    url = f"data:{page['image_media_type']};base64," + base64.b64encode(image).decode()
     body: dict[str, Any] = {
         "model": cand["repo_id"],
         "temperature": 0,
@@ -239,16 +285,20 @@ def chat_request(cand: dict[str, Any], page: dict[str, Any], png: bytes) -> dict
     return body
 
 
-def read_pages(cand: dict[str, Any], pages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def read_pages(cand: dict[str, Any], pages: list[dict[str, Any]], pack: Path) -> list[dict[str, Any]]:
     """Send each page to the running server. A page that raises is recorded and the rest are still sent."""
     import urllib.request
 
     out = []
     for page in pages:
         t0 = time.monotonic()
-        rec: dict[str, Any] = {"page_id": page["page_id"], "image": "synthetic"}
+        rec: dict[str, Any] = {
+            "page_id": page["page_id"], "category": page["category"],
+            "image_sha256": page["image_sha256"], "prompt_mode": page["prompt_mode"],
+            "prompt_sha256": page["prompt_sha256"], "max_tokens": SMOKE_MAX_TOKENS,
+        }
         try:
-            data = json.dumps(chat_request(cand, page, smoke_image(page))).encode()
+            data = json.dumps(chat_request(cand, page, (pack / page["image"]).read_bytes())).encode()
             req = urllib.request.Request(SERVER + "/v1/chat/completions", data=data,
                                          headers={"Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=600) as resp:
@@ -256,7 +306,11 @@ def read_pages(cand: dict[str, Any], pages: list[dict[str, Any]]) -> list[dict[s
             choice = reply["choices"][0]
             text = choice["message"].get("content") or ""
             rec.update(finish_reason=choice.get("finish_reason"), usage=reply.get("usage"), chars=len(text),
-                       text_head=text[:500], answered=bool(text.strip()))
+                       text_head=text[:500], answered=bool(text.strip()),
+                       capped=choice.get("finish_reason") == "length")
+            if page["prompt_mode"] == "html_table":
+                rec["table_output"] = text
+                rec["has_html_table"] = bool(re.search(r"<table\b[^>]*>.*?</table\s*>", text, re.I | re.S))
         except Exception as exc:  # noqa: BLE001 — per-page isolation is intentional
             body = getattr(exc, "read", None)
             detail = body().decode(errors="replace")[:500] if body else ""
@@ -282,7 +336,7 @@ def stop_server(proc: subprocess.Popen) -> None:
 
 
 def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], out_file: Path,
-                   log_file: Path) -> dict[str, Any]:
+                   log_file: Path, pack: Path) -> dict[str, Any]:
     """Load a single model with vLLM, measure startup, then send it the smoke pages. The whole server log goes to
     log_file: the error tail alone lost the cause of gemma-4-31b-it's failure (job 56814560), and an undrained
     pipe would stall a server that logs more than the pipe holds."""
@@ -329,8 +383,9 @@ def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], out_file: 
             rec["load_seconds"] = round(time.monotonic() - t0, 1)
             rec["status"] = "server_ready" if ready else "server_failed"
             if ready:
-                rec["pages"] = read_pages(cand, pages)
+                rec["pages"] = read_pages(cand, pages, pack)
                 rec["pages_answered"] = sum(p["answered"] for p in rec["pages"])
+                rec["pages_capped"] = sum(p.get("capped", False) for p in rec["pages"])
             else:
                 rec["error_tail"] = log_file.read_text(errors="replace")[-2000:]
         finally:
@@ -345,7 +400,7 @@ def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], out_file: 
 
 
 def cmd_run(pack: Path, root: Path, res: Path, group: str) -> int:
-    manifest = json.loads((pack / "shakeout.json").read_text(encoding="utf-8"))
+    manifest = check_pack(pack)
     pages = manifest["pages"]
     cands = [c for c in manifest["candidates"] if c["group"] == group]
     results = []
@@ -368,6 +423,10 @@ def main(argv: list[str] | None = None) -> int:
 
     sp_stage = sub.add_parser("stage", help="Build a local dry-run-verified shakeout pack")
     sp_stage.add_argument("pack_dir", type=Path)
+    sp_stage.add_argument("--dev-root", type=Path, required=True)
+
+    sp_check = sub.add_parser("check", help="Verify all staged Dev images against the pack")
+    sp_check.add_argument("pack", type=Path)
 
     sp_prep = sub.add_parser("prepare", help="CPU prepare job: download HF snapshots")
     sp_prep.add_argument("pack", type=Path)
@@ -382,8 +441,12 @@ def main(argv: list[str] | None = None) -> int:
 
     args = p.parse_args(argv)
     if args.cmd == "stage":
-        stage_pack(args.pack_dir)
+        sys.path.insert(0, str(DEV_HARNESS))
+        stage_pack(args.pack_dir, args.dev_root)
         print(f"staged shakeout pack at {args.pack_dir}")
+        return 0
+    if args.cmd == "check":
+        check_pack(args.pack)
         return 0
     if args.cmd == "prepare":
         return cmd_prepare(args.pack, args.root, args.groups)

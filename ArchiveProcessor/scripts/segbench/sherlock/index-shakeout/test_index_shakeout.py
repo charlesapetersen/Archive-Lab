@@ -1,8 +1,10 @@
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -17,6 +19,7 @@ if str(SHERLOCK_DIR) not in sys.path:
 
 import batch  # noqa: E402
 import shakeout as S  # noqa: E402
+sys.path.insert(0, str(S.DEV_HARNESS))
 
 
 class TestIndexShakeout(unittest.TestCase):
@@ -24,8 +27,32 @@ class TestIndexShakeout(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.tmp = Path(tmp.name).resolve()
-        self.pack = self.tmp / "index-vllm-shakeout-20261223"
-        S.stage_pack(self.pack)
+        self.pack = self.tmp / "index-vllm-shakeout-20261223-dev"
+        self.dev_root = self.tmp / "pinned"
+        self.dev_root.mkdir()
+        self.harness = self.tmp / "harness"
+        self.harness.mkdir()
+        shutil.copy2(S.DEV_HARNESS / "canonical_prompts.json", self.harness)
+        dev = json.loads((S.DEV_HARNESS / "dev_manifest.json").read_text())
+        for cat in dev["categories"].values():
+            src = cat["sources"][0]
+            sid = src["source_id"]
+            payload = sid.encode()
+            name = "mock.jpg"
+            evidence = {
+                "source_id": sid,
+                "pages": [{"page_id": src["page_ids"][0],
+                           "files": {name: {"sha256": S.digest(payload), "bytes": len(payload)}}}],
+            }
+            archive = self.dev_root / f"{sid}.tar.gz"
+            with tarfile.open(archive, "w:gz") as tf:
+                for member, data in (("source.json", json.dumps(evidence).encode()), (name, payload)):
+                    info = tarfile.TarInfo(f"{sid}/{member}")
+                    info.size = len(data)
+                    tf.addfile(info, io.BytesIO(data))
+            src["sha256"] = S.digest(archive.read_bytes())
+        (self.harness / "dev_manifest.json").write_text(json.dumps(dev))
+        S.stage_pack(self.pack, self.dev_root, self.harness)
 
     def submit(self, *args):
         return subprocess.run(
@@ -42,6 +69,22 @@ class TestIndexShakeout(unittest.TestCase):
         self.assertEqual(len(cats), 6)
         cat3 = [p for p in data["pages"] if p["category"] == "3_tables_ledgers"][0]
         self.assertEqual(cat3["prompt_mode"], "html_table")
+        self.assertEqual(cat3["image_license"], "CC-BY-4.0")
+        self.assertEqual((self.pack / cat3["image"]).read_bytes(), cat3["source_id"].encode())
+
+    def test_tampered_image_refuses_dry_run(self):
+        manifest = S.check_pack(self.pack)
+        (self.pack / manifest["pages"][0]["image"]).write_bytes(b"different image")
+        p = self.submit("--dry-run")
+        self.assertNotEqual(p.returncode, 0)
+        self.assertNotIn("sbatch", p.stderr)
+
+    def test_tampered_source_archive_leaves_no_pack(self):
+        next(self.dev_root.glob("*.tar.gz")).write_bytes(b"different archive")
+        unstaged = self.tmp / "missing"
+        with self.assertRaisesRegex(ValueError, "does not match its pin"):
+            S.stage_pack(unstaged, self.dev_root, self.harness)
+        self.assertFalse(unstaged.exists())
 
     def test_dry_run_emits_four_jobs(self):
         p = self.submit("--dry-run")
@@ -81,19 +124,32 @@ class TestIndexShakeout(unittest.TestCase):
             sent.append(json.loads(req.data))
             if len(sent) == 2:
                 raise OSError("boom")
-            return Reply(json.dumps({"choices": [{"message": {"content": "text"}, "finish_reason": "stop"}]}).encode())
+            table = len(sent) == 3
+            content = "<table><tr><td>123</td></tr></table>" if table else "text"
+            return Reply(json.dumps({
+                "choices": [{"message": {"content": content}, "finish_reason": "length" if table else "stop"}],
+            }).encode())
 
         pages = json.loads((self.pack / "shakeout.json").read_text())["pages"]
         log = self.tmp / "server.log"
         with mock.patch.dict(sys.modules, {"vllm": mock.Mock(__version__="x")}), \
                 mock.patch.object(S.subprocess, "Popen", return_value=Fake()), \
-                mock.patch.object(S, "stop_server"), mock.patch.object(S, "smoke_image", return_value=b"png"), \
+                mock.patch.object(S, "stop_server"), \
                 mock.patch("urllib.request.urlopen", urlopen):
-            rec = S._run_one_model(S.CANDIDATES[0], pages, self.tmp / "out.json", log)
+            rec = S._run_one_model(S.CANDIDATES[0], pages, self.tmp / "out.json", log, self.pack)
         self.assertEqual(rec["status"], "server_ready")
         self.assertEqual((len(sent), rec["pages_answered"]), (6, 5))
         self.assertIn("boom", rec["pages"][1]["error"])
         self.assertTrue(log.is_file())
+        table = rec["pages"][2]
+        self.assertTrue(table["has_html_table"])
+        self.assertEqual(table["table_output"], "<table><tr><td>123</td></tr></table>")
+        self.assertEqual(rec["pages_capped"], 1)
+        self.assertEqual(table["max_tokens"], 2048)
+        self.assertGreaterEqual(table["seconds"], 0)
+        image_url = sent[2]["messages"][0]["content"][0]["image_url"]["url"]
+        self.assertEqual(image_url, "data:image/jpeg;base64," +
+                         S.base64.b64encode(pages[2]["source_id"].encode()).decode())
 
     def test_unattended_submit_is_refused(self):
         p = self.submit()

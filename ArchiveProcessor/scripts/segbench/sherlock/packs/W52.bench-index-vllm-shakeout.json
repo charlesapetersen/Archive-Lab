@@ -1,7 +1,7 @@
 {
   "tag": "W52.bench-index-vllm-shakeout",
-  "pack": "index-vllm-shakeout-20261223",
-  "mac": "artifacts/index-vllm-shakeout-20261223",
+  "pack": "index-vllm-shakeout-20261223-dev",
+  "mac": "artifacts/index-vllm-shakeout-20261223-dev",
   "submit": "support/sherlock/index-shakeout/submit.sh",
   "jobs": 4,
   "gpu_hours": 8.25,
@@ -16,13 +16,13 @@
   ],
   "creates": [
     "$HF_HOME",
-    "$FS_ROOT/index-vllm-shakeout-20261223",
-    "$GROUP_HOME/$USER/archive-suite/sherlock-results/index-vllm-shakeout-20261223"
+    "$FS_ROOT/index-vllm-shakeout-20261223-dev",
+    "$GROUP_HOME/$USER/archive-suite/sherlock-results/index-vllm-shakeout-20261223-dev"
   ],
-  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/index-vllm-shakeout-20261223",
+  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/index-vllm-shakeout-20261223-dev",
   "collect": [
-    "$FS_ROOT/index-vllm-shakeout-20261223/jobs.tsv",
-    "$FS_ROOT/index-vllm-shakeout-20261223/logs"
+    "$FS_ROOT/index-vllm-shakeout-20261223-dev/jobs.tsv",
+    "$FS_ROOT/index-vllm-shakeout-20261223-dev/logs"
   ],
-  "release": "shakeout results collected: inspect shakeout/summary-*.json for $SH_IMG compatibility and startup timings before W52.bench-index-eval-sherlock-wave1"
+  "release": "shakeout results collected: review all six candidates for pinned-image inference, timing, caps and table output before W52.bench-index-eval-sherlock-wave1"
 }
