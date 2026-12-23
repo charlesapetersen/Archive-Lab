@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-mc93-lo-r400-20261222-sherlock.md",
+  "pack_name": "mc93-lo-r400-20261222",
+  "candidate": "lightonocr3-4b",
+  "model": "lightonai/LightOnOCR-3-4B",
+  "revision": "b71010f095dc3735de7ee6b9969bff8f8f50b39a",
+  "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0+cu129",
+    "docling-core": null
+  },
+  "runtime": "Sherlock L40S, vLLM 0.31.0+cu129, torch 2.13.0+cu129, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "input_manifest_sha256": "ad8dc305cde172af5fa1e011dde3607ddc0af1b71d320147b9fcd0de99e5a13b",
+  "timing": {
+    "pages": 40,
+    "load_seconds": 50.7,
+    "wall_seconds": 156.4,
+    "counts": {
+      "ok": 40,
+      "cap": 0,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "L79",
+      "reader": "LightOnOCR-3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 20,
+      "with_text": 20,
+      "nes": 0.9605871021848866,
+      "word_f1": 0.9350909269849114,
+      "chars_read": 33385,
+      "truth_chars": 33505,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9507827097586843,
+        0.9691762327632614
+      ],
+      "word_f1_ci95": [
+        0.924770833165163,
+        0.9454663844174196
+      ],
+      "median_nes": 0.9700924415443175,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9605871021848866,
+      "non_cap_word_f1": 0.9350909269849114,
+      "wall_seconds": 104.7,
+      "report": "bench-corpus/ext-mc93-lo-r400-20261222-sherlock.md"
+    },
+    {
+      "stratum": "L82",
+      "reader": "LightOnOCR-3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 20,
+      "with_text": 20,
+      "nes": 0.9458056564582435,
+      "word_f1": 0.9564715131846034,
+      "chars_read": 175388,
+      "truth_chars": 169233,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9276894137731597,
+        0.9634930397762739
+      ],
+      "word_f1_ci95": [
+        0.9411229861400192,
+        0.9697070137259292
+      ],
+      "median_nes": 0.9539821776663882,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9458056564582435,
+      "non_cap_word_f1": 0.9564715131846034,
+      "wall_seconds": 94.55,
+      "report": "bench-corpus/ext-mc93-lo-r400-20261222-sherlock.md"
+    }
+  ]
+}

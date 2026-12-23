@@ -25787,3 +25787,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-depth (standing slice) · Staged twelve pin-verified scans of a Dutch diary from 1831. The overlap audit and freeze are pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l134-declercq.md)
 - 2026-12-23 W52.bench-expand-strata-europe-diaspora (standing, not ticked): froze N165, 25 validated Venetian verse print pages. Scoring held for the owner: an LLM review compared scans with reference text, against the ground-truth rule. · §bench
+
+- 2026-12-23 · W52.bench-lang-script-expand slice · Scored 415 replies across 11 frozen strata in six Sherlock L40S packs. LightOnOCR-3 led on all four matched draws. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-sherlock-matched-reads.md).

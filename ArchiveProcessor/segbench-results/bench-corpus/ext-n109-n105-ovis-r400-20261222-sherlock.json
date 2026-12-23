@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-n109-n105-ovis-r400-20261222-sherlock.md",
+  "pack_name": "n109-n105-ovis-r400-20261222",
+  "candidate": "ovisocr3",
+  "model": "ATH-MaaS/OvisOCR3",
+  "revision": "5b252386ba615bd464a5a26597560eaba87dae5c",
+  "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0+cu129",
+    "docling-core": null
+  },
+  "runtime": "Sherlock L40S, vLLM 0.31.0+cu129, torch 2.13.0+cu129, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "e037cf0013a757e19eae6d4d701f3b90848449fbebe44d1f8fa7d8ca4a5af9a7"
+  },
+  "input_manifest_sha256": "8af56a6a0eb065eba2876a5c671c21fa6a7741288aa19f671173b3a6abcefcb8",
+  "timing": {
+    "pages": 47,
+    "load_seconds": 40.8,
+    "wall_seconds": 50.7,
+    "counts": {
+      "ok": 30,
+      "cap": 17,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N105",
+      "reader": "OvisOCR3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 22,
+      "with_text": 22,
+      "nes": 0.04586193725199919,
+      "word_f1": 0.0,
+      "chars_read": 6592,
+      "truth_chars": 2621,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.031965198515965416,
+        0.0601776983074491
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_nes": 0.05590062111801242,
+      "cap_pages": 2,
+      "error_pages": 0,
+      "non_cap_nes": 0.04913534576542019,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 23.81,
+      "report": "bench-corpus/ext-n109-n105-ovis-r400-20261222-sherlock.md"
+    },
+    {
+      "stratum": "N109",
+      "reader": "OvisOCR3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 25,
+      "with_text": 25,
+      "nes": 0.013332155461922004,
+      "word_f1": 0.0,
+      "chars_read": 100458,
+      "truth_chars": 1397,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.0007095325787044704,
+        0.028379897134491797
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_nes": 0.0,
+      "cap_pages": 15,
+      "error_pages": 0,
+      "non_cap_nes": 0.031924906272732353,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 27.96,
+      "report": "bench-corpus/ext-n109-n105-ovis-r400-20261222-sherlock.md"
+    }
+  ]
+}
