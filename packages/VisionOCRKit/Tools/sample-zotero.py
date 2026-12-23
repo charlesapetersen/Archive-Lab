@@ -73,11 +73,11 @@ def build_classifier():
     # RunReport.swift and Updater.swift, and the classifier had simply stopped
     # compiling — so this script, and anything built on it, failed at the first
     # step. `run_tests.sh` globs for exactly this reason and says so (R48).
-    # App.swift stays out: its @main collides with classify-source's top level.
-    sources = sorted(
-        os.path.join(REPO, "Sources", f)
-        for f in os.listdir(os.path.join(REPO, "Sources"))
-        if f.endswith(".swift") and f != "App.swift")
+    # The package holds the shared classifier. The legacy app with its own
+    # entry point lives separately under App/.
+    source_dir = os.path.join(REPO, "Sources", "VisionOCRKit")
+    sources = sorted(os.path.join(source_dir, f) for f in os.listdir(source_dir)
+                     if f.endswith(".swift"))
     arch = subprocess.run(["uname", "-m"], capture_output=True, text=True).stdout.strip()
     cmd = ["swiftc", "-O", "-o", out, "-target", f"{arch}-apple-macos14.0"] \
         + sources + [os.path.join(work, "main.swift")]

@@ -127,7 +127,10 @@ LEFT JOIN itemTypes it ON it.itemTypeID = i.itemTypeID
 LEFT JOIN itemData id ON id.itemID = i.itemID AND id.fieldID =
       (SELECT fieldID FROM fields WHERE fieldName = 'date')
 LEFT JOIN itemDataValues dv ON dv.valueID = id.valueID
-WHERE ia.contentType = 'application/pdf' AND ia.path LIKE 'storage:%';
+WHERE ia.contentType = 'application/pdf' AND ia.path LIKE 'storage:%'
+AND NOT EXISTS (
+    SELECT 1 FROM deletedItems d WHERE d.itemID IN (ia.itemID, ia.parentItemID)
+);
 """
 
 
@@ -335,18 +338,17 @@ def main():
         shutil.copy2(db, copy)
         rows = sqlite3.connect(copy).execute(QUERY).fetchall()
 
-    # Every PDF attachment, whatever its item type — including the ones with no
-    # parent item at all. This comment claimed exactly that while the imported
-    # query quietly made it false, which is how R50 happened: an assertion in a
-    # comment is not a property of the code.
+    # Include non-trashed, managed PDF attachments of every item type, even
+    # when they have no parent item. A trashed parent excludes its attachments.
     records = {}
     for typ, yr, path, key, added in rows:
         if not path.startswith("storage:"):
             continue
         full = os.path.join(args.zotero, "storage", key,
                             path.split("storage:", 1)[1])
-        if os.path.exists(full):
+        if os.path.isfile(full):
             records[full] = (typ or "unknown", yr or "?")
+    print(f"{len(rows)} managed PDF records, {len(records)} local files available", flush=True)
     paths = sorted(records)
     if args.limit:
         paths = paths[:args.limit]
@@ -449,8 +451,7 @@ def main():
               f"'review' in the table, NOT candidates: a ratio against a pooled "
               f"median is not a comparison to a file's own kind.")
     print(f"\n  full table: {args.out}")
-    print("\n  Nothing has been changed. The next step re-OCRs the candidates and "
-          "moves\n  the originals to ~/Downloads — read the table first.")
+    print("\n  Survey complete. Review the table and obtain approval before re-OCR.")
 
 
 if __name__ == "__main__":
