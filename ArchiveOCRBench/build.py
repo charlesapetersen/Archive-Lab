@@ -2629,6 +2629,7 @@ def build_world_era(built: dict) -> dict:
         "L74": ("caribbean", "1900_present", "1945", "Latin", "Papiamentu / Dutch", "Printed bilingual dictionary", "extension", "Forty consecutive dictionary pages, printed pp. 14–53, from G. P. Jansen’s first edition (Willemstad, Curaçao, 1945). Native scan JPEGs paired with DBNL’s human-transcribed and reviewed diplomatic TEI, preserving historical Papiamentu and Dutch spellings. Sealed holdout."),
         "L75": ("west_europe_americas", "1500_1750", "1662–1672", "Latin", "Dutch", "Handwritten letters", "extension", "Twenty pages from separate Dutch letters with independently reviewed diplomatic transcriptions."),
         "L79": ("west_europe_americas", "1900_present", "20th century", "Latin", "French", "Handwritten travel notebooks", "extension", "Twenty notebook pages in one hand with published reviewed transcriptions."),
+        "L82": ("west_europe_americas", "1750_1900", "1842", "Latin", "Italian", "Weekly newspaper", "extension", "Twenty validated ProofreadPage pages from Gazzetta Musicale di Milano (Anno I, 1842, Giovanni Ricordi, Milano), spanning January–December 1842."),
         "L77": ("west_europe_americas", "1500_1750", "1646–1674", "Latin", "English", "Handwritten petitions", "extension", "Twenty separate archival petitions with independently reviewed original-spelling transcriptions."),
         "L49": ("central_eastern_europe", "1900_present", "1990–1991", "Latin", "Polish", "Daily newspapers", "extension", "Twenty full-page broadsheets from four issues. The reference uses validated transcriptions."),
         "L50": ("oceania", "1750_1900", "1878", "Latin", "Victorian Aboriginal languages / English", "Printed bilingual vocabularies and grammar", "extension", "Twenty-six printed pages of comparative Victorian Aboriginal dialect vocabularies, numerals, and wordlists printed in Melbourne in 1878. Tier 2 reference (proofread transcriptions)."),
@@ -3127,6 +3128,7 @@ def build_world_era(built: dict) -> dict:
         "L81": ["MX"],
         "L77": ["GB"],
         "L79": ["FR"],
+        "L82": ["IT"],
         "N102": ["EG"],
     }
 
@@ -3193,6 +3195,7 @@ def build_world_era(built: dict) -> dict:
         "L75": "handwriting",
         "L77": "handwriting",
         "L79": "handwriting",
+        "L82": "newspaper",
         "N38": "print", "N39": "print", "N40": "handwriting", "N41": "handwriting", "N42": "handwriting", "N44": "print", "N45": "handwriting", "N48": "handwriting", "N49": "print", "N50": "handwriting", "N51": "handwriting", "N52": "handwriting", "N53": "handwriting", "N54": "handwriting", "N55": "handwriting", "N56": "handwriting", "N57": "handwriting", "N58": "handwriting", "N59": "handwriting", "N60": "handwriting", "N61": "handwriting", "N62": "handwriting", "N63": "handwriting", "N64": "handwriting", "N65": "print", "N66": "print", "N67": "handwriting", "N68": "handwriting", "N69": "handwriting", "N71": "print", "N72": "print", "N73": "handwriting", "N74": "handwriting", "N75": "handwriting", "N76": "print", "N77": "handwriting", "N78": "handwriting", "N79": "print", "N80": "print", "N81": "handwriting", "N82": "print", "N83": "handwriting", "N84": "handwriting", "N85": "handwriting", "L54": "print", "L55": "print", "L56": "print", "N86": "print", "N87": "handwriting", "N88": "print", "N89": "print", "L57": "newspaper", "N90": "handwriting", "N91": "print", "N92": "print", "N93": "handwriting", "N94": "handwriting", "N95": "handwriting", "N96": "handwriting", "N97": "handwriting", "E22": "print", "E23": "print", "N98": "print", "N99": "handwriting", "N100": "print", "N101": "handwriting", "L58": "handwriting", "L59": "newspaper", "L60": "print", "L61": "print", "L62": "print", "L63": "print", "L64": "handwriting", "L65": "handwriting", "L66": "print", "L67": "handwriting", "L68": "print", "L69": "handwriting", "L70": "print", "L71": "handwriting", "L72": "print", "L73": "handwriting", "L74": "print", "L76": "handwriting", "N102": "print", "N105": "handwriting", "N104": "print", "N103": "newspaper",
         "N108": "handwriting",
         "N107": "print",

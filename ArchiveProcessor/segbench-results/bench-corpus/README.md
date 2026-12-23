@@ -4599,3 +4599,7 @@ private (`publish_image=false`). Reader scores are pending.
 
 [Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-americas-oceania-l81-yucatec-caste-war.md) ·
 [Overlap receipt](l81-yucatec-caste-war-churro-audit.json).
+
+### L82 — Gazzetta Musicale di Milano (1842)
+
+Twenty validated (`level=4`, two-user) ProofreadPage pages from Anno I (1842) of the *Gazzetta Musicale di Milano* (published weekly by Giovanni Ricordi, Milano; pre-unification Kingdom of Lombardy–Venetia). Includes 14 three-column interior body pages and 6 issue-opener pages spanning January–December 1842, paired with 2400×3066 px JPEG renders from the Wikimedia Commons Archivio Ricordi DjVu scan. Running headers, footnotes (appended in document order), and colophon footers are kept; the masthead template is expanded on the 6 issue-opener pages; `{{Ec|printed|corrected}}` keeps the printed reading. All 107 pinned CHURRO-DS shards (99,491 records) and 46,800 held-out perceptual pairs are clean (0 metadata hits, 0 passage hits across 3,614 anchors, 0 exact image hits, 0 held-out perceptual matches). Scans and ground truth remain sealed. Reader scores are pending.

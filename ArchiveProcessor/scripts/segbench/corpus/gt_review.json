@@ -201,9 +201,10 @@
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055"
+    "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
+    "l82_it_gazzetta_musicale.py": "0dd289bdf6e1f07ab59192adc33c4c65d6a58a6be3b50c9cb6f1ec27fd21557d"
   },
-  "readme_sha256": "ed91b4edcafe5249c18d5540bba34ac9224402458f550013ca61d387c9fd04e3",
+  "readme_sha256": "58aa01db2ce4ee84783905cce440ff7478e81db2b1d21ca55b17d9949c1f8a8f",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1787,6 +1788,15 @@
       "publisher_work": "https://www.davidsbooks.org/",
       "review_evidence": "Acknowledgements document two-reader human review by David Bolles and native Yucatec Maya speaker Antonia Poot Tuz (Caste War Museum, Tihosuco). Twenty complete single-image handwritten sides paired with line-for-line paleographic transcriptions (15,601 chars); segmented editions, footnote markers, lacunae, and spot-checked pages with omitted lines (pp. 240, 448) are excluded. Pinned CHURRO-DS audit (107 shards, 99,491 records) found zero metadata, passage, exact-image, intradraw, or held-out perceptual matches.",
       "sha256": "94a668d548e0f98822f0dd4efa7be949d1ee3212c6cebc723cab50b671db4bb5",
+      "url_field": "reference_url"
+    },
+    "L82": {
+      "gt_origin": "external-human-verified",
+      "host": "it.wikisource.org",
+      "publisher": "Italian Wikisource ProofreadPage (level-4 validated) and Wikimedia Commons / Archivio Ricordi.",
+      "publisher_work": "https://it.wikisource.org/wiki/Indice:Gazzetta_Musicale_di_Milano,_1842.djvu",
+      "review_evidence": "All 20 selected pages are MediaWiki ProofreadPage level-4 (Validated), which requires a second distinct contributor to validate the transcription against the scan (four validators across the draw: LutiV, Cruccone, OrbiliusMagister, Jisoicam Nomech). Source DjVu SHA-256 is pinned in l82_it_gazzetta_musicale.py.",
+      "sha256": "eeb871dd256b075a0284c1ba1f0c155103676bf469cfad2a5159a677401f19c4",
       "url_field": "reference_url"
     }
   }

@@ -1,0 +1,150 @@
+{
+  "stratum": "L82",
+  "draw_sha256": "eeb871dd256b075a0284c1ba1f0c155103676bf469cfad2a5159a677401f19c4",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 3614,
+  "anchor_len": 48,
+  "anchor_stride": 45,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 540,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "impact",
+      "impact/00442951"
+    ],
+    [
+      "dev-00001-of-00003",
+      "salamanca",
+      "salamanca/W0015_page019"
+    ],
+    [
+      "test-00000-of-00003",
+      "bible",
+      "bible/5_bnflatin30_f326_micheas"
+    ],
+    [
+      "test-00000-of-00003",
+      "onb",
+      "onb/DTL_2645812-0074"
+    ],
+    [
+      "test-00002-of-00003",
+      "spain",
+      "spain/bnf-esp-44_voragine_10r"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00666102"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/421583_page_10"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/508113_page_1"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/523907_page_24"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/dannhauer_catechismus05_1654_page_712"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/dannhauer_catechismus10_1673_page_137"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_550704_1741_page_4"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/luetkemann_leiden_1654_page_21"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_307"
+    ],
+    [
+      "train-00024-of-00101",
+      "germany",
+      "germany/Neue_Berliner_Musikzeitung_1866-07-18_0002"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichenau",
+      "reichenau/7483237"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichenau",
+      "reichenau/7483245"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichenau",
+      "reichenau/7483249"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichenau",
+      "reichenau/7483253"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichenau",
+      "reichenau/7503475"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 16,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 2963.3,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 45).",
+  "italian_language_records": 480,
+  "text_identifier_note": "540 text_identifier_hits came from the bare stem 'ricordi' matching Latin/Romance 'misericordia' in unrelated CHURRO-DS corpora (bible, salamanca, dta, onb, impact). Metadata identifier hits: 0. Normalized passage hits across 3,614 anchors: 0. Exact image byte SHA-256 hits: 0. Held-out perceptual matches (46,800 pairs): 0."
+}
