@@ -35,7 +35,7 @@ public struct WritingProfile: Equatable, Sendable {
     public init(languages: [String], midpoint: Double?, kurrent: Bool, fraktur: Bool,
                 vertical: Bool, nonLatin: Bool, scripts: Set<String> = []) {
         self.languages = languages
-        self.scripts = scripts
+        self.scripts = fraktur ? scripts.union(["fraktur"]) : scripts
         self.midpoint = midpoint
         var hands: [String] = []
         if let midpoint, midpoint < 1600 { hands.append("L7") }
@@ -187,7 +187,8 @@ public struct WritingProfile: Equatable, Sendable {
             return .helium
         }
 
-        if isPrintOnly && !effectiveScripts.contains("fraktur") {
+        // A language can suggest several scripts. Fraktur print requires an explicit choice.
+        if isPrintOnly && !scripts.contains("fraktur") {
             return .hydrogen
         }
 

@@ -2,6 +2,14 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-23) — Gemini choices in Setup
+
+- Review offers direct Gemini Medium as a manual choice with “Limits unverified.” Finish asks for confirmation before
+  saving Medium, including when Gemini has no estimate. The fallback uses the same document mix as Review.
+  [Verification](../verification/evidence/processor/W49.proc-s409-verify.md). (accepted: S-409, W49.proc-s409-verify)
+- Antigravity uses Helium Low for explicit Fraktur print and Hydrogen Low for modern German Roman print.
+  [Verification](../verification/evidence/processor/W49.proc-s409-verify.md). (accepted: S-410, W49.proc-s409-verify)
+
 ## FIXED (2026-12-23) — Indra Tiny processing
 
 - Process Files turns photos upright before Indra Tiny reads them when rotation supplies a correction.

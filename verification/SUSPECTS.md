@@ -4848,9 +4848,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/GeneralInterviewView.swift` `SetupReader.ReviewState.resolve` (`L50-80`), `SetupReader.readingOptions` (`L374`, `L381-407`); `Views/Settings/SettingsAdvisorSheet.swift` `finish` (`L1149-1152`, `L1165-1177`). Introduced by `7584b9fd6` (and `8c2cfe169` for the `estimate == nil` gap).
 - **Would confirm it:** call `SetupReader.ReviewState.resolve` on a Hebrew + Handwritten + `bestMeasured` interview with a Gemini key (and e.g. `$4` budget so `gemini-3.1-pro` doesn't fit); on unpatched code, `result.frontier` drops `geminiQuality` (`thinkingLevel == .medium`). Also call `SettingsAdvisorSheet.finish` with `estimate == nil` on a script-only Hebrew interview and on an explicit Hebrew handwritten interview; raw `documentKindShares` yields `.low` in the first case and skips `overLimitConfirmationMessage` in the second.
 - **Would clear it:** preserve `geminiQuality` in `ReviewState.resolve`'s `frontier` (keeping `automatic` strictly on verified `withinLimits` plans so `geminiQuality` appears for manual selection with its `"Limits unverified"` label and triggers `overLimitConfirmationMessage` on Finish), and update `SettingsAdvisorSheet.finish`'s `estimate == nil` Gemini branch to use `SettingsAnswers.geminiRoutingMix` and require confirmation before applying `.medium`.
-- **Status:** Open · queued `W49.proc-s409-verify`.
+- **Status:** Fixed · `W49.proc-s409-verify`.
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
+  - 2026-12-23 W49.proc-s409-verify — Codex gpt-6.2-sol reproduced the missing plan and both absent Finish confirmations on `7682588d9`. The corrected Tart journeys offer the Medium plan for manual selection and require confirmation even when Connection has no estimate. [Evidence](evidence/processor/W49.proc-s409-verify.md).
 
 ### S-410 · WritingProfile.geminiSubscriptionRoute inverts Fraktur versus modern German print routing
 
@@ -4859,9 +4860,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/QuickStart.swift` `WritingProfile.init` (`L35-51`), `geminiSubscriptionRoute` (`L166`, `L190-194`); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsInterviews.swift` `CollectionInterviewAnswers.writingProfile` (`L666-671`); `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/WritingCatalog.swift` `typicalScripts` (`L98`). Introduced by `7584b9fd6`.
 - **Would confirm it:** evaluate `answers.writingProfile.geminiSubscriptionRoute(preference: .bestMeasured, mix: ["printed": 100])` for (a) `latinForms = [.fraktur], languages = ["da"]` (or `[]`) and (b) `latinForms = [], languages = ["de"], period = 1970...1990`; on unpatched code, (a) returns `.hydrogen` and (b) returns `.helium`.
 - **Would clear it:** store explicit `fraktur` (or pass `.fraktur` from `latinForms` in `CollectionInterviewAnswers.writingProfile` / track explicit Fraktur separately from `WritingCatalog.typicalScripts(for: ["de"])`), and check explicit Fraktur / `earlyPrint` in `geminiSubscriptionRoute` line 190 so Fraktur print routes to `.helium` regardless of language while modern German Roman print routes to `.hydrogen`; add unit tests for both cases.
-- **Status:** Open · queued `W49.proc-s409-verify`.
+- **Status:** Fixed · `W49.proc-s409-verify`.
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
+  - 2026-12-23 W49.proc-s409-verify — Codex gpt-6.2-sol reproduced both reversed choices in Tart on `7682588d9`. The corrected wizard saved Helium Low for Danish Fraktur and Hydrogen Low for modern German Roman print. [Evidence](evidence/processor/W49.proc-s409-verify.md).
 
 ### S-411 · CHURRO-3B 8-bit MLX conversion runs uncoordinated with active MLX workers and its progress bar jumps backwards
 

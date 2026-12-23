@@ -1992,18 +1992,23 @@ final class ProcessorUITests: XCTestCase {
         XCTAssertEqual(model.value as? String, "gemini-4-hydrogen-low")
     }
 
-    func testHebrewSetupKeepsMediumThinkingWhenDocumentKindsAreUntouched() {
-        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestStandInKey", "Gemini"])
-        let sheet = app.sheets.firstMatch
-        let scroll = sheet.scrollViews.firstMatch
+    private func chooseSetupScript(_ name: String, id: String) {
+        let scroll = app.sheets.firstMatch.scrollViews.firstMatch
         let scripts = element("ap.advisor.script")
         revealWizardControl(scripts, in: scroll)
         scripts.click()
         let search = element("ap.advisor.script.search")
         XCTAssertTrue(search.waitForExistence(timeout: 5))
-        search.typeText("Hebrew")
-        element("ap.advisor.script.hebrew").click()
+        search.typeText(name)
+        element("ap.advisor.script." + id).click()
         element("ap.advisor.script.done").click()
+    }
+
+    func testHebrewSetupKeepsMediumThinkingWhenDocumentKindsAreUntouched() {
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestStandInKey", "Gemini"])
+        let sheet = app.sheets.firstMatch
+        let scroll = sheet.scrollViews.firstMatch
+        chooseSetupScript("Hebrew", id: "hebrew")
         app.advanceAdvisor(to: "hours")
         let budget = element("ap.advisor.budget")
         revealWizardControl(budget, in: scroll)
@@ -2029,15 +2034,164 @@ final class ProcessorUITests: XCTestCase {
         app.menuItems["Antigravity CLI"].click()
         element("ap.advisor.next").click()
 
-        let skip = element("ap.features.skip")
-        XCTAssertTrue(skip.waitForExistence(timeout: 8))
-        skip.click()
-        XCTAssertTrue(skip.waitForNonExistence(timeout: 5))
+        confirmMediumSetupFinish(using: "ap.features.skip")
         openSettings("Advanced")
         let model = app.settingsWindow.textFields["CLI model"]
         XCTAssertTrue(model.waitForExistence(timeout: 5))
         scrollUntilHittable(model, in: app.settingsWindow)
         XCTAssertEqual(model.value as? String, "gemini-4-hydrogen-medium")
+    }
+
+    func testSetupWizardOffersDirectGeminiMediumAsAManualPlan() {
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestStandInKey", "Gemini"])
+        chooseSetupScript("Hebrew", id: "hebrew")
+        app.advanceAdvisor(to: "measure")
+        let sheet = app.sheets.firstMatch
+        let scroll = sheet.scrollViews.firstMatch
+        let hands = element("ap.advisor.kind.handwritten")
+        revealWizardControl(hands, in: scroll)
+        hands.click()
+        app.advanceAdvisor(to: "hours")
+        let budget = element("ap.advisor.budget")
+        revealWizardControl(budget, in: scroll)
+        budget.click()
+        budget.typeKey("a", modifierFlags: .command)
+        budget.typeText("4")
+        app.advanceAdvisor(to: "summary")
+
+        let medium = sheet.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "ap.advisor.readingPlan.", "Medium thinking")).firstMatch
+        XCTAssertTrue(medium.waitForExistence(timeout: 5), "S-409: Review must offer a direct Medium plan")
+        XCTAssertFalse(medium.label.contains("Recommended"), medium.label)
+        XCTAssertFalse(medium.label.contains("Fastest"), medium.label)
+        XCTAssertFalse(medium.label.contains("Lowest cost"), medium.label)
+        XCTAssertTrue(medium.label.contains("Limits unverified"), medium.label)
+        XCTAssertTrue(medium.label.contains("Accuracy unmeasured"), medium.label)
+        revealWizardControl(medium, in: scroll)
+        attachScreenshot("setup-wizard-gemini-medium-review")
+        medium.click()
+        element("ap.advisor.next").click()
+        let selected = renderedText(of: element("ap.advisor.liveRecommendation"))
+        XCTAssertTrue(selected.contains("Medium thinking") && selected.contains("Low baseline"), selected)
+        element("ap.advisor.next").click()
+        confirmMediumSetupFinish(capture: "setup-wizard-gemini-medium-confirmation")
+        assertSavedGeminiMedium()
+    }
+
+    func testSetupWizardConfirmsMediumWithoutAnEstimateForScriptOnlyHebrew() {
+        checkMediumFallback(explicitHandwriting: false)
+    }
+
+    func testSetupWizardConfirmsMediumWithoutAnEstimateForHebrewHandwriting() {
+        checkMediumFallback(explicitHandwriting: true)
+    }
+
+    private func checkMediumFallback(explicitHandwriting: Bool) {
+        relaunch(extra: ["-APUITestFreshReader", "-APUITestStandInKey", "Gemini",
+                         "-selectedModelId_Gemini", "gemini-4-hydrogen"])
+        openSettings("APIs")
+        let settings = app.settingsWindow
+        let privacy = element("ap.settings.noTraining")
+        XCTAssertTrue(privacy.waitForExistence(timeout: 5), settings.debugDescription)
+        scrollUntilHittable(privacy, in: settings)
+        if checkboxValue(privacy) == 0 { privacy.click() }
+        XCTAssertEqual(checkboxValue(privacy), 1)
+        XCTAssertTrue(app.showSettingsPanel("General"))
+        element("ap.settings.setupQuestions").click()
+        chooseSetupScript("Hebrew", id: "hebrew")
+        let scroll = app.sheets.firstMatch.scrollViews.firstMatch
+        if explicitHandwriting {
+            app.advanceAdvisor(to: "measure")
+            let hands = element("ap.advisor.kind.handwritten")
+            revealWizardControl(hands, in: scroll)
+            hands.click()
+        }
+        app.showSetupRecommendations()
+        let api = element("ap.quickStart.choice.cloudAPI")
+        XCTAssertTrue(renderedText(of: api).contains("No matching estimate"))
+        revealWizardControl(api, in: scroll)
+        api.click()
+        element("ap.advisor.next").click()
+        let recommendation = element("ap.advisor.liveRecommendation")
+        XCTAssertTrue(renderedText(of: recommendation).contains("Time and cost unknown"))
+        element("ap.advisor.next").click()
+        confirmMediumSetupFinish(capture: explicitHandwriting ? nil : "setup-wizard-gemini-medium-fallback")
+        assertSavedGeminiMedium()
+    }
+
+    private func assertSavedGeminiMedium() {
+        openSettings("Advanced")
+        let thinking = element("ap.settings.thinking")
+        XCTAssertTrue(thinking.waitForExistence(timeout: 5))
+        XCTAssertEqual(renderedText(of: thinking), "Medium")
+    }
+
+    private func confirmMediumSetupFinish(using action: String = "ap.features.save", capture: String? = nil) {
+        let finish = element(action)
+        XCTAssertTrue(finish.waitForExistence(timeout: 8))
+        finish.click()
+        let saveAnyway = app.buttons["Save anyway"]
+        XCTAssertTrue(saveAnyway.waitForExistence(timeout: 5), "S-409: Finish must ask before saving Medium thinking")
+        XCTAssertTrue(mentioned("unmeasured time and cost"))
+        if let capture { attachScreenshot(capture) }
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(saveAnyway.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(finish.exists, "Cancel leaves the wizard open")
+        finish.click()
+        XCTAssertTrue(saveAnyway.waitForExistence(timeout: 5))
+        saveAnyway.click()
+        XCTAssertTrue(finish.waitForNonExistence(timeout: 5))
+    }
+
+    func testSetupWizardSavesHeliumForDanishFraktur() {
+        checkGeminiPrintSubscriptionRoute(fraktur: true)
+    }
+
+    func testSetupWizardSavesHydrogenForModernGermanPrint() {
+        checkGeminiPrintSubscriptionRoute(fraktur: false)
+    }
+
+    private func checkGeminiPrintSubscriptionRoute(fraktur: Bool) {
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader"])
+        let sheet = app.sheets.firstMatch
+        let scroll = sheet.scrollViews.firstMatch
+        if fraktur {
+            chooseSetupLanguage("Danish", code: "da")
+            chooseSetupScript("Fraktur", id: "fraktur")
+        } else {
+            chooseSetupLanguage("German", code: "de")
+            for (label, year) in [("Start year", "1970"), ("End year", "1990")] {
+                let field = sheet.textFields[label]
+                revealWizardControl(field, in: scroll)
+                field.click()
+                field.typeText(year)
+            }
+        }
+        app.advanceAdvisor(to: "measure")
+        let printed = element("ap.advisor.kind.printed")
+        revealWizardControl(printed, in: scroll)
+        printed.click()
+        app.showSetupRecommendations()
+        let subscription = element("ap.quickStart.choice.subscription")
+        revealWizardControl(subscription, in: scroll)
+        subscription.click()
+        element("ap.advisor.next").click()
+        let picker = sheet.popUpButtons["ap.quickStart.subscription"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 5))
+        revealWizardControl(picker, in: scroll)
+        picker.click()
+        app.menuItems["Antigravity CLI"].click()
+        element("ap.advisor.next").click()
+        let finish = element("ap.features.skip")
+        XCTAssertTrue(finish.waitForExistence(timeout: 8))
+        finish.click()
+        XCTAssertTrue(finish.waitForNonExistence(timeout: 5))
+        openSettings("Advanced")
+        let model = app.settingsWindow.textFields["CLI model"]
+        XCTAssertTrue(model.waitForExistence(timeout: 5))
+        scrollUntilHittable(model, in: app.settingsWindow)
+        attachScreenshot(fraktur ? "setup-wizard-danish-fraktur" : "setup-wizard-modern-german-print")
+        XCTAssertEqual(model.value as? String, fraktur ? "gemini-helium-low" : "gemini-4-hydrogen-low")
     }
 
     func testEnglishSetupReviewStaysQuiet() {

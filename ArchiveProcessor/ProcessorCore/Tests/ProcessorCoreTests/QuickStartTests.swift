@@ -9,6 +9,14 @@ final class QuickStartTests: XCTestCase {
                        vertical: vertical, nonLatin: nonLatin, scripts: scripts)
     }
 
+    func testGeminiSubscriptionDistinguishesExplicitFrakturFromGermanLanguage() {
+        let printOnly: [String: Double] = ["printed": 100]
+        XCTAssertEqual(writing(["da"], fraktur: true).geminiSubscriptionRoute(mix: printOnly), .helium)
+        XCTAssertEqual(writing(fraktur: true).geminiSubscriptionRoute(mix: printOnly), .helium)
+        XCTAssertEqual(writing(["de"], year: 1980).geminiSubscriptionRoute(mix: printOnly), .hydrogen)
+        XCTAssertEqual(writing(["en"], year: 1650).geminiSubscriptionRoute(mix: printOnly), .hydrogen)
+    }
+
     func testGeminiSubscriptionPreferenceEraAndEffortRouting() {
         // No single fixed Gemini default (W52.proc-gemini-helium-no-default-routing, re-audited in
         // W46.p26-gemini-routing-latency-and-effort): Best Measured routes modern Latin typewritten/mixed,

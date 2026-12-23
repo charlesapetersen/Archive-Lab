@@ -149,20 +149,24 @@ struct AdvisorReadingPlans: View {
     let select: (SetupReader.Suggestion) -> Void
 
     var body: some View {
-        let ordered = options.sorted {
+        let verified = options.filter(\.withinLimits).sorted {
             ($0.candidate.hours, -($0.accuracy ?? -.infinity), $0.candidate.usd, $0.planID)
                 < ($1.candidate.hours, -($1.accuracy ?? -.infinity), $1.candidate.usd, $1.planID)
         }
-        let best = ordered.filter { $0.accuracy != nil }
+        let ordered = verified + options.filter { !$0.withinLimits }
+        let best = verified.filter { $0.accuracy != nil }
             .max { ($0.accuracy ?? -.infinity) < ($1.accuracy ?? -.infinity) }?.planID
-        let lowest = ordered.min { $0.candidate.usd < $1.candidate.usd }?.planID
+        let lowest: String? = verified.min { $0.candidate.usd < $1.candidate.usd }
+            .flatMap { cheapest in
+                verified.contains { $0.candidate.usd > cheapest.candidate.usd } ? cheapest.planID : nil
+            }
         VStack(alignment: .leading, spacing: 8) {
             Text("Reading plans").font(.headline).accessibilityAddTraits(.isHeader)
             if missingRouteTable {
                 Text("The measured figures are missing from this build. Choose a reader below, or go back to adjust your settings.")
                     .font(.callout)
                     .accessibilityIdentifier("ap.advisor.missingRouteTable")
-            } else if ordered.isEmpty {
+            } else if verified.isEmpty {
                 Text("No measured reading plan fits your limits. Go back to change them, or choose a reader below.")
                     .font(.callout)
             }
@@ -177,7 +181,8 @@ struct AdvisorReadingPlans: View {
             }
             ForEach(ordered, id: \.planID) { option in
                 let chosen = option.planID == selected
-                let title = label(for: option, fastest: ordered.first?.planID, best: best, lowest: lowest)
+                let title = label(for: option, fastest: verified.count > 1 ? verified.first?.planID : nil,
+                                  best: verified.count > 1 ? best : nil, lowest: lowest)
                 Button {
                     select(option)
                 } label: {
@@ -211,16 +216,13 @@ struct AdvisorReadingPlans: View {
     }
 
     private func label(for option: SetupReader.Suggestion, fastest: String?, best: String?, lowest: String?) -> String {
+        if !option.withinLimits { return "Limits unverified" }
         let id = option.planID
         var labels: [String] = []
         if id == recommended { labels.append("Recommended") }
-        if options.count > 1 {
-            if id == fastest { labels.append("Fastest") }
-            if id == best { labels.append("Highest measured accuracy") }
-            if id == lowest, options.contains(where: { $0.candidate.usd > option.candidate.usd }) {
-                labels.append("Lowest cost")
-            }
-        }
+        if id == fastest { labels.append("Fastest") }
+        if id == best { labels.append("Highest measured accuracy") }
+        if id == lowest { labels.append("Lowest cost") }
         if labels.isEmpty {
             return option.accuracy == nil ? "Time and cost estimate" : "Speed and accuracy trade-off"
         }

@@ -42,6 +42,7 @@ struct SettingsAdvisorSheet: View {
         let skipFeatures: Bool
         let estimate: SetupReader.Suggestion?
         let download: LocalAIDownload
+        let reader: SetupReader
     }
     @State private var sampleByPercent = false
     @State private var samplePageCount = String(KindMeasurement.sampleLimit)
@@ -52,8 +53,10 @@ struct SettingsAdvisorSheet: View {
     @State private var featuresEdited = false
     private struct OverLimitConfirmation {
         let skipFeatures: Bool
-        let estimate: SetupReader.Suggestion
+        let estimate: SetupReader.Suggestion?
         let download: LocalAIDownload?
+        let reader: SetupReader
+        let message: String
     }
     @State private var pendingOverLimitFinish: OverLimitConfirmation?
     @State private var inventory: MacInventory?
@@ -341,18 +344,18 @@ struct SettingsAdvisorSheet: View {
             Button("Save anyway") {
                 pendingOverLimitFinish = nil
                 finish(skipFeatures: pending.skipFeatures, estimate: pending.estimate,
-                       download: pending.download, allowOverLimit: true)
+                       download: pending.download, confirmedReader: pending.reader)
             }
             Button("Cancel", role: .cancel) { pendingOverLimitFinish = nil }
         } message: { pending in
-            Text(SetupReader.overLimitConfirmationMessage(for: pending.estimate) ?? "")
+            Text(pending.message)
         }
         .sheet(isPresented: Binding(get: { pendingNCDownloadFinish != nil }, set: { if !$0 { pendingNCDownloadFinish = nil } })) {
             if let pending = pendingNCDownloadFinish {
                 NonCommercialLicenseSheet(models: pending.download.nonCommercialModels, summary: pending.download.summary) {
                     pendingNCDownloadFinish = nil
                     finish(skipFeatures: pending.skipFeatures, estimate: pending.estimate,
-                           download: pending.download, allowOverLimit: true, allowNonCommercial: true)
+                           download: pending.download, confirmedReader: pending.reader, allowNonCommercial: true)
                 } onCancel: {
                     pendingNCDownloadFinish = nil
                 }
@@ -1130,8 +1133,27 @@ struct SettingsAdvisorSheet: View {
         draft.choices[stage] = routeID.map(SettingsAdvisor.Choice.route) ?? .appPick
     }
 
+    private func readerForFinish(estimate: SetupReader.Suggestion?) -> SetupReader {
+        var appliedReader = reader
+        if let estimate {
+            appliedReader.suggestedModelID = estimate.modelID
+            appliedReader.suggestedThinkingLevel = estimate.thinkingLevel
+        } else if reader.choice == .cloudAPI && reader.provider == .gemini {
+            let modelID = reader.suggestedModelID ?? modelStore.model(for: .gemini).id
+            appliedReader.suggestedModelID = modelID
+            appliedReader.suggestedThinkingLevel = nil
+            if LLMProvider.gemini.models.first(where: { $0.id == modelID })?.supportsThinking == true {
+                let resolver = SettingsAdvisor.resolver(base, target: target, draft: draft)
+                let answers = resolver.answers(pages: draft.pages)
+                appliedReader.suggestedThinkingLevel = SetupReader.geminiThinkingLevel(
+                    profile: draft.answers.writingProfile, answers: answers)
+            }
+        }
+        return appliedReader
+    }
+
     private func finish(skipFeatures: Bool, estimate: SetupReader.Suggestion?, download: LocalAIDownload?,
-                        allowOverLimit: Bool = false, allowNonCommercial: Bool = false) {
+                        confirmedReader: SetupReader? = nil, allowNonCommercial: Bool = false) {
         let local = estimate?.local
         if localOnly && (reader.choice == .cloudAPI || reader.choice == .subscription) {
             problem = "Keep pages on this Mac is on. Go back and choose a reader that runs here."
@@ -1154,35 +1176,21 @@ struct SettingsAdvisorSheet: View {
             problem = "Dates, Tags and naming need an AI model. Turn them off to use Apple Vision, or go back to choose local AI, a subscription or an API reader."
             return
         }
-        if !allowOverLimit, let estimate, SetupReader.overLimitConfirmationMessage(for: estimate) != nil {
-            pendingOverLimitFinish = OverLimitConfirmation(skipFeatures: skipFeatures, estimate: estimate, download: download)
+        let appliedReader = confirmedReader ?? readerForFinish(estimate: estimate)
+        if confirmedReader == nil, let message = SetupReader.overLimitConfirmationMessage(for: estimate, fallback: appliedReader) {
+            pendingOverLimitFinish = OverLimitConfirmation(skipFeatures: skipFeatures, estimate: estimate,
+                                                          download: download, reader: appliedReader, message: message)
             return
         }
         if !allowNonCommercial, let download, !download.nonCommercialModels.isEmpty {
-            pendingNCDownloadFinish = PendingNCDownloadFinish(skipFeatures: skipFeatures, estimate: estimate, download: download)
+            pendingNCDownloadFinish = PendingNCDownloadFinish(skipFeatures: skipFeatures, estimate: estimate,
+                                                              download: download, reader: appliedReader)
             return
         }
         func save() -> String? {
             let out = SettingsAdvisor.save(draft, to: target, store: store, doc: doc, choices: true)
             doc = out.doc
             guard out.ok else { return out.problem ?? "Setup could not be saved." }
-            var appliedReader = reader
-            if let estimate {
-                appliedReader.suggestedModelID = estimate.modelID
-                appliedReader.suggestedThinkingLevel = estimate.thinkingLevel
-            } else if appliedReader.choice == .cloudAPI, appliedReader.provider == .gemini {
-                let modelID = appliedReader.suggestedModelID ?? ModelSelectionStore.shared.model(for: .gemini).id
-                let supportsThinking = LLMProvider.gemini.models.first { $0.id == modelID }?.supportsThinking == true
-                if supportsThinking {
-                    let effort = draft.answers.writingProfile.geminiEffort(
-                        preference: draft.answers.preference.geminiRoutingPreference,
-                        mix: draft.answers.documentKindShares, strata: draft.answers.mixAndStrata().strata
-                    )
-                    appliedReader.suggestedThinkingLevel = effort == .medium ? .medium : .low
-                } else {
-                    appliedReader.suggestedThinkingLevel = nil
-                }
-            }
             appliedReader.apply(
                 local: local,
                 features: skipFeatures ? nil : features,

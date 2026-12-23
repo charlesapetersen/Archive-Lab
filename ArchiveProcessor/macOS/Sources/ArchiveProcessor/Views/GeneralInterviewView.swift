@@ -22,12 +22,25 @@ struct SetupReader {
 
     /// Warning shown before Finish saves a reader that exceeds the user's stated limits (S-317),
     /// or uses unmeasured Medium thinking effort whose runtime and cost cannot be verified against limits.
-    static func overLimitConfirmationMessage(for estimate: Suggestion?) -> String? {
+    static func overLimitConfirmationMessage(for estimate: Suggestion?, fallback: SetupReader? = nil) -> String? {
+        if estimate == nil, let fallback, fallback.choice == .cloudAPI, fallback.provider == .gemini,
+           fallback.suggestedThinkingLevel == .medium {
+            let name = fallback.provider.models.first { $0.id == fallback.suggestedModelID }?.displayName
+                ?? fallback.provider.rawValue
+            return "“\(name)” has unmeasured time and cost at Medium thinking effort, so Setup cannot verify your limits. Save this setup anyway, or cancel to adjust your limits or reader."
+        }
         guard let estimate, !estimate.withinLimits else { return nil }
         if estimate.thinkingLevel == .medium {
             return "“\(estimate.name)” has unmeasured time and cost at Medium thinking effort (\(estimate.figures)), so it cannot be verified against your limits. Save this setup anyway, or cancel to adjust your limits or reader."
         }
         return "“\(estimate.name)” is outside your limits (\(estimate.figures)). Save this setup anyway, or cancel to adjust your limits or reader."
+    }
+
+    static func geminiThinkingLevel(profile: WritingProfile, answers: SettingsAnswers) -> ThinkingLevel {
+        let effort = profile.geminiEffort(preference: answers.preference.geminiRoutingPreference,
+                                         mix: answers.geminiRoutingMix, strata: answers.strata,
+                                         hasRegisters: answers.hasRegisters)
+        return effort == .medium ? .medium : .low
     }
 
     /// Persist the Limits-step local model space answer regardless of which reader is finished (S-330).
@@ -53,9 +66,8 @@ struct SetupReader {
             step: AdvisorWizard.Step,
             suggest: (_ mode: QuickStartChoice?, _ tool: LocalAgentTool?, _ provider: LLMProvider?, _ selectedPlanID: String?) -> Suggestion?
         ) -> ReviewState {
-            let frontier = options.filter(\.withinLimits)
-            let automatic = frontier.first
-            var result = ReviewState(automatic: automatic, frontier: step == .review ? frontier : [])
+            let automatic = options.first(where: \.withinLimits)
+            var result = ReviewState(automatic: automatic)
             if let mode = reader.choice, step.rawValue >= AdvisorWizard.Step.review.rawValue {
                 if mode == .subscription && step.rawValue >= AdvisorWizard.Step.connection.rawValue {
                     if !reader.unsupportedSubscription { result.selected = suggest(mode, reader.tool, nil, nil) }
@@ -66,10 +78,13 @@ struct SetupReader {
                 result.selected = automatic
             }
             if step == .review {
+                result.frontier = options.filter {
+                    $0.withinLimits || ($0.mode == .cloudAPI && $0.thinkingLevel == .medium && $0.lowEffortFitsLimits)
+                }
                 for mode in QuickStartChoice.allCases {
                     if let selected = result.selected, selected.mode == mode {
                         result.cards[mode] = selected
-                    } else if let frontierMatch = frontier.first(where: { $0.mode == mode }) {
+                    } else if let frontierMatch = result.frontier.first(where: { $0.withinLimits && $0.mode == mode }) {
                         result.cards[mode] = frontierMatch
                     } else {
                         result.cards[mode] = suggest(mode, nil, nil, nil)
@@ -90,6 +105,7 @@ struct SetupReader {
         var modelID: String?
         var thinkingLevel: ThinkingLevel? = nil
         let withinLimits: Bool
+        var lowEffortFitsLimits = false
         let weeklyPercent: Double?
         var subscriptionName: String?
         var roughWeeklyUse = false
@@ -306,10 +322,7 @@ struct SetupReader {
             if mode == .cloudAPI,
                let direct, provider?.models.first(where: { $0.id == direct })?.supportsThinking == true {
                 if provider == .gemini {
-                    let effort = profile.geminiEffort(preference: answers.preference.geminiRoutingPreference,
-                                                      mix: answers.geminiRoutingMix, strata: answers.strata,
-                                                      hasRegisters: answers.hasRegisters)
-                    thinkingLevel = effort == .medium ? .medium : .low
+                    thinkingLevel = geminiThinkingLevel(profile: profile, answers: answers)
                 } else {
                     thinkingLevel = .low
                 }
@@ -371,11 +384,13 @@ struct SetupReader {
                 if reader.mode == .fastFree { return LLMModel.appleVisionModels[0].id }
                 return reader.local?.rawValue ?? reader.modelID
             }
-            let withinLimits = template.thinkingLevel == .medium ? false : plan.fits(state)
+            let fits = plan.fits(state)
+            let medium = template.thinkingLevel == .medium
             return Suggestion(mode: template.mode, candidate: candidate, accuracy: plan.accuracy,
                               pages: answers.pages, local: template.local,
                               provider: template.provider, modelID: template.modelID,
-                              thinkingLevel: template.thinkingLevel, withinLimits: withinLimits,
+                              thinkingLevel: template.thinkingLevel, withinLimits: fits && !medium,
+                              lowEffortFitsLimits: fits && medium,
                               weeklyPercent: 0, plan: plan, readers: readers)
         }
         // Medium plans carry Low-effort speed and cost baselines only, so they cannot be verified within limits.
@@ -383,25 +398,27 @@ struct SetupReader {
         let frontier = SettingsSolver.readingFrontier(feasible)
         // Surface the strongest Gemini quality option (by Low baseline) for manual selection under Best Measured
         // without marking it within limits or letting it displace a verified-within-limits preferred plan.
-        let geminiPlans = plans.filter { byID[$0.fallback.id]?.provider == .gemini && $0.fits(state) }
-        let geminiQuality = input.preference == .bestMeasured && geminiPlans.contains { $0.lowEffortBaseline != nil }
+        let geminiPlans = plans.filter {
+            byID[$0.fallback.id]?.provider == .gemini && $0.lowEffortBaseline != nil && $0.fits(state)
+        }
+        let geminiQuality = input.preference == .bestMeasured
             ? SettingsSolver.readingFrontier(geminiPlans, compareGeminiBaselines: true).first
             : nil
         let preferred = SettingsSolver.preferredReadingPlan(frontier, preference: input.preference)
         let balanced = SettingsSolver.preferredReadingPlan(frontier, preference: .lessTime)
         let cheapest = SettingsSolver.preferredReadingPlan(frontier, preference: .lowerCost)
         let fastest = frontier.min { ($0.hours, -$0.accuracyForRanking, $0.usd) < ($1.hours, -$1.accuracyForRanking, $1.usd) }
-        if frontier.isEmpty {
-            if let selectedPlanID, let selected = plans.first(where: { $0.id == selectedPlanID }),
-               let estimate = suggestion(selected) { return [estimate] }
-            let over = requested == .higherAccuracyMac && input.preference == .bestMeasured
+        let selected = selectedPlanID.flatMap { id in plans.first { $0.id == id } }
+        let fallback: SettingsSolver.ReadingPlan?
+        if frontier.isEmpty && selected == nil {
+            fallback = requested == .higherAccuracyMac && input.preference == .bestMeasured
                 ? SettingsSolver.readingFrontier(plans).first
                 : plans.min { ($0.usd, $0.hours, -$0.accuracyForRanking) < ($1.usd, $1.hours, -$1.accuracyForRanking) }
-            return over.flatMap(suggestion).map { [$0] } ?? []
+        } else {
+            fallback = nil
         }
         var displayed: Set<String> = []
-        let selected = selectedPlanID.flatMap { id in plans.first { $0.id == id } }
-        return [preferred, fastest, balanced, frontier.first, cheapest, geminiQuality, selected].compactMap { point in
+        return [preferred, fastest, balanced, frontier.first, cheapest, fallback, geminiQuality, selected].compactMap { point in
             guard let point, displayed.insert(point.id).inserted else { return nil }
             return suggestion(point)
         }
