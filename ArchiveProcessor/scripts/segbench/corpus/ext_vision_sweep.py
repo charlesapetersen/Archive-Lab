@@ -470,6 +470,7 @@ def card(out: dict) -> str:
         lines.append(f'| {sid}{note} | {out["gt_tier"][sid]} | {r["pages"]} ({r["with_text"]}) | {pct(r["nes"])} | '
                      f'{pct(r["word_f1"])} | {other} | {delta} |')
     name = Path(out['report']).stem
+    sweep = any(r['stratum'] == 'N7' for r in rows)  # the N7 stall and page check belong to that run only
     lines += [
         '', f'[Aggregate scores, settings and comparator files]({name}.json). '
         '[Runner](../../scripts/segbench/corpus/ext_vision_sweep.py).', '',
@@ -484,12 +485,13 @@ def card(out: dict) -> str:
         'a pair is shown only where the cached receipts reproduce the published mean.',
         '- **Noise.** Vision ran once. Intervals resample paired pages 10,000 times (seed 52) within a stratum; '
         'they are not corrected for the number of strata compared.',
-        '- **Speed.** Not measured. The run shared the Mac with other work and stalled at least once; the '
-        'per-stratum wall times in the JSON are not reader speed.',
+        '- **Speed.** Not measured. The run shared the Mac with other work' + (' and stalled at least once' if sweep else '')
+        + '; the per-stratum wall times in the JSON are not reader speed.',
         '- **Scope.** Whole-page text only. A low score can reflect reading order or transcription convention '
-        'as well as character recognition. On vertical East Asian print, a near-zero score can be a layout failure: '
-        'one N7 page was checked, correct input, and Vision returned scattered fragments. '
-        'No layout or per-language breakdown within a stratum.', '',
+        'as well as character recognition. '
+        + ('On vertical East Asian print, a near-zero score can be a layout failure: one N7 page was checked, '
+           'correct input, and Vision returned scattered fragments. ' if sweep else '')
+        + 'No layout or per-language breakdown within a stratum.', '',
     ]
     return '\n'.join(lines)
 
