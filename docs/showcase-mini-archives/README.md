@@ -29,5 +29,8 @@ the reading paths work offline. Zotero is optional.
 The [vertical reading order exercise](vertical-reading-order.md) uses the five Thousand Character
 Classic scans to show how a tool can copy every character and still scramble the passage.
 
+The [newspaper tally exercise](newspaper-tally-rows.md) uses two *El Fronterizo* front pages
+to check whether copied vote totals stay with the right candidate as the printed order changes.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
