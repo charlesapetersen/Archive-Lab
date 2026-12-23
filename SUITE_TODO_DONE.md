@@ -25565,3 +25565,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · W52.bench-lang-script-expand slice · Recovered and scored 108 PaddleOCR-VL-1.6 replies across four frozen extension strata in mc120. Verified both private input copies. [Measurement card](ArchiveProcessor/segbench-results/bench-corpus/ext-mc120-paddle-r100-20261223.md).
 
 - 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) verified two Old Syriac photo–edition pairs and one additional plate locator. The complete photographic count and Unicode extraction need verification before library intake or a freeze. Yoruba remains next. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-edessa.md). $0.
+
+- 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) pinned the RuneS edition and font, audited 723 records with facsimile locators, and screened two ALMEDA Yoruba catalogues. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-runesdb.md).
+  <!-- /W52.bench-expand-strata-ancient-runesdb -->
