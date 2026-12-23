@@ -25575,3 +25575,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-africa (standing, stays open) froze nothing: the Mende Kikakui notebook transcription at Yale is partial and unreviewed, and single searches found no paired source for Garay, Oshiwambo, or Lozi, Ndebele, Fante and Chichewa print. [Screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-mende-garay.md)
   <!-- /W52.bench-expand-strata-africa-mende-garay -->
+- 2026-12-23 — **W52.bench-expand-local** slice (standing). Scored Apple Vision on 96 frozen pages across L112–L116, with text on all 96. Matched cached PaddleOCR on all 22 L112 pages and reproduced the scores offline. [Measurement card](ArchiveProcessor/segbench-results/bench-corpus/ext-vision-l112-l116-20261223.md) · [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-expand-local-vision-l112-l116.md).
+  <!-- /W52.bench-expand-local-vision-l112-l116-20261223 -->
