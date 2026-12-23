@@ -25784,3 +25784,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - [x] **W50.beta2-proc-dogfood-next-ready — Notify owner when Archive Processor is ready for the next dogfooding round [XS · owner]** · §Closed Beta operations and the 1.1 fold-in — W50.beta · CLOSED 2026-12-23 (this commit)
   All five checks it waited for are done. Owner, 2026-12-23 (decisions pass): "Build at 9pm tonight". The work is `W50.beta2-proc-r7-combined-app-check` and `W50.beta2-proc-dogfood-build-r7`.
   <!-- /W50.beta2-proc-dogfood-next-ready -->
+
+- 2026-12-23 · W52.bench-expand-depth (standing slice) · Staged twelve pin-verified scans of a Dutch diary from 1831. The overlap audit and freeze are pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l134-declercq.md)
