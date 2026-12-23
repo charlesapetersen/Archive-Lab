@@ -43132,6 +43132,14 @@
     "pages": 15
    },
    {
+    "stratum": "L111",
+    "language": "Menominee and English",
+    "script": "Latn",
+    "era": "1910",
+    "kind": "linguistic field notes and texts",
+    "pages": 34
+   },
+   {
     "stratum": "L12",
     "language": "Spanish (19th-century Colombian)",
     "script": "Latn",
@@ -44924,6 +44932,14 @@
     "pages": 1
    },
    {
+    "stratum": "N138",
+    "language": "Latvian",
+    "script": "Latn",
+    "era": "1922\u20131925",
+    "kind": "Interwar Latvian cursive in presidential order books",
+    "pages": 24
+   },
+   {
     "stratum": "N139",
     "language": "Malay (Jawi)",
     "script": "Arab",
@@ -44938,6 +44954,70 @@
     "era": "1837\u20131839",
     "kind": "Manuscript handwriting",
     "pages": 40
+   },
+   {
+    "stratum": "N140",
+    "language": "Old Georgian",
+    "script": "Geor",
+    "era": "400\u2013450 CE",
+    "kind": "Old Georgian Asomtavruli stone inscription",
+    "pages": 1
+   },
+   {
+    "stratum": "N140",
+    "language": "Old Georgian",
+    "script": "Geor",
+    "era": "400\u2013600 CE",
+    "kind": "Old Georgian Asomtavruli stone inscription",
+    "pages": 1
+   },
+   {
+    "stratum": "N140",
+    "language": "Old Georgian",
+    "script": "Geor",
+    "era": "600\u2013700 CE",
+    "kind": "Old Georgian Asomtavruli stone inscription",
+    "pages": 1
+   },
+   {
+    "stratum": "N140",
+    "language": "Old Georgian",
+    "script": "Geor",
+    "era": "600\u2013900 CE",
+    "kind": "Old Georgian Asomtavruli stone inscription",
+    "pages": 1
+   },
+   {
+    "stratum": "N140",
+    "language": "Old Georgian",
+    "script": "Geor",
+    "era": "800\u2013900 CE",
+    "kind": "Old Georgian Asomtavruli stone inscription",
+    "pages": 1
+   },
+   {
+    "stratum": "N140",
+    "language": "Old Georgian",
+    "script": "Geor",
+    "era": "900\u20131000 CE",
+    "kind": "Old Georgian Asomtavruli stone inscription",
+    "pages": 4
+   },
+   {
+    "stratum": "N140",
+    "language": "Old Georgian",
+    "script": "Geor",
+    "era": "980 CE",
+    "kind": "Old Georgian Asomtavruli stone inscription",
+    "pages": 1
+   },
+   {
+    "stratum": "N145",
+    "language": "Tibetan",
+    "script": "Tibt",
+    "era": "Mid-20th century (1952\u20131965 Tibetan movable-type newspaper)",
+    "kind": "Degraded microfilm newspaper (Tibetan movable type)",
+    "pages": 18
    },
    {
     "stratum": "N15",
@@ -60130,6 +60210,118 @@
     "report": "bench-corpus/ext-mc105-paddle-r100-20261223-l78-l79-l80-l82-l83-n117-l84-n119-l90.md"
    },
    {
+    "stratum": "L92",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.6646181769302257,
+    "word_f1": 0.42779641891322606,
+    "chars_read": 33102,
+    "truth_chars": 20680,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.5876200079395574,
+     0.7125287562013943
+    ],
+    "word_f1_ci95": [
+     0.3677022282647896,
+     0.4744378187444336
+    ],
+    "median_nes": 0.6945147679324895,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.6982834968088355,
+    "non_cap_word_f1": 0.4501680210606498,
+    "wall_seconds": 122.33,
+    "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "L93",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.45084931569964287,
+    "word_f1": 0.4302636356863799,
+    "chars_read": 62980,
+    "truth_chars": 9065,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.3216997491480296,
+     0.5731266170186811
+    ],
+    "word_f1_ci95": [
+     0.3078410866040416,
+     0.5473728059082115
+    ],
+    "median_nes": 0.581769436997319,
+    "cap_pages": 6,
+    "error_pages": 0,
+    "non_cap_nes": 0.6293323168464541,
+    "non_cap_word_f1": 0.595395049393965,
+    "wall_seconds": 102.79,
+    "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "L95",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.7070265539734389,
+    "word_f1": 0.4710951893546348,
+    "chars_read": 11603,
+    "truth_chars": 11746,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6531552924753091,
+     0.7582234483769749
+    ],
+    "word_f1_ci95": [
+     0.3927743964213498,
+     0.5449727024041889
+    ],
+    "median_nes": 0.7446300715990454,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7070265539734389,
+    "non_cap_word_f1": 0.4710951893546348,
+    "wall_seconds": 61.92,
+    "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "L96",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.9171678491210752,
+    "word_f1": 0.9209546098484644,
+    "chars_read": 72935,
+    "truth_chars": 59355,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8333847949959641,
+     0.9613437412510123
+    ],
+    "word_f1_ci95": [
+     0.8463562553801554,
+     0.9612478063749789
+    ],
+    "median_nes": 0.9604459782320148,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.9576314654349904,
+    "non_cap_word_f1": 0.9567076105113307,
+    "wall_seconds": 76.42,
+    "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
+   },
+   {
     "stratum": "N10",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -61386,6 +61578,202 @@
     "terms_found": 0,
     "terms": 0,
     "report": "bench-corpus/ext-mc107-paddle-r100-20261223-n115-l85-n118-l86-n116-l87-l88-l89-n120.md"
+   },
+   {
+    "stratum": "N122",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.44789326565447657,
+    "word_f1": 0.04939065763610407,
+    "chars_read": 41365,
+    "truth_chars": 18452,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.39204531641931256,
+     0.4939510644470928
+    ],
+    "word_f1_ci95": [
+     0.038506287064641924,
+     0.059869031085859455
+    ],
+    "median_nes": 0.4929775280898876,
+    "cap_pages": 3,
+    "error_pages": 0,
+    "non_cap_nes": 0.49452347148309267,
+    "non_cap_word_f1": 0.05487850848456008,
+    "wall_seconds": 129.28,
+    "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "N123",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 11,
+    "with_text": 11,
+    "nes": 0.04552807227434239,
+    "word_f1": 0.0,
+    "chars_read": 14734,
+    "truth_chars": 11111,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.022369376698100595,
+     0.07969349024057758
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.03870967741935483,
+    "cap_pages": 3,
+    "error_pages": 0,
+    "non_cap_nes": 0.037841432811686615,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 53.26,
+    "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "N125",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.6513750330197962,
+    "word_f1": 0.12363519800819571,
+    "chars_read": 1053,
+    "truth_chars": 1153,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.5835163157575489,
+     0.7144821305759973
+    ],
+    "word_f1_ci95": [
+     0.06988973586799674,
+     0.18500545335671192
+    ],
+    "median_nes": 0.676923076923077,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.6513750330197962,
+    "non_cap_word_f1": 0.12363519800819571,
+    "wall_seconds": 152.42,
+    "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "N126",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.033376108982483596,
+    "word_f1": 0.0,
+    "chars_read": 68035,
+    "truth_chars": 39911,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.017667220683819946,
+     0.050416963176856976
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.023159588529394814,
+    "cap_pages": 11,
+    "error_pages": 0,
+    "non_cap_nes": 0.0007372598741707752,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 208.0,
+    "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "N128",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.5629891360575877,
+    "word_f1": 0.2518541191713949,
+    "chars_read": 5270,
+    "truth_chars": 5189,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.4693357043366683,
+     0.645891695518156
+    ],
+    "word_f1_ci95": [
+     0.13363572836679719,
+     0.3696682071335466
+    ],
+    "median_nes": 0.5933147632311977,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.5629891360575877,
+    "non_cap_word_f1": 0.2518541191713949,
+    "wall_seconds": 71.9,
+    "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "N129",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 16,
+    "with_text": 16,
+    "nes": 0.586941276738468,
+    "word_f1": 0.22925142425406894,
+    "chars_read": 6185,
+    "truth_chars": 5399,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.5480809509981096,
+     0.6238430061154726
+    ],
+    "word_f1_ci95": [
+     0.19602578195454265,
+     0.26050609986984014
+    ],
+    "median_nes": 0.5929752066115703,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.586941276738468,
+    "non_cap_word_f1": 0.22925142425406894,
+    "wall_seconds": 102.21,
+    "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
+   },
+   {
+    "stratum": "N131",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.003627246034399465,
+    "word_f1": 0.0,
+    "chars_read": 55889,
+    "truth_chars": 13455,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.00014450430154321604,
+     0.009877146361804683
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.0,
+    "cap_pages": 13,
+    "error_pages": 0,
+    "non_cap_nes": 0.0,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 169.55,
+    "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
    },
    {
     "stratum": "N14",
@@ -150164,7 +150552,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "oceania",
      "region_label": "Oceania",
      "era": "1750_1900",
@@ -150187,16 +150575,40 @@
      "x": 76.16,
      "y": 183.49,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 66.46,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 66.46,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 66.46,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 66.46,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Twenty complete handwritten Hawaiian royal chant (mele) pages (MS pp. 33\u201361, 26,848 chars) from G-Book 11 (Hawai\u02bbi State Archives MFL 42, 1855\u20131874), paired with the human-transcribed, four-vetter Mo\u02bbopono Hawai\u02bbinui\u0101kea edition (CONTENTdm p16093coll6/748). Tier 1 external-human-verified; inline ASCII search glosses stripped deterministically. Distinct from L14 (Fornander print) and L44 (Ali\u02bbi letters prose). Sealed holdout; publish_image=false.",
      "source_links": [
       {
@@ -150296,7 +150708,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "west_europe_americas",
      "region_label": "Western Europe & Americas",
      "era": "1900_present",
@@ -150320,16 +150732,40 @@
      "x": 503.78,
      "y": 93.92,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 45.08,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 45.08,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 45.08,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 45.08,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Tier 1.a de-hw-20c-suetterlin (ADV-FORMS, Zenodo 20682016, published 2026-06-15, CC BY-NC-ND 4.0, publish_image=false). 20 held-out forms (1 per template q001\u2013q045 from test split).",
      "source_links": [
       {
@@ -150561,7 +150997,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "east_asia",
      "region_label": "East Asia",
      "era": "1900_present",
@@ -150584,16 +151020,40 @@
      "x": 667.56,
      "y": 131.82,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 44.79,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 44.79,
+      "answered_pages": 30,
+      "refused_pages": 0,
+      "pages_scored": 30,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 44.79,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 44.79,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Thirty strictly clean manuscript folio sides from Jarring Prov. 24 (Yarkand, 1347/1928\u20131929; Lund University Library) paired with ATMO's CC BY-SA 4.0 diplomatic TEI P5 edition retrieved from Archive-It snapshot 20260916124811id_.",
      "source_links": [
       {
@@ -150789,7 +151249,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "west_europe_americas",
      "region_label": "Western Europe & Americas",
      "era": "0_1000",
@@ -150812,16 +151272,40 @@
      "x": 514.15,
      "y": 134.27,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 65.14,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 65.14,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 65.14,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 65.14,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Twenty visually verified Roman monumental Latin stone inscriptions from I.Sicily v1.0.1 (CC BY 4.0 EpiDoc TEI XML, source=#autopsy) paired with Oxford CSAD Cantaloupe IIIF v3 museum photographs (109 lines, 1,415 uppercase carved chars).",
      "source_links": [
       {
@@ -151049,7 +151533,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "mena",
      "region_label": "Middle East & North Africa",
      "era": "1000_1500",
@@ -151073,16 +151557,40 @@
      "x": 567.61,
      "y": 151.79,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 3.34,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 3.34,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 3.34,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 3.34,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Pre-modern Syriac Estrangelo manuscript (Syre) from Zenodo 18157525 (W52.bench-index-gap-fill). Routes to Category 6 under default Cat 6 > Cat 5 precedence, or Category 5 if Cat 5 > Cat 6.",
      "source_links": [
       {
@@ -151290,7 +151798,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1900_present",
@@ -151313,16 +151821,40 @@
      "x": 665.17,
      "y": 152.49,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 56.3,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 56.3,
+      "answered_pages": 10,
+      "refused_pages": 0,
+      "pages_scored": 10,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 56.3,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 56.3,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Category 2 (Degraded & Microfilm) candidate for I10 visual scoring. Purely manual transcription layer, twice vetted (W52.bench-index-gap-fill).",
      "source_links": [
       {
@@ -151382,7 +151914,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "himalayas_tibetan_plateau",
      "region_label": "Himalayas & Tibetan Plateau",
      "era": "1500_1750",
@@ -151405,16 +151937,40 @@
      "x": 708.24,
      "y": 158.22,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 4.55,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 4.55,
+      "answered_pages": 11,
+      "refused_pages": 0,
+      "pages_scored": 11,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 4.55,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 4.55,
+        "answered_pages": 11,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Eleven clean Kundeling Archives legal documents (1523\u20131877; CC BY 4.0) from DTAB (University of Bonn / CrossAsia IIIF), paired with Main Text Unicode Tibetan transcriptions. Distinct cursive archival genre and institution from N85 (BDRC Uchen) and N103 (1951\u20131965 Tibetan newspapers). Excluded 817424, 817436, and 817442 for heavy lacuna dots / untranscribed vertical Mongolian.",
      "source_links": [
       {
@@ -151518,7 +152074,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "west_europe_americas",
      "region_label": "Western Europe & Americas",
      "era": "1500_1750",
@@ -151542,16 +152098,40 @@
      "x": 512.32,
      "y": 133.08,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 58.69,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 58.69,
+      "answered_pages": 16,
+      "refused_pages": 0,
+      "pages_scored": 16,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 58.69,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 58.69,
+        "answered_pages": 16,
+        "refused_pages": 0,
+        "pages_scored": 16,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "16 clean, bracket-free folio sides (6,615 chars) from Luca Matranga's E Mbsuame e Kr\u00ebshter\u00eb (1592), BAV Barb. lat. 3454, filling the uncovered Tier 2 Albanian (sq, Latn) UN national-language slot. Tier 1 external-human-verified via Sciambra (1964) / TITUS. Sealed holdout; publish_image=false (Vatican Library watermark/copyright footer noted).",
      "source_links": [
       {
@@ -151707,7 +152287,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "himalayas_tibetan_plateau",
      "region_label": "Himalayas & Tibetan Plateau",
      "era": "1750_1900",
@@ -151730,16 +152310,40 @@
      "x": 694.93,
      "y": 164.07,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 0.36,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 0.36,
+      "answered_pages": 13,
+      "refused_pages": 0,
+      "pages_scored": 13,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 0.36,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 0.36,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "13 clean single-folio crops from NGMPP binary microfilm E 2730/28 (Documenta Nepalica ed. 18746, CC BY-SA 4.0 text; National Archives of Nepal facsimile copyright, publish_image: false). Distinct degraded/microfilm bound-booklet genre from N110 (clean single-sheet Documenta Nepalica royal orders and letters, 1775\u20131848). Visual spot-checks verified 2r, 2v, 8r, and 14r.",
      "source_links": [
       {
@@ -151763,7 +152367,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "west_europe_americas",
      "region_label": "Western Europe & Americas",
      "era": "1900_present",
@@ -151787,16 +152391,40 @@
      "x": 517.91,
      "y": 102.64,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 70.7,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 70.7,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 70.7,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 70.7,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Tier 1.a de-hw-lateinschrift-20c (arthur-schnitzler/schnitzler-briefe-data @ 052566cb, CC BY 4.0 TEI; third-party archival facsimiles, publish_image=false). 20 visually verified pure-Lateinschrift pages across 20 distinct writers.",
      "source_links": [
       {
@@ -152240,7 +152868,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "oceania",
      "region_label": "Oceania",
      "era": "1900_present",
@@ -152264,16 +152892,40 @@
      "x": 855.08,
      "y": 225.68,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 91.72,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 91.72,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 91.72,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 91.72,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "open_ready",
      "note": "First Micronesian (Chuukic) stratum. 20 clean Woleaian-led pages (pp. 3\u201325 excl. pp. 17, 20, 23). UH Press Humanities Open Book EPUB 2019 (CC BY-NC-SA 4.0) aligned to 1976 facsimile (pdf_page = print_page + 22).",
      "source_links": [
       {
@@ -154814,18 +155466,474 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "L111",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1910",
+     "script": "Latin",
+     "languages": "Menominee, English",
+     "kind": "Linguistic field notes and texts",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 34,
+     "countries": [
+      "US"
+     ],
+     "place": "Keshena, Wisconsin, United States",
+     "place_precision": "regional_anchor",
+     "place_basis": "Michelson collected the material among the Menominee in Wisconsin in 1910; the pin marks Keshena, on the Menominee Reservation.",
+     "lon": -88.63,
+     "lat": 44.88,
+     "x": 271.08,
+     "y": 112.52,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Truman Michelson's 1910 field notes and texts in Menominee, in a phonetic Latin orthography with English glosses, recorded in Wisconsin. Reference text is the Smithsonian Transcription Center volunteers' reviewed transcription. Pages with queried or editorial readings are skipped. Exposure cannot be excluded. Private use.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_a_04"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://transcription.si.edu/project/8324"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_a_05"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_a_06"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_a_08"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_a_09"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_a_10"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_a_12"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_01"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_03"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_07"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_08"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_09"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_10"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_11"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_12"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_14"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_17"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_19"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_20"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_21"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_22"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_23"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_b_28"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_c_05"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_c_06"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_c_08"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_c_10"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_d_01"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_d_x05"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_e_01"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_e_03"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_e_x07"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_e_x10"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ids.si.edu/ids/deliveryService?id=NMNH-2797_e_x14"
+      }
+     ],
+     "licences": [
+      "Smithsonian Transcription Center terms: personal, educational and non-commercial use. Private benchmark use; images and text not redistributed."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N138",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "central_eastern_europe",
+     "region_label": "Central & Eastern Europe",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1922\u20131925",
+     "script": "Latin",
+     "languages": "Latvian",
+     "kind": "Interwar handwritten administrative orders",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 24,
+     "countries": [
+      "LV"
+     ],
+     "place": "Riga, Latvia",
+     "place_precision": "regional_anchor",
+     "place_basis": "The National Library of Latvia catalogue identifies LVVA fonds 1303 inventory 1 unit 1 as the presidential order book dated 1922-11-07 through 1925-11-10.",
+     "lon": 24.10589,
+     "lat": 56.946,
+     "x": 532.77,
+     "y": 76.89,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "24 original order-book spreads. Tier 2 manual transcription, with independent human rereading undocumented.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dom.lndb.lv/data/obj/1056787"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/LatvijasNacionalaisArhivs/latvian-htr/blob/dfeb8e670fe1570b78f4a11647037ee9992c7ec8/README.md"
+      }
+     ],
+     "licences": [
+      "National Archives of Latvia, CC BY 4.0 to the extent it holds rights."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N145",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "himalayas_tibetan_plateau",
+     "region_label": "Himalayas & Tibetan Plateau",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1952\u20131965",
+     "script": "Tibetan (Uchen movable-type newspaper, microfilm)",
+     "languages": "Tibetan",
+     "kind": "Degraded microfilm newspaper (Tibetan movable type)",
+     "medium": "newspaper",
+     "medium_label": "Newspapers",
+     "pages": 18,
+     "countries": [
+      "CN"
+     ],
+     "place": "Xining, Qinghai (Qinghai Tibetan News)",
+     "place_precision": "provenance",
+     "place_basis": "Masthead title Qinghai Tibetan News, the provincial newspaper published in Xining.",
+     "lon": 101.77,
+     "lat": 36.62,
+     "x": 728.9,
+     "y": 137.21,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Eighteen microfilmed pages of Qinghai Tibetan News (mtsho sngon bod yig gsar 'gyur), Staatsbibliothek zu Berlin Zsn 128163 MR; high contrast and overexposed areas. Truth from Divergent Discourses (Zenodo 17802925, CC BY 4.0).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0508_QTN_1955_01_21_003_SB_Zsn128163MR0.jpg"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.17802925"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0787_QTN_1955_12_21_001_SB_Zsn128163MR0.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0794_QTN_1952_11_08_002_SB_Zsn128163MR0.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0800_QTN_1955_04_07_001_SB_Zsn128163MR0.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0802_QTN_1952_07_05_001_SB_Zsn128163MR0.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0806_QTN_1965_12_18_001_SB_Zsn128163MR.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0807_QTN_1965_12_18_002_SB_Zsn128163MR.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0809_QTN_1965_12_18_004_SB_Zsn128163MR.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0811_QTN_1965_12_04_002_SB_Zsn128163MR.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0812_QTN_1965_12_04_003_SB_Zsn128163MR.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0813_QTN_1965_12_04_004_SB_Zsn128163MR.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0821_QTN_1965_12_25_001_SB_Zsn128163MR.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0822_QTN_1965_12_25_002_SB_Zsn128163MR.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0823_QTN_1965_12_25_003_SB_Zsn128163MR.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0824_QTN_1965_12_25_004_SB_Zsn128163MR.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0825_QTN_1965_12_25_005_SB_Zsn128163MR.jpg"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0827_QTN_1965_12_29_001_SB_Zsn128163MR.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/17802925?page=0834_QTN_1959_12_26_001_SB_Zsn128163MR.jpg"
+      }
+     ],
+     "licences": [
+      "CC BY 4.0 \u2014 Franz Xaver Erhard (2025-12-03), Ground Truth Training Dataset for Tibetan Generic 0.1 HTR Model for Tibetan Newspapers, Divergent Discourses project (AHRC/DFG, University of Leipzig), Zenodo DOI 10.5281/zenodo.17802925."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N140",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "0_1000",
+     "era_label": "0\u20131000 CE (1st Millennium)",
+     "period_detail": "5th\u201310th centuries CE",
+     "script": "Georgian (Asomtavruli)",
+     "languages": "Old Georgian",
+     "kind": "Carved stone inscriptions",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 10,
+     "countries": [
+      "GE"
+     ],
+     "place": "Georgia",
+     "place_precision": "regional_anchor",
+     "place_basis": "Regional anchor for original findspots across Georgia.",
+     "lon": 43.8,
+     "lat": 42.0,
+     "x": 584.7,
+     "y": 121.1,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Ten photographed Asomtavruli building and memorial inscriptions paired with the scholarly EpiDoc edition. Letters-only scoring with expansions and restorations omitted.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://epigraphy.iliauni.edu.ge/inscriptions/ECG012.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://epigraphy.iliauni.edu.ge/inscriptions/ECG024.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://epigraphy.iliauni.edu.ge/inscriptions/ECG033.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://epigraphy.iliauni.edu.ge/inscriptions/ECG036.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://epigraphy.iliauni.edu.ge/inscriptions/ECG038.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://epigraphy.iliauni.edu.ge/inscriptions/ECG080.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://epigraphy.iliauni.edu.ge/inscriptions/ECG083.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://epigraphy.iliauni.edu.ge/inscriptions/ECG103.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://epigraphy.iliauni.edu.ge/inscriptions/ECG105.html"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://epigraphy.iliauni.edu.ge/inscriptions/ECG107.html"
+      }
+     ],
+     "licences": [
+      "EpiDoc CC BY-NC-SA 3.0. Source photography retained for private research."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 256,
-    "captured_pages": 8208,
+    "captured_strata": 260,
+    "captured_pages": 8294,
     "frozen_pages": 895,
-    "extension_pages": 7318,
-    "total_pages": 8213,
+    "extension_pages": 7404,
+    "total_pages": 8299,
     "local_ready": 64,
-    "open_ready": 22,
+    "open_ready": 23,
     "cloud_leads": 55,
-    "both_struggle": 62,
+    "both_struggle": 72,
     "awaiting_local": 3,
     "awaiting_cloud": 6
    }
@@ -154876,13 +155984,13 @@
     }
    },
    "totals": {
-    "live_strata": 253,
+    "live_strata": 257,
     "base_strata": 15,
-    "ext_strata": 238,
+    "ext_strata": 242,
     "gemini_scored": 163,
     "codex_sol_scored": 51,
     "claude_scored": 1,
-    "local_any_scored": 189
+    "local_any_scored": 200
    },
    "tier1": {
     "summary": {
@@ -154895,8 +156003,8 @@
      "1.b": {
       "total": 21,
       "complete": 0,
-      "covered_slots": 34,
-      "total_slots": 111
+      "covered_slots": 35,
+      "total_slots": 112
      }
     },
     "languages": [
@@ -155691,12 +156799,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 0,
+          "local_readers": 1,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": null,
-          "best_local_reader": null,
-          "verdict": "frozen_unscored"
+          "best_local_nes": 0.4508,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "verdict": "both_struggle"
          }
         ],
         "lead": "Tagebucharchiv / Transkribus public German 20c collections / Zenodo",
@@ -155720,12 +156828,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 0,
+          "local_readers": 1,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": null,
-          "best_local_reader": null,
-          "verdict": "frozen_unscored"
+          "best_local_nes": 0.707,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "verdict": "both_struggle"
          }
         ],
         "lead": "",
@@ -155738,7 +156846,7 @@
       "codex_sol_scored": 4,
       "claude_scored": 0,
       "cloud_scored": 9,
-      "local_scored": 10,
+      "local_scored": 12,
       "best_gemini_nes": 0.9868,
       "best_cloud_nes": 0.9868,
       "best_local_nes": 0.9881
@@ -161159,13 +162267,42 @@
        "Western Asia",
        "Europe"
       ],
-      "headroom_note": "Georgian is currently 0 strata!",
-      "material_strategy": "Open Tier 1.b gap: add one Mkhedruli printed book (19c\u201320c) and optionally one medieval Nuskhuri/Asomtavruli manuscript.",
-      "covered_slots": 0,
+      "headroom_note": "Asomtavruli stone frozen. Bookhands and Mkhedruli remain open.",
+      "material_strategy": "Keep Asomtavruli stone, medieval bookhands and later Mkhedruli print and handwriting in distinct slots.",
+      "covered_slots": 1,
       "open_slots": 5,
-      "total_slots": 5,
+      "total_slots": 6,
       "complete": false,
       "slots": [
+       {
+        "slot_id": "ka-epig-asomtavruli",
+        "title": "5c\u201310c Old Georgian Asomtavruli stone inscriptions",
+        "modality": "handwriting",
+        "format_note": "Carved stone inscriptions",
+        "script": "Geor",
+        "period": "400\u20131000 CE",
+        "status": "covered",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [
+         {
+          "stratum": "N140",
+          "origin": "ext",
+          "pages": 10,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
+        "lead": "Pinned scholarly epigraphic edition with linked photographs",
+        "notes": "Documentary building and memorial inscriptions in Asomtavruli."
+       },
        {
         "slot_id": "ka-type-mkhedruli",
         "title": "19c\u2013early 20c Georgian Mkhedruli printed book",
@@ -161237,8 +162374,8 @@
         "notes": "Dense multi-column Georgian press."
        }
       ],
-      "strata_count": 0,
-      "pages_total": 0,
+      "strata_count": 1,
+      "pages_total": 10,
       "gemini_scored": 0,
       "codex_sol_scored": 0,
       "claude_scored": 0,
@@ -162764,7 +163901,7 @@
       "codex_sol_scored": 4,
       "claude_scored": 0,
       "cloud_scored": 9,
-      "local_scored": 10,
+      "local_scored": 12,
       "best_cloud_nes": 0.9868,
       "best_local_nes": 0.9881
      },
@@ -163715,16 +164852,18 @@
       "script": "Latn",
       "region": "Europe",
       "strata": [
-       "N106"
+       "N106",
+       "N138"
       ],
       "lead": "",
       "priority": false,
       "live_strata": [
-       "N106"
+       "N106",
+       "N138"
       ],
       "covered": true,
-      "strata_count": 1,
-      "pages_total": 40,
+      "strata_count": 2,
+      "pages_total": 64,
       "gemini_scored": 0,
       "codex_sol_scored": 0,
       "claude_scored": 0,
@@ -163960,10 +165099,10 @@
       "codex_sol_scored": 0,
       "claude_scored": 0,
       "cloud_scored": 0,
-      "local_scored": 0,
+      "local_scored": 1,
       "best_gemini_nes": null,
       "best_cloud_nes": null,
-      "best_local_nes": null
+      "best_local_nes": 0.5869
      },
      {
       "id": "kk",
@@ -167032,6 +168171,26 @@
      "language_id": "el",
      "language_name": "Greek (Ancient / Byzantine / Modern)",
      "slot_id": "el-epig-stone"
+    },
+    "N138": {
+     "tier": "2",
+     "subgroup": "un_national",
+     "language_id": "lv",
+     "language_name": "Latvian",
+     "script": "Latn",
+     "region": "Europe",
+     "country": "Latvia",
+     "slot_id": "t2-un-lv-hw-interwar-administrative",
+     "modality": "handwriting"
+    },
+    "N140": {
+     "tier": "1.b",
+     "subgroup": "recommended_scholarly",
+     "language_id": "ka",
+     "language_name": "Georgian",
+     "script": "Geor",
+     "slot_id": "ka-epig-asomtavruli",
+     "modality": "handwriting"
     }
    }
   }
