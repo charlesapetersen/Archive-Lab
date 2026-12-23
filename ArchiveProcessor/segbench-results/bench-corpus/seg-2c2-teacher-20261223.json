@@ -1,0 +1,107 @@
+{
+  "item": "W52.colab-jan15-p2-surplus",
+  "sub_item": "2C-2",
+  "date": "2026-12-23",
+  "pack": "seg-2c2-teacher-20261217",
+  "model": "Qwen/Qwen3.6-27B-FP8",
+  "model_snapshot": "a56219b8202864dc6d3e565be5ff1eea01f54cb4",
+  "vllm_version": "0.31.0+cu129",
+  "compute": {
+    "route": "W49 Sherlock g4-fallback bundle (out-g4-fallback.tar)",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "slurm_jobs": [
+      {
+        "job_id": "56772611",
+        "node": "sh04-01n09",
+        "sent": 2129,
+        "ok": 2101,
+        "failed": 6,
+        "left": 1493,
+        "wall_s": 14204.6
+      },
+      {
+        "job_id": "56793740",
+        "node": "sh04-01n01",
+        "sent": 1493,
+        "ok": 1493,
+        "failed": 0,
+        "left": 0,
+        "wall_s": 1650.6,
+        "load_s": 270,
+        "run_s": 1660,
+        "rc": 0
+      }
+    ],
+    "colab_cu_spent_2c2": 0.0,
+    "colab_cu_spent_2c1_upper_bound": 15.32,
+    "colab_cu_total_upper_bound": 15.32,
+    "colab_cu_cap_total": 50.0
+  },
+  "verification": {
+    "source_tar": "/Users/cp1/.local/state/archive-autonomous/artifacts/corpus-phase2-20261220/out-g4-fallback.tar",
+    "source_tar_sha256_ok": true,
+    "expected_requests": 3600,
+    "received_requests": 3600,
+    "unique_cache_keys": 3600,
+    "unique_box_window_prompt_tuples": 3600,
+    "missing_requests": 0,
+    "extra_requests": 0,
+    "status_counts": {
+      "ok": 3594,
+      "failed": 6
+    },
+    "by_prompt_id": {
+      "c1": {"ok": 1797, "failed": 3},
+      "c3": {"ok": 1797, "failed": 3}
+    },
+    "finish_counts": {
+      "stop": 3600
+    },
+    "failed_reason": "ParseError: model returned boundaries for 5 of 6 pages in 6-page window",
+    "failed_cache_keys": [
+      "b420216bf1459df6833956fb6a753f5d6110fa151c76b25454e55e4e05c68a1c",
+      "54d018d4efba2d346bd2644957ee0a2f1fb89d6471b368f63a71faef3a77f729",
+      "828788afea85793c523d1040406b5af029024903e1114ffea655f862434c20db",
+      "70cb342333a76019d2c226e651cfa9ae1fb09dffee68bfaef6d9f04029b4aedb",
+      "7109428a88d3701911ae5b0872ca279a57b99e241c876f1825557ec7a09dfde6",
+      "1be42e3fd34450583bc85f720acccc47c3e666d64e61df70f938f242a59d1023"
+    ],
+    "answers_jsonl_sha256": "2c2addb630dc063063908d0439336e56c62f3a00072692578144aff6a4ead3a8",
+    "selected_jsonl_sha256": "99251d3caebfcc1acec0257a57c8d2b81a3892e9ef3d09bcf227a5ba7878ea63",
+    "quarantine_manifest_sha256": "295b3efe26f588897c0d231fddf2c576a277030c624da8cff321bb38a09bb279"
+  },
+  "quarantine": {
+    "quarantine_status": "NON_HOLDOUT_TRAIN_ONLY_VERIFIED",
+    "recipes_sha256": "2c9133cd5f33e30e8105f92c4121601950b7ba5d8297bade4fabf9fd5d94ec15",
+    "w47_selected_sha256": "ac1dac030c15e5119e004ead6734a33fcd24551e375d25de94bb6bacf2f05807",
+    "collections": 20,
+    "boxes": 21,
+    "selected_windows": 1800,
+    "holdout_collections_excluded": 21,
+    "holdout_windows_excluded": 2436,
+    "holdout_collection_overlap": 0,
+    "holdout_page_sha256_overlap": 0,
+    "eval_page_sha256_overlap": 0,
+    "w47_window_overlap": 0,
+    "ancestry_windows_with_overlapping_w47_pages": 1782,
+    "ancestry_windows_with_empty_page_sha256s": 0
+  },
+  "archive": {
+    "zone_home": "/Users/cp1/Models/archive-suite/seg-2c2-teacher-20261217",
+    "zone_archive_test": "/Volumes/Archive Test/ModelArchive-202612/2C-2",
+    "checksums_match": true,
+    "files": [
+      "answers.jsonl",
+      "summary-1797986236.json",
+      "summary-1798002497.json",
+      "colab-qwen3.6-27b-c3-metrics.json",
+      "colab-qwen3.6-27b-c3-vllm.log",
+      "quarantine_manifest.json",
+      "selected.jsonl",
+      "selection-summary.json",
+      "pack.json",
+      "pack-type.json",
+      "SHA256SUMS.txt"
+    ]
+  }
+}
