@@ -25556,3 +25556,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · **W52.bench-expand-strata-oceania-pacific** · Froze L121, 12 pages of 1965 Nukuoro journal print with inline English glosses and University of Auckland's manually keyed reference. Both private copies verified. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-l121-nukuoro.md).
 - 2026-12-23 · W52.bench-lang-script-expand slice · Scored 178 PaddleOCR-VL-1.6 reads across nine frozen extension strata in mc123. Verified both private input copies. [Measurement card](ArchiveProcessor/segbench-results/bench-corpus/ext-mc123-paddle-r100-20261223.md).
+
+- 2026-12-23 · W52.bench-expand-strata-americas-oceania (standing slice) verified Cree newspaper witness routes and screened Choctaw court and Northern Haida sources. Zero pages frozen. [Source screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-cree-choctaw-haida.md) · §Archive Processor
+  <!-- /W52.bench-expand-strata-americas-oceania-cree-choctaw-haida -->
