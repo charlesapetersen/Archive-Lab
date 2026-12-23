@@ -265,7 +265,7 @@
         "regions": [
           "Europe"
         ],
-        "material_strategy": "Modern Antiqua, typescripts, and Fraktur newspapers (L59) are covered; remaining gaps focus on 17c–18c Fraktur books and the full German paleographic arc (Late Medieval Bastarda, 16c–17c Kanzleischrift, 20c Sütterlin, and Lateinschrift).",
+        "material_strategy": "Ten of eleven German slots are covered. The remaining slot is 19c–20c German Lateinschrift correspondence.",
         "slots": [
           {
             "slot_id": "de-type-early-fraktur",
@@ -373,10 +373,12 @@
             "format_note": "manuscript codex",
             "script": "Latn",
             "period": "1350–1500",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L90"
+            ],
+            "status_hint": "covered",
             "lead": "e-codices / Handschriftencensus / Zenodo German HTR datasets",
-            "notes": "Distinct vernacular bookhand from the 1315 Königsfelden charter (L7)."
+            "notes": "L90 covers vernacular Bastarda codex pages, distinct from the 1315 Königsfelden charter (L7)."
           },
           {
             "slot_id": "de-hw-early-modern-kanzlei",
@@ -399,10 +401,12 @@
             "format_note": "letters & diaries",
             "script": "Latn",
             "period": "1915–1955",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L93"
+            ],
+            "status_hint": "covered",
             "lead": "Tagebucharchiv / Transkribus public German 20c collections / Zenodo",
-            "notes": "Distinct 20c school-taught Kurrent/Sütterlin hand widely encountered in Weimar/WWII archives."
+            "notes": "L93 covers 1930s questionnaire responses in Sütterlin and late Kurrent."
           },
           {
             "slot_id": "de-hw-lateinschrift-20c",
@@ -530,7 +534,7 @@
               "L71"
             ],
             "status_hint": "covered",
-            "lead": "HTR-United (CREMMA Medieval / Catmus) / Gallica + TEI editions",
+            "lead": "",
             "notes": "Core medieval French vernacular bookhand."
           },
           {
@@ -7018,6 +7022,30 @@
       "language_id": "ha",
       "language_name": "Hausa",
       "slot_id": "t2-top40-ha"
+    },
+    "L86": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-court-hand"
+    },
+    "L89": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-17c-18c-roundhand"
+    },
+    "L90": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-hw-late-medieval-bastarda"
+    },
+    "L93": {
+      "tier": "1.a",
+      "language_id": "de",
+      "language_name": "German",
+      "slot_id": "de-hw-20c-suetterlin"
     }
   },
   "updated_date": "2026-12-23"
