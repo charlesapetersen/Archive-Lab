@@ -1,0 +1,174 @@
+{
+  "stratum": "L87",
+  "draw_sha256": "",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1558,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00057-of-00101",
+      "valais",
+      "valais/fr_1880_AEV_3090_1880_Sion_Bramois_Campagne_001"
+    ]
+  ],
+  "text_identifier_hits": 4447,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "finlam",
+      "finlam/train_236"
+    ],
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00674850"
+    ],
+    [
+      "dev-00000-of-00003",
+      "medieval-lat",
+      "medieval-lat/btv1b10039103d_f42"
+    ],
+    [
+      "dev-00000-of-00003",
+      "berlioz",
+      "berlioz/donnees_Lettre05_05-02-1942_Lettre05_05-02-1842_ALTO_2"
+    ],
+    [
+      "dev-00000-of-00003",
+      "cremma-mss-16",
+      "cremma-mss-16/f196"
+    ],
+    [
+      "dev-00000-of-00003",
+      "medieval-it",
+      "medieval-it/btv1b52515037r_f29"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673470"
+    ],
+    [
+      "dev-00001-of-00003",
+      "fondue-chapbooks",
+      "fondue-chapbooks/Moreno_180_1"
+    ],
+    [
+      "dev-00001-of-00003",
+      "fondue-chapbooks",
+      "fondue-chapbooks/Moreno_180_4"
+    ],
+    [
+      "dev-00002-of-00003",
+      "spain",
+      "spain/bnf-esp-44_voragine_12r"
+    ],
+    [
+      "dev-00002-of-00003",
+      "spain",
+      "spain/bnf-esp-225_chansonnier_cat_ev"
+    ],
+    [
+      "dev-00002-of-00003",
+      "spain",
+      "spain/bnf-esp-44_voragine_11v"
+    ],
+    [
+      "dev-00002-of-00003",
+      "nomnaocr",
+      "nomnaocr/Pages_DVSKTT_ban_tuc_XIX_18a"
+    ],
+    [
+      "test-00000-of-00003",
+      "notarial",
+      "notarial/170025120000003,0130"
+    ],
+    [
+      "test-00000-of-00003",
+      "newseye-fre",
+      "newseye-fre/19160115_1-0001"
+    ],
+    [
+      "test-00000-of-00003",
+      "finlam",
+      "finlam/train_425"
+    ],
+    [
+      "test-00000-of-00003",
+      "lidi",
+      "lidi/PirroLigorio_Ja_III_3_058b"
+    ],
+    [
+      "test-00000-of-00003",
+      "liber",
+      "liber/024-Trevet Lisboa 2 486"
+    ],
+    [
+      "test-00000-of-00003",
+      "cremma-medieval-lat",
+      "cremma-medieval-lat/CCCC-MSS-236_2r"
+    ],
+    [
+      "test-00000-of-00003",
+      "lidi",
+      "lidi/PirroLigorio_Ja_III_3_005a"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 990,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 2,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 105300,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      433,
+      "ocrperu_l25_p05",
+      "borderline",
+      6,
+      113,
+      0.1596
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      722,
+      "ocrperu_l25_p01",
+      "borderline",
+      6,
+      106,
+      0.0868
+    ]
+  ],
+  "peak_rss_mb": 2904.09,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "ash_ninka_language_records": 0
+}

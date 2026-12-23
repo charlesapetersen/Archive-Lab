@@ -214,9 +214,10 @@
     "tables_pilot.py": "a352722e07b45186db6ce1539a30e43ba3aa71658af4f13cc64aa5c1711a8f92",
     "tables_scaleup.py": "750e70c8b9f26fdd96df3e9781dfa9a1f84a9430379f90ede253a16198f4b610",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "l87_ashaninka_ocr_peru.py": "3002bab9f9a4f7af6c70ac33a22141fe7a2c85d1102b0a4c0310145dd3bfd672"
   },
-  "readme_sha256": "354169b008b9bfad3c1c9b5e17b87457e5f89129a3f7741decdc205da6fa466d",
+  "readme_sha256": "0cf94caefaab78ad8ecf31beb3c5f6f99b6e5c76a3658d3679b09b255f3e0cda",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1887,6 +1888,15 @@
       "publisher_work": "https://arxiv.org/abs/2605.00977",
       "review_evidence": "All 20 held-out test_data/ cases (48,359 chars, 427 lines) across CP40 Common Pleas (4), JUST1 Eyre (8), and KB27 King's Bench (8), c. 1256-1423; hand-transcribed and cross-checked by specialist paleographers Elise Wang and Charlotte Whatley directly against AALT scans. Visual spot-checks on CP40-648m81a, JUST1-734m17da, KB27-645m22a, and KB27.342.DORSES.0414.thresk confirmed 1-to-1 line alignment. Full pinned CHURRO-DS cbeaba69 audit clean (0 metadata, passage, image-SHA, duplicate, or held-out perceptual hits).",
       "sha256": "9470f9982ecfdf794c20a5b484ba1da74ed96a13e3731d8803bb5e1237921591",
+      "url_field": "reference_url"
+    },
+    "L87": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "publisher": "Sánchez Carrera, Zariquiey & Oncevay (AmericasNLP 2024, iapucp/OCR-Peru), drawing on SIL Peru bilingual educational booklets (1964–1988).",
+      "publisher_work": "https://aclanthology.org/2024.americasnlp-1.11",
+      "review_evidence": "Manually annotated scanned pages from iapucp/OCR-Peru commit 5908db480ec23d689cfbcb9826bff0ef758d160c. Forty-five complete pages across 8 secular Asháninka booklets (L25, L22, L5, L27, L10, L37, L3, L9; 1964–1988; 37,845 chars; min 410 chars/page). Visual spot-checks verified 1-to-1 alignment on L22 p0 and L25 p0 preserving original orthography, diacritics, and line-break hyphens. Pinned CHURRO-DS audit (107 shards, 99,491 records, 105,300 held-out perceptual pairs) found 0 Asháninka records, 0 passage, 0 exact-image, 0 intradraw, 0 manifest-duplicate, and 0 held-out perceptual matches.",
+      "sha256": "92a892450cb9e7e8aceec13820362daa81e339c89515e069f8511278681ad8ec",
       "url_field": "reference_url"
     }
   }

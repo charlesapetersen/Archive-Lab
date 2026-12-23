@@ -4666,3 +4666,10 @@ All 20 held-out `test_data/` cases (48,359 chars, 427 lines) from Zhang et al. (
 
 [Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-depth-l86-court-hand.md) ·
 [Overlap receipt](l86-en-court-hand-glyphmachina-churro-audit.json).
+
+### L87 — Asháninka printed & mimeographed educational booklets (Peru, 1964–1988)
+
+Forty-five complete scanned pages (37,845 chars, min 410 chars/page, `draw_sha256=92a892450cb9e7e8aceec13820362daa81e339c89515e069f8511278681ad8ec`) across 8 secular Asháninka (Arawak, `cni`, `Latn`) historical booklets originally published by SIL Peru in Yarinacocha (1964–1988) and manually annotated in `iapucp/OCR-Peru` (AmericasNLP 2024, Sánchez Carrera, Zariquiey & Oncevay, commit `5908db480ec23d689cfbcb9826bff0ef758d160c`): `L25`, `L22`, `L5`, `L27`, `L10`, `L37`, `L3`, `L9`. First Asháninka stratum in ArchiveOCRBench (`south_america`, `PE`). Single embedded 1-bit CCITT TIFF scans per page saved losslessly as 1-bit PNGs (1713–1905 × 2443–2565 px) and paired 1-to-1 with NFC-normalized human `.txt` transcriptions preserving original orthography, diacritics, punctuation, line-break hyphens, and line breaks verbatim. Visual spot-checks verified 1-to-1 alignment on `L22 p0` and `L25 p0`. Pinned CHURRO-DS `cbeaba69` audit (107 shards, 99,491 records, 105,300 held-out perceptual pairs) is clean: 0 Asháninka records, 0 passage hits across 1,558 anchors, 0 exact image hits, 0 intra-draw matches (2 borderline), 0 manifest duplicates, 0 held-out perceptual matches (2 benign borderline at cosine `0.1596` and `0.0868`); 1 metadata hit and 4,447 text hits are false-positive `"campa"` substrings (*campagne*, etc.). Private benchmark storage only (`publish_image=false`). Reader scores are pending.
+
+[Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-americas-oceania-l87-ashaninka-ocr-peru.md) ·
+[Overlap receipt](l87-ashaninka-churro-audit.json).
