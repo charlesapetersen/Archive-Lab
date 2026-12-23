@@ -25580,3 +25580,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) froze N152, ten Primitive Irish Ogham stones. Both private copies and the training-overlap audit passed. Yoruba remains the next Tier 2 target. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-ogham.md).
   <!-- /W52.bench-expand-strata-ancient-ogham -->
+
+- 2026-12-23 · W52.bench-expand-strata-africa (standing, stays open) froze nothing: two Igbo books on multilingual Wikisource failed a page-image fidelity screen. [Screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-igbo-oba-ila.md) · §Bench
+  <!-- /W52.bench-expand-strata-africa-igbo-oba-ila -->
