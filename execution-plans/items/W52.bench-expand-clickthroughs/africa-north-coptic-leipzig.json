@@ -8,7 +8,7 @@
   "blocker": "Papyrus Portal and Leipzig's own object URL returned HTTP 503 for the pilot. The publisher lists the edition and plates as chapters behind institutional access.",
   "what_to_download": "Obtain volume II of Frederic Krueger's 2020 edition (eISBN 9783110681727). Save the plate concordance and photographic plates to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/africa-north-coptic-leipzig/. Use inventory number, catalogue number, photographed face and Papyri.info TM identifier to pair the photos with pinned Current XML. Start with documentary letters or legal documents. Keep one image per distinct object on a single material.",
   "notes": "The publisher lists 43 numbered plates. A probe of catalogue entries 1–45 found 17 single-part current XML records with at least 100 characters, 4 lines and 80% Coptic letters after deterministic extraction. All 17 contain marked damage or missing text. Pair count and suitability for the benchmark remain open. Owner downloaded 2026-12-22: Andreas Von Hermonthis und das Kloster des Apa Hesekiel.pdf (792 pp.) staged in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/africa-north-coptic-leipzig/.",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "W52.bench-expand-strata-africa-north-sahel",
   "added_date": "2026-12-22",
   "downloaded_date": "2026-12-22",
@@ -16,5 +16,7 @@
     "bucket": "ready",
     "checked_date": "2026-12-23",
     "summary": "Scans/plates and target-script text present: 1 files (29.8 MB), 792 PDF pp. (73 pp. w/ 123 imgs), 0 img files, 1,209,356 text chars [Latin 91% (913,263), Coptic 8% (77,582), Greek 1% (13,035)]."
-  }
+  },
+  "dropped_reason": "Slot already covered: Coptic documentary ostraca and papyri are in cop-hw-doc-papyri (N109, N112, N116). Keep the cached PDF.",
+  "dropped_date": "2026-12-23"
 }
