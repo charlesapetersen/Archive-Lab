@@ -4859,6 +4859,14 @@ returned text on all 30 pages and scored 96.07% mean normalized edit
 similarity.
 [Score and measurement card](ext-l127-gpt-6.2-sol.md) · [Source review and reconstruction](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-l127-volksalmanak-soenda.md).
 
+### N160 · Kazakh Cyrillic verse print
+
+Thirty pages of *Aqbope* (Almaty, 1945) paired with level-4 multilingual
+Wikisource references: the first Kazakh stratum. The page images and
+reference text are stored privately. GPT-6.2 Sol returned text on all 30
+pages and scored 96.14% mean normalized edit similarity.
+[Score and measurement card](ext-n160-gpt-6.2-sol.md) · [Source review and reconstruction](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-n160-aqbope.md).
+
 ## N151 — Indo-Persian manuscript, Nastaliq and Shikasta (1625–late 18th century)
 
 Thirteen pages from three South Asian copies of the Persian prose romance of Sayf al-Muluk in [OpenITI MAKHZAN 2026.1.2](https://doi.org/10.5281/zenodo.19861912), CC BY-NC-SA 4.0: five from a late 18th-century copy and four from a 1625 copy (both Library of Congress), and four from a 1736 copy (British Library, India Office). The publisher's ALTO supplies 178 lines and 10,090 characters.

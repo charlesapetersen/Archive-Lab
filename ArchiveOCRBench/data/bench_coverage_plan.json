@@ -5538,6 +5538,20 @@
         "strata": [],
         "lead": "Open: NZETC / Trove Pacific imprints",
         "priority": false
+      },
+      {
+        "id": "kk",
+        "name": "Kazakh",
+        "polities": [
+          "Kazakhstan"
+        ],
+        "script": "Cyrl/Latn/Arab",
+        "region": "Central Asia",
+        "strata": [
+          "N160"
+        ],
+        "lead": "N160: 30 pages of 1945 printed Cyrillic verse. Open: handwriting, Arabic-script and Latin-script Kazakh",
+        "priority": true
       }
     ]
   },
@@ -8006,6 +8020,17 @@
       "language_id": "la",
       "language_name": "Latin",
       "slot_id": "la-hw-humanist-15c"
+    },
+    "N160": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "kk",
+      "language_name": "Kazakh",
+      "script": "Cyrl",
+      "region": "Central Asia",
+      "country": "Kazakhstan",
+      "slot_id": "t2-un-kk-pr-verse",
+      "modality": "print"
     }
   },
   "updated_date": "2026-12-23"

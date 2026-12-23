@@ -60,7 +60,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 
 - **World's 40 Largest Languages:** 36/40 covered.
   Javanese print now includes Aksara Jawa (N25) and original Latin-script instruction (L118).
-- **Other UN-recognized national/official languages (not in Top 40 / Tier 1):** 19/39 covered.
+- **Other UN-recognized national/official languages (not in Top 40 / Tier 1):** 20/39 covered.
 
 ### Remaining Open Top-40 Languages
 
@@ -93,6 +93,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 - **Irish** (Ireland) — N107
 - **Southern Bantu official (Zulu/Xhosa/Sotho/Tswana)** (South Africa, Lesotho, Botswana) — L17, L57
 - **Welsh (sub-national official UK)** (United Kingdom (Wales)) — N34
+- **Kazakh** (Kazakhstan) — N160, 30 pages of 1945 printed Cyrillic verse
 
 ## Tier 3 — Smaller & Very Small World Languages (Global Breadth)
 

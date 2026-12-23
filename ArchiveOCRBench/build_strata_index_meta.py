@@ -133,6 +133,7 @@ RAW_LANG_TO_FINEWEB2: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("Kanak languages (New Caledonia) / French", "Latn"): [("fra", "Latn"), ("kdk", "Latn")],
     ("Kannada", "Knda"): [("kan", "Knda")],
     ("Kariri (Kipeá / Quiriri) / Portuguese", "Latn"): [("kzw", "Latn"), ("por", "Latn")],
+    ("Kazakh", "Cyrl"): [("kaz", "Cyrl")],
     ("Khmer", "Khmr"): [("khm", "Khmr")],
     ("Korean", "Hang"): [("kor", "Hang")],
     ("Korean", "Kore"): [("kor", "Hang")],
