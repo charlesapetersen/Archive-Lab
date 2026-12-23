@@ -37,6 +37,17 @@ KIND: printed
 TABLE: no
 TEXT:
 <the transcription>"""
+N148_PROMPT = """Transcribe the carved Old Turkic inscription in this photograph in reading order.
+Use Unicode Old Turkic runiform letters. Write each inscribed line as one unbroken
+run of letters. Omit spaces, word-divider marks and all other punctuation. Omit the
+scale, drawings, modern marks, and lost or undecipherable signs. Do not transliterate,
+translate, reconstruct missing text, or add markers for it.
+
+Answer in exactly this form:
+KIND: handwritten
+TABLE: no
+TEXT:
+<the transcription>"""
 N156_PROMPT = """This is one page of a handwritten Latin scholarly notebook.
 Transcribe the text in order. Keep original spelling, accents, punctuation and abbreviations.
 Include words added between the lines where they belong.
@@ -420,8 +431,8 @@ PROMPTS = {'E1': E1_PROMPT, 'E2': E2_PROMPT, 'L14': L14_PROMPT,
            'N29': N29_PROMPT, 'N30': N30_PROMPT,
            'N31': N31_PROMPT, 'N32': N32_PROMPT, 'N33': N33_PROMPT, 'N34': N34_PROMPT,
            'N35': N35_PROMPT, 'N36': N36_PROMPT, 'N37': N37_PROMPT, 'N38': N38_PROMPT,
-           'N39': N39_PROMPT, 'N40': N40_PROMPT, 'N45': N45_PROMPT, 'N156': N156_PROMPT,
-           'N158': N158_PROMPT}
+           'N39': N39_PROMPT, 'N40': N40_PROMPT, 'N45': N45_PROMPT,
+           'N148': N148_PROMPT, 'N156': N156_PROMPT, 'N158': N158_PROMPT}
 SETTINGS = {'E1': 'Early modern English main text prompt, low effort',
             'E2': 'English letterpress notices and reports prompt, low effort',
             'L14': 'Historical Hawaiian body text prompt, low effort',
@@ -451,6 +462,7 @@ SETTINGS = {'E1': 'Early modern English main text prompt, low effort',
             'N39': 'Historical Tagalog civic history prompt, low effort',
             'N40': 'Maghrebi Arabic main column prompt, low effort',
             'N45': 'Wolof Ajami manuscript prompt, low effort',
+            'N148': 'Old Turkic stone inscription prompt, low effort',
             'N156': 'Handwritten Latin notebook prompt, low effort',
             'N158': 'Humanistic Latin book hand prompt, low effort'}
 ETHIOPIC_PUNCTUATION = re.compile(r'[\u1360-\u1368]+')
@@ -458,12 +470,15 @@ ETHIOPIC_LINE_WRAP = re.compile(r'(?<=[\u1200-\u135a])[^\S\n]*\n[^\S\n]*(?=[\u12
 
 
 def extension_pages(stratum, root=None, manifest=RESULTS / extension.NAME):
-    root = root if root is not None else extension.kept_root() / stratum
+    if root is None:
+        root = extension.kept_root() / stratum
+        if stratum == 'N148':
+            root = root / 'pages'
     for row in extension.read(manifest, corpus.read_jsonl(RESULTS / 'manifest.jsonl')):
         if row['stratum'] == stratum:
             stem = f"{row['source']}__{row['page_id']}"
             is_jpeg = stratum in ('E1', 'E2', 'E3', 'E5', 'E11', 'E13', 'E16', 'E18', 'L15', 'L16', 'L19', 'L34',
-                                   'N10', 'N14', 'N22', 'N40', 'N48', 'L123', 'N156', 'N158')
+                                   'N10', 'N14', 'N22', 'N40', 'N48', 'L123', 'N148', 'N156', 'N158')
             suffix = '.jpg' if is_jpeg else '.png'
             yield row, root / f'{stem}{suffix}', root / f'{stem}.txt'
 
