@@ -4580,3 +4580,22 @@ The draw is sealed for public display. Reader scores are pending.
 ### L79 — Péraire's French travel notebooks
 
 Twenty handwritten pages from the Peraire Ground Truth 2.1.0 release (Alix Chagué and Gilles Pérez; images courtesy Bibliothèque Sébert, Espéranto-France). The publisher records separate transcription, alignment and quality-control roles. All pages are in one hand, from Series D. The extractor takes the published ALTO lines, leaves out page numbers and pages with a crossed-out-word placeholder, and removes the insertion and superscript markup. CHURRO-DS contains this release's text, so CHURRO models are excluded from this stratum. Scans and ground truth remain sealed. Reader scores are pending.
+
+### L81 — Yucatec Maya Caste War correspondence (1847–1857)
+
+Twenty complete, single-image handwritten Yucatec Maya letter sides (15,601
+characters) from *Caste War Literature* (David Bolles & Antonia Poot Tuz,
+`Tratados.pdf`, `4dfc58f145f7794cadcf5e5b707be68740f1912761d6d1644fc621fe8ca77a5c`).
+Covers 15 consecutive lined-paper leaves of the unique Berendt manuscript copy
+of Letter 79 (24 January 1850, UPenn Berendt-Brinton; original whereabouts
+unknown) plus five original AGEY/BVY letter sides (Letters 23, 28, 116, and
+124, dated 1847–1857). Native embedded JPEGs extracted losslessly and paired
+with the adjacent line-for-line paleographic transcriptions checked by two
+human readers (preserving U+0254, U+0127, U+01BA, line breaks, and punctuation
+in NFC). PDF headings, footnotes 144/145, segmented reconstructions, and pages
+with ellipsis lacunae or omitted lines (e.g. pp. 240, 443–444, 448) are excluded.
+Tier 1 (two-reader scholarly transcription). Sealed holdout; scans and text stay
+private (`publish_image=false`). Reader scores are pending.
+
+[Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-americas-oceania-l81-yucatec-caste-war.md) ·
+[Overlap receipt](l81-yucatec-caste-war-churro-audit.json).

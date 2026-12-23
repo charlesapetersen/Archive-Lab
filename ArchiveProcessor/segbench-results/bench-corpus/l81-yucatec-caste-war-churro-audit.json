@@ -1,0 +1,150 @@
+{
+  "stratum": "L81",
+  "draw_sha256": "94a668d548e0f98822f0dd4efa7be949d1ee3212c6cebc723cab50b671db4bb5",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 568,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 92,
+  "text_identifier_samples": [
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz247b_1849_page_1"
+    ],
+    [
+      "train-00027-of-00101",
+      "salamanca",
+      "salamanca/W0002_page635"
+    ],
+    [
+      "train-00030-of-00101",
+      "aldicam",
+      "aldicam/ALDICAM-0557"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0387"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-1059"
+    ],
+    [
+      "train-00034-of-00101",
+      "spain",
+      "spain/bnf-esp-533_1r"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_247"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1304"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1310"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2656"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2778"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4118"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4344"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4795"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/train_7588"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/val_191"
+    ],
+    [
+      "train-00046-of-00101",
+      "laliberte",
+      "laliberte/val_312"
+    ],
+    [
+      "train-00046-of-00101",
+      "laliberte",
+      "laliberte/val_45"
+    ],
+    [
+      "train-00046-of-00101",
+      "setaf",
+      "setaf/crrjm33_moralite_crrjm34_moralite_de_la_maladie_de_chrestiente_pdf_page_21"
+    ],
+    [
+      "train-00048-of-00101",
+      "setaf",
+      "setaf/CRRPV11_Moralite_15_8f09a_default"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 2614.39,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "yucatec_maya_language_records": 0,
+  "pre_renumber_draw_sha256": "40b4759672d3923a25d4a24845ddc92bee39d3545ef818f00a40351964a2ed3b"
+}
