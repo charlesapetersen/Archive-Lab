@@ -23,7 +23,7 @@ items:
   - I06-tables-scaleup: DONE (W52.bench-index-tables-scaleup, this commit)
   - I07-gap-fill: W52.bench-index-gap-fill (OPEN)
   - I08-private-guard: W52.bench-index-private-val-guard (OPEN)
-  - I09-private-acquire: W52.bench-index-private-val-acquire (OPEN)
+  - I09-private-acquire: DONE (W52.bench-index-private-val-acquire, 2026-12-22)
   - I10-deg-prep: W52.bench-index-degradation-sheet-prep (OPEN)
   - I11-deg-fold: W52.bench-index-degradation-fold (OPEN)
   - I12-dev-harness: DONE (W52.bench-index-dev-harness, 2026-12-22)
@@ -194,7 +194,7 @@ Neither Layer A nor Layer B blocks strata acquisition, metadata work, tables sca
 | I06 | `W52.bench-index-tables-scaleup` | M | `bench` | `P3` | Scale Category 3 to 10–15 independent Tier-1 `Tables & Ledgers` clusters in 1.0 |
 | I07 | `W52.bench-index-gap-fill` | M | `bench` | `I03` | Acquire `Degraded & Microfilm` sources first + Category 5/1 (incl. marginalia) shortfalls |
 | I08 | `W52.bench-index-private-val-guard` | S | `ops,bench` | — | Build & test private-set denylist guard (staged files, paths, commit msg, `plan-edit`) |
-| I09 | `W52.bench-index-private-val-acquire` | M | `bench` | `I03`, `I08`, `P3` | Acquire 12 private clusters (`PV-01`..`PV-12`) strictly outside git & auto-scoring queues |
+| I09 | `W52.bench-index-private-val-acquire` | M | `bench` | `I03`, `I08`, `P3` | **DONE** — 12 private clusters (`PV-01`..`PV-12`, 120 items, 0 overlaps, denylist populated) stored out-of-repo |
 | I10 | `W52.bench-index-degradation-sheet-prep` | S | `bench` | `I03`, `I07` | Build private Apps Script two-rater degradation sheet + `(needs you)` Daemon Report |
 | I11 | `W52.bench-index-degradation-fold` | XS | `bench` | `I10`, Gate A | Fold two-rater ratings and recompute shortfalls |
 | I12 | `W52.bench-index-dev-harness` | M | `bench` | `I03`, `I05` | **DONE** — Build CC0/CC-BY `ArchiveOCR-Dev v1.0` pack (POPP dev tables) + fetch/hash checks |
