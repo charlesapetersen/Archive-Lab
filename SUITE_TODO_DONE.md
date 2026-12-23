@@ -25603,3 +25603,7 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-asia-mena-n153 -->
 
 - 2026-12-23 · W52.bench-lang-script-expand (checkpoint) — Restaged and queued the 140-page Coptic Calamari rerun with isolated checkpoint conversion. All image hashes, the three original pilots and the pinned candidate match the previous pack. Colab results pending.
+
+- 2026-12-23 · W52.bench-lang-script-expand checkpoint · Verified and staged the
+  89-page PaddleOCR pack for L115, N147, L121 and N152. Private Colab submission
+  awaits explicit approval. The standing item remains open.
