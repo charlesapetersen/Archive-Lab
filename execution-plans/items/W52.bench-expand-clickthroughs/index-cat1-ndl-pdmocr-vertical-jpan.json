@@ -5,10 +5,10 @@
   "title": "NDL Lab pdmocrdataset-part1 — Public-Domain Historical Vertical Print (Meiji+)",
   "url": "https://github.com/ndl-lab/pdmocrdataset-part1",
   "access": "waf-clickthrough",
-  "blocker": "Large direct NDL download (tosho_all_linejson.zip = 4.8 GB full-res, or tosho_all_pascalvoc1.1.zip = 1.8 GB half-res; Public Domain Mark); requires fetch-job download and selection of >=20 Meiji/Taisho vertical-print pages disjoint from E18",
+  "blocker": "Downloaded and inventoried the 2,713 VOC annotations by NDL item ID. Largest title has 8 annotated pages (ID 826626), below the Index minimum of 10 distinct pages from an individual source. The full-resolution JSON has the same page set.",
   "what_to_download": "Fetch https://lab.ndl.go.jp/dataset/pdm_ocr_dataset/line/tosho_all_linejson.zip (4.8 GB full-res JSON) or https://lab.ndl.go.jp/dataset/pdm_ocr_dataset/line/tosho_all_pascalvoc1.1.zip (1.8 GB half-res VOC XML) via fetch-job to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat1-ndl-pdmocr-vertical-jpan/ (README verified on branch master).",
   "status": "pending",
   "added_by": "W52.bench-index-gap-fill",
   "added_date": "2026-12-22",
-  "notes": "Public-pool Category 1 (vertical print) / Category 2 (if degraded/low-contrast Meiji newsprint qualifies under §3.3) candidate. Also verify ndl-lab/ndl-minhon-ocrdataset if pre-modern kotenseki vertical/marginalia pages are desired. Check disjointness from E18 and run CHURRO-DS audit."
+  "notes": "Public-pool Category 1 (vertical print) / Category 2 (if degraded/low-contrast Meiji newsprint qualifies under §3.3) candidate. Also verify ndl-lab/ndl-minhon-ocrdataset if pre-modern kotenseki vertical/marginalia pages are desired. Useful for a smaller title-level draw if the Atlas needs one. Check disjointness from E18 and CHURRO-DS before any draw."
 }

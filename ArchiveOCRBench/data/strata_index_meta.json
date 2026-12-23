@@ -31,25 +31,23 @@
       "Imperial Aramaic|Hebr",
       "Lithuanian|Latn",
       "Shipibo-Konibo|Latn",
-      "Syriac|Syre",
-      "Urdu|Arab",
       "Woleaian / English|Latn",
       "Yanesha|Latn"
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 134,
-      "2_degraded_microfilm": 3,
+      "2_degraded_microfilm": 5,
       "3_tables_ledgers": 2,
       "4_historical_handwriting_cursive": 62,
       "5_pre_modern_paleography": 73,
-      "6_underrepresented_languages_scripts": 354,
+      "6_underrepresented_languages_scripts": 355,
       "excluded_atlas_only": 104,
-      "unmapped_pending_audit": 37
+      "unmapped_pending_audit": 34
     },
     "by_eligibility_clusters": {
-      "eligible": 623,
+      "eligible": 624,
       "excluded": 104,
-      "pending": 42
+      "pending": 41
     },
     "by_convention_flags_status": {
       "pending_audit": 769
@@ -14413,7 +14411,7 @@
     },
     "N126:htr-ws-2025-syriac-smmj36": {
       "source_cluster_id": "N126:htr-ws-2025-syriac-smmj36",
-      "category": "unmapped_pending_audit",
+      "category": "6_underrepresented_languages_scripts",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -14429,23 +14427,22 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "pending",
-        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Syriac|Syre."
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (syc_Syrc)."
       },
       "stratum": "N126",
       "gt_tier": "Tier 1",
       "page_count": 20,
-      "script_family": "Syre",
-      "lang_script_family": "syriac_Syre",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Syriac|Syre"
-      ]
+      "script_family": "Syrc",
+      "lang_script_family": "syc_Syrc",
+      "fineweb2_pairs": [
+        "syc_Syrc"
+      ],
+      "fineweb2_below_100m": true
     },
     "N127:openiti-makhzan-babak-khurrami-1956": {
       "source_cluster_id": "N127:openiti-makhzan-babak-khurrami-1956",
-      "category": "unmapped_pending_audit",
+      "category": "2_degraded_microfilm",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -14462,22 +14459,21 @@
       "exposure_status": "none_known",
       "eligibility": {
         "status": "pending",
-        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Urdu|Arab."
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
       },
       "stratum": "N127",
       "gt_tier": "Tier 1",
       "page_count": 14,
       "script_family": "Arab",
-      "lang_script_family": "urdu_Arab",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Urdu|Arab"
-      ]
+      "lang_script_family": "urd_Arab",
+      "fineweb2_pairs": [
+        "urd_Arab"
+      ],
+      "fineweb2_below_100m": false
     },
     "N128:openiti-makhzan-rostam-o-sohrab-1966": {
       "source_cluster_id": "N128:openiti-makhzan-rostam-o-sohrab-1966",
-      "category": "unmapped_pending_audit",
+      "category": "2_degraded_microfilm",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -14494,18 +14490,17 @@
       "exposure_status": "none_known",
       "eligibility": {
         "status": "pending",
-        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Urdu|Arab."
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
       },
       "stratum": "N128",
       "gt_tier": "Tier 1",
       "page_count": 10,
       "script_family": "Arab",
-      "lang_script_family": "urdu_Arab",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Urdu|Arab"
-      ]
+      "lang_script_family": "urd_Arab",
+      "fineweb2_pairs": [
+        "urd_Arab"
+      ],
+      "fineweb2_below_100m": false
     },
     "N129:digivatlib-titus-matranga": {
       "source_cluster_id": "N129:digivatlib-titus-matranga",
