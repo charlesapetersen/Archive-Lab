@@ -124,6 +124,36 @@ class BenchProgressUnitTests(unittest.TestCase):
             self.assertTrue(nxt["rolled_over"])
             self.assertEqual(nxt["subgroup"], "top_40")
 
+    def test_set_aside_slot_is_skipped_but_stays_a_gap(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            plan_path, bench = self._make_fixture(pathlib.Path(td))
+            data = json.loads(plan_path.read_text(encoding="utf-8"))
+            slots = data["tier1"]["languages"][1]["slots"]
+            slots[1]["set_aside"] = {"date": "2026-12-23", "reason": "no source", "reopen": "scans appear"}
+            slots.append({"slot_id": "ur-3", "title": "Litho", "modality": "type", "script": "Aran", "period": "1880", "strata": []})
+            plan_path.write_text(json.dumps(data), encoding="utf-8")
+
+            state = bp.build_state(plan_path, bench)
+            self.assertEqual(bp.pick_next(state, "tier1")["slot_id"], "ur-3")
+            urdu = state["tier1"]["languages"][1]
+            self.assertEqual(urdu["slots"][1]["status"], "open")
+            self.assertEqual((urdu["open_slots"], urdu["covered_slots"], urdu["complete"]), (2, 1, False))
+            self.assertIn("set aside 2026-12-23: no source", bp.format_language(state, "ur"))
+
+            # Only set-aside slots left: the selector rolls over, the language stays incomplete.
+            slots.pop()
+            plan_path.write_text(json.dumps(data), encoding="utf-8")
+            state = bp.build_state(plan_path, bench)
+            nxt = bp.pick_next(state, "tier1")
+            self.assertEqual((nxt["selected_tier"], nxt["rolled_over"]), ("2", True))
+            self.assertFalse(state["tier1"]["languages"][1]["complete"])
+            self.assertEqual(state["tier1"]["summary"]["1.b"]["complete"], 0)
+            self.assertTrue(bp.audit_plan(plan_path, bench)["ok"])
+
+            del slots[1]["set_aside"]["reopen"]
+            plan_path.write_text(json.dumps(data), encoding="utf-8")
+            self.assertIn("ur-2", " ".join(bp.audit_plan(plan_path, bench)["errors"]))
+
     def test_next_cloud_eow_prioritizes_weak_gemini_and_skips_scored(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             plan_path, bench = self._make_fixture(pathlib.Path(td))

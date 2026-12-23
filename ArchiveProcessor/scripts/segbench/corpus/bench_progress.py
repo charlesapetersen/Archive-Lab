@@ -16,6 +16,9 @@ CLI flags:
                                (weak-Gemini strata first, then Tier 1 gaps).
   --audit                      Check plan vs. live manifests for drift; exit 1 on errors.
   --json                       Emit structured JSON for hooks.py / ArchiveOCRBench.
+
+A Tier 1 slot may carry `set_aside: {date, reason, reopen}` once screened without a usable
+source: --next passes over it, and it still counts as an open gap.
 """
 
 from __future__ import annotations
@@ -191,7 +194,9 @@ def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path 
                 open_slots += 1
             saturated = bool(best_g_values) and max(best_g_values) >= sat_thr
             hard_flag = bool(best_g_values) and min(best_g_values) < hard_thr
+            set_aside = sl.get("set_aside") if status == "open" else None
             slots_out.append({
+                **({"set_aside": set_aside} if set_aside else {}),
                 "slot_id": sl["slot_id"],
                 "title": sl["title"],
                 "modality": sl["modality"],
@@ -316,7 +321,7 @@ def pick_next(state: dict[str, Any], requested_tier: str) -> dict[str, Any]:
                 if lang["tier"] != subtier or lang["complete"]:
                     continue
                 for sl in lang["slots"]:
-                    if sl["status"] == "open":
+                    if sl["status"] == "open" and not sl.get("set_aside"):
                         return {
                             "requested_tier": requested_tier,
                             "selected_tier": subtier,
@@ -329,7 +334,7 @@ def pick_next(state: dict[str, Any], requested_tier: str) -> dict[str, Any]:
                             "script": sl["script"],
                             "lead": sl["lead"],
                         }
-        # Both 1.a and 1.b complete -> roll over to tier2, then tier3
+        # No selectable slot left in 1.a or 1.b -> roll over to tier2, then tier3
         res = pick_next(state, "tier2")
         res["requested_tier"] = requested_tier
         res["rolled_over"] = True
@@ -454,6 +459,10 @@ def audit_plan(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path =
             errors.append(f"Duplicate Tier 1 language id: {lid}")
         seen_ids.add(lid)
         for sl in lang["slots"]:
+            if "set_aside" in sl:
+                note = sl["set_aside"]
+                if not (isinstance(note, dict) and all(str(note.get(k) or "").strip() for k in ("date", "reason", "reopen"))):
+                    errors.append(f"Slot {sl['slot_id']} set_aside needs date, reason and reopen")
             for st in sl.get("strata", []):
                 if st not in live:
                     warnings.append(f"Slot {sl['slot_id']} references non-live stratum {st}")
@@ -523,6 +532,10 @@ def format_language(state: dict[str, Any], query: str) -> str:
         lines.append(f"    [{sl['status']:9s}] {sl['slot_id']} ({sl['modality']}, {sl['script']}, {sl['period']}): {sl['title']} -> {st_str}")
         if sl["status"] == "open" and sl.get("lead"):
             lines.append(f"                lead: {sl['lead']}")
+        note = sl.get("set_aside")
+        if note:
+            lines.append(f"                set aside {note.get('date')}: {note.get('reason')}")
+            lines.append(f"                reopens: {note.get('reopen')}")
     return "\n".join(lines)
 
 
