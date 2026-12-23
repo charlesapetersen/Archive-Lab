@@ -7,9 +7,15 @@
   "access": "waf-clickthrough",
   "blocker": "Resolved for the frozen L88 draw. Selected 25 of the 40 staged original unedited manuscript pairs.",
   "what_to_download": "Retain the staged intake receipt, unedited HTML and linked high-resolution JPEGs from the publisher’s page index. The L88 slice record documents the exact draw.",
-  "status": "downloaded",
+  "status": "frozen",
+  "frozen_stratum": "L88",
   "added_by": "W52.bench-expand-strata-oceania-pacific",
   "added_date": "2026-12-21",
   "notes": "The HRELP/SOAS online edition credits Stuart Brown for transcription and Jeremy Steele and David Seton for proofing. See the December 22 download-intake slice for page counts and remaining checks. More pages may be needed after screening editorial markup and page layout. Staged 2026-12-22 in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/oceania-dawes-notebook-b/: added all 15 remaining Notebook B unedited HTML + high-res JPEG pairs (pages 1-11: 41645a-b_047.jpg..057.jpg; pages 40-43: 41645a-b_083.jpg..086.jpg) and updated manifest.json (40 total pairs preserved). Pages 37-39 do not exist on williamdawes.org/ms/contents.php (HTTP 404 on direct msview.php). The 40 pairs are for the requested range pp. 1–43; the edition lists later pages as well. The L88 draw excludes non-language pages, uncertainty or editorial markup, and five prominently excerpted pages. The exact draw and overlap evidence are in the 2026-12-23 slice.",
-  "downloaded_date": "2026-12-22"
+  "downloaded_date": "2026-12-22",
+  "triage": {
+    "bucket": "already_frozen",
+    "checked_date": "2026-12-23",
+    "summary": "Already frozen as L88 (William Dawes Notebook B, 25 pp.)."
+  }
 }

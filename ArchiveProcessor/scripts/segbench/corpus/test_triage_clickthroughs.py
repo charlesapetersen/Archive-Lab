@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Unit tests for triage_clickthroughs.py."""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+import zipfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import triage_clickthroughs as tc  # noqa: E402
+
+
+def _write_jsonl(path: pathlib.Path, rows: list[dict]) -> None:
+    path.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+
+
+class TriageClickthroughsTests(unittest.TestCase):
+    def test_classify_and_expected_scripts(self) -> None:
+        self.assertEqual(tc.classify_script("A"), "Latin")
+        self.assertEqual(tc.classify_script("ش"), "Arabic")
+        self.assertEqual(tc.classify_script("Ⲁ"), "Coptic")
+        self.assertEqual(tc.classify_script("བ"), "Tibetan")
+        self.assertEqual(tc.classify_script("क"), "Devanagari")
+        self.assertEqual(tc.classify_script("α"), "Greek")
+        self.assertEqual(tc.classify_script("א"), "Hebrew")
+        self.assertIsNone(tc.classify_script(" "))
+        self.assertIsNone(tc.classify_script("5"))
+
+        self.assertEqual(tc.expected_scripts_from_label("Arabic (Arabic)"), {"Arabic"})
+        self.assertEqual(tc.expected_scripts_from_label("Sahidic Coptic (Coptic)"), {"Coptic"})
+        self.assertEqual(
+            tc.expected_scripts_from_label("Imperial Aramaic (Aramaic script)"),
+            {"Aramaic", "Hebrew"},
+        )
+        self.assertEqual(
+            tc.expected_scripts_from_label("Old Nubian (Nubian alphabet)"),
+            {"Coptic", "Greek"},
+        )
+        self.assertEqual(tc.expected_scripts_from_label("Māori (Latin)"), {"Latin"})
+
+    def test_already_frozen_detection_and_no_cross_language_false_positive(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            manifest = root / "manifest-ext-v1.jsonl"
+            _write_jsonl(
+                manifest,
+                [
+                    {
+                        "stratum": "L80",
+                        "language": "Māori",
+                        "script": "Latn",
+                        "source": "nzetc-maori-ngakorero-1885",
+                        "collection": "Nga Korero Paramete 1881-1885",
+                        "edition_url": "https://nzetc.victoria.ac.nz/ngakorero",
+                    },
+                    {
+                        "stratum": "L81",
+                        "language": "Yucatec Maya",
+                        "script": "Latn",
+                        "source": "bolles-caste-war-maya",
+                        "collection": "Caste War Literature (Bolles & Poot Tuz)",
+                        "edition_url": "https://www.davidsbooks.org/Tratados.pdf",
+                    },
+                ],
+            )
+            slices_dir = root / "slices"
+            slices_dir.mkdir()
+            (slices_dir / "20261222-l80-freeze.md").write_text(
+                "# Freeze L80 and Audit Samoan\n\n"
+                "## 1. Frozen Stratum: `L80`\n"
+                "Staged clickthrough input: `~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/l14-nzetc-legal-maori/`.\n\n"
+                "## 2. Audit Pratt 1893 (Samoan)\n"
+                "Inspected `~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/oceania-samoan-pratt-1893/`.\n",
+                encoding="utf-8",
+            )
+            strata = tc.load_manifest_strata(manifest)
+
+            # 1. Maori lead frozen via slice note section
+            sid, _ = tc.find_frozen_stratum(
+                {"id": "l14-nzetc-legal-maori", "language_script": "Māori (Latin)", "notes": ""},
+                strata,
+                slices_dir,
+            )
+            self.assertEqual(sid, "L80")
+
+            # 2. Samoan lead in sibling audit section MUST NOT match L80
+            sid_samoan, _ = tc.find_frozen_stratum(
+                {"id": "oceania-samoan-pratt-1893", "language_script": "Samoan (Latin)", "notes": ""},
+                strata,
+                slices_dir,
+            )
+            self.assertIsNone(sid_samoan)
+
+            # 3. Yucatec Maya lead matched via exact URL
+            sid_maya, _ = tc.find_frozen_stratum(
+                {
+                    "id": "yucatec-caste-war-bolles",
+                    "language_script": "Yucatec Maya (Latin)",
+                    "url": "https://www.davidsbooks.org/Tratados.pdf",
+                    "notes": "",
+                },
+                strata,
+                slices_dir,
+            )
+            self.assertEqual(sid_maya, "L81")
+
+    def test_buckets_ready_needs_pair_drop_and_apply(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            ct_dir = root / "clickthroughs_json"
+            ct_dir.mkdir()
+            cache_root = root / "cache"
+            cache_root.mkdir()
+            manifest = root / "manifest-ext-v1.jsonl"
+            _write_jsonl(
+                manifest,
+                [
+                    {
+                        "stratum": "L85",
+                        "language": "Cook Islands Māori",
+                        "script": "Latn",
+                        "source": "jps-rarotonga-1919",
+                        "collection": "History and Traditions of Rarotonga",
+                    }
+                ],
+            )
+
+            # Lead 1: already_frozen (via notes)
+            (ct_dir / "l22-rarotonga.json").write_text(
+                json.dumps(
+                    {
+                        "id": "l22-rarotonga",
+                        "stratum": "L22",
+                        "language_script": "Cook Islands Māori (Latin)",
+                        "status": "downloaded",
+                        "notes": "FROZEN 2026-12-22 as stratum L85.",
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            # Lead 2: ready (25 images + zipped Lithuanian text)
+            (ct_dir / "lt-ready.json").write_text(
+                json.dumps(
+                    {
+                        "id": "lt-ready",
+                        "stratum": "unassigned",
+                        "language_script": "Lithuanian (Latin)",
+                        "status": "downloaded",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            lt_dir = cache_root / "lt-ready"
+            (lt_dir / "scans").mkdir(parents=True)
+            for i in range(25):
+                (lt_dir / "scans" / f"p{i:02d}.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+            with zipfile.ZipFile(lt_dir / "corpus.zip", "w") as zf:
+                zf.writestr("text.txt", "Lietuviškas tekstas " * 300)
+
+            # Lead 3: needs_pair (25 images, 0 target-script text, Latin-only transliteration for Coptic)
+            (ct_dir / "coptic-translit.json").write_text(
+                json.dumps(
+                    {
+                        "id": "coptic-translit",
+                        "stratum": "unassigned",
+                        "language_script": "Sahidic Coptic (Coptic)",
+                        "status": "downloaded",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            cop_dir = cache_root / "coptic-translit"
+            cop_dir.mkdir()
+            for i in range(25):
+                (cop_dir / f"plate_{i:02d}.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+            (cop_dir / "notes.txt").write_text("Latin commentary only " * 400, encoding="utf-8")
+
+            # Lead 4: drop (<20 scans)
+            (ct_dir / "short-drop.json").write_text(
+                json.dumps(
+                    {
+                        "id": "short-drop",
+                        "stratum": "unassigned",
+                        "language_script": "Nepali (Devanagari)",
+                        "status": "downloaded",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            short_dir = cache_root / "short-drop"
+            short_dir.mkdir()
+            for i in range(14):
+                (short_dir / f"p{i:02d}.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+            (short_dir / "ed.html").write_text("<p>" + ("नेपाली " * 500) + "</p>", encoding="utf-8")
+
+            # Lead 5: pending (must be untouched)
+            (ct_dir / "still-pending.json").write_text(
+                json.dumps(
+                    {
+                        "id": "still-pending",
+                        "language_script": "French (Latin)",
+                        "status": "pending",
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            summary_md = root / "TRIAGE_SUMMARY.md"
+            results = tc.run_triage(
+                clickthroughs_dir=ct_dir,
+                cache_root=cache_root,
+                manifest_path=manifest,
+                slices_dir=None,
+                apply=True,
+                write_summary=summary_md,
+                checked_date="2026-12-23",
+            )
+            by_id = {r["id"]: r for r in results}
+            self.assertEqual(set(by_id.keys()), {"l22-rarotonga", "lt-ready", "coptic-translit", "short-drop"})
+            self.assertEqual(by_id["l22-rarotonga"]["bucket"], "already_frozen")
+            self.assertEqual(by_id["lt-ready"]["bucket"], "ready")
+            self.assertEqual(by_id["coptic-translit"]["bucket"], "needs_pair")
+            self.assertEqual(by_id["short-drop"]["bucket"], "drop")
+
+            # Verify JSON updates
+            frozen_doc = json.loads((ct_dir / "l22-rarotonga.json").read_text(encoding="utf-8"))
+            self.assertEqual(frozen_doc["status"], "frozen")
+            self.assertEqual(frozen_doc["frozen_stratum"], "L85")
+            self.assertEqual(frozen_doc["triage"]["bucket"], "already_frozen")
+            self.assertEqual(frozen_doc["triage"]["checked_date"], "2026-12-23")
+
+            pending_doc = json.loads((ct_dir / "still-pending.json").read_text(encoding="utf-8"))
+            self.assertEqual(pending_doc["status"], "pending")
+            self.assertNotIn("triage", pending_doc)
+
+            # Verify TRIAGE_SUMMARY.md generated cleanly
+            md_text = summary_md.read_text(encoding="utf-8")
+            self.assertIn("`already_frozen` | 1", md_text)
+            self.assertIn("`ready` | 1", md_text)
+            self.assertIn("`needs_pair` | 1", md_text)
+            self.assertIn("`drop` | 1", md_text)
+
+
+if __name__ == "__main__":
+    unittest.main()
