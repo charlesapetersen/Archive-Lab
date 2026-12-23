@@ -25545,3 +25545,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-oceania-pacific-chamorro-witnesses -->
 - [x] **W52.bench-expand-depth-20261223-l120-freeze — Freeze Italian Baroque and Enlightenment cursive** · §Bench expansion · SHIPPED 2026-12-23. L120 adds ten manuscript sides from five political, ecclesiastical and legal witnesses. The pinned CHURRO-DS audit, both private copies, the public-map validation and 69 focused tests passed. The standing item stays open. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l120-newberry-baroque.md)
   <!-- /W52.bench-expand-depth-20261223-l120-freeze -->
+
+- [x] **W52.bench-expand-depth-20261223-italian-20c-source-screen — Acquire twentieth-century Italian cursive source records** · §Bench expansion · SHIPPED 2026-12-23. Acquired 14 archival letter records, 20 linked autograph images and 14 diplomatic PDFs. File hashes and PDF text extraction passed. Alignment and overlap checks are pending. The standing item stays open. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-italian-20c-sources.md)
+  <!-- /W52.bench-expand-depth-20261223-italian-20c-source-screen -->
