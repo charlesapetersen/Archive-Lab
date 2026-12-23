@@ -4828,3 +4828,14 @@ references are sealed. Reader scores are pending.
 
 [Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l112-toledo-procesal.md) ·
 [Pinned overlap audit](l112-toledo-procesal-churro-audit.json).
+
+## N146 — Ottoman Turkish Nesih manuscript bookhand (1600–1700)
+
+Eleven manuscript pages from three witnesses in [OpenITI MAKHZAN 2026.1.2](https://doi.org/10.5281/zenodo.19861912), CC BY-NC-SA 4.0. The publisher's original Arabic-script ALTO supplies 207 lines and 11,567 characters. The draw covers Ottoman medical, agricultural and chronicle bookhands.
+
+### Measurement card
+
+- **Reference quality:** Tier 2. All 11 pages have a named manual transcriber and a single vetting designation in the published metadata. The [data paper](https://doi.org/10.5334/johd.465) describes the review process and differences in annotation scope. The published ALTO is extracted in document order with deterministic whitespace and NFC normalization.
+- **Selection:** Five pages of each of two practical works and one page of a Baghdad chronicle. Each scan has a full set of publisher-transcribed lines according to the ALTO and the published line counts. Research pages primarily cover the main text. Foliation, stray marks and other paratext outside the documented transcription scope may appear in the images.
+- **Training exposure:** [Pinned overlap audit](n146-openiti-ottoman-nesih-churro-audit.json). Older print editions and catalogue excerpts may have circulated. General-model pretraining exposure remains unknown. Exclude OpenITI/MAKHZAN-trained readers and descendants, including `gusta-bib/ottoman-htr`, the MAKHZAN-initialized RikaOCR branch and the Kutlu24 manuscript HTR model. Hold Azra 1-Mini until its training records establish source disjointness.
+- **Comparison:** Reader scores and reference noise are pending. This draw represents a single bookhand tradition across three manuscripts. It does not establish performance for Ottoman chancery scripts or print.

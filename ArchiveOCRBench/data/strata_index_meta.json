@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 248,
+    "strata_total": 249,
     "tier1_strata": 208,
-    "clusters_total": 887,
-    "pages_total": 7540,
+    "clusters_total": 890,
+    "pages_total": 7551,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -33,6 +33,7 @@
       "Moriori|Latn",
       "Nahuatl|Latn",
       "Old Georgian|Geor",
+      "Ottoman Turkish|Arab",
       "Shipibo-Konibo|Latn",
       "Tahitian|Latn",
       "Woleaian / English|Latn",
@@ -46,19 +47,19 @@
       "4_historical_handwriting_cursive": 119,
       "5_pre_modern_paleography": 75,
       "6_underrepresented_languages_scripts": 381,
-      "excluded_atlas_only": 107,
+      "excluded_atlas_only": 110,
       "unmapped_pending_audit": 55
     },
     "by_eligibility_clusters": {
       "eligible": 716,
-      "excluded": 107,
+      "excluded": 110,
       "pending": 64
     },
     "by_convention_flags_status": {
-      "pending_audit": 887
+      "pending_audit": 890
     },
     "by_difficulty_rating": {
-      "pending": 887
+      "pending": 890
     }
   },
   "strata": {
@@ -1894,6 +1895,17 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N145:qinghai-tibetan-news-microfilm"
+      ]
+    },
+    "N146": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 11,
+      "cluster_count": 3,
+      "source_cluster_ids": [
+        "N146:openiti-makhzan-kita-b-ta-ri-h-da-c31020",
+        "N146:openiti-makhzan-man-fi-al-n-s-f-a-6c3c31",
+        "N146:openiti-makhzan-revna-b-st-n-o-bj-063fa4"
       ]
     },
     "N147": {
@@ -17964,6 +17976,102 @@
         "bod_Tibt"
       ],
       "fineweb2_below_100m": false
+    },
+    "N146:openiti-makhzan-kita-b-ta-ri-h-da-c31020": {
+      "source_cluster_id": "N146:openiti-makhzan-kita-b-ta-ri-h-da-c31020",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N146",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Arab",
+      "lang_script_family": "ottoman-turkish_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Ottoman Turkish|Arab"
+      ]
+    },
+    "N146:openiti-makhzan-man-fi-al-n-s-f-a-6c3c31": {
+      "source_cluster_id": "N146:openiti-makhzan-man-fi-al-n-s-f-a-6c3c31",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N146",
+      "gt_tier": "Tier 2",
+      "page_count": 5,
+      "script_family": "Arab",
+      "lang_script_family": "ottoman-turkish_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Ottoman Turkish|Arab"
+      ]
+    },
+    "N146:openiti-makhzan-revna-b-st-n-o-bj-063fa4": {
+      "source_cluster_id": "N146:openiti-makhzan-revna-b-st-n-o-bj-063fa4",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N146",
+      "gt_tier": "Tier 2",
+      "page_count": 5,
+      "script_family": "Arab",
+      "lang_script_family": "ottoman-turkish_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Ottoman Turkish|Arab"
+      ]
     },
     "N147:nybc200162": {
       "source_cluster_id": "N147:nybc200162",

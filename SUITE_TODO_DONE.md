@@ -25511,3 +25511,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · **W52.bench-expand-depth** (standing slice) scored L116 with exact GPT-6.2 Sol at low effort. Text on 10/10 pages, 89.34% mean NES and 89.29% mean word F1. $0. [Measurement card](ArchiveProcessor/segbench-results/bench-corpus/ext-l116-gpt-6.2-sol.md).
   <!-- /W52.bench-expand-depth-l116-sol -->
+- 2026-12-23 · **W52.bench-expand-strata-asia-mena** (standing slice) froze N146, 11 Ottoman Nesih manuscript pages from three 1600–1700 witnesses. Tier 2 reference, no CHURRO-DS overlap found, private copies checked on both backup roots. Reader scores pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-n146-ottoman-nesih.md). $0.
+  <!-- /W52.bench-expand-strata-asia-mena-n146 -->

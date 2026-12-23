@@ -2240,8 +2240,10 @@
             "format_note": "manuscript codex",
             "script": "Arab",
             "period": "1450–1880",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N146"
+            ],
+            "status_hint": "covered",
             "lead": "Süleymaniye / BnF / Staatsbibliothek zu Berlin / Zenodo",
             "notes": "Canonical Ottoman bookhand for histories, literature, and scholarly works."
           },
@@ -7526,6 +7528,12 @@
       "country": "Lithuania",
       "slot_id": "yi-type-modern-east",
       "modality": "type"
+    },
+    "N146": {
+      "tier": "1.a",
+      "language_id": "tr",
+      "language_name": "Ottoman / Turkish",
+      "slot_id": "tr-hw-ottoman-nesih"
     }
   },
   "updated_date": "2026-12-23"
