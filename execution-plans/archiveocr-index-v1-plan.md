@@ -89,7 +89,7 @@ Do **not** hardcode mutable manifest page/stratum counts here—quote live scrip
 
 ### 3.2 Sample Allocation, Release Gates & Tables Scale-Up (All in 1.0)
 
-Archive strata retain ≥20 distinct pages; the condensed index samples **10 pages per independent page-level `source_cluster_id`** (fixed random seed). Under realistic cluster correlation ($\rho \approx 0.3$), `15 × 10` (150 pages/category) achieves tighter SE (`0.94×`) than `12 × 20` at 37.5% lower inference cost.
+Archive strata retain ≥10 distinct pages (20–40 preferred when abundant; owner, 2026-12-23); the condensed index samples **10 pages per independent page-level `source_cluster_id`** (fixed random seed). Under realistic cluster correlation ($\rho \approx 0.3$), `15 × 10` (150 pages/category) achieves tighter SE (`0.94×`) than `12 × 20` at 37.5% lower inference cost.
 
 | Category | Target clusters × pages | Normal minimum | Hard headline floor | Cap per script/hand family |
 |---|---:|---:|---:|---:|

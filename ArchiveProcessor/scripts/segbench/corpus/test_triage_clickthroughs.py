@@ -183,7 +183,25 @@ class TriageClickthroughsTests(unittest.TestCase):
                 (cop_dir / f"plate_{i:02d}.png").write_bytes(b"\x89PNG\r\n\x1a\n")
             (cop_dir / "notes.txt").write_text("Latin commentary only " * 400, encoding="utf-8")
 
-            # Lead 4: drop (<20 scans)
+            # Lead 4: ready at 14 scans under the 10-page floor (e.g. nepalica-e2730-0028)
+            (ct_dir / "nepali-14p.json").write_text(
+                json.dumps(
+                    {
+                        "id": "nepali-14p",
+                        "stratum": "unassigned",
+                        "language_script": "Nepali (Devanagari)",
+                        "status": "downloaded",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            nep_dir = cache_root / "nepali-14p"
+            nep_dir.mkdir()
+            for i in range(14):
+                (nep_dir / f"p{i:02d}.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+            (nep_dir / "ed.html").write_text("<p>" + ("नेपाली " * 500) + "</p>", encoding="utf-8")
+
+            # Lead 5: drop (<10 scans)
             (ct_dir / "short-drop.json").write_text(
                 json.dumps(
                     {
@@ -197,11 +215,11 @@ class TriageClickthroughsTests(unittest.TestCase):
             )
             short_dir = cache_root / "short-drop"
             short_dir.mkdir()
-            for i in range(14):
+            for i in range(7):
                 (short_dir / f"p{i:02d}.png").write_bytes(b"\x89PNG\r\n\x1a\n")
             (short_dir / "ed.html").write_text("<p>" + ("नेपाली " * 500) + "</p>", encoding="utf-8")
 
-            # Lead 5: pending (must be untouched)
+            # Lead 6: pending (must be untouched)
             (ct_dir / "still-pending.json").write_text(
                 json.dumps(
                     {
@@ -224,9 +242,13 @@ class TriageClickthroughsTests(unittest.TestCase):
                 checked_date="2026-12-23",
             )
             by_id = {r["id"]: r for r in results}
-            self.assertEqual(set(by_id.keys()), {"l22-rarotonga", "lt-ready", "coptic-translit", "short-drop"})
+            self.assertEqual(
+                set(by_id.keys()),
+                {"l22-rarotonga", "lt-ready", "coptic-translit", "nepali-14p", "short-drop"},
+            )
             self.assertEqual(by_id["l22-rarotonga"]["bucket"], "already_frozen")
             self.assertEqual(by_id["lt-ready"]["bucket"], "ready")
+            self.assertEqual(by_id["nepali-14p"]["bucket"], "ready")
             self.assertEqual(by_id["coptic-translit"]["bucket"], "needs_pair")
             self.assertEqual(by_id["short-drop"]["bucket"], "drop")
 
@@ -244,7 +266,7 @@ class TriageClickthroughsTests(unittest.TestCase):
             # Verify TRIAGE_SUMMARY.md generated cleanly
             md_text = summary_md.read_text(encoding="utf-8")
             self.assertIn("`already_frozen` | 1", md_text)
-            self.assertIn("`ready` | 1", md_text)
+            self.assertIn("`ready` | 2", md_text)
             self.assertIn("`needs_pair` | 1", md_text)
             self.assertIn("`drop` | 1", md_text)
 

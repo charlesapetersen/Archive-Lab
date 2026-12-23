@@ -3,10 +3,36 @@
 Last updated: `2026-12-23`. Unified, provider-grouped download list so the owner can batch acquisitions in 5-minute passes. Folds in **all 35 existing `"pending"` leads** (`*.json` in this directory) alongside verified high-ROI multi-stratum paleography albums, scholarly editions, and Stanford-subscribed databases targeting the highest-priority open **Tier 1.a**, **Tier 1.b**, and **Tier 2** gaps from [`ArchiveOCRBench/data/BENCH_COVERAGE_PLAN.md`](../../../ArchiveOCRBench/data/BENCH_COVERAGE_PLAN.md).
 
 > [!IMPORTANT]
-> **Pre-Download Verification Gate (every item before downloading or requesting ILL):**
-> 1. **≥20 photographic plates/facsimiles** (not line drawings or text-only editions),
+> **Pre-Download Verification Gate (every item before downloading or requesting ILL; 10-page floor updated 2026-12-23):**
+> 1. **≥10 photographic plates/facsimiles** (20–40 preferred when abundant; not line drawings or text-only editions — matches `ArchiveOCR-Index v1.0`'s 10-page cluster size and lets single Stanford ILL ≤10% scan requests freeze directly),
 > 2. **Original-script transcription** (no Latin-only transliterations or translations; non-scriptural Check 1 applies),
-> 3. **Clean extractable Unicode text layer** (prefer native digital PDF/EPUB/XML/HTML over scan-only ILL; when submitting ILL scan-on-demand, specify an exact **25–40 page** plate + transcription range).
+> 3. **Clean extractable Unicode text layer** (prefer native digital PDF/EPUB/XML/HTML over scan-only ILL; when submitting ILL scan-on-demand, specify an exact **12–35 page** plate + transcription range within Stanford's ≤10% cap).
+
+---
+
+## Rescued 10–19 Page Candidates (Reopened 2026-12-23 under 10-Page Floor)
+
+Lowering `gt_integrity.MIN_PAGES` from `20` → `10` (owner, 2026-12-23) immediately rescues **16 previously vetted sources** that had been shelved solely for having `10–19` clean pages—including **three of the four remaining open Top-40 languages (#31 Yoruba, #32 Igbo, #39 Pashto)** and one already-downloaded Nepali manuscript:
+
+| Priority / Open Slot | Source (Previously Dropped Only for `<20` Pages) | Pages | Access / Immediate Next Action |
+|---|---|---:|---|
+| **Already Downloaded (`ready`) · Nepali handwriting** | `nepalica-e2730-0028` — Documenta Nepalica `E_2730_0028` (1793 Sino-Nepalese War report, Bajracharya/Khatiwoda/Michaels, CC BY-SA) | **14** | **Un-dropped → `ready` locally** (`~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/nepalica-e2730-0028/`, 14 PNG scans + 5,674-token diplomatic Devanagari HTML). Freeze directly. |
+| **Top-40 #39 Pashto (OPEN)** | Han & Rychlik, `Pashto-Dataset` (`d9be05c704ec43c20dbecec4968d69784452ae61`, professional key-in + second review, Tier 1) | **13** | Open repo (`dead-ends.jsonl` L144 reopened). Screen the 13 non-Qur'an direct full-image + human-label-sheet pairs for line completeness and freeze. |
+| **Top-40 #32 Igbo (OPEN)** | Multilingual Wikisource `Igbo Akuko Ife` | **16** | Open Wikisource (`dead-ends.jsonl` L23 reopened). Verify Proofread/Validated level (`q=3/4`), scan alignment, and Check 1 hygiene. |
+| **Top-40 #31 Yoruba (OPEN)** | English Wikisource `Crowther 1843` (`Page:` entries) | **13** | Open Wikisource (`dead-ends.jsonl` L226 reopened). Check Yoruba original-script share vs. English gloss and proofread level. |
+| **Tier 2 UN National · Azerbaijani (OPEN)** | `az.wikisource.org` — *Aşıq Ələsgər* (1934, pre-1950 historical print, `q=3`, Tier 2) | **11** | Open Wikisource (`dead-ends.jsonl` L230 reopened). Freeze 11 verified `q=3` pages as Tier 2 (`external-human-unreviewed`). |
+| **Tier 1.b · Malay Jawi handwriting (OPEN)** | `WM ID 010 0031 Majmū'ah Khutbah` (West Sumatra pencil Jawi notebook, CC0, Malay Wikisource / Commons) | **13** | Open Commons/Wikisource (`dead-ends.jsonl` L53 reopened). Freeze the 13 strictly clean pages (zero `---` or `[brackets]`) as Tier 2 single-contributor. |
+| **Tier 1.a · Italian handwriting** | `vedph/episearch-htr` — Astori letters to Muratori (ALTO XML + scans) | **13–14** | Open GitHub (`https://github.com/vedph/episearch-htr`, `dead-ends.jsonl` L64 reopened). Extract the 13 strict (`>=10` lines, `>=300` chars) or 14 (`>=5` lines) ALTO+image pairs via `extract_pagexml.py`. |
+| **Tier 1.b · Polish handwriting/print** | `FloChiff/ehri-dataset` (`data/polish`, TIFF + XML) | **15** | Open GitHub (`https://github.com/FloChiff/ehri-dataset/tree/main/data/polish`, `dead-ends.jsonl` L67 reopened). Extract via `extract_pagexml.py`. |
+| **Tier 2 · Slovak** | `FloChiff/ehri-dataset` (`data/slovak`, TIFF + XML) | **15** | Open GitHub (`https://github.com/FloChiff/ehri-dataset/tree/main/data/slovak`, `dead-ends.jsonl` L68 reopened). Extract via `extract_pagexml.py`. |
+| **Tier 3 Africa · Fulfulde Ajami** | Zenodo `20392539` (`Ajami HTR v2`, non-Arabic Fulfulde subset; exclude corrupted `ELIT_WAN_00130`) | **18** | Open Zenodo (`dead-ends.jsonl` L32 reopened). Verify the 18 clean non-Arabic Fulfulde pages (excluding `ELIT_WAN_00130`). |
+| **Tier 1.a · Arabic manuscript** | Zenodo `15473122` — `Agapet BnF Arabe 76 pp 68-78.zip` (sibling zips already frozen as `N69`, `N81`) | **11** | Open Zenodo (`dead-ends.jsonl` L98 reopened). Confirm distinct manuscript & clean alignment. |
+| **Tier 1.a · Maghrebi Arabic** | Arabic Wikisource — *Miraj al-suud* | **16** | Open Wikisource (`dead-ends.jsonl` L1 reopened). Verify proofread level & scan alignment. |
+| **Tier 3 Africa · Setswana newspaper** | Volz & Mgadla, *Grappling with the Beast* (Brill, 2010) — *Mokaeri oa Becuana* | **14** | Stanford Brill (`dead-ends.jsonl` L112 reopened). Verify 14 original newspaper scans + Setswana transcriptions. |
+| **Tier 3 Africa · Malagasy manuscript** | EMAN Rabearivelo TEI — `traduit-de-la-nuit.xml` | **17** | Open EMAN (`dead-ends.jsonl` L26 reopened). Check diplomatic alignment & Malagasy share on the 17 facsimiles. |
+| **Tier 3 Oceania · Chamorro (1798)** | Garrido 1798 Chamorro (Guam) | **11** | Reopened (`dead-ends.jsonl` L34). Check digital transcription + scan provenance & Check 1. |
+| **Tier 1.b · Coptic documentary** | `P.Brux.Bawit` (Alain Delattre, 2007) — monolingual Coptic papyri | **16** | Reopened (`dead-ends.jsonl` L136). 16 single-part XML editions ≥80% Coptic (pair with plates; check dedup vs. `N112`). |
+| **Tier 1.a · Dutch Gothic print (OPEN)** | KB IMPACT project (`lab.kb.nl/dataset/ground-truth-impact-project`) | **10–19?** | Reopened (`dead-ends.jsonl` L104). Re-check exact count of literal long-`ſ` pages without PUA/replacement chars; freeze if ≥10. |
 
 ---
 
@@ -16,7 +42,7 @@ The owner already has active accounts / sessions at these repositories. Future w
 
 | Portal | URL | Open Slots / Regions to Mine | Notes |
 |---|---|---|---|
-| **PARADISEC** | https://catalog.paradisec.org.au/ | **Oceania, Australia, Melanesia, Micronesia, Polynesia, SE Asia** (Tier 2 & Tier 3 archival field notebooks, historical letters, vernacular texts + human transcripts) | Confirmed active owner login. Huge multi-stratum archive; target collections with ≥20 page scans paired with human transcripts (avoid scan-only or audio-only items). |
+| **PARADISEC** | https://catalog.paradisec.org.au/ | **Oceania, Australia, Melanesia, Micronesia, Polynesia, SE Asia** (Tier 2 & Tier 3 archival field notebooks, historical letters, vernacular texts + human transcripts) | Confirmed active owner login. Huge multi-stratum archive; target collections with ≥10 page scans (20–40 preferred when abundant) paired with human transcripts (avoid scan-only or audio-only items). |
 | **AILLA** | https://ailla.utexas.org/ | **Mesoamerica, Andes, Amazonia, Central America** (Tier 3 Indigenous Latin American languages: Chuj, Zoque, Sharanahua, Mam, Tzeltal, Quechua, Aymara, Mixtec, Zapotec, Mayan) | Confirmed active owner login. Already yielded 8 PDFs (`americas-ailla-ocr`); mine additional text collections with paired page scans + human transcriptions. |
 | **ProQuest EEBO / Stanford SSO** | https://www.proquest.com/eebo | **16c–17c English, Latin, French, Welsh, Scots early print** (Tier 1.a `fr-pr-early`, `la-pr-early`, English blackletter) | Already yielded `L83` cleanly. Pair EEBO page scans with CC0 **EEBO-TCP** human-keyed TEI XML (`github.com/textcreationpartnership`). |
 | **CrossAsia (SBB Berlin)** | https://crossasia.org/ · https://iiif.crossasia.org/ | **Tibetan, Chinese, Japanese, Korean, Manchu, Mongolian, South/SE Asian** historical corpora (Tier 1.a/1.b) | Already yielded `n21-dtab-tibetan` (31 IIIF scans + Unicode Tibetan). Mine for Tibetan umé/xylograph, Qing Chinese, Japanese komonjo/woodblock, Korean Hanja/Hangul. |
@@ -37,11 +63,11 @@ Primary Stanford discovery URLs for workers:
 |---|---|---|
 | **ProQuest EEBO** + **EEBO-TCP** (GitHub CC0) | Tier 1.a Early Modern French, Latin, English; Welsh, Scots (1475–1700 print) | **Human-keyed TEI XML** (TCP) + EEBO scans. Never use raw ProQuest OCR. |
 | **Gale ECCO** + **ECCO-TCP** (GitHub CC0) | Tier 1.a 18c English, French, Latin, Italian, Spanish print | **Human-keyed TEI XML** (ECCO-TCP subset only) + ECCO scans. Avoid non-TCP raw OCR. |
-| **De Gruyter Brill** (`degruyterbrill.com`) | Tier 1.a/1.b/2 Arabic, Persian, Ottoman, Syriac, Hebrew, Greek, Coptic, Pashto, Chagatai/Uzbek, Chinese, Japanese, Oceania | Native born-digital scholarly e-books (*Papyrologica Lugduno-Batava*, *Handbuch der Orientalistik*, *Iran and the Caucasus Monographs*). Verify ≥20 plates + Unicode script in PDF. |
+| **De Gruyter Brill** (`degruyterbrill.com`) | Tier 1.a/1.b/2 Arabic, Persian, Ottoman, Syriac, Hebrew, Greek, Coptic, Pashto, Chagatai/Uzbek, Chinese, Japanese, Oceania | Native born-digital scholarly e-books (*Papyrologica Lugduno-Batava*, *Handbuch der Orientalistik*, *Iran and the Caucasus Monographs*). Verify ≥10 plates (20–40 preferred) + Unicode script in PDF. |
 | **Brepols Online / Brepolis** (`brepols.net`) | Tier 1.a/1.b Latin, French, Italian, Spanish, German, Greek, Hebrew, Georgian, Syriac, Coptic | *Monumenta Palaeographica Medii Aevi* (facsimiles + transcriptions), *Catalogue des manuscrits notés*. (Note: *Library of Latin Texts* / *MGH* are text-only — pair with IIIF scans.) |
 | **Oxford Academic / OSEO & Cambridge Core** | Tier 1.a/1.b/2 English, Greek, Latin, Semitic, African & Asian critical editions | Native digital e-books & journals (e.g., CUP *Africa*, Oxford classical/medieval editions). Check plate count before download. |
 | **Peeters Online & Harrassowitz** | Tier 1.b Syriac, Georgian, Armenian (*CSCO*), Ottoman (*Archivum Ottomanicum*), Central Asian (*Turcologica*) | Scholarly editions; verify photographic plates (many CSCO volumes are text-only and need paired IIIF MS scans). |
-| **JSTOR Books, Project MUSE & ProQuest Ebook Central** | Cross-regional university press monographs & documentary editions (Latin America, Africa, East Asia, Europe) | Native born-digital PDFs; verify ≥20 plates + original script in TOC before downloading. |
+| **JSTOR Books, Project MUSE & ProQuest Ebook Central** | Cross-regional university press monographs & documentary editions (Latin America, Africa, East Asia, Europe) | Native born-digital PDFs; verify ≥10 plates (20–40 preferred) + original script in TOC before downloading. |
 | **Open Book Publishers** (Open Access) | Tier 1.a/1.b Arabic, Syriac, Hebrew, Judaeo-Arabic (*Cambridge Semitic Languages & Cultures*) | Free born-digital PDFs with high-res plates + Unicode text (already yielded Khan 2024 Nubia Arabic). |
 | **Early European Books (ProQuest)** | Tier 1.a 15c–17c Italian, French, Spanish, German, Dutch, Latin print | High-res scans; pair with human-keyed TEI/Wikisource/OCR-D text (do not use raw OCR). |
 | **Menota & Trismegistos / Papyri.info / APD** | Tier 1.a/1.b Old Norse/Norwegian, Greek, Latin, Coptic, Arabic papyri | Human-encoded XML/Unicode transcripts; pair with institutional IIIF scans or printed plate volumes. |

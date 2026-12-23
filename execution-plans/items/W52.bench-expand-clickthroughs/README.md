@@ -3,7 +3,7 @@
 Standing ledger of promising OCR/HTR benchmark leads that pass all scope, hygiene, and continent-cap rules, but require a quick human browser/download step because they are:
 1. **Blocked by WAF / bot-challenge / web-UI-only flows** (Cloudflare/AWS WAF, anti-scraper HTTP 403, or interactive-only portals),
 2. **Behind institutional library or scholarly-database access / paywalls** (owner, 2026-12-17): licensed scholarly e-books, critical editions, journals, and human-transcribed databases accessible via Stanford Libraries or the owner's other scholarly database subscriptions (e.g., De Gruyter Brill, Brepols, Peeters, Harrassowitz, Cambridge, Oxford, JSTOR, Project MUSE, ProQuest EEBO/ECCO-TCP, or specialized epigraphic/papyrological/manuscript corpora), or
-3. **Specific known digitized texts / scholarly & facing-page editions** (owner, 2026-12-17): any concrete work, critical edition, or facing-page edition/translation that fits the stratum/hygiene/cap requirements and is well known to have been digitized (pairing photographic plates/facsimiles with named-editor or human-verified original-script transcriptions, `≥20` distinct pages), even when the agent does not have a direct open download URL — specify the text clearly (title, editor, year, DOI/ISBN/edition details, expected plate count, and likely library/database host) so the owner can download it during the human pass.
+3. **Specific known digitized texts / scholarly & facing-page editions** (owner, 2026-12-17; 10-page floor 2026-12-23): any concrete work, critical edition, or facing-page edition/translation that fits the stratum/hygiene/cap requirements and is well known to have been digitized (pairing photographic plates/facsimiles with named-editor or human-verified original-script transcriptions, `≥10` distinct pages — 20–40 preferred when abundant), even when the agent does not have a direct open download URL — specify the text clearly (title, editor, year, DOI/ISBN/edition details, expected plate count, and likely library/database host) so the owner can download it during the human pass.
 
 **Vendor click-through terms (owner, 2026-12-17):** Do **not** be strict about vendor click-through or publisher TDM terms. `ArchiveOCRBench` keeps all raw scans and reference text strictly private (`publish_image: false`, never committed to Git or redistributed, no model training) and publishes only aggregate scores and pointers to the upstream edition/archive.
 
@@ -15,11 +15,11 @@ See also:
 
 Before adding a `"pending"` JSON or submitting a Stanford ILL / scan-on-demand request, verify all three gates (and record them in `pre_vet` in the lead JSON):
 
-1. **Confirmed `≥20` photographic plates / facsimiles:** Verify from the table of contents, list of plates, publisher catalog, or preview that the volume contains at least 20 distinct photographic plates/facsimiles of historical pages (not line drawings, hand-drawn tracings, or text-only critical editions).
+1. **Confirmed `≥10` photographic plates / facsimiles (20–40 preferred when abundant):** Verify from the table of contents, list of plates, publisher catalog, or preview that the volume contains at least 10 distinct photographic plates/facsimiles of historical pages (not line drawings, hand-drawn tracings, or text-only critical editions). Because the floor is 10 pages (matching `ArchiveOCR-Index v1.0`'s 10-page cluster size), a single Stanford ILL 10% copyright scan request (10–18 plates + transcriptions) can now freeze directly as a standalone stratum.
 2. **Confirmed original-script transcription:** Verify that the edition prints full page-aligned transcriptions in the **original historical script** (e.g., Arabic, Coptic, Syriac, Greek, Devanagari, Tibetan, Hebrew, Cyrillic, Han/Kana) — never Latin transliteration-only or translation-only editions.
 3. **Confirmed clean extractable text layer (or targeted ILL range):**
    - Prefer **native publisher born-digital e-books** (`native_digital` PDF/EPUB) or structured **XML/HTML** (`xml_html`) over scan-only ILL PDFs (which often carry dirty ABBYY OCR or custom legacy non-Unicode fonts like pre-2010 IFAO Coptic).
-   - When a printed volume is only available via **Stanford ILL / scan-on-demand** (`scan_only_ill`), specify an exact **25–40 page `ill_page_range`** covering both the photographic plates and their matching transcription pages (never request a blind 400-page scan when only 30 pages are needed, and verify whether a born-digital partner transcript exists in Papyri.info / APD / Menota / TCP / TEI).
+   - When a printed volume is only available via **Stanford ILL / scan-on-demand** (`scan_only_ill`), specify an exact **12–35 page `ill_page_range`** (staying within Stanford's ≤10% scan cap) covering both ≥10 photographic plates and their matching transcription pages (and verify whether a born-digital partner transcript exists in Papyri.info / APD / Menota / TCP / TEI).
 
 ## Already-Logged-In Owner Portals (Mine Heavily First)
 
@@ -76,9 +76,9 @@ High-yield sources (see [`SHOPPING_LIST.md`](SHOPPING_LIST.md) for exact slot ma
   "url": "https://nzetc.victoria.ac.nz/",
   "access": "waf-clickthrough",
   "blocker": "NDHA web-archive interstitial / HTTP 403 on legalmaori.net and wgtn.ac.nz",
-  "what_to_download": "Open in browser, verify provenance ('About this text'), and save >=20 page scans + TEI/human transcripts to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/l14-nzetc-legal-maori/",
+  "what_to_download": "Open in browser, verify provenance ('About this text'), and save >=10 page scans (20-40 preferred when abundant) + TEI/human transcripts to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/l14-nzetc-legal-maori/",
   "pre_vet": {
-    "confirmed_plates_ge_20": true,
+    "confirmed_plates_ge_10": true,
     "confirmed_original_script": true,
     "text_layer_type": "xml_html",
     "ill_page_range": null,

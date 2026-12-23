@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parents[2] / 'segbench-results' / 'bench-corpus'
-MIN_PAGES = 20
+MIN_PAGES = 10
 GT_ORIGIN = 'external-human-verified'
 GT_ORIGINS = frozenset({GT_ORIGIN, 'external-human-unreviewed'})
 

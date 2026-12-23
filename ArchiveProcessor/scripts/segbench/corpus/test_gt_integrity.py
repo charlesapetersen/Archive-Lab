@@ -60,12 +60,12 @@ class GroundTruthTests(unittest.TestCase):
                 gt.verify_readme('## Example\n\n#### Method\n' + claim)
 
     def test_minimum_applies_per_stratum_not_per_language_or_kind(self):
-        for n in (1, 3, 5, 8, 9, 19):
-            with self.subTest(n=n), self.assertRaisesRegex(ValueError, 'at least 20'):
+        for n in (1, 3, 5, 8, 9):
+            with self.subTest(n=n), self.assertRaisesRegex(ValueError, 'at least 10'):
                 gt.verify_draws(self.draw[:n] + [r for r in self.rows if r['stratum'] == 'N25'])
-        # A sufficiently large but unknown draw still has no reviewed origin.
+        # A sufficiently large (>=10) but unknown draw still has no reviewed origin.
         with self.assertRaisesRegex(ValueError, 'gt_origin'):
-            gt.verify_draws([r | {'stratum': 'E999'} for r in self.draw[:20]])
+            gt.verify_draws([r | {'stratum': 'E999'} for r in self.draw[:10]])
 
     def test_relabelled_or_rehashed_local_text_cannot_pass_as_external(self):
         for field, value in [('reference_url', 'file:///tmp/ref.txt'),

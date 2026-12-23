@@ -11,9 +11,9 @@ Cross-checks against ``manifest-ext-v1.jsonl`` and
 already been frozen, measures file/page/image/text/script statistics on PDFs,
 HTML/XML/TXT, EPUBs, ZIPs, and image folders, and buckets each lead into:
   - ``already_frozen`` (syncs ``status`` -> ``"frozen"`` + ``frozen_stratum``)
-  - ``ready``          (>=20 usable scans/plates AND target-script text layer)
-  - ``needs_pair``     (scans without target-script text, or text without >=20 scans)
-  - ``drop``           (missing/empty/corrupt, <20 pages, or unsuitable)
+  - ``ready``          (>=10 usable scans/plates AND target-script text layer; 20-40 preferred when abundant)
+  - ``needs_pair``     (scans without target-script text, or text without >=10 scans)
+  - ``drop``           (missing/empty/corrupt, <10 pages, or unsuitable)
 
 Strictly writes compact metadata only (never raw text excerpts or scan data).
 """
@@ -675,15 +675,15 @@ def triage_lead(
     latin_chars = stats["script_counts"].get("Latin", 0)
     is_non_latin_target = "Latin" not in expected
 
+    min_pages = 10
     has_archive_bundle = (
-        (stats["zip_images"] >= 20 and stats["zip_text_files"] >= 20)
+        (stats["zip_images"] >= min_pages and stats["zip_text_files"] >= min_pages)
         or (stats["zip_nested_zips"] > 0 and stats["total_bytes"] >= 10_000_000)
     )
     has_enough_scans = (
-        stats["image_files"] >= 20
-        or stats["pdf_pages_with_images"] >= 20
-        or (stats["pdf_images_total"] >= 20 and stats["pdf_pages_total"] >= 20)
-        or stats["zip_images"] >= 20
+        stats["image_files"] >= min_pages
+        or stats["pdf_pages_with_images"] >= min_pages
+        or stats["zip_images"] >= min_pages
         or has_archive_bundle
     )
     has_target_text = (
@@ -704,9 +704,9 @@ def triage_lead(
         f"{stats['image_files']} img files, {stats['text_chars_total']:,} text chars [{top_scripts}]"
     )
 
-    if max_capacity < 20 and not has_archive_bundle:
+    if max_capacity < min_pages and not has_archive_bundle:
         bucket = "drop"
-        reason = f"Below 20-page floor (max capacity {max_capacity}): {base_metrics}."
+        reason = f"Below {min_pages}-page floor (max capacity {max_capacity}): {base_metrics}."
     elif has_archive_bundle and stats["pdf_files"] == 0 and stats["image_files"] == 0:
         bucket = "ready"
         reason = (
@@ -720,7 +720,7 @@ def triage_lead(
         if is_non_latin_target and latin_chars >= 5000 and target_chars == 0:
             bucket = "needs_pair"
             reason = (
-                f"Has >=20 scan/plate pages but 0 Unicode target-script chars "
+                f"Has >={min_pages} scan/plate pages but 0 Unicode target-script chars "
                 f"(legacy font or transliteration-only; needs Unicode transcript pair or drop): {base_metrics}."
             )
         else:
@@ -732,16 +732,16 @@ def triage_lead(
     elif (not has_enough_scans) and has_target_text:
         bucket = "needs_pair"
         reason = (
-            f"Has target-script text ({target_chars:,} chars) but <20 photographic plate/scan pages "
+            f"Has target-script text ({target_chars:,} chars) but <{min_pages} photographic plate/scan pages "
             f"({stats['pdf_pages_with_images']} PDF img pp., {stats['image_files']} img files); "
             f"needs paired scans: {base_metrics}."
         )
     else:
         bucket = "drop"
         if is_non_latin_target and latin_chars >= 5000 and target_chars == 0:
-            reason = f"Transliteration-only and <20 plate pages: {base_metrics}."
+            reason = f"Transliteration-only and <{min_pages} plate pages: {base_metrics}."
         else:
-            reason = f"Neither >=20 usable scans nor target-script text layer: {base_metrics}."
+            reason = f"Neither >={min_pages} usable scans nor target-script text layer: {base_metrics}."
 
     return {
         "id": lead_id,
@@ -770,8 +770,8 @@ def render_summary_markdown(
         "|---|---:|---|",
         f"| `already_frozen` | {counts['already_frozen']} | Synced JSON `status` → `\"frozen\"` + `frozen_stratum` |",
         f"| `ready` | {counts['ready']} | Immediately extractable (scans + target-script text present) — queue for regional freeze workers |",
-        f"| `needs_pair` | {counts['needs_pair']} | Missing either ≥20 photographic plates/scans OR clean Unicode target-script text (check legacy font / pair edition) |",
-        f"| `drop` | {counts['drop']} | Unsuitable (<20-page floor, empty/corrupt, or transliteration-only without plates) |",
+        f"| `needs_pair` | {counts['needs_pair']} | Missing either ≥10 photographic plates/scans OR clean Unicode target-script text (check legacy font / pair edition) |",
+        f"| `drop` | {counts['drop']} | Unsuitable (<10-page floor, empty/corrupt, or transliteration-only without plates) |",
         f"| **Total triaged** | **{len(results)}** | |",
         "",
     ]
@@ -780,7 +780,7 @@ def render_summary_markdown(
         ("already_frozen", "Already Frozen (Status Synced)"),
         ("ready", "Ready for Immediate Extraction"),
         ("needs_pair", "Needs Pair (Scans-Only, Text-Only, or Legacy Font)"),
-        ("drop", "Drop Candidates (<20 Pages or Unsuitable)"),
+        ("drop", "Drop Candidates (<10 Pages or Unsuitable)"),
     ]
     for bkey, heading in bucket_order:
         items = [r for r in results if r["bucket"] == bkey]
