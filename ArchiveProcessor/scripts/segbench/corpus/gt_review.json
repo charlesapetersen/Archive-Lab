@@ -204,9 +204,10 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "l82_it_gazzetta_musicale.py": "0dd289bdf6e1f07ab59192adc33c4c65d6a58a6be3b50c9cb6f1ec27fd21557d",
     "l83_en_bullein_1564.py": "4f8d4412ae0bd60ce68e9b369eada7b5c37af84daf4261ffa4c94f4c2370383c",
-    "menota_dg8.py": "f0d37905a602ddc120c99a07bc8a3dcc0c81030d656b0d2957eee46be6535789"
+    "menota_dg8.py": "f0d37905a602ddc120c99a07bc8a3dcc0c81030d656b0d2957eee46be6535789",
+    "atmo_jarring_prov9.py": "5bd822fd0b327232c1694ce4cc63168419fe48c65d48ead04fea0c94bb9b39a5"
   },
-  "readme_sha256": "5bbab75b1f3beb133294a530646419fca11d95aff70ddb9bd8239ce91bf436fa",
+  "readme_sha256": "cf0d8c968b0811dcd8d1947c005a34fbc21997d60de9b920891c9048588a4018",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1835,6 +1836,15 @@
       "review_evidence": "20 visually verified, dated (400-890 CE) single-face clay Coptic ostraca from Elephantine (171 lines, 2,711 image-visible chars; 19 aussen, 1 innen for P. 10828) paired with ERC Elephantine TEI XML editions (Lepper, Werning, Müller, Hasznos). Strictly image-visible text (<supplied>/<ex>/<gap>/<note>/<del> stripped; inline (...) expansions stripped on P. 10827; NFC). Contact-sheet visual inspection verified every inscribed face (correcting 5 swapped concave/convex pb labels in TEI). Full pinned CHURRO-DS audit (107 shards, 99,491 rows, 46,800 held-out perceptual pairs) found 0 Coptic records, 0 metadata, passage, image-SHA, duplicate, or held-out perceptual hits.",
       "sha256": "c6ad35bd334d2a2fe753103322fbcc4403eb42b7e4a0bdfc3eddf7a72f54e79a",
       "url_field": "reference_url"
+    },
+    "N118": {
+      "gt_origin": "external-human-verified",
+      "host": "wayback.archive-it.org",
+      "publisher": "ATMO — Annotated Turki Manuscripts from the Jarring Collection Online (Lund University Library)",
+      "publisher_work": "https://www.alvin-portal.org/alvin/view.jsf?pid=alvin-record%3A30225",
+      "review_evidence": "Scholarly line-by-line diplomatic TEI P5 edition transcribed by Gülnar Eziz (PIs Arienne M. Dwyer & C. M. Sperberg-McQueen, CC BY-SA 4.0) retrieved from the institutional Archive-It snapshot 20260916124811id_ (XML SHA-256 88a4c0d8437d94b78e8e5dd3a45d8dcabd8de9c9eb67d0dec81cc0f4646e11dd). 24 clean folio sides (2a-14a excl. 9b; 21,065 chars), zero add/del/gap/unclear/margin. Full pinned CHURRO-DS audit (107 shards, 99,491 rows, 56,160 held-out perceptual pairs) found 0 metadata, passage, image-SHA, duplicate, or held-out perceptual matches. Visual spot-checks verified 1a (excluded for add), 2a, 3a, 7a, and 14a.",
+      "sha256": "d1de88d1eb7b0168bac83529d7f613ea0aaaa4a41b18c58c877f70545e26bdfe",
+      "url_field": "reference_archive_url"
     }
   }
 }

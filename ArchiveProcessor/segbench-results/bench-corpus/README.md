@@ -4628,3 +4628,10 @@ Exclude OICEN-HTR releases unless verified disjoint, exclude MEDUSA 0.2
 variants (silver synthetic data cites Menota), hold MEDUSA 0.1 pending Bifrost
 witness check, and note Menotec treebank as a potential text exposure route.
 [Source verification and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-europe-diaspora-old-norwegian-dg8.md)
+
+### N118 — Eastern Turki (Late Chagatai) Tales, Jarring Prov. 9 (ca. 1930)
+
+Twenty-four clean full-page manuscript folio sides (`2a`–`14a`, excluding `9b`; 21,065 characters, `draw_sha256=f17e5011735ea4a13f576d44a3b5af554598718e87b03eb411b3fbce2080fcdb`) from *Jarring Prov. 9* (*Collection of tales*, Yarkand, ca. 1930; Lund University Library, Alvin record `30225`). Paired with the ATMO CC BY-SA 4.0 line-by-line diplomatic TEI P5 edition (transcribed by Gülnar Eziz) retrieved from the institutional Archive-It snapshot `20260916124811id_`, because `uyghur.linguistics.indiana.edu` now redirects there. Excludes `1a`/`1b` (`<tei:add>`), `9b` (`<tei:del>`), and `14b` (short colophon). All 107 pinned CHURRO-DS shards (99,491 rows) and 56,160 held-out perceptual pairs are clean (0 metadata, passage, image-SHA, duplicate, or held-out perceptual hits; 0 Chagatai records). Does not close the Uzbek (`uz`) national slot. Scans and text stay private (`publish_image=false`). Reader scores are pending.
+
+[Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-asia-mena-n118-atmo-prov9.md) ·
+[Overlap receipt](n118-atmo-prov9-churro-audit.json).

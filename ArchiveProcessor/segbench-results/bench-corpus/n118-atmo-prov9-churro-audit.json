@@ -1,0 +1,149 @@
+{
+  "stratum": "N118",
+  "draw_sha256": "f17e5011735ea4a13f576d44a3b5af554598718e87b03eb411b3fbce2080fcdb",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 795,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 1611,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762384"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762785"
+    ],
+    [
+      "dev-00002-of-00003",
+      "norhand",
+      "norhand/faeg004_2"
+    ],
+    [
+      "test-00000-of-00003",
+      "gado",
+      "gado/Mani_0013"
+    ],
+    [
+      "test-00000-of-00003",
+      "finlam",
+      "finlam/train_382"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00761889"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00665928"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00666844"
+    ],
+    [
+      "train-00003-of-00101",
+      "slovensky",
+      "slovensky/2386879_0404_70958210"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arrhenius_planeten_1911_page_13"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arrhenius_planeten_1911_page_14"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arrhenius_planeten_1911_page_21"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arrhenius_planeten_1911_page_48"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arrhenius_planeten_1911_page_52"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_naturgeschichte_1814_page_55"
+    ],
+    [
+      "train-00006-of-00101",
+      "dta",
+      "dta/boerne_paris01_1832_page_4"
+    ],
+    [
+      "train-00006-of-00101",
+      "dta",
+      "dta/brockes_vergnuegen03_1730_page_681"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/campe_theophron01_1783_page_211"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/dannhauer_catechismus08_1666_page_279"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/dickens_weihnachtsabend_1844_page_27"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 276,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 56160,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 2951.08,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "chagatai_language_records": 0
+}
