@@ -25720,3 +25720,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) verified 11 Kāva facsimile frame links and documented passage exposure. Four frames have unresolved note markup. Zero pages cleared admission. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-kava-admission.md) · §Bench
   <!-- /W52.bench-expand-strata-europe-diaspora-kava-admission -->
+
+- 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) verified early Ethiopic edition and plate locators, counted standard and private-use characters in the Old Italic candidates, and screened two Yoruba edition routes. Zero artifacts frozen. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-aksum-geas.md) · §Bench
+  <!-- /W52.bench-expand-strata-ancient-aksum-geas -->
