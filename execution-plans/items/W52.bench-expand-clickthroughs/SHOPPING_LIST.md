@@ -10,17 +10,17 @@ Last updated: `2026-12-23`. Unified, provider-grouped download list so the owner
 
 ---
 
-## Rescued 10–19 Page Candidates (Reopened 2026-12-23 under 10-Page Floor)
+## Candidates Rechecked Under the 10-Page Floor (2026-12-23)
 
-Lowering `gt_integrity.MIN_PAGES` from `20` → `10` (owner, 2026-12-23) immediately rescues **16 previously vetted sources** that had been shelved solely for having `10–19` clean pages—including **three of the four remaining open Top-40 languages (#31 Yoruba, #32 Igbo, #39 Pashto)** and one already-downloaded Nepali manuscript:
+The 10-page floor (owner, 2026-12-23) reopened candidates previously screened at 20 pages. The table records the result of each subsequent eligibility check.
 
-| Priority / Open Slot | Source (Previously Dropped Only for `<20` Pages) | Pages | Access / Immediate Next Action |
+| Priority / Open Slot | Source | Pages | Access / Immediate Next Action |
 |---|---|---:|---|
 | **Already Downloaded (`ready`) · Nepali handwriting** | `nepalica-e2730-0028` — Documenta Nepalica `E_2730_0028` (1793 Sino-Nepalese War report, Bajracharya/Khatiwoda/Michaels, CC BY-SA) | **14** | **Un-dropped → `ready` locally** (`~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/nepalica-e2730-0028/`, 14 PNG scans + 5,674-token diplomatic Devanagari HTML). Freeze directly. |
-| **Top-40 #39 Pashto (OPEN)** | Han & Rychlik, `Pashto-Dataset` (`d9be05c704ec43c20dbecec4968d69784452ae61`, professional key-in + second review, Tier 1) | **13** | Open repo (`dead-ends.jsonl` L144 reopened). Screen the 13 non-Qur'an direct full-image + human-label-sheet pairs for line completeness and freeze. |
+| **Top-40 #39 Pashto (OPEN)** | Han & Rychlik, `Pashto-Dataset` (`d9be05c704ec43c20dbecec4968d69784452ae61`) | **5 or fewer** | Eight of 13 non-Qur’an full-image/sheet pairs lack a keyed entry for a released crop. Reopen with publisher evidence of complete page coverage. [Audit](../W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-pashto-pair-audit.md). |
 | **Top-40 #32 Igbo (OPEN)** | Multilingual Wikisource `Igbo Akuko Ife` (1946, Ogbalu) | **11** Igbo (`18` total) | **Checked 2026-12-23:** `pp. 4–14` are 11 pure-Igbo folktale pages (`10 q=3, 1 q=4`; `pp. 15–17` English, `pp. 1, 3, 19` cover/title). Un-frozen pending copyright check (Ogbalu d. 1990). |
 | **Top-40 #31 Yoruba (OPEN)** | English Wikisource `Crowther 1843` (`Page:` entries) | **7** `q=3/4` | **Ruled out 2026-12-23:** only 7 of 13 `Page:` entries are `q=3/4` (`pp. 7–9, 13–16`), and all 7 are English introductory remarks. |
-| **Tier 2 UN National · Azerbaijani (OPEN)** | `az.wikisource.org` — *Aşıq Ələsgər* (1934, pre-1950 historical print, `q=3`, Tier 2) | **11** | Open Wikisource (`dead-ends.jsonl` L230 reopened). Freeze 11 verified `q=3` pages as Tier 2 (`external-human-unreviewed`). |
+| **Tier 2 UN National · Azerbaijani (OPEN)** | Azerbaijani Wikisource, *Aşıq Ələsgər* (1934) | **11 level-3 pages** | Excluded. The earlier audit documents spelling modernization and glosses, and the work is widely reprinted. [Audit](../W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-pashto-pair-audit.md). |
 | **Tier 1.b · Malay Jawi handwriting (OPEN)** | `WM ID 010 0031 Majmū'ah Khutbah` (West Sumatra pencil Jawi notebook, CC0, Malay Wikisource / Commons) | **13** | Open Commons/Wikisource (`dead-ends.jsonl` L53 reopened). Freeze the 13 strictly clean pages (zero `---` or `[brackets]`) as Tier 2 single-contributor. |
 | **Tier 1.a · Italian handwriting** | `vedph/episearch-htr` — Astori letters to Muratori (ALTO XML + scans) | **13–14** | Open GitHub (`https://github.com/vedph/episearch-htr`, `dead-ends.jsonl` L64 reopened). Extract the 13 strict (`>=10` lines, `>=300` chars) or 14 (`>=5` lines) ALTO+image pairs via `extract_pagexml.py`. |
 | **Tier 1.b · Polish handwriting/print** | `FloChiff/ehri-dataset` (`data/polish`, TIFF + XML) | **15** | Open GitHub (`https://github.com/FloChiff/ehri-dataset/tree/main/data/polish`, `dead-ends.jsonl` L67 reopened). Extract via `extract_pagexml.py`. |
