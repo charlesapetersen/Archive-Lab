@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "harness_name": "ArchiveOCR-Dev v1.0",
+  "plan_authority": "execution-plans/archiveocr-index-v1-plan.md#53-public-dev-harness-archiveocr-dev-v10--confidential-reviewer-access",
+  "license_policy": "CC0 / CC-BY / US Public Domain only (strictly openly distributable; no NC/ND restrictions)",
+  "disjointness_policy": "Strictly disjoint works, archives, and hashes from ArchiveOCR-Index v1.0 holdout (manifest-ext-v1.jsonl), E1_WORKS, tables_pilot (A41827), and out-of-repo private validation (PV-01..PV-12). POPP is reserved for Public Dev Category 3 only.",
+  "total_pages": 120,
+  "pages_per_source": 10,
+  "categories": {
+    "1_historical_print_complex_layout": {
+      "label": "Historical Print & Complex Layout",
+      "output_mode": "plain_text",
+      "metric_primary": "nes_strict_grapheme",
+      "sources": [
+        {
+          "source_id": "dev-c1-eebo-tcp-a11127",
+          "work_id": "A11127",
+          "archive": "textcreationpartnership/eebo-tcp-phase1",
+          "title": "EEBO-TCP Phase I Public Domain print sample (strictly disjoint from E1 and A41827)",
+          "url": "https://github.com/textcreationpartnership/A11127",
+          "license": "CC0-1.0",
+          "language_script": "eng_Latn",
+          "page_count": 10,
+          "acquisition_medium": "direct_scan",
+          "convention_flags": {
+            "include_running_heads": false,
+            "include_folios": false,
+            "include_marginalia": false,
+            "include_footnotes": false,
+            "join_line_wrap_hyphens": false,
+            "expand_abbreviations": false,
+            "include_deletions": false
+          },
+          "sha256": null,
+          "fetch_status": "awaiting_fetch"
+        },
+        {
+          "source_id": "dev-c1-eebo-tcp-a00112",
+          "work_id": "A00112",
+          "archive": "textcreationpartnership/eebo-tcp-phase1",
+          "title": "EEBO-TCP Phase I second disjoint print sample (strictly disjoint from E1 and A41827)",
+          "url": "https://github.com/textcreationpartnership/A00112",
+          "license": "CC0-1.0",
+          "language_script": "eng_Latn",
+          "page_count": 10,
+          "acquisition_medium": "direct_scan",
+          "convention_flags": {
+            "include_running_heads": false,
+            "include_folios": false,
+            "include_marginalia": false,
+            "include_footnotes": false,
+            "join_line_wrap_hyphens": false,
+            "expand_abbreviations": false,
+            "include_deletions": false
+          },
+          "sha256": null,
+          "fetch_status": "awaiting_fetch"
+        }
+      ]
+    },
+    "2_degraded_microfilm": {
+      "label": "Degraded & Microfilm Sources",
+      "output_mode": "plain_text",
+      "metric_primary": "nes_strict_grapheme",
+      "sources": [
+        {
+          "source_id": "dev-c2-chronicling-america-newsprint",
+          "work_id": "chronicling-america-dev-01",
+          "archive": "loc-chronicling-america",
+          "title": "Chronicling America public-domain historical newspaper microfilm sample",
+          "url": "https://chroniclingamerica.loc.gov/",
+          "license": "CC0-1.0",
+          "language_script": "eng_Latn",
+          "page_count": 10,
+          "acquisition_medium": "microfilm",
+          "convention_flags": {
+            "include_running_heads": false,
+            "include_folios": false,
+            "include_marginalia": false,
+            "include_footnotes": false,
+            "join_line_wrap_hyphens": true,
+            "expand_abbreviations": false,
+            "include_deletions": false
+          },
+          "sha256": null,
+          "fetch_status": "awaiting_fetch"
+        },
+        {
+          "source_id": "dev-c2-europeana-newspapers-dev",
+          "work_id": "europeana-newspapers-dev-01",
+          "archive": "europeana-newspapers",
+          "title": "Europeana Newspapers public-domain degraded newsprint sample",
+          "url": "https://www.europeana.eu/en/collections/topic/18-newspapers",
+          "license": "CC0-1.0",
+          "language_script": "deu_Latn",
+          "page_count": 10,
+          "acquisition_medium": "microfilm",
+          "convention_flags": {
+            "include_running_heads": false,
+            "include_folios": false,
+            "include_marginalia": false,
+            "include_footnotes": false,
+            "join_line_wrap_hyphens": true,
+            "expand_abbreviations": false,
+            "include_deletions": false
+          },
+          "sha256": null,
+          "fetch_status": "awaiting_fetch"
+        }
+      ]
+    },
+    "3_tables_ledgers": {
+      "label": "Tables & Ledgers",
+      "output_mode": "html_table",
+      "metric_primary": "f1_cell",
+      "sources": [
+        {
+          "source_id": "dev-c3-popp-belleville",
+          "work_id": "popp-1926-belleville",
+          "archive": "constum-thomas-m/POPP-datasets",
+          "title": "POPP 1926 Paris Census — Belleville handwritten tables (Public Dev only)",
+          "url": "https://github.com/constum-thomas-m/POPP-datasets",
+          "license": "CC-BY-4.0",
+          "language_script": "fra_Latn",
+          "page_count": 10,
+          "acquisition_medium": "direct_scan",
+          "convention_flags": {
+            "include_running_heads": false,
+            "include_folios": false,
+            "include_marginalia": false,
+            "include_footnotes": false,
+            "join_line_wrap_hyphens": false,
+            "expand_abbreviations": false,
+            "include_deletions": false
+          },
+          "sha256": null,
+          "fetch_status": "awaiting_fetch"
+        },
+        {
+          "source_id": "dev-c3-popp-chaussee-antin",
+          "work_id": "popp-1926-chaussee-d-antin",
+          "archive": "constum-thomas-m/POPP-datasets",
+          "title": "POPP 1926 Paris Census — Chaussee d'Antin handwritten tables (Public Dev only)",
+          "url": "https://github.com/constum-thomas-m/POPP-datasets",
+          "license": "CC-BY-4.0",
+          "language_script": "fra_Latn",
+          "page_count": 10,
+          "acquisition_medium": "direct_scan",
+          "convention_flags": {
+            "include_running_heads": false,
+            "include_folios": false,
+            "include_marginalia": false,
+            "include_footnotes": false,
+            "join_line_wrap_hyphens": false,
+            "expand_abbreviations": false,
+            "include_deletions": false
+          },
+          "sha256": null,
+          "fetch_status": "awaiting_fetch"
+        }
+      ]
+    },
+    "4_historical_handwriting_cursive": {
+      "label": "Historical Handwriting & Cursive",
+      "output_mode": "plain_text",
+      "metric_primary": "nes_strict_grapheme",
+      "sources": [
+        {
+          "source_id": "dev-c4-bentham-read",
+          "work_id": "bentham-transkribus-dev",
+          "archive": "transkribus-bentham",
+          "title": "Bentham Papers historical cursive sample (READ / Transkribus)",
+          "url": "https://zenodo.org/records/44519",
+          "license": "CC-BY-4.0",
+          "language_script": "eng_Latn",
+          "page_count": 10,
+          "acquisition_medium": "direct_scan",
+          "convention_flags": {
+            "include_running_heads": false,
+            "include_folios": false,
+            "include_marginalia": false,
+            "include_footnotes": false,
+            "join_line_wrap_hyphens": false,
+            "expand_abbreviations": false,
+            "include_deletions": false
+          },
+          "sha256": null,
+          "fetch_status": "awaiting_fetch"
+        },
+        {
+          "source_id": "dev-c4-lectaurep-notarial",
+          "work_id": "lectaurep-paris-notarial-dev",
+          "archive": "htr-united/lectaurep",
+          "title": "LECTAUREP Paris notarial cursive registers sample",
+          "url": "https://github.com/HTR-United/lectaurep",
+          "license": "CC-BY-4.0",
+          "language_script": "fra_Latn",
+          "page_count": 10,
+          "acquisition_medium": "direct_scan",
+          "convention_flags": {
+            "include_running_heads": false,
+            "include_folios": false,
+            "include_marginalia": false,
+            "include_footnotes": false,
+            "join_line_wrap_hyphens": false,
+            "expand_abbreviations": false,
+            "include_deletions": false
+          },
+          "sha256": null,
+          "fetch_status": "awaiting_fetch"
+        }
+      ]
+    },
+    "5_pre_modern_paleography": {
+      "label": "Pre-Modern Paleography",
+      "output_mode": "plain_text",
+      "metric_primary": "nes_strict_grapheme",
+      "sources": [
+        {
+          "source_id": "dev-c5-cremma-medieval-fr",
+          "work_id": "cremma-medieval-fr-dev",
+          "archive": "htr-united/cremma-medieval",
+          "title": "CREMMA Medieval French manuscripts sample (13th-15th c. Gothic/hybrid)",
+          "url": "https://github.com/HTR-United/cremma-medieval",
+          "license": "CC-BY-4.0",
+          "language_script": "fro_Latn",
+          "page_count": 10,
+          "acquisition_medium": "direct_scan",
+          "convention_flags": {
+            "include_running_heads": false,
+            "include_folios": false,
+            "include_marginalia": false,
+            "include_footnotes": false,
+            "join_line_wrap_hyphens": false,
+            "expand_abbreviations": false,
+            "include_deletions": false
+          },
+          "sha256": null,
+          "fetch_status": "awaiting_fetch"
+        },
+        {
+          "source_id": "dev-c5-cremma-medieval-lat",
+          "work_id": "cremma-medieval-lat-dev",
+          "archive": "htr-united/CREMMA-Medieval-LAT",
+          "title": "CREMMA Medieval Latin manuscripts sample",
+          "url": "https://github.com/HTR-United/CREMMA-Medieval-LAT",
+          "license": "CC-BY-4.0",
+          "language_script": "lat_Latn",
+          "page_count": 10,
+          "acquisition_medium": "direct_scan",
+          "convention_flags": {
+            "include_running_heads": false,
+            "include_folios": false,
+            "include_marginalia": false,
+            "include_footnotes": false,
+            "join_line_wrap_hyphens": false,
+            "expand_abbreviations": false,
+            "include_deletions": false
+          },
+          "sha256": null,
+          "fetch_status": "awaiting_fetch"
+        }
+      ]
+    },
+    "6_underrepresented_languages_scripts": {
+      "label": "Underrepresented Languages & Scripts",
+      "output_mode": "plain_text",
+      "metric_primary": "nes_strict_grapheme",
+      "sources": [
+        {
+          "source_id": "dev-c6-syriac-dev",
+          "work_id": "syc-syrc-dev-01",
+          "archive": "open-syriac-corpus",
+          "title": "Classical Syriac open manuscript/print dev sample (FineWeb-2 <100M)",
+          "url": "https://syriaca.org/",
+          "license": "CC-BY-4.0",
+          "language_script": "syc_Syrc",
+          "fineweb2_below_100m": true,
+          "page_count": 10,
+          "acquisition_medium": "direct_scan",
+          "convention_flags": {
+            "include_running_heads": false,
+            "include_folios": false,
+            "include_marginalia": false,
+            "include_footnotes": false,
+            "join_line_wrap_hyphens": false,
+            "expand_abbreviations": false,
+            "include_deletions": false
+          },
+          "sha256": null,
+          "fetch_status": "awaiting_fetch"
+        },
+        {
+          "source_id": "dev-c6-geez-dev",
+          "work_id": "gez-ethi-dev-01",
+          "archive": "open-ethiopic-corpus",
+          "title": "Ge'ez / Classical Ethiopic open dev sample (FineWeb-2 <100M)",
+          "url": "https://betamasaheft.eu/",
+          "license": "CC-BY-4.0",
+          "language_script": "gez_Ethi",
+          "fineweb2_below_100m": true,
+          "page_count": 10,
+          "acquisition_medium": "direct_scan",
+          "convention_flags": {
+            "include_running_heads": false,
+            "include_folios": false,
+            "include_marginalia": false,
+            "include_footnotes": false,
+            "join_line_wrap_hyphens": false,
+            "expand_abbreviations": false,
+            "include_deletions": false
+          },
+          "sha256": null,
+          "fetch_status": "awaiting_fetch"
+        }
+      ]
+    }
+  }
+}

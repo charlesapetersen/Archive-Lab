@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "prompt_contract_version": "archiveocr-index-prompt-v1",
+  "source_module": "ArchiveProcessor/scripts/segbench/corpus/prompt_contract.py",
+  "convention_flag_keys": [
+    "include_running_heads",
+    "include_folios",
+    "include_marginalia",
+    "include_footnotes",
+    "join_line_wrap_hyphens",
+    "expand_abbreviations",
+    "include_deletions"
+  ],
+  "allowed_html_table_tags": [
+    "table",
+    "thead",
+    "tbody",
+    "tfoot",
+    "tr",
+    "th",
+    "td"
+  ],
+  "allowed_html_table_attrs": [
+    "rowspan",
+    "colspan"
+  ],
+  "bundles": {
+    "plain_text_default": {
+      "version": "archiveocr-index-prompt-v1",
+      "output_mode": "plain_text",
+      "convention_flags": {
+        "include_running_heads": false,
+        "include_folios": false,
+        "include_marginalia": false,
+        "include_footnotes": false,
+        "join_line_wrap_hyphens": false,
+        "expand_abbreviations": false,
+        "include_deletions": false
+      },
+      "text": "Transcribe all visible text on this historical document page accurately.\n\nRules:\n- Follow natural reading order (for multi-column pages, read column by column).\n- Keep the original spelling, capitalization, and punctuation. Do not correct, modernize, translate, or summarize.\n- Omit running heads (repeated top headers).\n- Omit page numbers and folio numbers.\n- Omit marginalia and side notes.\n- Omit footnotes.\n- Keep original line-wrap hyphens and line breaks as printed or written.\n- Keep abbreviations exactly as written; do not expand them.\n- Omit crossed-out or deleted text.\n- For a word you cannot read, or one hidden or cut off, write [illegible].\n- Omit text from any neighboring page visible at the edge of the image, and omit modern rulers, color bars, or labels not belonging to the document itself.\n- Output only the plain-text transcription, with no commentary and no Markdown formatting.",
+      "sha256": "f1030dd4330c052a241447bc8a980cdb901cbe1ab628e408ac50d732ad4fff95"
+    },
+    "plain_text_all_visible": {
+      "version": "archiveocr-index-prompt-v1",
+      "output_mode": "plain_text",
+      "convention_flags": {
+        "include_running_heads": true,
+        "include_folios": true,
+        "include_marginalia": true,
+        "include_footnotes": true,
+        "join_line_wrap_hyphens": false,
+        "expand_abbreviations": false,
+        "include_deletions": false
+      },
+      "text": "Transcribe all visible text on this historical document page accurately.\n\nRules:\n- Follow natural reading order (for multi-column pages, read column by column).\n- Keep the original spelling, capitalization, and punctuation. Do not correct, modernize, translate, or summarize.\n- Include running heads (repeated top headers).\n- Include page numbers and folio numbers.\n- Include marginalia and side notes, placed in natural reading order.\n- Include footnotes after the main text they belong to.\n- Keep original line-wrap hyphens and line breaks as printed or written.\n- Keep abbreviations exactly as written; do not expand them.\n- Omit crossed-out or deleted text.\n- For a word you cannot read, or one hidden or cut off, write [illegible].\n- Omit text from any neighboring page visible at the edge of the image, and omit modern rulers, color bars, or labels not belonging to the document itself.\n- Output only the plain-text transcription, with no commentary and no Markdown formatting.",
+      "sha256": "89de9b96727ba457e4766a7addc6e774faeb69663d6143079202aaff66d0ffb8"
+    },
+    "html_table_default": {
+      "version": "archiveocr-index-prompt-v1",
+      "output_mode": "html_table",
+      "convention_flags": {
+        "include_running_heads": false,
+        "include_folios": false,
+        "include_marginalia": false,
+        "include_footnotes": false,
+        "join_line_wrap_hyphens": false,
+        "expand_abbreviations": false,
+        "include_deletions": false
+      },
+      "text": "Transcribe all visible tables and ledger grids on this historical document page accurately as restricted HTML.\n\nRules:\n- Follow natural reading order; if the page contains multiple tables, output each as a separate <table>...</table> element in order. Do not nest tables.\n- Use only these HTML tags: <table>, <thead>, <tbody>, <tfoot>, <tr>, <th>, <td>. Use only rowspan and colspan integer attributes on <th> or <td> for merged cells.\n- Preserve exact row and column structure, including empty cells as empty <td></td> or <th></th> elements.\n- Keep the original spelling, capitalization, punctuation, numbers, symbols, and units. Do not correct, modernize, translate, calculate, or summarize.\n- Keep ditto marks (such as \", '', 〃, do., or idem) literally as written; do not expand them.\n- Omit running heads (repeated top headers).\n- Omit page numbers and folio numbers.\n- Omit marginalia and side notes.\n- Omit footnotes.\n- Keep original line-wrap hyphens and line breaks as printed or written.\n- Keep abbreviations exactly as written; do not expand them.\n- Omit crossed-out or deleted text.\n- For a word or value you cannot read, or one hidden or cut off, write [illegible].\n- Omit text from any neighboring page visible at the edge of the image, and omit modern rulers, color bars, or labels not belonging to the document itself.\n- Output only the restricted HTML table markup, with no commentary and no Markdown code fences or formatting.",
+      "sha256": "303dfbbacda42382808720e8415039a3f1c888e889dbc7a10f6ed6a11a08bf4c"
+    },
+    "html_table_all_visible": {
+      "version": "archiveocr-index-prompt-v1",
+      "output_mode": "html_table",
+      "convention_flags": {
+        "include_running_heads": true,
+        "include_folios": true,
+        "include_marginalia": true,
+        "include_footnotes": true,
+        "join_line_wrap_hyphens": false,
+        "expand_abbreviations": false,
+        "include_deletions": false
+      },
+      "text": "Transcribe all visible tables and ledger grids on this historical document page accurately as restricted HTML.\n\nRules:\n- Follow natural reading order; if the page contains multiple tables, output each as a separate <table>...</table> element in order. Do not nest tables.\n- Use only these HTML tags: <table>, <thead>, <tbody>, <tfoot>, <tr>, <th>, <td>. Use only rowspan and colspan integer attributes on <th> or <td> for merged cells.\n- Preserve exact row and column structure, including empty cells as empty <td></td> or <th></th> elements.\n- Keep the original spelling, capitalization, punctuation, numbers, symbols, and units. Do not correct, modernize, translate, calculate, or summarize.\n- Keep ditto marks (such as \", '', 〃, do., or idem) literally as written; do not expand them.\n- Include running heads (repeated top headers).\n- Include page numbers and folio numbers.\n- Include marginalia and side notes, placed in natural reading order.\n- Include footnotes after the main text they belong to.\n- Keep original line-wrap hyphens and line breaks as printed or written.\n- Keep abbreviations exactly as written; do not expand them.\n- Omit crossed-out or deleted text.\n- For a word or value you cannot read, or one hidden or cut off, write [illegible].\n- Omit text from any neighboring page visible at the edge of the image, and omit modern rulers, color bars, or labels not belonging to the document itself.\n- Output only the restricted HTML table markup, with no commentary and no Markdown code fences or formatting.",
+      "sha256": "14e3fc7c075f3eca87d825b2d03ba232f4f57fc674f143348d6c7ddb148b14fb"
+    }
+  }
+}

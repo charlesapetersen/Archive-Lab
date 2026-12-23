@@ -1,0 +1,1425 @@
+{
+  "schema_version": 1,
+  "scorer_version": "archiveocr-table-scorer-v1",
+  "plan_authority": "execution-plans/archiveocr-index-v1-plan.md#42-tables--ledgers-metric-category-3",
+  "fixtures": [
+    {
+      "id": "fixture_1_empty_grid",
+      "description": "Correct grid shape with all populated cells left blank scores exact 0.000 F1 while topology scores 1.000.",
+      "reference": {
+        "n_rows": 4,
+        "n_cols": 3,
+        "cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "Year",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "Wheat",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "Barley",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "1680",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "32",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "18",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "1681",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "29",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "21",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "1682",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "35",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "19",
+            "is_blank": false
+          }
+        ]
+      },
+      "prediction_html": "<table><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>",
+      "expected": {
+        "f1_cell": 0.0,
+        "nonempty_cell_recall": 0.0,
+        "exact_numeric_cell_accuracy": 0.0,
+        "grits_topology": 1.0,
+        "n_ref_nonempty": 12,
+        "n_pred_nonempty": 0
+      }
+    },
+    {
+      "id": "fixture_2_row_omitted",
+      "description": "One of 20 fully populated rows omitted mid-table scores exact 38/39 (0.974359...).",
+      "reference": {
+        "n_rows": 20,
+        "n_cols": 4,
+        "cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r0c0",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r0c1",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r0c2",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r0c3",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r1c0",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r1c1",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r1c2",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r1c3",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r2c0",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r2c1",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r2c2",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r2c3",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r3c0",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r3c1",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r3c2",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r3c3",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r4c0",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r4c1",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r4c2",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r4c3",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r5c0",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r5c1",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r5c2",
+            "is_blank": false
+          },
+          {
+            "row": 5,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r5c3",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r6c0",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r6c1",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r6c2",
+            "is_blank": false
+          },
+          {
+            "row": 6,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r6c3",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r7c0",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r7c1",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r7c2",
+            "is_blank": false
+          },
+          {
+            "row": 7,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r7c3",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r8c0",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r8c1",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r8c2",
+            "is_blank": false
+          },
+          {
+            "row": 8,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r8c3",
+            "is_blank": false
+          },
+          {
+            "row": 9,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r9c0",
+            "is_blank": false
+          },
+          {
+            "row": 9,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r9c1",
+            "is_blank": false
+          },
+          {
+            "row": 9,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r9c2",
+            "is_blank": false
+          },
+          {
+            "row": 9,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r9c3",
+            "is_blank": false
+          },
+          {
+            "row": 10,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r10c0",
+            "is_blank": false
+          },
+          {
+            "row": 10,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r10c1",
+            "is_blank": false
+          },
+          {
+            "row": 10,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r10c2",
+            "is_blank": false
+          },
+          {
+            "row": 10,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r10c3",
+            "is_blank": false
+          },
+          {
+            "row": 11,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r11c0",
+            "is_blank": false
+          },
+          {
+            "row": 11,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r11c1",
+            "is_blank": false
+          },
+          {
+            "row": 11,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r11c2",
+            "is_blank": false
+          },
+          {
+            "row": 11,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r11c3",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r12c0",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r12c1",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r12c2",
+            "is_blank": false
+          },
+          {
+            "row": 12,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r12c3",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r13c0",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r13c1",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r13c2",
+            "is_blank": false
+          },
+          {
+            "row": 13,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r13c3",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r14c0",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r14c1",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r14c2",
+            "is_blank": false
+          },
+          {
+            "row": 14,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r14c3",
+            "is_blank": false
+          },
+          {
+            "row": 15,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r15c0",
+            "is_blank": false
+          },
+          {
+            "row": 15,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r15c1",
+            "is_blank": false
+          },
+          {
+            "row": 15,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r15c2",
+            "is_blank": false
+          },
+          {
+            "row": 15,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r15c3",
+            "is_blank": false
+          },
+          {
+            "row": 16,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r16c0",
+            "is_blank": false
+          },
+          {
+            "row": 16,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r16c1",
+            "is_blank": false
+          },
+          {
+            "row": 16,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r16c2",
+            "is_blank": false
+          },
+          {
+            "row": 16,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r16c3",
+            "is_blank": false
+          },
+          {
+            "row": 17,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r17c0",
+            "is_blank": false
+          },
+          {
+            "row": 17,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r17c1",
+            "is_blank": false
+          },
+          {
+            "row": 17,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r17c2",
+            "is_blank": false
+          },
+          {
+            "row": 17,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r17c3",
+            "is_blank": false
+          },
+          {
+            "row": 18,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r18c0",
+            "is_blank": false
+          },
+          {
+            "row": 18,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r18c1",
+            "is_blank": false
+          },
+          {
+            "row": 18,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r18c2",
+            "is_blank": false
+          },
+          {
+            "row": 18,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r18c3",
+            "is_blank": false
+          },
+          {
+            "row": 19,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r19c0",
+            "is_blank": false
+          },
+          {
+            "row": 19,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r19c1",
+            "is_blank": false
+          },
+          {
+            "row": 19,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r19c2",
+            "is_blank": false
+          },
+          {
+            "row": 19,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "r19c3",
+            "is_blank": false
+          }
+        ]
+      },
+      "prediction_html": "<table>\n<tr><td>r0c0</td><td>r0c1</td><td>r0c2</td><td>r0c3</td></tr>\n<tr><td>r1c0</td><td>r1c1</td><td>r1c2</td><td>r1c3</td></tr>\n<tr><td>r2c0</td><td>r2c1</td><td>r2c2</td><td>r2c3</td></tr>\n<tr><td>r3c0</td><td>r3c1</td><td>r3c2</td><td>r3c3</td></tr>\n<tr><td>r4c0</td><td>r4c1</td><td>r4c2</td><td>r4c3</td></tr>\n<tr><td>r5c0</td><td>r5c1</td><td>r5c2</td><td>r5c3</td></tr>\n<tr><td>r6c0</td><td>r6c1</td><td>r6c2</td><td>r6c3</td></tr>\n<tr><td>r7c0</td><td>r7c1</td><td>r7c2</td><td>r7c3</td></tr>\n<tr><td>r8c0</td><td>r8c1</td><td>r8c2</td><td>r8c3</td></tr>\n<tr><td>r9c0</td><td>r9c1</td><td>r9c2</td><td>r9c3</td></tr>\n<tr><td>r11c0</td><td>r11c1</td><td>r11c2</td><td>r11c3</td></tr>\n<tr><td>r12c0</td><td>r12c1</td><td>r12c2</td><td>r12c3</td></tr>\n<tr><td>r13c0</td><td>r13c1</td><td>r13c2</td><td>r13c3</td></tr>\n<tr><td>r14c0</td><td>r14c1</td><td>r14c2</td><td>r14c3</td></tr>\n<tr><td>r15c0</td><td>r15c1</td><td>r15c2</td><td>r15c3</td></tr>\n<tr><td>r16c0</td><td>r16c1</td><td>r16c2</td><td>r16c3</td></tr>\n<tr><td>r17c0</td><td>r17c1</td><td>r17c2</td><td>r17c3</td></tr>\n<tr><td>r18c0</td><td>r18c1</td><td>r18c2</td><td>r18c3</td></tr>\n<tr><td>r19c0</td><td>r19c1</td><td>r19c2</td><td>r19c3</td></tr>\n</table>",
+      "expected": {
+        "f1_cell": 0.9743589743589743,
+        "nonempty_cell_recall": 0.95,
+        "n_ref_nonempty": 80,
+        "n_pred_nonempty": 76
+      }
+    },
+    {
+      "id": "fixture_3_adjacent_columns_swapped",
+      "description": "Two of 8 adjacent columns swapped (disjoint values) scores exact 0.875.",
+      "reference": {
+        "n_rows": 5,
+        "n_cols": 8,
+        "cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "01",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "23",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "45",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "67",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 4,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "89",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 5,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "ab",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 6,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "cd",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 7,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "ef",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "10",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "32",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "54",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "76",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 4,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "98",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 5,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "ba",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 6,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "dc",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 7,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "fe",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "AA",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "BB",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "CC",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "DD",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 4,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "EE",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 5,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "FF",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 6,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "GG",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 7,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "HH",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "ii",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "jj",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "kk",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "ll",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 4,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "mm",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 5,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "nn",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 6,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "oo",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 7,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "pp",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "QQ",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "RR",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "SS",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 3,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "TT",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 4,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "UU",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 5,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "VV",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 6,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "WW",
+            "is_blank": false
+          },
+          {
+            "row": 4,
+            "col": 7,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "XX",
+            "is_blank": false
+          }
+        ]
+      },
+      "prediction_html": "<table>\n<tr><td>01</td><td>23</td><td>45</td><td>89</td><td>67</td><td>ab</td><td>cd</td><td>ef</td></tr>\n<tr><td>10</td><td>32</td><td>54</td><td>98</td><td>76</td><td>ba</td><td>dc</td><td>fe</td></tr>\n<tr><td>AA</td><td>BB</td><td>CC</td><td>EE</td><td>DD</td><td>FF</td><td>GG</td><td>HH</td></tr>\n<tr><td>ii</td><td>jj</td><td>kk</td><td>mm</td><td>ll</td><td>nn</td><td>oo</td><td>pp</td></tr>\n<tr><td>QQ</td><td>RR</td><td>SS</td><td>UU</td><td>TT</td><td>VV</td><td>WW</td><td>XX</td></tr>\n</table>",
+      "expected": {
+        "f1_cell": 0.875,
+        "nonempty_cell_recall": 0.875,
+        "n_ref_nonempty": 40,
+        "n_pred_nonempty": 40
+      }
+    },
+    {
+      "id": "fixture_4_equivalent_html",
+      "description": "Identical logical cell values expressed in equivalent valid HTML markup score exact 1.000.",
+      "reference": {
+        "tables": [
+          {
+            "cells": [
+              {
+                "row": 0,
+                "col": 0,
+                "rowspan": 1,
+                "colspan": 1,
+                "text": "Port",
+                "is_blank": false,
+                "is_header": true
+              },
+              {
+                "row": 0,
+                "col": 1,
+                "rowspan": 1,
+                "colspan": 1,
+                "text": "Cargo & Tons",
+                "is_blank": false,
+                "is_header": true
+              },
+              {
+                "row": 1,
+                "col": 0,
+                "rowspan": 1,
+                "colspan": 1,
+                "text": "Cadiz",
+                "is_blank": false
+              },
+              {
+                "row": 1,
+                "col": 1,
+                "rowspan": 1,
+                "colspan": 1,
+                "text": "120",
+                "is_blank": false
+              },
+              {
+                "row": 2,
+                "col": 0,
+                "rowspan": 1,
+                "colspan": 1,
+                "text": "Brest",
+                "is_blank": false
+              },
+              {
+                "row": 2,
+                "col": 1,
+                "rowspan": 1,
+                "colspan": 1,
+                "text": "",
+                "is_blank": true
+              }
+            ]
+          }
+        ]
+      },
+      "prediction_html": "<TABLE class=\"ledger\"><caption>Ignored caption</caption><THEAD><TR><TH align=\"left\"> <strong>Port</strong> </TH><TH>Cargo &amp;<br/>Tons</TH></TR></THEAD><TBODY><TR><TD><span>Cadiz</span></TD><TD>120</TD></TR><TR><TD>Brest</TD><TD> &nbsp; </TD></TR></TBODY></TABLE>",
+      "expected": {
+        "f1_cell": 1.0,
+        "nonempty_cell_recall": 1.0,
+        "exact_numeric_cell_accuracy": 1.0,
+        "grits_topology": 1.0,
+        "teds": 1.0,
+        "triple_f1": 1.0
+      }
+    },
+    {
+      "id": "fixture_5_hallucinated_blanks",
+      "description": "Hallucinated values in reference blank cells are strictly penalized via the pooled denominator.",
+      "reference": {
+        "n_rows": 4,
+        "n_cols": 2,
+        "cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "Month",
+            "is_blank": false
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "Rain",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "Jan",
+            "is_blank": false
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "",
+            "is_blank": true
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "Feb",
+            "is_blank": false
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "1.25",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "Mar",
+            "is_blank": false
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "text": "",
+            "is_blank": true
+          }
+        ]
+      },
+      "prediction_html": "<table>\n<tr><th>Month</th><th>Rain</th></tr>\n<tr><td>Jan</td><td>0.50</td></tr>\n<tr><td>Feb</td><td>1.25</td></tr>\n<tr><td>Mar</td><td>0.80</td></tr>\n</table>",
+      "expected": {
+        "f1_cell": 0.8571428571428571,
+        "nonempty_cell_recall": 1.0,
+        "triple_f1": 0.5,
+        "n_ref_nonempty": 6,
+        "n_pred_nonempty": 8
+      }
+    },
+    {
+      "id": "fixture_6_spans_ditto_multitable",
+      "description": "Merged rowspan/colspan logical anchor counting, repeated headers, literal ditto marks, and multi-table pages produce deterministic outputs.",
+      "reference": [
+        {
+          "n_rows": 5,
+          "n_cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 2,
+              "colspan": 1,
+              "text": "Region",
+              "is_blank": false
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 2,
+              "text": "Exports",
+              "is_blank": false
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Silk",
+              "is_blank": false
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Tea",
+              "is_blank": false
+            },
+            {
+              "row": 2,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Canton",
+              "is_blank": false
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "14",
+              "is_blank": false
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "\"",
+              "is_blank": false
+            },
+            {
+              "row": 3,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Region",
+              "is_blank": false
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Silk",
+              "is_blank": false
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Tea",
+              "is_blank": false
+            },
+            {
+              "row": 4,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Amoy",
+              "is_blank": false
+            },
+            {
+              "row": 4,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "8",
+              "is_blank": false
+            },
+            {
+              "row": 4,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "do.",
+              "is_blank": false
+            }
+          ]
+        },
+        {
+          "n_rows": 1,
+          "n_cols": 2,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "Total",
+              "is_blank": false
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "text": "22",
+              "is_blank": false
+            }
+          ]
+        }
+      ],
+      "prediction_html": "<table><tr><th rowspan=\"2\">Region</th><th colspan=\"2\">Exports</th></tr><tr><th>Silk</th><th>Tea</th></tr><tr><td>Canton</td><td>14</td><td>\"</td></tr><tr><th>Region</th><th>Silk</th><th>Tea</th></tr><tr><td>Amoy</td><td>8</td><td>do.</td></tr></table><p>Intervening prose ignored by parser.</p><table><tr><td>Total</td><td>22</td></tr></table>",
+      "expected": {
+        "f1_cell": 1.0,
+        "grits_topology": 1.0,
+        "teds": 1.0,
+        "n_ref_tables": 2,
+        "n_pred_tables": 2,
+        "n_ref_nonempty": 15,
+        "n_pred_nonempty": 15
+      },
+      "variant_expanded_ditto": {
+        "prediction_html": "<table><tr><th rowspan=\"2\">Region</th><th colspan=\"2\">Exports</th></tr><tr><th>Silk</th><th>Tea</th></tr><tr><td>Canton</td><td>14</td><td>14</td></tr><tr><th>Region</th><th>Silk</th><th>Tea</th></tr><tr><td>Amoy</td><td>8</td><td>do.</td></tr></table><p>Intervening prose ignored by parser.</p><table><tr><td>Total</td><td>22</td></tr></table>",
+        "expected": {
+          "f1_cell": 0.9333333333333333,
+          "n_ref_nonempty": 15,
+          "n_pred_nonempty": 15
+        }
+      }
+    }
+  ]
+}

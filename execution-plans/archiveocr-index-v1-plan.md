@@ -24,7 +24,7 @@ items:
   - I09-private-acquire: W52.bench-index-private-val-acquire (OPEN)
   - I10-deg-prep: W52.bench-index-degradation-sheet-prep (OPEN)
   - I11-deg-fold: W52.bench-index-degradation-fold (OPEN)
-  - I12-dev-harness: W52.bench-index-dev-harness (OPEN)
+  - I12-dev-harness: DONE (W52.bench-index-dev-harness, 2026-12-22)
   - I13-freeze: W52.bench-index-freeze (OPEN)
   - I14-layer-a-prep: W52.bench-index-layer-a-sheet-prep (OPEN)
   - I15-layer-a-fold: W52.bench-index-layer-a-fold (OPEN)
@@ -192,7 +192,7 @@ Neither Layer A nor Layer B blocks strata acquisition, metadata work, tables sca
 | I09 | `W52.bench-index-private-val-acquire` | M | `bench` | `I03`, `I08`, `P3` | Acquire 12 private clusters (`PV-01`..`PV-12`) strictly outside git & auto-scoring queues |
 | I10 | `W52.bench-index-degradation-sheet-prep` | S | `bench` | `I03`, `I07` | Build private Apps Script two-rater degradation sheet + `(needs you)` Daemon Report |
 | I11 | `W52.bench-index-degradation-fold` | XS | `bench` | `I10`, Gate A | Fold two-rater ratings and recompute shortfalls |
-| I12 | `W52.bench-index-dev-harness` | M | `bench` | `I03`, `I05` | Build CC0/CC-BY `ArchiveOCR-Dev v1.0` pack (POPP dev tables) + fetch/hash checks |
+| I12 | `W52.bench-index-dev-harness` | M | `bench` | `I03`, `I05` | **DONE** — Build CC0/CC-BY `ArchiveOCR-Dev v1.0` pack (POPP dev tables) + fetch/hash checks |
 | I13 | `W52.bench-index-freeze` | S | `bench` | `I01`, `I06`, `I09`, `I11`, `I12`, Strata Gate | Lock 15×10 clusters, canonical prompts, seed, main & private manifest SHA-256s |
 | I14 | `W52.bench-index-layer-a-sheet-prep` | S | `bench` | `I13` | Build 60-page Layer A mechanical audit Apps Script sheet + `(needs you)` Daemon Report |
 | I15 | `W52.bench-index-layer-a-fold` | XS | `bench` | `I14`, Gate B | Record defects (≤5/60) and repair systematic convention causes |
