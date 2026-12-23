@@ -175,6 +175,7 @@ class ExtColabBatchPlanTests(unittest.TestCase):
             {'stratum': 'N10', 'language': 'Urdu', 'script': 'Aran', 'kind': 'print'},
             {'stratum': 'N9', 'language': 'Korean', 'script': 'Hang', 'kind': 'print'},
             {'stratum': 'N38', 'language': 'Sinhala', 'script': 'Sinh', 'kind': 'print'},
+            {'stratum': 'N45', 'language': 'Arabic', 'script': 'Arab', 'kind': 'print'},
         ]
         with patch.object(ecb, 'SPECIALIST_PILOT_HOLDS', {}):
             _, items = ecb.compute_plan(manifest, [], set())
@@ -182,6 +183,13 @@ class ExtColabBatchPlanTests(unittest.TestCase):
         self.assertEqual(specs['N10']['fallback_gpu'], 'T4:high-mem')
         self.assertEqual(specs['N38']['fallback_gpu'], 'T4:high-mem')
         self.assertIsNone(specs['N9']['fallback_gpu'])
+        self.assertEqual(specs['N45']['fallback_gpu'], 'L4')
+        core = {it['reader']: it for it in items if it['rank'] == ecb.RANK_ZERO_LOCAL}
+        for reader, it in core.items():
+            if it['gpu'] in ('T4-std', 'T4-hm'):
+                self.assertEqual(it['fallback_gpu'], 'L4', reader)
+            else:
+                self.assertIsNone(it['fallback_gpu'], reader)
 
         planned_items = [
             {'rank': 100, 'tier': '0-local', 'gpu': 'L4', 'fallback_gpu': None, 'reader': 'lightonocr3-4b', 'stratum': 'S1', 'pages': 40, 'ready': True},

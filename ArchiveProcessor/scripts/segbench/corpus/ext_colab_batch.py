@@ -103,6 +103,15 @@ SPECIALIST_FALLBACK_GPU: dict[str, str] = {
     'honkoku-ocr': 'T4:high-mem',
 }
 
+
+def _default_fallback_gpu(reader: str, gpu: str) -> str | None:
+    """Default secondary Colab GPU slot (owner, 2026-12-22): T4 benchmark jobs spill to idle L4."""
+    if reader in SPECIALIST_FALLBACK_GPU:
+        return SPECIALIST_FALLBACK_GPU[reader]
+    if gpu in ('T4-std', 'T4-hm'):
+        return 'L4'
+    return None
+
 # Short/pack candidate keys that refer to a canonical SCRIPT_SPECIALISTS key.
 SPECIALIST_KEY_ALIASES: dict[str, str] = {
     'urdu-nastaliq': 'urdu-nastaliq-qwen3vl-2b',
@@ -496,6 +505,7 @@ def compute_plan(
                 'script': meta['script'],
                 'reader': reader,
                 'gpu': gpu,
+                'fallback_gpu': _default_fallback_gpu(reader, gpu),
                 'local_reads': n_local,
                 'core_reads': len(scored_core),
                 'inflight': len(inflight_core),
@@ -518,7 +528,7 @@ def compute_plan(
                     'script': meta['script'],
                     'reader': spec_reader,
                     'gpu': spec_gpu,
-                    'fallback_gpu': SPECIALIST_FALLBACK_GPU.get(spec_reader),
+                    'fallback_gpu': _default_fallback_gpu(spec_reader, spec_gpu),
                     'local_reads': n_local,
                     'core_reads': len(scored_core),
                     'inflight': len(inflight_core),
@@ -541,6 +551,7 @@ def compute_plan(
                     'script': meta['script'],
                     'reader': reader,
                     'gpu': gpu,
+                    'fallback_gpu': _default_fallback_gpu(reader, gpu),
                     'local_reads': n_local,
                     'core_reads': len(scored_core),
                     'inflight': len(inflight_core),
@@ -562,6 +573,7 @@ def compute_plan(
                     'script': meta['script'],
                     'reader': reader,
                     'gpu': gpu,
+                    'fallback_gpu': _default_fallback_gpu(reader, gpu),
                     'local_reads': n_local,
                     'core_reads': len(scored_core),
                     'inflight': len(inflight_core),
