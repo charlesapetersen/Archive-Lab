@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 273,
-    "tier1_strata": 222,
-    "clusters_total": 991,
-    "pages_total": 7928,
+    "strata_total": 274,
+    "tier1_strata": 223,
+    "clusters_total": 992,
+    "pages_total": 7958,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -49,7 +49,7 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 143,
+      "1_historical_print_complex_layout": 144,
       "2_degraded_microfilm": 6,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 132,
@@ -59,15 +59,15 @@
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
-      "eligible": 756,
+      "eligible": 757,
       "excluded": 151,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 991
+      "pending_audit": 992
     },
     "by_difficulty_rating": {
-      "pending": 991
+      "pending": 992
     }
   },
   "strata": {
@@ -739,6 +739,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L128:ridley-turrubul-1875"
+      ]
+    },
+    "L129": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L129:ru-wikisource-gornfeld-1922"
       ]
     },
     "L13": {
@@ -10152,6 +10161,37 @@
       "unmapped_language_scripts": [
         "Turrubul / English|Latn"
       ]
+    },
+    "L129:ru-wikisource-gornfeld-1922": {
+      "source_cluster_id": "L129:ru-wikisource-gornfeld-1922",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1922 (early Soviet print, post-1918 orthography))."
+      },
+      "stratum": "L129",
+      "gt_tier": "Tier 1",
+      "page_count": 30,
+      "script_family": "Cyrl",
+      "lang_script_family": "rus_Cyrl",
+      "fineweb2_pairs": [
+        "rus_Cyrl"
+      ],
+      "fineweb2_below_100m": false
     },
     "L13:revista-del-jard-n-zool-gico-de-b-313c3a": {
       "source_cluster_id": "L13:revista-del-jard-n-zool-gico-de-b-313c3a",

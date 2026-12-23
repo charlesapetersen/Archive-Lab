@@ -64,6 +64,7 @@
     "l126_mathews_gamilaraay.py": "0c66fc737a734ac58a0d5c4421915d77578c7882a212cac2280e988b44325c6a",
     "l127_volksalmanak_soenda_1930.py": "e95ace77f1328a0ad9a213efbad1cd9891c37bbabdfd8be153723d8ad558ff30",
     "l128_ridley_turrubul.py": "76b8c76cfe48e130f00c6a7d9d1078817a5511555f008f9c50ed836e1433e85a",
+    "l129_ru_wikisource_print.py": "e515894f1c5dbdc708d29a91fd669ca75706a0aa0027f47a96ed315c23d5cabb",
     "l12_corcolombia_letters.py": "ac6adaefcec5876032bab1b38c1e7bf59a9d15ce4b0d489fd4d4754e57645a99",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
@@ -772,6 +773,14 @@
       "review_evidence": "Human volunteer keying published page by page beside the State Library's scans of the 1875 edition. All twelve pages are marked Ready for review, so no completed second review is documented. The restorer takes the published body from pinned Internet Archive captures, drops the portal page marker and zero-width spaces, and normalizes whitespace and NFC. No text is corrected.",
       "sha256": "d1e89b84022ff538b89d9fd2b16dc1e9634d65a3d1e095774ccc7b69563bc7b0",
       "source_url": "https://transcripts.sl.nsw.gov.au/page/item-02-kamilaroi-and-other-australian-languages-rev-william-ridley-2nd-ed-sydney-1875-page-89",
+      "url_field": "reference_url"
+    },
+    "L129": {
+      "gt_origin": "external-human-verified",
+      "host": "ru.wikisource.org",
+      "publisher": "Russian Wikisource (ru.wikisource.org ProofreadPage, quality level 4 Проверена) + Wikimedia Commons scan",
+      "review_evidence": "30 two-contributor validated (level 4) pages, scan pages 9-38 of A. G. Gornfeld, Novye slovechki i starye slova (Petrograd: Kolos, 1922; author died 1941). Fixed non-text selection. Revisions pinned by PermanentLink; templates expanded by a strict allowlist in l129_ru_wikisource_print.py. source-pairs.jsonl SHA-256 61abdef7de9c4b1d5c2d13c83e1b17369746a7655a7f80b9e4c7123ebf6f0345. Spot-checked p011 against its scan; no text amended.",
+      "sha256": "03ad680335a1c0addf0f2a1ed46d40e96c46dc905fdf13695ddab07a749b118f",
       "url_field": "reference_url"
     },
     "L13": {
