@@ -175,6 +175,18 @@ class BatchFixture(unittest.TestCase):
 
 
 class TestBatchRoundTrip(BatchFixture):
+    def test_dtn_pack_is_left_out_of_the_login_copy(self):
+        path = os.path.join(self.kit, "packs", "W9.good.json")
+        with open(path) as f:
+            man = json.load(f)
+        self.write(path, json.dumps(dict(man, dtn=True)))
+        stamp = self.mac("plan").stdout.split("batch ", 1)[1].split(":", 1)[0]
+        out = self.mac("send", stamp).stdout
+        root = os.path.join(self.gh, "cp1", "archive-suite")
+        self.assertFalse(os.path.exists(os.path.join(root, "good-1")))
+        self.assertTrue(os.path.isdir(os.path.join(root, "badpath-1")))
+        self.assertRegex(out, r"(?s)FIRST.*rsync -a --partial.*good-1/.*batch\.sh check")
+
     def test_round_trip(self):
         out = self.mac("plan").stdout
         stamp = out.split("batch ", 1)[1].split(":", 1)[0]

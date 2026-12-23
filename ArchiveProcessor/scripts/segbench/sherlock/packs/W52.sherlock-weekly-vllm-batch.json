@@ -1,0 +1,28 @@
+{
+  "tag": "W52.sherlock-weekly-vllm-batch",
+  "pack": "sherlock-weekly-vllm-20261222",
+  "mac": "artifacts/sherlock-weekly-vllm-20261222",
+  "submit": "support/sherlock/weekly-vllm/submit.sh",
+  "jobs": 3,
+  "gpu_hours": 20,
+  "dtn": true,
+  "review": "execution-plans/items/W52.sherlock-weekly-vllm-batch.md",
+  "imports": [
+    {
+      "modules": [
+        "vllm",
+        "huggingface_hub"
+      ]
+    }
+  ],
+  "creates": [
+    "$FS_ROOT/sherlock-weekly-vllm-20261222",
+    "$GROUP_HOME/$USER/archive-suite/sherlock-results/sherlock-weekly-vllm-20261222"
+  ],
+  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/sherlock-weekly-vllm-20261222",
+  "collect": [
+    "$FS_ROOT/sherlock-weekly-vllm-20261222/jobs.tsv",
+    "$FS_ROOT/sherlock-weekly-vllm-20261222/logs"
+  ],
+  "release": "results fetched: run weekly_vllm.py import on the bundle, then score under W52.bench-lang-script-expand; the weekly item stays open"
+}

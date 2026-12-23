@@ -18,6 +18,7 @@ manifest; `cluster-reach.py`'s batch request lists a ready pack without one as l
 | `results` | where the GPU jobs copy their outputs; the collect job adds `scratch/` (the `collect` paths) and `sacct.tsv` |
 | `collect` | job evidence left in scratch: the pack's `jobs.tsv` and Slurm logs |
 | `release` | the note `plan-edit.sh release` records when the results are home |
+| `dtn` | optional `true`: the pack is over the login node's 2 GB limit; `send` leaves it out of its copy and prints the data-transfer-node `rsync` to run first |
 
 Paths may use `$HOME`, `$USER`, `$GROUP_HOME`, `$SCRATCH` and the sh.env variables (`$FS_ROOT`, `$HF_HOME`,
 `$SH_IMG`, `$SH_SHIM`, …); the check resolves no others. The whole procedure is in

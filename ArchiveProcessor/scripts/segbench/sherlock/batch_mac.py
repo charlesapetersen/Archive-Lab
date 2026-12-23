@@ -39,6 +39,7 @@ BATCHES = os.path.join(STATE, "sherlock-batches")
 LOCAL = os.environ.get("SHERLOCK_BATCH_LOCAL")
 SSH = os.environ.get("CLUSTER_SSH") or "/usr/bin/ssh"
 MAX_SEND_BYTES = 2 * 1024 ** 3          # beyond this a pack goes through the DTN, not the login node
+DTN_HOST = "cp1@dtn.sherlock.stanford.edu"
 
 
 def cluster_reach():
@@ -218,8 +219,9 @@ def cmd_send(args, dry):
     stamp = args[0]
     d = batch_dir(stamp)
     packs = packs_of(d)
+    dtn = [m for m in packs if m.get("dtn")]
     size = 0
-    for man in packs:
+    for man in [m for m in packs if not m.get("dtn")]:
         for root, _, files in os.walk(os.path.join(STATE, man["mac"])):
             size += sum(os.path.getsize(os.path.join(root, f)) for f in files)
     if size > MAX_SEND_BYTES:
@@ -228,11 +230,16 @@ def cmd_send(args, dry):
     rb = "%s/batches/%s" % (root, stamp)
     remote("mkdir -p %s" % shlex.quote(root + "/batches"), dry)   # rsync makes only the last folder of each copy
     for man in packs:
-        rsync(os.path.join(STATE, man["mac"]) + "/", "%s/%s/" % (root, man["pack"]), dry, True)
+        if not man.get("dtn"):
+            rsync(os.path.join(STATE, man["mac"]) + "/", "%s/%s/" % (root, man["pack"]), dry, True)
     rsync(d + "/", rb + "/", dry, True, ["--exclude=*.tsv.remote"])
     rsync(HERE + "/", rb + "/kit/", dry, True, ["--exclude=__pycache__", "--exclude=*.pyc"])
     print("sent %d pack%s (%.0f MB). On Sherlock, in this session:" % (len(packs), "" if len(packs) == 1 else "s",
                                                                        size / 1024 ** 2))
+    for man in dtn:   # too big for the login node: the owner copies it through the data transfer node (own Duo)
+        print("  FIRST, in a Mac terminal, upload %s through the data transfer node:" % man["pack"])
+        show(["rsync", "-a", "--partial", "--progress", os.path.join(STATE, man["mac"]) + "/",
+              "%s:%s/%s/" % (DTN_HOST, root, man["pack"])])
     print("  bash %s/kit/batch.sh check %s" % (rb, rb))
     print("  bash %s/kit/batch.sh submit %s" % (rb, rb))
     print("then: batch_mac.py mark %s" % stamp)

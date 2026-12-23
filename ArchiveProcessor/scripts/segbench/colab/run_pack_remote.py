@@ -430,10 +430,11 @@ def run_vllm_ocr_ext_pack(pack_dir: Path, res_dir: Path) -> None:
 
     meta = json.loads((pack_dir / "pack-type.json").read_text(encoding="utf-8")) if (pack_dir / "pack-type.json").is_file() else {}
     extra_pip = [str(pkg) for pkg in (meta.get("extra_pip") or []) if str(pkg).strip()]
+    runners_root = Path(os.environ.get("RUNNERS_ROOT", "/content/runners"))  # elsewhere than Colab: weekly-vllm
     if extra_pip:
         _ensure_pip(extra_pip)
 
-    runners = Path("/content/runners") / pack_dir.name
+    runners = runners_root / pack_dir.name
     if runners.exists():
         shutil.rmtree(runners)
     shutil.copytree(pack_dir / "colab_support", runners)
