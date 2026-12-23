@@ -2,6 +2,10 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-23) — OCR benchmark review evidence was missing
+
+- Eight extension records were missing review evidence for their published sources. The evidence is now recorded for L93, L95, L98, L101, L102, L104, L108 and L109, and the hybrid review-evidence test passes. (accepted: fixed by W52.bench-gt-review-evidence-gap)
+
 ## FIXED (2026-12-23) — Similar-material readers in Setup
 
 - Setup points to Step 4 (Model setup) and Settings › Models when CHURRO-3B is available on the Mac.
