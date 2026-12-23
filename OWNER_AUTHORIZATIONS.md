@@ -575,17 +575,14 @@ trusted owner consent; automatic approval review remains in place.
   `W46.r6-spot-transkribus-owner-ok`; the owner uploads them in the web app (Text Titan II with layout),
   exports PAGE XML beside the pack, and the next session scores it. Free credits only, no purchase.
 
-## 2026-12-22 — ArchiveOCR-Index v1.0 budget authorization (`W52.bench-index-*`)
+## 2026-12-22 — ArchiveOCR-Index v1.0 evaluation budget (`W52.bench-index-*`)
 
-- **`W52.bench-index-dev-parity` & `W52.bench-index-eval-final` — AUTHORIZED 2026-12-22 (owner):**
-  Total direct-API spend up to **`$50.00` hard stop** across all `ArchiveOCR-Index v1.0` items (`$25–$50`
-  approved; tracked in one shared ledger `ArchiveProcessor/segbench-results/archiveocr-index/spend-ledger.json`):
-  - **`W52.bench-index-dev-parity`:** up to **`$5.00` cap** (preferring remaining December Stanford AI API
-    Gateway monthly PTA before 2026-12-31, only on verified canonical prompts + hand-checked `convention_flags`).
-  - **`W52.bench-index-eval-final`:** up to **`$40.00` cap** (subject to the `$50.00` combined hard stop),
-    using 50%-off Batch/Gateway APIs and/or late-stage or final-day EOW `$0` subscriptions validated by the
-    dev parity check; open-weight ECI anchors run at `$0` on Sherlock/Colab.
-  - ⛔ **Constraints:** never exceed `$50.00` cumulative across all `ArchiveOCR-Index v1.0` items without
-    re-asking the owner; preserve the Dec 10 below-Opus model ceiling unless the owner explicitly authorizes
-    a top-tier model later; store all results under `ArchiveProcessor/segbench-results/archiveocr-index/`
-    (never `ext-*.json`). Plan: `execution-plans/archiveocr-index-v1-plan.md`.
+- **`W52.bench-index-dev-parity` & `W52.bench-index-eval-final` — RECORDED 2026-12-22 (owner):**
+  Estimated **`$25–$50`** direct-API spend for `ArchiveOCR-Index v1.0` is fine, preferring the monthly
+  Stanford AI API Gateway budget (including clean, verified December requests in `W52.bench-index-dev-parity`
+  before 2026-12-31) and `$0` subscriptions (saved for late in the process or end-of-week surplus) wherever
+  possible; open-weight ECI anchors run at `$0` on Sherlock/Colab. Log API spend in
+  `ArchiveProcessor/segbench-results/archiveocr-index/spend-ledger.json`, preserve the Dec 10 below-Opus
+  model ceiling unless explicitly waived later, and store all index results under
+  `ArchiveProcessor/segbench-results/archiveocr-index/` (never `ext-*.json`).
+  Plan: `execution-plans/archiveocr-index-v1-plan.md`.

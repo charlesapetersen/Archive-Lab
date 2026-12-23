@@ -59,7 +59,7 @@ Do **not** hardcode mutable manifest page/stratum counts here—quote live scrip
 3. **One owner gate per item (`ops/agent/hooks.py:416–425`):** `hooks.py` surfaces a HOLD gate only when it is the item's *sole* unmet blocker; putting two open owner gates on one item hides both. Therefore every human step uses a 3-part pattern (`prep` → single `HOLD gate` → tiny `fold`), and `W52.bench-strata-plan-complete` gates `W52.bench-index-freeze` only.
 4. **Sherlock hold syntax (`plan-edit.py:645–648`):** `plan-edit.sh hold --sherlock` only accepts an item marked `(cluster: colab)`. For `W52.bench-index-eval-sherlock` (already marked `(cluster: sherlock)`), use plain `plan-edit.sh hold` with a `"ready to submit: ..."` note.
 5. **No bare word "standing" in finite queue lines:** `hooks.py:48` treats items containing `"standing"` as never-ending; keep finite index queue lines free of that word.
-6. **Budget authorization & shared ledger:** Owner authorized **`$25–$50` total** (`$50` hard stop across all index items: `$5` cap on `W52.bench-index-dev-parity` for December Stanford Gateway PTA before Dec 31, `$40` cap on `W52.bench-index-eval-final`), recorded in `OWNER_AUTHORIZATIONS.md` and tracked in one shared `ArchiveProcessor/segbench-results/archiveocr-index/spend-ledger.json`. Below-Opus model ceiling holds unless explicitly waived later.
+6. **Budget & routing discipline (owner, 2026-12-22):** Estimated `$25–$50` direct-API spend is fine for `ArchiveOCR-Index v1.0`, preferring the monthly Stanford AI API Gateway budget (including clean, verified December requests in `W52.bench-index-dev-parity` before Dec 31) and `$0` subscriptions (saved for late in the process or end-of-week surplus) wherever possible, tracked in `ArchiveProcessor/segbench-results/archiveocr-index/spend-ledger.json`. Below-Opus model ceiling holds unless explicitly waived later.
 
 ---
 
@@ -168,10 +168,10 @@ Neither Layer A nor Layer B blocks strata acquisition, metadata work, tables sca
 
 ## 7. Evaluation Matrix, Budget & Complete 1.0 Execution Blueprint
 
-### 7.1 Model Matrix & Budget (Owner Authorized, 2026-12-22 — see `OWNER_AUTHORIZATIONS.md`)
-- **Primary ECI-linked anchor matrix (12–15 general multimodal models with existing ECI scores):**
+### 7.1 Model Matrix & Budget (Owner, 2026-12-22)
+- **Primary ECI-linking anchor matrix (12–15 general multimodal models with existing ECI scores):**
   - **6–8 open-weight VLMs at `$0`** via direct vLLM on Sherlock (`W52.bench-index-eval-sherlock`) and Colab (`W52.bench-index-eval-colab`).
-  - **5–7 proprietary models (Gemini, GPT, Claude — below Opus unless explicitly waived):** **`$50` hard stop** across all index paid items (`$5` cap for `W52.bench-index-dev-parity` using remaining December Stanford Gateway PTA before Dec 31; `$40` cap for `W52.bench-index-eval-final` via Batch/Gateway APIs and/or late-stage or final-day EOW subscriptions backed by the dev parity check), logged in `ArchiveProcessor/segbench-results/archiveocr-index/spend-ledger.json`.
+  - **5–7 proprietary models (Gemini, GPT, Claude — below Opus unless explicitly waived):** Estimated **`$25–$50`** direct-API spend is fine, preferring the monthly Stanford AI API Gateway budget (including clean, verified December requests in `W52.bench-index-dev-parity` before Dec 31) and `$0` subscriptions saved for late in the process or final-day EOW surplus (backed by the dev parity check), logged in `ArchiveProcessor/segbench-results/archiveocr-index/spend-ledger.json`.
 - **Companion OCR-specialist table:** Report Apple Vision, LightOnOCR-3-4B, PaddleOCR-VL, CHURRO-3B (overlap flagged), and script specialists separately.
 
 ### 7.2 Complete Agent Manager Queue Map (All 1.0, TIER 5, Zero `W50.v2-release` Dependencies)
@@ -181,7 +181,7 @@ Neither Layer A nor Layer B blocks strata acquisition, metadata work, tables sca
 | P1 | `W52.bench-index-prompt-and-refusal-fix` | S | `bench` | — | **DONE (`481ddaaa4`)** |
 | P2 | `W52.bench-index-metadata-audit` | S-M | `bench` | — | **DONE (`a7ce1985f`)** |
 | P3 | `W52.bench-index-tables-pilot` | M | `bench` | — | **In flight** — 3-source pilot + Aligned Nonempty-Cell F1 + 6 fixtures |
-| I01 | `W52.bench-index-dev-parity` | S | `bench` `(uses: light,paid)` | — | Hand-checked gateway parity read before Dec 31 (`$5` cap, shared ledger) |
+| I01 | `W52.bench-index-dev-parity` | S | `bench` `(uses: light,paid)` | — | Hand-checked gateway parity read before Dec 31 (Dec Stanford Gateway budget, shared ledger) |
 | I02 | `W52.bench-index-guards` | S | `ops,bench` | `P3` | Live-queue check in `plan_manifest.py`, no-2.0-tables coherence rule, health-gate tests |
 | I03 | `W52.bench-index-cluster-audit` | M | `bench` | — | Fix P2 draft bugs (flags, Tier-2 fallback, unmapped langs, date drift), apply caps & floors |
 | I04 | `W52.bench-index-progress-view` | S | `bench` | `I03` | Show `ai_index_targets` shortfalls beside `bench_progress.py --next` + re-pin `gt_review.json` |
@@ -198,7 +198,7 @@ Neither Layer A nor Layer B blocks strata acquisition, metadata work, tables sca
 | I15 | `W52.bench-index-layer-a-fold` | XS | `bench` | `I14`, Gate B | Record defects (≤5/60) and repair systematic convention causes |
 | I16 | `W52.bench-index-eval-sherlock` | S | `bench` `(cluster: sherlock)` | `I13` | Prep open-weight ECI-linked vLLM pack; plain `plan-edit.sh hold` for Duo submit |
 | I17 | `W52.bench-index-eval-colab` | S | `bench` `(cluster: colab)` `(uses: light,long-clock)` | `I13` | Run remaining open-weight & specialist models; write under `segbench-results/archiveocr-index/` |
-| I18 | `W52.bench-index-eval-final` | M | `bench` `(uses: light,paid,long-clock)` | `I15`, `I16`, `I17` | Run proprietary ECI-linked models + single private-set pass (`$40` cap, `$50` shared hard stop) |
+| I18 | `W52.bench-index-eval-final` | M | `bench` `(uses: light,paid,long-clock)` | `I15`, `I16`, `I17` | Run proprietary ECI-linked models + single private-set pass (within `$25–$50` est. API / late-stage or EOW subscriptions) |
 | I19 | `W52.bench-condensed-index` | M | `bench` | `I02`, `I04`, `I18` | Compute cluster-bootstrap + t-intervals + NES floors + public–private gap; publish Benchmark Card (`closes: execution-plans/archiveocr-index-v1-plan.md`) |
 
 **Owner HOLD Gates (strictly one gate per item):**
