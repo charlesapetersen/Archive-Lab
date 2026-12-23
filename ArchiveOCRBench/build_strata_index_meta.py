@@ -62,7 +62,9 @@ DIFFICULTY_CHALLENGING_FLOOR = 3
 # (never from keyword heuristics). Missing entries stay null / pending_audit so downstream
 # prompt_contract.validate_convention_flags() cannot silently send guessed flags.
 AUDITED_CONVENTION_FLAGS: dict[str, dict[str, bool]] = {}
-AUDITED_ACQUISITION_MEDIA: dict[str, str] = {}
+AUDITED_ACQUISITION_MEDIA: dict[str, str] = {
+    "N145": "microfilm",  # SB Zsn 128163 MR; Divergent Discourses corpus paper, RET 74
+}
 AUDITED_DIFFICULTY_RATINGS: dict[str, str] = {}
 
 SCRIPT_ALIASES: dict[str, str] = {

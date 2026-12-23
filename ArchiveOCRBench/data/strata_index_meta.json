@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 240,
-    "tier1_strata": 201,
-    "clusters_total": 796,
-    "pages_total": 7376,
+    "strata_total": 241,
+    "tier1_strata": 202,
+    "clusters_total": 797,
+    "pages_total": 7394,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -39,7 +39,7 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 141,
-      "2_degraded_microfilm": 5,
+      "2_degraded_microfilm": 6,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 63,
       "5_pre_modern_paleography": 75,
@@ -50,13 +50,13 @@
     "by_eligibility_clusters": {
       "eligible": 637,
       "excluded": 106,
-      "pending": 53
+      "pending": 54
     },
     "by_convention_flags_status": {
-      "pending_audit": 796
+      "pending_audit": 797
     },
     "by_difficulty_rating": {
-      "pending": 796
+      "pending": 797
     }
   },
   "strata": {
@@ -1768,6 +1768,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N14:bl-or718"
+      ]
+    },
+    "N145": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 18,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N145:qinghai-tibetan-news-microfilm"
       ]
     },
     "N15": {
@@ -15688,6 +15697,37 @@
         "gez_Ethi"
       ],
       "fineweb2_below_100m": true
+    },
+    "N145:qinghai-tibetan-news-microfilm": {
+      "source_cluster_id": "N145:qinghai-tibetan-news-microfilm",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "microfilm",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N145",
+      "gt_tier": "Tier 1",
+      "page_count": 18,
+      "script_family": "Tibt",
+      "lang_script_family": "bod_Tibt",
+      "fineweb2_pairs": [
+        "bod_Tibt"
+      ],
+      "fineweb2_below_100m": false
     },
     "N15:ajami-htr-infiraji-4": {
       "source_cluster_id": "N15:ajami-htr-infiraji-4",
