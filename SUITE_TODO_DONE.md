@@ -25583,3 +25583,4 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-africa (standing, stays open) froze nothing: two Igbo books on multilingual Wikisource failed a page-image fidelity screen. [Screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-igbo-oba-ila.md) · §Bench
   <!-- /W52.bench-expand-strata-africa-igbo-oba-ila -->
+- 2026-12-23 · W52.bench-lang-script-expand slice · Scored 34 IndicOCR-0.9B reads on N110 and N131 (mc108); both near zero, mostly at the output limit. [Measurement card](ArchiveProcessor/segbench-results/bench-corpus/ext-mc108-indic-ocr-09b-r200-20261223.md).

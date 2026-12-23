@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-mc108-indic-ocr-09b-r200-20261223.md",
+  "pack_name": "mc108-indic-ocr-09b-r200-20261223",
+  "candidate": "indic-ocr-09b",
+  "model": "altslate/indic-ocr-0.9b",
+  "revision": "a163620cbcf9e97a8cbc07f84e4b8ee50c82b401",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "d715a33c90db45b3c55e06be0210b87cbc9d97c0b84dc5d30edc331f8e65e2ff"
+  },
+  "input_manifest_sha256": "a6dc270e66744a889445afc216719661b48e17a4c43b68a950de19324eb587ac",
+  "timing": {
+    "pages": 34,
+    "load_seconds": 133.8,
+    "wall_seconds": 655.3,
+    "counts": {
+      "ok": 7,
+      "cap": 27,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N110",
+      "reader": "IndicOCR-0.9B (Colab T4)",
+      "setting": "vLLM, max_new_tokens 8192, max_model_len 16384, plain",
+      "pages": 21,
+      "with_text": 21,
+      "nes": 0.02441924379434641,
+      "word_f1": 0.0,
+      "chars_read": 129884,
+      "truth_chars": 17398,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.0072443781048157335,
+        0.048311575472997775
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_nes": 0.0071567989590111125,
+      "cap_pages": 14,
+      "error_pages": 0,
+      "non_cap_nes": 0.06097177267271871,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 459.0,
+      "report": "bench-corpus/ext-mc108-indic-ocr-09b-r200-20261223.md"
+    },
+    {
+      "stratum": "N131",
+      "reader": "IndicOCR-0.9B (Colab T4)",
+      "setting": "vLLM, max_new_tokens 8192, max_model_len 16384, plain",
+      "pages": 13,
+      "with_text": 13,
+      "nes": 0.007408263296971614,
+      "word_f1": 0.0,
+      "chars_read": 61109,
+      "truth_chars": 13455,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.00016532084090817086,
+        0.017840301285515538
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_nes": 0.0001832844574780612,
+      "cap_pages": 13,
+      "error_pages": 0,
+      "non_cap_nes": 0.0,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 282.33,
+      "report": "bench-corpus/ext-mc108-indic-ocr-09b-r200-20261223.md"
+    }
+  ]
+}
