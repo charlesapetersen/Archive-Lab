@@ -25407,3 +25407,4 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-asia-mena-pashto-audit -->
 
 - 2026-12-23 · W52.bench-lang-script-expand (standing slice): scored the mc75 PaddleOCR-VL-1.6 pack (219 pages; N108, N111, L76, L73, N106, N109); `$0`. No bench cache created beyond `/tmp` scratch; staged pack and results kept.
+- 2026-12-23 — **W52.bench-expand-strata-oceania-pacific** froze **L107**, 13 Moriori pages (32,797 chars) from Alexander Shand's 1896 *Journal of the Polynesian Society* texts, Tier 2. The pinned overlap audit and both private copies passed verification. OCR scoring remains pending; the standing item stays open. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-l107-moriori-shand.md).

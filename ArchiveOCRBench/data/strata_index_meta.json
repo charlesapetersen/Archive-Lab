@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 234,
+    "strata_total": 235,
     "tier1_strata": 197,
-    "clusters_total": 790,
-    "pages_total": 7264,
+    "clusters_total": 791,
+    "pages_total": 7277,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -29,6 +29,7 @@
       "Fulfulde|Arab",
       "Imperial Aramaic|Hebr",
       "K'iche' and Spanish|Latn",
+      "Moriori|Latn",
       "Nahuatl|Latn",
       "Shipibo-Konibo|Latn",
       "Woleaian / English|Latn",
@@ -42,19 +43,19 @@
       "4_historical_handwriting_cursive": 63,
       "5_pre_modern_paleography": 74,
       "6_underrepresented_languages_scripts": 356,
-      "excluded_atlas_only": 104,
+      "excluded_atlas_only": 105,
       "unmapped_pending_audit": 44
     },
     "by_eligibility_clusters": {
       "eligible": 634,
-      "excluded": 104,
+      "excluded": 105,
       "pending": 52
     },
     "by_convention_flags_status": {
-      "pending_audit": 790
+      "pending_audit": 791
     },
     "by_difficulty_rating": {
-      "pending": 790
+      "pending": 791
     }
   },
   "strata": {
@@ -454,6 +455,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L106:uvic-stow-1598-gates"
+      ]
+    },
+    "L107": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L107:document"
       ]
     },
     "L108": {
@@ -6885,6 +6895,38 @@
         "eng_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L107:document": {
+      "source_cluster_id": "L107:document",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L107",
+      "gt_tier": "Tier 2",
+      "page_count": 13,
+      "script_family": "Latn",
+      "lang_script_family": "moriori_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Moriori|Latn"
+      ]
     },
     "L108:iai-y2997-kiche-vocabulario": {
       "source_cluster_id": "L108:iai-y2997-kiche-vocabulario",
