@@ -41,5 +41,8 @@ headings and the source catalogue to distinguish a decree date from an edition y
 The [Turner footnote exercise](turner-footnote-context.md) shows how to match two
 printed notes to their markers before citing the passages in a research note.
 
+The [Fraktur line break exercise](fraktur-line-break-search.md) uses the Chicago
+World’s Fair front page to find a headline word split across two lines.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
