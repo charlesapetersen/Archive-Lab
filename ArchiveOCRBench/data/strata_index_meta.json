@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 231,
-    "tier1_strata": 194,
-    "clusters_total": 778,
-    "pages_total": 7165,
+    "strata_total": 232,
+    "tier1_strata": 195,
+    "clusters_total": 779,
+    "pages_total": 7181,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -29,6 +29,7 @@
       "Fulfulde|Arab",
       "Imperial Aramaic|Hebr",
       "K'iche' and Spanish|Latn",
+      "Nahuatl|Latn",
       "Shipibo-Konibo|Latn",
       "Woleaian / English|Latn",
       "Yanesha|Latn"
@@ -41,18 +42,18 @@
       "5_pre_modern_paleography": 74,
       "6_underrepresented_languages_scripts": 356,
       "excluded_atlas_only": 104,
-      "unmapped_pending_audit": 33
+      "unmapped_pending_audit": 34
     },
     "by_eligibility_clusters": {
       "eligible": 633,
       "excluded": 104,
-      "pending": 41
+      "pending": 42
     },
     "by_convention_flags_status": {
-      "pending_audit": 778
+      "pending_audit": 779
     },
     "by_difficulty_rating": {
-      "pending": 778
+      "pending": 779
     }
   },
   "strata": {
@@ -434,6 +435,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L108:iai-y2997-kiche-vocabulario"
+      ]
+    },
+    "L109": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 16,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L109:codex-sierra-terraciano"
       ]
     },
     "L12": {
@@ -6527,6 +6537,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "K'iche' and Spanish|Latn"
+      ]
+    },
+    "L109:codex-sierra-terraciano": {
+      "source_cluster_id": "L109:codex-sierra-terraciano",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Nahuatl|Latn."
+      },
+      "stratum": "L109",
+      "gt_tier": "Tier 1",
+      "page_count": 16,
+      "script_family": "Latn",
+      "lang_script_family": "nahuatl_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Nahuatl|Latn"
       ]
     },
     "L12:index-php": {
