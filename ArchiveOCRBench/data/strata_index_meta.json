@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 255,
+    "strata_total": 256,
     "tier1_strata": 213,
-    "clusters_total": 909,
-    "pages_total": 7630,
+    "clusters_total": 910,
+    "pages_total": 7642,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -32,6 +32,7 @@
       "Menominee and English|Latn",
       "Moriori|Latn",
       "Nahuatl|Latn",
+      "Nukuoro / English|Latn",
       "Old Georgian|Geor",
       "Old Turkic|Orkh",
       "Ottoman Turkish|Arab",
@@ -48,19 +49,19 @@
       "4_historical_handwriting_cursive": 124,
       "5_pre_modern_paleography": 76,
       "6_underrepresented_languages_scripts": 381,
-      "excluded_atlas_only": 112,
+      "excluded_atlas_only": 113,
       "unmapped_pending_audit": 65
     },
     "by_eligibility_clusters": {
       "eligible": 723,
-      "excluded": 112,
+      "excluded": 113,
       "pending": 74
     },
     "by_convention_flags_status": {
-      "pending_audit": 909
+      "pending_audit": 910
     },
     "by_difficulty_rating": {
-      "pending": 909
+      "pending": 910
     }
   },
   "strata": {
@@ -651,6 +652,15 @@
         "L120:058",
         "L120:065",
         "L120:072"
+      ]
+    },
+    "L121": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L121:jps-nukuoro-carroll-1965"
       ]
     },
     "L13": {
@@ -9384,6 +9394,38 @@
         "ita_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L121:jps-nukuoro-carroll-1965": {
+      "source_cluster_id": "L121:jps-nukuoro-carroll-1965",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L121",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "nukuoro-english_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Nukuoro / English|Latn"
+      ]
     },
     "L13:revista-del-jard-n-zool-gico-de-b-313c3a": {
       "source_cluster_id": "L13:revista-del-jard-n-zool-gico-de-b-313c3a",
