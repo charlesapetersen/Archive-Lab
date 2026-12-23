@@ -45,7 +45,8 @@ USAGE_KEYS = (("claude", "claude-oauth"), ("codex", "codex"), ("gemini", "gemini
 FINAL_DAY_SECONDS = 24 * 3600    # matches Agent Manager pool_final_hours (24)
 FINAL_DAY_MAX_USED = 100.0       # spend out to 100% (owner, 2026-12-22)
 FINAL_DAY_MAX_AGE = 3600         # ignore readings older than 1 hour
-STANDING_ITEM = re.compile(r"\bstanding\b", re.I)                # repeated/standing items excluded from blocking 2.0 overflow
+OVERFLOW_MIN_WAIT = 600          # seconds: see ready_soon()
+STANDING_ITEM = re.compile(r"\bstanding\b", re.I)                # repeated/standing items come after 2.0 overflow
 COLAB_HINT = re.compile(r"\(cluster:\s*colab\)|\(lane:[^)]*\bcolab\b", re.I)
 EFFORT = re.compile(r"\(effort:\s*(low|medium|high|xhigh|max)\)")
 AGENT = re.compile(r"\(agents?:\s*([^)]*)\)", re.I)                # the engine's per-item agents (Agent Manager CONTRACT.md)
@@ -300,6 +301,19 @@ def rotate_runnable_groups(items, group_by_tag):
     return out
 
 
+def ready_soon(now=None):
+    """Tags whose engine cooldown ends within OVERFLOW_MIN_WAIT. A 2.0 item started in that gap could hold the
+    lane such an item needs for a whole session. An unreadable record counts as no cooldown, as in the engine."""
+    now = time.time() if now is None else now
+    try:
+        cooling = json.loads(read(os.path.join(STATE, "item-cooldown.json")) or "{}")
+    except ValueError:
+        return set()
+    return {tag for tag, c in (cooling.items() if isinstance(cooling, dict) else ())
+            if isinstance(c, dict) and isinstance(c.get("until"), (int, float))
+            and now < c["until"] < now + OVERFLOW_MIN_WAIT}
+
+
 def queue():
     rc, rows, msg = resolver_rows()
     if rc == 3:
@@ -386,24 +400,27 @@ def queue():
             rotate_groups[tag] = rm.group(1).lower()
         enriched.append((d, bool(OVERFLOW_2_0.search(text)), bool(STANDING_ITEM.search(text)),
                          bool(COLAB_HINT.search(text))))
-    # Owner, 2026-12-16: 2.0 spare-overflow items run only when nothing else is runnable other than
+    # Owner, 2026-12-16: 2.0 spare-overflow items run only when nothing else is available other than
     # W52.bench-lang-script-expand or other standing/repeated items, with Colab overflow items prioritized first.
-    regular_ok = sum(1 for d, ov, st, _ in enriched if d["status"] == "ok" and not ov and not st)
-    if regular_ok > 0:
+    # They are offered straight after the last runnable regular item: the engine takes the first item it can start,
+    # passing over any that is claimed, cooling down or in a busy lane, and only it knows those. (Until 2026-12-23
+    # one runnable regular item blocked them all, even while it was claimed or cooling, so none ever started.)
+    # A standing item the plan places above a regular one keeps that place: moving it would demote it below all
+    # regular work.
+    regular = [d["tag"] for d, ov, st, _ in enriched if d["status"] == "ok" and not ov and not st]
+    soon = [t for t in regular if t in ready_soon()]
+    if soon:
         for d, ov, _, _ in enriched:
             if ov and d["status"] == "ok":
                 d["status"] = "blocked"
-                d["reason"] = ("2.0 spare-overflow gate: waits while %d higher non-standing item(s) remain runnable"
-                               % regular_ok)
+                d["reason"] = "2.0 spare-overflow gate: %s is ready again within %d minutes" \
+                    % (soon[0], OVERFLOW_MIN_WAIT // 60)
                 runnable -= 1
-        items = [d for d, _, _, _ in enriched]
-    else:
-        # Gate open: prioritize runnable Colab 2.0 overflow items first, then other runnable 2.0 overflow items,
-        # ahead of standing/repeated items (preserving relative order within each bucket).
-        colab_ov = [d for d, ov, _, col in enriched if ov and col and d["status"] == "ok"]
-        other_ov = [d for d, ov, _, col in enriched if ov and not col and d["status"] == "ok"]
-        rest = [d for d, ov, _, _ in enriched if not (ov and d["status"] == "ok")]
-        items = colab_ov + other_ov + rest
+    overflow = [d for d, ov, _, col in enriched if ov and col and d["status"] == "ok"] \
+        + [d for d, ov, _, col in enriched if ov and not col and d["status"] == "ok"]
+    items = [d for d, ov, _, _ in enriched if not (ov and d["status"] == "ok")]
+    at = max((i + 1 for i, d in enumerate(items) if d["tag"] in regular), default=0)
+    items[at:at] = overflow
     if rotate_groups:
         items = rotate_runnable_groups(items, rotate_groups)
     for d in items:

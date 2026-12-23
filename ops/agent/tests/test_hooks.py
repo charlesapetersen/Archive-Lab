@@ -993,8 +993,8 @@ class Upkeep(Fixture):
 
 
 class SpareOverflowGateTests(Fixture):
-    def test_overflow_2_0_gate_blocks_while_non_standing_work_exists_and_prioritizes_colab_when_open(self):
-        # 1. With a regular non-standing item runnable, all (overflow: 2.0-spare) items stay blocked.
+    def test_overflow_2_0_follows_regular_items_and_precedes_standing_ones(self):
+        # 1. The engine takes the first item it can start: regular, then 2.0 (Colab first), then standing.
         plan = (
             "## WORK QUEUE\n"
             "- [ ] **A.regular — normal item** (lane: processor) (uses: build)\n"
@@ -1011,14 +1011,22 @@ class SpareOverflowGateTests(Fixture):
         self.write("ops/autonomous/cluster-reach.py",
                    "BOX_ITEM = 'W46.box-collect'\ndef offer(tag, text, box): return True, None\ndef ledger(tag): return None\n")
         rows = self.jsonl(self.hook("queue").stdout)
-        by = {d["tag"]: d for d in rows}
-        self.assertEqual(by["A.regular"]["status"], "ok")
-        self.assertEqual(by["S.repeat"]["status"], "ok")
-        self.assertEqual(by["V2.mac"]["status"], "blocked")
-        self.assertIn("2.0 spare-overflow gate", by["V2.mac"]["reason"])
-        self.assertEqual(by["V2.colab"]["status"], "blocked")
+        self.assertEqual([d["tag"] for d in rows if d["status"] == "ok"],
+                         ["A.regular", "V2.colab", "V2.mac", "S.repeat"])
 
-        # 2. Once A.regular is done, ONLY standing S.repeat remains -> gate opens and V2.colab comes FIRST!
+        # 1b. A regular item back within minutes keeps its lane free; a long, ended or unreadable cooldown does not.
+        def v2(state):
+            with open(os.path.join(self.state, "item-cooldown.json"), "w") as f:
+                f.write(state if isinstance(state, str) else json.dumps({"A.regular": {"streak": 1, "until": state}}))
+            return {d["tag"]: d for d in self.jsonl(self.hook("queue").stdout)}["V2.mac"]
+        self.assertEqual(v2(time.time() + 120)["status"], "blocked")
+        self.assertIn("2.0 spare-overflow gate: A.regular", v2(time.time() + 120)["reason"])
+        for state in (time.time() + 7200, time.time() - 60, "not json", "[]", '{"A.regular": 5}',
+                      '{"A.regular": {"until": "x"}}', '{"A.regular": {"until": Infinity}}'):
+            self.assertEqual(v2(state)["status"], "ok", state)
+        os.remove(os.path.join(self.state, "item-cooldown.json"))
+
+        # 2. Once A.regular is done, only standing S.repeat remains -> V2.colab comes first.
         plan_open = plan.replace("- [ ] **A.regular", "- [x] **A.regular")
         self.write(".maintenance/AUTONOMOUS_PLAN.md", plan_open)
         rows2 = self.jsonl(self.hook("queue").stdout)
