@@ -231,6 +231,78 @@ class RegisterStratumTests(unittest.TestCase):
                         register_stratum.main(argv)
                 self.assertEqual(ctx.exception.code, 2)
 
+    def test_reserve_id_scans_registry_plan_manifests_and_prior_reservations(self):
+        manifest = self.tmp / "manifest-ext-v1.jsonl"
+        base_manifest = self.tmp / "manifest.jsonl"
+        allocator = self.tmp / "allocator.json"
+        manifest.write_text(
+            json.dumps({"stratum": "L12"}) + "\n" + json.dumps({"stratum": "N40"}) + "\n",
+            encoding="utf-8",
+        )
+        base_manifest.write_text(json.dumps({"stratum": "L9"}) + "\n", encoding="utf-8")
+
+        # First L reservation should be L13 (max across L1, L9, L12 is 12)
+        code, out, err = self._run_cli([
+            "--reserve", "L",
+            "--allocator-path", str(allocator),
+            "--registry", str(self.registry),
+            "--coverage-plan", str(self.plan),
+            "--manifest", str(manifest),
+            "--base-manifest", str(base_manifest),
+            "--holder", "worker-1",
+        ])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(json.loads(out)["reserved_id"], "L13")
+
+        # Second L reservation should be L14
+        code2, out2, err2 = self._run_cli([
+            "--reserve", "L",
+            "--allocator-path", str(allocator),
+            "--registry", str(self.registry),
+            "--coverage-plan", str(self.plan),
+            "--manifest", str(manifest),
+            "--base-manifest", str(base_manifest),
+        ])
+        self.assertEqual(code2, 0, err2)
+        self.assertEqual(json.loads(out2)["reserved_id"], "L14")
+
+        # N reservation should be N41
+        code3, out3, err3 = self._run_cli([
+            "--reserve", "N",
+            "--allocator-path", str(allocator),
+            "--registry", str(self.registry),
+            "--coverage-plan", str(self.plan),
+            "--manifest", str(manifest),
+            "--base-manifest", str(base_manifest),
+        ])
+        self.assertEqual(code3, 0, err3)
+        self.assertEqual(json.loads(out3)["reserved_id"], "N41")
+
+    def test_reserve_id_concurrent_threads_no_collisions(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        manifest = self.tmp / "manifest-ext-v1.jsonl"
+        base_manifest = self.tmp / "manifest.jsonl"
+        allocator = self.tmp / "concurrent-allocator.json"
+        manifest.write_text(json.dumps({"stratum": "N100"}) + "\n", encoding="utf-8")
+        base_manifest.write_text("", encoding="utf-8")
+
+        def _reserve_one(idx: int) -> str:
+            res = register_stratum.reserve_stratum_id(
+                "N",
+                allocator_path=allocator,
+                registry_path=self.registry,
+                coverage_plan_path=self.plan,
+                manifest_paths=[manifest, base_manifest],
+                holder=f"t-{idx}",
+            )
+            return res["reserved_id"]
+
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            ids = list(ex.map(_reserve_one, range(12)))
+        self.assertEqual(len(set(ids)), 12)
+        self.assertEqual(sorted(ids), [f"N{n}" for n in range(101, 113)])
+
 
 if __name__ == "__main__":
     unittest.main()

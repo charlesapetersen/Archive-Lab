@@ -32,6 +32,8 @@ DEFAULT_PLAN = REPO_ROOT / "ArchiveOCRBench" / "data" / "bench_coverage_plan.jso
 DEFAULT_AI_TARGETS = REPO_ROOT / "ArchiveOCRBench" / "data" / "ai_index_targets.json"
 DEFAULT_AI_META = REPO_ROOT / "ArchiveOCRBench" / "data" / "strata_index_meta.json"
 DEFAULT_BENCH_DIR = REPO_ROOT / "ArchiveProcessor" / "segbench-results" / "bench-corpus"
+DEFAULT_CLICKTHROUGHS_DIR = REPO_ROOT / "execution-plans" / "items" / "W52.bench-expand-clickthroughs"
+DEFAULT_CLICKTHROUGHS_CACHE = pathlib.Path.home() / "Library" / "Caches" / "ArchiveSuiteRehearsal" / "clickthroughs"
 
 # Scripts already covered by Tier 1/2 languages (for Tier 3 "outside T1/T2" metric)
 TIER12_CORE_SCRIPTS = {
@@ -725,6 +727,81 @@ def format_ai_index_hints(hints: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def load_ready_downloaded_leads(
+    clickthroughs_dir: pathlib.Path = DEFAULT_CLICKTHROUGHS_DIR,
+    cache_dir: pathlib.Path = DEFAULT_CLICKTHROUGHS_CACHE,
+    live_strata: dict[str, Any] | set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Scan clickthrough lead JSONs for status=='downloaded' with cached local files ready to freeze.
+
+    Skips leads marked triage_bucket == 'drop' or whose stratum is already frozen in live_strata.
+    """
+    if not clickthroughs_dir.is_dir():
+        return []
+    frozen = set(live_strata) if live_strata else set()
+    bucket_rank = {"ready": 0, "quick_win": 1, "needs_alignment": 2, "needs_extraction": 2, "needs_pair": 3}
+    leads: list[dict[str, Any]] = []
+    for path in sorted(clickthroughs_dir.glob("*.json")):
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(doc, dict):
+            continue
+        if str(doc.get("status") or "").strip().lower() != "downloaded":
+            continue
+        triage_obj = doc.get("triage") if isinstance(doc.get("triage"), dict) else {}
+        bucket = str(triage_obj.get("bucket") or doc.get("triage_bucket") or "").strip().lower()
+        if bucket in ("drop", "already_frozen"):
+            continue
+        stratum = str(doc.get("stratum") or "").strip()
+        frozen_stratum = str(doc.get("frozen_stratum") or "").strip()
+        if (stratum and stratum in frozen) or (frozen_stratum and frozen_stratum in frozen):
+            continue
+        lead_id = str(doc.get("id") or path.stem).strip()
+        lead_cache = cache_dir / lead_id
+        cached_files = (
+            [p for p in lead_cache.rglob("*") if p.is_file() and not p.name.startswith(".")]
+            if lead_cache.is_dir()
+            else []
+        )
+        if not cached_files:
+            continue
+        leads.append({
+            "id": lead_id,
+            "file": path.name,
+            "title": doc.get("title") or "",
+            "language_script": doc.get("language_script") or "",
+            "stratum": stratum,
+            "triage_bucket": bucket,
+            "added_by": doc.get("added_by") or "",
+            "cache_dir": str(lead_cache),
+            "cached_files_count": len(cached_files),
+        })
+    leads.sort(key=lambda item: (bucket_rank.get(str(item.get("triage_bucket") or "").lower(), 5), item["id"]))
+    return leads
+
+
+def format_ready_downloaded_leads(leads: list[dict[str, Any]], limit: int = 12) -> str:
+    """Format ready downloaded clickthrough leads for the top of --next output."""
+    if not leads:
+        return ""
+    lines = [
+        f"Ready Downloaded Click-Through Leads ({len(leads)} ready locally — drain 2-3 per session before web hunting):",
+    ]
+    for item in leads[:limit]:
+        bucket = f"[{item['triage_bucket']}] " if item.get("triage_bucket") else ""
+        lang = item.get("language_script") or "unspecified"
+        lines.append(
+            f"  - {item['id']} {bucket}({lang}; {item['cached_files_count']} file(s) in {item['cache_dir']})"
+        )
+        if item.get("title"):
+            lines.append(f"    {item['title']}")
+    if len(leads) > limit:
+        lines.append(f"  ... and {len(leads) - limit} more (pass --json for full list)")
+    return "\n".join(lines)
+
+
 def public_state(state: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in state.items() if not k.startswith("_")}
 
@@ -735,6 +812,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--bench-dir", type=pathlib.Path, default=DEFAULT_BENCH_DIR)
     parser.add_argument("--ai-targets", type=pathlib.Path, default=DEFAULT_AI_TARGETS)
     parser.add_argument("--ai-meta", type=pathlib.Path, default=DEFAULT_AI_META)
+    parser.add_argument("--clickthroughs-dir", type=pathlib.Path, default=DEFAULT_CLICKTHROUGHS_DIR)
+    parser.add_argument("--clickthroughs-cache", type=pathlib.Path, default=DEFAULT_CLICKTHROUGHS_CACHE)
     parser.add_argument("--summary", action="store_true")
     parser.add_argument("--language", type=str)
     parser.add_argument("--next", dest="next_tier", choices=["tier1", "tier2", "tier3"])
@@ -761,12 +840,19 @@ def main(argv: list[str] | None = None) -> int:
     if args.next_tier:
         nxt = pick_next(state, args.next_tier)
         hints = load_ai_index_hints(args.ai_targets, args.ai_meta)
+        ready_leads = load_ready_downloaded_leads(
+            args.clickthroughs_dir, args.clickthroughs_cache, live_strata=state["_live_strata"]
+        )
         if args.json:
             payload = dict(nxt)
+            payload["ready_downloaded_leads"] = ready_leads
             if hints is not None:
                 payload["ai_index_hints"] = hints
             print(json.dumps(payload, indent=2, ensure_ascii=False))
         else:
+            if ready_leads:
+                print(format_ready_downloaded_leads(ready_leads))
+                print()
             print(json.dumps(nxt, indent=2, ensure_ascii=False))
             if hints is not None:
                 print()

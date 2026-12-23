@@ -575,6 +575,208 @@ class ChurroAuditStreamTests(unittest.TestCase):
             )
             self.assertTrue((local_idx / "churro-metadata" / "train-00000-of-00001.jsonl.gz").is_file())
 
+    def test_fast_index_matches_streaming_audit_results_exactly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            stage = tmp_path / "stage"
+            pages = stage / "pages"
+            pages.mkdir(parents=True)
+
+            img1 = _make_jpeg(21)
+            img2 = _make_jpeg(22)
+            sha1 = hashlib.sha256(img1).hexdigest()
+            sha2 = hashlib.sha256(img2).hexdigest()
+            txt1 = "Chronicle of the coastal caravan trade written at Constantine in eighteen hundred ninety."
+            txt2 = "Independent manuscript folio from Samarkand describing orchard water shares."
+            tsha1 = hashlib.sha256(txt1.encode("utf-8")).hexdigest()
+            tsha2 = hashlib.sha256(txt2.encode("utf-8")).hexdigest()
+
+            (pages / "src__p1.jpg").write_bytes(img1)
+            (pages / "src__p1.txt").write_text(txt1, encoding="utf-8")
+            (pages / "src__p2.jpg").write_bytes(img2)
+            (pages / "src__p2.txt").write_text(txt2, encoding="utf-8")
+            (stage / "source-pairs.jsonl").write_text(
+                "\n".join([
+                    json.dumps({"source": "src", "page_id": "p1", "image_sha256": sha1, "truth_sha256": tsha1}),
+                    json.dumps({"source": "src", "page_id": "p2", "image_sha256": sha2, "truth_sha256": tsha2}),
+                ]) + "\n",
+                encoding="utf-8",
+            )
+
+            records = [
+                {
+                    "dataset_id": "tarima_bulac",
+                    "example_id": "ex_001",
+                    "image": "ms410_001.jpg",
+                    "main_language": "Arabic",
+                    "cleaned_transcription": "وثيقة عربية قديمة في قسنطينة",
+                },
+                {
+                    "dataset_id": "other_ds",
+                    "example_id": "ex_002",
+                    "image": "other.jpg",
+                    "main_language": "French",
+                    "cleaned_transcription": "Mentions Bulac archive.\n" + txt1,
+                },
+            ]
+            local_idx = _build_synthetic_local_index(
+                tmp_path / "local-index",
+                churro_records=records,
+                churro_shas=[sha1, "0" * 64],
+            )
+
+            # 1) Streaming baseline (no fast index yet)
+            res_stream = cas.run_local_audit(
+                stage,
+                stratum="N90",
+                identifiers_pattern=r"tarima|bulac",
+                language_name="Arabic",
+                script_regex=r"[\u0600-\u06FF]",
+                local_index_root=local_idx,
+                archive_root=tmp_path / "offline-archive",
+                expected_shards=1,
+                skip_heldout_perceptual=True,
+                manifests=[],
+            )
+            self.assertFalse(res_stream["fast_index_used"])
+
+            # 2) Build fast index via CLI --build-fast-index
+            rc = cas.main(["--build-fast-index", "--local-index-root", str(local_idx), "--archive-root", str(tmp_path / "offline-archive")])
+            self.assertEqual(rc, 0)
+            for fname in (
+                cas.FAST_INDEX_META_NAME,
+                cas.FAST_NORM_TEXT_NAME,
+                cas.FAST_CLEAN_TEXT_NAME,
+                cas.FAST_META_INDEX_NAME,
+                cas.FAST_IMAGE_SHA_NAME,
+            ):
+                self.assertTrue((local_idx / fname).is_file(), f"missing {fname}")
+
+            # 3) Fast-index audit should match streaming results field-for-field
+            res_fast = cas.run_local_audit(
+                stage,
+                stratum="N90",
+                identifiers_pattern=r"tarima|bulac",
+                language_name="Arabic",
+                script_regex=r"[\u0600-\u06FF]",
+                local_index_root=local_idx,
+                archive_root=tmp_path / "offline-archive",
+                expected_shards=1,
+                skip_heldout_perceptual=True,
+                manifests=[],
+            )
+            self.assertTrue(res_fast["fast_index_used"])
+            for key in (
+                "shards",
+                "split_rows",
+                "arabic_language_records",
+                "script_regex_records",
+                "metadata_identifier_hits",
+                "text_identifier_hits",
+                "text_identifier_samples",
+                "passage_hits",
+                "passage_hit_count",
+                "image_byte_sha256_checked",
+                "image_byte_sha256_hits",
+            ):
+                self.assertEqual(res_fast[key], res_stream[key], f"mismatch on {key}")
+            self.assertEqual(res_fast["script_regex_records"], 1)
+            self.assertEqual(res_fast["text_identifier_hits"], 1)
+
+            # 4) Tampered fast-index file size falls back cleanly to streaming
+            (local_idx / cas.FAST_NORM_TEXT_NAME).write_text("truncated\n", encoding="utf-8")
+            res_fallback = cas.run_local_audit(
+                stage,
+                stratum="N90",
+                local_index_root=local_idx,
+                archive_root=tmp_path / "offline-archive",
+                expected_shards=1,
+                skip_heldout_perceptual=True,
+                manifests=[],
+            )
+            self.assertFalse(res_fallback["fast_index_used"])
+
+    def test_precomputed_heldout_fingerprint_cache_runs_pure_python_offline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            stage, sha1 = _make_minimal_stage(tmp_path, seed=31, text="Archival folio text for heldout cache test.")
+            img_bytes = (stage / "pages" / "src__p1.jpg").read_bytes()
+            fp1 = cas.image_fingerprints(img_bytes)
+            fp_other = cas.image_fingerprints(_make_jpeg(99))
+
+            dev_oid = "d" * 64
+            local_idx = tmp_path / "local-index"
+            meta_dir = local_idx / "churro-metadata"
+            sha_dir = local_idx / "churro-image-sha256"
+            meta_dir.mkdir(parents=True)
+            sha_dir.mkdir(parents=True)
+            tree = [
+                {"path": "data/train-00000-of-00001.parquet", "lfs": {"oid": "a" * 64}},
+                {"path": "data/dev-00000-of-00001.parquet", "lfs": {"oid": dev_oid}},
+            ]
+            (local_idx / "churro-tree.json").write_text(json.dumps(tree), encoding="utf-8")
+            for stem, oid in (("train-00000-of-00001", "a" * 64), ("dev-00000-of-00001", dev_oid)):
+                with gzip.open(meta_dir / f"{stem}.jsonl.gz", "wt", encoding="utf-8") as fh:
+                    fh.write(json.dumps({"dataset_id": "d", "example_id": "1", "image": "a.jpg", "main_language": "Latin", "cleaned_transcription": "abc"}) + "\n")
+                (sha_dir / f"{stem}.json").write_text(
+                    json.dumps({"release": cas.PINNED_RELEASE, "shard_sha256": oid, "image_sha256": ["0" * 64]}),
+                    encoding="utf-8",
+                )
+
+            # Write precomputed heldout-fingerprints.json + heldout-vec64.bin with 2 records (1 exact match, 1 unrelated)
+            vec_bytes = bytes(fp_other["vec64"]) + bytes(fp1["vec64"])
+            (local_idx / cas.HELDOUT_VEC64_BIN_NAME).write_bytes(vec_bytes)
+            heldout_doc = {
+                "schema_version": 1,
+                "release": cas.PINNED_RELEASE,
+                "vec64_file": cas.HELDOUT_VEC64_BIN_NAME,
+                "vec64_sha256": hashlib.sha256(vec_bytes).hexdigest(),
+                "vec64_dim": cas.VEC64_DIM,
+                "shards": [{"path": "data/dev-00000-of-00001.parquet", "name": "dev-00000-of-00001.parquet", "oid": dev_oid}],
+                "heldout_pages": {"dev": 2},
+                "records": [
+                    {
+                        "shard": "dev-00000-of-00001.parquet",
+                        "split": "dev",
+                        "row_index": 1,
+                        "split_index": 1,
+                        "byte_sha256": fp_other["byte_sha256"],
+                        "pixel_sha256": fp_other["pixel_sha256"],
+                        "dhash64": fp_other["dhash64"],
+                        "dhash256": fp_other["dhash256"],
+                    },
+                    {
+                        "shard": "dev-00000-of-00001.parquet",
+                        "split": "dev",
+                        "row_index": 2,
+                        "split_index": 2,
+                        "byte_sha256": "9" * 64,  # force perceptual path rather than exact_bytes
+                        "pixel_sha256": "8" * 64,
+                        "dhash64": fp1["dhash64"],
+                        "dhash256": fp1["dhash256"],
+                    },
+                ],
+            }
+            (local_idx / cas.HELDOUT_FP_JSON_NAME).write_text(json.dumps(heldout_doc), encoding="utf-8")
+
+            res = cas.run_local_audit(
+                stage,
+                stratum="N89",
+                local_index_root=local_idx,
+                archive_root=tmp_path / "offline-archive",
+                expected_shards=2,
+                skip_heldout_perceptual=False,
+                require_heldout_perceptual=True,
+                manifests=[],
+            )
+            self.assertFalse(res["heldout_perceptual_skipped"])
+            self.assertEqual(res["heldout_perceptual"]["source"], "precomputed_cache")
+            self.assertEqual(res["heldout_pages"], {"dev": 2})
+            self.assertEqual(res["heldout_pairs"], 2)
+            self.assertEqual(len(res["heldout_matches"]), 1)
+            self.assertEqual(res["heldout_matches"][0][2], "p1")
+            self.assertEqual(res["heldout_matches"][0][3], "perceptual")
+
 
 if __name__ == "__main__":
     unittest.main()

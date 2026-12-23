@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import copy
 import datetime as dt
+import fcntl
 import json
 import math
 import os
@@ -39,6 +40,7 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
@@ -46,6 +48,9 @@ import public_export  # noqa: E402
 
 DEFAULT_REGISTRY = HERE / "data" / "world_era_provenance.json"
 DEFAULT_COVERAGE_PLAN = HERE / "data" / "bench_coverage_plan.json"
+DEFAULT_MANIFEST = REPO_ROOT / "ArchiveProcessor" / "segbench-results" / "bench-corpus" / "manifest-ext-v1.jsonl"
+DEFAULT_BASE_MANIFEST = REPO_ROOT / "ArchiveProcessor" / "segbench-results" / "bench-corpus" / "manifest.jsonl"
+DEFAULT_ALLOCATOR_PATH = Path.home() / ".local" / "state" / "archive-autonomous" / "stratum-id-allocator.json"
 BUILD_PY = HERE / "build.py"
 
 VALID_PRECISIONS = ("provenance", "regional_anchor", "planned_anchor")
@@ -212,7 +217,35 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Register or update a stratum in ArchiveOCRBench/data/world_era_provenance.json atomically.",
     )
-    parser.add_argument("--id", required=True, help="Stratum ID (alphanumeric, e.g. L87, N120, E26)")
+    parser.add_argument("--id", help="Stratum ID (alphanumeric, e.g. L87, N120, E26); required unless --reserve is set")
+    parser.add_argument(
+        "--reserve",
+        choices=("L", "N"),
+        help="Atomically reserve the next unused L<n> or N<n> stratum ID using flock and exit",
+    )
+    parser.add_argument(
+        "--allocator-path",
+        type=Path,
+        default=DEFAULT_ALLOCATOR_PATH,
+        help=f"Allocator state JSON path for --reserve (default: {DEFAULT_ALLOCATOR_PATH})",
+    )
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=DEFAULT_MANIFEST,
+        help=f"Extension manifest JSONL scanned by --reserve (default: {DEFAULT_MANIFEST})",
+    )
+    parser.add_argument(
+        "--base-manifest",
+        type=Path,
+        default=DEFAULT_BASE_MANIFEST,
+        help=f"Base manifest JSONL scanned by --reserve (default: {DEFAULT_BASE_MANIFEST})",
+    )
+    parser.add_argument(
+        "--holder",
+        default="",
+        help="Optional worker/slice label stored alongside a --reserve entry",
+    )
     parser.add_argument("--region", choices=sorted(public_export.WORLD_ERA_REGION_IDS), help="Canonical region ID")
     parser.add_argument("--era", choices=sorted(public_export.WORLD_ERA_ERA_IDS), help="Canonical era ID")
     parser.add_argument("--medium", choices=sorted(public_export.WORLD_ERA_MEDIUM_IDS), help="Canonical medium ID")
@@ -340,9 +373,131 @@ def register_stratum(args: argparse.Namespace) -> dict[str, Any]:
     return result
 
 
+def _collect_used_prefixed_nums(
+    prefix: str,
+    *,
+    registry_path: Path,
+    coverage_plan_path: Path | None,
+    manifest_paths: list[Path],
+    reservations: dict[str, Any],
+) -> set[int]:
+    pat = re.compile(rf"^{re.escape(prefix)}([1-9][0-9]*)$")
+    used: set[int] = set()
+
+    def _add(sid: Any) -> None:
+        if isinstance(sid, str):
+            m = pat.fullmatch(sid.strip())
+            if m:
+                used.add(int(m.group(1)))
+
+    if registry_path.is_file():
+        doc = json.loads(registry_path.read_text(encoding="utf-8"))
+        for sid in (doc.get("strata") or {}):
+            _add(sid)
+
+    if coverage_plan_path is not None and coverage_plan_path.is_file():
+        plan = json.loads(coverage_plan_path.read_text(encoding="utf-8"))
+        for sid in (plan.get("stratum_assignments") or {}):
+            _add(sid)
+        withdrawn = ((plan.get("policy") or {}).get("exclusions") or {}).get("withdrawn_strata") or []
+        for sid in withdrawn:
+            _add(sid)
+
+    for mpath in manifest_paths:
+        if not mpath.is_file():
+            continue
+        with mpath.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                rec = json.loads(line)
+                _add(rec.get("stratum"))
+
+    for sid in reservations:
+        _add(sid)
+
+    return used
+
+
+def reserve_stratum_id(
+    prefix: str,
+    *,
+    allocator_path: Path = DEFAULT_ALLOCATOR_PATH,
+    registry_path: Path = DEFAULT_REGISTRY,
+    coverage_plan_path: Path | None = DEFAULT_COVERAGE_PLAN,
+    manifest_paths: list[Path] | None = None,
+    holder: str = "",
+) -> dict[str, Any]:
+    """Atomically reserve the next free L<n> or N<n> ID using fcntl.flock."""
+    if prefix not in ("L", "N"):
+        raise ValueError(f"--reserve prefix must be 'L' or 'N', got {prefix!r}")
+    manifests = manifest_paths if manifest_paths is not None else [DEFAULT_MANIFEST, DEFAULT_BASE_MANIFEST]
+    allocator_path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = allocator_path.with_suffix(allocator_path.suffix + ".lock")
+    with lock_path.open("a+", encoding="utf-8") as lock_fh:
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
+        try:
+            if allocator_path.is_file() and allocator_path.stat().st_size > 0:
+                state = json.loads(allocator_path.read_text(encoding="utf-8"))
+                if not isinstance(state, dict):
+                    state = {"schema_version": 1, "reservations": {}}
+            else:
+                state = {"schema_version": 1, "reservations": {}}
+            reservations = state.setdefault("reservations", {})
+            if not isinstance(reservations, dict):
+                reservations = {}
+                state["reservations"] = reservations
+
+            used = _collect_used_prefixed_nums(
+                prefix,
+                registry_path=registry_path,
+                coverage_plan_path=coverage_plan_path,
+                manifest_paths=manifests,
+                reservations=reservations,
+            )
+            next_num = max(used, default=0) + 1
+            reserved_id = f"{prefix}{next_num}"
+            now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            reservations[reserved_id] = {
+                "prefix": prefix,
+                "reserved_utc": now_utc,
+                "pid": os.getpid(),
+                "holder": holder,
+            }
+            state["schema_version"] = 1
+            state["updated_utc"] = now_utc
+            _atomic_write_bytes(allocator_path, _dump_json_bytes(state))
+            return {
+                "reserved_id": reserved_id,
+                "prefix": prefix,
+                "reserved_utc": now_utc,
+                "allocator_path": str(allocator_path),
+            }
+        finally:
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.reserve:
+        try:
+            res = reserve_stratum_id(
+                args.reserve,
+                allocator_path=args.allocator_path,
+                registry_path=args.registry,
+                coverage_plan_path=args.coverage_plan,
+                manifest_paths=[args.manifest, args.base_manifest],
+                holder=args.holder,
+            )
+        except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
+            print(f"register_stratum error: {exc}", file=sys.stderr)
+            return 1
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return 0
+    if not args.id:
+        parser.error("--id is required unless --reserve is specified")
     try:
         result = register_stratum(args)
     except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:

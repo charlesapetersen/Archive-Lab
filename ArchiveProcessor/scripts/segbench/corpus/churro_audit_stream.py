@@ -51,6 +51,15 @@ EXPECTED_SHARDS = 107
 EXPECTED_SPLITS = {"train": 97151, "dev": 1170, "test": 1170}
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp")
 
+FAST_INDEX_META_NAME = "churro-fast-index-meta.json"
+FAST_NORM_TEXT_NAME = "churro-norm-text.txt"
+FAST_CLEAN_TEXT_NAME = "churro-clean-text.txt"
+FAST_META_INDEX_NAME = "churro-meta-index.tsv"
+FAST_IMAGE_SHA_NAME = "churro-image-sha256.tsv"
+HELDOUT_FP_JSON_NAME = "heldout-fingerprints.json"
+HELDOUT_VEC64_BIN_NAME = "heldout-vec64.bin"
+VEC64_DIM = 4096
+
 
 def peak_rss_mb() -> float:
     """Return process peak resident set size in MiB (macOS reports bytes, Linux KiB)."""
@@ -318,6 +327,569 @@ def audit_heldout_perceptual(
     }
 
 
+def _sanitize_single_line(text: str, *, replace_tabs: bool = False) -> str:
+    """Flatten line breaks (and optionally tabs) so one record occupies one line."""
+    s = (text or "").replace("\r", " ").replace("\n", " ")
+    if replace_tabs:
+        s = s.replace("\t", " ")
+    return s
+
+
+def _atomic_swap_files(dest_dir: Path, staged_files: list[tuple[str, Path]], backup_dir: Path) -> None:
+    """Atomically swap a set of staged files/dirs into dest_dir with rollback on failure."""
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    backed_up: list[str] = []
+    swapped: list[str] = []
+    try:
+        for name, staged in staged_files:
+            target = dest_dir / name
+            if target.exists():
+                os.replace(target, backup_dir / name)
+                backed_up.append(name)
+            os.replace(staged, target)
+            swapped.append(name)
+    except Exception:
+        for name in reversed(swapped):
+            target = dest_dir / name
+            if target.is_dir():
+                shutil.rmtree(target, ignore_errors=True)
+            elif target.exists():
+                target.unlink(missing_ok=True)
+        for name in reversed(backed_up):
+            backup_path = backup_dir / name
+            if backup_path.exists():
+                os.replace(backup_path, dest_dir / name)
+        raise
+
+
+def build_heldout_fingerprint_cache(
+    shards: list[dict],
+    dev_test_dir: Path,
+    out_dir: Path,
+    *,
+    verify_shard_sha: bool = True,
+) -> dict:
+    """Precompute held-out (dev+test) fingerprints into JSON + raw uint8 vec64 binary."""
+    import pyarrow as pa
+    from pyarrow import parquet
+
+    pool = pa.default_memory_pool()
+    held_counts: Counter[str] = Counter()
+    pinned_shards: list[dict] = []
+    records: list[dict] = []
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp_dir = Path(tempfile.mkdtemp(prefix=".churro-heldout-build-", dir=str(out_dir.parent)))
+    try:
+        stage_bin = tmp_dir / HELDOUT_VEC64_BIN_NAME
+        stage_json = tmp_dir / HELDOUT_FP_JSON_NAME
+        vec_hasher = hashlib.sha256()
+
+        with stage_bin.open("wb") as bin_fh:
+            for shard in shards:
+                path = Path(shard["path"])
+                split = path.name.split("-")[0]
+                if split == "train":
+                    continue
+                dest = dev_test_dir / path.name
+                if not dest.is_file():
+                    raise FileNotFoundError(f"missing held-out parquet shard: {dest}")
+                expected_sha = shard["lfs"]["oid"]
+                if verify_shard_sha:
+                    actual_sha = file_sha256_streaming(dest)
+                    if actual_sha != expected_sha:
+                        raise ValueError(f"shard SHA mismatch for {path.name}: {actual_sha} != {expected_sha}")
+                pinned_shards.append({"path": shard["path"], "name": path.name, "oid": expected_sha})
+
+                pf = parquet.ParquetFile(dest, memory_map=True)
+                row_idx = 0
+                for batch in pf.iter_batches(batch_size=1, columns=["image"]):
+                    img_col = batch.column(0)
+                    cell = img_col[0].as_py()
+                    raw_bytes = cell["bytes"] if isinstance(cell, dict) else bytes(cell)
+                    fp = image_fingerprints(raw_bytes)
+                    del raw_bytes, cell, img_col, batch
+                    vec_bytes = bytes(fp["vec64"])
+                    if len(vec_bytes) != VEC64_DIM:
+                        raise ValueError(f"unexpected vec64 length {len(vec_bytes)} != {VEC64_DIM}")
+                    bin_fh.write(vec_bytes)
+                    vec_hasher.update(vec_bytes)
+                    held_counts[split] += 1
+                    row_idx += 1
+                    records.append({
+                        "shard": path.name,
+                        "split": split,
+                        "row_index": row_idx,
+                        "split_index": held_counts[split],
+                        "byte_sha256": fp["byte_sha256"],
+                        "pixel_sha256": fp["pixel_sha256"],
+                        "dhash64": fp["dhash64"],
+                        "dhash256": fp["dhash256"],
+                    })
+                    if row_idx % 32 == 0:
+                        pool.release_unused()
+                del pf
+                gc.collect()
+                pool.release_unused()
+
+        doc = {
+            "schema_version": 1,
+            "release": PINNED_RELEASE,
+            "vec64_file": HELDOUT_VEC64_BIN_NAME,
+            "vec64_sha256": vec_hasher.hexdigest(),
+            "vec64_dim": VEC64_DIM,
+            "shards": pinned_shards,
+            "heldout_pages": dict(held_counts),
+            "records": records,
+        }
+        stage_json.write_text(json.dumps(doc, separators=(",", ":")) + "\n", encoding="utf-8")
+
+        _atomic_swap_files(
+            out_dir,
+            [(HELDOUT_VEC64_BIN_NAME, stage_bin), (HELDOUT_FP_JSON_NAME, stage_json)],
+            tmp_dir / "backup",
+        )
+        return {
+            "status": "ok",
+            "heldout_pages": dict(held_counts),
+            "records": len(records),
+            "vec64_bytes": len(records) * VEC64_DIM,
+            "vec64_sha256": doc["vec64_sha256"],
+            "shards": len(pinned_shards),
+        }
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def build_fast_index(
+    local_index_root: Path = DEFAULT_LOCAL_INDEX_ROOT,
+    *,
+    dev_test_dir: Path | None = None,
+    build_heldout: bool = True,
+    verify_shard_sha: bool = True,
+) -> dict:
+    """Build immutable flat fast-index files (and held-out fingerprint cache when available)."""
+    tree_path = local_index_root / "churro-tree.json"
+    meta_dir = local_index_root / "churro-metadata"
+    sha_dir = local_index_root / "churro-image-sha256"
+    for req in (tree_path, meta_dir, sha_dir):
+        if not req.exists():
+            raise FileNotFoundError(f"cannot build fast index; missing {req}")
+
+    shards = json.loads(tree_path.read_text(encoding="utf-8"))
+    if not isinstance(shards, list) or not shards:
+        raise ValueError(f"invalid or empty churro-tree.json: {tree_path}")
+    tree_sha256 = file_sha256_streaming(tree_path)
+
+    tmp_dir = Path(tempfile.mkdtemp(prefix=".churro-fast-build-", dir=str(local_index_root.parent)))
+    try:
+        stage_norm = tmp_dir / FAST_NORM_TEXT_NAME
+        stage_clean = tmp_dir / FAST_CLEAN_TEXT_NAME
+        stage_meta = tmp_dir / FAST_META_INDEX_NAME
+        stage_sha = tmp_dir / FAST_IMAGE_SHA_NAME
+        stage_info = tmp_dir / FAST_INDEX_META_NAME
+
+        split_rows: Counter[str] = Counter()
+        languages: Counter[str] = Counter()
+        total_images = 0
+
+        with (
+            stage_norm.open("w", encoding="utf-8") as norm_fh,
+            stage_clean.open("w", encoding="utf-8") as clean_fh,
+            stage_meta.open("w", encoding="utf-8") as meta_fh,
+            stage_sha.open("w", encoding="utf-8") as sha_fh,
+        ):
+            for shard in shards:
+                stem = Path(shard["path"]).stem
+                split = stem.split("-")[0]
+                receipt = json.loads((sha_dir / f"{stem}.json").read_text(encoding="utf-8"))
+                if receipt.get("release") != PINNED_RELEASE:
+                    raise ValueError(f"receipt release mismatch in {stem}.json: {receipt.get('release')}")
+                if receipt.get("shard_sha256") != shard["lfs"]["oid"]:
+                    raise ValueError(f"receipt shard_sha256 mismatch in {stem}.json")
+                shard_hashes = receipt["image_sha256"]
+                expected_count = len(shard_hashes)
+                total_images += expected_count
+                for idx, h in enumerate(shard_hashes):
+                    sha_fh.write(f"{h}\t{stem}\t{idx}\n")
+                del receipt, shard_hashes
+
+                shard_rows = 0
+                with gzip.open(meta_dir / f"{stem}.jsonl.gz", "rt", encoding="utf-8") as data:
+                    for line in data:
+                        record = json.loads(line)
+                        shard_rows += 1
+                        lang = _sanitize_single_line(str(record.get("main_language") or ""), replace_tabs=True)
+                        languages[lang] += 1
+                        cleaned = record.get("cleaned_transcription") or ""
+                        norm_fh.write(normalize_text(cleaned) + "\n")
+                        clean_fh.write(_sanitize_single_line(cleaned) + "\n")
+                        ds_id = _sanitize_single_line(str(record.get("dataset_id") or ""), replace_tabs=True)
+                        ex_id = _sanitize_single_line(str(record.get("example_id") or ""), replace_tabs=True)
+                        img_name = _sanitize_single_line(str(record.get("image") or ""), replace_tabs=True)
+                        meta_fh.write(f"{stem}\t{split}\t{lang}\t{ds_id}\t{ex_id}\t{img_name}\n")
+                if shard_rows != expected_count:
+                    raise ValueError(f"row count mismatch in {stem}: {shard_rows} != {expected_count}")
+                split_rows[split] += shard_rows
+
+        files_meta = {}
+        for name, path in (
+            (FAST_NORM_TEXT_NAME, stage_norm),
+            (FAST_CLEAN_TEXT_NAME, stage_clean),
+            (FAST_META_INDEX_NAME, stage_meta),
+            (FAST_IMAGE_SHA_NAME, stage_sha),
+        ):
+            files_meta[name] = {
+                "sha256": file_sha256_streaming(path),
+                "bytes": path.stat().st_size,
+            }
+
+        meta_doc = {
+            "schema_version": 1,
+            "release": PINNED_RELEASE,
+            "shards": len(shards),
+            "tree_sha256": tree_sha256,
+            "split_rows": dict(split_rows),
+            "total_images": total_images,
+            "languages": dict(languages),
+            "files": files_meta,
+        }
+        stage_info.write_text(json.dumps(meta_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+        _atomic_swap_files(
+            local_index_root,
+            [
+                (FAST_NORM_TEXT_NAME, stage_norm),
+                (FAST_CLEAN_TEXT_NAME, stage_clean),
+                (FAST_META_INDEX_NAME, stage_meta),
+                (FAST_IMAGE_SHA_NAME, stage_sha),
+                (FAST_INDEX_META_NAME, stage_info),
+            ],
+            tmp_dir / "backup",
+        )
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+    heldout_summary: dict = {"status": "skipped", "reason": "disabled"}
+    if build_heldout:
+        has_heldout_shards = any(Path(s["path"]).name.split("-")[0] != "train" for s in shards)
+        if not has_heldout_shards:
+            heldout_summary = {"status": "skipped", "reason": "no dev/test shards in churro-tree.json"}
+        elif dev_test_dir is None or not dev_test_dir.is_dir() or not any(dev_test_dir.glob("*.parquet")):
+            heldout_summary = {"status": "skipped", "reason": "churro-dev-test parquet directory unavailable"}
+        else:
+            try:
+                heldout_summary = build_heldout_fingerprint_cache(
+                    shards, dev_test_dir, local_index_root, verify_shard_sha=verify_shard_sha
+                )
+            except ModuleNotFoundError as exc:
+                heldout_summary = {"status": "skipped", "reason": f"optional dependency missing: {exc}"}
+
+    return {
+        "status": "ok",
+        "local_index_root": str(local_index_root),
+        "release": PINNED_RELEASE,
+        "shards": len(shards),
+        "split_rows": dict(split_rows),
+        "total_images": total_images,
+        "files": files_meta,
+        "heldout_cache": heldout_summary,
+    }
+
+
+def _load_valid_fast_index(local_index_root: Path, tree_path: Path, shards: list[dict]) -> dict | None:
+    """Return fast-index metadata dict if present, pinned to tree_path, and intact; else None."""
+    meta_path = local_index_root / FAST_INDEX_META_NAME
+    if not meta_path.is_file():
+        return None
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, UnicodeDecodeError):
+        return None
+    if not isinstance(meta, dict):
+        return None
+    if meta.get("schema_version") != 1 or meta.get("release") != PINNED_RELEASE:
+        return None
+    if meta.get("shards") != len(shards):
+        return None
+    if meta.get("tree_sha256") != file_sha256_streaming(tree_path):
+        return None
+    files = meta.get("files")
+    if not isinstance(files, dict):
+        return None
+    for name in (FAST_NORM_TEXT_NAME, FAST_CLEAN_TEXT_NAME, FAST_META_INDEX_NAME, FAST_IMAGE_SHA_NAME):
+        entry = files.get(name)
+        fpath = local_index_root / name
+        if not isinstance(entry, dict) or not fpath.is_file():
+            return None
+        if fpath.stat().st_size != entry.get("bytes"):
+            return None
+    return meta
+
+
+def _load_valid_heldout_cache(local_index_root: Path, shards: list[dict]) -> tuple[dict, Path] | None:
+    """Return (heldout_doc, vec64_bin_path) if precomputed cache matches pinned held-out shards."""
+    json_path = local_index_root / HELDOUT_FP_JSON_NAME
+    bin_path = local_index_root / HELDOUT_VEC64_BIN_NAME
+    if not json_path.is_file() or not bin_path.is_file():
+        return None
+    try:
+        doc = json.loads(json_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, UnicodeDecodeError):
+        return None
+    if not isinstance(doc, dict):
+        return None
+    if doc.get("schema_version") != 1 or doc.get("release") != PINNED_RELEASE:
+        return None
+    if doc.get("vec64_dim") != VEC64_DIM:
+        return None
+    expected_heldout = [
+        (Path(s["path"]).name, s["lfs"]["oid"])
+        for s in shards
+        if Path(s["path"]).name.split("-")[0] != "train"
+    ]
+    cached_shards = doc.get("shards")
+    if not isinstance(cached_shards, list):
+        return None
+    actual_heldout = [(s.get("name"), s.get("oid")) for s in cached_shards if isinstance(s, dict)]
+    if actual_heldout != expected_heldout:
+        return None
+    records = doc.get("records")
+    if not isinstance(records, list):
+        return None
+    if bin_path.stat().st_size != len(records) * VEC64_DIM:
+        return None
+    return doc, bin_path
+
+
+def audit_heldout_perceptual_cached(
+    heldout_doc: dict,
+    vec64_path: Path,
+    fingerprints: dict[str, dict],
+) -> dict:
+    """Pure-Python held-out perceptual audit against precomputed JSON + raw uint8 vec64 binary."""
+    records = heldout_doc["records"]
+    held_pages = dict(heldout_doc.get("heldout_pages") or {})
+    confirmed: list[list] = []
+    borderline: list[list] = []
+
+    cand_items = [
+        (label, fp["byte_sha256"], fp["pixel_sha256"], fp["dhash64"], fp["dhash256"], fp)
+        for label, fp in fingerprints.items()
+    ]
+
+    with vec64_path.open("rb") as bin_fh:
+        for idx, rec in enumerate(records):
+            r_byte = rec["byte_sha256"]
+            r_pix = rec["pixel_sha256"]
+            r_dh64 = rec["dhash64"]
+            r_dh256 = rec["dhash256"]
+            vec64_loaded: bytes | None = None
+
+            for label, c_byte, c_pix, c_dh64, c_dh256, cand_fp in cand_items:
+                if r_byte == c_byte:
+                    kind, dh64, dh256, r_val = "exact_bytes", 0, 0, 1.0
+                elif r_pix == c_pix:
+                    kind, dh64, dh256, r_val = "exact_pixels", 0, 0, 1.0
+                else:
+                    dh64 = (r_dh64 ^ c_dh64).bit_count()
+                    dh256 = (r_dh256 ^ c_dh256).bit_count()
+                    if dh64 > 8 and dh256 > 44:
+                        continue
+                    if vec64_loaded is None:
+                        bin_fh.seek(idx * VEC64_DIM)
+                        vec64_loaded = bin_fh.read(VEC64_DIM)
+                    res = classify_match(
+                        {
+                            "byte_sha256": r_byte,
+                            "pixel_sha256": r_pix,
+                            "dhash64": r_dh64,
+                            "dhash256": r_dh256,
+                            "vec64": vec64_loaded,
+                        },
+                        cand_fp,
+                    )
+                    if res is None:
+                        continue
+                    kind, dh64, dh256, r_val = res
+
+                entry = [rec["shard"], rec["split_index"], label, kind, dh64, dh256, r_val]
+                if kind == "borderline":
+                    borderline.append(entry)
+                else:
+                    confirmed.append(entry)
+
+    borderline.sort(key=lambda item: -item[-1])
+    total_held = sum(held_pages.values()) if held_pages else len(records)
+    return {
+        "heldout_pages": held_pages,
+        "heldout_pairs": total_held * len(fingerprints),
+        "heldout_matches": confirmed,
+        "heldout_borderline_count": len(borderline),
+        "heldout_borderline_top": borderline[:20],
+    }
+
+
+def _match_passage_anchors_file(anchors: list[str], norm_text_path: Path, temp_dir: Path) -> list[str]:
+    """Match bounded normalized passage anchors directly against churro-norm-text.txt."""
+    if not anchors:
+        return []
+    rg_bin = shutil.which("rg")
+    if rg_bin:
+        anchors_path = temp_dir / "anchors.txt"
+        anchors_path.write_text("\n".join(anchors) + "\n", encoding="utf-8")
+        proc = subprocess.run(
+            [rg_bin, "-a", "-F", "-o", "-f", str(anchors_path), str(norm_text_path)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        if proc.returncode not in (0, 1):
+            raise RuntimeError(f"ripgrep passage matcher exited with rc={proc.returncode}: {proc.stderr.strip()}")
+        return sorted(set(proc.stdout.splitlines()))
+    matcher = _PassageMatcher(anchors, temp_dir)
+    with norm_text_path.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            matcher.feed(line.rstrip("\n"))
+    return matcher.finish()
+
+
+def _lookup_image_sha256_file(candidate_shas: dict[str, str], sha_tsv_path: Path, temp_dir: Path) -> list[dict]:
+    """Lookup candidate image SHA-256 hashes against churro-image-sha256.tsv."""
+    if not candidate_shas:
+        return []
+    hits: list[dict] = []
+    rg_bin = shutil.which("rg")
+    if rg_bin:
+        shas_path = temp_dir / "candidate-shas.txt"
+        shas_path.write_text("\n".join(sorted(candidate_shas)) + "\n", encoding="utf-8")
+        proc = subprocess.run(
+            [rg_bin, "-a", "-F", "-f", str(shas_path), str(sha_tsv_path)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        if proc.returncode not in (0, 1):
+            raise RuntimeError(f"ripgrep image-sha matcher exited with rc={proc.returncode}: {proc.stderr.strip()}")
+        for line in proc.stdout.splitlines():
+            parts = line.split("\t")
+            if len(parts) >= 3 and parts[0] in candidate_shas:
+                hits.append({
+                    "shard": parts[1],
+                    "row_index": int(parts[2]),
+                    "image_sha256": parts[0],
+                    "candidate_page_id": candidate_shas[parts[0]],
+                })
+        return hits
+
+    with sha_tsv_path.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 3 and parts[0] in candidate_shas:
+                hits.append({
+                    "shard": parts[1],
+                    "row_index": int(parts[2]),
+                    "image_sha256": parts[0],
+                    "candidate_page_id": candidate_shas[parts[0]],
+                })
+    return hits
+
+
+def _rg_matching_line_numbers(pattern: str, target_path: Path, *, ignore_case: bool = False) -> list[int] | None:
+    """Return sorted 1-based matching line numbers using rg, or None if rg is absent/incompatible."""
+    rg_bin = shutil.which("rg")
+    if not rg_bin:
+        return None
+    cmd = [rg_bin, "-a", "-n", "--no-heading", "--color", "never"]
+    if ignore_case:
+        cmd.append("-i")
+    cmd.extend(["-e", pattern, str(target_path)])
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", check=False)
+    if proc.returncode == 1:
+        return []
+    if proc.returncode != 0:
+        return None
+    lines: list[int] = []
+    for raw in proc.stdout.splitlines():
+        colon = raw.find(":")
+        if colon > 0:
+            lines.append(int(raw[:colon]))
+    return lines
+
+
+def _scan_identifiers_and_script_fast(
+    meta_tsv_path: Path,
+    clean_text_path: Path,
+    id_re: re.Pattern[str] | None,
+    sc_re: re.Pattern[str] | None,
+    identifiers_pattern: str,
+    script_regex: str,
+) -> tuple[list[list], int, list[list], int]:
+    """Run metadata/text identifier and script regex checks on fast-index files."""
+    metadata_id_hits: list[list] = []
+    text_id_hit_count = 0
+    text_id_samples: list[list] = []
+    script_record_count = 0
+
+    if id_re is not None:
+        meta_hit_lines: set[int] = set()
+        with meta_tsv_path.open("r", encoding="utf-8") as fh:
+            for lineno, line in enumerate(fh, start=1):
+                parts = line.rstrip("\n").split("\t")
+                stem = parts[0] if len(parts) > 0 else ""
+                lang = parts[2] if len(parts) > 2 else ""
+                ds_id = parts[3] if len(parts) > 3 else ""
+                ex_id = parts[4] if len(parts) > 4 else ""
+                img = parts[5] if len(parts) > 5 else ""
+                meta_str = f"{ds_id} {ex_id} {img} {lang}"
+                if id_re.search(meta_str):
+                    meta_hit_lines.add(lineno)
+                    metadata_id_hits.append([stem, ds_id or None, ex_id or None])
+
+        rg_lines = _rg_matching_line_numbers(identifiers_pattern, clean_text_path, ignore_case=True)
+        if rg_lines is not None:
+            non_meta = [ln for ln in rg_lines if ln not in meta_hit_lines]
+            text_id_hit_count = len(non_meta)
+            sample_targets = set(non_meta[:20])
+        else:
+            sample_targets = set()
+            with clean_text_path.open("r", encoding="utf-8") as fh:
+                for lineno, line in enumerate(fh, start=1):
+                    if lineno in meta_hit_lines:
+                        continue
+                    if id_re.search(line):
+                        text_id_hit_count += 1
+                        if len(sample_targets) < 20:
+                            sample_targets.add(lineno)
+
+        if sample_targets:
+            with meta_tsv_path.open("r", encoding="utf-8") as fh:
+                for lineno, line in enumerate(fh, start=1):
+                    if lineno in sample_targets:
+                        parts = line.rstrip("\n").split("\t")
+                        stem = parts[0] if len(parts) > 0 else ""
+                        ds_id = parts[3] if len(parts) > 3 else ""
+                        ex_id = parts[4] if len(parts) > 4 else ""
+                        text_id_samples.append([stem, ds_id or None, ex_id or None])
+                        if len(text_id_samples) >= len(sample_targets):
+                            break
+
+    if sc_re is not None:
+        rg_lines = _rg_matching_line_numbers(script_regex, clean_text_path, ignore_case=False)
+        if rg_lines is not None:
+            script_record_count = len(rg_lines)
+        else:
+            with clean_text_path.open("r", encoding="utf-8") as fh:
+                for line in fh:
+                    if sc_re.search(line):
+                        script_record_count += 1
+
+    return metadata_id_hits, text_id_hit_count, text_id_samples, script_record_count
+
+
 def resolve_inventory_paths(
     local_index_root: Path | None = DEFAULT_LOCAL_INDEX_ROOT,
     archive_root: Path = DEFAULT_ARCHIVE_ROOT,
@@ -424,6 +996,7 @@ def sync_local_index(
     local_index_root: Path = DEFAULT_LOCAL_INDEX_ROOT,
     meta_dirname: str = DEFAULT_META_DIRNAME,
     sha_dirname: str = DEFAULT_SHA_DIRNAME,
+    build_fast: bool = True,
 ) -> dict:
     """Mirror churro-tree.json, churro-metadata/*.jsonl.gz, and churro-image-sha256/*.json to local_index_root."""
     meta_root = archive_root / meta_dirname
@@ -506,13 +1079,24 @@ def sync_local_index(
                     os.replace(backup_path, local_index_root / name)
             raise
 
-        return {
+        out_summary = {
             "status": "ok",
             "source_archive_root": str(archive_root),
             "local_index_root": str(local_index_root),
             **integrity,
             "bytes_copied": total_bytes,
         }
+        if build_fast:
+            dev_test_candidate = archive_root / meta_dirname / "churro-dev-test"
+            if not (dev_test_candidate.is_dir() and any(dev_test_candidate.glob("*.parquet"))):
+                local_dev = local_index_root / "churro-dev-test"
+                dev_test_candidate = local_dev if (local_dev.is_dir() and any(local_dev.glob("*.parquet"))) else None
+            out_summary["fast_index"] = build_fast_index(
+                local_index_root,
+                dev_test_dir=dev_test_candidate,
+                build_heldout=True,
+            )
+        return out_summary
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
@@ -590,58 +1174,91 @@ def run_local_audit(
     image_hits: list[dict] = []
     total_churro_images = 0
 
+    fast_index_meta = (
+        _load_valid_fast_index(inventory_root, tree_path, shards)
+        if inventory_source == "local_index"
+        else None
+    )
+    fast_index_used = fast_index_meta is not None
+
     with tempfile.TemporaryDirectory(prefix="churro-stream-") as tmp:
-        matcher = _PassageMatcher(anchors, Path(tmp))
-        for shard in shards:
-            stem = Path(shard["path"]).stem
-            split = stem.split("-")[0]
+        tmp_path = Path(tmp)
+        if fast_index_meta is not None:
+            split_rows = Counter(fast_index_meta["split_rows"])
+            languages = Counter(fast_index_meta["languages"])
+            total_churro_images = int(fast_index_meta["total_images"])
+            passage_hits = _match_passage_anchors_file(
+                anchors, inventory_root / FAST_NORM_TEXT_NAME, tmp_path
+            )
+            image_hits = _lookup_image_sha256_file(
+                candidate_shas, inventory_root / FAST_IMAGE_SHA_NAME, tmp_path
+            )
+            if id_re is not None or sc_re is not None:
+                (
+                    metadata_id_hits,
+                    text_id_hit_count,
+                    text_id_samples,
+                    script_record_count,
+                ) = _scan_identifiers_and_script_fast(
+                    inventory_root / FAST_META_INDEX_NAME,
+                    inventory_root / FAST_CLEAN_TEXT_NAME,
+                    id_re,
+                    sc_re,
+                    identifiers_pattern,
+                    script_regex,
+                )
+        else:
+            matcher = _PassageMatcher(anchors, tmp_path)
+            for shard in shards:
+                stem = Path(shard["path"]).stem
+                split = stem.split("-")[0]
 
-            # 1) Exact image byte SHA-256 check (O(candidate_pages) RAM).
-            receipt = json.loads((sha_dir / f"{stem}.json").read_text(encoding="utf-8"))
-            if receipt.get("release") != PINNED_RELEASE:
-                raise ValueError(f"receipt release mismatch in {stem}.json: {receipt.get('release')}")
-            if receipt.get("shard_sha256") != shard["lfs"]["oid"]:
-                raise ValueError(f"receipt shard_sha256 mismatch in {stem}.json")
-            shard_hashes = receipt["image_sha256"]
-            total_churro_images += len(shard_hashes)
-            for idx, h in enumerate(shard_hashes):
-                if h in candidate_shas:
-                    image_hits.append({
-                        "shard": stem,
-                        "row_index": idx,
-                        "image_sha256": h,
-                        "candidate_page_id": candidate_shas[h],
-                    })
-            expected_count = len(shard_hashes)
-            del receipt, shard_hashes
+                # 1) Exact image byte SHA-256 check (O(candidate_pages) RAM).
+                receipt = json.loads((sha_dir / f"{stem}.json").read_text(encoding="utf-8"))
+                if receipt.get("release") != PINNED_RELEASE:
+                    raise ValueError(f"receipt release mismatch in {stem}.json: {receipt.get('release')}")
+                if receipt.get("shard_sha256") != shard["lfs"]["oid"]:
+                    raise ValueError(f"receipt shard_sha256 mismatch in {stem}.json")
+                shard_hashes = receipt["image_sha256"]
+                total_churro_images += len(shard_hashes)
+                for idx, h in enumerate(shard_hashes):
+                    if h in candidate_shas:
+                        image_hits.append({
+                            "shard": stem,
+                            "row_index": idx,
+                            "image_sha256": h,
+                            "candidate_page_id": candidate_shas[h],
+                        })
+                expected_count = len(shard_hashes)
+                del receipt, shard_hashes
 
-            # 2) Stream metadata + cleaned_transcription line by line.
-            shard_rows = 0
-            with gzip.open(meta_dir / f"{stem}.jsonl.gz", "rt", encoding="utf-8") as data:
-                for line in data:
-                    record = json.loads(line)
-                    shard_rows += 1
-                    languages[str(record.get("main_language") or "")] += 1
-                    cleaned = record.get("cleaned_transcription") or ""
-                    if sc_re is not None and sc_re.search(cleaned):
-                        script_record_count += 1
-                    if id_re is not None:
-                        meta_str = " ".join(
-                            str(record.get(f) or "")
-                            for f in ("dataset_id", "example_id", "image", "main_language")
-                        )
-                        if id_re.search(meta_str):
-                            metadata_id_hits.append([stem, record.get("dataset_id"), record.get("example_id")])
-                        elif id_re.search(cleaned):
-                            text_id_hit_count += 1
-                            if len(text_id_samples) < 20:
-                                text_id_samples.append([stem, record.get("dataset_id"), record.get("example_id")])
-                    matcher.feed(normalize_text(cleaned))
-            if shard_rows != expected_count:
-                raise ValueError(f"row count mismatch in {stem}: {shard_rows} != {expected_count}")
-            split_rows[split] += shard_rows
+                # 2) Stream metadata + cleaned_transcription line by line.
+                shard_rows = 0
+                with gzip.open(meta_dir / f"{stem}.jsonl.gz", "rt", encoding="utf-8") as data:
+                    for line in data:
+                        record = json.loads(line)
+                        shard_rows += 1
+                        languages[str(record.get("main_language") or "")] += 1
+                        cleaned = record.get("cleaned_transcription") or ""
+                        if sc_re is not None and sc_re.search(cleaned):
+                            script_record_count += 1
+                        if id_re is not None:
+                            meta_str = " ".join(
+                                str(record.get(f) or "")
+                                for f in ("dataset_id", "example_id", "image", "main_language")
+                            )
+                            if id_re.search(meta_str):
+                                metadata_id_hits.append([stem, record.get("dataset_id"), record.get("example_id")])
+                            elif id_re.search(cleaned):
+                                text_id_hit_count += 1
+                                if len(text_id_samples) < 20:
+                                    text_id_samples.append([stem, record.get("dataset_id"), record.get("example_id")])
+                        matcher.feed(normalize_text(cleaned))
+                if shard_rows != expected_count:
+                    raise ValueError(f"row count mismatch in {stem}: {shard_rows} != {expected_count}")
+                split_rows[split] += shard_rows
 
-        passage_hits = matcher.finish()
+            passage_hits = matcher.finish()
 
     # 3) Candidate fingerprints + intra-draw perceptual check.
     fingerprints = {
@@ -650,7 +1267,13 @@ def run_local_audit(
     }
     intradraw_pairs, intradraw_matches, intradraw_borderline = audit_intradraw(fingerprints)
 
-    # 4) Optional held-out (dev+test) perceptual check, streamed 1 row at a time.
+    # 4) Optional held-out (dev+test) perceptual check: prefer precomputed fingerprint cache,
+    #    falling back to streaming Parquet shards only if the cache is absent or invalid.
+    heldout_cache = (
+        _load_valid_heldout_cache(effective_local_root, shards)
+        if effective_local_root is not None
+        else None
+    )
     if skip_heldout_perceptual:
         heldout_info = {
             "heldout_perceptual_skipped": True,
@@ -663,6 +1286,18 @@ def run_local_audit(
             "heldout_pairs": 0,
             "heldout_matches": [],
             "heldout_borderline_count": 0,
+        }
+    elif heldout_cache is not None:
+        heldout_doc, vec64_path = heldout_cache
+        heldout_info = {
+            "heldout_perceptual_skipped": False,
+            "heldout_perceptual": {
+                "checked": True,
+                "skipped": False,
+                "source": "precomputed_cache",
+                "cache_dir": str(effective_local_root),
+            },
+            **audit_heldout_perceptual_cached(heldout_doc, vec64_path, fingerprints),
         }
     elif dev_test_dir is None:
         if require_heldout_perceptual:
@@ -688,6 +1323,7 @@ def run_local_audit(
             "heldout_perceptual": {
                 "checked": True,
                 "skipped": False,
+                "source": "parquet_stream",
                 "dir": str(dev_test_dir),
             },
             **audit_heldout_perceptual(
@@ -703,12 +1339,14 @@ def run_local_audit(
     manifest_dups = check_manifest_duplicates(rows, manifest_paths, ignore_stratum=stratum or None)
 
     source_label = "local internal-SSD index" if inventory_source == "local_index" else "Archive Test"
+    index_mode_label = "precomputed fast index" if fast_index_used else "streaming shard snapshots"
     result: dict = {
         "stratum": stratum,
         "draw_sha256": draw_sha256,
         "release": PINNED_RELEASE,
         "inventory_source": inventory_source,
         "inventory_root": str(inventory_root),
+        "fast_index_used": fast_index_used,
         "shards": len(shards),
         "split_rows": dict(split_rows),
         "anchors": len(anchors),
@@ -728,10 +1366,10 @@ def run_local_audit(
         **heldout_info,
         "peak_rss_mb": peak_rss_mb(),
         "method": (
-            f"All {len(shards)} pinned shards ({sum(split_rows.values()):,} records) streamed locally "
-            f"via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 "
-            f"receipts on {source_label}; NFKD alnum-folded {anchor_len}-char passage anchors "
-            f"(stride {effective_stride})."
+            f"All {len(shards)} pinned shards ({sum(split_rows.values()):,} records) audited locally "
+            f"via churro_audit_stream.py ({index_mode_label}) against verified metadata/text snapshots "
+            f"and image-SHA-256 receipts on {source_label}; NFKD alnum-folded {anchor_len}-char passage "
+            f"anchors (stride {effective_stride})."
         ),
     }
     if language_name:
@@ -773,7 +1411,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--sync-index",
         action="store_true",
-        help="Copy churro-tree.json, churro-metadata/*.jsonl.gz, and churro-image-sha256/*.json from --archive-root to --local-index-root and validate receipts.",
+        help="Copy churro-tree.json, churro-metadata/*.jsonl.gz, and churro-image-sha256/*.json from --archive-root to --local-index-root, validate receipts, and build the fast index + held-out fingerprint cache.",
+    )
+    parser.add_argument(
+        "--build-fast-index",
+        action="store_true",
+        help="Build precomputed flat fast-index files and held-out perceptual fingerprint cache inside --local-index-root without re-copying raw shards.",
+    )
+    parser.add_argument(
+        "--no-fast-index",
+        action="store_true",
+        help="When used with --sync-index, skip building the precomputed fast index.",
     )
     parser.add_argument("--pairs", type=Path, default=None, help="Optional explicit path to source-pairs.jsonl.")
     args = parser.parse_args(argv)
@@ -784,6 +1432,21 @@ def main(argv: list[str] | None = None) -> int:
             local_index_root=args.local_index_root or DEFAULT_LOCAL_INDEX_ROOT,
             meta_dirname=DEFAULT_META_DIRNAME,
             sha_dirname=DEFAULT_SHA_DIRNAME,
+            build_fast=not args.no_fast_index,
+        )
+        print(json.dumps(summary, indent=2, ensure_ascii=False), flush=True)
+        return 0
+
+    if args.build_fast_index:
+        local_root = args.local_index_root or DEFAULT_LOCAL_INDEX_ROOT
+        dev_test_candidate = args.archive_root / DEFAULT_META_DIRNAME / "churro-dev-test"
+        if not (dev_test_candidate.is_dir() and any(dev_test_candidate.glob("*.parquet"))):
+            local_dev = local_root / "churro-dev-test"
+            dev_test_candidate = local_dev if (local_dev.is_dir() and any(local_dev.glob("*.parquet"))) else None
+        summary = build_fast_index(
+            local_index_root=local_root,
+            dev_test_dir=dev_test_candidate,
+            build_heldout=True,
         )
         print(json.dumps(summary, indent=2, ensure_ascii=False), flush=True)
         return 0
@@ -792,7 +1455,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--skip-heldout-perceptual and --require-heldout-perceptual are mutually exclusive")
 
     if args.stage is None or args.out is None:
-        parser.error("--stage and --out are required unless --sync-index is set")
+        parser.error("--stage and --out are required unless --sync-index or --build-fast-index is set")
 
     result = run_local_audit(
         args.stage,

@@ -283,6 +283,104 @@ class BenchProgressUnitTests(unittest.TestCase):
             # Missing targets file degrades cleanly
             self.assertIsNone(bp.load_ai_index_hints(root / "missing.json", meta_path))
 
+    def test_ready_downloaded_leads_surfaced_first_in_next_and_json(self) -> None:
+        import io
+        from contextlib import redirect_stdout
+
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            plan_path, bench = self._make_fixture(root)
+            ct_dir = root / "clickthroughs"
+            ct_cache = root / "clickthroughs-cache"
+            ct_dir.mkdir()
+            ct_cache.mkdir()
+
+            # 1) Ready downloaded lead with local cached file -> INCLUDED
+            (ct_dir / "ready-one.json").write_text(json.dumps({
+                "id": "ready-one",
+                "status": "downloaded",
+                "triage_bucket": "ready",
+                "stratum": "unassigned",
+                "language_script": "Old Nubian (Nubian)",
+                "title": "Qasr Ibrim III",
+            }), encoding="utf-8")
+            (ct_cache / "ready-one").mkdir()
+            (ct_cache / "ready-one" / "scan.pdf").write_bytes(b"%PDF-1.4")
+
+            # 2) Downloaded lead marked triage_bucket == "drop" -> EXCLUDED
+            (ct_dir / "dropped-one.json").write_text(json.dumps({
+                "id": "dropped-one",
+                "status": "downloaded",
+                "triage_bucket": "drop",
+                "stratum": "unassigned",
+                "language_script": "Test",
+                "title": "Dropped Lead",
+            }), encoding="utf-8")
+            (ct_cache / "dropped-one").mkdir()
+            (ct_cache / "dropped-one" / "scan.pdf").write_bytes(b"%PDF")
+
+            # 3) Downloaded lead already frozen in manifest (E1) -> EXCLUDED
+            (ct_dir / "frozen-one.json").write_text(json.dumps({
+                "id": "frozen-one",
+                "status": "downloaded",
+                "stratum": "E1",
+                "language_script": "English",
+                "title": "Already Frozen",
+            }), encoding="utf-8")
+            (ct_cache / "frozen-one").mkdir()
+            (ct_cache / "frozen-one" / "scan.pdf").write_bytes(b"%PDF")
+
+            # 4) Downloaded lead with NO cached local files -> EXCLUDED
+            (ct_dir / "empty-cache.json").write_text(json.dumps({
+                "id": "empty-cache",
+                "status": "downloaded",
+                "stratum": "unassigned",
+                "language_script": "Coptic",
+                "title": "No Files Yet",
+            }), encoding="utf-8")
+
+            # 5) Pending lead with files -> EXCLUDED (not downloaded)
+            (ct_dir / "pending-one.json").write_text(json.dumps({
+                "id": "pending-one",
+                "status": "pending",
+                "stratum": "unassigned",
+                "language_script": "Greek",
+                "title": "Pending",
+            }), encoding="utf-8")
+
+            # --next tier1 --json includes ready_downloaded_leads
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = bp.main([
+                    "--plan", str(plan_path),
+                    "--bench-dir", str(bench),
+                    "--ai-targets", str(root / "missing-targets.json"),
+                    "--clickthroughs-dir", str(ct_dir),
+                    "--clickthroughs-cache", str(ct_cache),
+                    "--next", "tier1",
+                    "--json",
+                ])
+            self.assertEqual(rc, 0)
+            payload = json.loads(buf.getvalue())
+            self.assertEqual([l["id"] for l in payload["ready_downloaded_leads"]], ["ready-one"])
+            self.assertEqual(payload["ready_downloaded_leads"][0]["cached_files_count"], 1)
+
+            # --next tier1 text mode surfaces ready leads prominently at the TOP before pick_next JSON
+            buf2 = io.StringIO()
+            with redirect_stdout(buf2):
+                rc2 = bp.main([
+                    "--plan", str(plan_path),
+                    "--bench-dir", str(bench),
+                    "--ai-targets", str(root / "missing-targets.json"),
+                    "--clickthroughs-dir", str(ct_dir),
+                    "--clickthroughs-cache", str(ct_cache),
+                    "--next", "tier1",
+                ])
+            self.assertEqual(rc2, 0)
+            text = buf2.getvalue()
+            self.assertTrue(text.startswith("Ready Downloaded Click-Through Leads"))
+            self.assertLess(text.index("ready-one"), text.index('"slot_id"'))
+
 
 if __name__ == "__main__":
     unittest.main()
