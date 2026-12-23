@@ -18,16 +18,17 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 214,
-    "tier1_strata": 178,
-    "clusters_total": 738,
-    "pages_total": 6795,
+    "strata_total": 215,
+    "tier1_strata": 179,
+    "clusters_total": 739,
+    "pages_total": 6815,
     "unmapped_language_script_pairs": [
       "Albanian|Latn",
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
       "Dharug (Sydney language) with English|Latn",
       "Fulfulde|Arab",
+      "Imperial Aramaic|Hebr",
       "Lithuanian|Latn",
       "Syriac|Syre",
       "Urdu|Arab"
@@ -40,18 +41,18 @@
       "5_pre_modern_paleography": 73,
       "6_underrepresented_languages_scripts": 352,
       "excluded_atlas_only": 103,
-      "unmapped_pending_audit": 15
+      "unmapped_pending_audit": 16
     },
     "by_eligibility_clusters": {
       "eligible": 616,
       "excluded": 103,
-      "pending": 19
+      "pending": 20
     },
     "by_convention_flags_status": {
-      "pending_audit": 738
+      "pending_audit": 739
     },
     "by_difficulty_rating": {
-      "pending": 738
+      "pending": 739
     }
   },
   "strata": {
@@ -1488,6 +1489,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N129:digivatlib-titus-matranga"
+      ]
+    },
+    "N130": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N130:idumea-aramaic-ostraca"
       ]
     },
     "N14": {
@@ -13555,6 +13565,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Albanian|Latn"
+      ]
+    },
+    "N130:idumea-aramaic-ostraca": {
+      "source_cluster_id": "N130:idumea-aramaic-ostraca",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "suspected",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Imperial Aramaic|Hebr."
+      },
+      "stratum": "N130",
+      "gt_tier": "Tier 1",
+      "page_count": 20,
+      "script_family": "Hebr",
+      "lang_script_family": "imperial-aramaic_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Imperial Aramaic|Hebr"
       ]
     },
     "N14:bl-or718": {

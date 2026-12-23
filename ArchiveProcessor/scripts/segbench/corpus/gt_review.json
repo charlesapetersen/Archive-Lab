@@ -1100,6 +1100,14 @@
       "sha256": "63f23b4a352785a97f5333fad1e74f3b1f3a1c7158954aeb3438dbf500b2cd2d",
       "url_field": "reference_url"
     },
+    "L94": {
+      "gt_origin": "external-human-verified",
+      "host": "avakonohiki.weebly.com",
+      "publisher": "AVAKonohiki / Hawaiʻi State Archives (Land Commission Awards, Book 2)",
+      "review_evidence": "Hawaiʻi Land Commission Awards, Book 2 (c. 1847–1850; 20 clean Hawaiian pages: 19 Part 1 printed legal award forms with cursive handwritten fill-ins and dotted-leader fee tables, including pure cursive disallowed claim p. 200, plus Part 2 p. 861 with filled-in fee ledger; 21,470 chars). AVAKonohiki human transcription and team proofreading by University of Hawaiʻi students (vol_2_proofread_combined_for_weebly_part{1,2}_reduced.pdf). Deterministic pdftotext -layout extraction collapsing only intra-line alignment whitespace and excluding any page with editorial brackets, parentheses, question marks, or illegible tags. Visual verification confirmed exact scan offsets (Part 1 pdf_page = ms_page + 3 on pp. 165, 200, 227, 383, 443; Part 2 p. 861 = scan 73, transcript 76) and faithful transcription of marginalia (p. 227 'Nana aoao 388 Vol. 10', p. 383 'See 1358 page') and fee values (pp. 200, 861). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 136.41 MB): 0 Hawaiian-language records, 0 metadata hits, 0/387 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/190 intra-draw matches (106 borderline from shared printed form boilerplate), 0 manifest duplicates, 0/46,800 held-out perceptual matches (0 borderline); 6 unrelated text hits in notarial/* records.",
+      "sha256": "b37b4d5f77f4dcb9347eb76ee17349804710054e99196fb1a069dc79cc3ee1d6",
+      "url_field": "reference_url"
+    },
     "N10": {
       "gt_origin": "external-human-verified",
       "host": "raw.githubusercontent.com",
@@ -1338,6 +1346,15 @@
       "sha256": "4b9a20e435740d251231095d987ebe47548c643f1c0551d095791ab298af5ee6",
       "url_field": "reference_url"
     },
+    "N125": {
+      "gt_origin": "external-human-verified",
+      "host": "sicily.classics.ox.ac.uk",
+      "publisher": "I.Sicily (University of Oxford / Centre for the Study of Ancient Documents; Jonathan R. W. Prag et al.)",
+      "publisher_work": "https://doi.org/10.5281/zenodo.4333916",
+      "review_evidence": "20 visually verified, edited Roman monumental Latin stone inscriptions (21 BCE-421 CE; 109 lines, 1,415 image-visible uppercase carved chars) from I.Sicily v1.0.1 (CC BY 4.0 EpiDoc TEI XML, source=#autopsy) paired with Oxford CSAD Cantaloupe IIIF v3 museum photographs (23 fetched; excluded book page ISic000582 and eroded/glared ISic000099, ISic000656, ISic003585). Contact-sheet and zoom-crop visual inspection verified text/stone match including VIXITIT (ISic000142), DDD NNN / MYNATIDIVS (ISic000298), and inverted-C (ISic000146, ISic000163). Full pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 46,800 held-out perceptual pairs) found 0 metadata, passage, image-SHA, duplicate, or held-out perceptual matches.",
+      "sha256": "a6d3409c912faf0c7a3c1cf16f2c5f47c703ae2b2bd3978759403c6146f58ef0",
+      "url_field": "reference_url"
+    },
     "N126": {
       "gt_origin": "external-human-verified",
       "host": "zenodo.org",
@@ -1360,6 +1377,23 @@
       "publisher": "OpenITI MAKHZAN v2026.1.2 (Zenodo 19861912, CC BY-NC-SA 4.0)",
       "review_evidence": "10 pages of Rostam o Sohrab (Agha Hashr Kashmiri, 1966, Pakistan; Doc 7510; Urdu Nastaliq lithograph publication/kitabat, 144 lines, 6,589 chars; 4267x6038 px) from OpenITI MAKHZAN v2026.1.2 (Zenodo 19861912, CC BY-NC-SA 4.0). Purely manual transcription layer, twice vetted (clean; twice vetted; Sohail Liaqat, Taimoor Shahid). Visual spot-check on 7510_1713442.png matches ALTO ground truth verbatim. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 23,400 held-out perceptual pairs, peak RSS 508.28 MB): 0 Urdu records, 0/231 passage hits, 0/99,491 exact image SHA-256 hits, 0/45 intra-draw matches, 0 manifest duplicates, 0/23,400 held-out perceptual matches (0 borderline).",
       "sha256": "77922bc45c1f4ccc5395dc0b251700217558a3181e501f439ea331ab68b1c120",
+      "url_field": "reference_url"
+    },
+    "N129": {
+      "gt_origin": "external-human-verified",
+      "host": "titus.uni-frankfurt.de",
+      "publisher": "TITUS (Goethe-Universität Frankfurt; Michiel de Vaan / Jost Gippert) from Matteo Sciambra (1964), Città del Vaticano",
+      "review_evidence": "16 clean, bracket-free, predominantly Albanian folio sides (10r, 11v, 12r, 16v, 17r, 24v, 28r, 29v, 31v, 35v, 39v, 42v, 43v, 45r, 46v, 47r; 6,615 chars) from Luca Matranga's autograph Old Albanian (Arbëreshë) catechism E Mbsuame e Krështerë (1592), BAV Barb. lat. 3454, paired with Matteo Sciambra's (1964) diplomatic edition via TITUS (bual* layer with original interleaved Italian lines; interlinear modern Albanian buto* gloss excluded; spacing acute U+00B4 normalized to combining acute U+0301 + NFC). Folios 8v, 20r, 26r, 30v, 32v, and 38v excluded due to editorial brackets or asterisks. Visual spot-checks of 11v, 12r, 16v, 24v, 28r, 30v, 35v, 42v, 45r, and 47r verified upright legible italic handwriting and line-for-line alignment; Vatican Library circular watermark and bottom copyright banner are outside the reference. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 37,440 held-out perceptual pairs, peak RSS 56.67 MB) found 0 Albanian records and 0 metadata, text-identifier, passage (231 anchors), image-SHA, duplicate, intradraw (120 pairs), or held-out perceptual matches.",
+      "sha256": "5bb48160a60813064f38e1e6eec100fe1be5a1f015b904d035c6082503c66507",
+      "url_field": "reference_url"
+    },
+    "N130": {
+      "gt_origin": "external-human-verified",
+      "host": "www.psupress.org",
+      "publisher": "Eisenbrauns / Penn State University Press (Bezalel Porten & Ada Yardeni)",
+      "publisher_work": "https://www.psupress.org/books/titles/978-1-57506-734-6.html",
+      "review_evidence": "20 visually verified single-face 5th-4th c. BCE Imperial Aramaic ink-on-pottery ostraca (126 lines, 981 image-visible original-script Aramaic chars in Hebrew square Unicode U+05D0-U+05EA) extracted from owner-supplied Porten & Yardeni, Textbook of Aramaic Ostraca from Idumea, Vol. 4 (Eisenbrauns 2020), Dossiers E (name lists) & G (letters). Native-resolution color photographs extracted via pdfimages (no line drawings, captions, or translations). Excluded 3 faint/dark candidates (g2-5-isap105, g4-8-isap1115, e1-7-isap1646). Stripped bidi controls, epigraphic under-dot (U+05B4), line numbers, and editorial restorations/brackets; zero Western Arabic numerals. Full pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 46,800 held-out perceptual pairs) found 0 Aramaic records, 0 metadata identifier hits, 0/12 passage hits, 0/99,491 exact image SHA-256 hits, 0 manifest duplicates, 0/190 intra-draw matches, and 0/46,800 held-out perceptual matches.",
+      "sha256": "7d8b76afa8cbe2d0206c633908d3aba9bc6baa1e8b7705b913376ba1fdd8cee2",
       "url_field": "reference_url"
     },
     "N14": {
@@ -2023,31 +2057,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N125": {
-      "gt_origin": "external-human-verified",
-      "host": "sicily.classics.ox.ac.uk",
-      "publisher": "I.Sicily (University of Oxford / Centre for the Study of Ancient Documents; Jonathan R. W. Prag et al.)",
-      "publisher_work": "https://doi.org/10.5281/zenodo.4333916",
-      "review_evidence": "20 visually verified, edited Roman monumental Latin stone inscriptions (21 BCE-421 CE; 109 lines, 1,415 image-visible uppercase carved chars) from I.Sicily v1.0.1 (CC BY 4.0 EpiDoc TEI XML, source=#autopsy) paired with Oxford CSAD Cantaloupe IIIF v3 museum photographs (23 fetched; excluded book page ISic000582 and eroded/glared ISic000099, ISic000656, ISic003585). Contact-sheet and zoom-crop visual inspection verified text/stone match including VIXITIT (ISic000142), DDD NNN / MYNATIDIVS (ISic000298), and inverted-C (ISic000146, ISic000163). Full pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 46,800 held-out perceptual pairs) found 0 metadata, passage, image-SHA, duplicate, or held-out perceptual matches.",
-      "sha256": "a6d3409c912faf0c7a3c1cf16f2c5f47c703ae2b2bd3978759403c6146f58ef0",
-      "url_field": "reference_url"
-    },
-    "L94": {
-      "gt_origin": "external-human-verified",
-      "host": "avakonohiki.weebly.com",
-      "publisher": "AVAKonohiki / Hawaiʻi State Archives (Land Commission Awards, Book 2)",
-      "review_evidence": "Hawaiʻi Land Commission Awards, Book 2 (c. 1847–1850; 20 clean Hawaiian pages: 19 Part 1 printed legal award forms with cursive handwritten fill-ins and dotted-leader fee tables, including pure cursive disallowed claim p. 200, plus Part 2 p. 861 with filled-in fee ledger; 21,470 chars). AVAKonohiki human transcription and team proofreading by University of Hawaiʻi students (vol_2_proofread_combined_for_weebly_part{1,2}_reduced.pdf). Deterministic pdftotext -layout extraction collapsing only intra-line alignment whitespace and excluding any page with editorial brackets, parentheses, question marks, or illegible tags. Visual verification confirmed exact scan offsets (Part 1 pdf_page = ms_page + 3 on pp. 165, 200, 227, 383, 443; Part 2 p. 861 = scan 73, transcript 76) and faithful transcription of marginalia (p. 227 'Nana aoao 388 Vol. 10', p. 383 'See 1358 page') and fee values (pp. 200, 861). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 136.41 MB): 0 Hawaiian-language records, 0 metadata hits, 0/387 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/190 intra-draw matches (106 borderline from shared printed form boilerplate), 0 manifest duplicates, 0/46,800 held-out perceptual matches (0 borderline); 6 unrelated text hits in notarial/* records.",
-      "sha256": "b37b4d5f77f4dcb9347eb76ee17349804710054e99196fb1a069dc79cc3ee1d6",
-      "url_field": "reference_url"
-    },
-    "N129": {
-      "gt_origin": "external-human-verified",
-      "host": "titus.uni-frankfurt.de",
-      "publisher": "TITUS (Goethe-Universität Frankfurt; Michiel de Vaan / Jost Gippert) from Matteo Sciambra (1964), Città del Vaticano",
-      "review_evidence": "16 clean, bracket-free, predominantly Albanian folio sides (10r, 11v, 12r, 16v, 17r, 24v, 28r, 29v, 31v, 35v, 39v, 42v, 43v, 45r, 46v, 47r; 6,615 chars) from Luca Matranga's autograph Old Albanian (Arbëreshë) catechism E Mbsuame e Krështerë (1592), BAV Barb. lat. 3454, paired with Matteo Sciambra's (1964) diplomatic edition via TITUS (bual* layer with original interleaved Italian lines; interlinear modern Albanian buto* gloss excluded; spacing acute U+00B4 normalized to combining acute U+0301 + NFC). Folios 8v, 20r, 26r, 30v, 32v, and 38v excluded due to editorial brackets or asterisks. Visual spot-checks of 11v, 12r, 16v, 24v, 28r, 30v, 35v, 42v, 45r, and 47r verified upright legible italic handwriting and line-for-line alignment; Vatican Library circular watermark and bottom copyright banner are outside the reference. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 37,440 held-out perceptual pairs, peak RSS 56.67 MB) found 0 Albanian records and 0 metadata, text-identifier, passage (231 anchors), image-SHA, duplicate, intradraw (120 pairs), or held-out perceptual matches.",
-      "sha256": "5bb48160a60813064f38e1e6eec100fe1be5a1f015b904d035c6082503c66507",
       "url_field": "reference_url"
     }
   }
