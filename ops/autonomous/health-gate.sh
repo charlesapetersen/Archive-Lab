@@ -213,6 +213,10 @@ step_skippable fixture-scripts bash "$ROOT/ArchiveReader/scripts/test-fixture-sc
 
 # Offline, no third-party packages or source downloads. Check both published inventories.
 step benchmark-ground-truth python3 -m unittest discover -s "$ROOT/ArchiveOCRBench" -p test_gt_publication.py
+# W52.bench-index-guards: ArchiveOCR-Index v1.0 prompt-contract and table-scorer unit tests (pure stdlib, offline).
+# test_strata_index_meta.py stays in weekly W52.bench-expand-hygiene until cluster-audit hardens new-language handling.
+step benchmark-prompt-contract env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s "$ROOT/ArchiveProcessor/scripts/segbench/corpus" -p test_prompt_contract.py
+step benchmark-table-scorer    env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s "$ROOT/ArchiveProcessor/scripts/segbench/corpus" -p test_table_scorer.py
 
 # W31.handoff-gate: an open tracker item must be mirrored into the primary plan or `next-queue-item.sh` cannot
 # offer it. Use only check-handoff's visibility mode here: full handoff rightly rejects an active worktree and

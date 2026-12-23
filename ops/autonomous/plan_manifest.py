@@ -9,8 +9,9 @@ and none reads `execution-plans/*.md` at all. This module is the shared parser b
   * `check-plan-sync.sh` (warn-only, health gate + upkeep): every active top-level `execution-plans/*.md`
     (not `items/`, not one marked `<!-- plan-status: reference -->` or `<!-- plan-status: retired -->`) is
     linked in SUITE_TODO.md §"Active execution plans", carries a `<!-- plan-manifest ... -->` block naming its
-    child tags and a `closeout:` tag, and every listed tag is open in SUITE_TODO.md, `[x]` in
-    SUITE_TODO_DONE.md, or marked DONE / SKIPPED / SUPERSEDED / MERGED:<TAG>.
+    child tags and a `closeout:` tag, every listed tag is open in SUITE_TODO.md, `[x]` in
+    SUITE_TODO_DONE.md, or marked DONE / SKIPPED / SUPERSEDED / MERGED:<TAG>, and when
+    `.maintenance/AUTONOMOUS_PLAN.md` is present, every still-open listed tag also appears in that live queue.
   * plan-edit.py Gate 5 (blocking): a `*-close` / `*-archive-close` item, or one whose entry says
     `closes: execution-plans/<file>.md`, cannot be completed while a manifest child is still unresolved or the
     plan still has an open `[ ]` checkbox, unless closed as `--partial REASON --followup OPEN_TAG`.
@@ -150,7 +151,7 @@ def active_section(todo_text):
     return ""
 
 
-def sync_issues(repo, todo_text=None, done_text=None):
+def sync_issues(repo, todo_text=None, done_text=None, plan_text=None):
     """List problems for check-plan-sync.sh: [(plan_file, message)]."""
     repo = Path(repo)
     if todo_text is None:
@@ -158,7 +159,11 @@ def sync_issues(repo, todo_text=None, done_text=None):
     if done_text is None:
         p = repo / "SUITE_TODO_DONE.md"
         done_text = p.read_text(encoding="utf-8", errors="replace") if p.is_file() else ""
+    if plan_text is None:
+        p = repo / ".maintenance" / "AUTONOMOUS_PLAN.md"
+        plan_text = p.read_text(encoding="utf-8", errors="replace") if p.is_file() else None
     opened, finished = open_tags(todo_text), done_tags(done_text)
+    live_tags = (open_tags(plan_text) | done_tags(plan_text)) if plan_text is not None else None
     section = active_section(todo_text)
     issues = []
     for plan in sorted((repo / "execution-plans").glob("*.md")):
@@ -176,15 +181,21 @@ def sync_issues(repo, todo_text=None, done_text=None):
             issues.append((name, "plan-manifest has no closeout: tag"))
         elif man["closeout"] not in opened and man["closeout"] not in finished:
             issues.append((name, f"closeout {man['closeout']} is neither open in SUITE_TODO.md nor done in SUITE_TODO_DONE.md"))
+        elif live_tags is not None and man["closeout"] in opened and man["closeout"] not in finished and man["closeout"] not in live_tags:
+            issues.append((name, f"closeout {man['closeout']} is open in SUITE_TODO.md but missing from .maintenance/AUTONOMOUS_PLAN.md"))
         if not man["entries"]:
             issues.append((name, "plan-manifest lists no items"))
         for stage, kind, value, raw in man["entries"]:
             label = f"{stage}: " if stage else ""
             if kind == "bad":
                 issues.append((name, f"unrecognised manifest entry '{raw}' (want a TAG, DONE, SKIPPED, SUPERSEDED or MERGED:TAG)"))
-            elif kind in ("tag", "standing", "merged") and value not in opened and value not in finished:
-                issues.append((name, f"{label}{value} is neither open in SUITE_TODO.md nor done in SUITE_TODO_DONE.md — "
-                                     "queue it, or mark it SKIPPED/SUPERSEDED/MERGED:<TAG>"))
+            elif kind in ("tag", "standing", "merged"):
+                if value not in opened and value not in finished:
+                    issues.append((name, f"{label}{value} is neither open in SUITE_TODO.md nor done in SUITE_TODO_DONE.md — "
+                                         "queue it, or mark it SKIPPED/SUPERSEDED/MERGED:<TAG>"))
+                elif live_tags is not None and value in opened and value not in finished and value not in live_tags:
+                    issues.append((name, f"{label}{value} is open in SUITE_TODO.md but missing from .maintenance/AUTONOMOUS_PLAN.md — "
+                                         "mirror it into the live queue"))
     return issues
 
 

@@ -8,7 +8,8 @@
 #   1. is linked in SUITE_TODO.md §"Active execution plans";
 #   2. carries a `<!-- plan-manifest ... -->` block with its child tags and a `closeout:` tag;
 #   3. lists only tags that are open in SUITE_TODO.md, `[x]` in SUITE_TODO_DONE.md, or marked
-#      DONE / SKIPPED / SUPERSEDED / MERGED:<TAG>.
+#      DONE / SKIPPED / SUPERSEDED / MERGED:<TAG>;
+#   4. when `.maintenance/AUTONOMOUS_PLAN.md` is present, mirrors every still-open listed tag into it.
 # The parser and the manifest format are in plan_manifest.py, shared with plan-edit.py's Gate 5, which refuses to
 # tick a plan's closeout item while a child is unfinished.
 #

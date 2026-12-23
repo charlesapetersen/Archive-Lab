@@ -55,6 +55,7 @@ TARGETS=(
   execution-plans/archiveocr-index-v1-plan.md
   execution-plans/colab-dec27-finetune-plan.md execution-plans/colab-access.md
   ArchiveProcessor/scripts/E2E-PHONE-MAC.md
+  ArchiveOCRBench/README.md ArchiveOCRBench/data/BENCH_COVERAGE_PLAN.md
   REFERENCE.md ArchiveProcessor/REFERENCE.md ArchiveReader/REFERENCE.md ArchiveNotes/REFERENCE.md
 )
 # Absolute, because it never lives in a worktree.
@@ -317,6 +318,11 @@ else
   printf '  %s archiveocr-index-v1-ssot — restore ArchiveOCR-Index v1.0 SSOT, plan-manifest, and hygiene links\n' "$(red '✗')"
   fails=$((fails+1))
 fi
+
+# W52.bench-index-guards (owner, 2026-12-22): Tables & Ledgers are in ArchiveOCR-Index v1.0 (not deferred to 2.0).
+rule "no-2.0-tables" \
+  '([Tt]ables?|[Ll]edgers?).{0,60}[Dd]eferred.{0,40}2\.0|[Dd]eferred.{0,40}2\.0.{0,40}([Tt]ables?|[Ll]edgers?)' \
+  'Tables & Ledgers are part of ArchiveOCR-Index v1.0 (not deferred to 2.0)'
 
 printf '\n'
 if [ "$fails" -gt 0 ]; then

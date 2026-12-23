@@ -126,6 +126,22 @@ with tempfile.TemporaryDirectory(prefix="plan-sync-") as scratch:
         "- [ ] **W9.followup — finish child b later** (lane: ops)\n"
         "## HOLD QUEUE\n## Session Log\n## Daemon Report\n"
     )
+    # --- Live-queue check (W52.bench-index-guards): when .maintenance/AUTONOMOUS_PLAN.md exists, every still-open
+    # manifest child and closeout must appear in it; children already [x] in SUITE_TODO_DONE.md (like W9.child-a) are exempt.
+    r = sync(repo)
+    check(r.returncode == 0 and "✓ plan-sync" in r.stdout,
+          "live queue: clean when all open children are mirrored and done child is compacted out: " + r.stdout)
+    plan_saved = plan.read_text()
+    plan.write_text(plan_saved.replace("- [ ] **`W9.child-b` — second child** (lane: ops)\n", ""))
+    r = sync(repo)
+    check(r.returncode == 1 and "W9.child-b is open in SUITE_TODO.md but missing from .maintenance/AUTONOMOUS_PLAN.md" in r.stdout,
+          "live queue: open manifest child missing from AUTONOMOUS_PLAN.md is reported")
+    plan.write_text(plan_saved.replace("- [ ] **W9.big-archive-close — close the big plan** (lane: ops) — closes: execution-plans/big.md\n", ""))
+    r = sync(repo)
+    check(r.returncode == 1 and "closeout W9.big-archive-close is open in SUITE_TODO.md but missing from .maintenance/AUTONOMOUS_PLAN.md" in r.stdout,
+          "live queue: open manifest closeout missing from AUTONOMOUS_PLAN.md is reported")
+    plan.write_text(plan_saved)
+
     todo.write_text(TODO.replace("- [ ] **W9.child-a — first child** (lane: ops)\n", "")
                     + "- [ ] **W9.followup — finish child b later** (lane: ops)\n")
     env = dict(os.environ, AUTONOMOUS_REPO=str(repo), AUTONOMOUS_SUITE_TODO=str(todo))
