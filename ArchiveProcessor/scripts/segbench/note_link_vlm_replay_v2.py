@@ -729,6 +729,7 @@ class MlxTileRunner:
         *,
         max_tokens: int = DEFAULT_MAX_TOKENS,
         clear_cache_interval: int = MLX_CLEAR_CACHE_INTERVAL,
+        tile_cache: Path | None = None,
     ) -> None:
         self.model_dir = Path(model_dir)
         self.manifest = dict(manifest)
@@ -751,6 +752,31 @@ class MlxTileRunner:
         self._prepare_inputs: Any = None
         self._cache_scope_stack: contextlib.ExitStack | None = None
         self._tiles_inferred: int = 0
+        self._tile_cache_path: Path | None = None
+        self._tile_cache: dict[str, dict[str, Any]] = {}
+        self.cached_tiles: int = 0
+        self.cached_infer_s: float = 0.0
+        if tile_cache is not None:
+            self._open_tile_cache(Path(tile_cache))
+
+    def _open_tile_cache(self, folder: Path) -> None:
+        """Replies by exact tile pixels, one file per model, prompt and token limit. Greedy decoding makes a
+        repeat identical, so an interrupted book resumes and the gated arm reuses the whole-book arm's tiles."""
+        weights = [(p.name, p.stat().st_size, mlx_eval._file_sha256(p)) for p in sorted(self.model_dir.iterdir())
+                   if p.is_file()]
+        scope = json.dumps([weights, self._prompt_str, self.max_tokens, self.enable_thinking,
+                            self.min_pixels, self.max_pixels])
+        folder.mkdir(parents=True, exist_ok=True)
+        self._tile_cache_path = folder / f"tiles-{hashlib.sha256(scope.encode()).hexdigest()[:24]}.jsonl"
+        if self._tile_cache_path.is_file():
+            raw = self._tile_cache_path.read_bytes()
+            whole = raw[: raw.rfind(b"\n") + 1]
+            if len(whole) != len(raw):  # a killed run can leave half a line, which the next append would extend
+                with self._tile_cache_path.open("r+b") as fh:
+                    fh.truncate(len(whole))
+            for line in whole.splitlines():
+                row = json.loads(line)
+                self._tile_cache[row["tile_sha256"]] = row["reply"]
 
     def __enter__(self) -> "MlxTileRunner":
         return self
@@ -814,6 +840,21 @@ class MlxTileRunner:
             raise
 
     def infer_tile(self, image_rgb: Image.Image) -> dict[str, Any]:
+        if self._tile_cache_path is None:
+            return self._infer_tile_live(image_rgb)
+        key = hashlib.sha256(repr(image_rgb.size).encode() + image_rgb.tobytes()).hexdigest()
+        if key in self._tile_cache:
+            reply = dict(self._tile_cache[key])
+            self.cached_tiles += 1
+            self.cached_infer_s += float(reply["elapsed_s"])
+            return reply
+        reply = self._infer_tile_live(image_rgb)
+        with self._tile_cache_path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"tile_sha256": key, "reply": reply}) + "\n")
+        self._tile_cache[key] = dict(reply)
+        return reply
+
+    def _infer_tile_live(self, image_rgb: Image.Image) -> dict[str, Any]:
         self.ensure_loaded()
         mx = self._mx
         t0 = time.monotonic()
@@ -2342,6 +2383,7 @@ def run_whole_book_v2(
     strip_bin: Path | None = None,
     pdf: Any | None = None,
     scan_pdf_obj: Any | None = None,
+    tile_cache: Path | None = None,
     vlm_runner: Any | None = None,
     replay_fn: Callable[..., dict[str, Any]] | None = None,
     strip_capture_fn: Callable[[Path, Path, Path], dict[str, Any]] | None = None,
@@ -2426,7 +2468,7 @@ def run_whole_book_v2(
     runner = (
         vlm_runner
         if vlm_runner is not None
-        else MlxTileRunner(model_dir_p, manifest, max_tokens=max_tokens)
+        else MlxTileRunner(model_dir_p, manifest, max_tokens=max_tokens, tile_cache=tile_cache)
     )
 
     # Steps 3-8: Truth-free Stage-1 routing -> 2D tiles -> 300-DPI strips -> MLX -> ink -> dedupe -> merge.
@@ -2535,7 +2577,9 @@ def run_whole_book_v2(
         vm_swap_max_bytes=swap_max,
     )
 
-    whole_book_wall_s = round(time.monotonic() - t_book0, 4)
+    # A cached reply counts at the time it first took, so the book's time is what an uncached run would need.
+    cached_infer_s = float(getattr(runner, "cached_infer_s", 0.0))
+    whole_book_wall_s = round(time.monotonic() - t_book0 + cached_infer_s, 4)
     latency_metrics = {
         "cold_load_s": stage_telemetry["latency"]["cold_load_s"],
         "capture_s": capture_s,
@@ -2555,6 +2599,8 @@ def run_whole_book_v2(
         "single_pass_replay_s": single_pass_replay_s,
         "two_pass_replay_s": two_pass_replay_s,
         "whole_book_wall_s": whole_book_wall_s,
+        "cached_tiles": int(getattr(runner, "cached_tiles", 0)),
+        "cached_infer_s": round(cached_infer_s, 4),
     }
 
     routed_set = set(stage_telemetry["routing"]["routed_page_indices"])
@@ -3550,6 +3596,7 @@ def cmd_book(args: argparse.Namespace) -> int:
         tile_h_thresh=args.tile_h_thresh,
         verbose=True,
         expected_manifest=_resolve_manifest_expected(args),
+        tile_cache=Path(args.tile_cache) if args.tile_cache else None,
         out_path=Path(args.out),
         exact_bin=Path(args.exact_bin) if args.exact_bin else None,
         strip_bin=Path(args.strip_bin) if args.strip_bin else None,
@@ -3722,6 +3769,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p_book.add_argument("--strata", default=None, help="Comma-separated stratum tags (e.g. symbol,2-up/2-col)")
     p_book.add_argument("--layout", default=None)
     p_book.add_argument("--vision-strips-score", default=None, help="Optional Vision-strips score JSON path")
+    p_book.add_argument("--tile-cache", default=None,
+                        help="Private folder of tile replies, so a killed book resumes and arms share tiles")
     p_book.add_argument("--out", required=True, help="Output report JSON file or directory")
     _add_common_vlm_args(p_book)
 

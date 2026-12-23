@@ -383,6 +383,7 @@ def run_v2(mode: str, manifest: Path, scratch: Path, b: dict, flags: dict) -> di
         env = os.environ | {"HF_HOME": hf, "ARCHIVE_MODEL_HF_HOME": hf, "HF_HUB_OFFLINE": "1"}
         subprocess.run([str(MLX_PY), str(HERE / "note_link_vlm_replay_v2.py"), "book", "--manifest", str(manifest),
                         "--model", str(MODEL), "--scratch", str(scratch / "replay"), "--out", str(report_path),
+                        "--tile-cache", str(FINAL / "tile-cache"),
                         "--exact-bin", b["fixed"], "--strip-bin", b["strip"], "--route-mode", mode,
                         "--prune-tiles" if flags["prune_tiles"] else "--no-prune-tiles",
                         "--tile-overlap-lines", str(flags["tile_overlap_lines"]),
@@ -434,7 +435,7 @@ def cmd_arms(args) -> int:
                                  "book_pdf": str(pdf.path), "scan_pdf": str(pdf.path), "evidence": str(ev_path),
                                  "reference": str(FINAL / "frozen" / f"{args.key}_reference.json"),
                                  "reference_sha256": ref_sha})
-    for name in ("targets", "all"):
+    for name in ("all", "targets"):  # the whole-book arm reads every tile; the gated arm then reuses them
         mode = "endnote-targets" if name == "targets" else name
         report = run_v2(mode, man_path, scratch / name, b, cfg["replay_flags"])
         row[name] = score_arm(report["primary_single_pass"]) | {
@@ -442,7 +443,10 @@ def cmd_arms(args) -> int:
             "tiles": len(report["tile_receipts"]),
             "inference_s": report["latency"]["vlm_infer_total_s"],
             "whole_book_s": round(shared_s + report["latency"]["whole_book_wall_s"], 2),
-            "peak_footprint_bytes": _extract_book_peak_footprint_bytes(report["memory"]),
+            # a process that answered every tile from the cache never ran the model, so its peak says nothing
+            "peak_footprint_bytes": (None if report["latency"]["cached_tiles"] == len(report["tile_receipts"]) > 0
+                                     else _extract_book_peak_footprint_bytes(report["memory"])),
+            "cached_tiles": report["latency"]["cached_tiles"],
         }
         if set(report["baseline"]["exact"]) != set(row["fixed"]["exact_refs"]):
             raise ValueError("VLM and standalone replays disagree on their fixed Vision baseline")

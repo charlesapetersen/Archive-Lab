@@ -449,6 +449,34 @@ class MlxTileRunnerQwen3Tests(unittest.TestCase):
                 self.assertEqual(cache_limit_calls[-1], 999_999_999)
                 self.assertEqual(clear_cache_calls["n"], 2)
 
+    def test_tile_cache_resumes_after_a_killed_run_and_keeps_the_first_timing(self):
+        with tempfile.TemporaryDirectory() as td:
+            mdir = Path(td) / "model"
+            manifest = _write_valid_manifest(mdir)
+            live: list[tuple[int, int]] = []
+
+            def runner(**kw):
+                made = replay_v2.MlxTileRunner(mdir, manifest, tile_cache=Path(td) / "cache", **kw)
+                made._infer_tile_live = lambda img: live.append(img.size) or {
+                    "raw_text": f"[{len(live)}]", "elapsed_s": 1.5}
+                return made
+
+            white, other = Image.new("RGB", (40, 20), "white"), Image.new("RGB", (20, 40), "white")
+            first = runner().infer_tile(white)
+            path = next((Path(td) / "cache").iterdir())
+            with path.open("a") as fh:
+                fh.write('{"tile_sha256": "half')
+            resumed = runner()
+            self.assertEqual(resumed.infer_tile(white), first)
+            self.assertEqual((resumed.cached_tiles, resumed.cached_infer_s, len(live)), (1, 1.5, 1))
+            # same bytes, different shape: a different tile
+            self.assertEqual(resumed.infer_tile(other)["raw_text"], "[2]")
+            self.assertEqual(runner().infer_tile(other)["raw_text"], "[2]")
+            # another token limit never reuses these replies
+            self.assertEqual(runner(max_tokens=7).infer_tile(white)["raw_text"], "[3]")
+            (mdir / "model.safetensors").write_bytes(b"other weights")
+            self.assertEqual(runner().infer_tile(white)["raw_text"], "[4]")
+
 
 class MergeVlmMarkersTests(unittest.TestCase):
     def test_evidence_inversion_across_rotations_and_offset_cropboxes(self):
