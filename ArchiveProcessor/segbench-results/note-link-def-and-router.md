@@ -16,8 +16,8 @@ below are diagnostic.
 
 The panel has six endnote books and a no-notes control. Both facing-page PDFs were split before Vision
 or VLM inference. The prepared PDFs have 1,745 pages, all with Vision evidence. The six endnote books
-passed the duplicate Notes scan check. Five blind references are frozen, covering 63 sampled pages
-and 30 reference links. Two endnote references still need to be completed.
+passed the duplicate Notes scan check. All seven blind references are frozen. The six endnote books
+carry 105 reference links.
 
 | No-notes control arm | Routed pages | VLM tiles | Inference (s) | Benchmark elapsed (s) | Links emitted on all 43 pages |
 |---|---:|---:|---:|---:|---:|
@@ -47,7 +47,10 @@ and linking is unresolved.
 
 Gating saved 240 tiles (9.5%) and 4.07 inference minutes on this book. Both completed books' rows match
 the prepared PDFs, captured evidence, frozen references, model configuration, binaries and replay
-fingerprints. Five note books still need complete replays. Two of those also need completed blind references.
+fingerprints. Five endnote books still need complete replays.
+
+This book holds 16 of the panel's 105 reference links. With none of them linked, the pooled result cannot
+exceed 89 of 105 (84.8%), so the 90% exact-link bar is already out of reach on this panel.
 
 ## What changed in the matcher
 
@@ -130,7 +133,7 @@ upper bound until the fresh-book check.
 
 **Truth.** Diagnostic: the sealed panel's frozen reference (dual-model pixel consensus, checksums checked on
 every replay). Fresh panel: Claude Sonnet 5.6 drafts blind to the teacher-convention reference and all
-matcher and VLM outputs, with Claude Haiku 4.5 as the second reader. Two books await completed references.
+matcher and VLM outputs, with Claude Haiku 4.5 as the second reader. Disputed boxes were settled against the page pixels, and the resolved drafts were frozen.
 **Selection.** Fresh books: hash-ranked within scout strata before any run (`note_link_def_router_panel.py`).
 **Comparison.** Same evidence, same scorer, pinned versus fixed matcher. **Noise.** Single deterministic
 replay. **Scope.** The fresh control measures routing overhead and false links on one book. The release
