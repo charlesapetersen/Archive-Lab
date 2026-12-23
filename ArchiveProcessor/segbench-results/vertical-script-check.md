@@ -1,4 +1,7 @@
-# The vertical Japanese and Chinese check on Apple Vision's readings (W50.rc-proc-vertical-cjk-warning, 2026-12-09; W52.proc-vertical-cjk-floor and W52.proc-vertical-floor-korean, 2026-12-23)
+# Apple Vision's vertical-page check for Chinese, Japanese and Korean
+
+The results through “The lower floor” describe the earlier version with three recognition passes. The
+false-positive retest below records the spacing limit and dedicated Korean read.
 
 **Verdict.** When Apple Vision reads almost nothing of a page, the app checks whether the page is set in vertical
 columns, and says so. The 1.0 check caught all 40 N7 Meiji spreads but few other vertical pages: of 221 near-empty
@@ -104,7 +107,56 @@ here, and might let the floor come down. That limit was read off these pages, so
 Rows: [`vertical-script-check-floor-trial.tsv`](vertical-script-check-floor-trial.tsv) (the new pages that were checked;
 `under-floor` is a page called at 1.0 only).
 
-## Measurement card
+## False-positive retest (W52.proc-vertical-false-rows, 2026-12-23)
+
+The spacing rule requires turned lines totalling at least 0.20 times the upright lines, in addition to the
+0.30 character-width spacing difference. The ordinary 1.30 line-ratio route still requires spacing to be
+at least as wide upright when both frames have a measurement. After the three existing reads, the check
+tries the turned page in Korean (`ko-KR`). It rejects the vertical diagnosis if that read finds more than
+40 non-space characters at line confidence 0.50 or higher, the same cutoffs as the user's turned read.
+
+The retest compares the 1.8 and 1.0 floors on the same fresh pages, with both changes in place. The Thai
+pages were rendered with a longest side of 1,800 pixels.
+
+- PDF pages 21 through 561 at steps of 45 from [Announcements, Acts, and Decrees From the Reign of Rama VI](https://commons.wikimedia.org/wiki/File:%E0%B8%81%E0%B8%A1_%E0%B8%A3_%E0%B9%96_-_%E0%B9%92%E0%B9%94%E0%B9%96%E0%B9%90.pdf).
+- PDF pages 21 through 261 at steps of 20 from the [Royal Chronicle of the Kingdom of Rattanakosin: First Reign](https://commons.wikimedia.org/wiki/File:%E0%B8%9E%E0%B8%87%E0%B8%A8%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B9%8C_%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B9%82%E0%B8%81%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B9%8C_%E0%B8%A3%E0%B8%B1%E0%B8%8A%E0%B8%81%E0%B8%B2%E0%B8%A5%E0%B8%97%E0%B8%B5%E0%B9%88_%E0%B9%91_-_%E0%B9%92%E0%B9%94%E0%B9%94%E0%B9%94.pdf).
+
+The seven previously unused Burmese interior leaves are the gaps in N24's existing draw between PDF pages 4 and 50.
+Fresh supplementary pages are every other image, starting with the first sorted filename, in L134, L135,
+N165 and N167. The original 40 N7 spreads use both English and Japanese settings. The 40 N9 pages use English.
+The 23 additional N7 spreads also use both language settings. The counts measure page-layout warnings from
+local Vision on macOS 27.2.1. API spend was $0.
+
+At 1.8, the new check cleared all 36 near-empty N23 readings, including the six Thai pages called at either
+floor in the earlier run. It also cleared all 22 near-empty readings from the two fresh Thai books,
+all five from the unused N24 leaves, and all 61 from the replayed Burmese and Khmer sets. It retained all
+80 original N7 readings and the 24 of 33 near-empty N9 readings called at 1.8 before this change. The
+headless smoke test exercises the restored sideways horizontal Korean fixture under English and a genuine
+vertical Korean fixture under English and Japanese.
+
+In the paired run, both floors cleared every sampled upright horizontal page. The 1.0 floor warned on five
+more vertical Korean pages from N9. All five had between 1.36 and 1.71 page widths of turned lines. The flag
+counts on the additional N7 spreads and E10 held steady. The additional spreads were the fresh vertical
+check, so the gain was observed in the N9 replay. Vision's retained character count varied on one Assamese
+page, which stayed above the eligibility limit, and one Khmer leaf, which crossed it. The Khmer leaf had 0.57
+page widths of detected turned lines at 1.0 and received no warning.
+
+| Set | Readings | Eligible | Warned at 1.8 | Warned at 1.0 |
+|---|---:|---:|---:|---:|
+| Original N7, English and Japanese | 80 | 80 | 80 | 80 |
+| Additional N7, English and Japanese | 46 | 42 | 41 | 41 |
+| N9 vertical Korean | 40 | 33 | 24 | 29 |
+| E10 vertical Chinese | 40 | 40 | 13 | 13 |
+| N23 original Thai book | 37 | 36 | 0 | 0 |
+| Two fresh Thai books | 26 | 22 | 0 | 0 |
+| N24 and N94 replay, Burmese and Khmer | 80 | 61 at 1.8, 62 at 1.0 | 0 | 0 |
+| Fresh Burmese leaves | 7 | 5 | 0 | 0 |
+| Fresh supplementary pages | 42 | 1 | 0 | 0 |
+
+The 1.0 floor ships with the new spacing limit and Korean read. The fresh horizontal sample covers 28
+eligible readings from 75 pages. The earlier sideways results describe the prior version.
+
+## Measurement card (earlier three-read check)
 
 - **Truth.** Verticality, not text. N7, Kokkaron, E12, E13, E18, N65, L103 and N9 are sources set in columns; a page
   among them with no columns on it (a plate, a cover) counts as a miss. Every page called vertical outside those sets

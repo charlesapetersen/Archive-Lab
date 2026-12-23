@@ -17,10 +17,10 @@ import Vision
 enum VerticalScript {
     /// Vision's reading is checked only when it kept at most this many non-space characters.
     static let checkAtOrBelow = 40
-    /// The turned page's long text lines, summed and counted in page heights. Low enough for a sparse page
-    /// (W52.proc-vertical-cjk-floor: one measured 1.88). A floor of 1.0 called five more horizontal Thai pages
-    /// vertical (W52.proc-vertical-floor-korean).
-    static let minimumTurnedLines = 1.8
+    /// The turned page's long text lines, summed and counted in page heights. The lower floor catches
+    /// sparse vertical pages, and the spacing ratio below excludes the horizontal Thai false positives
+    /// seen at this floor (W52.proc-vertical-false-rows).
+    static let minimumTurnedLines = 1.0
     /// How many times the upright page's line length the turned page's must be. Columns set close together also read
     /// as rows: a dense spread measured 1.38. Not needed when the characters' spacing says columns.
     static let minimumRatio = 1.3
@@ -28,6 +28,9 @@ enum VerticalScript {
     /// character widths, for the spacing alone to say columns. A column's characters nearly touch and the gap between
     /// columns is wider; Vision's detector takes many an open page of columns for rows, but measures that gap.
     static let minimumSpacingGain = 0.3
+    /// Spacing can override the usual ratio only if the turned page has at least this share of the upright lines.
+    /// Horizontal Thai can have wide character gaps with almost no long lines when turned.
+    static let minimumSpacingRatio = 0.2
     /// The turned read counts only lines Vision is at least this sure of: with Japanese named, Vision reads rotated
     /// kanji as up to 231 characters of low-confidence noise (at most 15 above this floor on N7), while a sideways
     /// Greek print page kept 251 (`segbench-results/vertical-script-check.md`, "Pages stored sideways").
@@ -84,7 +87,8 @@ enum VerticalScript {
         let long = turned.lines >= minimumRatio * upright.lines
         guard let across = upright.spacing, let down = turned.spacing else { return long }
         // Characters closer along the rows than down the columns are a horizontal page stored sideways.
-        return across - down >= (long ? 0 : minimumSpacingGain)
+        if long { return across >= down }
+        return turned.lines >= minimumSpacingRatio * upright.lines && across - down >= minimumSpacingGain
     }
 
     /// Whether `image`, shown upright by `orientation`, looks like a page of vertical text columns. `languages` are
@@ -103,8 +107,12 @@ enum VerticalScript {
         guard let shownCharacters = characters(image, orientation: orientation, languages: columnLanguages,
                                                confidentAtLeast: turnedReadConfidence),
               needsCheck(keptCharacters: shownCharacters) else { return false }
-        guard let arabicCharacters = characters(image, orientation: orientation, languages: sidewaysLanguages) else { return false }
-        return needsCheck(keptCharacters: arabicCharacters)
+        guard let arabicCharacters = characters(image, orientation: orientation, languages: sidewaysLanguages),
+              needsCheck(keptCharacters: arabicCharacters) else { return false }
+        // Horizontal Korean stored sideways can survive the other reads when the user's languages omit Korean.
+        guard let koreanCharacters = characters(image, orientation: quarterTurn(orientation), languages: ["ko-KR"],
+                                                confidentAtLeast: turnedReadConfidence) else { return false }
+        return needsCheck(keptCharacters: koreanCharacters)
     }
 
     /// The page's layout in one frame, or nil when the request fails. `turned` reads the page a quarter turn from upright.

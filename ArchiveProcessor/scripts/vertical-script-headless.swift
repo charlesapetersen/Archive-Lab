@@ -48,6 +48,10 @@ struct VerticalScriptHeadlessDriver {
         check("1 a turned page not far longer than upright is not", !rule(4, 4 * V.minimumRatio - 0.1))
         check("1 unless its characters are spaced wider along the rows than down the columns",
               rule(8, 4, across: 2, down: 1.2) && !rule(8, 4, across: 1.3, down: 1.2) && !rule(8, 4, across: 2, down: nil))
+        check("1 wide spacing needs turned lines of at least one fifth the upright lines",
+              !rule(13, 1.85, across: 2, down: 1.2)
+              && !rule(10, 1.99, across: 2, down: 1.2)
+              && rule(10, 2, across: 2, down: 1.2))
         check("1 long turned lines whose characters are closer along the rows are a sideways page",
               !rule(1, 6, across: 1.1, down: 1.4) && rule(1, 6, across: 1.4, down: 1.4))
         check("1 four quarter turns come back", [CGImagePropertyOrientation.up, .right, .down, .left, .upMirrored,
@@ -97,7 +101,7 @@ struct VerticalScriptHeadlessDriver {
             // Stored a quarter turn off, a horizontal page has a vertical page's geometry; the turned read rules it out.
             ("sideways-horizontal-japanese", ja, "HiraMinProN-W3", false, true, false),
             ("sideways-horizontal-chinese", zh, "STSongti-TC-Regular", false, true, false),
-            // The same page stored sideways is called vertical under English (W52.proc-vertical-false-rows).
+            ("sideways-horizontal-korean", ko, "AppleMyungjo", false, true, false),
             ("sideways-arabic", ar, "GeezaPro", false, true, false),
             ("blank", "", "Times-Roman", false, false, false),
         ]
