@@ -150,6 +150,17 @@ struct InDomainCandidate: Decodable, Sendable, Identifiable {
             : "Licence: \(licence)."
     }
 
+    func availabilityNote(managedRepositories: Set<String>, offeredRepositories: Set<String>) -> String {
+        let repository = String(url.path.dropFirst())
+        guard url.host == "huggingface.co", managedRepositories.contains(repository) else {
+            return "Download and run separately."
+        }
+        if offeredRepositories.contains(repository) {
+            return "Download in Step 4 (Model setup) or Settings › Models."
+        }
+        return "Unavailable on this Mac."
+    }
+
     /// The candidates for the answers given, tested ones first. Chosen scripts decide; without any, the languages'
     /// usual scripts do. The Latin alphabet covers too much, so those entries also need a matching language and dates.
     static func matching(_ all: [Self], scripts: Set<String>, languages: [String], from: Int?, to: Int?) -> [Self] {
@@ -169,10 +180,12 @@ struct InDomainCandidate: Decodable, Sendable, Identifiable {
 
 struct InDomainCandidateNotes: View {
     let candidates: [InDomainCandidate]
+    let managedRepositories: Set<String>
+    let offeredRepositories: Set<String>
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("These readers learned from pages like yours, so they may do well. Archive Processor can’t run them yet. You would download and run them yourself. Try five pages first.")
+            Text("These readers learned from pages like yours, so they may do well. Try five pages first.")
                 .fixedSize(horizontal: false, vertical: true)
             ForEach(candidates) { candidate in
                 VStack(alignment: .leading, spacing: 2) {
@@ -180,6 +193,10 @@ struct InDomainCandidateNotes: View {
                         .accessibilityIdentifier("ap.advisor.similarMaterial." + candidate.id)
                     Text("\(candidate.material). \(candidate.evidence) \(candidate.terms)")
                         .fixedSize(horizontal: false, vertical: true)
+                    Text(candidate.availabilityNote(managedRepositories: managedRepositories,
+                                                    offeredRepositories: offeredRepositories))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("ap.advisor.similarMaterial." + candidate.id + ".availability")
                 }
             }
         }

@@ -607,7 +607,9 @@ struct SettingsAdvisorSheet: View {
         }
         if !similarMaterialReaders.isEmpty {
             SheetDisclosure("Trained on similar material: worth trying", identifier: "ap.advisor.similarMaterial") {
-                InDomainCandidateNotes(candidates: similarMaterialReaders)
+                InDomainCandidateNotes(candidates: similarMaterialReaders,
+                                       managedRepositories: Set(ManagedOCRModel.allCases.map(\.rawValue)),
+                                       offeredRepositories: Set(ManagedOCRModel.offered().map(\.rawValue)))
             }
         }
     }

@@ -2,6 +2,12 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-23) — Similar-material readers in Setup
+
+- Setup points to Step 4 (Model setup) and Settings › Models when CHURRO-3B is available on the Mac.
+  On a Mac below the model’s requirements, Setup says it is unavailable there. External readers have separate download instructions.
+  [Verification](../verification/evidence/processor/W49.proc-s414-verify.md). (accepted: S-414, W49.proc-s414-verify)
+
 ## FIXED (2026-12-23) — Gemini choices in Setup
 
 - Review offers direct Gemini Medium as a manual choice with “Limits unverified.” Finish asks for confirmation before

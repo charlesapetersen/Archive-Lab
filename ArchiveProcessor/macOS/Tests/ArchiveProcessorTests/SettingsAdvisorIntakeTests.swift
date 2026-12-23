@@ -38,8 +38,10 @@ final class SettingsAdvisorIntakeTests: XCTestCase {
         XCTAssertFalse(Self.similar.isEmpty)
         XCTAssertEqual(similar(["Mlym"]), ["emem-indic-print"])
         XCTAssertEqual(similar([], ["ml"]), ["emem-indic-print"], "a language brings its usual script")
-        XCTAssertEqual(similar([], ["de"]).first, "mannheim-german-hands", "tested readers come first")
-        XCTAssertTrue(similar([], ["de"]).contains("churro-german-hands"))
+        let german = InDomainCandidate.matching(Self.similar, scripts: [], languages: ["de"], from: nil, to: nil)
+        XCTAssertTrue(Set(german.map(\.id)).isSuperset(of: ["mannheim-german-hands", "churro-german-hands"]))
+        let testedCount = german.filter { $0.testedPages > 0 }.count
+        XCTAssertTrue(german.prefix(testedCount).allSatisfy { $0.testedPages > 0 }, "tested readers come first")
         XCTAssertEqual(similar(["fraktur"], ["de"]), ["churro-fraktur"], "a chosen script replaces the usual ones")
         XCTAssertEqual(similar(["fraktur"], ["de"], 1950, 1960), [])
         XCTAssertTrue(similar(["arabic"]).contains("churro-arabic-hands"))
@@ -63,6 +65,25 @@ final class SettingsAdvisorIntakeTests: XCTestCase {
         }
         let odia = try XCTUnwrap(Self.similar.first { $0.id == "emem-indic-odia" })
         XCTAssertEqual(odia.evidence, "Scored 53.8% on 40 test pages separate from its training material. It misreads about half the text, so check every page.")
+    }
+
+    @MainActor
+    func testSimilarMaterialNotesDistinguishManagedAndExternalReaders() throws {
+        let managed: Set<String> = ["stanford-oval/churro-3B"]
+        let churro = try XCTUnwrap(Self.similar.first { $0.id == "churro-german-hands" })
+        let kraken = try XCTUnwrap(Self.similar.first { $0.id == "mannheim-german-hands" })
+        XCTAssertEqual(churro.availabilityNote(managedRepositories: managed, offeredRepositories: managed),
+                       "Download in Step 4 (Model setup) or Settings › Models.")
+        XCTAssertEqual(churro.availabilityNote(managedRepositories: managed, offeredRepositories: []),
+                       "Unavailable on this Mac.")
+        XCTAssertEqual(kraken.availabilityNote(managedRepositories: managed, offeredRepositories: managed),
+                       "Download and run separately.")
+
+        let notes = InDomainCandidateNotes(candidates: [kraken, churro], managedRepositories: managed,
+                                           offeredRepositories: managed)
+        let image = try XCTUnwrap(ImageRenderer(content: notes.frame(width: 560)).cgImage)
+        XCTAssertEqual(image.width, 560)
+        XCTAssertGreaterThan(image.height, 100)
     }
 
     func testJapanesePilotSeparatesMeijiPrintFromKuzushiji() {

@@ -2204,9 +2204,22 @@ final class ProcessorUITests: XCTestCase {
     }
 
     func testReadersTrainedOnSimilarMaterialAppearForAMatchingLanguage() {
-        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader"])
+        checkSimilarMaterialReaders(memoryArgument: "-APUITestManagedOCR",
+                                    churroGuidance: "Download in Step 4 (Model setup) or Settings › Models.",
+                                    screenshot: "setup-writing-similar-material")
+    }
+
+    func testSimilarMaterialReadersExplainWhenChurroIsUnavailableOnThisMac() {
+        checkSimilarMaterialReaders(memoryArgument: "-APUITest8GBMac",
+                                    churroGuidance: "Unavailable on this Mac.",
+                                    screenshot: "setup-writing-similar-material-8gb")
+    }
+
+    private func checkSimilarMaterialReaders(memoryArgument: String, churroGuidance: String, screenshot: String) {
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", memoryArgument])
         chooseSetupLanguage("German", code: "de")
-        let scroll = app.sheets.firstMatch.scrollViews.firstMatch
+        let sheet = app.sheets.firstMatch
+        let scroll = sheet.scrollViews.firstMatch
         let disclosure = element("ap.advisor.similarMaterial")
         revealWizardControl(disclosure, in: scroll)
         XCTAssertFalse(element("ap.advisor.similarMaterial.churro-german-hands").exists, "closed until asked for")
@@ -2214,7 +2227,15 @@ final class ProcessorUITests: XCTestCase {
         XCTAssertTrue(element("ap.advisor.similarMaterial.mannheim-german-hands").waitForExistence(timeout: 5))
         let churro = element("ap.advisor.similarMaterial.churro-german-hands")
         revealWizardControl(churro, in: scroll)
-        attachScreenshot("setup-writing-similar-material")
+        XCTAssertFalse(sheet.staticTexts.containing(NSPredicate(format: "label CONTAINS %@",
+                                                                 "Archive Processor can’t run them yet")).firstMatch.exists,
+                       "CHURRO-3B should have guidance specific to this Mac")
+        let availability = element("ap.advisor.similarMaterial.churro-german-hands.availability")
+        XCTAssertEqual(renderedText(of: availability), churroGuidance)
+        XCTAssertEqual(renderedText(of: element("ap.advisor.similarMaterial.mannheim-german-hands.availability")),
+                       "Download and run separately.")
+        revealWizardControl(availability, in: scroll)
+        attachScreenshot(screenshot)
     }
 
     func testLanguagePilotNoteAppearsOnceAndFollowsAppleVision() {

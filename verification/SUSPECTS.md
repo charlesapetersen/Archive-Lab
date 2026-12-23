@@ -4905,6 +4905,7 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsAdvisorIntake.swift` `InDomainCandidateNotes` (`L170-189`); `ArchiveProcessor/segbench-results/settings-routes-app.json` (`in_domain_candidates`); `Views/GeneralInterviewView.swift` (`L606`); `Views/Settings/SettingsLocalAI.swift` (`L80`, `L247`). Introduced by `2a62fd689` interacting with `f58a4beea`.
 - **Would confirm it:** open Setup Wizard Step 1 on a 16 GB+ Mac, enter English + `1950–1980` (or German Kurrent / Fraktur / Hebrew), and expand `"Trained on similar material: worth trying"`; on unpatched code, `InDomainCandidateNotes` lists `CHURRO-3B` under `"Archive Processor can’t run them yet. You would download and run them yourself."`.
 - **Would clear it:** distinguish candidates Archive Processor can already download and run in-app (such as `CHURRO-3B` on Macs where `ManagedOCRModel.offered().contains(.churro3B)`, pointing to Step 4 / Settings › Models rather than telling users to download and run it themselves) from truly external-only candidates (Kraken packs, Honkoku, TrOCR, etc.); verify in unit test + off-screen VM render.
-- **Status:** Open · queued `W49.proc-s414-verify`.
+- **Status:** Fixed · `W49.proc-s414-verify`.
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
+  - 2026-12-23 W49.proc-s414-verify — Codex gpt-6.2-sol reproduced the blanket warning in Tart on unpatched app source at `8d3e87603`. Setup now shows in-app download guidance for eligible managed readers and individual instructions for external readers. [Evidence](evidence/processor/W49.proc-s414-verify.md).
