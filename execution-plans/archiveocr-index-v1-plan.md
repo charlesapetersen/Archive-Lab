@@ -74,7 +74,8 @@ Do **not** hardcode mutable manifest page/stratum counts here—quote live scrip
 
 - **Deterministic category precedence** (when a page-level `source_cluster_id` spans multiple traits):  
   `3. Tables & Ledgers` → `5. Pre-Modern Paleography` → `6. Underrepresented Languages & Scripts` → `2. Degraded & Microfilm Sources` → `4. Historical Handwriting & Cursive` → `1. Historical Print & Complex Layout`.  
-  *(Owner, 2026-12-23 walkthrough: Category 5 goes before Category 6. `build_strata_index_meta.py` applies this order. `ai_index_targets.json` reports the live counts and the counterfactual under the former Category 6-first order. Category 6 was at its normal minimum of 12 when the order changed. Report any drop below that minimum.)*
+  *(Owner, 2026-12-23 walkthrough: Category 5 goes before Category 6. `build_strata_index_meta.py` applies this order. `ai_index_targets.json` reports the live counts and the counterfactual under the former Category 6-first order. Category 6 was at its normal minimum of 12 when the order changed. Report any drop below that minimum.)*  
+  *(2026-12-23: `N126` was withdrawn as Syriac New Testament scripture (Check 1). Category 5 fell from 14 to 13 capped clusters, still above the normal minimum of 12 and now 2 short of the 15-cluster target; Category 6 stayed at 12. Replacement need: one non-scriptural pre-modern source cluster of at least 10 pages, preferably Syriac or another script family with room under the 2-per-family cap.)*
 - **Clean typescript & plain modern print exclusion:** Clean post-1850 single-column mainstream Latin movable-type books **and** clean typescripts stay in the Historian Atlas and are excluded from `ArchiveOCR-Index v1.0`.
 - **Difficulty floors:** Within each category, require **at least 2 accessible** and **at least 3 challenging** independent source clusters, assigned by a human using a 1-page observable rubric *before* model scoring.
 

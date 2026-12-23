@@ -4902,3 +4902,33 @@ Ten pages from one manuscript of Jāmī's Nafaḥāt al-uns (Berlin, Hs. or. 272
 - **Comparison:** No reader has been scored.
 - **Noise:** Not yet measured.
 - **Scope:** One work and one manuscript hand. The date 1478 is the release's; it is also the year usually given for the work's composition, and the copy date was not checked independently. The work is a well-known prose classic with printed and electronic texts, so general-model pretraining exposure is plausible. [Pinned overlap audit](n154-openiti-persian-nafahat-churro-audit.json): no identifier, passage, image or held-out perceptual match. Exclude OpenITI/MAKHZAN-trained readers and their descendants.
+
+### `N126` — Syriac New Testament lectionary (MS Jerusalem, Saint Mark's Monastery 36) *(WITHDRAWN 2026-12-23)*
+
+Withdrawn under Check 1 (no scripture), the rule under which `N70` was withdrawn. All 20 transcriptions were read in
+samples from each quarter of the page: every bifolio is Peshitta New Testament text with lectionary rubrics.
+
+| Bifolio | Content | Bifolio | Content |
+| --- | --- | --- | --- |
+| 006 | Gospel title, Matthew 1–2 | 141 | Passion narrative (Matthew, Mark, Luke) |
+| 013 | Matthew 8–9 | 186 | James 5, 1 Peter 1 |
+| 026 | Matthew 20–21 | 208 | Romans 12–13 |
+| 037 | Matthew 28, Mark 1 | 215 | 1 Corinthians 4–6 |
+| 054 | Mark 14 | 224 | 1 Corinthians 14–15 |
+| 061 | Luke 3–4 | 231 | 2 Corinthians 6–7 |
+| 078 | Matthew 23, Luke 13–14 | 238 | Galatians 2–3 |
+| 096 | John 4–5 | 267 | Philemon, Hebrews 1 |
+| 103 | John 9–10 | 274 | Hebrews 10–11 |
+| 110 | John 15–16 | | |
+| 134 | John 6 | | |
+
+How it passed: the lead note asked for Check 1 to be verified, but the freeze evidence records only the CHURRO-DS
+overlap audit and one visual check. The publisher describes the manuscript by script, not by content.
+
+Kept: the 20 page images, transcriptions and `source-pairs.jsonl` in
+`~/Models/archive-suite/bench-corpus/extension-v1/kept/N126/` (identical copy in `/Volumes/Archive Test/N126/`), the
+overlap audit `n126-syriac-smmj36-churro-audit.json`, the builder `n126_syriac_smmj36.py`, and the score rows already
+recorded in the `ext-*.json` files. Draw digest `f6356ae113a981f34712d9a3f62c588ff29108b71a05a290acc72bea28654f78`.
+
+To reverse: the 20 manifest rows, the registry entry and the `gt_review.json` record are in Git at `8d10c6e46`; restore
+them and remove `N126` from `policy.exclusions.withdrawn_strata` in `bench_coverage_plan.json`.

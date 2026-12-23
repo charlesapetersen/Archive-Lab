@@ -41,7 +41,8 @@
       "tables_ledgers_forms": "active_in_1.0_via_archiveocr_index_v1 (non-tabular forms outside Cat 3 grid metric)",
       "showcase_mini_archives": "W52.bench-expand-showcase deferred behind W50.v2-release",
       "withdrawn_strata": [
-        "N70"
+        "N70",
+        "N126"
       ]
     }
   },
@@ -2984,7 +2985,7 @@
             "notes": "Everyday Syriac-script archival and Arabic-in-Syriac (Garshuni) correspondence."
           }
         ],
-        "headroom_note": "N70 (Syriac Gospels) was withdrawn in G1 for Check-1 consistency; Syriac is currently 0 strata!"
+        "headroom_note": "N70 (Syriac Gospels) was withdrawn in G1 for Check-1 consistency, and N126 (Syriac New Testament lectionary) on 2026-12-23 under the same rule; Syriac is currently 0 strata!"
       },
       {
         "id": "bo",
@@ -3021,10 +3022,12 @@
             "format_note": "manuscript / woodblock",
             "script": "Tibt",
             "period": "1600–1920",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N123"
+            ],
+            "status_hint": "covered",
             "lead": "Open: BDRC / Gallica / IDP Dunhuang non-scriptural Tibetan (clickthrough: n21-dtab-tibetan.json)",
-            "notes": "Distinct from formal uchen."
+            "notes": "Distinct from formal uchen. N123 (11 Kundeling Archives legal documents, 1523–1877). Date mismatch: the dated 1523–1550 documents fall before this slot's 1600 start. The alternative was bo-hw-khyugyig-archival, which matches the genre; it was left open so that the rapid-cursive hand stays queued."
           },
           {
             "slot_id": "bo-hw-khyugyig-archival",
@@ -5262,8 +5265,10 @@
         ],
         "script": "Cyrl/Latn/Arab",
         "region": "Central Asia",
-        "strata": [],
-        "lead": "Open: Kazakh Wikisource / KazNEB open collections",
+        "strata": [
+          "N160"
+        ],
+        "lead": "N160: 30 pages of 1945 printed Cyrillic verse. Open: handwriting, Arabic-script and Latin-script Kazakh",
         "priority": true
       },
       {
@@ -5538,20 +5543,6 @@
         "strata": [],
         "lead": "Open: NZETC / Trove Pacific imprints",
         "priority": false
-      },
-      {
-        "id": "kk",
-        "name": "Kazakh",
-        "polities": [
-          "Kazakhstan"
-        ],
-        "script": "Cyrl/Latn/Arab",
-        "region": "Central Asia",
-        "strata": [
-          "N160"
-        ],
-        "lead": "N160: 30 pages of 1945 printed Cyrillic verse. Open: handwriting, Arabic-script and Latin-script Kazakh",
-        "priority": true
       }
     ]
   },
@@ -8031,6 +8022,12 @@
       "country": "Kazakhstan",
       "slot_id": "t2-un-kk-pr-verse",
       "modality": "print"
+    },
+    "N123": {
+      "tier": "1.b",
+      "language_id": "bo",
+      "language_name": "Tibetan",
+      "slot_id": "bo-hw-ume"
     }
   },
   "updated_date": "2026-12-23"

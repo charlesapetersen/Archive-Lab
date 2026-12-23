@@ -4,7 +4,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 
 - **Primary material axis:** Handwriting vs. Type (one slot per distinct paleographic hand, regional script, or print/typography tradition — so covered traditions never queue duplicate strata, while difficulty on one style never blocks bringing in and scoring other styles in the same language).
 - **Rollover order:** `1.a → 1.b → 2 → 3` (each Tier 1.a language rolls forward only once its full paleographic & print plan is complete; it is fine if Tier 1.a takes most of the effort).
-- **Exclusions & 1.0 AI-index scope:** `Tables & Ledgers` acquisition is active in 1.0 via [`execution-plans/archiveocr-index-v1-plan.md`](../../execution-plans/archiveocr-index-v1-plan.md) (legacy `L4` baseline retained; non-tabular forms remain outside Category 3's grid metric); scripture excluded (Check 1); `W52.bench-expand-showcase` deferred behind `W50.v2-release`; `N70` withdrawn.
+- **Exclusions & 1.0 AI-index scope:** `Tables & Ledgers` acquisition is active in 1.0 via [`execution-plans/archiveocr-index-v1-plan.md`](../../execution-plans/archiveocr-index-v1-plan.md) (legacy `L4` baseline retained; non-tabular forms remain outside Category 3's grid metric); scripture excluded (Check 1); `W52.bench-expand-showcase` deferred behind `W50.v2-release`; `N70` and `N126` (both Syriac scripture) withdrawn.
 - **Live status & next-slot selection:** `python3 ArchiveProcessor/scripts/segbench/corpus/bench_progress.py --summary`
 
 ## Tier 1.a — Core Major Scholarly Languages (18 languages · 108/184 slots covered)
@@ -30,13 +30,13 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 | Portuguese | Latn | 4/8 | 16c–18c monolingual Portuguese printed book (long-s, archaic orthography); 13c–15c Medieval Portuguese Gothic documentary/chronicle hand; 18c–19c European Portuguese correspondence & archival cursive; 20c Lusophone everyday cursive (letters & notebooks) |
 | Dutch | Latn | 4/9 | 17c–18c Dutch blackletter/gothic print; 19c–early 20c Dutch multi-column newspaper; 14c–15c Middle Dutch Littera cursiva / Bastarda manuscript; 18c–19c domestic Dutch Franse hand correspondence & diaries; 20c everyday Dutch cursive letters & notebooks |
 
-## Tier 1.b — Secondary Scholarly Traditions (21 languages · 37/113 slots covered)
+## Tier 1.b — Secondary Scholarly Traditions (21 languages · 38/113 slots covered)
 
 | Language | Subgroup | Scripts | Covered / Total Slots | Open Gaps |
 |---|---|---|---|---|
 | Armenian | owner_specified | Armn | 2/6 | 9c–12c Medieval Erkat'agir (uncial) non-scriptural Armenian manuscript; 17c–19c Armenian Notrgir (notarial/chancery cursive) chronicles & letters; 19c–20c Armenian Shghagir everyday cursive correspondence & diaries; 17c–18c early Armenian movable-type print or 19c–early 20c newspaper |
 | Classical Syriac | owner_specified | Syrc | 0/5 | 6c–12c Classical Syriac Estrangela non-scriptural manuscript; 19c–20c printed Classical Syriac scholarly text; 10c–19c West Syriac (Serto) non-scriptural manuscript; 13c–19c East Syriac (Madnhaya) vocalized non-scriptural manuscript; 17c–19c Garshuni / Syriac archival & correspondence cursive |
-| Tibetan | owner_specified | Tibt | 1/5 | Tibetan umé (cursive) manuscript or xylograph print; 18c–20c Tibetan Khyugyig rapid cursive administrative decrees & letters; Traditional Tibetan woodblock (xylograph / par ma) pecha print; 20c modern movable-type Tibetan book or newspaper |
+| Tibetan | owner_specified | Tibt | 3/5 | 18c–20c Tibetan Khyugyig rapid cursive administrative decrees & letters; Traditional Tibetan woodblock (xylograph / par ma) pecha print |
 | Urdu | owner_specified | Aran | 2/6 | 19c–20c Urdu handwritten Nastaliq letters/drafts; Early–mid 20c Urdu multi-column lithographed/calligraphed newspaper; 18c–19c classical Urdu / Dakani Nastaʿlīq literary manuscript; 19c–early 20c Urdu Shikasta / colonial court & petition administrative cursive |
 | Tamil | owner_specified | Taml, Taml+Latn | 1/6 | 19c–early 20c monolingual Tamil printed book; Tamil palm-leaf manuscript (ōlai); Early–mid 20c Tamil newspaper/periodical; Pre-modern Tamil Vatteluttu or Manipravalam (Tamil-Grantha) manuscript; 19c–20c Tamil paper cursive letters, petitions & colonial archival documents |
 | Polish | owner_specified | Latn | 2/6 | 19c–20c Polish handwritten correspondence/diaries; 16c–18c Old Polish blackletter/szwabacha & early antiqua printed book; 16c–18c Polish-Lithuanian chancery & bastarda/italic archival manuscript; Mid-20c Polish everyday cursive (WWII/postwar letters & notebooks) |
