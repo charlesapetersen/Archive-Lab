@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 272,
+    "strata_total": 273,
     "tier1_strata": 222,
-    "clusters_total": 990,
-    "pages_total": 7916,
+    "clusters_total": 991,
+    "pages_total": 7928,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -43,6 +43,7 @@
       "Samoan|Latn",
       "Shipibo-Konibo|Latn",
       "Tahitian|Latn",
+      "Turrubul / English|Latn",
       "Woleaian / English|Latn",
       "Yanesha|Latn",
       "Yine|Latn"
@@ -54,19 +55,19 @@
       "4_historical_handwriting_cursive": 132,
       "5_pre_modern_paleography": 365,
       "6_underrepresented_languages_scripts": 116,
-      "excluded_atlas_only": 150,
+      "excluded_atlas_only": 151,
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
       "eligible": 756,
-      "excluded": 150,
+      "excluded": 151,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 990
+      "pending_audit": 991
     },
     "by_difficulty_rating": {
-      "pending": 990
+      "pending": 991
     }
   },
   "strata": {
@@ -729,6 +730,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L127:volksalmanak-soenda-1930"
+      ]
+    },
+    "L128": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L128:ridley-turrubul-1875"
       ]
     },
     "L13": {
@@ -10110,6 +10120,38 @@
         "sun_Latn"
       ],
       "fineweb2_below_100m": true
+    },
+    "L128:ridley-turrubul-1875": {
+      "source_cluster_id": "L128:ridley-turrubul-1875",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L128",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "turrubul-english_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Turrubul / English|Latn"
+      ]
     },
     "L13:revista-del-jard-n-zool-gico-de-b-313c3a": {
       "source_cluster_id": "L13:revista-del-jard-n-zool-gico-de-b-313c3a",
