@@ -76,8 +76,10 @@ def convert_tei_xml_tables(
         raise ValueError(f"TEI work {tcp_id} overlaps frozen E1 stratum; must be disjoint.")
 
     root = ET.parse(xml_path).getroot()
-    body = root.find(".//{*}body")
-    if body is None:
+    text_root = root.find(".//{*}text")
+    if text_root is None:
+        text_root = root.find(".//{*}body")
+    if text_root is None:
         return []
 
     records: list[dict[str, Any]] = []
@@ -142,7 +144,7 @@ def convert_tei_xml_tables(
         for ch in node:
             walk(ch)
 
-    walk(body)
+    walk(text_root)
     return records
 
 

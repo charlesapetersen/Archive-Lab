@@ -18,7 +18,7 @@ items:
   - I03-cluster-audit: W52.bench-index-cluster-audit (OPEN)
   - I04-progress-view: W52.bench-index-progress-view (OPEN)
   - I05-table-prompt: DONE (W52.bench-index-table-prompt, 2026-12-22)
-  - I06-tables-scaleup: W52.bench-index-tables-scaleup (OPEN)
+  - I06-tables-scaleup: DONE (W52.bench-index-tables-scaleup, this commit)
   - I07-gap-fill: W52.bench-index-gap-fill (OPEN)
   - I08-private-guard: W52.bench-index-private-val-guard (OPEN)
   - I09-private-acquire: W52.bench-index-private-val-acquire (OPEN)

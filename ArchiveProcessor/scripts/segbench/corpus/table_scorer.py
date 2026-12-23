@@ -584,7 +584,9 @@ def grits_topology(ref: CanonicalTable, pred: CanonicalTable) -> float:
         return _relative_span_iou(r, c, cr, rp, cp, cp_cell)
 
     matched, _, _ = _factored_2d_align(ref.n_rows, ref.n_cols, pred.n_rows, pred.n_cols, pair_score)
-    denom = ref.n_rows * ref.n_cols + pred.n_rows * pred.n_cols
+    n_ref_occ = sum(1 for row in g_ref for cell in row if cell is not None)
+    n_pred_occ = sum(1 for row in g_pred for cell in row if cell is not None)
+    denom = n_ref_occ + n_pred_occ
     return (2.0 * matched / denom) if denom > 0 else 1.0
 
 
