@@ -33,14 +33,21 @@ arms also include a diagnostic second replay.
 ## First endnote result
 
 On the 168-page split-spread book `fresh-backmatter_2up-2`, the fixed matcher found the audited Notes
-opener at prepared page index 151 and mapped 70 definitions. The target-gated VLM raised sampled
-marker-centre recall from 7/16 to 16/16. It emitted zero links on the entire book, as did both Vision
-arms. This gives 0/16 exact with no emitted wrong links or duplicates and no earlier exact links lost.
-The cause of the remaining gap between marker detection and linking is unresolved.
+opener at prepared page index 151 and mapped 70 definitions. Both VLM arms raised sampled marker-centre
+recall from 7/16 to 16/16. All four arms emitted zero links across the book, with 0/16 exact, zero wrong
+links, zero duplicates, and zero earlier exact links lost. The cause of the gap between marker detection
+and linking is unresolved.
 
-The target-gated arm routed 151/168 pages and ran 2,283 tiles. It used 42.27 minutes of inference,
-44.49 minutes of benchmark elapsed time, and peaked at 4.85 GB in the model process. The whole-book arm
-is still pending on this book.
+| Arm | Routed pages | VLM tiles | Inference (min) | Benchmark elapsed (min) | Model process peak (GB) |
+|---|---:|---:|---:|---:|---:|
+| Pinned Vision | — | — | — | 0.91 | — |
+| Fixed Vision | — | — | — | 0.98 | — |
+| Target-gated VLM | 151 | 2,283 | 42.27 | 44.49 | 4.85 |
+| Whole-book VLM | 168 | 2,523 | 46.35 | 48.71 | 4.85 |
+
+Gating saved 240 tiles (9.5%) and 4.07 inference minutes on this book. Both completed books' rows match
+the prepared PDFs, captured evidence, frozen references, model configuration, binaries and replay
+fingerprints. Five note books still need complete replays. Two of those also need completed blind references.
 
 ## What changed in the matcher
 
