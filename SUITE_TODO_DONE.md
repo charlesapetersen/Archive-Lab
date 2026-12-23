@@ -25776,3 +25776,11 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - [x] **W52.bench-index-dev-disjoint — List which ArchiveOCR-Dev sources to replace so the Dev and private sets stay disjoint [XS]** · §ArchiveOCR-Index v1.0 · SHIPPED 2026-12-23 (this commit)
   Local handoff written and verified.
   <!-- /W52.bench-index-dev-disjoint -->
+
+- [x] **W49.zotero-library-sweep — the Zotero library re-OCR sweep, moved from Vision OCR [M]** · §Known limits are queued, accepted or asked · CLOSED 2026-12-23 at the read-only survey (this commit)
+  Owner, 2026-12-23 (decisions pass): "Stop after the survey". No pilot ran, no PDF was written and Zotero was not changed. The survey (tool `85007dea5`, 54 min 50 s) covered 15,412 of 15,578 active managed PDFs: 8,994 scans, 5,024 born-digital, 942 textual, 334 photographs, 108 without a page-sized image, 10 unreadable; 166 had no local file. It found 1,115 oversized scans (22,559 pages, 10.94 GiB), with an estimated 9.45 GiB saved at the median size for each item type and about 21 machine hours to re-OCR. Candidates were chosen by size, not by text quality. The report and ranked list stay private in `$AGENT_STATE/artifacts/W49.zotero-library-sweep/` in case the owner raises it again.
+  <!-- /W49.zotero-library-sweep -->
+
+- [x] **W50.beta2-proc-dogfood-next-ready — Notify owner when Archive Processor is ready for the next dogfooding round [XS · owner]** · §Closed Beta operations and the 1.1 fold-in — W50.beta · CLOSED 2026-12-23 (this commit)
+  All five checks it waited for are done. Owner, 2026-12-23 (decisions pass): "Build at 9pm tonight". The work is `W50.beta2-proc-r7-combined-app-check` and `W50.beta2-proc-dogfood-build-r7`.
+  <!-- /W50.beta2-proc-dogfood-next-ready -->
