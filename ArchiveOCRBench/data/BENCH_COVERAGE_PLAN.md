@@ -12,7 +12,7 @@ Readable companion to [`bench_coverage_plan.json`](bench_coverage_plan.json). Tr
 | Language | Scripts | Covered / Total Slots | Open Gaps |
 |---|---|---|---|
 | English | Latn | 13/13 | — (all slots covered; L89 Round Hand added 2026-12-23) |
-| German | Latn | 7/11 | 17c–18c Baroque/Enlightenment Fraktur printed book; 14c–15c Late Medieval German vernacular Bastarda / Kursive codex; Early–mid 20c Sütterlin & late Kurrent correspondence/diaries; 19c–20c German Lateinschrift (Latin-script) correspondence |
+| German | Latn | 9/11 | Early–mid 20c Sütterlin & late Kurrent correspondence/diaries; 19c–20c German Lateinschrift (Latin-script) correspondence |
 | French | Latn | 6/10 | 16c–18c monolingual Early Modern French printed book; 13c–15c Old/Middle French vernacular manuscript (textualis / bâtarde); 15c–16c Renaissance gothique cursive / financière / ronde archival hand; 19c French cursive correspondence, diaries & administrative drafts |
 | Spanish | Latn | 3/10 | 16c–17c Golden Age printed book (long-s/ligatures); 19c–early 20c Spanish or Latin American multi-column newspaper; 12c–14c Medieval Castilian manuscript (gótica / albalaes); 15c Letra cortesana / precortesana royal & municipal archival hand; 16c–early 17c Letra procesal / encadenada legal & notarial manuscript; 18c–19c Peninsular Spanish administrative & private cursive; 20c everyday Spanish / Latin American cursive |
 | Italian | Latn | 4/9 | 19c Italian private correspondence/diaries; 15c–17c Renaissance/Early Modern Italian printed book (Aldine/Venetian); 13c–15c Italian Notarile / Bastarda archival charters; 17c–18c Baroque/Enlightenment state, ecclesiastical & Inquisition cursive; 20c everyday Italian cursive correspondence & notebooks |
