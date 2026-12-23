@@ -25742,3 +25742,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) checked 26 Antealtares catalogue entries and 13 Tui notarial instruments. Both available draws fell below ten whole sides. [Source screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-aspa-tui.md) · §Bench
   <!-- /W52.bench-expand-strata-europe-diaspora-aspa-tui -->
+
+- 2026-12-23 · W52.bench-expand-strata-africa (standing slice) inventoried the seven Ham edition sections and documented conflicting folio markers. Identified 25 candidate Sorabe sides in the HB6 manuscript inventory and screened the Kano and Dillmann editions. Zero pages frozen or scored. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-ham-hb6-kano.md) · §Bench
+  <!-- /W52.bench-expand-strata-africa-ham-hb6-kano -->
