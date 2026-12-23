@@ -172,15 +172,25 @@
     "L6"
    ],
    "exposure": "The READ 2017 pages are in CHURRO-DS",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [
+   "transfer": "transfer-verified",
+   "checks": [
     {
      "stratum": "L65",
-     "pack": "indom-ch-hands-a-20261222",
-     "job": "20261222-193212946-W52.bench-indomain-transfer-score-14b028"
+     "reader": "CHURRO-3B (Colab T4)",
+     "nes": 82.4,
+     "ci95": [
+      79.9,
+      84.7
+     ],
+     "pages": 40,
+     "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
+     "best_other_local": {
+      "reader": "Apple Vision",
+      "nes": 16.2
+     }
     }
    ],
+   "queued": [],
    "note": null
   },
   {
@@ -205,15 +215,25 @@
     "L69"
    ],
    "exposure": "CHURRO-DS holds pages from both sources",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [
+   "transfer": "transfer-verified",
+   "checks": [
     {
      "stratum": "L58",
-     "pack": "indom-ch-hands-a-20261222",
-     "job": "20261222-193212946-W52.bench-indomain-transfer-score-14b028"
+     "reader": "CHURRO-3B (Colab T4)",
+     "nes": 76.7,
+     "ci95": [
+      72.1,
+      80.2
+     ],
+     "pages": 40,
+     "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
+     "best_other_local": {
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 58.1
+     }
     }
    ],
+   "queued": [],
    "note": null
   },
   {
@@ -239,15 +259,25 @@
     "L71"
    ],
    "exposure": "CHURRO-DS holds pages from both sources",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [
+   "transfer": "transfer-verified",
+   "checks": [
     {
      "stratum": "L73",
-     "pack": "indom-ch-hands-a-20261222",
-     "job": "20261222-193212946-W52.bench-indomain-transfer-score-14b028"
+     "reader": "CHURRO-3B (Colab T4)",
+     "nes": 84.9,
+     "ci95": [
+      78.5,
+      89.7
+     ],
+     "pages": 34,
+     "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
+     "best_other_local": {
+      "reader": "Apple Vision",
+      "nes": 52.6
+     }
     }
    ],
+   "queued": [],
    "note": null
   },
   {
@@ -272,15 +302,25 @@
     "L5"
    ],
    "exposure": "CHURRO-DS lists the Portuguese and Castilian sets",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [
+   "transfer": "transfer-verified",
+   "checks": [
     {
      "stratum": "L64",
-     "pack": "indom-ch-hands-a-20261222",
-     "job": "20261222-193212946-W52.bench-indomain-transfer-score-14b028"
+     "reader": "CHURRO-3B (Colab T4)",
+     "nes": 69.3,
+     "ci95": [
+      59.9,
+      77.5
+     ],
+     "pages": 40,
+     "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
+     "best_other_local": {
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 56.2
+     }
     }
    ],
+   "queued": [],
    "note": null
   },
   {
@@ -304,16 +344,26 @@
     "L5"
    ],
    "exposure": "CHURRO-DS lists the Dutch set",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [
+   "transfer": "did-not-hold-up",
+   "checks": [
     {
      "stratum": "L75",
-     "pack": "indom-ch-hands-a-20261222",
-     "job": "20261222-193212946-W52.bench-indomain-transfer-score-14b028"
+     "reader": "CHURRO-3B (Colab T4)",
+     "nes": 40.9,
+     "ci95": [
+      24.3,
+      57.2
+     ],
+     "pages": 20,
+     "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
+     "best_other_local": {
+      "reader": "Apple Vision",
+      "nes": 13.1
+     }
     }
    ],
-   "note": null
+   "queued": [],
+   "note": "9/20 pages hit the 8,192-token cap; non-cap NES was 74.4%"
   },
   {
    "id": "churro-charters",
@@ -342,7 +392,7 @@
     {
      "stratum": "N63",
      "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-193213031-W52.bench-indomain-transfer-score-7f51b8"
+     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
     }
    ],
    "note": null
@@ -376,7 +426,7 @@
     {
      "stratum": "N68",
      "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-193213031-W52.bench-indomain-transfer-score-7f51b8"
+     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
     }
    ],
    "note": null
@@ -406,7 +456,7 @@
     {
      "stratum": "N69",
      "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-193213031-W52.bench-indomain-transfer-score-7f51b8"
+     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
     }
    ],
    "note": null
@@ -434,7 +484,7 @@
     {
      "stratum": "N64",
      "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-193213031-W52.bench-indomain-transfer-score-7f51b8"
+     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
     }
    ],
    "note": null
@@ -466,7 +516,7 @@
     {
      "stratum": "N84",
      "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-193213031-W52.bench-indomain-transfer-score-7f51b8"
+     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
     }
    ],
    "note": null
@@ -525,7 +575,7 @@
     {
      "stratum": "N110",
      "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-193213031-W52.bench-indomain-transfer-score-7f51b8"
+     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
     }
    ],
    "note": null
@@ -558,7 +608,7 @@
     {
      "stratum": "N106",
      "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-193213031-W52.bench-indomain-transfer-score-7f51b8"
+     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
     }
    ],
    "note": null
