@@ -45,6 +45,7 @@
     "ghtree.py": "a8c81e6978cc7422d9391d76015613dfcb9e2674099f1d189203fb87217ad491",
     "gt_integrity.py": "9600819098a3c4b8918ca8fac85b9c6a45cd0a8008530cb08efe6abf7e944016",
     "gurna_coptic_ostraca.py": "b2ca3b5bde9ca251a51711a0d2e11e1cb12cd4ec4f0373156e6e9a2d6dd5ca34",
+    "iedc_tukharistan.py": "712e3224be861b99697ca82730df527f47ffeb951b61c673feec3c1a0696913f",
     "is_evening_society.py": "f3db3ade45e5fe9b99bc6a157dc88a8656df6c59bbe37bd787a7abed87a8ac0f",
     "isicily_greek_stone.py": "43a804faf1f97a1b16d77d12ea4ef6e5f9b85481f2bbb154edcf372ceb9f4598",
     "it_bellini_letters.py": "dde75ed4f01b8cd2d0eb2b964431a23da512ebd8b1cde30975a6f16df6ee7d8b",
@@ -1924,6 +1925,15 @@
       "publisher_work": "https://zenodo.org/records/17911438",
       "review_evidence": "Versioned research-data deposit with published transcription guidelines, a named transcriber, and the record's statement that all transcriptions outside one other manuscript were reviewed at least once. PAGE XML extracted deterministically; all 14 pages of this manuscript taken.",
       "sha256": "fe3d9c44c8536b600da9c6804255c5ae270442aea31342e1c56606bcb64956b9",
+      "url_field": "reference_url"
+    },
+    "N159": {
+      "gt_origin": "external-human-verified",
+      "host": "www.invisible-east.org",
+      "publisher": "Invisible East Digital Corpus (University of Oxford), reproducing Geoffrey Khan's 2007 scholarly edition",
+      "publisher_work": "https://khalilicollections.org/portfolio/arabic-documents-from-early-islamic-khurasan/",
+      "review_evidence": "The corpus marks these records Gold, indicating external peer review through book or journal publication, and credits its original-script lines to Khan's published edition. Immutable HTML and JPEG receipts pin each collection object by its IEDC and Khalili identifiers. Match the sole recto to publisher line coordinates and preserve line and word order. Reject records with Leiden notation or punctuation rather than infer letters. Omit only tatweel, normalize nonbreaking spaces and NFC. The edition gives scholarly letter readings where the ink is sparsely dotted. Seal impressions are outside the text reference.",
+      "sha256": "bc9f89fe8283d21002c93ce16fefaee75e85bf7a540d0bd60717d390de7801ed",
       "url_field": "reference_url"
     },
     "N16": {

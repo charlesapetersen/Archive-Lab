@@ -25667,3 +25667,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-europe-diaspora-welsh-yiddish -->
 
 - 2026-12-23 · W52.bench-expand-strata-americas-oceania · Verified the Xinka publisher XML with 16 folio anchors, logged the missing scans, and fingerprinted two Western Nahuatl facsimiles. Zero admissions. [Slice](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-xinka-and-petitions.md).
+- 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) froze N159, 20 eighth-century Arabic chancery parchment rectos. Verified the scholarly edition joins, pinned overlap audit and both private copies. Reader scoring is pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-tukharistan.md).
+  <!-- /W52.bench-expand-strata-ancient-tukharistan -->
