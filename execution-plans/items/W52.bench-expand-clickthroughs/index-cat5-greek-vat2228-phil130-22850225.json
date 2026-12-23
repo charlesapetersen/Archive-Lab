@@ -5,10 +5,10 @@
   "title": "Ground Truth for Medieval Greek HTR & TLD: Vat. gr. 2228 and Phil. gr. 130 (14th c.)",
   "url": "https://doi.org/10.5281/zenodo.22850225",
   "access": "waf-clickthrough",
-  "blocker": "All 18 Vienna scans are downloaded and match the PAGE XML canvas sizes. Stage and audit N135 before freezing. The Vatican public-scan alternative is lower-resolution and watermarked.",
-  "what_to_download": "Fetch matching folio scans for >=20 pages of Vat. gr. 2228 (and/or all 18 pages of Phil. gr. 130) via Vatican/ÖNB IIIF to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat5-greek-vat2228-phil130-22850225/, pair with PAGE-XML from Zenodo 10.5281/zenodo.22850225, and run CHURRO-DS audit.",
+  "blocker": "The 18 ÖNB scans are frozen as N135. The residual Vatican lead still needs images matching the released PAGE XML.",
+  "what_to_download": "Find Vatican scans matching the 23 published test folios of Vat. gr. 2228. The inspected public image variant is watermarked and differs in resolution. Run the pinned CHURRO-DS audit before any freeze.",
   "status": "pending",
   "added_by": "W52.bench-index-gap-fill",
   "added_date": "2026-12-22",
-  "notes": "Two 14th-century manuscripts in the v3 release. Vienna folios 86r–94v are held for private benchmark use. Under current Index precedence Ancient Greek routes to Category 6."
+  "notes": "N135 pairs Vienna folios 86r–94v with the E-Rhetoric v3 PAGE XML. Under current Index precedence N135 routes to Category 6. The Greek family is already capped when Category 5 comes first, so adding the Vatican manuscript does not close the current index gap."
 }

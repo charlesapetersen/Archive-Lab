@@ -5,10 +5,10 @@
   "title": "HeOCR — Historical Hebrew Print & Periodicals Ground Truth",
   "url": "https://heocr.org/",
   "access": "waf-clickthrough",
-  "blocker": "External repository browse/download needed to select >=20 full-page historical periodical scans (not line crops only) with CC0/CC BY-SA human GT",
+  "blocker": "HeOCR distributes historical page material as line pairs, and evaluates OmiLab HaZefira on masked page images restricted to annotated regions. Whole-page Tier-1 coverage is unverified.",
   "what_to_download": "From heocr.org (and linked Zenodo/Hugging Face deposits), save >=20 full-page degraded/aged historical Hebrew periodical pages + aligned human transcriptions to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat2-heocr-hebrew-periodicals/",
-  "status": "pending",
+  "status": "rejected",
   "added_by": "W52.bench-index-gap-fill",
   "added_date": "2026-12-22",
-  "notes": "Public-pool Category 2 (Degraded & Microfilm) candidate filling the missing Hebr script family (currently 0 in Category 2). CC0 / CC BY-SA licensed. Verify full-page scans and run CHURRO-DS overlap check before freezing."
+  "notes": "The locally inspected OmiLab ZIP contains 34 scans and 34 matching PAGE files, 4,016 line entries (4,013 nonempty), ordered regions and Transkribus HTR provenance. HeOCR explicitly describes masking the source pages to the OmiLab regions. The archive has no stated reusable-data licence. Retain as a region benchmark lead only."
 }

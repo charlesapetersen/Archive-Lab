@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 232,
-    "tier1_strata": 195,
-    "clusters_total": 779,
-    "pages_total": 7181,
+    "strata_total": 233,
+    "tier1_strata": 196,
+    "clusters_total": 780,
+    "pages_total": 7191,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -35,7 +35,7 @@
       "Yanesha|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 140,
+      "1_historical_print_complex_layout": 141,
       "2_degraded_microfilm": 5,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 63,
@@ -45,15 +45,15 @@
       "unmapped_pending_audit": 34
     },
     "by_eligibility_clusters": {
-      "eligible": 633,
+      "eligible": 634,
       "excluded": 104,
       "pending": 42
     },
     "by_convention_flags_status": {
-      "pending_audit": 779
+      "pending_audit": 780
     },
     "by_difficulty_rating": {
-      "pending": 779
+      "pending": 780
     }
   },
   "strata": {
@@ -426,6 +426,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L104:osta-fbe-fuero-de-bejar"
+      ]
+    },
+    "L106": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L106:uvic-stow-1598-gates"
       ]
     },
     "L108": {
@@ -6504,6 +6513,37 @@
       "lang_script_family": "spa_Latn",
       "fineweb2_pairs": [
         "spa_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L106:uvic-stow-1598-gates": {
+      "source_cluster_id": "L106:uvic-stow-1598-gates",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1598)."
+      },
+      "stratum": "L106",
+      "gt_tier": "Tier 1",
+      "page_count": 10,
+      "script_family": "Latn",
+      "lang_script_family": "eng_Latn",
+      "fineweb2_pairs": [
+        "eng_Latn"
       ],
       "fineweb2_below_100m": false
     },
