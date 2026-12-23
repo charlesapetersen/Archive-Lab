@@ -25443,3 +25443,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   `gt_review.json` now records L111's evidence from the pinned Smithsonian Transcription Center export (PDF SHA-256
   checked against the manifest); truth unchanged. No cache scratch was made.
   <!-- /W52.bench-gt-review-evidence-gap-2 -->
+- 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) pinned the reviewed Eastern Yiddish corpus and verified the first scan–transcription pair. GitLab rate-limited the remaining pages. Held the 1782 Estonian draw pending a diplomatic export or documented word-boundary rules. Kept both private download caches for the next intake. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-jochre-vakk.md).
+  <!-- /W52.bench-expand-strata-europe-diaspora-jochre-vakk -->
