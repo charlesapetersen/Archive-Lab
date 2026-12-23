@@ -2,20 +2,20 @@
 # agy — PATH shim for unattended Archive Suite sessions (ARCHIVE_UNATTENDED=1).
 #
 # Prevents nested unattended Codex/Claude workers from silently invoking `agy -p` on top-tier
-# Gemini models (e.g. `gemini-4-carbon-high`, which `agy` defaults to when `--model` is omitted)
-# or burning Gemini quota past the 90% weekly / 88% 5-hour floor.
+# Gemini models (e.g. `gemini-4-carbon-high`, which `agy` defaults to when `--model` is omitted).
 #
 # Incident (2026-12-12): a Codex worker on W50.rc3-variant-silent-success invoked `agy -p` twice
 # without a model ceiling; `agy` defaulted to `gemini-4-carbon-high`, spawned 5 parallel Carbon High
 # subagents, burned 13.2% of the weekly Gemini quota (and 51% of the 5h window) in 10 minutes, and
 # timed out with zero findings.
 #
-# Policy (owner, 2026-12-10 model ceiling + 2026-12-13 guardrail):
+# Policy (owner, 2026-12-10 model ceiling + 2026-12-16/2026-12-22 100% spend-down policy):
 #   - Interactive calls (ARCHIVE_UNATTENDED != 1) pass straight through.
 #   - Read-only/meta commands (`usage`, `models`, `auth`, `version`, `help`, `-h`, `--help`, `-v`, `--version`)
 #     always pass through.
 #   - Any other unattended invocation MUST pass an explicit `--model`/`-m` below top tier
-#     (blocks `*carbon*`, `*ultra*`, `*opus*`, `*fable*`) and stay below Gemini's 90% weekly / 88% 5h floor.
+#     (blocks `*carbon*`, `*ultra*`, `*opus*`, `*fable*`). Legacy 90% weekly / 88% 5h quota floors
+#     were removed on 2026-12-22 to align with the 2026-12-16 100% Gemini spend-down policy.
 
 set -uo pipefail
 
@@ -151,33 +151,7 @@ EOF
     ;;
 esac
 
-# Enforce Gemini quota floors (90% weekly, 88% 5h session) when Agent Manager's usage cache is readable.
-USAGE_CACHE="${ARCHIVE_USAGE_CACHE:-$HOME/.local/state/agent-manager/usage-cache.json}"
-if [ -r "$USAGE_CACHE" ] && command -v python3 >/dev/null 2>&1; then
-  QUOTA_ERR="$(python3 - "$USAGE_CACHE" <<'PY'
-import json, sys
-try:
-    d = json.load(open(sys.argv[1]))
-    wins = d.get("gemini", {}).get("last_good", {}).get("windows", [])
-    for w in wins:
-        role = w.get("role")
-        used = w.get("used_percent")
-        if used is None:
-            continue
-        if role == "weekly" and float(used) >= 90.0:
-            print(f"Gemini weekly usage is {used}% (>= 90% floor)")
-            sys.exit(0)
-        if role == "session" and float(used) >= 88.0:
-            print(f"Gemini 5-hour session usage is {used}% (>= 88% floor)")
-            sys.exit(0)
-except Exception:
-    pass
-PY
-)"
-  if [ -n "$QUOTA_ERR" ]; then
-    echo "⛔ agy shim (ARCHIVE_UNATTENDED=1): refused — $QUOTA_ERR." >&2
-    exit 2
-  fi
-fi
+# Owner, 2026-12-16 & 2026-12-22: Gemini may be spent out to 100% of its weekly and 5-hour windows,
+# so no quota floor is enforced here (the explicit non-top-tier --model ceiling above remains active).
 
 exec "$REAL" "$@"

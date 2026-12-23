@@ -43,7 +43,7 @@ USAGE_CACHE = os.environ.get("ARCHIVE_USAGE_CACHE") or os.path.expanduser(
 )
 USAGE_KEYS = (("claude", "claude-oauth"), ("codex", "codex"), ("gemini", "gemini"))
 FINAL_DAY_SECONDS = 24 * 3600    # matches Agent Manager pool_final_hours (24)
-FINAL_DAY_MAX_USED = 98.0        # leave a 2-point margin below 100% stop
+FINAL_DAY_MAX_USED = 100.0       # spend out to 100% (owner, 2026-12-22)
 FINAL_DAY_MAX_AGE = 3600         # ignore readings older than 1 hour
 STANDING_ITEM = re.compile(r"\bstanding\b", re.I)                # repeated/standing items excluded from blocking 2.0 overflow
 COLAB_HINT = re.compile(r"\(cluster:\s*colab\)|\(lane:[^)]*\bcolab\b", re.I)

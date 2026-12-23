@@ -1055,7 +1055,7 @@ class FinalDayGateTests(Fixture):
                 {"role": "weekly", "resets_at": now + 30 * 3600, "used_percent": 40.0},
             ]}},
             "codex": {"last_good": {"read_at": now - 60, "windows": [
-                {"role": "weekly", "resets_at": now + 4 * 3600, "used_percent": 99.0},
+                {"role": "weekly", "resets_at": now + 4 * 3600, "used_percent": 100.0},
             ]}},
             "gemini": {"last_good": {"read_at": now - 7200, "windows": [
                 {"role": "weekly", "resets_at": now + 4 * 3600, "used_percent": 10.0},

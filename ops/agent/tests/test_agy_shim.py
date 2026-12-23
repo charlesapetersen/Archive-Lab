@@ -129,16 +129,16 @@ class TestAgyShim(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("REAL_AGY:-p audit --model gemini-4-hydrogen-low", r.stdout)
 
-    def test_unattended_refuses_when_weekly_or_session_quota_at_floor(self):
-        self._write_usage(weekly=90.0, session=20.0)
+    def test_unattended_allows_explicit_non_top_tier_model_up_to_100_percent_quota(self):
+        self._write_usage(weekly=95.0, session=20.0)
         r = self._run(["-p", "audit", "--model", "gemini-4-neon-medium"], unattended="1")
-        self.assertEqual(r.returncode, 2)
-        self.assertIn("weekly usage is 90.0%", r.stderr)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("REAL_AGY:-p audit --model gemini-4-neon-medium", r.stdout)
 
-        self._write_usage(weekly=20.0, session=88.5)
-        r2 = self._run(["-p", "audit", "--model", "gemini-4-neon-medium"], unattended="1")
-        self.assertEqual(r2.returncode, 2)
-        self.assertIn("5-hour session usage is 88.5%", r2.stderr)
+        self._write_usage(weekly=99.5, session=95.0)
+        r2 = self._run(["-p", "audit", "--model", "gemini-4-hydrogen-low"], unattended="1")
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        self.assertIn("REAL_AGY:-p audit --model gemini-4-hydrogen-low", r2.stdout)
 
     def test_unattended_tolerates_missing_usage_cache(self):
         r = self._run(["-p", "audit", "--model", "gemini-4-neon-medium"], unattended="1", cache=False)
