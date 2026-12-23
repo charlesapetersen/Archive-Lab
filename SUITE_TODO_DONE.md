@@ -25405,3 +25405,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-americas-oceania-l105 -->
 - 2026-12-23 — **W52.bench-expand-strata-asia-mena** (standing, stays open) audited all 13 reopened Pashto scan/sheet pairs and found at most five with a nonblank keyed entry for every released line crop. Recorded five source exclusions, including the reopened Azerbaijani edition, and a Tajik scan lead. No freeze or OCR. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-pashto-pair-audit.md).
   <!-- /W52.bench-expand-strata-asia-mena-pashto-audit -->
+
+- 2026-12-23 · W52.bench-lang-script-expand (standing slice): scored the mc75 PaddleOCR-VL-1.6 pack (219 pages; N108, N111, L76, L73, N106, N109); `$0`. No bench cache created beyond `/tmp` scratch; staged pack and results kept.
