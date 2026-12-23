@@ -64,6 +64,9 @@ class ScratchRepoTests(unittest.TestCase):
         (bench / "data").mkdir()
         (bench / "site").mkdir()
         (bench / "rebuild_generated.py").write_text((HERE / "rebuild_generated.py").read_text())
+        guard_dst = self.root / "ops" / "autonomous" / "private_val_guard.py"
+        guard_dst.parent.mkdir(parents=True)
+        guard_dst.write_text((HERE.parent / "ops" / "autonomous" / "private_val_guard.py").read_text())
         for path in rg.GENERATED_FILES:
             (self.root / path).write_text("old\n")
         (bench / "public" / "samples" / "L6.json").write_text("{}\n")

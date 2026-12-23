@@ -119,6 +119,15 @@ EOF
 case "${1:-}" in
   --commit-msg)
     [ -n "${2:-}" ] && [ -f "$2" ] || { echo "beta-freeze: --commit-msg needs the message file" >&2; exit 2; }
+    # W52.bench-index-private-val-guard: always check commit messages against the
+    # out-of-repo private validation denylist (even while beta freeze is inactive or merging).
+    script_dir="$(cd "$(dirname "$0")" && pwd)"
+    pv_guard="$script_dir/private_val_guard.py"
+    if [ ! -f "$pv_guard" ]; then
+      echo "private-val-guard: BLOCKED — missing $pv_guard" >&2
+      exit 1
+    fi
+    /usr/bin/python3 "$pv_guard" --commit-msg "$2" || exit 1
     [ "$ACTIVE" = 1 ] || exit 0
     gitdir="$(git rev-parse --git-dir)"
     [ -f "$gitdir/MERGE_HEAD" ] && exit 0          # a merge brings commits that were each checked

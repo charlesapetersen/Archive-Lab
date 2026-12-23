@@ -484,8 +484,24 @@ def plan_lock_context(lock_path):
         yield
 
 
+def _check_private_val_guard(text, surface="plan-edit text"):
+    """Fail-closed check of plan-edit text against the out-of-repo private validation denylist."""
+    guard_path = Path(HERE) / "private_val_guard.py"
+    if not guard_path.is_file():
+        raise ValueError(f"private-val-guard: BLOCKED — missing {guard_path}")
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import private_val_guard
+    try:
+        private_val_guard.check_text(text, surface=surface)
+    except private_val_guard.GuardError as exc:
+        raise ValueError(str(exc)) from exc
+
+
 def edit(plan, action, values):
     plan = plan.resolve()
+    if values:
+        _check_private_val_guard("\n".join(str(v) for v in values), surface="plan-edit args")
     with plan_lock_context(plan.with_name(plan.name + ".lock")):
         original = text = plan.read_text()
         if action in ("prioritize-processor", "check-processor-priority"):
@@ -854,6 +870,7 @@ def edit(plan, action, values):
             text = processor_priority(text)
         if text == original:
             return
+        _check_private_val_guard(text, surface="plan-edit output")
         fd, tmp = tempfile.mkstemp(prefix=plan.name + ".", dir=plan.parent)
         try:
             with os.fdopen(fd, "w") as out:

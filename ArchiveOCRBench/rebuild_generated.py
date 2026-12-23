@@ -311,6 +311,18 @@ def validate_staged_bench():
 
 
 def cmd_guard():
+    # W52.bench-index-private-val-guard: run unconditionally (no merge/rebase/revert exemption)
+    # against staged paths and blob contents before any other check.
+    top_res = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if top_res.returncode == 0:
+        priv_guard = Path(top_res.stdout.strip()) / "ops" / "autonomous" / "private_val_guard.py"
+        if not priv_guard.is_file():
+            sys.stderr.write(f"private-val-guard: BLOCKED — missing {priv_guard}\n")
+            return 1
+        pv_rc = subprocess.run([sys.executable, str(priv_guard), "--pre-commit"],
+                               env=dict(os.environ), check=False).returncode
+        if pv_rc != 0:
+            return 1
     gitdir = Path(subprocess.run(["git", "rev-parse", "--git-dir"], capture_output=True, text=True).stdout.strip())
     try:
         paths = staged_paths()
