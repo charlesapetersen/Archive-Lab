@@ -117,16 +117,16 @@ final class ImproveOCRController: ObservableObject {
         }
         root = prepared.root
         if root == nil { rootProblem = "these files are not inside one archive folder with a suite root marker" }
+        let specialists = ManagedOCRModel.offered().filter {
+            LocalModelRoute.manualSpecialists.contains($0.pick) && GatewayConfig.managed($0) != nil
+        }
         let model = ReOCRDialogModel(selectedPairs: selectedPairs, textPages: textPages, table: prepared.table, pairs: prepared.pairs,
                                      resources: prepared.resources, staysOnMac: prepared.switches.staysOnMac,
                                      trainingProtectedFiles: prepared.switches.trainingProtectedFiles,
                                      scanDetectors: prepared.switches.scanDetectors,
                                      placeHandFiles: prepared.switches.placeHandFiles,
                                      readerSettings: prepared.switches.readerSettings,
-                                     compactOCRInstalled: ManagedOCRModel.offered().contains(.miniCPMOCR)
-                                         && GatewayConfig.managed(.miniCPMOCR) != nil,
-                                     historicalOCRInstalled: ManagedOCRModel.offered().contains(.churro3B)
-                                         && GatewayConfig.managed(.churro3B) != nil)
+                                     installedSpecialists: Set(specialists))
         await model.loadFiles(files) { loadedFileCount = $0 }
         guard !Task.isCancelled else { return }
         self.model = model

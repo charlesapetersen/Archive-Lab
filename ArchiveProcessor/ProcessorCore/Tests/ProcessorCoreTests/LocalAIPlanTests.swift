@@ -38,6 +38,17 @@ final class LocalAIPlanTests: XCTestCase {
         XCTAssertFalse(LocalAIPlan.Model.churro.batchReader)
     }
 
+    func testIndicSpecialistUsesTheExactOptInBudget() {
+        let size = 1_930_277_314
+        let prices: [LocalAIPlan.Model: Int] = [.ememIndic: size]
+        XCTAssertEqual(LocalAIPlan(budgetBytes: size, enabled: [.reading], sizes: prices, installed: []).downloads, [])
+        XCTAssertEqual(LocalAIPlan(budgetBytes: size - 1, enabled: [.indicOCR], sizes: prices, installed: []).downloads, [])
+        let request = LocalAIPlan(budgetBytes: size, enabled: [.indicOCR], sizes: prices, installed: [])
+        XCTAssertEqual(request.downloads, [.ememIndic])
+        XCTAssertEqual(request.downloadBytes, size)
+        XCTAssertFalse(LocalAIPlan.Model.ememIndic.batchReader)
+    }
+
     typealias Model = LocalAIPlan.Model
     typealias Feature = LocalAIPlan.Capability
     private let sizes: [Model: Int] = [.qwen9: 6000, .qwenVL: 5800, .lightOn: 5200, .ovis: 1700,

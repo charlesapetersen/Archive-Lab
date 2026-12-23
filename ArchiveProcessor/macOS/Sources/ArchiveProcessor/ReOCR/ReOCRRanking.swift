@@ -93,7 +93,7 @@ struct ReOCRRanking: Sendable {
                      resources: SettingsResources, staysOnMac: Bool, noTraining: Bool = false, readingFallback: Bool = true,
                      current: PDFReaderProvenance? = nil, level: RouteTier = .current(),
                      builtInModels: [LLMModel] = OCRCascade.candidates + LLMModel.appleVisionModels,
-                     compactOCRInstalled: Bool = false, historicalOCRInstalled: Bool = false) -> ReOCRRanking {
+                     installedSpecialists: Set<ManagedOCRModel> = []) -> ReOCRRanking {
         let metric = metric(for: kind, table: table, readingFallback: readingFallback, builtInModels: builtInModels)
         var answers = SettingsAnswers()
         answers.pages = max(1, pages)
@@ -148,7 +148,7 @@ struct ReOCRRanking: Sendable {
                             readiness: blockers.first.map(Readiness.needsSetup) ?? .ready,
                             tie: .notMeasured, isCurrent: false))
         }
-        if compactOCRInstalled, kind == .printed || kind == .typewritten {
+        if installedSpecialists.contains(.miniCPMOCR), kind == .printed || kind == .typewritten {
             let model = ManagedOCRModel.miniCPMOCR
             lower.insert(model.benchmarkRouteID)
             rows.append(Row(id: model.benchmarkRouteID, name: model.pick.name + " (this Mac)", appRoute: nil,
@@ -158,7 +158,7 @@ struct ReOCRRanking: Sendable {
                             usdPer1000: 0, estimateUSD: 0, readiness: .ready, tie: .notMeasured, isCurrent: false,
                             managedOCR: model))
         }
-        if historicalOCRInstalled, [.printed, .typewritten, .handwritten, .forms].contains(kind) {
+        if installedSpecialists.contains(.churro3B), [.printed, .typewritten, .handwritten, .forms].contains(kind) {
             let model = ManagedOCRModel.churro3B
             lower.insert(model.benchmarkRouteID)
             let caveats = [
@@ -169,6 +169,15 @@ struct ReOCRRanking: Sendable {
                             provider: .openai, modelID: model.rawValue,
                             figure: nil, sample: nil,
                             caveats: caveats,
+                            usdPer1000: 0, estimateUSD: 0, readiness: .ready, tie: .notMeasured, isCurrent: false,
+                            managedOCR: model))
+        }
+        if installedSpecialists.contains(.ememIndic), kind == .printed {
+            let model = ManagedOCRModel.ememIndic
+            lower.insert(model.benchmarkRouteID)
+            rows.append(Row(id: model.benchmarkRouteID, name: model.pick.name + " (this Mac)", appRoute: nil,
+                            provider: .openai, modelID: model.rawValue, figure: nil, sample: nil,
+                            caveats: model.license.caveat.map { [$0] } ?? [],
                             usdPer1000: 0, estimateUSD: 0, readiness: .ready, tie: .notMeasured, isCurrent: false,
                             managedOCR: model))
         }

@@ -147,6 +147,14 @@ enum LocalModelRoute {
         systemOCRPrompt: "Transcribe the entirety of this historical document to XML format.",
         stripsChurroXML: true)
 
+    /// Measured on frozen Kannada and Gurmukhi-script print, with the publisher's literal OCR prompt.
+    static let ememIndic = Pick(
+        name: "emem Indic OCR", precision: "BF16", memoryGiB: 5.0, secondsPerPage: 11,
+        ids: [.mlxVLM: "ememdev/emem-indic-ocr-v1"], handwrittenNES: 0,
+        maxImageSide: 2048, literalOCRPrompt: "OCR:")
+
+    static let manualSpecialists = [miniCPMOCR, churro3B8, ememIndic]
+
     /// Apple Vision's NES on the same 16 handwritten pages (`apple-vision`'s `handwritten` figure, the same table): a
     /// local reader takes a free run's handwritten pages only when it reads them better than this.
     static let visionHandwrittenNES = 60.58
@@ -159,7 +167,7 @@ enum LocalModelRoute {
         let trimmed = modelID.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
         let lower = trimmed.lowercased()
-        let recognized = automaticPicks + [ovisOCR3, miniCPMOCR, churro3B8]
+        let recognized = automaticPicks + [ovisOCR3] + manualSpecialists
         if let exact = recognized.first(where: { $0.ids.values.contains { $0.lowercased() == lower } }) { return exact }
         if lower == "prithivmlmods/lightonocr-3-4b-mlx" || lower == "lightonocr-3-4b-mlx8" { return lightOnOCR3_4B8 }
         // mlx_vlm.server may serve a local snapshot path whose tail names the repo (or repo/8bit).

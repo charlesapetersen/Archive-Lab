@@ -49,6 +49,7 @@ extension LocalAIPlan.Model {
         case .ovis: .ovisOCR3
         case .miniCPM: .miniCPMOCR
         case .churro: .churro3B
+        case .ememIndic: .ememIndic
         default: nil
         }
     }
@@ -138,7 +139,7 @@ struct LocalAIInventory {
     static func enabled(omissions: String) -> Set<LocalAIPlan.Capability> {
         Set(LocalAIPlan.Capability.allCases).subtracting(
             omissions.split(separator: ",").compactMap { LocalAIPlan.Capability(rawValue: String($0)) })
-            .subtracting([.compactOCR, .historicalOCR])
+            .filter { $0.manualModel == nil }
     }
 
     /// Called synchronously after preflight and a successful save, on the main actor.

@@ -480,6 +480,12 @@ typewritten page in **Improve OCR**. Use it for pages with visible text. In the 
 tests it sometimes looped or returned stray characters. In Improve OCR, compare the reading
 before accepting it. [MiniCPM measurements](segbench-results/ocr-compact-minicpm-owners.md)
 
+The **emem Indic OCR** download is intended for Kannada and Gurmukhi-script print on 18 GiB+
+Apple silicon Macs. It takes 1.930277314 GB for the pinned Apache 2.0 files plus the shared runtime
+on the startup disk when needed. Add it in Setup or Settings and choose it in **Retry OCR** or
+for a printed page in **Improve OCR**. Edition overlap with training is unknown, and mixed
+Tamil–English or Odia pages can read poorly. [Indic measurements](segbench-results/emem-indic-managed-20261223.md)
+
 See [the Mac reading benchmark](segbench-results/ocr-mac-local.md), [the handwriting comparison](segbench-results/ocr-mac-local-hw.md)
 and [the same-page timing comparison](segbench-results/ocr-time-like-for-like.md) for the measurements.
 

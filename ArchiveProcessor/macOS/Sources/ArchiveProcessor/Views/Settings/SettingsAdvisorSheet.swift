@@ -34,8 +34,7 @@ struct SettingsAdvisorSheet: View {
     @State private var manuallySelectedReader = false
     @State private var weightBudget = 10.0
     @State private var modelOmissions = ""
-    @State private var compactOCR = false
-    @State private var historicalOCR = false
+    @State private var specialists: Set<LocalAIPlan.Capability> = []
     @State private var pendingNCDownloadFinish: PendingNCDownloadFinish?
 
     private struct PendingNCDownloadFinish {
@@ -164,18 +163,12 @@ struct SettingsAdvisorSheet: View {
     }
 
     private var modelCapabilities: Set<LocalAIPlan.Capability> {
-        var enabled = LocalAIInventory.enabled(omissions: modelOmissions)
-        if compactOCR { enabled.insert(.compactOCR) }
-        if historicalOCR { enabled.insert(.historicalOCR) }
-        return enabled
+        LocalAIInventory.enabled(omissions: modelOmissions).union(specialists)
     }
 
     private var downloadCapabilities: Set<LocalAIPlan.Capability> {
         if reader.choice == .fastFree {
-            var caps: Set<LocalAIPlan.Capability> = []
-            if compactOCR { caps.insert(.compactOCR) }
-            if historicalOCR { caps.insert(.historicalOCR) }
-            return caps
+            return specialists
         }
         return modelCapabilities
     }
@@ -287,8 +280,7 @@ struct SettingsAdvisorSheet: View {
                                                    configure: wizard.step == .connection, localOnly: localOnly,
                                                    weeklyPlanLimit: draft.answers.weeklyPlanLimit,
                                                    modelBudget: $weightBudget, modelOmissions: $modelOmissions,
-                                                   compactOCR: $compactOCR,
-                                                   historicalOCR: $historicalOCR,
+                                                   specialists: $specialists,
                                                    keys: inventory?.keys ?? [], refreshKeys: refreshKeys,
                                                    connectionEdited: { manuallySelectedReader = true }) { mode in
                                     manuallySelectedReader = true
@@ -468,7 +460,7 @@ struct SettingsAdvisorSheet: View {
         let review: LocalAIDownload? = if wizard.canFinish && wizard.advancedTab == nil {
             switch reader.choice {
             case .higherAccuracyMac: LocalAIDownload(plan: plan)
-            case .fastFree where compactOCR || historicalOCR:
+            case .fastFree where !specialists.isEmpty:
                 LocalAIDownload(plan: localAI.inventory.plan(budgetGB: weightBudget, enabled: downloadCapabilities))
             default: nil
             }

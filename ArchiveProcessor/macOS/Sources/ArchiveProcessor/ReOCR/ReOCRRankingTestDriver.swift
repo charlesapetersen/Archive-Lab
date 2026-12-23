@@ -106,7 +106,7 @@ enum ReOCRRankingTestDriver {
         check("1 Apple Vision is a typewritten row", typed.rows.contains { $0.id == "apple-vision" })
         let localResources = SettingsResources(macMemoryGB: 18)
         let readyCompact = ReOCRRanking.rank(kind: .typewritten, pages: 1, table: table, pairs: pairs,
-                                            resources: localResources, staysOnMac: true, compactOCRInstalled: true)
+                                            resources: localResources, staysOnMac: true, installedSpecialists: [.miniCPMOCR])
         let compact = readyCompact.rows.first { $0.managedOCR == .miniCPMOCR }
         check("1 a downloaded compact reader is a keyless manual choice",
               compact?.readiness == .ready && compact?.estimateUSD == 0
@@ -114,13 +114,21 @@ enum ReOCRRankingTestDriver {
         check("1 an absent compact reader is omitted", !typed.rows.contains { $0.managedOCR == .miniCPMOCR })
         let readyHistorical = ReOCRRanking.rank(kind: .handwritten, pages: 1, table: table, pairs: pairs,
                                                 resources: localResources, staysOnMac: true,
-                                                historicalOCRInstalled: true)
+                                                installedSpecialists: [.churro3B])
         let churro = readyHistorical.rows.first { $0.managedOCR == .churro3B }
         check("1 a downloaded CHURRO-3B specialist is a keyless manual choice with overlap caveat",
               churro?.readiness == .ready && churro?.estimateUSD == 0
               && churro?.caveats.contains(where: { $0.contains("CHURRO-DS") }) == true
               && readyHistorical.suggestedID != churro?.id)
         check("1 an absent CHURRO-3B specialist is omitted", !typed.rows.contains { $0.managedOCR == .churro3B })
+        let indic = ReOCRRanking.rank(kind: .printed, pages: 1, table: table, pairs: nil,
+                                     resources: SettingsResources(macMemoryGB: 18), staysOnMac: true,
+                                     installedSpecialists: [.ememIndic])
+        let indicRow = indic.rows.first { $0.managedOCR == .ememIndic }
+        check("1 installed emem Indic is deliberate and cost-free",
+              indicRow?.readiness == .ready && indicRow?.estimateUSD == 0 &&
+              indicRow?.caveats.contains(where: { $0.contains("Gurmukhi") }) == true &&
+              indic.suggestedID != indicRow?.id)
         let hand = rank(.handwritten)
         eq("1 handwriting ranks on the 16 hands", hand.metric.key, "hands16")
         check("1 handwriting leaves Apple Vision out (owner call 4)",

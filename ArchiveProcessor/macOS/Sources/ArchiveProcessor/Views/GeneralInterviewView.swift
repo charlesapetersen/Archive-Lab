@@ -515,8 +515,7 @@ struct SetupReaderChoices: View {
     let weeklyPlanLimit: Double?
     @Binding var modelBudget: Double
     @Binding var modelOmissions: String
-    @Binding var compactOCR: Bool
-    @Binding var historicalOCR: Bool
+    @Binding var specialists: Set<LocalAIPlan.Capability>
     let keys: [String]
     let refreshKeys: () -> Void
     var connectionEdited: () -> Void = {}
@@ -560,7 +559,7 @@ struct SetupReaderChoices: View {
                     .accessibilityIdentifier("ap.quickStart.localReader")
             }
             LocalAIPlanner(inWizard: true, budget: $modelBudget, omissions: $modelOmissions,
-                           compactOCR: $compactOCR, historicalOCR: $historicalOCR)
+                           specialists: $specialists)
         case .subscription:
             Picker("Subscription", selection: Binding<LocalAgentTool?>(get: {
                 reader.unsupportedSubscription ? nil : reader.tool
@@ -620,9 +619,9 @@ struct SetupReaderChoices: View {
         case .fastFree:
             Text("The built-in reader is ready to use.")
             let offered = ManagedOCRModel.offered()
-            if offered.contains(.miniCPMOCR) || offered.contains(.churro3B) {
+            if offered.contains(where: { LocalModelRoute.manualSpecialists.contains($0.pick) }) {
                 LocalAIPlanner(inWizard: true, compactOnly: true, budget: $modelBudget,
-                               omissions: $modelOmissions, compactOCR: $compactOCR, historicalOCR: $historicalOCR)
+                               omissions: $modelOmissions, specialists: $specialists)
             }
         case nil: EmptyView()
         }

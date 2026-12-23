@@ -1462,6 +1462,15 @@ final class ProcessorUITests: XCTestCase {
     }
 
     func testWizardCanAddAndCancelAnOptInCompactReaderWithAppleVision() {
+        verifyOptInReaderWithAppleVision(id: "compactOCR", model: "MiniCPM-OCR", shortID: "minicpm-ocr")
+    }
+
+    func testWizardCanAddAndCancelIndicOCRWithAppleVision() {
+        verifyOptInReaderWithAppleVision(id: "indicOCR", model: "emem Indic OCR", shortID: "emem-indic",
+                                         caveat: "Exact training overlap is unknown.")
+    }
+
+    private func verifyOptInReaderWithAppleVision(id: String, model: String, shortID: String, caveat: String? = nil) {
         relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestManagedOCR",
                          "-APUITestManagedDownloadDiskSpace"])
         app.showSetupRecommendations()
@@ -1470,13 +1479,18 @@ final class ProcessorUITests: XCTestCase {
         scrollUntilHittable(vision, in: app.sheets.firstMatch)
         vision.click()
         element("ap.advisor.next").click()
-        let compact = element("ap.models.compactOCR")
+        let compact = element("ap.models.\(id)")
         XCTAssertTrue(compact.waitForExistence(timeout: 5))
         XCTAssertEqual(checkboxValue(compact), 0)
         compact.click()
         XCTAssertTrue(element("ap.models.estimate").waitForExistence(timeout: 5))
         XCTAssertFalse(element("ap.ocr.modelProgress").exists)
-        attachScreenshot("processor-wizard-compact-ocr")
+        attachScreenshot("processor-wizard-\(shortID)")
+        if let caveat {
+            let disclosure = element("ap.models.\(id).caveat")
+            XCTAssertTrue(disclosure.waitForExistence(timeout: 5))
+            XCTAssertTrue(renderedText(of: disclosure).contains(caveat))
+        }
         element("ap.advisor.next").click()
         let finish = element("ap.features.save")
         XCTAssertTrue(finish.waitForExistence(timeout: 5))
@@ -1485,11 +1499,11 @@ final class ProcessorUITests: XCTestCase {
         XCTAssertTrue(finish.waitForNonExistence(timeout: 5))
         let progress = element("ap.ocr.modelProgress")
         XCTAssertTrue(progress.waitForExistence(timeout: 5))
-        XCTAssertTrue(renderedText(of: progress).contains("MiniCPM-OCR"))
+        XCTAssertTrue(renderedText(of: progress).contains(model))
         XCTAssertTrue(renderedText(of: element("ap.ocr.readerSummary")).contains("Apple Vision"))
         openSettings("Models")
         app.showIndividualModels()
-        let cancel = element("ap.managedOCR.cancel.minicpm-ocr")
+        let cancel = element("ap.managedOCR.cancel.\(shortID)")
         XCTAssertTrue(cancel.waitForExistence(timeout: 5))
         cancel.click()
         XCTAssertTrue(cancel.waitForNonExistence(timeout: 5))

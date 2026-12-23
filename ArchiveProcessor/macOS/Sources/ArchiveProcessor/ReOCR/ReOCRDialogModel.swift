@@ -44,8 +44,7 @@ final class ReOCRDialogModel {
     let pairs: OCRPairMatrix?
     let resources: SettingsResources
     let staysOnMac: Bool
-    private let compactOCRInstalled: Bool
-    private let historicalOCRInstalled: Bool
+    private let installedSpecialists: Set<ManagedOCRModel>
     /// Reader selection covers the whole dialog. Each file's requests use its own collection's switch.
     private let trainingProtectedFiles: Set<URL>
     private let selectedPairs: [URL: [Int]]
@@ -60,8 +59,7 @@ final class ReOCRDialogModel {
     init(selectedPairs: [URL: [Int]] = [:], textPages: [URL: [Int]] = [:], table: SettingsRouteTable, pairs: OCRPairMatrix?,
          resources: SettingsResources, staysOnMac: Bool, trainingProtectedFiles: Set<URL> = [],
          scanDetectors: [URL: NewspaperDetector] = [:], placeHandFiles: Set<URL> = [],
-         readerSettings: [URL: ReaderSettings] = [:], compactOCRInstalled: Bool = false,
-         historicalOCRInstalled: Bool = false) {
+         readerSettings: [URL: ReaderSettings] = [:], installedSpecialists: Set<ManagedOCRModel> = []) {
         self.selectedPairs = selectedPairs
         self.textPages = textPages
         self.table = table
@@ -72,8 +70,7 @@ final class ReOCRDialogModel {
         self.scanDetectors = scanDetectors
         self.placeHandFiles = placeHandFiles
         self.readerSettings = readerSettings
-        self.compactOCRInstalled = compactOCRInstalled
-        self.historicalOCRInstalled = historicalOCRInstalled
+        self.installedSpecialists = installedSpecialists
     }
 
     func loadFiles(_ urls: [URL], progress: (Int) -> Void = { _ in }) async {
@@ -171,8 +168,7 @@ final class ReOCRDialogModel {
         }
         return ReOCRRanking.rank(kind: kind, pages: count, table: table, pairs: pairs, resources: resources,
                                  staysOnMac: staysOnMac, noTraining: !trainingProtectedFiles.isEmpty, current: current,
-                                 compactOCRInstalled: compactOCRInstalled,
-                                 historicalOCRInstalled: historicalOCRInstalled)
+                                 installedSpecialists: installedSpecialists)
     }
 
     // MARK: Choice and estimate

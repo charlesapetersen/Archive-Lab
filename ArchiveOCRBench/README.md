@@ -97,6 +97,10 @@ It is kept current: a change that commits a measured OCR or segmentation result 
 commit (owner, 2026-10-15; the rule is in the root [`CLAUDE.md`](../CLAUDE.md)). Presentation ideas not yet
 built are in [`POTENTIAL_FEATURES.md`](POTENTIAL_FEATURES.md).
 
+The [emem Indic OCR measurements](../ArchiveProcessor/segbench-results/emem-indic-managed-20261223.md)
+support the Script-Specialist Readers appendix card. It reports the frozen print strata and the small
+Mac deployment check together, with edition-level overlap still unknown.
+
 The typed placement table compares ways of retaining words missed by the Apple Vision layer. It reports
 PDFKit line selection, page 1 Find recall, and recall with the highlight at the word, on the same cached
 pages and readings. [Measurement card](../ArchiveProcessor/segbench-results/place-print-vision-hybrid.md).

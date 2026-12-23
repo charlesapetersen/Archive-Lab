@@ -562,7 +562,7 @@ enum ManagedLocalOCRContract {
         defer { s.stopAll() }
         let checksCompactUpgrade = m == .miniCPMOCR
             && ProcessInfo.processInfo.environment["LOCALMODELS_COMPACT_COMPATIBILITY"] == "1"
-        s.useOfflineWeightFixture = m == .miniCPMOCR && store != nil
+        s.useOfflineWeightFixture = !m.model.files.isEmpty && store != nil && m.model.quantizeBits == nil
         if checksCompactUpgrade {
             do {
                 try await s.install(ManagedOCRModel.qwen3VL8B.model) { _ in }
@@ -660,7 +660,9 @@ enum ManagedLocalOCRContract {
         }
         check("managed OCR proof: the worker peaks under the 10 GB ceiling", s.lastPeakBytes > 0
               && gb < LocalModelSupervisor.memoryCeilingGB, String(format: "%.2f GB", gb))
-        if m == .miniCPMOCR { out += await compactManagedSelection(root: root, page: page, gateway: config) }
+        if m == .miniCPMOCR || m == .ememIndic {
+            out += await compactManagedSelection(root: root, page: page, gateway: config, model: m)
+        }
         if checksCompactUpgrade {
             out += await compactRuntimeCompatibility(s, root: root, page: page)
             do {
@@ -681,9 +683,10 @@ enum ManagedLocalOCRContract {
     }
 
     /// Use the installed compact selection on a scratch Process Files batch and a replaceable PDF.
-    private static func compactManagedSelection(root: URL, page: URL, gateway: GatewayConfig) async -> [(String, Bool, String)] {
+    private static func compactManagedSelection(root: URL, page: URL, gateway: GatewayConfig,
+                                                model: ManagedOCRModel) async -> [(String, Bool, String)] {
         let choices = OCRRetryBackend.available(original: nil, staysOnMac: true, hasMonthlyLimit: false, managedRoot: root)
-        let model = ManagedOCRModel.miniCPMOCR
+        let kind: OCRPageKind = model == .ememIndic ? .printed : .typewritten
         guard let retry = choices.first(where: { $0.id == model.rawValue }), OCRRetryBackend.localRank(retry) == nil,
               let table = SettingsRouteTable.bundled else { return [("compact reader is available for manual retry", false, "")] }
         var checks: [(String, Bool, String)] = [("compact reader is available for manual retry", true, "")]
@@ -712,13 +715,13 @@ enum ManagedLocalOCRContract {
             _ = try await PDFGenerator.runWorker {
                 try PDFGenerator().generateOutput(imageURL: page, result: OCRResult(text: "FORMER TRANSCRIPTION", classification: nil,
                     errorMessage: nil, errorCode: nil), model: vision, outputURL: file, originalFileName: page.lastPathComponent,
-                    pageKind: .typewritten, textLayer: nil)
+                    pageKind: kind, textLayer: nil)
             }
             let original = try Data(contentsOf: file)
             let dialog = ReOCRDialogModel(table: table, pairs: nil, resources: SettingsResources(macMemoryGB: 18),
-                                          staysOnMac: true, compactOCRInstalled: true)
+                                          staysOnMac: true, installedSpecialists: [model])
             await dialog.loadFiles([file])
-            dialog.choose(model.benchmarkRouteID, for: .typewritten)
+            dialog.choose(model.benchmarkRouteID, for: kind)
             let job = ReOCRJob(writer: ReOCRFileWriter(versionsRoot: support.appending(path: "Versions")),
                                scratch: support.appending(path: "scratch"), support: support)
             let runs = await dialog.run(job: job, root: ReOCRJob.Root(guid: UUID(), url: output), model: vision) { row, settings in

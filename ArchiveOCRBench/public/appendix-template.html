@@ -375,6 +375,12 @@ footer a:hover, footer a:focus-visible, .methods-item > summary:hover { color: v
           <h4>Readers trained for particular scripts</h4><div id="specialists"></div><h4>Automatic language detection</h4><div id="language"></div>
         </details>
       </article>
+      <article class="card" id="emem-indic-offline">
+        <h3>emem Indic OCR on a Mac</h3>
+        <p>On 40 Kannada print pages and 40 Gurmukhi-script print pages, the Colab run reached 90.14% and 89.36% text similarity. The parent reader scored 83.80% and 86.79% on the same pages. The Kannada gain was +6.34 points (95% interval +2.38 to +12.28). The Gurmukhi difference was uncertain (−1.31 to +8.10). Exact training overlap is unknown.</p>
+        <p>Processor’s offline worker read two pages from each group at 80.29% to 93.75% similarity, in 7.45 to 10.92 seconds per page on an 18 GiB M3 Pro. Peak worker footprint was 3.35 GB. This small sample checks the local runtime. On the 36-page mixed Tamil–English Colab test, similarity fell to 33.09%, with five capped replies.</p>
+        <p class="note">The optional download uses 1.930 GB for the pinned files. Review the reading before using it. <a href="https://huggingface.co/ememdev/emem-indic-ocr-v1/tree/9d5592ce6e4abfd0537504f4caa942824fe08e3f">Model and Apache 2.0 terms</a></p>
+      </article>
       <article class="card" id="in-domain">
         <h3>Trained on similar material: worth trying</h3>
         <p class="note">These readers learned from pages like the ones described, so they may do well on yours. They are kept out of the rankings because some of our test pages may be among the pages they learned from. A percentage here comes only from separate pages the reader’s published training sources do not include. “Held up” means the reader scored at least 50% there and came within 5 points of the best other reader that runs on your own computer. Try five of your own pages first.</p>

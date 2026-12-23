@@ -205,7 +205,7 @@ enum PageKindRouting {
     }
 
     private static func offersPageKindChoice(_ pick: LocalModelRoute.Pick) -> Bool {
-        pick != LocalModelRoute.miniCPMOCR && pick != LocalModelRoute.churro3B8
+        !LocalModelRoute.manualSpecialists.contains(pick)
     }
 
     /// Test seam: the gateway a managed model reads through, in place of its install (headless tests download nothing).

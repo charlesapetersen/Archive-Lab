@@ -104,6 +104,13 @@ struct IndividualModelDownloads: View {
                     .font(.caption)
                 Link("MiniCPM-OCR license", destination: ManagedOCRModel.miniCPMTermsURL).font(.caption)
             }
+            if m == .ememIndic {
+                if let caveat = m.license.caveat {
+                    Text(caveat + " Choose this reader in Retry OCR or Improve OCR.")
+                        .font(.caption).fixedSize(horizontal: false, vertical: true)
+                }
+                Link("emem Indic model license and notice", destination: m.license.termsURL).font(.caption)
+            }
             if m == .churro3B {
                 Text("Historical print & manuscripts (non-commercial / research use only). Choose CHURRO-3B in Retry OCR or Improve OCR.")
                     .font(.caption)
@@ -137,7 +144,7 @@ struct IndividualModelDownloads: View {
         let score: Double? = switch model {
         case .ovisOCR3: 92.07
         case .miniCPMOCR: 90.50
-        case .churro3B: nil
+        case .churro3B, .ememIndic: nil
         default: SettingsRouteTable.bundled?.stage("reading")?.route(model.benchmarkRouteID)?.strict("overall")
         }
         return HStack(spacing: 16) {

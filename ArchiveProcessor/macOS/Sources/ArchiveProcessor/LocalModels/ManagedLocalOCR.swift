@@ -37,6 +37,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
     case ovisOCR3 = "ATH-MaaS/OvisOCR3"
     case miniCPMOCR = "nativ-community/MiniCPM-OCR-1.0-bf16"
     case churro3B = "stanford-oval/churro-3B"
+    case ememIndic = "ememdev/emem-indic-ocr-v1"
 
     var id: String { rawValue }
     var canBeDefaultReader: Bool { LocalModelRoute.automaticPicks.contains(pick) }
@@ -50,6 +51,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         case .ovisOCR3: "ovisocr3"
         case .miniCPMOCR: "minicpm-ocr"
         case .churro3B: "churro-3b"
+        case .ememIndic: "emem-indic"
         }
     }
 
@@ -64,6 +66,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         case .ovisOCR3: "ovisocr3-bf16"
         case .miniCPMOCR: "minicpm-ocr-1.0-mlx-bf16"
         case .churro3B: "churro-3b-mlx8"
+        case .ememIndic: "emem-indic-ocr-v1-mlx-bf16"
         }
     }
 
@@ -75,6 +78,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         case .ovisOCR3: LocalModelRoute.ovisOCR3
         case .miniCPMOCR: LocalModelRoute.miniCPMOCR
         case .churro3B: LocalModelRoute.churro3B8
+        case .ememIndic: LocalModelRoute.ememIndic
         }
     }
 
@@ -110,6 +114,11 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
                                        peakGB: pick.memoryGiB, downloadGB: 7.525292232,
                                        quantizeBits: 8, installedGB: 4.630904456, stagingGB: 12.2,
                                        files: Self.churro3BFiles)
+        case .ememIndic:
+            LocalModelSupervisor.Model(name: pick.name, repo: rawValue,
+                                       revision: "9d5592ce6e4abfd0537504f4caa942824fe08e3f",
+                                       peakGB: pick.memoryGiB, downloadGB: 1.930277314,
+                                       subpath: "merged", files: Self.ememIndicFiles)
         }
     }
 
@@ -150,6 +159,21 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
         "vocab.json": .init(bytes: 2_776_833, sha256: "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"),
     ]
 
+    /// The native MLX reader needs only these pinned data files from the upstream merged checkpoint.
+    private static let ememIndicFiles: [String: LocalModelSupervisor.PinnedFile] = [
+        "added_tokens.json": .init(bytes: 25_381, sha256: "f59f889088e0fe21c523e7cf121bb6dca3b0bb148cb7159fbb4572c74dfc5644"),
+        "chat_template.jinja": .init(bytes: 1_474, sha256: "2f27812dab7f333e471884e0c803d807f11953d5453140dfb1aaba234f872bc8"),
+        "config.json": .init(bytes: 2_059, sha256: "ce7f4565f8b1db78532ad5d1b9ebe55c2139d49bd4cb04778b580a08a598f171"),
+        "generation_config.json": .init(bytes: 133, sha256: "a6701d78ab3b4d972307cdec3b69d4c13f46e0d5140514f50ab7d84259324b94"),
+        "model.safetensors": .init(bytes: 1_917_255_968, sha256: "9bf4776a55b4f2d7fc2f5c1fd0721ad6c6101dc40c253dfdb21a06b8cfe3a0ad"),
+        "preprocessor_config.json": .init(bytes: 641, sha256: "111872ab1e8bb7fd040ac5087bfced7ab8f011f02139b088cba294964c3b1d0e"),
+        "processor_config.json": .init(bytes: 137, sha256: "1568858960a9760c54431dae693a6152e601ff55cdf6d2eab97a4a99958faea0"),
+        "special_tokens_map.json": .init(bytes: 1_151, sha256: "d3a125c03103deb2acaf7730791bdbbf196f620e5a2213b664511ff9b4b25bab"),
+        "tokenizer.json": .init(bytes: 11_189_060, sha256: "c8a215a59183d0d0781adc33bacd3ce6162716f7fd568fb30234a74d69803a7d"),
+        "tokenizer.model": .init(bytes: 1_614_363, sha256: "34ef7db83df785924fb83d7b887b6e822a031c56e15cff40aaf9b982988180df"),
+        "tokenizer_config.json": .init(bytes: 186_947, sha256: "1f979337347cc0cb72a6282d8a23ed183539aa81a87a906f022aee2bab83c7c5"),
+    ]
+
     static let miniCPMTermsURL = URL(string: "https://huggingface.co/openbmb/MiniCPM-OCR-1.0#license")!
     static let churro3BTermsURL = URL(string: "https://huggingface.co/stanford-oval/churro-3B/blob/ca2150ea465d5a3d67818c50e234b9422619c75d/LICENSE")!
 
@@ -162,6 +186,13 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
                 notice: "CHURRO-3B is licensed under the Qwen Research License for non-commercial and research use only. "
                     + "Weights download directly from stanford-oval/churro-3B on Hugging Face (7.53 GB) and convert on this Mac to 4.63 GB 8-bit MLX.",
                 caveat: "Trained on CHURRO-DS across many historical archives; strong scores on overlapping sources may reflect training exposure rather than verified out-of-distribution transfer. Best for historical print and manuscripts."
+            )
+        case .ememIndic:
+            ManagedModelLicense(
+                category: .apache2,
+                termsURL: URL(string: "https://huggingface.co/ememdev/emem-indic-ocr-v1/tree/9d5592ce6e4abfd0537504f4caa942824fe08e3f")!,
+                notice: "Apache 2.0 weights from Vortx AI Private Limited (emem.dev), derived from altslate Indic OCR and PaddleOCR-VL.",
+                caveat: "Try on Kannada and Gurmukhi-script print. Exact training overlap is unknown. Transfer to other collections is unverified. Tamil–English and Odia performed poorly."
             )
         case .miniCPMOCR:
             ManagedModelLicense(
@@ -217,7 +248,7 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
 #endif
         let suggested = LocalModelRoute.picks(memoryGB: memoryGB).compactMap { p in allCases.first { $0.pick == p } }
         var extras: [ManagedOCRModel] = []
-        if memoryGB >= 18 { extras.append(contentsOf: [.ovisOCR3, .miniCPMOCR]) }
+        if memoryGB >= 18 { extras.append(contentsOf: [.ovisOCR3, .miniCPMOCR, .ememIndic]) }
         if memoryGB >= 16 { extras.append(.churro3B) }
         return suggested + extras
     }

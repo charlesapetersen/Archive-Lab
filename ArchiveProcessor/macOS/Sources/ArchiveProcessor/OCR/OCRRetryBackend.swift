@@ -39,7 +39,7 @@ struct OCRRetryBackend: Identifiable, Sendable {
     ) -> [Self] {
         var choices = ManagedOCRModel.allCases.compactMap { model -> Self? in
             guard original?.gateway?.managedOCR != model,
-                  (model != .miniCPMOCR && model != .churro3B) || ManagedOCRModel.offered().contains(model),
+                  !LocalModelRoute.manualSpecialists.contains(model.pick) || ManagedOCRModel.offered().contains(model),
                   let gateway = GatewayConfig.managed(model, defaults, root: managedRoot) else { return nil }
             return Self(id: model.rawValue, name: model.model.name, group: .local,
                         provider: .anthropic, model: gateway.asLLMModel(), gateway: gateway)
@@ -125,12 +125,10 @@ struct OCRRetryBackend: Identifiable, Sendable {
     /// Rank automatic local retry options. Explicit-only choices stay available in the picker,
     /// whether app-managed or served through a custom local gateway.
     static func localRank(_ b: Self) -> Double? {
-        guard b.group == .local,
-              b.gateway?.managedOCR != .miniCPMOCR,
-              b.gateway?.managedOCR != .churro3B else { return nil }
+        guard b.group == .local else { return nil }
         if let id = b.gateway?.managedOCR?.rawValue ?? b.gateway?.modelID,
            let pick = LocalModelRoute.pick(forModelID: id) {
-            if pick == LocalModelRoute.miniCPMOCR || pick == LocalModelRoute.churro3B8 { return nil }
+            guard !LocalModelRoute.manualSpecialists.contains(pick) else { return nil }
             return 1000 + pick.handwrittenNES
         }
         if b.gateway?.managedModel == LocalModelSupervisor.gemma3_12b.repo { return 500 }

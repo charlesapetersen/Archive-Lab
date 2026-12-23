@@ -975,7 +975,7 @@ enum SettingsSheetTestDriver {
                                          estimates: bestLocal.map { [.higherAccuracyMac: $0] } ?? [:],
                                          selectedEstimate: bestLocal, configure: false, localOnly: true,
                                          weeklyPlanLimit: 15, modelBudget: .constant(10), modelOmissions: .constant(""),
-                                         compactOCR: .constant(false), historicalOCR: .constant(false), keys: [], refreshKeys: {}, select: { _ in })
+                                         specialists: .constant([]), keys: [], refreshKeys: {}, select: { _ in })
         check("7 the four reader choices and privacy note render", renderedInk(choices, saveAs: "wizard-readers") > 2_000)
         var planAnswers = paid.answers
         planAnswers.hours = 24

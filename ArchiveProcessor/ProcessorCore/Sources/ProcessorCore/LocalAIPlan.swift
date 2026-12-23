@@ -3,11 +3,20 @@
 /// software stays on the startup disk.
 public struct LocalAIPlan: Equatable, Sendable {
     public enum Capability: String, CaseIterable, Sendable {
-        case reading, newspapers, breaks, dates, labels, alternatives, compactOCR, historicalOCR
+        case reading, newspapers, breaks, dates, labels, alternatives, compactOCR, historicalOCR, indicOCR
+
+        public var manualModel: Model? {
+            switch self {
+            case .compactOCR: .miniCPM
+            case .historicalOCR: .churro
+            case .indicOCR: .ememIndic
+            default: nil
+            }
+        }
     }
 
     public enum Model: CaseIterable, Sendable {
-        case qwen9, qwenVL, lightOn, ovis, layout, segmenter, publication, gemma, miniCPM, churro
+        case qwen9, qwenVL, lightOn, ovis, layout, segmenter, publication, gemma, miniCPM, churro, ememIndic
 
         public var batchReader: Bool { self == .qwen9 || self == .qwenVL || self == .lightOn }
     }
@@ -59,8 +68,9 @@ public struct LocalAIPlan: Equatable, Sendable {
                 if include(reader) { break }
             }
         }
-        if enabled.contains(.compactOCR) { include(.miniCPM) }
-        if enabled.contains(.historicalOCR) { include(.churro) }
+        for capability in Capability.allCases where enabled.contains(capability) {
+            if let model = capability.manualModel { include(model) }
+        }
         if enabled.contains(.breaks) { include(.segmenter) }
         // The text pass decides its own document kind. It still supplies publication
         // dates when the image model is unavailable (ItemFieldPolicy.macFields).
