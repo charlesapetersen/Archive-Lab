@@ -18,15 +18,16 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 206,
-    "tier1_strata": 170,
-    "clusters_total": 729,
-    "pages_total": 6671,
+    "strata_total": 207,
+    "tier1_strata": 171,
+    "clusters_total": 730,
+    "pages_total": 6684,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
       "Dharug (Sydney language) with English|Latn",
-      "Fulfulde|Arab"
+      "Fulfulde|Arab",
+      "Lithuanian|Latn"
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 133,
@@ -35,18 +36,18 @@
       "5_pre_modern_paleography": 72,
       "6_underrepresented_languages_scripts": 352,
       "excluded_atlas_only": 103,
-      "unmapped_pending_audit": 10
+      "unmapped_pending_audit": 11
     },
     "by_eligibility_clusters": {
       "eligible": 614,
       "excluded": 103,
-      "pending": 12
+      "pending": 13
     },
     "by_convention_flags_status": {
-      "pending_audit": 729
+      "pending_audit": 730
     },
     "by_difficulty_rating": {
-      "pending": 729
+      "pending": 730
     }
   },
   "strata": {
@@ -1392,6 +1393,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N120:ajami-htr-bakandamiya"
+      ]
+    },
+    "N121": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N121:epaveldas-lki-milkus"
       ]
     },
     "N122": {
@@ -13131,6 +13141,38 @@
         "hau_Arab"
       ],
       "fineweb2_below_100m": true
+    },
+    "N121:epaveldas-lki-milkus": {
+      "source_cluster_id": "N121:epaveldas-lki-milkus",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Lithuanian|Latn."
+      },
+      "stratum": "N121",
+      "gt_tier": "Tier 1",
+      "page_count": 13,
+      "script_family": "Latn",
+      "lang_script_family": "lithuanian_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Lithuanian|Latn"
+      ]
     },
     "N122:atmo-jarring-prov24": {
       "source_cluster_id": "N122:atmo-jarring-prov24",
