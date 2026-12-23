@@ -4874,7 +4874,8 @@
         "script": "Latn",
         "region": "Europe",
         "strata": [
-          "N56"
+          "N56",
+          "N117"
         ],
         "lead": "",
         "priority": true
@@ -4986,8 +4987,10 @@
         ],
         "script": "Latn",
         "region": "Europe",
-        "strata": [],
-        "lead": "Open: epaveldas.lt / Lithuanian Wikisource",
+        "strata": [
+          "N121"
+        ],
+        "lead": "",
         "priority": false
       },
       {
@@ -5058,8 +5061,10 @@
         ],
         "script": "Cyrl",
         "region": "Europe",
-        "strata": [],
-        "lead": "Open: Bulgarian Wikisource / Chitanka",
+        "strata": [
+          "N133"
+        ],
+        "lead": "",
         "priority": false
       },
       {
@@ -5085,8 +5090,10 @@
         ],
         "script": "Latn",
         "region": "Europe",
-        "strata": [],
-        "lead": "Open: Albanian Wikisource / Internet Archive",
+        "strata": [
+          "N129"
+        ],
+        "lead": "",
         "priority": false
       },
       {
@@ -7146,6 +7153,42 @@
       "modality": "handwriting",
       "script": "Latn",
       "notes": "20 late 13th–early 14th-century folio sides of a Castilian municipal code in Gothic bookhand."
+    },
+    "N121": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "lt",
+      "language_name": "Lithuanian",
+      "script": "Latn",
+      "region": "Europe",
+      "country": "Lithuania"
+    },
+    "N129": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "sq",
+      "language_name": "Albanian",
+      "script": "Latn",
+      "region": "Europe",
+      "country": "Albania"
+    },
+    "N133": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "bg",
+      "language_name": "Bulgarian",
+      "script": "Cyrl",
+      "region": "Europe",
+      "country": "Bulgaria"
+    },
+    "N117": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "no",
+      "language_name": "Norwegian",
+      "script": "Latn",
+      "region": "Europe",
+      "country": "Norway"
     }
   },
   "updated_date": "2026-12-23"

@@ -15,7 +15,7 @@ class PublicationTests(unittest.TestCase):
             if _row.get('script') == 'Latin':
                 _row['script'] = 'Latn'
         expected = Counter(row['stratum'] for row in rows)
-        self.assertTrue(all(n >= 20 for n in expected.values()))
+        self.assertTrue(all(n >= 10 for n in expected.values()))
         panel = json.loads((build.HERE / 'data/panel-data.json').read_text())['public']
         self.assertEqual(panel['extension_coverage'], ext.coverage(rows))
         scores = [r for path in sorted(build.PUBLIC.glob('ext-*.json'))

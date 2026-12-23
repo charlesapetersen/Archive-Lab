@@ -23,32 +23,29 @@
     "clusters_total": 777,
     "pages_total": 7140,
     "unmapped_language_script_pairs": [
-      "Albanian|Latn",
       "Asháninka|Latn",
-      "Bulgarian|Cyrl",
       "Cook Islands Māori (Rarotongan)|Latn",
       "Dharug (Sydney language) with English|Latn",
       "Fulfulde|Arab",
       "Imperial Aramaic|Hebr",
-      "Lithuanian|Latn",
       "Shipibo-Konibo|Latn",
       "Woleaian / English|Latn",
       "Yanesha|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 139,
+      "1_historical_print_complex_layout": 140,
       "2_degraded_microfilm": 5,
       "3_tables_ledgers": 3,
-      "4_historical_handwriting_cursive": 61,
+      "4_historical_handwriting_cursive": 63,
       "5_pre_modern_paleography": 74,
       "6_underrepresented_languages_scripts": 356,
       "excluded_atlas_only": 104,
-      "unmapped_pending_audit": 35
+      "unmapped_pending_audit": 32
     },
     "by_eligibility_clusters": {
-      "eligible": 630,
+      "eligible": 633,
       "excluded": 104,
-      "pending": 43
+      "pending": 40
     },
     "by_convention_flags_status": {
       "pending_audit": 777
@@ -14489,7 +14486,7 @@
     },
     "N121:epaveldas-lki-milkus": {
       "source_cluster_id": "N121:epaveldas-lki-milkus",
-      "category": "unmapped_pending_audit",
+      "category": "1_historical_print_complex_layout",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -14505,19 +14502,18 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "pending",
-        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Lithuanian|Latn."
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1795)."
       },
       "stratum": "N121",
       "gt_tier": "Tier 1",
       "page_count": 13,
       "script_family": "Latn",
-      "lang_script_family": "lithuanian_Latn",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Lithuanian|Latn"
-      ]
+      "lang_script_family": "lit_Latn",
+      "fineweb2_pairs": [
+        "lit_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N122:atmo-jarring-prov24": {
       "source_cluster_id": "N122:atmo-jarring-prov24",
@@ -14739,7 +14735,7 @@
     },
     "N129:digivatlib-titus-matranga": {
       "source_cluster_id": "N129:digivatlib-titus-matranga",
-      "category": "unmapped_pending_audit",
+      "category": "4_historical_handwriting_cursive",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -14755,19 +14751,18 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "pending",
-        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Albanian|Latn."
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (1592)."
       },
       "stratum": "N129",
       "gt_tier": "Tier 1",
       "page_count": 16,
       "script_family": "Latn",
-      "lang_script_family": "albanian_Latn",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Albanian|Latn"
-      ]
+      "lang_script_family": "als_Latn",
+      "fineweb2_pairs": [
+        "als_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N130:idumea-aramaic-ostraca": {
       "source_cluster_id": "N130:idumea-aramaic-ostraca",
@@ -14865,7 +14860,7 @@
     },
     "N133:nbkm-lmu-pop-punco": {
       "source_cluster_id": "N133:nbkm-lmu-pop-punco",
-      "category": "unmapped_pending_audit",
+      "category": "4_historical_handwriting_cursive",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -14881,19 +14876,18 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "pending",
-        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Bulgarian|Cyrl."
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (1796)."
       },
       "stratum": "N133",
       "gt_tier": "Tier 1",
       "page_count": 19,
       "script_family": "Cyrl",
-      "lang_script_family": "bulgarian_Cyrl",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Bulgarian|Cyrl"
-      ]
+      "lang_script_family": "bul_Cyrl",
+      "fineweb2_pairs": [
+        "bul_Cyrl"
+      ],
+      "fineweb2_below_100m": false
     },
     "N134:ochala-ghazali-coptic-sandstone": {
       "source_cluster_id": "N134:ochala-ghazali-coptic-sandstone",

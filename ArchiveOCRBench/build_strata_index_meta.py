@@ -74,6 +74,7 @@ SCRIPT_ALIASES: dict[str, str] = {
 
 RAW_LANG_TO_FINEWEB2: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("Amharic", "Ethi"): [("amh", "Ethi")],
+    ("Albanian", "Latn"): [("als", "Latn")],
     ("Ancient Greek", "Grek"): [("grc", "Grek")],
     ("Arabic", "Arab"): [("arb", "Arab")],
     ("Arabic (Christian Arabic)", "Arab"): [("arb", "Arab")],
@@ -85,6 +86,7 @@ RAW_LANG_TO_FINEWEB2: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("Balinese", "Bali"): [("ban", "Bali")],
     ("Belarusian", "Cyrl"): [("bel", "Cyrl")],
     ("Bengali", "Beng"): [("ben", "Beng")],
+    ("Bulgarian", "Cyrl"): [("bul", "Cyrl")],
     ("Burmese", "Mymr"): [("mya", "Mymr")],
     ("Catalan", "Latn"): [("cat", "Latn")],
     ("Cherokee", "Cher"): [("chr", "Cher")],
@@ -134,6 +136,7 @@ RAW_LANG_TO_FINEWEB2: dict[tuple[str, str], list[tuple[str, str]]] = {
     ("Latin", "Latn"): [("lat", "Latn")],
     ("Latvian", "Latn"): [("lvs", "Latn")],
     ("Lenni Lenape (Delaware) / English", "Latn"): [("unm", "Latn"), ("eng", "Latn")],
+    ("Lithuanian", "Latn"): [("lit", "Latn")],
     ("Macedonian", "Cyrl"): [("mkd", "Cyrl")],
     ("Malagasy", "Latn"): [("plt", "Latn")],
     ("Malay (Jawi)", "Arab"): [("zsm", "Arab")],
