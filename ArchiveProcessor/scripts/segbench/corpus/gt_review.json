@@ -138,6 +138,7 @@
     "n129_sq_matranga.py": "77500e49822ee31b929eafd7d55c15c65ee159307c8121bac2e2c73d40e567ef",
     "n12_vietnamese_survey.py": "46dad04cac8c4484e6e701f460a2505f22cc796900a7deeb6ae3f4fc12cb010d",
     "n132_wolof_ajami_manafiu.py": "2bfaa1e4c1981299ec01224fb1b8d293dbabc66e32b8fb463613625527d3aa88",
+    "n133_bg_punco.py": "cb18c798265c4c6beb54ff14225c25f849a24b74542988cb18b414324d09cefa",
     "n14_ethiopic_manuscript.py": "2ff4b9410b3bd5d2e2796a0929fb55cb1dbe9f52a1793d7bd2de7789c8e76b53",
     "n15_hausa_ajami.py": "4890a434bfe0778d1e1c2eac02ac64874aaeaa86a2caa35e31faed2568d9b4a4",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
@@ -1507,6 +1508,14 @@
       "publisher": "Yousuf et al., Ajami Handwritten Text Recognition Dataset v2 (Zenodo 20392539, CC BY 4.0) — Manāfiʿu l-Muslim (Wolof Ajami medical/healing manual)",
       "review_evidence": "18 complete handwritten Wolof Ajami medical/healing manual pages (pp. 1-18; 260 lines, 13,407 chars, ~2690-2782 x 3766-3806 px, RGBA PNG, Arabic/Ajami script) of A Healing Manual for Muslims (Manāfiʿu l-Muslim), Touba / Senegal Murid tradition, extracted via HTTP Range from Wolof.zip (MD5 94bead235f1ebf305699e89e7c7b1697) in Zenodo 20392539 (CC BY 4.0). Page 19 (107-char abjad talismanic table) excluded. Original PNGs byte-for-byte, NFC-normalized diplomatic manual ALTO XML sorted by VPOS, preserving extended Wolof Ajami Unicode (U+0670, U+068E, U+06A1, U+06A2, U+06A7, U+06A9, U+087A, U+08AE, U+08BD, U+08C5, U+08CC, U+08F6, U+08F8, U+08FB, U+08FD). Zero markup chars ([]_?<>). Visual inspection confirmed p01 (title page), p02 (bismillah + catchword + numeral 2), and p18 (prose + 4x4 khatim magic square with margin notes, accurately transcribed row-by-row). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 42,120 held-out perceptual pairs, peak RSS 390.92 MB): 0 Wolof records, 0 metadata hits, 0/270 passage hits, 0/99,491 exact image SHA-256 hits, 0/153 intra-draw matches (0 borderline), 0 manifest duplicates, and 0/42,120 held-out perceptual matches (1 unrelated borderline: dev-00002-of-00003 row 1055 vs manafiu_p08, dhash=6, corr=0.0242); 318 text hits are false-positive substrings. Exclude Wolof/Ajami HTR models trained on Zenodo 20392539 or 15691686.",
       "sha256": "e12c27c77490c135e8ab5d53f2dbc330c059a88833a0983230be298854f96977",
+      "url_field": "reference_url"
+    },
+    "N133": {
+      "gt_origin": "external-human-verified",
+      "host": "www.punco.slavistik.lmu.de",
+      "publisher": "LMU München / UZH Institute of Slavic Studies (Šimko, Mihova, Winistörfer, Escher eds. 2021); facsimiles NBKM Sofia (digilib.nationallibrary.bg)",
+      "review_evidence": "19 spotless, undamaged, editorial-marker-free pages (14,957 chars) across 12 chapters (001, 003, 005–014) of the Pop Punčov Sbornik (1796), NBKM Ms. 693 (National Library 'St. St. Cyril and Methodius', Sofia), paired with the CC BY-SA 4.0 scholarly diplomatic original Cyrillic transcription (cyr=1; tooltip ext spans and word-boundary helper spans stripped; edition homoglyph Latin 'a' U+0061 on accented vowels mapped to Cyrillic 'а' U+0430 + NFC). Excluded chapter-opening '===' headpiece pages (SR000026, SR000036, SR000039, SR000047), pages with editorial lacunae/brackets or other Latin homoglyphs, and funnel-colophon page SR000034 (last 2 lines omitted from edition HTML line table). Visual spot-checks of SR000018, SR000034 (dropped), SR000036 (dropped), SR000048, SR000062, SR000080, and SR000115 verified upright legible 18th-c. Bulgarian Cyrillic manuscript handwriting and line-for-line alignment. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 44,460 held-out perceptual pairs, peak RSS 117.28 MB) found 737 Bulgarian records (all from separate 'impact' dataset), 0 metadata hits, 0 passage hits (486 anchors), 0 exact image-SHA hits, 0 intradraw (171 pairs), 0 manifest duplicates, and 0 held-out perceptual matches (123 word-bounded text_identifier_hits against generic terms).",
+      "sha256": "ced36f9f5474977247470d4d61e43c1d8a6c94882654093a1c90efe2ccd67dbf",
       "url_field": "reference_url"
     },
     "N134": {

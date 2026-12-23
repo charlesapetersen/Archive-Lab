@@ -18,13 +18,14 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 229,
-    "tier1_strata": 192,
-    "clusters_total": 776,
-    "pages_total": 7121,
+    "strata_total": 230,
+    "tier1_strata": 193,
+    "clusters_total": 777,
+    "pages_total": 7140,
     "unmapped_language_script_pairs": [
       "Albanian|Latn",
       "Asháninka|Latn",
+      "Bulgarian|Cyrl",
       "Cook Islands Māori (Rarotongan)|Latn",
       "Dharug (Sydney language) with English|Latn",
       "Fulfulde|Arab",
@@ -42,18 +43,18 @@
       "5_pre_modern_paleography": 74,
       "6_underrepresented_languages_scripts": 356,
       "excluded_atlas_only": 104,
-      "unmapped_pending_audit": 34
+      "unmapped_pending_audit": 35
     },
     "by_eligibility_clusters": {
       "eligible": 630,
       "excluded": 104,
-      "pending": 42
+      "pending": 43
     },
     "by_convention_flags_status": {
-      "pending_audit": 776
+      "pending_audit": 777
     },
     "by_difficulty_rating": {
-      "pending": 776
+      "pending": 777
     }
   },
   "strata": {
@@ -1630,6 +1631,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N132:ajami-htr-manafiu-l-muslim"
+      ]
+    },
+    "N133": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 19,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N133:nbkm-lmu-pop-punco"
       ]
     },
     "N134": {
@@ -14852,6 +14862,38 @@
         "wol_Arab"
       ],
       "fineweb2_below_100m": true
+    },
+    "N133:nbkm-lmu-pop-punco": {
+      "source_cluster_id": "N133:nbkm-lmu-pop-punco",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Bulgarian|Cyrl."
+      },
+      "stratum": "N133",
+      "gt_tier": "Tier 1",
+      "page_count": 19,
+      "script_family": "Cyrl",
+      "lang_script_family": "bulgarian_Cyrl",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Bulgarian|Cyrl"
+      ]
     },
     "N134:ochala-ghazali-coptic-sandstone": {
       "source_cluster_id": "N134:ochala-ghazali-coptic-sandstone",

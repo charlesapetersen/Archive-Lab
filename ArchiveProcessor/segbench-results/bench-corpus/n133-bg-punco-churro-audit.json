@@ -1,0 +1,152 @@
+{
+  "stratum": "N133",
+  "draw_sha256": "ced36f9f5474977247470d4d61e43c1d8a6c94882654093a1c90efe2ccd67dbf",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 486,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 123,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "icdar2017",
+      "icdar2017/012014"
+    ],
+    [
+      "dev-00000-of-00003",
+      "valais",
+      "valais/de_1870_AEV_3090_1870_Brig_Simplon_058"
+    ],
+    [
+      "test-00000-of-00003",
+      "icdar2017",
+      "icdar2017/012173"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662833"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662990"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662995"
+    ],
+    [
+      "train-00001-of-00101",
+      "impact",
+      "impact/00664144"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00665884"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00665939"
+    ],
+    [
+      "train-00003-of-00101",
+      "slovensky",
+      "slovensky/2386879_0002_70957745"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/klopstock_gelehrtenrepublik_1774_page_10"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_augsburg62_1871_page_5"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_augsburg80_1871_page_9"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz153ii_1848_page_3"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/nn_reichspost041b_1896_page_3"
+    ],
+    [
+      "train-00023-of-00101",
+      "fondue-art",
+      "fondue-art/german_1874_aarau_joyeux_1874_aarau_pdf_page_11"
+    ],
+    [
+      "train-00023-of-00101",
+      "fondue-art",
+      "fondue-art/german_1880_bern_berlincourt_1880_bern_pdf_page_21"
+    ],
+    [
+      "train-00023-of-00101",
+      "fondue-art",
+      "fondue-art/german_1884_basel_aebi_1884_basel_pdf_page_6"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0096"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0298"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 171,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 44460,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 117.28,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "bulgarian_language_records": 737,
+  "script_regex_records": 1207
+}
