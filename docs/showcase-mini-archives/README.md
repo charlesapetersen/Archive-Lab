@@ -62,5 +62,8 @@ show why a list of search hits needs checking against the printed page and its r
 The [Butler signature exercise](butler-signature-search.md) uses the Louisiana front
 pages to show how one misread letter can hide most of a general's orders from a search.
 
+The [Mercer enclosure exercise](mercer-enclosure-evidence.md) uses a handwritten letter
+and its enclosure to check two dates that the searchable text misreads.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
