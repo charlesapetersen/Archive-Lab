@@ -25607,3 +25607,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · W52.bench-lang-script-expand checkpoint · Verified and staged the
   89-page PaddleOCR pack for L115, N147, L121 and N152. Private Colab submission
   awaits explicit approval. The standing item remains open.
+- 2026-12-23 · W52.bench-expand-depth (standing slice) screened four Latin uncial witnesses, verified 113 archived Latin manuscript image–XML joins, and recorded a Beneventan library acquisition lead. Zero pages frozen. [Source screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-latin-manuscript-screen.md).
+  <!-- /W52.bench-expand-depth-20261223-latin-manuscript-screen -->
