@@ -10,8 +10,14 @@ ai_index_targets.json without modifying bench_coverage_plan.json.
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
 
 from build_strata_index_meta import (
     CATEGORY_PRECEDENCE,
@@ -19,15 +25,22 @@ from build_strata_index_meta import (
     COVERAGE_PLAN_PATH,
     DEFAULT_META_OUT,
     DEFAULT_TARGETS_OUT,
+    DIFFICULTY_ACCESSIBLE_FLOOR,
+    DIFFICULTY_CHALLENGING_FLOOR,
     FINEWEB2_PIN_PATH,
+    GT_REVIEW_PATH,
     MANIFEST_PATH,
     PANEL_DATA_PATH,
     VALID_ACQUISITION_MEDIA,
     VALID_CATEGORIES,
+    VALID_CONVENTION_FLAGS_STATUSES,
     VALID_DEGRADATION_RATINGS,
+    VALID_DIFFICULTY_RATINGS,
     VALID_ELIGIBILITY_STATUSES,
     VALID_EXPOSURE_STATUSES,
     build_all,
+    classify_category_and_eligibility,
+    gt_tier_from_origin,
 )
 
 REQUIRED_CLUSTER_FIELDS = (
@@ -48,9 +61,12 @@ class StrataIndexMetaTests(unittest.TestCase):
         cls.targets = json.loads(DEFAULT_TARGETS_OUT.read_text(encoding="utf-8"))
         cls.fw_pin = json.loads(FINEWEB2_PIN_PATH.read_text(encoding="utf-8"))
         cls.panel_data = json.loads(PANEL_DATA_PATH.read_text(encoding="utf-8"))
+        cls.gt_review = json.loads(GT_REVIEW_PATH.read_text(encoding="utf-8"))
         cls.coverage_plan = json.loads(COVERAGE_PLAN_PATH.read_text(encoding="utf-8"))
 
-    def test_files_match_generator_output(self) -> None:
+    def test_files_match_generator_output_and_check_flag(self) -> None:
+        self.assertNotIn("generated_date", self.meta)
+        self.assertNotIn("generated_date", self.targets)
         expected_meta, expected_targets = build_all()
         self.assertEqual(
             self.meta["clusters"],
@@ -67,9 +83,16 @@ class StrataIndexMetaTests(unittest.TestCase):
             expected_targets["categories"],
             "ai_index_targets.json categories drifted; rerun ArchiveOCRBench/build_strata_index_meta.py",
         )
+        proc = subprocess.run(
+            [sys.executable, str(_HERE / "build_strata_index_meta.py"), "--check"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, f"--check failed: {proc.stdout}\n{proc.stderr}")
 
     def test_schema_and_seven_required_fields(self) -> None:
-        self.assertEqual(self.meta["schema_version"], 1)
+        self.assertEqual(self.meta["schema_version"], 2)
         self.assertEqual(self.meta["category_precedence"], CATEGORY_PRECEDENCE)
         clusters = self.meta["clusters"]
         self.assertGreater(len(clusters), 0)
@@ -81,16 +104,45 @@ class StrataIndexMetaTests(unittest.TestCase):
             self.assertIn(rec["category"], VALID_CATEGORIES, f"Invalid category in {cid}")
             self.assertIn(rec["acquisition_medium"], VALID_ACQUISITION_MEDIA, f"Invalid medium in {cid}")
             self.assertIn(rec["degradation_rating"], VALID_DEGRADATION_RATINGS, f"Invalid rating in {cid}")
+            self.assertIn(rec["difficulty_rating"], VALID_DIFFICULTY_RATINGS, f"Invalid difficulty in {cid}")
             self.assertIn(rec["exposure_status"], VALID_EXPOSURE_STATUSES, f"Invalid exposure in {cid}")
+            self.assertIn(rec["convention_flags_status"], VALID_CONVENTION_FLAGS_STATUSES, f"Invalid flags status in {cid}")
 
             flags = rec["convention_flags"]
             self.assertEqual(set(flags.keys()), set(CONVENTION_FLAG_KEYS), f"Bad flags in {cid}")
-            for fk, fv in flags.items():
-                self.assertIsInstance(fv, bool, f"{cid}.convention_flags.{fk} must be bool")
+            if rec["convention_flags_status"] == "verified":
+                for fk, fv in flags.items():
+                    self.assertIsInstance(fv, bool, f"{cid}.convention_flags.{fk} must be bool when verified")
+            else:
+                for fk, fv in flags.items():
+                    self.assertIsNone(fv, f"{cid}.convention_flags.{fk} must be null when pending_audit (no keyword guesses)")
 
             elig = rec["eligibility"]
             self.assertIn(elig["status"], VALID_ELIGIBILITY_STATUSES, f"Invalid eligibility in {cid}")
             self.assertTrue(elig.get("reason"), f"{cid}.eligibility.reason must be non-empty")
+
+    def test_gt_tiers_read_from_gt_review(self) -> None:
+        gt_strata = self.gt_review.get("strata", {})
+        for stratum, entry in self.meta["strata"].items():
+            expected_origin = gt_strata.get(stratum, {}).get("gt_origin")
+            expected_tier = gt_tier_from_origin(expected_origin)
+            self.assertEqual(entry["gt_tier"], expected_tier, f"gt_tier mismatch for {stratum}")
+        self.assertEqual(self.meta["strata"]["N119"]["gt_tier"], "Tier 2")
+
+    def test_unmapped_language_script_does_not_raise(self) -> None:
+        cat, elig, fw_keys, below_100m, unmapped = classify_category_and_eligibility(
+            "TEST_NEW",
+            "Tier 1",
+            "print",
+            "1750_1900",
+            [{"language": "UnseenLang", "script": "Zzzz", "kind": "Printed book", "era": "1820"}],
+            self.fw_pin["audited_pairs"],
+        )
+        self.assertEqual(cat, "unmapped_pending_audit")
+        self.assertEqual(elig["status"], "pending")
+        self.assertEqual(fw_keys, [])
+        self.assertFalse(below_100m)
+        self.assertEqual(unmapped, ["UnseenLang|Zzzz"])
 
     def test_complete_manifest_and_tier1_coverage(self) -> None:
         manifest_strata = set()
@@ -158,9 +210,27 @@ class StrataIndexMetaTests(unittest.TestCase):
             cat_clusters = [c for c in self.meta["clusters"].values() if c["category"] == cat]
             elig = [c for c in cat_clusters if c["eligibility"]["status"] == "eligible"]
             elig_10p = [c for c in elig if c["page_count"] >= st["pages_per_cluster"]]
+            cap = st["script_family_cap"]
+            by_script = st["eligible_10p_script_family_counts"]
+            expected_capped = sum(min(n, cap) for n in by_script.values())
             self.assertEqual(st["eligible_clusters_total"], len(elig), cat)
             self.assertEqual(st["eligible_clusters_10plus_pages"], len(elig_10p), cat)
-            self.assertEqual(st["shortfall_to_target"], max(0, st["target_clusters"] - len(elig_10p)), cat)
+            self.assertEqual(st["eligible_clusters_10plus_pages_capped_by_script"], expected_capped, cat)
+            self.assertEqual(st["shortfall_to_target"], max(0, st["target_clusters"] - expected_capped), cat)
+            self.assertEqual(st["difficulty_accessible_floor"], DIFFICULTY_ACCESSIBLE_FLOOR, cat)
+            self.assertEqual(st["difficulty_challenging_floor"], DIFFICULTY_CHALLENGING_FLOOR, cat)
+            self.assertEqual(
+                st["meets_difficulty_floors"],
+                (
+                    st["accessible_clusters_10plus_pages"] >= DIFFICULTY_ACCESSIBLE_FLOOR
+                    and st["challenging_clusters_10plus_pages"] >= DIFFICULTY_CHALLENGING_FLOOR
+                ),
+                cat,
+            )
+        self.assertIn("precedence_sensitivity", self.targets)
+        sens = self.targets["precedence_sensitivity"]["cat5_before_cat6"]
+        self.assertIn("5_pre_modern_paleography", sens)
+        self.assertIn("6_underrepresented_languages_scripts", sens)
 
 
 if __name__ == "__main__":

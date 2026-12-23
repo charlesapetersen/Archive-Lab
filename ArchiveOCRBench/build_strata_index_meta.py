@@ -16,7 +16,6 @@ import hashlib
 import json
 import re
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -24,6 +23,7 @@ from urllib.parse import urlparse
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "ArchiveProcessor/segbench-results/bench-corpus/manifest-ext-v1.jsonl"
 PANEL_DATA_PATH = REPO_ROOT / "ArchiveOCRBench/data/panel-data.json"
+GT_REVIEW_PATH = REPO_ROOT / "ArchiveProcessor/scripts/segbench/corpus/gt_review.json"
 COVERAGE_PLAN_PATH = REPO_ROOT / "ArchiveOCRBench/data/bench_coverage_plan.json"
 FINEWEB2_PIN_PATH = REPO_ROOT / "ArchiveOCRBench/data/fineweb2_counts_pinned.json"
 DEFAULT_META_OUT = REPO_ROOT / "ArchiveOCRBench/data/strata_index_meta.json"
@@ -38,11 +38,13 @@ CATEGORY_PRECEDENCE = [
     "1_historical_print_complex_layout",
 ]
 
-VALID_CATEGORIES = set(CATEGORY_PRECEDENCE) | {"excluded_atlas_only"}
+VALID_CATEGORIES = set(CATEGORY_PRECEDENCE) | {"excluded_atlas_only", "unmapped_pending_audit"}
 VALID_ACQUISITION_MEDIA = {"microfilm", "direct_scan", "photocopy", "carbon", "stencil_mimeo", "unknown"}
 VALID_DEGRADATION_RATINGS = {"<5%", "5-25%", ">25%", "pending"}
+VALID_DIFFICULTY_RATINGS = {"accessible", "challenging", "pending"}
 VALID_EXPOSURE_STATUSES = {"none_known", "related_edition", "suspected", "known_overlap"}
 VALID_ELIGIBILITY_STATUSES = {"pending", "eligible", "excluded"}
+VALID_CONVENTION_FLAGS_STATUSES = {"verified", "pending_audit"}
 CONVENTION_FLAG_KEYS = (
     "include_running_heads",
     "include_folios",
@@ -53,16 +55,21 @@ CONVENTION_FLAG_KEYS = (
     "include_deletions",
 )
 
-# Newly frozen strata present in manifest-ext-v1.jsonl before the next panel-data.json rebuild.
-# All 7 are Tier 1 (external-human-verified) with verified diplomatic/human transcriptions.
-NEWLY_FROZEN_TIER1_FALLBACK: dict[str, dict[str, Any]] = {
-    "L83": {"gt_tier": "Tier 1", "medium": "print", "era": "1500_1750"},
-    "L84": {"gt_tier": "Tier 1", "medium": "handwriting", "era": "1000_1500"},
-    "N115": {"gt_tier": "Tier 1", "medium": "handwriting", "era": "0_1000"},
-    "N116": {"gt_tier": "Tier 1", "medium": "handwriting", "era": "0_1000"},
-    "N117": {"gt_tier": "Tier 1", "medium": "handwriting", "era": "1000_1500"},
-    "N118": {"gt_tier": "Tier 1", "medium": "handwriting", "era": "1900_present"},
-    "N119": {"gt_tier": "Tier 1", "medium": "print", "era": "1900_present"},
+DIFFICULTY_ACCESSIBLE_FLOOR = 2
+DIFFICULTY_CHALLENGING_FLOOR = 3
+
+# Audited per-cluster (or per-stratum) overrides populated ONLY from verified human audits
+# (never from keyword heuristics). Missing entries stay null / pending_audit so downstream
+# prompt_contract.validate_convention_flags() cannot silently send guessed flags.
+AUDITED_CONVENTION_FLAGS: dict[str, dict[str, bool]] = {}
+AUDITED_ACQUISITION_MEDIA: dict[str, str] = {}
+AUDITED_DIFFICULTY_RATINGS: dict[str, str] = {}
+
+SCRIPT_ALIASES: dict[str, str] = {
+    "Latin": "Latn",
+    "Korean": "Hang",
+    "Kore": "Hang",
+    "Aran": "Arab",
 }
 
 RAW_LANG_TO_FINEWEB2: dict[tuple[str, str], list[tuple[str, str]]] = {
@@ -311,77 +318,100 @@ def assign_page_cluster_ids(stratum: str, rows: list[dict[str, Any]]) -> dict[st
     return out
 
 
-def infer_acquisition_medium(rows: list[dict[str, Any]]) -> str:
-    blob = " ".join(
-        str(r.get(k) or "") for r in rows[:3] for k in ("kind", "collection", "source", "convention")
-    ).lower()
-    if "microfilm" in blob:
-        return "microfilm"
-    if "mimeo" in blob or "stencil" in blob:
-        return "stencil_mimeo"
-    if "carbon" in blob:
-        return "carbon"
-    if "photocopy" in blob:
-        return "photocopy"
-    if any(tok in blob for tok in ("scan", "photograph", "facsimile", "folio", "pdf", "iiif", "ostracon", "papyrus")):
-        return "direct_scan"
+def resolve_acquisition_medium(cid: str, stratum: str, rows: list[dict[str, Any]]) -> str:
+    """Return acquisition_medium from verified overrides or explicit structured manifest fields only."""
+    for key in (cid, stratum):
+        if key in AUDITED_ACQUISITION_MEDIA:
+            val = AUDITED_ACQUISITION_MEDIA[key]
+            if val not in VALID_ACQUISITION_MEDIA:
+                raise ValueError(f"Invalid AUDITED_ACQUISITION_MEDIA value for {key}: {val!r}")
+            return val
+    for r in rows:
+        explicit = r.get("acquisition_medium")
+        if isinstance(explicit, str) and explicit.strip():
+            val = explicit.strip()
+            return val if val in VALID_ACQUISITION_MEDIA else "unknown"
     return "unknown"
 
 
-def parse_convention_flags(convention: str) -> dict[str, bool]:
-    low = (convention or "").lower()
+def resolve_convention_flags(cid: str, stratum: str) -> tuple[dict[str, bool | None], str]:
+    """Return verified boolean convention flags only; never silently guess from prose keywords."""
+    for key in (cid, stratum):
+        if key in AUDITED_CONVENTION_FLAGS:
+            raw = AUDITED_CONVENTION_FLAGS[key]
+            if set(raw.keys()) != set(CONVENTION_FLAG_KEYS) or any(type(v) is not bool for v in raw.values()):
+                raise ValueError(f"Invalid AUDITED_CONVENTION_FLAGS entry for {key}")
+            return dict(raw), "verified"
+    return {k: None for k in CONVENTION_FLAG_KEYS}, "pending_audit"
 
-    def _flag(patterns: tuple[str, ...], omit_patterns: tuple[str, ...], default: bool) -> bool:
-        if any(p in low for p in omit_patterns):
-            return False
-        if any(p in low for p in patterns):
-            return True
-        return default
 
-    include_running_heads = _flag(
-        ("include running head", "read published running head", "keep running head", "running heads in page order"),
-        ("omit running head", "exclude running head", "drop running head", "no running head", "without running head"),
-        default=False,
-    )
-    include_folios = _flag(
-        ("include folio", "include page number", "read published running heads and folios", "keep page number"),
-        ("omit running heads, folios", "omit folios", "omit page number", "exclude folios", "exclude page number"),
-        default=False,
-    )
-    include_marginalia = _flag(
-        ("include marginal", "keep marginal", "transcribe marginal"),
-        ("omit marginal", "exclude marginal", "drop marginal"),
-        default=False,
-    )
-    include_footnotes = _flag(
-        ("include footnote", "keep footnote", "transcribe footnote", "editorial footnotes"),
-        ("omit footnote", "exclude footnote", "drop footnote"),
-        default=False,
-    )
-    join_line_wrap_hyphens = _flag(
-        ("join line-wrap hyphen", "join hyphenated", "rejoin hyphen", "join end-of-line hyphen"),
-        ("preserve line-wrap hyphen", "keep hyphenation", "keep line-break hyphen", "do not join hyphen"),
-        default=True,
-    )
-    expand_abbreviations = _flag(
-        ("expand abbreviation", "abbreviations expanded"),
-        ("keep abbreviation", "preserve abbreviation", "do not expand"),
-        default=False,
-    )
-    include_deletions = _flag(
-        ("include deletion", "keep deletion", "crossed-out", "strikethrough"),
-        ("omit deletion", "exclude deletion", "drop deletion"),
-        default=False,
-    )
-    return {
-        "include_running_heads": include_running_heads,
-        "include_folios": include_folios,
-        "include_marginalia": include_marginalia,
-        "include_footnotes": include_footnotes,
-        "join_line_wrap_hyphens": join_line_wrap_hyphens,
-        "expand_abbreviations": expand_abbreviations,
-        "include_deletions": include_deletions,
-    }
+def resolve_difficulty_rating(cid: str, stratum: str) -> str:
+    """Return human-assigned observable rubric difficulty rating (never inferred from model scores)."""
+    for key in (cid, stratum):
+        if key in AUDITED_DIFFICULTY_RATINGS:
+            val = AUDITED_DIFFICULTY_RATINGS[key]
+            if val not in VALID_DIFFICULTY_RATINGS:
+                raise ValueError(f"Invalid AUDITED_DIFFICULTY_RATINGS value for {key}: {val!r}")
+            return val
+    return "pending"
+
+
+def derive_medium_and_era_from_manifest(rows: list[dict[str, Any]]) -> tuple[str, str]:
+    """Derive fallback (medium, era_bucket) from manifest rows when a stratum predates panel-data rebuild."""
+    modality = str(rows[0].get("modality") or "").strip().lower()
+    if modality in ("print", "handwriting", "typescript", "newspaper", "ledger_form"):
+        medium = modality
+    else:
+        kind_low = str(rows[0].get("kind") or "").lower()
+        if any(w in kind_low for w in ("handwrit", "manuscript", "cursive", "bookhand", "codex", "ostracon", "papyr")):
+            medium = "handwriting"
+        elif "typescript" in kind_low:
+            medium = "typescript"
+        elif "ledger" in kind_low or "table" in kind_low:
+            medium = "ledger_form"
+        else:
+            medium = "print"
+
+    era_bucket = str(rows[0].get("era_bucket") or "").strip()
+    if not era_bucket:
+        earliest = earliest_year_from_era(str(rows[0].get("era") or ""))
+        if earliest is not None:
+            if earliest < 0:
+                era_bucket = "pre0"
+            elif earliest < 1000:
+                era_bucket = "0_1000"
+            elif earliest < 1500:
+                era_bucket = "1000_1500"
+            elif earliest < 1750:
+                era_bucket = "1500_1750"
+            elif earliest < 1900:
+                era_bucket = "1750_1900"
+            else:
+                era_bucket = "1900_present"
+    return medium, era_bucket
+
+
+def gt_tier_from_origin(gt_origin: str | None) -> str:
+    if gt_origin == "external-human-verified":
+        return "Tier 1"
+    if gt_origin == "external-human-unreviewed":
+        return "Tier 2"
+    return "unrated"
+
+
+def primary_script_family(fw_pairs: list[str], rows: list[dict[str, Any]]) -> str:
+    if fw_pairs and "_" in fw_pairs[0]:
+        return fw_pairs[0].split("_", 1)[1]
+    raw_sc = str(rows[0].get("script") or "").strip() if rows else ""
+    raw_sc = raw_sc.split("+")[0].strip()
+    return SCRIPT_ALIASES.get(raw_sc, raw_sc or "unknown")
+
+
+def primary_lang_script_family(fw_pairs: list[str], rows: list[dict[str, Any]]) -> str:
+    if fw_pairs:
+        return fw_pairs[0]
+    raw_lang = slugify(str(rows[0].get("language") or "unknown"), max_len=24) if rows else "unknown"
+    return f"{raw_lang}_{primary_script_family(fw_pairs, rows)}"
 
 
 def infer_exposure_status(
@@ -420,6 +450,46 @@ def earliest_year_from_era(era_text: str) -> int | None:
     return None
 
 
+def resolve_fineweb2_pairs(
+    rows: list[dict[str, Any]],
+    fw_audited: dict[str, dict[str, Any]],
+) -> tuple[list[str], bool, list[str]]:
+    """Map manifest (language, script) pairs to FineWeb-2 keys without raising on new pairs."""
+    raw_pairs = sorted({(r.get("language") or "", r.get("script") or "") for r in rows})
+    fw_keys: list[str] = []
+    unmapped: list[str] = []
+    has_below_100m = False
+
+    iso_by_pair: dict[tuple[str, str], str] = {}
+    for r in rows:
+        iso_val = str(r.get("iso_639_3") or "").strip().lower()
+        if iso_val:
+            iso_by_pair.setdefault((r.get("language") or "", r.get("script") or ""), iso_val)
+
+    for raw_pair in raw_pairs:
+        mapped = RAW_LANG_TO_FINEWEB2.get(raw_pair)
+        if mapped is None:
+            iso_guess = iso_by_pair.get(raw_pair)
+            raw_sc = raw_pair[1].split("+")[0].strip() if raw_pair[1] else ""
+            sc_norm = SCRIPT_ALIASES.get(raw_sc, raw_sc)
+            candidate = f"{iso_guess}_{sc_norm}" if (iso_guess and sc_norm) else ""
+            if candidate and candidate in fw_audited:
+                mapped = [(iso_guess, sc_norm)]
+            else:
+                unmapped.append(f"{raw_pair[0]}|{raw_pair[1]}")
+                continue
+        for iso, sc in mapped:
+            key = f"{iso}_{sc}"
+            if key not in fw_keys:
+                fw_keys.append(key)
+            # Per plan §3.1: pairs absent from FineWeb-2 count as below 100M words.
+            entry = fw_audited.get(key)
+            if entry is None or entry.get("below_100m", True):
+                has_below_100m = True
+
+    return fw_keys, has_below_100m, unmapped
+
+
 def classify_category_and_eligibility(
     stratum: str,
     gt_tier: str,
@@ -427,20 +497,12 @@ def classify_category_and_eligibility(
     era_bucket: str,
     rows: list[dict[str, Any]],
     fw_audited: dict[str, dict[str, Any]],
-) -> tuple[str, dict[str, str], list[str], bool]:
-    """Assign category strictly by plan §3.1 deterministic precedence."""
+    *,
+    cat5_before_cat6: bool = False,
+) -> tuple[str, dict[str, str], list[str], bool, list[str]]:
+    """Assign category strictly by plan §3.1 deterministic precedence (never raises on new pairs)."""
     raw_pairs = sorted({(r.get("language") or "", r.get("script") or "") for r in rows})
-    fw_keys: list[str] = []
-    has_below_100m = False
-    for raw_pair in raw_pairs:
-        if raw_pair not in RAW_LANG_TO_FINEWEB2:
-            raise ValueError(f"Unmapped (language, script) pair in {stratum}: {raw_pair!r}")
-        for iso, sc in RAW_LANG_TO_FINEWEB2[raw_pair]:
-            key = f"{iso}_{sc}"
-            if key not in fw_keys:
-                fw_keys.append(key)
-            if fw_audited[key]["below_100m"]:
-                has_below_100m = True
+    fw_keys, has_below_100m, unmapped = resolve_fineweb2_pairs(rows, fw_audited)
 
     if gt_tier != "Tier 1":
         return (
@@ -448,6 +510,7 @@ def classify_category_and_eligibility(
             {"status": "excluded", "reason": f"Non-Tier-1 ({gt_tier or 'unrated'}); retained in Historian Atlas."},
             fw_keys,
             has_below_100m,
+            unmapped,
         )
 
     kind_blob = " ".join(str(r.get("kind") or "") for r in rows[:3]).lower()
@@ -462,30 +525,61 @@ def classify_category_and_eligibility(
             {"status": "pending", "reason": "Tables & Ledgers candidate pending Stage P3 scorer validation."},
             fw_keys,
             has_below_100m,
+            unmapped,
         )
 
-    # 6. Underrepresented Languages & Scripts (pinned FineWeb-2 <100M words)
-    if has_below_100m:
-        below_list = [k for k in fw_keys if fw_audited[k]["below_100m"]]
+    if unmapped and not has_below_100m:
         return (
-            "6_underrepresented_languages_scripts",
-            {"status": "eligible", "reason": f"FineWeb-2 <100M words ({', '.join(below_list)})."},
+            "unmapped_pending_audit",
+            {"status": "pending", "reason": f"Unmapped (language, script) pair(s) pending FineWeb-2 audit: {', '.join(unmapped)}."},
             fw_keys,
-            True,
+            False,
+            unmapped,
         )
 
-    # 5. Pre-Modern Paleography (pre-1500/1600 charters, medieval bookhands, codices, clean papyri)
     is_premodern_bucket = era_bucket in ("pre0", "0_1000", "1000_1500")
     is_premodern_text = (earliest is not None and earliest < 1500) or any(
         w in kind_blob for w in ("medieval", "papyr", "ostracon", "codex", "charter", "parchment", "14th-century")
     )
-    if is_premodern_bucket or (medium == "handwriting" and is_premodern_text):
-        return (
-            "5_pre_modern_paleography",
-            {"status": "eligible", "reason": f"Pre-modern paleography ({era_text or era_bucket})."},
-            fw_keys,
-            False,
-        )
+    is_premodern = is_premodern_bucket or (medium == "handwriting" and is_premodern_text)
+
+    if cat5_before_cat6:
+        if is_premodern:
+            return (
+                "5_pre_modern_paleography",
+                {"status": "eligible", "reason": f"Pre-modern paleography ({era_text or era_bucket})."},
+                fw_keys,
+                has_below_100m,
+                unmapped,
+            )
+        if has_below_100m:
+            below_list = [k for k in fw_keys if (fw_audited.get(k) is None or fw_audited[k].get("below_100m", True))]
+            return (
+                "6_underrepresented_languages_scripts",
+                {"status": "eligible", "reason": f"FineWeb-2 <100M words ({', '.join(below_list)})."},
+                fw_keys,
+                True,
+                unmapped,
+            )
+    else:
+        # Plan §3.1 default: 6. Underrepresented Languages & Scripts before 5. Pre-Modern Paleography
+        if has_below_100m:
+            below_list = [k for k in fw_keys if (fw_audited.get(k) is None or fw_audited[k].get("below_100m", True))]
+            return (
+                "6_underrepresented_languages_scripts",
+                {"status": "eligible", "reason": f"FineWeb-2 <100M words ({', '.join(below_list)})."},
+                fw_keys,
+                True,
+                unmapped,
+            )
+        if is_premodern:
+            return (
+                "5_pre_modern_paleography",
+                {"status": "eligible", "reason": f"Pre-modern paleography ({era_text or era_bucket})."},
+                fw_keys,
+                False,
+                unmapped,
+            )
 
     # 2. Degraded & Microfilm Sources (candidates flagged pending two-rater §3.3 audit)
     is_degraded_candidate = any(
@@ -497,6 +591,7 @@ def classify_category_and_eligibility(
             {"status": "pending", "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."},
             fw_keys,
             False,
+            unmapped,
         )
 
     # Clean typescript exclusion (§3.1)
@@ -506,6 +601,7 @@ def classify_category_and_eligibility(
             {"status": "excluded", "reason": "Clean typescript excluded from v1.0 index (retained in Historian Atlas)."},
             fw_keys,
             False,
+            unmapped,
         )
 
     # 4. Historical Handwriting & Cursive
@@ -515,6 +611,7 @@ def classify_category_and_eligibility(
             {"status": "eligible", "reason": f"Post-1500 historical handwriting/cursive ({era_text or era_bucket})."},
             fw_keys,
             False,
+            unmapped,
         )
 
     # Clean post-1850 single-column mainstream Latin print exclusion (§3.1)
@@ -544,6 +641,7 @@ def classify_category_and_eligibility(
             {"status": "excluded", "reason": f"Post-1850 mainstream Latin print ({earliest}); retained in Historian Atlas."},
             fw_keys,
             False,
+            unmapped,
         )
 
     # 1. Historical Print & Complex Layout
@@ -552,122 +650,36 @@ def classify_category_and_eligibility(
         {"status": "eligible", "reason": f"Historical print or complex layout ({era_text or era_bucket})."},
         fw_keys,
         False,
+        unmapped,
     )
 
 
-def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
-    panel_data = json.loads(PANEL_DATA_PATH.read_text(encoding="utf-8"))
-    fw_pin = json.loads(FINEWEB2_PIN_PATH.read_text(encoding="utf-8"))
-    fw_audited = fw_pin["audited_pairs"]
-
-    we_items = {item["id"]: item for item in panel_data["public"]["world_era"]["items"]}
-    churro_by_stratum = panel_data["public"].get("churro_overlap", {}).get("by_stratum", {}) or {}
-
-    by_stratum: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    with MANIFEST_PATH.open(encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            row = json.loads(line)
-            by_stratum[row["stratum"]].append(row)
-
-    clusters: dict[str, dict[str, Any]] = {}
-    strata_index: dict[str, dict[str, Any]] = {}
-
-    for stratum in sorted(by_stratum):
-        rows = by_stratum[stratum]
-        if stratum == "E4":
-            # E4 is split into E4a/E4b in world_era.items; both are Tier 1 print.
-            gt_tier = "Tier 1"
-            medium = "print"
-            era_bucket = "1900_present"
-        elif stratum in we_items:
-            info = we_items[stratum]
-            gt_tier = info.get("gt_tier") or "Tier 2"
-            medium = info.get("medium") or "print"
-            era_bucket = info.get("era") or ""
-        elif stratum in NEWLY_FROZEN_TIER1_FALLBACK:
-            fb = NEWLY_FROZEN_TIER1_FALLBACK[stratum]
-            gt_tier = fb["gt_tier"]
-            medium = fb["medium"]
-            era_bucket = fb["era"]
-        else:
-            gt_tier = "Tier 2"
-            medium = "print"
-            era_bucket = ""
-
-        page_to_cluster = assign_page_cluster_ids(stratum, rows)
-        grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        for r in rows:
-            grouped[page_to_cluster[r["page_id"]]].append(r)
-
-        cluster_ids = sorted(grouped)
-        strata_index[stratum] = {
-            "gt_tier": gt_tier,
-            "pages": len(rows),
-            "cluster_count": len(cluster_ids),
-            "source_cluster_ids": cluster_ids,
-        }
-
-        for cid in cluster_ids:
-            c_rows = grouped[cid]
-            category, eligibility, fw_keys, below_100m = classify_category_and_eligibility(
-                stratum, gt_tier, medium, era_bucket, c_rows, fw_audited
-            )
-            acq = infer_acquisition_medium(c_rows)
-            conv_flags = parse_convention_flags(c_rows[0].get("convention") or "")
-            exposure = infer_exposure_status(stratum, c_rows, churro_by_stratum)
-            clusters[cid] = {
-                "source_cluster_id": cid,
-                "category": category,
-                "acquisition_medium": acq,
-                "degradation_rating": "pending",
-                "convention_flags": conv_flags,
-                "exposure_status": exposure,
-                "eligibility": eligibility,
-                "stratum": stratum,
-                "gt_tier": gt_tier,
-                "page_count": len(c_rows),
-                "fineweb2_pairs": fw_keys,
-                "fineweb2_below_100m": below_100m,
-            }
-
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    meta_doc = {
-        "schema_version": 1,
-        "generated_date": now_iso,
-        "plan_authority": "execution-plans/archiveocr-index-v1-plan.md",
-        "fineweb2_pin": {
-            "dataset": fw_pin["dataset"],
-            "hf_revision": fw_pin["hf_revision"],
-            "source_csv_sha256": fw_pin["source_csv_sha256"],
-            "threshold_words": fw_pin["threshold_words"],
-            "english_override": fw_pin["english_override"],
-        },
-        "category_precedence": CATEGORY_PRECEDENCE,
-        "summary": {
-            "strata_total": len(strata_index),
-            "tier1_strata": sum(1 for v in strata_index.values() if v["gt_tier"] == "Tier 1"),
-            "clusters_total": len(clusters),
-            "pages_total": sum(v["pages"] for v in strata_index.values()),
-            "by_category_clusters": dict(sorted(Counter(c["category"] for c in clusters.values()).items())),
-            "by_eligibility_clusters": dict(sorted(Counter(c["eligibility"]["status"] for c in clusters.values()).items())),
-        },
-        "strata": strata_index,
-        "clusters": clusters,
-    }
-
-    # Additive shortfall view beside bench_coverage_plan.json (never mutates historian goals)
+def _summarize_category_targets(clusters: dict[str, dict[str, Any]]) -> dict[str, dict[str, Any]]:
     cat_stats: dict[str, dict[str, Any]] = {}
     for cat, spec in CATEGORY_TARGETS.items():
+        cap = spec["script_family_cap"]
         cat_clusters = [c for c in clusters.values() if c["category"] == cat]
         eligible = [c for c in cat_clusters if c["eligibility"]["status"] == "eligible"]
         pending = [c for c in cat_clusters if c["eligibility"]["status"] == "pending"]
         excluded = [c for c in cat_clusters if c["eligibility"]["status"] == "excluded"]
         eligible_10p = [c for c in eligible if c["page_count"] >= spec["pages_per_cluster"]]
         pending_10p = [c for c in pending if c["page_count"] >= spec["pages_per_cluster"]]
-        n_ready = len(eligible_10p)
+
+        by_script = Counter(c["script_family"] for c in eligible_10p)
+        by_lang_script = Counter(c["lang_script_family"] for c in eligible_10p)
+        n_raw = len(eligible_10p)
+        n_capped_script = sum(min(n, cap) for n in by_script.values())
+        n_capped_lang_script = sum(min(n, cap) for n in by_lang_script.values())
+
+        n_accessible = sum(1 for c in eligible_10p if c["difficulty_rating"] == "accessible")
+        n_challenging = sum(1 for c in eligible_10p if c["difficulty_rating"] == "challenging")
+        n_diff_pending = sum(1 for c in eligible_10p if c["difficulty_rating"] == "pending")
+        meets_diff_floors = (
+            n_accessible >= DIFFICULTY_ACCESSIBLE_FLOOR and n_challenging >= DIFFICULTY_CHALLENGING_FLOOR
+        )
+
+        # Enforce <=2-per-script-family cap for readiness & shortfalls.
+        n_ready = n_capped_script
         target = spec["target_clusters"]
         norm_min = spec["normal_minimum"]
         hard_floor = spec["hard_floor"]
@@ -691,9 +703,18 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
             "hard_floor": hard_floor,
             "pages_per_cluster": spec["pages_per_cluster"],
             "target_pages": target * spec["pages_per_cluster"],
-            "script_family_cap": spec["script_family_cap"],
+            "script_family_cap": cap,
             "eligible_clusters_total": len(eligible),
-            "eligible_clusters_10plus_pages": n_ready,
+            "eligible_clusters_10plus_pages": n_raw,
+            "eligible_clusters_10plus_pages_capped_by_script": n_capped_script,
+            "eligible_clusters_10plus_pages_capped_by_lang_script": n_capped_lang_script,
+            "eligible_10p_script_family_counts": dict(sorted(by_script.items())),
+            "difficulty_accessible_floor": DIFFICULTY_ACCESSIBLE_FLOOR,
+            "difficulty_challenging_floor": DIFFICULTY_CHALLENGING_FLOOR,
+            "accessible_clusters_10plus_pages": n_accessible,
+            "challenging_clusters_10plus_pages": n_challenging,
+            "difficulty_pending_clusters_10plus_pages": n_diff_pending,
+            "meets_difficulty_floors": meets_diff_floors,
             "pending_clusters_total": len(pending),
             "pending_clusters_10plus_pages": len(pending_10p),
             "excluded_clusters_total": len(excluded),
@@ -702,17 +723,156 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
             "shortfall_to_hard_floor": max(0, hard_floor - n_ready),
             "category_status": status,
         }
+    return cat_stats
+
+
+def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
+    panel_data = json.loads(PANEL_DATA_PATH.read_text(encoding="utf-8"))
+    gt_strata = json.loads(GT_REVIEW_PATH.read_text(encoding="utf-8")).get("strata", {})
+    fw_pin = json.loads(FINEWEB2_PIN_PATH.read_text(encoding="utf-8"))
+    fw_audited = fw_pin["audited_pairs"]
+
+    we_items = {item["id"]: item for item in panel_data["public"]["world_era"]["items"]}
+    churro_by_stratum = panel_data["public"].get("churro_overlap", {}).get("by_stratum", {}) or {}
+
+    by_stratum: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    with MANIFEST_PATH.open(encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            row = json.loads(line)
+            by_stratum[row["stratum"]].append(row)
+
+    clusters: dict[str, dict[str, Any]] = {}
+    alt_clusters_cat5_first: dict[str, dict[str, Any]] = {}
+    strata_index: dict[str, dict[str, Any]] = {}
+    all_unmapped: set[str] = set()
+
+    for stratum in sorted(by_stratum):
+        rows = by_stratum[stratum]
+        gt_origin = gt_strata.get(stratum, {}).get("gt_origin")
+        gt_tier = gt_tier_from_origin(gt_origin)
+
+        if stratum in we_items:
+            info = we_items[stratum]
+            medium = info.get("medium") or derive_medium_and_era_from_manifest(rows)[0]
+            era_bucket = info.get("era") or derive_medium_and_era_from_manifest(rows)[1]
+        else:
+            medium, era_bucket = derive_medium_and_era_from_manifest(rows)
+
+        page_to_cluster = assign_page_cluster_ids(stratum, rows)
+        grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for r in rows:
+            grouped[page_to_cluster[r["page_id"]]].append(r)
+
+        cluster_ids = sorted(grouped)
+        strata_index[stratum] = {
+            "gt_tier": gt_tier,
+            "gt_origin": gt_origin or "missing",
+            "pages": len(rows),
+            "cluster_count": len(cluster_ids),
+            "source_cluster_ids": cluster_ids,
+        }
+
+        for cid in cluster_ids:
+            c_rows = grouped[cid]
+            category, eligibility, fw_keys, below_100m, unmapped = classify_category_and_eligibility(
+                stratum, gt_tier, medium, era_bucket, c_rows, fw_audited, cat5_before_cat6=False
+            )
+            alt_cat, alt_elig, _, _, _ = classify_category_and_eligibility(
+                stratum, gt_tier, medium, era_bucket, c_rows, fw_audited, cat5_before_cat6=True
+            )
+            all_unmapped.update(unmapped)
+
+            acq = resolve_acquisition_medium(cid, stratum, c_rows)
+            conv_flags, conv_status = resolve_convention_flags(cid, stratum)
+            diff_rating = resolve_difficulty_rating(cid, stratum)
+            exposure = infer_exposure_status(stratum, c_rows, churro_by_stratum)
+            script_fam = primary_script_family(fw_keys, c_rows)
+            lang_script_fam = primary_lang_script_family(fw_keys, c_rows)
+
+            rec = {
+                "source_cluster_id": cid,
+                "category": category,
+                "acquisition_medium": acq,
+                "degradation_rating": "pending",
+                "difficulty_rating": diff_rating,
+                "convention_flags": conv_flags,
+                "convention_flags_status": conv_status,
+                "exposure_status": exposure,
+                "eligibility": eligibility,
+                "stratum": stratum,
+                "gt_tier": gt_tier,
+                "page_count": len(c_rows),
+                "script_family": script_fam,
+                "lang_script_family": lang_script_fam,
+                "fineweb2_pairs": fw_keys,
+                "fineweb2_below_100m": below_100m,
+            }
+            if unmapped:
+                rec["unmapped_language_scripts"] = unmapped
+            clusters[cid] = rec
+            alt_clusters_cat5_first[cid] = {
+                **rec,
+                "category": alt_cat,
+                "eligibility": alt_elig,
+            }
+
+    meta_doc = {
+        "schema_version": 2,
+        "plan_authority": "execution-plans/archiveocr-index-v1-plan.md",
+        "gt_tier_source": "ArchiveProcessor/scripts/segbench/corpus/gt_review.json",
+        "fineweb2_pin": {
+            "dataset": fw_pin["dataset"],
+            "hf_revision": fw_pin["hf_revision"],
+            "source_csv_sha256": fw_pin["source_csv_sha256"],
+            "threshold_words": fw_pin["threshold_words"],
+            "english_override": fw_pin["english_override"],
+        },
+        "category_precedence": CATEGORY_PRECEDENCE,
+        "summary": {
+            "strata_total": len(strata_index),
+            "tier1_strata": sum(1 for v in strata_index.values() if v["gt_tier"] == "Tier 1"),
+            "clusters_total": len(clusters),
+            "pages_total": sum(v["pages"] for v in strata_index.values()),
+            "unmapped_language_script_pairs": sorted(all_unmapped),
+            "by_category_clusters": dict(sorted(Counter(c["category"] for c in clusters.values()).items())),
+            "by_eligibility_clusters": dict(sorted(Counter(c["eligibility"]["status"] for c in clusters.values()).items())),
+            "by_convention_flags_status": dict(sorted(Counter(c["convention_flags_status"] for c in clusters.values()).items())),
+            "by_difficulty_rating": dict(sorted(Counter(c["difficulty_rating"] for c in clusters.values()).items())),
+        },
+        "strata": strata_index,
+        "clusters": clusters,
+    }
+
+    # Additive shortfall view beside bench_coverage_plan.json (never mutates historian goals)
+    cat_stats = _summarize_category_targets(clusters)
+    alt_stats = _summarize_category_targets(alt_clusters_cat5_first)
 
     targets_doc = {
-        "schema_version": 1,
-        "generated_date": now_iso,
+        "schema_version": 2,
         "plan_authority": "execution-plans/archiveocr-index-v1-plan.md",
         "companion_to": "ArchiveOCRBench/data/bench_coverage_plan.json",
         "historian_plan_modified": False,
         "tie_breaker_only": True,
         "fineweb2_pin": meta_doc["fineweb2_pin"],
-        "sampling_rule": "15 independent page-level source clusters x 10 pages per cluster (fixed seed); script/hand family cap <=2 clusters.",
+        "sampling_rule": "15 independent page-level source clusters x 10 pages per cluster (fixed seed); script family cap <=2 clusters; >=2 accessible and >=3 challenging clusters per category.",
         "categories": cat_stats,
+        "precedence_sensitivity": {
+            "note": "Read-only counterfactual comparing plan §3.1 default (Cat 6 before Cat 5) vs Cat 5 before Cat 6; does not alter category assignment.",
+            "active_order": "cat6_before_cat5",
+            "cat5_before_cat6": {
+                cat: {
+                    "eligible_clusters_10plus_pages": alt_stats[cat]["eligible_clusters_10plus_pages"],
+                    "eligible_clusters_10plus_pages_capped_by_script": alt_stats[cat]["eligible_clusters_10plus_pages_capped_by_script"],
+                    "eligible_clusters_10plus_pages_capped_by_lang_script": alt_stats[cat]["eligible_clusters_10plus_pages_capped_by_lang_script"],
+                    "eligible_10p_script_family_counts": alt_stats[cat]["eligible_10p_script_family_counts"],
+                    "category_status": alt_stats[cat]["category_status"],
+                }
+                for cat in ("5_pre_modern_paleography", "6_underrepresented_languages_scripts")
+            },
+        },
     }
     return meta_doc, targets_doc
 
@@ -743,12 +903,14 @@ def main() -> int:
     print(f"Wrote {args.meta_out} ({args.meta_out.stat().st_size} bytes)")
     print(f"Wrote {args.targets_out} ({args.targets_out.stat().st_size} bytes)")
     print("Summary:", json.dumps(meta_doc["summary"], indent=2))
-    print("\nAI Index Targets Shortfall View:")
+    print("\nAI Index Targets Shortfall View (capped by <=2 per script family):")
     for cat, st in targets_doc["categories"].items():
         print(
-            f"  {cat:38s}: elig10p={st['eligible_clusters_10plus_pages']:3d} "
+            f"  {cat:38s}: raw10p={st['eligible_clusters_10plus_pages']:2d} "
+            f"cap_sc={st['eligible_clusters_10plus_pages_capped_by_script']:2d} "
             f"pend10p={st['pending_clusters_10plus_pages']:2d} "
             f"shortfall_target={st['shortfall_to_target']:2d} "
+            f"diff_ok={st['meets_difficulty_floors']} "
             f"status={st['category_status']}"
         )
     return 0
