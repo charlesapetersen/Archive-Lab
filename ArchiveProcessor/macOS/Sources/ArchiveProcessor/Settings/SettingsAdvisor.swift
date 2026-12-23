@@ -235,6 +235,7 @@ enum SettingsAdvisor {
             let parts = appRoute.split(separator: "|", maxSplits: 1).map(String.init)
             guard parts.count == 2,
                   let provider = LLMProvider.allCases.first(where: { $0.rawValue.lowercased() == parts[0] }),
+                  provider != .appleVision,
                   provider.models.contains(where: { $0.id == parts[1] }) else { return }
             ReaderChoice.direct(provider, parts[1]).apply(d, store: models)
         case .readingByPlan(let model):

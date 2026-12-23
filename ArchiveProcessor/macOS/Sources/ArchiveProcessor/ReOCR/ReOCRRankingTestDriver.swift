@@ -310,6 +310,20 @@ enum ReOCRRankingTestDriver {
               onDevice.rows.filter(\.isCurrent).map(\.id) == (onDevice.rows.contains { $0.id == "apple-fm-27" } ? ["apple-fm-27"] : []),
               onDevice.rows.filter(\.isCurrent).map(\.id).joined(separator: ", "))
 
+        for model in ["Indra Tiny (printed Latin)", "indra-tiny"] {
+            let provenance = PDFReaderProvenance(provider: "Apple Vision", model: model, processingDate: "1 January 2026")
+            let advanced = rank(.printed, current: provenance, level: .advanced)
+            eq("S-405 \(model) marks only Indra Tiny in Advanced", advanced.rows.filter(\.isCurrent).map(\.id),
+               ["indra-tiny"])
+            let standard = rank(.printed, current: provenance)
+            eq("S-405 \(model) marks no row in Standard", standard.rows.filter(\.isCurrent).map(\.id), [])
+            eq("S-405 \(model) is named apart in Standard", standard.currentUnmatched, "Apple Vision · \(model)")
+        }
+        let advancedVision = rank(.printed, current: PDFReaderProvenance(provider: "Apple Vision", model: "Apple Vision",
+                                                                         processingDate: "1 January 2026"), level: .advanced)
+        eq("S-405 Vision cannot mark Indra Tiny in Advanced", advancedVision.rows.filter(\.isCurrent).map(\.id),
+           ["apple-vision"])
+
         // 6. Grouping.
         let pages = [
             ReOCRPageChoice(fileID: "f1", pairIndex: 0, kind: .handwritten, origin: .header),

@@ -711,6 +711,29 @@ enum SettingsSheetTestDriver {
             check("3c Vision chosen while the on-device model reads: switches back to Vision",
                   r.apply == .appleVision(modelID: "macos-vision"), String(describing: r.apply))
         }
+        let indraID = IndraTinyClient.modelID
+        let chooseIndra = layer(.general, [(.staysOnMac, .bool(true)),
+                                          (SettingsSheetModel.overrideKey("reading"), .string(indraID))])
+        let indraCard = card(sheet("indra-tiny-chosen", general: chooseIndra), "reading")
+        let indraSuite = ThrowawayDefaults.name("settings-advisor-indra")
+        if let d = UserDefaults(suiteName: indraSuite), let apply = indraCard?.apply {
+            defer { ThrowawayDefaults.discard(indraSuite) }
+            d.set(LLMProvider.gemini.rawValue, forKey: DefaultsKeys.selectedProvider)
+            d.set(true, forKey: DefaultsKeys.batchMode)
+            SettingsAdvisor.applyRun(apply, defaults: d)
+            check("S-403 Advisor applies Indra Tiny as the keyless Process Files reader",
+                  apply == .appleVision(modelID: indraID) && ReaderChoice.current(d) == .indraTiny
+                    && !d.bool(forKey: DefaultsKeys.batchMode)
+                    && d.string(forKey: DefaultsKeys.selectedProvider) == LLMProvider.gemini.rawValue,
+                  "Apply: \(apply), reader: \(ReaderChoice.current(d))")
+            ReaderChoice.appleVision.apply(d)
+            SettingsAdvisor.applyRun(.reading(appRoute: "apple vision|indra-tiny"), defaults: d)
+            check("S-403 the direct-provider Apply path rejects built-in readers",
+                  ReaderChoice.current(d) == .appleVision
+                    && d.string(forKey: DefaultsKeys.selectedProvider) == LLMProvider.gemini.rawValue)
+        } else {
+            check("S-403 Indra Tiny can be applied from the reading card", false, "\(indraCard?.runsNow ?? "nil")")
+        }
         let chooseQwen = layer(.general, [(.keys, .strings(["openrouter"])), (.staysOnMac, .bool(false)),
                                           (SettingsSheetModel.overrideKey("reading"), .string("qwen3-vl-8b"))])
         if let r = card(sheet("qwen3-vl-8b-chosen", general: chooseQwen), "reading") {

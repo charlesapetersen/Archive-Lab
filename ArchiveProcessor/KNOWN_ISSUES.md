@@ -2,6 +2,16 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-23) — Indra Tiny selection, retries and OCR history
+
+- Applying Indra Tiny in the Settings Advisor selects the built-in reader and lets Process Files start
+  with local settings and no API key. The Advisor shows a setup reason if its bundled models cannot load.
+  (accepted: fixed by W49.proc-s403-verify)
+- OCR Failures offers Indra Tiny as a manual retry. Automatic retries and local fallbacks reserve the
+  built-in fallback slot for Apple Vision. (accepted: fixed by W49.proc-s403-verify)
+- Improve OCR identifies the PDF's original reader by its model name or ID. An Indra Tiny reading is
+  named separately when its row is hidden in Standard. (accepted: fixed by W49.proc-s403-verify)
+
 ## FIXED (2026-12-22) — Cancelling an optional compact reader download
 
 - Settings offers Remove when a MiniCPM download stops during software setup, including before

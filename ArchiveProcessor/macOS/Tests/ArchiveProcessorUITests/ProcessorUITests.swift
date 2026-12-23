@@ -715,6 +715,45 @@ final class ProcessorUITests: XCTestCase {
         element("ap.advisor.cancel").click()
     }
 
+    func testAdvisorAppliesIndraTinyAsKeylessProcessFilesReader() throws {
+        relaunch(extra: ["-APUITestSyntheticMultiPagePDF", "-preOCRedInput", "NO", "-visionUseLLMJudgment", "NO"])
+        openSettings("Processing")
+        let settings = app.settingsWindow
+        chooseBackend("Apple Vision (on this Mac)", in: settings)
+
+        let advisor = element("ap.settings.compareRoutes")
+        XCTAssertTrue(advisor.waitForExistence(timeout: 5))
+        scrollUntilHittable(advisor, in: settings)
+        advisor.click()
+        app.openAdvancedAdvisor()
+
+        let chooseReader = element("ap.advisor.override.reading")
+        XCTAssertTrue(chooseReader.waitForExistence(timeout: 5))
+        revealWizardControl(chooseReader, in: app.sheets.firstMatch.scrollViews.firstMatch)
+        chooseReader.click()
+        let indra = app.menuItems.matching(NSPredicate(format: "title BEGINSWITH %@", "Indra Tiny")).firstMatch
+        XCTAssertTrue(indra.waitForExistence(timeout: 5))
+        XCTAssertTrue(indra.isEnabled, indra.label)
+        indra.click()
+
+        let apply = element("ap.advisor.apply")
+        XCTAssertTrue(apply.isEnabled)
+        apply.click()
+        XCTAssertTrue(apply.waitForNonExistence(timeout: 10))
+
+        let localReader = element("ap.settings.indraTinyHome")
+        XCTAssertTrue(localReader.waitForExistence(timeout: 5), "Processing Settings shows Indra Tiny as the active reader")
+        scrollUntilHittable(localReader, in: settings)
+        attachScreenshot("processor-advisor-indra-tiny-reader", screenshot: settings.screenshot())
+        app.typeKey("w", modifierFlags: .command)
+        XCTAssertTrue(settings.waitForNonExistence(timeout: 5))
+
+        let start = element("ap.ocr.start")
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        XCTAssertTrue(waitUntil { start.isEnabled }, renderedText(of: element("ap.ocr.startBlockedReason")))
+        attachScreenshot("processor-advisor-indra-tiny-start")
+    }
+
     private func waitUntil(_ timeout: TimeInterval = 5, _ condition: () -> Bool) -> Bool {
         let end = Date().addingTimeInterval(timeout)
         while Date() < end {

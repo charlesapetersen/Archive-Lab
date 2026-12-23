@@ -4776,9 +4776,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsSheetModel.swift` `card` (`L694-716`); `Settings/SettingsAdvisor.swift` `applyRun` (`L227-240`); `Views/Settings/SettingsReaderPicker.swift` `ReaderChoice.current` / `apply` (`L59-60`, `L147-156`); `Views/OCRView.swift` `runNeedsAPIKey` / `apiKeyAccount` (`L434-446`). Introduced by `c94f83f51` and exposed live by `1716decdb`.
 - **Would confirm it:** in `SettingsSheetTestDriver` or a unit test, build the reading card for `"indra-tiny"` (with experimental/lower-scoring routes enabled) and apply it via `SettingsAdvisor.applyRun`; on unpatched code, `card.apply` is `.reading(appRoute: "apple vision|indra-tiny")`, `defaults.bool(forKey: DefaultsKeys.useAppleVision)` becomes `false`, and `defaults.string(forKey: DefaultsKeys.selectedProvider)` becomes `"Apple Vision"`.
 - **Would clear it:** emit `.appleVision(modelID: IndraTinyClient.modelID)` (gated on `IndraTinyClient.unavailableReason`) in `SettingsSheetModel.card` for `r.id == IndraTinyClient.modelID`, and guard `SettingsAdvisor.applyRun`'s `case .reading` against `provider == .appleVision` so `"apple vision|..."` routes never call `ReaderChoice.direct(.appleVision, ...)`; verify in-app/VM that applying Indra Tiny from Settings Advisor activates `ReaderChoice.indraTiny` cleanly in both Settings and Process Files.
-- **Status:** Open · queued `W49.proc-s403-verify`.
+- **Status:** Fixed · W49.proc-s403-verify.
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
+  - 2026-12-22 W49.proc-s403-verify (Codex gpt-6.2-sol, independent of the Gemini Neon finding on `423d76d49`) — The scratch Advisor card passed a direct Apple Vision provider route to Apply and Processing read it back as Gemini. The fixed Settings test applies the built-in model, clears batch mode, preserves the saved cloud provider, and rejects a malformed direct built-in route. The 2026-12-23 Tart run confirmed the active Settings selection and enabled Start without a key. The summary label is tracked by S-408.
 
 ### S-404 · OCRRetryBackend.localRank pulls printed-Latin-only Indra Tiny into automatic local fallbacks and default retry selection
 
@@ -4787,9 +4788,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRRetryBackend.swift` `available` (`L53-59`), `defaultChoice` (`L103-107`), `localFallbackOrder` (`L111-123`), `localRank` (`L127-138`); caller `Capture/LiveCaptureProcessor.swift` (`L2430-2437`). Introduced by `c94f83f51`.
 - **Would confirm it:** call `OCRRetryBackend.localRank` on the `indra-tiny` backend, `localFallbackOrder` for a managed local run, and `defaultChoice` for an Apple Vision run with a non-transient failure and no MLX downloads; on unpatched code, `localRank` returns `100`, `localFallbackOrder` includes `indra-tiny`, and `defaultChoice` selects `indra-tiny`.
 - **Would clear it:** restrict `OCRRetryBackend.localRank` line 137 to `b.provider == .appleVision && b.gateway == nil && b.model.id == LLMModel.appleVisionModels[0].id` (returning `nil` for `IndraTinyClient.modelID`, matching `miniCPMOCR` and `churro3B` so Indra Tiny remains explicitly selectable in the retry picker but is never auto-selected or placed in `localFallbackOrder`).
-- **Status:** Open · queued `W49.proc-s403-verify`.
+- **Status:** Fixed · W49.proc-s403-verify.
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
+  - 2026-12-22 W49.proc-s403-verify (Codex gpt-6.2-sol, independent of the Gemini Neon finding on `423d76d49`) — The scratch retry test found a rank for Indra Tiny, selected it after a Vision miss and included it in a managed run's fallback list. The fixed test preserves it in the manual picker, keeps the original reader on retry when there are no other eligible readers, and uses Apple Vision as the built-in fallback.
 
 ### S-405 · ReOCRRanking.matches conflates Indra Tiny and Apple Vision provenance in Improve OCR
 
@@ -4798,9 +4800,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/ReOCR/ReOCRRanking.swift` `matches` (`L333-346`), `rank` (`L208-213`). Introduced by `1716decdb` interacting with `c94f83f51`.
 - **Would confirm it:** call `ReOCRRanking.matches` (and `ReOCRRanking.rank`) with `PDFReaderProvenance(provider: "Apple Vision", model: "Indra Tiny (printed Latin)")` against the `apple-vision` row, and with `PDFReaderProvenance(provider: "Apple Vision", model: "Apple Vision")` against the `indra-tiny` row; on unpatched code, both falsely return `true`.
 - **Would clear it:** distinguish `IndraTinyClient.modelID` explicitly in `ReOCRRanking.matches` (comparing `current.model` against the Indra Tiny `displayName` or `modelID`, just like `OnDeviceModelClient.modelID`), and add regression assertions in `ReOCRRankingTestDriver`.
-- **Status:** Open · queued `W49.proc-s403-verify`.
+- **Status:** Fixed · W49.proc-s403-verify.
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
+  - 2026-12-22 W49.proc-s403-verify (Codex gpt-6.2-sol, independent of the Gemini Neon finding on `423d76d49`) — The scratch ranking test marked Vision for Indra Tiny in Standard and marked Indra Tiny for Vision in Advanced. The fixed test matches the correct model by name or ID and names Indra Tiny separately when its row is hidden.
 
 ### S-406 · Process Files passes 90-180-270 degree rotated photos unrotated to Indra Tiny
 

@@ -134,6 +134,6 @@ struct OCRRetryBackend: Identifiable, Sendable {
             return 1000 + pick.handwrittenNES
         }
         if b.gateway?.managedModel == LocalModelSupervisor.gemma3_12b.repo { return 500 }
-        return b.provider == .appleVision && b.gateway == nil ? 100 : nil
+        return b.provider == .appleVision && b.gateway == nil && b.model.id == LLMModel.appleVisionModels[0].id ? 100 : nil
     }
 }

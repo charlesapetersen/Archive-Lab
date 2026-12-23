@@ -335,11 +335,11 @@ struct ReOCRRanking: Sendable {
             return current.provider == local.pick.displayName && current.model == local.rawValue
         }
         guard row.provider.rawValue.caseInsensitiveCompare(current.provider) == .orderedSame else { return false }
-        // Vision's header names no model of the list; the on-device model's names its own (W47.wh-readers-lost-clients).
+        // Built-in readers can be named by model ID. "Apple Vision" as a model name means Vision itself.
         if row.provider == .appleVision {
-            let onDevice = builtInModels.first { $0.id == OnDeviceModelClient.modelID }?.displayName ?? ""
-            let readOnDevice = current.model.caseInsensitiveCompare(onDevice) == .orderedSame
-            return (row.modelID == OnDeviceModelClient.modelID) == readOnDevice
+            if row.modelID.caseInsensitiveCompare(current.model) == .orderedSame { return true }
+            if row.modelID == LLMModel.appleVisionModels[0].id,
+               current.model.caseInsensitiveCompare(LLMProvider.appleVision.rawValue) == .orderedSame { return true }
         }
         return builtInModels.contains { $0.provider == row.provider && $0.id == row.modelID
             && $0.displayName.caseInsensitiveCompare(current.model) == .orderedSame }

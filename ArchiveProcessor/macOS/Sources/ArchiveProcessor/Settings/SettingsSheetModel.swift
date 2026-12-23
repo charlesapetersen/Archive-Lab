@@ -114,7 +114,7 @@ struct SettingsSheetModel {
         /// W41.app-claude-plan-reading: the row read through the user's Claude plan — the Local Agent backend running
         /// `claude` at `model` — when the plan is what reaches it, so the sheet's "no money" is what the run pays.
         case readingByPlan(model: String)
-        /// Apple Vision (`macos-vision`) or the macOS 27 on-device model (`OnDeviceModelClient.modelID`), on this Mac.
+        /// A built-in reader on this Mac: Apple Vision, the macOS on-device model, or Indra Tiny.
         case appleVision(modelID: String)
     }
 
@@ -694,13 +694,14 @@ struct SettingsSheetModel {
                 if r.id == "apple-vision" {
                     runsNow = "Not switched on yet: Process Files now reads with \(running.readingName). Apply switches it on."
                     apply = .appleVision(modelID: LLMModel.appleVisionModels[0].id)
-                } else if r.id == Self.onDeviceRouteID {
-                    // W47.wh-readers-lost-clients: offered only where this Mac can run it.
-                    if let why = Self.onDeviceUnavailable() {
+                } else if r.id == Self.onDeviceRouteID || r.id == IndraTinyClient.modelID {
+                    let isIndraTiny = r.id == IndraTinyClient.modelID
+                    let unavailable = isIndraTiny ? IndraTinyClient.unavailableReason : Self.onDeviceUnavailable()
+                    if let why = unavailable {
                         runsNow = why + " Process Files reads with \(running.readingName)."
                     } else {
                         runsNow = "Not switched on yet: Process Files now reads with \(running.readingName). Apply switches it on."
-                        apply = .appleVision(modelID: OnDeviceModelClient.modelID)
+                        apply = .appleVision(modelID: isIndraTiny ? IndraTinyClient.modelID : OnDeviceModelClient.modelID)
                     }
                 } else if let model = planModel {
                     // Priced at no money because the plan reaches it, so it must run on the plan, never on a key.

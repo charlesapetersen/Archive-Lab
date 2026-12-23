@@ -55,6 +55,33 @@ enum RetryBackendTestDriver {
             return
         }
 
+        let retrySuite = ThrowawayDefaults.name("indra-tiny-retry")
+        if let defaults = UserDefaults(suiteName: retrySuite) {
+            defer { ThrowawayDefaults.discard(retrySuite) }
+            let vision = LLMModel.appleVisionModels[0]
+            let original = config(provider: .appleVision, model: vision, apiKey: "", output: output,
+                                  gateway: nil, localAgent: nil)
+            let choices = OCRRetryBackend.available(original: original, staysOnMac: true, hasMonthlyLimit: false,
+                                                    defaults: defaults, managedRoot: root)
+            let indra = choices.first { $0.id == IndraTinyClient.modelID }
+            check("S-404 Indra Tiny stays available for explicit retry", indra != nil)
+            check("S-404 Indra Tiny has no automatic rank", indra.map { OCRRetryBackend.localRank($0) == nil } == true)
+            let emptyRead = OCRResult(text: nil, classification: nil, errorMessage: "empty",
+                                      errorCode: OCRFailureCode.unparsable)
+            check("S-404 a Vision miss with no downloads keeps the original retry reader",
+                  OCRRetryBackend.defaultChoice(among: choices, failures: [emptyRead]) == nil)
+
+            let managed = ManagedOCRModel.qwen35_9B
+            let gateway = GatewayConfig(baseURL: ManagedOCRModel.baseURL, modelID: managed.rawValue,
+                                        displayName: managed.pick.displayName, localModel: true, managedModel: managed.rawValue)
+            let managedRun = config(provider: .anthropic, model: gateway.asLLMModel(), apiKey: "local",
+                                    output: output, gateway: gateway, localAgent: nil)
+            let fallback = OCRRetryBackend.localFallbackOrder(for: managedRun, defaults: defaults, managedRoot: root)
+            check("S-404 a managed run with no other downloads falls back only to Vision", fallback.map(\.id) == [vision.id])
+        } else {
+            check("S-404 a scratch defaults domain", false)
+        }
+
         let recorder = RequestRecorder()
         let dormantTransport = !NetworkSession.testTransportIsActive && NetworkSession.testTransport == nil
         NetworkSession.testTransport = { request in
