@@ -786,6 +786,11 @@ def format_ready_downloaded_leads(leads: list[dict[str, Any]], limit: int = 12) 
     """Format ready downloaded clickthrough leads for the top of --next output."""
     if not leads:
         return ""
+    blocked = [item["id"] for item in leads if item.get("triage_bucket") == "needs_pair"]
+    leads = [item for item in leads if item.get("triage_bucket") != "needs_pair"]
+    blocked_line = f"Downloaded but blocked on a scan/text pair (not ready): {', '.join(blocked)}"
+    if not leads:
+        return blocked_line
     lines = [
         f"Ready Downloaded Click-Through Leads ({len(leads)} ready locally — drain 2-3 per session before web hunting):",
     ]
@@ -799,6 +804,8 @@ def format_ready_downloaded_leads(leads: list[dict[str, Any]], limit: int = 12) 
             lines.append(f"    {item['title']}")
     if len(leads) > limit:
         lines.append(f"  ... and {len(leads) - limit} more (pass --json for full list)")
+    if blocked:
+        lines.append(blocked_line)
     return "\n".join(lines)
 
 

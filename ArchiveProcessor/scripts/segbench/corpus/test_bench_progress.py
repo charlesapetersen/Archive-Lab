@@ -381,6 +381,19 @@ class BenchProgressUnitTests(unittest.TestCase):
             self.assertTrue(text.startswith("Ready Downloaded Click-Through Leads"))
             self.assertLess(text.index("ready-one"), text.index('"slot_id"'))
 
+    def test_needs_pair_leads_are_not_listed_as_ready(self) -> None:
+        ready = {"id": "ready-one", "triage_bucket": "ready", "cached_files_count": 1, "cache_dir": "d"}
+        blocked = {"id": "pair-one", "triage_bucket": "needs_pair", "cached_files_count": 1, "cache_dir": "d"}
+
+        only_blocked = bp.format_ready_downloaded_leads([blocked])
+        self.assertNotIn("Ready Downloaded", only_blocked)
+        self.assertIn("pair-one", only_blocked)
+
+        mixed = bp.format_ready_downloaded_leads([ready, blocked])
+        self.assertIn("(1 ready locally", mixed)
+        self.assertNotIn("- pair-one", mixed)
+        self.assertIn("not ready): pair-one", mixed)
+
 
 if __name__ == "__main__":
     unittest.main()
