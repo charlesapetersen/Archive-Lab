@@ -8,15 +8,16 @@ the decree date in two calendars. The book has a publication year of its own.
    of each PDF, find the decree heading and write down the two dates it
    gives. Start with the page image, then compare what you wrote with the
    text you get when you select and copy the heading.
-2. Open **CREDITS.md** and follow the source link for the printed volume.
-   Find the year of that volume. In your notes or a spreadsheet, give each
-   decree a single row with separate fields for the document date and the
-   publication year. Keep the printed Republican date as evidence for the
-   document date.
+2. Follow the volume 1 link below and find the year of the printed edition.
+   **CREDITS.md** in the download links to the individual pages. In your notes
+   or a spreadsheet, give each decree a single row with separate fields for
+   the document date and publication year. Keep the printed Republican date
+   as evidence for the document date.
 3. Check your rows against the table and the catalogue records in Reader.
    Follow **START HERE.md** to open the local practice archive and enable the
-   catalogue companions. In Notes, open **Two dates for the same day** and
-   use **Reveal** to check that each source block leads to the correct page.
+   catalogue companions. Check the **Document date** column in the list and
+   the **Publication date** field in the Inspector. In Notes, open
+   **Two dates for the same day** and use **Reveal** to return to each heading.
 
 | Decree | Printed Republican date | Document date (Gregorian) | Publication year | Evidence for the document date |
 | --- | --- | --- | --- | --- |
