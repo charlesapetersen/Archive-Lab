@@ -25734,3 +25734,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 — **W52.bench-expand-strata-africa-north-sahel** · §Bench · Froze N162, 15 medieval Arabic letter rectos from Lower Nubia. The scholarly APD edition has 237 original-script lines. CHURRO-DS and corpus duplicate checks cleared, and both private copies verified 47 files. Reader scores are pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-north-sahel-khan-nubia.md).
   <!-- /W52.bench-expand-strata-africa-north-sahel-khan-nubia -->
+
+- 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) pinned the TITUS Old Persian edition, verified the six surviving Bisitun JPEGs, and screened Hatran and Yoruba sources. Zero artifacts frozen. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-titus-hatra.md) · §Bench
+  <!-- /W52.bench-expand-strata-ancient-titus-hatra -->
