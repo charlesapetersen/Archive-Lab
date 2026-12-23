@@ -45,6 +45,28 @@ class TriageClickthroughsTests(unittest.TestCase):
         )
         self.assertEqual(tc.expected_scripts_from_label("Māori (Latin)"), {"Latin"})
 
+    def test_shared_holding_archive_is_not_a_frozen_match(self) -> None:
+        """Two manuscripts in one archive are different works (Zeeje vs. L33, 2026-12-23)."""
+        strata = {
+            "L33": {
+                "language": "Spanish",
+                "source": "nbu-agi-sd179-trinidad",
+                "collection": "Archivo General de Indias, Santo Domingo 179",
+                "urls": set(),
+                "pages": 33,
+            }
+        }
+        sid, _ = tc.find_frozen_stratum(
+            {
+                "id": "xinka-zeeje-rogers",
+                "language_script": "Xinka and Spanish (Latin)",
+                "title": "Zeeje Manuscript, Archivo General de Indias, Guatemala 943",
+                "notes": "",
+            },
+            strata,
+        )
+        self.assertIsNone(sid)
+
     def test_already_frozen_detection_and_no_cross_language_false_positive(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)

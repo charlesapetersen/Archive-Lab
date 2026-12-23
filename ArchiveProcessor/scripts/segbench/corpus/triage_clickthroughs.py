@@ -69,6 +69,9 @@ STOPWORDS = {
     "new", "north", "south", "east", "west", "latin", "english", "spanish",
     "french", "german", "arabic", "coptic", "greek", "tibetan", "maori",
     "cook", "islands", "pdf", "html", "xml", "tei", "ocr", "htr",
+    # Names of holding institutions: two works in one archive are not one work.
+    "archivo", "general", "indias", "biblioteca", "nacional", "bibliotheque",
+    "nationale", "national", "museum", "institute",
 }
 
 TAG_RE = re.compile(r"<[^>]+>")

@@ -36,6 +36,15 @@ The 10-page floor (owner, 2026-12-23) reopened candidates previously screened at
 
 ---
 
+## Click-Through Session (2026-12-23): Results and One New Hub
+
+- **Downloaded:** `oceania-palauan-josephs-1990` (EPUB with original page markers, plus the scan) and `xinka-zeeje-rogers` (16 manuscript scans). `africa-umbundu-chronicles-bailundo` now has its reference text and still needs the Houghton scans.
+- **Blocked today, retry later:** Harvard Dataverse (offline over the winter break), the Ibero-Amerikanisches Institut publication server and TACT (both timed out).
+- **Not licensed at Stanford:** the De Gruyter Brill copies of `oceania-pohnpeian-rehg-sohl-1979`, `oceania-rapanui-manuscript-e` and `tenek-conversacion-hurch-melendez`. Section B's proxy download route does not work for the first two.
+- **New hub, University of Hawaiʻi Press open books** (https://manifold.uhpress.hawaii.edu/projects/all?keyword=dictionary): the Woleaian (L96) and Palauan EPUBs from this program carry original print page markers. The same search lists Mokilese, Kusaiean (Kosraean) and Carolinian dictionaries for Oceania, and Bikol, Ilokano, Hiligaynon, Pangasinan and Kapampangan dictionaries for the Philippines. Their EPUBs, licences and page markers are unchecked, and each still needs a scan of the original printing and the full five checks.
+
+---
+
 ## 0. Already-Logged-In Owner Portals (Zero-Friction Multi-Stratum Mining)
 
 The owner already has active accounts / sessions at these repositories. Future workers should mine these first before opening new paywalled hunts:
