@@ -25559,3 +25559,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-americas-oceania (standing slice) verified Cree newspaper witness routes and screened Choctaw court and Northern Haida sources. Zero pages frozen. [Source screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-cree-choctaw-haida.md) · §Archive Processor
   <!-- /W52.bench-expand-strata-americas-oceania-cree-choctaw-haida -->
+
+- [x] **W52.bench-expand-depth-20261223-l122-freeze — Freeze twentieth-century Italian cursive** · §Bench expansion · SHIPPED 2026-12-23. L122 adds ten sides from seven original Italian letters dated 1920–1944. The CHURRO-DS, manifest and public-map checks passed, and both private copies verified. Tier 1.a advances to Latin. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l122-degasperi.md)
+  <!-- /W52.bench-expand-depth-20261223-l122-freeze -->
