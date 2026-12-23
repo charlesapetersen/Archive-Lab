@@ -225,7 +225,8 @@
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l90_de_bastarda_inzigkofen.py": "93dcab5dce6ef5cc55f7e7e026e44b028be11e49cdb04f16a202c589ba04f8a8"
+    "l90_de_bastarda_inzigkofen.py": "93dcab5dce6ef5cc55f7e7e026e44b028be11e49cdb04f16a202c589ba04f8a8",
+    "l92_hawaii_g11_meles.py": "d7840b3417a1305b420ab13c5ff20e445f80d5ac215bcaf1d9a63b841a4fc1a5"
   },
   "readme_sha256": "44d663c6cbdcef082a82af562bdc1d004dc52c8f8cb0a72020a1b7937229e3ce",
   "strata": {
@@ -1941,6 +1942,14 @@
       "publisher_work": "https://zenodo.org/records/17978574",
       "review_evidence": "20 consecutive single-region 15th-century German Bastarda codex pages (fol. 2v–12r, SBB images 8–27, 906 lines, 55,054 chars; Jos von Pfullendorf, d. ca. 1430) with graphematic eScriptorium PAGE-XML transcriptions verified by intellectual quality control (0 PUA codepoints, 0 bracketed gaps). Visual spot-checks on images 7, 13, 21, and 31 confirmed 1-to-1 line alignment and crisp Bastarda hand; image 7 (fol. 2r) excluded for modern library stamp and shelfmark header. Pinned CHURRO-DS cbeaba69 audit clean: 0 passage hits (2,098 anchors), 0 exact image SHA hits, 0 intra-draw matches (2 borderline), 0 manifest duplicates, 0 held-out perceptual matches (0 borderline); 14 metadata hits are benign substring collisions on bare digits '1045'.",
       "sha256": "1a62a33a1baff568e90a370221477e45b99cd230a2cf0baf20867540358967cb",
+      "url_field": "reference_url"
+    },
+    "L92": {
+      "gt_origin": "external-human-verified",
+      "host": "hawaiinuiakea.contentdm.oclc.org",
+      "publisher": "Moʻopono Hawaiʻinuiākea / Hawaiʻi State Archives (MFL 42, Book No. 11)",
+      "review_evidence": "Hawaiʻi State Archives Hawaiian Genealogy Books MFL 42, G-Book 11 (Mele for the Aliʻi, 1855–1874). Human transcription by Kalani Simeona, vetted by Kawohi Adversalo, Kāwika Aspili, Mililani Magee, and Kamalu Abad (CONTENTdm p16093coll6/748). Deterministic extraction across unbroken MS pp. 33–61 (pdf_page = ms_page - 5), stripping only inline ASCII bracketed search glosses while preserving line breaks, poetic headers, stanza numbers, and original orthography. Both source PDF and transcript SHA-256 hashes are pinned in the 20-page draw.",
+      "sha256": "01ea9fa09442f4492b1e6b4e58e4193e2a4df4bcc586fbde2ba4afe1ae00485a",
       "url_field": "reference_url"
     }
   }
