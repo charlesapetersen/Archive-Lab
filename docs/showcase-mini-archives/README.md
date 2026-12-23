@@ -53,5 +53,8 @@ reported counts with the right headline when extracted text mixes columns.
 The [newspaper continuation exercise](earthquake-story-continuation.md) uses the San
 Francisco joint edition to follow a story across a page break and cite the right column.
 
+The [Nova Rada theater notice exercise](nova-rada-theater-dates.md) uses the
+printed page to distinguish an issue date, a performance date and box-office information.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
