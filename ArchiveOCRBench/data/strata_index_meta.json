@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 235,
-    "tier1_strata": 197,
-    "clusters_total": 791,
-    "pages_total": 7277,
+    "strata_total": 236,
+    "tier1_strata": 198,
+    "clusters_total": 792,
+    "pages_total": 7289,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -42,20 +42,20 @@
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 63,
       "5_pre_modern_paleography": 74,
-      "6_underrepresented_languages_scripts": 356,
+      "6_underrepresented_languages_scripts": 357,
       "excluded_atlas_only": 105,
       "unmapped_pending_audit": 44
     },
     "by_eligibility_clusters": {
-      "eligible": 634,
+      "eligible": 635,
       "excluded": 105,
       "pending": 52
     },
     "by_convention_flags_status": {
-      "pending_audit": 791
+      "pending_audit": 792
     },
     "by_difficulty_rating": {
-      "pending": 791
+      "pending": 792
     }
   },
   "strata": {
@@ -1713,6 +1713,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N135:onb-phil-gr-130"
+      ]
+    },
+    "N139": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N139:commons-wm-id-010-0031-khutbah"
       ]
     },
     "N14": {
@@ -15453,6 +15462,37 @@
       "lang_script_family": "grc_Grek",
       "fineweb2_pairs": [
         "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N139:commons-wm-id-010-0031-khutbah": {
+      "source_cluster_id": "N139:commons-wm-id-010-0031-khutbah",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (zsm_Arab)."
+      },
+      "stratum": "N139",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Arab",
+      "lang_script_family": "zsm_Arab",
+      "fineweb2_pairs": [
+        "zsm_Arab"
       ],
       "fineweb2_below_100m": true
     },

@@ -4779,3 +4779,24 @@ stay sealed and reader scores are pending.
 ## L105 — Yine OCR-Peru booklets (1958–2000)
 
 Seventy-three complete scanned pages (58,052 chars, min 424 chars/page, `draw_sha256=aca5ebc4fab595733d6e656c4751a125fe175a3e2f176aca70031b4dd200b6c0`) across 10 secular Yine (Arawak, `pib`, `Latn`) booklets (1958–2000) manually annotated in `iapucp/OCR-Peru` (AmericasNLP 2024, Sánchez Carrera, Zariquiey & Oncevay, commit `5908db480ec23d689cfbcb9826bff0ef758d160c`): L102, L76, L82, L65, L81, L78, L60, L61, L74, L101. These are the 10 densest secular books whose every page has at least 200 characters. First Yine stratum in ArchiveOCRBench. Human `.txt` transcriptions are NFC-normalized and otherwise verbatim. One page per book was checked against its image for alignment and secular content. Pinned CHURRO-DS `cbeaba69` audit (107 shards, 99,491 records) is clean: 0 Yine records, 0 metadata hits, 0 passage hits across 2,241 anchors, 0 exact image hits, 0 intra-draw matches (4 borderline), 0 manifest duplicates, 0 held-out perceptual matches (2 borderline). Its 15 text identifier hits are unrelated strings (the surname Piro, French `piro-gues`, Latin and OCR noise). A Hugging Face search on 2026-12-23 found no Yine OCR model. Private benchmark storage only (`publish_image=false`). Reader scores are pending.
+
+## N139 — Jawi sermon notebook from West Sumatra (pencil manuscript, c. 1947)
+
+Twelve pages of *Majmūʿah Khutbah* (Wikisource Loves Manuscripts, `WM ID 010 0031`; scan CC0 on Commons): Friday
+sermons in Jawi Malay with Arabic passages. Truth is the Validated (level 4) Indonesian Wikisource transcription,
+revisions pinned, with a different proofreader and validator on every drawn page (Tier 1). Built by
+`n139_jawi_khutbah.py`; 23,263 characters; draw digest
+`68d86c4c48c8b1f13e6b0867b15146b230a0a83c7bbc74f9a3230aafb5668ea3`;
+[CHURRO audit](n139-jawi-khutbah-churro-audit.json).
+
+### Measurement card
+
+- **Truth:** Indonesian Wikisource contributors, two accounts per page; no agent or model authored, checked or
+  amended it. The owner has not checked it.
+- **Selection:** every Validated page that renders without brackets or illegible-word placeholders and has at least
+  200 Arabic-script characters (12 pages). No model output or ABBYY text was used.
+- **Comparison:** no reader has scored it yet.
+- **Noise:** not measured.
+- **Scope:** one notebook and hand, and only its fully legible pages, so it is likely easier than the notebook as a
+  whole. The pencil is faint. The transcription keeps each page as continuous text. Images and transcriptions are
+  public (2023 onward), so exposure in model pretraining cannot be ruled out. Sermons quote the Quran and hadith.
