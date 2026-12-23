@@ -25723,3 +25723,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) verified early Ethiopic edition and plate locators, counted standard and private-use characters in the Old Italic candidates, and screened two Yoruba edition routes. Zero artifacts frozen. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-aksum-geas.md) · §Bench
   <!-- /W52.bench-expand-strata-ancient-aksum-geas -->
+
+- 2026-12-23 · W52.bench-expand-strata-asia-mena (standing slice) checked six Uzbek, Pashto and Mongolian source leads for access, whole-page coverage and original-script transcription provenance. Zero pages cleared intake. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-reference-provenance.md) · §Bench
+  <!-- /W52.bench-expand-strata-asia-mena-reference-provenance -->
