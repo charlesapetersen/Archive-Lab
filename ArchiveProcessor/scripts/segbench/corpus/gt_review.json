@@ -53,7 +53,7 @@
     "it_degasperi_letters.py": "6df45150480eb26012b2fa31c904f11aa5f0c51a3e083823007be8bd827d10d5",
     "it_florentine_statutes.py": "287f6f304dd87922cbc4ab652949e0aab97da97f806806a8baeb80119a761102",
     "it_newberry_baroque.py": "bdc4e3436774774ae4cbe1f8244ba6763b350de3d8597eed2dbf9b4a2f56a612",
-    "khan_nubia.py": "5cb543f21a6186927fa5a76596067a6cecd67b21df9ec285b553b24d898714d8",
+    "khan_nubia.py": "916935f80b3444e2ab6586c1c98ab217365081a7a09a04b4287a0bbc210b2672",
     "kulusiinkut.py": "73c5b0ad321eb94d1884f41c3a2c80609f2457ac8c13cecd86b56c406e40eb72",
     "l105_yine_ocr_peru.py": "eb2292dd2167bd88c86af7d06072e5023577a57a2d7a534ed5d47704ed25802a",
     "l107_moriori_jps_shand.py": "31e2bd450f7eef4c9b3fb80ddbe511af368a0239319312f7e79843135afe8ba8",
@@ -294,7 +294,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "4dfa4b13f29ffd4790442f29849730692bbde84844fe6a6551288b12a61b880e",
+  "readme_sha256": "17bc9928d8dfd07a1bfc5688e4929be9680fcf7ff8a4bff3f2c9852cfe5b5cb1",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -2630,6 +2630,14 @@
       "publisher": "Yousuf et al., Ajami Handwritten Text Recognition Dataset v2 (Zenodo 20392539, CC BY 4.0) — ELIT_WAN_00130 (West African Arabic manuscript)",
       "review_evidence": "16 complete handwritten Arabic manuscript sides in a West African hand (214 lines, 9,600 chars, JPEG) from ELIT_WAN_00130, extracted from Fulfulde.zip (MD5 4621cd99a1edbb6cab22dd024bb4dd27) in Zenodo 20392539 (CC BY 4.0). Original JPEGs byte-for-byte; manual ALTO only (model-output folders unused), sorted by VPOS, NFC, unedited. Of 38 transcribed sides, those with '<>[]_?' or under 500 chars are excluded, not corrected; this removes the sides where the transcriber typed '>'. Visual inspection of frozen folios 4r and 14v found text and image aligned line for line, with the pencil folio number and catchword; folio 1r was viewed as an image. CHURRO-DS cbeaba69 audit (99,491 rows, 37,440 held-out perceptual pairs): 0 metadata, 0/346 passage, 0 exact image, 0 intra-draw, 0 held-out perceptual matches (19 weak borderlines, correlation <= 0.31), 0 manifest duplicates. Exclude Ajami HTR models trained on Zenodo 20392539 or 15691686.",
       "sha256": "d926c18fb101cd63bc1e2caa61133392cf4fbe834a4fc745b15284f4a5c8f676",
+      "url_field": "reference_url"
+    },
+    "N162": {
+      "gt_origin": "external-human-verified",
+      "host": "www.apd.gwi.uni-muenchen.de",
+      "publisher": "Geoffrey Khan, Open Book Publishers (2024); Arabic Papyrology Database, LMU München",
+      "review_evidence": "Named scholarly edition, APD manuscript-line HTML snapshot per edition number, inventory and face. Source bytes and deterministic staging module SHA-256 pinned. The PDF contributes only photographic JPEGs.",
+      "sha256": "44ecdf1a9869220e542f63624c3d3a94e08086e0148a99b4c641710671a07bab",
       "url_field": "reference_url"
     }
   }

@@ -4936,3 +4936,12 @@ them and remove `N126` from `policy.exclusions.withdrawn_strata` in `bench_cover
 ## N161 — West African Arabic creed manuscript (ELIT_WAN_00130)
 
 Sixteen manuscript sides (214 lines, 9,600 chars, JPEG) of Arabic devotional prose and a versified creed in a West African hand, from the Fulfulde part of [Ajami HTR Dataset v2](https://zenodo.org/records/20392539) (Yousuf et al., CC BY 4.0). The pages read are Arabic, not Fulfulde. The record gives no per-manuscript place or date. Truth is the unedited manual ALTO XML. Of 38 transcribed sides, those with markup-like characters or under 500 characters are left out, which drops the sides where the transcriber typed `>`; results do not cover that letter form. Draw digest `d926c18fb101cd63bc1e2caa61133392cf4fbe834a4fc745b15284f4a5c8f676`. [CHURRO-DS audit](n161-west-african-arabic-creed-churro-audit.json): no matches. Held out (`publish_image=false`). Reader scores are pending.
+
+### N162 — Medieval Arabic correspondence from Lower Nubia
+
+Fifteen photographed letter rectos dated 1151–1200 CE, published by Geoffrey
+Khan and paired with named scholarly manuscript-line records from the Arabic
+Papyrology Database. The draw clears the CHURRO-DS and corpus duplicate
+checks. The 15 letters have distinct accessions and preserve 237 lines of
+original-script Arabic. Reader scores are pending.
+[Source and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-north-sahel-khan-nubia.md)

@@ -129,7 +129,7 @@ def stage(pdf: Path, editions: Path, output: Path, stratum: str) -> list[dict]:
                    "in the volume. LMU Arabic Papyrology Database scholarly edition. Sealed evaluation.",
         "convention": "One recto from each distinct letter, using the publisher's embedded JPEG "
                       "without the typeset caption. Preserve the APD manuscript-line reading and "
-                      "its margins through the first explicitly labeled verso line. Normalize "
+                      "its margins before the first explicitly labeled verso line. Normalize "
                       "whitespace, bidi formatting and NFC without changing scholarly readings.",
         "contamination": "The edition, APD transcriptions and PGP text mirrors are public. Exposure in undisclosed "
                          "pretraining is unknown. Exclude readers trained on these witnesses, including PGP copies, and "
