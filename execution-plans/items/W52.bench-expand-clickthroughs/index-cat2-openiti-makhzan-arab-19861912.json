@@ -5,10 +5,10 @@
   "title": "OpenITI MAKHZAN — Open-Annotated Arabic-Script OCR/HTR Ground Truth Aggregation",
   "url": "https://doi.org/10.5281/zenodo.19861912",
   "access": "waf-clickthrough",
-  "blocker": "Open Zenodo download (large multi-language aggregation); select full-page historical print scans with human-verified GT and degraded/low-contrast impressions",
-  "what_to_download": "Inspect Zenodo 10.5281/zenodo.19861912 (older releases 10.5281/zenodo.16410106 / 16410105) and save >=20 full-page degraded/microfilm Arabic or Ottoman Turkish print pages + verified GT to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat2-openiti-makhzan-arab-19861912/",
+  "blocker": "Large open Zenodo zip (OpenITI-Makhzan_Data_2026-1-2.zip, 5826.82 MB, cc-by-nc-sa-4.0); requires fetch-job download (--max-wall-s 21600) and selection of vetted Urdu Nastaliq kitabat/lithograph publication subset + CHURRO-DS audit",
+  "what_to_download": "Fetch https://zenodo.org/api/records/19861912/files/OpenITI-Makhzan_Data_2026-1-2.zip/content (5826.82 MB) via fetch-job to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat2-openiti-makhzan-arab-19861912/ and extract the 74 vetted Urdu Nastaliq 'publication (kitabat)' rows (10 purely manual Rostam o Sohrab 1966 + 64 human-vetted kraken-assisted rows).",
   "status": "pending",
   "added_by": "W52.bench-index-gap-fill",
   "added_date": "2026-12-22",
-  "notes": "Public-pool Category 2 (Degraded & Microfilm) candidate filling the missing Arab script family (currently 0 in Category 2). Must verify full-page images (not cropped lines only) and run CHURRO-DS overlap check."
+  "notes": "Metadata TSV inspected 2026-12-22 (v2026.1.2, 1,497 rows total): 932 manual rows, 74 'publication (kitabat)' rows — ALL 74 are Urdu (73 Nastaliq, 1 Naskh, Transcription Complete=TRUE, vetted by named humans Sohail Liaqat / Taimoor Shahid / Moqueet Afzal / Madiha Asghar), including 10 purely manual rows of Rostam o Sohrab (1966, Doc ID 7510). Since urd_Arab >= 100M in FineWeb-2, qualifying degraded/lithograph Urdu prints route to Category 2 (Degraded & Microfilm) rather than Category 6."
 }

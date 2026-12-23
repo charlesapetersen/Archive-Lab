@@ -7,8 +7,10 @@
   "access": "waf-clickthrough",
   "blocker": "Open Zenodo download; requires fetch-job download + selection of >=20 pages + CHURRO-DS overlap check",
   "what_to_download": "Download the EPARCHOS codex image + PageXML archive from Zenodo 10.5281/zenodo.4095301 to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat5-eparchos-greek-4095301/",
-  "status": "pending",
+  "status": "rejected",
   "added_by": "W52.bench-index-gap-fill",
   "added_date": "2026-12-22",
-  "notes": "Public-pool Category 5 (Pre-Modern Paleography) / Category 6 (if Byzantine/Polytonic Greek classifies as grc_Grek under FineWeb-2) candidate. 120 scanned pages (9,285 lines) of post-Byzantine minuscule with abbreviations, logograms, and ligatures in PageXML format."
+  "rejected_date": "2026-12-22",
+  "rejection_reason": "Downloaded eparchos.zip (109.37 MB, 120 PNG + 120 XML), staged 20-page deterministic draw (draw_sha256 c1d66f6f1ae00274208e9e610947a67884c7adc0b74a28158336f3f67715f221), and ran pinned CHURRO-DS cbeaba69 audit (churro_audit_stream.py via torch-env): ALL 120 EPARCHOS pages are already inside CHURRO-DS (dev-00001, test-00001, train-00068, train-00069), with 7 exact image SHA-256 duplicates already in manifest.jsonl as stratum N3, 2 held-out perceptual matches (score 0.9999), and 1 passage hit.",
+  "notes": "Public-pool Category 5 candidate — REJECTED after CHURRO-DS audit (duplicate of existing manifest.jsonl N3 and present in CHURRO-DS cbeaba69 dev/test/train)."
 }

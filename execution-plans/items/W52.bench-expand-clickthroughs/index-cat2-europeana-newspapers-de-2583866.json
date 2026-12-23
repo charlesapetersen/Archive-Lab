@@ -7,8 +7,10 @@
   "access": "waf-clickthrough",
   "blocker": "Open Zenodo download (large multi-zip archive); requires fetch-job download + CHURRO-DS overlap check before freezing",
   "what_to_download": "Download gt_page.zip and img_full.zip from Zenodo 10.5281/zenodo.2583866 to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat2-europeana-newspapers-de-2583866/",
-  "status": "pending",
+  "status": "rejected",
   "added_by": "W52.bench-index-gap-fill",
   "added_date": "2026-12-22",
-  "notes": "Public-pool Category 2 (Degraded & Microfilm) candidate. 50 historical German newspaper pages with PAGE-XML human ground truth and full-resolution scans. MUST run ArchiveProcessor/scripts/segbench/corpus/churro_audit_stream.py before freezing to check for any CHURRO-DS Europeana Newspapers overlap."
+  "rejected_date": "2026-12-22",
+  "rejection_reason": "Downloaded img_full.zip (29.60 MB, 50 TIF) and gt_page.zip (0.78 MB, 50 XML) and inspected XML directly: Creator is 'FineReader Engine 10' and transcriptions contain raw unedited OCR errors (e.g. pc-00675515.xml: 'Fünfzehntes Ctü\ueec4.' for 'Stück', 'dereheli\uf502te' for 'verehelichte', 'Pater' for 'Vater', 'Rindern' for 'Kindern', 'rtmanrsdorf'). Not Tier-1 human-verified ground truth.",
+  "notes": "Public-pool Category 2 (Degraded & Microfilm) candidate — REJECTED after inspecting gt_page.zip directly (raw ABBYY FineReader 10 OCR, not human GT)."
 }

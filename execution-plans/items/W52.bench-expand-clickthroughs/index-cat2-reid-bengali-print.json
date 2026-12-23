@@ -1,0 +1,14 @@
+{
+  "id": "index-cat2-reid-bengali-print",
+  "stratum": "INDEX-CAT2",
+  "language_script": "Bengali (Bengali)",
+  "title": "REID — Recognition of Early Indian Printed Documents (British Library, Bengali 1713–1914)",
+  "url": "https://bl.iro.bl.uk/",
+  "access": "waf-clickthrough",
+  "blocker": "Browse British Library Research Repository for REID Bengali print TIFF + XML ground truth package and verify licence + non-overlap with existing Bengali strata",
+  "what_to_download": "Save >=20 early printed Bengali pages with uneven inking/aging + human-verified XML transcriptions from British Library Research Repository (REID) to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat2-reid-bengali-print/.",
+  "status": "pending",
+  "added_by": "W52.bench-index-gap-fill",
+  "added_date": "2026-12-22",
+  "notes": "Public-pool Category 2 (Degraded & Microfilm) candidate filling the missing Beng script family (currently 0 in Category 2; ben_Beng >= 100M in FineWeb-2 so qualifying degraded prints stay in Category 2). Check disjointness from existing Bengali strata before freezing."
+}
