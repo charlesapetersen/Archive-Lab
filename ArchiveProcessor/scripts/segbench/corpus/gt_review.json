@@ -1,5 +1,6 @@
 {
   "modules": {
+    "atmo_jarring_prov9.py": "5bd822fd0b327232c1694ce4cc63168419fe48c65d48ead04fea0c94bb9b39a5",
     "bawit_clackson.py": "888c2bc8d9cd57bef936d6642567efaf5c9e41973871cfe3b6f21f5800ac47a4",
     "bdrc_tibetan_uchen.py": "659255d6c964c75e7a27322d1ab1bcb1d50f439d0b0c287077800e09288c09f5",
     "bench_progress.py": "f6bdb21cba563605539a1a3dd75ba3285f4592c756bf7aa08b6f9e408ed5aaad",
@@ -86,9 +87,13 @@
     "l77_civil_war_petitions.py": "0fc33b14a8091d6be321f650ad014af3d9e65babbacd5ff3ec3927bff437d540",
     "l79_fr_peraire.py": "8e67869deb8d608da64a6431930a454fe3038a738bae71495cb2e1fc6e5ab60e",
     "l80_maori_ngakorero_1885.py": "983c448fe650262a80fd68e7c2563ac044197c8af9dab5efd42313a2a9c240a5",
+    "l82_it_gazzetta_musicale.py": "0dd289bdf6e1f07ab59192adc33c4c65d6a58a6be3b50c9cb6f1ec27fd21557d",
+    "l83_en_bullein_1564.py": "4f8d4412ae0bd60ce68e9b369eada7b5c37af84daf4261ffa4c94f4c2370383c",
+    "l84_en_auchinleck_1330.py": "1e5b16c76358a9135bfebfbadd665f0eb8b521dbe14346b62e87cff1bfd3570a",
     "layout_by_reader_size.py": "b361ffc97251bfb3750ec815f5ebb8a14b2b2f67df2e20b8be8b5b479201d316",
     "layout_by_reader_size_cloud.py": "c7e2fffb20065eb7ce1e28fdca6c5043353bdbb809cf73f46306a2ced7efe8e5",
     "layout_by_reader_size_score.py": "0b673e55c8b9e458451a365d6fe8e7f3e740d34dba74f913ab2eb147def8450c",
+    "menota_dg8.py": "f0d37905a602ddc120c99a07bc8a3dcc0c81030d656b0d2957eee46be6535789",
     "n100_sk_wikisource_print.py": "55530caae28e30d2f272b29c4700834649e0922ba2cf002ab45fe9003ce88a5d",
     "n101_berlpap_late_antique_greek_papyri.py": "8006cc8920ae5531cad2a7b57deedc6d4f509d582baac8df3fba8491408b9362",
     "n102_ar_wikisource_bulaq_print.py": "b5d621dffaed6660710b282255c05133da4308fd2660859899c38aed7936cdf4",
@@ -200,14 +205,10 @@
     "src_si.py": "9cad3ae5f015274a20d4ef7092c80769175de3a7679ce300beee6f6a58dfd8f1",
     "src_tapus.py": "16d05ca51b9234fa5687fbeef7a6edae3b776c223838bd9b15fddaa51d670b2d",
     "src_voc.py": "b7a66346bc52aa88ead6a82f608fbd9b56eb3b9d61687fca0473ef8af884e7e6",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "l82_it_gazzetta_musicale.py": "0dd289bdf6e1f07ab59192adc33c4c65d6a58a6be3b50c9cb6f1ec27fd21557d",
-    "l83_en_bullein_1564.py": "4f8d4412ae0bd60ce68e9b369eada7b5c37af84daf4261ffa4c94f4c2370383c",
-    "menota_dg8.py": "f0d37905a602ddc120c99a07bc8a3dcc0c81030d656b0d2957eee46be6535789",
-    "atmo_jarring_prov9.py": "5bd822fd0b327232c1694ce4cc63168419fe48c65d48ead04fea0c94bb9b39a5"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "cf0d8c968b0811dcd8d1947c005a34fbc21997d60de9b920891c9048588a4018",
+  "readme_sha256": "48dccfb918ad64f7eb25a8e973a83b2fb08384f090ece2f8a8bd76df393a47d5",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1845,6 +1846,15 @@
       "review_evidence": "Scholarly line-by-line diplomatic TEI P5 edition transcribed by Gülnar Eziz (PIs Arienne M. Dwyer & C. M. Sperberg-McQueen, CC BY-SA 4.0) retrieved from the institutional Archive-It snapshot 20260916124811id_ (XML SHA-256 88a4c0d8437d94b78e8e5dd3a45d8dcabd8de9c9eb67d0dec81cc0f4646e11dd). 24 clean folio sides (2a-14a excl. 9b; 21,065 chars), zero add/del/gap/unclear/margin. Full pinned CHURRO-DS audit (107 shards, 99,491 rows, 56,160 held-out perceptual pairs) found 0 metadata, passage, image-SHA, duplicate, or held-out perceptual matches. Visual spot-checks verified 1a (excluded for add), 2a, 3a, 7a, and 14a.",
       "sha256": "d1de88d1eb7b0168bac83529d7f613ea0aaaa4a41b18c58c877f70545e26bdfe",
       "url_field": "reference_archive_url"
+    },
+    "L84": {
+      "gt_origin": "external-human-verified",
+      "host": "auchinleck.nls.uk",
+      "publisher": "National Library of Scotland / University of Sheffield (eds. David Burnley & Alison Wiggins, v1.1, 2003).",
+      "publisher_work": "https://auchinleck.nls.uk/",
+      "review_evidence": "Twenty complete two-column folios (44+44 lines, 43+43 on f.162r) across 8 texts of Adv.MS.19.2.1 (c. 1330-1340, London), selected for zero transcriber popup notes, zero lacuna dots, and zero editorial brackets/braces/parentheses. Visual spot-checks on 12r, 162r, 184v, and 283r confirmed exact 1-to-1 line and column-break alignment across distinct hands (Scribe 1, Guy stanzas, Scribe 5). Full pinned CHURRO-DS cbeaba69 audit clean (0 metadata, passage, image-SHA, duplicate, or held-out perceptual hits).",
+      "sha256": "1fa9349496eaa6e32c6701d964cd386acc9986bc419c3dbbdce9c32a6980966d",
+      "url_field": "reference_url"
     }
   }
 }

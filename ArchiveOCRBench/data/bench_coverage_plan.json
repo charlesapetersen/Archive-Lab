@@ -188,10 +188,12 @@
             "format_note": "manuscript codex",
             "script": "Latn",
             "period": "1350–1500",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L84"
+            ],
+            "status_hint": "covered",
             "lead": "Bodleian / British Library / TEI Middle English scholarly editions",
-            "notes": "Major pre-modern English vernacular manuscript tradition."
+            "notes": "Filled 2026-12-22 by L84 (The Auchinleck Manuscript, NLS Adv.MS.19.2.1, c. 1330-1340, 20 complete two-column folios across 8 texts, 49,481 chars, 1,758 lines; Burnley & Wiggins 2003 v1.1 edition). Tests 14c Middle English vernacular bookhand across multiple scribes."
           },
           {
             "slot_id": "en-hw-court-hand",
@@ -6970,6 +6972,12 @@
       "country": "Egypt",
       "slot_id": "cop-hw-doc-papyri",
       "modality": "handwriting"
+    },
+    "L84": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-hw-middle-english"
     }
   },
   "updated_date": "2026-12-22"

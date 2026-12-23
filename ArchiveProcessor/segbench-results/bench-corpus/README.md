@@ -4635,3 +4635,10 @@ Twenty-four clean full-page manuscript folio sides (`2a`–`14a`, excluding `9b`
 
 [Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-strata-asia-mena-n118-atmo-prov9.md) ·
 [Overlap receipt](n118-atmo-prov9-churro-audit.json).
+
+### L84 — The Auchinleck Manuscript (Adv.MS.19.2.1, c. 1330–1340)
+
+Twenty complete two-column Middle English verse folios (49,481 chars, 1,758 lines) from Edinburgh, National Library of Scotland, Adv.MS.19.2.1 (*The Auchinleck Manuscript*, c. 1330–1340, London), paired 1-to-1 with 1296px-wide NLS IIIF v2 renders and the scholarly edition by David Burnley and Alison Wiggins (v1.1, 2003, `auchinleck.nls.uk`). Drawn across 8 texts (*The King of Tars*, *Amis and Amiloun*, *Guy of Warwick* couplets and stanzas, *Sir Beues of Hamtoun*, *Of Arthour and of Merlin*, *Sir Tristrem*, *Horn Childe and Maiden Rimnild*); every selected folio has 44+44 lines (43+43 on `f.162r`), zero transcriber popup notes, zero lacuna dots, and zero editorial brackets/braces/parentheses. Per the Burnley & Wiggins (2003) policy: `Þ`/`þ`, `ȝ` (U+021D), `¶`, and manuscript `i`/`j`, `u`/`v`, `ff` spellings are preserved; Tironian et is rendered as `&`; long `ſ` is normalized to `s`; conventional abbreviations are silently expanded; punctuation and capitalization follow light modern practice. Pinned CHURRO-DS `cbeaba69` audit (107 shards, 99,491 records, 46,800 held-out perceptual pairs) is clean (0 metadata hits, 0 passage hits across 1,819 anchors, 0 exact image hits, 0 held-out perceptual matches). Note: the 2003 NLS edition is widely known in Middle English corpora, so general-model text pretraining exposure is likely/unknown. Scans and ground truth remain private (`publish_image=false`). Reader scores are pending.
+
+[Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-depth-l84-auchinleck-1330.md) ·
+[Overlap receipt](l84-en-auchinleck-1330-churro-audit.json).

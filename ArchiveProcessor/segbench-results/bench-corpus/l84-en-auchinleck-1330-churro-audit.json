@@ -1,0 +1,262 @@
+{
+  "stratum": "L84",
+  "draw_sha256": "a33c66f52019d2791bd166365aa50ba0de688b10046e3af8268c7991ab3b3979",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1819,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 19,
+  "text_identifier_samples": [
+    [
+      "train-00016-of-00101",
+      "dta",
+      "dta/kuczynski_tagebuch_1987_page_833"
+    ],
+    [
+      "train-00037-of-00101",
+      "fondue-cat",
+      "fondue-cat/PictoCatalogs_PCP_1904_84_b9563_default"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1413"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1893"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2918"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_301"
+    ],
+    [
+      "train-00041-of-00101",
+      "laliberte",
+      "laliberte/train_3922"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4531"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4751"
+    ],
+    [
+      "train-00043-of-00101",
+      "laliberte",
+      "laliberte/train_561"
+    ],
+    [
+      "train-00043-of-00101",
+      "laliberte",
+      "laliberte/train_5921"
+    ],
+    [
+      "train-00043-of-00101",
+      "laliberte",
+      "laliberte/train_6003"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_7000"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_7125"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/train_7300"
+    ],
+    [
+      "train-00046-of-00101",
+      "laliberte",
+      "laliberte/val_59"
+    ],
+    [
+      "train-00059-of-00101",
+      "bln",
+      "bln/3200812176"
+    ],
+    [
+      "train-00059-of-00101",
+      "bln",
+      "bln/3200812734"
+    ],
+    [
+      "train-00059-of-00101",
+      "europeana",
+      "europeana/00008346"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 9,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "dir": "/Volumes/Archive Test/ArchiveSuiteRehearsal-offload/W52.bench-lang-script-expand-20261214-n20/churro-dev-test"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 13,
+  "heldout_borderline_top": [
+    [
+      "test-00000-of-00003.parquet",
+      385,
+      "auchinleck-287r-tristrem",
+      "borderline",
+      4,
+      61,
+      0.5512
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      206,
+      "auchinleck-287r-tristrem",
+      "borderline",
+      6,
+      78,
+      0.4446
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      377,
+      "auchinleck-52v-amiloun",
+      "borderline",
+      6,
+      103,
+      0.4407
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      685,
+      "auchinleck-184v-beues",
+      "borderline",
+      5,
+      91,
+      0.4204
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      377,
+      "auchinleck-55v-amiloun",
+      "borderline",
+      5,
+      98,
+      0.4183
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      242,
+      "auchinleck-49r-amiloun",
+      "borderline",
+      6,
+      99,
+      0.3879
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      365,
+      "auchinleck-12r-tars",
+      "borderline",
+      6,
+      112,
+      0.2894
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      206,
+      "auchinleck-162r-guy_st",
+      "borderline",
+      6,
+      85,
+      0.2733
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      242,
+      "auchinleck-162r-guy_st",
+      "borderline",
+      4,
+      89,
+      0.16
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      177,
+      "auchinleck-289v-tristrem",
+      "borderline",
+      6,
+      109,
+      0.1476
+    ],
+    [
+      "test-00002-of-00003.parquet",
+      1077,
+      "auchinleck-289v-tristrem",
+      "borderline",
+      6,
+      99,
+      0.1075
+    ],
+    [
+      "dev-00002-of-00003.parquet",
+      814,
+      "auchinleck-55v-amiloun",
+      "borderline",
+      5,
+      82,
+      0.094
+    ],
+    [
+      "dev-00002-of-00003.parquet",
+      814,
+      "auchinleck-52v-amiloun",
+      "borderline",
+      4,
+      91,
+      0.066
+    ]
+  ],
+  "peak_rss_mb": 3166.84,
+  "method": "All 107 pinned shards (99,491 records) streamed locally via churro_audit_stream.py against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "english_language_records": 5943
+}
