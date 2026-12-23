@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 283,
+    "strata_total": 284,
     "tier1_strata": 232,
-    "clusters_total": 1006,
-    "pages_total": 8158,
+    "clusters_total": 1046,
+    "pages_total": 8198,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -55,19 +55,19 @@
       "4_historical_handwriting_cursive": 134,
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 119,
-      "excluded_atlas_only": 152,
+      "excluded_atlas_only": 192,
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
       "eligible": 770,
-      "excluded": 152,
+      "excluded": 192,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 1006
+      "pending_audit": 1046
     },
     "by_difficulty_rating": {
-      "pending": 1006
+      "pending": 1046
     }
   },
   "strata": {
@@ -2332,6 +2332,54 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N163:liege-mali-arabic-epitaphs"
+      ]
+    },
+    "N164": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 40,
+      "cluster_count": 40,
+      "source_cluster_ids": [
+        "N164:bguv0105-jpg",
+        "N164:eing0001-jpg",
+        "N164:einn0002-jpg",
+        "N164:jera0009-jpg",
+        "N164:jeru0065-jpg",
+        "N164:jeru0097-jpg",
+        "N164:jeru0099-jpg",
+        "N164:jeru0197-jpg",
+        "N164:jeru0234-jpg",
+        "N164:jeru0235-jpg",
+        "N164:jeru0300-jpg",
+        "N164:jeru0311-jpg",
+        "N164:jeru0460-jpg",
+        "N164:jeru0534-jpg",
+        "N164:jeru0538-jpg",
+        "N164:jeru0540-jpg",
+        "N164:jeru0542-jpg",
+        "N164:jeru0543-jpg",
+        "N164:jeru0548-jpg",
+        "N164:jeru0558-jpg",
+        "N164:jeru0564-jpg",
+        "N164:jeru0567-jpg",
+        "N164:jeru0602-jpg",
+        "N164:ksus0001-jpg",
+        "N164:mare0140-jpg",
+        "N164:masa0429-jpg",
+        "N164:masa0430-jpg",
+        "N164:masa0432-jpg",
+        "N164:masa0433-jpg",
+        "N164:masa0434-jpg",
+        "N164:masa0435-jpg",
+        "N164:masa0441-jpg",
+        "N164:masa0519-jpg",
+        "N164:masa0571-jpg",
+        "N164:masa0577-jpg",
+        "N164:masa0585-jpg",
+        "N164:mero0001-jpg",
+        "N164:tibe0003-jpg",
+        "N164:unkn0136-jpg",
+        "N164:wham0001-jpg"
       ]
     },
     "N165": {
@@ -22784,6 +22832,1246 @@
         "arb_Arab"
       ],
       "fineweb2_below_100m": false
+    },
+    "N164:bguv0105-jpg": {
+      "source_cluster_id": "N164:bguv0105-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:eing0001-jpg": {
+      "source_cluster_id": "N164:eing0001-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:einn0002-jpg": {
+      "source_cluster_id": "N164:einn0002-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jera0009-jpg": {
+      "source_cluster_id": "N164:jera0009-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0065-jpg": {
+      "source_cluster_id": "N164:jeru0065-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0097-jpg": {
+      "source_cluster_id": "N164:jeru0097-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0099-jpg": {
+      "source_cluster_id": "N164:jeru0099-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0197-jpg": {
+      "source_cluster_id": "N164:jeru0197-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0234-jpg": {
+      "source_cluster_id": "N164:jeru0234-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0235-jpg": {
+      "source_cluster_id": "N164:jeru0235-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0300-jpg": {
+      "source_cluster_id": "N164:jeru0300-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:jeru0311-jpg": {
+      "source_cluster_id": "N164:jeru0311-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0460-jpg": {
+      "source_cluster_id": "N164:jeru0460-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0534-jpg": {
+      "source_cluster_id": "N164:jeru0534-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:jeru0538-jpg": {
+      "source_cluster_id": "N164:jeru0538-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:jeru0540-jpg": {
+      "source_cluster_id": "N164:jeru0540-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0542-jpg": {
+      "source_cluster_id": "N164:jeru0542-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0543-jpg": {
+      "source_cluster_id": "N164:jeru0543-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:jeru0548-jpg": {
+      "source_cluster_id": "N164:jeru0548-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0558-jpg": {
+      "source_cluster_id": "N164:jeru0558-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:jeru0564-jpg": {
+      "source_cluster_id": "N164:jeru0564-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:jeru0567-jpg": {
+      "source_cluster_id": "N164:jeru0567-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:jeru0602-jpg": {
+      "source_cluster_id": "N164:jeru0602-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:ksus0001-jpg": {
+      "source_cluster_id": "N164:ksus0001-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:mare0140-jpg": {
+      "source_cluster_id": "N164:mare0140-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:masa0429-jpg": {
+      "source_cluster_id": "N164:masa0429-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:masa0430-jpg": {
+      "source_cluster_id": "N164:masa0430-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:masa0432-jpg": {
+      "source_cluster_id": "N164:masa0432-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:masa0433-jpg": {
+      "source_cluster_id": "N164:masa0433-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:masa0434-jpg": {
+      "source_cluster_id": "N164:masa0434-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:masa0435-jpg": {
+      "source_cluster_id": "N164:masa0435-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:masa0441-jpg": {
+      "source_cluster_id": "N164:masa0441-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:masa0519-jpg": {
+      "source_cluster_id": "N164:masa0519-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:masa0571-jpg": {
+      "source_cluster_id": "N164:masa0571-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:masa0577-jpg": {
+      "source_cluster_id": "N164:masa0577-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:masa0585-jpg": {
+      "source_cluster_id": "N164:masa0585-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "heb_Hebr",
+      "fineweb2_pairs": [
+        "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N164:mero0001-jpg": {
+      "source_cluster_id": "N164:mero0001-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:tibe0003-jpg": {
+      "source_cluster_id": "N164:tibe0003-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:unkn0136-jpg": {
+      "source_cluster_id": "N164:unkn0136-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N164:wham0001-jpg": {
+      "source_cluster_id": "N164:wham0001-jpg",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N164",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
     },
     "N165:berto-barbarani-giulieta-e-romeo-bd2c5b": {
       "source_cluster_id": "N165:berto-barbarani-giulieta-e-romeo-bd2c5b",
