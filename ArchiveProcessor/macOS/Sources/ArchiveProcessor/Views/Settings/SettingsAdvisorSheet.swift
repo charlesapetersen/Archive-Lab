@@ -98,6 +98,8 @@ struct SettingsAdvisorSheet: View {
         ClaudeCLIBilling.binaryPath(tool: LocalAgentTool(rawValue: localAgentToolRaw) ?? .claude, override: localAgentBinaryPath)
     }
 
+    @State private var indraTinySetupIssue: String? = IndraTinyClient.checkingMessage
+
     private static let routeTable: SettingsRouteTable? = {
         guard let table = SettingsRouteTable.bundled, table.problems().isEmpty else { return nil }
         return table
@@ -136,6 +138,7 @@ struct SettingsAdvisorSheet: View {
             provider: selectedProvider, model: modelStore.model(for: selectedProvider), table: table,
             localAgentTool: LocalAgentTool(rawValue: localAgentToolRaw) ?? .claude, localAgentModel: localAgentModel,
             appleVisionModelID: modelStore.model(for: .appleVision).id, claudeBilling: billing)
+        running.indraTinySetupIssue = indraTinySetupIssue
         if !useAppleVision, !useGateway, !useLocalAgent,
            let warning = modelStore.unavailableOpenRouterSelection(for: selectedProvider) {
             running.readingRouteID = nil
@@ -314,6 +317,11 @@ struct SettingsAdvisorSheet: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("ap.advisor")
         .onAppear(perform: load)
+        .task {
+            let issue = await IndraTinyClient.unavailableReason()
+            guard !Task.isCancelled else { return }
+            indraTinySetupIssue = issue
+        }
         .onChange(of: agentDiscovery.generation) { _, _ in refreshKeys() }
         .task(id: pickedFiles) {
             guard let urls = pickedFiles else { return }

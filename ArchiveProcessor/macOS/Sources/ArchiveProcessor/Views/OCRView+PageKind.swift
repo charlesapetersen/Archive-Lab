@@ -229,8 +229,9 @@ struct PageKindBatchControl: View {
                     .font(.caption2).foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            if !hasPlan && runDefault.provider == .appleVision && PageKindRouting.bestLocal(store.local) == nil {
-                Text("No reader for handwriting is available on this Mac, so handwritten pages stay on Apple Vision. "
+            if !hasPlan && runDefault.provider == .appleVision
+                && PageKindRouting.bestLocal(store.candidates(for: runDefault)) == nil {
+                Text("No separate handwriting reader is available on this Mac, so handwritten pages stay on \(runModel.builtInReaderName). "
                      + "Download one in Settings › Models, or set up a local server in Settings › Advanced.")
                     .font(.caption2).foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)

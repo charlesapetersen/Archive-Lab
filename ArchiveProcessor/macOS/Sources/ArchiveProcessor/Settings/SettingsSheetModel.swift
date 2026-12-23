@@ -19,6 +19,7 @@ struct SettingsSheetModel {
         /// is priced at nothing, so the same row read on a key is not what the sheet's pick means (W41.app-claude-plan-reading).
         var onPlan = false
         var unavailableModelWarning: String?
+        var indraTinySetupIssue: String?
     }
 
     struct Limit: Identifiable {
@@ -696,7 +697,7 @@ struct SettingsSheetModel {
                     apply = .appleVision(modelID: LLMModel.appleVisionModels[0].id)
                 } else if r.id == Self.onDeviceRouteID || r.id == IndraTinyClient.modelID {
                     let isIndraTiny = r.id == IndraTinyClient.modelID
-                    let unavailable = isIndraTiny ? IndraTinyClient.unavailableReason : Self.onDeviceUnavailable()
+                    let unavailable = isIndraTiny ? running.indraTinySetupIssue : Self.onDeviceUnavailable()
                     if let why = unavailable {
                         runsNow = why + " Process Files reads with \(running.readingName)."
                     } else {

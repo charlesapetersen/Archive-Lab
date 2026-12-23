@@ -375,8 +375,8 @@ enum PageKindRouting {
 
     /// The built-in model a candidate names, or nil. A model on this Mac is free and named as Settings names it.
     static func model(_ c: Candidate) -> LLMModel? {
-        if c.provider == .appleVision, c.modelID == LLMModel.appleVisionModels[0].id {
-            return LLMModel.appleVisionModels[0]
+        if c.provider == .appleVision, let model = LLMModel.appleVisionModels.first(where: { $0.id == c.modelID }) {
+            return model
         }
         if c.provider == .appleVision, let pick = ManagedOCRModel(rawValue: c.modelID)?.pick ?? LocalModelRoute.pick(forModelID: c.modelID) {
             return LLMModel(id: c.modelID, displayName: pick.displayName, provider: .appleVision,
@@ -477,6 +477,7 @@ struct PageReaderPlan: Codable, Equatable, Sendable {
         guard runProvider == .appleVision, let entry = entry(for: url) else { return false }
         let c = entry.choice
         return c.reason.routes && c.provider == .appleVision && c.modelID != runModelID
+            && PageKindRouting.allowsLocalChoice(modelID: c.modelID, runModelID: runModelID)
             && LocalModelRoute.pick(forModelID: c.modelID) != nil
     }
 

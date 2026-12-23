@@ -353,6 +353,11 @@ enum ProcessorUITestConfiguration {
               arguments.indices.contains(index + 1) else { return nil }
         let value = arguments[index + 1]
         if value == "localAgent" { return ("Interrupted run (UI test): results saved for 0/2 files via the Local Agent.", .localAgent) }
+        if value == IndraTinyClient.modelID,
+           let model = LLMModel.appleVisionModels.first(where: { $0.id == value }) {
+            let reader = model.builtInReaderName
+            return ("Interrupted run (UI test): results saved for 0/2 files via \(reader).", .appleVision(readerName: reader))
+        }
         if value == "managed" {
             let model = ManagedOCRModel.qwen35_9B
             let gateway = GatewayConfig(baseURL: ManagedOCRModel.baseURL, modelID: model.rawValue,
@@ -394,7 +399,8 @@ enum ProcessorUITestConfiguration {
             return syntheticSuitePair(mixed: arguments.contains("-APUITestMixedKinds"))
         }
         guard arguments.contains("-APUITestSyntheticMultiPagePDF") else { return nil }
-        return syntheticMultiPagePDF()
+        let pageCount = ProcessInfo.processInfo.environment["APUITestSyntheticPDFPages"].flatMap(Int.init) ?? 2
+        return syntheticMultiPagePDF(pageCount: max(2, min(pageCount, 100)))
     }
 
     /// W52.proc-pdf-ui: a scratch two-page PDF for Scanned PDFs mode's Choose Files… button in the VM UI suite.
@@ -835,13 +841,13 @@ enum ProcessorUITestConfiguration {
     }
 
     /// The app sandbox cannot read a temporary file owned by the separate XCUITest runner. Build the
-    /// two-page input in this app's own temporary directory, then feed it through OCRView's normal URL
+    /// PDF input in this app's own temporary directory, then feed it through OCRView's normal URL
     /// admission path. This runs only under the explicit DEBUG test switch and never touches a corpus.
-    private static func syntheticMultiPagePDF() -> URL? {
+    private static func syntheticMultiPagePDF(pageCount: Int = 2) -> URL? {
         let output = FileManager.default.temporaryDirectory
-            .appendingPathComponent("archive-processor-uitest-two-page.pdf")
+            .appendingPathComponent("archive-processor-uitest-\(pageCount)-page.pdf")
         let document = PDFDocument()
-        for pageIndex in 1...2 {
+        for pageIndex in 1...pageCount {
             let image = NSImage(size: NSSize(width: 180, height: 240))
             image.lockFocus()
             NSColor.white.setFill()

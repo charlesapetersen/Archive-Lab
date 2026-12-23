@@ -200,18 +200,19 @@ struct SettingsEstimateFooter: View {
     private var headline: String {
         if let warning = unavailableOpenRouterSelection { return warning }
         if useAppleVision {
+            let reader = modelStore.model(for: .appleVision)
             if visionUseLLMJudgment && OpenRouterRoute.isUnpriced(selectedModel) { return OpenRouterRoute.unpricedEstimateMessage }
             if visionUseLLMJudgment {
-                return "1,000 pages: reading free on this Mac; only the text goes to \(selectedProvider.rawValue) for the text-only steps."
+                return "1,000 pages: \(reader.builtInReaderName) reads free on this Mac. Only the text goes to \(selectedProvider.rawValue) for the text-only steps."
             }
-            if modelStore.model(for: .appleVision).id == IndraTinyClient.modelID {
+            if reader.id == IndraTinyClient.modelID {
                 // Measured shipped Swift Core ML median: 0.173 s/p on Owner printed+typewritten (0.186 s/p printed, 0.159 s/p L8),
                 // and 1.160 s/p on dense whole-page L9 newspapers (~6x slower).
                 return "1,000 pages: free — Indra Tiny reads on this Mac and sends nothing off it · "
-                    + TimeEstimate.fmt(1000 * 0.18) + " (books/typed; dense newspapers take ~6× longer)"
+                    + TimeEstimate.fmt(1000 * IndraTinyClient.secondsPerPage) + " (books/typed; dense newspapers take ~6× longer)"
             }
             let visionTime = TimeEstimate.fmt(Self.visionSeconds(pages: 1000))
-            return "1,000 pages: free — Apple Vision reads on this Mac and sends nothing off it · " + visionTime
+            return "1,000 pages: free — \(reader.builtInReaderName) reads on this Mac and sends nothing off it · " + visionTime
         }
         if useLocalAgent {
             return claudeUsage.costHeadline(binary: localAgentBinary, tool: localAgentTool) + " "
@@ -254,9 +255,10 @@ struct SettingsEstimateFooter: View {
             } else {
                 if let row = segmentationRow, row.approach.proposesBoundaries { costRow(row.label, row.costSummary) }
                 if useAppleVision {
+                    let name = modelStore.model(for: .appleVision).builtInReaderName
                     Text(visionUseLLMJudgment
-                         ? "Vision stays free for transcription. The selected model is charged only for text-only classification, document breaks, dates and generated tags."
-                         : "This reader transcribes only. Turn on the text-only cloud model under Reading to classify, find document breaks, date or tag.")
+                         ? "\(name) stays free for transcription. The selected model is charged only for text-only classification, document breaks, dates and generated tags."
+                         : "\(name) transcribes on this Mac. Turn on the text-only cloud model under Reading to classify, find document breaks, date or tag.")
                         .font(.caption2).foregroundStyle(.primary)
                         .fixedSize(horizontal: false, vertical: true)
                 }

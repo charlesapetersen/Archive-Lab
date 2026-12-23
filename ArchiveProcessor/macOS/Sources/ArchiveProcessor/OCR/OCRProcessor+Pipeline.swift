@@ -1734,7 +1734,9 @@ extension OCRProcessor {
     nonisolated static func pendingRunBackend(of run: PendingRun) -> PendingRunBackend {
         if run.localAgent != nil { return .localAgent }
         if let gateway = run.gatewayConfig { return .gateway(gateway) }
-        return run.provider == .appleVision ? .appleVision : .direct(run.provider)
+        return run.provider == .appleVision
+            ? .appleVision(readerName: run.model.builtInReaderName)
+            : .direct(run.provider)
     }
     /// What read the interrupted run, for the Interrupted Run box, in `pendingRunBackend`'s precedence. A Local Agent
     /// or gateway run's stored provider and model are only the UI selection at the time, so they are not named
@@ -1746,8 +1748,10 @@ extension OCRProcessor {
             return "the Local Agent (\(agent.tool.displayName), \(agent.provenanceModelName))"
         case .gateway(let gateway):
             return gateway.isLocalModel ? "a model on this Mac (\(gateway.displayName))" : "the gateway (\(gateway.displayName))"
-        case .appleVision:
-            return "Apple Vision"
+        case .appleVision(let readerName):
+            return readerName
+        case .catalogue:
+            return "catalogue filing"
         case .direct(let provider):
             return directReaderLabel(provider: provider, model: run.model)
         }
@@ -1792,7 +1796,7 @@ extension OCRProcessor {
             pendingBatchInfo = nil
             pendingMixedPDFInfo = nil
             pendingRunInfo = "\(files.count) prepared PDF\(files.count == 1 ? "" : "s") are waiting to finish catalogue filing."
-            pendingRunBackend = .appleVision
+            pendingRunBackend = .catalogue
             pendingRunTags = false
             pendingRunDates = false
             return
@@ -2832,9 +2836,7 @@ extension OCRProcessor {
         if segmentationContext.previousTextCharCount == 0 {
             // Parallel: OCR only the remaining indices
             var completed = 0
-            let concurrency = model.provider == .appleVision
-                ? VisionClient.recommendedConcurrency
-                : Self.schedulingWorkerCount(for: runConfig, gateway: gateway, localAgent: localAgent)
+            let concurrency = Self.schedulingWorkerCount(for: runConfig, gateway: gateway, localAgent: localAgent, model: model)
             for i in indices { jobs[i].status = .processing }
             // W16.bat10 — the identity of every slot this resume is for, snapshotted before the group can
             // suspend; the refill site below runs after a `handleOCRResult` that may have awaited a detached
@@ -2854,7 +2856,10 @@ extension OCRProcessor {
                     primarySlots.append(slot)
                 }
             }
-            statusMessage = "OCR 0/\(remaining) remaining… (parallel)"
+            let workerStatus = localSlots.isEmpty
+                ? (concurrency == 1 ? "1 worker" : "parallel, \(concurrency) workers")
+                : "parallel, \(concurrency) primary + 1 local"
+            statusMessage = "OCR 0/\(remaining) remaining… (\(workerStatus))"
 
             await withTaskGroup(of: (Int, OCRJob.ID, OCRResult, Bool).self) { group in
                 var nextPrimary = 0
@@ -2914,7 +2919,7 @@ extension OCRProcessor {
                     completed += 1
                     stageProgress = .init(.readingPages, completed: alreadyCompleted + completed, total: totalFiles)
                     progress = Double(alreadyCompleted + completed) / Double(totalFiles) * 0.7
-                    statusMessage = "OCR \(alreadyCompleted + completed)/\(totalFiles) complete (parallel)" + Self.rateLimitSuffix
+                    statusMessage = "OCR \(alreadyCompleted + completed)/\(totalFiles) complete (\(workerStatus))" + Self.rateLimitSuffix
 
                     if nextPrimary < primarySlots.count || nextLocal < localSlots.count {
                         stopForUnavailableOpenRouterModel(provider: provider, model: model)

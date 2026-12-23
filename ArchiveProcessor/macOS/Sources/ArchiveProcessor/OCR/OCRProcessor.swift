@@ -1017,7 +1017,8 @@ class OCRProcessor: ObservableObject {
 
     enum PendingRunBackend: Equatable {
         case localAgent
-        case appleVision
+        case appleVision(readerName: String)
+        case catalogue
         case gateway(GatewayConfig)
         case direct(LLMProvider)
     }

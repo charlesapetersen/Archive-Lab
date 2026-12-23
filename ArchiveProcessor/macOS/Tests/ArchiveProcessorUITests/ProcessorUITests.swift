@@ -716,11 +716,27 @@ final class ProcessorUITests: XCTestCase {
     }
 
     func testAdvisorAppliesIndraTinyAsKeylessProcessFilesReader() throws {
-        relaunch(extra: ["-APUITestSyntheticMultiPagePDF", "-preOCRedInput", "NO", "-visionUseLLMJudgment", "NO"])
+        relaunch(extra: ["-APUITestSyntheticMultiPagePDF", "-preOCRedInput", "NO",
+                         "-visionUseLLMJudgment", "NO", "-ocrPageKindRouting", "YES"],
+                 environment: ["APUITestSyntheticPDFPages": "40"])
         openSettings("Processing")
         let settings = app.settingsWindow
         chooseBackend("Apple Vision (on this Mac)", in: settings)
+        app.typeKey("w", modifierFlags: .command)
+        XCTAssertTrue(settings.waitForNonExistence(timeout: 5))
+        let estimate = element("ap.ocr.timeEstimate")
+        XCTAssertTrue(estimate.waitForExistence(timeout: 5))
+        let visionEstimate = renderedText(of: estimate)
+        showCostBreakdown()
+        let pageReaders = element("ap.ocr.pageKindBatch")
+        XCTAssertTrue(pageReaders.waitForExistence(timeout: 5))
+        pageReaders.click()
+        let allPages = app.menuItems.matching(NSPredicate(format: "title BEGINSWITH %@", "The run's model for every page")).firstMatch
+        XCTAssertTrue(allPages.waitForExistence(timeout: 5))
+        allPages.click()
+        XCTAssertTrue(waitUntil { pageReaders.title.contains("for every page") }, pageReaders.debugDescription)
 
+        openSettings("Processing")
         let advisor = element("ap.settings.compareRoutes")
         XCTAssertTrue(advisor.waitForExistence(timeout: 5))
         scrollUntilHittable(advisor, in: settings)
@@ -737,7 +753,7 @@ final class ProcessorUITests: XCTestCase {
         indra.click()
 
         let apply = element("ap.advisor.apply")
-        XCTAssertTrue(apply.isEnabled)
+        XCTAssertTrue(waitUntil { apply.isEnabled })
         apply.click()
         XCTAssertTrue(apply.waitForNonExistence(timeout: 10))
 
@@ -745,13 +761,27 @@ final class ProcessorUITests: XCTestCase {
         XCTAssertTrue(localReader.waitForExistence(timeout: 5), "Processing Settings shows Indra Tiny as the active reader")
         scrollUntilHittable(localReader, in: settings)
         attachScreenshot("processor-advisor-indra-tiny-reader", screenshot: settings.screenshot())
+        let settingsCost = element("ap.settings.costPane")
+        XCTAssertTrue(waitUntil { self.renderedText(of: settingsCost).contains("~3 min") }, renderedText(of: settingsCost))
+        XCTAssertTrue(app.showSettingsPanel("Advanced"))
+        let workers = renderedText(of: element("ap.settings.ocrWorkersFixed"))
+        XCTAssertTrue(workers.contains("1, one page at a time with Indra Tiny"), workers)
         app.typeKey("w", modifierFlags: .command)
         XCTAssertTrue(settings.waitForNonExistence(timeout: 5))
 
         let start = element("ap.ocr.start")
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         XCTAssertTrue(waitUntil { start.isEnabled }, renderedText(of: element("ap.ocr.startBlockedReason")))
+        let summary = renderedText(of: element("ap.ocr.readerSummary"))
+        XCTAssertTrue(summary.contains("Indra Tiny"), summary)
+        let indraEstimate = renderedText(of: estimate)
+        // Forty pages at 0.18 s/page is 7.2 s, rounded to the nearest five seconds.
+        XCTAssertEqual(indraEstimate, "~5 sec")
+        XCTAssertNotEqual(indraEstimate, visionEstimate)
+        XCTAssertTrue(pageReaders.title.contains("by each page's kind"), pageReaders.debugDescription)
         attachScreenshot("processor-advisor-indra-tiny-start")
+        let costDetail = renderedText(of: element("ap.ocr.builtInReaderCostDetail"))
+        XCTAssertTrue(costDetail.contains("Indra Tiny (printed Latin) transcribes locally"), costDetail)
     }
 
     private func waitUntil(_ timeout: TimeInterval = 5, _ condition: () -> Bool) -> Bool {
@@ -1077,6 +1107,12 @@ final class ProcessorUITests: XCTestCase {
         let caption = renderedText(of: element("ap.ocr.pendingRunCaption"))
         XCTAssertTrue(caption.contains("Anthropic") && caption.contains("API key"),
                       "the caption must name the run's provider: \(caption)")
+
+        relaunch(extra: ["-APUITestPendingRun", "indra-tiny"])
+        XCTAssertTrue(resume.waitForExistence(timeout: 10))
+        XCTAssertTrue(resume.isEnabled)
+        let indraCaption = renderedText(of: element("ap.ocr.pendingRunCaption"))
+        XCTAssertTrue(indraCaption.contains("Indra Tiny"), indraCaption)
     }
 
     /// W40.fix-processor-compare-count: the Compare Models footer counts every ticked model, and says how many

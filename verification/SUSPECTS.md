@@ -4836,9 +4836,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/OCRView.swift` (`L338-348`, `L464`, `L615-619`, `L639-640`, `L819-822`, `L1265-1268`, `L1326-1332`); `OCR/OCRProcessor+Pipeline.swift` (`L1749-1750`, `L2835`); `OCR/OCRProcessor+OCR.swift` (`L1941`, `L1973`); `Views/Settings/SettingsAdvancedTab.swift` (`L596-598`); `Views/Settings/SettingsEstimateFooter.swift` (`L256-261`); `Views/Settings/SettingsProcessingTab.swift` (`L125-128`); `Views/OCRView+PageKind.swift` (`L232-235`). Introduced by `c94f83f51` and `1716decdb`.
 - **Would confirm it:** select Indra Tiny in Settings › Processing, inspect `OCRView.setupReaderSummary`, `timeEstimate`, `SettingsAdvancedTab.workersRow`, and `pendingRunRouteLabel` for an Indra Tiny `PendingRun`, and switch from Apple Vision (with a `PageKindStore` override set) to Indra Tiny; on unpatched code, all show `"Apple Vision"` / parallel-core counts and keep the stale override.
 - **Would clear it:** branch on `IndraTinyClient.modelID` across reader summaries, resume captions, cost breakdown/details/tooltips, serial concurrency (`1` worker in `performOCRParallel`, resume, `SettingsAdvancedTab.workersRow`, and `OCRView.timeEstimate` aligned with `SettingsEstimateFooter`'s `0.18 s/p`), `systemReaderSetupIssue`, and `.onChange` of the Apple Vision model selection; verify in the off-screen Tart VM.
-- **Status:** Open · queued `W49.proc-s406-verify`.
+- **Status:** Fixed · `W49.proc-s406-verify`.
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
+  - 2026-12-23 W49.proc-s406-verify — Codex gpt-6.2-sol reproduced the wrong reader label in Tart on `cb213a4c2`. The corrected workflow named Indra Tiny, enabled keyless Start, used a one-worker estimate, cleared the Vision batch choice and kept Indra Tiny in the interrupted-run caption. The scratch resume contract verified the saved reader and its single worker. Gemini 4 Neon reviewed the implementation.
 
 ### S-409 · SetupReader.ReviewState.resolve strips direct Gemini Medium plans and finish fallback bypasses mix and confirmation
 

@@ -15,13 +15,14 @@ struct IndraTinyClient: Sendable {
     // Measured median for books and typed pages. Dense newspapers can take about six times longer.
     static let secondsPerPage = 0.18
     static let workerCount = 1
+    static let checkingMessage = "Checking the bundled Indra Tiny reader…"
 
-    /// Whether the bundled Core ML models and vocabulary loaded cleanly from `Bundle.main`.
-    static var isAvailable: Bool { unavailableReason == nil }
+    /// Start the shared load off the main actor, whichever screen or run asks for it first.
+    private static let engineLoad = Task.detached(priority: .userInitiated) { IndraTinyOCR.sharedResult }
 
     /// Why bundled Indra Tiny cannot run in this build, preserving the underlying load error; nil when ready.
-    static var unavailableReason: String? {
-        switch IndraTinyOCR.sharedResult {
+    static func unavailableReason() async -> String? {
+        switch await engineLoad.value {
         case .success: return nil
         case .failure(let error):
             return "Bundled Indra Tiny OCR models could not be loaded: \(error.localizedDescription)"
@@ -30,7 +31,7 @@ struct IndraTinyClient: Sendable {
 
     func ocr(imageURL: URL) async throws -> OCRResult {
         let engine: IndraTinyOCR
-        switch IndraTinyOCR.sharedResult {
+        switch await Self.engineLoad.value {
         case .success(let loaded):
             engine = loaded
         case .failure(let error):

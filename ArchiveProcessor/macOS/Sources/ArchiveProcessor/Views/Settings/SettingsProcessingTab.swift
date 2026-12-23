@@ -123,7 +123,7 @@ struct SettingsProcessingTab: View {
             }
         }
         Toggle(isOn: $visionUseLLMJudgment) {
-            HelpLabel("Use a cloud model for the text-only steps", help: "Sends only the text Apple Vision read, never the image, to the model chosen here for classification, document breaks, dates and tags. Add its key in Settings › APIs.")
+            HelpLabel("Use a cloud model for the text-only steps", help: "Sends only the text read by \(modelStore.model(for: .appleVision).builtInReaderName) to the model chosen here for classification, document breaks, dates and tags. Add its key in Settings › APIs.")
         }
         .accessibilityIdentifier("ap.settings.visionUseLLMJudgment")
         if visionUseLLMJudgment {

@@ -237,6 +237,14 @@ struct LLMModel: Identifiable, Hashable, Codable {
     var isHydrogen: Bool { measuredModel.id == Self.hydrogenID }
     var contextWindowTokens: Int? { isHydrogen ? Self.hydrogenContextTokens : nil }
 
+    var builtInReaderName: String {
+        id == Self.appleVisionModels[0].id ? "Apple Vision" : displayName
+    }
+
+    var builtInReaderWorkerCount: Int {
+        id == IndraTinyClient.modelID ? IndraTinyClient.workerCount : VisionClient.recommendedConcurrency
+    }
+
     static let appleVisionModels: [LLMModel] = [
         LLMModel(
             id: "macos-vision",

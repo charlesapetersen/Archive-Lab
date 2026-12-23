@@ -131,9 +131,10 @@ enum RunQuitResumeContract {
         // provider and model of a Local Agent or gateway run.
         check("a direct run's box names its provider and model once",
               box.pendingRunInfo?.contains("via \(model.displayName).") == true, box.pendingRunInfo ?? "nil")
-        func routed(gateway: GatewayConfig?, agent: LocalAgentConfig?, provider: LLMProvider = .gemini) -> String {
-            OCRProcessor.pendingRunRouteLabel(of: OCRProcessor.PendingRun(
-                provider: provider, model: model, thinkingLevel: nil, fileURLs: pages, outputDirectory: output,
+        func routed(gateway: GatewayConfig?, agent: LocalAgentConfig?, reader: LLMModel? = nil) -> String {
+            let reader = reader ?? model
+            return OCRProcessor.pendingRunRouteLabel(of: OCRProcessor.PendingRun(
+                provider: reader.provider, model: reader, thinkingLevel: nil, fileURLs: pages, outputDirectory: output,
                 enableTagging: false, enableCollectionSegmentation: false,
                 confirmCollectionIDs: false, reviewDocumentSegmentation: false, preOCRedInput: false,
                 previousTextCharCount: 0, sendPreviousImage: false, customPrompt: nil, startedAt: Date(),
@@ -150,8 +151,17 @@ enum RunQuitResumeContract {
         check("a gateway run's box names the gateway and its model", gatewayLabel == "the gateway (GW Model)", gatewayLabel)
         let onMacLabel = routed(gateway: onMac, agent: nil)
         check("a local-model run's box names the model on this Mac", onMacLabel == "a model on this Mac (GW Model)", onMacLabel)
-        let visionLabel = routed(gateway: nil, agent: nil, provider: .appleVision)
+        let vision = LLMModel.appleVisionModels[0]
+        let visionLabel = routed(gateway: nil, agent: nil, reader: vision)
         check("an Apple Vision run's box names Apple Vision", visionLabel == "Apple Vision", visionLabel)
+        if let indra = LLMModel.appleVisionModels.first(where: { $0.id == IndraTinyClient.modelID }) {
+            let indraLabel = routed(gateway: nil, agent: nil, reader: indra)
+            check("an Indra Tiny run's box names its saved reader", indraLabel == indra.displayName, indraLabel)
+            let workers = OCRProcessor.schedulingWorkerCount(for: nil, model: indra)
+            check("an Indra Tiny run schedules one page worker", workers == 1, "\(workers)")
+        } else {
+            check("Indra Tiny is a built-in reader", false)
+        }
         let missing = await OCRProcessor.performOCRCall(
             imageURL: pages[pages.count - 1], provider: .gemini, model: model, thinkingLevel: nil, apiKey: "test-key",
             previousText: nil, previousImageURL: nil, rotationMode: .off, standardImageMB: 3, cascade: .off)

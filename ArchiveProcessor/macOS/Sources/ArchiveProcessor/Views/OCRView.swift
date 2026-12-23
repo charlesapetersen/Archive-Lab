@@ -159,6 +159,7 @@ struct OCRView: View {
     // Apple Vision is the no-key, on-device backend selected in Settings.
     @AppStorage(DefaultsKeys.useAppleVision) private var useAppleVision: Bool = false
     @State private var systemReaderAvailable: Bool?
+    @State private var indraTinySetupIssue: String? = IndraTinyClient.checkingMessage
     @AppStorage(DefaultsKeys.visionUseLLMJudgment) private var visionUseLLMJudgment: Bool = false
     @AppStorage(DefaultsKeys.ocrCascadeRoute) private var ocrCascadeRoute: String = ""
     @AppStorage(DefaultsKeys.ocrCascadeOnDisagreement) private var ocrCascadeOnDisagreement: Bool = false
@@ -338,7 +339,11 @@ struct OCRView: View {
     private var usesSystemReader: Bool {
         !preOCRedInput && useAppleVision && effectiveModel.id == OnDeviceModelClient.modelID
     }
+    private var usesIndraTiny: Bool {
+        !preOCRedInput && useAppleVision && effectiveModel.id == IndraTinyClient.modelID
+    }
     private var systemReaderSetupIssue: String? {
+        if usesIndraTiny { return indraTinySetupIssue }
         guard usesSystemReader, !(systemReaderAvailable ?? OnDeviceModelClient.isAvailable) else { return nil }
         return "The macOS on-device reader isn’t ready. Check Apple Intelligence in System Settings "
             + "or choose Apple Vision in Settings › Processing."
@@ -461,7 +466,8 @@ struct OCRView: View {
             return gateway.isLocalModel
                 ? "Click Resume to continue with the model on this Mac."
                 : "Click Resume to continue through the gateway with its saved key."
-        case .appleVision: return "Click Resume to continue with Apple Vision."
+        case .appleVision(let readerName): return "Click Resume to continue with \(readerName)."
+        case .catalogue: return "Click Resume to finish catalogue filing."
         case .direct, nil: return "Click Resume to continue processing remaining files."
         }
     }
@@ -477,7 +483,7 @@ struct OCRView: View {
                 keyGuidance = " If prompted, save the gateway API key in Settings › APIs."
             }
         } else if pending.provider == .appleVision {
-            reader = pending.model.id == LLMModel.appleVisionModels[0].id ? "Apple Vision" : pending.model.displayName
+            reader = pending.model.builtInReaderName
         } else {
             reader = pending.provider.rawValue
             keyGuidance = " If prompted, save your \(reader) API key in Settings › APIs."
@@ -612,7 +618,7 @@ struct OCRView: View {
         let plan = pageReaderPlan
         // S-312: use the same full-batch SetupProcessEstimate formula as the Setup Wizard and Settings footer
         // for pure Apple Vision and local managed-model runs.
-        if !preOCRedInput && useAppleVision && !usesVisionJudgmentForRun && plan.localPageCount == 0 {
+        if !preOCRedInput && useAppleVision && !usesIndraTiny && !usesVisionJudgmentForRun && plan.localPageCount == 0 {
             let total = SetupProcessEstimate().visionSeconds(pages: totalPages)
             return TimeEstimate(ocrSeconds: total, rotationSeconds: 0, taggingSeconds: 0,
                                 collectionSeconds: 0, totalSeconds: total)
@@ -636,8 +642,13 @@ struct OCRView: View {
         }
         let model = usesVisionJudgmentForRun ? selectedModel : effectiveModel
         // Warm whole-page reads on the M3 Pro (segbench-results/ocr-time-like-for-like.md).
-        let localReading: (secondsPerPage: Double, workers: Int)? = useAppleVision
-            ? (usesSystemReader ? 3.97 : 0.19, VisionClient.recommendedConcurrency) : nil
+        let localReading: (secondsPerPage: Double, workers: Int)? = if usesIndraTiny {
+            (IndraTinyClient.secondsPerPage, effectiveModel.builtInReaderWorkerCount)
+        } else if useAppleVision {
+            (usesSystemReader ? 3.97 : 0.19, effectiveModel.builtInReaderWorkerCount)
+        } else {
+            nil
+        }
         return TimeEstimator.estimate(
             fileCount: totalPages,
             model: model, rotationMode: rotationMode,
@@ -813,10 +824,6 @@ struct OCRView: View {
             if pageKindsActive && (useAppleVision || useGateway) { pageKinds.update(droppedFiles) }
         }
         .onChange(of: "\(useGateway)|\(useLocalAgent)|\(localAgentTool)|\(localAgentModel)") { _, _ in
-            pageKinds.clearChoices()
-            if pageKindsActive { pageKinds.update(droppedFiles) }
-        }
-        .onChange(of: useAppleVision) { _, _ in
             pageKinds.clearChoices()
             if pageKindsActive { pageKinds.update(droppedFiles) }
         }
@@ -1034,6 +1041,16 @@ struct OCRView: View {
                 runControls
                     .layoutPriority(1)
             }
+        }
+        .task(id: usesIndraTiny) {
+            guard usesIndraTiny else { return }
+            let issue = await IndraTinyClient.unavailableReason()
+            guard !Task.isCancelled else { return }
+            indraTinySetupIssue = issue
+        }
+        .onChange(of: useAppleVision ? effectiveModel.id : nil) { _, _ in
+            pageKinds.clearChoices()
+            if pageKindsActive { pageKinds.update(droppedFiles) }
         }
         .onReceive(NotificationCenter.default.publisher(for: .importInstitutionalComputeRequested)) { _ in
             guard inArchivalPhotos, !SheetGuard.sheetIsUp, !processor.isProcessing, !isImportingClusterText else { return }
@@ -1264,7 +1281,7 @@ struct OCRView: View {
     /// Concise reader name for the compact Setup summary box.
     private var setupReaderSummary: String {
         if useAppleVision {
-            return usesSystemReader ? "macOS on-device model" : "Apple Vision (this Mac)"
+            return effectiveModel.builtInReaderName + " (this Mac)"
         }
         if useLocalAgent {
             return localAgentTool == .codex ? "ChatGPT (Codex CLI)" : localAgentTool.displayName
@@ -1325,13 +1342,14 @@ struct OCRView: View {
                         Divider()
                         Text(visionWorkflowIsSupported
                              ? (visionUseLLMJudgment
-                                ? "Vision transcribes locally. The selected LLM receives text only for judgement — never page images."
-                                : visionLocalAutoDate
-                                  ? "Transcription and dating run on this Mac without an API key."
-                                  : "Apple Vision transcribes locally with no API key or network request.")
-                             : "Apple Vision can transcribe without an API key. See the message by Start to continue.")
+                                ? "\(effectiveModel.builtInReaderName) transcribes locally. The selected LLM receives text only for judgement — never page images."
+                                : visionLocalAutoDate && imageFileCount > 0
+                                  ? "\(effectiveModel.builtInReaderName) transcribes on this Mac. Dating also runs here without an API key."
+                                  : "\(effectiveModel.builtInReaderName) transcribes locally with no API key or network request.")
+                             : "\(effectiveModel.builtInReaderName) can transcribe without an API key. See the message by Start to continue.")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("ap.ocr.builtInReaderCostDetail")
                         if visionUseLLMJudgment && OpenRouterRoute.isUnpriced(selectedModel) {
                             Text(OpenRouterRoute.unpricedEstimateMessage).font(.caption)
                         } else if visionUseLLMJudgment, let est = costEstimate {
@@ -1601,7 +1619,7 @@ struct OCRView: View {
                             }
                     }
                 }
-                if reason == systemReaderSetupIssue {
+                if usesSystemReader && reason == systemReaderSetupIssue {
                     Button("Check Again", action: refreshSystemReaderAvailability)
                 } else if let issue = localSegmentationIssue, reason == "Segmentation: " + issue,
                    LocalSegmenter.modelID() != LocalSegmenter.defaultModelID {
@@ -2838,10 +2856,10 @@ struct OCRView: View {
                                          localAgent: currentLocalAgentConfig?.tool),
              "reading and tagging the pages"),
         ]
-        // Apple Vision's judgement pass sends its text to the chosen provider on that provider's key.
+        // The local reader's judgement pass sends its text to the chosen provider on that provider's key.
         if usesVisionJudgmentForRun {
             ways.append((SettingsTraining.readingWay(provider: selectedProvider, modelID: selectedModel.id, gateway: false,
-                                                     localAgent: nil), "judging and tagging Vision's text"))
+                                                     localAgent: nil), "judging and tagging the reading"))
         }
         // The direct-provider path's other readers (`OCRProcessor`: the gateway and the Local Agent are the user's
         // single route): a kind's own reader, the cascade's escalation, and a refused page's second reader.

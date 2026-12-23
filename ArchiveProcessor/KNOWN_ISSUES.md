@@ -2,7 +2,7 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
-## FIXED (2026-12-23) — Indra Tiny rotation and blank PDF pages
+## FIXED (2026-12-23) — Indra Tiny processing
 
 - Process Files turns photos upright before Indra Tiny reads them when rotation supplies a correction.
   It also uses the upright copy when another local reader fails and the run falls back to Indra Tiny.
@@ -10,6 +10,10 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 - Scanned PDFs retains pages where Indra Tiny finds no text, including blank pages, and publishes the
   remaining transcription. Image-processing and model errors still fail the job. Changing the language hint
   leaves Indra Tiny's checkpoint identity stable. (accepted: S-407, W49.proc-s406-verify)
+- Process Files and Settings identify Indra Tiny by name and show its one-page-at-a-time reading pace.
+  Resume identifies and schedules the reader saved with the run. Changing the built-in reader clears
+  per-page and batch choices, and Start checks the bundled models before accepting a run.
+  (accepted: S-408, W49.proc-s406-verify)
 
 ## FIXED (2026-12-23) — Indra Tiny selection, retries and OCR history
 

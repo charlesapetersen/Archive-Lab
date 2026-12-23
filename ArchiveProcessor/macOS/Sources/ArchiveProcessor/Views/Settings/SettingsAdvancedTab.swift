@@ -594,8 +594,15 @@ struct SettingsAdvancedTab: View {
     /// `LocalAgentConfig.defaultConcurrencyCap` CLI calls at once, so neither reads the stepper; show what the run will use.
     @ViewBuilder private var workersRow: some View {
         if useAppleVision {
-            LabeledContent("Parallel OCR workers", value: "\(VisionClient.recommendedConcurrency), one per performance core")
-                .accessibilityIdentifier("ap.settings.ocrWorkersFixed")
+            let model = modelStore.model(for: .appleVision)
+            let workers = model.builtInReaderWorkerCount
+            if model.id == IndraTinyClient.modelID {
+                LabeledContent("OCR workers", value: "\(workers), one page at a time with Indra Tiny")
+                    .accessibilityIdentifier("ap.settings.ocrWorkersFixed")
+            } else {
+                LabeledContent("Parallel OCR workers", value: "\(workers), one per performance core")
+                    .accessibilityIdentifier("ap.settings.ocrWorkersFixed")
+            }
         } else if useLocalAgent {
             LabeledContent("Parallel OCR workers", value: "\(LocalAgentConfig.defaultConcurrencyCap), set by the CLI cap")
                 .accessibilityIdentifier("ap.settings.ocrWorkersFixed")

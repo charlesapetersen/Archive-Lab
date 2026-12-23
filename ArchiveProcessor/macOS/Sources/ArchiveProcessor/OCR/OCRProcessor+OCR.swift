@@ -31,11 +31,16 @@ extension OCRProcessor {
     /// requests only queue in the server and run each page's timeout against the others' time.
     nonisolated static func schedulingWorkerCount(for runConfig: SessionProcessingConfig?,
                                                   gateway: GatewayConfig? = nil,
-                                                  localAgent: LocalAgentConfig? = nil) -> Int {
+                                                  localAgent: LocalAgentConfig? = nil,
+                                                  model: LLMModel? = nil) -> Int {
         if let agent = localAgent ?? runConfig?.localAgent {
             return agent.effectiveConcurrencyCap
         }
-        if gateway?.isLocalModel == true || runConfig?.gateway?.isLocalModel == true { return 1 }
+        if let gateway = gateway ?? runConfig?.gateway {
+            if gateway.isLocalModel { return 1 }
+        } else if let model, model.provider == .appleVision {
+            return model.builtInReaderWorkerCount
+        }
         return SessionProcessingConfig.clampOCRWorkers(
             runConfig?.ocrWorkerCount ?? SessionProcessingConfig.runSizing().ocrWorkerCount)
     }
@@ -1941,9 +1946,7 @@ extension OCRProcessor {
         let newspaperSpend = activeRunHistory?.newspaperSpend
         let postCorrection = newspaperSpend == nil ? nil : activePostCorrection
         let visionTextLLM = provider == .appleVision ? runConfig?.visionTextLLM : nil
-        let concurrency = model.provider == .appleVision
-            ? VisionClient.recommendedConcurrency
-            : Self.schedulingWorkerCount(for: runConfig, gateway: gateway, localAgent: localAgent)
+        let concurrency = Self.schedulingWorkerCount(for: runConfig, gateway: gateway, localAgent: localAgent, model: model)
         var completed = 0
 
         // Mark all as processing
@@ -1972,9 +1975,10 @@ extension OCRProcessor {
         if localAgent == nil, let own = gateway?.managedOCR?.rawValue, !ocrRun.readers.isEmpty {
             primaryQueue = Self.groupedByLocalReader(primaryQueue, urls: fileURLs, plan: ocrRun.readers, runModelID: own)
         }
-        statusMessage = localQueue.isEmpty
-            ? "OCR 0/\(total)… (parallel, \(concurrency) workers)"
-            : "OCR 0/\(total)… (parallel, \(concurrency) Vision + 1 local)"
+        let workerStatus = localQueue.isEmpty
+            ? (concurrency == 1 ? "1 worker" : "parallel, \(concurrency) workers")
+            : "parallel, \(concurrency) primary + 1 local"
+        statusMessage = "OCR 0/\(total)… (\(workerStatus))"
 
         await withTaskGroup(of: (Int, OCRJob.ID, OCRResult, Bool).self) { group in
             var nextPrimary = 0
@@ -2035,7 +2039,7 @@ extension OCRProcessor {
                 completed += 1
                 stageProgress = .init(.readingPages, completed: completed, total: total)
                 progress = Double(completed) / Double(total) * 0.7
-                statusMessage = "OCR \(completed)/\(total) complete (parallel)" + Self.rateLimitSuffix
+                statusMessage = "OCR \(completed)/\(total) complete (\(workerStatus))" + Self.rateLimitSuffix
 
                 // Add next task if available; a quit or Stop waiting for the pages in flight starts no new one.
                 if nextPrimary < primaryQueue.count || nextLocal < localQueue.count {
