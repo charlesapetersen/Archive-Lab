@@ -1,0 +1,133 @@
+{
+ "report": "bench-corpus/ext-n149-gpt-6.2-sol.md",
+ "rows": [
+  {
+   "stratum": "N149",
+   "reader": "GPT-6.2 Sol (Codex subscription)",
+   "setting": "Panel prompt, low effort",
+   "pages": 13,
+   "with_text": 13,
+   "nes": 0.9394384907518869,
+   "word_f1": 0.7267401934171502,
+   "chars_read": 15663,
+   "truth_chars": 18555,
+   "terms_found": 0,
+   "terms": 0
+  }
+ ],
+ "speed": {
+  "read": 13,
+  "failed": 0,
+  "median_s": 22.742,
+  "total_min": 5.0,
+  "output_tokens": 12822
+ },
+ "pages": {
+  "gpt-6.2-sol-low-panel": [
+   {
+    "page": "p03",
+    "ok": true,
+    "chars": 1142,
+    "nes": 0.9460641399416909,
+    "word_f1": 0.7616926503340757,
+    "terms": 0
+   },
+   {
+    "page": "p04",
+    "ok": true,
+    "chars": 1425,
+    "nes": 0.9267572356763143,
+    "word_f1": 0.6390977443609023,
+    "terms": 0
+   },
+   {
+    "page": "p05",
+    "ok": true,
+    "chars": 1473,
+    "nes": 0.9240793201133144,
+    "word_f1": 0.6493055555555556,
+    "terms": 0
+   },
+   {
+    "page": "p06",
+    "ok": true,
+    "chars": 984,
+    "nes": 0.9378238341968912,
+    "word_f1": 0.7038123167155426,
+    "terms": 0
+   },
+   {
+    "page": "p07",
+    "ok": true,
+    "chars": 1158,
+    "nes": 0.9384949348769899,
+    "word_f1": 0.6997742663656885,
+    "terms": 0
+   },
+   {
+    "page": "p08",
+    "ok": true,
+    "chars": 1143,
+    "nes": 0.9386094674556213,
+    "word_f1": 0.6878048780487804,
+    "terms": 0
+   },
+   {
+    "page": "p09",
+    "ok": true,
+    "chars": 1165,
+    "nes": 0.9327548806941431,
+    "word_f1": 0.7083333333333334,
+    "terms": 0
+   },
+   {
+    "page": "p10",
+    "ok": true,
+    "chars": 889,
+    "nes": 0.9214015151515151,
+    "word_f1": 0.7300613496932515,
+    "terms": 0
+   },
+   {
+    "page": "p11",
+    "ok": true,
+    "chars": 1008,
+    "nes": 0.9285120532003325,
+    "word_f1": 0.7154046997389034,
+    "terms": 0
+   },
+   {
+    "page": "p12",
+    "ok": true,
+    "chars": 1358,
+    "nes": 0.9464615384615385,
+    "word_f1": 0.7561436672967864,
+    "terms": 0
+   },
+   {
+    "page": "p13",
+    "ok": true,
+    "chars": 1165,
+    "nes": 0.9598278335724534,
+    "word_f1": 0.8211920529801324,
+    "terms": 0
+   },
+   {
+    "page": "p14",
+    "ok": true,
+    "chars": 1242,
+    "nes": 0.967654986522911,
+    "word_f1": 0.85,
+    "terms": 0
+   },
+   {
+    "page": "p15",
+    "ok": true,
+    "chars": 1511,
+    "nes": 0.9442586399108138,
+    "word_f1": 0.725,
+    "terms": 0
+   }
+  ]
+ }
+}
