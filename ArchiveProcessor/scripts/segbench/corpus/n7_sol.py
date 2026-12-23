@@ -438,7 +438,7 @@ def extension_pages(stratum, root=None, manifest=RESULTS / extension.NAME):
         if row['stratum'] == stratum:
             stem = f"{row['source']}__{row['page_id']}"
             is_jpeg = stratum in ('E1', 'E2', 'E3', 'E5', 'E11', 'E13', 'E16', 'E18', 'L15', 'L16', 'L19', 'L34',
-                                   'N10', 'N14', 'N22', 'N40', 'N48')
+                                   'N10', 'N14', 'N22', 'N40', 'N48', 'L123')
             suffix = '.jpg' if is_jpeg else '.png'
             yield row, root / f'{stem}{suffix}', root / f'{stem}.txt'
 

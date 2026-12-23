@@ -216,7 +216,7 @@
     "n78_onb2160_collatio.py": "c778f2ea6ef7c9131b6654acb07ce09b28db05aae3d6d723b6197788e1b748b9",
     "n79_uk_kravs.py": "325cc5f563585e636c911235209c2ae891fd18d74ce3342aed592570241ce6c3",
     "n7_kokkaron.py": "1529ea50a96c83700927833c127f7c7082d041f4d203fcd7156bb41069524cc6",
-    "n7_sol.py": "8daf3af9bc17c127d0ed4573b58908cec9b1a46cab4c09fa977fa8b203e7e34d",
+    "n7_sol.py": "7a1dbe5798111bbc098e07bf22f50964ce742444ff7546f9e0458343ac7be36d",
     "n80_ru_starina.py": "725e7a896d8722944d4d840139d364d39cfd562e39d4b43b79607a0fde9a4b8e",
     "n81_agapet_sa418.py": "5e13d7500e5b52726ff8a477f984a5110bcb59a2323aa9dc01fc38f9e1cf2102",
     "n82_et_wikisource_print.py": "443ffad23acc250b487c4d1de10f180de67165cd1ad5bca6fbc530a886ea57f9",
@@ -276,7 +276,8 @@
     "tbyk_old_turkic_stone.py": "238297591ded46e60579d96cbe95e44e10aae5a05ba9727f1d19402a455ecddd",
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "la_reichenau_incunabula.py": "c156a0c7666c79a6e0e3ffbe3969162768bf3fc036ad8e84aefc35d73e99782d"
   },
   "readme_sha256": "8e5174c96b33f56ad6121bebd2cc401be6f843a4cdcc55b4afd1965cb0623dae",
   "strata": {
@@ -2494,6 +2495,14 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "L123": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "publisher": "Badische Landesbibliothek, Reichenauer Inkunabeln (Zenodo 11046062)",
+      "review_evidence": "Twenty-eight Latin incunable pages from seven editions. The library's deposit marks each page as ground truth, and a published project paper documents manual transcription under written guidelines (doi 10.3196/186429502471338). The frozen text is deterministically extracted from the publisher PAGE XML.",
+      "sha256": "de8ef609ff570f513061010219ec6281e3487785fdd805aae1273e2cd4848c50",
       "url_field": "reference_url"
     }
   }
