@@ -25623,3 +25623,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-africa-hery-xam -->
 - 2026-12-23 — **W52.bench-expand-local** slice (standing). Scored Apple Vision on 271 frozen pages across 16 draws (L117–L124, N146–N153), with text on 251; three draws paired with cached PaddleOCR. [Measurement card](ArchiveProcessor/segbench-results/bench-corpus/ext-vision-l117-n153-20261223.md) · [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-expand-local-vision-l117-n153.md).
   <!-- /W52.bench-expand-local-vision-l117-n153-20261223 -->
+
+- 2026-12-23 · W52.bench-expand-strata-americas-oceania checkpoint · Verified the Monterrey Mixtec facsimile and registered the publisher edition acquisition. Screened Sranan, Lakota and Omaha-Ponca editions. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-monterrey-mixtec-facsimile.md).
