@@ -32,6 +32,7 @@
     "extract_wikisource.py": "6abb17ccc291a0ae9ccda4349c94219447a5485317801e9612df3b66f8e12494",
     "farmshare_truth96.py": "603689029d42442ed0bf96b1cd22ddef0e7027366fcbc00bc682c769b63ae743",
     "freeze_stratum.py": "a3a0b0e3631819933715eb8f0c8a59fbd6ddd0a8ba155f95ac06b881e0b1ec20",
+    "ghazali_coptic_stelae.py": "9a1d6b7dfc31df1ff37c6f06f7e3707d5814531e65bc9ae5919bb71ec698aa1b",
     "ghtree.py": "a8c81e6978cc7422d9391d76015613dfcb9e2674099f1d189203fb87217ad491",
     "gt_integrity.py": "9600819098a3c4b8918ca8fac85b9c6a45cd0a8008530cb08efe6abf7e944016",
     "gurna_coptic_ostraca.py": "b2ca3b5bde9ca251a51711a0d2e11e1cb12cd4ec4f0373156e6e9a2d6dd5ca34",
@@ -1463,6 +1464,23 @@
       "sha256": "091125dc334199a335708f76ed6d24de3b95632317e47ec01fe12e7b458746cf",
       "url_field": "reference_url"
     },
+    "N132": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "publisher": "Yousuf et al., Ajami Handwritten Text Recognition Dataset v2 (Zenodo 20392539, CC BY 4.0) — Manāfiʿu l-Muslim (Wolof Ajami medical/healing manual)",
+      "review_evidence": "18 complete handwritten Wolof Ajami medical/healing manual pages (pp. 1-18; 260 lines, 13,407 chars, ~2690-2782 x 3766-3806 px, RGBA PNG, Arabic/Ajami script) of A Healing Manual for Muslims (Manāfiʿu l-Muslim), Touba / Senegal Murid tradition, extracted via HTTP Range from Wolof.zip (MD5 94bead235f1ebf305699e89e7c7b1697) in Zenodo 20392539 (CC BY 4.0). Page 19 (107-char abjad talismanic table) excluded. Original PNGs byte-for-byte, NFC-normalized diplomatic manual ALTO XML sorted by VPOS, preserving extended Wolof Ajami Unicode (U+0670, U+068E, U+06A1, U+06A2, U+06A7, U+06A9, U+087A, U+08AE, U+08BD, U+08C5, U+08CC, U+08F6, U+08F8, U+08FB, U+08FD). Zero markup chars ([]_?<>). Visual inspection confirmed p01 (title page), p02 (bismillah + catchword + numeral 2), and p18 (prose + 4x4 khatim magic square with margin notes, accurately transcribed row-by-row). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 42,120 held-out perceptual pairs, peak RSS 390.92 MB): 0 Wolof records, 0 metadata hits, 0/270 passage hits, 0/99,491 exact image SHA-256 hits, 0/153 intra-draw matches (0 borderline), 0 manifest duplicates, and 0/42,120 held-out perceptual matches (1 unrelated borderline: dev-00002-of-00003 row 1055 vs manafiu_p08, dhash=6, corr=0.0242); 318 text hits are false-positive substrings. Exclude Wolof/Ajami HTR models trained on Zenodo 20392539 or 15691686.",
+      "sha256": "e12c27c77490c135e8ab5d53f2dbc330c059a88833a0983230be298854f96977",
+      "url_field": "reference_url"
+    },
+    "N134": {
+      "gt_origin": "external-human-verified",
+      "host": "www.brepols.net",
+      "publisher": "Brepols (Grzegorz Ochała, Nubia 2)",
+      "publisher_work": "https://doi.org/10.1484/M.NUBIA-EB.5.129938",
+      "review_evidence": "Eleven visually checked Coptic sandstone epitaph faces from Grzegorz Ochała's Ghazali catalogue (100 lines, 1,024 letters). The early chronology is anchored by the catalogue and epigraphic majuscule discussion, with a radiocarbon-dated tomb for catalogue 70. Published diplomatic lines only. Square-bracket supplements, parenthetic expansions, angled editorial additions, decorative signs and drawing-only lines (21) are excluded. Only lines supported by the surviving photographed state of 102 are retained. Independent source audit and pinned CHURRO-DS checks are recorded in the companion slice and audit.",
+      "sha256": "2d886223621928d6869bf90d424368e4d1549988f90a90de833ed092e454e32d",
+      "url_field": "reference_url"
+    },
     "N14": {
       "gt_origin": "external-human-verified",
       "host": "github.com",
@@ -2124,14 +2142,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N132": {
-      "gt_origin": "external-human-verified",
-      "host": "zenodo.org",
-      "publisher": "Yousuf et al., Ajami Handwritten Text Recognition Dataset v2 (Zenodo 20392539, CC BY 4.0) — Manāfiʿu l-Muslim (Wolof Ajami medical/healing manual)",
-      "review_evidence": "18 complete handwritten Wolof Ajami medical/healing manual pages (pp. 1-18; 260 lines, 13,407 chars, ~2690-2782 x 3766-3806 px, RGBA PNG, Arabic/Ajami script) of A Healing Manual for Muslims (Manāfiʿu l-Muslim), Touba / Senegal Murid tradition, extracted via HTTP Range from Wolof.zip (MD5 94bead235f1ebf305699e89e7c7b1697) in Zenodo 20392539 (CC BY 4.0). Page 19 (107-char abjad talismanic table) excluded. Original PNGs byte-for-byte, NFC-normalized diplomatic manual ALTO XML sorted by VPOS, preserving extended Wolof Ajami Unicode (U+0670, U+068E, U+06A1, U+06A2, U+06A7, U+06A9, U+087A, U+08AE, U+08BD, U+08C5, U+08CC, U+08F6, U+08F8, U+08FB, U+08FD). Zero markup chars ([]_?<>). Visual inspection confirmed p01 (title page), p02 (bismillah + catchword + numeral 2), and p18 (prose + 4x4 khatim magic square with margin notes, accurately transcribed row-by-row). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 42,120 held-out perceptual pairs, peak RSS 390.92 MB): 0 Wolof records, 0 metadata hits, 0/270 passage hits, 0/99,491 exact image SHA-256 hits, 0/153 intra-draw matches (0 borderline), 0 manifest duplicates, and 0/42,120 held-out perceptual matches (1 unrelated borderline: dev-00002-of-00003 row 1055 vs manafiu_p08, dhash=6, corr=0.0242); 318 text hits are false-positive substrings. Exclude Wolof/Ajami HTR models trained on Zenodo 20392539 or 15691686.",
-      "sha256": "e12c27c77490c135e8ab5d53f2dbc330c059a88833a0983230be298854f96977",
       "url_field": "reference_url"
     }
   }

@@ -4286,7 +4286,7 @@
         "regions": [
           "North Africa"
         ],
-        "material_strategy": "Coptic print (N26), Sahidic literary parchment (N50), and documentary handwriting on pottery (N109) and papyrus (N112) are covered. Bohairic paper handwriting remains open.",
+        "material_strategy": "Coptic print (N26), Sahidic literary parchment (N50), documentary handwriting on pottery (N109) and papyrus (N112), and Nubian sandstone epigraphy (N134) are covered. Bohairic paper handwriting remains open.",
         "slots": [
           {
             "slot_id": "cop-type-print",
@@ -4332,6 +4332,20 @@
             "notes": "N109 contains 25 original-script Coptic letters on seventh- and eighth-century pottery. N112 adds 21 seventh- and eighth-century documentary papyri."
           },
           {
+            "slot_id": "cop-epig-sandstone",
+            "title": "Early medieval Nubian Coptic sandstone inscriptions",
+            "modality": "handwriting",
+            "format_note": "carved funerary epigraphy",
+            "script": "Copt",
+            "period": "Late 7th–10th century CE (editorial dating)",
+            "strata": [
+              "N134"
+            ],
+            "status_hint": "covered",
+            "lead": "Ghazali catalogue, Grzegorz Ochała (Brepols)",
+            "notes": "Eleven sandstone faces in epigraphic majuscule paired with the publisher's original-script readings."
+          },
+          {
             "slot_id": "cop-hw-bohairic-paper",
             "title": "13c–19c Bohairic Coptic paper manuscript (non-scriptural / bilingual)",
             "modality": "handwriting",
@@ -4344,7 +4358,7 @@
             "notes": "Distinct Bohairic dialect and later paper hand (often with parallel Arabic)."
           }
         ],
-        "headroom_note": "Print and literary parchment have scores. Documentary pottery and papyrus await scoring."
+        "headroom_note": "Print and literary parchment have scores. Documentary pottery, papyrus, and Nubian sandstone epigraphy await scoring."
       },
       {
         "id": "th",
@@ -7086,6 +7100,16 @@
       "modality": "handwriting",
       "script": "Latn",
       "notes": "20 pp. across CREMMA-MSS-16 (7), ENC HN2021-ChateauChavigny (4), and HTR-Jean-Calvin (9). Fills French 10/10 in Tier 1.a."
+    },
+    "N134": {
+      "tier": "1.b",
+      "language_id": "cop",
+      "language_name": "Coptic",
+      "script": "Copt",
+      "slot_id": "cop-epig-sandstone",
+      "modality": "handwriting",
+      "region": "North Africa",
+      "country": "Sudan"
     }
   },
   "updated_date": "2026-12-23"
