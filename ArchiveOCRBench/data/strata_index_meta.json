@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 226,
-    "tier1_strata": 189,
-    "clusters_total": 773,
-    "pages_total": 7047,
+    "strata_total": 227,
+    "tier1_strata": 190,
+    "clusters_total": 774,
+    "pages_total": 7083,
     "unmapped_language_script_pairs": [
       "Albanian|Latn",
       "Asháninka|Latn",
@@ -35,10 +35,10 @@
       "Yanesha|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 138,
+      "1_historical_print_complex_layout": 139,
       "2_degraded_microfilm": 5,
-      "3_tables_ledgers": 2,
-      "4_historical_handwriting_cursive": 62,
+      "3_tables_ledgers": 3,
+      "4_historical_handwriting_cursive": 61,
       "5_pre_modern_paleography": 73,
       "6_underrepresented_languages_scripts": 355,
       "excluded_atlas_only": 104,
@@ -47,13 +47,13 @@
     "by_eligibility_clusters": {
       "eligible": 628,
       "excluded": 104,
-      "pending": 41
+      "pending": 42
     },
     "by_convention_flags_status": {
-      "pending_audit": 773
+      "pending_audit": 774
     },
     "by_difficulty_rating": {
-      "pending": 773
+      "pending": 774
     }
   },
   "strata": {
@@ -408,6 +408,15 @@
         "L102:1924-05-20",
         "L102:1924-06-01",
         "L102:1924-07-15"
+      ]
+    },
+    "L103": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 36,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L103:ndl-konoe-sengo-obei-1920"
       ]
     },
     "L12": {
@@ -6391,6 +6400,37 @@
       ],
       "fineweb2_below_100m": false
     },
+    "L103:ndl-konoe-sengo-obei-1920": {
+      "source_cluster_id": "L103:ndl-konoe-sengo-obei-1920",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1920)."
+      },
+      "stratum": "L103",
+      "gt_tier": "Tier 1",
+      "page_count": 36,
+      "script_family": "Jpan",
+      "lang_script_family": "jpn_Jpan",
+      "fineweb2_pairs": [
+        "jpn_Jpan"
+      ],
+      "fineweb2_below_100m": false
+    },
     "L12:index-php": {
       "source_cluster_id": "L12:index-php",
       "category": "4_historical_handwriting_cursive",
@@ -10371,7 +10411,7 @@
     },
     "L93:adv-forms-de-1930s": {
       "source_cluster_id": "L93:adv-forms-de-1930s",
-      "category": "4_historical_handwriting_cursive",
+      "category": "3_tables_ledgers",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -10387,8 +10427,8 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "eligible",
-        "reason": "Post-1500 historical handwriting/cursive (Early 1930s (20th-century German Kurrent/Lateinschrift & Fraktur forms))."
+        "status": "pending",
+        "reason": "Tables & Ledgers candidate pending Stage P3 scorer validation."
       },
       "stratum": "L93",
       "gt_tier": "Tier 1",
