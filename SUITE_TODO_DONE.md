@@ -25756,3 +25756,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · W52.bench-lang-script-expand slice · Verified and queued the first PaddleOCR read for 15 frozen medieval Arabic letter rectos (N162). [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-n162-paddle.md).
 
 - 2026-12-23 · W52.bench-lang-script-expand slice · Added 16 frozen West African Arabic manuscript pages to the waiting Qari batch. Verified the 85-page replacement. Pilot and scores pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-n161-qari.md).
+- 2026-12-23 · W52.bench-expand-strata-oceania-pacific (standing slice) swept Project Gutenberg, ground-truth dataset repositories and facsimile editions for Pacific sources; no lead cleared, zero pages frozen. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-pacific-dataset-gutenberg-sweep.md) · §Bench
+  <!-- /W52.bench-expand-strata-oceania-pacific-pacific-dataset-gutenberg-sweep -->
