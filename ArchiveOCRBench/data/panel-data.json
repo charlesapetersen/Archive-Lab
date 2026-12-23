@@ -45284,6 +45284,14 @@
     "pages": 14
    },
    {
+    "stratum": "N158",
+    "language": "Latin",
+    "script": "Latn",
+    "era": "Renaissance (c. 1484)",
+    "kind": "Late fifteenth-century humanistic minuscule, moral sentences",
+    "pages": 10
+   },
+   {
     "stratum": "N159",
     "language": "Arabic",
     "script": "Arab",
@@ -45298,6 +45306,14 @@
     "era": "1907",
     "kind": "Printed poetry",
     "pages": 40
+   },
+   {
+    "stratum": "N160",
+    "language": "Kazakh",
+    "script": "Cyrl",
+    "era": "1945",
+    "kind": "Printed verse",
+    "pages": 30
    },
    {
     "stratum": "N20",
@@ -66361,6 +66377,19 @@
     "terms": 0
    },
    {
+    "stratum": "N158",
+    "reader": "GPT-6.2 Sol (Codex subscription)",
+    "setting": "Humanistic Latin book hand prompt, low effort",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.8481473645139171,
+    "word_f1": 0.5006459499732552,
+    "chars_read": 7089,
+    "truth_chars": 8342,
+    "terms_found": 0,
+    "terms": 0
+   },
+   {
     "stratum": "N16",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -66492,6 +66521,19 @@
     "non_cap_word_f1": 0.0,
     "wall_seconds": 607.52,
     "report": "bench-corpus/ext-b172-paddle-n9-n16-20261220.md"
+   },
+   {
+    "stratum": "N160",
+    "reader": "GPT-6.2 Sol (Codex subscription)",
+    "setting": "Panel prompt, low effort",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.9614134149800706,
+    "word_f1": 0.9381321046964172,
+    "chars_read": 24117,
+    "truth_chars": 29256,
+    "terms_found": 0,
+    "terms": 0
    },
    {
     "stratum": "N20",
@@ -169800,19 +169842,331 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N158",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "scored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1000_1500",
+     "era_label": "1000\u20131500 CE (High & Late Medieval)",
+     "period_detail": "c. 1484",
+     "script": "Latin",
+     "languages": "Latin",
+     "kind": "Humanistic minuscule, moral sentences",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 10,
+     "countries": [
+      "IT"
+     ],
+     "place": "Italy",
+     "place_precision": "regional_anchor",
+     "place_basis": "Regional anchor for the humanistic hand",
+     "lon": 12.5,
+     "lat": 41.9,
+     "x": 509.89,
+     "y": 121.4,
+     "best_cloud": {
+      "nes": 84.81,
+      "reader": "GPT-6.2 Sol (Codex subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 84.81,
+      "answered_pages": 10,
+      "refused_pages": 0,
+      "pages_scored": 10,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [
+       {
+        "nes": 84.81,
+        "reader": "GPT-6.2 Sol (Codex subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 84.81,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "awaiting_local",
+     "note": "",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://gallica.bnf.fr/ark:/12148/btv1b525060135"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/HTRomance-Project/medieval-latin/fe25eb9ffaa37a32333fe0e3f4093ff4dd8186db/data/bnf-nal-632/btv1b525060135-f75.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/HTRomance-Project/medieval-latin/fe25eb9ffaa37a32333fe0e3f4093ff4dd8186db/data/bnf-nal-632/btv1b525060135-f76.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/HTRomance-Project/medieval-latin/fe25eb9ffaa37a32333fe0e3f4093ff4dd8186db/data/bnf-nal-632/btv1b525060135-f77.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/HTRomance-Project/medieval-latin/fe25eb9ffaa37a32333fe0e3f4093ff4dd8186db/data/bnf-nal-632/btv1b525060135-f78.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/HTRomance-Project/medieval-latin/fe25eb9ffaa37a32333fe0e3f4093ff4dd8186db/data/bnf-nal-632/btv1b525060135-f79.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/HTRomance-Project/medieval-latin/fe25eb9ffaa37a32333fe0e3f4093ff4dd8186db/data/bnf-nal-632/btv1b525060135-f80.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/HTRomance-Project/medieval-latin/fe25eb9ffaa37a32333fe0e3f4093ff4dd8186db/data/bnf-nal-632/btv1b525060135-f81.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/HTRomance-Project/medieval-latin/fe25eb9ffaa37a32333fe0e3f4093ff4dd8186db/data/bnf-nal-632/btv1b525060135-f82.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/HTRomance-Project/medieval-latin/fe25eb9ffaa37a32333fe0e3f4093ff4dd8186db/data/bnf-nal-632/btv1b525060135-f83.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/HTRomance-Project/medieval-latin/fe25eb9ffaa37a32333fe0e3f4093ff4dd8186db/data/bnf-nal-632/btv1b525060135-f84.xml"
+      }
+     ],
+     "licences": [
+      "HTRomance medieval Latin ground truth (concept DOI 10.5281/zenodo.8288817); the Zenodo record lists 'Other (Open)'. Images from BnF Gallica. Inputs kept private."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N160",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "scored",
+     "region": "east_asia",
+     "region_label": "East Asia",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1945",
+     "script": "Cyrillic",
+     "languages": "Kazakh",
+     "kind": "Printed verse",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 30,
+     "countries": [
+      "KZ"
+     ],
+     "place": "Almaty",
+     "place_precision": "provenance",
+     "place_basis": "Imprint on the title page and colophon",
+     "lon": 76.945,
+     "lat": 43.238,
+     "x": 662.86,
+     "y": 117.41,
+     "best_cloud": {
+      "nes": 96.14,
+      "reader": "GPT-6.2 Sol (Codex subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 96.14,
+      "answered_pages": 30,
+      "refused_pages": 0,
+      "pages_scored": 30,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [
+       {
+        "nes": 96.14,
+        "reader": "GPT-6.2 Sol (Codex subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.14,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "awaiting_local",
+     "note": "Kazakh Cyrillic narrative poem, 30 pages",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Akbope_%28Isa_Baizakov_1945%29.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1134925"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1134994"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1138197"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1138209"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1138632"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1138636"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1138650"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1138676"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1140808"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1140812"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1140933"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1140952"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1141004"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1141022"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1141024"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1142568"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1142582"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1156445"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1156476"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1156538"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1156542"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1156543"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1156544"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1156618"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1156628"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1156629"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1156680"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1156687"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1156690"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1159260"
+      }
+     ],
+     "licences": [
+      "1945 Kazakh state publishing house edition. Wikimedia Commons labels the file public domain; underlying rights were not independently established. Wikisource reference CC BY-SA."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 289,
-    "captured_pages": 8786,
+    "captured_strata": 291,
+    "captured_pages": 8826,
     "frozen_pages": 895,
-    "extension_pages": 7896,
-    "total_pages": 8791,
+    "extension_pages": 7936,
+    "total_pages": 8831,
     "local_ready": 86,
     "open_ready": 16,
     "cloud_leads": 58,
     "both_struggle": 104,
-    "awaiting_local": 2,
+    "awaiting_local": 4,
     "awaiting_cloud": 10
    }
   },
@@ -169862,11 +170216,11 @@
     }
    },
    "totals": {
-    "live_strata": 286,
+    "live_strata": 288,
     "base_strata": 15,
-    "ext_strata": 271,
+    "ext_strata": 273,
     "gemini_scored": 163,
-    "codex_sol_scored": 59,
+    "codex_sol_scored": 61,
     "claude_scored": 1,
     "local_any_scored": 256
    },
@@ -169875,7 +170229,7 @@
      "1.a": {
       "total": 18,
       "complete": 5,
-      "covered_slots": 108,
+      "covered_slots": 109,
       "total_slots": 184
      },
      "1.b": {
@@ -171748,8 +172102,8 @@
       ],
       "headroom_note": "Caroline/medieval MSS range 0.68\u20130.83; Neo-Latin 16c print needs scoring.",
       "material_strategy": "Richly covered across medieval hands (Caroline, Gothic/charter, Catalan notarial, Anglo-Saxon bilingual) and 16c Neo-Latin print. One more classical/humanistic manuscript or early printed incunable completes Tier 1.a.",
-      "covered_slots": 9,
-      "open_slots": 3,
+      "covered_slots": 10,
+      "open_slots": 2,
       "total_slots": 12,
       "complete": false,
       "slots": [
@@ -172033,12 +172387,27 @@
         "format_note": "manuscript & letter",
         "script": "Latn",
         "period": "1420\u20131560",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N158",
+          "origin": "ext",
+          "pages": 10,
+          "gemini_nes": null,
+          "codex_sol_nes": 0.8481,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": 0.8481,
+          "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "awaiting_local"
+         }
+        ],
         "lead": "BAV / Bodleian / Zenodo Latin HTR",
-        "notes": "Renaissance humanistic book and chancery hand."
+        "notes": "Renaissance humanistic book and chancery hand. N158 is one book hand (c. 1484); chancery italic remains untested."
        },
        {
         "slot_id": "la-hw-neolatin-16c-18c",
@@ -172099,12 +172468,12 @@
         "notes": "Twenty carved Sicilian inscriptions."
        }
       ],
-      "strata_count": 12,
-      "pages_total": 424,
+      "strata_count": 13,
+      "pages_total": 434,
       "gemini_scored": 8,
-      "codex_sol_scored": 3,
+      "codex_sol_scored": 4,
       "claude_scored": 0,
-      "cloud_scored": 10,
+      "cloud_scored": 11,
       "local_scored": 10,
       "best_gemini_nes": 0.9348,
       "best_cloud_nes": 0.9947,
@@ -177921,8 +178290,8 @@
    "tier2": {
     "top_40_covered": 36,
     "top_40_total": 40,
-    "un_national_covered": 23,
-    "un_national_total": 39,
+    "un_national_covered": 24,
+    "un_national_total": 40,
     "top_40_languages": [
      {
       "rank": 1,
@@ -180047,6 +180416,34 @@
       "local_scored": 0,
       "best_gemini_nes": null,
       "best_cloud_nes": null,
+      "best_local_nes": null
+     },
+     {
+      "id": "kk",
+      "name": "Kazakh",
+      "polities": [
+       "Kazakhstan"
+      ],
+      "script": "Cyrl/Latn/Arab",
+      "region": "Central Asia",
+      "strata": [
+       "N160"
+      ],
+      "lead": "N160: 30 pages of 1945 printed Cyrillic verse. Open: handwriting, Arabic-script and Latin-script Kazakh",
+      "priority": true,
+      "live_strata": [
+       "N160"
+      ],
+      "covered": true,
+      "strata_count": 1,
+      "pages_total": 30,
+      "gemini_scored": 0,
+      "codex_sol_scored": 1,
+      "claude_scored": 0,
+      "cloud_scored": 1,
+      "local_scored": 0,
+      "best_gemini_nes": null,
+      "best_cloud_nes": 0.9614,
       "best_local_nes": null
      }
     ]
@@ -183455,6 +183852,23 @@
      "language_id": "bo",
      "language_name": "Tibetan",
      "slot_id": "bo-type-modern-print"
+    },
+    "N158": {
+     "tier": "1.a",
+     "language_id": "la",
+     "language_name": "Latin",
+     "slot_id": "la-hw-humanist-15c"
+    },
+    "N160": {
+     "tier": "2",
+     "subgroup": "un_national",
+     "language_id": "kk",
+     "language_name": "Kazakh",
+     "script": "Cyrl",
+     "region": "Central Asia",
+     "country": "Kazakhstan",
+     "slot_id": "t2-un-kk-pr-verse",
+     "modality": "print"
     }
    }
   }
