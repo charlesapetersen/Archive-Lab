@@ -47,5 +47,8 @@ World’s Fair front page to find a headline word split across two lines.
 The [polytonic Greek search exercise](polytonic-greek-search.md) uses the Xenophon pages
 to show when two searches that look alike give different results.
 
+The [Yiddish headline exercise](yiddish-headline-counts.md) shows how to keep
+reported counts with the right headline when extracted text mixes columns.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
