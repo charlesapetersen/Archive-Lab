@@ -21,3 +21,10 @@ No job was created. Keep the staged pack `l115-n152-paddle-r100-20261223` and it
 local selected manifest. After approval, check for newer scores and duplicate
 jobs before queueing. Collect the pilot and terminal results, match them to
 the frozen page identities, and score the four strata locally.
+
+## 2026-12-23 — Queued
+
+The 2026-12-23 walkthrough settled that standing permissions cover this pack, so the authorization block above
+is closed. Job `20261223-093337411-W52.bench-lang-script-expand-cfa009` (rank 100) was found queued. Verified
+all 89 staged image hashes against the pack list and the frozen extension manifest. Scores are pending; collect
+and score as described above. Do not queue the pack again.
