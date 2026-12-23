@@ -25625,3 +25625,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-local-vision-l117-n153-20261223 -->
 
 - 2026-12-23 · W52.bench-expand-strata-americas-oceania checkpoint · Verified the Monterrey Mixtec facsimile and registered the publisher edition acquisition. Screened Sranan, Lakota and Omaha-Ponca editions. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-monterrey-mixtec-facsimile.md).
+- 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) froze N155, ten Classical Lycian stone inscriptions with 47 lines of original-script text. CHURRO-DS overlap and both private copies passed verification. Reader scoring is pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-lycian.md).
+  <!-- /W52.bench-expand-strata-ancient-n155 -->

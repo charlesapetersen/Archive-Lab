@@ -1,0 +1,63 @@
+{
+  "stratum": "N155",
+  "draw_sha256": "503a02c8c846ca41c89701dbac8024e893004ef7f6daa53936923bcc7805d598",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 50,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 0,
+  "text_identifier_samples": [],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 45,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 23400,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 66.5,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "lycian_language_records": 0,
+  "script_regex_records": 0,
+  "extra_image_sha256_checked": [
+    "2f86a6740569e3b7de51ca503c4404658607a74188f70b79f6af53ae498fd678",
+    "58791e14583f4c7a8ae35e9ec60b4fb0c3095ae1bce73aa5cec07abadbe2682d",
+    "b62ebd561ef65b2f4809ddf2b26cc05ee4788a3182254dfb140e49042234f11d",
+    "05f5054a6f1a22851545403f21fdb6b32438ffc311e4f51ededbb72b3582a1a6",
+    "32924d70a3cbc6c85c4508a9748511fd24ebecbe80f252f7dec26961d1c5f6d7",
+    "967ef729fe9c6f5d533c932bcf2db4fa7d8746aa76d4fd080f78a89c5e048d19",
+    "9a28ee2286412f7a76a35a4fe6d932dd7aaff07e118f66ae73b22822147cf564",
+    "870635d19392b2c5ae5669fb21a8935885e04048f753cbcfe7baaabc2ed88834",
+    "0b65ee14f3ee7b1e354cc30c830d16ddaa19b5ceabdcab894b064ab8d6712e48",
+    "7b3f38d1e449c0f8d338119f77bfd510799466ed157ebc8c7428068aab0d4bf9"
+  ]
+}

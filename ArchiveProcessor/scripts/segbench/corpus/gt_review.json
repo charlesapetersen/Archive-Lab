@@ -278,6 +278,7 @@
     "tables_scaleup.py": "750e70c8b9f26fdd96df3e9781dfa9a1f84a9430379f90ede253a16198f4b610",
     "tbyk_old_turkic_stone.py": "238297591ded46e60579d96cbe95e44e10aae5a05ba9727f1d19402a455ecddd",
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
+    "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
@@ -1875,6 +1876,15 @@
       "publisher": "OpenITI MAKHZAN v2026.1.2 (Zenodo 19861912)",
       "review_evidence": "Twenty-six original-script Arabic manuscript pages. The pinned release metadata marks every page clean and at least once vetted, names a human transcriber for every page and a vetter for 22, and gives matching counts for segmented and transcribed lines. The release does not document two independent contributors on every page, so the draw uses Tier 2. The frozen text is deterministically extracted from the publisher ALTO.",
       "sha256": "9e1024e7c32beb21eb6c42ef2fa93df3bc0b7e561e140e70c3e3ef4e5bd7b556",
+      "url_field": "reference_url"
+    },
+    "N155": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "github.com",
+      "publisher": "Dane Scott and Neel Smith, Trmmilli Texts, College of the Holy Cross",
+      "publisher_work": "https://descot21.github.io/Lycian/",
+      "review_evidence": "Public human-edited digital edition from Scott’s supervised senior thesis. An independent line-by-line review is undocumented, so this obscure-script fallback is Tier 2. Pin the repository snapshot and read the published Lycian Unicode column in its diplomatic table, with the publisher’s omission of uncertain and supplied readings. Preserve published line breaks and retain Lycian letters only, omitting editorial spaces, dividers and numeral stand-ins. Join to separately credited field photos by Tituli Lyciae number. Do not score the Bayraklı 2026 script classifier.",
+      "sha256": "503a02c8c846ca41c89701dbac8024e893004ef7f6daa53936923bcc7805d598",
       "url_field": "reference_url"
     },
     "N16": {
