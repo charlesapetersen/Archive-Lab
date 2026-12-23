@@ -25543,3 +25543,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · **W52.bench-expand-strata-oceania-pacific** (standing slice) traced the 1799 Garrido manuscript to reel 3 and staged its scholarly edition and the Fritz exercise-book scan. The Garrido tables are rasterized and the Fritz edition covers one tale. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-chamorro-witnesses.md). $0.
   <!-- /W52.bench-expand-strata-oceania-pacific-chamorro-witnesses -->
+- [x] **W52.bench-expand-depth-20261223-l120-freeze — Freeze Italian Baroque and Enlightenment cursive** · §Bench expansion · SHIPPED 2026-12-23. L120 adds ten manuscript sides from five political, ecclesiastical and legal witnesses. The pinned CHURRO-DS audit, both private copies, the public-map validation and 69 focused tests passed. The standing item stays open. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l120-newberry-baroque.md)
+  <!-- /W52.bench-expand-depth-20261223-l120-freeze -->
