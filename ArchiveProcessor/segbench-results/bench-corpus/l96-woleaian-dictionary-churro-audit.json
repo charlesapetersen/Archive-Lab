@@ -1,0 +1,231 @@
+{
+  "stratum": "L96",
+  "draw_sha256": "",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 2562,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 0,
+  "text_identifier_samples": [],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 48,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 57,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "woe-p015",
+      "borderline",
+      3,
+      94,
+      0.5091
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "woe-p011",
+      "borderline",
+      3,
+      103,
+      0.4847
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      677,
+      "woe-p011",
+      "borderline",
+      5,
+      90,
+      0.4815
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "woe-p007",
+      "borderline",
+      2,
+      102,
+      0.4612
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      677,
+      "woe-p007",
+      "borderline",
+      6,
+      89,
+      0.451
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      666,
+      "woe-p015",
+      "borderline",
+      2,
+      102,
+      0.4491
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "woe-p021",
+      "borderline",
+      1,
+      83,
+      0.4464
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "woe-p009",
+      "borderline",
+      4,
+      96,
+      0.4426
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "woe-p025",
+      "borderline",
+      4,
+      90,
+      0.4386
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "woe-p019",
+      "borderline",
+      1,
+      94,
+      0.4364
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      666,
+      "woe-p011",
+      "borderline",
+      2,
+      101,
+      0.4299
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "woe-p012",
+      "borderline",
+      5,
+      90,
+      0.4233
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      666,
+      "woe-p012",
+      "borderline",
+      4,
+      96,
+      0.4201
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "woe-p005",
+      "borderline",
+      5,
+      93,
+      0.412
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      677,
+      "woe-p019",
+      "borderline",
+      5,
+      103,
+      0.4064
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      666,
+      "woe-p007",
+      "borderline",
+      1,
+      96,
+      0.4012
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      677,
+      "woe-p021",
+      "borderline",
+      5,
+      92,
+      0.4001
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      666,
+      "woe-p003",
+      "borderline",
+      6,
+      106,
+      0.3934
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      666,
+      "woe-p025",
+      "borderline",
+      3,
+      102,
+      0.3893
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      666,
+      "woe-p021",
+      "borderline",
+      0,
+      99,
+      0.3801
+    ]
+  ],
+  "peak_rss_mb": 47.36,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "woleaian_language_records": 0
+}

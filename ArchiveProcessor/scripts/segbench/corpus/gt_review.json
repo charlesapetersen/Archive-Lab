@@ -102,10 +102,12 @@
     "l88_dawes_notebook_b.py": "77bd4db8a0753f1588784b508e82599ee8d04f4f2cf84216254010af7ad6238b",
     "l89_en_roundhand_revcity.py": "1428ca6a02397b946a6967df15ef620a35e8dbbc69b65f50c32477c92c969296",
     "l90_de_bastarda_inzigkofen.py": "93dcab5dce6ef5cc55f7e7e026e44b028be11e49cdb04f16a202c589ba04f8a8",
+    "l91_shipibo_ocr_peru.py": "1bdcc8e63d7dc7c7c03d42d67a17098d86424568616b8f9bb79a222236706974",
     "l92_hawaii_g11_meles.py": "d7840b3417a1305b420ab13c5ff20e445f80d5ac215bcaf1d9a63b841a4fc1a5",
     "l93_de_adv_forms.py": "aec9a42b95b97e457122e6f7588d4dc57ca06c8e202b5a0d79782770bd37760d",
     "l94_hawaii_lca_book2.py": "ebae719a44bca60df1f60d63e3c9953db4a5219ccfa785ae51d1be10c3d9a859",
     "l95_de_lateinschrift.py": "2e9674689740e2db203009376137b5ea09fdda514d995f59359f84f020f373e0",
+    "l96_woleaian_dictionary.py": "4a09ac11eaf8f32db84585ebc64c5ef6999eb57e1b6a96f676d84ef86acc99c4",
     "layout_by_reader_size.py": "b361ffc97251bfb3750ec815f5ebb8a14b2b2f67df2e20b8be8b5b479201d316",
     "layout_by_reader_size_cloud.py": "c7e2fffb20065eb7ce1e28fdca6c5043353bdbb809cf73f46306a2ced7efe8e5",
     "layout_by_reader_size_score.py": "0b673e55c8b9e458451a365d6fe8e7f3e740d34dba74f913ab2eb147def8450c",
@@ -235,8 +237,7 @@
     "tables_scaleup.py": "750e70c8b9f26fdd96df3e9781dfa9a1f84a9430379f90ede253a16198f4b610",
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l91_shipibo_ocr_peru.py": "1bdcc8e63d7dc7c7c03d42d67a17098d86424568616b8f9bb79a222236706974"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "33d151d6ca3b3cee8940b5e72e2eb8a236c8dca1af764277a6a2ae9f6d407890",
   "strata": {
@@ -1087,6 +1088,15 @@
       "sha256": "1a62a33a1baff568e90a370221477e45b99cd230a2cf0baf20867540358967cb",
       "url_field": "reference_url"
     },
+    "L91": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "publisher": "Sánchez Carrera, Zariquiey & Oncevay (AmericasNLP 2024, iapucp/OCR-Peru), drawing on SIL Peru bilingual educational booklets (1960–1992).",
+      "publisher_work": "https://aclanthology.org/2024.americasnlp-1.11",
+      "review_evidence": "Manually annotated scanned pages from iapucp/OCR-Peru commit 5908db480ec23d689cfbcb9826bff0ef758d160c. Forty-five complete pages across 10 secular Shipibo-Konibo booklets (L146, L133, L155, L154, L132, L143, L148, L137, L138, L140; 1960–1992; 40,157 chars; min 376 chars/page). Visual spot-checks verified 1-to-1 alignment on L146 p0 and L143 p0 preserving original orthography, diacritics (s̈h, ë), and line-break hyphens. Pinned CHURRO-DS audit (107 shards, 99,491 records, 105,300 held-out perceptual pairs) found 0 Shipibo-Konibo records, 0 metadata/text identifier hits, 0 passage, 0 exact-image, 0 intradraw, 0 manifest-duplicate, and 0 held-out perceptual matches.",
+      "sha256": "bc141e602fdbf4b6605759eb7d8839480ef4ce3cfe7279d64d2d4e4d40a9dc91",
+      "url_field": "reference_url"
+    },
     "L92": {
       "gt_origin": "external-human-verified",
       "host": "hawaiinuiakea.contentdm.oclc.org",
@@ -1117,6 +1127,14 @@
       "notes": "20 visually verified pure German Lateinschrift correspondence pages (1 per distinct writer, 1893–1931; 19/20 in 1900–1931), single-hand TEI style='lateinische-kurrent' from ÖAW/ACDH-CH schnitzler-briefe-data @ 052566cb (CC BY 4.0 TEI; CUL/DLA archival facsimiles, publish_image=false).",
       "publisher": "Österreichische Akademie der Wissenschaften / ACDH-CH (Arthur Schnitzler: Briefwechsel mit Autorinnen und Autoren)",
       "sha256": "facc9aa592d7c614043f18ad0987cabb1b749b1bf636eba84b704bec4e3b6591",
+      "url_field": "reference_url"
+    },
+    "L96": {
+      "gt_origin": "external-human-verified",
+      "host": "manifold.uhpress.hawaii.edu",
+      "publisher": "University of Hawaiʻi Press Humanities Open Book Program (Sohn & Tawerilmang 1976)",
+      "review_evidence": "Ho-min Sohn and Anthony F. Tawerilmang, Woleaian-English Dictionary (University Press of Hawaii, 1976; ISBN 0-8248-0415-5; 2019 UH Press NEH/Mellon Humanities Open Book EPUB, ISBN 9780824882266, CC BY-NC-SA 4.0). 20 clean Woleaian-led two-column dictionary pages (printed pp. 3–16, 18–19, 21–22, 24–25; 71,490 chars). Excluded pp. 17 (U+201A low-9 quote speck), 20 (U+00EF faifïl speck), and 23 (U+00ED speck) found during full-range Unicode screening of pp. 3–31. Deterministic EPUB <body> extraction split on exact 1976 <span class=\"pagebreak-rw\"> anchors; running headers and page numbers omitted; NBSP normalized; NFC plain text. Visual spot-checks on pp. 3, 10, 17, 20, 22, and 25 verified exact pagination offset (pdf_page = print_page + 22), two-column fidelity, subscripts, smallcaps POS labels, and preservation of original 1976 print typos (e.g. p. 10 [=Utlithian gap], p. 22 alcholic tuba tree). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 2,562 anchors, 46,800 held-out perceptual pairs, peak RSS 47.36 MB): 0 Woleaian records, 0 metadata hits, 0 text hits, 0 passage hits, 0 exact image SHA-256 hits, 0 intra-draw matches (48 borderline), 0 manifest duplicates, 0 held-out perceptual matches (57 borderline).",
+      "sha256": "3fc1842e6a379c58865cf186324ab762f09ec866a280a57371669eb03a13c633",
       "url_field": "reference_url"
     },
     "N10": {
@@ -2077,15 +2095,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "L91": {
-      "gt_origin": "external-human-verified",
-      "host": "github.com",
-      "publisher": "Sánchez Carrera, Zariquiey & Oncevay (AmericasNLP 2024, iapucp/OCR-Peru), drawing on SIL Peru bilingual educational booklets (1960–1992).",
-      "publisher_work": "https://aclanthology.org/2024.americasnlp-1.11",
-      "review_evidence": "Manually annotated scanned pages from iapucp/OCR-Peru commit 5908db480ec23d689cfbcb9826bff0ef758d160c. Forty-five complete pages across 10 secular Shipibo-Konibo booklets (L146, L133, L155, L154, L132, L143, L148, L137, L138, L140; 1960–1992; 40,157 chars; min 376 chars/page). Visual spot-checks verified 1-to-1 alignment on L146 p0 and L143 p0 preserving original orthography, diacritics (s̈h, ë), and line-break hyphens. Pinned CHURRO-DS audit (107 shards, 99,491 records, 105,300 held-out perceptual pairs) found 0 Shipibo-Konibo records, 0 metadata/text identifier hits, 0 passage, 0 exact-image, 0 intradraw, 0 manifest-duplicate, and 0 held-out perceptual matches.",
-      "sha256": "bc141e602fdbf4b6605759eb7d8839480ef4ce3cfe7279d64d2d4e4d40a9dc91",
       "url_field": "reference_url"
     }
   }

@@ -7,13 +7,14 @@
   "access": "known-digitized-text",
   "blocker": "The downloaded 2019 UH Press EPUB links directly to the 1976 print ISBN and preserves original page markers. The publisher documents multilingual proofreading at program level. This title’s specific human-editing or proofreading record remains unconfirmed.",
   "what_to_download": "Keep the three staged downloads. Seek production or proofreading documentation for the 2019 EPUB (ISBN 9780824882266), or the original edited typesetting files for the 1976 printing (ISBN 9780824804152). Extract between the inline original page markers, including markers inside entries. Printed pp. 3–22 are the first 20-page candidate. Verify the +22 scan offset for the draw and complete all five admission checks before any OCR.",
-  "status": "downloaded",
+  "status": "frozen",
+  "frozen_stratum": "L96",
   "added_by": "W52.bench-expand-strata-oceania-pacific",
   "added_date": "2026-12-22",
-  "notes": "Publisher ISBNs for the 20 May 2019 open edition are 9780824882266 (EPUB) and 9780824882273 (PDF). Require 20 original-page pairs with complete reference boundaries and all five hygiene checks. Public publisher HTML, JSTOR and Tekinged are known exposure routes. The checked facsimile SHA-256 is 852944b342b45fd559a6830b109a1f8a9dbc961398197c570b5072ec699791d8. Staged 2026-12-22 in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/oceania-woleaian-dictionary-1976/: 1976 scan wooleaian_dictionary.pdf (20 MB, Tekinged) plus 2019 UH Press open-access 9780824882266_EPUB.epub (7.6 MB) and 9780824882273.pdf (2.9 MB) from scholarspace.manoa.hawaii.edu (NEH/Mellon Humanities Open Book Program, CC BY-NC-SA 4.0, created 20 May 2019). The EPUB SHA-256 is 355b4511515b951a6a5987ca504db14ef66807156cf5c16f41101b01d37e1a78. The EPUB package names print ISBN 9780824804152 as its source. Its XHTML has numeric page-break anchors 1–366 plus Roman front matter. Printed pp. 3–22 have 71,106 characters in the structural NFC and whitespace screen. The finder starts at original p. 179. The publisher PDF is reflowed. The original PDF, publisher Manifold, JSTOR, Google Books and library e-book listings are exposure routes. See the 2026-12-23 slice for the publisher production statements.",
+  "notes": "Publisher ISBNs for the 20 May 2019 open edition are 9780824882266 (EPUB) and 9780824882273 (PDF). Require 20 original-page pairs with complete reference boundaries and all five hygiene checks. Public publisher HTML, JSTOR and Tekinged are known exposure routes. The checked facsimile SHA-256 is 852944b342b45fd559a6830b109a1f8a9dbc961398197c570b5072ec699791d8. Staged 2026-12-22 in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/oceania-woleaian-dictionary-1976/: 1976 scan wooleaian_dictionary.pdf (20 MB, Tekinged) plus 2019 UH Press open-access 9780824882266_EPUB.epub (7.6 MB) and 9780824882273.pdf (2.9 MB) from scholarspace.manoa.hawaii.edu (NEH/Mellon Humanities Open Book Program, CC BY-NC-SA 4.0, created 20 May 2019). The EPUB SHA-256 is 355b4511515b951a6a5987ca504db14ef66807156cf5c16f41101b01d37e1a78. The EPUB package names print ISBN 9780824804152 as its source. Frozen 2026-12-23 as L96 (20 clean Woleaian-led pages, pp. 3–16, 18–19, 21–22, 24–25; 71,490 chars; pp. 17, 20, and 23 excluded for digitization speck artifacts).",
   "triage": {
-    "bucket": "ready",
+    "bucket": "already_frozen",
     "checked_date": "2026-12-23",
-    "summary": "Scans/plates and target-script text present: 3 files (31.8 MB), 1345 PDF pp. (390 pp. w/ 393 imgs), 0 img files, 1,931,531 text chars [Latin 100% (1,696,447)]."
+    "summary": "Already frozen as L96 (Woleaian-English Dictionary 1976, 20 clean pp., first Micronesian stratum)."
   }
 }
