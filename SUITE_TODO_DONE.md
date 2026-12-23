@@ -25612,3 +25612,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-africa (standing slice) screened eight historical source routes, including the Tigrinya Säraye legal code and a digitized 1935 Shona folktale edition. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-tigrinya-lozi-editions.md).
   <!-- /W52.bench-expand-strata-africa-tigrinya-lozi-editions -->
+
+- 2026-12-23 · W52.bench-expand-strata-africa (standing slice) screened ten source routes, including the catalogued Oshiwambo manuscript and electronic transcription in Namibia and the proofread ALLEX print corpus. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-oshiwambo-ndebele-sources.md).
+  <!-- /W52.bench-expand-strata-africa-oshiwambo-ndebele-sources -->
