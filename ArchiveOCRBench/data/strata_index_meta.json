@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 285,
-    "tier1_strata": 232,
-    "clusters_total": 1047,
-    "pages_total": 8214,
+    "strata_total": 286,
+    "tier1_strata": 233,
+    "clusters_total": 1048,
+    "pages_total": 8254,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -33,6 +33,7 @@
       "Kaytetye / English|Latn",
       "Lycian|Lyci",
       "Menominee and English|Latn",
+      "Mixtec and Spanish|Latn",
       "Moriori|Latn",
       "Nahuatl|Latn",
       "Nukuoro / English|Latn",
@@ -56,18 +57,18 @@
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 119,
       "excluded_atlas_only": 193,
-      "unmapped_pending_audit": 75
+      "unmapped_pending_audit": 76
     },
     "by_eligibility_clusters": {
       "eligible": 770,
       "excluded": 193,
-      "pending": 84
+      "pending": 85
     },
     "by_convention_flags_status": {
-      "pending_audit": 1047
+      "pending_audit": 1048
     },
     "by_difficulty_rating": {
-      "pending": 1047
+      "pending": 1048
     }
   },
   "strata": {
@@ -809,6 +810,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L135:sk-sspt1-gellert-1787"
+      ]
+    },
+    "L136": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 40,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L136:durr-2025-mixtec-monterrey"
       ]
     },
     "L14": {
@@ -10738,6 +10748,38 @@
         "ces_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L136:durr-2025-mixtec-monterrey": {
+      "source_cluster_id": "L136:durr-2025-mixtec-monterrey",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Mixtec and Spanish|Latn."
+      },
+      "stratum": "L136",
+      "gt_tier": "Tier 1",
+      "page_count": 40,
+      "script_family": "Latn",
+      "lang_script_family": "mixtec-and-spanish_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Mixtec and Spanish|Latn"
+      ]
     },
     "L14:bishop-museum-fornander-first-series": {
       "source_cluster_id": "L14:bishop-museum-fornander-first-series",

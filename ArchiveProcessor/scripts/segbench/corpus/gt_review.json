@@ -72,6 +72,7 @@
     "l132_cs_wikisource_simacek.py": "3e8bb18197cb1bda12ec1243c5178e4e14db4b6295e8732c898b63c0664524da",
     "l133_nl_wikisource_tijdinghen.py": "5c1bc1489ae013264fbd22fafd060b3d1c16abd9a62f27744c10b31b789207af",
     "l135_cs_sspt1_gellert.py": "10606fff8feb7a0afd4c709bfbeafd3a189122e3184c97604ec58606a32644c5",
+    "l136_mixtec_monterrey_arte.py": "d011b15148ef2e5b48d2249cc20f5a7a16145f2b129e4119cfd0bc1c8c63f993",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
@@ -839,6 +840,16 @@
       "publisher": "SSPT1 ground truth, Katuščák et al. (Zenodo record 11218527, 2024)",
       "review_evidence": "Tier 2: human transcription in Transkribus, PAGE XML marked GT, no documented review and no peer-reviewed dataset paper. All 16 pages of the 1787 Czech Gellert hymnal in the set (PDF pages 154-169), fixed non-text selection, deterministic extraction by l135_cs_sspt1_gellert.py from MD5-pinned Zenodo files; no text amended. source-pairs.jsonl SHA-256 8a9e10bf49c0a52c48c8e4022b3882547279b92fb1bd17f2b88f84d3f950a9fb. The two CHURRO held-out perceptual flags (p159, p167) were opened and are unrelated document-edition pages; no passage or image-byte hit.",
       "sha256": "0407f9b5bd778d86072707108bdd92dc2a9950139a2d887c5e012ee3bfc1a675",
+      "url_field": "reference_url"
+    },
+    "L136": {
+      "gt_origin": "external-human-verified",
+      "host": "doi.org",
+      "notes": "40 manuscript sides of the anonymous 16th-century Mixtec grammar in the Biblioteca Cervantina (Monterrey), from Michael Dürr's 2025 edition (Biblioteca Antropológica Americana 2, ch. IV). Mixtec and Spanish mixed; Spanish is a large share. References expand the manuscript's abbreviations and use the editor's modernized word division. 230 of 264 grammar sides were eligible. Edition and facsimile are openly online, so model exposure cannot be excluded. Private use.",
+      "publisher": "Michael Dürr (ed.), Ibero-Amerikanisches Institut, Berlin 2025",
+      "publisher_work": "https://doi.org/10.57727/110",
+      "review_evidence": "Named-editor scholarly edition with stated transcription rules (Biblioteca Antropológica Americana 2, ISBN 978-3-7861-2940-0). Text extracted deterministically from the publisher PDF; no model authored or corrected it. 20 sides checked against the facsimile for opening-line alignment and one side (123v) line by line; no truth was amended.",
+      "sha256": "60b96b6539c335d00f2a5828e47b505b615b01f1ecc46bc1734380647a1d25b2",
       "url_field": "reference_url"
     },
     "L14": {
