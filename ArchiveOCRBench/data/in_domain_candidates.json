@@ -180,16 +180,16 @@
     {
      "stratum": "L65",
      "reader": "CHURRO-3B (Colab T4)",
-     "nes": 82.4,
+     "nes": 82.37,
      "ci95": [
-      79.9,
+      79.92,
       84.7
      ],
      "pages": 40,
      "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
      "best_other_local": {
       "reader": "Apple Vision",
-      "nes": 16.2
+      "nes": 16.24
      }
     }
    ],
@@ -217,25 +217,9 @@
     "E19",
     "L69"
    ],
-   "exposure": "CHURRO-DS holds pages from both sources",
-   "transfer": "transfer-verified",
-   "checks": [
-    {
-     "stratum": "L58",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 76.7,
-     "ci95": [
-      72.1,
-      80.2
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
-     "best_other_local": {
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-      "nes": 58.1
-     }
-    }
-   ],
+   "exposure": "CHURRO-DS holds pages from both sources. The L58 freeze explicitly excludes CHURRO-3B, so its scored result is diagnostic only.",
+   "transfer": "unverified-transfer",
+   "checks": [],
    "queued": [],
    "note": null
   },
@@ -267,10 +251,10 @@
     {
      "stratum": "L73",
      "reader": "CHURRO-3B (Colab T4)",
-     "nes": 84.9,
+     "nes": 84.94,
      "ci95": [
-      78.5,
-      89.7
+      78.46,
+      89.65
      ],
      "pages": 34,
      "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
@@ -310,16 +294,16 @@
     {
      "stratum": "L64",
      "reader": "CHURRO-3B (Colab T4)",
-     "nes": 69.3,
+     "nes": 69.27,
      "ci95": [
-      59.9,
-      77.5
+      59.86,
+      77.53
      ],
      "pages": 40,
      "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
      "best_other_local": {
       "reader": "PaddleOCR-VL-1.6 (Colab T4)",
-      "nes": 56.2
+      "nes": 56.19
      }
     }
    ],
@@ -352,16 +336,16 @@
     {
      "stratum": "L75",
      "reader": "CHURRO-3B (Colab T4)",
-     "nes": 40.9,
+     "nes": 40.92,
      "ci95": [
       24.3,
-      57.2
+      57.21
      ],
      "pages": 20,
      "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
      "best_other_local": {
-      "reader": "Apple Vision",
-      "nes": 13.1
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+      "nes": 28.81
      }
     }
    ],
@@ -389,15 +373,25 @@
     "L7"
    ],
    "exposure": "CHURRO-DS lists the charter set",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [
+   "transfer": "did-not-hold-up",
+   "checks": [
     {
      "stratum": "N63",
-     "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
+     "reader": "CHURRO-3B (Colab T4)",
+     "nes": 37.42,
+     "ci95": [
+      25.29,
+      49.49
+     ],
+     "pages": 28,
+     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+     "best_other_local": {
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 21.37
+     }
     }
    ],
+   "queued": [],
    "note": null
   },
   {
@@ -423,15 +417,25 @@
     "N78"
    ],
    "exposure": "CHURRO-DS holds pages from the same collections",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [
+   "transfer": "transfer-verified",
+   "checks": [
     {
      "stratum": "N68",
-     "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
+     "reader": "CHURRO-3B (Colab T4)",
+     "nes": 65.04,
+     "ci95": [
+      59.52,
+      70.19
+     ],
+     "pages": 40,
+     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+     "best_other_local": {
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 44.44
+     }
     }
    ],
+   "queued": [],
    "note": null
   },
   {
@@ -453,15 +457,25 @@
     "N53"
    ],
    "exposure": "CHURRO-DS holds pages from both sources",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [
+   "transfer": "did-not-hold-up",
+   "checks": [
     {
      "stratum": "N69",
-     "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
+     "reader": "CHURRO-3B (Colab T4)",
+     "nes": 34.32,
+     "ci95": [
+      24.94,
+      43.89
+     ],
+     "pages": 20,
+     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+     "best_other_local": {
+      "reader": "Apple Vision",
+      "nes": 79.02
+     }
     }
    ],
+   "queued": [],
    "note": null
   },
   {
@@ -481,15 +495,25 @@
     "N55"
    ],
    "exposure": "CHURRO-DS holds pages from both sources",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [
+   "transfer": "did-not-hold-up",
+   "checks": [
     {
      "stratum": "N64",
-     "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
+     "reader": "CHURRO-3B (Colab T4)",
+     "nes": 28.8,
+     "ci95": [
+      16.79,
+      41.14
+     ],
+     "pages": 20,
+     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+     "best_other_local": {
+      "reader": "Apple Vision",
+      "nes": 2.2
+     }
     }
    ],
+   "queued": [],
    "note": null
   },
   {
@@ -513,15 +537,25 @@
     "N57"
    ],
    "exposure": "CHURRO-DS holds pages from the same source",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [
+   "transfer": "did-not-hold-up",
+   "checks": [
     {
      "stratum": "N84",
-     "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
+     "reader": "CHURRO-3B (Colab T4)",
+     "nes": 0.03,
+     "ci95": [
+      0.0,
+      0.09
+     ],
+     "pages": 32,
+     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+     "best_other_local": {
+      "reader": "Apple Vision",
+      "nes": 2.34
+     }
     }
    ],
+   "queued": [],
    "note": null
   },
   {
@@ -572,15 +606,25 @@
     "N6"
    ],
    "exposure": "8 of the 40 pages are in the CHURRO-DS test split",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [
+   "transfer": "did-not-hold-up",
+   "checks": [
     {
      "stratum": "N110",
-     "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
+     "reader": "CHURRO-3B (Colab T4)",
+     "nes": 28.89,
+     "ci95": [
+      19.49,
+      37.87
+     ],
+     "pages": 21,
+     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+     "best_other_local": {
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+      "nes": 27.68
+     }
     }
    ],
+   "queued": [],
    "note": null
   },
   {
@@ -605,15 +649,25 @@
     "L68"
    ],
    "exposure": "CHURRO-DS holds pages from all three sources",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [
+   "transfer": "transfer-verified",
+   "checks": [
     {
      "stratum": "N106",
-     "pack": "indom-ch-hands-b-20261222",
-     "job": "20261222-234411204-W52.bench-indomain-transfer-score-7a373b"
+     "reader": "CHURRO-3B (Colab T4)",
+     "nes": 92.89,
+     "ci95": [
+      92.13,
+      93.59
+     ],
+     "pages": 40,
+     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+     "best_other_local": {
+      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 82.79
+     }
     }
    ],
+   "queued": [],
    "note": null
   },
   {

@@ -12841,8 +12841,8 @@
    "note": null,
    "training_overlap": null,
    "tested_pages": 40,
-   "nes_low": 82.4,
-   "nes_high": 82.4,
+   "nes_low": 82.37,
+   "nes_high": 82.37,
    "scripts": [
     "kurrent"
    ],
@@ -12863,12 +12863,12 @@
    "terms": "non-commercial",
    "click_through": true,
    "material": "French handwriting, 17th–20th century",
-   "transfer": "transfer-verified",
+   "transfer": "unverified-transfer",
    "note": null,
    "training_overlap": null,
-   "tested_pages": 40,
-   "nes_low": 76.7,
-   "nes_high": 76.7,
+   "tested_pages": 0,
+   "nes_low": null,
+   "nes_high": null,
    "scripts": [
     "latin"
    ],
@@ -12895,8 +12895,8 @@
    "note": null,
    "training_overlap": null,
    "tested_pages": 34,
-   "nes_low": 84.9,
-   "nes_high": 84.9,
+   "nes_low": 84.94,
+   "nes_high": 84.94,
    "scripts": [
     "latin"
    ],
@@ -12924,8 +12924,8 @@
    "note": null,
    "training_overlap": null,
    "tested_pages": 40,
-   "nes_low": 69.3,
-   "nes_high": 69.3,
+   "nes_low": 69.27,
+   "nes_high": 69.27,
    "scripts": [
     "latin"
    ],
@@ -12942,34 +12942,6 @@
    ]
   },
   {
-   "id": "churro-charters",
-   "reader": "CHURRO-3B",
-   "url": "https://huggingface.co/stanford-oval/churro-3B",
-   "licence": "Qwen research licence",
-   "terms": "non-commercial",
-   "click_through": true,
-   "material": "Medieval Latin charters",
-   "transfer": "unverified-transfer",
-   "note": null,
-   "training_overlap": null,
-   "tested_pages": 0,
-   "nes_low": null,
-   "nes_high": null,
-   "scripts": [
-    "latin"
-   ],
-   "languages": [
-    "la"
-   ],
-   "years": [
-    1000,
-    1599
-   ],
-   "media": [
-    "handwriting"
-   ]
-  },
-  {
    "id": "churro-caroline",
    "reader": "CHURRO-3B",
    "url": "https://huggingface.co/stanford-oval/churro-3B",
@@ -12977,12 +12949,12 @@
    "terms": "non-commercial",
    "click_through": true,
    "material": "Latin manuscripts in Caroline minuscule, 9th–10th century",
-   "transfer": "unverified-transfer",
+   "transfer": "transfer-verified",
    "note": null,
    "training_overlap": null,
-   "tested_pages": 0,
-   "nes_low": null,
-   "nes_high": null,
+   "tested_pages": 40,
+   "nes_low": 65.04,
+   "nes_high": 65.04,
    "scripts": [
     "latin"
    ],
@@ -12992,82 +12964,6 @@
    "years": [
     700,
     1100
-   ],
-   "media": [
-    "handwriting"
-   ]
-  },
-  {
-   "id": "churro-arabic-hands",
-   "reader": "CHURRO-3B",
-   "url": "https://huggingface.co/stanford-oval/churro-3B",
-   "licence": "Qwen research licence",
-   "terms": "non-commercial",
-   "click_through": true,
-   "material": "Arabic manuscripts",
-   "transfer": "unverified-transfer",
-   "note": null,
-   "training_overlap": null,
-   "tested_pages": 0,
-   "nes_low": null,
-   "nes_high": null,
-   "scripts": [
-    "arabic"
-   ],
-   "languages": [
-    "ar"
-   ],
-   "years": null,
-   "media": [
-    "handwriting"
-   ]
-  },
-  {
-   "id": "churro-hebrew-hands",
-   "reader": "CHURRO-3B",
-   "url": "https://huggingface.co/stanford-oval/churro-3B",
-   "licence": "Qwen research licence",
-   "terms": "non-commercial",
-   "click_through": true,
-   "material": "Hebrew manuscripts",
-   "transfer": "unverified-transfer",
-   "note": null,
-   "training_overlap": null,
-   "tested_pages": 0,
-   "nes_low": null,
-   "nes_high": null,
-   "scripts": [
-    "hebrew"
-   ],
-   "languages": [],
-   "years": null,
-   "media": [
-    "handwriting"
-   ]
-  },
-  {
-   "id": "churro-greek-papyri",
-   "reader": "CHURRO-3B",
-   "url": "https://huggingface.co/stanford-oval/churro-3B",
-   "licence": "Qwen research licence",
-   "terms": "non-commercial",
-   "click_through": true,
-   "material": "Greek documentary papyri",
-   "transfer": "unverified-transfer",
-   "note": null,
-   "training_overlap": null,
-   "tested_pages": 0,
-   "nes_low": null,
-   "nes_high": null,
-   "scripts": [
-    "greek"
-   ],
-   "languages": [
-    "grc"
-   ],
-   "years": [
-    -400,
-    700
    ],
    "media": [
     "handwriting"
@@ -13102,34 +12998,6 @@
    ]
   },
   {
-   "id": "churro-devanagari",
-   "reader": "CHURRO-3B",
-   "url": "https://huggingface.co/stanford-oval/churro-3B",
-   "licence": "Qwen research licence",
-   "terms": "non-commercial",
-   "click_through": true,
-   "material": "Devanagari documents, 18th–20th century",
-   "transfer": "unverified-transfer",
-   "note": null,
-   "training_overlap": null,
-   "tested_pages": 0,
-   "nes_low": null,
-   "nes_high": null,
-   "scripts": [
-    "devanagari"
-   ],
-   "languages": [],
-   "years": [
-    1700,
-    1960
-   ],
-   "media": [
-    "handwriting",
-    "print",
-    "newspaper"
-   ]
-  },
-  {
    "id": "churro-fraktur",
    "reader": "CHURRO-3B",
    "url": "https://huggingface.co/stanford-oval/churro-3B",
@@ -13137,12 +13005,12 @@
    "terms": "non-commercial",
    "click_through": true,
    "material": "Books and newspapers in Fraktur or blackletter",
-   "transfer": "unverified-transfer",
+   "transfer": "transfer-verified",
    "note": null,
    "training_overlap": null,
-   "tested_pages": 0,
-   "nes_low": null,
-   "nes_high": null,
+   "tested_pages": 40,
+   "nes_low": 92.89,
+   "nes_high": 92.89,
    "scripts": [
     "fraktur"
    ],
