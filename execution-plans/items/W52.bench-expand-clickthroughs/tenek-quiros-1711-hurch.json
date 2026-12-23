@@ -3,10 +3,10 @@
   "stratum": "unassigned",
   "language_script": "Tének (Huastec) / Spanish (Latin)",
   "title": "Arte y vocabulario del idioma huasteco (1711), Hurch critical edition",
-  "url": "https://iberoamericana-vervuert.es/FichaLibro.aspx?ISBN=9788484897477&P1=62429",
+  "url": "https://www.digitaliapublishing.com/fulltext/filter/autor/Quir%C3%B3s%2C%20Seberino%20Bernardo%20de%3B%20Hurch%2C%20Bernhard%20%28ed.%29",
   "access": "library-database",
-  "blocker": "The open publisher preview covers front matter. The complete critical edition containing the aligned facsimiles and transcription requires library access.",
-  "what_to_download": "Locate Bernhard Hurch (ed.), Seberino Bernardo de Quirós, Arte y vocabulario del idioma huasteco (1711), Iberoamericana/Vervuert, 2013, ISBN 9788484897477. Save the full relevant edition or at least 20 numbered vocabulary facsimiles with their corresponding paleographic transcriptions from the section beginning at book p. 141, into ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/tenek-quiros-1711-hurch/.",
+  "blocker": "The staged copy is a scan of the printed edition with a machine OCR layer. The Digitalia record identifies a publisher ePDF, but its text layer must be verified after authorized library access.",
+  "what_to_download": "Open the Digitalia title through Stanford Libraries (SearchWorks database record 9232578) and look for the Iberoamericana/Vervuert ePDF ISBN 9783964563033. Save the publisher file alongside the existing scan in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/tenek-quiros-1711-hurch/. The secular vocabulary section starts at printed p. 141. Confirm that the ePDF contains the publisher typesetting rather than another scan of the print edition.",
   "notes": "IAI catalogue documents 54 folios in the original. The published review describes facing photographic reproductions and transcriptions. Use secular vocabulary with substantial Tének. Confirm original glyphs, editor additions and usable plate count after access. Owner downloaded 2026-12-22: Arte y vocabulario del idioma huasteco (1711) (254 pp.) staged in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/tenek-quiros-1711-hurch/.",
   "status": "downloaded",
   "added_by": "W52.bench-expand-strata-americas-oceania",
@@ -15,6 +15,6 @@
   "triage": {
     "bucket": "needs_pair",
     "checked_date": "2026-12-23",
-    "summary": "Downloaded PDF is a scan of the printed edition; its text layer is machine OCR (e.g. superscript numerals misread as letters), which cannot serve as ground truth. Needs a born-digital or independently human-keyed text."
+    "summary": "The staged 254-page PDF remains needs_pair. PDF pp. 140–180 all contain large embedded images, consistent with the prior finding of a scanned edition with machine text. Digitalia lists ePDF ISBN 9783964563033. The publisher file and its extractability are unverified."
   }
 }
