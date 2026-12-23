@@ -229,7 +229,8 @@
     "tables_scaleup.py": "750e70c8b9f26fdd96df3e9781dfa9a1f84a9430379f90ede253a16198f4b610",
     "triage_clickthroughs.py": "27ce5bd34c9a46f6671212508d031254ee86fdbff3e7c4aefa473b5d3c182bf1",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "l94_hawaii_lca_book2.py": "ebae719a44bca60df1f60d63e3c9953db4a5219ccfa785ae51d1be10c3d9a859"
   },
   "readme_sha256": "88019f7fec4fe763e415b18d4a828993534ee35edac746b7b01170810a209e4c",
   "strata": {
@@ -1995,6 +1996,14 @@
       "publisher_work": "https://doi.org/10.5281/zenodo.4333916",
       "review_evidence": "20 visually verified, edited Roman monumental Latin stone inscriptions (21 BCE-421 CE; 109 lines, 1,415 image-visible uppercase carved chars) from I.Sicily v1.0.1 (CC BY 4.0 EpiDoc TEI XML, source=#autopsy) paired with Oxford CSAD Cantaloupe IIIF v3 museum photographs (23 fetched; excluded book page ISic000582 and eroded/glared ISic000099, ISic000656, ISic003585). Contact-sheet and zoom-crop visual inspection verified text/stone match including VIXITIT (ISic000142), DDD NNN / MYNATIDIVS (ISic000298), and inverted-C (ISic000146, ISic000163). Full pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 46,800 held-out perceptual pairs) found 0 metadata, passage, image-SHA, duplicate, or held-out perceptual matches.",
       "sha256": "a6d3409c912faf0c7a3c1cf16f2c5f47c703ae2b2bd3978759403c6146f58ef0",
+      "url_field": "reference_url"
+    },
+    "L94": {
+      "gt_origin": "external-human-verified",
+      "host": "avakonohiki.weebly.com",
+      "publisher": "AVAKonohiki / Hawaiʻi State Archives (Land Commission Awards, Book 2)",
+      "review_evidence": "Hawaiʻi Land Commission Awards, Book 2 (c. 1847–1850; 20 clean Hawaiian pages: 19 Part 1 printed legal award forms with cursive handwritten fill-ins and dotted-leader fee tables, including pure cursive disallowed claim p. 200, plus Part 2 p. 861 with filled-in fee ledger; 21,470 chars). AVAKonohiki human transcription and team proofreading by University of Hawaiʻi students (vol_2_proofread_combined_for_weebly_part{1,2}_reduced.pdf). Deterministic pdftotext -layout extraction collapsing only intra-line alignment whitespace and excluding any page with editorial brackets, parentheses, question marks, or illegible tags. Visual verification confirmed exact scan offsets (Part 1 pdf_page = ms_page + 3 on pp. 165, 200, 227, 383, 443; Part 2 p. 861 = scan 73, transcript 76) and faithful transcription of marginalia (p. 227 'Nana aoao 388 Vol. 10', p. 383 'See 1358 page') and fee values (pp. 200, 861). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, peak RSS 136.41 MB): 0 Hawaiian-language records, 0 metadata hits, 0/387 passage anchor hits, 0/99,491 exact image SHA-256 hits, 0/190 intra-draw matches (106 borderline from shared printed form boilerplate), 0 manifest duplicates, 0/46,800 held-out perceptual matches (0 borderline); 6 unrelated text hits in notarial/* records.",
+      "sha256": "b37b4d5f77f4dcb9347eb76ee17349804710054e99196fb1a069dc79cc3ee1d6",
       "url_field": "reference_url"
     }
   }
