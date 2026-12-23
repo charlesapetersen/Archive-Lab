@@ -82,7 +82,10 @@ def render_markdown_card(out_obj: dict, json_name: str, gt_review_path: Path = G
         "## Measurement card",
         "",
         f"- **Truth and selection:** {sum(r['pages'] for r in rows)} frozen pages across {len(rows)} extension strata in [`manifest-ext-v1.jsonl`](manifest-ext-v1.jsonl) (`input_manifest_sha256: {out_obj.get('input_manifest_sha256')}`).",
-        f"- **Reader and settings:** `{out_obj.get('model')}` (revision `{out_obj.get('revision')}`), adapter `{settings.get('adapter')}`, greedy `{settings.get('greedy')}`, `max_new_tokens={settings.get('max_new_tokens')}`, `max_model_len={settings.get('max_model_len')}`, `reduce={settings.get('reduce')}`, `prompt_sha256: {settings.get('prompt_sha256')}`.",
+        f"- **Reader and settings:** `{out_obj.get('model')}` (revision `{out_obj.get('revision')}`), " + (
+            f"adapter `{settings.get('adapter')}`, greedy `{settings.get('greedy')}`, `max_new_tokens={settings.get('max_new_tokens')}`, `max_model_len={settings.get('max_model_len')}`, `reduce={settings.get('reduce')}`, `prompt_sha256: {settings.get('prompt_sha256')}`."
+            if "greedy" in settings else ", ".join(f"{k} `{v}`" for k, v in settings.items()) + "."
+        ),
         f"- **Scoring and intervals:** Scored offline with [`ocr_panel_score.py`](../../scripts/segbench/ocr_panel_score.py) profile `extension-v1` (equal page weights). 95% CIs use {boot.get('iterations', 10000):,} {boot.get('unit', 'page')}-level bootstrap samples (seed {boot.get('seed', 52)}).",
         f"- **Runtime and spend:** {out_obj.get('runtime')}; load `{timing.get('load_seconds')}` s, wall `{timing.get('wall_seconds')}` s; real API spend `${out_obj.get('real_spend_usd', 0)}`.",
     ])
@@ -95,6 +98,21 @@ def render_markdown_card(out_obj: dict, json_name: str, gt_review_path: Path = G
         lines.append(f"- **Tier-1 GT strata:** {', '.join(tier1)} (`external-human-verified`).")
     lines.append("")
     return "\n".join(lines)
+
+
+def load_calamari(art_root: Path, candidate: str, pack_dir: Path) -> tuple[Path, dict, dict[str, str]]:
+    """Calamari runners write flat replies with no image hash: bind each to the hash-verified staged pack."""
+    res_dir = art_root / candidate
+    status_path = res_dir / "status.json"
+    if not status_path.exists():
+        raise SystemExit(f"Missing fetched results under {res_dir}")
+    image_sha = {}
+    for line in (pack_dir / "ext_manifest.jsonl").read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        if hashlib.sha256((pack_dir / row["image"]).read_bytes()).hexdigest() != row["sha256"]:
+            raise SystemExit(f"Staged image SHA-256 mismatch on {row['id']}")
+        image_sha[row["id"]] = row["sha256"]
+    return res_dir, json.loads(status_path.read_text(encoding="utf-8")), image_sha
 
 
 def bootstrap_ci(values: list[float], seed: int = 52, iters: int = 10000) -> list[float]:
@@ -116,13 +134,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--report-md", type=Path, default=None, help="Optional Markdown report path to write with ## Measurement card and Tier-2 disclosures")
     ap.add_argument("--artifact-dir", type=Path, default=None, help="Override fetched artifact directory")
     ap.add_argument("--work-dir", type=Path, default=None, help="Override staged batch work directory")
+    ap.add_argument("--calamari-pack", type=Path, default=None, help="Staged pack directory; reads a calamari-ocr-ext result layout")
     args = ap.parse_args(argv)
 
     art_root = args.artifact_dir or (ARTIFACTS / args.pack_name)
     cand_root = art_root / "ext" / args.candidate
     res_dir = cand_root / "results" / "ocr" / args.candidate
     status_path = cand_root / "status.json"
-    if not res_dir.is_dir() or not status_path.exists():
+    staged_sha: dict[str, str] = {}
+    if args.calamari_pack is not None:
+        res_dir, status, staged_sha = load_calamari(art_root, args.candidate, args.calamari_pack)
+    elif res_dir.is_dir() and status_path.exists():
+        status = json.loads(status_path.read_text(encoding="utf-8"))
+    else:
         raise SystemExit(f"Missing fetched results under {cand_root}")
 
     work_dir = args.work_dir or (B.CACHE / f"W52.bench-lang-script-expand-{args.pack_name}")
@@ -153,14 +177,13 @@ def main(argv: list[str] | None = None) -> int:
         if not res_path.exists():
             raise SystemExit(f"Missing result JSON {res_path}")
         res = json.loads(res_path.read_text(encoding="utf-8"))
-        if res.get("sha256") != r["image_sha256"]:
+        if (staged_sha.get(sl) if args.calamari_pack else res.get("sha256")) != r["image_sha256"]:
             raise SystemExit(f"Result image SHA-256 mismatch on {sl}")
         if res.get("stratum") != r["stratum"]:
             raise SystemExit(f"Result stratum mismatch on {sl}")
         input_hasher.update(f"{sl}:{r['image_sha256']}:{r['truth_sha256']}\n".encode())
         by_stratum[r["stratum"]].append((r, txt, res))
 
-    status = json.loads(status_path.read_text(encoding="utf-8"))
     rows_out = []
     for s in sorted(by_stratum):
         entries = by_stratum[s]
@@ -179,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
                 caps += 1
             elif st == "error":
                 errs += 1
-            wall_sum += float(res.get("wall_s") or 0.0)
+            wall_sum += float(res.get("wall_s") or res.get("seconds") or 0.0)
             joined = "".join(raw.split())
             sc = S.score(truth_text, raw, "extension-v1")
             scored.append({
@@ -219,42 +242,64 @@ def main(argv: list[str] | None = None) -> int:
             "report": args.report,
         })
 
-    out_obj = {
-        "report": args.report,
-        "pack_name": args.pack_name,
-        "candidate": args.candidate,
-        "model": status["settings"]["model"],
-        "revision": status["settings"]["revision"],
-        "versions": status["settings"]["versions"],
-        "runtime": f"Google Colab {args.gpu}, vLLM {status['settings']['versions'].get('vllm')}, torch {status['settings']['versions'].get('torch')}, transformers {status['settings']['versions'].get('transformers')}",
-        "settings": {
-            "adapter": status["settings"]["adapter"],
-            "greedy": status["settings"]["greedy"],
-            "max_new_tokens": status["settings"]["max_new_tokens"],
-            "max_model_len": status["settings"]["settings"]["engine"]["max_model_len"],
-            "reduce": status["settings"]["settings"]["reduce"],
-            "prompt_sha256": status["settings"]["prompt_sha256"],
-        },
-        "input_manifest_sha256": input_hasher.hexdigest(),
-        # A pack stopped at the runner limit leaves a non-terminal status.json; its timing then comes
-        # from the scored pages only (--work-dir holds the subset manifest of fully read strata).
-        "timing": {
-            "pages": status["terminal"],
-            "load_seconds": status["load_s"],
-            "wall_seconds": status["wall_s"],
-            "counts": status["counts"],
-        } if "terminal" in status else {
-            "pages": sum(r["pages"] for r in rows_out),
-            "load_seconds": status.get("load_s"),
-            "wall_seconds": round(sum(r["wall_seconds"] for r in rows_out), 2),
-            "counts": dict(collections.Counter(
-                e[2].get("status") for entries in by_stratum.values() for e in entries)),
-            "partial_pack": status.get("state"),
-        },
-        "bootstrap": {"unit": "page", "iterations": 10000, "seed": 52},
-        "real_spend_usd": 0,
-        "rows": rows_out,
-    }
+    if args.calamari_pack is not None:
+        out_obj = {
+            "report": args.report,
+            "pack_name": args.pack_name,
+            "candidate": args.candidate,
+            "model": status["model"],
+            "revision": status["resolved_revision"],
+            "versions": status["versions"],
+            "runtime": f"Google Colab {args.gpu}, Calamari line ensemble",
+            "settings": {"adapter": status["adapter"], "reduce": status["reduce"]},
+            "input_manifest_sha256": input_hasher.hexdigest(),
+            "timing": {
+                "pages": sum(r["pages"] for r in rows_out),
+                "load_seconds": status["load_seconds"],
+                "wall_seconds": status["wall_seconds"],
+                "counts": status["counts"],
+            },
+            "bootstrap": {"unit": "page", "iterations": 10000, "seed": 52},
+            "real_spend_usd": 0,
+            "rows": rows_out,
+        }
+    else:
+        out_obj = {
+            "report": args.report,
+            "pack_name": args.pack_name,
+            "candidate": args.candidate,
+            "model": status["settings"]["model"],
+            "revision": status["settings"]["revision"],
+            "versions": status["settings"]["versions"],
+            "runtime": f"Google Colab {args.gpu}, vLLM {status['settings']['versions'].get('vllm')}, torch {status['settings']['versions'].get('torch')}, transformers {status['settings']['versions'].get('transformers')}",
+            "settings": {
+                "adapter": status["settings"]["adapter"],
+                "greedy": status["settings"]["greedy"],
+                "max_new_tokens": status["settings"]["max_new_tokens"],
+                "max_model_len": status["settings"]["settings"]["engine"]["max_model_len"],
+                "reduce": status["settings"]["settings"]["reduce"],
+                "prompt_sha256": status["settings"]["prompt_sha256"],
+            },
+            "input_manifest_sha256": input_hasher.hexdigest(),
+            # A pack stopped at the runner limit leaves a non-terminal status.json; its timing then comes
+            # from the scored pages only (--work-dir holds the subset manifest of fully read strata).
+            "timing": {
+                "pages": status["terminal"],
+                "load_seconds": status["load_s"],
+                "wall_seconds": status["wall_s"],
+                "counts": status["counts"],
+            } if "terminal" in status else {
+                "pages": sum(r["pages"] for r in rows_out),
+                "load_seconds": status.get("load_s"),
+                "wall_seconds": round(sum(r["wall_seconds"] for r in rows_out), 2),
+                "counts": dict(collections.Counter(
+                    e[2].get("status") for entries in by_stratum.values() for e in entries)),
+                "partial_pack": status.get("state"),
+            },
+            "bootstrap": {"unit": "page", "iterations": 10000, "seed": 52},
+            "real_spend_usd": 0,
+            "rows": rows_out,
+        }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.report_md is not None:
