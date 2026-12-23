@@ -1,0 +1,69 @@
+{
+  "report": "bench-corpus/ext-b204b-spec-bandit-n9-20261220-sherlock.md",
+  "pack_name": "b204b-spec-bandit-n9-20261220",
+  "candidate": "bandit-ocr",
+  "model": "dhchoi/bandit-ocr",
+  "revision": "576c6217c9a6363703dd49fdbfda934b6a663bbc",
+  "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0+cu129",
+    "docling-core": null
+  },
+  "runtime": "Sherlock L40S, vLLM 0.31.0+cu129, torch 2.13.0+cu129, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 24576,
+    "reduce": "dots",
+    "prompt_sha256": "16ff71ac5d218f35e5b3db41240b6e70741498bc099db3fa922ce1ff972e3b2f"
+  },
+  "input_manifest_sha256": "d8bd96c0174b2adb48eaf7705aa6287b69ff2fc3a41283146de6edc9ad3b5cbe",
+  "timing": {
+    "pages": 40,
+    "load_seconds": 62.1,
+    "wall_seconds": 88.8,
+    "counts": {
+      "ok": 29,
+      "cap": 11,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N9",
+      "reader": "BANDIT OCR (Sherlock L40S)",
+      "setting": "8k whole-page, pilot disabled",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.24052219263651567,
+      "word_f1": 0.41484653912703484,
+      "chars_read": 11742,
+      "truth_chars": 13114,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.19918829467548438,
+        0.2828452643564162
+      ],
+      "word_f1_ci95": [
+        0.35399087227504034,
+        0.47509970205074736
+      ],
+      "median_nes": 0.26119402985074625,
+      "cap_pages": 11,
+      "error_pages": 0,
+      "non_cap_nes": 0.302072761731493,
+      "non_cap_word_f1": 0.5116256355039785,
+      "wall_seconds": 141.13,
+      "report": "bench-corpus/ext-b204b-spec-bandit-n9-20261220-sherlock.md"
+    }
+  ]
+}

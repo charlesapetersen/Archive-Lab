@@ -46,3 +46,28 @@ scoring under the shared memory lock.
 The memory lock stayed occupied through this slice. Offline scoring did
 not start and the queue entry remains open. Resume with the three packs
 above, then publish their aggregate JSON and measurement cards together.
+
+## Scored on 2026-12-23
+
+The next slice ran the canonical offline scorer under the shared memory
+lock. All 15 scores use the complete frozen strata. The scorer checked the
+staged manifests against the tracked manifest, verified the local scan and
+reference hashes, and bound replies to their frozen page IDs and image
+hashes. The strict scores include all 175 capped and nine failed replies.
+
+| Pack | Strata | Strict mean normalized edit similarity | Measurement card |
+| --- | ---: | --- | --- |
+| BANDIT OCR | 1 | N9 24.05% (95% CI 19.92%–28.28%) | [BANDIT on N9](../../../ArchiveProcessor/segbench-results/bench-corpus/ext-b204b-spec-bandit-n9-20261220-sherlock.md) |
+| OvisOCR3 mc54 | 7 | 2.19% (N101) to 98.24% (L27) | [OvisOCR3 mc54](../../../ArchiveProcessor/segbench-results/bench-corpus/ext-mc54-ov-r400-20261221-sherlock.md) |
+| OvisOCR3 L75–N112 | 7 | 3.06% (N108) to 62.11% (N111) | [OvisOCR3 L75–N112](../../../ArchiveProcessor/segbench-results/bench-corpus/ext-l75-l77-n107-n108-n110-n111-n112-ovis-r300-20261222-sherlock.md) |
+
+On the matched N9 draw, BANDIT averaged 7.38 percentage points lower
+than [PaddleOCR-VL-1.6](../../../ArchiveProcessor/segbench-results/bench-corpus/ext-b172-paddle-n9-n16-20261220.md)
+on strict normalized edit similarity. It had 12 fewer capped replies
+and higher word F1 (41.48% vs. 36.00%). This one draw gives mixed
+evidence for changing the reader roster. N101 lost six replies to errors
+and capped its other 15. N108 hit the output limit on 38 of 40 pages.
+
+Kept the private inputs and imported replies for reproduction. No new
+inference, upload or spend was needed for scoring. Other previously
+imported Sherlock packs remain in the standing scoring backlog.
