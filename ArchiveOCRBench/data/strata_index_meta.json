@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 263,
+    "strata_total": 264,
     "tier1_strata": 217,
-    "clusters_total": 950,
-    "pages_total": 7771,
+    "clusters_total": 954,
+    "pages_total": 7782,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -38,6 +38,7 @@
       "Old Turkic|Orkh",
       "Ottoman Turkish|Arab",
       "Primitive Irish|Ogam",
+      "Samoan|Latn",
       "Shipibo-Konibo|Latn",
       "Tahitian|Latn",
       "Woleaian / English|Latn",
@@ -51,19 +52,19 @@
       "4_historical_handwriting_cursive": 131,
       "5_pre_modern_paleography": 76,
       "6_underrepresented_languages_scripts": 382,
-      "excluded_atlas_only": 134,
+      "excluded_atlas_only": 138,
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
       "eligible": 732,
-      "excluded": 134,
+      "excluded": 138,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 950
+      "pending_audit": 954
     },
     "by_difficulty_rating": {
-      "pending": 950
+      "pending": 954
     }
   },
   "strata": {
@@ -696,6 +697,18 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L124:nyingarn-kaytetye-ross-1997-1998"
+      ]
+    },
+    "L125": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 11,
+      "cluster_count": 4,
+      "source_cluster_ids": [
+        "L125:john-fraser-samoan-texts-from-the-008223",
+        "L125:john-fraser-samoan-texts-from-the-1f101e",
+        "L125:john-fraser-samoan-texts-from-the-b53127",
+        "L125:john-fraser-samoan-texts-from-the-bf0810"
       ]
     },
     "L13": {
@@ -9803,6 +9816,134 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Kaytetye / English|Latn"
+      ]
+    },
+    "L125:john-fraser-samoan-texts-from-the-008223": {
+      "source_cluster_id": "L125:john-fraser-samoan-texts-from-the-008223",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L125",
+      "gt_tier": "Tier 2",
+      "page_count": 4,
+      "script_family": "Latn",
+      "lang_script_family": "samoan_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Samoan|Latn"
+      ]
+    },
+    "L125:john-fraser-samoan-texts-from-the-1f101e": {
+      "source_cluster_id": "L125:john-fraser-samoan-texts-from-the-1f101e",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L125",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "samoan_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Samoan|Latn"
+      ]
+    },
+    "L125:john-fraser-samoan-texts-from-the-b53127": {
+      "source_cluster_id": "L125:john-fraser-samoan-texts-from-the-b53127",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L125",
+      "gt_tier": "Tier 2",
+      "page_count": 2,
+      "script_family": "Latn",
+      "lang_script_family": "samoan_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Samoan|Latn"
+      ]
+    },
+    "L125:john-fraser-samoan-texts-from-the-bf0810": {
+      "source_cluster_id": "L125:john-fraser-samoan-texts-from-the-bf0810",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L125",
+      "gt_tier": "Tier 2",
+      "page_count": 4,
+      "script_family": "Latn",
+      "lang_script_family": "samoan_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Samoan|Latn"
       ]
     },
     "L13:revista-del-jard-n-zool-gico-de-b-313c3a": {

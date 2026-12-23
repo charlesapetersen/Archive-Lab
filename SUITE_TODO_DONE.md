@@ -25615,3 +25615,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-strata-africa (standing slice) screened ten source routes, including the catalogued Oshiwambo manuscript and electronic transcription in Namibia and the proofread ALLEX print corpus. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-oshiwambo-ndebele-sources.md).
   <!-- /W52.bench-expand-strata-africa-oshiwambo-ndebele-sources -->
+- 2026-12-23 · W52.bench-expand-strata-oceania-pacific (standing slice) froze L125: 11 Samoan print pages (John Fraser, Journal of the Polynesian Society 1892–1900), Tier 2 keyed edition, held out; not yet scored. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-samoan-print.md).
+  <!-- /W52.bench-expand-strata-oceania-pacific-samoan-print -->
