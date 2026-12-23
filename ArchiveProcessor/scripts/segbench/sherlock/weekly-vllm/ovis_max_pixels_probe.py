@@ -5,6 +5,7 @@ import hashlib
 import json
 import shutil
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from copy import deepcopy
 from pathlib import Path
@@ -60,6 +61,9 @@ def round_robin(pages, count):
 def freeze(source, rerun, output):
     from PIL import Image
 
+    if output.exists():
+        raise FileExistsError(output)
+
     sys.path.insert(0, str(W.HERE.parents[1] / "colab"))
     from run_pack_remote import validate_vllm_ocr_ext_pack
 
@@ -108,22 +112,25 @@ def freeze(source, rerun, output):
     if len(problem) != 40 or len(normal) != 20 or len({p["stratum"] for p in problem}) < 6:
         raise ValueError("requested paired sample is unavailable")
 
-    output.mkdir(parents=True)
-    (output / "images").mkdir()
-    first = source / SOURCE_PACKS[0]
-    shutil.copytree(first / "colab_support", output / "colab_support",
-                    ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copy2(first / "pack-type.json", output)
-    save(output / "candidates.json", [tuned])
-    picked = problem + normal
-    for page in picked:
-        W.clone(source / page["source_pack"] / page["image"], output / page["image"])
-    rows = [json.dumps({k: p[k] for k in ("id", "image", "stratum", "sha256")}) + "\n" for p in picked]
-    (output / "ext_manifest.jsonl").write_text("".join(rows), encoding="utf-8")
-    (output / "pilot3.jsonl").write_text("".join(rows[:3]), encoding="utf-8")
-    save(output / "probe-freeze.json", {"baseline": baseline, "max_pixels": MAX_PIXELS,
-                                        "scope_counts": dict(counts), "pages": picked})
-    print(validate_vllm_ocr_ext_pack(output))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent, prefix=f".{output.name}-") as staging:
+        stage = Path(staging)
+        (stage / "images").mkdir()
+        first = source / SOURCE_PACKS[0]
+        shutil.copytree(support, stage / "colab_support", ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copy2(first / "pack-type.json", stage)
+        save(stage / "candidates.json", [tuned])
+        picked = problem + normal
+        for page in picked:
+            W.clone(source / page["source_pack"] / page["image"], stage / page["image"])
+        rows = [json.dumps({k: p[k] for k in ("id", "image", "stratum", "sha256")}) + "\n" for p in picked]
+        (stage / "ext_manifest.jsonl").write_text("".join(rows), encoding="utf-8")
+        (stage / "pilot3.jsonl").write_text("".join(rows[:3]), encoding="utf-8")
+        save(stage / "probe-freeze.json", {"baseline": baseline, "max_pixels": MAX_PIXELS,
+                                          "scope_counts": dict(counts), "pages": picked})
+        validated = validate_vllm_ocr_ext_pack(stage)
+        stage.rename(output)
+    print(validated)
     print(dict(counts))
 
 
@@ -189,11 +196,11 @@ def audit(source, reports, colab):
     """Count image sizes over already scored extension pack/page runs, without rescoring."""
     from PIL import Image
 
-    sys.path.insert(0, str(W.HERE.parents[1] / "colab"))
-    from ext_colab_score import B, REPO_MANIFEST
+    sys.path.insert(0, str(W.HERE.parents[1] / "corpus"))
+    import ext_colab_batch as B
 
     refs = defaultdict(list)
-    for row in W.rows(REPO_MANIFEST):
+    for row in W.rows(B.MANIFEST):
         refs[row["stratum"], row["image_sha256"]].append(row)
     totals = Counter()
     unique = {}
