@@ -1,19 +1,20 @@
 {
   "id": "n21-dtab-tibetan",
-  "stratum": "N21",
+  "stratum": "N123",
   "language_script": "Tibetan (Tibetan script)",
   "title": "Digital Tibetan Archives Bonn (DTAB)",
   "url": "https://iiif.crossasia.org/s/dtab/",
   "blocker": "HTTP 403 on direct IIIF/endpoint fetches",
   "what_to_download": "Open in browser, confirm open-access page scans + human transcriptions (>=20 pages), and save to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/n21-dtab-tibetan/",
-  "status": "downloaded",
+  "status": "frozen",
   "added_by": "W52.bench-expand-strata-asia-mena",
   "added_date": "2026-12-17",
-  "notes": "Seeded from ArchiveProcessor/segbench-results/bench-corpus/e10-l16-source-hygiene.md. Staged 2026-12-22 (4 entries in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/n21-dtab-tibetan/): Downloaded 14 DTAB Tibetan manifests (31 full-res IIIF scans + Unicode Tibetan Main Text transcriptions).",
+  "notes": "Seeded from ArchiveProcessor/segbench-results/bench-corpus/e10-l16-source-hygiene.md. Staged 2026-12-22 (4 entries in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/n21-dtab-tibetan/): Downloaded 14 DTAB Tibetan manifests (31 full-res IIIF scans + Unicode Tibetan Main Text transcriptions). Frozen 2026-12-23 as N123 (11 clean full-document archival scans, 1523–1877, CC BY 4.0, 11,496 chars; excluded 817424, 817436, and 817442 for heavy lacuna dots / untranscribed vertical Mongolian).",
   "downloaded_date": "2026-12-22",
   "triage": {
-    "bucket": "ready",
+    "bucket": "already_frozen",
     "checked_date": "2026-12-23",
     "summary": "Scans/plates and target-script text present: 61 files (11.8 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 32 img files, 137,248 text chars [Latin 79% (61,399), Tibetan 21% (16,280)]."
-  }
+  },
+  "frozen_date": "2026-12-23"
 }

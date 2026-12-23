@@ -1,0 +1,161 @@
+{
+  "stratum": "N123",
+  "draw_sha256": "c3dc0bf362c5f1f2dfab3e8509e210bf996edbffb12ba8540042ef45ee801b1b",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 259,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 127,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "fraktur",
+      "fraktur/litrdsch_1875_0084"
+    ],
+    [
+      "dev-00000-of-00003",
+      "jcsr",
+      "jcsr/B002_01_0105_0157_028"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674478"
+    ],
+    [
+      "test-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1870_244_0431"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/358833_page_108"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/508453_page_2"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/anonym_fuehrer_1921_page_75"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arndts_juhschrei_1875_page_69"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arndts_juhschrei_1875_page_66"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/bahr_phantom_1913_page_152"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/bahr_phantom_1913_page_15"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/bahr_phantom_1913_page_16"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/beer_europa_1682_page_192"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon04_1913_page_472"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon04_1913_page_481"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon04_1913_page_68"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/cantemir_geschichte_1745_page_241"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/cantemir_geschichte_1745_page_92"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/dahlmann_geschichte_1845_page_5"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/ebers_koenigstochter03_1864_page_9"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 55,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 25740,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      670,
+      "dtab_817440",
+      "borderline",
+      6,
+      98,
+      0.2983
+    ]
+  ],
+  "peak_rss_mb": 278.27,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "tibetan_language_records": 0
+}

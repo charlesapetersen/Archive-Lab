@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 212,
-    "tier1_strata": 176,
-    "clusters_total": 736,
-    "pages_total": 6768,
+    "strata_total": 213,
+    "tier1_strata": 177,
+    "clusters_total": 737,
+    "pages_total": 6779,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -35,22 +35,22 @@
       "1_historical_print_complex_layout": 133,
       "2_degraded_microfilm": 2,
       "3_tables_ledgers": 2,
-      "4_historical_handwriting_cursive": 57,
+      "4_historical_handwriting_cursive": 58,
       "5_pre_modern_paleography": 73,
       "6_underrepresented_languages_scripts": 352,
       "excluded_atlas_only": 103,
       "unmapped_pending_audit": 14
     },
     "by_eligibility_clusters": {
-      "eligible": 615,
+      "eligible": 616,
       "excluded": 103,
       "pending": 18
     },
     "by_convention_flags_status": {
-      "pending_audit": 736
+      "pending_audit": 737
     },
     "by_difficulty_rating": {
-      "pending": 736
+      "pending": 737
     }
   },
   "strata": {
@@ -1424,6 +1424,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N122:atmo-jarring-prov24"
+      ]
+    },
+    "N123": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 11,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N123:3-0"
       ]
     },
     "N124": {
@@ -13315,6 +13324,37 @@
         "chg_Arab"
       ],
       "fineweb2_below_100m": true
+    },
+    "N123:3-0": {
+      "source_cluster_id": "N123:3-0",
+      "category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (1850)."
+      },
+      "stratum": "N123",
+      "gt_tier": "Tier 1",
+      "page_count": 11,
+      "script_family": "Tibt",
+      "lang_script_family": "bod_Tibt",
+      "fineweb2_pairs": [
+        "bod_Tibt"
+      ],
+      "fineweb2_below_100m": false
     },
     "N124:ajami-htr-gandal-fii-rewugol-alla": {
       "source_cluster_id": "N124:ajami-htr-gandal-fii-rewugol-alla",
