@@ -25597,3 +25597,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-depth-20261223-l123-freeze -->
 - 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) screened all 36 Lo GAT MUZA pairs for admission, recorded MEDUSA 0.2 exposure, and checked Agen and Montpellier municipal manuscripts. Zero pages frozen. [Admission screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-occitan-admission.md).
   <!-- /W52.bench-expand-strata-europe-diaspora-occitan-admission -->
+
+- 2026-12-23 · W52.bench-expand-strata-americas-oceania checkpoint · Located colonial Mixtec edition and scan routes and screened the reordered Alvarado dictionary. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-mixtec-editions.md).
