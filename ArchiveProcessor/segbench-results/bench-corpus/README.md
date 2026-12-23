@@ -4659,3 +4659,10 @@ Twenty complete two-column Middle English verse folios (49,481 chars, 1,758 line
 
 [Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-depth-l84-auchinleck-1330.md) ·
 [Overlap receipt](l84-en-auchinleck-1330-churro-audit.json).
+
+### L86 — Medieval English Royal Court Hand (CP40, JUST1, KB27; c. 1256–1423)
+
+All 20 held-out `test_data/` cases (48,359 chars, 427 lines) from Zhang et al. (2026), *"Democratizing the medieval English legal tradition"* (`arXiv:2605.00977`, `ideasrule/glyph_machina_public`), pairing Crown-copyright scans from The National Archives (UK) digitized by the Anglo-American Legal Tradition (AALT) with PageXML ground truth hand-transcribed and cross-checked by specialist paleographers Elise Wang and Charlotte Whatley. Spans 4 Common Pleas (`CP40`), 8 Eyre (`JUST1`), and 8 King's Bench (`KB27`) membranes (c. 1256–1423) in abbreviated medieval legal Latin written in authentic English Court Hand (fills Tier 1.a `en-hw-court-hand`). Scribal abbreviations are silently expanded; pilcrow (`¶`, U+00B6) is preserved; zero editorial brackets; zero PUA codepoints; NFC-normalized. Visual spot-checks verified 1-to-1 line alignment on `CP40-648m81a`, `JUST1-734m17da`, `KB27-645m22a`, and `KB27.342.DORSES.0414.thresk`. Note: `kb27.344.aalt.8774` and `kb27.352.aalt.2707` are separate roll entries for the same ongoing dispute (*Prioratus de Colwyk*, Devon). Pinned CHURRO-DS `cbeaba69` audit (107 shards, 99,491 records, 6,754 Latin, 46,800 held-out perceptual pairs) is clean: 0 metadata hits, 0 passage hits across 1,992 anchors, 0 exact image hits, 0 intra-draw matches (31 borderline), 0 manifest duplicates, 0 held-out perceptual matches (3 borderline). Exclude any model trained/fine-tuned on Glyph Machina / `glyph_machina_public` from scoring on L86. Private benchmark storage only (`publish_image=false`). Reader scores are pending.
+
+[Source and admission evidence](../../../execution-plans/items/W52.bench-expand-slices/20261222-W52.bench-expand-depth-l86-court-hand.md) ·
+[Overlap receipt](l86-en-court-hand-glyphmachina-churro-audit.json).
