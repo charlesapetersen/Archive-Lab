@@ -25609,3 +25609,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   awaits explicit approval. The standing item remains open.
 - 2026-12-23 · W52.bench-expand-depth (standing slice) screened four Latin uncial witnesses, verified 113 archived Latin manuscript image–XML joins, and recorded a Beneventan library acquisition lead. Zero pages frozen. [Source screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-latin-manuscript-screen.md).
   <!-- /W52.bench-expand-depth-20261223-latin-manuscript-screen -->
+
+- 2026-12-23 · W52.bench-expand-strata-africa (standing slice) screened eight historical source routes, including the Tigrinya Säraye legal code and a digitized 1935 Shona folktale edition. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-tigrinya-lozi-editions.md).
+  <!-- /W52.bench-expand-strata-africa-tigrinya-lozi-editions -->
