@@ -1,0 +1,161 @@
+{
+  "stratum": "N132",
+  "draw_sha256": "e12c27c77490c135e8ab5d53f2dbc330c059a88833a0983230be298854f96977",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 270,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 318,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "arletta",
+      "arletta/1780_Libeer-0040_proc_rewrite"
+    ],
+    [
+      "dev-00000-of-00003",
+      "finlam",
+      "finlam/train_443"
+    ],
+    [
+      "dev-00000-of-00003",
+      "voc",
+      "voc/NL-HlmNHA_1617_1702_0147"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673251"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673712"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673470"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673304"
+    ],
+    [
+      "test-00000-of-00003",
+      "faithful",
+      "faithful/SBB_PK_Mgf516_074r"
+    ],
+    [
+      "test-00000-of-00003",
+      "stories",
+      "stories/0131"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00673736"
+    ],
+    [
+      "test-00001-of-00003",
+      "stavronikita",
+      "stavronikita/15_01_0053_0041_f_20v_res"
+    ],
+    [
+      "test-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/576467_0002_23676352"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00674588"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/511318_page_21"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/523907_page_24"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/beck_eisen01_1884_page_3"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_naturgeschichte_1782_page_165"
+    ],
+    [
+      "train-00006-of-00101",
+      "dta",
+      "dta/brockes_vergnuegen06_1740_page_518"
+    ],
+    [
+      "train-00006-of-00101",
+      "dta",
+      "dta/brockes_vergnuegen06_1740_page_520"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/campe_robinson01_1779_page_207"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 153,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 42120,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "dev-00002-of-00003.parquet",
+      1055,
+      "manafiu_p08",
+      "borderline",
+      6,
+      131,
+      0.0242
+    ]
+  ],
+  "peak_rss_mb": 390.92,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "wolof_language_records": 0
+}
