@@ -31,8 +31,8 @@ DEFAULT_TARGETS_OUT = REPO_ROOT / "ArchiveOCRBench/data/ai_index_targets.json"
 
 CATEGORY_PRECEDENCE = [
     "3_tables_ledgers",
-    "6_underrepresented_languages_scripts",
     "5_pre_modern_paleography",
+    "6_underrepresented_languages_scripts",
     "2_degraded_microfilm",
     "4_historical_handwriting_cursive",
     "1_historical_print_complex_layout",
@@ -511,7 +511,7 @@ def classify_category_and_eligibility(
     rows: list[dict[str, Any]],
     fw_audited: dict[str, dict[str, Any]],
     *,
-    cat5_before_cat6: bool = False,
+    cat5_before_cat6: bool = True,
 ) -> tuple[str, dict[str, str], list[str], bool, list[str]]:
     """Assign category strictly by plan §3.1 deterministic precedence (never raises on new pairs)."""
     raw_pairs = sorted({(r.get("language") or "", r.get("script") or "") for r in rows})
@@ -556,43 +556,23 @@ def classify_category_and_eligibility(
     )
     is_premodern = is_premodern_bucket or (medium == "handwriting" and is_premodern_text)
 
-    if cat5_before_cat6:
-        if is_premodern:
-            return (
-                "5_pre_modern_paleography",
-                {"status": "eligible", "reason": f"Pre-modern paleography ({era_text or era_bucket})."},
-                fw_keys,
-                has_below_100m,
-                unmapped,
-            )
-        if has_below_100m:
-            below_list = [k for k in fw_keys if (fw_audited.get(k) is None or fw_audited[k].get("below_100m", True))]
-            return (
-                "6_underrepresented_languages_scripts",
-                {"status": "eligible", "reason": f"FineWeb-2 <100M words ({', '.join(below_list)})."},
-                fw_keys,
-                True,
-                unmapped,
-            )
-    else:
-        # Plan §3.1 default: 6. Underrepresented Languages & Scripts before 5. Pre-Modern Paleography
-        if has_below_100m:
-            below_list = [k for k in fw_keys if (fw_audited.get(k) is None or fw_audited[k].get("below_100m", True))]
-            return (
-                "6_underrepresented_languages_scripts",
-                {"status": "eligible", "reason": f"FineWeb-2 <100M words ({', '.join(below_list)})."},
-                fw_keys,
-                True,
-                unmapped,
-            )
-        if is_premodern:
-            return (
-                "5_pre_modern_paleography",
-                {"status": "eligible", "reason": f"Pre-modern paleography ({era_text or era_bucket})."},
-                fw_keys,
-                False,
-                unmapped,
-            )
+    if is_premodern and (cat5_before_cat6 or not has_below_100m):
+        return (
+            "5_pre_modern_paleography",
+            {"status": "eligible", "reason": f"Pre-modern paleography ({era_text or era_bucket})."},
+            fw_keys,
+            has_below_100m,
+            unmapped,
+        )
+    if has_below_100m:
+        below_list = [k for k in fw_keys if fw_audited.get(k, {}).get("below_100m", True)]
+        return (
+            "6_underrepresented_languages_scripts",
+            {"status": "eligible", "reason": f"FineWeb-2 <100M words ({', '.join(below_list)})."},
+            fw_keys,
+            True,
+            unmapped,
+        )
 
     # 2. Degraded & Microfilm Sources (candidates flagged pending two-rater §3.3 audit)
     is_degraded_candidate = any(
@@ -763,7 +743,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
             by_stratum[row["stratum"]].append(row)
 
     clusters: dict[str, dict[str, Any]] = {}
-    alt_clusters_cat5_first: dict[str, dict[str, Any]] = {}
+    alt_clusters_cat6_first: dict[str, dict[str, Any]] = {}
     strata_index: dict[str, dict[str, Any]] = {}
     all_unmapped: set[str] = set()
 
@@ -796,10 +776,10 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
         for cid in cluster_ids:
             c_rows = grouped[cid]
             category, eligibility, fw_keys, below_100m, unmapped = classify_category_and_eligibility(
-                stratum, gt_tier, medium, era_bucket, c_rows, fw_audited, cat5_before_cat6=False
+                stratum, gt_tier, medium, era_bucket, c_rows, fw_audited
             )
             alt_cat, alt_elig, _, _, _ = classify_category_and_eligibility(
-                stratum, gt_tier, medium, era_bucket, c_rows, fw_audited, cat5_before_cat6=True
+                stratum, gt_tier, medium, era_bucket, c_rows, fw_audited, cat5_before_cat6=False
             )
             all_unmapped.update(unmapped)
 
@@ -831,7 +811,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
             if unmapped:
                 rec["unmapped_language_scripts"] = unmapped
             clusters[cid] = rec
-            alt_clusters_cat5_first[cid] = {
+            alt_clusters_cat6_first[cid] = {
                 **rec,
                 "category": alt_cat,
                 "eligibility": alt_elig,
@@ -866,7 +846,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
 
     # Additive shortfall view beside bench_coverage_plan.json (never mutates historian goals)
     cat_stats = _summarize_category_targets(clusters)
-    alt_stats = _summarize_category_targets(alt_clusters_cat5_first)
+    alt_stats = _summarize_category_targets(alt_clusters_cat6_first)
 
     targets_doc = {
         "schema_version": 2,
@@ -878,9 +858,9 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
         "sampling_rule": "15 independent page-level source clusters x 10 pages per cluster (fixed seed); script family cap <=2 clusters; >=2 accessible and >=3 challenging clusters per category.",
         "categories": cat_stats,
         "precedence_sensitivity": {
-            "note": "Read-only counterfactual comparing plan §3.1 default (Cat 6 before Cat 5) vs Cat 5 before Cat 6; does not alter category assignment.",
-            "active_order": "cat6_before_cat5",
-            "cat5_before_cat6": {
+            "note": "Plan §3.1 assigns Category 5 before Category 6. The counterfactual reports counts under the former Category 6-first order.",
+            "active_order": "cat5_before_cat6",
+            "cat6_before_cat5": {
                 cat: {
                     "eligible_clusters_10plus_pages": alt_stats[cat]["eligible_clusters_10plus_pages"],
                     "eligible_clusters_10plus_pages_capped_by_script": alt_stats[cat]["eligible_clusters_10plus_pages_capped_by_script"],

@@ -25669,3 +25669,9 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · W52.bench-expand-strata-americas-oceania · Verified the Xinka publisher XML with 16 folio anchors, logged the missing scans, and fingerprinted two Western Nahuatl facsimiles. Zero admissions. [Slice](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-xinka-and-petitions.md).
 - 2026-12-23 · W52.bench-expand-strata-ancient (standing slice) froze N159, 20 eighth-century Arabic chancery parchment rectos. Verified the scholarly edition joins, pinned overlap audit and both private copies. Reader scoring is pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-ancient-tukharistan.md).
   <!-- /W52.bench-expand-strata-ancient-tukharistan -->
+
+- [x] **W52.bench-index-cat5-gap — Close the Category 5 (Pre-Modern Paleography) shortfall left by I07 [M]** · §Broader historian adoption & 1.1 feature batch — W52 · SHIPPED 2026-12-23 (this commit).
+  - Applied the owner's 2026-12-23 decision to put Category 5 before Category 6 and regenerated both index sidecars. The former order remains available as a counterfactual in `ai_index_targets.json`.
+  - Category 5 has 14 eligible clusters and Category 6 has 12 after the script-family cap, compared with 4 and 20 under the former order. Both reach the normal minimum of 12, so the assigned shortfall closed without acquiring sources. The gaps to the 15-cluster target are one and three respectively. Category 6 has no margin above the minimum. Difficulty ratings remain a separate pre-freeze requirement.
+  - No new source draws, corpus files, or bench-cache artifacts for this item.
+  <!-- /W52.bench-index-cat5-gap -->

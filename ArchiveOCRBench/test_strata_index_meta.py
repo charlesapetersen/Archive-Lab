@@ -189,23 +189,36 @@ class StrataIndexMetaTests(unittest.TestCase):
         self.assertEqual(self.fw_pin["threshold_words"], 100_000_000)
 
         audited = self.fw_pin["audited_pairs"]
+        high_resource = set(self.fw_pin["pairs_at_or_above_100m"])
         self.assertFalse(audited["eng_Latn"]["below_100m"], "eng_Latn must be treated as high-resource")
 
         for cid, rec in self.meta["clusters"].items():
+            below_100m = any(
+                audited[key]["below_100m"] if key in audited else key not in high_resource
+                for key in rec["fineweb2_pairs"]
+            )
             if rec["category"] == "6_underrepresented_languages_scripts":
-                self.assertTrue(
-                    any(audited[k]["below_100m"] for k in rec["fineweb2_pairs"]),
-                    f"{cid} is Category 6 without a <100M FineWeb-2 pair",
-                )
+                self.assertTrue(below_100m, f"{cid} is Category 6 without a <100M FineWeb-2 pair")
             elif rec["category"] in (
                 "1_historical_print_complex_layout",
+                "2_degraded_microfilm",
                 "4_historical_handwriting_cursive",
-                "5_pre_modern_paleography",
             ):
                 self.assertFalse(
-                    any(audited[k]["below_100m"] for k in rec["fineweb2_pairs"]),
+                    below_100m,
                     f"{cid} has a <100M FineWeb-2 pair and should enter Category 6 by precedence",
                 )
+
+    def test_premodern_low_resource_cluster_follows_precedence(self) -> None:
+        rows = [{"language": "Ancient Greek", "script": "Grek", "kind": "Papyrus", "era": "4th century"}]
+        args = ("TEST_DUAL", "Tier 1", "handwriting", "0_1000", rows, {"grc_Grek": {"below_100m": True}})
+        category, eligibility, pairs, below_100m, _ = classify_category_and_eligibility(*args)
+        self.assertEqual(category, "5_pre_modern_paleography")
+        self.assertEqual(eligibility["status"], "eligible")
+        self.assertEqual(pairs, ["grc_Grek"])
+        self.assertTrue(below_100m)
+        alternate = classify_category_and_eligibility(*args, cat5_before_cat6=False)
+        self.assertEqual(alternate[0], "6_underrepresented_languages_scripts")
 
     def test_javanese_latin_uses_pinned_high_resource_count(self) -> None:
         cluster = self.meta["clusters"]["L118:negesi-wacan-1977"]
@@ -241,10 +254,21 @@ class StrataIndexMetaTests(unittest.TestCase):
                 ),
                 cat,
             )
-        self.assertIn("precedence_sensitivity", self.targets)
-        sens = self.targets["precedence_sensitivity"]["cat5_before_cat6"]
-        self.assertIn("5_pre_modern_paleography", sens)
-        self.assertIn("6_underrepresented_languages_scripts", sens)
+        cat5 = "5_pre_modern_paleography"
+        cat6 = "6_underrepresented_languages_scripts"
+        self.assertLess(CATEGORY_PRECEDENCE.index(cat5), CATEGORY_PRECEDENCE.index(cat6))
+        sensitivity = self.targets["precedence_sensitivity"]
+        self.assertEqual(sensitivity["active_order"], "cat5_before_cat6")
+        alternative = sensitivity["cat6_before_cat5"]
+        self.assertEqual(set(alternative), {cat5, cat6})
+        raw_count = "eligible_clusters_10plus_pages"
+        active = self.targets["categories"]
+        self.assertLess(alternative[cat5][raw_count], active[cat5][raw_count])
+        self.assertGreater(alternative[cat6][raw_count], active[cat6][raw_count])
+        self.assertEqual(
+            alternative[cat5][raw_count] + alternative[cat6][raw_count],
+            active[cat5][raw_count] + active[cat6][raw_count],
+        )
 
 
 if __name__ == "__main__":
