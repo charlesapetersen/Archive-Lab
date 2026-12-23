@@ -25686,3 +25686,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · §Benchmark expansion — W52.bench-expand-depth slice: froze N158 (BnF NAL 632 humanistic Latin hand, 10 pages, Tier 1) and scored gpt-6.2-sol low (NES 84.81%). Standing item stays open.
 - 2026-12-23 · **W52.bench-expand-strata-asia-mena** (standing slice) froze N160, 30 Kazakh Cyrillic verse pages (Aqbope, Almaty 1945, level-4 Wikisource; first Kazakh stratum, Tier 2), GPT-6.2 Sol 96.14% NES / 93.81% word F1, $0. Item stays open. · §Archive OCR Benchmark
   <!-- /W52.bench-expand-strata-asia-mena-n160 -->
+
+- 2026-12-23 · **W52.bench-lang-script-expand** · Consolidated two PaddleOCR jobs into one 156-page pack across eight strata. Verified all image hashes and the live replacement job. Scores are pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-mc124-paddle.md).

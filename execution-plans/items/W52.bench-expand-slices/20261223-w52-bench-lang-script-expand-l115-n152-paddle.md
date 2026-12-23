@@ -28,3 +28,8 @@ The 2026-12-23 walkthrough settled that standing permissions cover this pack, so
 is closed. Job `20261223-093337411-W52.bench-lang-script-expand-cfa009` (rank 100) was found queued. Verified
 all 89 staged image hashes against the pack list and the frozen extension manifest. Scores are pending; collect
 and score as described above. Do not queue the pack again.
+
+## 2026-12-23 — Consolidated
+
+Agent Manager moved these pages into [mc124](20261223-w52-bench-lang-script-expand-mc124-paddle.md).
+Collect scores from the replacement job ending `36d410`.
