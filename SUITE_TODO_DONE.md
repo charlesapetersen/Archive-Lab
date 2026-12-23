@@ -25764,3 +25764,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · W52.bench-lang-script-expand slice · Added 60 frozen Russian print pages to the waiting Arabic PaddleOCR job. All 75 staged image hashes verified. Pilots and scores pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-l129-l130-paddle.md).
 - 2026-12-23 · W52.bench-expand-strata-africa (standing slice) · Checked seven Malagasy and Comorian source routes, including the 21 indexed pages of the Galliéni Sorabe edition. No source supplied ten verified page pairs. Zero pages frozen, $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-sorabe-comorian-editions.md). · §Bench
   <!-- /W52.bench-expand-strata-africa-sorabe-comorian-editions -->
+
+- 2026-12-23 · W52.bench-lang-script-expand · Queued the first N161 PaddleOCR comparison in a 91-page frozen extension batch. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-n161-paddle.md).
