@@ -25767,3 +25767,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-lang-script-expand · Queued the first N161 PaddleOCR comparison in a 91-page frozen extension batch. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-n161-paddle.md).
 - 2026-12-23 · **W52.bench-expand-strata-americas-oceania** (standing slice) screened multilingual Wikisource indexes for 46 Americas language names. Zero pages frozen. $0. [Screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-americas-oceania-wikisource-index-screen.md).
+
+- 2026-12-23 · W52.bench-lang-script-expand slice · Scored 216 imported Sherlock L40S replies across nine frozen strata, including 50 capped and 11 empty replies. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-sherlock-first-reads.md).
