@@ -4945,3 +4945,8 @@ Papyrology Database. The draw clears the CHURRO-DS and corpus duplicate
 checks. The 15 letters have distinct accessions and preserve 237 lines of
 original-script Arabic. Reader scores are pending.
 [Source and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-north-sahel-khan-nubia.md)
+
+### N163 — Medieval Arabic epitaphs from the Niger Bend
+
+Ten photographs of incised stelae from Gao, Saney, Essuk and Bentia (Mali), dated 1106–1477 CE (85 lines). Truth is the scholarly-edition text republished by the [Thesaurus d'Epigraphie Islamique](https://www.epigraphie-islamique.uliege.be/): nine texts from P.F. de Moraes Farias (2003), one from RCEA XVII. Bracketed restorations and all parenthetical glosses are removed, so partly restored words leave bare letters. Records with a marked Qur'an quotation are excluded. Draw digest `13f570cc84865ec85cdfdee00e394307ea8499a07eb5240b6828315521c5a47f`. [CHURRO-DS audit](n163-mali-epitaphs-churro-audit.json): no matches. Held out (`publish_image=false`). Reader scores are pending.
+[Source and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-north-sahel-mali-epitaphs.md)

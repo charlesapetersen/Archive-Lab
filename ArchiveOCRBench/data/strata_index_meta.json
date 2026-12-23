@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 277,
-    "tier1_strata": 226,
-    "clusters_total": 995,
-    "pages_total": 8019,
+    "strata_total": 278,
+    "tier1_strata": 227,
+    "clusters_total": 996,
+    "pages_total": 8029,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -53,21 +53,21 @@
       "2_degraded_microfilm": 6,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 133,
-      "5_pre_modern_paleography": 366,
+      "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 116,
       "excluded_atlas_only": 151,
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
-      "eligible": 760,
+      "eligible": 761,
       "excluded": 151,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 995
+      "pending_audit": 996
     },
     "by_difficulty_rating": {
-      "pending": 995
+      "pending": 996
     }
   },
   "strata": {
@@ -2292,6 +2292,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N162:khan-qasr-ibrim-letters"
+      ]
+    },
+    "N163": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N163:liege-mali-arabic-epitaphs"
       ]
     },
     "N20": {
@@ -22471,6 +22480,37 @@
       "stratum": "N162",
       "gt_tier": "Tier 1",
       "page_count": 15,
+      "script_family": "Arab",
+      "lang_script_family": "arb_Arab",
+      "fineweb2_pairs": [
+        "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N163:liege-mali-arabic-epitaphs": {
+      "source_cluster_id": "N163:liege-mali-arabic-epitaphs",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1106–1477 CE)."
+      },
+      "stratum": "N163",
+      "gt_tier": "Tier 1",
+      "page_count": 10,
       "script_family": "Arab",
       "lang_script_family": "arb_Arab",
       "fineweb2_pairs": [
