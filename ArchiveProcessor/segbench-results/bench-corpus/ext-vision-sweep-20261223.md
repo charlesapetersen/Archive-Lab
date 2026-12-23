@@ -2,7 +2,7 @@
 
 December 23, 2026 · 5,155 frozen pages · macOS 27.2.1 · $0
 
-Apple Vision returned text on 4,962 of 5,155 pages. 116 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 39, Vision led on 33 and 44 were ties (95% paired interval includes zero). Strata differ in language, script and size, so no pooled average is given.
+Apple Vision returned text on 4,962 of 5,155 pages. 116 strata could be paired page by page with cached PaddleOCR-VL-1.6: on character similarity PaddleOCR led on 39, Vision led on 33 and 44 were inconclusive because the 95% paired interval included zero. Establishing equivalence would require a prespecified tolerance and an interval entirely within it. Strata differ in language, script and size, so no pooled average is given.
 
 | Stratum | Tier | Pages (with text) | Vision character similarity | Vision exact-word F1 | PaddleOCR character similarity | Vision minus PaddleOCR, points (95%) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -10,7 +10,7 @@ Apple Vision returned text on 4,962 of 5,155 pages. 116 strata could be paired p
 | E13 | 1 | 40 (4) | 0.02% | 0.01% | not paired |  |
 | E15 | 1 | 40 (40) | 94.22% | 96.13% | 96.66% | -2.44 (-4.27 to -0.38) |
 | N14 | 1 | 40 (40) | 4.77% | 0.00% | 1.13% | +3.64 (+3.21 to +4.10) |
-| L16 (recall diagnostic) | 1 | 40 (40) | 52.12% | 24.48% | not paired |  |
+| L16 | 1 | 40 (40) | 52.12% | 24.48% | not paired |  |
 | N29 | 1 | 40 (38) | 3.32% | 0.00% | not paired |  |
 | N30 | 1 | 40 (40) | 13.23% | 0.00% | not paired |  |
 | N31 | 1 | 40 (40) | 12.96% | 7.50% | 18.64% | -5.68 (-8.29 to -2.59) |
@@ -41,7 +41,7 @@ Apple Vision returned text on 4,962 of 5,155 pages. 116 strata could be paired p
 | N49 | 1 | 22 (22) | 88.91% | 96.46% | 82.45% | +6.47 (+3.86 to +9.08) |
 | L24 | 2 | 40 (40) | 95.14% | 93.36% | 93.65% | +1.49 (-1.05 to +6.34) |
 | N50 | 1 | 23 (23) | 5.30% | 0.00% | 3.08% | +2.22 (+1.15 to +3.30) |
-| N27 (recall diagnostic) | 1 | 23 (23) | 40.19% | 11.61% | 57.55% | -17.36 (-24.39 to -9.75) |
+| N27 | 1 | 23 (23) | 40.19% | 11.61% | 57.55% | -17.36 (-24.39 to -9.75) |
 | N51 | 1 | 22 (22) | 2.94% | 0.00% | 2.00% | +0.94 (-0.87 to +2.55) |
 | N24 | 2 | 40 (39) | 1.50% | 0.00% | 2.13% | -0.64 (-1.35 to +0.06) |
 | N52 | 1 | 40 (40) | 24.36% | 17.81% | 12.74% | +11.63 (+8.61 to +15.14) |
@@ -188,7 +188,7 @@ Apple Vision returned text on 4,962 of 5,155 pages. 116 strata could be paired p
 
 ## Measurement card
 
-- **Truth.** Pinned external human references, Tier 1 or Tier 2 as listed (`gt_review.json`). No model authored or corrected them. Recall-diagnostic strata keep that flag and are not accuracy scores.
+- **Truth.** Pinned external human references, Tier 1 or Tier 2 as listed (`gt_review.json`). No model authored or corrected them. Each score records the fingerprint of its reviewed draw.
 - **Selection.** Every frozen extension stratum that had no Apple Vision result, whole draws only. Skipped for missing hash-verified inputs: none. Images and references matched their registered SHA-256.
 - **Comparison.** Accurate whole-page recognition, language correction, automatic language detection. PaddleOCR used its recorded Colab T4 runs on the same image bytes, scored by the same extension scorer; a pair is shown only where the cached receipts reproduce the published mean.
 - **Noise.** Vision ran once. Intervals resample paired pages 10,000 times (seed 52) within a stratum; they are not corrected for the number of strata compared.

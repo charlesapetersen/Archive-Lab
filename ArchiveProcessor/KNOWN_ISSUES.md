@@ -2,6 +2,13 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-23) — Active Apple Vision results were missing from the benchmark
+
+- The extension sweep applied diagnostic labels from older receipts that reused the L16 and N27 stratum IDs.
+  The sweep now records results against the verified draw fingerprints. Both active Vision scores appear in
+  the extension scores and map, while the historical diagnostic receipts retain their exclusion.
+  [Measurement card](segbench-results/bench-corpus/ext-vision-sweep-20261223.md). (accepted: W46.p27-vision-draw-eligibility)
+
 ## FIXED (2026-12-23) — OCR benchmark review evidence was missing
 
 - Eight extension records were missing review evidence for their published sources. The evidence is now recorded for L93, L95, L98, L101, L102, L104, L108 and L109, and the hybrid review-evidence test passes. (accepted: fixed by W52.bench-gt-review-evidence-gap)

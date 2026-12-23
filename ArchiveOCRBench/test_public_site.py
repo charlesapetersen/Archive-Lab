@@ -786,6 +786,22 @@ class PublicPageTests(unittest.TestCase):
             self.assertNotIn("popol", (row.get("setting") or "").lower())
             self.assertNotIn("popol", (row.get("report") or "").lower())
 
+    def test_vision_sweep_scores_use_the_active_l16_and_n27_draws(self):
+        corpus = self.global_public["public_corpus"]
+        items = {item["id"]: item for item in corpus["world_era"]["items"]}
+        for sid, pages, nes, retired_nes in (("L16", 40, 52.12, 75.25), ("N27", 23, 40.19, 89.64)):
+            with self.subTest(stratum=sid):
+                scores = [row for row in corpus["extension_scores"] if row["stratum"] == sid]
+                vision, = (row for row in scores if row["reader"] == "Apple Vision")
+                self.assertEqual((vision["pages"], round(100 * vision["nes"], 2)), (pages, nes))
+                details = items[sid]["score_details"]
+                self.assertIn((pages, nes), {(row["pages_scored"], row["nes"])
+                                             for row in details["local"] if row["reader"] == "Apple Vision"})
+                self.assertNotIn(retired_nes, {round(100 * row["nes"], 2) for row in scores
+                                              if "GPT-6.2 Sol" in row["reader"]})
+                self.assertNotIn(retired_nes, {row["nes"] for row in details["cloud"]
+                                              if "GPT-6.2 Sol" in row["reader"]})
+
     def test_sol_breadth_pass_scores_the_retained_strata(self):
         corpus = self.global_public["public_corpus"]
         expected = {

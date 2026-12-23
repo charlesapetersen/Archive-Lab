@@ -25513,3 +25513,7 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-depth-l116-sol -->
 - 2026-12-23 · **W52.bench-expand-strata-asia-mena** (standing slice) froze N146, 11 Ottoman Nesih manuscript pages from three 1600–1700 witnesses. Tier 2 reference, no CHURRO-DS overlap found, private copies checked on both backup roots. Reader scores pending. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-n146-ottoman-nesih.md). $0.
   <!-- /W52.bench-expand-strata-asia-mena-n146 -->
+
+- [x] **W46.p27-vision-draw-eligibility — Restore active Apple Vision draws to the benchmark and qualify inconclusive pairs [S]** · §ArchiveOCRBench · SHIPPED 2026-12-23 (this commit).
+  Pass 27, P27-1. Verified the existing 177-stratum receipt against the active manifest and review fingerprints. Restored Apple Vision to extension scores and map details for L16 (40 pages, 52.12% character similarity) and N27 (23 pages, 40.19%). Retired scores remain excluded. The guide and sweep now report 44 inconclusive pairs out of 116 (39 PaddleOCR leads, 33 Vision leads). Reused aggregate evidence with no OCR rerun, new page cache or spend.
+  <!-- /W46.p27-vision-draw-eligibility -->

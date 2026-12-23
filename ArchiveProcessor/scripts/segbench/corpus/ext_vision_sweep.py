@@ -287,8 +287,18 @@ def manifest_by_stratum() -> dict[str, list[dict]]:
 
 
 def missing_strata() -> list[str]:
-    done = {row['stratum'] for _, _, row in result_rows() if 'vision' in row.get('reader', '').lower()}
-    return [s for s in manifest_by_stratum() if s not in done]
+    active = manifest_by_stratum()
+    digests = {sid: E.gt.draw_digest(rows) for sid, rows in active.items()}
+    done = set()
+    for _, receipt, row in result_rows():
+        sid = row['stratum']
+        if (sid not in active or 'vision' not in row.get('reader', '').lower()
+                or row.get('eligibility') == 'recall-diagnostic' or row['pages'] != len(active[sid])):
+            continue
+        # Legacy scores can lack a fingerprint. When present, it must identify the current draw.
+        if receipt.get('input_draw_sha256', {}).get(sid, digests[sid]) == digests[sid]:
+            done.add(sid)
+    return [sid for sid in active if sid not in done]
 
 
 def locate_all(rows: list[dict]) -> list[tuple[dict, Path, Path]]:
@@ -381,20 +391,19 @@ def report_slice(name: str):
     plan = json.loads((work / 'plan.json').read_text())
     by_stratum = manifest_by_stratum()
     review = json.loads((HERE / 'gt_review.json').read_text())['strata']
-    diagnostic = {row['stratum'] for _, _, row in result_rows() if row.get('eligibility') == 'recall-diagnostic'}
     rows, pages_out, paired, digests, tiers = [], {}, {}, {}, {}
     for sid, pairs in plan['inputs'].items():
         manifest = by_stratum[sid]
         E.gt.verify_draws(manifest)
         entries = [(r, Path(i), Path(t)) for r, (i, t) in zip(manifest, pairs, strict=True)]
         for r, image, truth in entries:
+            if hashlib.sha256(image.read_bytes()).hexdigest() != r['image_sha256']:
+                raise ValueError(f'Image changed: {sid} {B.slug(r)}')
             if hashlib.sha256(truth.read_bytes()).hexdigest() != r['truth_sha256']:
                 raise ValueError(f'Truth changed: {sid} {B.slug(r)}')
         VERTICAL_STRATA.update(VERTICAL)
         row, pages = _score_stratum(S, sid, entries, work / 'replies' / sid)
         row['setting'] = f'Automatic language (macOS {platform.mac_ver()[0]})'
-        if sid in diagnostic:
-            row['eligibility'] = 'recall-diagnostic'
         rows.append(row)
         pages_out[sid] = pages
         digests[sid] = E.gt.draw_digest(manifest)
@@ -431,7 +440,7 @@ def report_slice(name: str):
 
 def verdict(pair: dict) -> str:
     low, high = pair['nes']['ci95']
-    return 'Vision' if low > 0 else 'PaddleOCR' if high < 0 else 'tie'
+    return 'Vision' if low > 0 else 'PaddleOCR' if high < 0 else 'inconclusive'
 
 
 def card(out: dict) -> str:
@@ -444,7 +453,8 @@ def card(out: dict) -> str:
         f'{datetime.date.today():%B %-d, %Y} · {pages:,} frozen pages · macOS {platform.mac_ver()[0]} · $0', '',
         f'Apple Vision returned text on {sum(r["with_text"] for r in rows):,} of {pages:,} pages. {len(paired)} strata could be paired page by page with cached PaddleOCR-VL-1.6: '
         f'on character similarity PaddleOCR led on {tally["PaddleOCR"]}, Vision led on {tally["Vision"]} and '
-        f'{tally["tie"]} were ties (95% paired interval includes zero). '
+        f'{tally["inconclusive"]} were inconclusive because the 95% paired interval included zero. '
+        'Establishing equivalence would require a prespecified tolerance and an interval entirely within it. '
         'Strata differ in language, script and size, so no pooled average is given.', '',
         '| Stratum | Tier | Pages (with text) | Vision character similarity | Vision exact-word F1 | '
         'PaddleOCR character similarity | Vision minus PaddleOCR, points (95%) |',
@@ -465,7 +475,7 @@ def card(out: dict) -> str:
         '[Runner](../../scripts/segbench/corpus/ext_vision_sweep.py).', '',
         '## Measurement card', '',
         '- **Truth.** Pinned external human references, Tier 1 or Tier 2 as listed (`gt_review.json`). No model '
-        'authored or corrected them. Recall-diagnostic strata keep that flag and are not accuracy scores.',
+        'authored or corrected them. Each score records the fingerprint of its reviewed draw.',
         '- **Selection.** Every frozen extension stratum that had no Apple Vision result, whole draws only. '
         f'Skipped for missing hash-verified inputs: {", ".join(out["skipped_strata"]) or "none"}. '
         'Images and references matched their registered SHA-256.',
