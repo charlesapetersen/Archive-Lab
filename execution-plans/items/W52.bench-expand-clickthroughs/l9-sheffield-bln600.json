@@ -1,6 +1,6 @@
 {
   "id": "l9-sheffield-bln600",
-  "stratum": "L9",
+  "stratum": "19th-century newspaper excerpts from microfilm (separate from frozen L9, which holds NewsBench only)",
   "language_script": "19th c. English newspaper (Latin)",
   "title": "University of Sheffield BLN600",
   "url": "https://orda.shef.ac.uk/",
@@ -9,7 +9,7 @@
   "status": "downloaded",
   "added_by": "W52.bench-lang-script-expand",
   "added_date": "2026-12-17",
-  "notes": "Seeded from ArchiveProcessor/segbench-results/bench-corpus/README.md. Staged 2026-12-22 (1 entries in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/l9-sheffield-bln600/): Downloaded BLN600 v2 (25439023.zip, 65 MB; inner BLN600.zip password: BLN600).",
+  "notes": "Seeded from ArchiveProcessor/segbench-results/bench-corpus/README.md. Staged 2026-12-22 (1 entries in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/l9-sheffield-bln600/): Downloaded BLN600 v2 (25439023.zip, 65 MB; inner BLN600.zip password: BLN600). Pickup fix 2026-12-23: the stratum field read \"L9\", and bench_progress.py hides leads whose stratum is already frozen, so this download was never offered to a worker. L9 was frozen without it. Contents checked: 600 cropped images (546 TIFF, 54 JPG), each with a human transcription, plus Gale OCR that must not be used as reference. These are article excerpts, not whole pages, so decide first whether they meet the page rule. Candidate for the Index category Degraded & Microfilm Sources. The licence is CC BY-NC-ND and the authors ask that it not be used for AI training.",
   "downloaded_date": "2026-12-22",
   "triage": {
     "bucket": "ready",

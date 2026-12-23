@@ -51,6 +51,12 @@ The 10-page floor (owner, 2026-12-23) reopened candidates previously screened at
 - **New lead:** `sk-skriptor-sspt1`, 483 openly licensed ground-truth pages of Slovak, Czech and Upper Sorbian print.
 - **Still blocked:** Harvard Dataverse and TACT are offline. `sk-kmet-skriptor` is embargoed until May 2028 unless the project agrees to share it.
 
+**Third round, same day**
+
+- **Downloaded, three microfiche books** with free 400 dpi scans and page-marked publisher EPUBs: `bikol-mintz-1971-microfiche`, `hiligaynon-motus-lessons-1971-microfiche` and `cebuano-bunye-yap-1971-microfiche`. They may help the empty Degraded & Microfilm category.
+- **Reference caution for every University of Hawaiʻi Press EPUB:** the text looks like corrected OCR. Compare each page with its scan before use.
+- **Other books from that hub need a scan:** Kusaiean, Kapampangan, Ilokano, Pangasinan and Hiligaynon dictionaries appear on the Internet Archive as original printings, but whether they can be downloaded is unchecked. No Mokilese or Carolinian scan was found there.
+
 ---
 
 ## 0. Already-Logged-In Owner Portals (Zero-Friction Multi-Stratum Mining)
