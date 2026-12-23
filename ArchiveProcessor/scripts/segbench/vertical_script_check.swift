@@ -9,7 +9,8 @@ import UniformTypeIdentifiers
 // `set<TAB>image path`, writes one TSV row a page and setting to stdout:
 // set, file, languages, kept characters, checked, upright, turned, verdict, error code, milliseconds, and, where the
 // geometry fired, the turned read's non-space characters at confidence floors 0, 0.5 (the shipped cue) and 0.8 as
-// `a/b/c`. The line lengths are recomputed for the report only when the page was checked. Pages are opened read-only.
+// `a/b/c`, then the same for the page as shown read in Chinese and Japanese (shipped cue 0.5) and in Arabic (shipped
+// cue 0), and last the character spacing upright and turned. The layout is recomputed for the report only when the page was checked. Pages are opened read-only.
 // Arguments: list.tsv chunk-index chunk-count [blank-folder]. With a blank folder, chunk 0 first renders and reads
 // four blank pages there (white, grained paper, a ruled border with a page number, a scanner's dark edge).
 enum DocumentClassification: Sendable {}
@@ -30,7 +31,7 @@ enum OCRError: Error { case imageLoadFailed }
 struct VerticalScriptCheck {
     /// Japanese named as well as the shipped default, for the sets with Japanese or Chinese on them.
     static func settings(for set: String) -> [VisionOCRSettings] {
-        let cjk = ["N7", "pub-omnidoc", "cjk"].contains { set.hasPrefix($0) }
+        let cjk = ["N7", "pub-omnidoc", "cjk", "sideways-cjk"].contains { set.hasPrefix($0) }
         return [VisionOCRSettings.default]
             + (cjk ? [VisionOCRSettings(languages: ["ja-JP"], usesFastRecognition: false, minimumConfidence: 0,
                                         customWords: [])] : [])
@@ -57,32 +58,36 @@ struct VerticalScriptCheck {
                     let result = try await VisionClient(settings: settings).ocr(imageURL: url)
                     let kept = (result.text ?? "").filter { !$0.isWhitespace }.count
                     let vertical = result.errorMessage == VerticalScript.message || result.readPoorly?.verticalScript == true
-                    var upright = "", turned = "", turnedCharacters = ""
+                    var upright = "", turned = "", reads = ["", "", ""], spacing = ["", ""]
                     if VerticalScript.needsCheck(keptCharacters: kept), let image = load(url) {
-                        let up = VerticalScript.lineLength(image.0, orientation: image.1, turned: false)
-                        let side = VerticalScript.lineLength(image.0, orientation: image.1, turned: true)
-                        upright = up.map { String(format: "%.2f", $0) } ?? "nil"
-                        turned = side.map { String(format: "%.2f", $0) } ?? "nil"
-                        // The turned read that rules out a page stored sideways, recorded where the geometry fired.
+                        let up = VerticalScript.layout(image.0, orientation: image.1, turned: false)
+                        let side = VerticalScript.layout(image.0, orientation: image.1, turned: true)
+                        upright = up.map { String(format: "%.2f", $0.lines) } ?? "nil"
+                        turned = side.map { String(format: "%.2f", $0.lines) } ?? "nil"
+                        spacing = [up, side].map { $0?.spacing.map { String(format: "%.2f", $0) } ?? "nil" }
+                        // The three reads that rule out horizontal and sideways pages, recorded where the geometry fired.
                         if let up, let side, VerticalScript.looksVertical(upright: up, turned: side) {
-                            // All lines, then only those Vision is at least half and at least 0.8 sure of.
-                            turnedCharacters = [0, 0.5, 0.8].map { floor -> String in
-                                VerticalScript.characters(image.0, orientation: VerticalScript.quarterTurn(image.1),
-                                                          languages: settings.languages, confidentAtLeast: floor)
-                                    .map(String.init) ?? "nil"
-                            }.joined(separator: "/")
+                            reads = [(VerticalScript.quarterTurn(image.1), settings.languages),
+                                     (image.1, VerticalScript.columnLanguages),
+                                     (image.1, VerticalScript.sidewaysLanguages)].map { frame, languages in
+                                [0, 0.5, 0.8].map { floor -> String in
+                                    VerticalScript.characters(image.0, orientation: frame, languages: languages,
+                                                              confidentAtLeast: floor).map(String.init) ?? "nil"
+                                }.joined(separator: "/")
+                            }
                         }
                     }
                     fields = ["\(kept)", VerticalScript.needsCheck(keptCharacters: kept) ? "1" : "0", upright, turned,
-                              vertical ? "vertical" : "-", result.errorCode ?? "", turnedCharacters]
+                              vertical ? "vertical" : "-", result.errorCode ?? ""] + reads + spacing
                 } catch {
-                    fields = ["", "", "", "", "error", "\(error)", ""]
+                    fields = ["", "", "", "", "error", "\(error)", "", "", "", "", ""]
                 }
                 let ms = Int(Date().timeIntervalSince(start) * 1000)
-                // Columns: set, file, languages, kept, checked, upright, turned, verdict, code, ms, turned characters.
-                let turnedCharacters = fields.removeLast()
+                // Columns: set, file, languages, kept, checked, upright, turned, verdict, code, ms, the three reads, the two spacings.
+                let extra = fields.suffix(5)
+                fields.removeLast(5)
                 print(([set, url.lastPathComponent, settings.languages.joined(separator: ",")] + fields
-                       + ["\(ms)", turnedCharacters]).joined(separator: "\t"))
+                       + ["\(ms)"] + extra).joined(separator: "\t"))
                 fflush(stdout)
             }
         }

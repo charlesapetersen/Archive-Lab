@@ -13,8 +13,9 @@ cleanup() {
 trap cleanup EXIT
 
 core="$(bash "$PWD/scripts/archivecore-cache.sh" "$(cd .. && pwd)" -O)"
+bash "$PWD/scripts/processorcore-lib.sh" "$work/pc" "$core"
 swiftc -parse-as-library \
-    -I "$core" -L "$core" -lArchiveCore \
+    -I "$core" -L "$core" -I "$work/pc" -L "$work/pc" -lProcessorCore -lArchiveCore \
     "$PWD/macOS/Sources/ArchiveProcessor/Models/DefaultsKeys.swift" \
     "$PWD/macOS/Sources/ArchiveProcessor/OCR/VisionQueue.swift" \
     "$PWD/macOS/Sources/ArchiveProcessor/OCR/PageVisionCache.swift" \

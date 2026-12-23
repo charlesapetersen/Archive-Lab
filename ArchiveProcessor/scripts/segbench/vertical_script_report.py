@@ -61,7 +61,7 @@ for r in rows:
     if r['set'] == 'N7' and not fires(r):
         print(f"  {r['name']} ({r['lang']}): kept {r['kept']}, upright {r['up']}, turned {r['turned']}")
 checked_other = [r for r in rows if r['set'] != 'N7' and r['checked'] and r['turned'] is not None and not fires(r)]
-checked_other.sort(key=lambda r: -min(r['turned'] / 3.0, r['turned'] / max(2.0 * (r['up'] or 0), 1e-9)))
+checked_other.sort(key=lambda r: -min(r["turned"] / 1.8, r["turned"] / max(1.3 * (r['up'] or 0), 1e-9)))
 print('Closest non-N7 pages that were checked and not called vertical:')
 for r in checked_other[:8]:
     print(f"  {r['set']} {r['name']} ({r['lang']}): kept {r['kept']}, upright {r['up']}, turned {r['turned']}")

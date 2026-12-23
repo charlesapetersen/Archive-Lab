@@ -5,8 +5,8 @@ import ImageIO
 import UniformTypeIdentifiers
 
 // W50.rc-proc-vertical-cjk-warning — the real VisionClient and VerticalScript on rendered pages: vertical Japanese and
-// Chinese get the vertical message, horizontal Japanese and Chinese, an English page, a sideways English page and a
-// blank page do not. The app-domain types below are the minimal shape VisionClient returns (as vision-ocr-headless).
+// Chinese get the vertical message, a sparse page and one with its columns set close among them; horizontal Japanese and
+// Chinese, an English page, the same pages stored sideways and a blank page do not. The app-domain types below are the minimal shape VisionClient returns (as vision-ocr-headless).
 enum DocumentClassification: Sendable {}
 
 struct OCRResult: Sendable {
@@ -39,10 +39,17 @@ struct VerticalScriptHeadlessDriver {
         typealias V = VerticalScript
         check("1 a short reading is checked, a longer one is not", V.needsCheck(keptCharacters: 0)
               && V.needsCheck(keptCharacters: V.checkAtOrBelow) && !V.needsCheck(keptCharacters: V.checkAtOrBelow + 1))
-        check("1 long turned lines and short upright ones are vertical", V.looksVertical(upright: 1, turned: 6))
-        check("1 too little text turned is not", !V.looksVertical(upright: 0, turned: V.minimumTurnedLines - 0.1))
-        check("1 a turned page not far longer than upright is not",
-              !V.looksVertical(upright: 4, turned: 4 * V.minimumRatio - 0.1))
+        func rule(_ upright: Double, _ turned: Double, across: Double? = nil, down: Double? = nil) -> Bool {
+            V.looksVertical(upright: .init(lines: upright, spacing: across), turned: .init(lines: turned, spacing: down))
+        }
+        check("1 long turned lines and short upright ones are vertical", rule(1, 6))
+        check("1 too little text turned is not, whatever its spacing",
+              !rule(0, V.minimumTurnedLines - 0.1) && !rule(0, V.minimumTurnedLines - 0.1, across: 3, down: 1))
+        check("1 a turned page not far longer than upright is not", !rule(4, 4 * V.minimumRatio - 0.1))
+        check("1 unless its characters are spaced wider along the rows than down the columns",
+              rule(8, 4, across: 2, down: 1.2) && !rule(8, 4, across: 1.3, down: 1.2) && !rule(8, 4, across: 2, down: nil))
+        check("1 long turned lines whose characters are closer along the rows are a sideways page",
+              !rule(1, 6, across: 1.1, down: 1.4) && rule(1, 6, across: 1.4, down: 1.4))
         check("1 four quarter turns come back", [CGImagePropertyOrientation.up, .right, .down, .left, .upMirrored,
               .leftMirrored, .downMirrored, .rightMirrored].allSatisfy { o in
                   V.quarterTurn(V.quarterTurn(V.quarterTurn(V.quarterTurn(o)))) == o && V.quarterTurn(o) != o })
@@ -66,23 +73,41 @@ struct VerticalScriptHeadlessDriver {
             + "病毒は飲食の不潔より伝はるもの多ければ、井戸の水を煮沸し、腐敗せる魚肉を食ふこと勿れ。"
         let zh = "光緒二十年夏，廣州疫氣大作，死者相枕藉。地方官設局施藥，延醫診治，然民間多信巫祝，不肯就醫。"
             + "紳士集議，以為宜清溝渠，禁售腐肉，並勸居民勤於灑掃，庶幾疫癘可息。"
+        let ar = "اجتمعت اللجنة في الرابع من شهر آذار للنظر في تقرير اللجنة الفرعية عن المحفوظات، واتفق الأعضاء على فهرسة "
+            + "الأوراق قبل إعارة أي منها إلى مكتبة الجامعة. "
         let en = "The committee met on the fourth of March to consider the report of the subcommittee on archives. "
             + "Members agreed that the papers should be catalogued before any were lent to the university library. "
         let pages: [(name: String, text: String, font: String, vertical: Bool, sideways: Bool, expectVertical: Bool)] = [
             ("vertical-japanese", ja, "HiraMinProN-W3", true, false, true),
             ("vertical-chinese", zh, "STSongti-TC-Regular", true, false, true),
+            // W52.proc-vertical-cjk-floor: a few columns on an empty page, and columns close enough to read as rows.
+            ("sparse-vertical-chinese", zh, "STSongti-TC-Regular", true, false, true),
+            ("dense-vertical-japanese", ja, "HiraMinProN-W3", true, false, true),
             ("horizontal-japanese", ja, "HiraMinProN-W3", false, false, false),
             ("horizontal-chinese", zh, "STSongti-TC-Regular", false, false, false),
             ("english", en, "Times-Roman", false, false, false),
             ("sideways-english", en, "Times-Roman", false, true, false),
             // Stored a quarter turn off, a horizontal page has a vertical page's geometry; the turned read rules it out.
             ("sideways-horizontal-japanese", ja, "HiraMinProN-W3", false, true, false),
+            ("sideways-horizontal-chinese", zh, "STSongti-TC-Regular", false, true, false),
+            ("sideways-arabic", ar, "GeezaPro", false, true, false),
             ("blank", "", "Times-Roman", false, false, false),
         ]
         for page in pages {
             let url = root.appendingPathComponent("\(page.name).jpg")
-            guard render(page.text, font: page.font, vertical: page.vertical, sideways: page.sideways, at: url) else {
+            guard render(page.text, font: page.font, vertical: page.vertical, sideways: page.sideways,
+                         gap: page.name.hasPrefix("dense") ? 48 : 80, repeats: page.name.hasPrefix("sparse") ? 3 : 10,
+                         at: url) else {
                 check("2 \(page.name) renders", false); continue
+            }
+            if page.expectVertical, let image = CGImageSourceCreateWithURL(url as CFURL, nil)
+                .flatMap({ CGImageSourceCreateImageAtIndex($0, 0, nil) }) {
+                let upright = V.layout(image, orientation: .up, turned: false)?.lines ?? -1
+                let turned = V.layout(image, orientation: .up, turned: true)?.lines ?? -1
+                note(String(format: "%@: upright %.2f, turned %.2f", page.name, upright, turned))
+                // Each pins its own limit: at the 1.0 floor of 3 and ratio of 2 it was missed.
+                if page.name.hasPrefix("sparse") { check("2 the sparse page is under 3 turned lines", turned < 3) }
+                if page.name.hasPrefix("dense") { check("2 the dense page's ratio is under 2", turned < 2 * upright) }
             }
             for languages in [["en-US"], ["ja-JP"]] {
                 let settings = VisionOCRSettings(languages: languages, usesFastRecognition: false, minimumConfidence: 0,
@@ -110,8 +135,9 @@ struct VerticalScriptHeadlessDriver {
     }
 
     /// A 2400 x 3200 page of `text` repeated, set in vertical columns right to left or in horizontal lines, stored
-    /// turned a quarter when `sideways` (with no orientation tag, as a scanner writes a page fed sideways).
-    private static func render(_ text: String, font: String, vertical: Bool, sideways: Bool, at url: URL) -> Bool {
+    /// with `gap` between them, turned a quarter when `sideways` (with no orientation tag, as a scanner writes a page fed sideways).
+    private static func render(_ text: String, font: String, vertical: Bool, sideways: Bool, gap: CGFloat,
+                               repeats: Int, at url: URL) -> Bool {
         let w = 2400, h = 3200
         let (cw, ch) = sideways ? (h, w) : (w, h)
         guard let context = CGContext(data: nil, width: cw, height: ch, bitsPerComponent: 8, bytesPerRow: 0,
@@ -127,7 +153,7 @@ struct VerticalScriptHeadlessDriver {
             if vertical { attributes[kCTVerticalFormsAttributeName as NSAttributedString.Key] = true }
             // Print's leading: a gap of most of a character between lines or columns. Set solid, a page of CJK is a
             // grid that reads as rows and columns alike, which no printed page is.
-            var leading: CGFloat = 80
+            var leading = gap
             let style = withUnsafeBytes(of: &leading) { bytes in
                 [CTParagraphStyleSetting(spec: .lineSpacingAdjustment, valueSize: MemoryLayout<CGFloat>.size,
                                          value: bytes.baseAddress!)].withUnsafeBufferPointer {
@@ -135,7 +161,7 @@ struct VerticalScriptHeadlessDriver {
                 }
             }
             attributes[kCTParagraphStyleAttributeName as NSAttributedString.Key] = style
-            let string = NSAttributedString(string: String(repeating: text, count: 10), attributes: attributes)
+            let string = NSAttributedString(string: String(repeating: text, count: repeats), attributes: attributes)
             let setter = CTFramesetterCreateWithAttributedString(string)
             let frameAttributes: [CFString: Any] = vertical
                 ? [kCTFrameProgressionAttributeName: CTFrameProgression.rightToLeft.rawValue] : [:]
