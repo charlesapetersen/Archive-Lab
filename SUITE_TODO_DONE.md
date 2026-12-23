@@ -25486,3 +25486,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 - 2026-12-23 · **W52.bench-expand-strata-africa** (standing slice) linked an Old Harari manuscript to its original-script scholarly edition, documented the remaining extraction and alignment checks, and screened Manding Ajami, Sorabe and the Tulane correspondence catalogue. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-africa-harari-manding-sorabe.md). $0.
 - 2026-12-23 · W52.bench-expand-strata-americas-oceania (standing, checkpoint): nothing frozen; screened Trinidadian, Haitian and Sranan print leads and held Watapana as a likely duplicate of L74. · §Archive Processor
   <!-- /W52.bench-expand-strata-americas-oceania-20261223-creole-sranan -->
+
+- 2026-12-23 · **W52.bench-expand-strata-oceania-pacific** (standing slice) located 12 Kulin manuscript page links and the separate Bislama *Big Wok* book and text deposits. Ruled out the reorganized Plomley wordlists as full-page manuscript reference. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-kulin-bislama.md).
+  <!-- /W52.bench-expand-strata-oceania-pacific-kulin-bislama -->
