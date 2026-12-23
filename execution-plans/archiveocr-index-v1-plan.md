@@ -17,7 +17,7 @@ items:
   - I02-guards: W52.bench-index-guards (OPEN)
   - I03-cluster-audit: W52.bench-index-cluster-audit (OPEN)
   - I04-progress-view: W52.bench-index-progress-view (OPEN)
-  - I05-table-prompt: W52.bench-index-table-prompt (OPEN)
+  - I05-table-prompt: DONE (W52.bench-index-table-prompt, 2026-12-22)
   - I06-tables-scaleup: W52.bench-index-tables-scaleup (OPEN)
   - I07-gap-fill: W52.bench-index-gap-fill (OPEN)
   - I08-private-guard: W52.bench-index-private-val-guard (OPEN)
@@ -185,7 +185,7 @@ Neither Layer A nor Layer B blocks strata acquisition, metadata work, tables sca
 | I02 | `W52.bench-index-guards` | S | `ops,bench` | `P3` | Live-queue check in `plan_manifest.py`, no-2.0-tables coherence rule, health-gate tests |
 | I03 | `W52.bench-index-cluster-audit` | M | `bench` | — | Fix P2 draft bugs (flags, Tier-2 fallback, unmapped langs, date drift), apply caps & floors |
 | I04 | `W52.bench-index-progress-view` | S | `bench` | `I03` | Show `ai_index_targets` shortfalls beside `bench_progress.py --next` + re-pin `gt_review.json` |
-| I05 | `W52.bench-index-table-prompt` | XS | `bench` | `P3` | Add HTML `<table>` output mode to `prompt_contract.py` + tests + re-pin |
+| I05 | `W52.bench-index-table-prompt` | XS | `bench` | `P3` | **DONE** — Add HTML `<table>` output mode to `prompt_contract.py` + tests + re-pin |
 | I06 | `W52.bench-index-tables-scaleup` | M | `bench` | `P3` | Scale Category 3 to 10–15 independent Tier-1 `Tables & Ledgers` clusters in 1.0 |
 | I07 | `W52.bench-index-gap-fill` | M | `bench` | `I03` | Acquire `Degraded & Microfilm` sources first + Category 5/1 (incl. marginalia) shortfalls |
 | I08 | `W52.bench-index-private-val-guard` | S | `ops,bench` | — | Build & test private-set denylist guard (staged files, paths, commit msg, `plan-edit`) |

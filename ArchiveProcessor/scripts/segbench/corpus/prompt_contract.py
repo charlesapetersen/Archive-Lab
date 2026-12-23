@@ -17,6 +17,18 @@ import re
 from typing import Mapping
 
 PROMPT_CONTRACT_VERSION = "archiveocr-index-prompt-v1"
+OUTPUT_MODES: tuple[str, ...] = ("plain_text", "html_table")
+DEFAULT_OUTPUT_MODE = "plain_text"
+ALLOWED_HTML_TABLE_TAGS: tuple[str, ...] = (
+    "table",
+    "thead",
+    "tbody",
+    "tfoot",
+    "tr",
+    "th",
+    "td",
+)
+ALLOWED_HTML_TABLE_ATTRS: tuple[str, ...] = ("rowspan", "colspan")
 
 CONVENTION_FLAG_KEYS: tuple[str, ...] = (
     "include_running_heads",
@@ -164,23 +176,63 @@ def _flag_line(key: str, value: bool) -> str:
     raise AssertionError(f"Unhandled convention flag: {key}")
 
 
-def render_prompt(convention_flags: Mapping[str, object]) -> str:
-    """Render the canonical neutral prompt for the given boolean `convention_flags`."""
+def validate_output_mode(output_mode: object) -> str:
+    """Validate that `output_mode` is a supported canonical output mode."""
+    if not isinstance(output_mode, str):
+        raise TypeError(f"output_mode must be str, got {type(output_mode).__name__}")
+    if output_mode not in OUTPUT_MODES:
+        raise ValueError(
+            f"Invalid output_mode {output_mode!r}; expected one of {OUTPUT_MODES}"
+        )
+    return output_mode
+
+
+def render_prompt(
+    convention_flags: Mapping[str, object],
+    *,
+    output_mode: str = DEFAULT_OUTPUT_MODE,
+) -> str:
+    """Render the canonical neutral prompt for `convention_flags` and `output_mode`."""
     flags = validate_convention_flags(convention_flags)
+    mode = validate_output_mode(output_mode)
+    if mode == "plain_text":
+        lines = [
+            "Transcribe all visible text on this historical document page accurately.",
+            "",
+            "Rules:",
+            "- Follow natural reading order (for multi-column pages, read column by column).",
+            "- Keep the original spelling, capitalization, and punctuation. Do not correct, modernize, translate, or summarize.",
+        ]
+        for key in CONVENTION_FLAG_KEYS:
+            lines.append(f"- {_flag_line(key, flags[key])}")
+        lines.extend(
+            [
+                "- For a word you cannot read, or one hidden or cut off, write [illegible].",
+                "- Omit text from any neighboring page visible at the edge of the image, and omit modern rulers, color bars, or labels not belonging to the document itself.",
+                "- Output only the plain-text transcription, with no commentary and no Markdown formatting.",
+            ]
+        )
+        return "\n".join(lines)
+
+    tags_list = ", ".join(f"<{tag}>" for tag in ALLOWED_HTML_TABLE_TAGS)
+    attrs_list = " and ".join(ALLOWED_HTML_TABLE_ATTRS)
     lines = [
-        "Transcribe all visible text on this historical document page accurately.",
+        "Transcribe all visible tables and ledger grids on this historical document page accurately as restricted HTML.",
         "",
         "Rules:",
-        "- Follow natural reading order (for multi-column pages, read column by column).",
-        "- Keep the original spelling, capitalization, and punctuation. Do not correct, modernize, translate, or summarize.",
+        "- Follow natural reading order; if the page contains multiple tables, output each as a separate <table>...</table> element in order. Do not nest tables.",
+        f"- Use only these HTML tags: {tags_list}. Use only {attrs_list} integer attributes on <th> or <td> for merged cells.",
+        "- Preserve exact row and column structure, including empty cells as empty <td></td> or <th></th> elements.",
+        "- Keep the original spelling, capitalization, punctuation, numbers, symbols, and units. Do not correct, modernize, translate, calculate, or summarize.",
+        '- Keep ditto marks (such as ", \'\', 〃, do., or idem) literally as written; do not expand them.',
     ]
     for key in CONVENTION_FLAG_KEYS:
         lines.append(f"- {_flag_line(key, flags[key])}")
     lines.extend(
         [
-            "- For a word you cannot read, or one hidden or cut off, write [illegible].",
+            "- For a word or value you cannot read, or one hidden or cut off, write [illegible].",
             "- Omit text from any neighboring page visible at the edge of the image, and omit modern rulers, color bars, or labels not belonging to the document itself.",
-            "- Output only the plain-text transcription, with no commentary and no Markdown formatting.",
+            "- Output only the restricted HTML table markup, with no commentary and no Markdown code fences or formatting.",
         ]
     )
     return "\n".join(lines)
@@ -199,15 +251,21 @@ def prompt_sha256(prompt_text: str) -> str:
     return hashlib.sha256(prompt_text.encode("utf-8")).hexdigest()
 
 
-def prompt_bundle(convention_flags: Mapping[str, object]) -> dict[str, object]:
+def prompt_bundle(
+    convention_flags: Mapping[str, object],
+    *,
+    output_mode: str = DEFAULT_OUTPUT_MODE,
+) -> dict[str, object]:
     """Return the complete immutable prompt record suitable for run manifests."""
     flags = validate_convention_flags(convention_flags)
-    text = render_prompt(flags)
+    mode = validate_output_mode(output_mode)
+    text = render_prompt(flags, output_mode=mode)
     hints = find_forbidden_hints(text)
     if hints:
         raise ValueError(f"Canonical prompt triggered forbidden-hint guard: {hints}")
     return {
         "version": PROMPT_CONTRACT_VERSION,
+        "output_mode": mode,
         "convention_flags": flags,
         "text": text,
         "sha256": prompt_sha256(text),
