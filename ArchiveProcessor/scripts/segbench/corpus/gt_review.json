@@ -110,6 +110,7 @@
     "l96_woleaian_dictionary.py": "4a09ac11eaf8f32db84585ebc64c5ef6999eb57e1b6a96f676d84ef86acc99c4",
     "l97_yanesha_ocr_peru.py": "a8a715a00cb523d20dc323578445aec6c5f59bcdf4ff9b08eb40e28cc9c88234",
     "l98_fr_renaissance.py": "f7455118bc5e278b3b73dc26c5420bdb12078e2355f0fd4abeedc00713b9a65c",
+    "l99_rarotonga_jps_iro.py": "84f4d43df593f962d01ad68329d3393152a7ac6a6a0c90c6a902bca6ab28e7eb",
     "layout_by_reader_size.py": "b361ffc97251bfb3750ec815f5ebb8a14b2b2f67df2e20b8be8b5b479201d316",
     "layout_by_reader_size_cloud.py": "c7e2fffb20065eb7ce1e28fdca6c5043353bdbb809cf73f46306a2ced7efe8e5",
     "layout_by_reader_size_score.py": "0b673e55c8b9e458451a365d6fe8e7f3e740d34dba74f913ab2eb147def8450c",
@@ -1155,6 +1156,14 @@
       "publisher": "HTR-United / CREMMA, École nationale des chartes (PSL-Chartes-HTR-Students), and Lettres de Calvin (Yanet Hernández Pedraza)",
       "sha256": "15cc96f19ffad2d51b0848d19cea1534facc9defec2d3108ec270cc154dcb482",
       "url_field": "reference_url"
+    },
+    "L99": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.jps.auckland.ac.nz",
+      "publisher": "University of Auckland Library JPS Digital Archive (2009; retrieved via Wayback Machine) — Tamuera Te Rei, Ko to Rarotonga are-korero teia no Iro-nui-ma-oata, Journal of the Polynesian Society, Vol. 25 No. 4 (1916) & Vol. 26 Nos. 1–2 (1917)",
+      "review_evidence": "14 visually verified unclipped single-column Cook Islands Maori (Rarotongan) narrative and chant pages (Vol. 25 No. 4: pp. 131, 133, 135, 137; Vol. 26 No. 1: pp. 1, 3, 5, 7, 9; Vol. 26 No. 2: pp. 45–47, 49, 51; 34,074 chars; 200 DPI lossless grayscale PNGs rendered from Internet Archive scans journal-of-the-polynesian-society_1916_25.pdf [SHA-256 84de7ec5a7f381bad392f4e7af4ac5f56c0e1932feb7916084e9f858c0307161] and journal-of-the-polynesian-society_1917_26.pdf [SHA-256 eeeccfde73b2077e1ef0461a5e554e162b93da9643a4336075c8a323c7aa69e5]; exact offset pdf_page = print_page + 16; public domain 1916–1917 print, publish_image=false). Excluded 9 even pages (v25: 132, 134, 136; v26: 2, 4, 6, 8, 48, 50) for minor right-edge scan clipping found on visual review. Deterministic extraction via l99_rarotonga_jps_iro.py splitting on <span class=\"pagebreak\" id=\"nN\"> anchors; NFC-normalized UTF-8; JPS HTML encoding typo U+01D2 (caron o) normalized to printed U+014F (breve o) after confirming printed glyphs on v25_p133 and v26_p047. Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 1,226 anchors, 32,760 held-out perceptual pairs, peak RSS 103.62 MB): 0 Rarotongan records, 0 metadata hits, 0 passage hits, 0 exact image SHA-256 hits (incl. both PDFs), 0 intra-draw matches (34 borderline), 0 manifest duplicates, 0 held-out perceptual matches (6 borderline), 127 unrelated generic text hits.",
+      "sha256": "e229c1e6129ae50c6b97eae523c74b439afb8d38f036241116fe1d10e4d382da",
+      "url_field": "item_url"
     },
     "N10": {
       "gt_origin": "external-human-verified",
