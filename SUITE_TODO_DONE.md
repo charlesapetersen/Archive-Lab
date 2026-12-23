@@ -25837,3 +25837,4 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-indomain-transfer-score -->
 
 - 2026-12-23 · W52.bench-lang-script-expand slice · Scored 462 imported Sherlock L40S replies across 12 frozen strata, including 187 capped and eight failed replies. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-sherlock-mc05-mc15-mc18.md).
+- 2026-12-23 · W52.bench-expand-depth (standing slice) · Screened early modern Venetian Greek print and set the slot aside pending ten scans with matching human-edited Greek text. The selector now reaches late antique Greek majuscule. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-greek-venetian-print.md)
