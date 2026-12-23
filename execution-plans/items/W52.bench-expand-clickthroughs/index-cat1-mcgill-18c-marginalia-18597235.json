@@ -5,10 +5,10 @@
   "title": "OCR 18th Century Training and Testing Dataset (McGill University — Marginalia & Footnotes)",
   "url": "https://doi.org/10.5281/zenodo.18597235",
   "access": "waf-clickthrough",
-  "blocker": "Large open Zenodo zip (OCR_18th_century.zip, 7072.66 MB, cc-by-4.0, published 2026-02-10); requires fetch-job download (--max-wall-s 21600), subset selection of >=20 McGill manual full-page scans with marginalia/footnotes, and CHURRO-DS overlap check",
+  "blocker": "Training ground truth is distributed as line crops. The testing ZIP contains 12,054 PNG line crops and two CSVs, with no full-page scan and whole-page transcription pairs.",
   "what_to_download": "Fetch https://zenodo.org/api/records/18597235/files/OCR_18th_century.zip/content (7072.66 MB) via fetch-job to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/index-cat1-mcgill-18c-marginalia-18597235/ and extract the manually annotated McGill University subset (>=20 pages featuring marginalia, footnotes, catchwords, and uneven inking).",
-  "status": "pending",
+  "status": "rejected",
   "added_by": "W52.bench-index-gap-fill",
   "added_date": "2026-12-22",
-  "notes": "Public-pool Category 1 (complex layout: marginalia/commentary/apparatus) and secondary Category 2 (uneven inking/bleed-through) candidate. Avoid the semi-automated ECCO-TCP subset unless double-checked; prefer the manually annotated McGill subset."
+  "notes": "Rejected for the whole-page Index. The matched crops remain useful for line-level OCR work."
 }
