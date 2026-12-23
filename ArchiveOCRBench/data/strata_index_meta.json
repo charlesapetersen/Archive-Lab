@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 243,
+    "strata_total": 244,
     "tier1_strata": 204,
-    "clusters_total": 811,
-    "pages_total": 7426,
+    "clusters_total": 812,
+    "pages_total": 7443,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -34,6 +34,7 @@
       "Nahuatl|Latn",
       "Old Georgian|Geor",
       "Shipibo-Konibo|Latn",
+      "Tahitian|Latn",
       "Woleaian / English|Latn",
       "Yanesha|Latn",
       "Yine|Latn"
@@ -45,19 +46,19 @@
       "4_historical_handwriting_cursive": 67,
       "5_pre_modern_paleography": 75,
       "6_underrepresented_languages_scripts": 358,
-      "excluded_atlas_only": 106,
+      "excluded_atlas_only": 107,
       "unmapped_pending_audit": 55
     },
     "by_eligibility_clusters": {
       "eligible": 641,
-      "excluded": 106,
+      "excluded": 107,
       "pending": 64
     },
     "by_convention_flags_status": {
-      "pending_audit": 811
+      "pending_audit": 812
     },
     "by_difficulty_rating": {
-      "pending": 811
+      "pending": 812
     }
   },
   "strata": {
@@ -514,6 +515,15 @@
         "L112:1600-cd-pdf",
         "L112:1605-08-19-cd-pdf",
         "L112:1617-01-16-1617-08-26-cd-pdf"
+      ]
+    },
+    "L113": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 17,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L113:mul-wikisource-tahiti-assembly-1866"
       ]
     },
     "L12": {
@@ -7264,6 +7274,38 @@
         "spa_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L113:mul-wikisource-tahiti-assembly-1866": {
+      "source_cluster_id": "L113:mul-wikisource-tahiti-assembly-1866",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L113",
+      "gt_tier": "Tier 2",
+      "page_count": 17,
+      "script_family": "Latn",
+      "lang_script_family": "tahitian_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tahitian|Latn"
+      ]
     },
     "L12:index-php": {
       "source_cluster_id": "L12:index-php",
