@@ -9,6 +9,12 @@ hash. The same 40 N9 image and reference pairs were used in the earlier
 PaddleOCR T4 comparison, which scored 31.43% mean normalized edit similarity
 with 23 capped replies.
 
+| Imported pack | Candidate | Pages | Normal | Capped | Errors |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `b204b-spec-bandit-n9-20261220` | `bandit-ocr` | 40 | 29 | 11 | 0 |
+| `mc54-ov-r400-20261221` | `ovisocr3` | 218 | 126 | 83 | 9 |
+| `l75-l77-n107-n108-n110-n111-n112-ovis-r300-20261222` | `ovisocr3` | 182 | 101 | 81 | 0 |
+
 The original run ledger records that the rerun disabled the pilot gate
 so it could retain terminal responses for every page. Score this as an
 all-page result including capped and failed replies. The rerun used the
@@ -36,3 +42,7 @@ The default Colab path and the explicit Sherlock path produced identical
 scores and the expected GPU labels. ArchiveOCRBench validated its public
 map and metadata for 291 strata. The three measured packs await offline
 scoring under the shared memory lock.
+
+The memory lock stayed occupied through this slice. Offline scoring did
+not start and the queue entry remains open. Resume with the three packs
+above, then publish their aggregate JSON and measurement cards together.
