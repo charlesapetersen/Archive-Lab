@@ -25739,3 +25739,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.bench-expand-strata-ancient-titus-hatra -->
 - 2026-12-23 · W52.bench-expand-strata-asia-mena (standing slice) located the Mongolian Greenstone folio interface, verified 14 reader-page records and two scan endpoints, and screened Lao and Khmer manuscripts. Reference provenance and exposure checks remain open. Zero pages frozen. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-asragch.md) · §Bench
   <!-- /W52.bench-expand-strata-asia-mena-asragch -->
+
+- 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) checked 26 Antealtares catalogue entries and 13 Tui notarial instruments. Both available draws fell below ten whole sides. [Source screen](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-aspa-tui.md) · §Bench
+  <!-- /W52.bench-expand-strata-europe-diaspora-aspa-tui -->
