@@ -398,7 +398,7 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
     /// project's strata, and an emptied answer still overrides the project's.
     static let keys: [SettingsKey] = [.mix, .period, .languages, .scripts, .batchCeilingUSD, .weeklyPlanLimit, .subscriptionTier, .hours, .checkingMinutes,
                                       .priorities, .preference, .straightenReadingCopy, .staysOnMac, .noTraining,
-                                      .verticalText, .diplomaticSpelling]
+                                      .verticalText, .diplomaticSpelling, .historicalHebrewHandwriting]
     static let mixGroup: [SettingsKey] = [.mix, .strata, .scripts, .period, .languages]
     /// Where the mix shown came from when this layer did not answer it ("the project “Letters”", "your general
     /// settings"); nil when it is this layer's own or there is none.
@@ -417,6 +417,7 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
     /// Explicit Latin forms, plus page shares for other scripts. No selection leaves the script open.
     var latinForms: Set<CollectionScript> = []
     var scriptShares: [CollectionScript: Double] = [:]
+    var hasHistoricalHebrewHandwriting = false
     var verticalText = false
     var diplomaticSpelling = false
 
@@ -462,6 +463,8 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
         straightenReadingCopy = r.resolve(.straightenReadingCopy).value.bool ?? straightenReadingCopy
         staysOnMac = r.resolve(.staysOnMac).value.bool ?? staysOnMac
         noTraining = r.resolve(.noTraining).value.bool ?? noTraining
+        // This identification applies to the material described in this interview.
+        hasHistoricalHebrewHandwriting = own?.entry(.historicalHebrewHandwriting)?.value.bool == true
         verticalText = r.resolve(.verticalText).value.bool ?? verticalText
         diplomaticSpelling = r.resolve(.diplomaticSpelling).value.bool ?? diplomaticSpelling
         // The mix group is read from the one layer that answered the mix.
@@ -667,7 +670,8 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
         WritingProfile(languages: languages, midpoint: periodMiddle, kurrent: latinForms.contains(.kurrent),
                        fraktur: latinForms.contains(.fraktur), vertical: verticalText,
                        nonLatin: scriptShares.values.contains { $0 > 0 },
-                       scripts: Set(scriptShares.compactMap { $0.value > 0 ? $0.key.rawValue : nil }))
+                       scripts: Set(scriptShares.compactMap { $0.value > 0 ? $0.key.rawValue : nil }),
+                       hasHistoricalHebrewHandwriting: hasHistoricalHebrewHandwriting)
     }
 
     /// Document-kind shares before pages are allocated to script-specific test sets.
@@ -783,6 +787,7 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
         put(.straightenReadingCopy, .bool(straightenReadingCopy))
         put(.staysOnMac, .bool(staysOnMac))
         put(.noTraining, .bool(noTraining))
+        put(.historicalHebrewHandwriting, .bool(hasHistoricalHebrewHandwriting))
         put(.verticalText, .bool(verticalText))
         put(.diplomaticSpelling, .bool(diplomaticSpelling))
     }

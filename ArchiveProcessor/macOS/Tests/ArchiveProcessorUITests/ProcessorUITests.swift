@@ -2020,11 +2020,21 @@ final class ProcessorUITests: XCTestCase {
         element("ap.advisor.script.done").click()
     }
 
-    func testHebrewSetupKeepsMediumThinkingWhenDocumentKindsAreUntouched() {
+    private func identifyHistoricalHebrewHandwriting() {
+        let scroll = app.sheets.firstMatch.scrollViews.firstMatch
+        let historicalHand = element("ap.advisor.historicalHebrewHandwriting")
+        revealWizardControl(historicalHand, in: scroll)
+        XCTAssertEqual(checkboxValue(historicalHand), 0)
+        historicalHand.click()
+        XCTAssertEqual(checkboxValue(historicalHand), 1)
+    }
+
+    func testIdentifiedHistoricalHebrewSetupOffersMediumOnAntigravity() {
         relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestStandInKey", "Gemini"])
         let sheet = app.sheets.firstMatch
         let scroll = sheet.scrollViews.firstMatch
         chooseSetupScript("Hebrew", id: "hebrew")
+        identifyHistoricalHebrewHandwriting()
         app.advanceAdvisor(to: "hours")
         let budget = element("ap.advisor.budget")
         revealWizardControl(budget, in: scroll)
@@ -2061,6 +2071,7 @@ final class ProcessorUITests: XCTestCase {
     func testSetupWizardOffersDirectGeminiMediumAsAManualPlan() {
         relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestStandInKey", "Gemini"])
         chooseSetupScript("Hebrew", id: "hebrew")
+        identifyHistoricalHebrewHandwriting()
         app.advanceAdvisor(to: "measure")
         let sheet = app.sheets.firstMatch
         let scroll = sheet.scrollViews.firstMatch
@@ -2091,18 +2102,18 @@ final class ProcessorUITests: XCTestCase {
         XCTAssertTrue(selected.contains("Medium thinking") && selected.contains("Low baseline"), selected)
         element("ap.advisor.next").click()
         confirmMediumSetupFinish(capture: "setup-wizard-gemini-medium-confirmation")
-        assertSavedGeminiMedium()
+        assertSavedGeminiThinking("Medium")
     }
 
-    func testSetupWizardConfirmsMediumWithoutAnEstimateForScriptOnlyHebrew() {
-        checkMediumFallback(explicitHandwriting: false)
+    func testSetupWizardSavesLowWithoutAnEstimateForScriptOnlyHebrew() {
+        checkGeminiFallback(identified: false)
     }
 
-    func testSetupWizardConfirmsMediumWithoutAnEstimateForHebrewHandwriting() {
-        checkMediumFallback(explicitHandwriting: true)
+    func testSetupWizardConfirmsMediumWithoutAnEstimateForIdentifiedHistoricalHebrew() {
+        checkGeminiFallback(identified: true)
     }
 
-    private func checkMediumFallback(explicitHandwriting: Bool) {
+    private func checkGeminiFallback(identified: Bool) {
         relaunch(extra: ["-APUITestFreshReader", "-APUITestStandInKey", "Gemini",
                          "-selectedModelId_Gemini", "gemini-4-hydrogen"])
         openSettings("APIs")
@@ -2116,12 +2127,7 @@ final class ProcessorUITests: XCTestCase {
         element("ap.settings.setupQuestions").click()
         chooseSetupScript("Hebrew", id: "hebrew")
         let scroll = app.sheets.firstMatch.scrollViews.firstMatch
-        if explicitHandwriting {
-            app.advanceAdvisor(to: "measure")
-            let hands = element("ap.advisor.kind.handwritten")
-            revealWizardControl(hands, in: scroll)
-            hands.click()
-        }
+        if identified { identifyHistoricalHebrewHandwriting() }
         app.showSetupRecommendations()
         let api = element("ap.quickStart.choice.cloudAPI")
         XCTAssertTrue(renderedText(of: api).contains("No matching estimate"))
@@ -2131,15 +2137,22 @@ final class ProcessorUITests: XCTestCase {
         let recommendation = element("ap.advisor.liveRecommendation")
         XCTAssertTrue(renderedText(of: recommendation).contains("Time and cost unknown"))
         element("ap.advisor.next").click()
-        confirmMediumSetupFinish(capture: explicitHandwriting ? nil : "setup-wizard-gemini-medium-fallback")
-        assertSavedGeminiMedium()
+        if identified {
+            confirmMediumSetupFinish(capture: "setup-wizard-gemini-medium-fallback")
+        } else {
+            let finish = element("ap.features.save")
+            XCTAssertTrue(finish.waitForExistence(timeout: 8))
+            finish.click()
+            XCTAssertTrue(finish.waitForNonExistence(timeout: 8), "Script-only Hebrew should finish without a Medium warning")
+        }
+        assertSavedGeminiThinking(identified ? "Medium" : "Low")
     }
 
-    private func assertSavedGeminiMedium() {
+    private func assertSavedGeminiThinking(_ level: String) {
         openSettings("Advanced")
         let thinking = element("ap.settings.thinking")
         XCTAssertTrue(thinking.waitForExistence(timeout: 5))
-        XCTAssertEqual(renderedText(of: thinking), "Medium")
+        XCTAssertEqual(renderedText(of: thinking), level)
     }
 
     private func confirmMediumSetupFinish(using action: String = "ap.features.save", capture: String? = nil) {

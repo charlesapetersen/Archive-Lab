@@ -108,6 +108,10 @@ struct SettingsAnswers: Sendable {
     /// a script-only interview left the kinds unspecified.
     var documentKindShares: [String: Double]?
 
+    var includesRegisters: Bool {
+        hasRegisters || ((documentKindShares ?? mix)["registers"] ?? 0) > 0
+    }
+
     var geminiRoutingMix: [String: Double] {
         if let documentKindShares, !documentKindShares.isEmpty { return documentKindShares }
         // Older answers can still recover the kinds named by Latin test sets.
@@ -115,7 +119,7 @@ struct SettingsAnswers: Sendable {
         let hands = ["L5", "L6", "L7"].reduce(0) { $0 + (strata[$1] ?? 0) }
         if hands > 0 { kinds["handwritten", default: 0] += hands }
         if let print = strata["L8"], print > 0 { kinds["printed", default: 0] += print }
-        // Script-only answers, including saved empty kind shares, still use the standard mix for effort.
+        // Script-only answers, including saved empty kind shares, still use the standard mix for comparing Low-effort routes.
         // The public strata continue to account for the pages separately in the accuracy estimate.
         return kinds.isEmpty && documentKindShares?.isEmpty == true ? Self.defaultReadingMix : kinds
     }

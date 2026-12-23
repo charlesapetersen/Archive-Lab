@@ -4,9 +4,10 @@ import XCTest
 final class QuickStartTests: XCTestCase {
     private func writing(_ languages: [String] = [], year: Double? = nil, kurrent: Bool = false,
                          fraktur: Bool = false, vertical: Bool = false, nonLatin: Bool = false,
-                         scripts: Set<String> = []) -> WritingProfile {
+                         scripts: Set<String> = [], historicalHebrewHandwriting: Bool = false) -> WritingProfile {
         WritingProfile(languages: languages, midpoint: year, kurrent: kurrent, fraktur: fraktur,
-                       vertical: vertical, nonLatin: nonLatin, scripts: scripts)
+                       vertical: vertical, nonLatin: nonLatin, scripts: scripts,
+                       hasHistoricalHebrewHandwriting: historicalHebrewHandwriting)
     }
 
     func testGeminiSubscriptionDistinguishesExplicitFrakturFromGermanLanguage() {
@@ -37,13 +38,13 @@ final class QuickStartTests: XCTestCase {
         // Best Measured + historical Hebrew handwriting -> Hydrogen Medium (never High).
         // Registers (L34 -2.46 pp), non-Latin handwriting (N42 -1.45 pp), and unmeasured pre-1850 Latin
         // handwriting do NOT auto-escalate to Medium (Pass 26 finding 4).
-        XCTAssertEqual(writing(["he"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .hydrogenMedium)
+        XCTAssertEqual(writing(["he"], year: 1650, historicalHebrewHandwriting: true).geminiSubscriptionRoute(mix: ["handwritten": 100]), .hydrogenMedium)
         XCTAssertEqual(writing(["he"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["registers": 100]), .hydrogen)
         XCTAssertEqual(writing(["he"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["forms": 100], hasRegisters: true), .hydrogen)
         XCTAssertEqual(writing(["en"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["registers": 100]), .hydrogen)
-        XCTAssertEqual(writing(["yi"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["mixed": 100]), .hydrogenMedium)
-        XCTAssertEqual(writing(nonLatin: true, scripts: ["hebrew"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 50, "printed": 50]), .hydrogenMedium)
-        XCTAssertEqual(writing().geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100], strata: ["N4": 50]), .hydrogenMedium)
+        XCTAssertEqual(writing(["yi"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["mixed": 100]), .hydrogen)
+        XCTAssertEqual(writing(nonLatin: true, scripts: ["hebrew"]).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 50, "printed": 50]), .hydrogen)
+        XCTAssertEqual(writing().geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100], strata: ["N4": 50]), .hydrogen)
         XCTAssertEqual(writing(["en"], year: 1780).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .helium)
         XCTAssertEqual(writing(["de"], year: 1820, kurrent: true).geminiSubscriptionRoute(preference: .bestMeasured, mix: ["handwritten": 100]), .helium)
         XCTAssertEqual(writing(kurrent: true).geminiSubscriptionRoute(preference: .bestMeasured), .helium)
@@ -104,16 +105,17 @@ final class QuickStartTests: XCTestCase {
         XCTAssertEqual(writing(["en"], year: 1750).geminiSubscriptionRoute(preference: .lessTime, mix: ["handwritten": 100]), .helium)
 
         // Direct API effort helper matches subscription effort cleanly (Low vs Medium, never High)
-        XCTAssertEqual(writing(["he"]).geminiEffort(preference: .bestMeasured, mix: ["handwritten": 100]), .medium)
-        XCTAssertEqual(writing(["he"]).geminiEffort(preference: .lowerCost, mix: ["handwritten": 100]), .low)
-        XCTAssertEqual(writing(["he"]).geminiEffort(preference: .lessTime, mix: ["handwritten": 100]), .low)
-        XCTAssertEqual(writing(["he"]).geminiEffort(preference: .bestMeasured, mix: ["printed": 100]), .low)
-        XCTAssertEqual(writing(["he"]).geminiEffort(preference: .bestMeasured, mix: ["registers": 100]), .low)
-        XCTAssertEqual(writing(["en"], year: 1800).geminiEffort(preference: .bestMeasured, mix: ["handwritten": 100]), .low)
-        XCTAssertEqual(writing(["chr"]).geminiEffort(preference: .bestMeasured, mix: ["handwritten": 100]), .low)
-        XCTAssertEqual(writing(["en"], year: 1920).geminiEffort(preference: .bestMeasured, mix: ["handwritten": 100]), .low)
-
-        XCTAssertEqual(WritingProfile.GeminiSubscriptionRoute.paidAPIDefaultModelID, "gemini-4-hydrogen")
+        let identified = writing(["he"], historicalHebrewHandwriting: true)
+        XCTAssertEqual(identified.geminiEffort(), .medium)
+        XCTAssertEqual(identified.geminiEffort(preference: .lowerCost), .low)
+        XCTAssertEqual(identified.geminiEffort(preference: .lessTime), .low)
+        XCTAssertEqual(identified.geminiEffort(hasRegisters: true), .low)
+        XCTAssertEqual(identified.geminiSubscriptionRoute(mix: ["registers": 100]), .hydrogen)
+        XCTAssertEqual(writing(["he"]).geminiEffort(), .low)
+        XCTAssertEqual(writing(["he"], year: 2020).geminiEffort(), .low)
+        XCTAssertEqual(writing(["he"], year: 1650).geminiEffort(), .low)
+        XCTAssertEqual(writing(["en"], year: 1800).geminiEffort(), .low)
+        XCTAssertEqual(writing(["chr"]).geminiEffort(), .low)
     }
 
     func testHistoricalSamplesAndReaderPriority() {

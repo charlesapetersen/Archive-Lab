@@ -1117,6 +1117,10 @@ struct SettingsAdvisorSheet: View {
                 .help("Turn on if the transcription must keep the original spelling.")
                 .accessibilityIdentifier("ap.advisor.diplomaticSpelling")
             AdvisorScriptChoices(answers: $draft.answers)
+            Toggle(SettingsKey.historicalHebrewHandwriting.label,
+                   isOn: bind(\.hasHistoricalHebrewHandwriting, .historicalHebrewHandwriting))
+                .help("Select this if you recognize difficult historical Hebrew handwriting on your pages, such as early modern Hebrew cursive. Setup can then offer Gemini Medium for you to try.")
+                .accessibilityIdentifier("ap.advisor.historicalHebrewHandwriting")
         }
     }
 

@@ -224,6 +224,7 @@ struct SettingsKey: Hashable, Sendable, RawRepresentable {
     static let period = SettingsKey(rawValue: "period")
     static let languages = SettingsKey(rawValue: "languages")
     static let scripts = SettingsKey(rawValue: "scripts")
+    static let historicalHebrewHandwriting = SettingsKey(rawValue: "historicalHebrewHandwriting")
     static let verticalText = SettingsKey(rawValue: "verticalText")
     static let diplomaticSpelling = SettingsKey(rawValue: "diplomaticSpelling")
     static let preference = SettingsKey(rawValue: "preference")
@@ -277,7 +278,7 @@ struct SettingsKey: Hashable, Sendable, RawRepresentable {
         .keys, .plans, .cluster, .gpusPerJob, .downloadsAllowed, .moneyHabit, .monthCeilingUSD, .fineTuning, .trainingOff, .keepPreservationCopies,
     ]
     static let anyLayer: [SettingsKey] = [
-        .batchCeilingUSD, .weeklyPlanLimit, .subscriptionTier, .hours, .excludedModelFamilies, .mix, .strata, .period, .languages, .scripts, .verticalText, .diplomaticSpelling,
+        .batchCeilingUSD, .weeklyPlanLimit, .subscriptionTier, .hours, .excludedModelFamilies, .mix, .strata, .period, .languages, .scripts, .historicalHebrewHandwriting, .verticalText, .diplomaticSpelling,
         .preference, .priorities, .weights, .staysOnMac, .noTraining, .readingFallback, .checkingMinutes, .straightenReadingCopy,
         .placeHandOnImage, .dateLocalImage, .dateImageEveryDocument, .scanNewspapersDocLayoutYOLO, .searchableFor, .lowConfidenceNames,
         .numericDatesDayFirst, .dateYearRange, .dateOldStyleDualYears, .linkPrintedNotes, .linkPrintedNavigation, .exportTablesAsCSV,
@@ -316,7 +317,7 @@ struct SettingsKey: Hashable, Sendable, RawRepresentable {
         case .priorities: return .strings(skipped.priorities.map(\.rawValue))
         case .weights: return .numbers([:])
         case .staysOnMac: return .bool(skipped.staysOnMac)
-        case .noTraining, .verticalText, .diplomaticSpelling: return .bool(false)
+        case .noTraining, .verticalText, .diplomaticSpelling, .historicalHebrewHandwriting: return .bool(false)
         case .readingFallback: return .bool(skipped.readingFallback)
         case .checkingMinutes: return .double(skipped.checkingMinutes)
         // Owner call 6: straightening on by default, switchable off.
@@ -367,6 +368,7 @@ extension SettingsKey {
         case .period: return "Period"
         case .languages: return "Languages"
         case .scripts: return "Scripts"
+        case .historicalHebrewHandwriting: return "Includes difficult historical Hebrew handwriting"
         case .verticalText: return "Vertical text layout"
         case .diplomaticSpelling: return "Diplomatic spelling matters"
         case .preference: return "What to favor"

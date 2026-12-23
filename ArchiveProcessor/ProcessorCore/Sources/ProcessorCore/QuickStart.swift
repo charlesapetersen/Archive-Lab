@@ -31,9 +31,11 @@ public struct WritingProfile: Equatable, Sendable {
     public let earlyPrint: Bool
     public let vertical: Bool
     public let nonLatin: Bool
+    public let hasHistoricalHebrewHandwriting: Bool
 
     public init(languages: [String], midpoint: Double?, kurrent: Bool, fraktur: Bool,
-                vertical: Bool, nonLatin: Bool, scripts: Set<String> = []) {
+                vertical: Bool, nonLatin: Bool, scripts: Set<String> = [],
+                hasHistoricalHebrewHandwriting: Bool = false) {
         self.languages = languages
         self.scripts = fraktur ? scripts.union(["fraktur"]) : scripts
         self.midpoint = midpoint
@@ -48,6 +50,7 @@ public struct WritingProfile: Equatable, Sendable {
         earlyPrint = fraktur || (midpoint.map { $0 < 1700 } == true)
         self.vertical = vertical
         self.nonLatin = nonLatin
+        self.hasHistoricalHebrewHandwriting = hasHistoricalHebrewHandwriting
     }
 
     /// Measured Antigravity CLI (`agy`) subscription route + model + effort for Gemini, driven by user preference,
@@ -112,33 +115,12 @@ public struct WritingProfile: Equatable, Sendable {
             || strata.contains(where: { Self.nonLatinStrata.contains($0.key) && $0.value > 0 })
     }
 
-    /// True when the collection includes hard historical Hebrew handwriting where measured evidence
-    /// supports stepping Gemini effort up from Low to Medium under Best Measured preference (never High):
-    /// `N55` 17th-c. Hebrew cursive (`+10.09 pp`, `n=10`, `p=0.0545`).
-    /// Registers (`L34` `-2.46 pp`), non-Latin handwriting (`N42` `-1.45 pp`), and unmeasured pre-1850
-    /// Latin/European handwriting stay at Low (`W46.p26-gemini-routing-latency-and-effort`).
-    public func isHardHistoricalPaleography(mix: [String: Double] = [:],
-                                            strata: [String: Double] = [:],
-                                            hasRegisters: Bool = false) -> Bool {
-        if hasRegisters || (mix["registers"] ?? 0) > 0 {
-            return false
-        }
-        let hasExplicitHandwriting = (mix["handwritten"] ?? 0) > 0 || (mix["mixed"] ?? 0) > 0
-        guard hasExplicitHandwriting else {
-            return false
-        }
-        let effectiveScripts = scripts.union(WritingCatalog.typicalScripts(for: languages))
-        return isHebrew(effectiveScripts: effectiveScripts, strata: strata)
-    }
-
-    /// Choose Gemini thinking effort (Low vs Medium; never High) consistently for both Antigravity subscription
-    /// and direct Gemini API routes from user preference, historical era, and script/material mix.
+    /// N55 is a small comparison of difficult 17th-century Hebrew cursive (+10.09 NES points,
+    /// n=10, p=0.0545). The user's specific identification is the evidence for offering Medium.
+    /// Batch dates and separate script/kind shares cannot identify which pages contain that hand.
     public func geminiEffort(preference: GeminiRoutingPreference = .bestMeasured,
-                             mix: [String: Double] = [:],
-                             strata: [String: Double] = [:],
                              hasRegisters: Bool = false) -> GeminiEffort {
-        guard preference == .bestMeasured else { return .low }
-        return isHardHistoricalPaleography(mix: mix, strata: strata, hasRegisters: hasRegisters) ? .medium : .low
+        preference == .bestMeasured && hasHistoricalHebrewHandwriting && !hasRegisters ? .medium : .low
     }
 
     /// Choose the Gemini model and effort on Antigravity subscription (`agy`) from user preference, historical era,
@@ -159,7 +141,8 @@ public struct WritingProfile: Equatable, Sendable {
                                         mix: [String: Double] = [:],
                                         strata: [String: Double] = [:],
                                         hasRegisters: Bool = false) -> GeminiSubscriptionRoute {
-        if geminiEffort(preference: preference, mix: mix, strata: strata, hasRegisters: hasRegisters) == .medium {
+        let includesRegisters = hasRegisters || (mix["registers"] ?? 0) > 0
+        if geminiEffort(preference: preference, hasRegisters: includesRegisters) == .medium {
             return .hydrogenMedium
         }
 
@@ -170,7 +153,7 @@ public struct WritingProfile: Equatable, Sendable {
 
         let hasFormsOrTables = (mix["forms"] ?? 0) > 0 || (strata["L4"] ?? 0) > 0
         let hasHandwriting = (mix["handwritten"] ?? 0) > 0 || (mix["mixed"] ?? 0) > 0 || !handSamples.isEmpty
-        if hasRegisters || (mix["registers"] ?? 0) > 0 || (hasFormsOrTables && hasHandwriting) {
+        if includesRegisters || (hasFormsOrTables && hasHandwriting) {
             return .hydrogen
         }
 

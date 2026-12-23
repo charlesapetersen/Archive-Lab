@@ -38,8 +38,7 @@ struct SetupReader {
 
     static func geminiThinkingLevel(profile: WritingProfile, answers: SettingsAnswers) -> ThinkingLevel {
         let effort = profile.geminiEffort(preference: answers.preference.geminiRoutingPreference,
-                                         mix: answers.geminiRoutingMix, strata: answers.strata,
-                                         hasRegisters: answers.hasRegisters)
+                                         hasRegisters: answers.includesRegisters)
         return effort == .medium ? .medium : .low
     }
 
@@ -177,7 +176,7 @@ struct SetupReader {
                 preference: answers.preference.geminiRoutingPreference,
                 mix: answers.geminiRoutingMix,
                 strata: answers.strata,
-                hasRegisters: answers.hasRegisters
+                hasRegisters: answers.includesRegisters
             )
             return (pick.routeID, pick.modelID, pick.effort, pick.displayName)
         }

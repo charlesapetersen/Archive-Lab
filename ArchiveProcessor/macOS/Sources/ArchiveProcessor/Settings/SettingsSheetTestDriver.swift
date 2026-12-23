@@ -328,11 +328,13 @@ enum SettingsSheetTestDriver {
                 && table.stage("reading")?.route("gemini3.5-flash")?.needs.plan.isEmpty == true)
         var hebrewInterview = CollectionInterviewAnswers()
         hebrewInterview.toggleLanguage("he")
+        var historicalHebrew = hebrewInterview
+        historicalHebrew.hasHistoricalHebrewHandwriting = true
         var handwrittenBatch = subscriptionBatch
         handwrittenBatch.mix = ["handwritten": 100]
         handwrittenBatch.preference = .bestMeasured
         let geminiHebrewHand = SetupReader.suggestion(table: table, resources: noAccounts, answers: handwrittenBatch,
-                                                      profile: hebrewInterview.writingProfile, available: [], localOnly: false,
+                                                      profile: historicalHebrew.writingProfile, available: [], localOnly: false,
                                                       mode: .subscription, tool: .gemini)
         var printedBatch = subscriptionBatch
         printedBatch.mix = ["printed": 100]
@@ -416,7 +418,7 @@ enum SettingsSheetTestDriver {
                                                    profile: profile, available: [], localOnly: false,
                                                    mode: .subscription, tool: .gemini)
         let geminiLowerCostHebrew = SetupReader.suggestion(table: table, resources: noAccounts, answers: lowerCostHandBatch,
-                                                           profile: hebrewInterview.writingProfile, available: [], localOnly: false,
+                                                           profile: historicalHebrew.writingProfile, available: [], localOnly: false,
                                                            mode: .subscription, tool: .gemini)
         let geminiLowerCostEthiopic = SetupReader.suggestion(table: table, resources: noAccounts, answers: lowerCostPrintedBatch,
                                                              profile: ethiopicInterview.writingProfile, available: [], localOnly: false,
@@ -424,7 +426,7 @@ enum SettingsSheetTestDriver {
         var lessTimeBatch = handwrittenBatch
         lessTimeBatch.preference = .lessTime
         let geminiLessTimeHebrew = SetupReader.suggestion(table: table, resources: noAccounts, answers: lessTimeBatch,
-                                                          profile: hebrewInterview.writingProfile, available: [], localOnly: false,
+                                                          profile: historicalHebrew.writingProfile, available: [], localOnly: false,
                                                           mode: .subscription, tool: .gemini)
         check("Lower cost routes modern Latin & paired-tying Chinese print to Helium Low, keeping Japanese print, Hebrew/tabular/non-Latin/unmeasured hands on Hydrogen Low, and Less time stays Hydrogen Low",
               geminiLowerCostLatin?.candidate.route.id == "gemini-helium-app" && geminiLowerCostLatin?.modelID == "gemini-helium-low"
@@ -445,14 +447,14 @@ enum SettingsSheetTestDriver {
         apiHandBatch.preference = .bestMeasured
         let mediumPlanID = "gemini3.8-flash|||"
         let apiHebrewMedium = SetupReader.readingOptions(
-            table: table, resources: geminiAPIResources, answers: apiHandBatch, profile: hebrewInterview.writingProfile,
+            table: table, resources: geminiAPIResources, answers: apiHandBatch, profile: historicalHebrew.writingProfile,
             available: [], localOnly: false, mode: .cloudAPI, provider: .gemini,
             timing: .init(), defaultShare: 1, selectedPlanID: mediumPlanID
         ).first { $0.planID == mediumPlanID }
         var apiLowBatch = apiHandBatch
         apiLowBatch.preference = .lowerCost
         let apiLowerCost = SetupReader.suggestion(table: table, resources: geminiAPIResources, answers: apiLowBatch,
-                                                  profile: hebrewInterview.writingProfile, available: [], localOnly: false,
+                                                  profile: historicalHebrew.writingProfile, available: [], localOnly: false,
                                                   mode: .cloudAPI, provider: .gemini)
         let suiteName = "SettingsSheetTestDriver.wizardEffort.\(UUID().uuidString)"
         if let testDefaults = UserDefaults(suiteName: suiteName) {
@@ -491,7 +493,7 @@ enum SettingsSheetTestDriver {
         } else {
             check("Wizard effort persistence scratch defaults created", false)
         }
-        await wizardCloudRuntime(table: table, hebrewProfile: hebrewInterview.writingProfile)
+        await wizardCloudRuntime(table: table, hebrewProfile: historicalHebrew.writingProfile)
         let refusedResult = OCRResult(text: nil, classification: nil, errorMessage: "copyright refusal",
                                       errorCode: LocalAgentVerification.recitationCode)
         check("OCRRefusalFallback stays active for both Helium Low and Hydrogen Low on agy, and Gemini is not a fixed default",
@@ -1055,7 +1057,7 @@ enum SettingsSheetTestDriver {
             check("S-400 script-only \(script.rawValue) keeps the default routing mix without adding to the scoring mix",
                   stratified && resolved.mix.isEmpty && resolver.documentKindShares == nil
                       && resolved.geminiRoutingMix == SettingsAnswers().mix)
-            let expectedModel = script == .hebrew ? "gemini-4-hydrogen-medium" : "gemini-4-hydrogen-low"
+            let expectedModel = "gemini-4-hydrogen-low"
             check("S-400 script-only \(script.rawValue) keeps \(expectedModel) until the kinds are supplied",
                   SetupReader.suggestion(table: table, resources: resources, answers: resolved,
                                          profile: untouched.writingProfile, available: [], localOnly: false,
@@ -1078,9 +1080,15 @@ enum SettingsSheetTestDriver {
         var hebrew = CollectionInterviewAnswers()
         hebrew.toggleScript(.hebrew)
         hebrew.measuredShares = ["handwritten": 100]
-        let hebrewHand = subscription(hebrew, stratum: "N4")
-        check("S-380 all-Hebrew handwriting keeps Hydrogen Medium",
-              hebrewHand?.modelID == "gemini-4-hydrogen-medium")
+        check("P27-4 undated Hebrew handwriting stays at Hydrogen Low",
+              subscription(hebrew, stratum: "N4")?.modelID == "gemini-4-hydrogen-low")
+        var identified = hebrew
+        identified.periodFrom = 1640
+        identified.periodTo = 1675
+        identified.hasHistoricalHebrewHandwriting = true
+        identified.touch(.historicalHebrewHandwriting)
+        check("P27-4 positively identified historical Hebrew handwriting offers Hydrogen Medium",
+              subscription(identified, stratum: "N4")?.modelID == "gemini-4-hydrogen-medium")
 
         var cyrillic = CollectionInterviewAnswers()
         cyrillic.toggleScript(.cyrillic)
@@ -1105,7 +1113,7 @@ enum SettingsSheetTestDriver {
               printed?.modelID == "gemini-helium-low"
                 && printed?.accuracy == table.stage("reading")?.route("gemini-helium-app")?.publicStrict("L8"))
 
-        let hebrewDraft = SettingsAdvisor.Draft(answers: hebrew, pages: 200)
+        let hebrewDraft = SettingsAdvisor.Draft(answers: identified, pages: 200)
         let saved = SettingsAdvisor.resolver(base, target: target, draft: hebrewDraft)
         if let collection = saved.collection,
            let json = try? JSONEncoder().encode(collection),
@@ -1114,6 +1122,8 @@ enum SettingsSheetTestDriver {
             check("S-380 reopening the interview restores the original document kinds",
                   SettingsAdvisor.draft(target, base: reopened, pages: 200).answers.documentKindShares == ["handwritten": 100])
             var edited = SettingsAdvisor.draft(target, base: reopened, pages: 200)
+            check("P27-4 explicit historical handwriting identification survives reopening",
+                  edited.answers.hasHistoricalHebrewHandwriting)
             edited.answers.measuredShares = ["printed": 100]
             let revised = SettingsAdvisor.resolver(reopened, target: target, draft: edited).answers(pages: 200)
             check("S-380 changing the document kind keeps the same scoring strata",
@@ -1133,8 +1143,29 @@ enum SettingsSheetTestDriver {
         kurrent.measuredShares = ["handwritten": 100]
         let kurrentDraft = SettingsAdvisor.Draft(answers: kurrent, pages: 200)
         let kurrentAnswers = SettingsAdvisor.resolver(base, target: target, draft: kurrentDraft).answers(pages: 200)
-        let hebrewAnswers = SettingsAdvisor.resolver(base, target: target,
-            draft: SettingsAdvisor.Draft(answers: hebrew, pages: 200)).answers(pages: 200)
+        var modernHebrew = hebrew
+        modernHebrew.periodFrom = 2000
+        modernHebrew.periodTo = 2025
+        var mixedHands = hebrew
+        mixedHands.toggleScript(.latin)
+        mixedHands.periodFrom = 1640
+        mixedHands.periodTo = 2025
+        var scriptOnly = hebrew
+        scriptOnly.measuredShares = [:]
+        for (name, interview) in [("Hebrew script only", scriptOnly), ("modern Hebrew handwriting", modernHebrew),
+                                  ("undated Hebrew handwriting", hebrew), ("Hebrew mixed with other hands", mixedHands)] {
+            let draft = SettingsAdvisor.Draft(answers: interview, pages: 200)
+            let answers = SettingsAdvisor.resolver(base, target: target, draft: draft).answers(pages: 200)
+            let paid = SetupReader.suggestion(table: table, resources: resources, answers: answers,
+                                              profile: interview.writingProfile, available: [], localOnly: false,
+                                              mode: .cloudAPI, provider: .gemini, timing: timing)
+            let plan = SetupReader.suggestion(table: table, resources: resources, answers: answers,
+                                              profile: interview.writingProfile, available: [], localOnly: false,
+                                              mode: .subscription, tool: .gemini, timing: timing)
+            check("P27-4 \(name) stays Low for paid and subscription recommendations",
+                  paid?.thinkingLevel == .low && plan?.modelID == "gemini-4-hydrogen-low")
+        }
+        let hebrewAnswers = saved.answers(pages: 200)
         for (name, answers, writing) in [("historical Latin", hands, profile),
                                         ("Kurrent", kurrentAnswers, kurrent.writingProfile)] {
             let best = SetupReader.readingOptions(
@@ -1146,11 +1177,11 @@ enum SettingsSheetTestDriver {
                   best?.name ?? "no plan")
         }
         let hebrewOptions = SetupReader.readingOptions(
-            table: table, resources: resources, answers: hebrewAnswers, profile: hebrew.writingProfile, available: [],
+            table: table, resources: resources, answers: hebrewAnswers, profile: identified.writingProfile, available: [],
             localOnly: false, mode: .cloudAPI, provider: .gemini, timing: timing, defaultShare: 1
         )
         let hebrewMedium = hebrewOptions.first { $0.candidate.id == "gemini3.8-flash" }
-        check("P26-4 Hebrew surfaces Medium Gemini Flash with unmeasured accuracy and unverified limits without displacing verified Low",
+        check("P27-4 Identified Hebrew cursive surfaces Medium Gemini Flash with unmeasured accuracy and unverified limits without displacing verified Low",
               hebrewMedium?.thinkingLevel == .medium && hebrewMedium?.accuracy == nil
                 && hebrewMedium?.withinLimits == false
                 && SetupReader.overLimitConfirmationMessage(for: hebrewMedium)?.contains("Medium thinking effort") == true
@@ -1167,12 +1198,12 @@ enum SettingsSheetTestDriver {
 
         let mediumPlanID = "gemini3.8-flash|||"
         let medium = SetupReader.readingOptions(
-            table: table, resources: resources, answers: hands, profile: hebrew.writingProfile, available: [], localOnly: false,
+            table: table, resources: resources, answers: hands, profile: identified.writingProfile, available: [], localOnly: false,
             mode: .cloudAPI, timing: timing, defaultShare: 1, selectedPlanID: mediumPlanID
         ).first { $0.planID == mediumPlanID }
         check("S-381 Medium Gemini enters comparison with unmeasured accuracy and unverified limits",
               medium?.thinkingLevel == .medium && medium?.plan != nil && medium?.plan?.accuracy == nil && medium?.withinLimits == false)
-        let options = SetupReader.readingOptions(table: table, resources: resources, answers: hands, profile: hebrew.writingProfile,
+        let options = SetupReader.readingOptions(table: table, resources: resources, answers: hands, profile: identified.writingProfile,
                                                 available: [], localOnly: false, mode: .cloudAPI, timing: timing,
                                                 defaultShare: 0)
         check("S-381 Best accuracy retains a measured rival of Medium Gemini",
