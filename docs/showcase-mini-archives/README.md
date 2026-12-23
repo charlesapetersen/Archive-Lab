@@ -56,5 +56,8 @@ Francisco joint edition to follow a story across a page break and cite the right
 The [Nova Rada theater notice exercise](nova-rada-theater-dates.md) uses the
 printed page to distinguish an issue date, a performance date and box-office information.
 
+The [cholera name search exercise](cholera-name-search.md) uses the Meiji publications to
+show why a list of search hits needs checking against the printed page and its reading guides.
+
 For a first run with a single printed scan, use the [five-minute Quick Start](../QUICK_START.md)
 and its Gettysburg Address sample.
