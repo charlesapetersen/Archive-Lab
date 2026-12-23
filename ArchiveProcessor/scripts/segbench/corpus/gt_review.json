@@ -27,6 +27,7 @@
     "e28_fr_lematin.py": "c8a8ee6f175e18890b9b86574fdc9d6f81f78f2a4c2f9ae24f6650360982c1cb",
     "es_accion_libertaria1924.py": "33d0a86f5d992568667332b612b12f6075d9d954816f068a7d4aba86c8691c4d",
     "es_albornoz1573.py": "b66ceb35ce4afcc3c025305c29bd006250f5b6debabc4810a93db0a5e0ce9ad2",
+    "es_fuero_de_bejar.py": "98c3c5b3dce75866e5b93277daca4f1465ecd9cbf2b5a80ec5b2211d51e43da3",
     "extension_manifest.py": "d5f0645a63e7b2c106e1d5c7172785687ecab2491685f3fd8d04a5a7f99b4a84",
     "extract_htr_united.py": "096fea71432701df94be3dee8a71a519f25e4d0e79c7b9af9760963c3f6b02c9",
     "extract_pagexml.py": "0cb279bdce8103005bb6327763be94eb8cab8cf6bb0ed13959064088512f00db",
@@ -248,7 +249,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "79d786ff01b60bd51213f8fdceb7dd834eb697bc962f962e4bc090de512e77c8",
+  "readme_sha256": "6a4e360a20cabb8f5aed0892d3ed95a7df2db5e3167082c35d09cc1de495acab",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -507,6 +508,14 @@
       "publisher": "Japanese Wikisource ProofreadPage contributors (level 4)",
       "review_evidence": "Each of the 36 Wikisource page revision histories establishes a level-4 validator and a preceding level-3 proofreader with different contributor names. Page-specific revision URLs and proofreader revision IDs are stored in the draw. Paired with embedded upright JPEGs from the pinned 1920 National Diet Library scan. The deterministic extract excludes pages with body comments or unresolved markup and scores vertical body text.",
       "sha256": "2d86d1ed08072ca384adbd94bdaa54aab56679f8744e0ffb7df42245b932b94b",
+      "url_field": "reference_url"
+    },
+    "L104": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "notes": "20 Castilian Gothic parchment folio sides (35r–47v, 341 lines) of the Fuero de Béjar. OSTA FBE, HSMS-0007, transcribed by María Nieves Sánchez, María Teresa Herrera and María Purificación Zabía, documented in Gago Jover (2015), Scriptum Digital 4, p. 21, then released CC BY-NC-SA 4.0. Paired by exact folio labels with publisher's 2019 facsimile, ISBN 978-84-92909-88-9. Publisher scans stay private. Source text and scan PDF pinned by SHA-256. Exclude readers known to have trained on FBE or the facsimile.",
+      "publisher": "Hispanic Seminary of Medieval Studies / Old Spanish Textual Archive",
+      "sha256": "920e6cc211ae1f40bb64de0d8569c22f2bbfabe918ae44d81afaf44a39318ca4",
       "url_field": "reference_url"
     },
     "L12": {

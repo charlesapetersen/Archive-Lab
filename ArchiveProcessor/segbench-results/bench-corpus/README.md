@@ -4763,3 +4763,15 @@ enter the draw. Publisher reading order is preserved. The pinned CHURRO-DS
 audit found no matches. Exclude adapted PressMint layout checkpoints trained
 on these sources. The extension holdout remains sealed. Reader scores are
 pending. [Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l102-accion-libertaria.md).
+
+## L104 — Medieval Castilian Gothic bookhand (20 folio sides)
+
+The *Fuero de Béjar* supplies 20 folio sides of municipal law in Gothic
+Castilian bookhand. The Hispanic Seminary of Medieval Studies' OSTA
+transcription and the 2019 facsimile join by the publisher's folio captions.
+The pinned CHURRO-DS audit found zero overlaps. The 20 pairs and their
+manifest were checksum-verified in both private stores. The held-out pages
+stay sealed and reader scores are pending.
+
+[Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-l104-fuero-de-bejar.md) ·
+[Pinned overlap audit](l104-fuero-de-bejar-churro-audit.json).
