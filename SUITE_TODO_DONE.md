@@ -25675,3 +25675,6 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   - Category 5 has 14 eligible clusters and Category 6 has 12 after the script-family cap, compared with 4 and 20 under the former order. Both reach the normal minimum of 12, so the assigned shortfall closed without acquiring sources. The gaps to the 15-cluster target are one and three respectively. Category 6 has no margin above the minimum. Difficulty ratings remain a separate pre-freeze requirement.
   - No new source draws, corpus files, or bench-cache artifacts for this item.
   <!-- /W52.bench-index-cat5-gap -->
+
+- 2026-12-23 · W52.bench-expand-strata-europe-diaspora (standing slice) verified 78 numbered Old Frisian sides in Groningen's manifest and identified the reference retrieval step. Screened Luxembourgish print and Ladino handwriting. Zero pages frozen. [Source audit](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-europe-diaspora-emsingo-luxembourgish.md) · §Bench
+  <!-- /W52.bench-expand-strata-europe-diaspora-emsingo-luxembourgish -->
