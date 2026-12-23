@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 279,
-    "tier1_strata": 228,
-    "clusters_total": 997,
-    "pages_total": 8059,
+    "strata_total": 280,
+    "tier1_strata": 229,
+    "clusters_total": 1002,
+    "pages_total": 8091,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -49,7 +49,7 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 145,
+      "1_historical_print_complex_layout": 150,
       "2_degraded_microfilm": 6,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 133,
@@ -59,15 +59,15 @@
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
-      "eligible": 761,
+      "eligible": 766,
       "excluded": 152,
       "pending": 84
     },
     "by_convention_flags_status": {
-      "pending_audit": 997
+      "pending_audit": 1002
     },
     "by_difficulty_rating": {
-      "pending": 997
+      "pending": 1002
     }
   },
   "strata": {
@@ -778,6 +778,19 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L132:cs-wikisource-simacek-1901"
+      ]
+    },
+    "L133": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 32,
+      "cluster_count": 5,
+      "source_cluster_ids": [
+        "L133:nieuwe-tijdinghen-1620-02-15-djvu",
+        "L133:nieuwe-tijdinghen-1620-02-27-djvu",
+        "L133:nieuwe-tijdinghen-1620-03-13-281-29-djvu",
+        "L133:nieuwe-tijdinghen-1620-03-13-282-29-djvu",
+        "L133:nieuwe-tijdinghen-1620-08-14-djvu"
       ]
     },
     "L14": {
@@ -10421,6 +10434,161 @@
       "lang_script_family": "ces_Latn",
       "fineweb2_pairs": [
         "ces_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L133:nieuwe-tijdinghen-1620-02-15-djvu": {
+      "source_cluster_id": "L133:nieuwe-tijdinghen-1620-02-15-djvu",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1620 (17c blackletter))."
+      },
+      "stratum": "L133",
+      "gt_tier": "Tier 1",
+      "page_count": 7,
+      "script_family": "Latn",
+      "lang_script_family": "nld_Latn",
+      "fineweb2_pairs": [
+        "nld_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L133:nieuwe-tijdinghen-1620-02-27-djvu": {
+      "source_cluster_id": "L133:nieuwe-tijdinghen-1620-02-27-djvu",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1620 (17c blackletter))."
+      },
+      "stratum": "L133",
+      "gt_tier": "Tier 1",
+      "page_count": 7,
+      "script_family": "Latn",
+      "lang_script_family": "nld_Latn",
+      "fineweb2_pairs": [
+        "nld_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L133:nieuwe-tijdinghen-1620-03-13-281-29-djvu": {
+      "source_cluster_id": "L133:nieuwe-tijdinghen-1620-03-13-281-29-djvu",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1620 (17c blackletter))."
+      },
+      "stratum": "L133",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Latn",
+      "lang_script_family": "nld_Latn",
+      "fineweb2_pairs": [
+        "nld_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L133:nieuwe-tijdinghen-1620-03-13-282-29-djvu": {
+      "source_cluster_id": "L133:nieuwe-tijdinghen-1620-03-13-282-29-djvu",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1620 (17c blackletter))."
+      },
+      "stratum": "L133",
+      "gt_tier": "Tier 1",
+      "page_count": 7,
+      "script_family": "Latn",
+      "lang_script_family": "nld_Latn",
+      "fineweb2_pairs": [
+        "nld_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L133:nieuwe-tijdinghen-1620-08-14-djvu": {
+      "source_cluster_id": "L133:nieuwe-tijdinghen-1620-08-14-djvu",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1620 (17c blackletter))."
+      },
+      "stratum": "L133",
+      "gt_tier": "Tier 1",
+      "page_count": 5,
+      "script_family": "Latn",
+      "lang_script_family": "nld_Latn",
+      "fineweb2_pairs": [
+        "nld_Latn"
       ],
       "fineweb2_below_100m": false
     },

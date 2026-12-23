@@ -2779,8 +2779,10 @@
             "format_note": "printed book",
             "script": "Latn",
             "period": "1600–1800",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L133"
+            ],
+            "status_hint": "covered",
             "lead": "Open: DBNL / Delpher verified early modern Dutch imprints",
             "notes": "Only meaningful Dutch type diversity gap."
           },
@@ -8120,6 +8122,12 @@
       "language_id": "cs",
       "language_name": "Czech",
       "slot_id": "cs-type-19c-book"
+    },
+    "L133": {
+      "tier": "1.a",
+      "language_id": "nl",
+      "language_name": "Dutch",
+      "slot_id": "nl-type-17c-blackletter"
     }
   },
   "updated_date": "2026-12-23"

@@ -1,0 +1,78 @@
+{
+  "stratum": "L133",
+  "draw_sha256": "20943e2399a58bd71744bbd4a78b4d4baa824a81edc24f5bfe9abbeb1d08d296",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1219,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 0,
+  "text_identifier_samples": [],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 496,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 6,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 74880,
+  "heldout_matches": [],
+  "heldout_borderline_count": 3,
+  "heldout_borderline_top": [
+    [
+      "dev-00000-of-00003.parquet",
+      146,
+      "1620-02-27-p05",
+      "borderline",
+      4,
+      75,
+      0.7823
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      146,
+      "1620-03-13-2-p05",
+      "borderline",
+      6,
+      72,
+      0.7528
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      433,
+      "1620-03-13-2-p04",
+      "borderline",
+      6,
+      73,
+      0.3489
+    ]
+  ],
+  "peak_rss_mb": 268.67,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "dutch_language_records": 6278
+}
