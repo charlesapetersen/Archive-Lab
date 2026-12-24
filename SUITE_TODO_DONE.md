@@ -26210,3 +26210,4 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-2-20261224-th-hw-20c-cursive -->
 - 2026-12-24 W52.bench-expand-acquire-3: la-hw-uncial-late-ant second try, no freeze; [slice note](execution-plans/items/W52.bench-expand-slices/20261224-acquire3-latin-uncial.md).
   <!-- /W52.bench-expand-acquire-3-20261224-la-hw-uncial-late-ant -->
+- 2026-12-24: `W52.bench-expand-acquire-1` — second try on `th-type-20c-news` (Thai, Tier 1.b, 1910–1965 newspaper/periodical); checked `th.wikisource.org` NS 252 keywords & `ประเภท=วารสาร/หนังสือพิมพ์/นิตยสาร/จุลสาร`, HF/Zenodo APIs, and TU/Chula/SEADL/CRL/IA; no open-licensed ≥10-page human-transcribed 1910–1965 multi-column Thai newspaper/periodical found (`dead-ends.jsonl` + slice note updated). `$0`.
