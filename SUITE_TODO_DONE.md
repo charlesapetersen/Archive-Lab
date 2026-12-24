@@ -25995,3 +25995,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - **W52.bench-expand-strata-europe-diaspora slice, 2026-12-24** · §Benchmark: froze **N192**, 36 pages of three Portuguese books printed 1614–1789 (Tier 2). Standing item stays open. Reader scores pending; the published ArchiveOCRBench copy is behind.
   <!-- /W52.bench-expand-strata-europe-diaspora-n192 -->
+- 2026-12-24 · W52.bench-lang-script-expand (standing slice) · §Benchmark: scored 352 replies from four older Colab packs. Spend was zero dollars. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-lang-script-expand-older-pack-scores.md).
+  <!-- /W52.bench-lang-script-expand-20261224-older-pack-scores -->

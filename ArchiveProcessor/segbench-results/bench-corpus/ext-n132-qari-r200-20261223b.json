@@ -1,0 +1,69 @@
+{
+  "report": "bench-corpus/ext-n132-qari-r200-20261223b.md",
+  "pack_name": "n132-qari-r200-20261223b",
+  "candidate": "qari-ocr-v03-2b",
+  "model": "NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct",
+  "revision": "dabe11e3990176858b26eacfef3ee16fff1d5970",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "6911242bc0ae67eb68760d7fd3e91d86acb406d60a664787d4b8aec31337cc14"
+  },
+  "input_manifest_sha256": "ebf33e1c23981b661b9b059475676284aac605a5060e50f8dc56dbf96397c490",
+  "timing": {
+    "pages": 18,
+    "load_seconds": 223.7,
+    "wall_seconds": 1112.8,
+    "counts": {
+      "ok": 9,
+      "cap": 9,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N132",
+      "reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "setting": "qari-ocr-v03-2b vLLM T4-hm",
+      "pages": 18,
+      "with_text": 18,
+      "nes": 0.13955279142721747,
+      "word_f1": 0.01073316039554607,
+      "chars_read": 88541,
+      "truth_chars": 11598,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.08546239494422897,
+        0.19689195267184564
+      ],
+      "word_f1_ci95": [
+        0.005366297563318943,
+        0.01646945698894472
+      ],
+      "median_nes": 0.16421052631578947,
+      "cap_pages": 9,
+      "error_pages": 0,
+      "non_cap_nes": 0.2556431343980783,
+      "non_cap_word_f1": 0.018971551811240488,
+      "wall_seconds": 1524.89,
+      "report": "bench-corpus/ext-n132-qari-r200-20261223b.md"
+    }
+  ]
+}
