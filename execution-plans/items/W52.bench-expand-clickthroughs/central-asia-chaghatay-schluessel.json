@@ -15,10 +15,13 @@
     "ill_page_range": null,
     "provider": "Maize Books / Michigan Publishing (owner-supplied copy)"
   },
-  "status": "downloaded",
+  "status": "partially_frozen",
   "added_by": "W52.bench-expand-book-survey-languages",
   "added_date": "2026-12-23",
-  "notes": "Surveyed 2026-12-23 (W52.bench-expand-book-survey-languages). Born-digital InDesign PDF (287 pp.). Route 1 (Book alone) + Route 3 (Pointer). Ch. 11 (Baburnama, Hyderabad MS, PDF pp. 131, 135), Ch. 12 (Shajara-i Turk, Uppsala MS O Vet. 60, PDF pp. 142, 147, 149, 153), Ch. 14-15 (Tadhkira of Jalal ud-Din Kataki, Lund Jarring Prov. 328, PDF pp. 169, 172, 177, 180, 183, 187, 189, 192, 194, 197, 198), Ch. 16 (Qisas ul-anbiya, Lund Jarring Prov. 431, PDF pp. 203, 206) contain high-resolution (600-2857 ppi) manuscript excerpt images paired with typed Arabic-script Chaghatay transcriptions. Checked by eye on pp. 131, 142, 169, 203. Ch. 10 (Manual of the Blacksmiths, Lund Jarring Prov. 1, PDF pp. 109-110, 117-118) is explicitly 'altered from the original for the sake of clarity' so use only as a pointer to Prov. 1. Ch. 7-9 (pp. 77-108) have no manuscript images. Serves Tier 3 Central Asia (Chaghatay, Arabic script manuscript handwriting), also relevant to Tier 2 uz (Uzbek).",
+  "frozen_strata": [
+    "N176"
+  ],
+  "notes": "Surveyed 2026-12-23 (W52.bench-expand-book-survey-languages). Ch. 14-15 (Lund Jarring Prov. 328, Tadhkira of Jalal ud-Din Kataki, 11 lossless grayscale manuscript excerpt facsimiles + born-digital Arabic-script transcriptions, zero U+FFFD via deterministic Calibri ligature decoder) FROZEN as N176 on 2026-12-24 (W52.bench-expand-strata-asia-mena). Remaining: Ch. 11 (Baburnama, Hyderabad MS, PDF pp. 131, 135), Ch. 12 (Shajara-i Turk, Uppsala MS O Vet. 60, PDF pp. 142, 147, 149, 153), Ch. 16 (Qisas ul-anbiya, Lund Jarring Prov. 431, PDF pp. 203, 206). Ch. 10 (Prov. 1) is altered (pointer only). Ch. 7-9 have no manuscript images.",
   "triage": {
     "bucket": "ready",
     "checked_date": "2026-12-23",

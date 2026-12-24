@@ -196,6 +196,7 @@
     "n173_zh_jingbao_1939.py": "d2ce5088c8147d06c2d09bc387b7cf760d9fb8721d766e854acc0e09c64ee47b",
     "n174_foucauld_tuareg.py": "13f97d509eda357c710188b67fc9f7e15e290e46aeb73c326acc504a2aaeb62b",
     "n175_ja_tohoku_1976.py": "b02a3e2a3d0f54b7c008b887e0b798863861aa88465e1f5787e75a3052bcc52b",
+    "n176_chaghatay_kataki.py": "8a6cf6f5c36a312eedda586bd31f1f2a9cb997173750d4a270ccd294baa82528",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2181,6 +2182,15 @@
       "publisher": "Tohoku University Archives (Shumpei Katakura, Zenodo 25528414 v1.2.0)",
       "review_evidence": "Ten single-column horizontal printed and mimeographed/duplicated Japanese archival document pages (1976, Showa 51) across six distinct records in the Koichi Sugiyama and Hitoshi Goto collections (CC0 1.0 images and annotations). Manually annotated and transcribed by two commissioned Japan-based contractors under a >=99% double-checked specification (no OCR origin). Every annotation JSON SHA-256 matches metadata.csv; every ToUDA IIIF access JPEG matches exact pixel dimensions recorded in img_info. Line order is derived spatially from verified bounding boxes (top-to-bottom, left-to-right; collector filing marks 追記メモ kept on separate lines). Excluded sugiyamako-12-0038 after visual review caught a contractor omission (思想->思). Zero inline bracket markers or illegible 〓 characters. Original typo 教養長部 on sugiyamako-08-0002 is faithful to the printed scan. Clean against CHURRO-DS (all 107 pinned shards, 99,491 records, 23,400 held-out perceptual pairs; zero hits).",
       "sha256": "06cf4ce825efbdd08b1ad6c153d44522288b94d8a8def5f38b9af56b3221b780",
+      "url_field": "reference_url"
+    },
+    "N176": {
+      "gt_origin": "external-human-verified",
+      "host": "doi.org",
+      "publisher": "Maize Books / Michigan Publishing (Eric Schluessel, An Introduction to Chaghatay, 2018)",
+      "publisher_work": "https://doi.org/10.3998/mpub.10110094",
+      "review_evidence": "Eleven 19th-century Central Asian Chaghatay Nasta'liq manuscript excerpt facsimiles (3570-3820 px wide lossless grayscale PNGs, 706-896 ppi) from Lund University Library MS Jarring Prov. 328 (Tadhkira of Jalal ud-Din Kataki), paired with Eric Schluessel's born-digital scholarly Arabic-script transcriptions (Chapters 14-15, 5,671 chars total). Distinct manuscript from N118 (Jarring Prov. 9) and N120 (Jarring Prov. 24). Extracted deterministically by n176_chaghatay_kataki.py from the Adobe InDesign PDF content stream (YDGFKB+Calibri Identity-H subset) using /ActualText spans, ToUnicode CMaps, and a verified 15-entry contextual ligature decoder for unmapped Calibri Arabic glyphs; verified zero U+FFFD replacement characters and zero Latin leaks across all 11 excerpts. Pinned PDF SHA-256 03d044e5247032d0041eecb3b69043adf8e208e9a681a5a45b79f8b315643aed. Pinned CHURRO-DS audit recorded in n176-chaghatay-jarring-prov328-churro.json (107 shards, 99,491 records, 0 Chagatai records, 0 passage hits, 0 image byte SHA-256 hits, 0 held-out perceptual matches).",
+      "sha256": "21e9454b4e6eca9089c1d89bc2c64bb602e237b3fa9f2d70d356417bfc324824",
       "url_field": "reference_url"
     },
     "N20": {
