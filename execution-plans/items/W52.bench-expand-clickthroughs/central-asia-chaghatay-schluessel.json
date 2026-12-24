@@ -1,0 +1,27 @@
+{
+  "id": "central-asia-chaghatay-schluessel",
+  "stratum": "unassigned",
+  "multi_source": true,
+  "language_script": "Chaghatay (Arabic / Central Asian Nasta'liq script)",
+  "title": "Eric Schluessel, An Introduction to Chaghatay: A Graded Textbook for Reading Central Asian Sources (Maize Books / Michigan Publishing, 2018)",
+  "url": "https://doi.org/10.3998/mpub.10110094",
+  "access": "open-pdf",
+  "blocker": "PDF ToUnicode CMap drops/replaces a few Arabic ligatures (e.g. U+FFFD in pdftotext on p. 169). Visually verify extracted Arabic-script transcriptions before freezing; Ch. 10 text is explicitly altered for clarity (pointer only).",
+  "what_to_download": "Already downloaded to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/central-asia-chaghatay-schluessel/schluessel-chaghatay.pdf (287 pp., born-digital Adobe InDesign, DOI 10.3998/mpub.10110094, ISBN 978-1-60785-496-8).",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "native_digital",
+    "ill_page_range": null,
+    "provider": "Maize Books / Michigan Publishing (owner-supplied copy)"
+  },
+  "status": "downloaded",
+  "added_by": "W52.bench-expand-book-survey-languages",
+  "added_date": "2026-12-23",
+  "notes": "Surveyed 2026-12-23 (W52.bench-expand-book-survey-languages). Born-digital InDesign PDF (287 pp.). Route 1 (Book alone) + Route 3 (Pointer). Ch. 11 (Baburnama, Hyderabad MS, PDF pp. 131, 135), Ch. 12 (Shajara-i Turk, Uppsala MS O Vet. 60, PDF pp. 142, 147, 149, 153), Ch. 14-15 (Tadhkira of Jalal ud-Din Kataki, Lund Jarring Prov. 328, PDF pp. 169, 172, 177, 180, 183, 187, 189, 192, 194, 197, 198), Ch. 16 (Qisas ul-anbiya, Lund Jarring Prov. 431, PDF pp. 203, 206) contain high-resolution (600-2857 ppi) manuscript excerpt images paired with typed Arabic-script Chaghatay transcriptions. Checked by eye on pp. 131, 142, 169, 203. Ch. 10 (Manual of the Blacksmiths, Lund Jarring Prov. 1, PDF pp. 109-110, 117-118) is explicitly 'altered from the original for the sake of clarity' so use only as a pointer to Prov. 1. Ch. 7-9 (pp. 77-108) have no manuscript images. Serves Tier 3 Central Asia (Chaghatay, Arabic script manuscript handwriting), also relevant to Tier 2 uz (Uzbek).",
+  "triage": {
+    "bucket": "ready",
+    "checked_date": "2026-12-23",
+    "summary": "Scans/plates and target-script text present: 1 files (20.7 MB), 287 PDF pp. (51 pp. w/ 270 imgs), 0 img files, 397,190 text chars [Latin 83% (278,901), Arabic 17% (58,477), Modifier 0% (604)]."
+  }
+}

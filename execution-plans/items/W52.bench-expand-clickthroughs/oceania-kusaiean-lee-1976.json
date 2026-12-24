@@ -5,16 +5,16 @@
   "title": "Kee-dong Lee, Kusaiean-English Dictionary, University Press of Hawaii, 1976",
   "url": "https://www.jstor.org/stable/j.ctv9hvsz6",
   "access": "library-database",
-  "blocker": "No downloadable scan of the original printing was found.",
-  "what_to_download": "When the emailed scan of pp. 20-44 arrives, save it with the publisher's open e-book in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/oceania-kusaiean-lee-1976/.",
+  "blocker": "Full scan obtained (makes Stanford SAL3 scan request 111100 unnecessary), but no human-checked digital reference text exists. IA PDF text layer is OCR only, and UH Press ebooks are excluded as references (owner ruling 2026-12-23, 4e34c2792).",
+  "what_to_download": "Scan already saved at ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/oceania-kusaiean-lee-1976/lee-kusaiean-dictionary.pdf (340 pp., IA kusaieanenglishd0000yiki). Do not freeze until a human-checked reference text is obtained.",
   "pre_vet": {
     "confirmed_plates_ge_10": true,
     "confirmed_original_script": true,
-    "text_layer_type": "scan_only_ill",
+    "text_layer_type": "ocr",
     "ill_page_range": "20-44",
-    "provider": "Stanford SAL3"
+    "provider": "Internet Archive Scribe scan (owner-supplied copy)"
   },
-  "status": "requested",
+  "status": "downloaded",
   "request": {
     "numbers": [
       "111100"
@@ -25,5 +25,10 @@
   },
   "added_by": "interactive click-through session",
   "added_date": "2026-12-23",
-  "notes": "Stanford copy https://searchworks.stanford.edu/view/883107. The library's limit is 10% of the work or 50 pages; 25 pages of about 330 were asked for. The page range was chosen without seeing the book. CAUTION: the publisher's open e-book text has not been downloaded for this title. Texts seen from the same program look like corrected OCR with some errors left, and how they were made is not documented. Settle whether such a text can serve as a reference before freezing (L96 and N170 used the same program). Compare every page with the scan and leave out any page with an error."
+  "notes": "Stanford copy https://searchworks.stanford.edu/view/883107 (request 111100 for pp. 20-44). Surveyed 2026-12-23 (W52.bench-expand-book-survey-languages): owner-supplied clean 360 dpi Internet Archive Scribe scan of the original 1976 University Press of Hawaii printing (ISBN 0-8248-0413-9, 340 PDF pp., IA id kusaieanenglishd0000yiki) saved to clickthroughs cache. Checked PDF p. 28 (book p. 12) by eye: crisp two-column dictionary print with diacritics/bold/italics. This scan makes Stanford request 111100 unnecessary (do not cancel; reported in Daemon Report). CAUTION: PDF text layer is noisy IA OCR (not a reference). PDF p. 6 notes the book was originally phototypeset by computer programs in 1976, but per owner ruling 2026-12-23 (4e34c2792) UH Press open ebooks are unproofread conversions and are NOT usable as reference text unless proven otherwise.",
+  "triage": {
+    "bucket": "needs_pair",
+    "checked_date": "2026-12-23",
+    "summary": "Has target-script text (689,839 chars) but <10 photographic plate/scan pages (0 PDF img pp., 0 img files); needs paired scans: 1 files (20.7 MB), 340 PDF pp. (0 pp. w/ 0 imgs), 0 img files, 781,603 text chars [Latin 100% (689,839)]."
+  }
 }
