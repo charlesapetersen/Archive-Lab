@@ -201,6 +201,7 @@
     "n178_ja_tohoku_hw_1976_1980.py": "2d6f6cb184b9544ca4637e3b57c0c9097447e34fd8a1b0eb31b24fb6d0dfa7a2",
     "n179_yi_arnheim_letters.py": "29079faf4c9cb9d5646d0a6ca676d9c0baab6b37c63eab8b54179b0c59c08001",
     "n180_sa_grahalaghava.py": "02b3729aec3b9d7e725a4b1dc93abecfad8d9cc42845ed5f1cd0a8fd7bffae13",
+    "n181_sv_trolldom.py": "527184f50cabcc0475b1b2c50b1a1b448cf40b6a8f632f7bdce4692ba4c93d0c",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2242,6 +2243,14 @@
       "publisher_work": "https://arxiv.org/abs/2211.07980",
       "review_evidence": "Peer-reviewed dataset paper: Sanskrit experts corrected the OCR text, then verified and proofread it. Extracted deterministically from the pinned commit; no model authored or corrected the reference in this project.",
       "sha256": "c6853140d2c48146f093ff9ee9a76125c449a3dafed5780c96e8cf2ac703a74d",
+      "url_field": "reference_url"
+    },
+    "N181": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "huggingface.co",
+      "publisher": "Riksarkivet (Swedish National Archives), Transkriberingsnod Sverige",
+      "review_evidence": "Human transcription by two experienced genealogists and volunteers they supervised (Riksarkivet, 'Manuell transkribering – en förutsättning för AI-framgång'); pages are marked GT in Transkribus, no page-level second review is documented. Only pages whose metadata names no handwriting model are drawn. Tier 2.",
+      "sha256": "7fee467b189ce428b215132b1adbc12e9f601c7238eeecaa195f79d5bc6a11f2",
       "url_field": "reference_url"
     },
     "N20": {

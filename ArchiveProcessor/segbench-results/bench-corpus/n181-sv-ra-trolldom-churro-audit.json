@@ -1,0 +1,123 @@
+{
+  "stratum": "N181",
+  "draw_sha256": "7fee467b189ce428b215132b1adbc12e9f601c7238eeecaa195f79d5bc6a11f2",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1785,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 0,
+  "text_identifier_samples": [],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 351,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 3,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 63180,
+  "heldout_matches": [],
+  "heldout_borderline_count": 8,
+  "heldout_borderline_top": [
+    [
+      "test-00001-of-00003.parquet",
+      649,
+      "a0060203-00031",
+      "borderline",
+      6,
+      111,
+      0.3226
+    ],
+    [
+      "test-00002-of-00003.parquet",
+      1056,
+      "a0060189-00016",
+      "borderline",
+      5,
+      100,
+      0.23
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      202,
+      "r0001204-00228",
+      "borderline",
+      6,
+      106,
+      0.0359
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      177,
+      "a0060201-00042",
+      "borderline",
+      5,
+      113,
+      0.0329
+    ],
+    [
+      "test-00002-of-00003.parquet",
+      1075,
+      "a0060203-00031",
+      "borderline",
+      5,
+      107,
+      0.0288
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      648,
+      "a0060209-00088",
+      "borderline",
+      6,
+      138,
+      0.0224
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      639,
+      "a0060201-00042",
+      "borderline",
+      6,
+      112,
+      -0.0154
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      656,
+      "a0060203-00031",
+      "borderline",
+      5,
+      88,
+      -0.0401
+    ]
+  ],
+  "peak_rss_mb": 354.81,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "swedish_language_records": 822
+}

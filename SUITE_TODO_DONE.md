@@ -25928,3 +25928,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - [x] W52.bench-expand-depth slice 2026-12-24 · §Benchmarks: froze N180, 20 pages of the Sanskrit Grahalaghava with commentaries (Bombay 1924). The standing item stays open.
   <!-- /W52.bench-expand-depth-n180 -->
+- 2026-12-24 · W52.bench-expand-strata-europe-diaspora (standing slice) · Froze **N181**, 27 openings of 17th–18th century Swedish handwriting from the Riksarkivet Witch Commission set (Tier 2: human transcription without a documented review; 45,521 chars; pages naming a handwriting model left out); filled `sv-hw-17c-18c-gothic`. Riksarkivet and HTRflow models trained on it are excluded. Not scored. §Benchmark
+  <!-- /W52.bench-expand-strata-europe-diaspora-n181 -->
