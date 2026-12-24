@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 381,
-    "tier1_strata": 289,
-    "clusters_total": 1374,
-    "pages_total": 10298,
+    "strata_total": 382,
+    "tier1_strata": 290,
+    "clusters_total": 1376,
+    "pages_total": 10310,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -100,18 +100,18 @@
       "5_pre_modern_paleography": 414,
       "6_underrepresented_languages_scripts": 131,
       "excluded_atlas_only": 299,
-      "unmapped_pending_audit": 181
+      "unmapped_pending_audit": 183
     },
     "by_eligibility_clusters": {
       "eligible": 882,
       "excluded": 299,
-      "pending": 193
+      "pending": 195
     },
     "by_convention_flags_status": {
-      "pending_audit": 1374
+      "pending_audit": 1376
     },
     "by_difficulty_rating": {
-      "pending": 1374
+      "pending": 1376
     }
   },
   "strata": {
@@ -3594,6 +3594,16 @@
       "source_cluster_ids": [
         "N25:dongeng-kucing-setiwelan",
         "N25:pamawas-wosing-kawusanan"
+      ]
+    },
+    "N250": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 2,
+      "source_cluster_ids": [
+        "N250:hvd-32044018697383",
+        "N250:uc1-a0001691237"
       ]
     },
     "N26": {
@@ -35836,6 +35846,70 @@
         "jav_Java"
       ],
       "fineweb2_below_100m": true
+    },
+    "N250:hvd-32044018697383": {
+      "source_cluster_id": "N250:hvd-32044018697383",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Ottoman Turkish|Arab."
+      },
+      "stratum": "N250",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Arab",
+      "lang_script_family": "ottoman-turkish_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Ottoman Turkish|Arab"
+      ]
+    },
+    "N250:uc1-a0001691237": {
+      "source_cluster_id": "N250:uc1-a0001691237",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Ottoman Turkish|Arab."
+      },
+      "stratum": "N250",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Arab",
+      "lang_script_family": "ottoman-turkish_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Ottoman Turkish|Arab"
+      ]
     },
     "N26:coptic-scriptorium": {
       "source_cluster_id": "N26:coptic-scriptorium",

@@ -269,6 +269,7 @@
     "n241_hy_dulaurier_microfilm.py": "bfe6ff17c4c942e6b627dfcebe5c78c3622d90e3d9f0494782ea7a433d542a17",
     "n242_cs_sspt1_morawske_nowiny.py": "f18285c2377733e68e2dd8ed9f276ae0749ce58b7c94a0b40dae0480adda5084",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
+    "n250_openiti_ottoman_print.py": "9e06a43a5f9ec3077c1221357fb42cae0d84edd8a5f3c50632f82dac22052185",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
@@ -3039,6 +3040,15 @@
       "publisher": "Javanese Wikisource contributors",
       "review_evidence": "40 pinned Javanese Wikisumber level 4 (Validated, two-contributor) pages (Dongeng Kucing Setiwelan 1922 and Pamawas Wosing Kawusanan 1927), mechanically verified for quality4 on every leaf.",
       "sha256": "41658753a8a6228d402cc893c692e897fc3808f30219bb59af273850765edd5f",
+      "url_field": "reference_url"
+    },
+    "N250": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "OpenITI/arabic_print_data (CC BY-NC-SA 4.0) paired with HathiTrust/Google public-domain scans (UC Berkeley uc1.a0001691237 and Harvard Widener hvd.32044018697383)",
+      "publisher_work": "https://github.com/OpenITI/arabic_print_data",
+      "review_evidence": "Twelve pre-1928 Ottoman Turkish Arabic-script printed book pages (379 lines, 11,609 chars, draw digest 7d89f4463bf8005707656b213644517abe15b0f85308f9bce94d66dca6bd6aaa) from two distinct works in OpenITI/arabic_print_data@0e7ded8820602afa74899d9893504aa70ba2f7e2: 6 single-column prose pages from Giridi Ahmed Resmi Efendi, Hülâsatü’l-İ’tibâr (2550x3300 px, HathiTrust uc1.a0001691237) and 6 two-column verse pages from Nabi, Hayriye-i Nabi (1275x1650 px, Kitabhane-i Ebuzziya 1889, HathiTrust hvd.32044018697383). Excludes mizan_al_haqq (ALTO mid-word fragmentation/empty lines), hayriye_18 (ASCII page-number typo), and hayriye_24 (empty line + typo). Visually spot-checked upright legible pages from both works; 0 empty lines and 0 Latin characters across all 12 pages. Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 records, precomputed fast index): 0 Ottoman Turkish records, 0 metadata hits, 0 text hits, 0/447 passage hits, 0/99,491 image SHA hits, 0/66 intra-draw matches, 0/28,080 held-out dev/test perceptual matches (0 borderline), 0 manifest duplicates. OpenITI Zenodo 7050342 (ottoman_best.mlmodel) is excluded as trained on this source.",
+      "sha256": "737fada7b2258a797e56524845f55390ad319415125711852353fb2d292f2ffb",
       "url_field": "reference_url"
     },
     "N26": {

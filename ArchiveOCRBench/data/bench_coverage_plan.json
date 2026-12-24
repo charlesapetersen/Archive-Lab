@@ -2776,10 +2776,12 @@
             "format_note": "book / periodical",
             "script": "Arab",
             "period": "1830–1928",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N250"
+            ],
+            "status_hint": "covered",
             "lead": "Open: Ottoman Turkish Wikisource / SALT Research / OpenITI / HathiTrust verified Ottoman texts",
-            "notes": "Top Tier 1.a gap for Turkish studies.",
+            "notes": "Top Tier 1.a gap for Turkish studies. Covered 2026-12-24 by N250 (12 pre-1928 printed pages from OpenITI/arabic_print_data: Giridi Hülâsatü’l-İ’tibâr prose + Hayriye-i Nabi two-column verse).",
             "tries": [
               {
                 "date": "2026-12-24",
@@ -10396,11 +10398,22 @@
       "subgroup": "core",
       "modality": "handwriting"
     },
+<<<<<<< HEAD
     "N248": {
       "tier": "1.a",
       "language_id": "tr",
       "language_name": "Ottoman / Turkish",
       "slot_id": "tr-hw-ottoman-rika"
+=======
+    "N250": {
+      "tier": "1.a",
+      "language_id": "tr",
+      "language_name": "Ottoman / Turkish",
+      "script": "Arab",
+      "slot_id": "tr-type-ottoman-print",
+      "subgroup": "core",
+      "modality": "type"
+>>>>>>> 4eac073c0 (bench(corpus): W52.bench-expand-acquire-1 (slice) — freeze N250 Ottoman Turkish print (OpenITI/arabic_print_data))
     }
   },
   "updated_date": "2026-12-24",
