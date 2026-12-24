@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 383,
-    "tier1_strata": 290,
-    "clusters_total": 1377,
-    "pages_total": 10325,
+    "strata_total": 384,
+    "tier1_strata": 291,
+    "clusters_total": 1378,
+    "pages_total": 10350,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -42,6 +42,7 @@
       "Hiligaynon|Latn",
       "Imperial Aramaic|Hebr",
       "Indonesian / Malay|Latn",
+      "Jewish Babylonian Aramaic|Hebr",
       "K'iche' and Spanish|Latn",
       "Kapampangan|Latn",
       "Kaytetye / English|Latn",
@@ -101,18 +102,18 @@
       "5_pre_modern_paleography": 414,
       "6_underrepresented_languages_scripts": 131,
       "excluded_atlas_only": 300,
-      "unmapped_pending_audit": 183
+      "unmapped_pending_audit": 184
     },
     "by_eligibility_clusters": {
       "eligible": 882,
       "excluded": 300,
-      "pending": 195
+      "pending": 196
     },
     "by_convention_flags_status": {
-      "pending_audit": 1377
+      "pending_audit": 1378
     },
     "by_difficulty_rating": {
-      "pending": 1377
+      "pending": 1378
     }
   },
   "strata": {
@@ -3614,6 +3615,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N251:gom-konkani-vishwakosh-v4-2000"
+      ]
+    },
+    "N254": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 25,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N254:jba-bowls-2013"
       ]
     },
     "N26": {
@@ -35951,6 +35961,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Konkani|Deva"
+      ]
+    },
+    "N254:jba-bowls-2013": {
+      "source_cluster_id": "N254:jba-bowls-2013",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Jewish Babylonian Aramaic|Hebr."
+      },
+      "stratum": "N254",
+      "gt_tier": "Tier 1",
+      "page_count": 25,
+      "script_family": "Hebr",
+      "lang_script_family": "jewish-babylonian-27e9a3_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Jewish Babylonian Aramaic|Hebr"
       ]
     },
     "N26:coptic-scriptorium": {

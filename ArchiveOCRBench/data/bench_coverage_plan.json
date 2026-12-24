@@ -2133,7 +2133,9 @@
             "format_note": "spiraling ink inscriptions on ceramic bowls",
             "script": "Hebr",
             "period": "4th–7th century CE",
-            "strata": [],
+            "strata": [
+              "N254"
+            ],
             "lead": "Montgomery (1913) Aramaic Incantation Texts from Nippur (archive.org) / Virtual Magic Bowl Archive (Exeter) / Met CC0 / Princeton PUL",
             "notes": "Autonomous substitute for he-hw-ashkenazi-19c-20c (2026-12-24). Distinct from existing strata: N130 (5c-4c BCE Imperial Aramaic ostraca), N164 (square stone inscriptions), N213 (Hasmonean Qumran parchment scroll), N51/N64/N115 (medieval codices and Genizah)",
             "substituted_from": "he-hw-ashkenazi-19c-20c",
@@ -2145,9 +2147,7 @@
                 "reopen": "Owner downloads Brill Aramaic Bowl Spells Vol. 1 (he-brill-aramaic-bowl-spells-v1) via Stanford proxy, or VMBA/ORE Exeter full-size plates become accessible"
               }
             ],
-            "handed_off": [
-              "he-brill-aramaic-bowl-spells-v1"
-            ]
+            "status_hint": "covered"
           },
           {
             "slot_id": "he-hw-aramaic-ostraca",
@@ -10420,6 +10420,15 @@
       "script": "Deva",
       "region": "South Asia",
       "country": "India"
+    },
+    "N254": {
+      "tier": "1.a",
+      "language_id": "he",
+      "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
+      "script": "Hebr",
+      "slot_id": "he-hw-aramaic-incantation-bowls",
+      "subgroup": "core",
+      "modality": "handwriting"
     }
   },
   "updated_date": "2026-12-24",
