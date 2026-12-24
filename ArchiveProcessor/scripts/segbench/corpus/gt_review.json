@@ -78,6 +78,7 @@
     "l138_yasawa_jps_ravenhart.py": "31806309613195d561892449b7cef3a551a9592919ebaa717fff0420e31f86c9",
     "l139_western_nahuatl.py": "59b468c082507c0f4d1429a16ec58b1c32cbc7748a747ee95ea1e8251c6f1d71",
     "l140_hus_conversacion.py": "0ff210899c095543556b3a37a9927bcfd830b3f12953121a9322507475c8ebac",
+    "l141_wikisource_printed_books.py": "1452dfd01c8c8804c639999757e43d03258e5bf728b5ce119a2c4d6acebc93da",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
@@ -327,7 +328,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "65d4d55783cac5e5b5b688f06782c237d5da6d4c9a7f1e2c00e15f44aac6af59",
+  "readme_sha256": "992f60dd040c49c1f537322e63ba279a657b13343522d0a57a4d58885f88b732",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -928,6 +929,22 @@
       "publisher_work": "https://www.digitaliapublishing.com/a/70139/conversacion-en-lengua-huasteca",
       "review_evidence": "Scholarly edition with two named editors (ePDF ISBN 978-3-96456-915-8) that states the facing page is an exact transcription of the manuscript, original spelling variation kept. Extracted deterministically with pdftotext; no model authored or corrected the reference.",
       "sha256": "0a16f3abca3ddcb7e20ffde1d475dd557d0e5a7984ad1576eee92de2d44f2a9d",
+      "url_field": "reference_url"
+    },
+    "L141": {
+      "gt_origin": "external-human-verified",
+      "host": "id.wikisource.org",
+      "publisher": "Indonesian Wikisource (id.wikisource.org ProofreadPage, quality level 4) + Wikimedia Commons scan",
+      "review_evidence": "Every page is Wikisource quality level 4 (validated by a second contributor). Fixed non-text selection: 20 evenly spaced pages of PDF pages 5-137 without illustrations or footnotes. Revisions pinned by PermanentLink; templates expanded by a strict allowlist. source-pairs.jsonl SHA-256 5b7f400498dc3cb0aba599b2f625e92dc9185c0c463019e37b1fca3a73d586d0. Page pairing checked on p034 and p072. No text amended.",
+      "sha256": "25d003200435cfd9060348c2db3ac1dfe79113de58c84446961aa957b96ad26d",
+      "url_field": "reference_url"
+    },
+    "L142": {
+      "gt_origin": "external-human-verified",
+      "host": "fa.wikisource.org",
+      "publisher": "Persian Wikisource (fa.wikisource.org ProofreadPage, quality level 4) + Wikimedia Commons scan",
+      "review_evidence": "Every page is Wikisource quality level 4 (validated by a second contributor). Fixed non-text selection: 20 evenly spaced pages from PDF page 9 on without illustrations or footnotes, excluding the duplicated pages 205-210. Revisions pinned by PermanentLink; templates expanded by a strict allowlist. source-pairs.jsonl SHA-256 55262808d273717ff87e700a61fbf9a0292ea0a82f63caee5c2cc5b19bd0f708. Page pairing checked on p188. The scan is an undated later reprint. No text amended.",
+      "sha256": "a99605e3f224670d14bcad13b55f402ee9e4d15b830f7eac4cceec0cd7a36316",
       "url_field": "reference_url"
     },
     "L15": {

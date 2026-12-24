@@ -25956,3 +25956,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-strata-europe-diaspora-n183 -->
 - 2026-12-24 · W52.bench-expand-strata-asia-mena (standing slice) · §Benchmark: screened Dhivehi, Dzongkha, Turkmen, Uzbek, Mongolian, Lao and Pashto sources; nothing frozen, one try recorded for each. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-asia-mena-thaana-turkic-mongolic-screen.md). Spend was zero dollars.
   <!-- /W52.bench-expand-strata-asia-mena-20261224-thaana-turkic-mongolic-screen -->
+
+- **W52.bench-expand-depth slice, 2026-12-24** · §Benchmark: froze **L141**, 20 pages of the Malay-language novel *Melati van Agam* (1923), and **L142**, 20 pages of a re-typeset Persian reprint of Kasravi's history of Khuzestan (both Wikisource Validated, Tier 1). Standing item stays open. Reader scores pending; the published ArchiveOCRBench copy is behind.
+  <!-- /W52.bench-expand-depth-20261224-L141-L142 -->

@@ -1743,7 +1743,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Sinai Arabic / Haram al-Sharif / Egyptian National Archives / Zenodo",
-            "notes": "Canonical Aqlam al-Sitta chancery hands used in decrees, waqf deeds, and diplomatic correspondence."
+            "notes": "Canonical Aqlam al-Sitta chancery hands used in decrees, waqf deeds, and diplomatic correspondence.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "2026-12-23/24 search: APD edited texts (77 Sinai records, 21 clean) paired with Library of Congress Sinai microfilm; decrees are 1-14 m scrolls spread over several frames with no frame-to-line crosswalk, so no whole-page pairs",
+                "reopen": "ten short decrees each whole on one frame, a published per-frame or per-plate crosswalk, or an edition with plates and line-matched text"
+              }
+            ]
           },
           {
             "slot_id": "ar-hw-sudani-west-africa",
@@ -1755,7 +1762,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "HMML / British Library EAP / Library of Congress Timbuktu / Zenodo",
-            "notes": "Major distinct regional manuscript tradition across Timbuktu, Kano, and Sokoto archives."
+            "notes": "Major distinct regional manuscript tradition across Timbuktu, Kano, and Sokoto archives.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "2026-12-24 search: no released page-aligned verified Sudani-hand text found; OpenITI MAKHZAN has 3 sudani pages; a 2023 JATIT HTR paper reports a set with no release found; LoC Omar ibn Said has no published Arabic transcription found",
+                "reopen": "a released page-aligned Sudani/West African Arabic HTR set or edition with at least ten pages"
+              }
+            ]
           },
           {
             "slot_id": "ar-hw-persianate-indian-nastaliq",
@@ -1767,7 +1781,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "British Library / Rampur Raza / Qatar Digital Library / OpenITI",
-            "notes": "Huge scholarly corpus of Arabic-language works copied in Persianate/Indian scripts rather than Mashriqi Naskh."
+            "notes": "Huge scholarly corpus of Arabic-language works copied in Persianate/Indian scripts rather than Mashriqi Naskh.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "2026-12-24: OpenITI MAKHZAN v2026.1.2 has only 9 completely transcribed Arabic pages in Persianate hands (Docs 59, 1511, 3196, 3225, 3316, 3332, 4060, 2312); its other taliq/nastaliq pages leave tagged main-text lines untranscribed",
+                "reopen": "a new MAKHZAN release or another verified Indo-Persian Arabic manuscript set"
+              }
+            ]
           },
           {
             "slot_id": "ar-hw-ottoman-chancery-sijill",
@@ -8761,6 +8782,18 @@
       "slot_id": "ru-epig-birchbark",
       "subgroup": "core",
       "modality": "handwriting"
+    },
+    "L141": {
+      "tier": "1.b",
+      "language_id": "id-ms",
+      "language_name": "Indonesian / Malay (incl. Jawi)",
+      "slot_id": "id-ms-type-clean-book"
+    },
+    "L142": {
+      "tier": "1.a",
+      "language_id": "fa",
+      "language_name": "Persian",
+      "slot_id": "fa-type-modern-naskh"
     }
   },
   "updated_date": "2026-12-24",

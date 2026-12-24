@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 306,
-    "tier1_strata": 245,
-    "clusters_total": 1126,
-    "pages_total": 8619,
+    "strata_total": 308,
+    "tier1_strata": 247,
+    "clusters_total": 1128,
+    "pages_total": 8659,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -31,6 +31,7 @@
       "Fulfulde|Arab",
       "Gamilaraay / Darkinyung / English|Latn",
       "Imperial Aramaic|Hebr",
+      "Indonesian / Malay|Latn",
       "K'iche' and Spanish|Latn",
       "Kaytetye / English|Latn",
       "Lycian|Lyci",
@@ -61,25 +62,25 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 151,
+      "1_historical_print_complex_layout": 152,
       "2_degraded_microfilm": 9,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 135,
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 120,
       "excluded_atlas_only": 237,
-      "unmapped_pending_audit": 104
+      "unmapped_pending_audit": 105
     },
     "by_eligibility_clusters": {
-      "eligible": 773,
+      "eligible": 774,
       "excluded": 237,
-      "pending": 116
+      "pending": 117
     },
     "by_convention_flags_status": {
-      "pending_audit": 1126
+      "pending_audit": 1128
     },
     "by_difficulty_rating": {
-      "pending": 1126
+      "pending": 1128
     }
   },
   "strata": {
@@ -888,6 +889,24 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L140:hurch-melendez-tenek-conversacion"
+      ]
+    },
+    "L141": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L141:id-wikisource-melati-van-agam-1923"
+      ]
+    },
+    "L142": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L142:fa-wikisource-kasravi-khuzestan-1933"
       ]
     },
     "L15": {
@@ -11352,6 +11371,69 @@
       "unmapped_language_scripts": [
         "Tének (Huastec) and Spanish|Latn"
       ]
+    },
+    "L141:id-wikisource-melati-van-agam-1923": {
+      "source_cluster_id": "L141:id-wikisource-melati-van-agam-1923",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Indonesian / Malay|Latn."
+      },
+      "stratum": "L141",
+      "gt_tier": "Tier 1",
+      "page_count": 20,
+      "script_family": "Latn",
+      "lang_script_family": "indonesian-malay_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Indonesian / Malay|Latn"
+      ]
+    },
+    "L142:fa-wikisource-kasravi-khuzestan-1933": {
+      "source_cluster_id": "L142:fa-wikisource-kasravi-khuzestan-1933",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (later reprint of a 1933 work)."
+      },
+      "stratum": "L142",
+      "gt_tier": "Tier 1",
+      "page_count": 20,
+      "script_family": "Arab",
+      "lang_script_family": "fas_Arab",
+      "fineweb2_pairs": [
+        "fas_Arab"
+      ],
+      "fineweb2_below_100m": false
     },
     "L15:diem-aal": {
       "source_cluster_id": "L15:diem-aal",

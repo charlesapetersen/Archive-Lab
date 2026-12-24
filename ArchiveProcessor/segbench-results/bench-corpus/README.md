@@ -5018,3 +5018,31 @@ Thirty-six manuscript sides (32,188 chars) of IAI Berlin Y 2979 [8], paired with
 
 Twenty pages (33,362 chars) of the Grahalaghava of Ganesha Daivajna with layered commentaries, from the dataset of Maheshwari et al. (Findings of EMNLP 2022, Tier 1: Sanskrit experts corrected, verified and proofread the page text). Draw digest `c6853140d2c48146f093ff9ee9a76125c449a3dafed5780c96e8cf2ac703a74d`. [CHURRO-DS audit](n180-sa-grahalaghava-churro.json): none of the drawn pages matches by image, passage or held-out fingerprint; other pages of the book are in CHURRO-DS, so CHURRO-trained models are excluded. Private evaluation. Reader scores are pending.
 [Source and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-n180-sa-grahalaghava.md)
+
+### L141 — Malay-language novel *Melati van Agam*, Weltevreden, 1923
+
+Twenty pages (25,826 chars) of Swan Pen's novel in pre-war Van Ophuijsen spelling, from Indonesian Wikisource Validated pages (Tier 1, two contributors) paired with the Commons scan at 150 dpi. Draw digest `25d003200435cfd9060348c2db3ac1dfe79113de58c84446961aa957b96ad26d`. The CHURRO-DS overlap audit at freeze, held-out check included, passed. Private evaluation. Fills `id-ms-type-clean-book`.
+
+## Measurement card
+
+- **Truth:** Human Wikisource contributors at quality level 4, extracted unchanged apart from wiki markup. Pairing spot-checked on two pages.
+- **Selection:** 20 evenly spaced pages of PDF pages 5–137 without illustrations or footnotes; never by a reader or ABBYY text.
+- **Comparison:** no reader run yet.
+- **Noise:** none measured; one book, one typeface.
+- **Scope:** a clean letterpress novel, not newspapers or Jawi. Paragraphs, not printed lines; public web text a model may have seen.
+
+[Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-l141-l142-printed-books.md)
+
+### L142 — Persian re-typeset reprint of Kasravi's history of Khuzestan
+
+Twenty pages (24,996 chars) of Ahmad Kasravi's *Tarikh-e pansad saleh-ye Khuzestan* (first published 1933), from Persian Wikisource Validated pages (Tier 1). The scan is an **undated later re-typeset reprint** with a digital-library watermark, not the first printing. Draw digest `a99605e3f224670d14bcad13b55f402ee9e4d15b830f7eac4cceec0cd7a36316`. The CHURRO-DS overlap audit at freeze, held-out check included, passed. Private evaluation. Fills `fa-type-modern-naskh`.
+
+## Measurement card
+
+- **Truth:** Human Wikisource contributors at quality level 4, extracted unchanged apart from wiki markup. Pairing spot-checked on one page.
+- **Selection:** 20 evenly spaced pages from PDF page 9 on without illustrations or footnotes, duplicated pages 205–210 left out; never by a reader or ABBYY text.
+- **Comparison:** no reader run yet.
+- **Noise:** none measured; one book, one typeface.
+- **Scope:** clean modern Persian type with some Arabic verse; says nothing about lithographs or period letterpress. The reprint's date is unknown, so the slot's 1920–1990 period is not confirmed.
+
+[Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-l141-l142-printed-books.md)
