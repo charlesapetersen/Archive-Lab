@@ -2361,9 +2361,11 @@
             "format_note": "letters & diaries",
             "script": "Jpan",
             "period": "1870–1925",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "NDL / Minna de Honkoku / Aozora-paired manuscripts",
+            "strata": [
+              "N200"
+            ],
+            "status_hint": "filled",
+            "lead": "Frozen as N200 (30 single days of Ibuka Kajinosuke's 1924 diary, Meiji Gakuin Historical Museum)",
             "notes": "Modernizing Japanese handwriting distinct from Edo kuzushiji.",
             "known_source": {
               "date": "2026-12-24",
@@ -9143,6 +9145,14 @@
       "script": "Latn",
       "region": "Oceania",
       "country": "Papua New Guinea"
+    },
+    "N200": {
+      "tier": "1.a",
+      "language_id": "ja",
+      "language_name": "Japanese",
+      "slot_id": "ja-hw-meiji-taisho",
+      "subgroup": "core",
+      "modality": "handwriting"
     }
   },
   "updated_date": "2026-12-24",

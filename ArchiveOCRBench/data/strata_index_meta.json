@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 326,
-    "tier1_strata": 258,
-    "clusters_total": 1158,
-    "pages_total": 9101,
+    "strata_total": 327,
+    "tier1_strata": 259,
+    "clusters_total": 1159,
+    "pages_total": 9131,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -72,22 +72,22 @@
       "1_historical_print_complex_layout": 157,
       "2_degraded_microfilm": 9,
       "3_tables_ledgers": 3,
-      "4_historical_handwriting_cursive": 137,
+      "4_historical_handwriting_cursive": 138,
       "5_pre_modern_paleography": 377,
       "6_underrepresented_languages_scripts": 120,
       "excluded_atlas_only": 246,
       "unmapped_pending_audit": 109
     },
     "by_eligibility_clusters": {
-      "eligible": 791,
+      "eligible": 792,
       "excluded": 246,
       "pending": 121
     },
     "by_convention_flags_status": {
-      "pending_audit": 1158
+      "pending_audit": 1159
     },
     "by_difficulty_rating": {
-      "pending": 1158
+      "pending": 1159
     }
   },
   "strata": {
@@ -2876,6 +2876,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N20:nicholas-tamil-vocabulary"
+      ]
+    },
+    "N200": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N200:meiji-gakuin-ibuka-diary"
       ]
     },
     "N22": {
@@ -28184,6 +28193,37 @@
       "fineweb2_pairs": [
         "tam_Taml",
         "eng_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N200:meiji-gakuin-ibuka-diary": {
+      "source_cluster_id": "N200:meiji-gakuin-ibuka-diary",
+      "category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (1924 (Taisho))."
+      },
+      "stratum": "N200",
+      "gt_tier": "Tier 1",
+      "page_count": 30,
+      "script_family": "Jpan",
+      "lang_script_family": "jpn_Jpan",
+      "fineweb2_pairs": [
+        "jpn_Jpan"
       ],
       "fineweb2_below_100m": false
     },

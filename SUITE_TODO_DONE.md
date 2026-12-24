@@ -26031,3 +26031,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   ArchiveOCRBench copy is behind. The standing item stays open. Kept: pages, text and pinned inputs under
   `~/Models/archive-suite/bench-corpus/extension-v1/kept/L147` and Archive Test.
   <!-- /W52.bench-expand-strata-oceania-pacific-l147 -->
+- 2026-12-24 · W52.bench-expand-depth (standing; checkpoint, not complete): froze **N200** (30 days of Ibuka Kajinosuke's 1924 diary, Meiji Gakuin Historical Museum, CC BY 4.0, Tier 1; slot `ja-hw-meiji-taisho`). Not yet scored. Kept: verified N200 mirrors in `~/Models` and `/Volumes/Archive Test`, builder inputs in the bench cache; other scratch moved to the Trash. Note: `execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-ja-meiji-taisho-ibuka.md`. · §Archive OCR Bench
+  <!-- /W52.bench-expand-depth-n200 -->
