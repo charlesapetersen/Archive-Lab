@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 345,
+    "strata_total": 346,
     "tier1_strata": 267,
-    "clusters_total": 1237,
-    "pages_total": 9502,
+    "clusters_total": 1238,
+    "pages_total": 9514,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -84,19 +84,19 @@
       "4_historical_handwriting_cursive": 139,
       "5_pre_modern_paleography": 378,
       "6_underrepresented_languages_scripts": 120,
-      "excluded_atlas_only": 285,
+      "excluded_atlas_only": 286,
       "unmapped_pending_audit": 144
     },
     "by_eligibility_clusters": {
       "eligible": 796,
-      "excluded": 285,
+      "excluded": 286,
       "pending": 156
     },
     "by_convention_flags_status": {
-      "pending_audit": 1237
+      "pending_audit": 1238
     },
     "by_difficulty_rating": {
-      "pending": 1237
+      "pending": 1238
     }
   },
   "strata": {
@@ -3116,6 +3116,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N213:qumran-1qs"
+      ]
+    },
+    "N214": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N214:el-wikisource-fek-a35-1947"
       ]
     },
     "N22": {
@@ -30917,6 +30926,37 @@
       "lang_script_family": "heb_Hebr",
       "fineweb2_pairs": [
         "heb_Hebr"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N214:el-wikisource-fek-a35-1947": {
+      "source_cluster_id": "N214:el-wikisource-fek-a35-1947",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N214",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Grek",
+      "lang_script_family": "ell_Grek",
+      "fineweb2_pairs": [
+        "ell_Grek"
       ],
       "fineweb2_below_100m": false
     },

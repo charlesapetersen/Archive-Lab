@@ -238,6 +238,7 @@
     "n211_ru_niva_periodical.py": "1e2f5a085ba175be0fc607739f7cb23c86f58dd51b677c0ab5509c9b944409fc",
     "n212_zh_dunhuang_guanxinlun.py": "929ed084d8e3afc92cc5ce39e1e57763e0bddd21c4c13c87619784c2fc397cd6",
     "n213_he_qumran_1qs.py": "b3e0af1eb82a4fa66a3670b366d93b092be6ccb09349e6708e1fc1f6c2643f34",
+    "n214_el_fek_1947.py": "81c2a6ecb6c7695662a228c724710076a8d072c116695598fa19b751279cd9b5",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2666,6 +2667,14 @@
       "publisher_work": "https://github.com/ETCBC/dss",
       "review_evidence": "Eleven stitched parchment columns of the Community Rule (1QS, c. 100–75 BCE, Hasmonean formal Hebrew square bookhand, 283 physical lines, 19,092 chars incl. LF). Column images col01.jpg–col11.jpg cut cleanly at blank gutters from Digital Dead Sea Scrolls (total width 32,043 px == viewer fullSize.w). Reference text extracted deterministically by n213_he_qumran_1qs.py from ETCBC/dss v2.0.10 (scroll node 1605869, fragments 1–11, slots 17149–33885), preserving empty lines in Text-Fabric body files. Omitted 151 editorially reconstructed letters (rec='1', 0.9%) and 1,198 non-ink editorial tokens (morpheme separator ׳, editorial period ׃, vacat, missing ε, illegible #). Visual spot-checks verified col01, col05, col06, and col11 line-for-line against the extracted text. Images are private-only (publish_image: false, licence_permits_images: false). Source exposure note: 1QS is a canonical Dead Sea Scroll widely published online since 2011; general VLM/LLM web exposure is likely elevated.",
       "sha256": "cd03c664da0e253c02014c3618ceb5d9c352be4807f6a9557e4b45e89ca28341",
+      "url_field": "reference_url"
+    },
+    "N214": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "el.wikisource.org",
+      "publisher": "Greek Wikisource (el.wikisource.org, ProofreadPage quality levels 3-4) + public-domain scan of ΦΕΚ Α 35 (28 February 1947) on Wikimedia Commons",
+      "review_evidence": "12 crisp full-page dense 2-column interior scans (69,590 chars; 1280x1817 px JPEGs) of Efimeris tis Kyverniseos (Εφημερίς της Κυβερνήσεως, Τεύχος Πρώτον, Official Government Gazette of Greece), No. 35, 28 February 1947 (pp. 13-24, printed pp. 203-214, polytonic Katharevousa Greek text of the Chicago Convention on International Civil Aviation). p. 13 is ProofreadPage level 4 (validated by Ntetos) and pp. 14-24 are level 3 (proofread by Texniths; 2 distinct human contributors, no bot proofreads). Visual spot-checks on pp. 13, 14, 16, 18, 21, and 24 confirmed all pages are upright, complete, unclipped, and legible with authentic mid-20c archival print noise. Deterministic extraction from pinned revisions by n214_el_fek_1947.py (repairs two unbalanced {{c|... heading brace typos without altering text; keeps printed reading in {{sic|printed|corrected}}; drops running header and page number).",
+      "sha256": "f476586ec438c4496a1fde886222d57c057da7a8b883220a6cfd0fb0be4b4a96",
       "url_field": "reference_url"
     },
     "N22": {
