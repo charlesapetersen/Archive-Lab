@@ -46,7 +46,8 @@
         "L96",
         "N170"
       ]
-    }
+    },
+    "max_tries": 3
   },
   "tier1": {
     "description": "Major scholarly languages — complete Tier 1.a (18 core) first, then roll automatically into Tier 1.b (9 owner-specified + 12 recommended scholarly).",
@@ -998,13 +999,15 @@
             "period": "400–800 CE",
             "strata": [],
             "status_hint": "open",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "Latin source screens (W52.bench-expand-depth slices latin-catmus-probe, latin-manuscript-screen, latin-source-routes) and dead-ends.jsonl found no witness-faithful transcription matched to 10 or more full sides.",
-              "reopen": "A witness-faithful transcription and scans for 10 or more full sides of one non-scriptural uncial or half-uncial witness."
-            },
             "lead": "Open: e-codices / BNF Gallica / Vatican DigiVatLib (non-scriptural) + clickthrough if needed",
-            "notes": "Fills pre-Caroline hand if feasible."
+            "notes": "Fills pre-Caroline hand if feasible.",
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "Latin source screens (W52.bench-expand-depth slices latin-catmus-probe, latin-manuscript-screen, latin-source-routes) and dead-ends.jsonl found no witness-faithful transcription matched to 10 or more full sides.",
+                "reopen": "A witness-faithful transcription and scans for 10 or more full sides of one non-scriptural uncial or half-uncial witness."
+              }
+            ]
           },
           {
             "slot_id": "la-type-incunabula-15c",
@@ -1029,13 +1032,15 @@
             "period": "750–1150",
             "strata": [],
             "status_hint": "open",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "Latin source screens (W52.bench-expand-depth slices latin-manuscript-screen, latin-source-routes) and dead-ends.jsonl found no usable Beneventan or Visigothic set of 10 or more scanned and transcribed sides.",
-              "reopen": "The click-through lead latin-beneventan-ursus-casanatense-1086 (still live) yields its images, or another such set appears."
-            },
             "lead": "e-codices / BAV / Bibliotheca Beneventana / Zenodo",
-            "notes": "Major pre-Caroline regional Latin bookhand tradition (Beneventan or Visigothic; non-scriptural)."
+            "notes": "Major pre-Caroline regional Latin bookhand tradition (Beneventan or Visigothic; non-scriptural).",
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "Latin source screens (W52.bench-expand-depth slices latin-manuscript-screen, latin-source-routes) and dead-ends.jsonl found no usable Beneventan or Visigothic set of 10 or more scanned and transcribed sides.",
+                "reopen": "The click-through lead latin-beneventan-ursus-casanatense-1086 (still live) yields its images, or another such set appears."
+              }
+            ]
           },
           {
             "slot_id": "la-hw-gothic-textualis",
@@ -1167,11 +1172,18 @@
             "status_hint": "open",
             "lead": "Open: Greek Wikisource / National Library of Greece digital newspaper archive (human-verified subset)",
             "notes": "Only worthwhile remaining Greek slot.",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "Screened 2026-12-20 and 2026-12-23: no open, page-paired human transcription of 1920-1985 Greek newspapers (el.wikisource has none; the GRPOLY-DB gazette subset is 5 pages; the National Library portal offers OCR search only).",
-              "reopen": "A human-transcribed Greek newspaper set with page images and at least 10 pages appears."
-            }
+            "tries": [
+              {
+                "date": "2026-12-20",
+                "reason": "Screened 2026-12-20 and 2026-12-23: no open, page-paired human transcription of 1920-1985 Greek newspapers (el.wikisource has none; the GRPOLY-DB gazette subset is 5 pages; the National Library portal offers OCR search only).",
+                "reopen": "A human-transcribed Greek newspaper set with page images and at least 10 pages appears."
+              },
+              {
+                "date": "2026-12-23",
+                "reason": "Screened 2026-12-20 and 2026-12-23: no open, page-paired human transcription of 1920-1985 Greek newspapers (el.wikisource has none; the GRPOLY-DB gazette subset is 5 pages; the National Library portal offers OCR search only).",
+                "reopen": "A human-transcribed Greek newspaper set with page images and at least 10 pages appears."
+              }
+            ]
           },
           {
             "slot_id": "el-type-early-modern-venice",
@@ -1184,11 +1196,13 @@
             "status_hint": "open",
             "lead": "Anemi / BSB / First1KGreek / Internet Archive",
             "notes": "Ligature-rich early modern Greek typography, far harder than 19c–20c polytonic book type (E8).",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "The prior Wikisource screen and the Venetian-print screen (W52.bench-expand-depth greek-venetian-print slice and dead-ends.jsonl) found no eligible edition with 10 scans and matching human-edited page text.",
-              "reopen": "A non-scriptural 1500–1790 Venetian/Aldine-style Greek imprint has at least 10 distinct scanned pages and independently published, edition-specific Greek transcription aligned to the same pages."
-            }
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "The prior Wikisource screen and the Venetian-print screen (W52.bench-expand-depth greek-venetian-print slice and dead-ends.jsonl) found no eligible edition with 10 scans and matching human-edited page text.",
+                "reopen": "A non-scriptural 1500–1790 Venetian/Aldine-style Greek imprint has at least 10 distinct scanned pages and independently published, edition-specific Greek transcription aligned to the same pages."
+              }
+            ]
           },
           {
             "slot_id": "el-hw-majuscule-late-ant",
@@ -1201,11 +1215,13 @@
             "status_hint": "open",
             "lead": "Pinakes / BNF / Bodleian / Austrian National Library",
             "notes": "Non-scriptural classical/patristic/medical uncial hand distinct from documentary papyri and Byzantine minuscule.",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "The Greek majuscule slice and dead-ends.jsonl document scans without an extractable witness-specific Greek edition and literary fragments without a verified scan/text mapping.",
-              "reopen": "A scholarly original-script transcription with an extractable text layer is aligned to at least 10 distinct eligible scan units from a non-scriptural Greek majuscule parchment codex dated 350–850 CE."
-            }
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "The Greek majuscule slice and dead-ends.jsonl document scans without an extractable witness-specific Greek edition and literary fragments without a verified scan/text mapping.",
+                "reopen": "A scholarly original-script transcription with an extractable text layer is aligned to at least 10 distinct eligible scan units from a non-scriptural Greek majuscule parchment codex dated 350–850 CE."
+              }
+            ]
           },
           {
             "slot_id": "el-hw-palaeologan-scholarly",
@@ -1232,11 +1248,13 @@
             "status_hint": "open",
             "lead": "Venetian Archives / National Library of Greece / Zenodo",
             "notes": "Early modern vernacular and archival Greek paleography.",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "The post-Byzantine Greek slice notes document unresolved transcription codes for Stavronikita 79, normalized spelling and unresolved page boundaries for Vat. gr. 2639, and only four plates in the Olokalos edition.",
-              "reopen": "An eligible early modern Greek manuscript has at least 10 complete scan pages with extractable, securely page-aligned scholarly Greek text, or the Stavronikita publisher supplies its abbreviation key and the draw passes the remaining gates."
-            }
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "The post-Byzantine Greek slice notes document unresolved transcription codes for Stavronikita 79, normalized spelling and unresolved page boundaries for Vat. gr. 2639, and only four plates in the Olokalos edition.",
+                "reopen": "An eligible early modern Greek manuscript has at least 10 complete scan pages with extractable, securely page-aligned scholarly Greek text, or the Stavronikita publisher supplies its abbreviation key and the draw passes the remaining gates."
+              }
+            ]
           },
           {
             "slot_id": "el-hw-modern-19c-20c",
@@ -1249,11 +1267,13 @@
             "status_hint": "open",
             "lead": "ELIA / General State Archives of Greece / Zenodo",
             "notes": "Modern Greek everyday cursive (Katharevousa and Demotic).",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "The modern Greek correspondence slice records an access interstitial on the Kolokotronis edition's scan and download endpoints. The Kapodistrias project did not establish a Greek manuscript-to-edition page crosswalk.",
-              "reopen": "Secure at least 10 complete manuscript scan pages with downloadable, page-aligned scholarly Greek text from either collection or an eligible alternative."
-            }
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "The modern Greek correspondence slice records an access interstitial on the Kolokotronis edition's scan and download endpoints. The Kapodistrias project did not establish a Greek manuscript-to-edition page crosswalk.",
+                "reopen": "Secure at least 10 complete manuscript scan pages with downloadable, page-aligned scholarly Greek text from either collection or an eligible alternative."
+              }
+            ]
           },
           {
             "slot_id": "el-hw-papyri-byzantine",
@@ -1359,11 +1379,13 @@
             "status_hint": "open",
             "lead": "Open: Prozhito / Russian archival HTR open datasets (Zenodo/HF) with verified transcripts",
             "notes": "Bridges gap between 18c skoropis and modern print.",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "The PetrSU edition has folio-marked Russian letters, but ten matching accessible manuscript pages were not established. The Imperial-era diary dataset lacks a verified public page-level deposit.",
-              "reopen": "Identify ten complete manuscript scans linked by shelfmark and folio to human-reviewed Russian text from the PetrSU edition, a released diary deposit, or another eligible source."
-            }
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "The PetrSU edition has folio-marked Russian letters, but ten matching accessible manuscript pages were not established. The Imperial-era diary dataset lacks a verified public page-level deposit.",
+                "reopen": "Identify ten complete manuscript scans linked by shelfmark and folio to human-reviewed Russian text from the PetrSU edition, a released diary deposit, or another eligible source."
+              }
+            ]
           },
           {
             "slot_id": "ru-type-modern-post1918",
@@ -1404,11 +1426,13 @@
             "status_hint": "open",
             "lead": "NLR / East View / Internet Archive / Wikisource",
             "notes": "Dense multi-column pre-reform press layout.",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "The Russian Wikisource issue indexes had zero level-3/4 pages. East View lists scans without a documented human-corrected page export, and Berlin SBB labels article structure but supplies machine text.",
-              "reopen": "Find ten complete original-spelling newspaper pages with published, human-reviewed references keyed to title, issue and page."
-            }
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "The Russian Wikisource issue indexes had zero level-3/4 pages. East View lists scans without a documented human-corrected page export, and Berlin SBB labels article structure but supplies machine text.",
+                "reopen": "Find ten complete original-spelling newspaper pages with published, human-reviewed references keyed to title, issue and page."
+              }
+            ]
           },
           {
             "slot_id": "ru-hw-poluustav-14c-16c",
@@ -1421,11 +1445,13 @@
             "status_hint": "open",
             "lead": "RSL / NLR / Zenodo Slavonic HTR",
             "notes": "Workhorse medieval Russian bookhand between 11c Ustav (N35) and Skoropis.",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "The digitized Sof. 1527 legal witness lacks a verified folio-aligned diplomatic text. The screened Sofia and Novgorod chronicle editions replace historical letters, and the paired Nikitin edition covers a widely reprinted classic.",
-              "reopen": "Find a lesser-circulated 1350–1600 semi-uncial chronicle or legal witness with ten distinct full-page scans and extractable, human-reviewed historical Cyrillic keyed to the same folio sides."
-            }
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "The digitized Sof. 1527 legal witness lacks a verified folio-aligned diplomatic text. The screened Sofia and Novgorod chronicle editions replace historical letters, and the paired Nikitin edition covers a widely reprinted classic.",
+                "reopen": "Find a lesser-circulated 1350–1600 semi-uncial chronicle or legal witness with ten distinct full-page scans and extractable, human-reviewed historical Cyrillic keyed to the same folio sides."
+              }
+            ]
           },
           {
             "slot_id": "ru-hw-muscovite-skoropis",
@@ -1438,11 +1464,13 @@
             "status_hint": "open",
             "lead": "RGADA / Digital Peter / Zenodo Russian HTR",
             "notes": "Wildly abbreviated Muscovite chancery cursive with superscript vynosnye, much harder than Petrine N2.",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "The Smolensk catalogue pairs some scans with normalized text, the Gothenburg pilot has no verified public diplomatic export, and the screened Russian and Venetian editions did not establish ten full pages with extractable historical Cyrillic.",
-              "reopen": "Find a published human-reviewed diplomatic export for ten complete Smolensk or Novgorod manuscript pages keyed to archive image IDs, or ten complete pages from another Muscovite chancery source with equivalent historical Cyrillic text."
-            }
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "The Smolensk catalogue pairs some scans with normalized text, the Gothenburg pilot has no verified public diplomatic export, and the screened Russian and Venetian editions did not establish ten full pages with extractable historical Cyrillic.",
+                "reopen": "Find a published human-reviewed diplomatic export for ten complete Smolensk or Novgorod manuscript pages keyed to archive image IDs, or ten complete pages from another Muscovite chancery source with equivalent historical Cyrillic text."
+              }
+            ]
           },
           {
             "slot_id": "ru-hw-20c-soviet-cursive",
@@ -1455,11 +1483,13 @@
             "status_hint": "open",
             "lead": "Prozhito (diaries) / Memorial / Zenodo Cyrillic HTR",
             "notes": "Modern post-reform Russian pen/pencil archival cursive.",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "Prozhito catalogues suitable notebooks, but the records screened did not establish ten complete manuscript pages with reviewed text keyed to the scan. The wartime-letter portals and Memorial publications did not establish ten such pairs either.",
-              "reopen": "Find ten complete post-1918 Russian notebook or letter sides with original-script, human-reviewed text keyed to scan or folio IDs. For Prozhito, also resolve work-level overlap with both Russian Generic Handwriting models."
-            }
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "Prozhito catalogues suitable notebooks, but the records screened did not establish ten complete manuscript pages with reviewed text keyed to the scan. The wartime-letter portals and Memorial publications did not establish ten such pairs either.",
+                "reopen": "Find ten complete post-1918 Russian notebook or letter sides with original-script, human-reviewed text keyed to scan or folio IDs. For Prozhito, also resolve work-level overlap with both Russian Generic Handwriting models."
+              }
+            ]
           }
         ],
         "headroom_note": "Pre-reform print & 1870 periodical saturated (E7 0.971, N80 0.962); skoropis/cursive retains headroom."
@@ -1634,11 +1664,13 @@
             "status_hint": "open",
             "lead": "Internet Archive / British Library EAP / Qatar Digital Library",
             "notes": "Stone lithography reproduces calligraphic hands directly — distinct from Bulaq movable metal type.",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "The TariMa screen leaves nine candidate pages after excluding al-Ifrani for electronic exposure. The proposed tenth page has an untranscribed main-text region. See the Arabic lithograph slice notes and dead-ends.jsonl.",
-              "reopen": "Find ten Arabic lithograph scans paired with published, human-reviewed references covering the full main text. Clear source exposure and scope any known training overlap to the affected readers."
-            }
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "The TariMa screen leaves nine candidate pages after excluding al-Ifrani for electronic exposure. The proposed tenth page has an untranscribed main-text region. See the Arabic lithograph slice notes and dead-ends.jsonl.",
+                "reopen": "Find ten Arabic lithograph scans paired with published, human-reviewed references covering the full main text. Clear source exposure and scope any known training overlap to the affected readers."
+              }
+            ]
           },
           {
             "slot_id": "ar-type-20c-news",
@@ -1665,11 +1697,13 @@
             "status_hint": "open",
             "lead": "BnF / Staatsbibliothek zu Berlin / Chester Beatty / OpenITI",
             "notes": "Non-scriptural literary, legal, or scientific Abbasid bookhand (distinct from documentary papyri N87).",
-            "set_aside": {
-              "date": "2026-12-23",
-              "reason": "The Leiden Or. 298 scans lack a verified folio-aligned digital edition for this copy. For the Kairouan Book of Vows, the available study documents the hand and date, but ten photographed sides with full transcriptions were not established. See 20261223-W52.bench-expand-depth-early-abbasid-bookhand.md and dead-ends.jsonl.",
-              "reopen": "A digitized 800–1100 non-scriptural parchment or paper codex in the target hand has at least ten identified folio sides paired with an extractable, human-edited Arabic-script reference for the same copy."
-            }
+            "tries": [
+              {
+                "date": "2026-12-23",
+                "reason": "The Leiden Or. 298 scans lack a verified folio-aligned digital edition for this copy. For the Kairouan Book of Vows, the available study documents the hand and date, but ten photographed sides with full transcriptions were not established. See 20261223-W52.bench-expand-depth-early-abbasid-bookhand.md and dead-ends.jsonl.",
+                "reopen": "A digitized 800–1100 non-scriptural parchment or paper codex in the target hand has at least ten identified folio sides paired with an extractable, human-edited Arabic-script reference for the same copy."
+              }
+            ]
           },
           {
             "slot_id": "ar-hw-mashriqi-naskh",
@@ -5058,7 +5092,19 @@
         "region": "Africa",
         "tier1_ref": null,
         "strata": [],
-        "lead": "Open: Nigerian historical Yoruba newspapers / Lagos imprints / Internet Archive"
+        "lead": "Open: Nigerian historical Yoruba newspapers / Lagos imprints / Internet Archive",
+        "tries": [
+          {
+            "date": "2026-12-22",
+            "reason": "16 earlier search notes in dead-ends.jsonl name Yoruba without a usable source, the latest being 20261222-W52.bench-expand-strata-ancient-st-gall.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-23",
+            "reason": "17 earlier search notes in dead-ends.jsonl name Yoruba without a usable source, the latest being 20261223-W52.bench-expand-strata-ancient-zoumalou-oraec.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "rank": 32,
@@ -5068,7 +5114,19 @@
         "region": "Africa",
         "tier1_ref": null,
         "strata": [],
-        "lead": "Open: Igbo archival pamphlets / British Library EAP / Internet Archive"
+        "lead": "Open: Igbo archival pamphlets / British Library EAP / Internet Archive",
+        "tries": [
+          {
+            "date": "2026-12-17",
+            "reason": "2 earlier search notes in dead-ends.jsonl name Igbo without a usable source, the latest being 20261217-W52.bench-expand-strata-africa-source-sweep.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-23",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Igbo without a usable source, the latest being 20261223-W52.bench-expand-strata-africa-igbo-oba-ila.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "rank": 33,
@@ -5132,7 +5190,19 @@
         "region": "Central Asia",
         "tier1_ref": null,
         "strata": [],
-        "lead": "Open: Chagatai/early Uzbek printed books / Soviet-era Uzbek Cyrillic Wikisource"
+        "lead": "Open: Chagatai/early Uzbek printed books / Soviet-era Uzbek Cyrillic Wikisource",
+        "tries": [
+          {
+            "date": "2026-12-22",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Uzbek without a usable source, the latest being 20261222-W52.bench-expand-strata-asia-mena-uzbek-legal-gazettes.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-23",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Uzbek without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-reference-provenance.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "rank": 39,
@@ -5142,7 +5212,19 @@
         "region": "Central & South Asia",
         "tier1_ref": null,
         "strata": [],
-        "lead": "Open: Internet Archive / Library of Congress Pashto monographs"
+        "lead": "Open: Internet Archive / Library of Congress Pashto monographs",
+        "tries": [
+          {
+            "date": "2026-12-22",
+            "reason": "4 earlier search notes in dead-ends.jsonl name Pashto without a usable source, the latest being 20261222-W52.bench-expand-strata-asia-mena-prov24-prep.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-23",
+            "reason": "5 earlier search notes in dead-ends.jsonl name Pashto without a usable source, the latest being W52.bench-expand-clickthroughs/SHOPPING_LIST.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "rank": 40,
@@ -5426,7 +5508,19 @@
         "region": "Central Asia",
         "strata": [],
         "lead": "Open: Kyrgyz historical imprints / Internet Archive",
-        "priority": false
+        "priority": false,
+        "tries": [
+          {
+            "date": "2026-12-22",
+            "reason": "2 earlier search notes in dead-ends.jsonl name Kyrgyz without a usable source, the latest being 20261222-W52.bench-expand-strata-asia-mena-dzongkha-editions.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-23",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Kyrgyz without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-pashto-pair-audit.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "tg",
@@ -5441,6 +5535,18 @@
         "priority": false,
         "handed_off": [
           "tg-ayni-intellectual-revolution"
+        ],
+        "tries": [
+          {
+            "date": "2026-12-23",
+            "reason": "2 earlier search notes in dead-ends.jsonl name Tajik without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-cyrillic-press.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-23",
+            "reason": "2 earlier search notes in dead-ends.jsonl name Tajik without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-open-slot-dataset-sweep.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
         ]
       },
       {
@@ -5453,7 +5559,14 @@
         "region": "Central Asia",
         "strata": [],
         "lead": "Open: Historical Turkmen imprints",
-        "priority": false
+        "priority": false,
+        "tries": [
+          {
+            "date": "2026-12-23",
+            "reason": "2 earlier search notes in dead-ends.jsonl name Turkmen without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-open-slot-dataset-sweep.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "az",
@@ -5465,7 +5578,19 @@
         "region": "Western Asia",
         "strata": [],
         "lead": "Open: Azerbaijani Wikisource / Internet Archive",
-        "priority": false
+        "priority": false,
+        "tries": [
+          {
+            "date": "2026-12-22",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Azerbaijani without a usable source, the latest being 20261222-W52.bench-expand-strata-asia-mena-prov24-prep.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-23",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Azerbaijani without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-pashto-pair-audit.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "mn",
@@ -5477,7 +5602,19 @@
         "region": "East & Central Asia",
         "strata": [],
         "lead": "Open: Traditional Mongolian script MSS / Cyrillic Mongolian print",
-        "priority": true
+        "priority": true,
+        "tries": [
+          {
+            "date": "2026-12-23",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Mongolian without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-cyrillic-press.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-23",
+            "reason": "4 earlier search notes in dead-ends.jsonl name Mongolian without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-reference-provenance.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "lo",
@@ -5489,7 +5626,14 @@
         "region": "Southeast Asia",
         "strata": [],
         "lead": "Open: Digital Library of Lao Manuscripts (DLLM)",
-        "priority": true
+        "priority": true,
+        "tries": [
+          {
+            "date": "2026-12-23",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Lao without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-open-slot-dataset-sweep.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "km",
@@ -5531,7 +5675,14 @@
         "region": "South Asia",
         "strata": [],
         "lead": "Open: BDRC / Bhutan cultural archive",
-        "priority": false
+        "priority": false,
+        "tries": [
+          {
+            "date": "2026-12-23",
+            "reason": "2 earlier search notes in dead-ends.jsonl name Dzongkha without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-open-slot-dataset-sweep.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "dv",
@@ -5543,7 +5694,14 @@
         "region": "South Asia",
         "strata": [],
         "lead": "Open: Maldives historical Thaana documents",
-        "priority": false
+        "priority": false,
+        "tries": [
+          {
+            "date": "2026-12-23",
+            "reason": "2 earlier search notes in dead-ends.jsonl name Dhivehi without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-apsny-thaana.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "so",
@@ -5555,7 +5713,19 @@
         "region": "Africa",
         "strata": [],
         "lead": "Open: Somali 1970s literacy/printed texts",
-        "priority": false
+        "priority": false,
+        "tries": [
+          {
+            "date": "2026-12-17",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Somali without a usable source, the latest being 20261217-W52.bench-expand-strata-africa-source-sweep.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-23",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Somali without a usable source, the latest being 20261223-W52.bench-expand-strata-africa-indian-ocean-setswana.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "rw",
@@ -5568,7 +5738,14 @@
         "region": "Africa",
         "strata": [],
         "lead": "Open: Historical colonial-era Rwanda/Burundi imprints",
-        "priority": false
+        "priority": false,
+        "tries": [
+          {
+            "date": "2026-12-23",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Kinyarwanda without a usable source, the latest being 20261223-W52.bench-expand-strata-africa-polis-hald.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "ti",
@@ -5580,7 +5757,19 @@
         "region": "Africa",
         "strata": [],
         "lead": "Open: Eritrean/Ethiopian historical Tigrinya print",
-        "priority": false
+        "priority": false,
+        "tries": [
+          {
+            "date": "2026-12-17",
+            "reason": "2 earlier search notes in dead-ends.jsonl name Tigrinya without a usable source, the latest being 20261217-W52.bench-expand-strata-africa-nakala-fha-betamas-sweep.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-23",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Tigrinya without a usable source, the latest being 20261223-W52.bench-expand-strata-africa-tigrinya-lozi-editions.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "st-tn-zu",
@@ -5651,7 +5840,19 @@
         "region": "North America",
         "strata": [],
         "lead": "Open: Digital Library of the Caribbean (dLOC)",
-        "priority": false
+        "priority": false,
+        "tries": [
+          {
+            "date": "2026-12-23",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Haitian Creole without a usable source, the latest being 20261223-W52.bench-expand-strata-americas-oceania-creole-sranan-screen.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-23",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Haitian Creole without a usable source, the latest being 20261223-W52.bench-expand-strata-americas-oceania-kwakwala-creole-screen.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "gn",
@@ -5663,7 +5864,14 @@
         "region": "South America",
         "strata": [],
         "lead": "Clickthrough: l23-langas-guarani.json",
-        "priority": false
+        "priority": false,
+        "tries": [
+          {
+            "date": "2026-12-23",
+            "reason": "2 earlier search notes in dead-ends.jsonl name Guaraní without a usable source, the latest being 20261223-W52.bench-expand-strata-americas-oceania-zeeje-boundaries.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "qu",
@@ -5676,7 +5884,14 @@
         "region": "South America",
         "strata": [],
         "lead": "Open: Colonial Andean bilingual prints / Internet Archive",
-        "priority": false
+        "priority": false,
+        "tries": [
+          {
+            "date": "2026-12-17",
+            "reason": "3 earlier search notes in dead-ends.jsonl name Quechua without a usable source, the latest being 20261217-W52.bench-expand-strata-americas-oceania-l23-cedohs-langas-audit.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       },
       {
         "id": "sm-to-fj",
@@ -5690,7 +5905,19 @@
         "region": "Oceania",
         "strata": [],
         "lead": "Open: NZETC / Trove Pacific imprints",
-        "priority": false
+        "priority": false,
+        "tries": [
+          {
+            "date": "2026-12-17",
+            "reason": "2 earlier search notes in dead-ends.jsonl name Samoan without a usable source, the latest being 20261217-W52.bench-expand-revisit-tier2-leads.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-23",
+            "reason": "2 earlier search notes in dead-ends.jsonl name Samoan without a usable source, the latest being 20261223-W52.bench-expand-strata-oceania-pacific-l124-kaytetye.md.",
+            "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ]
       }
     ]
   },
@@ -8373,5 +8600,6 @@
       "slot_id": "ja-type-20c-mimeo-horiz"
     }
   },
-  "updated_date": "2026-12-23"
+  "updated_date": "2026-12-23",
+  "retired_gaps": []
 }

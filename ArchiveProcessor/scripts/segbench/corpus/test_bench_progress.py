@@ -124,35 +124,72 @@ class BenchProgressUnitTests(unittest.TestCase):
             self.assertTrue(nxt["rolled_over"])
             self.assertEqual(nxt["subgroup"], "top_40")
 
-    def test_set_aside_slot_is_skipped_but_stays_a_gap(self) -> None:
+    def test_every_gap_gets_one_try_before_any_gets_a_second(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             plan_path, bench = self._make_fixture(pathlib.Path(td))
             data = json.loads(plan_path.read_text(encoding="utf-8"))
-            slots = data["tier1"]["languages"][1]["slots"]
-            slots[1]["set_aside"] = {"date": "2026-12-23", "reason": "no source", "reopen": "scans appear"}
-            slots.append({"slot_id": "ur-3", "title": "Litho", "modality": "type", "script": "Aran", "period": "1880", "strata": []})
+            english, urdu = data["tier1"]["languages"]
+            english["slots"].append({"slot_id": "en-3", "title": "Core", "modality": "type", "script": "Latn", "period": "1900", "strata": []})
+            tier2 = [e for k in ("top_40_languages", "un_national_languages") for e in data["tier2"][k]]
             plan_path.write_text(json.dumps(data), encoding="utf-8")
 
-            state = bp.build_state(plan_path, bench)
-            self.assertEqual(bp.pick_next(state, "tier1")["slot_id"], "ur-3")
-            urdu = state["tier1"]["languages"][1]
-            self.assertEqual(urdu["slots"][1]["status"], "open")
-            self.assertEqual((urdu["open_slots"], urdu["covered_slots"], urdu["complete"]), (2, 1, False))
-            self.assertIn("set aside 2026-12-23: no source", bp.format_language(state, "ur"))
+            def pick(tier: str = "tier1") -> str:
+                nxt = bp.pick_next(bp.build_state(plan_path, bench), tier)
+                return nxt.get("slot_id") or nxt.get("language_id") or nxt["selected_tier"]
 
-            # Only set-aside slots left: the selector rolls over, the language stays incomplete.
-            slots.pop()
-            plan_path.write_text(json.dumps(data), encoding="utf-8")
+            def fail(gap: str) -> int:
+                return bp.record_try(plan_path, gap, "looked", "scans appear", "2026-12-24")
+
+            order = []
+            while pick() != "3":
+                order.append(pick())
+                fail(order[-1] if order[-1] in ("en-3", "ur-2") else f"tier2:{order[-1]}")
+            once = order[:len(order) // 3]
+            self.assertEqual(once[:2], ["en-3", "ur-2"])  # core, secondary, then Tier 2
+            self.assertGreater(len(once), 2)
+            self.assertEqual((order, len(set(once))), (once * 3, len(once)))
+            self.assertLessEqual(len(once) - 2, len(tier2))
+
             state = bp.build_state(plan_path, bench)
-            nxt = bp.pick_next(state, "tier1")
-            self.assertEqual((nxt["selected_tier"], nxt["rolled_over"]), ("2", True))
-            self.assertFalse(state["tier1"]["languages"][1]["complete"])
-            self.assertEqual(state["tier1"]["summary"]["1.b"]["complete"], 0)
+            self.assertEqual(set(bp.tried_out(state)[:2]), {"en-3", "ur-2"})
+            self.assertEqual((pick("tier2"), state["tier1"]["summary"]["1.b"]["complete"]), ("3", 0))  # still open gaps
+            self.assertIn("try 3, 2026-12-24: looked", bp.format_language(state, "ur"))
             self.assertTrue(bp.audit_plan(plan_path, bench)["ok"])
 
-            del slots[1]["set_aside"]["reopen"]
+            # A source found later brings a gap back whatever its count.
+            data = json.loads(plan_path.read_text(encoding="utf-8"))
+            data["tier1"]["languages"][1]["slots"][1]["known_source"] = {"date": "2026-12-24", "url": "https://example.org", "evidence": "x"}
             plan_path.write_text(json.dumps(data), encoding="utf-8")
-            self.assertIn("ur-2", " ".join(bp.audit_plan(plan_path, bench)["errors"]))
+            self.assertEqual(pick(), "ur-2")
+            with self.assertRaises(SystemExit):
+                fail("no-such-gap")
+            with self.assertRaises(SystemExit):
+                bp.record_try(plan_path, "ur-2", "looked", " ", "2026-12-24")
+
+    def test_audit_checks_tries_and_the_retired_record(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            plan_path, bench = self._make_fixture(pathlib.Path(td))
+            data = json.loads(plan_path.read_text(encoding="utf-8"))
+            slot = data["tier1"]["languages"][1]["slots"][1]
+            note = {"date": "2026-12-23", "reason": "no source", "reopen": "scans appear"}
+
+            def audit() -> dict:
+                plan_path.write_text(json.dumps(data), encoding="utf-8")
+                return bp.audit_plan(plan_path, bench)
+
+            slot["set_aside"] = note  # a session working from the old rule: one try, and a warning
+            res = audit()
+            self.assertTrue(res["ok"] and any("ur-2" in w for w in res["warnings"]))
+            self.assertEqual(len(bp.build_state(plan_path, bench)["tier1"]["languages"][1]["slots"][1]["tries"]), 1)
+            del slot["set_aside"]
+            slot["tries"] = [{**note, "reopen": ""}]
+            self.assertIn("ur-2", " ".join(audit()["errors"]))
+            slot["tries"] = [note]
+            gone = {"id": "ur-9", "title": "Old", "date": "2027-01-05", "reason": "no scans", "tries": [note] * 3, "replaced_by": "ur-2"}
+            data["retired_gaps"] = [gone]
+            self.assertTrue(audit()["ok"])
+            data["retired_gaps"] = [{**gone, "id": "ur-2"}, {k: v for k, v in gone.items() if k != "tries"}]
+            self.assertEqual(len(audit()["errors"]), 2)
 
     def test_known_source_orders_slots_within_a_subtier_only(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -183,9 +220,10 @@ class BenchProgressUnitTests(unittest.TestCase):
             self.assertEqual(nxt["known_source"], known)
             self.assertIn("https://example.org/a", bp.format_language(bp.build_state(plan_path, bench), "la"))
 
-            # Setting it aside or covering it moves on to the next one.
+            # A failed try (with its note deleted) or covering it moves on to the next one.
             latin = data["tier1"]["languages"][1]["slots"]
-            latin[1]["set_aside"] = {"date": "2026-12-23", "reason": "no", "reopen": "yes"}
+            del latin[1]["known_source"]
+            latin[1]["tries"] = [{"date": "2026-12-23", "reason": "no", "reopen": "yes"}]
             self.assertEqual(pick()["slot_id"], "la-3")
             latin[2]["strata"] = ["E1"]
             self.assertEqual(pick()["slot_id"], "en-3")

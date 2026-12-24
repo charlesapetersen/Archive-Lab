@@ -10,17 +10,21 @@ Reads:
 CLI flags:
   --summary                    Print concise scorecard across Tier 1/2/3.
   --language <id-or-name>      Show full per-language fill plan and live scores.
-  --next tier1|tier2|tier3     Pick next open work item (rollover: 1.a -> 1.b -> 2 -> 3).
+  --next tier1|tier2|tier3     Pick the open gap with the fewest tries; ties go 1.a -> 1.b -> 2, then 3.
+  --record-try GAP --reason R --reopen C
+                               Log one failed search for a gap (a slot id, or tier2:<language id>).
   --next-cloud-eow claude|codex
                                Prioritize unscored strata for EOW sweep
                                (weak-Gemini strata first, then Tier 1 gaps).
   --audit                      Check plan vs. live manifests for drift; exit 1 on errors.
   --json                       Emit structured JSON for hooks.py / ArchiveOCRBench.
 
-A Tier 1 slot may carry `set_aside: {date, reason, reopen}` once screened without a usable
-source: --next passes over it, and it still counts as an open gap.
-An open slot may carry `known_source: {date, url, evidence}`: --next offers such slots before the
-other slots of the same subtier. It never moves a 1.b slot ahead of a 1.a slot.
+A slot or Tier 2 language may carry `tries: [{date, reason, reopen}, ...]`, one per session that searched
+for it and found no usable source. Every gap gets one try before any gets a second, so the easy ones fill
+first. At `policy.max_tries` a gap is no longer offered and is listed for retirement; it still counts as open.
+A gap may carry `known_source: {date, url, evidence}`: it is then offered as if untried, before the other
+gaps of the same subtier. It never moves a 1.b slot ahead of an untried 1.a slot.
+`retired_gaps` records gaps replaced by others: {id, title, date, reason, tries, replaced_by}.
 A slot or Tier 2 language may carry `handed_off: ["<click-through lead id>", ...]` when a likely source
 needs a person. It is held, so --next passes over it, until none of those leads is still in hand
 (see lead_in_hand). It is never counted as covered while held.
@@ -184,6 +188,11 @@ def current_hold(entry: dict[str, Any], clickthroughs_dir: pathlib.Path) -> dict
     return {lead_id: status for lead_id, status in found.items() if status}
 
 
+def tries_of(entry: dict[str, Any]) -> list[dict[str, Any]]:
+    """Failed searches. A `set_aside` note from before the try count is one of them."""
+    return [*(entry.get("tries") or []), *([entry["set_aside"]] if entry.get("set_aside") else [])]
+
+
 def build_state(
     plan_path: pathlib.Path = DEFAULT_PLAN,
     bench_dir: pathlib.Path = DEFAULT_BENCH_DIR,
@@ -231,11 +240,11 @@ def build_state(
                 open_slots += 1
             saturated = bool(best_g_values) and max(best_g_values) >= sat_thr
             hard_flag = bool(best_g_values) and min(best_g_values) < hard_thr
-            set_aside = sl.get("set_aside") if status == "open" else None
+            tries = tries_of(sl) if status == "open" else []
             held = current_hold(sl, clickthroughs_dir) if status == "open" else {}
             slots_out.append({
                 **({"held": held} if held else {}),
-                **({"set_aside": set_aside} if set_aside else {}),
+                **({"tries": tries} if tries else {}),
                 **({"known_source": sl["known_source"]} if status == "open" and sl.get("known_source") else {}),
                 "slot_id": sl["slot_id"],
                 "title": sl["title"],
@@ -357,22 +366,15 @@ def build_state(
     }
 
 
-def pick_next(state: dict[str, Any], requested_tier: str) -> dict[str, Any]:
-    """Select next open actionable work item with rollover: 1.a -> 1.b -> 2 -> 3."""
-    if requested_tier == "tier1":
-        for subtier in ("1.a", "1.b"):
-            selectable = [
-                (lang, sl)
-                for lang in state["tier1"]["languages"]
-                if lang["tier"] == subtier
-                for sl in lang["slots"]
-                if sl["status"] == "open" and not sl.get("set_aside") and not sl.get("held")
-            ]
-            if not selectable:
-                continue
-            # min() keeps plan order among equals.
-            lang, sl = min(selectable, key=lambda pair: not pair[1].get("known_source"))
-            return {
+def searchable_gaps(state: dict[str, Any], requested_tier: str) -> list[tuple[int, dict[str, Any]]]:
+    """(tries, item) for each open gap nobody is holding, in plan order: 1.a, 1.b, then Tier 2."""
+    out = []
+    for subtier in ("1.a", "1.b") if requested_tier == "tier1" else ():
+        rows = [(lang, sl) for lang in state["tier1"]["languages"] if lang["tier"] == subtier
+                for sl in lang["slots"] if sl["status"] == "open" and not sl.get("held")]
+        rows.sort(key=lambda pair: not pair[1].get("known_source"))
+        for lang, sl in rows:
+            out.append((sl, {
                 "requested_tier": requested_tier,
                 "selected_tier": subtier,
                 "rolled_over": subtier != "1.a",
@@ -383,49 +385,48 @@ def pick_next(state: dict[str, Any], requested_tier: str) -> dict[str, Any]:
                 "modality": sl["modality"],
                 "script": sl["script"],
                 "lead": sl["lead"],
-                **({"known_source": sl["known_source"]} if sl.get("known_source") else {}),
-            }
-        # No selectable slot left in 1.a or 1.b -> roll over to tier2, then tier3
-        res = pick_next(state, "tier2")
-        res["requested_tier"] = requested_tier
-        res["rolled_over"] = True
-        return res
+            }))
+    top = [e for e in state["tier2"]["top_40_languages"] if not e["covered"] and not e.get("held")]
+    un = [u for u in state["tier2"]["un_national_languages"] if not u["covered"] and not u.get("held")]
+    un.sort(key=lambda u: (0 if u.get("priority") else 1, u["id"]))
+    for e in sorted([*top, *un], key=lambda e: not e.get("known_source")):
+        out.append((e, {
+            "requested_tier": requested_tier,
+            "selected_tier": "2",
+            "subgroup": "top_40" if "rank" in e else "un_national",
+            "rolled_over": requested_tier != "tier2",
+            "language_id": e["id"],
+            "language_name": e["name"],
+            **({"rank": e["rank"]} if "rank" in e else {"polities": e.get("polities", [])}),
+            "script": e["script"],
+            "region": e["region"],
+            "lead": e.get("lead", ""),
+        }))
+    for entry, item in out:
+        if entry.get("known_source"):
+            item["known_source"] = entry["known_source"]
+        if entry.get("tries"):
+            item["earlier_tries"] = entry["tries"]
+    return [(0 if entry.get("known_source") else len(entry.get("tries") or []), item) for entry, item in out]
 
-    if requested_tier == "tier2":
-        for entry in state["tier2"]["top_40_languages"]:
-            if not entry["covered"] and not entry.get("held"):
-                return {
-                    "requested_tier": requested_tier,
-                    "selected_tier": "2",
-                    "subgroup": "top_40",
-                    "rolled_over": False,
-                    "language_id": entry["id"],
-                    "language_name": entry["name"],
-                    "rank": entry["rank"],
-                    "script": entry["script"],
-                    "region": entry["region"],
-                    "lead": entry.get("lead", ""),
-                }
-        un_open = [u for u in state["tier2"]["un_national_languages"] if not u["covered"] and not u.get("held")]
-        un_open.sort(key=lambda u: (0 if u.get("priority") else 1, u["id"]))
-        if un_open:
-            u = un_open[0]
-            return {
-                "requested_tier": requested_tier,
-                "selected_tier": "2",
-                "subgroup": "un_national",
-                "rolled_over": False,
-                "language_id": u["id"],
-                "language_name": u["name"],
-                "polities": u.get("polities", []),
-                "script": u["script"],
-                "region": u["region"],
-                "lead": u.get("lead", ""),
-            }
-        res = pick_next(state, "tier3")
-        res["requested_tier"] = requested_tier
-        res["rolled_over"] = True
-        return res
+
+def max_tries(state: dict[str, Any]) -> int:
+    return int(state.get("policy", {}).get("max_tries", 3))
+
+
+def tried_out(state: dict[str, Any]) -> list[str]:
+    """Gaps that have had every try and wait for the owner to retire or replace them."""
+    return [item.get("slot_id") or f"tier2:{item['language_id']}"
+            for n, item in searchable_gaps(state, "tier1") if n >= max_tries(state)]
+
+
+def pick_next(state: dict[str, Any], requested_tier: str) -> dict[str, Any]:
+    """The open gap with the fewest failed tries; ties go 1.a -> 1.b -> 2. Tier 3 when none is left to try."""
+    if requested_tier in ("tier1", "tier2"):
+        gaps = [(n, item) for n, item in searchable_gaps(state, requested_tier) if n < max_tries(state)]
+        if gaps:
+            return min(gaps, key=lambda pair: pair[0])[1]  # min() keeps the order above among equals
+        return {**pick_next(state, "tier3"), "requested_tier": requested_tier, "rolled_over": True}
 
     # tier3
     region_counts = collections.Counter(x["region"] for x in state["tier3"]["strata"])
@@ -509,7 +510,22 @@ def audit_plan(
 
     holders = [(sl["slot_id"], sl) for lang in plan["tier1"]["languages"] for sl in lang["slots"]]
     holders += [(f"tier2:{e['id']}", e) for key in ("top_40_languages", "un_national_languages") for e in plan["tier2"][key]]
+    def filled(note: Any, *keys: str) -> bool:
+        return isinstance(note, dict) and all(str(note.get(k) or "").strip() for k in keys)
+
+    active = {name for name, _ in holders}
+    for i, gone in enumerate(plan.get("retired_gaps", [])):
+        if not filled(gone, "id", "title", "date", "reason", "replaced_by") or not isinstance(gone.get("tries"), list):
+            errors.append(f"retired_gaps[{i}] needs id, title, date, reason, replaced_by and its tries")
+        elif gone["id"] in active:
+            errors.append(f"{gone['id']} is both retired and in the plan")
     for name, entry in holders:
+        if not isinstance(entry.get("tries", []), list) or not all(filled(t, "date", "reason", "reopen") for t in tries_of(entry)):
+            errors.append(f"{name} tries needs a list of entries, each with date, reason and reopen")
+        if "set_aside" in entry:
+            warnings.append(f"{name} still uses set_aside, which counts as one try; record it with --record-try instead")
+        if "known_source" in entry and not filled(entry["known_source"], "date", "url", "evidence"):
+            errors.append(f"{name} known_source needs date, url and evidence")
         if "handed_off" not in entry:
             continue
         ids = entry["handed_off"]
@@ -527,14 +543,6 @@ def audit_plan(
             errors.append(f"Duplicate Tier 1 language id: {lid}")
         seen_ids.add(lid)
         for sl in lang["slots"]:
-            if "set_aside" in sl:
-                note = sl["set_aside"]
-                if not (isinstance(note, dict) and all(str(note.get(k) or "").strip() for k in ("date", "reason", "reopen"))):
-                    errors.append(f"Slot {sl['slot_id']} set_aside needs date, reason and reopen")
-            if "known_source" in sl:
-                note = sl["known_source"]
-                if not (isinstance(note, dict) and all(str(note.get(k) or "").strip() for k in ("date", "url", "evidence"))):
-                    errors.append(f"Slot {sl['slot_id']} known_source needs date, url and evidence")
             for st in sl.get("strata", []):
                 if st not in live:
                     warnings.append(f"Slot {sl['slot_id']} references non-live stratum {st}")
@@ -581,6 +589,20 @@ def format_summary(state: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def record_try(plan_path: pathlib.Path, gap: str, reason: str, reopen: str, today: str) -> int:
+    """Append one failed search to a gap in the plan and return its try count."""
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    entries = {sl["slot_id"]: sl for lang in plan["tier1"]["languages"] for sl in lang["slots"]}
+    entries.update({f"tier2:{e['id']}": e for key in ("top_40_languages", "un_national_languages") for e in plan["tier2"][key]})
+    if gap not in entries:
+        raise SystemExit(f"No gap {gap!r}: give a Tier 1 slot id or tier2:<language id>.")
+    if not reason.strip() or not reopen.strip():
+        raise SystemExit("--record-try needs --reason (what was searched) and --reopen (what would settle it).")
+    entries[gap].setdefault("tries", []).append({"date": today, "reason": reason.strip(), "reopen": reopen.strip()})
+    plan_path.write_text(json.dumps(plan, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return len(tries_of(entries[gap]))
+
+
 def format_language(state: dict[str, Any], query: str) -> str:
     q = query.strip().lower()
     matches = [l for l in state["tier1"]["languages"] if l["id"].lower() == q or q in l["name"].lower()]
@@ -610,10 +632,9 @@ def format_language(state: dict[str, Any], query: str) -> str:
             lines.append(f"                evidence: {known.get('evidence')}")
         for lead_id, lead_status in (sl.get("held") or {}).items():
             lines.append(f"                temporarily filled: click-through lead {lead_id} is {lead_status}")
-        note = sl.get("set_aside")
-        if note:
-            lines.append(f"                set aside {note.get('date')}: {note.get('reason')}")
-            lines.append(f"                reopens: {note.get('reopen')}")
+        for n, note in enumerate(sl.get("tries") or [], 1):
+            lines.append(f"                try {n}, {note.get('date')}: {note.get('reason')}")
+            lines.append(f"                would settle it: {note.get('reopen')}")
     return "\n".join(lines)
 
 
@@ -960,6 +981,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--summary", action="store_true")
     parser.add_argument("--language", type=str)
     parser.add_argument("--next", dest="next_tier", choices=["tier1", "tier2", "tier3"])
+    parser.add_argument("--record-try", metavar="GAP")
+    parser.add_argument("--reason", default="")
+    parser.add_argument("--reopen", default="")
     parser.add_argument("--next-cloud-eow", choices=["claude", "codex"])
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--audit", action="store_true")
@@ -978,6 +1002,11 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  WARN: {w}")
         return 0 if res["ok"] else 1
 
+    if args.record_try:
+        count = record_try(args.plan, args.record_try, args.reason, args.reopen, datetime.date.today().isoformat())
+        print(f"{args.record_try}: {count} failed {'try' if count == 1 else 'tries'} recorded")
+        return 0
+
     state = build_state(args.plan, args.bench_dir, args.clickthroughs_dir)
 
     if args.next_tier:
@@ -989,6 +1018,7 @@ def main(argv: list[str] | None = None) -> int:
         requested = load_requested_leads(args.clickthroughs_dir)
         if args.json:
             payload = dict(nxt)
+            payload["tried_out"] = tried_out(state)
             payload["requested_leads"] = requested
             payload["ready_downloaded_leads"] = ready_leads
             if hints is not None:
@@ -1002,6 +1032,9 @@ def main(argv: list[str] | None = None) -> int:
                 print(format_requested_leads(requested))
                 print()
             print(json.dumps(nxt, indent=2, ensure_ascii=False))
+            waiting = tried_out(state)
+            if waiting:
+                print(f"\n{len(waiting)} gaps have had {max_tries(state)} tries and wait for the owner to retire or replace: {', '.join(waiting)}")
             print("\nTo search one archive for many gaps at once: source_harvest.py --portals, then --batch <archive> --take")
             if hints is not None:
                 print()

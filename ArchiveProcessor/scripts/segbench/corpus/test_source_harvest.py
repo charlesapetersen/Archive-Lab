@@ -122,6 +122,31 @@ class SourceHarvestTests(unittest.TestCase):
         rows, token = sh.paradisec_rows(xml)
         self.assertEqual(([r["title"] for r in rows], rows[0]["languages"], rows[0]["years"], token), (["AB2"], ["other:knx"], [1951, 1951], "next:2"))
 
+    def test_datacite_joins_versions_and_drops_modern_data(self) -> None:
+        def doi(name: str, title: str, about: str = "", **extra: object) -> dict:
+            return {"id": name, "attributes": {"titles": [{"title": title}], "descriptions": [{"description": about}], **extra}}
+        old = "Page XML ground truth for handwritten Ukrainian documents of the 19th century from a historical archive"
+        rows = [sh.datacite_row(doi(name, "Ukrainian HTR", old)) for name in ("10.6084/m9.figshare.34855710", "10.6084/m9.figshare.34855710.v2")]
+        self.assertEqual({r["id"] for r in rows}, {"datacite:10.6084/m9.figshare.34855710"})
+        self.assertEqual((rows[0]["languages"], rows[0]["years"], rows[0]["keys"][1]), (["uk"], [1800, 1899], "34855710"))
+        ids = [sh.datacite_row(doi(name, "Letters", old))["id"][9:] for name in
+               ("10.17632/abcdef1234.2", "10.7910/DVN/PNTOAF/QWERTY", "10.18738/t8/o01jh8", "10.25500/edata.bham.00001273")]
+        self.assertEqual(ids, ["10.17632/abcdef1234", "10.7910/dvn/pntoaf", "10.18738/t8/o01jh8", "10.25500/edata.bham.00001273"])
+        self.assertIsNone(sh.datacite_row(doi("10.1/x", "Ground truth for drone images of Chinese crops")))
+        self.assertIsNone(sh.datacite_row(doi("10.1/y", "", "")))
+        self.assertIsNone(sh.datacite_row(doi("10.5281/zenodo.12", "Letters", old)))
+        self.assertIsNone(sh.datacite_row(doi("10.1/z", "Supplementary data of the manuscript on ancient genes", "RNA transcription")))
+
+    def test_kaggle_keeps_old_material_and_drops_character_sets(self) -> None:
+        def data(title: str, subtitle: str = "", **extra: object) -> dict:
+            return {"ref": "someone/set-1", "title": title, "subtitle": subtitle, "url": "https://k.example/1", "totalBytes": 2_000_000, **extra}
+        row = sh.kaggle_row(data("NomNaOCR", "Old Vietnamese handwritten historical documents"))
+        self.assertEqual((row["languages"], row["modality"], row["size_mb"]), (["vi"], "handwriting", 2))
+        for title, subtitle in (("Kuzushiji-MNIST", "Japanese handwritten"), ("Handwritten Bangla characters", ""), ("Advertising Sales", "Newspaper spend"),
+                                ("Georgian words OCR", "Synthetic dataset"), ("Handwritten Urdu lines", "OCR data")):
+            self.assertIsNone(sh.kaggle_row(data(title, subtitle)), title)
+        self.assertIsNone(sh.kaggle_row(data("Urdu manuscript", isPrivate=True)))
+
     def test_reserved_sources_are_dropped_and_a_broken_denylist_stops_the_harvest(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             private = pathlib.Path(td)

@@ -113,7 +113,7 @@ The 10-page floor (owner, 2026-12-23) reopened candidates previously screened at
 
 ---
 
-## 0. Already-Logged-In Owner Portals (Zero-Friction Multi-Stratum Mining)
+## 0. Owner Login Portals (Multi-Stratum Mining)
 
 The owner already has active accounts / sessions at these repositories. Future workers should mine these first before opening new paywalled hunts:
 

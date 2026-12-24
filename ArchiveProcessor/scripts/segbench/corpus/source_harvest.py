@@ -347,6 +347,77 @@ def harvest_heidata(client: Client) -> Iterable[dict[str, Any]]:
                                  keys=[d["global_id"].split("/")[-1]])
 
 
+# "Transcription" and "manuscript" are also the words of biology papers and their supplements.
+LAB_RE = re.compile(r"western blot|\bRNA\b|\bgenes?\b|\bcells?\b|polymerase|transcription factor|transcriptom|supplementa|replication (?:data|package|code)|source code|simulation", re.I)
+DOI_VERSION = re.compile(r"\.v\d+$|(?<=^10\.17632/.{10})\.\d+$")  # Figshare .v2; Mendeley .2
+
+
+def datacite_row(d: dict[str, Any]) -> dict[str, Any] | None:
+    """One DataCite record, or None when it is not old material with a human text. Versions share one id."""
+    a = d["attributes"]
+    title = plain(next((t.get("title") or "" for t in a.get("titles") or []), ""))
+    subjects = " ".join(x.get("subject") or "" for x in a.get("subjects") or [])
+    text = f"{title}. {plain(' '.join(x.get('description') or '' for x in a.get('descriptions') or []))} {subjects}"
+    if not wanted(text) or LAB_RE.search(title + text[:600]) or not HISTORIC_RE.search(text) or not (HAND_RE.search(text) or TYPE_RE.search(text)):
+        return None
+    doi = d["id"].lower()
+    if doi.startswith("10.5281/zenodo."):  # communities there can name another publisher
+        return None
+    if doi.startswith("10.7910/dvn/"):  # Dataverse also registers each file, below its dataset
+        doi = "/".join(doi.split("/")[:3])
+    doi = DOI_VERSION.sub("", doi)
+    number = doi.rsplit("figshare.", 1)[-1]
+    rights = next((r.get("rightsIdentifier") or r.get("rights") for r in a.get("rightsList") or []), None)
+    return record("datacite", doi, title, f"https://doi.org/{doi}", text,
+                  languages=sorted(set(languages_in(text)) | set(languages_from_codes([a.get("language") or ""]))),
+                  keys=[doi] + ([number] if number.isdigit() else []), licence=rights)
+
+
+def harvest_datacite(client: Client) -> Iterable[dict[str, Any]]:
+    """Dataset records from every DOI repository except the ones searched directly. The words must be in the
+    title: the same search over descriptions returns eleven thousand records, nearly all of them biology."""
+    text = 'HTR OR OCR OR transcription OR transcriptions OR transcribed OR "ground truth" OR "handwritten text"'
+    old = "manuscript OR manuscripts OR handwritten OR handwriting OR historical OR newspaper OR newspapers OR archival OR medieval"
+    queries = [f"titles.title:({text}) AND (titles.title:({old}) OR descriptions.description:({old}))",
+               f"titles.title:(manuscript OR manuscripts OR handwritten OR handwriting OR newspaper OR newspapers) AND descriptions.description:({text})"]
+    for query in queries:
+        for page in range(1, 11):
+            reply = client.json("https://api.datacite.org/dois", **{
+                "query": query + " AND types.resourceTypeGeneral:Dataset AND NOT publisher:(Zenodo OR PARADISEC OR heiDATA)",
+                "page[size]": 100, "page[number]": page, "disable-facets": "true",
+                "fields[dois]": "titles,descriptions,subjects,language,rightsList"})
+            yield from filter(None, map(datacite_row, reply["data"]))
+            if page >= (reply["meta"].get("totalPages") or 1):
+                break
+
+
+# Kaggle records are a title and a subtitle, so this looks for old text images, not for the word "transcription".
+KAGGLE_REJECT = re.compile(r"mnist|\bcharacters?\b|\bdigits?\b|\bletters? (?:data|recog|image|and)|alphabets?|glyphs?|signature|translation|sentiment|\bnews (?:articles|headlines|classif)", re.I)
+
+
+KAGGLE_OLD = re.compile(r"census|scribe|katib|calligraph|palm[ -]?lea[fv]", re.I)
+
+
+def kaggle_row(d: dict[str, Any]) -> dict[str, Any] | None:
+    slug = d["ref"].split("/")[-1].replace("-", " ").replace("_", " ")
+    text = f"{d.get('title')}. {d.get('subtitle') or ''} {plain(d.get('description') or '')} {slug}"
+    text_images = HAND_RE.search(text) or TYPE_RE.search(text) or re.search(r"\bOCR\b|\bHTR\b", text)
+    old = HISTORIC_RE.search(text) or KAGGLE_OLD.search(text) or years_in(text)  # most sets are modern forms and receipts
+    if d.get("isPrivate") or not text_images or not old or REJECT_RE.search(text) or KAGGLE_REJECT.search(text):
+        return None
+    return record("kaggle", d["ref"], d["title"], d["url"], text, languages=languages_in(text), keys=[d["ref"]],
+                  licence=d.get("licenseName"), size_mb=round((d.get("totalBytes") or 0) / 1e6))
+
+
+def harvest_kaggle(client: Client) -> Iterable[dict[str, Any]]:
+    """Public list; public files also download without an account (checked 2026-12-23)."""
+    terms = ["historical handwritten", "historical ocr", "manuscript ocr", "manuscript transcription", "palm leaf manuscript",
+             "handwritten text recognition", "old newspaper ocr", "ancient manuscript", "historical documents"]
+    terms += [f"{name} {kind}" for name in language_names() for kind in ("ocr", "handwritten", "manuscript")]
+    for term in terms:
+        yield from filter(None, map(kaggle_row, client.json("https://www.kaggle.com/api/v1/datasets/list", search=term)))
+
+
 VALIDATED_PAGES_PER_RUN = 20  # category requests of 500 pages, per edition
 
 
@@ -452,7 +523,7 @@ LOGIN = frozenset({"paradisec"})
 HARVESTERS: dict[str, tuple[float, Callable[[Client], Iterable[dict[str, Any]]]]] = {
     "zenodo": (1.5, harvest_zenodo), "htr-united": (1.0, harvest_htr_united), "huggingface": (1.0, harvest_huggingface),
     "github": (7.0, harvest_github), "heidata": (2.0, harvest_heidata), "wikisource": (0.5, harvest_wikisource),
-    "paradisec": (1.0, harvest_paradisec),
+    "paradisec": (1.0, harvest_paradisec), "datacite": (1.0, harvest_datacite), "kaggle": (0.5, harvest_kaggle),
 }
 
 
