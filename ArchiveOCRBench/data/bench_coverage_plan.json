@@ -3428,7 +3428,15 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Matenadaran / BnF / Bodleian / HMML",
-            "notes": "Classical Armenian uncial hand distinct from later Bolorgir (N61)."
+            "notes": "Classical Armenian uncial hand distinct from later Bolorgir (N61).",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "item": "W52.bench-expand-depth",
+                "result": "no_source",
+                "note": "Searched Hugging Face, GitHub, and Zenodo for 9c-12c non-scriptural Erkat'agir (uncial) Armenian MS datasets with open transcriptions. Found nomikos-project/armenian-manuscript-htr (already used in N61) and calfa-co/datalab-dulaurier (19c Orientalist cursive/Dulaurier hand, not Erkat'agir). Nothing qualified."
+              }
+            ]
           },
           {
             "slot_id": "hy-hw-notrgir-17c-19c",
@@ -3603,8 +3611,10 @@
             "format_note": "archival document",
             "script": "Tibt",
             "period": "1750–1955",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N218"
+            ],
+            "status_hint": "covered",
             "lead": "BDRC / British Library EAP / Tibetan Archives (Bonn)",
             "notes": "Rapid flowing Tibetan archival cursive, distinct from Uchen (N85) and formal Umé."
           },
@@ -3615,8 +3625,10 @@
             "format_note": "woodblock pecha",
             "script": "Tibt",
             "period": "1650–1950",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N216"
+            ],
+            "status_hint": "covered",
             "lead": "BDRC / OpenPecha / Internet Archive",
             "notes": "Carved woodblock print (ink bleed, dense stacks), distinct from handwritten N85."
           },
@@ -9651,6 +9663,18 @@
       "strata": [
         "N217"
       ]
+    },
+    "N216": {
+      "tier": "1.b",
+      "language_id": "bo",
+      "language_name": "Tibetan",
+      "slot_id": "bo-type-xylograph"
+    },
+    "N218": {
+      "tier": "1.b",
+      "language_id": "bo",
+      "language_name": "Tibetan",
+      "slot_id": "bo-hw-khyugyig-archival"
     }
   },
   "updated_date": "2026-12-24",

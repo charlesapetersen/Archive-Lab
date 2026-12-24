@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 350,
-    "tier1_strata": 270,
-    "clusters_total": 1242,
-    "pages_total": 9605,
+    "strata_total": 352,
+    "tier1_strata": 272,
+    "clusters_total": 1244,
+    "pages_total": 9670,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -80,25 +80,25 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 160,
+      "1_historical_print_complex_layout": 161,
       "2_degraded_microfilm": 9,
       "3_tables_ledgers": 3,
-      "4_historical_handwriting_cursive": 140,
+      "4_historical_handwriting_cursive": 141,
       "5_pre_modern_paleography": 378,
       "6_underrepresented_languages_scripts": 120,
       "excluded_atlas_only": 287,
       "unmapped_pending_audit": 145
     },
     "by_eligibility_clusters": {
-      "eligible": 798,
+      "eligible": 800,
       "excluded": 287,
       "pending": 157
     },
     "by_convention_flags_status": {
-      "pending_audit": 1242
+      "pending_audit": 1244
     },
     "by_difficulty_rating": {
-      "pending": 1242
+      "pending": 1244
     }
   },
   "strata": {
@@ -3156,6 +3156,15 @@
         "N215:default-jpg"
       ]
     },
+    "N216": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 40,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N216:bdrc-tibetan-ocr-benchmark-uchen-bp"
+      ]
+    },
     "N217": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -3163,6 +3172,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N217:ar-wikisource-egypt-monetary-1915"
+      ]
+    },
+    "N218": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 25,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N218:bdrc-tibetan-ocr-benchmark-gyuyig-ms"
       ]
     },
     "N22": {
@@ -31093,6 +31111,37 @@
         "Elymian|Grek"
       ]
     },
+    "N216:bdrc-tibetan-ocr-benchmark-uchen-bp": {
+      "source_cluster_id": "N216:bdrc-tibetan-ocr-benchmark-uchen-bp",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (Medieval to Early Modern (15th c.–present))."
+      },
+      "stratum": "N216",
+      "gt_tier": "Tier 1",
+      "page_count": 40,
+      "script_family": "Tibt",
+      "lang_script_family": "bod_Tibt",
+      "fineweb2_pairs": [
+        "bod_Tibt"
+      ],
+      "fineweb2_below_100m": false
+    },
     "N217:ar-wikisource-egypt-monetary-1915": {
       "source_cluster_id": "N217:ar-wikisource-egypt-monetary-1915",
       "category": "1_historical_print_complex_layout",
@@ -31121,6 +31170,37 @@
       "lang_script_family": "arb_Arab",
       "fineweb2_pairs": [
         "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N218:bdrc-tibetan-ocr-benchmark-gyuyig-ms": {
+      "source_cluster_id": "N218:bdrc-tibetan-ocr-benchmark-gyuyig-ms",
+      "category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (Early Modern to Modern (15th c.–present; 20 of 25 dated 17th–present))."
+      },
+      "stratum": "N218",
+      "gt_tier": "Tier 1",
+      "page_count": 25,
+      "script_family": "Tibt",
+      "lang_script_family": "bod_Tibt",
+      "fineweb2_pairs": [
+        "bod_Tibt"
       ],
       "fineweb2_below_100m": false
     },
