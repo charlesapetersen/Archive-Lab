@@ -1,0 +1,78 @@
+{
+  "stratum": "N224",
+  "draw_sha256": "fb91c8e3a4077c344d53501b5700a03a765e892f2e4bae3b4877dabb688f24ab",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1532,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 0,
+  "text_identifier_samples": [],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 120,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 3,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 37440,
+  "heldout_matches": [],
+  "heldout_borderline_count": 3,
+  "heldout_borderline_top": [
+    [
+      "test-00000-of-00003.parquet",
+      36,
+      "1944-04-16-p01",
+      "borderline",
+      5,
+      121,
+      0.0523
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      318,
+      "1944-04-16-p03",
+      "borderline",
+      6,
+      120,
+      0.0248
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      326,
+      "1944-04-16-p03",
+      "borderline",
+      6,
+      123,
+      0.0113
+    ]
+  ],
+  "peak_rss_mb": 272.22,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "tamil_language_records": 0
+}

@@ -3868,8 +3868,10 @@
             "format_note": "newspaper / periodical",
             "script": "Taml",
             "period": "1910–1960",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N224"
+            ],
+            "status_hint": "covered",
             "lead": "Roja Muthiah Research Library / British Library EAP / Tamil Digital Library",
             "notes": "Dense multi-column Tamil press distinct from books."
           },
@@ -9843,6 +9845,12 @@
       "script": "Latn",
       "region": "Europe",
       "country": "Faroe Islands"
+    },
+    "N224": {
+      "tier": "1.b",
+      "language_id": "ta",
+      "language_name": "Tamil",
+      "slot_id": "ta-type-20c-periodical"
     }
   },
   "updated_date": "2026-12-24",

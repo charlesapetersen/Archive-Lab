@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 358,
-    "tier1_strata": 274,
-    "clusters_total": 1250,
-    "pages_total": 9787,
+    "strata_total": 359,
+    "tier1_strata": 275,
+    "clusters_total": 1254,
+    "pages_total": 9803,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -69,6 +69,7 @@
       "Sikaiana / English|Latn",
       "Sranan Tongo|Latn",
       "Tahitian|Latn",
+      "Tamil|Taml",
       "Tikopia / English|Latn",
       "Tongan / English|Latn",
       "Tuamotuan (Paumotuan) / English|Latn",
@@ -89,18 +90,18 @@
       "5_pre_modern_paleography": 378,
       "6_underrepresented_languages_scripts": 122,
       "excluded_atlas_only": 291,
-      "unmapped_pending_audit": 145
+      "unmapped_pending_audit": 149
     },
     "by_eligibility_clusters": {
       "eligible": 802,
       "excluded": 291,
-      "pending": 157
+      "pending": 161
     },
     "by_convention_flags_status": {
-      "pending_audit": 1250
+      "pending_audit": 1254
     },
     "by_difficulty_rating": {
-      "pending": 1250
+      "pending": 1254
     }
   },
   "strata": {
@@ -3247,6 +3248,18 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N223:ta-wikisource-madras-aquarium-1921"
+      ]
+    },
+    "N224": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 16,
+      "cluster_count": 4,
+      "source_cluster_ids": [
+        "N224:index-3a-e0-ae-a4-e0-ae-bf-e0-ae-4a255e",
+        "N224:index-3a-e0-ae-a4-e0-ae-bf-e0-ae-661702",
+        "N224:index-3a-e0-ae-a4-e0-ae-bf-e0-ae-79dbac",
+        "N224:index-3a-e0-ae-a4-e0-ae-bf-e0-ae-ec01d8"
       ]
     },
     "N23": {
@@ -31509,6 +31522,134 @@
         "tam_Taml"
       ],
       "fineweb2_below_100m": false
+    },
+    "N224:index-3a-e0-ae-a4-e0-ae-bf-e0-ae-4a255e": {
+      "source_cluster_id": "N224:index-3a-e0-ae-a4-e0-ae-bf-e0-ae-4a255e",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Tamil|Taml."
+      },
+      "stratum": "N224",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Taml",
+      "lang_script_family": "tamil_Taml",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tamil|Taml"
+      ]
+    },
+    "N224:index-3a-e0-ae-a4-e0-ae-bf-e0-ae-661702": {
+      "source_cluster_id": "N224:index-3a-e0-ae-a4-e0-ae-bf-e0-ae-661702",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Tamil|Taml."
+      },
+      "stratum": "N224",
+      "gt_tier": "Tier 1",
+      "page_count": 3,
+      "script_family": "Taml",
+      "lang_script_family": "tamil_Taml",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tamil|Taml"
+      ]
+    },
+    "N224:index-3a-e0-ae-a4-e0-ae-bf-e0-ae-79dbac": {
+      "source_cluster_id": "N224:index-3a-e0-ae-a4-e0-ae-bf-e0-ae-79dbac",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Tamil|Taml."
+      },
+      "stratum": "N224",
+      "gt_tier": "Tier 1",
+      "page_count": 9,
+      "script_family": "Taml",
+      "lang_script_family": "tamil_Taml",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tamil|Taml"
+      ]
+    },
+    "N224:index-3a-e0-ae-a4-e0-ae-bf-e0-ae-ec01d8": {
+      "source_cluster_id": "N224:index-3a-e0-ae-a4-e0-ae-bf-e0-ae-ec01d8",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Tamil|Taml."
+      },
+      "stratum": "N224",
+      "gt_tier": "Tier 1",
+      "page_count": 3,
+      "script_family": "Taml",
+      "lang_script_family": "tamil_Taml",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tamil|Taml"
+      ]
     },
     "N23:siamese-american-envoy-1923": {
       "source_cluster_id": "N23:siamese-american-envoy-1923",

@@ -249,6 +249,7 @@
     "n221_syc_ahiqar_sachau336.py": "0019940ac37dfc53a0c1eee12cce6b0c3b11ef92c54210fe3b92400304e3a68d",
     "n222_urdu_phul_1910.py": "530a3fd38db3b90f509f047bbdf0ff05cc28afe3b0402d013af13bdf67c1fa66",
     "n223_ta_wikisource_fisheries.py": "4a2bc04e315bd51425010595bfdb09a870ec8e85ca4af5cde62ec2f32a8690bb",
+    "n224_ta_wikisource_dravida_nadu.py": "adae30ffbf73472b6d8ea707f7e8de053fe9dd6c4203779336a5b7352c73e6b4",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2801,6 +2802,14 @@
       "publisher_work": "https://ta.wikisource.org/wiki/அட்டவணை:1921-சென்னை_மீன்_செய்குளங்களின்_அறிவிப்பு_புஸ்தகம்.pdf",
       "review_evidence": "Tier 2. 12 pages (PDF pp. 4,5,6,13,17,18,20,21,22,24,28,31) at ProofreadPage level 3 except p. 13 (level 4), revisions pinned; every level 3/4 page with text (the title page is an image crop only). Commons PDF SHA-256 c5e6526e0bd3defde2313b56a664525fd25946e4df6b645ba34544091f017669, revision dump SHA-256 c362de57b670a3ba9ef5367eba40900fdf0bf64fb6f72aa84c9a9e0d5812e5e8. A sample of pages compared by eye for page alignment; no text was changed. Known slips left as published: stray word fragments on their own lines on pp. 20, 21, 22 and 28, and one quotation pair on p. 4 rendered as italics, so without quote marks. Non-scriptural government museum guide.",
       "sha256": "2174d2228ff0a749370a719823df6b45456271ee6c41be9da999e0e432061564",
+      "url_field": "reference_url"
+    },
+    "N224": {
+      "gt_origin": "external-human-verified",
+      "host": "ta.wikisource.org",
+      "publisher": "Tamil Wikisource (ta.wikisource.org, ProofreadPage level 4) + newspaper scans on Wikimedia Commons",
+      "review_evidence": "Tier 1: all 16 pages are ProofreadPage level 4 at pinned revisions, raised to level 3 and level 4 by two different human contributors (no bots), from four issues of Dravida Nadu dated 1944-1948. Pages whose scans carry uploader-drawn masks or untranscribed boxed text were left out. Extracted deterministically by n224_ta_wikisource_dravida_nadu.py from the PDFs' unaltered embedded JPEGs. No text authored, checked or corrected by an LLM or against the scans; page images were viewed only to check that they are complete.",
+      "sha256": "fb91c8e3a4077c344d53501b5700a03a765e892f2e4bae3b4877dabb688f24ab",
       "url_field": "reference_url"
     },
     "N23": {
