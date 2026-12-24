@@ -2059,6 +2059,20 @@
             "status_hint": "covered",
             "lead": "Inscriptions of Israel/Palestine (Brown University) EpiDoc",
             "notes": "Forty Hebrew and Aramaic inscriptions and ostraca, mostly Early Roman; unpointed Hebrew-letter reading text."
+          },
+          {
+            "slot_id": "he-hw-qumran-literary",
+            "title": "Ancient Qumran literary parchment scroll (Hasmonean square bookhand)",
+            "modality": "handwriting",
+            "format_note": "parchment scroll",
+            "script": "Hebr",
+            "period": "100–75 BCE",
+            "strata": [
+              "N213"
+            ],
+            "status_hint": "covered",
+            "lead": "Digital Dead Sea Scrolls (Israel Museum, private research copy) + ETCBC/dss v2.0.10 (CC BY-NC 4.0, Martin Abegg)",
+            "notes": "Community Rule (1QS), 11 stitched parchment columns, 283 lines, strict image-visible Hebrew square consonants. Canonical scroll; elevated general web exposure disclosed."
           }
         ],
         "headroom_note": "Print saturated (E9 0.959); early-modern cursive (N55 0.417) and Genizah Judaeo-Arabic (N51 0.584) have headroom."
@@ -9502,6 +9516,12 @@
       "script": "Latn",
       "region": "South America",
       "country": "Brazil"
+    },
+    "N213": {
+      "tier": "1.a",
+      "language_id": "he",
+      "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
+      "slot_id": "he-hw-qumran-literary"
     }
   },
   "updated_date": "2026-12-24",

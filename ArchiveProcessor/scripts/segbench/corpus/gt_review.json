@@ -237,6 +237,7 @@
     "n209_sa_muktabodha_pothi.py": "3cfbc8ac5cc835b37ce3b4d4959d322d6a49468a5c7e0fdb422771902cbdbe1d",
     "n211_ru_niva_periodical.py": "1e2f5a085ba175be0fc607739f7cb23c86f58dd51b677c0ab5509c9b944409fc",
     "n212_zh_dunhuang_guanxinlun.py": "929ed084d8e3afc92cc5ce39e1e57763e0bddd21c4c13c87619784c2fc397cd6",
+    "n213_he_qumran_1qs.py": "b3e0af1eb82a4fa66a3670b366d93b092be6ccb09349e6708e1fc1f6c2643f34",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2656,6 +2657,15 @@
       "publisher": "Chung-hwa Institute of Buddhist Studies (Marcus Bingenheimer & Chang Po-Yung, eds., Four Early Chan Texts from Dunhuang)",
       "review_evidence": "Named scholarly editors (Marcus Bingenheimer and Chang Po-Yung; print edition Shin Wen Feng, Taipei, 2018). Transcribed from BnF Gallica digital facsimiles of Pelliot chinois 4646 (btv1b83002060) in XML/TEI (Zenodo 1133490). 32 full single manuscript pages (317-348) cropped from double-page openings; view 159 right (blank) and view 175 left (349, 2 columns then another text) excluded. Extracted by TEI markup only. Disclosure: 1,076 of 4,326 characters (~25%) are unencoded variant glyphs (<g ref='...'/> inside <orig reg='...'/>), so the editors' regularized Unicode form (@reg) is used. Editorial punctuation (<pc>), pointers (<ptr>), spacing (<space>), and deletions (<del>) omitted; <choice> keeps <sic>.",
       "sha256": "38096e93a0c4b3fca4d4f2e007e4dee281db0effca6dac3998cf903ced32252f",
+      "url_field": "reference_url"
+    },
+    "N213": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "publisher": "ETCBC/dss v2.0.10 (CC BY-NC 4.0, built from Martin G. Abegg, Jr., James E. Bowley, and Edward M. Cook's Dead Sea Scrolls data files); images from The Israel Museum, Jerusalem (Digital Dead Sea Scrolls, research/private study only)",
+      "publisher_work": "https://github.com/ETCBC/dss",
+      "review_evidence": "Eleven stitched parchment columns of the Community Rule (1QS, c. 100–75 BCE, Hasmonean formal Hebrew square bookhand, 283 physical lines, 19,092 chars incl. LF). Column images col01.jpg–col11.jpg cut cleanly at blank gutters from Digital Dead Sea Scrolls (total width 32,043 px == viewer fullSize.w). Reference text extracted deterministically by n213_he_qumran_1qs.py from ETCBC/dss v2.0.10 (scroll node 1605869, fragments 1–11, slots 17149–33885), preserving empty lines in Text-Fabric body files. Omitted 151 editorially reconstructed letters (rec='1', 0.9%) and 1,198 non-ink editorial tokens (morpheme separator ׳, editorial period ׃, vacat, missing ε, illegible #). Visual spot-checks verified col01, col05, col06, and col11 line-for-line against the extracted text. Images are private-only (publish_image: false, licence_permits_images: false). Source exposure note: 1QS is a canonical Dead Sea Scroll widely published online since 2011; general VLM/LLM web exposure is likely elevated.",
+      "sha256": "cd03c664da0e253c02014c3618ceb5d9c352be4807f6a9557e4b45e89ca28341",
       "url_field": "reference_url"
     },
     "N22": {
