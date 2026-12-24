@@ -26170,3 +26170,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-5-20261224-ko-hw-joseon-hanja -->
 - 2026-12-24 · W52.bench-expand-acquire-4 (standing slice) · §bench · Froze **N231**, a Hiligaynon printed play (*¡Talikalâ!*, 1916; 27 validated Wikisource pages; $0; unscored; published bench copy is behind). Searched `yi-hw-19c-20c-cursive` without a freeze. Standing item stays open. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-4-n231-hiligaynon.md).
   <!-- /W52.bench-expand-acquire-4-20261224-N231 -->
+- 2026-12-24 · W52.bench-expand-acquire-3 (standing slice) · §bench · Froze **N229**, 23 pages of Joseon-era Hangul brush letters (3,689 chars; Tier 2 AKS readings; sealed), filling `ko-hw-joseon-hangul-gungche`. CHURRO-DS audit clean; kept mirrors verified. Unscored; $0, 0 CU; published bench copy is behind. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-3-n229-ko-eongan.md).
+  <!-- /W52.bench-expand-acquire-3-20261224-n229-ko-eongan -->

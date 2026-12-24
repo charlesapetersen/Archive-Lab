@@ -255,6 +255,7 @@
     "n225_nom_dai_nam_quoc_su.py": "8a8e3856947df9a869d2b5ff6165699e2cb46b2661eaa9da9c667c2df1a21f44",
     "n227_pl_wikisource_sekreta.py": "89a0bf7be150c6132a934c3c5b4c6bc92752944062620ba0a8ecf6df83408b63",
     "n228_ko_wikisource_yeogeo_yuhae.py": "f99cdc710289a16e18af312507af7759a9a71ebd9965371df8d2d2946bffcb25",
+    "n229_ko_aks_eongan.py": "ae1b880165c655380c76a8f36ad08a549a68e83f04abe1638576b04b0f60737a",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2849,6 +2850,14 @@
       "publisher": "Korean Wikisource (ko.wikisource.org, ProofreadPage level 4) + Kyujanggak Institute scan on Wikimedia Commons",
       "review_evidence": "Tier 1: all 31 pages are ProofreadPage level 4 at pinned revisions, raised to level 3 and level 4 by two different human contributors (no bots); later bot edits leave the page bodies unchanged. Every level-4 page of the volume was taken. Extracted deterministically by n228_ko_wikisource_yeogeo_yuhae.py from the PDF's unaltered embedded JPEGs. No text authored, checked or corrected by an LLM or against the scans; page images were viewed only to check legibility and alignment.",
       "sha256": "aea142add289b487349de060069bac1bb40fd0cbf6d467a93160cd0b4ee4e098",
+      "url_field": "reference_url"
+    },
+    "N229": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "archive.aks.ac.kr",
+      "publisher": "Academy of Korean Studies Hangul letters database (archive.aks.ac.kr)",
+      "review_evidence": "Tier 2: the database's original-text readings with annotations, from a collection it labels as compiled by a named editor; the page seen does not say who read or reviewed each letter, so it is not claimed as Tier 1. Extracted deterministically by n229_ko_aks_eongan.py (line breaks, hypua2jamo 0.7 for Hanyang private-use old Hangul, NFC). No text authored, checked or corrected by an LLM or against the images; images were viewed only to select pages whose visible text the reading covers and to check column counts.",
+      "sha256": "b36212ac9ab6e7486a1c584560ba28f9d2dbb6b97b8ea2df02a00308825fe811",
       "url_field": "reference_url"
     },
     "N23": {
