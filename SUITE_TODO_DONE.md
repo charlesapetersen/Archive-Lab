@@ -25940,3 +25940,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 · W52.bench-expand-strata-asia-mena (standing slice) · §Benchmark: screened Arabic, Syriac, Ottoman, Chinese and Persian leads; nothing frozen. One 40-page Arabic handwriting set remains an open lead (download refused). [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-asia-mena-arabic-turkish-screen.md). Spend was zero dollars.
   <!-- /W52.bench-expand-strata-asia-mena-20261224-arabic-turkish-screen -->
+- 2026-12-24 · W52.bench-expand-strata-africa (standing slice) · Screened the harvest candidate list, one Ethiopic transcription deposit and the Wolof Ajami release; nothing was frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-harvest-ethiopic-wolof-screen.md). Spend was zero dollars.
+  <!-- /W52.bench-expand-strata-africa-20261224-harvest -->
