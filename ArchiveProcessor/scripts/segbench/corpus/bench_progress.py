@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import datetime
 import json
 import pathlib
 import sys
@@ -37,6 +38,7 @@ DEFAULT_AI_META = REPO_ROOT / "ArchiveOCRBench" / "data" / "strata_index_meta.js
 DEFAULT_BENCH_DIR = REPO_ROOT / "ArchiveProcessor" / "segbench-results" / "bench-corpus"
 DEFAULT_CLICKTHROUGHS_DIR = REPO_ROOT / "execution-plans" / "items" / "W52.bench-expand-clickthroughs"
 DEFAULT_CLICKTHROUGHS_CACHE = pathlib.Path.home() / "Library" / "Caches" / "ArchiveSuiteRehearsal" / "clickthroughs"
+REQUEST_OVERDUE_DAYS = 30
 
 # Scripts already covered by Tier 1/2 languages (for Tier 3 "outside T1/T2" metric)
 TIER12_CORE_SCRIPTS = {
@@ -822,6 +824,51 @@ def format_ready_downloaded_leads(leads: list[dict[str, Any]], limit: int = 12) 
     return "\n".join(lines)
 
 
+def load_requested_leads(
+    clickthroughs_dir: pathlib.Path = DEFAULT_CLICKTHROUGHS_DIR, today: datetime.date | None = None
+) -> list[dict[str, Any]]:
+    """Leads whose scans or books are on order from a library (status=='requested'), so nobody hunts for them.
+
+    A request is overdue REQUEST_OVERDUE_DAYS after its expected date, or after it was placed if no date was given.
+    """
+    today = today or datetime.date.today()
+    leads: list[dict[str, Any]] = []
+    for path in sorted(clickthroughs_dir.glob("*.json")) if clickthroughs_dir.is_dir() else []:
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(doc, dict) or str(doc.get("status") or "").strip().lower() != "requested":
+            continue
+        req = doc.get("request") if isinstance(doc.get("request"), dict) else {}
+        try:
+            due = datetime.date.fromisoformat(str(req.get("expected") or req.get("placed")))
+            overdue = today > due + datetime.timedelta(days=REQUEST_OVERDUE_DAYS)
+        except ValueError:
+            overdue = True  # an undated request must be looked at, not waited on forever
+        leads.append({
+            "id": str(doc.get("id") or path.stem),
+            "title": doc.get("title") or "",
+            "language_script": doc.get("language_script") or "",
+            "numbers": req.get("numbers") or [],
+            "route": req.get("route") or "",
+            "expected": req.get("expected"),
+            "overdue": overdue,
+        })
+    return leads
+
+
+def format_requested_leads(leads: list[dict[str, Any]]) -> str:
+    if not leads:
+        return ""
+    lines = [f"Already Requested From A Library ({len(leads)}; do not look for these works or another source for the same material):"]
+    for item in leads:
+        when = f"expected {item['expected']}" if item["expected"] else "no delivery date"
+        late = "; OVERDUE, ask the owner to check it" if item["overdue"] else ""
+        lines.append(f"  - {item['id']} ({item['language_script']}; {item['route']} #{', #'.join(item['numbers'])}; {when}{late})")
+    return "\n".join(lines)
+
+
 def public_state(state: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in state.items() if not k.startswith("_")}
 
@@ -863,8 +910,10 @@ def main(argv: list[str] | None = None) -> int:
         ready_leads = load_ready_downloaded_leads(
             args.clickthroughs_dir, args.clickthroughs_cache, live_strata=state["_live_strata"]
         )
+        requested = load_requested_leads(args.clickthroughs_dir)
         if args.json:
             payload = dict(nxt)
+            payload["requested_leads"] = requested
             payload["ready_downloaded_leads"] = ready_leads
             if hints is not None:
                 payload["ai_index_hints"] = hints
@@ -872,6 +921,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             if ready_leads:
                 print(format_ready_downloaded_leads(ready_leads))
+                print()
+            if requested:
+                print(format_requested_leads(requested))
                 print()
             print(json.dumps(nxt, indent=2, ensure_ascii=False))
             if hints is not None:

@@ -424,6 +424,34 @@ class BenchProgressUnitTests(unittest.TestCase):
         self.assertNotIn("- pair-one", mixed)
         self.assertIn("not ready): pair-one", mixed)
 
+    def test_requested_leads_are_listed_and_go_overdue(self) -> None:
+        def lead(name: str, status: str, **req: object) -> None:
+            (root / f"{name}.json").write_text(json.dumps(
+                {"id": name, "status": status, "language_script": "X", "request": req}), encoding="utf-8")
+
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            lead("dated", "requested", numbers=["1"], route="stanford-scan", placed="2026-12-22", expected="2027-01-05")
+            lead("undated", "requested", numbers=["2", "3"], route="interlibrary-scan", placed="2026-12-22", expected=None)
+            lead("no-record", "requested")
+            lead("open", "pending")
+            day = bp.datetime.date
+            late = lambda d: {x["id"] for x in bp.load_requested_leads(root, today=d) if x["overdue"]}  # noqa: E731
+            self.assertEqual(late(day(2027, 1, 21)), {"no-record"})
+            self.assertEqual(late(day(2027, 1, 22)), {"no-record", "undated"})
+            self.assertEqual(late(day(2027, 2, 5)), {"no-record", "undated", "dated"})
+            text = bp.format_requested_leads(bp.load_requested_leads(root, today=day(2027, 1, 1)))
+            self.assertIn("(3; do not look", text)
+            self.assertIn("#2, #3; no delivery date)", text)
+            self.assertNotIn("open", text)
+
+    def test_live_requested_leads_carry_a_complete_request(self) -> None:
+        for path in bp.DEFAULT_CLICKTHROUGHS_DIR.glob("*.json"):
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            if doc.get("status") == "requested":
+                req = doc.get("request") or {}
+                self.assertTrue(req.get("numbers") and req.get("route") and req.get("placed"), path.name)
+
 
 if __name__ == "__main__":
     unittest.main()

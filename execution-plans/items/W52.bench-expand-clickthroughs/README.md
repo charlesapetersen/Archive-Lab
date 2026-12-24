@@ -56,6 +56,8 @@ High-yield sources (see [`SHOPPING_LIST.md`](SHOPPING_LIST.md) for exact slot ma
    - **Sets holding several sources:** add `"multi_source": true` to the lead. Triage then keeps it listed after one source is frozen; set its status by hand when every source is settled.
    - **Ingesting after triage:** Regional workers pull `"status": "downloaded"` leads marked `triage.bucket == "ready"`, verify the 5 pre-freeze checks, freeze the stratum, and update the JSON file's `"status"` to `"frozen"` (with `"frozen_stratum": "<ID>"`) or `"dropped"` with a reason if verification fails.
 
+   - **Library requests (owner, 2026-12-23):** as soon as a scan, interlibrary loan or pickup is ordered, set the lead's `"status"` to `"requested"` and add `"request": {"numbers": [...], "route": "stanford-scan|interlibrary-scan|pickup", "placed": "YYYY-MM-DD", "expected": "YYYY-MM-DD" or null}`. `bench_progress.py --next` lists these leads, and sessions do not look for the work or for another source of the same material while it is on order. If the lead would fill an open Tier 1 slot, also give that slot a `set_aside` note whose `reopen` names the request. When the material arrives, save it and set `"downloaded"`; if the library declines, set `"pending"` or `"dropped"` and remove the slot note. A request shows as overdue 30 days after its expected date (or its placed date if none was given).
+
 2. **Automatic rotating alert at 20 pending leads:**
    - `ops/agent/arch-review.py upkeep` (run by `ops/agent/upkeep.sh`) counts `*.json` files here with `"status": "pending"`.
    - When pending leads reach **20** (and the owner has not already been alerted for this batch), it appends a `## Daemon Report` entry so Agent Manager surfaces a rotating interactive click-through session in **Needs you** and the next walkthrough.
@@ -92,7 +94,7 @@ High-yield sources (see [`SHOPPING_LIST.md`](SHOPPING_LIST.md) for exact slot ma
 }
 ```
 
-Valid `status` values: `"pending"`, `"downloaded"`, `"frozen"`, `"dropped"`.
+Valid `status` values: `"pending"`, `"requested"`, `"downloaded"`, `"frozen"`, `"dropped"`.
 Optional `access` values: `"waf-clickthrough"` (default), `"library-database"`, or `"known-digitized-text"`.
 Optional `pre_vet.text_layer_type` values: `"native_digital"`, `"xml_html"`, or `"scan_only_ill"`.
 Optional automated triage fields (written by `triage_clickthroughs.py`): `"frozen_stratum"` (e.g. `"L80"`) and `"triage": {"bucket": "already_frozen|ready|needs_pair|drop", "checked_date": "YYYY-MM-DD", "summary": "..."}` (metadata only — never raw text excerpts).
