@@ -195,6 +195,7 @@
     "n172_sk_sspt1_obzor.py": "9bf5e2bf4dab43e1807ba93d837cea3b9ec4e5e365b09c2b519eb6cc64b87f4a",
     "n173_zh_jingbao_1939.py": "d2ce5088c8147d06c2d09bc387b7cf760d9fb8721d766e854acc0e09c64ee47b",
     "n174_foucauld_tuareg.py": "13f97d509eda357c710188b67fc9f7e15e290e46aeb73c326acc504a2aaeb62b",
+    "n175_ja_tohoku_1976.py": "b02a3e2a3d0f54b7c008b887e0b798863861aa88465e1f5787e75a3052bcc52b",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -315,7 +316,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "bafb1484204695244d8b481a2d6ca37281b6ee822144a7a28f8ea8ee5f480603",
+  "readme_sha256": "4f9ffaf125af3aff6b1a9974d18643886a1d8bee83fb974d0a095f04e31e7211",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -2172,6 +2173,14 @@
       "publisher_work": "https://fr.wikisource.org/wiki/Livre:Foucauld,_Dictionnaire_Touareg_Noms_Propres.djvu",
       "review_evidence": "Tier 2 reference (Wikisource ProofreadPage level 3 single-reader proofread by Linus Wolf). Thirty evenly spaced Section II pages (Noms propres de personnes, DjVu frames 297–366, 759 lines, 24,505 chars including 4,632 traditional Ahaggar Tifinagh chars, 2144x3054 px lossless PNG) from Charles de Foucauld (ed. André Basset), Dictionnaire abrégé touareg-français de noms propres (Dialecte de l'Ăhaggar), Paris, Larose Éditeurs, 1940 (Commons DjVu SHA-256 5bc1e8abdd6ebf6b8dae3dc275ae27ef58a7a7fb778d4153418542f60ed47a83). Visual inspection of frames 310 and 350 confirmed crisp typeset RTL Tifinagh and Tamahaq Latin diacritics matching the proofread text verbatim; excluded all pages with {{corr}}, {{sic}}, <ref>, emoji, or section-header dividers. Deterministic extraction by n174_foucauld_tuareg.py pinning DjVu and every page wikitext revision SHA-256; byte-for-byte reproducible (stage-1 == stage-2, source-pairs.jsonl SHA-256 ebfecc69ebe42979604295161420a21a12489f518215d0e68528c1936f7cb60d). Pinned CHURRO-DS audit recorded in n174-foucauld-tuareg-churro-audit.json.",
       "sha256": "1a2de81e8fe1fb626a6ab5b61d7d35c5be43d2cd926097e3736e029e56a7e80c",
+      "url_field": "reference_url"
+    },
+    "N175": {
+      "gt_origin": "external-human-verified",
+      "host": "doi.org",
+      "publisher": "Tohoku University Archives (Shumpei Katakura, Zenodo 25528414 v1.2.0)",
+      "review_evidence": "Ten single-column horizontal printed and mimeographed/duplicated Japanese archival document pages (1976, Showa 51) across six distinct records in the Koichi Sugiyama and Hitoshi Goto collections (CC0 1.0 images and annotations). Manually annotated and transcribed by two commissioned Japan-based contractors under a >=99% double-checked specification (no OCR origin). Every annotation JSON SHA-256 matches metadata.csv; every ToUDA IIIF access JPEG matches exact pixel dimensions recorded in img_info. Line order is derived spatially from verified bounding boxes (top-to-bottom, left-to-right; collector filing marks 追記メモ kept on separate lines). Excluded sugiyamako-12-0038 after visual review caught a contractor omission (思想->思). Zero inline bracket markers or illegible 〓 characters. Original typo 教養長部 on sugiyamako-08-0002 is faithful to the printed scan. Clean against CHURRO-DS (all 107 pinned shards, 99,491 records, 23,400 held-out perceptual pairs; zero hits).",
+      "sha256": "06cf4ce825efbdd08b1ad6c153d44522288b94d8a8def5f38b9af56b3221b780",
       "url_field": "reference_url"
     },
     "N20": {

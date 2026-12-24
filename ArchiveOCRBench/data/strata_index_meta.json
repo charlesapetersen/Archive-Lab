@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 294,
-    "tier1_strata": 236,
-    "clusters_total": 1059,
-    "pages_total": 8404,
+    "strata_total": 295,
+    "tier1_strata": 237,
+    "clusters_total": 1060,
+    "pages_total": 8414,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -55,7 +55,7 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 151,
-      "2_degraded_microfilm": 8,
+      "2_degraded_microfilm": 9,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 134,
       "5_pre_modern_paleography": 367,
@@ -66,13 +66,13 @@
     "by_eligibility_clusters": {
       "eligible": 771,
       "excluded": 199,
-      "pending": 89
+      "pending": 90
     },
     "by_convention_flags_status": {
-      "pending_audit": 1059
+      "pending_audit": 1060
     },
     "by_difficulty_rating": {
-      "pending": 1059
+      "pending": 1060
     }
   },
   "strata": {
@@ -2497,6 +2497,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N174:fr-wikisource-foucauld-tuareg"
+      ]
+    },
+    "N175": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N175:tohoku-student-movement-1976-horiz"
       ]
     },
     "N20": {
@@ -24678,6 +24687,37 @@
       "unmapped_language_scripts": [
         "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn"
       ]
+    },
+    "N175:tohoku-student-movement-1976-horiz": {
+      "source_cluster_id": "N175:tohoku-student-movement-1976-horiz",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "suspected",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N175",
+      "gt_tier": "Tier 1",
+      "page_count": 10,
+      "script_family": "Jpan",
+      "lang_script_family": "jpn_Jpan",
+      "fineweb2_pairs": [
+        "jpn_Jpan"
+      ],
+      "fineweb2_below_100m": false
     },
     "N20:nicholas-tamil-vocabulary": {
       "source_cluster_id": "N20:nicholas-tamil-vocabulary",
