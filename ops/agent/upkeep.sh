@@ -7,7 +7,8 @@
 # (W46.engine-cluster), which never fails it either, the weekly token pass (W40.token-pass, token-audit.py), the
 # measurement review cadence (W46.measure-review, measure-review.py) and
 # the bench cache's size report (W40.cache-budget, cache-budget.py).
-# Writes: the plan and its archives, $STATE/token-audit/, $STATE/measure-review/ and $STATE/cache-budget.txt.
+# Writes: the plan and its archives, $STATE/token-audit/, $STATE/measure-review/, $STATE/cache-budget.txt and, through
+# the two Colab steps, the lane's queue, its staged packs and $STATE/colab-autoqueue/.
 set -u
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 rc=0
@@ -56,5 +57,16 @@ if [ "${ARCHIVE_UPKEEP_NO_CONSOLIDATE:-0}" != "1" ] \
   echo "--- colab pack consolidation (warn-only)"
   /usr/bin/python3 "$REPO/ArchiveProcessor/scripts/segbench/corpus/ext_colab_batch.py" consolidate --apply --max-batches 1 \
     || echo "upkeep: colab pack consolidation skipped/failed"
+fi
+# W52.bench-lang-script-expand (owner, 2026-12-23): queue the PaddleOCR reads of frozen strata by script (OvisOCR3
+# and LightOnOCR-3 wait for the Sherlock bundle), so no session has to plan, pack and submit them. At most one images-only pack per pass, which keeps the hook within its
+# deadline; same guard as the consolidation above. What it submitted is in $STATE/colab-autoqueue/submitted.jsonl.
+if [ "${ARCHIVE_UPKEEP_NO_AUTOQUEUE:-0}" != "1" ] \
+   && [ "$STATE" = "$HOME/.local/state/archive-autonomous" ] \
+   && [ -f "$REPO/ArchiveProcessor/scripts/segbench/corpus/ext_colab_batch.py" ] \
+   && [ -f "$REPO/ArchiveProcessor/segbench-results/bench-corpus/manifest-ext-v1.jsonl" ]; then
+  echo "--- colab first-read autoqueue (warn-only)"
+  /usr/bin/python3 "$REPO/ArchiveProcessor/scripts/segbench/corpus/ext_colab_batch.py" autoqueue --apply --max-packs 1 \
+    || echo "upkeep: colab autoqueue failed; it runs again at the next upkeep"
 fi
 exit "$rc"

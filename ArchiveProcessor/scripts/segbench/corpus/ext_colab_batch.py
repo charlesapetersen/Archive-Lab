@@ -4,6 +4,9 @@
   ext_colab_batch.py scan [--strata L17,N14,...] [--search DIR ...]   which strata have every page hash-verified on disk
   ext_colab_batch.py plan [--gpu L4|T4-hm|T4-std] [--limit N] [--json] [--no-queue]
                           rank next highest-value Colab (stratum, reader, gpu, rank) jobs by local/specialist coverage
+  ext_colab_batch.py autoqueue [--apply] [--max-packs 2] [--max-age-h 12] [--json]
+                          queue the next standard-reader reads that run on Colab (PaddleOCR; OvisOCR3 and LightOnOCR
+                          are left for the Sherlock bundle). Dry run without --apply
   ext_colab_batch.py build NAME --strata L17,N14,... --candidates CANDS.json [--pilot STRATUM:RANK ...]
                           [--search DIR ...] [--work DIR]
 
@@ -20,6 +23,7 @@ import argparse
 import collections
 import contextlib
 import datetime
+import fcntl
 import hashlib
 import json
 import os
@@ -28,6 +32,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -442,9 +447,11 @@ def compute_plan(
     *,
     ready_strata: set[str] | None = None,
     tier_map: dict[str, str] | None = None,
+    readers: tuple[tuple[str, str], ...] | None = None,
 ) -> tuple[dict[str, int], list[dict]]:
     """Compute coverage summary and prioritized next Colab jobs (rank 100..400).
 
+    `readers` limits which core readers may be offered (a stratum's read count still covers all three).
     Within each rank tier, prioritize Tier 1.a -> 1.b -> 2 -> 3 from bench_coverage_plan.json.
     """
     tiers = _load_tier_map() if tier_map is None else tier_map
@@ -501,6 +508,7 @@ def compute_plan(
     pilot_holds_active: list[str] = []
     exposure_holds_active: list[str] = []
     core_keys = {k for k, _ in CORE_COLAB_READERS}
+    offered = readers or CORE_COLAB_READERS
     # Rotate GPU slots across 0-, 1-, and 2-core strata so L4, T4-hm, and T4-std drain in parallel.
     zero_idx = 0
     one_idx = 0
@@ -517,7 +525,7 @@ def compute_plan(
 
         # Rank 100: 0 Colab Core-3 reads -> schedule 1st core generalist
         if effective_core == 0:
-            reader, gpu = CORE_COLAB_READERS[zero_idx % len(CORE_COLAB_READERS)]
+            reader, gpu = offered[zero_idx % len(offered)]
             zero_idx += 1
             items.append({
                 'rank': RANK_ZERO_LOCAL,
@@ -563,7 +571,7 @@ def compute_plan(
 
         # Rank 300: 1 Colab Core-3 read -> schedule 2nd core generalist (rotated across missing GPUs)
         if effective_core == 1:
-            missing = [(k, g) for k, g in CORE_COLAB_READERS if k not in scored_core and k not in inflight_core]
+            missing = [(k, g) for k, g in offered if k not in scored_core and k not in inflight_core]
             if missing:
                 reader, gpu = missing[one_idx % len(missing)]
                 one_idx += 1
@@ -585,7 +593,7 @@ def compute_plan(
 
         # Rank 400: 2 Colab Core-3 reads -> schedule 3rd core generalist (rotated across missing GPUs)
         if effective_core == 2:
-            missing = [(k, g) for k, g in CORE_COLAB_READERS if k not in scored_core and k not in inflight_core]
+            missing = [(k, g) for k, g in offered if k not in scored_core and k not in inflight_core]
             if missing:
                 reader, gpu = missing[two_idx % len(missing)]
                 two_idx += 1
@@ -1172,6 +1180,277 @@ def consolidate(args: argparse.Namespace) -> int:
     return 0
 
 
+# --- autoqueue: standard-reader first reads without an agent session (2026-12-23) ---------------------------
+
+AUTOQUEUE_STATE = Path.home() / '.local/state/archive-autonomous/colab-autoqueue'
+AUTOQUEUE_READY_PAGES = 160     # the charter's smallest model-grouped batch (~160-320 pages)
+AUTOQUEUE_MAX_STRATA = 8
+AUTOQUEUE_MAX_AGE_H = 12.0      # a smaller remainder goes anyway after this long
+# A staged pack with no score blocks its pairs this long: it may be on Sherlock (a bundle cancels the Colab job
+# before any result exists) or between a session's build and its submit.
+AUTOQUEUE_STAGED_DAYS = 7
+# Owner, 2026-12-22 walkthrough: these readers stay off Colab so their packs accumulate for the Sherlock bundle.
+AUTOQUEUE_SHERLOCK_READERS = frozenset({'ovisocr3', 'lightonocr3-4b'})
+CORE_FAMILY_NAMES = {'paddle-vl16': 'paddleocr', 'ovisocr3': 'ovis', 'lightonocr3-4b': 'lighton'}
+CORE_CANDIDATES = {
+    'paddle-vl16': HERE / 'ext-batches/core-paddle-vl16.candidates.json',
+    'ovisocr3': HERE / 'ext-batches/b1s-ov.candidates.json',
+    'lightonocr3-4b': HERE / 'ext-batches/b1s-lo.candidates.json',
+}
+CORE_GPU_FLAGS = {'T4-std': ['--gpu', 'T4', '--no-high-mem'], 'T4-hm': ['--gpu', 'T4', '--high-mem'],
+                  'L4': ['--gpu', 'L4']}
+
+
+def _pack_pairs(pack: Path, result: Path | None = None) -> set[tuple[str, str]]:
+    """(stratum, model key) pairs of a staged pack, or of a results folder (its own manifest and ext/<key>/)."""
+    try:
+        if result is None:
+            keys = [c['key'] for c in json.loads((pack / 'candidates.json').read_text(encoding='utf-8'))]
+            manifest = pack / 'ext_manifest.jsonl'
+        else:
+            keys = [d.name for d in (result / 'ext').iterdir() if d.is_dir()]
+            manifest = result / 'ext/ext_manifest.jsonl'
+            if not manifest.is_file():
+                manifest = pack / 'ext_manifest.jsonl'
+        strata = {json.loads(line)['stratum'] for line in manifest.read_text(encoding='utf-8').splitlines()
+                  if line.strip()}
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+    return {(s, _canonical_candidate_key(k)) for s in strata for k in keys}
+
+
+def _taken_pairs(status: dict, packs_root: Path, results_root: Path, submitted_log: Path,
+                 now: float) -> set[tuple[str, str]]:
+    """Pairs autoqueue must not queue: queued or running, with results, recently staged, or already auto-queued."""
+    taken: set[tuple[str, str]] = set()
+    for job in (status.get('running') or []) + (status.get('queued') or []):
+        argv = job.get('argv') or []
+        if 'run' in argv and argv.index('run') + 1 < len(argv):
+            taken |= _pack_pairs(packs_root / argv[argv.index('run') + 1])
+    if results_root.is_dir():
+        for result in results_root.iterdir():
+            taken |= _pack_pairs(packs_root / result.name, result)
+    if packs_root.is_dir():
+        for pack in packs_root.iterdir():
+            if now - pack.stat().st_mtime < AUTOQUEUE_STAGED_DAYS * 86400:
+                taken |= _pack_pairs(pack)
+    if submitted_log.is_file():
+        for line in submitted_log.read_text(encoding='utf-8').splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                taken.update((s, rec['reader']) for s in rec['strata'])
+    return taken
+
+
+def _core_hold(stratum: str, reader: str, contamination: str) -> str | None:
+    """Every hold `plan` knows, applied to a standard reader."""
+    if stratum in COLAB_SOURCE_HOLDS:
+        return COLAB_SOURCE_HOLDS[stratum]
+    hold = SPECIALIST_PILOT_HOLDS.get((stratum, reader)) or COLAB_EXPOSURE_HOLDS.get((stratum, reader))
+    if hold:
+        return hold
+    excluded = contamination.lower().partition('exclu')[2]
+    if _is_specialist_excluded(reader, contamination) or CORE_FAMILY_NAMES[reader] in excluded:
+        return 'the frozen contamination note excludes this reader'
+    return None
+
+
+def _ready_bytes(strata: list[str], rows: list[dict]) -> dict[str, int]:
+    """Image bytes of each stratum whose every page `build` will find hash-verified on disk."""
+    chosen = [r for r in rows if r['stratum'] in set(strata)]
+    names = index_names(default_search(), {r['page_id'] for r in chosen} | {slug(r) for r in chosen})
+    sizes: dict[str, int] = collections.defaultdict(int)
+    missing = set()
+    for r in chosen:
+        image, text = find(r, list(dict.fromkeys(names.get(slug(r), []) + names.get(r['page_id'], []))))
+        if image is None or text is None:
+            missing.add(r['stratum'])
+        else:
+            sizes[r['stratum']] += image.stat().st_size
+    return {s: n for s, n in sizes.items() if s not in missing}
+
+
+def plan_autoqueue(rows: list[dict], scores: list[dict], taken: set[tuple[str, str]], first_seen: dict[str, float],
+                   now: float, *, max_packs: int = 2, max_age_h: float = AUTOQUEUE_MAX_AGE_H,
+                   ready_bytes=_ready_bytes, tier_map: dict[str, str] | None = None) -> dict:
+    """Choose up to max_packs single-reader packs from `plan`'s standard-reader reads."""
+    contamination = {r['stratum']: str(r.get('contamination') or '') for r in rows}
+    offered = tuple((k, g) for k, g in CORE_COLAB_READERS if k not in AUTOQUEUE_SHERLOCK_READERS)
+    core = dict(offered)
+    _, items = compute_plan(rows, scores, taken, tier_map=tier_map, readers=offered)
+    held: dict[str, str] = {}
+    wanted = []
+    for it in items:
+        if it['reader'] not in core or (it['stratum'], it['reader']) in taken:
+            continue
+        hold = _core_hold(it['stratum'], it['reader'], contamination[it['stratum']])
+        if hold:
+            held[f"{it['stratum']}:{it['reader']}"] = hold
+        else:
+            wanted.append(it)
+    # Age is per stratum and rank: plan's reader rotation can change between runs.
+    pending = {f"{it['stratum']}:{it['rank']}": first_seen.get(f"{it['stratum']}:{it['rank']}", now) for it in wanted}
+    packs: list[dict] = []
+    waiting: list[dict] = []
+    not_ready: list[str] = []
+    groups = group_planned_batches(wanted, max_pages=CONSOLIDATE_MAX_PAGES)
+    for group in sorted(groups, key=lambda g: g['rank']):
+        if len(packs) >= max_packs:
+            break
+        sizes = ready_bytes(group['strata'], rows)
+        not_ready += [s for s in group['strata'] if s not in sizes]
+        strata, pages, total, full = [], 0, 0, False
+        for s in group['strata']:
+            if s not in sizes:
+                continue
+            if strata and (len(strata) == AUTOQUEUE_MAX_STRATA
+                           or total + sizes[s] > CONSOLIDATE_MAX_MB * 1024 * 1024):
+                full = True
+                break
+            strata.append(s)
+            total += sizes[s]
+            pages += sum(r['stratum'] == s for r in rows)
+        if not strata:
+            continue
+        # A later group with the same reader and rank means this one could take no more.
+        full = full or len(strata) == AUTOQUEUE_MAX_STRATA or any(
+            g is not group and (g['rank'], g['reader'], g['gpu']) == (group['rank'], group['reader'], group['gpu'])
+            and groups.index(g) > groups.index(group) for g in groups)
+        age_h = (now - min(pending[f"{s}:{group['rank']}"] for s in strata)) / 3600
+        entry = {'reader': group['reader'], 'rank': group['rank'], 'gpu': group['gpu'],
+                 'fallback_gpu': group['fallback_gpu'], 'strata': strata, 'pages': pages,
+                 'mb': round(total / 1024 / 1024, 1), 'oldest_h': round(age_h, 1)}
+        if full or pages >= AUTOQUEUE_READY_PAGES or age_h >= max_age_h:
+            packs.append(entry)
+        else:
+            waiting.append(entry)
+    return {'packs': packs, 'waiting': waiting, 'held': held, 'not_ready': not_ready, 'pending': pending}
+
+
+def _primary_checkout() -> Path:
+    """Queued jobs outlive a worktree, so they run the primary checkout's runner."""
+    try:
+        common = subprocess.check_output(['git', '-C', str(REPO), 'rev-parse', '--path-format=absolute',
+                                          '--git-common-dir'], text=True, stderr=subprocess.DEVNULL).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return REPO
+    return Path(common).parent
+
+
+def _colab_status(colab_bin: Path) -> dict:
+    """The live queue. Any failure raises: an unread queue must never look empty."""
+    doc = json.loads(subprocess.check_output([str(colab_bin), 'status', '--json'], text=True, timeout=15))
+    if not isinstance(doc.get('queued'), list) or not isinstance(doc.get('running'), list):
+        raise ValueError('colab-job status has no queued/running lists')
+    return doc
+
+
+def _submit_autoqueue(entry: dict, rows: list[dict], colab_bin: Path, staging_root: Path) -> tuple[str, str]:
+    """Build the images-only pack and queue it; return (pack name, job id). A failed submit leaves no pack."""
+    packs_root = staging_root / 'packs'
+    today = datetime.date.today().strftime('%Y%m%d')
+    number = _next_mc_number(packs_root, CACHE)
+    candidates = json.loads(CORE_CANDIDATES[entry['reader']].read_text(encoding='utf-8'))
+    name = f"mc{number}-{_reader_slug(candidates)}-r{entry['rank']}-auto-{today}"
+    work = CACHE / f'W52.bench-lang-script-expand-{name}'
+    try:
+        with contextlib.redirect_stdout(sys.stderr):
+            build(argparse.Namespace(
+                name=name, strata=','.join(entry['strata']), candidates=str(CORE_CANDIDATES[entry['reader']]),
+                pack_type='vllm-ocr-ext', pilot=_pick_consolidated_pilots(entry['strata'], rows), search=None,
+                work=str(work), dest=str(staging_root) if staging_root != COLAB_STAGING_ROOT else None))
+        repo = _primary_checkout()
+        python = '/opt/homebrew/bin/python3' if Path('/opt/homebrew/bin/python3').exists() else sys.executable
+        run_argv = [python, str(repo / 'ArchiveProcessor/scripts/segbench/colab/colab_cli_run.py'), 'run', name,
+                    *CORE_GPU_FLAGS[entry['gpu']], '--upload-results', '--snapshot-interval-s', '600',
+                    '--max-wall-s', '7200', '--no-release', '--tag', CONSOLIDATE_ITEM]
+        if staging_root != COLAB_STAGING_ROOT:
+            run_argv += ['--dest', str(staging_root)]
+        options = ['--project', 'Archive Suite', '--item', CONSOLIDATE_ITEM, '--cwd', str(repo),
+                   '--max-wall-s', '21600', '--priority', '3', '--rank', str(entry['rank']), '--note',
+                   f"autoqueue r{entry['rank']} ({entry['pages']}p: {','.join(entry['strata'])}): {entry['reader']}"]
+        if entry['fallback_gpu']:
+            options += ['--fallback-gpu', entry['fallback_gpu']]
+        # A session may have queued one of these while the pack was building.
+        live = _colab_status(colab_bin)
+        queued = _taken_pairs(live, packs_root, Path('/nonexistent'), Path('/nonexistent'), float('inf'))
+        if queued & {(s, entry['reader']) for s in entry['strata']}:
+            raise ValueError('a pair was queued while the pack was building')
+        job = subprocess.run([str(colab_bin), 'submit', *options, '--', *run_argv], text=True,
+                             capture_output=True, timeout=30)
+        if job.returncode != 0:
+            raise ValueError(f'colab-job submit failed: {(job.stderr or job.stdout).strip()}')
+    except BaseException:
+        shutil.rmtree(packs_root / name, ignore_errors=True)
+        shutil.rmtree(work, ignore_errors=True)
+        raise
+    return name, job.stdout.strip()
+
+
+def autoqueue(args: argparse.Namespace) -> int:
+    colab_bin = Path(os.environ.get('COLAB_JOB_BIN') or COLAB_JOB_BIN)
+    if not colab_bin.exists():
+        print(f'colab-job not found at {colab_bin}; nothing queued')
+        return 0
+    staging_root = Path(os.environ.get('ARCHIVE_COLAB_STAGING_ROOT') or COLAB_STAGING_ROOT)
+    state = Path(os.environ.get('ARCHIVE_AUTOQUEUE_STATE') or AUTOQUEUE_STATE)
+    log, ages = state / 'submitted.jsonl', state / 'pending.json'
+    with contextlib.ExitStack() as held_open:
+        if args.apply:
+            state.mkdir(parents=True, exist_ok=True)
+            lock = held_open.enter_context((state / 'lock').open('a+'))
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                print('another autoqueue run holds the lock; nothing queued')
+                return 0
+        status = _colab_status(colab_bin)
+        if (status.get('status') or {}).get('held'):
+            print('the Colab lane is held; nothing queued')
+            return 0
+        rows = [json.loads(line) for line in MANIFEST.read_bytes().splitlines() if line.strip()]
+        scores = extension_manifest.read_scores(MANIFEST.parent, rows)
+        now = time.time()
+        taken = _taken_pairs(status, staging_root / 'packs', staging_root / 'results', log, now)
+        taken |= _load_inflight_pairs(colab_bin=colab_bin)
+        first_seen = json.loads(ages.read_text(encoding='utf-8')) if ages.is_file() else {}
+        result = plan_autoqueue(rows, scores, taken, first_seen, now,
+                                max_packs=args.max_packs, max_age_h=args.max_age_h)
+        result['submitted'] = []
+        if args.apply:
+            ages.write_text(json.dumps(result['pending'], sort_keys=True) + '\n', encoding='utf-8')
+            for entry in result['packs']:
+                try:
+                    name, job = _submit_autoqueue(entry, rows, colab_bin, staging_root)
+                except (SystemExit, OSError, ValueError, subprocess.SubprocessError) as exc:
+                    print(f"autoqueue: {entry['reader']} {','.join(entry['strata'])} not queued: {exc}",
+                          file=sys.stderr)
+                    continue
+                record = {'at': datetime.datetime.now().isoformat(timespec='seconds'), 'pack': name, 'job': job,
+                          **entry}
+                with log.open('a', encoding='utf-8') as fh:
+                    fh.write(json.dumps(record) + '\n')
+                result['submitted'].append(record)
+    result.pop('pending')
+    if args.json:
+        print(json.dumps(result, indent=2))
+        return 0
+    for label, entries in (('submitted' if args.apply else 'would submit',
+                            result['submitted'] if args.apply else result['packs']),
+                           ('waiting for more pages or age', result['waiting'])):
+        for e in entries:
+            print(f"{label}: r{e['rank']} {e['gpu']} {e['reader']} {e['pages']}p {e['mb']} MB "
+                  f"({','.join(e['strata'])})")
+    for pair, why in sorted(result['held'].items()):
+        print(f'held: {pair}: {why}')
+    if result['not_ready']:
+        print(f"pages not on disk, skipped: {','.join(sorted(set(result['not_ready'])))}")
+    print(f"left for the Sherlock bundle, never queued here: {', '.join(sorted(AUTOQUEUE_SHERLOCK_READERS))}")
+    if not args.apply:
+        print('Dry run only; pass --apply to build and submit.')
+    return 0
+
+
 def plan(args: argparse.Namespace) -> int:
     rows = [json.loads(line) for line in MANIFEST.read_bytes().splitlines() if line.strip()]
     scores = extension_manifest.read_scores(MANIFEST.parent, rows)
@@ -1249,7 +1528,14 @@ def main(argv: list[str] | None = None) -> int:
     co.add_argument('--max-batches', type=int, default=0, help='Maximum consolidated batches to apply per run (0=unlimited)')
     co.add_argument('--item', default=CONSOLIDATE_ITEM)
     co.add_argument('--json', action='store_true')
+    aq = sub.add_parser('autoqueue')
+    aq.add_argument('--apply', action='store_true', help='Build and submit (default: dry run, writes nothing)')
+    aq.add_argument('--max-packs', type=int, default=2, choices=[1, 2])
+    aq.add_argument('--max-age-h', type=float, default=AUTOQUEUE_MAX_AGE_H)
+    aq.add_argument('--json', action='store_true')
     args = ap.parse_args(argv)
+    if args.cmd == 'autoqueue':
+        return autoqueue(args)
     if args.cmd == 'build':
         return build(args)
     if args.cmd == 'scan':
