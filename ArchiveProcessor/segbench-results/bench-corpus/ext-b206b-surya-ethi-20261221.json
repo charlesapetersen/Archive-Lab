@@ -1,0 +1,124 @@
+{
+  "report": "bench-corpus/ext-b206b-surya-ethi-20261221.md",
+  "pack_name": "b206b-surya-ethi-20261221",
+  "candidate": "surya-fidel-hhd-ethiopic",
+  "model": "kiyam/surya-fidel-hhd-ethiopic",
+  "revision": "8aecf271d7083c5c4011c7399707036821eb84a8",
+  "versions": {
+    "surya-ocr": "0.13.1",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.48.3",
+    "vllm": null
+  },
+  "runtime": "Google Colab T4, vLLM None, torch 2.14.1+cu130, transformers 4.48.3",
+  "settings": {
+    "adapter": "surya",
+    "greedy": true,
+    "max_new_tokens": 0,
+    "max_model_len": 1024,
+    "reduce": "surya-lines",
+    "prompt_sha256": "d21bd804b45d151080b6f3636c6c269169e57957d555bc1c9402e1fd4b2f6522"
+  },
+  "input_manifest_sha256": "82339bc662386bcabf1e3bc26f36d9c318d9a707260320f3d9a3ba597f8aadc6",
+  "timing": {
+    "pages": 100,
+    "load_seconds": 24.115,
+    "wall_seconds": 186.511,
+    "counts": {
+      "ok": 100,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N14",
+      "reader": "Surya Fidel/HHD Ethiopic (Colab T4)",
+      "setting": "pinned Ethiopic specialist, page input",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.19692771152124194,
+      "word_f1": 0.0029184654363143387,
+      "chars_read": 29000,
+      "truth_chars": 20932,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.19294721415880925,
+        0.20087858728518504
+      ],
+      "word_f1_ci95": [
+        0.0013163553595950436,
+        0.004680632685299561
+      ],
+      "median_nes": 0.1989664082687338,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.19692771152124194,
+      "non_cap_word_f1": 0.0029184654363143387,
+      "wall_seconds": 94.48,
+      "report": "bench-corpus/ext-b206b-surya-ethi-20261221.md"
+    },
+    {
+      "stratum": "N41",
+      "reader": "Surya Fidel/HHD Ethiopic (Colab T4)",
+      "setting": "pinned Ethiopic specialist, page input",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.18893303203936818,
+      "word_f1": 0.0036597872180414645,
+      "chars_read": 11456,
+      "truth_chars": 7278,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.18283348938696736,
+        0.19514330452366724
+      ],
+      "word_f1_ci95": [
+        0.0008333333333333333,
+        0.007001241490905033
+      ],
+      "median_nes": 0.1891025641025641,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.18893303203936818,
+      "non_cap_word_f1": 0.0036597872180414645,
+      "wall_seconds": 39.02,
+      "report": "bench-corpus/ext-b206b-surya-ethi-20261221.md"
+    },
+    {
+      "stratum": "N67",
+      "reader": "Surya Fidel/HHD Ethiopic (Colab T4)",
+      "setting": "pinned Ethiopic specialist, page input",
+      "pages": 20,
+      "with_text": 20,
+      "nes": 0.1977611495916353,
+      "word_f1": 0.0,
+      "chars_read": 15059,
+      "truth_chars": 12036,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.1884022991440756,
+        0.20648861352705333
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_nes": 0.19962157048249762,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.1977611495916353,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 52.49,
+      "report": "bench-corpus/ext-b206b-surya-ethi-20261221.md"
+    }
+  ]
+}
