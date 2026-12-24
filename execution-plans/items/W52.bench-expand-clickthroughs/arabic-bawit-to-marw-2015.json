@@ -15,13 +15,13 @@
     "ill_page_range": null,
     "provider": "Brill via Stanford Libraries"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "interactive-clickthrough-2026-12-24",
   "added_date": "2026-12-24",
-  "notes": "Downloaded 2026-12-24 via Stanford proxy: 208 pp., 34 embedded images, 4,063 native Unicode Coptic + 1,496 Arabic + 1,133 Greek chars.",
+  "notes": "Downloaded 2026-12-24 via Stanford proxy: 208 pp., 34 embedded images, 4,063 native Unicode Coptic + 1,496 Arabic + 1,133 Greek chars. [2026-12-24 W52.bench-expand-acquire-4: dropped. Inspected pdfimages -list and text layer: (1) Coptic chapters (Ch. 2 P.Louvre + Ch. 7 BL Or. 13885) have only 9 plates total (below 10-page floor) and are early medieval documentary papyri (already covered by cop-hw-doc-papyri N109/N112/N116), not 13c-19c Bohairic paper (cop-hw-bohairic-paper). (2) Arabic chapters (Ch. 1, 5, 6, 8) are 7th-9th c. papyri/writing exercises/ephemeris (ar-hw-papyrus-genizah is already covered by N59/N87/N95), not early Abbasid book/literary hands. (3) All papyrus plates are 150 ppi / 544-680 px wide JPEG, and Arabic text layer uses visual-order (reversed) Presentation Forms.]",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-24",
-    "summary": "Scans/plates and target-script text present: 1 files (103.9 MB), 208 PDF pp. (34 pp. w/ 34 imgs), 0 img files, 320,415 text chars [Latin 96% (263,751), Arabic 2% (4,391), Coptic 1% (4,056)]."
+    "summary": "Wrong slot/covered + low-res plates: Coptic has only 9 plates (documentary papyri, covered by N109/N112/N116, not Bohairic paper); Arabic is 7th-9th c. papyri (covered by N59/N87/N95) at 150 ppi / 544-680 px with visual-order Presentation Forms."
   }
 }
