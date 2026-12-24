@@ -4990,7 +4990,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Hungaricana / Hungarian National Archives (MNL)",
-            "notes": "Early modern Hungarian/Transylvanian archival paleography."
+            "notes": "Early modern Hungarian/Transylvanian archival paleography.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Checked Zenodo API, Hugging Face API, HTR-United catalog.json (138 entries; only 1936-1958 EHRI Dataset includes hun), GitHub API, Internet Archive, Wikimedia Commons, dHUpla (OSZK), and tmk.nytud.hu. Zenodo 18225775 (ELTE Arany) is restricted/0 files/19c; 18277764 is synthetic; SKRIPTOR SSPT1 (11218527) is print/type and SSM1 (11109087) is embargoed. dHUpla Teleki (1796) has 2550x3213 manuscript scans + line zones but is ©In Copyright and explicitly modernized (not betűhív/diplomatic). TMK is normalized text-only. Hungaricana returned HTTP 403 to script access.",
+                "reopen": "An open-licensed set of >=10 scanned 1550-1790 Hungarian handwritten archival/chancery pages with independent diplomatic (betűhív) human transcription: check Hungaricana/MNL in a browser, Monasterium.net Hungarian-language early modern charters, or public Transkribus/OSZK/ELTE exports when released."
+              }
+            ]
           },
           {
             "slot_id": "hu-hw-19c-20c-cursive",

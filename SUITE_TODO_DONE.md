@@ -26196,3 +26196,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-2-20261224-cs-janacek-handoff -->
 - 2026-12-24 · W52.bench-expand-acquire-4 (standing slice) · §bench · No freeze for `hu-hw-19c-20c-cursive` (19c–20c Hungarian correspondence & diaries): no openly downloadable page-aligned human transcription dataset found; one try recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-4-hu-hw-19c-20c-cursive.md).
   <!-- /W52.bench-expand-acquire-4-20261224-hu-hw-19c-20c-cursive -->
+- 2026-12-24 · W52.bench-expand-acquire-3 (standing slice) · §bench · No freeze for `hu-hw-early-modern` (16c–18c Early Modern Hungarian chancery & archival cursive, 1550–1790): no open-licensed page-aligned diplomatic (*betűhív*) source found; one try and five dead ends recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-3-hu-hw-early-modern.md)
+  <!-- /W52.bench-expand-acquire-3-20261224-hu-hw-early-modern -->
