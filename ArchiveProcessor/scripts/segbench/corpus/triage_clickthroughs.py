@@ -272,6 +272,9 @@ def find_frozen_stratum(
     slices_dir: pathlib.Path | None = None,
 ) -> tuple[str | None, str]:
     """Detect whether a click-through lead has already been frozen into the manifest."""
+    # A set holding several sources stays open when one of them is frozen; close it by hand.
+    if lead.get("multi_source") is True:
+        return None, ""
     lead_id = str(lead.get("id") or "")
     notes = str(lead.get("notes") or "")
     lead_lang = str(lead.get("language_script") or "")

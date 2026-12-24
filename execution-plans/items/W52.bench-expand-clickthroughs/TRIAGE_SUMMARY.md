@@ -6,19 +6,17 @@ Generated: `2026-12-23` by `ArchiveProcessor/scripts/segbench/corpus/triage_clic
 
 | Bucket | Count | Action |
 |---|---:|---|
-| `already_frozen` | 1 | Synced JSON `status` → `"frozen"` + `frozen_stratum` |
-| `ready` | 10 | Immediately extractable (scans + target-script text present) — queue for regional freeze workers |
+| `already_frozen` | 0 | Synced JSON `status` → `"frozen"` + `frozen_stratum` |
+| `ready` | 11 | Immediately extractable (scans + target-script text present) — queue for regional freeze workers |
 | `needs_pair` | 2 | Missing either ≥10 photographic plates/scans OR clean Unicode target-script text (check legacy font / pair edition) |
 | `drop` | 0 | Unsuitable (<10-page floor, empty/corrupt, or transliteration-only without plates) |
 | **Total triaged** | **13** | |
 
-## Already Frozen (Status Synced) (1)
+## Already Frozen (Status Synced) (0)
 
-| Lead ID | Language / Script | Stratum / Target | Triage Summary |
-|---|---|---|---|
-| `sk-skriptor-sspt1` | Slovak, Czech, Upper Sorbian, German, Latin and Hungarian (Latin, including blackletter) | L135 | Already frozen as L135 (16 pp. in manifest); manifest L135 shares exact URL (zenodo.org/records/11218527). |
+_None._
 
-## Ready for Immediate Extraction (10)
+## Ready for Immediate Extraction (11)
 
 | Lead ID | Language / Script | Stratum / Target | Triage Summary |
 |---|---|---|---|
@@ -30,6 +28,7 @@ Generated: `2026-12-23` by `ArchiveProcessor/scripts/segbench/corpus/triage_clic
 | `oceania-nukuoro-stories-1980` | Nukuoro (Latin) | Oceania Tier 3 (ID assigned after verification) | Scans/plates and target-script text present: 1 files (15.0 MB), 260 PDF pp. (260 pp. w/ 532 imgs), 0 img files, 1,040,613 text chars [Latin 100% (941,541)]. |
 | `oceania-palauan-josephs-1990` | Palauan (Latin) | Oceania Tier 3 (ID assigned after verification) | Scans/plates and target-script text present: 2 files (26.0 MB), 560 PDF pp. (560 pp. w/ 562 imgs), 0 img files, 1,519,014 text chars [Latin 100% (1,327,129), Greek 0% (905), Modifier 0% (153)]. |
 | `oceania-samoan-pratt-1893` | Samoan (Latin) | L22 | Scans/plates and target-script text present: 4 files (23.1 MB), 433 PDF pp. (433 pp. w/ 1306 imgs), 0 img files, 1,944,771 text chars [Latin 98% (1,674,937), Modifier 2% (37,806)]. |
+| `sk-skriptor-sspt1` | Slovak, Czech, Upper Sorbian, German, Latin and Hungarian (Latin, including blackletter) | Slovak, Czech and Upper Sorbian historical print (open ground truth) | Scans/plates and target-script text present: 3 files (830.3 MB), 484 PDF pp. (483 pp. w/ 483 imgs), 0 img files, 1,208,188 text chars [Latin 100% (1,087,021)]. |
 | `tenek-quiros-1711-hurch` | Tének (Huastec) / Spanish (Latin) | unassigned | Scans/plates and target-script text present: 1 files (33.9 MB), 254 PDF pp. (252 pp. w/ 252 imgs), 0 img files, 235,319 text chars [Latin 100% (204,747)]. |
 | `yucatec-xiu-bolles` | Yucatec Maya (Latin) | unassigned | Scans/plates and target-script text present: 1 files (1.2 MB), 183 PDF pp. (21 pp. w/ 22 imgs), 0 img files, 381,045 text chars [Latin 100% (339,403)]. |
 

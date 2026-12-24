@@ -67,6 +67,16 @@ class TriageClickthroughsTests(unittest.TestCase):
         )
         self.assertIsNone(sid)
 
+    def test_multi_source_lead_stays_open_after_one_freeze(self) -> None:
+        """L135 froze one book of SSPT1; the set's other sources must stay visible (2026-12-23)."""
+        url = "https://zenodo.org/records/11218527"
+        strata = {
+            "L135": {"language": "Czech", "source": "sspt1-gellert", "collection": "SSPT1", "urls": {tc._norm_url(url)}, "pages": 16}
+        }
+        lead = {"id": "sk-skriptor-sspt1", "language_script": "Slovak and Czech (Latin)", "title": "SSPT1", "url": url, "notes": ""}
+        self.assertEqual(tc.find_frozen_stratum(lead, strata)[0], "L135")
+        self.assertIsNone(tc.find_frozen_stratum({**lead, "multi_source": True}, strata)[0])
+
     def test_already_frozen_detection_and_no_cross_language_false_positive(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)

@@ -53,6 +53,7 @@ High-yield sources (see [`SHOPPING_LIST.md`](SHOPPING_LIST.md) for exact slot ma
    - Add one small `<slug>.json` file in this directory (one file per lead keeps parallel workers conflict-free) and move on to the next source.
    - **Do NOT log:** IP rate-limits (`HTTP 429`, such as Wikimedia throttling — wait/pace instead), broken/dead domains, raw-OCR commercial databases, or sources already ruled out on content/hygiene/cap rules (`W52.bench-expand-slices/dead-ends.jsonl`).
    - **Automated triage after a human download pass:** Run `python3 ArchiveProcessor/scripts/segbench/corpus/triage_clickthroughs.py --apply --write-summary execution-plans/items/W52.bench-expand-clickthroughs/TRIAGE_SUMMARY.md` to sync already-frozen leads and bucket downloaded caches into `ready`, `needs_pair`, and `drop`.
+   - **Sets holding several sources:** add `"multi_source": true` to the lead. Triage then keeps it listed after one source is frozen; set its status by hand when every source is settled.
    - **Ingesting after triage:** Regional workers pull `"status": "downloaded"` leads marked `triage.bucket == "ready"`, verify the 5 pre-freeze checks, freeze the stratum, and update the JSON file's `"status"` to `"frozen"` (with `"frozen_stratum": "<ID>"`) or `"dropped"` with a reason if verification fails.
 
 2. **Automatic rotating alert at 20 pending leads:**
