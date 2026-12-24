@@ -25924,3 +25924,4 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - **W52.bench-expand-depth slice, 2026-12-24** · §Benchmark: froze **L140**, 36 handwritten Eastern Tének/Spanish phrasebook sides, c. 1700–1730 (IAI Y 2979 [8], Hurch and Meléndez Guadarrama 2020, Tier 1; 32,188 chars). Standing item stays open. Reader scores pending; the published ArchiveOCRBench copy is behind.
   <!-- /W52.bench-expand-depth-20261224-L140 -->
+- 2026-12-24 · W52.bench-expand-strata-asia-mena (standing slice) · Screened Azerbaijani handwriting (pages only partly transcribed) and Kyrgyz textbook text (AI-corrected OCR); neither is admissible, so nothing was frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-asia-mena-azerbaijani-kyrgyz-screen.md). Spend was zero dollars.
