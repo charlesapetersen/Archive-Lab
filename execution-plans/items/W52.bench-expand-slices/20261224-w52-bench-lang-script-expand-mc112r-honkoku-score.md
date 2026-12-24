@@ -17,8 +17,13 @@ Offline, `$0` API, 0 subscription OCR calls, 0 heavy-lock use. Standing item sta
    - `ext_colab_batch.py autoqueue` dry-run: no ready packs (`40p` `r300` `L149` waiting).
    - `ext_colab_batch.py consolidate` dry-run: no small queued Colab packs eligible.
    - Remaining unscored `honkoku-ocr` strata now unblocked by `4ca912`: `N175` (10p), `N178` (10p), `N196` (35p), `N198` (13p), `N200` (30p) = **98p**.
+4. **Staged and queued `mc140-honkoku-ocr-r200-20261224c` (`5f4b41`):**
+   - `pack_type: honkoku-ocr-ext`, **98p** (`N175`: 10, `N178`: 10, `N196`: 35, `N198`: 13, `N200`: 30), `139,691,485` image bytes.
+   - `candidates_sha256: 6f1949f52b8e8cfc850ac45bde8c6f5cf23842cc424ccaffd12273c1acca9ab6`, `manifest_sha256: 99b3d402cc4b09cf1ad7037f4fe6ed34a774e1c4737199b56e2c1f28aeae0495`.
+   - Pilots: `princeton-komonjo__awazu-07`, `princeton-komonjo__tannowa-3-18`, `meiji-gakuin-ibuka-diary__1924-01-20`.
+   - Submitted via `bin/colab-job submit` as `20261224-125917623-W52.bench-lang-script-expand-5f4b41` (`p3 r200`, `L4 --fallback-gpu T4:high-mem`, `--max-wall-s 7200`, `--snapshot-interval-s 600`, `--no-release`).
 
 ## Next steps
 
-- Stage and queue the unblocked `honkoku-ocr` `r200` pack (`N175`, `N178`, `N196`, `N198`, `N200`, 98p).
+- Monitor `5f4b41` (`mc140-honkoku-ocr-r200-20261224c`, 98p) and the other running/queued W52 Colab jobs as they finish.
 - Rebuild `ArchiveOCRBench` generated outputs to incorporate `mc112r` Honkoku-OCR results.
