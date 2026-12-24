@@ -362,7 +362,8 @@ def cmd_merge(a):
     bases = a.archive / "bases"
     vl = ("Qwen/Qwen3-VL-4B-Instruct", "ebb281ec70b05090aa6165b016eac8ec08e71b17", bases / "Qwen3-VL-4B-Instruct-ebb281ec70b0")
     seg = ("Qwen/Qwen3.5-2B", "15852e8c16360a2fea060d615a32b45270f8a8fc", bases / "Qwen3.5-2B-15852e8c1636")
-    for run, adapter in (("1A-1", "best_adapter"), ("1B-1", "adapter"), ("1B-3", "adapter")):
+    # 1A-1 was quantized on the GPU, 1B-1 and 1B-3 on the CPU: mx.quantize rounds some scales differently on each
+    for run, adapter, device in (("1A-1", "best_adapter", "gpu"), ("1B-1", "adapter", "cpu"), ("1B-3", "adapter", "cpu")):
         name = f"merge/{run}"
         if (a.only and a.only not in name) or passed(a.work, name):
             continue
@@ -372,7 +373,7 @@ def cmd_merge(a):
         code = 0
         for bits in (4, 8):
             code = box.run([sys.executable, "-u", HERE / "note_link_vlm_mlx_eval.py", "merge-convert", "--adapter", a.archive / run / adapter,
-                            "--out", out, "--direct-mlx-merge", "--bits", bits, "--min-pixels", 3136, "--max-pixels", 500192],
+                            "--out", out, "--direct-mlx-merge", "--bits", bits, "--mlx-device", device, "--min-pixels", 3136, "--max-pixels", 500192],
                            a.work / "logs" / f"{slug(name)}-{bits}bit.log")
             if code != 0:
                 break

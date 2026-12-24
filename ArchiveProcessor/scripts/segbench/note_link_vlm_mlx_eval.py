@@ -1698,19 +1698,19 @@ def _direct_mlx_merge_and_quantize_one(
             del flat_base, merged_flat
 
             config.setdefault("vision_config", {})
-            # Materialize each lazy disk-backed weight on CPU before Metal quantizes it so
-            # slow external volumes cannot trigger macOS GPU command-buffer timeouts.
+            # A lazy disk-backed weight has to be read before Metal is asked to quantize it, or a slow external volume
+            # stalls the command buffer until macOS times it out. Reading it inside mx.quantize would keep every
+            # full-width weight alive until quantize_model swaps the modules (11 GB), so only remember it here and
+            # read it in the loop below, once its own module is the sole user.
+            pending: dict[int, Any] = {}
             orig_quantize = mx.quantize
-            def _streaming_quantize(w, *q_args, **q_kwargs):
-                mx.eval(w)
+
+            def _deferred_quantize(w, *q_args, **q_kwargs):
                 q_out = orig_quantize(w, *q_args, **q_kwargs)
-                mx.eval(*q_out)
-                del w
-                if hasattr(mx, "clear_cache"):
-                    mx.clear_cache()
+                pending[id(q_out[0])] = (q_out[0], w)
                 return q_out
 
-            mx.quantize = _streaming_quantize
+            mx.quantize = _deferred_quantize
             try:
                 target, config = quantize_model(
                     target,
@@ -1733,9 +1733,15 @@ def _direct_mlx_merge_and_quantize_one(
                 module_groups.setdefault(prefix, []).append(v)
             for idx, (_prefix, arrs) in enumerate(module_groups.items(), 1):
                 if hasattr(mx, "eval"):
+                    for arr in arrs:
+                        source = pending.pop(id(arr), None)
+                        if source is not None:
+                            mx.eval(source[1])
+                        del source
                     mx.eval(*arrs)
                 if idx % 8 == 0 and hasattr(mx, "clear_cache"):
                     mx.clear_cache()
+            pending.clear()
             del module_groups
             gc.collect()
             if hasattr(mx, "clear_cache"):
@@ -1835,6 +1841,8 @@ def cmd_merge_convert(args: argparse.Namespace) -> int:
 
         import mlx.core as mx
 
+        if getattr(args, "mlx_device", None) == "cpu":
+            mx.set_default_device(mx.cpu)
         base_snapshot_path = _resolve_base_snapshot_path(base_model, revision)
         adapter_cfg_path = adapter_dir / "adapter_config.json"
         adapter_wt_path = adapter_dir / "adapter_model.safetensors"
@@ -2473,6 +2481,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--direct-mlx-merge",
         action="store_true",
         help="Merge PEFT LoRA directly into loaded MLX weights in memory and quantize straight to mlx-*bit/ (zero BF16 merged/ disk copy)",
+    )
+    p_mc.add_argument(
+        "--mlx-device",
+        choices=("cpu", "gpu"),
+        default="gpu",
+        help="Where --direct-mlx-merge computes; mx.quantize rounds some scales differently on each, so a rebuild must match",
     )
     p_mc.add_argument("--overwrite", action="store_true", help="Overwrite existing merged / mlx-*bit directories")
 
