@@ -1,0 +1,10 @@
+# W52.bench-expand-local · Apple Vision on 2 newly frozen strata (b3) and mc130 re-pairing
+
+Re-paired 8 strata in `vision-20261224` whose cached `mc130` PaddleOCR-VL-1.6 receipts now verify (`N194`, `N195`, `N196`, `N198`, `N197`, `L146`, `N200`, `N199` against `ext-mc130-paddle-r100-auto-20261224.json`, bringing paired count from 65 to 73: PaddleOCR led 29, Vision led 16, 28 inconclusive). Ran Apple Vision on the 2 newly frozen extension strata missing a Vision score (70 pages: `N237` Tulu proverb collection 30 pp, `N236` Edo woodblock print 40 pp); text came back on 69 pages, and 0 paired with cached PaddleOCR-VL-1.6 (none available yet). The [b3 measurement card](../../../ArchiveProcessor/segbench-results/bench-corpus/ext-vision-20261224-b3.md) and updated [vision-20261224 card](../../../ArchiveProcessor/segbench-results/bench-corpus/ext-vision-20261224.md) record each draw. $0, zero Colab units.
+
+- **Reproduce.** `ext_vision_sweep.py report --name vision-20261224`, then `ext_vision_sweep.py run --name vision-20261224-b3` through `ops/autonomous/heavy-run.py` (`HEAVY_LOCK_PRIORITY=2`), then `report --name vision-20261224-b3` with the bench Python environment.
+- **No stalls.** Both strata exited 0 in batch mode (`N237`: 11.14s, `N236`: 10.12s); zero skipped.
+- **Results (b3).** `N237` (Tier 1, 30/30 with text): NES 11.97%, word F1 0.00%. `N236` (Tier 1, 39/40 with text): NES 1.11%, word F1 0.29% (vertical Edo woodblock print; `N236` is not currently in `VERTICAL` in `ext_vision_sweep.py`).
+- **Both OCR sets.** Extension strata only; this slice does not rerun the owner's 96 pages.
+- **Retained.** Private cache `bench-corpus/W52.bench-expand-local-vision-20261224-b3_NoBackup/` holds the run plan, replies, page scores and logs. Frozen inputs were read in place.
+- **Next slice.** Pair the 14 strata from `vision-20261224-b2`, the 2 from `vision-20261224-b3`, and the remaining 22 unpaired strata from `vision-20261224` once verifiable PaddleOCR-VL-1.6 receipts exist; sweep any newly frozen strata.
