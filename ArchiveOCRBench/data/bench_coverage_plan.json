@@ -1443,6 +1443,11 @@
                 "date": "2026-12-23",
                 "reason": "The PetrSU edition has folio-marked Russian letters, but ten matching accessible manuscript pages were not established. The Imperial-era diary dataset lacks a verified public page-level deposit.",
                 "reopen": "Identify ten complete manuscript scans linked by shelfmark and folio to human-reviewed Russian text from the PetrSU edition, a released diary deposit, or another eligible source."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Searched the Finnish National Archives' Hugging Face ArchXAI release, Zenodo, Russian Wikisource scan indexes, and Russian and English web search for pre-reform manuscript page datasets. ArchXAI's Cyrillic training repository held only a 70-byte README; the Habr Manuscript OCR project has not released its governor-report pages; the manuscript indexes seen on Wikisource were single famous autographs.",
+                "reopen": "Ten complete 1820-1920 manuscript pages with human page transcripts, for example once Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data holds files with a documented human transcription method."
               }
             ]
           },
