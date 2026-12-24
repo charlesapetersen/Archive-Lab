@@ -4726,8 +4726,10 @@
             "format_note": "letters & diaries",
             "script": "Latn",
             "period": "1820–1905",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N202"
+            ],
+            "status_hint": "filled",
             "lead": "Rigsarkivet / Det Kgl. Bibliotek / Transkribus Danish",
             "notes": "Bridges 17c–18c gotisk skrift parish registers (L15) and modern cursive."
           },
@@ -4738,8 +4740,10 @@
             "format_note": "letters & notebooks",
             "script": "Latn",
             "period": "1915–1975",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N203"
+            ],
+            "status_hint": "filled",
             "lead": "Det Kgl. Bibliotek / Rigsarkivet",
             "notes": "Modern 20c Danish pen cursive."
           }
@@ -9212,6 +9216,18 @@
       "slot_id": "fa-hw-qajar",
       "subgroup": "core",
       "modality": "handwriting"
+    },
+    "N202": {
+      "tier": "1.b",
+      "language_id": "da",
+      "language_name": "Danish",
+      "slot_id": "da-hw-19c-cursive"
+    },
+    "N203": {
+      "tier": "1.b",
+      "language_id": "da",
+      "language_name": "Danish",
+      "slot_id": "da-hw-20c-cursive"
     }
   },
   "updated_date": "2026-12-24",
