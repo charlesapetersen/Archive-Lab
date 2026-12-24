@@ -14,6 +14,6 @@
   "triage": {
     "bucket": "needs_pair",
     "checked_date": "2026-12-24",
-    "summary": "40 high-res IIIF scans present in scans/ (5 complete 8-page issues), but transcripts/ is empty; ibali.uct.ac.za refuses TCP 80/443 (Errno 61, re-checked by W52.bench-expand-acquire-1). Fixed triage_clickthroughs.py to skip manifest.json so future triage runs do not flip this back to ready. Re-try fetching open .docx transcripts from Ibali item set 14536 (items 14541, 14544, 14588, 14632, 14721) once the host responds."
+    "summary": "Scan-only or minimal text layer (0 target chars); needs paired digital transcript: 41 files (21.3 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 40 img files, 0 text chars [none]."
   }
 }
