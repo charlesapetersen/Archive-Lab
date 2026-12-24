@@ -2,8 +2,10 @@
 
 Many Cold Storage folders repeat a folder in `JPEGS/` with different image bytes. `phase2_segment.link_twins` pairs
 the pages by file name and OCR text; the owner's rule (2026-12-23) is that this is not enough to skip a page. Here
-each pair's upright kit images are compared as pictures. Where they show the same page, the file with the larger image
-is kept and the other is listed as skipped. Where they do not, or an image cannot be read, both are converted.
+each pair's upright kit images are compared as pictures. Where they show the same page, one file keeps its place in
+the archive and takes the larger image of the two, and the other is listed as skipped. The place that is kept is
+always the original strip's (or the main corpus's), so a document's pages are never divided between two folders, and a
+main-corpus file is never skipped. Where the pictures differ, or an image cannot be read, both files are converted.
 
     uv run --with pymupdf --with pillow --with numpy python phase2_copies.py run        # resumable
     uv run --with pymupdf --with pillow --with numpy python phase2_copies.py summary
@@ -42,6 +44,7 @@ WHOLE_MIN = 0.90         # correlation over the whole picture
 TILE_MIN = 0.60          # and in every part of it that holds any detail, so a slip or a note over the page fails
 TILE_DETAIL = 6.0        # grey-level spread below which a part is blank paper
 SHIFT = 6                # pixels one copy may be offset from the other at this size
+MEASURE = [EDGE, TILE, ASPECT, TILE_DETAIL, SHIFT]   # a stored measurement made any other way is made again
 
 
 def grey(raw: bytes) -> Image.Image:
@@ -64,10 +67,24 @@ def shifted(a: np.ndarray, b: np.ndarray, dy: int, dx: int) -> tuple[np.ndarray,
             b[max(0, -dy):h + min(0, -dy), max(0, -dx):w + min(0, -dx)])
 
 
+def starts(length: int) -> list[int]:
+    """Where the parts begin along one side. The last one reaches the edge, overlapping its neighbour if it must."""
+    return sorted({*range(0, length - TILE + 1, TILE), max(0, length - TILE)})
+
+
+def verdict(row: dict) -> str | None:
+    """Why the two pictures are not the same page, or None when they are."""
+    if row.get("reason"):
+        return row["reason"]
+    if not row["detail"]:
+        return "blank pages"
+    return None if row["whole"] >= WHOLE_MIN and row["part"] >= TILE_MIN else "different pictures"
+
+
 def compare(raw_a: bytes, raw_b: bytes) -> dict:
     """How alike two pictures are: the whole page's correlation and that of its least alike part."""
     first, second = grey(raw_a), grey(raw_b)
-    best = {"same": False, "whole": -1.0, "part": -1.0, "turn": 0, "reason": "different proportions"}
+    best = {"whole": -1.0, "part": -1.0, "turn": 0, "detail": 0, "reason": "different proportions"}
     for turn in (0, 90, 180, 270):
         turned = second.rotate(-turn, expand=True) if turn else second
         if abs(turned.width / turned.height * first.height / first.width - 1) > ASPECT:
@@ -83,14 +100,12 @@ def compare(raw_a: bytes, raw_b: bytes) -> dict:
         if whole <= best["whole"]:
             continue
         parts = [1.0]
-        for y in range(0, a.shape[0] - TILE + 1, TILE):
-            for x in range(0, a.shape[1] - TILE + 1, TILE):
+        for y in starts(a.shape[0]):
+            for x in starts(a.shape[1]):
                 p, q = a[y:y + TILE, x:x + TILE], b[y:y + TILE, x:x + TILE]
                 if max(p.std(), q.std()) >= TILE_DETAIL:
                     parts.append(correlation(p, q))
         best = {"whole": round(whole, 4), "part": round(min(parts), 4), "turn": turn, "detail": len(parts) - 1}
-        best["same"] = whole >= WHOLE_MIN and best["part"] >= TILE_MIN and best["detail"] > 0
-        best["reason"] = None if best["same"] else "different pictures" if best["detail"] else "blank pages"
         if whole >= WHOLE_MIN:
             break
     return best
@@ -109,6 +124,9 @@ def image_size(path: Path) -> list[int]:
         import pymupdf
         with pymupdf.open(path) as document:
             sizes = [(info["width"], info["height"]) for info in document[0].get_image_info()]
+        if not sizes:
+            from pages import pixels
+            sizes = [pixels(path, 0).size]
         width, height = max(sizes, key=lambda s: s[0] * s[1])
     else:
         try:
@@ -121,19 +139,25 @@ def image_size(path: Path) -> list[int]:
 
 
 def pairs_of(targets) -> list[tuple]:
-    """(copy, its original) for every page link_twins matched; an original is never itself a copy."""
-    return [(strip.pages[i], other.pages[j]) for target in targets for strip in target.units if isinstance(strip, Strip)
-            for i, (other, j) in sorted(strip.twins.items())]
+    """(copy, its original) for every page link_twins matched. A near-blank page can be linked to a page that is a copy
+    itself; it is compared with the first original, so an original is never listed as a copy."""
+    pairs = []
+    for strip in (u for target in targets for u in target.units if isinstance(u, Strip)):
+        for i, (other, j) in sorted(strip.twins.items()):
+            while j in other.twins:
+                other, j = other.twins[j]
+            pairs.append((strip.pages[i], other.pages[j]))
+    return pairs
 
 
 def measure(copy, original, reader: Reader) -> dict:
-    row = {"copy": copy.uuid, "original": original.uuid, "copySHA": copy.sha, "originalSHA": original.sha}
+    row = {"copySHA": copy.sha, "originalSHA": original.sha, "measure": MEASURE}
     try:
         if copy.sha == original.sha:
-            return {**row, "same": True, "whole": 1.0, "part": 1.0, "turn": 0, "reason": None}
+            return {**row, "whole": 1.0, "part": 1.0, "turn": 0, "detail": 1}
         return {**row, **compare(reader.image(original.sha), reader.image(copy.sha))}
     except Exception as error:   # an unreadable picture is not a match: both files are converted
-        return {**row, "same": False, "reason": f"{type(error).__name__}: {error}"[:200]}
+        return {**row, "reason": f"{type(error).__name__}: {error}"[:200]}
 
 
 def read_rows(path: Path) -> dict[tuple[str, str], dict]:
@@ -144,47 +168,60 @@ def read_rows(path: Path) -> dict[tuple[str, str], dict]:
                 row = json.loads(line)
             except ValueError:   # blank or cut off
                 continue
-            rows[row["copySHA"], row["originalSHA"]] = row
+            if row.get("measure") == MEASURE:
+                rows[row["copySHA"], row["originalSHA"]] = row
     return rows
 
 
 def decide(manifest: dict, pairs: list[tuple], rows: dict, size=image_size) -> dict:
-    """Keep the largest image of each page's matching files; list the rest with what they are skipped for."""
+    """One place is kept for each page's matching files, and the largest of their images fills it."""
     entries = {e["documentUUID"]: e for e in manifest["entries"] if e.get("documentUUID")}
-    groups: dict[str, list[dict]] = defaultdict(list)
-    skipped, both = [], []
+    groups: dict[str, list[tuple[str, dict]]] = defaultdict(list)
+    skipped, both, images = [], [], []
+
+    def convert_both(uuid: str, original: str, row: dict, reason: str) -> None:
+        both.append({"documentUUID": uuid, "derivedRelativePath": entries[uuid]["derivedRelativePath"],
+                     "originalUUID": original, "originalPath": entries[original]["derivedRelativePath"],
+                     "reason": reason, "whole": row.get("whole"), "part": row.get("part")})
+
+    def described(uuid: str) -> dict:
+        path, item = source_of(manifest, entries[uuid])
+        return {"documentUUID": uuid, "derivedRelativePath": entries[uuid]["derivedRelativePath"],
+                "manifestPath": item["manifestPath"], "pixels": size(path), "bytes": item["bytes"]}
+
     for copy, original in pairs:
-        row = {**rows[copy.sha, original.sha], "copy": copy.uuid, "original": original.uuid}
-        if row["same"]:
-            groups[original.uuid].append(row)
+        row = rows[copy.sha, original.sha]
+        if reason := verdict(row):
+            convert_both(copy.uuid, original.uuid, row, reason)
         else:
-            both.append({"documentUUID": copy.uuid, "derivedRelativePath": entries[copy.uuid]["derivedRelativePath"],
-                         "originalUUID": original.uuid,
-                         "originalPath": entries[original.uuid]["derivedRelativePath"],
-                         **{k: row.get(k) for k in ("reason", "whole", "part")}})
+            groups[original.uuid].append((copy.uuid, row))
     for original, matches in groups.items():
-        members = []
-        for uuid in [original, *(m["copy"] for m in matches)]:
-            path, item = source_of(manifest, entries[uuid])
-            pixels = size(path)
-            members.append((pixels[0] * pixels[1], item["bytes"], uuid == original, uuid, pixels))
-        kept = max(members)
+        measured = dict(matches)
+        try:
+            members = [described(uuid) for uuid in (original, *measured)]
+        except Exception as error:   # a file that cannot be measured is never a reason to drop another
+            for uuid, row in matches:
+                convert_both(uuid, original, row, f"{type(error).__name__}: {error}"[:200])
+            continue
+        kept = next((m for m in members if not entries[m["documentUUID"]].get("newMaterial")), members[0])
+        larger = max(members, key=lambda m: (m["pixels"][0] * m["pixels"][1], m["bytes"], m is kept))
+        if larger is not kept:
+            images.append({"documentUUID": kept["documentUUID"], "derivedRelativePath": kept["derivedRelativePath"],
+                           "pixels": kept["pixels"], "imageFrom": larger})
         for member in members:
-            uuid = member[3]
-            if uuid == kept[3]:
+            uuid = member["documentUUID"]
+            if member is kept or not entries[uuid].get("newMaterial"):
                 continue
-            match = next((m for m in matches if m["copy"] == uuid), matches[0])
+            row = measured.get(uuid) or measured[kept["documentUUID"]]
             skipped.append({
-                "documentUUID": uuid, "manifestPath": source_of(manifest, entries[uuid])[1]["manifestPath"],
-                "derivedRelativePath": entries[uuid]["derivedRelativePath"], "pixels": member[4], "bytes": member[1],
-                "keptUUID": kept[3], "keptManifestPath": source_of(manifest, entries[kept[3]])[1]["manifestPath"],
-                "keptDerivedRelativePath": entries[kept[3]]["derivedRelativePath"],
-                "keptPixels": kept[4], "keptBytes": kept[1],
-                "tagsOnlyOnSkipped": sorted(set(entries[uuid].get("tags") or []) - set(entries[kept[3]].get("tags") or [])),
-                "whole": match["whole"], "part": match["part"],
+                **member, "keptUUID": kept["documentUUID"], "keptDerivedRelativePath": kept["derivedRelativePath"],
+                "keptManifestPath": kept["manifestPath"], "keptPixels": larger["pixels"],
+                "tagsOnlyOnSkipped": sorted(set(entries[uuid].get("tags") or [])
+                                            - set(entries[kept["documentUUID"]].get("tags") or [])),
+                **{k: row[k] for k in ("whole", "part", "turn")},
             })
-    return {"skipped": sorted(skipped, key=lambda r: r["derivedRelativePath"]),
-            "convertBoth": sorted(both, key=lambda r: r["derivedRelativePath"])}
+    return {name: sorted(found, key=lambda r: r["derivedRelativePath"])
+            for name, found in (("skipped", skipped), ("largerImages", images), ("convertBoth", both))}
 
 
 def run(state: Path, stage2: Path, kit: Path, stage3: Path, *, limit: int | None = None, workers: int = 4) -> dict:
@@ -212,7 +249,7 @@ def run(state: Path, stage2: Path, kit: Path, stage3: Path, *, limit: int | None
     if left:
         return {"pairs": len(pairs), "left": left}
     result = {"schema": 1, "item": "W49.colab-corpus-convert-full",
-              "rule": {"wholeMin": WHOLE_MIN, "partMin": TILE_MIN, "aspect": ASPECT, "edge": EDGE, "tile": TILE},
+              "rule": {"wholeMin": WHOLE_MIN, "partMin": TILE_MIN, "measure": MEASURE},
               "pairs": len(pairs), **decide(manifest, pairs, rows)}
     atomic_json(stage3 / "copied-pages.json", result)
     return summary(stage3)
@@ -223,7 +260,8 @@ def summary(stage3: Path) -> dict:
     return {"pairs": result["pairs"], "skipped": len(result["skipped"]), "convertBoth": len(result["convertBoth"]),
             "why": dict(Counter(r["reason"] for r in result["convertBoth"])),
             "skippedBytes": sum(r["bytes"] for r in result["skipped"]),
-            "keptIsLarger": sum(r["keptPixels"] > r["pixels"] for r in result["skipped"]),
+            "largerImages": len(result["largerImages"]),
+            "turned": sum(bool(r["turn"]) for r in result["skipped"]),
             "withTagsToCarry": sum(bool(r["tagsOnlyOnSkipped"]) for r in result["skipped"])}
 
 
