@@ -1980,7 +1980,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "NLI / Central Zionist Archives / Zenodo",
-            "notes": "Modern Hebrew cursive distinct from 17c early-modern cursive (N55)."
+            "notes": "Modern Hebrew cursive distinct from 17c early-modern cursive (N55).",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "No page-aligned human transcription of at least 10 pages of 1840-1950 Hebrew cursive found: HeOCR/hash has page images (incl. Hannah Senesh's NLI diaries) but no qualifying human transcript; DiJeSt training data is view-only; Pinkas is early modern; the ivrit.ai handwriting benchmark is modern volunteer writing and gated.",
+                "reopen": "A human transcription of at least 10 pages of 1840-1950 Hebrew cursive keyed to manuscript page images (e.g. HASH transcripts with a recorded human attestation, or a facsimile-and-text edition of letters or a diary)."
+              }
+            ]
           },
           {
             "slot_id": "he-hw-aramaic-ostraca",
