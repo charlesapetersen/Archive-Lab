@@ -2066,6 +2066,11 @@
                 "date": "2026-12-24",
                 "reason": "BiblIA rabbinic pages are 11th-century Italian; Sofer Mahir manuscripts are all canonical Tannaitic texts (fail the Check 1 hygiene rule); other releases are code or machine output.",
                 "reopen": "A human transcription of a non-canonical Ashkenazi or Sephardi semi-cursive manuscript (letters, court or community records, responsa autographs, accounts) with page images."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "HTR-School-Vienna/2025-hebrew (BL Or. 10037 Mishneh Torah, 62 pages) passes CHURRO-DS precheck (0/338 anchors) but is flagged twice in dead-ends.jsonl as a heavily mirrored canonical classic (Check 1); BGU Pinkas (Zenodo 3569694) is already N55; VML-HP/VML-HP-ext lack full-page transcriptions; Abrahams/Stokes/Loewe Starrs and Jewish Charters (1930-1932) is restricted/fragmented on archive.org; Davis (1888) and Nuremberg Memorbuch editions (Lowe 1881, Salfeld 1898) lack paired open page-image sets; Tarazona cathedral fragments are square Sephardi script; Transkribus models (IGRA Sfardi, DiJeSt 3.0, Pinkas Brody) are weights/view-only.",
+                "reopen": "A human transcription of a non-canonical 12c-16c Ashkenazi or Sephardi semi-cursive manuscript (letters, court/community records, responsa autographs, accounts, scientific/medical treatises) with >=10 downloadable page images."
               }
             ]
           },
