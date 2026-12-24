@@ -217,6 +217,7 @@
     "n193_hausa_ajami_halin_mata.py": "dd890bd46e2bf186b859b9cfffb0a9d2fcabd20a64bf7009cf1f9a9e0f834801",
     "n194_czech_pulkava.py": "6e262130e57955efece18434fdb344ce574f4824f321169bd75910bf4244c57c",
     "n196_ja_komonjo.py": "76343793c572cf7b27d6c9c5d7bfbd55fd615c4243fb2dc06df230f3fc10bc6b",
+    "n197_hu_wikisource_print.py": "9f03fd2faff9b73aa24b4ff382a112bd441641aa48a7e5182af5818161fde39c",
     "n198_ja_komonjo.py": "fc5122c831d7a8adf84a5602d4279289fda91cb4383b01a99e422536a7be0834",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
@@ -2443,6 +2444,14 @@
       "publisher": "Komonjo (Princeton University), under Professor Thomas Conlan",
       "review_evidence": "The site's acknowledgements state the transcriptions were made by graduate students in Professor Thomas Conlan's seminars (2014 and 2016), with Ebara Masaharu's transcriptions consulted for Awazu. Named scholarly editor; per-page review is not separately recorded. Extracted by source markup and labels only.",
       "sha256": "3eee56abf20fa1cae6ec9d1c375bc7ef4c04ec117b71c292353199ed9f474fd6",
+      "url_field": "reference_url"
+    },
+    "N197": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "hu.wikisource.org",
+      "publisher": "Hungarian Wikisource (hu.wikisource.org, ProofreadPage quality level 3-4) + Wikimedia Commons public-domain scan",
+      "review_evidence": "36 pages of Tibad Antal, A roman kerdes es a magyar nemzetisegi politika (Budapest: Grill Karoly, 1894), each raised to ProofreadPage level 3 or 4 by a human; Tier 2 because nearly all pages have one proofreader and no second validation, and a few OCR-residue characters remain. Pinned revisions, deterministic extraction by n197_hu_wikisource_print.py; selection by sha256 order. Pages with footnotes or under 500 characters excluded.",
+      "sha256": "501665a928dc4f3e058f5d7990f476b86d1ff60857fad924f15507e6a15e42c9",
       "url_field": "reference_url"
     },
     "N198": {

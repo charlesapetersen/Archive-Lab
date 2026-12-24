@@ -26018,3 +26018,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 · W52.bench-expand-strata-africa-north-sahel (standing slice) · Froze N195, ten Tier 1 Arabic manuscript sides from Ottoman Egypt. The CHURRO-DS and manifest checks found no overlaps. Verified 32 files in each private copy, including the pinned edition inputs. Removed redundant scratch after verification. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-north-sahel-n195-hathaway-genizah.md)
   <!-- /W52.bench-expand-strata-africa-north-sahel-n195 -->
+
+- **W52.bench-expand-strata-europe-diaspora slice, 2026-12-24** · §Benchmark: froze **N197**, 36 pages of a Hungarian book printed in Budapest in 1894 (Tier 2). Standing item stays open. Reader scores pending; the published ArchiveOCRBench copy is behind.
+  <!-- /W52.bench-expand-strata-europe-diaspora-n197 -->
