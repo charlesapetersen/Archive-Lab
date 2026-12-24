@@ -326,21 +326,32 @@ class ExtColabBatchPlanTests(unittest.TestCase):
             # S8 has extra_pip in pack-type.json -> must NOT be consolidated
             self._make_staged_pack(packs_root, 'p8-extra', {'S8': 40}, cands_lo, extra_pack_type={'extra_pip': ['foo']})
 
-            def mk_job(jid: str, pack: str, rank: int = 100, sub: float = 1.0, fb: str | None = None) -> dict:
+            def mk_job(
+                jid: str,
+                pack: str,
+                rank: int = 100,
+                sub: float = 1.0,
+                fb: str | None = None,
+                upload_results: bool = True,
+            ) -> dict:
+                argv = ['python3', 'ArchiveProcessor/scripts/segbench/colab/colab_cli_run.py',
+                        'run', pack, '--gpu', 'L4']
+                if upload_results:
+                    argv.append('--upload-results')
+                argv.extend(['--snapshot-interval-s', '600',
+                             '--max-wall-s', '5400', '--no-release', '--tag', ecb.CONSOLIDATE_ITEM])
                 j = {
                     'id': jid, 'project': 'Archive Suite', 'item': ecb.CONSOLIDATE_ITEM,
                     'cwd': '/tmp', 'priority': 3, 'rank': rank, 'submitted': sub, 'max_wall_s': 21600,
-                    'argv': ['python3', 'ArchiveProcessor/scripts/segbench/colab/colab_cli_run.py',
-                             'run', pack, '--gpu', 'L4', '--upload-results', '--snapshot-interval-s', '600',
-                             '--max-wall-s', '5400', '--no-release', '--tag', ecb.CONSOLIDATE_ITEM],
+                    'argv': argv,
                 }
                 if fb:
                     j['fallback_gpu'] = fb
                 return j
 
             queued = [
-                mk_job('j1', 'p1-s1', 100, 1.0),
-                mk_job('j2', 'p2-s2', 100, 2.0),
+                mk_job('j1', 'p1-s1', 100, 1.0, upload_results=True),
+                mk_job('j2', 'p2-s2', 100, 2.0, upload_results=False),
                 mk_job('j3', 'p3-s3', 100, 3.0),
                 mk_job('j4', 'p4-s4', 100, 4.0),
                 mk_job('j5', 'p5-dup', 100, 5.0),
@@ -354,6 +365,7 @@ class ExtColabBatchPlanTests(unittest.TestCase):
             self.assertEqual(plans[0]['strata'], ['S1', 'S2'])
             self.assertEqual(plans[0]['pages'], 80)
             self.assertEqual(plans[0]['runner_max_wall_s'], 7200)
+            self.assertNotIn(('--upload-results', None), plans[0]['extra_flags'])
 
     def test_consolidate_apply_race_safety_and_fallback_forwarding(self):
         with tempfile.TemporaryDirectory() as tmp:

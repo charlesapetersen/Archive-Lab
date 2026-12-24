@@ -945,6 +945,9 @@ def plan_consolidations(
             continue
         cands_canon = json.dumps(cands, sort_keys=True, ensure_ascii=False).encode('utf-8')
         cands_sha = hashlib.sha256(cands_canon).hexdigest()
+        # Local results are already rejected above, so a stale --upload-results flag is a no-op
+        # and should neither block consolidation nor be carried into the fresh consolidated pack.
+        extra_flags = tuple(flag for flag in parsed['extra_flags'] if flag != ('--upload-results', None))
         key = (
             int(job.get('priority', 2)),
             int(job.get('rank', 500)),
@@ -952,7 +955,7 @@ def plan_consolidations(
             job.get('fallback_gpu') or None,
             pack_type,
             cands_sha,
-            parsed['extra_flags'],
+            extra_flags,
             job.get('project') or 'Archive Suite',
             job.get('cwd') or str(REPO),
         )
