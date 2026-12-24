@@ -3881,7 +3881,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "IFP Pondicherry / British Library EAP / Tamil Virtual Academy",
-            "notes": "Major pre-modern South Indian paleographic tradition distinct from modern Tamil script."
+            "notes": "Major pre-modern South Indian paleographic tradition distinct from modern Tamil script.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Web (English, Tamil), GitHub, Hugging Face, Zenodo: no real Vatteluttu or Tamil-Grantha manuscript pages with original-script human text. ChargingTrex benchmark lists Vatteluttu as a gap and its manipravalam items are not real manuscripts; TST (BnF/Hamburg) transcribes paratexts only; copper-plate editions are inscriptions, not manuscripts.",
+                "reopen": "A page-aligned Tamil-script (with Grantha) edition of a non-scriptural Vatteluttu or manipravalam manuscript, e.g. Kerala State Archives churuna records published with leaf images."
+              }
+            ]
           },
           {
             "slot_id": "ta-hw-paper-19c-20c",
