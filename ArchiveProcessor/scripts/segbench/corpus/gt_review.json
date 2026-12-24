@@ -233,6 +233,7 @@
     "n205_ar_wikisource_nubia_1955.py": "ed729f0ecd93b217c9c3506fac3e550fef3f560960e6a4f91cf5e57690981f26",
     "n207_hy_wikisource_mshak.py": "524f257b2578fde568db8ac297c167b7b01b606c08c6558e05589f86329be272",
     "n208_nl_wikisource_news.py": "9eb4c8bfeb0e24aefd022f42b5ef89ea80a9302c170686285a2a1f4b6a17ee19",
+    "n209_sa_muktabodha_pothi.py": "3cfbc8ac5cc835b37ce3b4d4959d322d6a49468a5c7e0fdb422771902cbdbe1d",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2609,6 +2610,14 @@
       "publisher": "Dutch Wikisource (nl.wikisource.org, ProofreadPage quality level 3) + public-domain Dutch newspaper scans on Wikimedia Commons",
       "review_evidence": "10 crisp full-broadsheet multi-column Dutch newspaper pages (299,962 chars; 1920x2444-3094 px JPEGs) across 4 major papers and 10 distinct issues (1854-1917): De Tijd (1854-04-24 p.3, 1880-08-25 p.2, 1889 p.2), Algemeen Handelsblad (1854-06-19 p.1, 1898-07-07 p.1, 1917-10-12 p.5), Nieuwe Rotterdamsche Courant (1867-03-08 p.2, 1912-04-24 p.1), and Arnhemsche Courant (1869 p.2, 1893-09-08 p.5). All 10 pages are ProofreadPage level 3 proofread by human contributor Vincent Steenberg (no bot edits). Partial article-excerpt PDFs (Kunst/Wetenschap/Letteren en Kunst), clipped scans (ah084_p7), low-res DjVu thumbs (ac058_p2), pages with data tables, ads or [onleesbaar] markers excluded. Visual contact-sheet QC confirmed every page is upright, unclipped, and legible. Deterministic extraction from pinned revisions by n208_nl_wikisource_news.py.",
       "sha256": "fcd40575d558b43e974bcba0c331854b93871bb6fc1035b662727fcd8ea335af",
+      "url_field": "reference_url"
+    },
+    "N209": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "huggingface.co",
+      "publisher": "Muktabodha Indological Research Institute e-texts, page-aligned in tadad/midf-egangotri-sanskrit",
+      "review_evidence": "35 pothi folios from 4 manuscripts of the Raghunatha Temple MSS Library, Jammu (M00631, M00633, M00635, M00664). Diplomatic transcriptions data-entered by Muktabodha staff under the direction of Anirban Dash (e-text headers). The dataset's human review covered page alignment only and marks the text not_character_verified, hence Tier 2. Only rows with review_method human_alignment_review, unchanged automatic assignment and no review note; Gemini-assisted rows excluded. Contact sheet viewed for orientation and legibility only; no model checked text against image.",
+      "sha256": "d10196994ab293e6fbcc5741ee255b7d29213e20f023ab980d6666eddd3bb0de",
       "url_field": "reference_url"
     },
     "N22": {

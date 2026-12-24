@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 339,
+    "strata_total": 340,
     "tier1_strata": 263,
-    "clusters_total": 1194,
-    "pages_total": 9378,
+    "clusters_total": 1198,
+    "pages_total": 9413,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -81,19 +81,19 @@
       "4_historical_handwriting_cursive": 139,
       "5_pre_modern_paleography": 377,
       "6_underrepresented_languages_scripts": 120,
-      "excluded_atlas_only": 277,
+      "excluded_atlas_only": 281,
       "unmapped_pending_audit": 110
     },
     "by_eligibility_clusters": {
       "eligible": 795,
-      "excluded": 277,
+      "excluded": 281,
       "pending": 122
     },
     "by_convention_flags_status": {
-      "pending_audit": 1194
+      "pending_audit": 1198
     },
     "by_difficulty_rating": {
-      "pending": 1194
+      "pending": 1198
     }
   },
   "strata": {
@@ -3022,6 +3022,18 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N208:nl-wikisource-newspapers-1854-1917"
+      ]
+    },
+    "N209": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 35,
+      "cluster_count": 4,
+      "source_cluster_ids": [
+        "N209:k-ty-yan-tantra-ka-m00631-raghuna-08839c",
+        "N209:kaul-rcanad-pik-r-j-natantra-m006-d98e0d",
+        "N209:mantracandrik-m00635-raghunatha-t-0ee464",
+        "N209:paramaha-sapaddati-m00664-raghuna-874952"
       ]
     },
     "N22": {
@@ -29454,6 +29466,134 @@
         "nld_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "N209:k-ty-yan-tantra-ka-m00631-raghuna-08839c": {
+      "source_cluster_id": "N209:k-ty-yan-tantra-ka-m00631-raghuna-08839c",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N209",
+      "gt_tier": "Tier 2",
+      "page_count": 10,
+      "script_family": "Deva",
+      "lang_script_family": "sanskrit_Deva",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Sanskrit|Deva"
+      ]
+    },
+    "N209:kaul-rcanad-pik-r-j-natantra-m006-d98e0d": {
+      "source_cluster_id": "N209:kaul-rcanad-pik-r-j-natantra-m006-d98e0d",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N209",
+      "gt_tier": "Tier 2",
+      "page_count": 11,
+      "script_family": "Deva",
+      "lang_script_family": "sanskrit_Deva",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Sanskrit|Deva"
+      ]
+    },
+    "N209:mantracandrik-m00635-raghunatha-t-0ee464": {
+      "source_cluster_id": "N209:mantracandrik-m00635-raghunatha-t-0ee464",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N209",
+      "gt_tier": "Tier 2",
+      "page_count": 10,
+      "script_family": "Deva",
+      "lang_script_family": "sanskrit_Deva",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Sanskrit|Deva"
+      ]
+    },
+    "N209:paramaha-sapaddati-m00664-raghuna-874952": {
+      "source_cluster_id": "N209:paramaha-sapaddati-m00664-raghuna-874952",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N209",
+      "gt_tier": "Tier 2",
+      "page_count": 4,
+      "script_family": "Deva",
+      "lang_script_family": "sanskrit_Deva",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Sanskrit|Deva"
+      ]
     },
     "N22:bardoli-satyagrahno-itihas": {
       "source_cluster_id": "N22:bardoli-satyagrahno-itihas",
