@@ -16,7 +16,9 @@ import weekly_vllm as W
 SOURCE_PACKS = ("mc54-ov-r400-20261221", "l75-l77-n107-n108-n110-n111-n112-ovis-r300-20261222")
 KEY = "ovisocr3"
 MAX_PIXELS = 2880 ** 2
-TREATMENT = {"mm_processor_kwargs": {"images_kwargs": {"max_pixels": MAX_PIXELS}}}
+# OvisOCR3 uses Qwen3VLProcessor / Qwen2VLImageProcessorFast in vLLM 0.31.0,
+# which reads flat mm_processor_kwargs["max_pixels"] (nested images_kwargs was ignored in job 56919015).
+TREATMENT = {"mm_processor_kwargs": {"max_pixels": MAX_PIXELS}}
 TERMINAL = ("ok", "cap", "error")
 
 
