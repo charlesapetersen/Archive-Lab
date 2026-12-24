@@ -272,6 +272,7 @@
     "nepalica_e2730_0028.py": "fd470a2bab625c577ef7d5f33e746fadeb9983358bd47579cc06484a3b02183f",
     "nepalica_pairs.py": "5478dc08547624cc8658e9753375946a28eb4d56d4cc7e8031ea771b570e218f",
     "nl_declercq_diary.py": "c1e4ee96f618f7ec1244a8d8e4d61a99cd1a1b6f1ca77421d1b86c935fccb198",
+    "nrich_korean_steles.py": "2590389da7fa56c9458aa6825e343511a3df9a770afd523fcdd25935d81814ee",
     "o3d_ogham_stone.py": "04daa763d7c0df9f1e252272043cdc1367ed67a8060ba8c96206aa12c3150a66",
     "onb_phil_gr_130.py": "ec2e81a260d4a8ffe5ca2e053c7525b663ca5a12a01a5f4f80af3e43c0a135d0",
     "openiti_arabic_naskh.py": "5e7228747428762d45fff40b28c0eb77a47b657026d62b5838d9a1aa03691a0a",
@@ -2191,6 +2192,15 @@
       "publisher_work": "https://doi.org/10.3998/mpub.10110094",
       "review_evidence": "Eleven 19th-century Central Asian Chaghatay Nasta'liq manuscript excerpt facsimiles (3570-3820 px wide lossless grayscale PNGs, 706-896 ppi) from Lund University Library MS Jarring Prov. 328 (Tadhkira of Jalal ud-Din Kataki), paired with Eric Schluessel's born-digital scholarly Arabic-script transcriptions (Chapters 14-15, 5,671 chars total). Distinct manuscript from N118 (Jarring Prov. 9) and N120 (Jarring Prov. 24). Extracted deterministically by n176_chaghatay_kataki.py from the Adobe InDesign PDF content stream (YDGFKB+Calibri Identity-H subset) using /ActualText spans, ToUnicode CMaps, and a verified 15-entry contextual ligature decoder for unmapped Calibri Arabic glyphs; verified zero U+FFFD replacement characters and zero Latin leaks across all 11 excerpts. Pinned PDF SHA-256 03d044e5247032d0041eecb3b69043adf8e208e9a681a5a45b79f8b315643aed. Pinned CHURRO-DS audit recorded in n176-chaghatay-jarring-prov328-churro.json (107 shards, 99,491 records, 0 Chagatai records, 0 passage hits, 0 image byte SHA-256 hits, 0 held-out perceptual matches).",
       "sha256": "21e9454b4e6eca9089c1d89bc2c64bb602e237b3fa9f2d70d356417bfc324824",
+      "url_field": "reference_url"
+    },
+    "N177": {
+      "gt_origin": "external-human-verified",
+      "host": "portal.nrich.go.kr",
+      "publisher": "National Research Institute of Cultural Heritage (NRICH), 한국의 석비-고대(국보·보물) (2020) and Korean Epigraphy Portal",
+      "publisher_work": "https://portal.nrich.go.kr/kor/originalUsrView.do?info_idx=8628&menuIdx=502",
+      "review_evidence": "Ten distinct ancient Korean stone monuments (501–654 CE; 9 Silla, 1 Baekje), one inscribed face per page (7 museum rubbings, 1 3D digital rubbing, 2 museum stone photographs), paired with pinned NRICH scholarly readings (판독문). Eight readings come from pinned NRICH portal HTML records with zero inline glyph images; two (Buyeo Sataek Jijeok p.36 and Daegu Musul-year p.160) come from the 2020 NRICH monograph PDF with column-by-column verification (p.36 56/56 exact; p.160 184/185 exact plus the single visually verified stacked 十一 ligature in col 1 row 4). Normalization NFKC-folds compatibility ideographs, retains only Hanja/CJK ideographs, and drops lacuna marks (□/▨/▧), face labels, footnotes, and whitespace.",
+      "sha256": "5463623c092542c219753ff24f671e78e212d8d13756b421f6b3a150162c8cf7",
       "url_field": "reference_url"
     },
     "N20": {
