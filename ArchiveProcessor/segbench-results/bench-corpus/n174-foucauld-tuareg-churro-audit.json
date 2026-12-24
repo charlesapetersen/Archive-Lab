@@ -1,0 +1,152 @@
+{
+  "stratum": "N174",
+  "draw_sha256": "1a2de81e8fe1fb626a6ab5b61d7d35c5be43d2cd926097e3736e029e56a7e80c",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 732,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 484,
+  "text_identifier_samples": [
+    [
+      "test-00000-of-00003",
+      "finlam",
+      "finlam/train_27"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arnim_invalide_1910_page_1"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/arnima_invalide_1818_page_9"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz203_1849_page_3"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00674377"
+    ],
+    [
+      "train-00028-of-00101",
+      "salamanca",
+      "salamanca/W0011_page718"
+    ],
+    [
+      "train-00028-of-00101",
+      "salamanca",
+      "salamanca/W0011_page829"
+    ],
+    [
+      "train-00035-of-00101",
+      "dahn",
+      "dahn/FRAD072_12J387_lettre0600_004"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/test_19"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/test_13"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/test_3"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/test_6"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_11"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_128"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_163"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_189"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_210"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_221"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_231"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_257"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 435,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 26,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 70200,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 135.27,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "tamahaq_language_records": 0,
+  "script_regex_records": 1
+}

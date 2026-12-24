@@ -193,6 +193,7 @@
     "n171_ar_al_balagh_1927.py": "5541cf679966ad9fd551f951aa689f87fd5d406f2213c0b57b7a7aa397118b2d",
     "n172_sk_sspt1_obzor.py": "9bf5e2bf4dab43e1807ba93d837cea3b9ec4e5e365b09c2b519eb6cc64b87f4a",
     "n173_zh_jingbao_1939.py": "d2ce5088c8147d06c2d09bc387b7cf760d9fb8721d766e854acc0e09c64ee47b",
+    "n174_foucauld_tuareg.py": "13f97d509eda357c710188b67fc9f7e15e290e46aeb73c326acc504a2aaeb62b",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2151,6 +2152,15 @@
       "publisher": "Heidelberg University (ECPO — Early Chinese Periodicals Online)",
       "review_evidence": "Ten cropped numbered newspaper pages from Jing bao (The Crystal, Shanghai, 21–29 April 1939) on Shanghai Library 1986 microfilm. Text comes directly from Heidelberg ECPO's blind double-keyed TEI XML ground truth (CC BY 4.0) at pinned commit 752d0aef78efe416045f21b976d36c2aeed00c3b (archive SHA-256 0068b5cf1a99749dc56b49b0cf812d03cd6399372c133523d16a9f5f4d09b839). Every crop boundary is verified against the publisher's JB-visualGT layout annotations (for issue 3798, the newer '+' export jb_3798_1939-04-24_0002+0003.json with 158 items modified through 2022-08-15 is used). Whitespace normalization matches the publisher's tools/gt_extract.py (ASCII spaces collapsed/stripped while preserving fullwidth U+3000 vertical indentation). Pages with unresolved variant or editorial-text comments are excluded. Acknowledged CHURRO-DS overlap: 21 passage hits / 67 ecpo text-identifier hits (zero image-byte or held-out perceptual matches); original upstream deposit used directly; exclude CHURRO-DS-trained models (e.g. CHURRO-3B) and readers trained on ECPO.",
       "sha256": "dda878e2de5ed22f03180e25c182a11b278af9b07f3f8ed03446bb2cb776a4ce",
+      "url_field": "reference_url"
+    },
+    "N174": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "fr.wikisource.org",
+      "publisher": "French Wikisource (ProofreadPage quality level 3 single-reader proofread by Linus Wolf, CC BY-SA 4.0) paired with public-domain 1940 Leipzig University Library scan on Wikimedia Commons",
+      "publisher_work": "https://fr.wikisource.org/wiki/Livre:Foucauld,_Dictionnaire_Touareg_Noms_Propres.djvu",
+      "review_evidence": "Tier 2 reference (Wikisource ProofreadPage level 3 single-reader proofread by Linus Wolf). Thirty evenly spaced Section II pages (Noms propres de personnes, DjVu frames 297–366, 759 lines, 24,505 chars including 4,632 traditional Ahaggar Tifinagh chars, 2144x3054 px lossless PNG) from Charles de Foucauld (ed. André Basset), Dictionnaire abrégé touareg-français de noms propres (Dialecte de l'Ăhaggar), Paris, Larose Éditeurs, 1940 (Commons DjVu SHA-256 5bc1e8abdd6ebf6b8dae3dc275ae27ef58a7a7fb778d4153418542f60ed47a83). Visual inspection of frames 310 and 350 confirmed crisp typeset RTL Tifinagh and Tamahaq Latin diacritics matching the proofread text verbatim; excluded all pages with {{corr}}, {{sic}}, <ref>, emoji, or section-header dividers. Deterministic extraction by n174_foucauld_tuareg.py pinning DjVu and every page wikitext revision SHA-256; byte-for-byte reproducible (stage-1 == stage-2, source-pairs.jsonl SHA-256 ebfecc69ebe42979604295161420a21a12489f518215d0e68528c1936f7cb60d). Pinned CHURRO-DS audit recorded in n174-foucauld-tuareg-churro-audit.json.",
+      "sha256": "1a2de81e8fe1fb626a6ab5b61d7d35c5be43d2cd926097e3736e029e56a7e80c",
       "url_field": "reference_url"
     },
     "N20": {
