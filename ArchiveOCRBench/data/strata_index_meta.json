@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 325,
+    "strata_total": 326,
     "tier1_strata": 258,
-    "clusters_total": 1157,
-    "pages_total": 9090,
+    "clusters_total": 1158,
+    "pages_total": 9101,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -45,6 +45,7 @@
       "Nahuatl and Spanish|Latn",
       "Nahuatl|Latn",
       "Niuean|Latn",
+      "Nuguria / Takuu / Nukumanu / English|Latn",
       "Nukuoro / English|Latn",
       "Old East Slavic (Old Novgorod dialect)|Cyrs",
       "Old Georgian|Geor",
@@ -74,19 +75,19 @@
       "4_historical_handwriting_cursive": 137,
       "5_pre_modern_paleography": 377,
       "6_underrepresented_languages_scripts": 120,
-      "excluded_atlas_only": 245,
+      "excluded_atlas_only": 246,
       "unmapped_pending_audit": 109
     },
     "by_eligibility_clusters": {
       "eligible": 791,
-      "excluded": 245,
+      "excluded": 246,
       "pending": 121
     },
     "by_convention_flags_status": {
-      "pending_audit": 1157
+      "pending_audit": 1158
     },
     "by_difficulty_rating": {
-      "pending": 1157
+      "pending": 1158
     }
   },
   "strata": {
@@ -950,6 +951,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L146:dbnl-hecb001sran02-1997"
+      ]
+    },
+    "L147": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 11,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L147:document"
       ]
     },
     "L15": {
@@ -11764,6 +11774,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Sranan Tongo|Latn"
+      ]
+    },
+    "L147:document": {
+      "source_cluster_id": "L147:document",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L147",
+      "gt_tier": "Tier 2",
+      "page_count": 11,
+      "script_family": "Latn",
+      "lang_script_family": "nuguria-takuu-nuk-ebe1be_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Nuguria / Takuu / Nukumanu / English|Latn"
       ]
     },
     "L15:diem-aal": {

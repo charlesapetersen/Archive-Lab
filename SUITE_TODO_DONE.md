@@ -26024,3 +26024,10 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 · W52.bench-expand-strata-americas-oceania (standing slice) · Froze L146, 25 Tier 1 Sranan Tongo pages printed in Paramaribo in 1997. The CHURRO-DS and manifest audits found no overlap. Verified both private copies, 53 files each including the pinned facsimile and reference edition. OCR scoring pending. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-americas-oceania-l146-sranan-anansi.md).
   <!-- /W52.bench-expand-strata-americas-oceania-l146 -->
+
+- [x] **W52.bench-expand-strata-oceania-pacific, slice 2026-12-24: L147 frozen (Nuguria, Takuu, Nukumanu)** · §Archive OCR Bench
+  Eleven pages of S. H. Ray's 1916 vocabularies (JPS 25, pp. 45-52 and 101-103), Tier 2 keyed edition; the
+  scan clips a few characters on pp. 46, 50 and 52 (disclosed). Reader scores are pending and the published
+  ArchiveOCRBench copy is behind. The standing item stays open. Kept: pages, text and pinned inputs under
+  `~/Models/archive-suite/bench-corpus/extension-v1/kept/L147` and Archive Test.
+  <!-- /W52.bench-expand-strata-oceania-pacific-l147 -->
