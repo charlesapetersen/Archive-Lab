@@ -3765,6 +3765,15 @@
         "N99:staatliche-museen-zu-berlin-berlp-eda1b9",
         "N99:staatliche-museen-zu-berlin-berlp-fa97c5"
       ]
+    },
+    "N193": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N193:ajami-htr-waqar-sanin-halin-mata"
+      ]
     }
   },
   "clusters": {
@@ -39368,6 +39377,37 @@
       "lang_script_family": "grc_Grek",
       "fineweb2_pairs": [
         "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N193:ajami-htr-waqar-sanin-halin-mata": {
+      "source_cluster_id": "N193:ajami-htr-waqar-sanin-halin-mata",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (Late 20th-century West African offset lithograph (1398 AH / 1978 CE))."
+      },
+      "stratum": "N193",
+      "gt_tier": "Tier 1",
+      "page_count": 13,
+      "script_family": "Arab",
+      "lang_script_family": "hau_Arab",
+      "fineweb2_pairs": [
+        "hau_Arab"
       ],
       "fineweb2_below_100m": true
     }
