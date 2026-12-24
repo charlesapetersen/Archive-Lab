@@ -133,6 +133,14 @@ SPECIALIST_PILOT_HOLDS: dict[tuple[str, str], str] = {
         'N40',
         'qari-ocr-v03-2b',
     ): 'mc23/mc23b pilot 0/3 looped Arabic HTML to 8192 tokens even at repetition_penalty=1.05 (images already 1800x2292..2328, prompt_tokens ~5316-5380)',
+    (
+        'N45',
+        'qari-ocr-v03-2b',
+    ): '840963 (n45-qari-max-side-2800-20261222) pilot 2/3 ok; p062 looped Arabic HTML to 8192 tokens (finish=length, status=cap) even at max_side=2800',
+    (
+        'N153',
+        'qari-ocr-v03-2b',
+    ): 'a6426c (n151-n161-qari-r200-20261223) pilot 2/3 ok; 3201_751169 hit 8192-token cap (11736 chars)',
 }
 
 
@@ -346,6 +354,8 @@ def _classify_reader(reader_name: str) -> tuple[str, str]:
         return ('challenger', 'apple-vision')
     if ('paddleocr-vl' in rl or 'paddle-vl16' in rl) and ('mlx' in rl or '(mac' in rl):
         return ('challenger', 'paddle-vl16-mlx')
+    if 'surya' in rl and ('fidel' in rl or 'ethiopic' in rl or 'hhd' in rl):
+        return ('specialist', 'surya-fidel-hhd-ethiopic')
     if any(k in rl for k in _CHALL_KEYS):
         return ('challenger', rl)
     return ('specialist', rl)
