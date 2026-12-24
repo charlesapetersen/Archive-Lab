@@ -1,0 +1,64 @@
+{
+  "report": "bench-corpus/ext-n182-coptic-calamari-r200-20261224.md",
+  "pack_name": "n182-coptic-calamari-r200-20261224b",
+  "candidate": "coptic-all-calamari",
+  "model": "CopticScriptorium/OCR",
+  "revision": "05fc2691f3cf3e889b630bc63e3a5c24ced63a42",
+  "versions": {
+    "numpy": "2.4.6",
+    "pillow": "13.0.0"
+  },
+  "runtime": "Google Colab T4, Calamari line ensemble",
+  "settings": {
+    "adapter": "calamari",
+    "reduce": "calamari-projection-lines"
+  },
+  "input_manifest_sha256": "82abb8fc7b98c9d1063f9cf758ce8442a94ad673efd4697be0db05bec58c19df",
+  "timing": {
+    "pages": 17,
+    "load_seconds": 24.163,
+    "wall_seconds": 1419.67,
+    "counts": {
+      "ok": 17,
+      "cap": 0,
+      "error": 0,
+      "pilot_passed": 3
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N182",
+      "reader": "CopticScriptorium/OCR Calamari (Colab T4)",
+      "setting": "Calamari projection lines",
+      "pages": 17,
+      "with_text": 17,
+      "nes": 0.0590728066174695,
+      "word_f1": 0.009326113521452033,
+      "chars_read": 406,
+      "truth_chars": 4456,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.03780333122697259,
+        0.08144268152406443
+      ],
+      "word_f1_ci95": [
+        0.0022197558268590455,
+        0.01812441843518425
+      ],
+      "median_nes": 0.046099290780141855,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.0590728066174695,
+      "non_cap_word_f1": 0.009326113521452033,
+      "wall_seconds": 1419.52,
+      "report": "bench-corpus/ext-n182-coptic-calamari-r200-20261224.md"
+    }
+  ]
+}
