@@ -2001,7 +2001,12 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Internet Archive / Academia Sinica / Chinese Wikisource",
-            "notes": "Dense multi-column Shenbao/Dagongbao-style press distinct from 1912 government gazette (E12)."
+            "notes": "Dense multi-column Shenbao/Dagongbao-style press distinct from 1912 government gazette (E12).",
+            "known_source": {
+              "date": "2026-12-23",
+              "url": "https://github.com/hcts-hra/ecpo-data",
+              "evidence": "Heidelberg ECPO's Jing bao, April 1920, 1930 and 1939: page scans with blind double-keyed human text, CC BY 4.0. Ten April 1939 pages are already staged on the Mac in W52.bench-index-gap-fill/jingbao-stage, with their builder in draft-builders/ecpo_jingbao_microfilm.py. The Index draw was dropped only because 21 passages also occur in CHURRO-DS; the overlap rule allows the draw from the original deposit when that is recorded and CHURRO-trained models are excluded. Rerun every pre-freeze check: a review found trimmed line-edge spaces on three pages and an older layout file used for issue 3798."
+            }
           },
           {
             "slot_id": "zh-hw-medieval-dunhuang",
@@ -2144,7 +2149,12 @@
             "strata": [],
             "status_hint": "open",
             "lead": "NDL Digital Collections / Hoover Institution / Zenodo",
-            "notes": "Major 20c Japanese archival medium (stencil-cut gariban and postwar horizontal documents)."
+            "notes": "Major 20c Japanese archival medium (stencil-cut gariban and postwar horizontal documents).",
+            "known_source": {
+              "date": "2026-12-23",
+              "url": "https://doi.org/10.5281/zenodo.25528414",
+              "evidence": "Tohoku University postwar student-movement papers: 1,105 images with line transcriptions and a print/handwriting flag, CC0. Before drawing, check whether the vendors' transcription began from OCR, and choose pages with one unambiguous reading order, because the publisher supplies none. images.zip is 18.8 GB."
+            }
           },
           {
             "slot_id": "ja-hw-pre-edo-kanbun",
@@ -2192,7 +2202,12 @@
             "strata": [],
             "status_hint": "open",
             "lead": "NDL / Japanese modern archival collections",
-            "notes": "Everyday 20c pen-written Japanese archival notebooks and letters."
+            "notes": "Everyday 20c pen-written Japanese archival notebooks and letters.",
+            "known_source": {
+              "date": "2026-12-23",
+              "url": "https://doi.org/10.5281/zenodo.25528414",
+              "evidence": "Handwritten pages in the same Tohoku University deposit as ja-type-20c-mimeo-horiz; download it once for both slots. The number of mainly handwritten pages has not been counted, and the same transcription and reading-order checks apply."
+            }
           }
         ],
         "headroom_note": "Edo literary kuzushiji (E13 0.303 Helium / 0.531 Sol) is very hard; Meiji book print (N7 0.952) is strong; woodblock, pre-Edo, komonjo, and Meiji–Shōwa handwriting remain open."
@@ -2627,7 +2642,12 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Internet Archive / GRETIL-paired scans / Sanskrit Wikisource",
-            "notes": "Dense multi-register Sanskrit scholarly editions (mūla + ṭīkā), distinct from popular Naval Kishore N6."
+            "notes": "Dense multi-register Sanskrit scholarly editions (mūla + ṭīkā), distinct from popular Naval Kishore N6.",
+            "known_source": {
+              "date": "2026-12-23",
+              "url": "https://github.com/ayushbits/pe-ocr-sanskrit",
+              "evidence": "Maheshwari et al. 2022: 512 scanned book pages, 496 with page text that Sanskrit experts corrected from OCR, verified and proofread. The files cover Brahmasutra Bhashyam, Grahalaghava and Goladhyaya. Before drawing, confirm the edition dates, that the pages carry commentary, and the terms (the repository states no licence). CHURRO-DS uses this set (its id is postocr), so record the overlap and exclude CHURRO-trained models."
+            }
           },
           {
             "slot_id": "sa-hi-type-hindi-news",

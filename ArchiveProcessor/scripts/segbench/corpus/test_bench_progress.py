@@ -154,6 +154,47 @@ class BenchProgressUnitTests(unittest.TestCase):
             plan_path.write_text(json.dumps(data), encoding="utf-8")
             self.assertIn("ur-2", " ".join(bp.audit_plan(plan_path, bench)["errors"]))
 
+    def test_known_source_orders_slots_within_a_subtier_only(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            plan_path, bench = self._make_fixture(pathlib.Path(td))
+            data = json.loads(plan_path.read_text(encoding="utf-8"))
+            english, urdu = data["tier1"]["languages"]
+            known = {"date": "2026-12-23", "url": "https://example.org/a", "evidence": "paired pages"}
+
+            def slot(slot_id: str, **extra: object) -> dict:
+                return {"slot_id": slot_id, "title": slot_id, "modality": "type", "script": "Latn", "period": "1900", "strata": [], **extra}
+
+            def pick() -> dict:
+                plan_path.write_text(json.dumps(data), encoding="utf-8")
+                return bp.pick_next(bp.build_state(plan_path, bench), "tier1")
+
+            # A known source in 1.b does not pass an open 1.a slot without one.
+            urdu["slots"][1]["known_source"] = known
+            english["slots"].append(slot("en-3"))
+            self.assertEqual(pick()["slot_id"], "en-3")
+
+            # Within 1.a it goes first, even in a later language; ties keep plan order.
+            data["tier1"]["languages"].insert(1, {
+                **english, "id": "la", "name": "Latin",
+                "slots": [slot("la-1"), slot("la-2", known_source=known), slot("la-3", known_source=known)],
+            })
+            nxt = pick()
+            self.assertEqual((nxt["slot_id"], nxt["selected_tier"], nxt["rolled_over"]), ("la-2", "1.a", False))
+            self.assertEqual(nxt["known_source"], known)
+            self.assertIn("https://example.org/a", bp.format_language(bp.build_state(plan_path, bench), "la"))
+
+            # Setting it aside or covering it moves on to the next one.
+            latin = data["tier1"]["languages"][1]["slots"]
+            latin[1]["set_aside"] = {"date": "2026-12-23", "reason": "no", "reopen": "yes"}
+            self.assertEqual(pick()["slot_id"], "la-3")
+            latin[2]["strata"] = ["E1"]
+            self.assertEqual(pick()["slot_id"], "en-3")
+            self.assertTrue(bp.audit_plan(plan_path, bench)["ok"])
+
+            latin[1]["known_source"] = {"date": "2026-12-23", "url": " ", "evidence": "x"}
+            plan_path.write_text(json.dumps(data), encoding="utf-8")
+            self.assertIn("la-2", " ".join(bp.audit_plan(plan_path, bench)["errors"]))
+
     def test_next_cloud_eow_prioritizes_weak_gemini_and_skips_scored(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             plan_path, bench = self._make_fixture(pathlib.Path(td))

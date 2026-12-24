@@ -19,6 +19,8 @@ CLI flags:
 
 A Tier 1 slot may carry `set_aside: {date, reason, reopen}` once screened without a usable
 source: --next passes over it, and it still counts as an open gap.
+An open slot may carry `known_source: {date, url, evidence}`: --next offers such slots before the
+other slots of the same subtier. It never moves a 1.b slot ahead of a 1.a slot.
 """
 
 from __future__ import annotations
@@ -199,6 +201,7 @@ def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path 
             set_aside = sl.get("set_aside") if status == "open" else None
             slots_out.append({
                 **({"set_aside": set_aside} if set_aside else {}),
+                **({"known_source": sl["known_source"]} if status == "open" and sl.get("known_source") else {}),
                 "slot_id": sl["slot_id"],
                 "title": sl["title"],
                 "modality": sl["modality"],
@@ -319,23 +322,30 @@ def pick_next(state: dict[str, Any], requested_tier: str) -> dict[str, Any]:
     """Select next open actionable work item with rollover: 1.a -> 1.b -> 2 -> 3."""
     if requested_tier == "tier1":
         for subtier in ("1.a", "1.b"):
-            for lang in state["tier1"]["languages"]:
-                if lang["tier"] != subtier or lang["complete"]:
-                    continue
-                for sl in lang["slots"]:
-                    if sl["status"] == "open" and not sl.get("set_aside"):
-                        return {
-                            "requested_tier": requested_tier,
-                            "selected_tier": subtier,
-                            "rolled_over": subtier != "1.a",
-                            "language_id": lang["id"],
-                            "language_name": lang["name"],
-                            "slot_id": sl["slot_id"],
-                            "title": sl["title"],
-                            "modality": sl["modality"],
-                            "script": sl["script"],
-                            "lead": sl["lead"],
-                        }
+            selectable = [
+                (lang, sl)
+                for lang in state["tier1"]["languages"]
+                if lang["tier"] == subtier
+                for sl in lang["slots"]
+                if sl["status"] == "open" and not sl.get("set_aside")
+            ]
+            if not selectable:
+                continue
+            # min() keeps plan order among equals.
+            lang, sl = min(selectable, key=lambda pair: not pair[1].get("known_source"))
+            return {
+                "requested_tier": requested_tier,
+                "selected_tier": subtier,
+                "rolled_over": subtier != "1.a",
+                "language_id": lang["id"],
+                "language_name": lang["name"],
+                "slot_id": sl["slot_id"],
+                "title": sl["title"],
+                "modality": sl["modality"],
+                "script": sl["script"],
+                "lead": sl["lead"],
+                **({"known_source": sl["known_source"]} if sl.get("known_source") else {}),
+            }
         # No selectable slot left in 1.a or 1.b -> roll over to tier2, then tier3
         res = pick_next(state, "tier2")
         res["requested_tier"] = requested_tier
@@ -465,6 +475,10 @@ def audit_plan(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path =
                 note = sl["set_aside"]
                 if not (isinstance(note, dict) and all(str(note.get(k) or "").strip() for k in ("date", "reason", "reopen"))):
                     errors.append(f"Slot {sl['slot_id']} set_aside needs date, reason and reopen")
+            if "known_source" in sl:
+                note = sl["known_source"]
+                if not (isinstance(note, dict) and all(str(note.get(k) or "").strip() for k in ("date", "url", "evidence"))):
+                    errors.append(f"Slot {sl['slot_id']} known_source needs date, url and evidence")
             for st in sl.get("strata", []):
                 if st not in live:
                     warnings.append(f"Slot {sl['slot_id']} references non-live stratum {st}")
@@ -534,6 +548,10 @@ def format_language(state: dict[str, Any], query: str) -> str:
         lines.append(f"    [{sl['status']:9s}] {sl['slot_id']} ({sl['modality']}, {sl['script']}, {sl['period']}): {sl['title']} -> {st_str}")
         if sl["status"] == "open" and sl.get("lead"):
             lines.append(f"                lead: {sl['lead']}")
+        known = sl.get("known_source")
+        if known:
+            lines.append(f"                known source {known.get('date')}: {known.get('url')}")
+            lines.append(f"                evidence: {known.get('evidence')}")
         note = sl.get("set_aside")
         if note:
             lines.append(f"                set aside {note.get('date')}: {note.get('reason')}")
