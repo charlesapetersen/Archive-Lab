@@ -7,25 +7,24 @@ Generated: `2026-12-23` by `ArchiveProcessor/scripts/segbench/corpus/triage_clic
 | Bucket | Count | Action |
 |---|---:|---|
 | `already_frozen` | 0 | Synced JSON `status` → `"frozen"` + `frozen_stratum` |
-| `ready` | 10 | Immediately extractable (scans + target-script text present) — queue for regional freeze workers |
+| `ready` | 9 | Immediately extractable (scans + target-script text present) — queue for regional freeze workers |
 | `needs_pair` | 2 | Missing either ≥10 photographic plates/scans OR clean Unicode target-script text (check legacy font / pair edition) |
 | `drop` | 0 | Unsuitable (<10-page floor, empty/corrupt, or transliteration-only without plates) |
-| **Total triaged** | **12** | |
+| **Total triaged** | **11** | |
 
 ## Already Frozen (Status Synced) (0)
 
 _None._
 
-## Ready for Immediate Extraction (10)
+## Ready for Immediate Extraction (9)
 
 | Lead ID | Language / Script | Stratum / Target | Triage Summary |
 |---|---|---|---|
 | `americas-ailla-ocr` | Chuj (cac, Latin) & Sharanahua (mcd, Latin) — also Mam (mam), Tzeltal (tzh), Zoque (zoh), Miskito (miq), Quechua (quh/quch) | TBD | Scans/plates and target-script text present: 8 files (97.3 MB), 2600 PDF pp. (127 pp. w/ 127 imgs), 0 img files, 2,087,677 text chars [Latin 100% (1,655,073), Greek 0% (10)]. |
-| `bikol-mintz-1971-microfiche` | Bikol and English (Latin) | Philippines, 20th-century typescript on microfiche; candidate for the Index category Degraded & Microfilm Sources | Scans/plates and target-script text present: 2 files (87.0 MB), 1018 PDF pp. (80 pp. w/ 240 imgs), 0 img files, 1,437,083 text chars [Latin 100% (1,310,424)]. |
-| `cebuano-bunye-yap-1971-microfiche` | Cebuano and English (Latin) | Philippines, 20th-century typescript on microfiche; candidate for the Index category Degraded & Microfilm Sources | Scans/plates and target-script text present: 2 files (84.1 MB), 836 PDF pp. (80 pp. w/ 240 imgs), 0 img files, 1,271,017 text chars [Latin 100% (1,095,029)]. |
 | `oceania-nukuoro-stories-1980` | Nukuoro (Latin) | Oceania Tier 3 (ID assigned after verification) | Scans/plates and target-script text present: 1 files (15.0 MB), 260 PDF pp. (260 pp. w/ 532 imgs), 0 img files, 1,040,613 text chars [Latin 100% (941,541)]. |
-| `oceania-palauan-josephs-1990` | Palauan (Latin) | Oceania Tier 3 (ID assigned after verification) | Scans/plates and target-script text present: 2 files (26.0 MB), 560 PDF pp. (560 pp. w/ 562 imgs), 0 img files, 1,519,014 text chars [Latin 100% (1,327,129), Greek 0% (905), Modifier 0% (153)]. |
 | `oceania-samoan-pratt-1893` | Samoan (Latin) | L22 | Scans/plates and target-script text present: 4 files (23.1 MB), 433 PDF pp. (433 pp. w/ 1306 imgs), 0 img files, 1,944,771 text chars [Latin 98% (1,674,937), Modifier 2% (37,806)]. |
+| `oceania-tongan-collocott-jps-1925` | Tongan and English (Latin) | Oceania Tier 3 (ID assigned after verification) | Scans/plates and target-script text present: 4 files (4.6 MB), 47 PDF pp. (47 pp. w/ 49 imgs), 0 img files, 211,067 text chars [Latin 100% (190,807)]. |
+| `oceania-yasawa-raven-hart-jps-1953` | Yasawa (Western Fijian), Bau Fijian and English (Latin) | Oceania Tier 3 (ID assigned after verification) | Scans/plates and target-script text present: 2 files (1.9 MB), 25 PDF pp. (25 pp. w/ 26 imgs), 0 img files, 64,661 text chars [Latin 100% (58,084)]. |
 | `sk-skriptor-sspt1` | Slovak, Czech, Upper Sorbian, German, Latin and Hungarian (Latin, including blackletter) | Slovak, Czech and Upper Sorbian historical print (open ground truth) | Scans/plates and target-script text present: 3 files (830.3 MB), 484 PDF pp. (483 pp. w/ 483 imgs), 0 img files, 1,208,188 text chars [Latin 100% (1,087,021)]. |
 | `tenek-quiros-1711-hurch` | Tének (Huastec) / Spanish (Latin) | unassigned | Scans/plates and target-script text present: 1 files (33.9 MB), 254 PDF pp. (252 pp. w/ 252 imgs), 0 img files, 235,319 text chars [Latin 100% (204,747)]. |
 | `yiddish-arnheim-turniansky` | Yiddish (Hebrew) | yi-hw-early-modern (open Tier 1 slot: 16c-18c Western Yiddish cursive letters) | Scans/plates and target-script text present: 3 files (6.9 MB), 100 PDF pp. (42 pp. w/ 44 imgs), 0 img files, 126,285 text chars [Hebrew 74% (73,440), Latin 26% (26,277)]. |

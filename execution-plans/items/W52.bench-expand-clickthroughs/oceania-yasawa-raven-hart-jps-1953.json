@@ -1,0 +1,27 @@
+{
+  "id": "oceania-yasawa-raven-hart-jps-1953",
+  "stratum": "Oceania Tier 3 (ID assigned after verification)",
+  "language_script": "Yasawa (Western Fijian), Bau Fijian and English (Latin)",
+  "title": "R. Raven-Hart, A Dialect of Yasawa Island (Fiji), Journal of the Polynesian Society 62 no. 1 (1953), pp. 33–56",
+  "url": "https://www.jstor.org/stable/20703359",
+  "access": "library-database",
+  "blocker": "Needed JSTOR's terms accepted for the scans and a saved copy of Auckland's text. Done.",
+  "what_to_download": "Staged in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/oceania-yasawa-raven-hart-jps-1953/: jstor-20703359.pdf (24 article pages of scans) and auckland.html (keyed text with a marker for each printed page).",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "native_digital",
+    "ill_page_range": null,
+    "provider": "JSTOR via Stanford (scans); University of Auckland via the Wayback Machine (text)"
+  },
+  "status": "downloaded",
+  "added_by": "interactive click-through session",
+  "added_date": "2026-12-23",
+  "downloaded_date": "2026-12-23",
+  "notes": "Wayback capture 20100615194406. The text is the University of Auckland's edition of the journal, the same edition already used for L85 and L99. The scans are 600 dpi, one bit per pixel. Extract the embedded page image: rendering the PDF page adds JSTOR's download stamp at the foot. PDF page 1 is JSTOR's cover sheet. JSTOR's own text layer is OCR and is not a reference. Keep the files in the private cache. Compared by eye on p. 46 only: the words and vowel-length marks match. CAUTIONS: the edition replaces the printed ditto marks („) with the repeated word, so those rows differ from the page and must be excluded or handled by rule. The word list is a three-column table (English, Bau, Yasawa) and the opening pages are English grammar notes; measure the Fijian share before a draw. SHA-256: jstor-20703359.pdf f101b99d28f01a3c04fab3161680a18cf1a9a8769e6f326c3fb648608b329f82; auckland.html 6723fe2c5201124cd0b492dfa366caa4ba4d2cecc76c149cadc4a9c0792d53d6.",
+  "triage": {
+    "bucket": "ready",
+    "checked_date": "2026-12-23",
+    "summary": "Scans/plates and target-script text present: 2 files (1.9 MB), 25 PDF pp. (25 pp. w/ 26 imgs), 0 img files, 64,661 text chars [Latin 100% (58,084)]."
+  }
+}

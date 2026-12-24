@@ -1,0 +1,27 @@
+{
+  "id": "oceania-tongan-collocott-jps-1925",
+  "stratum": "Oceania Tier 3 (ID assigned after verification)",
+  "language_script": "Tongan and English (Latin)",
+  "title": "E. E. V. Collocott, Supplementary Tongan Vocabulary, Journal of the Polynesian Society 34 (1925), pp. 146–169 and 193–213",
+  "url": "https://www.jstor.org/stable/20702026",
+  "access": "library-database",
+  "blocker": "Needed JSTOR's terms accepted for the scans and a saved copy of Auckland's text. Done.",
+  "what_to_download": "Staged in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/oceania-tongan-collocott-jps-1925/: jstor-20702026.pdf and jstor-20702037.pdf (24 and 21 article pages of scans), auckland-part1.html and auckland-part2.html (keyed text with a marker for each printed page).",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "native_digital",
+    "ill_page_range": null,
+    "provider": "JSTOR via Stanford (scans); University of Auckland via the Wayback Machine (text)"
+  },
+  "status": "downloaded",
+  "added_by": "interactive click-through session",
+  "added_date": "2026-12-23",
+  "downloaded_date": "2026-12-23",
+  "notes": "Part 2 is https://www.jstor.org/stable/20702037. Wayback captures 20180210061629 (part 1) and 20180214064143 (part 2). The text is the University of Auckland's edition of the journal, the same edition already used for L85 and L99. The scans are 600 dpi, one bit per pixel. Extract the embedded page image: rendering the PDF page adds JSTOR's download stamp at the foot. PDF page 1 is JSTOR's cover sheet. JSTOR's own text layer is OCR and is not a reference. Keep the files in the private cache. Compared by eye on p. 156 only: the entries and glottal marks match. CAUTIONS: the pages are two-column lists of Tongan headwords with English definitions, so most of the running text is English; measure the Tongan share before a draw. On p. 156 the edition writes out a definition that the print shares between two bracketed headwords, and it drops the space in \"Bogibogi 'oe\". It does not keep line breaks. SHA-256: jstor-20702026.pdf 36b5ef3dfeba7b7bd5baf695cf38a1665cd0852367bcb6debd7ebdbff6fe0172; jstor-20702037.pdf 4f5c8439ffa5d16c9e160a92b3a44fde01f1c9c0029c0b8eb03e4068561c36ff; auckland-part1.html 0c5080282676d7fe7c81d34c63116da7cb7dba1759af24bd343370aed35f35d3; auckland-part2.html db5f55794c60df909918748420aabd9f3b9f203fb138ec47ed71866825201785.",
+  "triage": {
+    "bucket": "ready",
+    "checked_date": "2026-12-23",
+    "summary": "Scans/plates and target-script text present: 4 files (4.6 MB), 47 PDF pp. (47 pp. w/ 49 imgs), 0 img files, 211,067 text chars [Latin 100% (190,807)]."
+  }
+}
