@@ -203,6 +203,7 @@
     "n179_yi_arnheim_letters.py": "29079faf4c9cb9d5646d0a6ca676d9c0baab6b37c63eab8b54179b0c59c08001",
     "n180_sa_grahalaghava.py": "02b3729aec3b9d7e725a4b1dc93abecfad8d9cc42845ed5f1cd0a8fd7bffae13",
     "n181_sv_trolldom.py": "527184f50cabcc0475b1b2c50b1a1b448cf40b6a8f632f7bdce4692ba4c93d0c",
+    "n183_sv_gbg_police.py": "97df018b8d898611ff207f284348c8545aed9b2e1e2354240db4bfd48e642c2a",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2270,6 +2271,14 @@
       "publisher": "El-Shafie El-Guzuuli and Vincent W.J. van Gerven Oei, eds., The Miracle of Saint Mina (Uitgeverij, 2012), CC BY-NC-ND 3.0, paired with the public-domain facsimile plates in E. A. W. Budge (1909).",
       "review_evidence": "Named scholarly edition: a line-for-line Old Nubian text of BL Or. 6805 with an apparatus against Griffith 1913 and Browne 1994/2004, based on Browne's revised edition; the editors state it is not a fully annotated philological edition. All 17 manuscript pages (fol. 1b-9b) join to the facsimile plates by manuscript order. Lines were compared by eye on fol. 1b, 2b, 4a and 6a for pairing only; no text was authored or corrected. Both source PDFs are SHA-256 pinned and two stagings were byte-identical. CHURRO-DS audit recorded in n182-saint-mina-old-nubian-churro-audit.json.",
       "sha256": "5aed7dd7f9bb6c310bf36a958b096ffe6c8c0393d9559cde8bfa8d7afae2270c",
+      "url_field": "reference_url"
+    },
+    "N183": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "huggingface.co",
+      "publisher": "Riksarkivet (Swedish National Archives) with volunteer citizen researchers and GPS400, University of Gothenburg",
+      "review_evidence": "Volunteer citizen researchers transcribed about 800 pages by hand in Transkribus to train a model; the remaining pages were machine-read and then proofread (Riksarkivet data page, sok.riksarkivet.se/data-api/nedladdningsbara-datamangder/goteborgs-poliskammare/). Only pages whose metadata names no handwriting model are drawn. No second review of the hand transcription is documented. Tier 2.",
+      "sha256": "c109c33f03784273ab2976c048a3ae07518402f6c0bdfef625e48b3ec92cae09",
       "url_field": "reference_url"
     },
     "N20": {

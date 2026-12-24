@@ -25951,3 +25951,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 - 2026-12-24 · W52.bench-expand-strata-africa: nothing frozen. Screened Wikisource Hausa/Shilluk/Maasai leads and searched once each for Amharic print (am-type-print) and 20th-century Swahili handwriting (sw-hw-latn-20c); see execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-amharic-swahili.md.
 - 2026-12-24 · W52.bench-expand-strata-africa-north-sahel (standing slice) · No freeze. Flagged the N161 reference text for an owner decision and ruled out TranscriboQuest Arabic for the Mamluk chancery gap. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-north-sahel-n161-truth-flag.md)
   <!-- /W52.bench-expand-strata-africa-north-sahel-n161-flag -->
+
+- 2026-12-24 · W52.bench-expand-strata-europe-diaspora (standing slice) · Froze **N183**, 27 pages of 1868-1900 Swedish police handwriting from the Riksarkivet Gothenburg Police Chamber set (Tier 2: human transcription without a documented review; 47,972 chars; pages naming a handwriting model left out); filled `sv-hw-19c-cursive`. Riksarkivet and HTRflow models trained on it are excluded. Not scored. §Benchmark
+  <!-- /W52.bench-expand-strata-europe-diaspora-n183 -->
