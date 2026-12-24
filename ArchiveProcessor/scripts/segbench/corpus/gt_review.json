@@ -93,6 +93,7 @@
     "l150_solomon_outliers_jps_ray.py": "ae4a84792d504ba319955a91d7146d268d8af0a492f92a9f9ced51b0302d14dd",
     "l151_anchieta_tupi_1595.py": "96f532bc4befcc613eeced58b3e952bcdee520ef76c21ba93866ab8f87b814f7",
     "l152_paumotuan_jps_tregear.py": "35a867a6b2267549a65e753b5fdae8878ef2ef6001cb68a5b376396c7823ab1b",
+    "l153_pt_traprinq_18c19c.py": "337c9025d0fc42606f372d56417d92122218fe72dd0d4e6ea636789049694ddf",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
@@ -1078,6 +1079,15 @@
       "review_evidence": "The University of Auckland library documents manual transcription of original page images, TEI markup and institutional editing during assembly. Page-level second review is undocumented, so this is Tier 2. No reference text was authored or corrected for this draw; l152_paumotuan_jps_tregear.py extracts the 16 three-column table pages deterministically (NFC, whitespace collapsed, one line per entry, leader dots dropped, T. heading on p. 73 and COMPARE column heading retained). All 16 page tables have zero blank or truncated headwords and zero footnotes.",
       "sha256": "bec1d03aeb6246852f5c851586fd2a4362e8f5b6dd941457d5b3283cb72a7c51",
       "source_url": "https://www.auckland.ac.nz/assets/about-us/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
+      "url_field": "reference_url"
+    },
+    "L153": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "publisher": "TraPrInq / NOVA FCSH (Zenodo 13986218, Hervé Baudry & Susana Tavares Pedro)",
+      "review_evidence": "Forty full-page handwritten 18th–early 19th century Lisbon Inquisition trial manuscript pages (1712–1814 folder dates; p40 letter internally dated 21 Jan 1815; 43,107 chars; 28 distinct trial documents: 10 early 18c 1712–1743, 15 late 18c 1756–1786, 15 early 19c 1811–1814/15; 0 PUA, 0 Latin Extended-D abbreviation codepoints, 0 struck/illegible '_', 0 unclear/gap/supplied tags, 0 tables; all portrait RGB JPEGs matching PAGE-XML dimensions pixel-for-pixel, min side 1,266 px) from Torre do Tombo PT-TT-TSO-IL-28 in Zenodo record 10.5281/zenodo.13986218 (Training_Set_Model8.zip, MD5 747fbc7f76fd5305a558209d49700584, SHA-256 85258fb63d6f3889f58632c2952b3c81fff660c784aeb4558ef5f15e4e72c0db; Transcription Criteria.pdf SHA-256 7cb6f042ab0b1ea51bae402e76f46e92478657f6a7bacbd620954c976f7a1305). Disjoint from L64 Validation_Set_FINAL.zip 1587–1683 (0/40 image SHA-256 overlap). Transcribed by named paleographers under CC BY 4.0 (private storage, publish_image=false). Visual spot-checks on p01 (IL_12718_2 1712) and p40 (IL_-_15011 1814/1815) confirmed exact line-for-line alignment. Pinned CHURRO-DS cbeaba69 audit (l153-pt-traprinq-18c19c-churro-audit.json; 107 shards / 99,491 rows, 86 Portuguese records, peak RSS 88.7 MB, --require-heldout-perceptual): 0 metadata identifier hits, 0 text identifier hits, 0/1,630 passage hits, 0/99,491 exact image SHA-256 hits, 0/780 intra-draw matches (1 borderline), 0 manifest duplicates, and 0/93,600 held-out dev/test perceptual matches (1 borderline, top r=0.1665). Rule 6: exclude TraPrInq-trained Transkribus HTR models and any model trained on Zenodo 13986218.",
+      "script_sha256": "337c9025d0fc42606f372d56417d92122218fe72dd0d4e6ea636789049694ddf",
+      "sha256": "9065457adc23063f4241e5829dc0aeb3acd37e4c5683f316f4a54c62c4986595",
       "url_field": "reference_url"
     },
     "L16": {
