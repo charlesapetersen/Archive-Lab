@@ -258,6 +258,11 @@ def build(args: argparse.Namespace) -> int:
     cands = json.loads(candidate_bytes)
     if not isinstance(cands, list) or not cands:
         raise SystemExit('candidates must be a non-empty list')
+    pack_type = getattr(args, 'pack_type', 'vllm-ocr-ext') or 'vllm-ocr-ext'
+    for candidate in cands:
+        adapter = candidate.get('adapter')
+        if adapter in ('calamari', 'honkoku', 'surya', 'peft-vlm') and pack_type != f'{adapter}-ocr-ext':
+            raise SystemExit(f"{candidate['key']}: adapter {adapter} needs --pack-type {adapter}-ocr-ext")
     for stratum in strata:
         for candidate in cands:
             key = _canonical_candidate_key(candidate['key'])
@@ -286,7 +291,6 @@ def build(args: argparse.Namespace) -> int:
         raise SystemExit('give exactly three distinct --pilot STRATUM:RANK pages')
 
     (source / 'candidates.json').write_bytes(candidate_bytes)
-    pack_type = getattr(args, 'pack_type', 'vllm-ocr-ext') or 'vllm-ocr-ext'
     (source / 'pack-type.json').write_text(json.dumps({'pack_type': pack_type}) + '\n', encoding='utf-8')
     ext_runners = {
         'surya-ocr-ext': 'surya_ocr_ext_run.py',

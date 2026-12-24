@@ -76,6 +76,10 @@ class ExtColabBatchPlanTests(unittest.TestCase):
                 args.strata = 'N162,L124'
                 with self.assertRaisesRegex(SystemExit, 'L124: Nyingarn'):
                     ecb.build(args)
+                candidates.write_text(json.dumps([{'key': 'coptic-all-calamari', 'adapter': 'calamari'}]))
+                args.strata = 'N162'
+                with self.assertRaisesRegex(SystemExit, '--pack-type calamari-ocr-ext'):
+                    ecb.build(args)
             self.assertFalse(work.exists())
 
     def test_queued_specialists_use_candidate_keys(self):
