@@ -5530,7 +5530,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "National Library of Thailand / British Library EAP / CRL",
-            "notes": "Dense multi-column Thai press distinct from diplomatic book print (N23)."
+            "notes": "Dense multi-column Thai press distinct from diplomatic book print (N23).",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Searched HF/GitHub/Zenodo/Thai Wikisource/BL EAP/Kyoto CSEAS/NLT D-Library/CRL/Internet Archive for 1910-1965 Thai newspapers/periodicals with paired scans and human-verified Unicode text. MCL32386/SEA-DocScene has only .gitattributes+README.md (no data files). iapp/OpenThaiOCR-Bench-v1 (415 pp, provisional) covers royal_gazette (from OCR/PDF-text soc-ratchakitcha), budget, old_books (th.wikisource.org), thaiocrbench, and ocr104 — no 1910-1965 newspaper. pythainlp/thai-oldbooks and thai-tnhc2-books are text-only. Kyoto CSEAS WWII Thai newspapers (RB00000072 Krungdeb Varasab 1932-1947, RB00000073 Siam Rashdra 1934-1938, RB00000074 Lak Mueang 1940-1941) serve IIIF page images without full-text transcriptions. BL EAP128 is 1982-2009 magazines; EAP1123/1432/373 are manuscripts. th.wikisource.org category หมวดหมู่:ดัชนีวารสาร lists 4 issues of รัฐสภาสาร (BE 2497-2500 / 1954-1957), all with 0 proofread หน้า: pages. (Note: 19c Bangkok Recorder BKK Rec vol 1a/1b/2b.pdf has 24 q=3 proofread pages on th.wikisource.org; logged separately as an off-list find because it is 1844/1865-1867, outside 1910-1965.)",
+                "reopen": "SEA-DocScene uploading downloadable Thai newspaper files with line/page ground truth; or a verified 1910-1965 Thai newspaper/periodical edition with >=10 proofread pages on th.wikisource.org (e.g. รัฐสภาสาร 2497-2500) or another repository; or a manual transcription paired with Kyoto CSEAS RB00000072/RB00000073/RB00000074 or NLT D-Library scans."
+              }
+            ]
           },
           {
             "slot_id": "th-hw-khom-thai",
