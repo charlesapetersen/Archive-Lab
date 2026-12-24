@@ -95,6 +95,18 @@ class Bundle(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertEqual(p.stderr.count("sbatch"), 3)
 
+    def test_group_with_no_pack_gets_no_gpu_job(self):
+        only = self.tmp / "only"
+        (only / "q/queue").mkdir(parents=True)
+        make_pack(only / "colab", only / "q/queue", "ov")
+        self.bundle = only / "bundle"
+        W.build(self.bundle, only / "colab", only / "q/queue")
+        p = self.submit("--dry-run")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(p.stderr.count("sbatch"), 2)
+        self.assertIn("weekly-ovis", p.stderr)
+        self.assertNotIn("weekly-lighton", p.stderr)
+
     def test_unattended_submit_is_refused(self):
         self.assertEqual(self.submit().returncode, 2)
 

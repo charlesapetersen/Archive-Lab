@@ -1,5 +1,5 @@
 #!/bin/bash
-# W52.sherlock-weekly-vllm-batch: the week's queued vLLM packs in three jobs: a CPU prepare job, then one GPU job for
+# W52.sherlock-weekly-vllm-batch: the week's queued vLLM packs in up to three jobs: a CPU prepare job, then one GPU job for
 # the LightOnOCR-3 packs (at most 12 h) and one for the OvisOCR3 and bandit-ocr packs (at most 8 h). Both skip completed packs
 # and resume page by page, so a timed-out job is finished by submitting again (move jobs.tsv aside first).
 #   bash <pack>/support/sherlock/weekly-vllm/submit.sh <pack> [--dry-run]
@@ -35,6 +35,8 @@ record prepare "$setup"
 # One card type (L40S, 48 GB), so a resumed run has the same engine settings as the run it resumes.
 for group in lighton:12 ovis:08; do
   hours="${group#*:}"; group="${group%:*}"
+  # A group with no pack in this bundle gets no job: it would hold a GPU to do nothing.
+  grep -q "\"group\": \"$group\"" "$PACK/bundle.json" || continue
   id=$(run sbatch --parsable --partition=gpu -G 1 -C GPU_MEM:48GB --cpus-per-task=8 --mem=64G --time="$hours:00:00" \
     --dependency="afterok:$setup" --job-name="weekly-$group" --output="$ROOT/logs/$group-%j.out" "$J" "$PACK" run "$group")
   record "$group" "$id"
