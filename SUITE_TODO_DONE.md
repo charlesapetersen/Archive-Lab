@@ -25966,3 +25966,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - **W52.bench-expand-strata-europe-diaspora slice, 2026-12-24** · §Benchmark: froze **N185**, 36 validated pages of Danish Fraktur books (1779–1866, Tier 1). Standing item stays open. Reader scores pending; the published ArchiveOCRBench copy is behind.
   <!-- /W52.bench-expand-strata-europe-diaspora-n185 -->
+- **W52.bench-expand-strata-ancient slice, 2026-12-24** · §Benchmark: no stratum frozen. Screened Guaraní: *Cacique Lambaré* page images survive in Wayback, but the one transcription found is modernized. Second recorded failed try. Standing item stays open. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-ancient-guarani.md).
+  <!-- /W52.bench-expand-strata-ancient-20261224-guarani -->
