@@ -75,6 +75,7 @@
     "l136_mixtec_monterrey_arte.py": "d011b15148ef2e5b48d2249cc20f5a7a16145f2b129e4119cfd0bc1c8c63f993",
     "l137_tongan_jps_collocott.py": "3a257227cf1ffb7011dd35035b2dff99045efe7fac397513e446a779d538ff21",
     "l138_yasawa_jps_ravenhart.py": "31806309613195d561892449b7cef3a551a9592919ebaa717fff0420e31f86c9",
+    "l139_western_nahuatl.py": "59b468c082507c0f4d1429a16ec58b1c32cbc7748a747ee95ea1e8251c6f1d71",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
@@ -878,6 +879,16 @@
       "review_evidence": "The University of Auckland library documents manual transcription of original page images, TEI markup and institutional editing during assembly. Page-level second review is undocumented. Scans are JSTOR embedded 600 dpi 1-bit page images (no cover sheet or download stamp). Compared by eye on p. 46: words and vowel-length marks match; CAUTION: Auckland expands printed ditto marks („) in English headwords to the repeated word. No reference text was authored or corrected for this draw.",
       "sha256": "cb51e2385a115473e54fda67be5eb82a487e00993f4624cc859deafaef4f63ff",
       "source_url": "https://www.auckland.ac.nz/assets/about-us/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
+      "url_field": "reference_url"
+    },
+    "L139": {
+      "gt_origin": "external-human-verified",
+      "host": "www.researchgate.net",
+      "notes": "10 complete colonial Western Nahuatl manuscript sides (10,825 chars) from Yáñez Rosales (coord.), Escribiendo desde el Occidente colonial (Universidad de Guadalajara, 2022): Ch. 5 Jalostotitlán 1611 (6 sides, Oregon ENL BC27a-f, 414-429x600 px), Ch. 4 Huentitán 1611 (3 sides: 1r Nahuatl, 4v Nahuatl/Spanish witness block, 5v Spanish delivery receipt), Ch. 6 La Magdalena 1622 (1r Nahuatl). Ch. 5 is paleography of the facsimile in Beyond the Codices (1976, pp. 166-173) and Oregon ENL publishes Lockhart's separate transcription; proprietary model exposure is possible and unverified. Bracketed editor expansions (one instance: proui[sor] on Jalostotitlán 1v) dropped; U+1FD9 barred-l normalized to l. Private use.",
+      "publisher": "Rosa H. Yáñez Rosales (coord.), Universidad de Guadalajara, 2022",
+      "publisher_work": "https://www.researchgate.net/publication/370899732_Escribiendo_desde_el_occidente_colonial",
+      "review_evidence": "Double-blind peer-reviewed university edition (ISBN 978-607-571-512-4) with diplomatic, normalized, and Spanish rows. Diplomatic row extracted deterministically via pdftohtml -xml with contiguous line-number verification on all 10 sides; no model authored or corrected the reference. First and last lines of all 10 sides and Jalostotitlán 1r / Magdalena 1r headers visually checked against the manuscript scans; Huentitán 4v line 5 font-ID edge case caught and verified; Magdalena f2r multi-text note confirmed not on f1r.",
+      "sha256": "d524d02060d29c4f46d824551d2830d23f5bfc3add16737036339a7c19884bd0",
       "url_field": "reference_url"
     },
     "L14": {

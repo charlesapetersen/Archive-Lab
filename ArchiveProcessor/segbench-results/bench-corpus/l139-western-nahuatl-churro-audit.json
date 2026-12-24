@@ -1,0 +1,151 @@
+{
+  "stratum": "L139",
+  "draw_sha256": "d524d02060d29c4f46d824551d2830d23f5bfc3add16737036339a7c19884bd0",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 443,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 289,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00674234"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0092"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0082"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0010"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0014"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0072"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0016"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0074"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0012"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0122"
+    ],
+    [
+      "test-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/1457-4756_1774-09-30_18_6-gt2"
+    ],
+    [
+      "test-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/fk01147_1887-04-16_4_1-gt2"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0123"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0151"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0102"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0067"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0097"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0127"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0070"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0025"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 45,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 23400,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 45.52,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "nahuatl_language_records": 0
+}

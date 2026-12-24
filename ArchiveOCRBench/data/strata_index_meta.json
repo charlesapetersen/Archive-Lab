@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 293,
-    "tier1_strata": 235,
-    "clusters_total": 1056,
-    "pages_total": 8394,
+    "strata_total": 294,
+    "tier1_strata": 236,
+    "clusters_total": 1059,
+    "pages_total": 8404,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -36,6 +36,7 @@
       "Menominee and English|Latn",
       "Mixtec and Spanish|Latn",
       "Moriori|Latn",
+      "Nahuatl and Spanish|Latn",
       "Nahuatl|Latn",
       "Nukuoro / English|Latn",
       "Old Georgian|Geor",
@@ -60,18 +61,18 @@
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 119,
       "excluded_atlas_only": 199,
-      "unmapped_pending_audit": 75
+      "unmapped_pending_audit": 78
     },
     "by_eligibility_clusters": {
       "eligible": 771,
       "excluded": 199,
-      "pending": 86
+      "pending": 89
     },
     "by_convention_flags_status": {
-      "pending_audit": 1056
+      "pending_audit": 1059
     },
     "by_difficulty_rating": {
-      "pending": 1056
+      "pending": 1059
     }
   },
   "strata": {
@@ -841,6 +842,17 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L138:jps-yasawa-raven-hart-1953"
+      ]
+    },
+    "L139": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 10,
+      "cluster_count": 3,
+      "source_cluster_ids": [
+        "L139:pdf-62a2c25bf1d6",
+        "L139:pdf-d5d09b7eb3ca",
+        "L139:pdf-yanez-rosales-2022-western-nahuatl"
       ]
     },
     "L14": {
@@ -10942,6 +10954,106 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Yasawa (Western Fijian) / Bau Fijian / English|Latn"
+      ]
+    },
+    "L139:pdf-62a2c25bf1d6": {
+      "source_cluster_id": "L139:pdf-62a2c25bf1d6",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Nahuatl|Latn."
+      },
+      "stratum": "L139",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "nahuatl_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Nahuatl|Latn"
+      ]
+    },
+    "L139:pdf-d5d09b7eb3ca": {
+      "source_cluster_id": "L139:pdf-d5d09b7eb3ca",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Nahuatl|Latn, Nahuatl and Spanish|Latn."
+      },
+      "stratum": "L139",
+      "gt_tier": "Tier 1",
+      "page_count": 3,
+      "script_family": "Latn",
+      "lang_script_family": "spa_Latn",
+      "fineweb2_pairs": [
+        "spa_Latn"
+      ],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Nahuatl|Latn",
+        "Nahuatl and Spanish|Latn"
+      ]
+    },
+    "L139:pdf-yanez-rosales-2022-western-nahuatl": {
+      "source_cluster_id": "L139:pdf-yanez-rosales-2022-western-nahuatl",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Nahuatl|Latn, Nahuatl and Spanish|Latn."
+      },
+      "stratum": "L139",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Latn",
+      "lang_script_family": "nahuatl-and-spanish_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Nahuatl|Latn",
+        "Nahuatl and Spanish|Latn"
       ]
     },
     "L14:bishop-museum-fornander-first-series": {
