@@ -1,0 +1,154 @@
+{
+  "report": "bench-corpus/ext-mc112r-honkoku-ocr-r200-20261224b.md",
+  "pack_name": "mc112r-honkoku-ocr-r200-20261224b",
+  "candidate": "honkoku-ocr",
+  "model": "yuta1984/honkoku-ocr",
+  "revision": "b0bc83884980826b884a2cfde5ca4275b7d911db",
+  "versions": {
+    "onnxruntime": null,
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": null
+  },
+  "runtime": "Google Colab T4, vLLM None, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "honkoku",
+    "greedy": false,
+    "max_new_tokens": 0,
+    "max_model_len": 2048,
+    "reduce": "honkoku-rtmdet-lines",
+    "prompt_sha256": "9a6a9e4d52b7e05c341a31eb888f33d944096bdc5601857950c4aa45d778a608"
+  },
+  "input_manifest_sha256": "c3e47f9d6b49d5a196bd3affdf2a16d0d3ddc95ce39e181836bf14f7b2053cf7",
+  "timing": {
+    "pages": 139,
+    "load_seconds": 30.07,
+    "wall_seconds": 825.78,
+    "counts": {
+      "ok": 139,
+      "cap": 0,
+      "error": 0,
+      "pilot_passed": 3
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "E13",
+      "reader": "Honkoku-OCR (Colab T4)",
+      "setting": "RTMDet-S 1024px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 139p",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.8604321643257211,
+      "word_f1": 0.916962043680312,
+      "chars_read": 19197,
+      "truth_chars": 17877,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.8254572934054918,
+        0.8898102393621304
+      ],
+      "word_f1_ci95": [
+        0.8996844361439795,
+        0.9309764126397901
+      ],
+      "median_nes": 0.898989898989899,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.8604321643257211,
+      "non_cap_word_f1": 0.916962043680312,
+      "wall_seconds": 302.49,
+      "report": "bench-corpus/ext-mc112r-honkoku-ocr-r200-20261224b.md"
+    },
+    {
+      "stratum": "E18",
+      "reader": "Honkoku-OCR (Colab T4)",
+      "setting": "RTMDet-S 1024px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 139p",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.5137897295696299,
+      "word_f1": 0.6937578613623466,
+      "chars_read": 26905,
+      "truth_chars": 15777,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.4993392999997222,
+        0.5277234502359617
+      ],
+      "word_f1_ci95": [
+        0.6829166950322412,
+        0.7049011649572005
+      ],
+      "median_nes": 0.5175983436853002,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.5137897295696299,
+      "non_cap_word_f1": 0.6937578613623466,
+      "wall_seconds": 277.8,
+      "report": "bench-corpus/ext-mc112r-honkoku-ocr-r200-20261224b.md"
+    },
+    {
+      "stratum": "L103",
+      "reader": "Honkoku-OCR (Colab T4)",
+      "setting": "RTMDet-S 1024px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 139p",
+      "pages": 36,
+      "with_text": 36,
+      "nes": 0.8143418282998663,
+      "word_f1": 0.8837574350345121,
+      "chars_read": 10932,
+      "truth_chars": 10366,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.8036926658822122,
+        0.8238640560981157
+      ],
+      "word_f1_ci95": [
+        0.876178168235456,
+        0.8909478363056533
+      ],
+      "median_nes": 0.8159509202453987,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.8143418282998663,
+      "non_cap_word_f1": 0.8837574350345121,
+      "wall_seconds": 158.87,
+      "report": "bench-corpus/ext-mc112r-honkoku-ocr-r200-20261224b.md"
+    },
+    {
+      "stratum": "N7",
+      "reader": "Honkoku-OCR (Colab T4)",
+      "setting": "RTMDet-S 1024px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 139p",
+      "pages": 23,
+      "with_text": 23,
+      "nes": 0.773383595770294,
+      "word_f1": 0.8777336819795485,
+      "chars_read": 6275,
+      "truth_chars": 5659,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.7330951183312062,
+        0.8087607292822707
+      ],
+      "word_f1_ci95": [
+        0.8573114786863465,
+        0.8961918555212641
+      ],
+      "median_nes": 0.773972602739726,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.773383595770294,
+      "non_cap_word_f1": 0.8777336819795485,
+      "wall_seconds": 86.36,
+      "report": "bench-corpus/ext-mc112r-honkoku-ocr-r200-20261224b.md"
+    }
+  ]
+}
