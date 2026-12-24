@@ -12,9 +12,9 @@
   "added_date": "2026-12-23",
   "notes": "CC BY 4.0. 483 PAGE XML files, all marked GT; the record says the pages were transcribed or corrected by hand in the SKRIPTOR project and at the Silesian University in Opava. Sampled text shows Slovak print including Hurban 1861 and Jánošík 1862, Czech blackletter, the 1798 four-language Orbis Pictus (92 pages by the record), the Upper Sorbian magazine Łužica (1909), and 20th-century Czech and German typescripts. Those typescripts may name private people; leave them out unless that is checked. Before any draw: match images to XML, split by source, count distinct pages per source against the 10-page minimum, and confirm from each source that the text was human-checked rather than corrected machine output passed through. 2026-12-23: L135 (Gellert 1787 hymnal, PDF pp. 154-169) frozen from this set. Rejected: 1661 Amsterdam catechism (pp. 139-153, gutter crop). N169 (Upper Sorbian Łužica 1909, PDF pp. 305-317, 319-323, 325-333, 335-338; 31 body pages) reopened and frozen 2026-12-23 with CHURRO-DS overlap recorded and CHURRO-DS-trained models + Transkribus 78289 excluded. Undrawn: 19th-century Slovak and Czech newspapers (Opavský Besedník 1863, Morawské Nowiny 1849), Jánošík 1862, and Orbis Pictus 1798 (note p402-p476 duplicates earlier pages). N172 (Obzor 1866, PDF pp. 209-211, 260-267) frozen 2026-12-23. SSPT1 is CHURRO-DS's `slovensky` subset (407 of its pages are indexed there): record the overlap for any further draw, and put `slovensky/2386879` in the audit identifier expression; the passage check alone missed L135. The record description also states CC BY-NC-SA. multi_source keeps this lead listed until all are settled. 2026-12-23: Zert a Prawda (Prague: Kramerius, 1796; PAGE XML pages 1-16, PDF pp. 2-17) is undrawn Czech Schwabacher and clears the 10-page floor, but its slot (cs-type-16c-18c-schwabacher) is already covered by L135; hold it as a spare, do not draw it for that slot.",
   "triage": {
-    "bucket": "ready",
-    "checked_date": "2026-12-23",
-    "summary": "Scans/plates and target-script text present: 3 files (830.3 MB), 484 PDF pp. (483 pp. w/ 483 imgs), 0 img files, 1,208,188 text chars [Latin 100% (1,087,021)]."
+    "bucket": "already_frozen",
+    "checked_date": "2026-12-24",
+    "summary": "Drawn as L135, N169 and N172. No remaining source fills an open coverage slot: Slovak and Upper Sorbian are covered, and the Hungarian text is interleaved in the four-language Orbis Pictus."
   },
   "multi_source": true
 }

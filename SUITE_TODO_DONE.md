@@ -25961,3 +25961,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-depth-20261224-L141-L142 -->
 - 2026-12-24 · W52.bench-expand-strata-asia-mena (standing slice) · §Benchmark: screened Turkmen sources and three Hugging Face leads; nothing frozen. Turkmen now has three tries and waits for the owner to retire or replace it. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-asia-mena-turkmen-third-screen.md). Spend was zero dollars.
   <!-- /W52.bench-expand-strata-asia-mena-20261224-turkmen-third-screen -->
+- **W52.bench-expand-depth slice, 2026-12-24** · §Benchmark: no stratum frozen. Marked the AILLA-OCR, Xiu and Tének leads as needing a usable scan and text pair, and closed the SKRIPTOR Slovak lead as drawn; recorded one failed search for Ottoman-era Arabic court and chancery hands. Standing item stays open.
+  <!-- /W52.bench-expand-depth-20261224-sijill-screen -->

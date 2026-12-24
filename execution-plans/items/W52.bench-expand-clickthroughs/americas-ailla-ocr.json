@@ -11,8 +11,8 @@
   "added_date": "2026-12-19",
   "notes": "GitHub repo magarw/ailla-ocr holds 8,669 .txt files including human-corrected gold_annotations/ directories (e.g. CAC002R066I001 Chuj dictionary). Repository has no explicit LICENSE file; treat source scans as copyrighted/non-commercial evaluation (publish_image: false) per 2026-12-17 rule. Staged 2026-12-22 in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/americas-ailla-ocr/: all 8 requested PDFs downloaded after AILLA login (Chuj: CAC002R066I001.pdf, CAC004R001I001.pdf; Zoque: ZOH004R001I001.pdf; Sharanahua: MCD001R003I103.pdf, MCD001R006I103.pdf, MCD001R007I103.pdf, MCD001R008I103.pdf, MCD001R027I103.pdf).",
   "triage": {
-    "bucket": "ready",
-    "checked_date": "2026-12-23",
-    "summary": "Scans/plates and target-script text present: 8 files (97.3 MB), 2600 PDF pp. (127 pp. w/ 127 imgs), 0 img files, 2,087,677 text chars [Latin 100% (1,655,073), Greek 0% (10)]."
+    "bucket": "needs_pair",
+    "checked_date": "2026-12-24",
+    "summary": "2026-12-24 check: CAC002R066I001, ZOH004R001I001 and the sampled MCD001 files are born-digital (no page scans), so they are not usable. CAC004R001I001 is a scan of modern glossed print, but its gold files add underscore joiners that are not on the page (eb'_ix, nulej_ab'il, tik_naik); do not freeze them as published. Reopen with scanned AILLA items (MAM, MIQ, TZH, QUCH) after checking their gold files for the same edits."
   }
 }
