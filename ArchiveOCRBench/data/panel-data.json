@@ -45588,6 +45588,14 @@
     "pages": 30
    },
    {
+    "stratum": "N168",
+    "language": "Cebuano",
+    "script": "Latn",
+    "era": "1919",
+    "kind": "Printed novel on microfilm",
+    "pages": 15
+   },
+   {
     "stratum": "N20",
     "language": "Tamil and English",
     "script": "Taml+Latn",
@@ -183785,14 +183793,126 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N168",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "se_asia_other",
+     "region_label": "Southeast Asia & Other",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1919",
+     "script": "Latin",
+     "languages": "Cebuano",
+     "kind": "Printed novel on microfilm",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 15,
+     "countries": [
+      "PH"
+     ],
+     "place": "Cebu City, Philippines",
+     "place_precision": "provenance",
+     "place_basis": "The 1919 first-edition title page names Falek in Sugbo (Cebu); Open Library OL25525249M records the same imprint. GeoNames 1717512 supplies the city coordinates.",
+     "lon": 123.89071,
+     "lat": 10.31672,
+     "x": 802.23,
+     "y": 216.79,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Fifteen Cebuano prose pages in Latin script from a 1919 novel, preserved on microfilm.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Ang_pulahan_%28microform%29_-_sugilanong_binisaya_%28IA_apt6492.0001.001.umich.edu%29.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1089935"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1091083"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1113913"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1091088"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1247955"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1247968"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1247950"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1248309"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1338230"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1248767"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1338235"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1338237"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1253283"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1352985"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/1253303"
+      }
+     ],
+     "licences": [
+      "Enarem, Ang pulahan, Falek, Cebu, 1919 (US public domain); Wikisource CC BY-SA 4.0."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 304,
-    "captured_pages": 9144,
+    "captured_strata": 305,
+    "captured_pages": 9159,
     "frozen_pages": 895,
-    "extension_pages": 8254,
-    "total_pages": 9149,
+    "extension_pages": 8269,
+    "total_pages": 9164,
     "local_ready": 99,
     "open_ready": 19,
     "cloud_leads": 53,
@@ -183848,9 +183968,9 @@
     }
    },
    "totals": {
-    "live_strata": 301,
+    "live_strata": 302,
     "base_strata": 15,
-    "ext_strata": 286,
+    "ext_strata": 287,
     "gemini_scored": 163,
     "codex_sol_scored": 61,
     "claude_scored": 1,
@@ -186738,6 +186858,11 @@
         "notes": "Dense multi-column pre-reform press layout."
        },
        {
+        "set_aside": {
+         "date": "2026-12-23",
+         "reason": "The digitized Sof. 1527 legal witness lacks a verified folio-aligned diplomatic text. The screened Sofia and Novgorod chronicle editions replace historical letters, and the paired Nikitin edition covers a widely reprinted classic.",
+         "reopen": "Find a lesser-circulated 1350\u20131600 semi-uncial chronicle or legal witness with ten distinct full-page scans and extractable, human-reviewed historical Cyrillic keyed to the same folio sides."
+        },
         "slot_id": "ru-hw-poluustav-14c-16c",
         "title": "14c\u201316c Muscovite Poluustav (semi-uncial) chronicle/legal bookhand",
         "modality": "handwriting",
@@ -186752,6 +186877,11 @@
         "notes": "Workhorse medieval Russian bookhand between 11c Ustav (N35) and Skoropis."
        },
        {
+        "set_aside": {
+         "date": "2026-12-23",
+         "reason": "The Smolensk catalogue pairs some scans with normalized text, the Gothenburg pilot has no verified public diplomatic export, and the screened Russian and Venetian editions did not establish ten full pages with extractable historical Cyrillic.",
+         "reopen": "Find a published human-reviewed diplomatic export for ten complete Smolensk or Novgorod manuscript pages keyed to archive image IDs, or ten complete pages from another Muscovite chancery source with equivalent historical Cyrillic text."
+        },
         "slot_id": "ru-hw-muscovite-skoropis",
         "title": "15c\u201317c Muscovite Skoropis chancery & archival manuscript",
         "modality": "handwriting",
@@ -186766,6 +186896,11 @@
         "notes": "Wildly abbreviated Muscovite chancery cursive with superscript vynosnye, much harder than Petrine N2."
        },
        {
+        "set_aside": {
+         "date": "2026-12-23",
+         "reason": "Prozhito catalogues suitable notebooks, but the records screened did not establish ten complete manuscript pages with reviewed text keyed to the scan. The wartime-letter portals and Memorial publications did not establish ten such pairs either.",
+         "reopen": "Find ten complete post-1918 Russian notebook or letter sides with original-script, human-reviewed text keyed to scan or folio IDs. For Prozhito, also resolve work-level overlap with both Russian Generic Handwriting models."
+        },
         "slot_id": "ru-hw-20c-soviet-cursive",
         "title": "20c Soviet-era post-1918 everyday cursive notebooks & letters",
         "modality": "handwriting",
@@ -187171,6 +187306,11 @@
         "notes": "N102 (1888 / 1305 AH Bulaq Press movable-type Naskh, al-Falak\u012b's pre-Islamic Arab calendar treatise, 25 pp., ar.wikisource Tier 2)."
        },
        {
+        "set_aside": {
+         "date": "2026-12-23",
+         "reason": "The TariMa screen leaves nine candidate pages after excluding al-Ifrani for electronic exposure. The proposed tenth page has an untranscribed main-text region. See the Arabic lithograph slice notes and dead-ends.jsonl.",
+         "reopen": "Find ten Arabic lithograph scans paired with published, human-reviewed references covering the full main text. Clear source exposure and scope any known training overlap to the affected readers."
+        },
         "slot_id": "ar-type-lithograph",
         "title": "19c\u2013early 20c Arabic lithographed book (stone-printed Naskh/Maghrebi/Nasta\u02bfl\u012bq)",
         "modality": "type",
@@ -187195,7 +187335,7 @@
         "saturated": false,
         "hard_flag": false,
         "strata": [],
-        "lead": "Jrayed / British Library EAP / Chronicling America Arabic",
+        "lead": "UT Libraries FromThePage: al-Balagh al-usbui, 7 and 14 January 1927. Twenty full JPEGs with Complete-status Arabic transcripts and revision histories downloaded. Verify independent review and full-page scope before freezing.",
         "notes": "Dense multi-column press typography and aging newsprint."
        },
        {
@@ -194294,13 +194434,14 @@
      "North America",
      "Oceania"
     ],
-    "strata_count": 55,
-    "unique_languages": 44,
+    "strata_count": 56,
+    "unique_languages": 45,
     "unique_language_names": [
      "Assamese",
      "Balinese",
      "Breton",
      "Catalan",
+     "Cebuano",
      "Cherokee",
      "Classical Nahuatl",
      "Colonial Valley Zapotec",
@@ -194353,7 +194494,7 @@
      "South Asia",
      "Southeast Asia"
     ],
-    "distinct_countries": 29,
+    "distinct_countries": 30,
     "country_names": [
      "Australia",
      "Brazil",
@@ -194379,6 +194520,7 @@
      "New Caledonia",
      "New Zealand",
      "Peru",
+     "Philippines",
      "Senegal",
      "Spain",
      "United States",
@@ -195248,6 +195390,24 @@
       "verdict": "frozen_unscored"
      },
      {
+      "stratum": "N168",
+      "language": "Cebuano",
+      "script": "Latn",
+      "region": "Southeast Asia",
+      "country": "Philippines",
+      "origin": "ext",
+      "pages": 15,
+      "gemini_nes": null,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": null,
+      "best_cloud_reader": null,
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "frozen_unscored"
+     },
+     {
       "stratum": "L108",
       "language": "K'iche'",
       "script": "Latn",
@@ -195515,6 +195675,23 @@
       ]
      },
      {
+      "region": "Southeast Asia",
+      "strata_count": 3,
+      "languages": [
+       "Balinese",
+       "Cebuano",
+       "Sundanese"
+      ],
+      "countries": [
+       "Indonesia",
+       "Philippines"
+      ],
+      "scripts": [
+       "Bali",
+       "Latn"
+      ]
+     },
+     {
       "region": "Central Asia",
       "strata_count": 2,
       "languages": [
@@ -195541,21 +195718,6 @@
       "scripts": [
        "Beng",
        "Newa"
-      ]
-     },
-     {
-      "region": "Southeast Asia",
-      "strata_count": 2,
-      "languages": [
-       "Balinese",
-       "Sundanese"
-      ],
-      "countries": [
-       "Indonesia"
-      ],
-      "scripts": [
-       "Bali",
-       "Latn"
       ]
      }
     ],
@@ -195596,10 +195758,11 @@
      {
       "script": "Latn",
       "outside_t1_t2": false,
-      "strata_count": 43,
+      "strata_count": 44,
       "languages": [
        "Breton",
        "Catalan",
+       "Cebuano",
        "Classical Nahuatl",
        "Colonial Valley Zapotec",
        "Cook Islands M\u0101ori (Rarotongan)",
@@ -197879,6 +198042,15 @@
      "script": "Latn",
      "region": "Latin America",
      "country": "Mexico"
+    },
+    "N168": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "ceb",
+     "language_name": "Cebuano",
+     "script": "Latn",
+     "region": "Southeast Asia",
+     "country": "Philippines"
     }
    }
   }
