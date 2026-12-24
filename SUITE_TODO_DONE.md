@@ -25852,3 +25852,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
 
 - 2026-12-23 · W52.bench-expand-depth (standing slice) · Screened Russian civil cursive letters and diaries. The slot remains open pending ten complete manuscript scans with matching reviewed Cyrillic references. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-russian-civil-cursive.md)
 - 2026-12-23 · W52.bench-lang-script-expand slice · Scored 5,103 replies from the last 31 imported Sherlock packs. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-sherlock-remaining.md).
+
+- 2026-12-23 · W52.bench-expand-depth (standing slice) · Screened the pre-reform Russian newspaper gap. Seven Wikisource indexes had zero proofread or validated pages and the institutional catalogs did not establish reviewed page text. The slot stays open, automatic selection advances to Muscovite semi-uncial, and the [slice notes](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-russian-newspapers.md) record the evidence and criteria for reopening. $0 spend.
