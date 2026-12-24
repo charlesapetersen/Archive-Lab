@@ -16,13 +16,13 @@ items:
   - I00-sherlock-early: DONE (W52.bench-index-sherlock-early-plan, 2026-12-23)
   - I00a-vllm-shakeout: W52.bench-index-vllm-shakeout (OPEN)
   - I01-dev-parity: DONE (W52.bench-index-dev-parity, 2026-12-22)
-  - I02-guards: W52.bench-index-guards (OPEN)
-  - I03-cluster-audit: W52.bench-index-cluster-audit (OPEN)
-  - I04-progress-view: W52.bench-index-progress-view (OPEN)
+  - I02-guards: DONE (W52.bench-index-guards, 34b93946c)
+  - I03-cluster-audit: DONE (W52.bench-index-cluster-audit, 9ed4247a2)
+  - I04-progress-view: DONE (W52.bench-index-progress-view, 6bd810b0e)
   - I05-table-prompt: DONE (W52.bench-index-table-prompt, 2026-12-22)
   - I06-tables-scaleup: DONE (W52.bench-index-tables-scaleup, this commit)
-  - I07-gap-fill: W52.bench-index-gap-fill (OPEN)
-  - I08-private-guard: W52.bench-index-private-val-guard (OPEN)
+  - I07-gap-fill: DONE (W52.bench-index-gap-fill, daefc8fea)
+  - I08-private-guard: DONE (W52.bench-index-private-val-guard, 2e2616b82)
   - I09-private-acquire: DONE (W52.bench-index-private-val-acquire, 2026-12-22)
   - I10-deg-prep: W52.bench-index-degradation-sheet-prep (OPEN)
   - I11-deg-fold: W52.bench-index-degradation-fold (OPEN)
@@ -76,6 +76,8 @@ Do **not** hardcode mutable manifest page/stratum counts here—quote live scrip
   `3. Tables & Ledgers` → `5. Pre-Modern Paleography` → `6. Underrepresented Languages & Scripts` → `2. Degraded & Microfilm Sources` → `4. Historical Handwriting & Cursive` → `1. Historical Print & Complex Layout`.  
   *(Owner, 2026-12-23 walkthrough: Category 5 goes before Category 6. `build_strata_index_meta.py` applies this order. `ai_index_targets.json` reports the live counts and the counterfactual under the former Category 6-first order. Category 6 was at its normal minimum of 12 when the order changed. Report any drop below that minimum.)*  
   *(2026-12-23: `N126` was withdrawn as Syriac New Testament scripture (Check 1). Category 5 fell from 14 to 13 capped clusters, still above the normal minimum of 12 and now 2 short of the 15-cluster target; Category 6 stayed at 12. Replacement need: one non-scriptural pre-modern source cluster of at least 10 pages, preferably Syriac or another script family with room under the 2-per-family cap.)*
+  *(2026-12-24, `W46.p28-index-meta-exposure-and-cat5`: `earliest_year_from_era()` ignores Hijri `AH` dates so 1970s Hausa offset lithographs `N120` and `N193` move from Cat 5 to Cat 6; `modality="print"` incunables such as `L123` are excluded from Cat 5 and routed to Cat 1. Live `ai_index_targets.json` capped 10+ page counts: Cat 1 = 26 [ready], Cat 2 = 0 [9 pending], Cat 3 = 0 [2 pending], Cat 4 = 14 [meets normal min], Cat 5 = 15 [ready], Cat 6 = 15 [ready]. Pre-freeze hygiene: `N158` carries `external-human-verified` in `gt_review.json` based on Zenodo 8288817 named transcriber/supervisors with no per-page review record—confirm at `W52.bench-index-freeze`; 6 strata lack committed `*-churro-audit.json` receipts on `main` (`L141`, `L142`, `N210`, `N213`, `N215`, `N227`)—run/commit receipts before freeze.)*
+- **Epigraphy clustering rule (2026-12-24):** For epigraphy/inscription corpora served via IIIF Image API URLs (e.g. I.Sicily `N125`, `N137`, `N215`), each distinct inscription/object identifier extracted ahead of `/{region}/{size}/{rotation}/{quality}.{format}` forms its own independent `source_cluster_id` rather than collapsing on `/default.jpg`.
 - **Clean typescript & plain modern print exclusion:** Clean post-1850 single-column mainstream Latin movable-type books **and** clean typescripts stay in the Historian Atlas and are excluded from `ArchiveOCR-Index v1.0`.
 - **Difficulty floors:** Within each category, require **at least 2 accessible** and **at least 3 challenging** independent source clusters, assigned by a human using a 1-page observable rubric *before* model scoring.
 

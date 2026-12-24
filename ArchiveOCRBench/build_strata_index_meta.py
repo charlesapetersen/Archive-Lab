@@ -282,9 +282,19 @@ def slugify(text: str, max_len: int = 40) -> str:
     return s
 
 
+_IIIF_IMAGE_RE = re.compile(
+    r"/([^/]+)/(?:full|square|\d+,\d*,\d*,\d*|pct:[^/]+)/[^/]+/[^/]+/[^/]+\.(?:jpg|jpeg|png|tif|tiff|webp)$",
+    re.IGNORECASE,
+)
+
+
 def url_cluster_key(url: str) -> str:
     parsed = urlparse(url)
-    tail = (parsed.path or "").strip("/").split("/")[-1]
+    path = (parsed.path or "").rstrip("/")
+    m = _IIIF_IMAGE_RE.search(path)
+    if m:
+        return slugify(m.group(1))
+    tail = path.strip("/").split("/")[-1]
     if not tail:
         tail = parsed.netloc or url
     return slugify(tail)
@@ -426,6 +436,93 @@ def primary_lang_script_family(fw_pairs: list[str], rows: list[dict[str, Any]]) 
     return f"{raw_lang}_{primary_script_family(fw_pairs, rows)}"
 
 
+_CHURRO_AUDIT_FILENAME_OVERRIDES = {
+    # bdrc-tibetan-uchen-churro-audit.json carries a stale internal "stratum": "N78"
+    # field; its manifest contamination record ties it to N85.
+    "bdrc-tibetan-uchen-churro-audit.json": "N85",
+}
+
+
+def _count_field(value: Any) -> int:
+    if isinstance(value, bool):
+        return 0
+    if isinstance(value, int):
+        return max(0, value)
+    if isinstance(value, list):
+        return len(value)
+    return 0
+
+
+def load_churro_audit_receipts(corpus_dir: Path | None = None) -> dict[str, dict[str, int]]:
+    """Load per-stratum *-churro-audit*.json receipts and normalize overlap counts."""
+    base = corpus_dir if corpus_dir is not None else MANIFEST_PATH.parent
+    receipts: dict[str, dict[str, int]] = {}
+    if not base.exists():
+        return receipts
+    for path in sorted(base.glob("*churro-audit*.json")):
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(doc, dict):
+            continue
+        sid = _CHURRO_AUDIT_FILENAME_OVERRIDES.get(path.name)
+        if not sid:
+            m = re.match(r"^([A-Za-z]\d+)-", path.name)
+            if m:
+                sid = m.group(1).upper()
+            elif isinstance(doc.get("stratum"), str) and doc["stratum"].strip():
+                sid = doc["stratum"].strip().upper()
+        if not sid:
+            continue
+        exact_hits = max(
+            _count_field(doc.get("image_byte_sha256_hits")),
+            _count_field(doc.get("exact_byte_matches")),
+            _count_field(doc.get("exact_image_matches")),
+            _count_field(doc.get("exact")),
+            _count_field(doc.get("churro_image_sha_matches")),
+            _count_field(doc.get("retained_image_sha256_hits_count")),
+        )
+        heldout_hits = _count_field(doc.get("heldout_matches"))
+        passage_hits = max(
+            _count_field(doc.get("passage_hit_count")),
+            _count_field(doc.get("passage_hits")),
+        )
+        prev = receipts.get(sid)
+        if prev is None:
+            receipts[sid] = {
+                "overlap": exact_hits + heldout_hits,
+                "exact_hits": exact_hits,
+                "heldout_matches": heldout_hits,
+                "passage_hits": passage_hits,
+            }
+        else:
+            prev["exact_hits"] = max(prev["exact_hits"], exact_hits)
+            prev["heldout_matches"] = max(prev["heldout_matches"], heldout_hits)
+            prev["passage_hits"] = max(prev["passage_hits"], passage_hits)
+            prev["overlap"] = prev["exact_hits"] + prev["heldout_matches"]
+    return receipts
+
+
+_NEGATION_PREFIX_RE = re.compile(
+    r"(?:\b(?:no|zero|none|not|without|distinct\s+from|disjoint\s+from|separate\s+from|unrelated\s+to)\b|\b0(?:/\d+)?\b)",
+    re.IGNORECASE,
+)
+
+
+def _clause_has_unnegated_term(clause: str, terms: tuple[str, ...]) -> bool:
+    for term in terms:
+        for match in re.finditer(re.escape(term), clause, re.IGNORECASE):
+            # Inspect the full preceding clause slice so comma-separated negations like
+            # "no manifest duplicate, intra-draw duplicate, image-SHA-256, passage or held-out perceptual match"
+            # are properly treated as negated.
+            prefix = clause[: match.start()]
+            if _NEGATION_PREFIX_RE.search(prefix):
+                continue
+            return True
+    return False
+
+
 def infer_exposure_status(
     stratum: str,
     rows: list[dict[str, Any]],
@@ -435,18 +532,31 @@ def infer_exposure_status(
     if isinstance(ch, int) and ch > 0:
         return "known_overlap"
     if isinstance(ch, dict):
-        overlap_n = int(ch.get("overlap") or ch.get("overlap_pages") or ch.get("matched_pages") or 0)
+        overlap_n = max(
+            _count_field(ch.get("overlap")),
+            _count_field(ch.get("overlap_pages")),
+            _count_field(ch.get("matched_pages")),
+            _count_field(ch.get("exact_hits")),
+            _count_field(ch.get("image_byte_sha256_hits")),
+            _count_field(ch.get("heldout_matches")),
+            _count_field(ch.get("passage_hits")),
+        )
         if overlap_n > 0:
             return "known_overlap"
     blob = " ".join(str(r.get("contamination") or "") for r in rows[:3]).lower()
-    if any(k in blob for k in (
+    clauses = [c.strip() for c in re.split(r"[.;\n]+", blob) if c.strip()]
+    known_terms = (
         "known overlap", "exact image match", "held-out overlap", "direct overlap", "training split",
         "uses a train split with no independent holdout",
-    )):
+        "churro-ds upstream", "upstream source of churro-ds", "appears in churro-ds",
+    )
+    suspected_terms = ("suspected overlap", "possible overlap", "near-duplicate", "perceptual match")
+    related_terms = ("related edition", "same archive", "other volumes", "sibling volume", "companion volume")
+    if any(_clause_has_unnegated_term(c, known_terms) for c in clauses):
         return "known_overlap"
-    if any(k in blob for k in ("suspected overlap", "possible overlap", "near-duplicate", "perceptual match")):
+    if any(_clause_has_unnegated_term(c, suspected_terms) for c in clauses):
         return "suspected"
-    if any(k in blob for k in ("related edition", "same archive", "other volumes", "sibling volume", "companion volume")):
+    if any(_clause_has_unnegated_term(c, related_terms) for c in clauses):
         return "related_edition"
     return "none_known"
 
@@ -454,12 +564,14 @@ def infer_exposure_status(
 def earliest_year_from_era(era_text: str) -> int | None:
     if not era_text:
         return None
-    if re.search(r"\b(bce|b\.c\.)\b", era_text.lower()):
+    # Strip Hijri (AH / A.H.) years so e.g. "(1393 AH / 1973 CE)" yields 1973, not 1393.
+    cleaned = re.sub(r"\b\d{3,4}\s*a\.?h\.?\b|\ba\.?h\.?\s*\d{3,4}\b", " ", era_text, flags=re.IGNORECASE)
+    if re.search(r"\b(bce|b\.c\.)\b", cleaned.lower()):
         return -100
-    years = [int(m) for m in re.findall(r"\b(\d{3,4})\b", era_text)]
+    years = [int(m) for m in re.findall(r"\b(\d{3,4})\b", cleaned)]
     if years:
         return min(years)
-    centuries = [int(m) for m in re.findall(r"\b(\d{1,2})(?:st|nd|rd|th)[- ]century\b", era_text.lower())]
+    centuries = [int(m) for m in re.findall(r"\b(\d{1,2})(?:st|nd|rd|th)[- ]century\b", cleaned.lower())]
     if centuries:
         return (min(centuries) - 1) * 100
     return None
@@ -552,11 +664,14 @@ def classify_category_and_eligibility(
             unmapped,
         )
 
+    row_modality = str(rows[0].get("modality") or "").strip().lower()
+    is_print = (row_modality == "print") or (medium == "print" and row_modality != "handwriting")
     is_premodern_bucket = era_bucket in ("pre0", "0_1000", "1000_1500")
     is_premodern_text = (earliest is not None and earliest < 1500) or any(
         w in kind_blob for w in ("medieval", "papyr", "ostracon", "codex", "charter", "parchment", "14th-century")
     )
-    is_premodern = is_premodern_bucket or (medium == "handwriting" and is_premodern_text)
+    # Per plan §3.1, print incunables (modality="print", e.g. L123) stay in Category 1, not Cat 5 paleography.
+    is_premodern = (not is_print) and (is_premodern_bucket or (medium == "handwriting" and is_premodern_text))
 
     if is_premodern and (cat5_before_cat6 or not has_below_100m):
         return (
@@ -733,7 +848,18 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
     }
 
     we_items = {item["id"]: item for item in panel_data["public"]["world_era"]["items"]}
-    churro_by_stratum = panel_data["public"].get("churro_overlap", {}).get("by_stratum", {}) or {}
+    churro_by_stratum = dict(panel_data["public"].get("churro_overlap", {}).get("by_stratum", {}) or {})
+    for sid, rec in load_churro_audit_receipts().items():
+        if sid not in churro_by_stratum:
+            churro_by_stratum[sid] = rec
+        elif isinstance(churro_by_stratum[sid], int):
+            if rec["overlap"] > churro_by_stratum[sid]:
+                churro_by_stratum[sid] = rec
+        elif isinstance(churro_by_stratum[sid], dict):
+            merged = dict(churro_by_stratum[sid])
+            for k, v in rec.items():
+                merged[k] = max(_count_field(merged.get(k)), v)
+            churro_by_stratum[sid] = merged
 
     by_stratum: dict[str, list[dict[str, Any]]] = defaultdict(list)
     with MANIFEST_PATH.open(encoding="utf-8") as f:

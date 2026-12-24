@@ -41,7 +41,10 @@ from build_strata_index_meta import (
     build_all,
     classify_category_and_eligibility,
     gt_tier_from_origin,
+    earliest_year_from_era,
     infer_exposure_status,
+    load_churro_audit_receipts,
+    url_cluster_key,
 )
 
 REQUIRED_CLUSTER_FIELDS = (
@@ -269,6 +272,95 @@ class StrataIndexMetaTests(unittest.TestCase):
             alternative[cat5][raw_count] + alternative[cat6][raw_count],
             active[cat5][raw_count] + active[cat6][raw_count],
         )
+
+
+    def test_p28_hijri_incunable_exposure_and_iiif_clustering(self):
+        # 1. Hijri AH dates must not masquerade as CE pre-modern years.
+        self.assertEqual(
+            earliest_year_from_era("Late 20th-century West African offset lithograph (1393 AH / 1973 CE)"),
+            1973,
+        )
+        self.assertEqual(
+            earliest_year_from_era("Late 20th-century West African offset lithograph (1398 AH / 1978 CE)"),
+            1978,
+        )
+        self.assertEqual(earliest_year_from_era("AH 1393 / 1973 CE"), 1973)
+
+        # Print incunables (modality="print") are excluded from Category 5 paleography.
+        cat, _elig, _fw, _below, _unm = classify_category_and_eligibility(
+            "L123",
+            "Tier 1",
+            "print",
+            "1000_1500",
+            [{"language": "Latin", "script": "Latn", "modality": "print", "era": "Early Modern", "kind": "Gothic-type Latin incunables"}],
+            {"lat_Latn": {"below_100m": False}},
+        )
+        self.assertEqual(cat, "1_historical_print_complex_layout")
+
+        # 2. Negation-aware exposure matching + receipt dicts.
+        self.assertEqual(
+            infer_exposure_status(
+                "N85",
+                [{"contamination": "Dedicated test benchmark, distinct from the BDRC/ALL-BDRC-alignments training split."}],
+                {},
+            ),
+            "none_known",
+        )
+        self.assertEqual(
+            infer_exposure_status(
+                "N137",
+                [{"contamination": "CHURRO-DS cbeaba69 audit run at freeze: no manifest duplicate, intra-draw duplicate, image-SHA-256, passage or held-out perceptual match."}],
+                {},
+            ),
+            "none_known",
+        )
+        self.assertEqual(
+            infer_exposure_status(
+                "L144",
+                [{"contamination": "clean note"}],
+                {"L144": {"exact_hits": 9, "heldout_matches": 0, "passage_hits": 0, "overlap": 9}},
+            ),
+            "known_overlap",
+        )
+        self.assertEqual(
+            infer_exposure_status(
+                "E19",
+                [{"contamination": "clean note"}],
+                {"E19": {"exact_hits": 0, "heldout_matches": 0, "passage_hits": 2, "overlap": 0}},
+            ),
+            "known_overlap",
+        )
+        receipts = load_churro_audit_receipts()
+        for hit_sid in ("L123", "L144", "E19", "E21", "N55", "N73", "N78"):
+            self.assertIn(hit_sid, receipts)
+            self.assertGreater(
+                receipts[hit_sid]["exact_hits"] + receipts[hit_sid]["heldout_matches"] + receipts[hit_sid]["passage_hits"],
+                0,
+                f"expected non-zero CHURRO audit receipt for {hit_sid}",
+            )
+        for clean_sid in ("N85", "N216", "N218"):
+            self.assertIn(clean_sid, receipts)
+            self.assertEqual(
+                receipts[clean_sid]["exact_hits"] + receipts[clean_sid]["heldout_matches"] + receipts[clean_sid]["passage_hits"],
+                0,
+            )
+
+        # 3. IIIF Image API URLs cluster by identifier, not trailing /default.jpg.
+        k1 = url_cluster_key("https://cantaloupe.classics.ox.ac.uk/iiif/3/ISicily!ISic000054_tiled.tif/full/2000,/0/default.jpg")
+        k2 = url_cluster_key("https://cantaloupe.classics.ox.ac.uk/iiif/3/ISicily!ISic000092_tiled.tif/full/2000,/0/default.jpg")
+        self.assertNotEqual(k1, k2)
+        self.assertIn("isic000054", k1)
+        self.assertIn("isic000092", k2)
+        self.assertNotEqual(k1, "default-jpg")
+
+        # Spot-check live generated strata_index_meta.json invariants.
+        clusters = self.meta["clusters"]
+        self.assertEqual(clusters["N120:ajami-htr-bakandamiya"]["category"], "6_underrepresented_languages_scripts")
+        self.assertEqual(clusters["N193:ajami-htr-waqar-sanin-halin-mata"]["category"], "6_underrepresented_languages_scripts")
+        self.assertEqual(clusters["L123:blb-reichenau-incunables"]["category"], "1_historical_print_complex_layout")
+        for sid, expected_min in (("N125", 20), ("N137", 14), ("N215", 15)):
+            n_clusters = sum(1 for c in clusters.values() if c["stratum"] == sid)
+            self.assertGreaterEqual(n_clusters, expected_min, f"{sid} IIIF clustering collapsed")
 
 
 if __name__ == "__main__":
