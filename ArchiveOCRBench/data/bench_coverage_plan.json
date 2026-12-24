@@ -4900,7 +4900,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "PERO-OCR / Kramerius / Zenodo Czech HTR",
-            "notes": "Modern Czech handwriting with full diacritics."
+            "notes": "Modern Czech handwriting with full diacritics.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "HaCzech, PERO Handwriting Adaptation (Zenodo 15309315) and CzechHWR: line crops or unreleased; Zenodo Czech handwriting deposits found are medieval Bible sets; Zenodo 11673242 is a model without ground truth; Czech Wikisource search showed no handwritten scan index; Europeana Transcribathon lists Czech items but no reviewed cursive diary/letter set of 10+ pages was confirmed (status filters need a browser)",
+                "reopen": "On europeana.transcribathon.eu filter Czech + Completed and find handwritten diaries or letters with 10+ pages of manual (not HTR) reviewed text; or a named-editor edition pairing Czech 1840-1965 cursive facsimiles with transcription"
+              }
+            ]
           }
         ],
         "headroom_note": "Typescript (L38) covered; add 19c–20c print or handwriting."
