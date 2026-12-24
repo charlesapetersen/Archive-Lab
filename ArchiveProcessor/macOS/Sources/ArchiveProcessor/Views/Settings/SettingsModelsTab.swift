@@ -147,6 +147,7 @@ struct IndividualModelDownloads: View {
         case .churro3B, .ememIndic: nil
         default: SettingsRouteTable.bundled?.stage("reading")?.route(model.benchmarkRouteID)?.strict("overall")
         }
+        let quality = Self.qualityMetric(for: model, score: score)
         return HStack(spacing: 16) {
             readerMetric("Download", systemImage: "arrow.down.circle",
                          value: "\(model.model.downloadGB.formatted(.number.precision(.fractionLength(0...1)))) GB")
@@ -158,15 +159,22 @@ struct IndividualModelDownloads: View {
             }
             readerMetric("Speed", systemImage: "speedometer", value: "\(Int(model.pick.secondsPerPage.rounded())) s/page")
                 .accessibilityIdentifier("ap.managedOCR.metric.speed")
-            readerMetric("Quality", systemImage: "text.badge.checkmark",
-                         value: score.map { "\(Int($0.rounded()))/100" } ?? (model == .churro3B ? "Historical" : "Unavailable"))
-                .help(model == .churro3B
-                      ? "Historical specialist trained on CHURRO-DS; scores on overlapping sources are disclosed separately."
-                      : "Overall text match on test pages. Failed pages score zero.")
+            readerMetric("Quality", systemImage: "text.badge.checkmark", value: quality.value)
+                .help(quality.help)
                 .accessibilityIdentifier("ap.managedOCR.metric.quality")
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("ap.managedOCR.metrics.\(model.shortID)")
+    }
+
+    static func qualityMetric(for model: ManagedOCRModel, score: Double?) -> (value: String, help: String) {
+        if let score {
+            return ("\(Int(score.rounded()))/100", "Overall text match on test pages. Failed pages score zero.")
+        }
+        if model == .churro3B {
+            return ("Historical", "Historical specialist trained on CHURRO-DS; scores on overlapping sources are disclosed separately.")
+        }
+        return ("Not measured", "Not measured on the general test set.")
     }
 
     private func readerMetric(_ name: String, systemImage: String, value: String) -> some View {

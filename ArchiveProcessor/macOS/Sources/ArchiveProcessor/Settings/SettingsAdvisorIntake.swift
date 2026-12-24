@@ -155,13 +155,16 @@ struct InDomainCandidate: Decodable, Sendable, Identifiable {
             : "Licence: \(licence)."
     }
 
-    func availabilityNote(managedRepositories: Set<String>, offeredRepositories: Set<String>) -> String {
+    func availabilityNote(managedRepositories: Set<String>, offeredRepositories: Set<String>,
+                          offersStep4Download: Bool = false) -> String {
         let repository = String(url.path.dropFirst())
         guard url.host == "huggingface.co", managedRepositories.contains(repository) else {
             return "Download and run separately."
         }
         if offeredRepositories.contains(repository) {
-            return "Download in Step 4 (Model setup) or Settings › Models."
+            return offersStep4Download
+                ? "Download in Step 4 (Model setup) or Settings › Models."
+                : "Download in Settings › Models."
         }
         return "Unavailable on this Mac."
     }
@@ -201,6 +204,7 @@ struct InDomainCandidateNotes: View {
     let candidates: [InDomainCandidate]
     let managedRepositories: Set<String>
     let offeredRepositories: Set<String>
+    var offersStep4Download = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -214,7 +218,8 @@ struct InDomainCandidateNotes: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("ap.advisor.similarMaterial." + candidate.id + ".evidence")
                     Text(candidate.availabilityNote(managedRepositories: managedRepositories,
-                                                    offeredRepositories: offeredRepositories))
+                                                    offeredRepositories: offeredRepositories,
+                                                    offersStep4Download: offersStep4Download))
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("ap.advisor.similarMaterial." + candidate.id + ".availability")
                 }

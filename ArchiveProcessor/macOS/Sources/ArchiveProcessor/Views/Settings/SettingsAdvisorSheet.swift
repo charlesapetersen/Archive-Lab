@@ -253,7 +253,7 @@ struct SettingsAdvisorSheet: View {
                                 .accessibilityIdentifier(wizard.step == .review ? "ap.advisor.summary" : "ap.advisor.question")
                             switch wizard.step {
                             case .writing:
-                                writingStep
+                                writingStep(mode: reader.choice ?? recommendations.mode)
                             case .material:
                                 pageField
                                 kindsRow
@@ -586,7 +586,8 @@ struct SettingsAdvisorSheet: View {
         .padding(16)
     }
 
-    @ViewBuilder private var writingStep: some View {
+    @ViewBuilder private func writingStep(mode: QuickStartChoice?) -> some View {
+        let offersStep4Download = mode == .fastFree || mode == .higherAccuracyMac
         Text("Dates, languages and scripts help us compare your pages with similar examples. Skip anything you’re unsure of.")
         periodAndLanguages
         writingRows
@@ -602,7 +603,8 @@ struct SettingsAdvisorSheet: View {
             SheetDisclosure("Trained on similar material: worth trying", identifier: "ap.advisor.similarMaterial") {
                 InDomainCandidateNotes(candidates: similarMaterialReaders,
                                        managedRepositories: Set(ManagedOCRModel.allCases.map(\.rawValue)),
-                                       offeredRepositories: Set(ManagedOCRModel.offered().map(\.rawValue)))
+                                       offeredRepositories: Set(ManagedOCRModel.offered().map(\.rawValue)),
+                                       offersStep4Download: offersStep4Download)
             }
         }
     }

@@ -1479,6 +1479,10 @@ final class ProcessorUITests: XCTestCase {
         scrollUntilHittable(vision, in: app.sheets.firstMatch)
         vision.click()
         element("ap.advisor.next").click()
+        let specialists = element("ap.models.specialists")
+        XCTAssertTrue(specialists.waitForExistence(timeout: 5))
+        XCTAssertFalse(element("ap.models.\(id)").exists)
+        specialists.click()
         let compact = element("ap.models.\(id)")
         XCTAssertTrue(compact.waitForExistence(timeout: 5))
         XCTAssertEqual(checkboxValue(compact), 0)
@@ -1518,6 +1522,10 @@ final class ProcessorUITests: XCTestCase {
         scrollUntilHittable(vision, in: app.sheets.firstMatch)
         vision.click()
         element("ap.advisor.next").click()
+        let specialists = element("ap.models.specialists")
+        XCTAssertTrue(specialists.waitForExistence(timeout: 5))
+        XCTAssertFalse(element("ap.models.historicalOCR").exists)
+        specialists.click()
         let historical = element("ap.models.historicalOCR")
         XCTAssertTrue(historical.waitForExistence(timeout: 5))
         XCTAssertEqual(checkboxValue(historical), 0)
@@ -2248,6 +2256,92 @@ final class ProcessorUITests: XCTestCase {
         checkSimilarMaterialReaders(memoryArgument: "-APUITest8GBMac",
                                     churroGuidance: "Unavailable on this Mac.",
                                     screenshot: "setup-writing-similar-material-8gb")
+    }
+
+    func testS423ManualSpecialistsDisclosureEmemQualityAndStep4Guidance() {
+        continueAfterFailure = true
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestManagedOCR",
+                         "-APUITestStandInKey", "Gemini"])
+        let sheet = app.sheets.firstMatch
+        let scroll = sheet.scrollViews.firstMatch
+
+        // 1. Step 1 with Kurrent handwriting after choosing API keys, then Step 4.
+        chooseSetupLanguage("German", code: "de")
+        chooseSetupScript("Kurrent", id: "kurrent")
+        app.showSetupRecommendations()
+        let apiChoice = element("ap.quickStart.choice.cloudAPI")
+        XCTAssertTrue(apiChoice.waitForExistence(timeout: 8))
+        revealWizardControl(apiChoice, in: scroll)
+        apiChoice.click()
+        // Go back to Step 1 (review -> limits -> material -> writing).
+        for _ in 0..<3 {
+            element("ap.advisor.back").click()
+        }
+        let similarDisclosure = element("ap.advisor.similarMaterial")
+        XCTAssertTrue(similarDisclosure.waitForExistence(timeout: 5))
+        revealWizardControl(similarDisclosure, in: scroll)
+        similarDisclosure.click()
+        let availability = element("ap.advisor.similarMaterial.churro-german-hands.availability")
+        XCTAssertTrue(availability.waitForExistence(timeout: 5))
+        revealWizardControl(availability, in: scroll)
+        attachScreenshot("s423-step1-api-similar")
+        XCTAssertEqual(renderedText(of: availability), "Download in Settings › Models.")
+
+        // Advance to Step 4 with API keys selected — offers no CHURRO download.
+        app.showSetupRecommendations()
+        XCTAssertTrue(apiChoice.waitForExistence(timeout: 5))
+        element("ap.advisor.next").click()
+        let addKey = element("ap.quickStart.addKey")
+        XCTAssertTrue(addKey.waitForExistence(timeout: 5))
+        attachScreenshot("s423-step4-api")
+        XCTAssertFalse(element("ap.models.historicalOCR").exists)
+        XCTAssertFalse(element("ap.models.specialists").exists)
+
+        // 2. Step 4 Fast/Free (Apple Vision) on 18 GB profile with nothing installed.
+        element("ap.advisor.back").click()
+        let vision = element("ap.quickStart.choice.fastFree")
+        XCTAssertTrue(vision.waitForExistence(timeout: 5))
+        revealWizardControl(vision, in: scroll)
+        vision.click()
+        element("ap.advisor.next").click()
+        XCTAssertTrue(sheet.staticTexts["The built-in reader is ready to use."].waitForExistence(timeout: 5))
+        attachScreenshot("s423-wizard-fastfree")
+        XCTAssertFalse(element("ap.models.compactOCR").exists, "manual specialists should start collapsed on Fast/Free step")
+        XCTAssertFalse(element("ap.models.historicalOCR").exists, "manual specialists should start collapsed on Fast/Free step")
+        XCTAssertFalse(element("ap.models.indicOCR").exists, "manual specialists should start collapsed on Fast/Free step")
+        let wizardDisclosure = element("ap.models.specialists")
+        XCTAssertTrue(wizardDisclosure.exists, "collapsed specialist disclosure should exist on Fast/Free step")
+
+        // 3. Settings › Models on 18 GB profile with nothing installed.
+        element("ap.advisor.cancel").click()
+        openSettings("Models")
+        XCTAssertTrue(element("ap.models.budget").waitForExistence(timeout: 5))
+        attachScreenshot("s423-settings-models")
+        XCTAssertFalse(element("ap.models.compactOCR").exists, "manual specialists should start collapsed in Settings › Models")
+        XCTAssertFalse(element("ap.models.historicalOCR").exists, "manual specialists should start collapsed in Settings › Models")
+        XCTAssertFalse(element("ap.models.indicOCR").exists, "manual specialists should start collapsed in Settings › Models")
+        let settingsDisclosure = element("ap.models.specialists")
+        XCTAssertTrue(settingsDisclosure.exists, "collapsed specialist disclosure should exist in Settings › Models")
+        settingsDisclosure.click()
+        let compact = element("ap.models.compactOCR")
+        XCTAssertTrue(compact.waitForExistence(timeout: 5))
+        XCTAssertEqual(compact.label, "Compact reader for individual pages")
+        XCTAssertEqual(element("ap.models.historicalOCR").label, "Historical print & manuscripts (non-commercial)")
+        XCTAssertEqual(element("ap.models.indicOCR").label, "Kannada and Gurmukhi print")
+        XCTAssertTrue(element("ap.models.compactOCR.help").exists)
+        XCTAssertTrue(element("ap.models.historicalOCR.help").exists)
+        XCTAssertTrue(element("ap.models.indicOCR.help").exists)
+        scrollUntilHittable(element("ap.models.indicOCR"), in: app.settingsWindow)
+        attachScreenshot("s423-settings-models-expanded")
+
+        // 4. Settings › Models › Advanced with emem Indic offered.
+        app.showIndividualModels()
+        let ememMetrics = app.settingsWindow.descendants(matching: .any)["ap.managedOCR.metrics.emem-indic"].firstMatch
+        XCTAssertTrue(ememMetrics.waitForExistence(timeout: 5))
+        scrollUntilHittable(ememMetrics, in: app.settingsWindow)
+        attachScreenshot("s423-settings-advanced-emem")
+        let ememQuality = ememMetrics.descendants(matching: .any)["ap.managedOCR.metric.quality"].firstMatch
+        XCTAssertEqual(ememQuality.label, "Quality, Not measured")
     }
 
     func testSimilarMaterialUsesStatedMediumAndQualifiesIndicEvidence() {

@@ -96,15 +96,20 @@ final class SettingsAdvisorIntakeTests: XCTestCase {
         let managed: Set<String> = ["stanford-oval/churro-3B"]
         let churro = try XCTUnwrap(Self.similar.first { $0.id == "churro-german-hands" })
         let kraken = try XCTUnwrap(Self.similar.first { $0.id == "mannheim-german-hands" })
-        XCTAssertEqual(churro.availabilityNote(managedRepositories: managed, offeredRepositories: managed),
+        XCTAssertEqual(churro.availabilityNote(managedRepositories: managed, offeredRepositories: managed,
+                                               offersStep4Download: true),
                        "Download in Step 4 (Model setup) or Settings › Models.")
+        XCTAssertEqual(churro.availabilityNote(managedRepositories: managed, offeredRepositories: managed,
+                                               offersStep4Download: false),
+                       "Download in Settings › Models.")
         XCTAssertEqual(churro.availabilityNote(managedRepositories: managed, offeredRepositories: []),
                        "Unavailable on this Mac.")
-        XCTAssertEqual(kraken.availabilityNote(managedRepositories: managed, offeredRepositories: managed),
+        XCTAssertEqual(kraken.availabilityNote(managedRepositories: managed, offeredRepositories: managed,
+                                               offersStep4Download: true),
                        "Download and run separately.")
 
         let notes = InDomainCandidateNotes(candidates: [kraken, churro], managedRepositories: managed,
-                                           offeredRepositories: managed)
+                                           offeredRepositories: managed, offersStep4Download: false)
         let image = try XCTUnwrap(ImageRenderer(content: notes.frame(width: 560)).cgImage)
         XCTAssertEqual(image.width, 560)
         XCTAssertGreaterThan(image.height, 100)

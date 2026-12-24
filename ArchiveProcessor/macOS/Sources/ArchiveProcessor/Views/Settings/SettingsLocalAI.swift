@@ -44,6 +44,7 @@ struct LocalAIPlanner: View {
     @State private var confirmation: LocalAIDownload?
     @State private var ncConfirmation: LocalAIDownload?
     @State private var problem: String?
+    @State private var showSpecialists = false
 
     private var enabled: Set<Feature> {
         compactOnly ? specialists : LocalAIInventory.enabled(omissions: omissions).union(specialists)
@@ -68,12 +69,15 @@ struct LocalAIPlanner: View {
         let plan = inventory.plan(budgetGB: budget, enabled: enabled)
         Group {
             if compactOnly && specialists.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    ForEach(Feature.allCases, id: \.self) { feature in
-                        if feature.manualModel != nil && show(feature, in: inventory) {
-                            Toggle(description(feature, plan, inventory).0, isOn: binding(feature))
-                                .toggleStyle(.checkbox)
-                                .accessibilityIdentifier("ap.models.\(feature.rawValue)")
+                let visible = visibleSpecialists(in: inventory)
+                if !visible.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        FormDisclosure(title: "Specialist readers for particular material",
+                                       identifier: "ap.models.specialists",
+                                       isExpanded: $showSpecialists) {
+                            ForEach(visible, id: \.self) { feature in
+                                capability(feature, plan, inventory)
+                            }
                         }
                     }
                 }
@@ -83,7 +87,10 @@ struct LocalAIPlanner: View {
                 Form { sections(plan, inventory) }.formStyle(.grouped)
             }
         }
-        .onAppear { if inWizard { storage.refresh() } }
+        .onAppear {
+            if inWizard { storage.refresh() }
+            if !specialists.isEmpty { showSpecialists = true }
+        }
         .confirmationDialog("Download the selected models?", isPresented: Binding(
             get: { confirmation != nil }, set: { if !$0 { confirmation = nil } }),
             titleVisibility: .visible, presenting: confirmation) { approved in
@@ -127,9 +134,19 @@ struct LocalAIPlanner: View {
             }
             if inWizard { folderSection(inventory) }
             Section("Include in this download") {
-                ForEach(Feature.allCases, id: \.self) { feature in
+                ForEach(Feature.allCases.filter { $0.manualModel == nil }, id: \.self) { feature in
                     if show(feature, in: inventory) {
                         capability(feature, plan, inventory)
+                    }
+                }
+                let visible = visibleSpecialists(in: inventory)
+                if !visible.isEmpty {
+                    FormDisclosure(title: "Specialist readers for particular material",
+                                   identifier: "ap.models.specialists",
+                                   isExpanded: $showSpecialists) {
+                        ForEach(visible, id: \.self) { feature in
+                            capability(feature, plan, inventory)
+                        }
                     }
                 }
                 Text(inWizard
@@ -202,6 +219,10 @@ struct LocalAIPlanner: View {
         }
     }
 
+    private func visibleSpecialists(in inventory: LocalAIInventory) -> [Feature] {
+        Feature.allCases.filter { $0.manualModel != nil && show($0, in: inventory) }
+    }
+
     private func show(_ feature: Feature, in inventory: LocalAIInventory) -> Bool {
         if let model = feature.manualModel { return inventory.sizes[model] != nil }
         return !compactOnly && (feature != .alternatives || enabled.contains(.reading))
@@ -212,11 +233,28 @@ struct LocalAIPlanner: View {
         return HStack {
             Toggle(name, isOn: binding(feature)).toggleStyle(.checkbox)
                 .accessibilityIdentifier("ap.models.\(feature.rawValue)")
+            if let help = Self.specialistHelp(feature) {
+                HelpButton(text: help)
+                    .accessibilityIdentifier("ap.models.\(feature.rawValue).help")
+            }
             Spacer()
             if enabled.contains(feature), storage.issue == nil {
                 Text(status).font(.caption).foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+        }
+    }
+
+    static func specialistHelp(_ feature: Feature) -> String? {
+        switch feature {
+        case .compactOCR:
+            return "MiniCPM-OCR 1.0 (\(ManagedOCRModel.miniCPMOCR.rawValue)) — compact local reader for individual pages in Retry OCR or Improve OCR."
+        case .historicalOCR:
+            return "CHURRO-3B (\(ManagedOCRModel.churro3B.rawValue)) — historical print and manuscript specialist (non-commercial / research use only). Choose it in Retry OCR or Improve OCR."
+        case .indicOCR:
+            return "emem Indic OCR (\(ManagedOCRModel.ememIndic.rawValue)) — specialist for Kannada and Gurmukhi print. Choose it in Retry OCR or Improve OCR."
+        default:
+            return nil
         }
     }
 
@@ -248,9 +286,9 @@ struct LocalAIPlanner: View {
             return ("Dates & item details", hint)
         case .labels: return ("Box & folder labels", status(.gemma))
         case .alternatives: return ("Additional readers", "Read handwriting or try another reader on a photo")
-        case .compactOCR: return ("MiniCPM-OCR for individual pages", status(.miniCPM))
-        case .historicalOCR: return ("CHURRO-3B for historical documents (non-commercial)", status(.churro))
-        case .indicOCR: return ("emem Indic OCR for Kannada and Gurmukhi print", status(.ememIndic))
+        case .compactOCR: return ("Compact reader for individual pages", status(.miniCPM))
+        case .historicalOCR: return ("Historical print & manuscripts (non-commercial)", status(.churro))
+        case .indicOCR: return ("Kannada and Gurmukhi print", status(.ememIndic))
         }
     }
 
