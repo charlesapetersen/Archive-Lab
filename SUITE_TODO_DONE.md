@@ -26186,3 +26186,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.colab-dec27-archive-close -->
 - 2026-12-24 · W52.bench-expand-acquire-4 (standing slice) · §bench · No freeze for `uk-hw-19c-cursive` (19th-century Ukrainian cursive): no page-aligned human transcription found; one try recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-4-uk-hw-19c-cursive.md).
   <!-- /W52.bench-expand-acquire-4-20261224-uk-hw-19c-cursive -->
+- 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · §bench · No freeze for `uk-hw-cossack-skoropys`; one try and two dead ends recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-uk-hw-skoropys.md).
+  <!-- /W52.bench-expand-acquire-1-20261224-uk-hw-skoropys -->
