@@ -66054,6 +66054,40 @@
    },
    {
     "stratum": "L79",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.9697127775946297,
+    "nes_answered": 0.9697127775946297,
+    "median_nes": 0.9778921005855303,
+    "word_f1": 0.9664014550481059,
+    "chrf": 0.9592720593771219,
+    "cer": 0.030424992471164206,
+    "nes_ci95": [
+     0.9604789055671155,
+     0.9782021685239499
+    ],
+    "word_f1_ci95": [
+     0.958316753604222,
+     0.9742150188688373
+    ],
+    "chrf_ci95": [
+     0.9523019197678537,
+     0.9660703473244127
+    ],
+    "chars_read": 33553,
+    "truth_chars": 33505,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 20,
+    "status_counts": {
+     "ok": 20
+    },
+    "report": "bench-corpus/ext-l79-helium-20261223.md"
+   },
+   {
+    "stratum": "L79",
     "reader": "LightOnOCR-3 (Sherlock L40S)",
     "setting": "Whole page, greedy (8,192 tok cap)",
     "pages": 20,
@@ -67124,6 +67158,40 @@
    },
    {
     "stratum": "L90",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.8465115711600177,
+    "nes_answered": 0.8465115711600177,
+    "median_nes": 0.8481885474258652,
+    "word_f1": 0.601686952491661,
+    "chrf": 0.6015975108666294,
+    "cer": 0.15350833409471965,
+    "nes_ci95": [
+     0.8406837584741506,
+     0.8524758157854619
+    ],
+    "word_f1_ci95": [
+     0.5877625763209782,
+     0.6145734152064626
+    ],
+    "chrf_ci95": [
+     0.5909322211475806,
+     0.6122236629859126
+    ],
+    "chars_read": 43748,
+    "truth_chars": 44625,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 20,
+    "status_counts": {
+     "ok": 20
+    },
+    "report": "bench-corpus/ext-l90-helium-20261223.md"
+   },
+   {
+    "stratum": "L90",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 20,
@@ -67170,6 +67238,40 @@
      0.8192584943110521,
      0.862483111695572
     ]
+   },
+   {
+    "stratum": "L91",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 45,
+    "with_text": 45,
+    "nes": 0.9825602154565444,
+    "nes_answered": 0.9825602154565444,
+    "median_nes": 0.998567335243553,
+    "word_f1": 0.9531675513549279,
+    "chrf": 0.961859080311649,
+    "cer": 0.017475090519403515,
+    "nes_ci95": [
+     0.9676798537485349,
+     0.9925194895962758
+    ],
+    "word_f1_ci95": [
+     0.9310406943162929,
+     0.9731734834116671
+    ],
+    "chrf_ci95": [
+     0.9431232667573468,
+     0.977999412158557
+    ],
+    "chars_read": 34751,
+    "truth_chars": 34928,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 45,
+    "status_counts": {
+     "ok": 45
+    },
+    "report": "bench-corpus/ext-l91-helium-20261223.md"
    },
    {
     "stratum": "L91",
@@ -67222,6 +67324,40 @@
    },
    {
     "stratum": "L92",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.9481102934369365,
+    "nes_answered": 0.9481102934369365,
+    "median_nes": 0.9558083796899042,
+    "word_f1": 0.9062000872091721,
+    "chrf": 0.8468821473415261,
+    "cer": 0.05199731305461391,
+    "nes_ci95": [
+     0.9391357440841998,
+     0.9561273285056041
+    ],
+    "word_f1_ci95": [
+     0.8936202364613482,
+     0.9178750408871875
+    ],
+    "chrf_ci95": [
+     0.8177857316986207,
+     0.872376339479131
+    ],
+    "chars_read": 20544,
+    "truth_chars": 20680,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 20,
+    "status_counts": {
+     "ok": 20
+    },
+    "report": "bench-corpus/ext-l92-helium-20261223.md"
+   },
+   {
+    "stratum": "L92",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 20,
@@ -67268,6 +67404,40 @@
      0.4132534007383647,
      0.518730312289128
     ]
+   },
+   {
+    "stratum": "L93",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.8631536597805785,
+    "nes_answered": 0.8631536597805785,
+    "median_nes": 0.881203522110966,
+    "word_f1": 0.9301569397061484,
+    "chrf": 0.8861193338927702,
+    "cer": 0.13765800920011842,
+    "nes_ci95": [
+     0.8173432781386469,
+     0.904893650778516
+    ],
+    "word_f1_ci95": [
+     0.8947228778821044,
+     0.9579228746243934
+    ],
+    "chrf_ci95": [
+     0.8428498234269696,
+     0.9201752776146861
+    ],
+    "chars_read": 9385,
+    "truth_chars": 9065,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 20,
+    "status_counts": {
+     "ok": 20
+    },
+    "report": "bench-corpus/ext-l93-helium-20261223.md"
    },
    {
     "stratum": "L93",
@@ -67320,6 +67490,40 @@
    },
    {
     "stratum": "L94",
+    "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.679161722192015,
+    "nes_answered": 0.679161722192015,
+    "median_nes": 0.6579860995143848,
+    "word_f1": 0.9924902370558669,
+    "chrf": 0.6413534682098104,
+    "cer": 0.3208415400781988,
+    "nes_ci95": [
+     0.6569770762441803,
+     0.7151847371771505
+    ],
+    "word_f1_ci95": [
+     0.9877317637875279,
+     0.9965886468666277
+    ],
+    "chrf_ci95": [
+     0.6181726241550195,
+     0.6777853406046758
+    ],
+    "chars_read": 11525,
+    "truth_chars": 17963,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 20,
+    "status_counts": {
+     "ok": 20
+    },
+    "report": "bench-corpus/ext-l94-hydrogen-20261223.md"
+   },
+   {
+    "stratum": "L94",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 20,
@@ -67366,6 +67570,40 @@
      0.26119374898806774,
      0.4117956409084078
     ]
+   },
+   {
+    "stratum": "L95",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.9308216582363213,
+    "nes_answered": 0.9308216582363213,
+    "median_nes": 0.939524550895142,
+    "word_f1": 0.9215163304232957,
+    "chrf": 0.9313282477005533,
+    "cer": 0.07299093719091024,
+    "nes_ci95": [
+     0.9076429325489825,
+     0.9515963474217631
+    ],
+    "word_f1_ci95": [
+     0.9026609188910965,
+     0.9384928022539811
+    ],
+    "chrf_ci95": [
+     0.9140138374085126,
+     0.9462780844154277
+    ],
+    "chars_read": 12142,
+    "truth_chars": 11746,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 20,
+    "status_counts": {
+     "ok": 20
+    },
+    "report": "bench-corpus/ext-l95-helium-20261223.md"
    },
    {
     "stratum": "L95",
@@ -67418,6 +67656,40 @@
    },
    {
     "stratum": "L96",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.9706457734071778,
+    "nes_answered": 0.9706457734071778,
+    "median_nes": 0.9712940746758358,
+    "word_f1": 0.9964780887990277,
+    "chrf": 0.9359819851434285,
+    "cer": 0.029569130115490165,
+    "nes_ci95": [
+     0.9686521889983901,
+     0.9723989054609161
+    ],
+    "word_f1_ci95": [
+     0.9958670834644376,
+     0.9970339901601115
+    ],
+    "chrf_ci95": [
+     0.9322304113781876,
+     0.9393374110054123
+    ],
+    "chars_read": 59798,
+    "truth_chars": 59355,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 20,
+    "status_counts": {
+     "ok": 20
+    },
+    "report": "bench-corpus/ext-l96-helium-20261223.md"
+   },
+   {
+    "stratum": "L96",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 20,
@@ -67467,6 +67739,40 @@
    },
    {
     "stratum": "L97",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 36,
+    "with_text": 36,
+    "nes": 0.9667051638009573,
+    "nes_answered": 0.9667051638009573,
+    "median_nes": 0.9835206273531998,
+    "word_f1": 0.892337333824048,
+    "chrf": 0.9320907001664877,
+    "cer": 0.033296525038678,
+    "nes_ci95": [
+     0.9513708701202849,
+     0.9795641517335423
+    ],
+    "word_f1_ci95": [
+     0.8506407763928806,
+     0.9288108478233973
+    ],
+    "chrf_ci95": [
+     0.9061396514628711,
+     0.9544816467200166
+    ],
+    "chars_read": 28739,
+    "truth_chars": 29037,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 36,
+    "status_counts": {
+     "ok": 36
+    },
+    "report": "bench-corpus/ext-l97-helium-20261223.md"
+   },
+   {
+    "stratum": "L97",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 36,
@@ -67513,6 +67819,40 @@
      0.039768385912312,
      0.07473411866261885
     ]
+   },
+   {
+    "stratum": "L98",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.7519341920869265,
+    "nes_answered": 0.7519341920869265,
+    "median_nes": 0.7994156261137934,
+    "word_f1": 0.5771008092412901,
+    "chrf": 0.609414229378688,
+    "cer": 0.30250913471988256,
+    "nes_ci95": [
+     0.6804318366094855,
+     0.8081193110429142
+    ],
+    "word_f1_ci95": [
+     0.525100518726751,
+     0.6249285135571642
+    ],
+    "chrf_ci95": [
+     0.5471637582131708,
+     0.6609049768454041
+    ],
+    "chars_read": 36445,
+    "truth_chars": 33854,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 20,
+    "status_counts": {
+     "ok": 20
+    },
+    "report": "bench-corpus/ext-l98-helium-20261223.md"
    },
    {
     "stratum": "L98",
@@ -136866,7 +137206,18 @@
      "lat": 46.6,
      "x": 485.14,
      "y": 107.41,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 96.97,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 96.97,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 96.06,
       "reader": "LightOnOCR-3 (Sherlock L40S)",
@@ -136893,7 +137244,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 96.97,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.97,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 87.15,
@@ -136946,7 +137310,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
+     "cloud_local_gap": 0.91,
      "verdict": "local_ready",
      "note": "Twenty notebook pages in one hand with published reviewed transcriptions.",
      "source_links": [
@@ -172162,7 +172526,18 @@
      "lat": 48.075,
      "x": 501.27,
      "y": 103.04,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 84.65,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 84.65,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 28.16,
       "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -172189,7 +172564,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 84.65,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 84.65,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 28.16,
@@ -172218,8 +172606,8 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "cloud_local_gap": 56.49,
+     "verdict": "cloud_leads",
      "note": "SBB Ms. germ. fol. 1045 (Inzigkofen, Swabia; Zenodo 17978574, Nicole Eichenberger 2025-12-18, CC BY 4.0); 20 consecutive single-region Bastarda folios (fol. 2v\u201312r, 906 lines, 55,054 chars); CHURRO-DS cbeaba69 audit clean.",
      "source_links": [
       {
@@ -172417,7 +172805,18 @@
      "lat": 21.3069,
      "x": 76.16,
      "y": 183.49,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 94.81,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 94.81,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 66.46,
       "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -172444,7 +172843,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 94.81,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 94.81,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 66.46,
@@ -172473,8 +172885,8 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "cloud_local_gap": 28.35,
+     "verdict": "cloud_leads",
      "note": "Twenty complete handwritten Hawaiian royal chant (mele) pages (MS pp. 33\u201361, 26,848 chars) from G-Book 11 (Hawai\u02bbi State Archives MFL 42, 1855\u20131874), paired with the human-transcribed, four-vetter Mo\u02bbopono Hawai\u02bbinui\u0101kea edition (CONTENTdm p16093coll6/748). Tier 1 external-human-verified; inline ASCII search glosses stripped deterministically. Distinct from L14 (Fornander print) and L44 (Ali\u02bbi letters prose). Sealed holdout; publish_image=false.",
      "source_links": [
       {
@@ -172597,7 +173009,18 @@
      "lat": 51.16,
      "x": 503.78,
      "y": 93.92,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 86.32,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 86.32,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 51.32,
       "reader": "Apple Vision",
@@ -172624,7 +173047,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 86.32,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 86.32,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 45.08,
@@ -172653,8 +173089,8 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "cloud_local_gap": 35.0,
+     "verdict": "cloud_leads",
      "note": "Tier 1.a de-hw-20c-suetterlin (ADV-FORMS, Zenodo 20682016, published 2026-06-15, CC BY-NC-ND 4.0, publish_image=false). 20 held-out forms (1 per template q001\u2013q045 from test split).",
      "source_links": [
       {
@@ -173452,7 +173888,18 @@
      "lat": 21.3069,
      "x": 76.16,
      "y": 183.49,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 67.92,
+      "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 67.92,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 62.05,
       "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -173479,7 +173926,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 67.92,
+        "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 67.92,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 62.05,
@@ -173508,7 +173968,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
+     "cloud_local_gap": 5.87,
      "verdict": "both_struggle",
      "note": "Twenty clean Hawaiian pages (19 Part 1 + Part 2 p. 861; 21,470 chars) from AVAKonohiki Hawai\u02bbi Land Commission Awards, Book 2 (c. 1847\u20131850). Tier 1 external-human-verified; deterministic pdftotext -layout extraction preserving fee-table row alignment and original 19th-century orthography. Distinct from L14 (Fornander print), L44 (Ali\u02bbi letters prose), and L92 (G-Book 11 mele verse). Sealed holdout; publish_image=false.",
      "source_links": [
@@ -174474,7 +174934,18 @@
      "lat": 48.21,
      "x": 517.91,
      "y": 102.64,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 93.08,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 93.08,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 70.7,
       "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -174501,7 +174972,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 93.08,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 93.08,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 70.7,
@@ -174530,8 +175014,8 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "cloud_local_gap": 22.38,
+     "verdict": "cloud_leads",
      "note": "Tier 1.a de-hw-lateinschrift-20c (arthur-schnitzler/schnitzler-briefe-data @ 052566cb, CC BY 4.0 TEI; third-party archival facsimiles, publish_image=false). 20 visually verified pure-Lateinschrift pages across 20 distinct writers.",
      "source_links": [
       {
@@ -174729,7 +175213,18 @@
      "lat": -8.356,
      "x": 285.7,
      "y": 273.27,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 98.26,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 98.26,
+      "answered_pages": 45,
+      "refused_pages": 0,
+      "pages_scored": 45,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 93.51,
       "reader": "Apple Vision",
@@ -174756,7 +175251,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 98.26,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 98.26,
+        "answered_pages": 45,
+        "refused_pages": 0,
+        "pages_scored": 45,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 93.21,
@@ -174785,7 +175293,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
+     "cloud_local_gap": 4.75,
      "verdict": "local_ready",
      "note": "Forty-five complete scanned pages across 10 secular Shipibo-Konibo printed and mimeographed educational booklets (1960\u20131992; 40,157 chars; L146, L133, L155, L154, L132, L143, L148, L137, L138, L140) from iapucp/OCR-Peru (AmericasNLP 2024). First Shipibo-Konibo (Pano) stratum in ArchiveOCRBench. Private evaluation (publish_image=false).",
      "source_links": [
@@ -175045,7 +175553,18 @@
      "lat": 7.38,
      "x": 855.08,
      "y": 225.68,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 97.06,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 97.06,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 96.31,
       "reader": "Apple Vision",
@@ -175072,7 +175591,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 97.06,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 97.06,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 91.72,
@@ -175101,7 +175633,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
+     "cloud_local_gap": 0.75,
      "verdict": "local_ready",
      "note": "First Micronesian (Chuukic) stratum. 20 clean Woleaian-led pages (pp. 3\u201325 excl. pp. 17, 20, 23). UH Press Humanities Open Book EPUB 2019 (CC BY-NC-SA 4.0) aligned to 1976 facsimile (pdf_page = print_page + 22).",
      "source_links": [
@@ -175224,7 +175756,18 @@
      "lat": -8.356,
      "x": 285.7,
      "y": 273.27,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 96.67,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 96.67,
+      "answered_pages": 36,
+      "refused_pages": 0,
+      "pages_scored": 36,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 91.18,
       "reader": "Apple Vision",
@@ -175251,7 +175794,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 96.67,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.67,
+        "answered_pages": 36,
+        "refused_pages": 0,
+        "pages_scored": 36,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 86.29,
@@ -175280,7 +175836,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
+     "cloud_local_gap": 5.49,
      "verdict": "local_ready",
      "note": "Thirty-six complete scanned pages across 10 secular Yanesha printed and mimeographed educational booklets (1971\u20131999; 32,898 chars; L190, L197, L211, L194, L195, L171, L205, L206, L221, L165) from iapucp/OCR-Peru (AmericasNLP 2024). First Yanesha (Arawak) stratum in ArchiveOCRBench. Private evaluation (publish_image=false).",
      "source_links": [
@@ -175504,7 +176060,18 @@
      "lat": 48.8566,
      "x": 485.43,
      "y": 100.73,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 75.19,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 75.19,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 28.53,
       "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -175531,7 +176098,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 75.19,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 75.19,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 28.53,
@@ -175560,8 +176140,8 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "cloud_local_gap": 46.66,
+     "verdict": "cloud_leads",
      "note": "20 pp. across CREMMA-MSS-16 (7 pp., @ fcc97294), ENC HN2021-ChateauChavigny (4 pp., 1568\u20131569 Touraine, @ 033b0193), and HTR-Jean-Calvin (9 pp., 1541\u20131564 Geneva, @ 28288fd4). CHURRO-DS dev/test strictly excluded; exclude CHURRO-3B from scoring.",
      "source_links": [
       {
@@ -186242,8 +186822,8 @@
     "total_pages": 9188,
     "local_ready": 100,
     "open_ready": 19,
-    "cloud_leads": 58,
-    "both_struggle": 101,
+    "cloud_leads": 63,
+    "both_struggle": 96,
     "awaiting_local": 2,
     "awaiting_cloud": 7
    }
@@ -186298,7 +186878,7 @@
     "live_strata": 304,
     "base_strata": 15,
     "ext_strata": 289,
-    "gemini_scored": 182,
+    "gemini_scored": 192,
     "codex_sol_scored": 61,
     "claude_scored": 1,
     "local_any_scored": 267
@@ -187092,15 +187672,15 @@
           "stratum": "L90",
           "origin": "ext",
           "pages": 20,
-          "gemini_nes": null,
+          "gemini_nes": 0.8465,
           "codex_sol_nes": null,
           "claude_nes": null,
           "local_readers": 2,
-          "best_cloud_nes": null,
-          "best_cloud_reader": null,
+          "best_cloud_nes": 0.8465,
+          "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
           "best_local_nes": 0.2816,
           "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-          "verdict": "both_struggle"
+          "verdict": "cloud_leads"
          }
         ],
         "lead": "e-codices / Handschriftencensus / Zenodo German HTR datasets",
@@ -187150,15 +187730,15 @@
           "stratum": "L93",
           "origin": "ext",
           "pages": 20,
-          "gemini_nes": null,
+          "gemini_nes": 0.8632,
           "codex_sol_nes": null,
           "claude_nes": null,
           "local_readers": 2,
-          "best_cloud_nes": null,
-          "best_cloud_reader": null,
+          "best_cloud_nes": 0.8632,
+          "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
           "best_local_nes": 0.5132,
           "best_local_reader": "Apple Vision",
-          "verdict": "both_struggle"
+          "verdict": "cloud_leads"
          }
         ],
         "lead": "Tagebucharchiv / Transkribus public German 20c collections / Zenodo",
@@ -187179,15 +187759,15 @@
           "stratum": "L95",
           "origin": "ext",
           "pages": 20,
-          "gemini_nes": null,
+          "gemini_nes": 0.9308,
           "codex_sol_nes": null,
           "claude_nes": null,
           "local_readers": 2,
-          "best_cloud_nes": null,
-          "best_cloud_reader": null,
+          "best_cloud_nes": 0.9308,
+          "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
           "best_local_nes": 0.707,
           "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-          "verdict": "both_struggle"
+          "verdict": "cloud_leads"
          }
         ],
         "lead": "",
@@ -187196,10 +187776,10 @@
       ],
       "strata_count": 12,
       "pages_total": 520,
-      "gemini_scored": 9,
+      "gemini_scored": 12,
       "codex_sol_scored": 4,
       "claude_scored": 0,
-      "cloud_scored": 9,
+      "cloud_scored": 12,
       "local_scored": 12,
       "best_gemini_nes": 0.9868,
       "best_cloud_nes": 0.9868,
@@ -187457,15 +188037,15 @@
           "stratum": "L98",
           "origin": "ext",
           "pages": 20,
-          "gemini_nes": null,
+          "gemini_nes": 0.7519,
           "codex_sol_nes": null,
           "claude_nes": null,
           "local_readers": 2,
-          "best_cloud_nes": null,
-          "best_cloud_reader": null,
+          "best_cloud_nes": 0.7519,
+          "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
           "best_local_nes": 0.2853,
           "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-          "verdict": "both_struggle"
+          "verdict": "cloud_leads"
          }
         ],
         "lead": "HTR-United / Archives nationales / \u00c9cole nationale des chartes",
@@ -187508,19 +188088,19 @@
         "script": "Latn",
         "period": "1920\u20131975",
         "status": "covered",
-        "saturated": false,
+        "saturated": true,
         "hard_flag": false,
         "strata": [
          {
           "stratum": "L79",
           "origin": "ext",
           "pages": 20,
-          "gemini_nes": null,
+          "gemini_nes": 0.9697,
           "codex_sol_nes": null,
           "claude_nes": null,
           "local_readers": 4,
-          "best_cloud_nes": null,
-          "best_cloud_reader": null,
+          "best_cloud_nes": 0.9697,
+          "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
           "best_local_nes": 0.9606,
           "best_local_reader": "LightOnOCR-3 (Sherlock L40S)",
           "verdict": "local_ready"
@@ -187532,10 +188112,10 @@
       ],
       "strata_count": 11,
       "pages_total": 360,
-      "gemini_scored": 9,
+      "gemini_scored": 11,
       "codex_sol_scored": 1,
       "claude_scored": 0,
-      "cloud_scored": 9,
+      "cloud_scored": 11,
       "local_scored": 11,
       "best_gemini_nes": 0.9838,
       "best_cloud_nes": 0.9881,
@@ -194783,10 +195363,10 @@
       "covered_via": "tier1",
       "strata_count": 11,
       "pages_total": 360,
-      "gemini_scored": 9,
+      "gemini_scored": 11,
       "codex_sol_scored": 1,
       "claude_scored": 0,
-      "cloud_scored": 9,
+      "cloud_scored": 11,
       "local_scored": 11,
       "best_cloud_nes": 0.9881,
       "best_local_nes": 0.9899
@@ -194983,10 +195563,10 @@
       "covered_via": "tier1",
       "strata_count": 12,
       "pages_total": 520,
-      "gemini_scored": 9,
+      "gemini_scored": 12,
       "codex_sol_scored": 4,
       "claude_scored": 0,
-      "cloud_scored": 9,
+      "cloud_scored": 12,
       "local_scored": 12,
       "best_cloud_nes": 0.9868,
       "best_local_nes": 0.9891
@@ -197565,15 +198145,15 @@
       "country": "United States (Hawaii)",
       "origin": "ext",
       "pages": 20,
-      "gemini_nes": null,
+      "gemini_nes": 0.9481,
       "codex_sol_nes": null,
       "claude_nes": null,
       "local_readers": 2,
-      "best_cloud_nes": null,
-      "best_cloud_reader": null,
+      "best_cloud_nes": 0.9481,
+      "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
       "best_local_nes": 0.6646,
       "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-      "verdict": "both_struggle"
+      "verdict": "cloud_leads"
      },
      {
       "stratum": "L94",
@@ -197583,12 +198163,12 @@
       "country": "United States (Hawaii)",
       "origin": "ext",
       "pages": 20,
-      "gemini_nes": null,
+      "gemini_nes": 0.6792,
       "codex_sol_nes": null,
       "claude_nes": null,
       "local_readers": 2,
-      "best_cloud_nes": null,
-      "best_cloud_reader": null,
+      "best_cloud_nes": 0.6792,
+      "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
       "best_local_nes": 0.6205,
       "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "verdict": "both_struggle"
@@ -197601,12 +198181,12 @@
       "country": "Federated States of Micronesia",
       "origin": "ext",
       "pages": 20,
-      "gemini_nes": null,
+      "gemini_nes": 0.9706,
       "codex_sol_nes": null,
       "claude_nes": null,
       "local_readers": 2,
-      "best_cloud_nes": null,
-      "best_cloud_reader": null,
+      "best_cloud_nes": 0.9706,
+      "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
       "best_local_nes": 0.9631,
       "best_local_reader": "Apple Vision",
       "verdict": "local_ready"
