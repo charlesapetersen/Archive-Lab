@@ -1,0 +1,179 @@
+{
+  "stratum": "N180",
+  "draw_sha256": "c6853140d2c48146f093ff9ee9a76125c449a3dafed5780c96e8cf2ac703a74d",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 808,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 138,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "postocr",
+      "postocr/GG3_page-210"
+    ],
+    [
+      "dev-00001-of-00003",
+      "postocr",
+      "postocr/GG2_page-104"
+    ],
+    [
+      "dev-00001-of-00003",
+      "postocr",
+      "postocr/GG1_page-005"
+    ],
+    [
+      "test-00001-of-00003",
+      "postocr",
+      "postocr/GG2_page-146"
+    ],
+    [
+      "test-00001-of-00003",
+      "postocr",
+      "postocr/GG1_page-080"
+    ],
+    [
+      "test-00001-of-00003",
+      "postocr",
+      "postocr/GG1_page-007"
+    ],
+    [
+      "test-00001-of-00003",
+      "postocr",
+      "postocr/GG2_page-158"
+    ],
+    [
+      "test-00001-of-00003",
+      "postocr",
+      "postocr/GG1_page-074"
+    ],
+    [
+      "test-00001-of-00003",
+      "postocr",
+      "postocr/GG2_page-122"
+    ],
+    [
+      "test-00001-of-00003",
+      "postocr",
+      "postocr/GG3_page-222"
+    ],
+    [
+      "train-00065-of-00101",
+      "postocr",
+      "postocr/GG1_page-003"
+    ],
+    [
+      "train-00065-of-00101",
+      "postocr",
+      "postocr/GG1_page-006"
+    ],
+    [
+      "train-00065-of-00101",
+      "postocr",
+      "postocr/GG1_page-013"
+    ],
+    [
+      "train-00065-of-00101",
+      "postocr",
+      "postocr/GG1_page-014"
+    ],
+    [
+      "train-00065-of-00101",
+      "postocr",
+      "postocr/GG1_page-015"
+    ],
+    [
+      "train-00065-of-00101",
+      "postocr",
+      "postocr/GG1_page-016"
+    ],
+    [
+      "train-00065-of-00101",
+      "postocr",
+      "postocr/GG1_page-018"
+    ],
+    [
+      "train-00065-of-00101",
+      "postocr",
+      "postocr/GG1_page-020"
+    ],
+    [
+      "train-00065-of-00101",
+      "postocr",
+      "postocr/GG1_page-022"
+    ],
+    [
+      "train-00065-of-00101",
+      "postocr",
+      "postocr/GG1_page-024"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 3,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      420,
+      "gg2-p193",
+      "borderline",
+      6,
+      95,
+      0.2229
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      678,
+      "gg2-p152",
+      "borderline",
+      5,
+      99,
+      0.2178
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      74,
+      "gg2-p152",
+      "borderline",
+      5,
+      106,
+      0.203
+    ]
+  ],
+  "peak_rss_mb": 60.7,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "sanskrit_language_records": 725
+}

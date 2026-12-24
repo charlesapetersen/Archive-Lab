@@ -2666,15 +2666,12 @@
             "format_note": "printed book",
             "script": "Deva",
             "period": "1850–1940",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Internet Archive / GRETIL-paired scans / Sanskrit Wikisource",
-            "notes": "Dense multi-register Sanskrit scholarly editions (mūla + ṭīkā), distinct from popular Naval Kishore N6.",
-            "known_source": {
-              "date": "2026-12-23",
-              "url": "https://github.com/ayushbits/pe-ocr-sanskrit",
-              "evidence": "Maheshwari et al. 2022: 512 scanned book pages, 496 with page text that Sanskrit experts corrected from OCR, verified and proofread. The files cover Brahmasutra Bhashyam, Grahalaghava and Goladhyaya. Before drawing, confirm the edition dates, that the pages carry commentary, and the terms (the repository states no licence). CHURRO-DS uses this set (its id is postocr), so record the overlap and exclude CHURRO-trained models."
-            }
+            "strata": [
+              "N180"
+            ],
+            "status_hint": "filled",
+            "lead": "Frozen as N180 (20 pages of the Grahalaghava with commentaries, Bombay 1924, from Maheshwari et al. 2022; CHURRO-trained models excluded).",
+            "notes": "Dense multi-register Sanskrit scholarly editions (mūla + ṭīkā), distinct from popular Naval Kishore N6."
           },
           {
             "slot_id": "sa-hi-type-hindi-news",
@@ -8646,6 +8643,13 @@
       "script": "Latn",
       "region": "Latin America",
       "country": "Mexico"
+    },
+    "N180": {
+      "tier": "1.a",
+      "language_id": "sa",
+      "language_name": "Sanskrit",
+      "slot_id": "sa-hi-type-sanskrit-commentary",
+      "subgroup": "core"
     }
   },
   "updated_date": "2026-12-24",

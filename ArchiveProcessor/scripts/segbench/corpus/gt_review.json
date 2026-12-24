@@ -200,6 +200,7 @@
     "n176_chaghatay_kataki.py": "8a6cf6f5c36a312eedda586bd31f1f2a9cb997173750d4a270ccd294baa82528",
     "n178_ja_tohoku_hw_1976_1980.py": "2d6f6cb184b9544ca4637e3b57c0c9097447e34fd8a1b0eb31b24fb6d0dfa7a2",
     "n179_yi_arnheim_letters.py": "29079faf4c9cb9d5646d0a6ca676d9c0baab6b37c63eab8b54179b0c59c08001",
+    "n180_sa_grahalaghava.py": "02b3729aec3b9d7e725a4b1dc93abecfad8d9cc42845ed5f1cd0a8fd7bffae13",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -321,7 +322,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "fe4764dc9ed2c12f33904cc94d5c8fc20a7c4d0012bc3d93024e6286943e77d3",
+  "readme_sha256": "65d4d55783cac5e5b5b688f06782c237d5da6d4c9a7f1e2c00e15f44aac6af59",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -2231,6 +2232,16 @@
       "publisher_work": "https://searchworks.stanford.edu/view/in00000905941",
       "review_evidence": "Eleven gap-free, marginalia-free single-page 17th-century Western Yiddish cursive letter facsimiles (Letters C, D, E [1666] and III, V, VI, IX, X, XII, XV, XVII [1678]; 566-757 px wide lossless PNGs extracted via pdfimages; 12,408 chars Hebrew-script diplomatic text) from Arthur Arnheim and Chava Turniansky (eds.), Yiddish Letters: From the Seventeenth-Century World of Glikl Hamel (Magnes Press, 2020; Stanford EBSCO library ebook, private evaluation only). Extracted deterministically by n179_yi_arnheim_letters.py from transcription-pp83-135.pdf (SHA-256 9205217d4b34e5f9ca8d5861f65ba123082b26b2c0709ff6ddd040eb2ec254fa) and facsimiles-pp136-182.pdf (SHA-256 dbbc29c8edf5b3f5d4e83b0922c08c14deeba0f642b9f4a5b8a377eaed5261a9). Repaired FontBit Frank Ruhl broken ToUnicode mappings (0x1A -> U+05E4 U+05BF pe-rafe, verified 169/169 occurrences; 0x04 -> space). Editorial headers, footnotes, explicit per-letter footnote reference digits, EBSCO watermarks, and bracketed editorial interventions [...] removed per edition rules (p. 83); original round parentheses preserved. Zero U+FFFD, zero control chars, zero residual digits. Editors added tentative punctuation and abbreviation marks without special marking (p. 83): report punctuation-stripped CER alongside raw CER. Never visually checked or altered against the facsimile images. Pinned CHURRO-DS audit recorded in n179-yi-arnheim-letters-churro-audit.json.",
       "sha256": "1310b74dc3d5dbcdfc582171f635fb546acb9d6c65860b93798c452bb37e1d38",
+      "url_field": "reference_url"
+    },
+    "N180": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "notes": "20 body pages of the 1924 Bombay Grahalaghava with commentaries: every script-eligible page absent from CHURRO-DS.",
+      "publisher": "Maheshwari, Singh, Krishna and Ramakrishnan, Findings of EMNLP 2022",
+      "publisher_work": "https://arxiv.org/abs/2211.07980",
+      "review_evidence": "Peer-reviewed dataset paper: Sanskrit experts corrected the OCR text, then verified and proofread it. Extracted deterministically from the pinned commit; no model authored or corrected the reference in this project.",
+      "sha256": "c6853140d2c48146f093ff9ee9a76125c449a3dafed5780c96e8cf2ac703a74d",
       "url_field": "reference_url"
     },
     "N20": {

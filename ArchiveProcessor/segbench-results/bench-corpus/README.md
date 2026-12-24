@@ -5013,3 +5013,8 @@ Ten handwritten (`手書き`) Japanese archival pages (1976–1980 / Showa 51–
 
 Thirty-six manuscript sides (32,188 chars) of IAI Berlin Y 2979 [8], paired with the exact transcription on the facing pages of Hurch and Meléndez Guadarrama's 2020 edition (Tier 1). Truth is read row by row across the two columns. Draw digest `0a16f3abca3ddcb7e20ffde1d475dd557d0e5a7984ad1576eee92de2d44f2a9d`. [CHURRO-DS audit](l140-hus-conversacion-churro.json): no passage, image or held-out match. Copyrighted edition; private evaluation. Reader scores are pending.
 [Source and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-L140-tenek-conversacion.md)
+
+### N180 — Sanskrit printed astronomical treatise with commentaries, Bombay, 1924
+
+Twenty pages (33,362 chars) of the Grahalaghava of Ganesha Daivajna with layered commentaries, from the dataset of Maheshwari et al. (Findings of EMNLP 2022, Tier 1: Sanskrit experts corrected, verified and proofread the page text). Draw digest `c6853140d2c48146f093ff9ee9a76125c449a3dafed5780c96e8cf2ac703a74d`. [CHURRO-DS audit](n180-sa-grahalaghava-churro.json): none of the drawn pages matches by image, passage or held-out fingerprint; other pages of the book are in CHURRO-DS, so CHURRO-trained models are excluded. Private evaluation. Reader scores are pending.
+[Source and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-n180-sa-grahalaghava.md)
