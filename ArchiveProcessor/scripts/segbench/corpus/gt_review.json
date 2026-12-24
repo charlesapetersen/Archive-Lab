@@ -262,6 +262,7 @@
     "n233_sv_folke_cursive.py": "34cf01461b302fb923b8f8dc063c9cd7e80c800ab8d357cbc54cf768735a7db4",
     "n234_mamluk_chancery_documents.py": "065f2bb9ca90c35e6ffee42e87e2be9296747cd42c81d0076c19a48e4140090a",
     "n235_ar_ottoman_sijill.py": "b8d39a08ef6c6ad4bb31871565ee3561f9e4d4c550a741bbc209e7709bcd34d5",
+    "n236_ja_shoso_zatsuwa.py": "fec16f2cf91f2c96bed5285629cfd719814f0734124ed6678a30ab9d615799f6",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
@@ -2921,6 +2922,14 @@
       "review_evidence": "Tier 2 reference: published scholarly line-by-line verbatim Arabic transcriptions from Appendix 1 (book pp. 386-410) of Salwa Ali Milad, al-Watha'iq al-'Uthmaniyya: Dirasa Arshifiyya Watha'iqiyya li-Sijillat Mahkamat al-Bab al-'Ali. Keyed manually from 200 DPI scans of the printed Appendix 1 pages (never Archive.org djvu.txt OCR), stripping editorial line numbers and subject headings, preserving printed Arabic orthography (NFC-normalized). Marked Tier 2 pending independent second-human verification against the printed book and manuscript plates.",
       "sha256": "39e65cecaada27f1839bb6ff4531a25845aa3ed9e28d2ab7b42daab806776f70",
       "url_field": "reference_url"
+    },
+    "N236": {
+      "gt_origin": "external-human-verified",
+      "host": "ja.wikisource.org",
+      "publisher": "Japanese Wikisource (ja.wikisource.org ProofreadPage level=4, validated by 2 independent editors: CES1596, Kannondo) + Wikimedia Commons / National Archives of Japan Digital Archive (PD-old)",
+      "review_evidence": "40/40 pages validated level=4 (two-editor ProofreadPage); 6/40 pages contain woodblock furigana (43 {{r|...}} annotations, base line kept in GT) and 21 {{分註}} split-line notes. Spot-checked against rendered 150 DPI spreads (p02, p10, p13, p25). Standard honkoku normalization documented on Index page (3 gōryakugana: 𪜈→トモ, ヿ→コト, メ→シテ; 7 scribal quirks: 伹→但, 叚→段, 且→旦, 䏣→胆, 隋→随, 煆→煅, 弟→第).",
+      "sha256": "20e356ea4db7b89be2400a56bdc1c695618c9c2d26acedfec7fc4bc276899431",
+      "url_field": "item_url"
     },
     "N237": {
       "gt_origin": "external-human-verified",

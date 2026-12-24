@@ -2477,9 +2477,11 @@
             "format_note": "woodblock print",
             "script": "Jpan",
             "period": "1750–1880",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Open: NDL / CODH KuroNet / Japanese Wikisource verified Edo woodblock",
+            "strata": [
+              "N236"
+            ],
+            "status_hint": "filled",
+            "lead": "Frozen as N236 (40 validated level-4 two-page Edo woodblock spreads, Shoso Zatsuwa vol. 1, 1821, NAJDA-195-0324 / Commons PD-old; 6/40 pages with 43 furigana annotations, 21 bunjyu split-line notes; zero CHURRO-DS overlap).",
             "notes": "Distinct print tradition from Meiji movable type.",
             "tries": [
               {
@@ -10281,6 +10283,14 @@
       "script": "Knda",
       "region": "South Asia",
       "country": "India"
+    },
+    "N236": {
+      "tier": "1.a",
+      "language_id": "ja",
+      "language_name": "Japanese",
+      "slot_id": "ja-type-woodblock-kana",
+      "subgroup": "core",
+      "modality": "type"
     }
   },
   "updated_date": "2026-12-24",

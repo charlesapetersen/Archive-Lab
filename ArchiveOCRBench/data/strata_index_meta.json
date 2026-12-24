@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 371,
-    "tier1_strata": 282,
-    "clusters_total": 1338,
-    "pages_total": 10095,
+    "strata_total": 372,
+    "tier1_strata": 283,
+    "clusters_total": 1339,
+    "pages_total": 10135,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -88,7 +88,7 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 162,
+      "1_historical_print_complex_layout": 163,
       "2_degraded_microfilm": 9,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 162,
@@ -98,15 +98,15 @@
       "unmapped_pending_audit": 168
     },
     "by_eligibility_clusters": {
-      "eligible": 862,
+      "eligible": 863,
       "excluded": 296,
       "pending": 180
     },
     "by_convention_flags_status": {
-      "pending_audit": 1338
+      "pending_audit": 1339
     },
     "by_difficulty_rating": {
-      "pending": 1338
+      "pending": 1339
     }
   },
   "strata": {
@@ -3445,6 +3445,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N235:ar-ottoman-sijill-milad"
+      ]
+    },
+    "N236": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 40,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N236:ja-shoso-zatsuwa-najda"
       ]
     },
     "N237": {
@@ -34457,6 +34466,37 @@
       "lang_script_family": "arb_Arab",
       "fineweb2_pairs": [
         "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N236:ja-shoso-zatsuwa-najda": {
+      "source_cluster_id": "N236:ja-shoso-zatsuwa-najda",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (Edo-period woodblock print (1821))."
+      },
+      "stratum": "N236",
+      "gt_tier": "Tier 1",
+      "page_count": 40,
+      "script_family": "Jpan",
+      "lang_script_family": "jpn_Jpan",
+      "fineweb2_pairs": [
+        "jpn_Jpan"
       ],
       "fineweb2_below_100m": false
     },
