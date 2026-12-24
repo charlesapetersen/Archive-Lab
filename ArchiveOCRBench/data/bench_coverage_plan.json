@@ -2826,6 +2826,11 @@
                 "date": "2026-12-24",
                 "reason": "tr.wikisource newspaper indexes (Kurun 1938, Aksam 1946, Hakimiyet-i Milliye, Futbol) have no 10-page proofread run; no released human-corrected newspaper page set found.",
                 "reopen": "A Wikisource or dataset-paper set of 10+ Turkish newspaper pages with proofread text appears."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Checked HF (moganai/TurkishOCR-Bench has 29 resmi_eski + 26 taranmis/rg_* Official Gazette pages with Markdown GT, but dated 2000-2002 rather than 1935-1980; ek_* are 15 PD books; morfagen/galimuna ResmiGazete start 2005+), GitHub (metunlp/ocrturk is 180 modern PDF pages), Turkronicles (text corpus only), and Gaste Arsivi/Cumhuriyet e-arsiv (no open API or human-verified GT export). No 1935-1980 Latin-script Turkish newspaper page-image GT set found.",
+                "reopen": "A dataset release or Wikisource index provides 10+ 1935-1980 Latin-script Turkish newspaper pages with human-verified ground truth text."
               }
             ]
           },
