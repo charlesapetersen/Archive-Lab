@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 343,
-    "tier1_strata": 265,
-    "clusters_total": 1235,
-    "pages_total": 9478,
+    "strata_total": 344,
+    "tier1_strata": 266,
+    "clusters_total": 1236,
+    "pages_total": 9491,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -54,6 +54,7 @@
       "Old East Slavic (Old Novgorod dialect)|Cyrs",
       "Old Georgian|Geor",
       "Old Nubian|Copt",
+      "Old Tupi / Portuguese / Latin|Latn",
       "Old Turkic|Orkh",
       "Ottoman Turkish|Arab",
       "Primitive Irish|Ogam",
@@ -84,18 +85,18 @@
       "5_pre_modern_paleography": 377,
       "6_underrepresented_languages_scripts": 120,
       "excluded_atlas_only": 285,
-      "unmapped_pending_audit": 143
+      "unmapped_pending_audit": 144
     },
     "by_eligibility_clusters": {
       "eligible": 795,
       "excluded": 285,
-      "pending": 155
+      "pending": 156
     },
     "by_convention_flags_status": {
-      "pending_audit": 1235
+      "pending_audit": 1236
     },
     "by_difficulty_rating": {
-      "pending": 1235
+      "pending": 1236
     }
   },
   "strata": {
@@ -1004,6 +1005,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L150:document"
+      ]
+    },
+    "L151": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L151:ptwikisource-anchieta-tupi-1595"
       ]
     },
     "L16": {
@@ -12156,6 +12166,38 @@
         "Leuaniua (Ontong Java) / English|Latn",
         "Rennellese (Mo-ngiki, Mo-ngava) / English|Latn",
         "Sikaiana / English|Latn"
+      ]
+    },
+    "L151:ptwikisource-anchieta-tupi-1595": {
+      "source_cluster_id": "L151:ptwikisource-anchieta-tupi-1595",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Old Tupi / Portuguese / Latin|Latn."
+      },
+      "stratum": "L151",
+      "gt_tier": "Tier 1",
+      "page_count": 13,
+      "script_family": "Latn",
+      "lang_script_family": "old-tupi-portugue-2aa148_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Old Tupi / Portuguese / Latin|Latn"
       ]
     },
     "L16:padr-n-de-nobles-de-ocotelolco-bn-6ade89": {

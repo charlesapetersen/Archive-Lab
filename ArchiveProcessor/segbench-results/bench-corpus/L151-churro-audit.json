@@ -1,0 +1,177 @@
+{
+  "stratum": "L151",
+  "draw_sha256": "f643758829cf603e94e8d1510f68ad473084444814b6f01a26782e5b3653d1d9",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 476,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/santaclara_grammatica_1699_page_6"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/santaclara_grammatica_1699_page_8"
+    ],
+    [
+      "train-00025-of-00101",
+      "ocrd",
+      "ocrd/aventinus_grammatica_1515_0006"
+    ],
+    [
+      "train-00025-of-00101",
+      "ocrd",
+      "ocrd/aventinus_grammatica_1515_0007"
+    ],
+    [
+      "train-00025-of-00101",
+      "ocrd",
+      "ocrd/aventinus_grammatica_1515_0008"
+    ]
+  ],
+  "text_identifier_hits": 397,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "eutyches",
+      "eutyches/VLO41_f16v"
+    ],
+    [
+      "dev-00000-of-00003",
+      "iforal",
+      "iforal/foral_de_folgosinho_1217_1"
+    ],
+    [
+      "dev-00001-of-00003",
+      "vml",
+      "vml/d_3368132__0030-2"
+    ],
+    [
+      "dev-00001-of-00003",
+      "vml",
+      "vml/c_3368132__0011-2"
+    ],
+    [
+      "dev-00001-of-00003",
+      "icdar2017",
+      "icdar2017/016460"
+    ],
+    [
+      "test-00000-of-00003",
+      "eutyches",
+      "eutyches/VLO41_f08r"
+    ],
+    [
+      "test-00002-of-00003",
+      "reid2019",
+      "reid2019/279_41_B_32_0026"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/avelallemant_gaunerthum03_1862_page_7"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/clodius_poetik01_1804_page_334"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/dannhauer_catechismus08_1666_page_694"
+    ],
+    [
+      "train-00011-of-00101",
+      "dta",
+      "dta/grimm_grammatik01_1822_page_9"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos02_1847_page_534"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos04_1858_page_322"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/meyfart_rhetorica_1634_page_149"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/moritz_erfahrungsseelenkunde0401_1786_page_69"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_1"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_44"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_705"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_corpus_1603_page_487"
+    ],
+    [
+      "train-00023-of-00101",
+      "fraktur",
+      "fraktur/litrdsch_1875_0104"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 78,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 30420,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 78.48,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "tupi_language_records": 0
+}
