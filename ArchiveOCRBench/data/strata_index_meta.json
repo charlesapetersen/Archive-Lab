@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 355,
+    "strata_total": 356,
     "tier1_strata": 274,
-    "clusters_total": 1247,
-    "pages_total": 9722,
+    "clusters_total": 1248,
+    "pages_total": 9752,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -87,19 +87,19 @@
       "4_historical_handwriting_cursive": 141,
       "5_pre_modern_paleography": 378,
       "6_underrepresented_languages_scripts": 122,
-      "excluded_atlas_only": 288,
+      "excluded_atlas_only": 289,
       "unmapped_pending_audit": 145
     },
     "by_eligibility_clusters": {
       "eligible": 802,
-      "excluded": 288,
+      "excluded": 289,
       "pending": 157
     },
     "by_convention_flags_status": {
-      "pending_audit": 1247
+      "pending_audit": 1248
     },
     "by_difficulty_rating": {
-      "pending": 1247
+      "pending": 1248
     }
   },
   "strata": {
@@ -3219,6 +3219,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N221:syc-ahiqar-sachau336-1883"
+      ]
+    },
+    "N222": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N222:ur-phul-lahore-1910"
       ]
     },
     "N23": {
@@ -31387,6 +31396,37 @@
         "syc_Syrc"
       ],
       "fineweb2_below_100m": true
+    },
+    "N222:ur-phul-lahore-1910": {
+      "source_cluster_id": "N222:ur-phul-lahore-1910",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N222",
+      "gt_tier": "Tier 2",
+      "page_count": 30,
+      "script_family": "Arab",
+      "lang_script_family": "urd_Arab",
+      "fineweb2_pairs": [
+        "urd_Arab"
+      ],
+      "fineweb2_below_100m": false
     },
     "N23:siamese-american-envoy-1923": {
       "source_cluster_id": "N23:siamese-american-envoy-1923",

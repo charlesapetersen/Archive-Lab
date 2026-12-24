@@ -26115,3 +26115,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-strata-africa-20261224-hf-ws-sadilar-sweep -->
 - 2026-12-24 · W52.bench-expand-acquire-3 (standing slice) · Froze **N221**, 25 pages of the East Syriac Ahiqar manuscript Sachau 336 (1883; 415 lines, 16,051 chars; Tier 1 Göttingen TEI), filling `syc-hw-east-syriac`. CHURRO-DS audit clean, both kept mirrors and source inputs verified. Unscored; $0, 0 CU; published bench copy is behind. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-3-n221-syc-ahiqar.md).
   <!-- /W52.bench-expand-acquire-3-n221-syc-ahiqar -->
+- 2026-12-24 — **W52.bench-expand-acquire-2 (slice):** froze **N222**, 30 pages of *Phul* (Lahore, 1910; two-column calligraphed Urdu children's weekly; 1,019 lines, Tier 2 eScriptorium transcriptions) into slot `ur-type-20c-news`. It is not a dense broadsheet. Not scored; published bench pages are behind until rebuilt. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-2-n222-urdu-phul.md).
+  <!-- /W52.bench-expand-acquire-2-n222-urdu-phul -->
