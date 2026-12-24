@@ -478,7 +478,188 @@ enum RotationRuleTestDriver {
         let secondPage = output?.page(at: 1)?.string ?? ""
         check("S-407 Indra Tiny Scanned PDFs publishes printed and blank pages: \(outcome.message)",
               outcome.status == .succeeded && output?.pageCount == 2 && firstPage.contains("UNIVERSITY ARCHIVES")
-                  && secondPage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                  && secondPage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                  && !outcome.message.contains("no printed Latin text"))
+
+        // S-418: Rotate & re-run hands the user's chosen turn to Indra Tiny even when rotationMode is .off.
+        if let rotated90 = OCRProcessor.writeUprightCopy(of: photo, degrees: 90) {
+            defer { try? FileManager.default.removeItem(at: rotated90) }
+            let retryOut = scratch.appendingPathComponent("s418-retry-out", isDirectory: true)
+            try FileManager.default.createDirectory(at: retryOut, withIntermediateDirectories: true)
+            let proc = OCRProcessor()
+            proc.jobs = [OCRJob(sourceURL: rotated90)]
+            proc.activeRunConfig = SessionProcessingConfig(
+                provider: .appleVision, model: model, thinkingLevel: .low, apiKey: "",
+                taggingMode: .none, rotationMode: .off, mergeDocuments: false, outputDirectory: retryOut,
+                customOCRPrompt: "", imageScale: 1, tagVocabulary: [], gateway: nil,
+                outputImageFile: false, pdfImageMB: 1, exportedImageMB: 1, textColumns: 1, localAgent: nil
+            )
+            _ = await proc.retryOne(index: 0, outputDirectory: retryOut, rotation: 270)
+            let retryReading = proc.jobs.first?.result
+            let summary = (retryReading?.text ?? retryReading?.errorMessage ?? "no reading")
+                .replacingOccurrences(of: "\n", with: " / ")
+            check("S-418 Rotate & re-run turns 90° page for Indra Tiny with rotation off: \(summary)",
+                  retryReading?.rotationDegrees == 270 && retryReading?.text?.contains("UNIVERSITY ARCHIVES") == true)
+        } else {
+            check("S-418 create 90° fixture photo", false)
+        }
+
+        // S-422: Scanned PDFs with Indra Tiny reports inked pages that had no printed Latin text (e.g. handwritten/non-Latin).
+        let nonLatin = try nonLatinInkedPage()
+        let nonLatinPDF = scratch.appendingPathComponent("non-latin.pdf")
+        var nlBox = CGRect(x: 0, y: 0, width: 432, height: 288)
+        guard let nlCtx = CGContext(nonLatinPDF as CFURL, mediaBox: &nlBox, nil) else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        for _ in 0..<2 {
+            nlCtx.beginPDFPage(nil)
+            nlCtx.draw(nonLatin, in: nlBox)
+            nlCtx.endPDFPage()
+        }
+        nlCtx.closePDF()
+        let nlDest = scratch.appendingPathComponent("non-latin-searchable.pdf")
+        let nlOutcome = await ScannedPDFEngine.run(
+            .init(source: nonLatinPDF, destination: nlDest, password: nil, settings: settings),
+            control: RunControl(), reader: route.pageReader
+        )
+        check("S-422 Scanned PDFs with Indra Tiny counts inked non-Latin pages: \(nlOutcome.message) | \(nlOutcome.notes)",
+              nlOutcome.status == .succeeded
+                  && nlOutcome.message.contains("2 pages had no printed Latin text")
+                  && nlOutcome.notes.contains { $0.contains("no printed Latin text") })
+        let faintPencil = try faintPencilPage()
+        let agedBlank = try agedBlankPaperPage()
+        check("S-422 pageHasInk detects faint thin pencil strokes and ignores aged blank paper",
+              ScannedPDFReaderRoute.pageHasInk(faintPencil) && !ScannedPDFReaderRoute.pageHasInk(agedBlank))
+
+        // S-425: In an Indra Tiny run, a failed local MLX read keeps the first error and names both readers when
+        // Indra Tiny also returns no printed Latin text.
+        let nlPhoto = scratch.appendingPathComponent("non-latin.png")
+        let nlBitmap = NSBitmapImageRep(cgImage: nonLatin)
+        guard let nlPNG = nlBitmap.representation(using: .png, properties: [:]) else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        try nlPNG.write(to: nlPhoto)
+        let localModelID = ManagedOCRModel.qwen3VL8B.rawValue
+        let localGW = GatewayConfig(baseURL: "http://s425-local.invalid/v1", modelID: localModelID,
+                                    displayName: ManagedOCRModel.qwen3VL8B.pick.displayName,
+                                    inputCostPer1M: nil, outputCostPer1M: nil, localModel: true)
+        let savedManagedOverride = PageKindRouting.managedGatewayOverride
+        let savedExternalOverride = PageKindRouting.externalLocalGatewayOverride
+        let savedTransport = NetworkSession.testTransport
+        defer {
+            PageKindRouting.managedGatewayOverride = savedManagedOverride
+            PageKindRouting.externalLocalGatewayOverride = savedExternalOverride
+            NetworkSession.testTransport = savedTransport
+        }
+        PageKindRouting.managedGatewayOverride = { $0 == .qwen3VL8B ? localGW : nil }
+        PageKindRouting.externalLocalGatewayOverride = { nil }
+        NetworkSession.testTransport = { request in
+            let url = request.url ?? URL(string: "http://s425-local.invalid/v1/chat/completions")!
+            let body = #"{"error":{"message":"local MLX worker crashed"}}"#
+            let response = HTTPURLResponse(url: url, statusCode: 400, httpVersion: "HTTP/1.1", headerFields: nil)!
+            return (Data(body.utf8), response)
+        }
+        var plan = PageReaderPlan()
+        plan.pages[PageReaderPlan.key(nlPhoto)] = .init(
+            kind: PageKind(kind: .handwritten, confidence: 0.95),
+            choice: .init(provider: .appleVision, modelID: localModelID, reason: .kind)
+        )
+        let fallbackResult = await OCRProcessor.performOCRCall(
+            imageURL: nlPhoto, provider: .appleVision, model: model, thinkingLevel: nil, apiKey: "",
+            previousText: nil, previousImageURL: nil, rotationMode: .off,
+            standardImageMB: 4, cascade: .off, refusalFallback: false, readers: plan, checksReading: false
+        )
+        let fbMsg = fallbackResult.errorMessage ?? "nil"
+        check("S-425 Indra Tiny local fallback keeps the first error and names both readers: \(fbMsg)",
+              fallbackResult.text == nil
+                  && fbMsg.contains(localGW.displayName)
+                  && fbMsg.contains("Indra Tiny")
+                  && (fbMsg.contains("400") || fbMsg.contains("local MLX worker crashed")))
+
+        // S-419: Indra Tiny's per-page reading pace matches the bundled route table, and its full-batch estimate
+        // includes serial orientation + PDF/catalogue output (shared between Process Files and Settings footer).
+        let tablePace = SettingsRouteTable.bundled?.stage("reading")?.route(IndraTinyClient.modelID)?.secondsPerUnit
+        let est1000 = SetupProcessEstimate().indraTinySeconds(pages: 1000)
+        let footer1000 = SettingsEstimateFooter.indraTinySeconds(pages: 1000)
+        check("S-419 Indra Tiny uses one per-page figure and the full-batch formula (\(String(format: "%.3f", IndraTinyClient.secondsPerPage)) s/p, \(Int(est1000)) s / 1000p)",
+              tablePace.map { abs($0 - IndraTinyClient.secondsPerPage) < 1e-6 } == true
+                  && abs(est1000 - footer1000) < 1e-6
+                  && est1000 > 1000 * IndraTinyClient.secondsPerPage * 10)
+    }
+
+    private static func nonLatinInkedPage() throws -> CGImage {
+        let width = 900, height = 600
+        guard let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                      bytesPerRow: 0, space: CGColorSpaceCreateDeviceGray(),
+                                      bitmapInfo: CGImageAlphaInfo.none.rawValue) else { throw CocoaError(.fileWriteUnknown) }
+        context.setFillColor(gray: 1, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        // Flowing cursive/handwritten ink strokes (non-printed-Latin): visible ink, no printed Latin lines.
+        context.setStrokeColor(gray: 0.1, alpha: 1)
+        context.setLineWidth(5)
+        context.setLineCap(.round)
+        context.setLineJoin(.round)
+        for row in 0..<5 {
+            let y = CGFloat(460 - row * 85)
+            context.move(to: CGPoint(x: 90, y: y))
+            for seg in 0..<6 {
+                let x0 = CGFloat(90 + seg * 120)
+                context.addCurve(
+                    to: CGPoint(x: x0 + 120, y: y + (seg.isMultiple(of: 2) ? 14 : -14)),
+                    control1: CGPoint(x: x0 + 40, y: y + 36),
+                    control2: CGPoint(x: x0 + 80, y: y - 36)
+                )
+            }
+            context.strokePath()
+        }
+        guard let image = context.makeImage() else { throw CocoaError(.fileWriteUnknown) }
+        return image
+    }
+
+    private static func faintPencilPage() throws -> CGImage {
+        let width = 1800, height = 2400
+        guard let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                      bytesPerRow: 0, space: CGColorSpaceCreateDeviceGray(),
+                                      bitmapInfo: CGImageAlphaInfo.none.rawValue) else { throw CocoaError(.fileWriteUnknown) }
+        context.setFillColor(gray: 0.92, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        // Faint thin pencil strokes (about 25% darker than aged paper, 2 px wide at 300 dpi).
+        context.setStrokeColor(gray: 0.68, alpha: 1)
+        context.setLineWidth(2)
+        for row in 0..<18 {
+            let y = CGFloat(2100 - row * 105)
+            context.move(to: CGPoint(x: 180, y: y))
+            for seg in 0..<10 {
+                let x0 = CGFloat(180 + seg * 140)
+                context.addCurve(
+                    to: CGPoint(x: x0 + 140, y: y + (seg.isMultiple(of: 2) ? 10 : -10)),
+                    control1: CGPoint(x: x0 + 45, y: y + 22),
+                    control2: CGPoint(x: x0 + 95, y: y - 22)
+                )
+            }
+            context.strokePath()
+        }
+        guard let image = context.makeImage() else { throw CocoaError(.fileWriteUnknown) }
+        return image
+    }
+
+    private static func agedBlankPaperPage() throws -> CGImage {
+        let width = 1200, height = 1600
+        var pixels = [UInt8](repeating: 235, count: width * height)
+        for y in 0..<height {
+            let grad = (y * 8) / height  // gentle 8-level scanner lighting gradient across aged paper
+            for x in 0..<width {
+                let jitter = ((x &* 31 &+ y &* 17) & 7) - 3  // mild ±3-level paper grain
+                pixels[y * width + x] = UInt8(clamping: 238 - grad + jitter)
+            }
+        }
+        guard let provider = CGDataProvider(data: Data(pixels) as CFData),
+              let image = CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 8,
+                                  bytesPerRow: width, space: CGColorSpaceCreateDeviceGray(),
+                                  bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue),
+                                  provider: provider, decode: nil, shouldInterpolate: true,
+                                  intent: .defaultIntent) else { throw CocoaError(.fileWriteUnknown) }
+        return image
     }
 
     private static func printedPage() throws -> CGImage {

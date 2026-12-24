@@ -26,6 +26,13 @@ struct SetupProcessEstimate {
         Double(max(0, pages)) * (Self.visionReadSeconds * visionTimeFactor + Self.visionOutputSeconds)
     }
 
+    /// Full-batch Indra Tiny estimate at one worker: serial orientation pre-pass, reading, and PDF/catalogue output (S-419).
+    func indraTinySeconds(pages: Int) -> Double {
+        let count = Double(max(0, pages))
+        guard count > 0 else { return 0 }
+        return count * (IndraTinyClient.secondsPerPage + Self.localOutputSeconds)
+    }
+
     /// Full-batch local-reader estimate shared by the Setup Wizard, Settings › Processing, and Process Files (S-312).
     func localBatchSeconds(
         pages pageCount: Int,

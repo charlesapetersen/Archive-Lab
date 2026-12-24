@@ -17,7 +17,7 @@ report="$work/result.txt"
 log="$work/app.log"
 
 ARCHIVEPROC_HEADLESS=1 ARCHIVEPROC_TEST_BACKUP_ROOT="$work/backup" \
-    ROTATIONRULE_TEST=1 ROTATIONRULE_TEST_OUT="$report" \
+    ROTATIONRULE_TEST=1 ROTATIONRULE_TEST_OUT="$report" ROTATIONRULE_TEST_STATE="$work/state" \
     processor_test_start pid "$bin" >"$log" 2>&1
 
 wait_for_test_report "$report" "$log" "$pid" "rotation-rule" "ROTATIONRULE" 120

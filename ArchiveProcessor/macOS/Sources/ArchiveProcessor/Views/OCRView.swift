@@ -616,10 +616,12 @@ struct OCRView: View {
         guard !droppedFiles.isEmpty else { return nil }
         let totalPages = imageFileCount + (preOCRedInput ? 0 : droppedPDFPageCount)
         let plan = pageReaderPlan
-        // S-312: use the same full-batch SetupProcessEstimate formula as the Setup Wizard and Settings footer
-        // for pure Apple Vision and local managed-model runs.
-        if !preOCRedInput && useAppleVision && !usesIndraTiny && !usesVisionJudgmentForRun && plan.localPageCount == 0 {
-            let total = SetupProcessEstimate().visionSeconds(pages: totalPages)
+        // S-312 / S-419: use the same full-batch SetupProcessEstimate formula as the Setup Wizard and Settings footer
+        // for pure Apple Vision, Indra Tiny, and local managed-model runs.
+        if !preOCRedInput && useAppleVision && !usesVisionJudgmentForRun && plan.localPageCount == 0 {
+            let total = usesIndraTiny
+                ? SetupProcessEstimate().indraTinySeconds(pages: totalPages)
+                : SetupProcessEstimate().visionSeconds(pages: totalPages)
             return TimeEstimate(ocrSeconds: total, rotationSeconds: 0, taggingSeconds: 0,
                                 collectionSeconds: 0, totalSeconds: total)
         }

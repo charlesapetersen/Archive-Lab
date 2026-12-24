@@ -860,6 +860,7 @@ extension OCRProcessor {
         }
         for (flag, key) in [("TEXTLAYER_TEST", "TEXTLAYER_TEST_STATE"),
                             ("RETRY_BACKEND_TEST", "RETRY_BACKEND_TEST_STATE"),
+                            ("ROTATIONRULE_TEST", "ROTATIONRULE_TEST_STATE"),
                             ("VISION_PHOTO_RETRY_TEST", "VISION_PHOTO_RETRY_TEST_STATE"),
                             ("PROCESSFILES_TESTMODE", "PROCESSFILES_TEST_STATE"),
                             ("LOCALMODELS_TEST", "LOCALMODELS_TEST_STATE"),
@@ -4675,6 +4676,13 @@ extension OCRProcessor {
             let newspaperSpend = activeRunHistory?.newspaperSpend
             let postCorrection = newspaperSpend == nil || usesExplicitBackend ? nil : activePostCorrection
             let prompt = effectiveRunConfig.customOCRPrompt
+            // S-418: hand Rotate & re-run's explicit turn into performOCRCall as the prepared verdict so
+            // Indra Tiny and managed local readers read the upright copy instead of re-reading the original.
+            let forcedRotation: PreparedRotation? = rotation.flatMap { turn in
+                PageVisionCache.FileIdentity(ocrURL).map {
+                    PreparedRotation(file: $0, verdict: RotationVerdict(correction: ((turn % 360) + 360) % 360))
+                }
+            }
             var result = await Self.performOCRCall(
                 imageURL: ocrURL, provider: effectiveRunConfig.provider, model: effectiveRunConfig.model,
                 thinkingLevel: effectiveRunConfig.thinkingLevel, apiKey: effectiveRunConfig.apiKey,
@@ -4683,6 +4691,7 @@ extension OCRProcessor {
                 imageScale: effectiveRunConfig.imageScale,
                 gatewayConfig: effectiveRunConfig.gateway,
                 localAgent: effectiveRunConfig.localAgent, rotationMode: ocrRun.rotationMode, fixedOrientation: fixedOrientation,
+                preparedRotation: forcedRotation,
                 standardImageMB: ocrRun.standardImageMB,
                 // W41.app-institutional-compute: no import here. A Retry (or Rotate & re-run) is the user asking for a fresh
                 // read, and an imported page matches its institutional-computing text again by its bytes (Tier-2 review).

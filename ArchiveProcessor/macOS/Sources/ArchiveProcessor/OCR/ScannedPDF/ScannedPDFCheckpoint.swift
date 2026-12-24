@@ -30,6 +30,8 @@ struct ScannedPDFCheckpointPage: Codable, Sendable {
     let aligned: TextLayer.Lines?
     let vision: TextLayer.Lines?
     var readerName: String? = nil
+    /// True when Indra Tiny returned `indra_no_text` on an inked page (S-422).
+    var noPrintedLatinText: Bool? = nil
 }
 
 /// One page as the engine's whole-file recognition read it (`CompressedDocument.write`'s `onPageRecognised`): its

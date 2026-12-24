@@ -4956,9 +4956,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+Pipeline.swift` `retryOne`; `OCR/OCRProcessor+OCR.swift` `performOCRCallUntracked`; `Views/OCRView.swift` Rotate & re-run `onApply`. A gap in `17cdedc9a` (the rotate-and-re-run path predates it).
 - **Would confirm it:** in `RotationRuleTestDriver`, write a 90° copy of the generated printed page, set up an Indra Tiny job and call `retryOne(index:rotation:)` with the correct turn and rotation mode `.off` (or a stubbed wrong verdict): at HEAD the text lacks `UNIVERSITY ARCHIVES`.
 - **Would clear it:** pass the forced rotation into `performOCRCall` as the prepared verdict (`preparedRotation: .init(file:verdict: .init(correction: rotation))`) so readers that need an upright page read the turned image.
-- **Status:** Open · queued `W49.proc-s418-verify`.
+- **Status:** Closed (fixed 2026-12-24, `W49.proc-s418-verify`).
 - **History:**
   - 2026-12-23 W49.proc-arch-review — raised (Reader A; the `retryOne` call verified at `L4678-4692`).
+  - 2026-12-24 W49.proc-s418-verify (Gemini Neon (Medium)) — reproduced on unpatched code in `RotationRuleTestDriver` (`retryOne(index: 0, outputDirectory:, rotation: 270)` on a 90° printed page with `rotationMode = .off` returned `"50 / n"` instead of `UNIVERSITY ARCHIVES`); fixed in `OCRProcessor+Pipeline.swift` (`retryOne` constructs `PreparedRotation` from `rotation` and passes `preparedRotation: forcedRotation` into `performOCRCall`) and `OCRProcessor+OCR.swift` (`performOCRCallUntracked` and refusal fallback write the upright copy when `rotationMode != .off || preparedRotation != nil`, `detectRotation` honors matching `preparedRotation` even when `mode == .off`, and `fixedOrientation` clears `preparedRotation`); verified PASS in `test-rotation-rule.sh`.
 
 ### S-419 · Process Files and Settings estimate an Indra Tiny run at reading time only, about fifteen times too short
 
@@ -4967,9 +4968,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/OCRView.swift` `timeEstimate`; `Views/Settings/SettingsEstimateFooter.swift` `headline`; `Models/TimeEstimator.swift` `estimate`; `Settings/SetupProcessEstimate.swift` `visionSeconds`. Introduced by `7682588d9` (the footer's reading-only figure predates it).
 - **Would confirm it:** time a real Indra Tiny batch of 50 or more photos against the Process Files estimate shown before Start (a measured real batch, per the tried-in-app rule).
 - **Would clear it:** estimate Indra Tiny with the shared full-batch formula, substituting its measured reading time at one worker, and take the per-page figure from one place.
-- **Status:** Open · queued `W49.proc-s418-verify`.
+- **Status:** Closed (fixed 2026-12-24, `W49.proc-s418-verify`).
 - **History:**
   - 2026-12-23 W49.proc-arch-review — raised (Reader A; `TimeEstimator.estimate` and `visionSeconds` verified).
+  - 2026-12-24 W49.proc-s418-verify (Gemini Neon (Medium)) — reproduced on unpatched code (`IndraTinyClient.secondsPerPage` was `0.180` vs route table `0.149`, and Process Files estimated 50 photos at `9.0 s` while a measured real 50-photo Indra Tiny batch of scratch copies from `RG 165 — War Department` via `ProcessFilesTestDriver` with `rotationMode = .agreement` and `taggingMode = .none` took `374.75 s` wall / `7.495 s/page` Debug, `2,306.6 MB` peak RSS, 50/50 searchable PDFs written); fixed in `IndraTinyClient.swift` (single source of truth from `SettingsRouteTable.bundled`, `0.149 s/p`), `SetupProcessEstimate.swift` (`indraTinySeconds(pages:)` = `pages * (IndraTinyClient.secondsPerPage + Self.localOutputSeconds)` = `3.650 s/p`, `3,650 s` / `~61 min` per 1,000 pages at one worker), `OCRView.swift`, and `SettingsEstimateFooter.swift`; verified PASS in `test-rotation-rule.sh`.
 
 ### S-420 · A CHURRO-3B install holds the single install slot while it waits for a reading stage, shows "Downloading… 99%" throughout, and names conversion failures as connection problems
 
@@ -5002,9 +5004,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFReaderRoute.swift` `read(_:page:with:customPrompt:acceptsIndraNoText:)`; `OCR/ScannedPDF/ScannedPDFEngine.swift` outcome message. Introduced by `17cdedc9a`.
 - **Would confirm it:** run `ScannedPDFEngine` with the Indra Tiny route on a two-page handwritten or Cyrillic PDF: status `.succeeded`, both pages empty, message silent about it.
 - **Would clear it:** treat only a genuinely blank render as an empty page (an ink test on the render), or report "N pages had no printed Latin text" in the outcome and the file row.
-- **Status:** Open · queued `W49.proc-s418-verify`.
+- **Status:** Closed (fixed 2026-12-24, `W49.proc-s418-verify`).
 - **History:**
   - 2026-12-23 W49.proc-arch-review — raised (Reader A).
+  - 2026-12-24 W49.proc-s418-verify (Gemini Neon (Medium)) — reproduced on unpatched code in `RotationRuleTestDriver` (two-page non-Latin inked PDF through `ScannedPDFEngine` with Indra Tiny returned `.succeeded` with empty notes and a misleading JBIG2/pale-drawing message); fixed in `ScannedPDFReaderRoute.swift` (`pageHasInk(_:)` preserving aspect ratio up to 1024 px long side and `-18` contrast cutoff below 90th-percentile paper background), `ScannedPDFCheckpoint.swift` (`noPrintedLatinText: Bool?`), and `ScannedPDFEngine.swift` (counts inked `indra_no_text` pages across fresh and resumed checkpoints, reports `"N pages had no printed Latin text"` in `outcome.message` for both searchable and extract-text outputs while preserving non-blank-warning engine notes, and lists the exact pages in `outcome.notes`); verified PASS in `test-rotation-rule.sh` including blank flyleaf, faint thin pencil strokes, and aged blank paper fixtures. Cross-family review by Claude (`claude-sonnet-5-6`) addressed.
 
 ### S-423 · The third manual-specialist checkbox puts model-named opt-ins on default surfaces, labels emem Indic "Unavailable", and sends subscription and API users to a Step 4 that offers no download
 
@@ -5036,6 +5039,7 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+OCR.swift` `performOCRCallUntracked` local-fallback block. Extended by `17cdedc9a`.
 - **Would confirm it:** a synthetic Indra Tiny run with a stubbed failing local reader on a handwritten page: the result's `errorMessage` names Indra Tiny, not the local failure.
 - **Would clear it:** keep the first error (and name both readers) when the fallback also returns no text.
-- **Status:** Open · queued `W49.proc-s418-verify`.
+- **Status:** Closed (fixed 2026-12-24, `W49.proc-s418-verify`).
 - **History:**
   - 2026-12-23 W49.proc-arch-review — raised (Reader A; low).
+  - 2026-12-24 W49.proc-s418-verify (Gemini Neon (Medium)) — reproduced on unpatched code in `RotationRuleTestDriver` (stubbed failing Qwen3-VL 8B local reader on a non-Latin page in an Indra Tiny run had its error overwritten by `"Indra Tiny found no readable printed Latin text on this page."`); fixed in `OCRProcessor+OCR.swift` (`performOCRCallUntracked` local-fallback block preserves the primary error, `errorCode`, and names both readers when the built-in fallback also returns no text); verified PASS in `test-rotation-rule.sh`.

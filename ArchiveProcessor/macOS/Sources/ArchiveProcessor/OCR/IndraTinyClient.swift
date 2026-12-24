@@ -12,8 +12,10 @@ import Foundation
 struct IndraTinyClient: Sendable {
     static let modelID = "indra-tiny"
     static let noTextCode = "indra_no_text"
-    // Measured median for books and typed pages. Dense newspapers can take about six times longer.
-    static let secondsPerPage = 0.18
+    // Measured median per-page reading time from the bundled route table (`indra-tiny-baseline-20261221.json`).
+    // Single source of truth shared by the Advisor, Settings footer, and Process Files (S-419).
+    static let secondsPerPage: Double =
+        SettingsRouteTable.bundled?.stage("reading")?.route(modelID)?.secondsPerUnit ?? 0.149
     static let workerCount = 1
     static let checkingMessage = "Checking the bundled Indra Tiny reader…"
 

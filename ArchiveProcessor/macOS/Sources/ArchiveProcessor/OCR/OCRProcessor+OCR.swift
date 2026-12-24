@@ -2416,7 +2416,8 @@ extension OCRProcessor {
                             imageURL: imageURL, provider: provider, model: model, thinkingLevel: thinkingLevel, apiKey: apiKey,
                             previousText: previousText, previousImageURL: previousImageURL, customPrompt: customPrompt,
                             imageScale: imageScale, gatewayConfig: gatewayConfig, localAgent: localAgent,
-                            rotationMode: fixedOrientation ? .off : rotationMode, preparedRotation: preparedRotation,
+                            rotationMode: fixedOrientation ? .off : rotationMode,
+                            preparedRotation: fixedOrientation ? nil : preparedRotation,
                             standardImageMB: standardImageMB, visionSettings: visionSettings,
                             cascade: cascade, refusalFallback: refusalFallback, refusalRoutes: refusalRoutes,
                             readers: readers, imported: imported)
@@ -2546,7 +2547,7 @@ extension OCRProcessor {
         let needsUprightCopy = localGatewayRoute != nil || gatewayConfig?.isLocalModel == true || readsWithIndraTiny
         var earlyVerdict: RotationVerdict?
         var readURL = imageURL
-        if needsUprightCopy, rotationMode != .off {
+        if needsUprightCopy, rotationMode != .off || preparedRotation != nil {
             let verdict = await rotationCorrection
             earlyVerdict = verdict
             if let turn = verdict.correction, turn % 360 != 0, let upright = writeUprightCopy(of: imageURL, degrees: turn) {
@@ -2610,13 +2611,37 @@ extension OCRProcessor {
         // first and reads each model once.
         if adoptsRoute, localGatewayRoute != nil, networkResult.text == nil, !Task.isCancelled, let first = routedRecord {
             let fallbackURL = runModel.id == IndraTinyClient.modelID ? readURL : imageURL
-            NSLog("[OCR] \(imageURL.lastPathComponent): the reader on this Mac failed (\(networkResult.errorMessage ?? "no text")); \(runModel.displayName) reads it")
+            let primaryError = networkResult.errorMessage ?? "returned no text"
+            let primaryName = localGatewayRoute?.displayName ?? first.model
+            NSLog("[OCR] \(imageURL.lastPathComponent): the reader on this Mac failed (\(primaryError)); \(runModel.displayName) reads it")
             if let vision = try? PageReaders.reader(provider: runProvider, model: runModel, apiKey: runKey,
                                                     thinkingLevel: runThinking, visionSettings: visionSettings),
                let reading = try? await vision.read(PageReaderInput(
                    imageURL: fallbackURL, previousText: previousText, previousImageURL: previousImageURL,
                    customPrompt: customPrompt, imageScale: scale, costScale: imageScale)).detail {
-                networkResult = reading
+                if reading.text != nil {
+                    networkResult = reading
+                } else {
+                    // S-425: keep the first error and name both readers when the fallback also returns no text.
+                    let fallbackError = reading.errorMessage ?? "returned no text"
+                    let combined = "\(primaryName) failed (\(primaryError)); \(runModel.displayName) fallback also returned no text (\(fallbackError))"
+                    networkResult = OCRResult(
+                        text: nil, classification: networkResult.classification,
+                        rotationDegrees: networkResult.rotationDegrees,
+                        errorMessage: combined, errorCode: networkResult.errorCode,
+                        enclosure: networkResult.enclosure,
+                        ocrClassification: .some(networkResult.ocrClassification),
+                        ocrEnclosure: .some(networkResult.ocrEnclosure),
+                        secondReader: networkResult.secondReader,
+                        pageReader: networkResult.pageReader,
+                        imported: networkResult.imported,
+                        readingCodes: networkResult.readingCodes,
+                        newspaperLayout: networkResult.newspaperLayout,
+                        readPoorly: networkResult.readPoorly,
+                        imageCorrectionApplied: networkResult.imageCorrectionApplied,
+                        providerRequestCount: networkResult.providerRequestCount
+                    )
+                }
                 routedRecord = PageReaderRecord(kind: first.kind, confidence: first.confidence, reason: .localFailed,
                                                 provider: runProvider.rawValue, model: runModel.displayName,
                                                 readingKind: first.readingKind)
@@ -2650,7 +2675,7 @@ extension OCRProcessor {
             // goes to the user's other readers (other CLIs first) rather than failing at the refusal. A reader on this
             // Mac (the list's only route when there is no cloud one) gets the page upright, as on its own route.
             let routes = refusalRoutes ?? OCRRefusalFallback.agentRefusalRoutes()
-            if rotationMode != .off, earlyVerdict == nil, routes.contains(where: { $0.gateway?.isLocalModel == true }) {
+            if (rotationMode != .off || preparedRotation != nil), earlyVerdict == nil, routes.contains(where: { $0.gateway?.isLocalModel == true }) {
                 let verdict = await rotationCorrection
                 earlyVerdict = verdict
                 if let turn = verdict.correction, turn % 360 != 0, let upright = writeUprightCopy(of: imageURL, degrees: turn) {
@@ -2724,7 +2749,7 @@ extension OCRProcessor {
         ocrModel: LLMModel? = nil,
         prepared: PreparedRotation? = nil
     ) async -> RotationVerdict {
-        if mode != .off, let prepared, prepared.file == PageVisionCache.FileIdentity(imageURL) {
+        if let prepared, prepared.file == PageVisionCache.FileIdentity(imageURL) {
             return prepared.verdict
         }
         switch mode {

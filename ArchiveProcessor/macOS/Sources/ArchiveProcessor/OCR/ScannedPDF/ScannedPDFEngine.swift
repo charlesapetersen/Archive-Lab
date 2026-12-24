@@ -175,14 +175,17 @@ struct ScannedPDFPageReading: Sendable {
     var visionLines: TextLayer.Lines?
     /// The reader that produced this page's reading when per-page-kind routing is active.
     var readerName: String?
+    /// True when Indra Tiny found no printed Latin text on an inked page (S-422).
+    var noPrintedLatinText = false
 
     init(text: String?, handwritten: Bool = false, failure: String? = nil, visionLines: TextLayer.Lines? = nil,
-         readerName: String? = nil) {
+         readerName: String? = nil, noPrintedLatinText: Bool = false) {
         self.text = text
         self.handwritten = handwritten
         self.failure = failure
         self.visionLines = visionLines
         self.readerName = readerName
+        self.noPrintedLatinText = noPrintedLatinText
     }
 }
 
@@ -415,6 +418,7 @@ enum ScannedPDFEngine {
                                                   control: control, reader: effectiveReader, progress: progress)
                 staged = written.staged
                 toPublish = staged
+                outcome.message = written.message
                 outcome.notes = unique(runNotes + written.notes)
             }
             if control.isCancelled || Task.isCancelled { throw Stop.cancelled }
@@ -563,6 +567,7 @@ enum ScannedPDFEngine {
         var textPageReaders: [String] = []
         var notes: [String] = []
         var allDigitalKeptAsIs = false
+        var noPrintedLatinCount = 0
         let readShare = reader == nil ? 0.0 : 0.7
         if let reader, let pdf {
             let readResult = try await readPages(input, pdf: pdf, pageCount: pageCount, rebuild: rebuild,
@@ -571,6 +576,7 @@ enum ScannedPDFEngine {
                                                  progress: { progress($0 * readShare) })
             pdf.release()
             notes += readResult.notes
+            noPrintedLatinCount = readResult.noPrintedLatinCount
             if !rebuild && readResult.pages.isEmpty && readResult.passThroughCount == pageCount {
                 allDigitalKeptAsIs = true
             }
@@ -671,6 +677,14 @@ enum ScannedPDFEngine {
         if allDigitalKeptAsIs {
             message = "Done — all \(pageCount) \(pageCount == 1 ? "page already has" : "pages already have") digital text; kept unchanged."
             notes.append("All \(pageCount) \(pageCount == 1 ? "page was" : "pages were") already born digital and passed through unchanged.")
+        } else if noPrintedLatinCount > 0 {
+            let clause = "\(noPrintedLatinCount) \(noPrintedLatinCount == 1 ? "page" : "pages") had no printed Latin text"
+            if result.message.isEmpty || result.message == "Done."
+                || (noPrintedLatinCount == pageCount && result.message.hasPrefix("no text was found on any of")) {
+                message = "Done — \(clause)."
+            } else {
+                message = "\(result.message) · \(clause)"
+            }
         } else {
             message = result.message
         }
@@ -695,7 +709,7 @@ enum ScannedPDFEngine {
                                   placeLines: Bool, checkpoint: ScannedPDFCheckpoint?, control: RunControl,
                                   reader: PageReader, visionReader: @escaping VisionReader,
                                   progress: @escaping @Sendable (Double) -> Void) async throws
-        -> (pages: [ReadPage], passThroughCount: Int, notes: [String]) {
+        -> (pages: [ReadPage], passThroughCount: Int, noPrintedLatinCount: Int, notes: [String]) {
         let source = input.url, password = input.password
         let passThrough = try await blocking {
             Set(CompressedDocument.digitalPageRoutes(in: source, password: password).passThrough)
@@ -703,13 +717,17 @@ enum ScannedPDFEngine {
         let toRead = (1...pageCount).filter { !passThrough.contains($0) }
         var out: [ReadPage] = []
         var resumed: [Int] = []
+        var noPrintedLatinPages: [Int] = []
         var journalFailure: String?
         for (done, number) in toRead.enumerated() {
             if control.isCancelled || Task.isCancelled { throw Stop.cancelled }
             if let checkpoint, let saved = try await blocking({ checkpoint.page(number) }) {
+                let noLatin = saved.noPrintedLatinText ?? false
+                if noLatin { noPrintedLatinPages.append(number) }
                 out.append(ReadPage(number: number,
                                     reading: ScannedPDFPageReading(text: saved.text, handwritten: saved.handwritten,
-                                                                   readerName: saved.readerName),
+                                                                   readerName: saved.readerName,
+                                                                   noPrintedLatinText: noLatin),
                                     width: saved.width, height: saved.height, aligned: saved.aligned,
                                     vision: saved.vision))
                 resumed.append(number)
@@ -756,11 +774,13 @@ enum ScannedPDFEngine {
             if control.isCancelled || Task.isCancelled { throw Stop.cancelled }
             let page = ReadPage(number: number, reading: reading, width: image.width, height: image.height,
                                 aligned: placed.0, vision: placed.1)
+            if reading.noPrintedLatinText { noPrintedLatinPages.append(number) }
             out.append(page)
             if let checkpoint, journalFailure == nil {
                 let saved = ScannedPDFCheckpointPage(number: number, text: reading.text, handwritten: reading.handwritten,
                                                      width: page.width, height: page.height, aligned: page.aligned,
-                                                     vision: page.vision, readerName: reading.readerName)
+                                                     vision: page.vision, readerName: reading.readerName,
+                                                     noPrintedLatinText: reading.noPrintedLatinText ? true : nil)
                 do {
                     try await blocking { try checkpoint.save(saved) }
                 } catch {
@@ -770,6 +790,12 @@ enum ScannedPDFEngine {
             progress(Double(done + 1) / Double(max(toRead.count, 1)))
         }
         var notes: [String] = []
+        if !noPrintedLatinPages.isEmpty {
+            notes.append(pageList(noPrintedLatinPages)
+                         + " had no printed Latin text for Indra Tiny and "
+                         + (noPrintedLatinPages.count == 1 ? "was" : "were")
+                         + " left without a text layer.")
+        }
         if !resumed.isEmpty {
             notes.append(pageList(resumed) + (resumed.count == 1 ? " was" : " were")
                          + " read in an earlier run that did not finish, and not read again.")
@@ -778,7 +804,7 @@ enum ScannedPDFEngine {
             notes.append("Progress on this file stopped being saved as it went, so an interrupted run would read its "
                          + "remaining pages again: \(journalFailure)")
         }
-        return (out, passThrough.count, notes)
+        return (out, passThrough.count, noPrintedLatinPages.count, notes)
     }
 
     // MARK: Extract text
@@ -789,7 +815,7 @@ enum ScannedPDFEngine {
                                   markStagingCreated: () -> Void,
                                   control: RunControl, reader: PageReader?,
                                   progress: @escaping @Sendable (Double) -> Void) async throws
-        -> (staged: URL, notes: [String]) {
+        -> (staged: URL, message: String, notes: [String]) {
         let s = request.settings
         let snapshot = s.snapshot
         guard let reader, let pdf else {
@@ -813,7 +839,7 @@ enum ScannedPDFEngine {
                 if control.isCancelled || Task.isCancelled { throw Stop.cancelled }
                 throw Stop.failed("The text could not be extracted: \(error.localizedDescription)")
             }
-            return (staged, [])
+            return (staged, "", [])
         }
         // Extract text always renders the displayed crop box (matching `Recogniser.extract` and born-digital pages),
         // never `.mediaBox`, and skips Vision line placement for plain `.text` where boxes are unused.
@@ -853,7 +879,10 @@ enum ScannedPDFEngine {
         let staged = try await blocking { try makeStaged() }
         markStagingCreated()
         try await blocking { try Data(body.utf8).write(to: staged, options: .atomic) }
-        return (staged, readResult.notes)
+        let message = readResult.noPrintedLatinCount > 0
+            ? "Done — \(readResult.noPrintedLatinCount) \(readResult.noPrintedLatinCount == 1 ? "page" : "pages") had no printed Latin text."
+            : ""
+        return (staged, message, readResult.notes)
     }
 
     /// Vision OCR's own text shapes (`Recogniser.extract`), for a reading that did not come from its recogniser.

@@ -354,7 +354,8 @@ struct ScannedPDFReaderRoute: Sendable {
             try await reader.read(PageReaderInput(imageURL: url, customPrompt: customPrompt)).detail
         }
         if acceptsIndraNoText, result.errorCode == IndraTinyClient.noTextCode {
-            return ScannedPDFPageReading(text: "", handwritten: false)
+            let hasInk = Self.pageHasInk(image)
+            return ScannedPDFPageReading(text: "", handwritten: false, noPrintedLatinText: hasInk)
         }
         guard let text = result.text else {
             return ScannedPDFPageReading(text: nil, failure: result.errorMessage ?? "the reader returned no text")
@@ -369,5 +370,41 @@ struct ScannedPDFReaderRoute: Sendable {
             }
         }
         return ScannedPDFPageReading(text: text, handwritten: handwritten)
+    }
+
+    /// Lightweight ink test on a rendered page (S-422): distinguishes a genuinely blank flyleaf from an inked
+    /// handwritten, non-Latin, or illustrated page that Indra Tiny could not read as printed Latin.
+    /// Preserves aspect ratio up to 1024 px on the long side so faint pencil and thin strokes survive downscaling.
+    static func pageHasInk(_ image: CGImage) -> Bool {
+        let srcW = max(1, image.width)
+        let srcH = max(1, image.height)
+        let maxSide = 1024
+        let scale = min(1.0, Double(maxSide) / Double(max(srcW, srcH)))
+        let width = max(1, Int((Double(srcW) * scale).rounded()))
+        let height = max(1, Int((Double(srcH) * scale).rounded()))
+        let total = width * height
+        var pixels = [UInt8](repeating: 255, count: total)
+        guard let context = CGContext(
+            data: &pixels, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width,
+            space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue
+        ) else {
+            return true
+        }
+        context.interpolationQuality = .medium
+        context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        var hist = [Int](repeating: 0, count: 256)
+        for p in pixels { hist[Int(p)] += 1 }
+        // 90th-percentile luminance estimates the paper background; ink is visibly darker than paper.
+        let target = (total * 9) / 10
+        var acc = 0
+        var bg = 255
+        for level in 0..<256 {
+            acc += hist[level]
+            if acc >= target { bg = level; break }
+        }
+        let cutoff = max(0, bg - 18)
+        var ink = 0
+        for level in 0...cutoff { ink += hist[level] }
+        return ink * 1000 >= total
     }
 }

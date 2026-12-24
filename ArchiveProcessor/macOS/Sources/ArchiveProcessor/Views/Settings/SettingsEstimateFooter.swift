@@ -178,6 +178,10 @@ struct SettingsEstimateFooter: View {
         SetupProcessEstimate(visionWorkers: visionWorkers, chip: chip).visionSeconds(pages: pages)
     }
 
+    static func indraTinySeconds(pages: Int = 1000) -> Double {
+        SetupProcessEstimate().indraTinySeconds(pages: pages)
+    }
+
     static func managedLocalSeconds(
         model: ManagedOCRModel,
         pages: Int = 1000,
@@ -206,10 +210,10 @@ struct SettingsEstimateFooter: View {
                 return "1,000 pages: \(reader.builtInReaderName) reads free on this Mac. Only the text goes to \(selectedProvider.rawValue) for the text-only steps."
             }
             if reader.id == IndraTinyClient.modelID {
-                // Measured shipped Swift Core ML median: 0.173 s/p on Owner printed+typewritten (0.186 s/p printed, 0.159 s/p L8),
-                // and 1.160 s/p on dense whole-page L9 newspapers (~6x slower).
+                // S-419: full-batch estimate at one worker (serial orientation pre-pass, reading, PDF/catalogue output).
+                let indraTime = TimeEstimate.fmt(Self.indraTinySeconds(pages: 1000))
                 return "1,000 pages: free — Indra Tiny reads on this Mac and sends nothing off it · "
-                    + TimeEstimate.fmt(1000 * IndraTinyClient.secondsPerPage) + " (books/typed; dense newspapers take ~6× longer)"
+                    + indraTime + " (books/typed; dense newspapers take longer)"
             }
             let visionTime = TimeEstimate.fmt(Self.visionSeconds(pages: 1000))
             return "1,000 pages: free — \(reader.builtInReaderName) reads on this Mac and sends nothing off it · " + visionTime
