@@ -409,7 +409,7 @@ def cmd_run(pack: Path, root: Path, res: Path, group: str) -> int:
         out = res / "shakeout" / f"{cand['model_id']}.json"
         # Written on $SCRATCH while the server runs, then copied beside the record.
         log = root / "server-logs" / f"{cand['model_id']}-{os.environ.get('SLURM_JOB_ID', 'local')}.log"
-        results.append(_run_one_model(cand, pages, out, log))
+        results.append(_run_one_model(cand, pages, out, log, pack))
         if log.is_file():
             (res / "shakeout" / "logs").mkdir(parents=True, exist_ok=True)
             shutil.copy2(log, res / "shakeout" / "logs" / log.name)

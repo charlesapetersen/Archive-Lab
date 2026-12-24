@@ -151,6 +151,35 @@ class TestIndexShakeout(unittest.TestCase):
         self.assertEqual(image_url, "data:image/jpeg;base64," +
                          S.base64.b64encode(pages[2]["source_id"].encode()).decode())
 
+    def test_every_group_runs_from_the_command_line_entry_to_its_summary(self):
+        class Fake:
+            pid = 0
+
+            def poll(self):
+                return None
+
+        class Reply(io.BytesIO):
+            status = 200
+
+        def urlopen(req, timeout):
+            if isinstance(req, str):
+                return Reply()
+            return Reply(json.dumps({
+                "choices": [{"message": {"content": "text"}, "finish_reason": "stop"}]}).encode())
+
+        root, res = self.tmp / "root", self.tmp / "res"
+        for group in ("l40s-1x", "h100-1x", "h100-4x"):
+            with mock.patch.dict(sys.modules, {"vllm": mock.Mock(__version__="x")}), \
+                    mock.patch.object(S.subprocess, "Popen", return_value=Fake()), \
+                    mock.patch.object(S, "stop_server"), \
+                    mock.patch("urllib.request.urlopen", urlopen):
+                self.assertEqual(S.main(["run", str(self.pack), str(root), str(res), group]), 0)
+            results = json.loads((res / "shakeout" / f"summary-{group}.json").read_text())["results"]
+            expected = [c["model_id"] for c in S.CANDIDATES if c["group"] == group]
+            self.assertEqual([r["model_id"] for r in results], expected)
+            self.assertEqual({r["pages_answered"] for r in results}, {6})
+            self.assertEqual({r["status"] for r in results}, {"server_ready"})
+
     def test_real_submit_does_not_need_the_login_nodes_python(self):
         fake = self.tmp / "bin"
         fake.mkdir()
