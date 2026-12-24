@@ -1,6 +1,7 @@
 {
   "id": "arabic-yemeni-manuscript-tradition-brill",
-  "stratum": "ar-hw-early-abbasid-book (unassigned)",
+  "stratum": "N256",
+  "frozen_stratum": "N256",
   "language_script": "Arabic (Yemeni manuscript tradition, Arabic script)",
   "title": "The Yemeni Manuscript Tradition (Hollenberg, Rauch, & Schmidtke, eds., Brill, 2015)",
   "url": "https://brill.com/edcollbook/title/27110",
@@ -14,10 +15,10 @@
     "ill_page_range": null,
     "provider": "Brill via Stanford Libraries"
   },
-  "status": "downloaded",
+  "status": "frozen",
   "added_by": "interactive-clickthrough-2026-12-24",
   "added_date": "2026-12-24",
-  "notes": "Downloaded 2026-12-24 via Stanford proxy: 317 pp., 42 embedded images, 15,117 native Unicode Arabic chars.",
+  "notes": "Downloaded 2026-12-24 via Stanford proxy: 317 pp., 42 embedded images, 15,117 native Unicode Arabic chars. [2026-12-24 W52.bench-expand-acquire-3: Froze N256 from ch. 2 (Ansari, Madelung, & Schmidtke), MS Sanaa al-Maktaba al-Gharbiyya kalam 797, 11 complete folio sides ff. 2b-7b (19,834 chars, 3,863 words). Partial f. 8a (7/16 lines) excluded. Left (a) folios rotated 90 deg CCW upright. Decoded all 29 body ArabicTypesetting PUA ligatures deterministically to standard Arabic Unicode. Not assigned to ar-hw-early-abbasid-book (9c-11c) because kalam 797 is 7th/13th c.; added new Tier 1.a Arabic slot ar-hw-yemeni-zaydi-kalam. publish_image=false.]",
   "triage": {
     "bucket": "ready",
     "checked_date": "2026-12-24",
