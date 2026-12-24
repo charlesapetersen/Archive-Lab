@@ -2492,10 +2492,12 @@
             "format_note": "newspaper",
             "script": "Arab",
             "period": "1905–1965",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Library of Congress / University of Manchester / Women's Worlds in Qajar Iran",
-            "notes": "Multi-column Persian press distinct from modern book typography. 2026-12-24: source found (Ettelaat 1926, fa.wikisource level 3, 15 pages); resume from execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-fa-ettelaat.md."
+            "strata": [
+              "N206"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "N206: 15 proofread (level 3, Tier 2) pages of the Tehran daily Ettelaat, August 1926."
           },
           {
             "slot_id": "fa-hw-naskh-taliq",
@@ -9278,6 +9280,14 @@
       "script": "Latn",
       "region": "North America",
       "country": "Canada"
+    },
+    "N206": {
+      "tier": "1.a",
+      "language_id": "fa",
+      "language_name": "Persian",
+      "slot_id": "fa-type-20c-news",
+      "subgroup": "core",
+      "modality": "type"
     }
   },
   "updated_date": "2026-12-24",
