@@ -259,10 +259,18 @@ def build(args: argparse.Namespace) -> int:
     if not isinstance(cands, list) or not cands:
         raise SystemExit('candidates must be a non-empty list')
     pack_type = getattr(args, 'pack_type', 'vllm-ocr-ext') or 'vllm-ocr-ext'
+    adapter_pack_types = {
+        'calamari': 'calamari-ocr-ext',
+        'honkoku': 'honkoku-ocr-ext',
+        'surya': 'surya-ocr-ext',
+        'peft-vlm': 'peft-vlm-ocr-ext',
+        'transformers': 'peft-vlm-ocr-ext',
+    }
     for candidate in cands:
         adapter = candidate.get('adapter')
-        if adapter in ('calamari', 'honkoku', 'surya', 'peft-vlm') and pack_type != f'{adapter}-ocr-ext':
-            raise SystemExit(f"{candidate['key']}: adapter {adapter} needs --pack-type {adapter}-ocr-ext")
+        required_pack_type = adapter_pack_types.get(adapter)
+        if required_pack_type and pack_type != required_pack_type:
+            raise SystemExit(f"{candidate['key']}: adapter {adapter} needs --pack-type {required_pack_type}")
     for stratum in strata:
         for candidate in cands:
             key = _canonical_candidate_key(candidate['key'])

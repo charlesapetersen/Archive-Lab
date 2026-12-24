@@ -80,6 +80,12 @@ class ExtColabBatchPlanTests(unittest.TestCase):
                 args.strata = 'N162'
                 with self.assertRaisesRegex(SystemExit, '--pack-type calamari-ocr-ext'):
                     ecb.build(args)
+                candidates.write_text(json.dumps([{'key': 'bdrc-tibetan-ocr', 'adapter': 'transformers'}]))
+                with self.assertRaisesRegex(SystemExit, '--pack-type peft-vlm-ocr-ext'):
+                    ecb.build(args)
+                candidates.write_text(json.dumps([{'key': 'honkoku-ocr', 'adapter': 'honkoku'}]))
+                with self.assertRaisesRegex(SystemExit, '--pack-type honkoku-ocr-ext'):
+                    ecb.build(args)
             self.assertFalse(work.exists())
 
     def test_queued_specialists_use_candidate_keys(self):
