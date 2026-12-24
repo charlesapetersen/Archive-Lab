@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 320,
-    "tier1_strata": 254,
-    "clusters_total": 1145,
-    "pages_total": 8971,
+    "strata_total": 321,
+    "tier1_strata": 255,
+    "clusters_total": 1146,
+    "pages_total": 8981,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -70,22 +70,22 @@
       "1_historical_print_complex_layout": 157,
       "2_degraded_microfilm": 9,
       "3_tables_ledgers": 3,
-      "4_historical_handwriting_cursive": 136,
+      "4_historical_handwriting_cursive": 137,
       "5_pre_modern_paleography": 368,
       "6_underrepresented_languages_scripts": 120,
       "excluded_atlas_only": 244,
       "unmapped_pending_audit": 108
     },
     "by_eligibility_clusters": {
-      "eligible": 781,
+      "eligible": 782,
       "excluded": 244,
       "pending": 120
     },
     "by_convention_flags_status": {
-      "pending_audit": 1145
+      "pending_audit": 1146
     },
     "by_difficulty_rating": {
-      "pending": 1145
+      "pending": 1146
     }
   },
   "strata": {
@@ -2804,6 +2804,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N194:bj-rkp441-pulkava"
+      ]
+    },
+    "N195": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N195:hathaway-ottoman-genizah"
       ]
     },
     "N20": {
@@ -27684,6 +27693,37 @@
       "lang_script_family": "ces_Latn",
       "fineweb2_pairs": [
         "ces_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N195:hathaway-ottoman-genizah": {
+      "source_cluster_id": "N195:hathaway-ottoman-genizah",
+      "category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (16th–early 19th century CE)."
+      },
+      "stratum": "N195",
+      "gt_tier": "Tier 1",
+      "page_count": 10,
+      "script_family": "Arab",
+      "lang_script_family": "arb_Arab",
+      "fineweb2_pairs": [
+        "arb_Arab"
       ],
       "fineweb2_below_100m": false
     },

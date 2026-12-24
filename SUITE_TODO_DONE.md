@@ -26014,3 +26014,7 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-lang-script-expand-20261224-autoqueue-permission -->
 - 2026-12-24 · W52.bench-expand-depth (standing; checkpoint, not complete): froze **N194** (26 pages of the 1531 Old Czech Pulkava chronicle, Kraków BJ Rkp. 441 IV, Zenodo 17910066, Tier 1 `external-human-verified`; slot `cs-hw-early-modern`; exclude Medusa and anything trained on the deposit). Also logged tries on the zh deeds, zh pen-cursive and ja woodblock-kana gaps and five rejected datasets. Kept: verified N194 mirrors in `~/Models` and `/Volumes/Archive Test`; the download and staging scratch moved to the Trash. Note: `execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-n194-czech.md`. · §Archive OCR Bench
   <!-- /W52.bench-expand-depth-n194 -->
+
+
+- 2026-12-24 · W52.bench-expand-strata-africa-north-sahel (standing slice) · Froze N195, ten Tier 1 Arabic manuscript sides from Ottoman Egypt. The CHURRO-DS and manifest checks found no overlaps. Verified 32 files in each private copy, including the pinned edition inputs. Removed redundant scratch after verification. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-north-sahel-n195-hathaway-genizah.md)
+  <!-- /W52.bench-expand-strata-africa-north-sahel-n195 -->

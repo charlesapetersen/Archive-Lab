@@ -5046,3 +5046,14 @@ Twenty pages (24,996 chars) of Ahmad Kasravi's *Tarikh-e pansad saleh-ye Khuzest
 - **Scope:** clean modern Persian type with some Arabic verse; says nothing about lithographs or period letterpress. The reprint's date is unknown, so the slot's 1920–1990 period is not confirmed.
 
 [Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-l141-l142-printed-books.md)
+
+
+## N195 — Arabic court records and correspondence from Ottoman Egypt
+
+Ten photographed sides from Jane Hathaway’s scholarly edition of the
+Ottoman-era Cairo Genizah pair with 229 manuscript lines in the
+Princeton Geniza Project’s original-script export. The draw covers
+the sixteenth century through 1829. The CHURRO-DS audit and manifest
+comparisons found no overlap. Both private copies include the pinned
+PDF and HTML inputs. OCR scoring is pending.
+[Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-north-sahel-n195-hathaway-genizah.md).
