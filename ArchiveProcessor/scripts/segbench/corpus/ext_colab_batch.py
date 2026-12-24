@@ -148,12 +148,13 @@ SPECIALIST_PILOT_HOLDS: dict[tuple[str, str], str] = {
 }
 
 
-# Holds documented in the L124 and N162 benchmark slice records.
+# Holds documented in the L124, N162 and N195 benchmark slice records.
 COLAB_SOURCE_HOLDS = {
     'L124': 'Nyingarn access conditions require local processing until cloud permission is established',
 }
 COLAB_EXPOSURE_HOLDS = {
     ('N162', 'qari-ocr-v03-2b'): 'Qari training exposure to the edition and Geniza text mirrors needs review',
+    ('N195', 'qari-ocr-v03-2b'): 'Qari training inventory is not cleared for the ten PGP shelfmarks',
 }
 
 
