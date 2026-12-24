@@ -46916,6 +46916,22 @@
     "pages": 11
    },
    {
+    "stratum": "N246",
+    "language": "Persian",
+    "script": "Aran",
+    "era": "1848-1851",
+    "kind": "Qajar administrative correspondence (handwritten Shikaste-Nastaliq)",
+    "pages": 15
+   },
+   {
+    "stratum": "N248",
+    "language": "Ottoman Turkish",
+    "script": "Arabic",
+    "era": "1750_1900",
+    "kind": "handwriting",
+    "pages": 13
+   },
+   {
     "stratum": "N25",
     "language": "Javanese",
     "script": "Java",
@@ -46930,6 +46946,14 @@
     "era": "1927",
     "kind": "Printed books",
     "pages": 19
+   },
+   {
+    "stratum": "N250",
+    "language": "Ottoman Turkish",
+    "script": "Arab",
+    "era": "late nineteenth to early twentieth century (pre-1928)",
+    "kind": "pre-1928 Ottoman Turkish Arabic-script printed books (prose and two-column verse)",
+    "pages": 12
    },
    {
     "stratum": "N26",
@@ -80960,6 +80984,90 @@
     "word_f1_ci95": [
      0.3521572235653092,
      0.5386289387082723
+    ]
+   },
+   {
+    "stratum": "N243",
+    "reader": "Apple Vision",
+    "setting": "Automatic language (macOS 27.2.1)",
+    "pages": 14,
+    "with_text": 14,
+    "nes": 0.9767669027221791,
+    "word_f1": 0.9436369286457514,
+    "chars_read": 14040,
+    "truth_chars": 17782,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9716630740336958,
+     0.981766061855374
+    ],
+    "word_f1_ci95": [
+     0.9266256783489242,
+     0.9595457939324559
+    ]
+   },
+   {
+    "stratum": "N244",
+    "reader": "Apple Vision",
+    "setting": "Automatic language (macOS 27.2.1)",
+    "pages": 25,
+    "with_text": 25,
+    "nes": 0.9724267134052,
+    "word_f1": 0.9013584650158996,
+    "chars_read": 22771,
+    "truth_chars": 27314,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9687560221319693,
+     0.9760620252435737
+    ],
+    "word_f1_ci95": [
+     0.8865314390833133,
+     0.9157395528263317
+    ]
+   },
+   {
+    "stratum": "N245",
+    "reader": "Apple Vision",
+    "setting": "Automatic language (macOS 27.2.1)",
+    "pages": 11,
+    "with_text": 11,
+    "nes": 0.06275188523005461,
+    "word_f1": 0.0,
+    "chars_read": 3862,
+    "truth_chars": 22239,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.04664257089528594,
+     0.07836721776976036
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "stratum": "N246",
+    "reader": "Apple Vision",
+    "setting": "Automatic language (macOS 27.2.1)",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.16037118466562977,
+    "word_f1": 0.004391043056820342,
+    "chars_read": 1282,
+    "truth_chars": 7647,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.13390282707830986,
+     0.18544327829379806
+    ],
+    "word_f1_ci95": [
+     0.001246105919003115,
+     0.007934656763985451
     ]
    },
    {
@@ -209627,7 +209735,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1750_1900",
@@ -209650,16 +209758,51 @@
      "x": 712.79,
      "y": 170.55,
      "best_cloud": null,
-     "best_local": null,
-     "best_app_local": null,
+     "best_local": {
+      "nes": 97.68,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 97.68,
+      "answered_pages": 14,
+      "refused_pages": 0,
+      "pages_scored": 14,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "best_app_local": {
+      "nes": 97.68,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 97.68,
+      "answered_pages": 14,
+      "refused_pages": 0,
+      "pages_scored": 14,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 97.68,
+        "reader": "Apple Vision",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 97.68,
+        "answered_pages": 14,
+        "refused_pages": 0,
+        "pages_scored": 14,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "local_ready",
      "note": "14 ProofreadPage level 4 (Validated) body pages (PDF pp. 5-13, 19-23; native 256 ppi grayscale JPEGs) from Ka Niam jong ki Khasi by Jeebon Roy (Shillong, 1897). Public domain; Tier 3 South Asia Austroasiatic breadth.",
      "source_links": [
       {
@@ -209735,7 +209878,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "se_asia_other",
      "region_label": "Southeast Asia & Other",
      "era": "1900_present",
@@ -209758,16 +209901,51 @@
      "x": 793.1,
      "y": 203.82,
      "best_cloud": null,
-     "best_local": null,
-     "best_app_local": null,
+     "best_local": {
+      "nes": 97.24,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 97.24,
+      "answered_pages": 25,
+      "refused_pages": 0,
+      "pages_scored": 25,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "best_app_local": {
+      "nes": 97.24,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 97.24,
+      "answered_pages": 25,
+      "refused_pages": 0,
+      "pages_scored": 25,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 97.24,
+        "reader": "Apple Vision",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 97.24,
+        "answered_pages": 25,
+        "refused_pages": 0,
+        "pages_scored": 25,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "local_ready",
      "note": "25 evenly spaced level-4 validated Wikisource pages of Pura Villanueva Kalaw's 1934 Kapampangan cookbook (colour scan).",
      "source_links": [
       {
@@ -209887,7 +210065,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "0_1000",
@@ -209910,16 +210088,51 @@
      "x": 643.53,
      "y": 136.79,
      "best_cloud": null,
-     "best_local": null,
-     "best_app_local": null,
+     "best_local": {
+      "nes": 6.28,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 6.28,
+      "answered_pages": 11,
+      "refused_pages": 0,
+      "pages_scored": 11,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "best_app_local": {
+      "nes": 6.28,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 6.28,
+      "answered_pages": 11,
+      "refused_pages": 0,
+      "pages_scored": 11,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 6.28,
+        "reader": "Apple Vision",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 6.28,
+        "answered_pages": 11,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Tier 3 Central Asia addition from Invisible East Digital Corpus (Gold Sims-Williams editions); 11 distinct leather documents (311 lines, 22,239 chars).",
      "source_links": [
       {
@@ -209973,18 +210186,413 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N246",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "scored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "c. 1848\u20131851 (1264\u20131268 AH, early Naser al-Din Shah Qajar)",
+     "script": "Arabic",
+     "languages": "Persian",
+     "kind": "Qajar administrative correspondence (handwritten Shikaste-Nastaliq)",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 15,
+     "countries": [
+      "IR"
+     ],
+     "place": "Tehran, Iran",
+     "place_precision": "regional_anchor",
+     "place_basis": "Royal Qajar court correspondence between Prime Minister Amir Kabir and Naser al-Din Shah (MS 235, Series III-A, Box 1, Folder 12).",
+     "lon": 51.39,
+     "lat": 35.69,
+     "x": 606.13,
+     "y": 140.01,
+     "best_cloud": null,
+     "best_local": {
+      "nes": 16.04,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 16.04,
+      "answered_pages": 15,
+      "refused_pages": 0,
+      "pages_scored": 15,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "best_app_local": {
+      "nes": 16.04,
+      "reader": "Apple Vision",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 16.04,
+      "answered_pages": 15,
+      "refused_pages": 0,
+      "pages_scored": 15,
+      "completion": 1.0,
+      "metric": "strict"
+     },
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": [
+       {
+        "nes": 16.04,
+        "reader": "Apple Vision",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 16.04,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "both_struggle",
+     "note": "Tier 1.a Persian gap (fa-hw-qajar-pahlavi-admin) from Yale Ghassem Ghani Collection MS 235; 15 upright one-page letters (7,647 chars). Two upside-down scans (giiia-012, giiia-013) excluded.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ghani.macmillan.yale.edu/transcribed-documents/giiia"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-1-0"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-2-0"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-3"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-4"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-5-0"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-6"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-7-0"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-8-0"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-9-0"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-14-0"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-15"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-16-0"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-18"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-19-0"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ghani.macmillan.yale.edu/g-iii-20-0"
+      }
+     ],
+     "licences": [
+      "Yale University Library Digital Collections \u2014 Ghassem Ghani Collection (MS 235). Images carry a translucent 'The Ghani Collection at Yale' watermark; private scholarly benchmark use only."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N248",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "19th c. (Ottoman archival correspondence, decrees, petitions)",
+     "script": "Arabic",
+     "languages": "Ottoman Turkish",
+     "kind": "Handwritten Ottoman Rik'a archival documents (native line crops stacked RTL)",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 13,
+     "countries": [
+      "TR"
+     ],
+     "place": "Istanbul",
+     "place_precision": "provenance",
+     "place_basis": "Sublime Porte / Ottoman state archive bureaucratic Rik'a documents",
+     "lon": 28.98,
+     "lat": 41.01,
+     "x": 549.59,
+     "y": 124.06,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "13 authentic Ottoman bureaucratic Rik'a documents (314 lines, 32,139 chars; native line crops stacked RTL) from Osmanlica.com RiqaTestset.zip (2021-04-07). Tier 2 reference (publisher-verified Ottoman Arabic-script benchmark; independent second-human verification undocumented). Private kept copy only (publish_image: false; no CC redistribution licence). Public benchmark overlap noted: 12/13 docs have lines in gusta-bib/ottoman-htr Riqa-157; 675e3a55 is in RikaOCR docsplit/test.lst. Exclude models trained/tuned on Osmanlica.com Rik'a data.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#607bbffc-76ea-4496-a8ae-94f005328e9a"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://osmanlica.com/test"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#e6946bd7-8f73-4125-bc46-45b2e4a0f7b5"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#3f18e139-44cc-4227-88dc-382c5746e70c"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#f9a0108f-256d-4736-b826-ea47c304af22"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#e69dc65c-b637-46e2-87d6-1caf53df2087"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#dc33d1f5-b179-4edb-93b6-f609ef488211"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#03d875c7-827e-4313-83a8-00246f98d0dc"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#c0dde61a-dd64-45eb-baeb-f351def1f67e"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#95017d10-8dbb-4a78-b979-6c4e0a070a0f"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#76fb19bb-8106-4827-b137-bcd60ad73b8d"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#fd7767ad-3792-45f5-bb71-ead1ce1136d6"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#246500c0-805c-4ae0-b058-891780e3a8dc"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://osmanlica.com/test#675e3a55-9125-4502-8f60-b8a5ab6af227"
+      }
+     ],
+     "licences": [
+      "Osmanlica.com research/academic benchmark terms (no CC redistribution licence; attribute dataset version/date; private kept copy only, publish_image: false)."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N250",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "late 19th century (pre-1928; Hayriye-i Nabi 1889)",
+     "script": "Arabic",
+     "languages": "Ottoman Turkish",
+     "kind": "Pre-1928 Ottoman Turkish Arabic-script printed books (prose and two-column verse)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 12,
+     "countries": [
+      "TR"
+     ],
+     "place": "Istanbul, Turkey",
+     "place_precision": "regional_anchor",
+     "place_basis": "Ottoman Turkish books printed in Istanbul (Kitabhane-i Ebuzziya / Matbaa-i \u00c2mire tradition, HathiTrust public-domain scans).",
+     "lon": 28.98,
+     "lat": 41.01,
+     "x": 549.59,
+     "y": 124.06,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 1.a Ottoman/Turkish gap (tr-type-ottoman-print) from OpenITI/arabic_print_data @0e7ded8820602afa74899d9893504aa70ba2f7e2: 6 pages Giridi H\u00fcl\u00e2sat\u00fc\u2019l-\u0130\u2019tib\u00e2r prose + 6 pages Hayriye-i Nabi two-column verse (379 lines, 11,609 chars). Excludes mizan_al_haqq (fragmented ALTO lines), hayriye_18, and hayriye_24.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/OpenITI/arabic_print_data/blob/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/ottoman_turkish_giridi_ahemt_res/giridi.pdf_000021.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/OpenITI/arabic_print_data/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/ottoman_turkish_giridi_ahemt_res/giridi.pdf_000021.xml"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/OpenITI/arabic_print_data/blob/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/ottoman_turkish_giridi_ahemt_res/giridi.pdf_000028.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/OpenITI/arabic_print_data/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/ottoman_turkish_giridi_ahemt_res/giridi.pdf_000028.xml"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/OpenITI/arabic_print_data/blob/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/ottoman_turkish_giridi_ahemt_res/giridi.pdf_000035.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/OpenITI/arabic_print_data/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/ottoman_turkish_giridi_ahemt_res/giridi.pdf_000035.xml"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/OpenITI/arabic_print_data/blob/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/ottoman_turkish_giridi_ahemt_res/giridi.pdf_000075.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/OpenITI/arabic_print_data/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/ottoman_turkish_giridi_ahemt_res/giridi.pdf_000075.xml"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/OpenITI/arabic_print_data/blob/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/ottoman_turkish_giridi_ahemt_res/giridi.pdf_000082.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/OpenITI/arabic_print_data/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/ottoman_turkish_giridi_ahemt_res/giridi.pdf_000082.xml"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/OpenITI/arabic_print_data/blob/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/ottoman_turkish_giridi_ahemt_res/giridi.pdf_000089.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/OpenITI/arabic_print_data/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/ottoman_turkish_giridi_ahemt_res/giridi.pdf_000089.xml"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/OpenITI/arabic_print_data/blob/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/hayriye_i_nabi/6.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/OpenITI/arabic_print_data/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/hayriye_i_nabi/6.xml"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/OpenITI/arabic_print_data/blob/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/hayriye_i_nabi/9.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/OpenITI/arabic_print_data/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/hayriye_i_nabi/9.xml"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/OpenITI/arabic_print_data/blob/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/hayriye_i_nabi/12.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/OpenITI/arabic_print_data/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/hayriye_i_nabi/12.xml"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/OpenITI/arabic_print_data/blob/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/hayriye_i_nabi/15.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/OpenITI/arabic_print_data/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/hayriye_i_nabi/15.xml"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/OpenITI/arabic_print_data/blob/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/hayriye_i_nabi/20.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/OpenITI/arabic_print_data/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/hayriye_i_nabi/20.xml"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/OpenITI/arabic_print_data/blob/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/hayriye_i_nabi/23.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://raw.githubusercontent.com/OpenITI/arabic_print_data/0e7ded8820602afa74899d9893504aa70ba2f7e2/pagelayouts/hayriye_i_nabi/23.xml"
+      }
+     ],
+     "licences": [
+      "CC BY-NC-SA 4.0 (OpenITI OCR GS) / Public Domain scans (HathiTrust pd-google)"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 397,
-    "captured_pages": 11160,
+    "captured_strata": 400,
+    "captured_pages": 11200,
     "frozen_pages": 895,
-    "extension_pages": 10270,
-    "total_pages": 11165,
-    "local_ready": 132,
+    "extension_pages": 10310,
+    "total_pages": 11205,
+    "local_ready": 134,
     "open_ready": 15,
     "cloud_leads": 71,
-    "both_struggle": 153,
+    "both_struggle": 155,
     "awaiting_local": 0,
     "awaiting_cloud": 12
    }
@@ -210052,20 +210660,20 @@
     }
    },
    "totals": {
-    "live_strata": 394,
+    "live_strata": 397,
     "base_strata": 15,
-    "ext_strata": 379,
+    "ext_strata": 382,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 365
+    "local_any_scored": 369
    },
    "tier1": {
     "summary": {
      "1.a": {
       "total": 18,
       "complete": 6,
-      "covered_slots": 144,
+      "covered_slots": 146,
       "total_slots": 191
      },
      "1.b": {
@@ -214143,7 +214751,7 @@
        },
        {
         "held": {
-         "he-brill-aramaic-bowl-spells-v1": "pending"
+         "he-brill-aramaic-bowl-spells-v1": "downloaded"
         },
         "tries": [
          {
@@ -214911,8 +215519,8 @@
       ],
       "headroom_note": "Qajar print (N8 0.934) is surprisingly strong; N201 is not yet scored.",
       "material_strategy": "Qajar print (N8) and a Qajar manuscript (N201) are covered; the remaining gaps are Persian newspapers and later cursive hands.",
-      "covered_slots": 6,
-      "open_slots": 3,
+      "covered_slots": 7,
+      "open_slots": 2,
       "total_slots": 9,
       "complete": false,
       "slots": [
@@ -215117,30 +215725,33 @@
         "notes": "Massive Indo-Persian archival and literary corpus with distinct regional ductus."
        },
        {
-        "tries": [
-         {
-          "date": "2026-12-24",
-          "reason": "Searched asnad.org (images and metadata; the edition is a scanned PDF, so no text to extract), Women's Worlds in Qajar Iran (images, no transcriptions seen), Persian Wikisource Page/File namespaces (only a single 1857 petition), Hugging Face (character/synthetic sets).",
-          "reopen": "A published born-digital or Wikisource-proofread transcription of 10 or more pages of Qajar/Pahlavi petitions or administrative letters with page images."
-         }
-        ],
-        "known_source": {
-         "date": "2026-12-24",
-         "url": "https://ghani.macmillan.yale.edu/transcribed-documents/giiia",
-         "evidence": "Yale MS 235, Series III-A, Box 1, Folder 12 pairs manuscript PDF links and separately published Persian transcriptions under the same document number. Fereydun Vahman transcribed the documents and Saghar Sadeghian collated them against the originals. The first catalogue page has 17 records with identified scan URLs. Fetch and verify at least 10 distinct upright pages, deterministic transcription boundaries and the five pre-freeze checks."
-        },
         "slot_id": "fa-hw-qajar-pahlavi-admin",
         "title": "19c\u2013early 20c Qajar/Pahlavi administrative & petition cursive",
         "modality": "handwriting",
         "format_note": "archival petitions/letters",
         "script": "Aran",
         "period": "1840\u20131940",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N246",
+          "origin": "ext",
+          "pages": 15,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 1,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": 0.1604,
+          "best_local_reader": "Apple Vision",
+          "verdict": "both_struggle"
+         }
+        ],
         "lead": "Women's Worlds in Qajar Iran (Harvard) / British Library EAP",
-        "notes": "Everyday bureaucratic and legal cursive distinct from literary Qajar MS (N201)."
+        "notes": "Everyday bureaucratic and legal cursive distinct from literary Qajar MS (N201). Covered 2026-12-24 by N246 (15 upright Amir Kabir\u2013Naser al-Din Shah letters from Yale MS 235, Series III-A, Box 1, Folder 12)."
        },
        {
         "tries": [
@@ -215169,13 +215780,13 @@
         "notes": "Modern ballpoint/fountain-pen Persian everyday cursive."
        }
       ],
-      "strata_count": 6,
-      "pages_total": 130,
+      "strata_count": 7,
+      "pages_total": 145,
       "gemini_scored": 1,
       "codex_sol_scored": 1,
       "claude_scored": 1,
       "cloud_scored": 1,
-      "local_scored": 6,
+      "local_scored": 7,
       "best_gemini_nes": 0.9156,
       "best_cloud_nes": 0.9339,
       "best_local_nes": 0.918
@@ -215195,8 +215806,8 @@
       ],
       "headroom_note": "Republican Latin print (L36 0.982) is saturated; Ottoman Arabic-script print & rika/siyakat handwriting are completely open!",
       "material_strategy": "Latin-script Republican Turkish is saturated (L36). The critical scholarly gap is **Ottoman Turkish in Arabic script** \u2014 both movable-type print (M\u00fcteferrika/19c\u20131928) and handwritten rika/divani/defter documents.",
-      "covered_slots": 2,
-      "open_slots": 7,
+      "covered_slots": 3,
+      "open_slots": 6,
       "total_slots": 9,
       "complete": false,
       "slots": [
@@ -215230,25 +215841,33 @@
         "notes": "Saturated (0.982)."
        },
        {
-        "tries": [
-         {
-          "date": "2026-12-24",
-          "reason": "MAKHZAN's 248 Ottoman rows are all manuscript; Turkish Wikisource Kastamonu text is Latin-script; wikisource.org Page namespace has no Ottoman book; OpenITI OCR_GS_Data has no Ottoman folder; OttomanPages is layout only; no released original-script page text found.",
-          "reopen": "An Arabic-script Ottoman print dataset with page images and human-verified text is released, or a Wikisource Index of an Ottoman book reaches Proofread on 10+ pages."
-         }
-        ],
         "slot_id": "tr-type-ottoman-print",
         "title": "Ottoman Turkish Arabic-script print (pre-1928)",
         "modality": "type",
         "format_note": "book / periodical",
         "script": "Arab",
         "period": "1830\u20131928",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N250",
+          "origin": "ext",
+          "pages": 12,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
         "lead": "Open: Ottoman Turkish Wikisource / SALT Research / OpenITI / HathiTrust verified Ottoman texts",
-        "notes": "Top Tier 1.a gap for Turkish studies."
+        "notes": "Top Tier 1.a gap for Turkish studies. Covered 2026-12-24 by N250 (12 pre-1928 printed pages from OpenITI/arabic_print_data: Giridi H\u00fcl\u00e2sat\u00fc\u2019l-\u0130\u2019tib\u00e2r prose + Hayriye-i Nabi two-column verse)."
        },
        {
         "tries": [
@@ -215277,6 +215896,11 @@
           "date": "2026-12-24",
           "reason": "tr.wikisource newspaper indexes (Kurun 1938, Aksam 1946, Hakimiyet-i Milliye, Futbol) have no 10-page proofread run; no released human-corrected newspaper page set found.",
           "reopen": "A Wikisource or dataset-paper set of 10+ Turkish newspaper pages with proofread text appears."
+         },
+         {
+          "date": "2026-12-24",
+          "reason": "Checked HF (moganai/TurkishOCR-Bench has 29 resmi_eski + 26 taranmis/rg_* Official Gazette pages with Markdown GT, but dated 2000-2002 rather than 1935-1980; ek_* are 15 PD books; morfagen/galimuna ResmiGazete start 2005+), GitHub (metunlp/ocrturk is 180 modern PDF pages), Turkronicles (text corpus only), and Gaste Arsivi/Cumhuriyet e-arsiv (no open API or human-verified GT export). No 1935-1980 Latin-script Turkish newspaper page-image GT set found.",
+          "reopen": "A dataset release or Wikisource index provides 10+ 1935-1980 Latin-script Turkish newspaper pages with human-verified ground truth text."
          }
         ],
         "slot_id": "tr-type-latn-news",
@@ -215298,6 +215922,11 @@
           "date": "2026-12-24",
           "reason": "MAKHZAN has no Ottoman print; the NYU periodicals case study transcribes into Latin script; a web search found no released Arabic-script newspaper page text.",
           "reopen": "An Arabic-script Ottoman newspaper ground-truth set with page images is released."
+         },
+         {
+          "date": "2026-12-24",
+          "reason": "Checked HF (OttomanNLP/ottoman-turkish-printed-pages + koras0ff/OttomanOCR-search are 62 books with model OCR, not newspapers or human GT; benchmark-test-images has hidden Latin GT; no takvim/servet/ceride/tercuman/tanin/ikdam/mecmua GT sets), Zenodo (22756789 OttomanPageSeg is layout masks only; bestmatch searches returned no Ottoman Arabic-script newspaper GT), tr.wikisource.org Dizin ns=252 (Servet-i Funun, Hazine-i Funun, Hakimiyet-i Milliye are Latin-script transcriptions with arab=0; Ikdam/Yeni Mecmua have 0 Sayfa pages), multilingual wikisource Category:Ottoman & Incubator Ws/ota (0 newspapers), and source_harvest.py --gap (modern Republican PDFs only).",
+          "reopen": "An open-license dataset or Wikisource index releases 10+ 1860-1928 Arabic-script Ottoman newspaper/periodical page images paired with human-verified original Arabic-script text."
          }
         ],
         "slot_id": "tr-type-ottoman-news",
@@ -215406,8 +216035,8 @@
         "notes": "Post-1928 Latin-script Turkish cursive."
        }
       ],
-      "strata_count": 2,
-      "pages_total": 35,
+      "strata_count": 3,
+      "pages_total": 47,
       "gemini_scored": 1,
       "codex_sol_scored": 0,
       "claude_scored": 0,
@@ -220545,12 +221174,13 @@
       "strata": [],
       "live_strata": [
        "L36",
-       "N146"
+       "N146",
+       "N250"
       ],
       "covered": true,
       "covered_via": "tier1",
-      "strata_count": 2,
-      "pages_total": 35,
+      "strata_count": 3,
+      "pages_total": 47,
       "gemini_scored": 1,
       "codex_sol_scored": 0,
       "claude_scored": 0,
@@ -220678,17 +221308,18 @@
        "N154",
        "N201",
        "N206",
+       "N246",
        "N8"
       ],
       "covered": true,
       "covered_via": "tier1",
-      "strata_count": 6,
-      "pages_total": 130,
+      "strata_count": 7,
+      "pages_total": 145,
       "gemini_scored": 1,
       "codex_sol_scored": 1,
       "claude_scored": 1,
       "cloud_scored": 1,
-      "local_scored": 6,
+      "local_scored": 7,
       "best_cloud_nes": 0.9339,
       "best_local_nes": 0.918
      },
@@ -223828,12 +224459,12 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 0,
+      "local_readers": 1,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": null,
-      "best_local_reader": null,
-      "verdict": "frozen_unscored"
+      "best_local_nes": 0.9724,
+      "best_local_reader": "Apple Vision",
+      "verdict": "local_ready"
      }
     ],
     "by_region": [
@@ -227099,6 +227730,30 @@
      "script": "Grek",
      "region": "Central Asia",
      "country": "Afghanistan"
+    },
+    "N246": {
+     "tier": "1.a",
+     "language_id": "fa",
+     "language_name": "Persian",
+     "script": "Aran",
+     "slot_id": "fa-hw-qajar-pahlavi-admin",
+     "subgroup": "core",
+     "modality": "handwriting"
+    },
+    "N248": {
+     "tier": "1.a",
+     "language_id": "tr",
+     "language_name": "Ottoman / Turkish",
+     "slot_id": "tr-hw-ottoman-rika"
+    },
+    "N250": {
+     "tier": "1.a",
+     "language_id": "tr",
+     "language_name": "Ottoman / Turkish",
+     "script": "Arab",
+     "slot_id": "tr-type-ottoman-print",
+     "subgroup": "core",
+     "modality": "type"
     }
    }
   }
@@ -264135,6 +264790,19 @@
    "234",
    "2,718",
    "2,994"
+  ],
+  [
+   "Split-spread endnote book 1",
+   "404",
+   "1",
+   "0",
+   "0",
+   "0",
+   "0",
+   "359",
+   "391",
+   "4,596",
+   "5,028"
   ],
   [
    "Split-spread endnote book 2",
