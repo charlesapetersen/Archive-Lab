@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 363,
-    "tier1_strata": 278,
-    "clusters_total": 1259,
-    "pages_total": 9914,
+    "strata_total": 364,
+    "tier1_strata": 279,
+    "clusters_total": 1260,
+    "pages_total": 9941,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -38,6 +38,7 @@
       "Fulfulde|Arab",
       "Futuna-Aniwa (Aniwan) / English|Latn",
       "Gamilaraay / Darkinyung / English|Latn",
+      "Hiligaynon|Latn",
       "Imperial Aramaic|Hebr",
       "Indonesian / Malay|Latn",
       "K'iche' and Spanish|Latn",
@@ -92,18 +93,18 @@
       "5_pre_modern_paleography": 378,
       "6_underrepresented_languages_scripts": 122,
       "excluded_atlas_only": 292,
-      "unmapped_pending_audit": 152
+      "unmapped_pending_audit": 153
     },
     "by_eligibility_clusters": {
       "eligible": 803,
       "excluded": 292,
-      "pending": 164
+      "pending": 165
     },
     "by_convention_flags_status": {
-      "pending_audit": 1259
+      "pending_audit": 1260
     },
     "by_difficulty_rating": {
-      "pending": 1259
+      "pending": 1260
     }
   },
   "strata": {
@@ -3308,6 +3309,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N23:siamese-american-envoy-1923"
+      ]
+    },
+    "N231": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 27,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N231:mul-wikisource-talikala-1916"
       ]
     },
     "N24": {
@@ -31878,6 +31888,38 @@
         "tha_Thai"
       ],
       "fineweb2_below_100m": false
+    },
+    "N231:mul-wikisource-talikala-1916": {
+      "source_cluster_id": "N231:mul-wikisource-talikala-1916",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Hiligaynon|Latn."
+      },
+      "stratum": "N231",
+      "gt_tier": "Tier 1",
+      "page_count": 27,
+      "script_family": "Latn",
+      "lang_script_family": "hiligaynon_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Hiligaynon|Latn"
+      ]
     },
     "N24:commons-nandisena-pyo-1961": {
       "source_cluster_id": "N24:commons-nandisena-pyo-1961",

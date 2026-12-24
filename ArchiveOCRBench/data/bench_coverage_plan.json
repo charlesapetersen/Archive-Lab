@@ -4583,7 +4583,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "YIVO / Ringelblum Archive / USHMM / Zenodo",
-            "notes": "Major 19c–20c Eastern European & diaspora Yiddish archival handwriting."
+            "notes": "Major 19c–20c Eastern European & diaspora Yiddish archival handwriting.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Searched HeOCR/hocrgen, figshare YidTakNL, Transkribus Yiddish models, Wikisource page namespace, a letters site and facsimile editions: no downloadable page-aligned Yiddish-script transcription of 19th-20th century handwriting.",
+                "reopen": "A published page-aligned Yiddish-script transcription of 19th-20th century letters or diaries with scans (a named-editor edition or a validated Wikisource index)."
+              }
+            ]
           }
         ],
         "headroom_note": "Western Yiddish Vaybertaytsh (E11 0.886) strong."
@@ -7141,6 +7148,13 @@
         "script": "Arab",
         "region": "Europe",
         "country": "Spain"
+      },
+      {
+        "stratum": "N231",
+        "language": "Hiligaynon",
+        "script": "Latn",
+        "region": "Southeast Asia",
+        "country": "Philippines"
       }
     ]
   },
@@ -9952,6 +9966,15 @@
       "language_id": "pl",
       "language_name": "Polish",
       "slot_id": "pl-hw-early-modern-16c-18c"
+    },
+    "N231": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "hiligaynon",
+      "language_name": "Hiligaynon",
+      "script": "Latn",
+      "region": "Southeast Asia",
+      "country": "Philippines"
     }
   },
   "updated_date": "2026-12-24",

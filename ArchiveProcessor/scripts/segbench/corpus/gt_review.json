@@ -49,6 +49,7 @@
     "gt_integrity.py": "9600819098a3c4b8918ca8fac85b9c6a45cd0a8008530cb08efe6abf7e944016",
     "gurna_coptic_ostraca.py": "b2ca3b5bde9ca251a51711a0d2e11e1cb12cd4ec4f0373156e6e9a2d6dd5ca34",
     "hathaway_genizah.py": "69d5b0fb0b0d30fadc40bb659a5d1eadefb3436c6aa1ac999d331a5eefc19bdc",
+    "hil_wikisource_talikala.py": "e5bdd8dcaa48b90e22db4a8438c5c9490d7d1c469b3b9b3bc2781fc99fd724d1",
     "iedc_tukharistan.py": "712e3224be861b99697ca82730df527f47ffeb951b61c673feec3c1a0696913f",
     "iip_hebrew_epigraphy.py": "22a85e5f22fe444ead99f96951e73180b300825d4c3a18cbbcc74519b2419d65",
     "is_evening_society.py": "f3db3ade45e5fe9b99bc6a157dc88a8656df6c59bbe37bd787a7abed87a8ac0f",
@@ -2856,6 +2857,15 @@
       "publisher": "Thai Wikisource contributors",
       "review_evidence": "37 proofread level 3 revisions matched to the Wikisource page title and DjVu leaf. No footnote pages.",
       "sha256": "67f12e15a0feca3cc8da2190535d040832f39145e3f1cc31f7e46f61e3045d9d",
+      "url_field": "reference_url"
+    },
+    "N231": {
+      "gt_origin": "external-human-verified",
+      "host": "wikisource.org",
+      "publisher": "Multilingual Wikisource ProofreadPage contributors (CC BY-SA 4.0); University of Michigan microfilm scan",
+      "publisher_work": "https://wikisource.org/wiki/Index:!Talikala!_(microform)_-_drama_sa_duha_ka_bahin_(IA_aps8632.0001.001.umich.edu).pdf",
+      "review_evidence": "Tier 1. All 27 pages of the index, each ProofreadPage level 4 (Validated by a second contributor), revisions pinned (revision dump and source PDF SHA-256 pinned in hil_wikisource_talikala.py). Deterministic markup removal; no text corrected. Two page images compared by eye for alignment. Pre-freeze checks: CHURRO-DS passage, identifier and image audit clear; web searches for the title, author, printer and distinctive lines found only the Wikisource pages and the Michigan/HathiTrust/Google Books catalogue or scan records; the anthology Dulaang Hiligaynon may reprint the play (not inspected), so model exposure cannot be ruled out; non-scriptural local stage play. A web search found no Hiligaynon OCR specialist of 9B parameters or fewer.",
+      "sha256": "c89d1473a29288ca51d410d5bdbae52ca2d1476f80a9c8142b5d1e901577c5a3",
       "url_field": "reference_url"
     },
     "N24": {

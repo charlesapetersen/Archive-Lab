@@ -26168,3 +26168,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-1-20261224-ko-hw-20c-modern -->
 - 2026-12-24 · W52.bench-expand-acquire-5 (standing slice) · §bench · No freeze for `ko-hw-joseon-hanja`: the per-character transcription is openly readable, but full-size images need a browser, so it is now click-through lead `ko-aks-choseo-joseon-letters`. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-5-ko-hw-joseon-hanja.md).
   <!-- /W52.bench-expand-acquire-5-20261224-ko-hw-joseon-hanja -->
+- 2026-12-24 · W52.bench-expand-acquire-4 (standing slice) · §bench · Froze **N231**, a Hiligaynon printed play (*¡Talikalâ!*, 1916; 27 validated Wikisource pages; $0; unscored; published bench copy is behind). Searched `yi-hw-19c-20c-cursive` without a freeze. Standing item stays open. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-4-n231-hiligaynon.md).
+  <!-- /W52.bench-expand-acquire-4-20261224-N231 -->
