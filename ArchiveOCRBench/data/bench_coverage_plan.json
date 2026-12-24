@@ -5002,7 +5002,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "OSZK / Hungaricana / Zenodo",
-            "notes": "Modern Hungarian cursive handwriting."
+            "notes": "Modern Hungarian cursive handwriting.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Web search across Zenodo, Hugging Face, GitHub, Transkribus, HTR-United, Wikimedia Commons, hu.wikisource, OSZK, Hungaricana, PIM, and crowdsourcing platforms (FromThePage, Transcribathon, Zooniverse). No openly downloadable page-aligned human transcription dataset of 19c-20c Hungarian letters or diaries found: OSZK/PIM 'Hungarian handwriting 19th-20th Century' (v1/v2, 3,391 pp.) and 'Hungarian Higher Education Council Minutes' (Magyarovar 1884-1909, 571 pp.) are Transkribus models only; Zenodo/HF AlhitawiMohammed22/lines_hu_* are synthetic; T-H-E is isolated characters; hu.wikisource Index pages are print only; Commons Hungarian handwriting is scattered autograph drafts.",
+                "reopen": "An openly downloadable release (image + PAGE XML or TEI/text, >=10 pages) of the OSZK/PIM 19c-20c Hungarian correspondence corpus (Jozsef Kiss, Zsigmond Moricz, etc.), the Magyarovar Council Minutes, or a DigiPhil/OSZK/MNL/Hungaricana letter or diary edition with aligned facsimiles and human transcriptions."
+              }
+            ]
           }
         ],
         "headroom_note": "Postwar typescript (L39) covered; add 19c–20c print or handwriting."
