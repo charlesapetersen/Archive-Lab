@@ -61,6 +61,16 @@ MLX_PY = Path.home() / ".local/share/visionocr-ocrlab/venv/bin/python"
 ZOTERO_STORAGE = Path.home() / "Zotero/storage"
 PINNED_CORE = "55edf6f25"     # the matcher before this item
 PINNED_DRIVER = "f663ff6dd^"  # the replay driver before it learned unlinked_targets (it needs the new API)
+REPLAY_SCRIPTS = (
+    "note_link_def_router_fresh.py",
+    "note_link_vlm_replay_v2.py",
+    "note_link_vlm_common.py",
+    "note_link_exact_replay.py",
+)
+# Revisions whose replay/scoring logic is identical to current HEAD for untouched-panel rows:
+#   82290a383^ — pre-tile-cache revision (direct measured timing on HVLDNXA4, NKVZNTF4)
+#   82290a383  — tile-cache revision (used on U7XRGIGZ, HDF8BLN6, CAMCWTHT, 4DXLGF6Q, 4FUSAX3Q)
+COMPATIBLE_SCRIPT_REVISIONS = ("82290a383", "82290a383^")
 ANON = {}  # filled from the panel: stratum-based names, so printed lines never carry a work key
 
 
@@ -393,9 +403,7 @@ def run_v2(mode: str, manifest: Path, scratch: Path, b: dict, flags: dict) -> di
     return json.loads(report_path.read_text())
 
 
-def cmd_arms(args) -> int:
-    works = {w["work_key"]: w for w in panel()}
-    w = works[args.key]
+def verify_frozen_model_config() -> tuple[dict, str]:
     cfg_sha = sha256(FROZEN_CFG)
     if cfg_sha != FROZEN_CFG_SHA:
         raise RuntimeError("frozen_eval_config.json changed")
@@ -403,19 +411,94 @@ def cmd_arms(args) -> int:
     for name, want in cfg["mlx_model_file_sha256"].items():
         if sha256(MODEL / name) != want:
             raise RuntimeError(f"frozen MLX file {name} changed")
+    return cfg, cfg_sha
+
+
+def script_hashes_for_revision(rev: str) -> list[str]:
+    if rev == "current":
+        return [sha256(HERE / name) for name in REPLAY_SCRIPTS]
+    hashes = []
+    for name in REPLAY_SCRIPTS:
+        raw = subprocess.check_output(
+            ["git", "show", f"{rev}:ArchiveProcessor/scripts/segbench/{name}"],
+            cwd=REPO,
+        )
+        hashes.append(hashlib.sha256(raw).hexdigest())
+    return hashes
+
+
+def run_fingerprint(
+    ev_sha: str,
+    ref_sha: str,
+    cfg_sha: str,
+    pdf_sha: str,
+    b: dict,
+    script_hashes: list[str],
+) -> str:
+    inputs = [ev_sha, ref_sha, cfg_sha, pdf_sha]
+    inputs.extend(sha256(Path(b[k])) for k in ("fixed", "pinned", "strip"))
+    inputs.extend(script_hashes)
+    return hashlib.sha256("".join(inputs).encode()).hexdigest()[:24]
+
+
+def _verify_row_receipts(key: str, row: dict, scratch: Path) -> dict:
+    """Verify saved row counts against the verified scratch directory's arm reports and receipts."""
+    for arm in ("pinned", "fixed"):
+        score_path = scratch / arm / "score.json"
+        if not score_path.is_file():
+            raise ValueError(f"{ANON[key]}: missing {arm}/score.json in verified scratch directory")
+        counts = json.loads(score_path.read_text())["counts"]
+        for metric in ("exact", "wrong", "duplicates", "scored_emitted", "whole_book_emitted"):
+            if counts.get(metric, 0) != row[arm].get(metric, 0):
+                raise ValueError(f"{ANON[key]}: {arm}.{metric} disagrees with {score_path.name}")
+    matches_path = scratch / "fixed" / "matches.json"
+    if not matches_path.is_file():
+        raise ValueError(f"{ANON[key]}: missing fixed/matches.json in verified scratch directory")
+    fixed_matches = json.loads(matches_path.read_text())
+    if (
+        fixed_matches.get("backmatter_opener_page") != row.get("backmatter_opener_page")
+        or fixed_matches["backmatter_mapped_definitions"] != row.get("backmatter_mapped_definitions")
+    ):
+        raise ValueError(f"{ANON[key]}: backmatter opener or mapped definitions disagree with fixed/matches.json")
+    arm_meta = {}
+    for arm in ("all", "targets"):
+        report_path = scratch / arm / "report.json"
+        if not report_path.is_file():
+            raise ValueError(f"{ANON[key]}: missing {arm}/report.json in verified scratch directory")
+        report = json.loads(report_path.read_text())
+        counts = report["primary_single_pass"]["counts"]
+        for metric in ("exact", "wrong", "duplicates", "scored_emitted", "whole_book_emitted"):
+            if counts.get(metric, 0) != row[arm].get(metric, 0):
+                raise ValueError(f"{ANON[key]}: {arm}.{metric} disagrees with {arm}/report.json")
+        routed = len(report["routing"]["routed_page_indices"])
+        tiles = len(report["tile_receipts"])
+        cached = int(report["latency"].get("cached_tiles", 0))
+        if routed != row[arm].get("routed_pages") or tiles != row[arm].get("tiles"):
+            raise ValueError(f"{ANON[key]}: {arm} routed_pages or tiles disagree with {arm}/report.json")
+        if cached != int(row[arm].get("cached_tiles", 0)):
+            raise ValueError(f"{ANON[key]}: {arm} cached_tiles disagrees with {arm}/report.json")
+        pages_with_tiles = len({r["page_index"] for r in report["tile_receipts"]})
+        arm_meta[arm] = {
+            "pages_with_tiles": pages_with_tiles,
+            "cached_tiles": cached,
+            "timing_basis": "measured" if cached == 0 else "estimated_tile_reused",
+        }
+    return arm_meta
+
+
+def cmd_arms(args) -> int:
+    works = {w["work_key"]: w for w in panel()}
+    w = works[args.key]
+    cfg, cfg_sha = verify_frozen_model_config()
     reference, ref_sha = frozen_reference(args.key)
     ev_path, ev_receipt = checked_evidence(args.key)
     ev_sha = ev_receipt["evidence_sha256"]
     evidence = json.loads(ev_path.read_text())
     b = bins()
     pdf = exact_replay.PDF(pdf_for(args.key))
-    inputs = [ev_sha, ref_sha, cfg_sha, ev_receipt["pdf_sha256"]]
-    inputs.extend(sha256(Path(b[k])) for k in ("fixed", "pinned", "strip"))
-    inputs.extend(sha256(HERE / name) for name in (
-        "note_link_def_router_fresh.py", "note_link_vlm_replay_v2.py", "note_link_vlm_common.py",
-        "note_link_exact_replay.py",
-    ))
-    fingerprint = hashlib.sha256("".join(inputs).encode()).hexdigest()[:24]
+    fingerprint = run_fingerprint(
+        ev_sha, ref_sha, cfg_sha, ev_receipt["pdf_sha256"], b, script_hashes_for_revision("current")
+    )
     scratch = FINAL / "scratch" / args.key / fingerprint
     scratch.mkdir(parents=True, exist_ok=True)
     prep = json.loads(pdf.path.with_name("input.json").read_text())
@@ -473,22 +556,81 @@ def cmd_summary(_args) -> int:
     paths = [FINAL / "rows" / f"{w['work_key']}.json" for w in works]
     if not all(path.is_file() for path in paths):
         raise ValueError("A complete panel result requires a row for every shortlisted book")
+    _, cfg_sha = verify_frozen_model_config()
+    b = bins()
+    candidate_revisions = [("current", script_hashes_for_revision("current"))]
+    for rev in COMPATIBLE_SCRIPT_REVISIONS:
+        try:
+            candidate_revisions.append((rev, script_hashes_for_revision(rev)))
+        except (FileNotFoundError, subprocess.CalledProcessError):
+            continue
     rows = []
     for work, path in zip(works, paths):
         key = work["work_key"]
         _, ref_sha = frozen_reference(key)
+        _, ev_receipt = checked_evidence(key)
         receipt = json.loads(path.read_text())
         if receipt["reference_sha256"] != ref_sha or receipt["result"]["book"] != ANON[key]:
             raise ValueError("Saved result is stale for the current panel or reference")
-        rows.append(receipt["result"])
+        row = json.loads(json.dumps(receipt["result"]))
+        matched = None
+        for rev, script_hashes in candidate_revisions:
+            fp = run_fingerprint(
+                ev_receipt["evidence_sha256"], ref_sha, cfg_sha, ev_receipt["pdf_sha256"], b, script_hashes
+            )
+            scratch = FINAL / "scratch" / key / fp
+            if (scratch / "all" / "report.json").is_file() and (scratch / "targets" / "report.json").is_file():
+                matched = (rev, fp, scratch)
+                break
+        if matched is None:
+            raise ValueError(
+                f"{ANON[key]}: saved row has no verified scratch run matching current PDF, evidence, "
+                "frozen model config, binaries, and allowed script revisions"
+            )
+        rev, fp, scratch = matched
+        arm_meta = _verify_row_receipts(key, row, scratch)
+        row["verified_fingerprint"] = fp
+        row["verified_script_revision"] = rev
+        for arm in ("all", "targets"):
+            row[arm].update(arm_meta[arm])
+        rows.append(row)
     totals = {}
     for name in ("pinned", "fixed", "targets", "all"):
-        totals[name] = {k: sum(r[name].get(k, 0) for r in rows) for k in
-                        ("exact", "wrong", "duplicates", "scored_emitted", "control_fp", "lost_vs_pinned",
-                         "lost_vs_fixed", "lost_vs_all", "routed_pages", "tiles", "whole_book_s")
-                        if any(k in r[name] for r in rows)}
-    summary = {"refs": sum(r["refs"] for r in rows), "pages": sum(r["pages"] for r in rows),
-               "total": totals, "rows": rows}
+        arm_total = {
+            k: sum(r[name].get(k, 0) for r in rows)
+            for k in (
+                "exact", "wrong", "duplicates", "scored_emitted", "control_fp", "lost_vs_pinned",
+                "lost_vs_fixed", "lost_vs_all", "routed_pages", "pages_with_tiles", "tiles", "cached_tiles",
+            )
+            if any(k in r[name] for r in rows)
+        }
+        if name in ("pinned", "fixed"):
+            arm_total["whole_book_s"] = round(sum(r[name]["whole_book_s"] for r in rows), 2)
+            arm_total["whole_book_s_timing_basis"] = "measured"
+        else:
+            measured = [r for r in rows if r[name]["timing_basis"] == "measured"]
+            estimated = [r for r in rows if r[name]["timing_basis"] != "measured"]
+            arm_total["measured_books"] = len(measured)
+            arm_total["estimated_books"] = len(estimated)
+            if measured and estimated:
+                arm_total["whole_book_s_timing_basis"] = "mixed_measured_and_estimated"
+                arm_total["whole_book_s_mixed"] = round(sum(r[name]["whole_book_s"] for r in rows), 2)
+                arm_total["whole_book_s_measured_only"] = round(sum(r[name]["whole_book_s"] for r in measured), 2)
+                arm_total["whole_book_s_estimated_only"] = round(sum(r[name]["whole_book_s"] for r in estimated), 2)
+            elif measured:
+                arm_total["whole_book_s_timing_basis"] = "measured"
+                arm_total["whole_book_s"] = round(sum(r[name]["whole_book_s"] for r in rows), 2)
+            else:
+                arm_total["whole_book_s_timing_basis"] = "estimated_tile_reused"
+                arm_total["whole_book_s_estimated"] = round(sum(r[name]["whole_book_s"] for r in rows), 2)
+        totals[name] = arm_total
+    summary = {
+        "refs": sum(r["refs"] for r in rows),
+        "pages": sum(r["pages"] for r in rows),
+        "verified_script_revisions": sorted({r["verified_script_revision"] for r in rows}),
+        "total": totals,
+        "rows": rows,
+    }
     write_json_atomic(FINAL / "summary.json", summary)
     print(json.dumps(summary))
     return 0

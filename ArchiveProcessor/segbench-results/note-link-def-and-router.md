@@ -1,6 +1,6 @@
 # Printed-note definitions and target-gated VLM routing
 
-**W52.proc-note-link-def-and-router · In progress through 2026-12-24**
+**W52.proc-note-link-def-and-router · Final untouched 7-book measurement complete (2026-12-24) · Recommend withholding 1.0 ship (51/105 exact, 3/54 wrong vs ≥90% / ≤1% bars; owner call)**
 
 The 4-bit local VLM found 228 of 307 body markers on the sealed 8-book panel, but only 95 became exact
 links, because the matcher could not read the note definitions on four books
@@ -121,6 +121,21 @@ across the book.
 
 Gating saved 276 tiles (9.2%) and 4.19 inference minutes with the same exact link.
 
+## Split-spread endnote book 1
+
+Both Vision arms emitted zero links across the 404 prepared pages (split from 203 facing-page spreads).
+The fixed matcher found the audited Notes opener at prepared page index 370 and mapped zero definitions.
+Both VLM arms raised sampled marker-centre recall from 0/1 to 1/1, yet emitted zero links across the book
+(0/1 exact, zero wrong or duplicate scored clicks, zero earlier exact links lost).
+
+| VLM arm | Selected pages | Pages with tiles | Tiles | Cached replies | Inference (min) | Estimated benchmark elapsed (min) | Model process peak (GB) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Target-gated | 370 | 359 | 4,596 | 4,596 | 75.87 | 84.78 | — |
+| Whole-book | 404 | 391 | 5,028 | 2,606 | 82.99 | 93.47 | 5.03 |
+
+Gating saved 432 tiles (8.6%) and 7.12 inference minutes with identical link output. The whole-book memory
+peak covers the replay process that inferred the remaining 2,422 tiles.
+
 ## Completed fresh-book comparisons
 
 | Work | Prepared pages | References | Pinned Vision exact | Fixed Vision exact | Target-gated exact | Whole-book exact | Target-gated pages with tiles | Whole-book pages with tiles | Target-gated tiles | Whole-book tiles |
@@ -129,16 +144,46 @@ Gating saved 276 tiles (9.2%) and 4.19 inference minutes with the same exact lin
 | One-column endnote book 2 | 428 | 35 | 28 | 28 | 35 | 35 | 347 | 421 | 4,808 | 5,652 |
 | One-column endnote book 3 | 260 | 12 | 1 | 1 | 8 | 8 | 202 | 255 | 2,534 | 3,109 |
 | One-column endnote book 4 | 235 | 1 | 0 | 0 | 1 | 1 | 205 | 234 | 2,718 | 2,994 |
+| Split-spread endnote book 1 | 404 | 1 | 0 | 0 | 0 | 0 | 359 | 391 | 4,596 | 5,028 |
 | Split-spread endnote book 2 | 168 | 16 | 0 | 0 | 0 | 0 | 148 | 165 | 2,283 | 2,523 |
 | No-notes control | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 43 | 0 | 496 |
 
-The completed comparisons account for 104 of 105 reference links. Both VLM arms landed 51 of
-104 exact and made three wrong clicks in 54 scored emissions. Both Vision arms landed 29 of 104
-exact. Gating used 14,164 of the 17,323 whole-book tiles, a reduction of 18.2%, with the same
-exact links. The full-panel exact score cannot exceed 52 of 105 (49.5%). Split-spread book 1
-contributes the remaining reference link. Its two Vision arms emitted no links. The fixed matcher
-found the audited Notes opener at prepared page index 370 and mapped zero definitions. The VLM
-comparison for this book is in progress.
+All seven rows are verified inside `note_link_def_router_fresh.py summary` against the current prepared
+PDFs, Vision evidence, frozen Claude references, frozen MLX model configuration and weights, matcher
+binaries, saved arm receipts, and allowed script revisions (`82290a383^` for the no-notes control and
+split-spread book 2; `82290a383` for the remaining five books).
+
+### Pooled panel summary and ship-bar disposition
+
+| Arm | Exact / 105 | Wrong / scored | Duplicates | Lost vs Vision | Control links | Selected pages | Pages with tiles | VLM tiles | Whole-book timing (min) | Timing basis |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Pinned Vision | 29 (27.6%) | 3 / 32 (9.4%) | 0 | — | 0 | — | — | — | 11.79 | Measured (7/7 books) |
+| Fixed Vision | 29 (27.6%) | 3 / 32 (9.4%) | 0 | 0 | 0 | — | — | — | 12.26 | Measured (7/7 books) |
+| Target-gated VLM | 51 (48.6%) | 3 / 54 (5.6%) | 0 | 0 | 0 | 1,419 | 1,402 | 18,760 | 344.47 | Mixed (2 measured: 45.36 min; 5 tile-reused est.: 299.11 min; 16,477 cached tiles) |
+| Whole-book VLM | 51 (48.6%) | 3 / 54 (5.6%) | 0 | 0 | 0 | 1,745 | 1,713 | 22,351 | 406.47 | Mixed (3 measured: 102.39 min; 4 tile-reused est.: 304.08 min; 5,492 cached tiles) |
+
+Target gating reduced tiles by **16.1%** (18,760 vs 22,351, saving 3,591 tiles; 0 tiles on the 43-page
+no-notes control vs 496 whole-book and 18 heuristic pages) while preserving identical exact links
+(51/105), wrong links (3/54), and zero Vision link losses.
+
+Against the [December 10 ship bars](../../execution-plans/note-link-endnote-target.md#ship-bars-session-drafted-2026-12-10-the-owner-may-change-them):
+duplicates (0), Vision links lost (0), control links (0), and Notes opener recognition (6/6 endnote books)
+pass, while exact recall (**48.6%** vs **≥ 90%**) and wrong links (**5.6%** vs **≤ 1%**, all three carried
+over from Vision on book 3) miss. **Recommendation:** withhold shipping the current 4-bit VLM localizer
+and router in 1.0 pending the owner's decision; `W52.proc-note-link-vlm-mac-verify` is held behind an
+owner gate until that decision.
+
+**Open attribution and scope disclosures (Pass 28):**
+- The app's downloadable general OCR readers listed in
+  [note-link-endnote-target.md](../../execution-plans/note-link-endnote-target.md) (PaddleOCR-VL 1.6,
+  LightOnOCR-3 4B, Falcon-OCR, Qwen3-VL-8B, Qwen3.5-9B, Qwen3.5 4B, and Gemma 3 12B) were **not** run on
+  the fresh endnote panel.
+- Silent-zero and partial-link attribution remains **open** and should not be attributed solely to OCR:
+  split-spread book 2 (`fresh-backmatter_2up-2`) recalled 16/16 sampled marker centres and mapped 70
+  definitions yet emitted 0 links; one-column book 1 (`fresh-backmatter_endnotes-1`) recalled 37/40
+  sampled marker centres and mapped 97 definitions yet landed only 7/40 exact links (96 whole-book links);
+  split-spread book 1 (`fresh-backmatter_2up-1`) recalled 1/1 sampled marker centre and found the audited
+  Notes opener at page 370 yet mapped 0 definitions and emitted 0 links.
 
 ## What changed in the matcher
 
@@ -238,11 +283,12 @@ The candidate's untouched book-level link accuracy remains unmeasured.
 
 ## Agreement between annotation pairs
 
-The Gemini 4 Neon and GPT-6.2 Sol pair has reached consensus on 70 of 87 sampled pages (all six endnote
-books complete; the 15-page no-notes control remains). Matches were one-to-one, with exact label and
-destination page, marker centres within 4.8 PDF points, and note anchors within 10 points across and 5
-points along the page. The original training-reference pair used GPT-6.2 Astra. The frozen Claude
-reference supplies the accuracy scores above.
+The Gemini 4 Neon and GPT-6.2 Sol pair reached consensus on **85 of 87 sampled pages** across all seven
+untouched books (70/72 endnote pages plus 15/15 no-notes control pages), with **101 of 101** consensus
+links matching the frozen Claude reference and zero links proposed on the control. Matches were
+one-to-one, with exact label and destination page, marker centres within 4.8 PDF points, and note anchors
+within 10 points across and 5 points along the page. The original training-reference pair used GPT-6.2
+Astra rather than GPT-6.2 Sol. The frozen Claude reference supplies all accuracy scores above.
 
 | Book | Sampled pages | Pages with consensus | Claude links on those pages | Links from Gemini and GPT | Matches |
 |---|---:|---:|---:|---:|---:|
@@ -252,6 +298,7 @@ reference supplies the accuracy scores above.
 | One-column endnote book 4 | 12 | 12 | 1 | 1 | 1 |
 | Split-spread endnote book 1 | 12 | 11 | 0 | 0 | 0 |
 | Split-spread endnote book 2 | 12 | 12 | 16 | 16 | 16 |
+| No-notes control | 15 | 15 | 0 | 0 | 0 |
 
 Two sampled pages in book 1 had no links in either reference. For one page in book 2, the readers
 returned different counts; that page has three links in the frozen Claude reference. On one page in
@@ -266,6 +313,9 @@ every replay). Fresh panel: Claude Sonnet 5.6 drafts blind to the teacher-conven
 matcher and VLM outputs, with Claude Haiku 4.5 as the second reader. Disputed boxes were settled against the page pixels, and the resolved drafts were frozen.
 **Selection.** Fresh books: hash-ranked within scout strata before any run (`note_link_def_router_panel.py`).
 **Comparison.** Same evidence, same scorer, pinned versus fixed matcher. **Noise.** Single deterministic
-replay. **Scope.** The fresh control measures routing overhead and false links on one book. The release
-criteria also require exact links, wrong links, duplicates, Vision losses, and Notes recognition across
-the complete untouched panel.
+replay. **Scope.** Complete 7-book untouched panel (6 one-column-Notes monographs including 2 split 2-up books +
+1 no-notes control; 1,745 prepared pages, 87 sampled pages, 105 references). All seven rows are verified
+against current prepared PDFs, Vision evidence, frozen references, frozen 4-bit MLX model config/weights,
+matcher binaries, saved arm receipts, and script revisions (`82290a383^` and `82290a383`). Downloadable
+general OCR readers were not evaluated on the fresh endnote panel, and silent-zero / partial-link
+attribution remains open.
