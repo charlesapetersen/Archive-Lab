@@ -26053,3 +26053,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-depth-n201 -->
 - 2026-12-24 · W52.bench-expand-strata-europe-diaspora (standing slice) · Froze **N202** (27 pages of Danish council minutes, 1892-1905) and **N203** (24 pages, 1915-1934) from the Aarhus City Archives set (Tier 2; CC BY 4.0; pages naming a handwriting model left out); filled `da-hw-19c-cursive` and `da-hw-20c-cursive` with minute books, not letters. Not scored; the published bench copy is behind. Kept: pages and text under `~/Models/archive-suite/bench-corpus/extension-v1/kept/{N202,N203}` and Archive Test. $0. §Benchmark
   <!-- /W52.bench-expand-strata-europe-diaspora-n202-n203 -->
+- 2026-12-24 · W52.bench-expand-strata-africa (standing slice) · Nothing frozen. Ruled out the Soninke Ajami thesis and recorded the first failed try for early Ge'ez manuscripts (`gez-hw-early-ms`). [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-early-geez-soninke-thesis.md). Spend was zero dollars. · §Bench
+  <!-- /W52.bench-expand-strata-africa-20261224-early-geez -->
