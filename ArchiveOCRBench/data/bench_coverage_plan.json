@@ -1250,6 +1250,11 @@
                 "date": "2026-12-23",
                 "reason": "The Greek majuscule slice and dead-ends.jsonl document scans without an extractable witness-specific Greek edition and literary fragments without a verified scan/text mapping.",
                 "reopen": "A scholarly original-script transcription with an extractable text layer is aligned to at least 10 distinct eligible scan units from a non-scriptural Greek majuscule parchment codex dated 350–850 CE."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Try 2 searched DCLP/papyri/idp.data (59678.xml for Vat. gr. 1288 has empty edition div), DigiVatLib (Vat. gr. 1288, Vat. gr. 1666), source_harvest hits (DANS 10.17026/dans-xk3-dabp scriptural; Harthotes 10.18150/osu6fa documentary papyri), Zenodo API (12755706 synthetic; 8102662/22850225/17909605 10c-15c minuscule), and Hugging Face Datasets API (0 majuscule codex sets).",
+                "reopen": "An open-licensed, non-scriptural 350-850 CE Greek majuscule/uncial parchment codex with >=10 distinct scanned folio sides paired with an extractable, witness-specific, page-aligned human Greek transcription (and low online text exposure)."
               }
             ]
           },
