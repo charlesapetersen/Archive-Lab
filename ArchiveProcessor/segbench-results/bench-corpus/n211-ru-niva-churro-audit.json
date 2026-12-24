@@ -1,0 +1,179 @@
+{
+  "stratum": "N211",
+  "draw_sha256": "f3b7cfd2ffb9a2777c80a4f7e9a91175a00f2bd66b0a5af1f4e02902c312526e",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 2922,
+  "anchor_len": 48,
+  "anchor_stride": 30,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 26,
+  "text_identifier_samples": [
+    [
+      "dev-00002-of-00003",
+      "impact",
+      "impact/00540714"
+    ],
+    [
+      "test-00002-of-00003",
+      "impact",
+      "impact/00542865"
+    ],
+    [
+      "train-00024-of-00101",
+      "nzz",
+      "nzz/19390611_0_0_a1_p1_1"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_136"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/train_1013"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_6472"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/train_791"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/train_948"
+    ],
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/Paris-Soir_7636525_D0000004"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675834"
+    ],
+    [
+      "train-00072-of-00101",
+      "europeana",
+      "europeana/00762655"
+    ],
+    [
+      "train-00073-of-00101",
+      "fcr",
+      "fcr/Lapinmaan_1865-1870_26"
+    ],
+    [
+      "train-00094-of-00101",
+      "impact",
+      "impact/00422702"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00488481"
+    ],
+    [
+      "train-00096-of-00101",
+      "impact",
+      "impact/00540281"
+    ],
+    [
+      "train-00096-of-00101",
+      "impact",
+      "impact/00540985"
+    ],
+    [
+      "train-00096-of-00101",
+      "impact",
+      "impact/00541056"
+    ],
+    [
+      "train-00096-of-00101",
+      "impact",
+      "impact/00541591"
+    ],
+    [
+      "train-00096-of-00101",
+      "impact",
+      "impact/00542641"
+    ],
+    [
+      "train-00096-of-00101",
+      "impact",
+      "impact/00543012"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 78,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 3,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 30420,
+  "heldout_matches": [],
+  "heldout_borderline_count": 3,
+  "heldout_borderline_top": [
+    [
+      "test-00000-of-00003.parquet",
+      278,
+      "niva1902_p498",
+      "borderline",
+      5,
+      98,
+      0.19
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      278,
+      "niva1902_p496",
+      "borderline",
+      4,
+      97,
+      0.1635
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      278,
+      "niva1897_p182",
+      "borderline",
+      6,
+      105,
+      0.1188
+    ]
+  ],
+  "peak_rss_mb": 46.98,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 30).",
+  "russian_language_records": 11
+}

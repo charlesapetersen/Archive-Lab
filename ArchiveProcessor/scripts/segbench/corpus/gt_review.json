@@ -234,6 +234,7 @@
     "n207_hy_wikisource_mshak.py": "524f257b2578fde568db8ac297c167b7b01b606c08c6558e05589f86329be272",
     "n208_nl_wikisource_news.py": "9eb4c8bfeb0e24aefd022f42b5ef89ea80a9302c170686285a2a1f4b6a17ee19",
     "n209_sa_muktabodha_pothi.py": "3cfbc8ac5cc835b37ce3b4d4959d322d6a49468a5c7e0fdb422771902cbdbe1d",
+    "n211_ru_niva_periodical.py": "1e2f5a085ba175be0fc607739f7cb23c86f58dd51b677c0ab5509c9b944409fc",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2628,6 +2629,14 @@
       "publisher_work": "https://zenodo.org/records/5759599",
       "review_evidence": "Twenty microfilmed handwritten field manuscript pages (1842–1846) across s2js1_epic02b (12 pp.) and s2js1_epic03b (8 pp.), two-column parallel text: Tundra Nenets epic verse in the left column and Swedish (with occasional pre-1918 Russian and Finnish) glosses in the right column. Ground truth comes from the Finno-Ugrian Society and University of Innsbruck CC-BY 4.0 Transkribus PAGE XML release (s2js1.zip, SHA-256 9a4ed1ec850e0245b17469d209f85f8fc1edeebb357b336f52f529ef0727ac81). Extracted deterministically by s2js1_nenets.py in column-major TextRegion order, NFC-normalized, omitting only isolated top-right folio-number stamps (single-line region with x0 >= 1500) so recto and verso pages match. Visual spot-checks verified 413, 414, 423, 430, and 431 against their published PAGE XML. Left-margin verse numbers are not in the published ground truth.",
       "sha256": "93fb1c93de98290c5da040754c4788e08246afdbf3c40c482528ade2cd37464d",
+      "url_field": "reference_url"
+    },
+    "N211": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ru.wikisource.org",
+      "publisher": "Russian Wikisource (ru.wikisource.org, ProofreadPage quality levels 3-4) + public-domain Runivers Library scans of Niva on Wikimedia Commons",
+      "review_evidence": "13 crisp full-page dense 2-column scans (109,392 chars; 1297-1300x1829-1831 px JPEGs) of Niva (Нива, St. Petersburg illustrated weekly periodical, 1896-1902, pre-1918 orthography with ѣ, і, ъ, ѳ) across 4 issues/volumes (1896 no. 2 p. 44; 1897 nos. 34-35 pp. 181, 182, 185, 186, 212; 1899 no. 16 pp. 398, 399, 402, 403, 404; 1902 no. 19 pp. 496, 498). 11 pages are ProofreadPage level 3 and 2 pages (1902 pp. 496, 498) are double-validated level 4 across 3 distinct human contributors (Lanhiaze, Lordakryl, TheyStoleMyNick; no bot proofreads). Excludes niva1896_p045 (3,673-char HTML comment omitting bottom-right section). Visual contact-sheet QC confirmed every page is upright, unclipped, and legible (small Runivers Library watermark at bottom right). Unambiguous Latin-in-Cyrillic homoglyphs normalized to Cyrillic; deterministic extraction from pinned revisions by n211_ru_niva_periodical.py.",
+      "sha256": "f3b7cfd2ffb9a2777c80a4f7e9a91175a00f2bd66b0a5af1f4e02902c312526e",
       "url_field": "reference_url"
     },
     "N22": {
