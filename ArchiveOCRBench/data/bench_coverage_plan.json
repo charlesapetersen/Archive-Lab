@@ -1683,13 +1683,13 @@
                 "date": "2026-12-23",
                 "reason": "The TariMa screen leaves nine candidate pages after excluding al-Ifrani for electronic exposure. The proposed tenth page has an untranscribed main-text region. See the Arabic lithograph slice notes and dead-ends.jsonl.",
                 "reopen": "Find ten Arabic lithograph scans paired with published, human-reviewed references covering the full main text. Clear source exposure and scope any known training overlap to the affected readers."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "AraMS-28k book_10 (PV Lithograph, 13 pp., 674 lines) verified SHA-256 and inspected: it is Ibn Sina al-Qanun fi al-Tibb Book IV (Fann 1, Fevers), a heavily mirrored canonical classic verbatim on shamela.ws, eshia.ir, and scribd.com (fails Check 1 source exposure). Also gt_raw contains 14.54% harakat imported from an electronic/scholarly edition onto unvocalized lithograph scans, carries Alukah.net watermarks, and sits in the AraMS train split. See slice note and dead-ends.jsonl.",
+                "reopen": "Find ten non-canonical Arabic lithograph scans paired with published, human-reviewed transcriptions matching the printed orthography (unvocalized if scans are unvocalized) and clear of electronic text exposure."
               }
-            ],
-            "known_source": {
-              "date": "2026-12-24",
-              "url": "https://huggingface.co/datasets/Archatext/AraMS-28k",
-              "evidence": "arXiv:2608.26921 Appendix A lists book_10 (PV Lithograph, 13 pages, 674 lines, Medicine, CC BY-NC-SA 4.0, two-reviewer page-validated, gt_raw from independent scholarly edition). Fetch queued via bin/fetch-job (1.95 GB zip). Unchecked: SHA-256 verify, inspect book_10 scans/date/completeness/Unicode, exposure & CHURRO-DS audit (note book_10 is in splits.json train for AraMS HATFormer/Kraken)."
-            }
+            ]
           },
           {
             "slot_id": "ar-type-20c-news",
@@ -2139,7 +2139,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "IDP (International Dunhuang Programme) / Gallica / BnF",
-            "notes": "Non-scriptural medieval Chinese manuscript hand (secular contracts, histories, literary scrolls)."
+            "notes": "Non-scriptural medieval Chinese manuscript hand (secular contracts, histories, literary scrolls).",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Searched Hugging Face, Zenodo, GitHub, and zh.wikisource.org for non-scriptural Tang-Song/Dunhuang Chinese manuscript scans paired with human transcriptions: Zenodo 1133490 (Four Early Chan Texts) is already dead-ended (Buddhist texts, no images, Gallica/IDP returned 403); HF has no open Dunhuang Chinese manuscript OCR dataset; zh.wikisource has no Index:-backed proofread Dunhuang secular contract/letter manuscripts; GitHub lists only index repos (ancientml, open-guji) pointing back to IDP/NLC. See slice note and dead-ends.jsonl.",
+                "reopen": "Find ten non-scriptural Tang-Song/Dunhuang manuscript sides (secular contracts, letters, histories) with accessible page images and human-reviewed original-script transcriptions clear of electronic exposure."
+              }
+            ]
           },
           {
             "slot_id": "zh-hw-kaishu-ms",
