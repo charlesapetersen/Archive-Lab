@@ -172,5 +172,49 @@ class WorldEraProvenance(unittest.TestCase):
             self.assertTrue(items[sid]["place_basis"])
 
 
+    def test_app_local_canonical_model_matching(self):
+        # W46.p28-world-map-app-local: LightOnOCR-3 (Sherlock L40S) runs record
+        # model="lightonai/LightOnOCR-3-4B" and must be matched as app-local via
+        # canonical model identity, while LightOnOCR-3 0.8B and non-app open models
+        # must remain excluded.
+        self.assertEqual(build.canonical_app_local_model("LightOnOCR-3 (Sherlock L40S)"), "lightonocr3-4b")
+        self.assertEqual(
+            build.canonical_app_local_model("Custom label", model_id="lightonai/LightOnOCR-3-4B"),
+            "lightonocr3-4b",
+        )
+        self.assertEqual(build.canonical_app_local_model("LightOnOCR-3-4B (Colab L4)"), "lightonocr3-4b")
+        self.assertEqual(build.canonical_app_local_model("LightOnOCR-3 4B (Colab L4)"), "lightonocr3-4b")
+        self.assertEqual(build.canonical_app_local_model("lightonocr3-4b"), "lightonocr3-4b")
+        self.assertEqual(build.canonical_app_local_model("Apple Vision"), "apple-vision")
+        self.assertEqual(build.canonical_app_local_model("Qwen3.5-9B (Mac, MLX)"), "qwen3.5-9b")
+        self.assertEqual(build.canonical_app_local_model("Qwen3-VL 8B"), "qwen3-vl-8b")
+        self.assertEqual(build.canonical_app_local_model("OvisOCR3 (Sherlock L40S)"), "ovisocr3")
+        for excluded in (
+            "lightonocr3-0.8b",
+            "LightOnOCR-3 0.8B (Sherlock L40S)",
+            "PaddleOCR-VL-1.6 (Colab T4)",
+            "CHURRO-3B (Colab T4)",
+            "Xiaomi-OCR-0 (Colab T4)",
+            "Qwen3.6-27B",
+        ):
+            with self.subTest(excluded=excluded):
+                self.assertFalse(build.is_app_local_reader(excluded))
+
+        # Every eligible LightOnOCR-3 (Sherlock L40S) row must be eligible for best_app_local.
+        for item in self.world_era.get("items", []):
+            sherlock_lo = [
+                r for r in (item.get("score_details") or {}).get("local", [])
+                if r.get("reader") == "LightOnOCR-3 (Sherlock L40S)"
+                and (r.get("completion") is None or r["completion"] >= build.MIN_COMPLETION)
+            ]
+            if not sherlock_lo:
+                continue
+            best_lo = max(sherlock_lo, key=lambda r: r["nes"])
+            best_app = item.get("best_app_local")
+            with self.subTest(stratum=item["id"]):
+                self.assertIsNotNone(best_app)
+                self.assertGreaterEqual(best_app["nes"], best_lo["nes"])
+
+
 if __name__ == "__main__":
     unittest.main()

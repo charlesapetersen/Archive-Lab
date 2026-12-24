@@ -2633,18 +2633,24 @@ def build_world_era(built: dict, *, include_scores=True) -> dict:
 
     wave_hydrogen_keys: set[tuple[str, str]] = set()
     wave_hydrogen_best: dict[tuple[str, str], tuple[int, int, tuple]] = {}
-    ext_file_rows: list[tuple[Path, dict]] = []
+    ext_file_rows: list[tuple[Path, dict, str | None]] = []
+    ext_model_ids: dict[tuple[str, str], str] = {}
     for path in sorted(PUBLIC.glob("ext-*.json")) if include_scores else ():
-        for row in json.loads(path.read_text()).get("rows") or []:
+        doc = json.loads(path.read_text())
+        doc_model = doc.get("model")
+        for row in doc.get("rows") or []:
             if row.get("eligibility") == "recall-diagnostic":
                 continue
-            ext_file_rows.append((path, row))
+            row_model = row.get("model") or doc_model
+            ext_file_rows.append((path, row, row_model))
             sid = row.get("stratum")
             reader = row.get("reader") or ""
+            if sid and reader and row_model:
+                ext_model_ids[(sid, reader)] = row_model
             is_batch = path.name.startswith("ext-wave") or path.name.startswith("ext-clean-print")
             if sid and is_batch and "hydrogen" in reader.lower():
                 wave_hydrogen_keys.add((sid, reader))
-    for path, row in ext_file_rows:
+    for path, row, _row_model in ext_file_rows:
         sid, reader, entry = _ext_row_entry(row)
         if not sid or (sid, reader) not in wave_hydrogen_keys:
             continue
@@ -2659,7 +2665,7 @@ def build_world_era(built: dict, *, include_scores=True) -> dict:
             wave_hydrogen_best[key] = (rank[0], rank[1], entry)
 
     emitted_wave_hydrogen: set[tuple[str, str]] = set()
-    for path, row in ext_file_rows:
+    for path, row, _row_model in ext_file_rows:
         sid, reader, entry = _ext_row_entry(row)
         if not sid or entry is None:
             continue
@@ -2823,19 +2829,11 @@ def build_world_era(built: dict, *, include_scores=True) -> dict:
 
         best_cloud = _pick_best(cloud_details)
         best_local = _pick_best(local_details)
-        # Archive Processor offers built-in Apple Vision plus its managed local OCR picks
-        # (Qwen3.5 9B, Qwen3-VL 8B, LightOnOCR-3 4B, OvisOCR3). Other open-weight readers
-        # (e.g. PaddleOCR-VL 1.6, CHURRO-3B, Xiaomi-OCR-0, Indic-OCR-0.9B, MinerU2.5-Pro,
-        # Infinity-Parser2-Pro, Qwen3.6-27B) are benchmarked open-weight models not in the app.
-        def _is_app_local(reader_name: str) -> bool:
-            r = reader_name.lower()
-            return (
-                "apple vision" in r
-                or "qwen3.5-9b" in r or "qwen3.5 9b" in r
-                or "qwen3-vl-8b" in r or "qwen3-vl 8b" in r
-                or "lightonocr-3-4b" in r or "lightonocr-3 4b" in r or "lightonocr3-4b" in r
-                or "ovisocr3" in r
-            )
+        # Archive Processor offers built-in Apple Vision, managed local OCR picks
+        # (Qwen3.5 9B, Qwen3-VL 8B, LightOnOCR-3 4B), and the opt-in manual OvisOCR3 pack.
+        def _is_app_local(reader_name: str, stratum_id: str = sid) -> bool:
+            model_id = ext_model_ids.get((parent or stratum_id, reader_name)) or ext_model_ids.get((stratum_id, reader_name))
+            return is_app_local_reader(reader_name, model_id=model_id)
 
         best_app_local = _pick_best(local_details, lambda x: _is_app_local(x["reader"]))
         gap = round(best_cloud["nes"] - best_local["nes"], 2) if (best_cloud and best_local) else None
@@ -2946,6 +2944,57 @@ def build_world_era(built: dict, *, include_scores=True) -> dict:
             "awaiting_cloud": sum(1 for i in items if i["verdict"] == "awaiting_cloud"),
         },
     }
+
+
+# Archive Processor offers built-in Apple Vision, its managed local OCR picks
+# (Qwen3.5 9B, Qwen3-VL 8B, LightOnOCR-3 4B), and the opt-in manual OvisOCR3 pack.
+# Other open-weight readers (e.g. PaddleOCR-VL 1.6, CHURRO-3B, Xiaomi-OCR-0,
+# Indic-OCR-0.9B, MinerU2.5-Pro, Infinity-Parser2-Pro, Qwen3.6-27B, LightOnOCR-3 0.8B)
+# are benchmarked open-weight models not shipped in the app.
+APP_LOCAL_CANONICAL_MODELS = frozenset({
+    "apple-vision",
+    "qwen3.5-9b",
+    "qwen3-vl-8b",
+    "lightonocr3-4b",
+    "ovisocr3",  # opt-in manual pack (never the automatic default reader)
+})
+
+_APP_LOCAL_MODEL_ID_MAP = {
+    "lightonai/lightonocr-3-4b": "lightonocr3-4b",
+    "prithivmlmods/lightonocr-3-4b-mlx/8bit": "lightonocr3-4b",
+    "ath-maas/ovisocr3": "ovisocr3",
+    "mlx-community/qwen3.5-9b-4bit": "qwen3.5-9b",
+    "mlx-community/qwen3-vl-8b-instruct-4bit": "qwen3-vl-8b",
+}
+
+
+def canonical_app_local_model(reader_name: str, model_id: str | None = None) -> str | None:
+    """Return the canonical app-local model ID for a benchmark reader, or None."""
+    if model_id:
+        mapped = _APP_LOCAL_MODEL_ID_MAP.get(model_id.strip().lower())
+        if mapped:
+            return mapped
+    r = (reader_name or "").lower().strip()
+    if "apple vision" in r or r == "apple-vision":
+        return "apple-vision"
+    # Strip trailing parenthetical run environment, e.g. "(Sherlock L40S)", "(Colab L4)".
+    base = re.sub(r"\s*\([^)]*\)\s*$", "", r).strip()
+    compact = re.sub(r"[\s_\-]+", "", base)
+    if compact in ("qwen3.59b", "qwen359b"):
+        return "qwen3.5-9b"
+    if compact == "qwen3vl8b":
+        return "qwen3-vl-8b"
+    # LightOnOCR-3 (Sherlock L40S) runs all record model="lightonai/LightOnOCR-3-4B";
+    # explicitly exclude LightOnOCR-3 0.8B (not in the app).
+    if compact in ("lightonocr34b", "lightonocr3"):
+        return "lightonocr3-4b"
+    if compact == "ovisocr3":
+        return "ovisocr3"
+    return None
+
+
+def is_app_local_reader(reader_name: str, model_id: str | None = None) -> bool:
+    return canonical_app_local_model(reader_name, model_id=model_id) in APP_LOCAL_CANONICAL_MODELS
 
 
 def build_coverage_progress(built: dict) -> dict:
