@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 290,
+    "strata_total": 292,
     "tier1_strata": 235,
-    "clusters_total": 1052,
-    "pages_total": 8314,
+    "clusters_total": 1055,
+    "pages_total": 8364,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -44,9 +44,11 @@
       "Samoan|Latn",
       "Shipibo-Konibo|Latn",
       "Tahitian|Latn",
+      "Tongan / English|Latn",
       "Turrubul / English|Latn",
       "Upper Sorbian|Latn",
       "Yanesha|Latn",
+      "Yasawa (Western Fijian) / Bau Fijian / English|Latn",
       "Yine|Latn"
     ],
     "by_category_clusters": {
@@ -56,19 +58,19 @@
       "4_historical_handwriting_cursive": 134,
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 119,
-      "excluded_atlas_only": 195,
+      "excluded_atlas_only": 198,
       "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
       "eligible": 771,
-      "excluded": 195,
+      "excluded": 198,
       "pending": 86
     },
     "by_convention_flags_status": {
-      "pending_audit": 1052
+      "pending_audit": 1055
     },
     "by_difficulty_rating": {
-      "pending": 1052
+      "pending": 1055
     }
   },
   "strata": {
@@ -819,6 +821,25 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L136:durr-2025-mixtec-monterrey"
+      ]
+    },
+    "L137": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 34,
+      "cluster_count": 2,
+      "source_cluster_ids": [
+        "L137:20702026",
+        "L137:20702037"
+      ]
+    },
+    "L138": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 16,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L138:jps-yasawa-raven-hart-1953"
       ]
     },
     "L14": {
@@ -10815,6 +10836,102 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Mixtec and Spanish|Latn"
+      ]
+    },
+    "L137:20702026": {
+      "source_cluster_id": "L137:20702026",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L137",
+      "gt_tier": "Tier 2",
+      "page_count": 19,
+      "script_family": "Latn",
+      "lang_script_family": "tongan-english_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tongan / English|Latn"
+      ]
+    },
+    "L137:20702037": {
+      "source_cluster_id": "L137:20702037",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L137",
+      "gt_tier": "Tier 2",
+      "page_count": 15,
+      "script_family": "Latn",
+      "lang_script_family": "tongan-english_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tongan / English|Latn"
+      ]
+    },
+    "L138:jps-yasawa-raven-hart-1953": {
+      "source_cluster_id": "L138:jps-yasawa-raven-hart-1953",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L138",
+      "gt_tier": "Tier 2",
+      "page_count": 16,
+      "script_family": "Latn",
+      "lang_script_family": "yasawa-western-fi-e3c238_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yasawa (Western Fijian) / Bau Fijian / English|Latn"
       ]
     },
     "L14:bishop-museum-fornander-first-series": {
