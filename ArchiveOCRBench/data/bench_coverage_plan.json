@@ -5101,7 +5101,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Biblioteca Digitală a Bucureștilor / Romanian Academy Library",
-            "notes": "Modern Romanian Latin-script cursive with diacritics."
+            "notes": "Modern Romanian Latin-script cursive with diacritics.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Searched Zenodo, Hugging Face, GitHub/HTR-United, Kaggle, Transkribus Model Hub, Wikimedia Commons, ro.wikisource.org, digibuc.ro, biblacad.ro, digitool.bibnat.ro, dspace.bcucluj.ro, biblioteca-digitala.ro, europeana.eu, and transcribathon.eu. No open-licensed, downloadable, page-aligned 1870-1965 Romanian Latin-script cursive correspondence/drafts dataset with paired human transcriptions found. Kaggle mariuspenteliuc/rts-ocr is 1833-1864 Romanian Transitional Script (hybrid Cyrillic-Latin, already logged). biblacad.ro documents Mihai Eminescu's 46 volumes (~14,000-15,478 pp.) and EMI text-image DB project plus Alecsandri/Caragiale/Creanga/Maiorescu archives, without bulk open export. europeana.eu lists MNLR correspondence (Rebreanu, Pillat, Galaction, Macedonski, Zamfirescu, Iosif, Ibraileanu) and transcribathon.eu lists 1917 Romanian WWI items interactively, without bulk paired GT. ro.wikisource.org hosts Eminescu-Micle and Creanga-Eminescu letters as text-only (no ProofreadPage scans).",
+                "reopen": "An open-licensed set of >=10 scanned 1870-1965 Romanian Latin-script cursive handwritten pages (letters/drafts/diaries) with page-aligned human transcriptions: check Transcribathon.eu Romanian WWI/19c-20c stories interactively, biblacad.ro EMI virtual library / BCU Iasi PROEM if open facsimile+text pairs are exported, Europeana MNLR items with paired transcriptions, or future HTR-United/Zenodo Romanian Latin cursive releases."
+              }
+            ]
           }
         ],
         "headroom_note": "Latin-script historical print well covered (N66 0.964, L54 0.954)."
