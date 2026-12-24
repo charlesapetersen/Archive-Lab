@@ -5511,7 +5511,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Open: Thai Digital Archives / British Library EAP / Thai Wikisource",
-            "notes": "Contrasts against clean print."
+            "notes": "Contrasts against clean print.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Checked Zenodo API (samut thai, samut khoi, thai manuscript, thai handwritten, thai HTR, ใบลาน, สมุดไทย), Hugging Face Datasets API, GitHub API, HTR-United catalog.json (138 entries, 0 Thai), Thai Wikisource Index NS 252, Internet Archive API, Wikimedia Commons categories, and institutional portals (National Library of Thailand digital.nlt.go.th, Vajirayana, British Library EAP, DREAMSEA/CrossAsia, thaimanuscripts.de). HF fwgpiyawudk/RapeepornChamchong_Thai_Handwritten_Scripts_from_Ancient_Manuscripts returns HTTP 401 Unauthorized (gated/private); thanapatchara/khom-samut-character-refs is empty (.gitattributes only); iapp/thai_handwriting_dataset and sivakorn-su/thai-handwriting-textdisjoint-v1 are modern crowdsourced sentences (BEST2019 + Wang); typhoon-ai/ThaiOCRBench is a modern multi-task VLM benchmark; finema-lab/thai-ocr-corrected-test-progress is a boolean review table only. Thai Wikisource NS 252 has only a single 1-page autograph letter (ดัชนี:จดหมาย ร.๘ ถึงสมเด็จย่า (๑๐-๒๑).jpg); IA 19SiameseManuscriptss is a single image with no transcription; IA 20240216_20240216_1639 is a 2024 PDF with auto-OCR only. Wellcome Collection Thai MS images on Commons lack paired transcriptions. No open-licensed >=10-page 1800-1940 Thai handwritten samut thai dataset with human diplomatic transcriptions found.",
+                "reopen": "An open-licensed set of >=10 scanned 1800-1940 Thai handwritten samut thai / folding-book manuscript pages with independent original-script human transcription: e.g. if fwgpiyawudk/RapeepornChamchong_Thai_Handwritten_Scripts_from_Ancient_Manuscripts becomes publicly accessible, or if NLT / BL EAP / DREAMSEA / Mahasarakham University releases page-aligned diplomatic GT."
+              }
+            ]
           },
           {
             "slot_id": "th-type-20c-news",

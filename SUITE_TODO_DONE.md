@@ -26202,3 +26202,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-5-20261224-hu-dhupla-handoff -->
 - 2026-12-24 · W52.bench-expand-acquire-2 (standing slice) · §bench · No freeze for `ro-hw-latn-19c-20c` (late 19c–20c Romanian Latin-script cursive correspondence & drafts, 1870–1965): no open-licensed, downloadable, page-aligned human transcription dataset found; one try and three dead ends recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-2-ro-hw-latn-19c-20c.md).
   <!-- /W52.bench-expand-acquire-2-20261224-ro-hw-latn-19c-20c -->
+- 2026-12-24 · W52.bench-expand-acquire-3 (standing slice) · §bench · No freeze for `th-hw-ms` (19c–20c Thai handwritten manuscript/folding book, *samut thai*, 1800–1940): no open-licensed page-aligned human diplomatic transcription dataset found; one try and five dead ends recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-3-th-hw-ms.md)
+  <!-- /W52.bench-expand-acquire-3-20261224-th-hw-ms -->
