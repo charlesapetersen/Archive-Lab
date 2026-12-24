@@ -155,6 +155,7 @@ page widths of detected turned lines at 1.0 and received no warning.
 
 The 1.0 floor ships with the new spacing limit and Korean read. The fresh horizontal sample covers 28
 eligible readings from 75 pages. The earlier sideways results describe the prior version.
+*Pass 28 scope note (2026-12-24):* `02cbd7a35` committed no per-page TSV for this paired run, and the fresh vertical recall gain of the `1.0` floor over `1.8` remains unconfirmed (`+0` on the additional N7 spreads and E10; the `+5` gain came on replayed N9), while replay and sideways retests show no demonstrated harm (`0/28` fresh horizontal, `1/221` extra sideways call below `1.8`).
 
 ## Sideways retest at the shipped 1.0 floor (W49.proc-s424-verify, 2026-12-24)
 
