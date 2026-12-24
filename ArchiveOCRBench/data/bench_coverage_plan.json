@@ -2123,28 +2123,17 @@
             ]
           },
           {
-            "slot_id": "he-hw-ashkenazi-19c-20c",
-            "title": "19c–early 20c Ashkenazi / modern Hebrew cursive correspondence & notebooks",
+            "slot_id": "he-hw-aramaic-incantation-bowls",
+            "title": "Late Antique Babylonian Aramaic incantation bowls (Jewish Babylonian Aramaic ink on clay)",
             "modality": "handwriting",
-            "format_note": "letters & diaries",
+            "format_note": "spiraling ink inscriptions on ceramic bowls",
             "script": "Hebr",
-            "period": "1840–1950",
+            "period": "4th–7th century CE",
             "strata": [],
-            "status_hint": "open",
-            "lead": "NLI / Central Zionist Archives / Zenodo",
-            "notes": "Modern Hebrew cursive distinct from 17c early-modern cursive (N55).",
-            "tries": [
-              {
-                "date": "2026-12-24",
-                "reason": "No page-aligned human transcription of at least 10 pages of 1840-1950 Hebrew cursive found: HeOCR/hash has page images (incl. Hannah Senesh's NLI diaries) but no qualifying human transcript; DiJeSt training data is view-only; Pinkas is early modern; the ivrit.ai handwriting benchmark is modern volunteer writing and gated.",
-                "reopen": "A human transcription of at least 10 pages of 1840-1950 Hebrew cursive keyed to manuscript page images (e.g. HASH transcripts with a recorded human attestation, or a facsimile-and-text edition of letters or a diary)."
-              },
-              {
-                "date": "2026-12-24",
-                "reason": "No attested human transcript of 1840-1950 Hebrew cursive keyed to page images: HeOCR/hash front page shows scans only; Wikisource Rav Kook notebooks come from a printed edition without scans; searches found medieval sets and view-only DiJeSt data.",
-                "reopen": "A human transcription of at least 10 pages of 1840-1950 Hebrew cursive keyed to manuscript page images."
-              }
-            ]
+            "lead": "Montgomery (1913) Aramaic Incantation Texts from Nippur (archive.org) / Virtual Magic Bowl Archive (Exeter) / Met CC0 / Princeton PUL",
+            "notes": "Autonomous substitute for he-hw-ashkenazi-19c-20c (2026-12-24). Distinct from existing strata: N130 (5c-4c BCE Imperial Aramaic ostraca), N164 (square stone inscriptions), N213 (Hasmonean Qumran parchment scroll), N51/N64/N115 (medieval codices and Genizah)",
+            "substituted_from": "he-hw-ashkenazi-19c-20c",
+            "distinct_from": "N130 (5c-4c BCE Imperial Aramaic ostraca), N164 (square stone inscriptions), N213 (Hasmonean Qumran parchment scroll), N51/N64/N115 (medieval codices and Genizah)"
           },
           {
             "slot_id": "he-hw-aramaic-ostraca",
@@ -10225,5 +10214,66 @@
     }
   },
   "updated_date": "2026-12-24",
-  "retired_gaps": []
+  "retired_gaps": [
+    {
+      "id": "he-hw-ashkenazi-19c-20c",
+      "language_id": "he",
+      "title": "19c–early 20c Ashkenazi / modern Hebrew cursive correspondence & notebooks",
+      "modality": "handwriting",
+      "script": "Hebr",
+      "period": "1840–1950",
+      "date": "2026-12-24",
+      "reason": "Reached max_tries=3 with no open page-aligned human transcription of >=10 pages of 1840-1950 Hebrew cursive (HeOCR/hash scans only, ivrit-ai gated modern benchmark, DiJeSt view-only, Wikisource Rav Kook from print without scans); substituted 1-for-1 with a distinct handwriting slot backed by public-domain plate+transcription editions (Montgomery 1913, VMBA).",
+      "reopen": "A human-edited Hebrew-Unicode transcription of >=10 pages of 1840-1950 cursive letters, diaries, or notebooks keyed to downloadable manuscript page images.",
+      "tries": [
+        {
+          "date": "2026-12-24",
+          "reason": "No page-aligned human transcription of at least 10 pages of 1840-1950 Hebrew cursive found: HeOCR/hash has page images (incl. Hannah Senesh's NLI diaries) but no qualifying human transcript; DiJeSt training data is view-only; Pinkas is early modern; the ivrit.ai handwriting benchmark is modern volunteer writing and gated.",
+          "reopen": "A human transcription of at least 10 pages of 1840-1950 Hebrew cursive keyed to manuscript page images (e.g. HASH transcripts with a recorded human attestation, or a facsimile-and-text edition of letters or a diary)."
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "No attested human transcript of 1840-1950 Hebrew cursive keyed to page images: HeOCR/hash front page shows scans only; Wikisource Rav Kook notebooks come from a printed edition without scans; searches found medieval sets and view-only DiJeSt data.",
+          "reopen": "A human transcription of at least 10 pages of 1840-1950 Hebrew cursive keyed to manuscript page images."
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "Try 3 across GitHub (HeOCR/hash, Lotemn102/HebHTR), Hugging Face (ivrit-ai gated modern benchmark, sivan22), Zenodo (MiDRASH/BiblIA/Pinkas/VML-HP only), and Hebrew/English archive searches (NLI/Ktiv, Central Zionist Archives, Gnazim, Jabotinsky, HathiTrust, Internet Archive, HebrewBooks): no open page-aligned human transcription of >=10 pages of 1840-1950 Hebrew cursive found.",
+          "reopen": "A human-edited Hebrew-Unicode transcription of >=10 pages of 1840-1950 cursive letters, diaries, or notebooks keyed to downloadable manuscript page images."
+        }
+      ],
+      "replaced_by": "he-hw-aramaic-incantation-bowls",
+      "previous_slot": {
+        "slot_id": "he-hw-ashkenazi-19c-20c",
+        "title": "19c–early 20c Ashkenazi / modern Hebrew cursive correspondence & notebooks",
+        "modality": "handwriting",
+        "format_note": "letters & diaries",
+        "script": "Hebr",
+        "period": "1840–1950",
+        "strata": [],
+        "status_hint": "open",
+        "lead": "NLI / Central Zionist Archives / Zenodo",
+        "notes": "Modern Hebrew cursive distinct from 17c early-modern cursive (N55).",
+        "tries": [
+          {
+            "date": "2026-12-24",
+            "reason": "No page-aligned human transcription of at least 10 pages of 1840-1950 Hebrew cursive found: HeOCR/hash has page images (incl. Hannah Senesh's NLI diaries) but no qualifying human transcript; DiJeSt training data is view-only; Pinkas is early modern; the ivrit.ai handwriting benchmark is modern volunteer writing and gated.",
+            "reopen": "A human transcription of at least 10 pages of 1840-1950 Hebrew cursive keyed to manuscript page images (e.g. HASH transcripts with a recorded human attestation, or a facsimile-and-text edition of letters or a diary)."
+          },
+          {
+            "date": "2026-12-24",
+            "reason": "No attested human transcript of 1840-1950 Hebrew cursive keyed to page images: HeOCR/hash front page shows scans only; Wikisource Rav Kook notebooks come from a printed edition without scans; searches found medieval sets and view-only DiJeSt data.",
+            "reopen": "A human transcription of at least 10 pages of 1840-1950 Hebrew cursive keyed to manuscript page images."
+          },
+          {
+            "date": "2026-12-24",
+            "reason": "Try 3 across GitHub (HeOCR/hash, Lotemn102/HebHTR), Hugging Face (ivrit-ai gated modern benchmark, sivan22), Zenodo (MiDRASH/BiblIA/Pinkas/VML-HP only), and Hebrew/English archive searches (NLI/Ktiv, Central Zionist Archives, Gnazim, Jabotinsky, HathiTrust, Internet Archive, HebrewBooks): no open page-aligned human transcription of >=10 pages of 1840-1950 Hebrew cursive found.",
+            "reopen": "A human-edited Hebrew-Unicode transcription of >=10 pages of 1840-1950 cursive letters, diaries, or notebooks keyed to downloadable manuscript page images."
+          }
+        ]
+      },
+      "lead": "NLI / Central Zionist Archives / Zenodo",
+      "format_note": "letters & diaries"
+    }
+  ]
 }
