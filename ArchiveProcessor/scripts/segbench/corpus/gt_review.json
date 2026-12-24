@@ -205,6 +205,7 @@
     "n180_sa_grahalaghava.py": "02b3729aec3b9d7e725a4b1dc93abecfad8d9cc42845ed5f1cd0a8fd7bffae13",
     "n181_sv_trolldom.py": "527184f50cabcc0475b1b2c50b1a1b448cf40b6a8f632f7bdce4692ba4c93d0c",
     "n183_sv_gbg_police.py": "97df018b8d898611ff207f284348c8545aed9b2e1e2354240db4bfd48e642c2a",
+    "n185_da_wikisource_fraktur.py": "d6e35dfbee3b737a92f4297998bcfb7e622cf86bd90c318ab670d1cd9648d8b2",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2304,6 +2305,14 @@
       "host": "gramoty.ru",
       "publisher": "gramoty.ru (HSE University and Institute of Slavic Studies RAS), texts after the Yanin and Zaliznyak NGB and DND editions",
       "sha256": "58bc487931a536cf075455a8da154a4e13e952f663dd9c6421b64d51f5e444be",
+      "url_field": "reference_url"
+    },
+    "N185": {
+      "gt_origin": "external-human-verified",
+      "host": "da.wikisource.org",
+      "publisher": "Danish Wikisource (da.wikisource.org, ProofreadPage quality level 4) + Wikimedia Commons public-domain scans",
+      "review_evidence": "36 validated (ProofreadPage level 4, two contributors) pages from three Danish Fraktur books: Mendelssohn tr. Heiberg, Phaedon (1779); Riegels, Noget Spoeg ... Recensent-Vaesen (1789); Thisted, Breve fra Helvede (1866). Pinned revisions, deterministic extraction by n185_da_wikisource_fraktur.py; selection by sha256 order, round-robin across books. Pages with footnotes, lists, wiki links or under 500 characters excluded.",
+      "sha256": "1dc93e70b342f735724612ffb9c0c091e47da46fee6766226048a562294cc41d",
       "url_field": "reference_url"
     },
     "N20": {

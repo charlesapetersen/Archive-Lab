@@ -1,0 +1,131 @@
+{
+  "stratum": "N185",
+  "draw_sha256": "1dc93e70b342f735724612ffb9c0c091e47da46fee6766226048a562294cc41d",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 2037,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 16,
+  "text_identifier_samples": [
+    [
+      "test-00000-of-00003",
+      "nzz",
+      "nzz/19430929_0_0_a1_p1_1"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/avelallemant_gaunerthum02_1858_page_8"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_naturgeschichte_1814_page_739"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_czernowitzer2040_1910_page_3"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_maehrisches30_1884_page_7"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/nn_weltgeschichte0226_1744_page_8"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/rohde_psyche_1894_page_6"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/wiedeburg_leichpredigt2_1618_page_5"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0499"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_468"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_5"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4577"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/train_7671"
+    ],
+    [
+      "train-00049-of-00101",
+      "siecle-imprime-17",
+      "siecle-imprime-17/bpt6k6509381p_f31"
+    ],
+    [
+      "train-00068-of-00101",
+      "impact",
+      "impact/00538972"
+    ],
+    [
+      "train-00074-of-00101",
+      "impact",
+      "impact/00441514"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 630,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 3,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 84240,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 50.11,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "danish_language_records": 2
+}

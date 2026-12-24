@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 308,
-    "tier1_strata": 247,
-    "clusters_total": 1128,
-    "pages_total": 8659,
+    "strata_total": 309,
+    "tier1_strata": 248,
+    "clusters_total": 1131,
+    "pages_total": 8695,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -62,7 +62,7 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 152,
+      "1_historical_print_complex_layout": 155,
       "2_degraded_microfilm": 9,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 135,
@@ -72,15 +72,15 @@
       "unmapped_pending_audit": 105
     },
     "by_eligibility_clusters": {
-      "eligible": 774,
+      "eligible": 777,
       "excluded": 237,
       "pending": 117
     },
     "by_convention_flags_status": {
-      "pending_audit": 1128
+      "pending_audit": 1131
     },
     "by_difficulty_rating": {
-      "pending": 1128
+      "pending": 1131
     }
   },
   "strata": {
@@ -2686,6 +2686,17 @@
         "N184:915",
         "N184:958",
         "N184:959"
+      ]
+    },
+    "N185": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 36,
+      "cluster_count": 3,
+      "source_cluster_ids": [
+        "N185:moses-mendelssohn-tr-p-a-heiberg-0abb5d",
+        "N185:niels-ditlev-riegels-noget-sp-g-b-482c5d",
+        "N185:valdemar-thisted-breve-fra-helvede"
       ]
     },
     "N20": {
@@ -27035,6 +27046,99 @@
       "unmapped_language_scripts": [
         "Old East Slavic (Old Novgorod dialect)|Cyrs"
       ]
+    },
+    "N185:moses-mendelssohn-tr-p-a-heiberg-0abb5d": {
+      "source_cluster_id": "N185:moses-mendelssohn-tr-p-a-heiberg-0abb5d",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1779–1866 (Danish Fraktur books))."
+      },
+      "stratum": "N185",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "dan_Latn",
+      "fineweb2_pairs": [
+        "dan_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N185:niels-ditlev-riegels-noget-sp-g-b-482c5d": {
+      "source_cluster_id": "N185:niels-ditlev-riegels-noget-sp-g-b-482c5d",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1779–1866 (Danish Fraktur books))."
+      },
+      "stratum": "N185",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "dan_Latn",
+      "fineweb2_pairs": [
+        "dan_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N185:valdemar-thisted-breve-fra-helvede": {
+      "source_cluster_id": "N185:valdemar-thisted-breve-fra-helvede",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1779–1866 (Danish Fraktur books))."
+      },
+      "stratum": "N185",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "dan_Latn",
+      "fineweb2_pairs": [
+        "dan_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N20:nicholas-tamil-vocabulary": {
       "source_cluster_id": "N20:nicholas-tamil-vocabulary",

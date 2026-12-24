@@ -25963,3 +25963,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-strata-asia-mena-20261224-turkmen-third-screen -->
 - **W52.bench-expand-depth slice, 2026-12-24** · §Benchmark: no stratum frozen. Marked the AILLA-OCR, Xiu and Tének leads as needing a usable scan and text pair, and closed the SKRIPTOR Slovak lead as drawn; recorded one failed search for Ottoman-era Arabic court and chancery hands. Standing item stays open.
   <!-- /W52.bench-expand-depth-20261224-sijill-screen -->
+
+- **W52.bench-expand-strata-europe-diaspora slice, 2026-12-24** · §Benchmark: froze **N185**, 36 validated pages of Danish Fraktur books (1779–1866, Tier 1). Standing item stays open. Reader scores pending; the published ArchiveOCRBench copy is behind.
+  <!-- /W52.bench-expand-strata-europe-diaspora-n185 -->
