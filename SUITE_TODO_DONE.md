@@ -26067,3 +26067,4 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-depth-n206 -->
 - 2026-12-24 · W52.bench-expand-strata-africa (standing slice) · Nothing frozen. Closed five harvest candidates that earlier screens had not opened (Ethiopic datasets, Igbo Enoch, TwiWrite, Saho Archive). [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-uninspected-candidates.md).
   <!-- /W52.bench-expand-strata-africa-20261224-uninspected -->
+- 2026-12-24 · W52.bench-expand-strata-africa-north-sahel: nothing frozen. Second search for a Sūdānī (Timbuktu/Sahel) Arabic manuscript source (ar-hw-sudani-west-africa, now two tries) found no usable page-aligned text; see execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-north-sahel-sudani-second-try.md. Standing item stays open.
