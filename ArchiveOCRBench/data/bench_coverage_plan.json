@@ -2090,6 +2090,11 @@
                 "date": "2026-12-24",
                 "reason": "BiblIA's Italian-hand rabbinic pages are 11th century (outside 1350-1600) per the 2026-12-24 semi-cursive screen; web searches for corrected Italian-script HTR ground truth and for transcribed Italian Hebrew letters and responsa found only catalogues, image collections and machine readings (mssearch.midrash.eu).",
                 "reopen": "A human transcription of a non-canonical Italian-script manuscript of 1350-1600 (letters, community or court records, responsa) with page images, e.g. an edition of the 1552 Moses Provencal autograph fragment at the Library of Congress."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Directly inspected HTR-United catalog.json (all 138 entries; only BiblIA is Hebrew MS), HeOCR datasets (34 datasets; modern handwriting/print/newspapers/N55 Pinkas only), Zenodo API (BiblIA 5167263 11c Italian rabbinic, Italian_01.mlmodel 5468573 weights, Pinkas 3569694 = N55 Frankfurt Ashkenazi, MiDRASH 17734473 machine output, LEV Corpus 24074204 metadata catalogue only), and Pinkasim Project/digital portals; LoC Hebraic MS 147 (Moses Provencal 1552) has no published human transcription found paired with page images.",
+                "reopen": "A human-edited Hebrew-Unicode transcription (>=10 pages, page-aligned) of a non-canonical 1350-1600 Italian-script manuscript (e.g. a communal pinkas, letters, responsa, or Moses Provencal MS 147) with accessible page images."
               }
             ]
           },
