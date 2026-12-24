@@ -1,0 +1,26 @@
+{
+  "id": "fr-huygens-vangogh-french-letters",
+  "stratum": "fr-hw-19c-cursive (depth expansion)",
+  "language_script": "French (Latin, 1888 Arles handwritten letters)",
+  "title": "Vincent van Gogh: The Letters — French Correspondence (Huygens ING / KNAW)",
+  "url": "https://vangoghletters.org/",
+  "access": "browser-clickthrough",
+  "blocker": "Huygens ING IIIF v3 + Broccoli JSON web app.",
+  "what_to_download": "30 high-resolution IIIF handwritten French letter page JPEGs + structured diplomatic JSON transcriptions saved to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/fr-huygens-vangogh-french-letters/.",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "xml_html",
+    "ill_page_range": null,
+    "provider": "Huygens ING (KNAW) / Van Gogh Museum"
+  },
+  "status": "downloaded",
+  "added_by": "interactive-goal-2026-12-24",
+  "added_date": "2026-12-24",
+  "notes": "Downloaded 2026-12-24 via debug Chrome: 30 IIIF scans + 11 diplomatic JSON letter files (let600-let610) + manifest.json. Scholarly critical edition for French 19c cursive depth expansion.",
+  "triage": {
+    "bucket": "ready",
+    "checked_date": "2026-12-24",
+    "summary": "Scans/plates and target-script text present: 42 files (12.9 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 30 img files, 1,699,461 text chars [Latin 100% (1,108,538)]."
+  }
+}

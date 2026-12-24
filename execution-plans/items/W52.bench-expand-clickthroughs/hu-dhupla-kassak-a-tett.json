@@ -1,0 +1,26 @@
+{
+  "id": "hu-dhupla-kassak-a-tett",
+  "stratum": "hu-type-20c-periodical (depth expansion)",
+  "language_script": "Hungarian (Latin, 1915-1916 avant-garde printed periodical)",
+  "title": "A Tett (1915–1916, ed. Kassák Lajos — OSZK DBK / PIM dHUpla)",
+  "url": "https://dhupla.hu/collection/kassak-lajos-a-tett",
+  "access": "browser-clickthrough",
+  "blocker": "dHUpla web UI / regional national digital library (OSZK DBK).",
+  "what_to_download": "30 high-resolution periodical page JPEGs + 15 TEI HTML articles saved to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/hu-dhupla-kassak-a-tett/.",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "xml_html",
+    "ill_page_range": null,
+    "provider": "MNMKK National Széchényi Library (OSZK DBK) / dHUpla"
+  },
+  "status": "downloaded",
+  "added_by": "interactive-goal-2026-12-24",
+  "added_date": "2026-12-24",
+  "notes": "Downloaded 2026-12-24 via debug Chrome: 30 high-res periodical scans + 15 TEI HTML articles + manifest.json. Depth-expansion stratum for Hungarian early 20c print.",
+  "triage": {
+    "bucket": "ready",
+    "checked_date": "2026-12-24",
+    "summary": "Scans/plates and target-script text present: 46 files (21.1 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 30 img files, 70,745 text chars [Latin 100% (65,408)]."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "hu-dhupla-teleki-laszlo-18c",
+  "stratum": "hu-hw-early-modern",
+  "language_script": "Hungarian (Latin, 18th-century manuscript cursive)",
+  "title": "Gróf Teleki László tanácsadása a nevelésről (18th c. MS, OSZK DBK / dHUpla)",
+  "url": "https://dhupla.hu/collection/teleki-laszlo-tanacsadasa",
+  "access": "browser-clickthrough",
+  "blocker": "dHUpla web UI / regional national digital library (OSZK DBK).",
+  "what_to_download": "40 high-resolution (2550x3213 px) manuscript facsimile JPEGs + all 9 TEI HTML sections saved to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/hu-dhupla-teleki-laszlo-18c/.",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "xml_html",
+    "ill_page_range": null,
+    "provider": "MNMKK National Széchényi Library (OSZK DBK) / dHUpla"
+  },
+  "status": "downloaded",
+  "added_by": "interactive-goal-2026-12-24",
+  "added_date": "2026-12-24",
+  "notes": "Downloaded 2026-12-24 via debug Chrome: 40 high-res manuscript JPEGs (~5.5 MB each) + 9 TEI HTML sections + manifest.json. Directly targets open Tier 1.b hu-hw-early-modern.",
+  "triage": {
+    "bucket": "ready",
+    "checked_date": "2026-12-24",
+    "summary": "Scans/plates and target-script text present: 50 files (216.7 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 40 img files, 232,507 text chars [Latin 100% (219,957), Cyrillic 0% (2)]."
+  }
+}
