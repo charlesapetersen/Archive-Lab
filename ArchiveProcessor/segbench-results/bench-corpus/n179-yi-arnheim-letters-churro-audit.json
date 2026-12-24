@@ -1,0 +1,152 @@
+{
+  "stratum": "N179",
+  "draw_sha256": "1310b74dc3d5dbcdfc582171f635fb546acb9d6c65860b93798c452bb37e1d38",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 447,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 901,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00674234"
+    ],
+    [
+      "dev-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1878_249_0450"
+    ],
+    [
+      "dev-00000-of-00003",
+      "newseye-fre",
+      "newseye-fre/P1020482"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673470"
+    ],
+    [
+      "dev-00001-of-00003",
+      "entangled",
+      "entangled/00000119"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762178"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00762180"
+    ],
+    [
+      "test-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0111"
+    ],
+    [
+      "test-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1900_160_0099"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00762782"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/achenwall_staatswissenschaft_1749_page_216"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/beatus_amphitheatrum_1614_page_146"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/beatus_amphitheatrum_1614_page_359"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/birken_gespraechspiel_1665_page_16"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blankaart_schauplatz_1690_page_125"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_beytraege02_1811_page_19"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_beytraege02_1811_page_26"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_beytraege02_1811_page_36"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_naturgeschichte_1782_page_271"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_naturgeschichte_1814_page_285"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 55,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 25740,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 228.62,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "yiddish_language_records": 4,
+  "script_regex_records": 379
+}

@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 298,
-    "tier1_strata": 240,
-    "clusters_total": 1064,
-    "pages_total": 8445,
+    "strata_total": 299,
+    "tier1_strata": 241,
+    "clusters_total": 1065,
+    "pages_total": 8456,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -52,6 +52,7 @@
       "Upper Sorbian|Latn",
       "Yanesha|Latn",
       "Yasawa (Western Fijian) / Bau Fijian / English|Latn",
+      "Yiddish|Hebr",
       "Yine|Latn"
     ],
     "by_category_clusters": {
@@ -62,18 +63,18 @@
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 120,
       "excluded_atlas_only": 199,
-      "unmapped_pending_audit": 80
+      "unmapped_pending_audit": 81
     },
     "by_eligibility_clusters": {
       "eligible": 773,
       "excluded": 199,
-      "pending": 92
+      "pending": 93
     },
     "by_convention_flags_status": {
-      "pending_audit": 1064
+      "pending_audit": 1065
     },
     "by_difficulty_rating": {
-      "pending": 1064
+      "pending": 1065
     }
   },
   "strata": {
@@ -2535,6 +2536,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N178:tohoku-student-movement-hw-1976-1980"
+      ]
+    },
+    "N179": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 11,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N179:yi-arnheim-turniansky-1666-1678"
       ]
     },
     "N20": {
@@ -24873,6 +24883,38 @@
         "jpn_Jpan"
       ],
       "fineweb2_below_100m": false
+    },
+    "N179:yi-arnheim-turniansky-1666-1678": {
+      "source_cluster_id": "N179:yi-arnheim-turniansky-1666-1678",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yiddish|Hebr."
+      },
+      "stratum": "N179",
+      "gt_tier": "Tier 1",
+      "page_count": 11,
+      "script_family": "Hebr",
+      "lang_script_family": "yiddish_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yiddish|Hebr"
+      ]
     },
     "N20:nicholas-tamil-vocabulary": {
       "source_cluster_id": "N20:nicholas-tamil-vocabulary",

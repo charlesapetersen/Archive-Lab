@@ -3952,8 +3952,10 @@
             "format_note": "letters & manuscript",
             "script": "Hebr",
             "period": "1550–1790",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N179"
+            ],
+            "status_hint": "filled",
             "lead": "NLI / Amsterdam / Prague Jewish archives / Zenodo",
             "notes": "Early modern Western Yiddish handwriting distinct from Vaybertaytsh print (E11)."
           },
@@ -8614,6 +8616,17 @@
       "language_id": "ja",
       "language_name": "Japanese",
       "slot_id": "ja-hw-showa-pen"
+    },
+    "N179": {
+      "tier": "1.b",
+      "subgroup": "recommended_scholarly",
+      "language_id": "yi",
+      "language_name": "Yiddish",
+      "script": "Hebr",
+      "region": "Europe",
+      "country": "Germany",
+      "slot_id": "yi-hw-early-modern",
+      "modality": "handwriting"
     }
   },
   "updated_date": "2026-12-24",

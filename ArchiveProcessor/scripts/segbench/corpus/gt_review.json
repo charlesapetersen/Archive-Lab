@@ -198,6 +198,7 @@
     "n175_ja_tohoku_1976.py": "b02a3e2a3d0f54b7c008b887e0b798863861aa88465e1f5787e75a3052bcc52b",
     "n176_chaghatay_kataki.py": "8a6cf6f5c36a312eedda586bd31f1f2a9cb997173750d4a270ccd294baa82528",
     "n178_ja_tohoku_hw_1976_1980.py": "2d6f6cb184b9544ca4637e3b57c0c9097447e34fd8a1b0eb31b24fb6d0dfa7a2",
+    "n179_yi_arnheim_letters.py": "29079faf4c9cb9d5646d0a6ca676d9c0baab6b37c63eab8b54179b0c59c08001",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2210,6 +2211,15 @@
       "publisher": "Tohoku University Archives (Shumpei Katakura, Zenodo 25528414 v1.2.0)",
       "review_evidence": "Ten handwritten (手書き) postwar Japanese archival document pages (1976–1980, Showa 51–55) across ten distinct archival records in the Koichi Sugiyama (8) and Hitoshi Goto (2) collections (CC0 1.0 images and annotations), mixing six horizontal (three single-column, three two-column) and four single-row vertical documents. Manually annotated and transcribed by two commissioned Japan-based contractors under a >=99% double-checked specification (no OCR origin). Every annotation JSON SHA-256 matches metadata.csv; every ToUDA IIIF /full/max/ access JPEG matches exact aspect ratio of img_info (>=2150px shortest side). Reading order is derived spatially from verified bounding boxes (column-aware two-column horizontal ordering, vertical right-to-left column segment joining, collector filing marks 追記メモ on separate lines). Excluded duplicate sugiyamako-08-0047/gotohito-01-0007-00006--0001. Zero inline bracket markers, zero rotated rects, and zero illegible 〓 characters. Clean against CHURRO-DS (all 107 pinned shards, 99,491 records, 23,400 held-out perceptual pairs; zero hits).",
       "sha256": "2ac56d5a13e9242f9be8bae8e6b80007f399ac7fd60e904a00afb3c55b09aac2",
+      "url_field": "reference_url"
+    },
+    "N179": {
+      "gt_origin": "external-human-verified",
+      "host": "searchworks.stanford.edu",
+      "publisher": "The Hebrew University Magnes Press (Arthur Arnheim and Chava Turniansky, eds., Yiddish Letters: From the Seventeenth-Century World of Glikl Hamel, 2020)",
+      "publisher_work": "https://searchworks.stanford.edu/view/in00000905941",
+      "review_evidence": "Eleven gap-free, marginalia-free single-page 17th-century Western Yiddish cursive letter facsimiles (Letters C, D, E [1666] and III, V, VI, IX, X, XII, XV, XVII [1678]; 566-757 px wide lossless PNGs extracted via pdfimages; 12,408 chars Hebrew-script diplomatic text) from Arthur Arnheim and Chava Turniansky (eds.), Yiddish Letters: From the Seventeenth-Century World of Glikl Hamel (Magnes Press, 2020; Stanford EBSCO library ebook, private evaluation only). Extracted deterministically by n179_yi_arnheim_letters.py from transcription-pp83-135.pdf (SHA-256 9205217d4b34e5f9ca8d5861f65ba123082b26b2c0709ff6ddd040eb2ec254fa) and facsimiles-pp136-182.pdf (SHA-256 dbbc29c8edf5b3f5d4e83b0922c08c14deeba0f642b9f4a5b8a377eaed5261a9). Repaired FontBit Frank Ruhl broken ToUnicode mappings (0x1A -> U+05E4 U+05BF pe-rafe, verified 169/169 occurrences; 0x04 -> space). Editorial headers, footnotes, explicit per-letter footnote reference digits, EBSCO watermarks, and bracketed editorial interventions [...] removed per edition rules (p. 83); original round parentheses preserved. Zero U+FFFD, zero control chars, zero residual digits. Editors added tentative punctuation and abbreviation marks without special marking (p. 83): report punctuation-stripped CER alongside raw CER. Never visually checked or altered against the facsimile images. Pinned CHURRO-DS audit recorded in n179-yi-arnheim-letters-churro-audit.json.",
+      "sha256": "1310b74dc3d5dbcdfc582171f635fb546acb9d6c65860b93798c452bb37e1d38",
       "url_field": "reference_url"
     },
     "N20": {
