@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-mc106-qari-ocr-v03-2b-r200-20261223-n118-n120.md",
+  "pack_name": "mc106-qari-ocr-v03-2b-r200-20261223",
+  "candidate": "qari-ocr-v03-2b",
+  "model": "NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct",
+  "revision": "dabe11e3990176858b26eacfef3ee16fff1d5970",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "6911242bc0ae67eb68760d7fd3e91d86acb406d60a664787d4b8aec31337cc14"
+  },
+  "input_manifest_sha256": "eb25d2ed9bb2944ce40a7cd2dedf53b561fc0c1aa1ba77781bd568066f9ae195",
+  "timing": {
+    "pages": 226,
+    "load_seconds": 250.4,
+    "wall_seconds": 8284.1,
+    "counts": {
+      "ok": 113,
+      "cap": 113,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N118",
+      "reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "setting": "qari-ocr-v03-2b vLLM T4-hm",
+      "pages": 24,
+      "with_text": 24,
+      "nes": 0.1118189630152359,
+      "word_f1": 0.009772397139153082,
+      "chars_read": 161738,
+      "truth_chars": 17279,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.07305826748842781,
+        0.15324543510514893
+      ],
+      "word_f1_ci95": [
+        0.0046782343595768066,
+        0.01608926934265187
+      ],
+      "median_nes": 0.046389287422285985,
+      "cap_pages": 15,
+      "error_pages": 0,
+      "non_cap_nes": 0.23818418304318179,
+      "non_cap_word_f1": 0.023376022639295994,
+      "wall_seconds": 1310.37,
+      "report": "bench-corpus/ext-mc106-qari-ocr-v03-2b-r200-20261223-n118-n120.md"
+    },
+    {
+      "stratum": "N120",
+      "reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "setting": "qari-ocr-v03-2b vLLM T4-hm",
+      "pages": 23,
+      "with_text": 23,
+      "nes": 0.06981034380822605,
+      "word_f1": 0.0,
+      "chars_read": 143605,
+      "truth_chars": 19007,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.04524844204796224,
+        0.09749105130864626
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_nes": 0.03415503415503418,
+      "cap_pages": 15,
+      "error_pages": 0,
+      "non_cap_nes": 0.14903560923569448,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 1636.45,
+      "report": "bench-corpus/ext-mc106-qari-ocr-v03-2b-r200-20261223-n118-n120.md"
+    }
+  ]
+}
