@@ -25942,3 +25942,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-strata-asia-mena-20261224-arabic-turkish-screen -->
 - 2026-12-24 · W52.bench-expand-strata-africa (standing slice) · Screened the harvest candidate list, one Ethiopic transcription deposit and the Wolof Ajami release; nothing was frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-harvest-ethiopic-wolof-screen.md). Spend was zero dollars.
   <!-- /W52.bench-expand-strata-africa-20261224-harvest -->
+- 2026-12-24 · W52.bench-expand-strata-africa-north-sahel (standing slice) · Froze N182 (Old Nubian *Miracle of Saint Mina*, BL Or. 6805 fol. 1b–9b; 17 Tier 1 pages, 5,196 chars, first Old Nubian stratum); pack mirrored to `~/Models` and `/Volumes/Archive Test`. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-north-sahel-n182-saint-mina-old-nubian.md)
+  <!-- /W52.bench-expand-strata-africa-north-sahel-n182 -->
