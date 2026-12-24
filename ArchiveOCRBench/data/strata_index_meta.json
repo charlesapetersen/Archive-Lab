@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 368,
-    "tier1_strata": 280,
-    "clusters_total": 1329,
-    "pages_total": 10042,
+    "strata_total": 370,
+    "tier1_strata": 281,
+    "clusters_total": 1337,
+    "pages_total": 10065,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -91,21 +91,21 @@
       "2_degraded_microfilm": 9,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 162,
-      "5_pre_modern_paleography": 407,
+      "5_pre_modern_paleography": 414,
       "6_underrepresented_languages_scripts": 124,
-      "excluded_atlas_only": 295,
+      "excluded_atlas_only": 296,
       "unmapped_pending_audit": 167
     },
     "by_eligibility_clusters": {
-      "eligible": 855,
-      "excluded": 295,
+      "eligible": 862,
+      "excluded": 296,
       "pending": 179
     },
     "by_convention_flags_status": {
-      "pending_audit": 1329
+      "pending_audit": 1337
     },
     "by_difficulty_rating": {
-      "pending": 1329
+      "pending": 1337
     }
   },
   "strata": {
@@ -3420,6 +3420,30 @@
         "N233:isof-folke-vff02226-bohusl-n",
         "N233:isof-folke-vff02475",
         "N233:isof-folke-vff02586-v-rmland"
+      ]
+    },
+    "N234": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 13,
+      "cluster_count": 7,
+      "source_cluster_ids": [
+        "N234:1004c628",
+        "N234:1006b99d",
+        "N234:10079b49",
+        "N234:100874a9",
+        "N234:1009eccd",
+        "N234:100b076e",
+        "N234:2-20220514-20220514-1047"
+      ]
+    },
+    "N235": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N235:ar-ottoman-sijill-milad"
       ]
     },
     "N24": {
@@ -34175,6 +34199,254 @@
       "lang_script_family": "swe_Latn",
       "fineweb2_pairs": [
         "swe_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N234:1004c628": {
+      "source_cluster_id": "N234:1004c628",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1470 CE)."
+      },
+      "stratum": "N234",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Arab",
+      "lang_script_family": "arb_Arab",
+      "fineweb2_pairs": [
+        "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N234:1006b99d": {
+      "source_cluster_id": "N234:1006b99d",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (13th–14th c. CE)."
+      },
+      "stratum": "N234",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Arab",
+      "lang_script_family": "arb_Arab",
+      "fineweb2_pairs": [
+        "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N234:10079b49": {
+      "source_cluster_id": "N234:10079b49",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1299–1309 CE)."
+      },
+      "stratum": "N234",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Arab",
+      "lang_script_family": "arb_Arab",
+      "fineweb2_pairs": [
+        "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N234:100874a9": {
+      "source_cluster_id": "N234:100874a9",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1299–1309 CE)."
+      },
+      "stratum": "N234",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Arab",
+      "lang_script_family": "arb_Arab",
+      "fineweb2_pairs": [
+        "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N234:1009eccd": {
+      "source_cluster_id": "N234:1009eccd",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1276 CE)."
+      },
+      "stratum": "N234",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Arab",
+      "lang_script_family": "arb_Arab",
+      "fineweb2_pairs": [
+        "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N234:100b076e": {
+      "source_cluster_id": "N234:100b076e",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1299–1309 CE)."
+      },
+      "stratum": "N234",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Arab",
+      "lang_script_family": "arb_Arab",
+      "fineweb2_pairs": [
+        "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N234:2-20220514-20220514-1047": {
+      "source_cluster_id": "N234:2-20220514-20220514-1047",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (1393 CE)."
+      },
+      "stratum": "N234",
+      "gt_tier": "Tier 1",
+      "page_count": 7,
+      "script_family": "Arab",
+      "lang_script_family": "arb_Arab",
+      "fineweb2_pairs": [
+        "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N235:ar-ottoman-sijill-milad": {
+      "source_cluster_id": "N235:ar-ottoman-sijill-milad",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N235",
+      "gt_tier": "Tier 2",
+      "page_count": 10,
+      "script_family": "Arab",
+      "lang_script_family": "arb_Arab",
+      "fineweb2_pairs": [
+        "arb_Arab"
       ],
       "fineweb2_below_100m": false
     },
