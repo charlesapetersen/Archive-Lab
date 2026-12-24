@@ -47,7 +47,20 @@
         "N170"
       ]
     },
-    "max_tries": 3
+    "max_tries": 3,
+    "retry_taper": {
+      "0": 1.0,
+      "1": 0.65,
+      "2": 0.35
+    },
+    "effort_window_hours": 48,
+    "exhausted_tier2_rolls_to": "tier1",
+    "substitute_guardrails": {
+      "allow_autonomous": true,
+      "no_handwriting_to_type_downgrade": true,
+      "one_for_one_cap": true,
+      "max_tries_required": 3
+    }
   },
   "tier1": {
     "description": "Major scholarly languages — complete Tier 1.a (18 core) first, then roll automatically into Tier 1.b (9 owner-specified + 12 recommended scholarly).",
@@ -3152,10 +3165,8 @@
             "tries": [
               {
                 "date": "2026-12-24",
-                "item": "W52.bench-expand-depth",
-                "outcome": "no-freeze",
-                "source": "Arch-W/iForal-Dataset / SSamDav/iforal",
-                "note": "Primary open medieval Portuguese charter dataset (iForal, 1217-1491) is already included in baseline stratum L5 (26 pages)."
+                "reason": "Primary open medieval Portuguese charter dataset (iForal, 1217-1491) is already included in baseline stratum L5 (26 pages). (Checked: Arch-W/iForal-Dataset / SSamDav/iforal.)",
+                "reopen": "An open >=10-page medieval Portuguese Gothic/chancery manuscript set distinct from baseline L5 (iForal) with human-verified diplomatic transcription is located."
               }
             ]
           },
@@ -3201,10 +3212,8 @@
             "tries": [
               {
                 "date": "2026-12-24",
-                "item": "W52.bench-expand-depth",
-                "outcome": "no-freeze",
-                "source": "Zenodo 11637681 (BRESSAY); HF KobayashiShiroe/OCR-pipeline-historical-data; Transkribus AHP",
-                "note": "BRESSAY (Zenodo 11637681) is contemporary essays rather than 20c archival letters/notebooks; HF KobayashiShiroe/OCR-pipeline-historical-data returned HTTP 401; Transkribus AHP Portuguese 19c-20c model data is not openly downloadable."
+                "reason": "BRESSAY (Zenodo 11637681) is contemporary essays rather than 20c archival letters/notebooks; HF KobayashiShiroe/OCR-pipeline-historical-data returned HTTP 401; Transkribus AHP Portuguese 19c-20c model data is not openly downloadable. (Checked: Zenodo 11637681 (BRESSAY); HF KobayashiShiroe/OCR-pipeline-historical-data; Transkribus AHP.)",
+                "reopen": "An open >=10-page 20c Portuguese archival handwritten letters/notebooks dataset with human-verified transcription is released."
               }
             ]
           }
@@ -3357,10 +3366,8 @@
             "tries": [
               {
                 "date": "2026-12-24",
-                "item": "W52.bench-expand-depth",
-                "outcome": "no-freeze",
-                "source": "DANS 10.17026/SS/UUVUW2 (NIOD War Letters 1935-1950); Zenodo 11209325",
-                "note": "NIOD War Letters (DANS 10.17026/SS/UUVUW2) has all TXT/ALTO XML files marked restricted=True; Zenodo 11209325 (Keijser/National Archives) covers 17c-19c VOC and notarial deeds rather than 20c everyday cursive."
+                "reason": "NIOD War Letters (DANS 10.17026/SS/UUVUW2) has all TXT/ALTO XML files marked restricted=True; Zenodo 11209325 (Keijser/National Archives) covers 17c-19c VOC and notarial deeds rather than 20c everyday cursive. (Checked: DANS 10.17026/SS/UUVUW2 (NIOD War Letters 1935-1950); Zenodo 11209325.)",
+                "reopen": "An open >=10-page 20c Dutch handwritten letters/diaries dataset with unrestricted human-verified transcription (or open release of NIOD War Letters XML/TXT) is available."
               }
             ]
           }

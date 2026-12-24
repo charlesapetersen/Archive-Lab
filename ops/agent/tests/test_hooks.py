@@ -1209,6 +1209,72 @@ class RotateGroupTests(Fixture):
         commit_at("T3.b", ts)
         self.assertEqual(order()[1], "T1.a")
 
+    def test_unified_bench_acquire_pool_rotates_five_slots_lru(self):
+        pool_tags = [f"W52.bench-expand-acquire-{i}" for i in range(1, 6)]
+        plan_lines = [
+            "## WORK QUEUE",
+            "- [ ] **A.first — ahead of pool** (lane: processor) (uses: light)",
+            *[
+                f"- [ ] **{tag} — pool slot {i} of 5 [S per slice · standing]** "
+                f"(lane: bench) (uses: light) (rotate: bench-acquire)"
+                for i, tag in enumerate(pool_tags, 1)
+            ],
+            "- [ ] **Z.last — after pool** (lane: bench) (uses: light)",
+            "## HOLD QUEUE",
+            "## Session Log",
+            "## Daemon Report",
+            "",
+        ]
+        plan = "\n".join(plan_lines)
+        self.write(".maintenance/AUTONOMOUS_PLAN.md", plan)
+        self.write("SUITE_TODO.md", plan)
+
+        # 1. All 5 pool slots are runnable on the open bench lane in original order when never run.
+        rows = self.jsonl(self.hook("queue").stdout)
+        by_tag = {d["tag"]: d for d in rows}
+        for tag in pool_tags:
+            self.assertEqual(by_tag[tag]["status"], "ok")
+            self.assertEqual(by_tag[tag]["lanes"], ["bench"])
+            self.assertEqual(by_tag[tag]["uses"], ["light"])
+        self.assertEqual([d["tag"] for d in rows], ["A.first", *pool_tags, "Z.last"])
+
+        # 2. Git commits and item-progress mtimes rotate the 5 pool slots least-recently-run in place.
+        git_base = ["git", "-C", self.repo, "-c", "user.email=t@example.invalid",
+                    "-c", "user.name=t", "-c", "commit.gpgsign=false"]
+        for tag, ts in (("W52.bench-expand-acquire-1", 1000),
+                        ("W52.bench-expand-acquire-2", 2000),
+                        ("W52.bench-expand-acquire-3", 3000)):
+            subprocess.run(git_base + ["commit", "-q", "--allow-empty", "-m", f"docs: {tag} slice"],
+                           env=dict(self.env, GIT_COMMITTER_DATE=f"@{ts} +0000", GIT_AUTHOR_DATE=f"@{ts} +0000"),
+                           check=True, capture_output=True)
+        tags = [d["tag"] for d in self.jsonl(self.hook("queue").stdout)]
+        self.assertEqual(tags, [
+            "A.first",
+            "W52.bench-expand-acquire-4",
+            "W52.bench-expand-acquire-5",
+            "W52.bench-expand-acquire-1",
+            "W52.bench-expand-acquire-2",
+            "W52.bench-expand-acquire-3",
+            "Z.last",
+        ])
+
+        ip = os.path.join(self.state, "item-progress")
+        os.makedirs(ip, exist_ok=True)
+        p4 = os.path.join(ip, "W52.bench-expand-acquire-4")
+        with open(p4, "w") as f:
+            f.write("1\n")
+        os.utime(p4, (4000, 4000))
+        tags = [d["tag"] for d in self.jsonl(self.hook("queue").stdout)]
+        self.assertEqual(tags, [
+            "A.first",
+            "W52.bench-expand-acquire-5",
+            "W52.bench-expand-acquire-1",
+            "W52.bench-expand-acquire-2",
+            "W52.bench-expand-acquire-3",
+            "W52.bench-expand-acquire-4",
+            "Z.last",
+        ])
+
 
 class ReportEntriesTests(unittest.TestCase):
     def test_plain_tag_paragraph_under_heading_is_separate_entry(self):

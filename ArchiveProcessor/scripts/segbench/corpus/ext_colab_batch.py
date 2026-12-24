@@ -188,6 +188,7 @@ def default_search() -> list[Path]:
     if cache_kept.is_dir() and cache_kept.resolve() != kept.resolve():
         dirs.append(cache_kept)
     dirs += sorted(p for p in CACHE.glob('W52.bench-lang-script-expand-*') if p.is_dir())
+    dirs += sorted(p for p in CACHE.glob('W52.bench-expand-acquire*') if p.is_dir())
     dirs += sorted(p for p in CACHE.glob('W52.bench-expand-depth*') if p.is_dir())
     dirs += sorted(p for p in CACHE.glob('W52.bench-expand-strata-*') if p.is_dir())
     return dirs
