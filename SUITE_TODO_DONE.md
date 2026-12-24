@@ -26125,3 +26125,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-4-20261224-ta-n223 -->
 - 2026-12-24 · W52.bench-expand-acquire-4 (standing slice) · Nothing frozen ($0). First try on `pl-hw-early-modern-16c-18c`: no page-aligned scan and human transcription of early-modern Polish handwriting was found. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-4-pl-hw-early-modern-16c-18c-try1.md).
   <!-- /W52.bench-expand-acquire-4-20261224-pl-hw-early-modern-16c-18c-try1 -->
+
+- 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · Nothing frozen ($0). First try on `pl-hw-19c`: 8 validated handwritten Polish letter pages found on pl.wikisource, below the 10-page floor. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-pl-hw-19c-try1.md).
+  <!-- /W52.bench-expand-acquire-1-20261224-pl-hw-19c-try1 -->
