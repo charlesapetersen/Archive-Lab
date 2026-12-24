@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 302,
+    "strata_total": 303,
     "tier1_strata": 243,
-    "clusters_total": 1094,
-    "pages_total": 8539,
+    "clusters_total": 1096,
+    "pages_total": 8555,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -34,6 +34,7 @@
       "K'iche' and Spanish|Latn",
       "Kaytetye / English|Latn",
       "Lycian|Lyci",
+      "Marquesan|Latn",
       "Menominee and English|Latn",
       "Mixtec and Spanish|Latn",
       "Moriori|Latn",
@@ -64,19 +65,19 @@
       "4_historical_handwriting_cursive": 135,
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 120,
-      "excluded_atlas_only": 226,
+      "excluded_atlas_only": 228,
       "unmapped_pending_audit": 83
     },
     "by_eligibility_clusters": {
       "eligible": 773,
-      "excluded": 226,
+      "excluded": 228,
       "pending": 95
     },
     "by_convention_flags_status": {
-      "pending_audit": 1094
+      "pending_audit": 1096
     },
     "by_difficulty_rating": {
-      "pending": 1094
+      "pending": 1096
     }
   },
   "strata": {
@@ -778,6 +779,16 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L130:ru-wikisource-gamaleya-1792"
+      ]
+    },
+    "L131": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 16,
+      "cluster_count": 2,
+      "source_cluster_ids": [
+        "L131:marquesan-legends-chants-collecte-0f25d3",
+        "L131:marquesan-legends-chants-collecte-4e6f27"
       ]
     },
     "L132": {
@@ -10682,6 +10693,70 @@
         "rus_Cyrl"
       ],
       "fineweb2_below_100m": false
+    },
+    "L131:marquesan-legends-chants-collecte-0f25d3": {
+      "source_cluster_id": "L131:marquesan-legends-chants-collecte-0f25d3",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L131",
+      "gt_tier": "Tier 2",
+      "page_count": 10,
+      "script_family": "Latn",
+      "lang_script_family": "marquesan_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Marquesan|Latn"
+      ]
+    },
+    "L131:marquesan-legends-chants-collecte-4e6f27": {
+      "source_cluster_id": "L131:marquesan-legends-chants-collecte-4e6f27",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L131",
+      "gt_tier": "Tier 2",
+      "page_count": 6,
+      "script_family": "Latn",
+      "lang_script_family": "marquesan_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Marquesan|Latn"
+      ]
     },
     "L132:cs-wikisource-simacek-1901": {
       "source_cluster_id": "L132:cs-wikisource-simacek-1901",

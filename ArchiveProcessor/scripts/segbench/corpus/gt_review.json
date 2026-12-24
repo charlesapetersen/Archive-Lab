@@ -69,6 +69,7 @@
     "l129_ru_wikisource_print.py": "e515894f1c5dbdc708d29a91fd669ca75706a0aa0027f47a96ed315c23d5cabb",
     "l12_corcolombia_letters.py": "ac6adaefcec5876032bab1b38c1e7bf59a9d15ce4b0d489fd4d4754e57645a99",
     "l130_ru_wikisource_18c.py": "0b037df517390fc348d5770604950fe0b945e9dd272a388cc5056165fdcc0270",
+    "l131_marquesan_jps_lawson.py": "d211525604b5258773c4a01b096672dfc6ec38744ae145059b4a5381221b1c52",
     "l132_cs_wikisource_simacek.py": "3e8bb18197cb1bda12ec1243c5178e4e14db4b6295e8732c898b63c0664524da",
     "l133_nl_wikisource_tijdinghen.py": "5c1bc1489ae013264fbd22fafd060b3d1c16abd9a62f27744c10b31b789207af",
     "l135_cs_sspt1_gellert.py": "7cf4c934d41ef0dc12b67adfc5a69e2f4217ba577c036c5edda9b15d898b7619",
@@ -827,6 +828,15 @@
       "publisher": "Russian Wikisource (ru.wikisource.org ProofreadPage, quality level 4 Проверена) + Wikimedia Commons scan",
       "review_evidence": "30 two-contributor validated (level 4) pages, scan pages 4-33 of M. Gamaleia, O sibirskoi iazve (Perm, 1792). Fixed non-text selection. Revisions pinned by PermanentLink; templates expanded by a strict allowlist in l130_ru_wikisource_18c.py, keeping the original-spelling argument. source-pairs.jsonl SHA-256 f0fcf72daa882ccb3656a7353bf3132c79058edab925417388e2db41dbf1b5fa. Spot-checked p004 and p032 against the scan; no text amended.",
       "sha256": "b9e7ed78e9f5b6fd4469a81fc70e5c7fe71ed2163621ef2e404f0c543112ddc2",
+      "url_field": "reference_url"
+    },
+    "L131": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "web.archive.org",
+      "publisher": "University of Auckland Library, Journal of the Polynesian Society Digital Archive",
+      "review_evidence": "Auckland Library documents manual keying from original journal scans, TEI markup and institutional editing. Page-level second review is undocumented. Pinned Wayback captures preserve the numbered page anchors. The stage uses the keyed page text with structural whitespace and Unicode normalization. The edition represents the turned comma as an ASCII apostrophe.",
+      "sha256": "612d275814f3889833df1715e25ba9c68ddd47f3827cf12383d5178b1b21eca8",
+      "source_url": "https://www.auckland.ac.nz/assets/about-us/about-the-university/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
       "url_field": "reference_url"
     },
     "L132": {
