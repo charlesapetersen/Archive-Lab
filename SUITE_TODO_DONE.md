@@ -26166,3 +26166,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-4-20261224-N227 -->
 - 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · §bench · No freeze for `ko-hw-20c-modern`: logged the Cho Yŏn-hyŏn scrapbook of writers' letters (2026 sourcebook, photographs and typed transcriptions) as a library lead and held the gap on it. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-ko-hw-20c-modern.md).
   <!-- /W52.bench-expand-acquire-1-20261224-ko-hw-20c-modern -->
+- 2026-12-24 · W52.bench-expand-acquire-5 (standing slice) · §bench · No freeze for `ko-hw-joseon-hanja`: the per-character transcription is openly readable, but full-size images need a browser, so it is now click-through lead `ko-aks-choseo-joseon-letters`. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-5-ko-hw-joseon-hanja.md).
+  <!-- /W52.bench-expand-acquire-5-20261224-ko-hw-joseon-hanja -->

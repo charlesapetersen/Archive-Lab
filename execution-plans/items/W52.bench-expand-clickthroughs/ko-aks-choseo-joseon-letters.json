@@ -1,0 +1,19 @@
+{
+  "id": "ko-aks-choseo-joseon-letters",
+  "stratum": "ko-hw-joseon-hanja",
+  "language_script": "Korean Hanja, semi-cursive and cursive (Hani)",
+  "title": "Academy of Korean Studies, choseo (cursive-script) database of Joseon single-sheet documents (687 documents, 78 letters)",
+  "url": "https://kostma.aks.ac.kr/choseo/index.html",
+  "access": "web-ui",
+  "blocker": "Full-size page images load only inside the script viewer on archive.aks.ac.kr (vlink.do reading imgnode.do). The fetch queue gets 404 from imgnode.do and 250px thumbnails from thumbimg.do.",
+  "what_to_download": "In a browser, open a letter in the viewer and save the full-size image for at least 10 different pages (20 to 40 preferred), keeping each document number. Save under ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/ko-aks-choseo-joseon-letters/. The text does not need saving by hand.",
+  "notes": "Text: https://kostma.aks.ac.kr/segment/docSegmentList.aspx?docId=C_####&all=Y returns XML with each character's Unicode, box, script style and reading-order number, so extraction can be deterministic (checked on C_1739, a 1570 letter by Yi Hwang). No named editor found, so the tier is unsettled. Viewer notice: image use needs the holder's consent (031-730-8873, jsg@aks.ac.kr); record this in the licence field. archive.aks.ac.kr asks for a 5 s crawl delay. Do not use jsg.aks.ac.kr, whose robots.txt bars ClaudeBot.",
+  "pre_vet": {
+    "plates_10_or_more": true,
+    "original_script_transcription": true,
+    "clean_text_layer": true
+  },
+  "status": "pending",
+  "added_by": "W52.bench-expand-acquire-5",
+  "added_date": "2026-12-24"
+}
