@@ -18,16 +18,17 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 316,
-    "tier1_strata": 251,
-    "clusters_total": 1140,
-    "pages_total": 8880,
+    "strata_total": 317,
+    "tier1_strata": 252,
+    "clusters_total": 1142,
+    "pages_total": 8916,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
       "Classical Chinese / Old Korean (Hanja / Idu)|Hani",
       "Classical Chinese|Hant",
       "Cook Islands Māori (Rarotongan)|Latn",
+      "Corsican|Latn",
       "Dharug (Sydney language) with English|Latn",
       "Fulfulde|Arab",
       "Gamilaraay / Darkinyung / English|Latn",
@@ -72,18 +73,18 @@
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 120,
       "excluded_atlas_only": 243,
-      "unmapped_pending_audit": 106
+      "unmapped_pending_audit": 108
     },
     "by_eligibility_clusters": {
       "eligible": 779,
       "excluded": 243,
-      "pending": 118
+      "pending": 120
     },
     "by_convention_flags_status": {
-      "pending_audit": 1140
+      "pending_audit": 1142
     },
     "by_difficulty_rating": {
-      "pending": 1140
+      "pending": 1142
     }
   },
   "strata": {
@@ -919,6 +920,16 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L143:jps-niuean-niue-fekai"
+      ]
+    },
+    "L144": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 36,
+      "cluster_count": 2,
+      "source_cluster_ids": [
+        "L144:a-nostra-santa-fede-catechismu-co-713ba7",
+        "L144:ponten-vu-petru-rocca-1927"
       ]
     },
     "L15": {
@@ -11544,6 +11555,70 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Niuean|Latn"
+      ]
+    },
+    "L144:a-nostra-santa-fede-catechismu-co-713ba7": {
+      "source_cluster_id": "L144:a-nostra-santa-fede-catechismu-co-713ba7",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Corsican|Latn."
+      },
+      "stratum": "L144",
+      "gt_tier": "Tier 1",
+      "page_count": 27,
+      "script_family": "Latn",
+      "lang_script_family": "corsican_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Corsican|Latn"
+      ]
+    },
+    "L144:ponten-vu-petru-rocca-1927": {
+      "source_cluster_id": "L144:ponten-vu-petru-rocca-1927",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Corsican|Latn."
+      },
+      "stratum": "L144",
+      "gt_tier": "Tier 1",
+      "page_count": 9,
+      "script_family": "Latn",
+      "lang_script_family": "corsican_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Corsican|Latn"
       ]
     },
     "L15:diem-aal": {

@@ -81,6 +81,7 @@
     "l140_hus_conversacion.py": "0ff210899c095543556b3a37a9927bcfd830b3f12953121a9322507475c8ebac",
     "l141_wikisource_printed_books.py": "1452dfd01c8c8804c639999757e43d03258e5bf728b5ce119a2c4d6acebc93da",
     "l143_niuean_jps_niue_fekai.py": "ab9d4a65b7f7c9d9057786f9dd132743afb66c115283802d5c89ac21f84e1611",
+    "l144_corse_muvra.py": "7142da1a7b5be509bdcb0a984f8594b061ac8cd3a566f298b7e896db10405afc",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
@@ -962,6 +963,15 @@
       "review_evidence": "Auckland Library documents manual keying from original journal scans, TEI markup and institutional editing. Page-level second review is undocumented. A pinned Wayback capture preserves the numbered page anchors. The stage uses the keyed page text with structural whitespace and Unicode normalization. Pages whose footnotes the edition moves to the end of the article are excluded.",
       "sha256": "05d34c166bf30b2ce2b40962afecde06dc0936916a1cf1e55479d42e31e519a9",
       "source_url": "https://www.auckland.ac.nz/assets/about-us/about-the-university/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
+      "url_field": "reference_url"
+    },
+    "L144": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "École nationale des chartes (PSL-Chartes-HTR-Students/HN2021-OCR-Poesie-Corse, CC BY 4.0, commit a87cc1221ec88188478e189d0f3e27ecc6bb3b8c)",
+      "publisher_work": "https://github.com/PSL-Chartes-HTR-Students/HN2021-OCR-Poesie-Corse",
+      "review_evidence": "36 single-page 1926-1927 Corsican letterpress scans (27 substantial pages of Saveriu Malaspina [Ageniu Grimaldi], A nostra Santa Fede — Catechismu Corsu, 1926, and 9 pure-Corsican verse pages of Petru Rocca, Pontenôvu, 1927; Stamparia di a Muvra, Ajaccio) paired with human-transcribed and Simon-Gabay quality-controlled ALTO XML (SegmOnto guidelines, CC BY 4.0) from the original École nationale des chartes repository. Visual spot-checks on Catechismu pp. 11 and 27 and Pontenôvu p. 15 confirmed upright scans and exact word-for-word reading order. Model-scoped contamination: this deposit appears in CHURRO-DS as subset hn-pontenovu and in small-models-for-glam/kraken-ppocrv6-medium; exclude CHURRO-3B and any CHURRO-DS- or OCR-Corse-trained model.",
+      "sha256": "38ecd26d52270ea3af39041bf633c643f9e531180d8a59ef35f1c333cbcdb422",
       "url_field": "reference_url"
     },
     "L15": {

@@ -25997,3 +25997,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-strata-europe-diaspora-n192 -->
 - 2026-12-24 · W52.bench-lang-script-expand (standing slice) · §Benchmark: scored 352 replies from four older Colab packs. Spend was zero dollars. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-lang-script-expand-older-pack-scores.md).
   <!-- /W52.bench-lang-script-expand-20261224-older-pack-scores -->
+
+- 2026-12-24 · W52.bench-expand-depth (standing; checkpoint, not complete): recorded 1 try on Tier 1.a `zh-hw-xingshu`, screened `htr-united` batch, and froze **L144** (36 pages of 1926–1927 Corsican print from Stamparia di a Muvra, Tier 1 `external-human-verified`, CC BY 4.0, filling Tier 3 `cos`; model-scoped exclusion for CHURRO-DS `hn-pontenovu` and `small-models-for-glam/kraken-ppocrv6-medium`). Cleaned rebuildable staging/probe caches; kept verified mirrors in `~/Models` and `/Volumes/Archive Test`. Note: `execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-L144-corse-and-zh-xingshu.md`. · §Archive OCR Bench
+  <!-- /W52.bench-expand-depth-l144 -->

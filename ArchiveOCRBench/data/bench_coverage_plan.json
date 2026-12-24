@@ -2092,7 +2092,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Open: Academia Sinica / Harvard Yenching / HF Chinese-HTR verified handwriting sets",
-            "notes": "High scholarly demand for vertical cursive reading."
+            "notes": "High scholarly demand for vertical cursive reading.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Checked Zenodo 23723751 (AI-assisted transcription), HF JIA244601/Handwritten-Historical-Archive-Image-Dataset-of-Modern-China_1840_1949 (cropped single-line/column patches only), M5HisDoc/HisDoc1B (gated institutional application), CHI-KNOW-PO (woodblock), and Chinese Wikisource Index manuscripts (YPL3710 1875 copy and Shanghai Nanzhao copy have only 2/50 proofread pages each; Sibu Congkan drafts are unproofread level-1 bot imports).",
+                "reopen": "Open downloadable >=10-page Qing/Republican semi-cursive Chinese manuscript/letters set with page-aligned human transcriptions."
+              }
+            ]
           },
           {
             "slot_id": "zh-type-nom-neighbor",
@@ -8949,6 +8956,16 @@
       "language_id": "pt",
       "language_name": "Portuguese",
       "slot_id": "pt-type-16c-18c-print"
+    },
+    "L144": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "cos",
+      "language_name": "Corsican",
+      "script": "Latn",
+      "region": "Europe",
+      "country": "France",
+      "modality": "type"
     }
   },
   "updated_date": "2026-12-24",
