@@ -25976,3 +25976,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-strata-oceania-pacific-l143 -->
 - 2026-12-24 · W52.bench-expand-depth (standing; checkpoint, not complete): froze N187, 24 multi-column HaZefirah pages (Berlin 1874, Warsaw 1887; OmiLab PAGE transcriptions, Tier 2 `external-human-unreviewed`; Transkribus models trained on them excluded), filling Tier 1 slot he-type-19c-20c-news. Note: `execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-N187-hazefirah.md`. · §Archive OCR Bench
   <!-- /W52.bench-expand-depth-20261224-n187 -->
+
+- [x] **W52.bench-expand-strata-asia-mena-n189-pantoen — Sino-Malay pantun book, Batavia 1897** · §Benchmarks SHIPPED 2026-12-24. Froze **N189**, 36 two-page openings (40,111 characters), Tier 1 Wikisource-validated reference, unscored. Tamil and Ottoman candidates rejected. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-asia-mena-n189-pantoen.md). The standing item stays open.
+  <!-- /W52.bench-expand-strata-asia-mena-n189-pantoen -->
