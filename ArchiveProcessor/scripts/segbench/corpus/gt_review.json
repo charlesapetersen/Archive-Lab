@@ -323,6 +323,7 @@
     "printed_panel.py": "f8076b16c9dc76121ade2369f441b32c11b9120fc807486b99c6a64c6213d838",
     "prompt_contract.py": "38d841ea7d4a09d421e4604dc578ab387e541dd86bec98d1a91d1ed1449f4c9f",
     "regions_cells.py": "68eec11c4162c3db294f82f6698783e2accc86037c989c0f1d86f2e6aa793605",
+    "s2js1_nenets.py": "1b1dc1513a95af3f1adc51c53560dd1e64d081bbc306e977dde80caee610c571",
     "saint_mina_old_nubian.py": "a3e895a8ebeda6761b736121dc582d529317bb2e58917b06757966a9b1e39498",
     "sample.py": "44d2fa140ca98a566b4b86db7e34678c770dfd4908b0162d4e8338fa181b34e6",
     "sengo_obei_kenbunroku.py": "5fb989117487d6e6c462b95826cade749bb90deabdf3b79562e479e1d886de4e",
@@ -2618,6 +2619,15 @@
       "publisher": "Muktabodha Indological Research Institute e-texts, page-aligned in tadad/midf-egangotri-sanskrit",
       "review_evidence": "35 pothi folios from 4 manuscripts of the Raghunatha Temple MSS Library, Jammu (M00631, M00633, M00635, M00664). Diplomatic transcriptions data-entered by Muktabodha staff under the direction of Anirban Dash (e-text headers). The dataset's human review covered page alignment only and marks the text not_character_verified, hence Tier 2. Only rows with review_method human_alignment_review, unchanged automatic assignment and no review note; Gemini-assisted rows excluded. Contact sheet viewed for orientation and legibility only; no model checked text against image.",
       "sha256": "d10196994ab293e6fbcc5741ee255b7d29213e20f023ab980d6666eddd3bb0de",
+      "url_field": "reference_url"
+    },
+    "N210": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "publisher": "Finno-Ugrian Society & University of Innsbruck (M. A. Castrén Manuscripta, MC VIII Samoiedica 2: Jurak-Samoiedica 1, DOI 10.5281/zenodo.5759599)",
+      "publisher_work": "https://zenodo.org/records/5759599",
+      "review_evidence": "Twenty microfilmed handwritten field manuscript pages (1842–1846) across s2js1_epic02b (12 pp.) and s2js1_epic03b (8 pp.), two-column parallel text: Tundra Nenets epic verse in the left column and Swedish (with occasional pre-1918 Russian and Finnish) glosses in the right column. Ground truth comes from the Finno-Ugrian Society and University of Innsbruck CC-BY 4.0 Transkribus PAGE XML release (s2js1.zip, SHA-256 9a4ed1ec850e0245b17469d209f85f8fc1edeebb357b336f52f529ef0727ac81). Extracted deterministically by s2js1_nenets.py in column-major TextRegion order, NFC-normalized, omitting only isolated top-right folio-number stamps (single-line region with x0 >= 1500) so recto and verso pages match. Visual spot-checks verified 413, 414, 423, 430, and 431 against their published PAGE XML. Left-margin verse numbers are not in the published ground truth.",
+      "sha256": "93fb1c93de98290c5da040754c4788e08246afdbf3c40c482528ade2cd37464d",
       "url_field": "reference_url"
     },
     "N22": {
