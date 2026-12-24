@@ -4982,6 +4982,18 @@
             "notes": "Covers 19c Czech print diacritics; early modern & 19c–20c Czech handwriting are tracked separately."
           },
           {
+            "slot_id": "cs-type-19c-newspaper",
+            "title": "19c Czech mixed Antiqua/Fraktur newspaper (multi-column)",
+            "modality": "type",
+            "format_note": "newspaper",
+            "script": "Latn",
+            "period": "1848–1849",
+            "strata": [],
+            "status_hint": "open",
+            "lead": "SKRIPTOR SSPT1 (Zenodo 11218527)",
+            "notes": "Two-column 1848–1849 Moravian newspaper mixing Antiqua and Fraktur on the same page."
+          },
+          {
             "slot_id": "cs-type-16c-18c-schwabacher",
             "title": "16c–18c Czech Schwabacher / Fraktur printed book (old Czech diacritics)",
             "modality": "type",
@@ -10317,6 +10329,12 @@
       ],
       "status_hint": "covered",
       "notes": "Frozen N240: 19 Joseon Hanja semi-cursive/cursive single-sheet letters (1570–1890, 19 distinct writers; 301 columns, 3,010 chars) from AKS KOSTMA choseo DB. Tier 2 reference (external-human-unreviewed; no named editor documented)."
+    },
+    "N242": {
+      "tier": "1.b",
+      "language_id": "cs",
+      "language_name": "Czech",
+      "slot_id": "cs-type-19c-newspaper"
     }
   },
   "updated_date": "2026-12-24",

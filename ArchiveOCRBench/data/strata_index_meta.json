@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 375,
+    "strata_total": 376,
     "tier1_strata": 285,
-    "clusters_total": 1358,
-    "pages_total": 10200,
+    "clusters_total": 1359,
+    "pages_total": 10220,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -95,19 +95,19 @@
       "4_historical_handwriting_cursive": 173,
       "5_pre_modern_paleography": 414,
       "6_underrepresented_languages_scripts": 131,
-      "excluded_atlas_only": 297,
+      "excluded_atlas_only": 298,
       "unmapped_pending_audit": 168
     },
     "by_eligibility_clusters": {
       "eligible": 881,
-      "excluded": 297,
+      "excluded": 298,
       "pending": 180
     },
     "by_convention_flags_status": {
-      "pending_audit": 1358
+      "pending_audit": 1359
     },
     "by_difficulty_rating": {
-      "pending": 1358
+      "pending": 1359
     }
   },
   "strata": {
@@ -3516,6 +3516,15 @@
         "N241:bnf-fonds-dulaurier-arm-nien-p218-dfa812",
         "N241:bnf-fonds-dulaurier-arm-nien-p220-0582a3",
         "N241:bnf-fonds-dulaurier-arm-nien-p236-cb8d28"
+      ]
+    },
+    "N242": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 20,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N242:cs-sspt1-morawske-nowiny-1849"
       ]
     },
     "N25": {
@@ -35196,6 +35205,37 @@
         "xcl_Armn"
       ],
       "fineweb2_below_100m": true
+    },
+    "N242:cs-sspt1-morawske-nowiny-1849": {
+      "source_cluster_id": "N242:cs-sspt1-morawske-nowiny-1849",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "known_overlap",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N242",
+      "gt_tier": "Tier 2",
+      "page_count": 20,
+      "script_family": "Latn",
+      "lang_script_family": "ces_Latn",
+      "fineweb2_pairs": [
+        "ces_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N25:dongeng-kucing-setiwelan": {
       "source_cluster_id": "N25:dongeng-kucing-setiwelan",
