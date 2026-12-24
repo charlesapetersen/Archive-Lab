@@ -1,0 +1,152 @@
+{
+  "stratum": "N207",
+  "draw_sha256": "dd3a9e18487cc7e7fc25c371641192f5fcc808783d9f8fc530f55dacd0590d24",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 3196,
+  "anchor_len": 48,
+  "anchor_stride": 30,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 35,
+  "text_identifier_samples": [
+    [
+      "test-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/1458-0543_1915_01_22_pr-00005"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/cantemir_geschichte_1745_page_442"
+    ],
+    [
+      "train-00011-of-00101",
+      "dta",
+      "dta/gottschall_poetik_1858_page_126"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_1712410_1812_page_4"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos02_1847_page_191"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_augsburg71_1871_page_7"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_marburger53_1900_page_3"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/nn_reichspost227_1906_page_8"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0532"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_369"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1262"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1422"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1964"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2363"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2647"
+    ],
+    [
+      "train-00041-of-00101",
+      "laliberte",
+      "laliberte/train_3139"
+    ],
+    [
+      "train-00041-of-00101",
+      "laliberte",
+      "laliberte/train_3421"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4788"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4827"
+    ],
+    [
+      "train-00043-of-00101",
+      "laliberte",
+      "laliberte/train_5257"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 45,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 23400,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 80.52,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 30).",
+  "armenian_language_records": 0,
+  "script_regex_records": 7
+}

@@ -3259,8 +3259,10 @@
             "format_note": "early print / newspaper",
             "script": "Armn",
             "period": "1660–1925",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N207"
+            ],
+            "status_hint": "filled",
             "lead": "Fundamental Scientific Library NAS RA / Internet Archive",
             "notes": "Tests early Armenian typography or dense multi-column press distinct from N16/N86."
           }
@@ -9250,6 +9252,12 @@
       "language_id": "ro",
       "language_name": "Romanian",
       "slot_id": "ro-type-cyrl"
+    },
+    "N207": {
+      "tier": "1.b",
+      "language_id": "hy",
+      "language_name": "Armenian",
+      "slot_id": "hy-type-early-print-news"
     }
   },
   "updated_date": "2026-12-24",
