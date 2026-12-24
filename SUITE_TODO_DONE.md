@@ -25949,3 +25949,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-strata-oceania-pacific-paradisec-nyingarn-motu -->
 
 - 2026-12-24 · W52.bench-expand-strata-africa: nothing frozen. Screened Wikisource Hausa/Shilluk/Maasai leads and searched once each for Amharic print (am-type-print) and 20th-century Swahili handwriting (sw-hw-latn-20c); see execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-amharic-swahili.md.
+- 2026-12-24 · W52.bench-expand-strata-africa-north-sahel (standing slice) · No freeze. Flagged the N161 reference text for an owner decision and ruled out TranscriboQuest Arabic for the Mamluk chancery gap. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-north-sahel-n161-truth-flag.md)
+  <!-- /W52.bench-expand-strata-africa-north-sahel-n161-flag -->
