@@ -122,6 +122,24 @@ class SourceHarvestTests(unittest.TestCase):
         rows, token = sh.paradisec_rows(xml)
         self.assertEqual(([r["title"] for r in rows], rows[0]["languages"], rows[0]["years"], token), (["AB2"], ["other:knx"], [1951, 1951], "next:2"))
 
+    def test_reserved_sources_are_dropped_and_a_broken_denylist_stops_the_harvest(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            private = pathlib.Path(td)
+            deny = {"schema_version": 1, "titles": ["The Invented Lantern Ledger"], "urls": [], "shelfmarks": [], "page_ids": [], "hashes": []}
+            (private / "denylist.json").write_text(sh.json.dumps(deny), encoding="utf-8")
+            text = "Pages of the invented lantern ledger" + " and more" * 60
+            rows = [sh.record("zenodo", "1", "Kept", "https://a.example/1", "Other text", languages=["ja"], keys=["1"]),
+                    sh.record("zenodo", "2", "Neutral title", "https://a.example/2", "x" * 300 + text, languages=["ja"], keys=["2"])]
+            kept = list(sh.drop_reserved(rows, private))
+            self.assertEqual([r["title"] for r in kept], ["Kept"])
+            self.assertNotIn("_text", kept[0])
+            (private / "denylist.json").write_text("not json", encoding="utf-8")
+            with self.assertRaises(Exception):
+                list(sh.drop_reserved(rows, private))
+
+    def test_the_candidate_list_is_kept_out_of_the_repository(self) -> None:
+        self.assertFalse(sh.DEFAULT_OUT.is_relative_to(sh.bp.REPO_ROOT))
+
     def test_every_plan_language_with_a_gap_can_be_searched(self) -> None:
         missing = {g["language"] for g in sh.open_gaps(sh.bp.build_state())} - set(sh.LANGUAGES)
         self.assertEqual(missing, set())

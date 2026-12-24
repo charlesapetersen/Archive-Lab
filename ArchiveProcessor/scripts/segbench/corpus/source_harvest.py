@@ -4,13 +4,14 @@
 This only nominates. It reads catalogue records, never page text or images, and a match on language,
 period and medium is a guess from those records. Every pre-freeze check still applies.
 
-  --harvest [--portal P ...]    Query the archives and rewrite source-candidates.jsonl.
+  --harvest [--portal P ...]    Query the archives and rewrite the local candidate list.
   --portals                     Per archive: how many open gaps its unseen candidates might fill.
   --batch P [--limit N] [--take]
                                 Best candidates from one archive, spread over different gaps, 1.a first and
                                 then 1.b, 2 and 3. --take hides them from other sessions for six hours.
   --gap ID                      Candidates from every archive for one slot or language.
 
+The list stays in the local cache, never in Git, and leaves out sources reserved for the private validation set.
 Gaps and earlier use are read live, so a filled gap or a logged dead end drops out without a new harvest.
 """
 
@@ -39,9 +40,12 @@ import certifi
 
 import bench_progress as bp
 
+sys.path.insert(0, str(bp.REPO_ROOT / "ops" / "autonomous"))
+import private_val_guard  # noqa: E402
+
 ITEMS = bp.REPO_ROOT / "execution-plans" / "items"
-DEFAULT_OUT = ITEMS / "W52.bench-expand-slices" / "source-candidates.jsonl"
 CACHE = pathlib.Path.home() / "Library" / "Caches" / "ArchiveSuiteRehearsal" / "source-harvest"
+DEFAULT_OUT = CACHE / "source-candidates.jsonl"
 TAKE_SECONDS = 6 * 3600
 HEADERS = {"User-Agent": "ArchiveSuite-Bench/1.0"}
 TLS = ssl.create_default_context(cafile=certifi.where())  # python.org builds ship no root certificates
@@ -248,7 +252,7 @@ def record(portal: str, key: str, title: str, url: str, text: str, *, languages:
            "languages": languages, "modality": modality_in(text), "years": years_in(text), "about": plain(text)[:220],
            "historical": bool(HISTORIC_RE.search(text)) or None}
     row.update(extra)
-    return {k: v for k, v in row.items() if v not in (None, "", [])}
+    return {**{k: v for k, v in row.items() if v not in (None, "", [])}, "_text": text}
 
 
 def wanted(text: str) -> bool:
@@ -452,12 +456,21 @@ HARVESTERS: dict[str, tuple[float, Callable[[Client], Iterable[dict[str, Any]]]]
 }
 
 
+def drop_reserved(rows: Iterable[dict[str, Any]], private_dir: pathlib.Path | None = None) -> Iterable[dict[str, Any]]:
+    """Leave out anything the private validation guard matches. An unreadable denylist raises, as in the guard."""
+    _, denylist = private_val_guard.load_denylist(private_dir)
+    for row in rows:
+        text = row.pop("_text", "")
+        if not private_val_guard.match_text(json.dumps(row, ensure_ascii=False) + "\n" + text, denylist):
+            yield row
+
+
 def run_harvester(name: str) -> tuple[str, dict[str, dict[str, Any]], str]:
     """Rows found before a failure are kept; the note says the run was cut short."""
     delay, fn = HARVESTERS[name]
     rows: dict[str, dict[str, Any]] = {}
     try:
-        for row in fn(Client(delay)):
+        for row in drop_reserved(fn(Client(delay))):
             rows.setdefault(row["id"], row)
     except Exception as exc:  # noqa: BLE001 - one archive's failure must not lose the others
         return name, rows, f"stopped early: {type(exc).__name__}: {str(exc)[:160]}"
@@ -482,6 +495,7 @@ def merge(old: dict[str, dict[str, Any]], name: str, rows: dict[str, dict[str, A
 
 def save(rows: dict[str, dict[str, Any]], out: pathlib.Path) -> None:
     text = "".join(json.dumps(rows[k], ensure_ascii=False, sort_keys=True) + "\n" for k in sorted(rows))
+    out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".tmp")
     tmp.write_text(text, encoding="utf-8")
     tmp.replace(out)
@@ -595,6 +609,8 @@ def main(argv: list[str] | None = None) -> int:
     claims = CACHE / "taken.json"
     nominees = nominate(rows.values(), gaps, Seen(args.out), taken(claims), covered_languages(state))
     if args.portals:
+        age = (time.time() - args.out.stat().st_mtime) / 86400
+        print(f"List refreshed {age:.0f} days ago" + ("; run --harvest" if age > 14 else ""))
         print(f"{len(gaps)} open gaps; {len(nominees)} unseen candidates that may fill one.")
         for name in HARVESTERS:
             mine = [r for r in nominees if r["portal"] == name]
