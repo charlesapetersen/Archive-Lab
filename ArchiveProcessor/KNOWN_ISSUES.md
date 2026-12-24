@@ -4,7 +4,7 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 
 ## 2026-12-23 — Coptic Calamari on reused Colab runtimes
 
-- The older checkpoint format is converted on a temporary copy for each run. A local regression reproduces the previous pilot failure and verifies the fix across two runs using the same cache. The Colab pilot remains pending. [Slice record](../execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-calamari-warm-cache.md).
+- The older checkpoint format is converted on a temporary copy for each run. A local regression reproduces the previous pilot failure and verifies the fix across two runs using the same cache. The Colab pilot remains pending. [Slice record](../execution-plans/items/W52.bench-expand-slices/20261223-w52-bench-lang-script-expand-calamari-warm-cache.md). (queued: W52.bench-lang-script-expand)
 
 ## FIXED (2026-12-23) — Active Apple Vision results were missing from the benchmark
 
@@ -41,12 +41,12 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 
 - CHURRO-3B can download while OCR is running. Its 8-bit conversion waits for the reading stage
   and worker to exit, releases unused MLX buffers before validation, and holds the progress bar at its
-  highest value through cleanup. (S-411, W49.proc-s411-verify)
+  highest value through cleanup. (S-411) (accepted: fixed by W49.proc-s411-verify)
 - Retrying a CHURRO-3B install after publishing the converted weights validates them and removes
-  that revision's leftover staging files before marking the model installed. (S-412, W49.proc-s411-verify)
+  that revision's leftover staging files before marking the model installed. (S-412) (accepted: fixed by W49.proc-s411-verify)
 - A custom MiniCPM-OCR server strips Markdown and HTML and rejects markup-only replies. MiniCPM
   remains usable as the configured reader and stays out of per-page and batch reader choices.
-  (S-413, W49.proc-s411-verify)
+  (S-413) (accepted: fixed by W49.proc-s411-verify)
 
 ## FIXED (2026-12-23) — Indra Tiny processing
 
@@ -473,7 +473,7 @@ Both serial and parallel W49 assembly have stopped inside Apple Vision while pla
 
 - With **Vertical text layout** on under the Advisor's **Writing and layout**, the Advisor leaves Apple Vision out of its reading choices and says that Vision does not read vertical columns (its N7 figure was withdrawn by the 2026-12-14 integrity audit and is no longer quoted, W46.p23-advice-withdrawn-figures). If Process Files already uses Vision, the Advisor prompts you to change its reader before the batch. (accepted: intake guard shipped by W50.beta-proc-intake-wizard)
 - Apple Vision reads no vertical columns. When it reads almost nothing of a page that looks like vertical columns, the page's result says so, and the run summary and the failed file's hint name readers that read columns, Claude Sonnet 5.5 and Qwen3-VL 8B on this Mac, without figures (the N7 scores were withdrawn on 2026-12-14; owner, 2026-12-16), chosen under Settings › Processing › Reader (Qwen3-VL 8B once downloaded under Settings › Models; a cloud reader with Keep pages on this Mac off). The check catches all 40 N7 spreads (`segbench-results/vertical-script-check.md`). (accepted: a platform fact — Vision has no vertical recognition; the warning shipped by W50.rc-proc-vertical-cjk-warning)
-- The check still misses some vertical pages. With the revised spacing rule and a floor of 1.0 page widths of detected turned lines, it caught 29 of 33 near-empty N9 readings and 13 of 40 near-empty E10 readings. Pages with no text and no vertical warning keep the plain `no text` message. [Measurement](segbench-results/vertical-script-check.md#false-positive-retest-w52proc-vertical-false-rows-2026-12-23)
+- The check still misses some vertical pages. With the revised spacing rule and a floor of 1.0 page widths of detected turned lines, it caught 29 of 33 near-empty N9 readings and 13 of 40 near-empty E10 readings. Pages with no text and no vertical warning keep the plain `no text` message. [Measurement](segbench-results/vertical-script-check.md#false-positive-retest-w52proc-vertical-false-rows-2026-12-23) (accepted: a measured cost — these pages had already failed and lose only the added reason, and lowering the floor from 1.8 to 1.0 left the E10 count at 13 of 40)
 - The spacing rule now requires the turned page to have at least one fifth as much detected line length as the upright page. The revised rule cleared the original Thai book and two fresh Thai books. A dedicated Korean read of the turned page also clears the sideways horizontal Korean regression under English. All 80 original N7 readings and all 24 previously flagged N9 readings kept their vertical warning. (accepted: fixed by W52.proc-vertical-false-rows, [measurement](segbench-results/vertical-script-check.md#false-positive-retest-w52proc-vertical-false-rows-2026-12-23))
 - A page stored a quarter turn off, with no orientation tag, in a script Vision cannot read at any turn is occasionally called vertical Chinese, Japanese or Korean: 14 of 414 near-empty sideways readings (the 1.0 layout rule fired on 128). Each was already a failed page, so only the stated reason is wrong. (accepted: a measured cost — a stricter spacing rule loses as many vertical pages as it clears, `segbench-results/vertical-script-check.md`)
 

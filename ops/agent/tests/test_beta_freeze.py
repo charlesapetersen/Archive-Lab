@@ -27,6 +27,7 @@ class BetaFreezeTests(unittest.TestCase):
         dest = self.repo / "ops" / "autonomous"
         dest.mkdir(parents=True)
         shutil.copy(SCRIPT, dest / "beta-freeze.sh")
+        shutil.copy(SCRIPT.parent / "private_val_guard.py", dest)  # the installed hook runs it and refuses without it
         self.commit_files({"README.md": "x"}, "docs: start")
         out = subprocess.run(["bash", str(dest / "beta-freeze.sh"), "--install"], cwd=self.repo, env=self.env,
                              capture_output=True, text=True)

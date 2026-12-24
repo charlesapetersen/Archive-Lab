@@ -47,8 +47,9 @@ final class SettingsAdvisorIntakeTests: XCTestCase {
         XCTAssertTrue(german.prefix(testedCount).allSatisfy { $0.testedPages > 0 }, "tested readers come first")
         XCTAssertEqual(similar(["fraktur"], ["de"]), ["churro-fraktur"], "a chosen script replaces the usual ones")
         XCTAssertEqual(similar(["fraktur"], ["de"], 1950, 1960), [])
-        XCTAssertTrue(similar(["arabic"]).contains("churro-arabic-hands"))
-        XCTAssertFalse(similar([], ["fa"]).contains("churro-arabic-hands"))
+        XCTAssertTrue(similar(["arabic"]).contains("muharaf-arabic"))
+        XCTAssertFalse(similar([], ["fa"]).contains("muharaf-arabic"))
+        XCTAssertFalse(similar(["arabic"]).contains("churro-arabic-hands"), "it did not hold up on unseen Arabic pages")
     }
 
     func testSimilarMaterialUsesKnownKindsWithTheSameLanguageAndDates() {

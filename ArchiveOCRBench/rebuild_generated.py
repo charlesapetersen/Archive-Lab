@@ -15,7 +15,8 @@ and builds again from the new main, so two workers cannot conflict on the output
   python3 ArchiveOCRBench/rebuild_generated.py --list       print the generated paths
   python3 ArchiveOCRBench/rebuild_generated.py --install    install the pre-commit guard in this repository
   python3 ArchiveOCRBench/rebuild_generated.py --guard      check staged bench inputs and refuse commits that
-                                                            mix generated outputs with anything else
+                                                            mix generated outputs with anything else, or commit
+                                                            them by hand
 
 The rebuild runs in a throwaway detached worktree of origin/main, so nothing in the caller's worktree (uncommitted
 results, untracked files) can reach the published outputs, and the caller's worktree is never touched.
@@ -54,6 +55,7 @@ ATTEMPTS = 4
 LOCK_WAIT = 20 * 60
 SUBJECT = "bench(site): rebuild generated ArchiveOCRBench outputs"
 HOOK_MARKER = "# W52.bench-ocrbench-decouple-generated-html pre-commit guard"
+REBUILDING = "OCRBENCH_REBUILDING"  # set only on this script's own commit, read by the guard
 IN_PROGRESS = ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply")
 
 
@@ -61,12 +63,24 @@ def is_generated(path, files=GENERATED_FILES, dirs=GENERATED_DIRS):
     return path in files or any(path.startswith(d) for d in dirs)
 
 
-def guard_verdict(paths):
-    """Return None when a commit of these staged paths is allowed, else the refusal text."""
+def guard_verdict(paths, rebuilding=False):
+    """Return None when a commit of these staged paths is allowed, else the refusal text.
+
+    Only cmd_rebuild may commit generated outputs: a hand-made commit of them stays the same when it is rebased
+    over newer sources, which published outputs missing a frozen stratum (gate-fix, 2026-12-23).
+    """
     generated = sorted(p for p in paths if is_generated(p))
     other = sorted(p for p in paths if not is_generated(p))
-    if not generated or not other:
+    if not generated or (rebuilding and not other):
         return None
+    if not other:
+        return (
+            "ArchiveOCRBench: generated bench outputs are committed only by rebuild_generated.py, which builds them\n"
+            "from the latest origin/main. A commit made by hand goes stale when it is rebased over newer sources.\n"
+            "Discard them, publish your sources, then rebuild:\n"
+            "  python3 ArchiveOCRBench/rebuild_generated.py --discard\n"
+            "  python3 ArchiveOCRBench/rebuild_generated.py\n"
+        )
     return (
         "ArchiveOCRBench: this commit mixes generated bench outputs with other files.\n"
         "Generated outputs are committed on their own by ArchiveOCRBench/rebuild_generated.py, so concurrent\n"
@@ -364,7 +378,7 @@ def cmd_guard():
     try:
         paths = staged_paths()
         in_progress = any((gitdir / marker).exists() for marker in IN_PROGRESS)
-        if not in_progress and (verdict := guard_verdict(paths)):
+        if not in_progress and (verdict := guard_verdict(paths, REBUILDING in os.environ)):
             sys.stderr.write(verdict)
             return 1
         if any(p.startswith(f"{BENCH}/") or p in (EXT_MANIFEST, GT_REVIEW) for p in paths):
@@ -504,7 +518,7 @@ def attempt(root, tree, do_publish):
     git("add", "-A", "--", *changed, cwd=tree)
     body = f"Built by ArchiveOCRBench/rebuild_generated.py from origin/main {base[:9]}; only generated files.\n" \
            f"{result.stdout.strip()}\n"
-    git("commit", "-q", "-m", SUBJECT, "-m", body, cwd=tree)
+    git("commit", "-q", "-m", SUBJECT, "-m", body, cwd=tree, env={**clean_env(), REBUILDING: "1"})
     pub = subprocess.run(PUBLISH, cwd=tree, env=clean_env(), text=True, capture_output=True)
     out = (pub.stdout + pub.stderr).strip()
     if pub.returncode == 0:

@@ -35,8 +35,10 @@ class GuardVerdictTests(unittest.TestCase):
     def test_sources_only_allowed(self):
         self.assertIsNone(rg.guard_verdict(["ArchiveOCRBench/build.py", "SUITE_TODO.md"]))
 
-    def test_generated_only_allowed(self):
-        self.assertIsNone(rg.guard_verdict(list(rg.GENERATED_FILES)))
+    def test_generated_only_allowed_for_the_rebuild_alone(self):
+        self.assertIsNone(rg.guard_verdict(list(rg.GENERATED_FILES), rebuilding=True))
+        self.assertIn("rebuild_generated.py --discard", rg.guard_verdict(list(rg.GENERATED_FILES)))
+        self.assertIsNotNone(rg.guard_verdict([*rg.GENERATED_FILES, "SUITE_TODO.md"], rebuilding=True))
 
     def test_mixed_refused_and_names_the_files(self):
         verdict = rg.guard_verdict(["ArchiveOCRBench/public/index.html", "ArchiveOCRBench/build.py"])
@@ -98,7 +100,7 @@ class ScratchRepoTests(unittest.TestCase):
         staged = self.git("diff", "--cached", "--name-only").stdout.split()
         self.assertEqual(staged, ["ArchiveOCRBench/build.py"])
 
-    def test_installed_guard_refuses_mixed_and_allows_split_commits(self):
+    def test_installed_guard_refuses_mixed_and_hand_made_output_commits(self):
         run(self.root, *self.script, "--install", env=self.env)
         hook = self.root / ".git" / "hooks" / "pre-commit"
         self.assertIn(rg.HOOK_MARKER, hook.read_text())
@@ -112,8 +114,10 @@ class ScratchRepoTests(unittest.TestCase):
         self.git("reset", "-q", "HEAD", "--", rg.GENERATED_FILES[1])
         self.git("commit", "-q", "-m", "sources")
         self.git("add", "-A")
-        self.git("commit", "-q", "-m", "generated only")
-        self.assertEqual(self.git("rev-list", "--count", "HEAD").stdout.strip(), "3")
+        by_hand = self.git("commit", "-q", "-m", "generated only", check=False)
+        self.assertNotEqual(by_hand.returncode, 0)
+        self.assertIn("committed only by rebuild_generated.py", by_hand.stderr)
+        self.assertEqual(self.git("rev-list", "--count", "HEAD").stdout.strip(), "2")
 
     def test_guard_exempts_cherry_pick_and_catches_amend(self):
         run(self.root, *self.script, "--install", env=self.env)
@@ -179,6 +183,7 @@ class ScratchRepoTests(unittest.TestCase):
 
     def test_rebuild_publishes_generated_only_and_leaves_caller_untouched(self):
         self.setup_origin(self.FAKE_BUILD)
+        run(self.root, *self.script, "--install", env=self.env)  # the rebuild's own commit passes the guard
         (self.root / "ArchiveOCRBench/build.py").write_text("# caller's uncommitted edit\n")
         (self.root / "ArchiveOCRBench/untracked-result.json").write_text("{}\n")
         push = self.stub('git push -q origin HEAD:main\n')

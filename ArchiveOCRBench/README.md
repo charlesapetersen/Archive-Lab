@@ -600,8 +600,9 @@ the new main, so it never merges a generated file; any other refusal stops it. I
 already match, `--dry-run` lists what would change, and it refuses to run without the public-sample cache in
 `~/Library/Caches/ArchiveSuiteRehearsal/bench-corpus/routes/`, since the build would otherwise drop the samples. A
 pre-commit guard (`rebuild_generated.py --install`, also installed by every rebuild) refuses commits that mix
-generated outputs with other files, including amends. Finishing a merge, cherry-pick, revert or rebase retains
-the exemption from this split-commit rule.
+generated outputs with other files, including amends, and any commit of the outputs that this script did not make: one
+made by hand goes stale when it is rebased over newer sources. Finishing a merge, cherry-pick, revert or rebase retains
+the exemption from these rules.
 
 Run `python3 ArchiveOCRBench/build.py --validate` to check map metadata, provenance, public export, and date
 labels before staging. It needs Node.js or macOS JavaScriptCore to exercise the template's date formatter.

@@ -86,7 +86,7 @@ def setUpModule():
     auto = repo / "ops" / "autonomous"
     auto.mkdir()
     for name in ("next-queue-item.sh", "worker-state.py", "keychain-provider-accounts.sh", "cluster-reach.py",
-                 "plan-edit.sh", "plan-edit.py", "plan_manifest.py"):
+                 "plan-edit.sh", "plan-edit.py", "plan_manifest.py", "private_val_guard.py"):
         shutil.copy2(os.path.join(AUTONOMOUS, name), auto)
     (auto / "resume-prompt.txt").write_text("work __REPO__\n")
     (repo / ".maintenance" / "AUTONOMOUS_PLAN.md").write_text(PLAN, encoding="utf-8")
@@ -694,7 +694,7 @@ class Holds(Fixture):
         self.assertFalse(by["H.two"]["text"].startswith("HALF-RECORDED"))   # A.three has no SUITE_TODO line
 
     def test_approve_ticks_the_gate_and_unblocks_its_item(self):
-        for name in ("plan-edit.py", "plan_manifest.py"):
+        for name in ("plan-edit.py", "plan_manifest.py", "private_val_guard.py"):
             shutil.copy2(os.path.join(AUTONOMOUS, name), os.path.join(self.repo, "ops", "autonomous"))
         plan = os.path.join(self.repo, ".maintenance", "AUTONOMOUS_PLAN.md")
         edit = ["/usr/bin/python3", os.path.join(self.repo, "ops", "autonomous", "plan-edit.py"), plan]
