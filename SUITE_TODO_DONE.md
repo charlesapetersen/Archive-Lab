@@ -26065,3 +26065,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-strata-americas-oceania-l149 -->
 - 2026-12-24 · W52.bench-expand-depth (standing; checkpoint, not complete): froze **N206** (15 pages of the Tehran daily *Ettelaat*, August 1926, Persian Wikisource proofread, Tier 2; slot `fa-type-20c-news`). Not yet scored; the published ArchiveOCRBench copy is behind. Kept: verified N206 mirrors with `provenance.tar.gz` in `~/Models` and `/Volumes/Archive Test`; the rebuildable cache scratch went to the Trash. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-fa-ettelaat.md).
   <!-- /W52.bench-expand-depth-n206 -->
+- 2026-12-24 · W52.bench-expand-strata-africa (standing slice) · Nothing frozen. Closed five harvest candidates that earlier screens had not opened (Ethiopic datasets, Igbo Enoch, TwiWrite, Saho Archive). [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-uninspected-candidates.md).
+  <!-- /W52.bench-expand-strata-africa-20261224-uninspected -->
