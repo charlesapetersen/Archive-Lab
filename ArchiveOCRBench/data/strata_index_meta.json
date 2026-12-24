@@ -18,12 +18,13 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 335,
-    "tier1_strata": 262,
-    "clusters_total": 1183,
-    "pages_total": 9295,
+    "strata_total": 336,
+    "tier1_strata": 263,
+    "clusters_total": 1184,
+    "pages_total": 9335,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
+      "Algonquin|Latn",
       "Asháninka|Latn",
       "Classical Chinese / Old Korean (Hanja / Idu)|Hani",
       "Classical Chinese|Hant",
@@ -78,18 +79,18 @@
       "5_pre_modern_paleography": 377,
       "6_underrepresented_languages_scripts": 120,
       "excluded_atlas_only": 267,
-      "unmapped_pending_audit": 109
+      "unmapped_pending_audit": 110
     },
     "by_eligibility_clusters": {
       "eligible": 795,
       "excluded": 267,
-      "pending": 121
+      "pending": 122
     },
     "by_convention_flags_status": {
-      "pending_audit": 1183
+      "pending_audit": 1184
     },
     "by_difficulty_rating": {
-      "pending": 1183
+      "pending": 1184
     }
   },
   "strata": {
@@ -971,6 +972,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L148:document"
+      ]
+    },
+    "L149": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 40,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L149:wikisource-cholenec-algonquin-1876"
       ]
     },
     "L15": {
@@ -11937,6 +11947,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Futuna-Aniwa (Aniwan) / English|Latn"
+      ]
+    },
+    "L149:wikisource-cholenec-algonquin-1876": {
+      "source_cluster_id": "L149:wikisource-cholenec-algonquin-1876",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Algonquin|Latn."
+      },
+      "stratum": "L149",
+      "gt_tier": "Tier 1",
+      "page_count": 40,
+      "script_family": "Latn",
+      "lang_script_family": "algonquin_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Algonquin|Latn"
       ]
     },
     "L15:diem-aal": {

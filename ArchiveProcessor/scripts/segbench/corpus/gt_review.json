@@ -89,6 +89,7 @@
     "l146_sranan_anansi_1997.py": "4649a6b2b535802b79492bda7b321e0778805ebda74dd2abe9adaf580da1e8d8",
     "l147_nuguria_takuu_jps_ray.py": "526c45fc6fa7ea98e46901281f1cd57af2352933cee209ff17f11527df94fb60",
     "l148_aniwa_jps_gray.py": "4aaec369305a069ee9401b999d6e124813f37be797e5cb72d609a8e564da3b80",
+    "l149_cholenec_algonquin_1876.py": "9aee2aca3784336ba17952d9953c6fd0a86f26013e8e8ef53f4c74a52915ac93",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
@@ -1025,6 +1026,14 @@
       "review_evidence": "The University of Auckland library documents manual transcription of original page images, TEI markup and institutional editing during assembly. Page-level second review is undocumented, so this is Tier 2. No reference text was authored or corrected for this draw; l148_aniwa_jps_gray.py only joins table cells, drops footnote numbers and placeholders and places keyed footnotes on their printed pages.",
       "sha256": "76feb97071cb649d6602e60a03fa36ad56ea7e20a607fc2fa9a28f2311eea529",
       "source_url": "https://www.auckland.ac.nz/assets/about-us/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
+      "url_field": "reference_url"
+    },
+    "L149": {
+      "gt_origin": "external-human-verified",
+      "host": "wikisource.org",
+      "publisher": "Multilingual Wikisource (wikisource.org) ProofreadPage contributors over BAnQ / Wikimedia Commons File:Cholenec - Catherine Tekakouita, trad algonquine,1876.djvu (Pierre Cholenec, trans. Jean-André Cuoq, J. Chapleau et Fils, Montreal, 1876)",
+      "review_evidence": "Forty consecutive secular-biography printed Algonquin (Anicinâbemowin) pages (DjVu pp. 5-44, printed pp. 3-42; 34,043 chars), all Quality Level 4 (Validated by two distinct human contributors: proofread by Ernest-Mtl and validated by Kaviraf on wikisource.org, CC BY-SA 4.0), paired with pinned Wikimedia Commons DjVu scans (SHA-256 0d83e8aaf05468daf0cd62cef451ffcd9d04b0077bb3864730b15b023b280fb1, publish_image=false). Deterministic extraction (l149_cholenec_algonquin_1876.py) strips header/footer <noinclude> and decorative rules, expands {{Hyphenate}} to the printed page fragment, preserves historic Sulpician/Cuoq orthography including the '8' glyph for /w/, NFC-normalized with zero residual markup; byte-for-byte reproducible across two independent runs. Visual spot-checks verified 1:1 alignment on DjVu pp. 5, 6, 15, and 44.",
+      "sha256": "cebd61c0579f0b0d1c1afa78e640debec086b51af2a79163b3a9e3a158deef18",
       "url_field": "reference_url"
     },
     "L15": {
