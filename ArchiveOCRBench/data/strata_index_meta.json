@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 370,
-    "tier1_strata": 281,
-    "clusters_total": 1337,
-    "pages_total": 10065,
+    "strata_total": 371,
+    "tier1_strata": 282,
+    "clusters_total": 1338,
+    "pages_total": 10095,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -77,6 +77,7 @@
       "Tikopia / English|Latn",
       "Tongan / English|Latn",
       "Tuamotuan (Paumotuan) / English|Latn",
+      "Tulu|Knda",
       "Tundra Nenets (with Swedish/Russian glosses)|Latn+Cyrl",
       "Turrubul / English|Latn",
       "Tének (Huastec) and Spanish|Latn",
@@ -94,18 +95,18 @@
       "5_pre_modern_paleography": 414,
       "6_underrepresented_languages_scripts": 124,
       "excluded_atlas_only": 296,
-      "unmapped_pending_audit": 167
+      "unmapped_pending_audit": 168
     },
     "by_eligibility_clusters": {
       "eligible": 862,
       "excluded": 296,
-      "pending": 179
+      "pending": 180
     },
     "by_convention_flags_status": {
-      "pending_audit": 1337
+      "pending_audit": 1338
     },
     "by_difficulty_rating": {
-      "pending": 1337
+      "pending": 1338
     }
   },
   "strata": {
@@ -3444,6 +3445,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N235:ar-ottoman-sijill-milad"
+      ]
+    },
+    "N237": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N237:tcy-sahasrardha-tulu-gadelu-1874"
       ]
     },
     "N24": {
@@ -34449,6 +34459,38 @@
         "arb_Arab"
       ],
       "fineweb2_below_100m": false
+    },
+    "N237:tcy-sahasrardha-tulu-gadelu-1874": {
+      "source_cluster_id": "N237:tcy-sahasrardha-tulu-gadelu-1874",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Tulu|Knda."
+      },
+      "stratum": "N237",
+      "gt_tier": "Tier 1",
+      "page_count": 30,
+      "script_family": "Knda",
+      "lang_script_family": "tulu_Knda",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tulu|Knda"
+      ]
     },
     "N24:commons-nandisena-pyo-1961": {
       "source_cluster_id": "N24:commons-nandisena-pyo-1961",
