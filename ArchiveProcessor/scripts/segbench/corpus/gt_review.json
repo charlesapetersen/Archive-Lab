@@ -208,6 +208,7 @@
     "n181_sv_trolldom.py": "527184f50cabcc0475b1b2c50b1a1b448cf40b6a8f632f7bdce4692ba4c93d0c",
     "n183_sv_gbg_police.py": "97df018b8d898611ff207f284348c8545aed9b2e1e2354240db4bfd48e642c2a",
     "n185_da_wikisource_fraktur.py": "d6e35dfbee3b737a92f4297998bcfb7e622cf86bd90c318ab670d1cd9648d8b2",
+    "n190_uk_wikisource_print.py": "4aa351e51fee7b3ef5a70623be9e64276adccd6b566859670f2876029b8e89ed",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2355,6 +2356,14 @@
       "publisher": "Indonesian Wikisource contributors",
       "review_evidence": "Each drawn page carries ProofreadPage quality level 4 (Validated) in the pinned revision.",
       "sha256": "6676f085f8ac89d66db52cd773db76fda0bba31a0e6efec4c4455fb669f6fdb3",
+      "url_field": "reference_url"
+    },
+    "N190": {
+      "gt_origin": "external-human-verified",
+      "host": "uk.wikisource.org",
+      "publisher": "Ukrainian Wikisource (uk.wikisource.org, ProofreadPage quality level 4) + Wikimedia public-domain scans",
+      "review_evidence": "36 validated (ProofreadPage level 4) pages from four Lviv books: Makovei, Vesniani buri (1895); Maupassant and Pontoppidan in Ukrainian translation (1899); Kleist, Die Marquise von O in Ukrainian translation (1903). Each page's revision history shows a human proofreader and a different human validator; bot-only steps excluded. Pinned revisions, deterministic extraction by n190_uk_wikisource_print.py; selection by sha256 order, round-robin across books. Pages with footnotes, lists, wiki links or under 500 characters excluded.",
+      "sha256": "39679d739dcb4180e7ebc21ca9ef9487068e8b82cea862e9afec58f5b7bda290",
       "url_field": "reference_url"
     },
     "N20": {

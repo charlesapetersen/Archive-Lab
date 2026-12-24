@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 313,
-    "tier1_strata": 250,
-    "clusters_total": 1135,
-    "pages_total": 8784,
+    "strata_total": 314,
+    "tier1_strata": 251,
+    "clusters_total": 1136,
+    "pages_total": 8820,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -64,7 +64,7 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 156,
+      "1_historical_print_complex_layout": 157,
       "2_degraded_microfilm": 9,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 135,
@@ -74,15 +74,15 @@
       "unmapped_pending_audit": 106
     },
     "by_eligibility_clusters": {
-      "eligible": 778,
+      "eligible": 779,
       "excluded": 239,
       "pending": 118
     },
     "by_convention_flags_status": {
-      "pending_audit": 1135
+      "pending_audit": 1136
     },
     "by_difficulty_rating": {
-      "pending": 1135
+      "pending": 1136
     }
   },
   "strata": {
@@ -2735,6 +2735,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N189:id-wikisource-pantoen-1897"
+      ]
+    },
+    "N190": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 36,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N190:cluster"
       ]
     },
     "N20": {
@@ -27303,6 +27312,37 @@
       "unmapped_language_scripts": [
         "Malay|Latn"
       ]
+    },
+    "N190:cluster": {
+      "source_cluster_id": "N190:cluster",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1895–1903 (Galician Ukrainian books))."
+      },
+      "stratum": "N190",
+      "gt_tier": "Tier 1",
+      "page_count": 36,
+      "script_family": "Cyrl",
+      "lang_script_family": "ukr_Cyrl",
+      "fineweb2_pairs": [
+        "ukr_Cyrl"
+      ],
+      "fineweb2_below_100m": false
     },
     "N20:nicholas-tamil-vocabulary": {
       "source_cluster_id": "N20:nicholas-tamil-vocabulary",
