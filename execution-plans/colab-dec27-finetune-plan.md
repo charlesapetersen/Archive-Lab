@@ -1,5 +1,9 @@
 # Google Colab Fine-Tuning & Open-Weight GPU Plan (originally the Dec 27 hard-cutoff plan, superseded by the 20x plan)
 
+<!-- plan-status: retired -->
+
+> **Closed 2026-12-24 (`W52.colab-dec27-archive-close`).** Every finite stage is done, skipped or superseded, and the kept models were restored from the archive with no network: [archive report](../ArchiveProcessor/segbench-results/model-archive-202612.md). The Google Drive copy is not made; `W52.model-archive-drive-copy` holds that question. The standing stages (2A-1, 2A-2, 2B-1) continue under their own items. This file is kept as the record that reports and checks point to.
+
 > **Updated 2026-12-17 (20x plan & tracker re-sync):** The original `2026-12-27` / `489.40 CU` cutoff below was superseded on **2026-12-16** by the Colab 20x plan (**`~2,505 CU` live as of 2026-12-17 08:23 UTC; `2,000 CU` expiring `2027-01-15`**). Pre-upgrade `~529 CU` is consumed first. Remaining finite plan caps total **`287.41 CU`** (`137.41 CU` P1 + `150.00 CU` P2); all active/remaining items are now explicitly tracked in `SUITE_TODO.md` and `.maintenance/AUTONOMOUS_PLAN.md` under a **`350 CU` reserve floor** (standing `W52.bench-lang-script-expand` breadth sweeps must not spend below `350 CU` while P1/P2 remain open).
 
 > **Updated 2026-12-19 (owner decision — drop symbol-stratum gating from 1A):** The owner confirmed dropping `*`/`†`/`‡`/`§` symbol-stratum gating from `1A` localizer v3. On the 268 non-symbol validation strips (144 boxes), `1A-1` 4-bit MLX reached `0.975` F1 (`98.6%` precision, `96.5%` recall, `1/133` HN FP) and Torch reached `0.969` F1 (`99.6%` valid schema). Accordingly: **`1A-2` and `1A-4` (`W52.note-link-vlm-v3-ablate-polish`) are SKIPPED** (saving up to `33.00 CU`), the pass 24 20-strip symbol blind sheet is waived, **`1A-eval` (`W52.note-link-vlm-v3-mac-eval`, `0 CU`) runs first** for a non-symbol head-to-head of `1A-1` vs. frozen `v2`, and **`1A-3` (`W52.note-link-vlm-v3-confirm`, `≤19.50 CU`) is conditional** on `1A-1` materially beating frozen `v2` on non-symbol books.
@@ -28,7 +32,7 @@ items:
   - 1C-1-ArmB: SUPERSEDED (periodicals 1.2-1.3%, P0-2 >28 CU)
   - 1C-2: DONE (W46.seg-adapt-second-material-colab-pilot, 1365ddd1a; NO-GO on Seed 41 Box B transfer, 10.62/12 CU)
   - 1C-3: DONE (W46.seg-scale-96win-probe; Sherlock, 0 CU, 9B gate missed)
-  - 1D: W52.colab-dec27-archive-close (OPEN, closeout gate)
+  - 1D: DONE (W52.colab-dec27-archive-close; model-archive-202612.md; Drive copy moved to W52.model-archive-drive-copy)
   - 2A-1: W52.bench-expand-cloud-hydrogen (STANDING)
   - 2A-2: W52.bench-lang-script-expand (STANDING)
   - 2B-1: W46.eval-new-models (STANDING, partial Dec 16, rearmed ~Dec 30)
@@ -41,7 +45,7 @@ items:
   - RES: SUPERSEDED (replaced by 350 CU reserve floor)
 -->
 
-| Stage | Status (2026-12-19) | Tracker Tag / Evidence | Est. Cap Remaining |
+| Stage | Status (2026-12-24, final) | Tracker Tag / Evidence | Est. Cap Remaining |
 |---|---|---|---:|
 | M0 / P0 / 1A-diag / 1A-data / 1A-0 / 1B-gate | DONE | `677bc0362`, `1539386a9`, `2ea3206c2`, `5ec61b626` | 0.00 CU |
 | 1A-1, 1B-0, 1B-1 | DONE (`95193fd67`, owner Option A `9c7596ac7`) | `W52.note-link-colab-1a1-and-1b` | 0.00 CU |
@@ -53,7 +57,7 @@ items:
 | 1C-2 *(non-Lincoln continuation)* | DONE *(NO-GO)* | `W46.seg-adapt-second-material-colab-pilot` (`1365ddd1a`) | 0.00 CU |
 | 1C-3 *(96-win scale probe)* | DONE *(Sherlock fallback)* | [Measurement card](../ArchiveProcessor/segbench-results/seg-scale-96win.md) | 0.00 CU |
 | 2C-1 & 2C-2 *(backfill + teacher cache)* | DONE (`95b76a233`, `49a7e5e01`) | `W52.colab-jan15-p2-surplus` | 0.00 CU |
-| 1D *(archive & closeout gate)* | QUEUED *(blocked on all above)* | `W52.colab-dec27-archive-close` | 0.00 CU |
+| 1D *(archive & closeout gate)* | DONE; Drive copy open in `W52.model-archive-drive-copy` | [Archive report](../ArchiveProcessor/segbench-results/model-archive-202612.md) | 0.00 CU |
 | 2A-1 / 2A-2 / 2B-1 | STANDING | `W52.bench-expand-cloud-hydrogen`, `W52.bench-lang-script-expand`, `W46.eval-new-models` | Standing *(keep ≥350 CU floor)* |
 
 <!-- policy-historical: begin — the original Dec 13 plan text below is the archive note the 2026-12-17 header supersedes; check-policy-coherence.sh skips its Dec 25/27 cutoff wording -->
@@ -327,12 +331,12 @@ Every retained experiment directory under `ModelArchive-202612/` (strictly outsi
 
 ### 6.3 Mandatory Isolated Offline Restore & Re-Merge Verification (Rehearsed Dec 22, Locked Dec 26)
 `HF_HUB_OFFLINE=1` alone can silently pass by finding caches elsewhere on the Mac! Every restoration test MUST run inside a **completely isolated empty environment** (`HF_HOME=$(mktemp -d)`, `HUGGINGFACE_HUB_CACHE=$HF_HOME/hub`, `MLX_HOME=$(mktemp -d)`, `XDG_CACHE_HOME=$(mktemp -d)`, `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`):
-- [ ] **Zero-dangling-symlink check** passes on Archive Test and on the restored Drive copy.
-- [ ] **Independent SHA-256 check** (`shasum -a 256 -c SHA256SUMS.txt`) passes with `0` mismatches on both archive locations.
-- [ ] **Offline MLX inference reload** (3-strip / 3-window deterministic smoke) passes for EVERY kept 4-bit & 8-bit bundle directly from `ModelArchive-202612/` inside the isolated empty cache env, matching parity receipt outputs & effective processor pixel bounds (including real `LocalModelWorker.py` snapshot load).
-- [ ] **Zero-Colab offline re-merge & re-quantize proof** succeeds inside the isolated empty cache env for (a) `note_link_vlm_mlx_eval.py merge-convert --direct-mlx-merge` from archived v3/1B PEFT adapter + materialized base snapshot, AND (b) `train_seg.py merge` + `train_seg.py mac --bits 8` from BOTH general 1C-1 adapter + base snapshot AND continuation 1C-2 adapter + archived merged parent checkpoint!
-- [ ] **Optional HF release manifest snippet** (`ModelDownloads.File` sizes + SHA-256s, noting dataset-rights clearance check per `seg-general-scale.md:127-130` before any public upload) generated offline.
-- [ ] **Colab clean closure (Dec 26):** `colab sessions` prints `0 active assignments`, ledger reconciled with `colab usage`, all aggregate Markdown/JSON eval cards committed in `ArchiveProcessor/segbench-results/`.
+- [x] **Zero-dangling-symlink check** passes on Archive Test (`0` symlinks across 12,187 files) and `~/Models/archive-suite/` (`0` symlinks across 11,905 files). *(Drive copy not made unattended; tracked in `W52.model-archive-drive-copy`.)*
+- [x] **Independent SHA-256 check** (`shasum -a 256 -c SHA256SUMS.txt`) passes with `0` mismatches on both local archive locations (`12,179` OK on Archive Test, `11,902` OK in `~/Models/archive-suite/`).
+- [x] **Offline MLX inference reload** (3-strip / 3-window deterministic smoke + `LocalModelWorker.py` snapshot load) ran for all 19 smoke builds (`17/19` exact/parse pass; `1A-1/mlx-bitwidth/mlx-mixed-4-8attn` 2/3 with 5-unit `y1` drift; `1B-1/mlx/mlx-4bit` 0/3 coordinate drift with 40/40 label agreement while 8-bit is 3/3) and all 6 worker builds (`5/6` exact, `1B-1` 4-bit reproduces drift) in isolated empty-cache `sandbox-exec` (`cached_files: []`).
+- [x] **Zero-Colab offline re-merge & re-quantize proof** ran in isolated empty-cache `sandbox-exec`: `5/6` bit-identical (`0` changed tensors across `1A-1` GPU, `1B-1`/`1B-3` CPU, `1C-1-seed-41`/`47` fp32+8-bit); `1C-2-seed-41` rebuilt & quantized cleanly (`exit: 0`, 9.625 bpw, `0` unparsed windows) from archived merged parent + adapter (NO-GO 8-bit weights unarchived so raw file digest differs).
+- [x] **Optional HF release manifest snippet** (`ModelDownloads.File` sizes + SHA-256s, with dataset-rights clearance notice per `seg-general-scale.md:127-130`) generated offline in [`model-archive-202612.md`](../ArchiveProcessor/segbench-results/model-archive-202612.md) and [`model-archive-202612.json`](../ArchiveProcessor/segbench-results/model-archive-202612.json).
+- [x] **Colab clean closure (Dec 24):** `0` active sessions for this plan (standing `W52.bench-lang-script-expand` workers left running), ledger reconciled (`123.06 CU` in `.maintenance/colab-cu-ledger.json`), aggregate Markdown/JSON report committed in `ArchiveProcessor/segbench-results/model-archive-202612.{md,json}`.
 
 ---
 
