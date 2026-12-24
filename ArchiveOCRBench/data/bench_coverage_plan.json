@@ -2071,8 +2071,8 @@
             "script": "Hant",
             "period": "1550–1900",
             "strata": [
-            "N191"
-          ],
+              "N191"
+            ],
             "status_hint": "covered",
             "lead": "",
             "notes": "Distinct printing tradition from movable metal type. N191 (Jiajing 1536 gazetteer, Tier 2; slightly before the slot period), no score yet."
@@ -2865,10 +2865,12 @@
             "format_note": "printed book",
             "script": "Latn",
             "period": "1530–1780",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N192"
+            ],
+            "status_hint": "covered",
             "lead": "Biblioteca Nacional de Portugal (BND) / Wikisource",
-            "notes": "Monolingual early modern Portuguese print (L53 is bilingual Portuguese/Old Tupi)."
+            "notes": "Monolingual early modern Portuguese print (L53 is bilingual Portuguese/Old Tupi). N192 (1614, 1778 and 1789 books, Tier 2; the 1789 book is slightly after the slot period), no score yet."
           },
           {
             "slot_id": "pt-hw-medieval-gothic",
@@ -8936,6 +8938,12 @@
       "language_id": "zh",
       "language_name": "Chinese (Classical / Modern)",
       "slot_id": "zh-type-woodblock"
+    },
+    "N192": {
+      "tier": "1.a",
+      "language_id": "pt",
+      "language_name": "Portuguese",
+      "slot_id": "pt-type-16c-18c-print"
     }
   },
   "updated_date": "2026-12-24",

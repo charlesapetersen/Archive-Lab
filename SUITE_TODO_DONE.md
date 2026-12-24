@@ -25992,3 +25992,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W49.proc-s423-verify -->
 - 2026-12-24 · W52.bench-expand-depth (standing; checkpoint, not complete): froze N191, 24 pages of the Jiajing 1536 Ganzhou gazetteer (Ming woodblock; Chinese Wikisource Page: text, Tier 2 `external-human-unreviewed`), filling Tier 1 slot zh-type-woodblock. Note: `execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-N191-ganzhou.md`. · §Archive OCR Bench
   <!-- /W52.bench-expand-depth-n191 -->
+
+- **W52.bench-expand-strata-europe-diaspora slice, 2026-12-24** · §Benchmark: froze **N192**, 36 pages of three Portuguese books printed 1614–1789 (Tier 2). Standing item stays open. Reader scores pending; the published ArchiveOCRBench copy is behind.
+  <!-- /W52.bench-expand-strata-europe-diaspora-n192 -->

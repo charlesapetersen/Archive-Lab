@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 315,
+    "strata_total": 316,
     "tier1_strata": 251,
-    "clusters_total": 1137,
-    "pages_total": 8844,
+    "clusters_total": 1140,
+    "pages_total": 8880,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -71,19 +71,19 @@
       "4_historical_handwriting_cursive": 135,
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 120,
-      "excluded_atlas_only": 240,
+      "excluded_atlas_only": 243,
       "unmapped_pending_audit": 106
     },
     "by_eligibility_clusters": {
       "eligible": 779,
-      "excluded": 240,
+      "excluded": 243,
       "pending": 118
     },
     "by_convention_flags_status": {
-      "pending_audit": 1137
+      "pending_audit": 1140
     },
     "by_difficulty_rating": {
-      "pending": 1137
+      "pending": 1140
     }
   },
   "strata": {
@@ -2754,6 +2754,17 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N191:zhws-ganzhou-jiajing"
+      ]
+    },
+    "N192": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 36,
+      "cluster_count": 3,
+      "source_cluster_ids": [
+        "N192:descrip-o-topografica-e-historica-b8879c",
+        "N192:fern-o-mendes-pinto-peregrina-am",
+        "N192:jo-o-de-barros-da-asia-decada-i"
       ]
     },
     "N20": {
@@ -27385,6 +27396,99 @@
       "unmapped_language_scripts": [
         "Classical Chinese|Hant"
       ]
+    },
+    "N192:descrip-o-topografica-e-historica-b8879c": {
+      "source_cluster_id": "N192:descrip-o-topografica-e-historica-b8879c",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N192",
+      "gt_tier": "Tier 2",
+      "page_count": 13,
+      "script_family": "Latn",
+      "lang_script_family": "por_Latn",
+      "fineweb2_pairs": [
+        "por_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N192:fern-o-mendes-pinto-peregrina-am": {
+      "source_cluster_id": "N192:fern-o-mendes-pinto-peregrina-am",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N192",
+      "gt_tier": "Tier 2",
+      "page_count": 10,
+      "script_family": "Latn",
+      "lang_script_family": "por_Latn",
+      "fineweb2_pairs": [
+        "por_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N192:jo-o-de-barros-da-asia-decada-i": {
+      "source_cluster_id": "N192:jo-o-de-barros-da-asia-decada-i",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N192",
+      "gt_tier": "Tier 2",
+      "page_count": 13,
+      "script_family": "Latn",
+      "lang_script_family": "por_Latn",
+      "fineweb2_pairs": [
+        "por_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N20:nicholas-tamil-vocabulary": {
       "source_cluster_id": "N20:nicholas-tamil-vocabulary",

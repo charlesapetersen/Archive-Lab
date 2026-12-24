@@ -210,6 +210,7 @@
     "n185_da_wikisource_fraktur.py": "d6e35dfbee3b737a92f4297998bcfb7e622cf86bd90c318ab670d1cd9648d8b2",
     "n190_uk_wikisource_print.py": "4aa351e51fee7b3ef5a70623be9e64276adccd6b566859670f2876029b8e89ed",
     "n191_zhws_ganzhou.py": "76d14dd19ccde047f6c8b3a9d827d7fcb5eb9bf84d75730c642553bd9f69a3b7",
+    "n192_pt_wikisource_print.py": "33028c8099df60d5146eb1fb00e6389e053fca025eb7f01234636460483cbc31",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2375,6 +2376,14 @@
       "publisher_work": "嘉靖贛州府志 (Page: namespace)",
       "review_evidence": "Tier 2. Base text bot-imported 2018-03-25 (LiouxiaoBot; origin unstated). Human accounts later marked these pages level 3 or 4; on the three such histories checked the proofreading changed no text, and on p.785 about 6%. No documented double transcription.",
       "sha256": "e9e8020df1609c151610db9562c8d2a8095ed6e3b5d8cd60fff186546c94bddb",
+      "url_field": "reference_url"
+    },
+    "N192": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "pt.wikisource.org",
+      "publisher": "Portuguese Wikisource (pt.wikisource.org, ProofreadPage quality levels 3 and 4) + Wikimedia public-domain scans",
+      "review_evidence": "Tier 2: 36 pages of three books (Mendes Pinto, Peregrinacam, 1614; Barros, Da Asia, 1778 edition; Descripcao topografica do Porto, 1789). 30 pages are level 3 (one proofreader, no validator) and 6 are level 4; a mixed stratum is Tier 2. Each page's first proofreader in the final level-3/4 run is a named non-bot user. Pinned revisions, deterministic extraction by n192_pt_wikisource_print.py; selection by sha256 order, round-robin across books. Pages with footnotes, lists, tables, wiki links, unreviewed templates or under 500 characters excluded.",
+      "sha256": "02aeb1f3dbaab1a309a20f4e33ee8379bd45159c48de1b4a9daa568840aad717",
       "url_field": "reference_url"
     },
     "N20": {
