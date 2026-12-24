@@ -25944,3 +25944,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-strata-africa-20261224-harvest -->
 - 2026-12-24 · W52.bench-expand-strata-africa-north-sahel (standing slice) · Froze N182 (Old Nubian *Miracle of Saint Mina*, BL Or. 6805 fol. 1b–9b; 17 Tier 1 pages, 5,196 chars, first Old Nubian stratum); pack mirrored to `~/Models` and `/Volumes/Archive Test`. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-north-sahel-n182-saint-mina-old-nubian.md)
   <!-- /W52.bench-expand-strata-africa-north-sahel-n182 -->
+
+- 2026-12-24 · W52.bench-expand-strata-oceania-pacific (standing slice) · Screened 20 PARADISEC candidates, Nyingarn discovery, Motu and other Pacific leads; no pages frozen, $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-oceania-pacific-paradisec-nyingarn-motu.md).
+  <!-- /W52.bench-expand-strata-oceania-pacific-paradisec-nyingarn-motu -->
