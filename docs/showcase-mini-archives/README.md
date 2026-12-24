@@ -2,7 +2,8 @@
 
 Use sources from the Library of Congress, Japan’s National Diet Library, the Vernadsky
 National Library of Ukraine, Boston College Library, the Biblioteca Nazionale Centrale di
-Firenze, the National Library of China, and the Harry S. Truman Library and National Archives to practice filing correspondence, reading dates across calendars, tracing footnotes
+Firenze, the National Library of China, the Harry S. Truman Library and National Archives, the Folger
+Shakespeare Library, and Wellcome Collection to practice filing correspondence, reading dates across calendars, tracing footnotes
 and reprints, or following a historical text in its original language.
 
 | Download | What you can try |
@@ -21,6 +22,7 @@ and reprints, or following a historical text in its original language.
 | [Dante in Aldine Italic / Dante in corsivo aldino](dante-in-aldine-italic.zip?raw=true) | Follow Dante from the dark wood to Virgil’s offer to guide him. Search the printed spellings **selua** and **uiaggio** in five pages of the 1502 Venetian edition, try a three-line clipping in Processor and trace five Notes citations back to the pages. Includes a line-by-line transcription. |
 | [The Thousand Character Classic / 千字文](the-thousand-character-classic.zip?raw=true) | Search the printed variant **天地元黃** and read down the columns of a 1910 woodblock edition. Follow the primer from the changing seasons to the two capitals across five searchable scans of Classical Chinese. Includes a scan-checked transcription, a Processor clipping and five linked Notes citations. |
 | [White House Minutes, June 1945](white-house-minutes-june-1945.zip?raw=true) | Compare three versions of the minutes of a meeting on the plan to invade Japan: a final typescript, a draft and a hand-revised copy. Check a casualty figure that the search text misreads. Includes 45 searchable pages, three images to try in Processor and three linked Notes citations. |
+| [Plague Orders and a Letter Home](plague-orders-and-a-letter-home.zip?raw=true) | Set a 1604 handwritten family letter from London beside the city's printed plague orders of 1665. Compare what a computer reads in handwriting and in early print, using a scholarly transcription of the letter. Includes 11 searchable pages, three images to try in Processor and two linked notes. |
 
 Unzip a download to a local folder in Finder and open **START HERE.md**. Each pack includes source
 credits, a ready-to-read **Archive** folder and a separate Notes library. Keep the unzipped folders
