@@ -106,7 +106,7 @@ def _default_model_factory(entry: dict[str, Any]) -> tuple[Any, Any, str, str | 
     return model, processor, adapter_rev, base_rev
 
 
-def _default_image_loader(path: Path, min_long_edge: int = 0) -> Any:
+def _default_image_loader(path: Path, min_long_edge: int = 0, max_long_edge: int = 0) -> Any:
     from PIL import Image  # noqa: PLC0415
 
     img = Image.open(path).convert("RGB")
@@ -114,6 +114,8 @@ def _default_image_loader(path: Path, min_long_edge: int = 0) -> Any:
         scale = min_long_edge / float(max(img.size))
         new_size = (max(1, round(img.width * scale)), max(1, round(img.height * scale)))
         img = img.resize(new_size, Image.Resampling.BICUBIC)
+    if max_long_edge > 0 and max(img.size) > max_long_edge:
+        img.thumbnail((max_long_edge, max_long_edge), Image.Resampling.LANCZOS)
     return img
 
 
@@ -200,6 +202,8 @@ def _build_status(
             },
         },
     }
+    if entry.get("max_long_edge"):
+        payload["settings"]["settings"]["max_long_edge"] = int(entry["max_long_edge"])
     if entry.get("sequential_image_positions"):
         payload["settings"]["image_token_positions"] = "sequential"
     if terminal is not None:
@@ -236,9 +240,14 @@ def _run_page(
     max_new_tokens = int(entry.get("max_new_tokens", 2048))
     min_long_edge = int(entry.get("min_long_edge", 0))
 
+    max_long_edge = int(entry.get("max_long_edge", 0))
+
     t0 = time.monotonic()
     try:
-        img = image_loader(img_path, min_long_edge)
+        if max_long_edge:
+            img = image_loader(img_path, min_long_edge, max_long_edge)
+        else:
+            img = image_loader(img_path, min_long_edge)
         raw, out_tokens, finish = generate_fn(model, processor, img, prompt, max_new_tokens)
         status = "cap" if finish == "length" else "ok"
         error = None

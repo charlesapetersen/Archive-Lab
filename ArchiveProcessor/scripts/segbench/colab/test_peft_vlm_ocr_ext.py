@@ -78,6 +78,17 @@ class TestPeftVlmOcrExt(unittest.TestCase):
         self.assertEqual(c["licence"], "Apache-2.0")
         self.assertIn("peft>=0.15", c["pip"])
 
+    def test_long_edge_cap_shrinks_only_large_pages(self) -> None:
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        with tempfile.TemporaryDirectory() as tmp:
+            for size, want in (((5103, 6976), (1498, 2048)), ((800, 1000), (800, 1000))):
+                path = Path(tmp) / "page.png"
+                Image.new("L", size).save(path)
+                self.assertEqual(runner._default_image_loader(path, 0, 2048).size, want)
+
     def test_completed_schema_and_resume(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
