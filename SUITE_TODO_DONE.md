@@ -26147,3 +26147,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-2-n225-nom-manuscript -->
 - 2026-12-24 · W52.bench-expand-acquire-2 (slice): second try on vi-hw-nom-cursive; nothing frozen, $0.
   <!-- /W52.bench-expand-acquire-2-20261224-vi-hw-nom-cursive-try2 -->
+- 2026-12-24 · W52.bench-expand-acquire-2 (slice): first try on id-ms-hw-jawi-letters; nothing frozen, $0.
+  <!-- /W52.bench-expand-acquire-2-20261224-id-ms-hw-jawi-letters-try1 -->
