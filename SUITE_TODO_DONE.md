@@ -26188,3 +26188,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-4-20261224-uk-hw-19c-cursive -->
 - 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · §bench · No freeze for `uk-hw-cossack-skoropys`; one try and two dead ends recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-uk-hw-skoropys.md).
   <!-- /W52.bench-expand-acquire-1-20261224-uk-hw-skoropys -->
+- 2026-12-24 · W52.bench-expand-acquire-5 (standing slice) · §bench · Froze **N232**, 30 pages of 14th-century Old Georgian Nuskhuri (Bodleian MS. Georg. d. 2 typikon; Tier 2), filling `ka-hw-nuskhuri`. CHURRO-DS audit clean; kept mirrors verified. Unscored; $0, 0 CU; published bench copy is behind. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-5-n232-ka-nuskhuri.md).
+  <!-- /W52.bench-expand-acquire-5-20261224-ka-nuskhuri -->

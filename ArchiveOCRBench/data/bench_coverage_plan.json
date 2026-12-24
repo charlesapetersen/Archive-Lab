@@ -4651,8 +4651,10 @@
             "format_note": "parchment codex",
             "script": "Geor",
             "period": "850–1400 CE",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N232"
+            ],
+            "status_hint": "covered",
             "lead": "National Center of Manuscripts (Tbilisi) / HMML / Bodleian",
             "notes": "Canonical medieval Georgian bookhand distinct from secular Mkhedruli."
           },
@@ -10024,6 +10026,15 @@
       "language_id": "ko",
       "language_name": "Korean",
       "slot_id": "ko-type-20c-news"
+    },
+    "N232": {
+      "tier": "1.b",
+      "subgroup": "recommended_scholarly",
+      "language_id": "ka",
+      "language_name": "Georgian",
+      "script": "Geor",
+      "slot_id": "ka-hw-nuskhuri",
+      "modality": "handwriting"
     }
   },
   "updated_date": "2026-12-24",

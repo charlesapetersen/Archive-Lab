@@ -258,6 +258,7 @@
     "n229_ko_aks_eongan.py": "ae1b880165c655380c76a8f36ad08a549a68e83f04abe1638576b04b0f60737a",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n230_ko_tongnip_sinmun.py": "7e8e07dd638e0b55fc17e12b49892fae28b7f4df6c1cb864fabad0f3c36c3182",
+    "n232_ka_typikon_nuskhuri.py": "c9cfed8d9837c02a4ebbd490a6244072fd8cf3f7a97d1e68cb6adf7c94c5e7b4",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
@@ -2884,6 +2885,14 @@
       "publisher_work": "https://wikisource.org/wiki/Index:!Talikala!_(microform)_-_drama_sa_duha_ka_bahin_(IA_aps8632.0001.001.umich.edu).pdf",
       "review_evidence": "Tier 1. All 27 pages of the index, each ProofreadPage level 4 (Validated by a second contributor), revisions pinned (revision dump and source PDF SHA-256 pinned in hil_wikisource_talikala.py). Deterministic markup removal; no text corrected. Two page images compared by eye for alignment. Pre-freeze checks: CHURRO-DS passage, identifier and image audit clear; web searches for the title, author, printer and distinctive lines found only the Wikisource pages and the Michigan/HathiTrust/Google Books catalogue or scan records; the anthology Dulaang Hiligaynon may reprint the play (not inspected), so model exposure cannot be ruled out; non-scriptural local stage play. A web search found no Hiligaynon OCR specialist of 9B parameters or fewer.",
       "sha256": "c89d1473a29288ca51d410d5bdbae52ca2d1476f80a9c8142b5d1e901577c5a3",
+      "url_field": "reference_url"
+    },
+    "N232": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "manuscript.iliauni.edu.ge",
+      "publisher": "Wardrops' Collection Online, TEI edition of MS. Georg. d. 2 (Bodleian Libraries, 2019)",
+      "review_evidence": "Tier 2: a human-made diplomatic TEI transcription (revision log names Nikoloz Aleksidze, 2011, and Irina Lobzhanidze, 2019, who updated it) with no documented second review. Extracted deterministically by n232_ka_typikon_nuskhuri.py; page images were viewed only to check alignment and legibility. No text authored, checked or corrected by an LLM or against the scans.",
+      "sha256": "84a5a1e326d74b089ae40a025ddcc12674f856f921f0d38808d0876be57f06c4",
       "url_field": "reference_url"
     },
     "N24": {
