@@ -3572,6 +3572,15 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
+    },
+    "N240": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "kostma.aks.ac.kr",
+      "publisher": "Academy of Korean Studies KOSTMA choseo (cursive-script) single-sheet documents database",
+      "publisher_work": "https://kostma.aks.ac.kr/choseo/index.html",
+      "review_evidence": "Tier 2: Academy of Korean Studies KOSTMA choseo database provides character-level regularized Hanja readings (유형='낱자' with Unicode, bounding box, script style 행서/초서/해서/서명, and reading order 번호) via docSegmentList.aspx XML, but no named editor or per-letter reviewer is documented on the page, so it is recorded as external-human-unreviewed (Tier 2). 19 single-sheet Joseon Hanja brush letters (1570–1890, 19 distinct writers; 301 columns, 3,010 retained Hanja characters). Deterministic extraction skipped 4 유형='단어' Idu/term span annotations, 43 U+25A3 unreadable/iteration placeholders, and 6 U+0024/U+0020 signature marks; NFC-normalized. C_0283 cropped to the upper mounted letter (724,416)-(1897,1295) because the album leaf contains two letters and only the upper one is annotated. No text authored or corrected by an LLM. Visual spot-checks on C_1739, C_0282, C_0283 (crop), C_0284, C_0285, and C_0296 confirmed clean stitched scans and right-to-left column alignment. Sealed extension holdout (publish_image: false; viewer notice requires holder consent for image reuse).",
+      "sha256": "432e80b8c54f00c21842030b4f9038a9366fb723b0cceeebfc173afda566f204",
+      "url_field": "reference_url"
     }
   }
 }

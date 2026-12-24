@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 374,
+    "strata_total": 375,
     "tier1_strata": 285,
-    "clusters_total": 1357,
-    "pages_total": 10181,
+    "clusters_total": 1358,
+    "pages_total": 10200,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -43,6 +43,7 @@
       "Indonesian / Malay|Latn",
       "K'iche' and Spanish|Latn",
       "Kaytetye / English|Latn",
+      "Korean (Classical Hanja)|Hani",
       "Korean / Chinese|Hang+Hani",
       "Korean|Hang+Hani",
       "Leuaniua (Ontong Java) / English|Latn",
@@ -94,19 +95,19 @@
       "4_historical_handwriting_cursive": 173,
       "5_pre_modern_paleography": 414,
       "6_underrepresented_languages_scripts": 131,
-      "excluded_atlas_only": 296,
+      "excluded_atlas_only": 297,
       "unmapped_pending_audit": 168
     },
     "by_eligibility_clusters": {
       "eligible": 881,
-      "excluded": 296,
+      "excluded": 297,
       "pending": 180
     },
     "by_convention_flags_status": {
-      "pending_audit": 1357
+      "pending_audit": 1358
     },
     "by_difficulty_rating": {
-      "pending": 1357
+      "pending": 1358
     }
   },
   "strata": {
@@ -3491,6 +3492,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N24:commons-nandisena-pyo-1961"
+      ]
+    },
+    "N240": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 19,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N240:ko-aks-choseo-joseon-letters"
       ]
     },
     "N241": {
@@ -34937,6 +34947,38 @@
         "mya_Mymr"
       ],
       "fineweb2_below_100m": false
+    },
+    "N240:ko-aks-choseo-joseon-letters": {
+      "source_cluster_id": "N240:ko-aks-choseo-joseon-letters",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N240",
+      "gt_tier": "Tier 2",
+      "page_count": 19,
+      "script_family": "Hani",
+      "lang_script_family": "korean-classical-hanja_Hani",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Korean (Classical Hanja)|Hani"
+      ]
     },
     "N241:bnf-fonds-dulaurier-arm-nien-p202-607450": {
       "source_cluster_id": "N241:bnf-fonds-dulaurier-arm-nien-p202-607450",
