@@ -247,6 +247,7 @@
     "n219_bikol_bandala_1704.py": "d5e5a7f4052e2e29f6ca8887b7a7c0b41d8a1bf6d6c2ff48d8cb113718de27b4",
     "n221_syc_ahiqar_sachau336.py": "0019940ac37dfc53a0c1eee12cce6b0c3b11ef92c54210fe3b92400304e3a68d",
     "n222_urdu_phul_1910.py": "530a3fd38db3b90f509f047bbdf0ff05cc28afe3b0402d013af13bdf67c1fa66",
+    "n223_ta_wikisource_fisheries.py": "4a2bc04e315bd51425010595bfdb09a870ec8e85ca4af5cde62ec2f32a8690bb",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2781,6 +2782,15 @@
       "publisher_work": "https://github.com/jugaadcolab/TrainingData/tree/5fd3b7cef3659d22cd01dd72d347e15b1c2a799f/ur/baseline/phul_1910",
       "review_evidence": "30 pages, 1019 lines, 31,802 chars from jugaadcolab/TrainingData ur/baseline/phul_1910 at commit 5fd3b7cef3659d22cd01dd72d347e15b1c2a799f. Image + ALTO pairs made by hand in eScriptorium; transcriber Rohan Chauhan, described as diplomatic and checked twice (digitalorientalist.com/2023/01/31, 'eScriptorium: Digital Text Production for Urdu, Hindi, and Bengali Print, Part 2'). The article mentions no machine pre-transcription (absence, not proof). Admitted as Tier 2: no documented independent review of these files. Extracted deterministically by n222_urdu_phul_1910.py; no text authored, checked or corrected by an LLM or against the scans. CHURRO-DS audit: n222-urdu-phul-1910-churro-audit.json.",
       "sha256": "77e1c52cbae8f37bfa455ccac0a653e086d91e51da9366bcb8f47e4aee6ac280",
+      "url_field": "reference_url"
+    },
+    "N223": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ta.wikisource.org",
+      "publisher": "Tamil Wikisource ProofreadPage contributors (CC BY-SA 4.0); scan of the 1921 Government Press, Madras, booklet on Wikimedia Commons",
+      "publisher_work": "https://ta.wikisource.org/wiki/அட்டவணை:1921-சென்னை_மீன்_செய்குளங்களின்_அறிவிப்பு_புஸ்தகம்.pdf",
+      "review_evidence": "Tier 2. 12 pages (PDF pp. 4,5,6,13,17,18,20,21,22,24,28,31) at ProofreadPage level 3 except p. 13 (level 4), revisions pinned; every level 3/4 page with text (the title page is an image crop only). Commons PDF SHA-256 c5e6526e0bd3defde2313b56a664525fd25946e4df6b645ba34544091f017669, revision dump SHA-256 c362de57b670a3ba9ef5367eba40900fdf0bf64fb6f72aa84c9a9e0d5812e5e8. A sample of pages compared by eye for page alignment; no text was changed. Known slips left as published: stray word fragments on their own lines on pp. 20, 21, 22 and 28, and one quotation pair on p. 4 rendered as italics, so without quote marks. Non-scriptural government museum guide.",
+      "sha256": "2174d2228ff0a749370a719823df6b45456271ee6c41be9da999e0e432061564",
       "url_field": "reference_url"
     },
     "N23": {

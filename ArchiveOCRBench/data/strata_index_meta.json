@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 356,
+    "strata_total": 357,
     "tier1_strata": 274,
-    "clusters_total": 1248,
-    "pages_total": 9752,
+    "clusters_total": 1249,
+    "pages_total": 9764,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -87,19 +87,19 @@
       "4_historical_handwriting_cursive": 141,
       "5_pre_modern_paleography": 378,
       "6_underrepresented_languages_scripts": 122,
-      "excluded_atlas_only": 289,
+      "excluded_atlas_only": 290,
       "unmapped_pending_audit": 145
     },
     "by_eligibility_clusters": {
       "eligible": 802,
-      "excluded": 289,
+      "excluded": 290,
       "pending": 157
     },
     "by_convention_flags_status": {
-      "pending_audit": 1248
+      "pending_audit": 1249
     },
     "by_difficulty_rating": {
-      "pending": 1248
+      "pending": 1249
     }
   },
   "strata": {
@@ -3228,6 +3228,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N222:ur-phul-lahore-1910"
+      ]
+    },
+    "N223": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N223:ta-wikisource-madras-aquarium-1921"
       ]
     },
     "N23": {
@@ -31425,6 +31434,37 @@
       "lang_script_family": "urd_Arab",
       "fineweb2_pairs": [
         "urd_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N223:ta-wikisource-madras-aquarium-1921": {
+      "source_cluster_id": "N223:ta-wikisource-madras-aquarium-1921",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N223",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Taml",
+      "lang_script_family": "tam_Taml",
+      "fineweb2_pairs": [
+        "tam_Taml"
       ],
       "fineweb2_below_100m": false
     },

@@ -3835,8 +3835,10 @@
             "format_note": "printed book",
             "script": "Taml",
             "period": "1880–1940",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N223"
+            ],
+            "status_hint": "covered",
             "lead": "Open: Tamil Wikisource (ta.wikisource) ProofreadPage / Project Madurai verified scans",
             "notes": "Clean monolingual Tamil type baseline."
           },
@@ -9793,6 +9795,12 @@
       "language_id": "ur",
       "language_name": "Urdu",
       "slot_id": "ur-type-20c-news"
+    },
+    "N223": {
+      "tier": "1.b",
+      "language_id": "ta",
+      "language_name": "Tamil",
+      "slot_id": "ta-type-monolingual"
     }
   },
   "updated_date": "2026-12-24",
