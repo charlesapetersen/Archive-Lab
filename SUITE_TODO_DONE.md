@@ -26008,3 +26008,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-lang-script-expand-20261224-qari-scores-honkoku-fix -->
 - 2026-12-24 · W52.bench-lang-script-expand (standing slice) · §Benchmark: scored 25 verified QARI replies (`mc74-qari-n102-20261222`: `N102` strict NES 37.92%, word F1 16.09%, 2/25 cap; $0) and verified `b209e-calamari-fix-20261221` superseded by `b240` and `l117-n159-paddle-r100-20261223c` already scored. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-lang-script-expand-mc74-qari-n102.md).
   <!-- /W52.bench-lang-script-expand-20261224-mc74-qari-n102 -->
+- 2026-12-24 · W52.bench-lang-script-expand (standing slice) · §Benchmark: requeued `n151-n154-n159-n161-qari-r200-20261224b` (`107845`, `p3 r200`, T4 high-mem, 59p) without `N153` (pilot cap on `a6426c`); noted `840963` (`n45-qari`) exited `rc=1` for next-slice diagnosis.
+  <!-- /W52.bench-lang-script-expand-20261224-n151-qari-requeue -->
