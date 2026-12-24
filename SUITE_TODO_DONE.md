@@ -26176,3 +26176,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-1-20261224-ka-type-mkhedruli -->
 - 2026-12-24 · W52.bench-expand-acquire-4 (standing slice) · §bench · No freeze for `ka-hw-mkhedruli-early` (Georgian Mkhedruli manuscripts): transcriptions found without usable scans; one try recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-4-ka-hw-mkhedruli-early.md).
   <!-- /W52.bench-expand-acquire-4-20261224-ka-hw-mkhedruli-early -->
+- 2026-12-24 · W52.bench-expand-acquire-2 (standing slice) · §bench · Froze **N230**, 28 pages of the Shanghai newspaper 독립신문 (1919–1924; 127,250 chars; Tier 2 museum text; sealed), filling `ko-type-20c-news`. CHURRO-DS audit clean; kept mirrors verified. Unscored; $0, 0 CU; published bench copy is behind. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-2-n230-ko-newspaper.md).
+  <!-- /W52.bench-expand-acquire-2-20261224-n230-ko-newspaper -->
