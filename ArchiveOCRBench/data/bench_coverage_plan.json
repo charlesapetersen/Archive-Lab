@@ -3463,7 +3463,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Houshamadyan / National Library of Armenia / Zenodo",
-            "notes": "Modern flowing cursive Armenian handwriting."
+            "notes": "Modern flowing cursive Armenian handwriting.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Searched GitHub, HF, Zenodo, Houshamadyan, BL EAP, Wikimedia Commons, Internet Archive, and hy.wikisource.org for 19c-20c Armenian Shghagir everyday cursive correspondence & diaries (1860-1965) with open scan+transcription pairs. Inspected calfa-co/datalab-dulaurier (Apache 2.0, 42 PAGE XMLs across 11 BnF manuscripts of 19c Dulaurier/student copies of medieval Classical Armenian historiography): Gallica IIIF returned HTTP 403 Forbidden to fetch-job (no bypass attempted), GT expands abbreviations in [...], and content is scholarly copies rather than everyday correspondence/diaries. Houshamadyan ODA/Voices has scans with translations rather than diplomatic Armenian transcriptions; BL EAP180/EAP613 are 19c-20c print/newspapers; armvectores/handwritten_text is contemporary 6th-grade dictation sheets (out of period); Mshak letters project (hrayrzh.com) has no open dataset; Zenodo 10548599 is stamps/seals only; Zenodo 6894290/16355337 is metadata index only; nomikos-project/armenian-manuscript-htr is already used in N61.",
+                "reopen": "Open mirror or browser click-through of BnF Dulaurier Gallica images (if acceptable with bracketed abbreviation expansions noted) or release of Mshak/Mekhitarist/Houshamadyan cursive letter transcriptions."
+              }
+            ]
           },
           {
             "slot_id": "hy-type-early-print-news",
