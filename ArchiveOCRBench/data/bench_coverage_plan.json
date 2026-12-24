@@ -2137,7 +2137,17 @@
             "lead": "Montgomery (1913) Aramaic Incantation Texts from Nippur (archive.org) / Virtual Magic Bowl Archive (Exeter) / Met CC0 / Princeton PUL",
             "notes": "Autonomous substitute for he-hw-ashkenazi-19c-20c (2026-12-24). Distinct from existing strata: N130 (5c-4c BCE Imperial Aramaic ostraca), N164 (square stone inscriptions), N213 (Hasmonean Qumran parchment scroll), N51/N64/N115 (medieval codices and Genizah)",
             "substituted_from": "he-hw-ashkenazi-19c-20c",
-            "distinct_from": "N130 (5c-4c BCE Imperial Aramaic ostraca), N164 (square stone inscriptions), N213 (Hasmonean Qumran parchment scroll), N51/N64/N115 (medieval codices and Genizah)"
+            "distinct_from": "N130 (5c-4c BCE Imperial Aramaic ostraca), N164 (square stone inscriptions), N213 (Hasmonean Qumran parchment scroll), N51/N64/N115 (medieval codices and Genizah)",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "No directly downloadable open-web source pairs >=10 bowl photographs with original-script Hebrew Unicode transcriptions: Montgomery 1913 (IA) has hand-drawn facsimiles + Latin transliteration (0 Hebrew chars in OCR); VMBA (Exeter) is archived and full-size JPGs return 404/503 on Wayback (ORE handle 10871/131583 empty); incantation-bowl-index has 0 Hebrew-script texts and 0-byte media.jsonl; Commons/MMA lack transcriptions; CAL file 70701 has born-digital Hebrew Unicode transcripts for JBA 1-64 without photos. Logged verified Brill library click-through lead he-brill-aramaic-bowl-spells-v1 (DOI 10.1163/9789004229372) pairing 64 colour plates with CAL 70701.",
+                "reopen": "Owner downloads Brill Aramaic Bowl Spells Vol. 1 (he-brill-aramaic-bowl-spells-v1) via Stanford proxy, or VMBA/ORE Exeter full-size plates become accessible"
+              }
+            ],
+            "handed_off": [
+              "he-brill-aramaic-bowl-spells-v1"
+            ]
           },
           {
             "slot_id": "he-hw-aramaic-ostraca",
