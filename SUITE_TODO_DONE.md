@@ -26132,3 +26132,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · Nothing frozen ($0). First try on `vi-hw-quocngu`: no historical Vietnamese handwriting with both page scans and independent human text was established. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-vi-hw-quocngu-try1.md).
   <!-- /W52.bench-expand-acquire-1-20261224-vi-hw-quocngu-try1 -->
+
+- 2026-12-24 · W52.bench-expand-acquire-2 (standing slice) · Nothing frozen ($0). Second try on `vi-hw-quocngu`: still no historical Vietnamese handwriting with both page scans and independent human text. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-2-vi-hw-quocngu-try2.md).
+  <!-- /W52.bench-expand-acquire-2-20261224-vi-hw-quocngu-try2 -->
