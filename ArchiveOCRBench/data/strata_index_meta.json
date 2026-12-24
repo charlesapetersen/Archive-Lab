@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 338,
+    "strata_total": 339,
     "tier1_strata": 263,
-    "clusters_total": 1193,
-    "pages_total": 9368,
+    "clusters_total": 1194,
+    "pages_total": 9378,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -81,19 +81,19 @@
       "4_historical_handwriting_cursive": 139,
       "5_pre_modern_paleography": 377,
       "6_underrepresented_languages_scripts": 120,
-      "excluded_atlas_only": 276,
+      "excluded_atlas_only": 277,
       "unmapped_pending_audit": 110
     },
     "by_eligibility_clusters": {
       "eligible": 795,
-      "excluded": 276,
+      "excluded": 277,
       "pending": 122
     },
     "by_convention_flags_status": {
-      "pending_audit": 1193
+      "pending_audit": 1194
     },
     "by_difficulty_rating": {
-      "pending": 1193
+      "pending": 1194
     }
   },
   "strata": {
@@ -3013,6 +3013,15 @@
         "N207:d4-bb-d5-b6-d5-a4-d5-a5-d6-84-d5-7e7cd4",
         "N207:d4-bb-d5-b6-d5-a4-d5-a5-d6-84-d5-d10386",
         "N207:d4-bb-d5-b6-d5-a4-d5-a5-d6-84-d5-fee382"
+      ]
+    },
+    "N208": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N208:nl-wikisource-newspapers-1854-1917"
       ]
     },
     "N22": {
@@ -29412,6 +29421,37 @@
       "lang_script_family": "hye_Armn",
       "fineweb2_pairs": [
         "hye_Armn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N208:nl-wikisource-newspapers-1854-1917": {
+      "source_cluster_id": "N208:nl-wikisource-newspapers-1854-1917",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N208",
+      "gt_tier": "Tier 2",
+      "page_count": 10,
+      "script_family": "Latn",
+      "lang_script_family": "nld_Latn",
+      "fineweb2_pairs": [
+        "nld_Latn"
       ],
       "fineweb2_below_100m": false
     },

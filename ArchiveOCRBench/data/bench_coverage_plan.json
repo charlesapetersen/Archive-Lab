@@ -3211,8 +3211,10 @@
             "format_note": "newspaper",
             "script": "Latn",
             "period": "1850–1940",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N208"
+            ],
+            "status_hint": "filled",
             "lead": "Delpher / KB National Library of the Netherlands",
             "notes": "Dense multi-column Dutch press layout (Delpher-style)."
           },
@@ -9414,6 +9416,12 @@
       "script": "Latn",
       "region": "Oceania",
       "country": "Solomon Islands"
+    },
+    "N208": {
+      "tier": "1.b",
+      "language_id": "nl",
+      "language_name": "Dutch",
+      "slot_id": "nl-type-19c-20c-news"
     }
   },
   "updated_date": "2026-12-24",
