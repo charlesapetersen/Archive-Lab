@@ -76,6 +76,7 @@ class TestPeftVlmOcrExt(unittest.TestCase):
         self.assertEqual(len(c["base_ref"]), 40)
         self.assertEqual(c["adapter_subfolder"], "lora-adapter")
         self.assertEqual(c["licence"], "Apache-2.0")
+        self.assertEqual(c.get("attn_implementation"), "sdpa")
         self.assertIn("peft>=0.15", c["pip"])
 
     def test_long_edge_cap_shrinks_only_large_pages(self) -> None:
@@ -88,6 +89,19 @@ class TestPeftVlmOcrExt(unittest.TestCase):
                 path = Path(tmp) / "page.png"
                 Image.new("L", size).save(path)
                 self.assertEqual(runner._default_image_loader(path, 0, 2048).size, want)
+
+    def test_attn_implementation_recorded_in_status(self) -> None:
+        entry = dict(_entry(), attn_implementation="sdpa")
+        status = runner._build_status(
+            entry,
+            entry["ref"],
+            entry["base_ref"],
+            "COMPLETED",
+            load_s=1.0,
+            wall_s=2.0,
+            counts={"ok": 1, "cap": 0, "error": 0},
+        )
+        self.assertEqual(status["settings"]["settings"]["attn_implementation"], "sdpa")
 
     def test_completed_schema_and_resume(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

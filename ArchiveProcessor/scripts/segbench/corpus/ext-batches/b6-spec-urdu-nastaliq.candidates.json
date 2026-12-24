@@ -14,6 +14,7 @@
     "max_new_tokens": 2048,
     "min_long_edge": 0,
     "max_long_edge": 2048,
+    "attn_implementation": "sdpa",
     "reduce": "plain",
     "card": "https://huggingface.co/OmgItsAmmer/urdu-nastaliq-ocr-qwen3vl-2b-GGUF (v3 LoRA adapter r=32/alpha=64 on Qwen/Qwen3-VL-2B-Instruct, Apache-2.0; Urdu Nastaliq specialist from script-specialist-catalog.md. Overlap note: trained on PuristanLabs1/urdu-ocr-1M, oddadmix/qaari-0.1-ocr-urdu-news-dataset-small, and OUHD-L handwriting; never trained on 1908 book sample. N10 is 1860s-1880s DUTI historical Urdu Nastaliq print.)",
     "pip": [

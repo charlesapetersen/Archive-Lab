@@ -63,12 +63,15 @@ def _default_model_factory(entry: dict[str, Any]) -> tuple[Any, Any, str, str | 
     else:
         dtype = torch.float16
 
+    attn_impl = entry.get("attn_implementation")
+    attn_kwargs: dict[str, Any] = {"attn_implementation": str(attn_impl)} if attn_impl else {}
+
     if entry.get("adapter") == "transformers":
         revision = entry["ref"]
         local_dir = snapshot_download(repo_id=entry["model"], revision=revision)
         processor = AutoProcessor.from_pretrained(local_dir)
         model = AutoModelForImageTextToText.from_pretrained(
-            local_dir, dtype=dtype, device_map=device_map,
+            local_dir, dtype=dtype, device_map=device_map, **attn_kwargs,
         )
         model.eval()
         return model, processor, revision, None
@@ -99,6 +102,7 @@ def _default_model_factory(entry: dict[str, Any]) -> tuple[Any, Any, str, str | 
         base_dir,
         torch_dtype=dtype,
         device_map=device_map,
+        **attn_kwargs,
     )
     model = PeftModel.from_pretrained(base_model, str(adapter_dir))
     model = model.merge_and_unload()
@@ -204,6 +208,8 @@ def _build_status(
     }
     if entry.get("max_long_edge"):
         payload["settings"]["settings"]["max_long_edge"] = int(entry["max_long_edge"])
+    if entry.get("attn_implementation"):
+        payload["settings"]["settings"]["attn_implementation"] = str(entry["attn_implementation"])
     if entry.get("sequential_image_positions"):
         payload["settings"]["image_token_positions"] = "sequential"
     if terminal is not None:
