@@ -47616,6 +47616,14 @@ true,
 "pages":1
 },
 {
+"stratum":"N235",
+"language":"Arabic",
+"script":"Arab",
+"era":"16th-17th century Ottoman Egypt (Cairo sharia court registers)",
+"kind":"Ottoman Cairo sharia court register deed (sijill), 600 DPI 1-bit scan crop",
+"pages":10
+},
+{
 "stratum":"N24",
 "language":"Burmese",
 "script":"Mymr",
@@ -109241,7 +109249,7 @@ true,
 },
 "in_domain_candidates":{
 "version":1,
-"updated":"2026-12-23",
+"updated":"2026-12-24",
 "item":"W52.bench-indomain-candidate-recs",
 "about":"Readers likely to do well on a kind of material because they were trained on similar pages. Kept apart from the leaderboards: a score on an exposed stratum is never quoted here as evidence. Exposure notes are internal; in_domain.public_view drops them.",
 "rule":"transfer-verified: every check on source-disjoint material scored at least 50% NES and came within 5 points of the best other local reader where measured. training-overlap-unknown: the measured scores met those marks and training separation is unverified. did-not-hold-up: a check missed a mark. unverified-transfer: no check is listed.",
@@ -109429,8 +109437,8 @@ true,
 "pages":40,
 "report":"bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
 "best_other_local":{
-"reader":"Apple Vision",
-"nes":16.24
+"reader":"LightOnOCR-3 (Sherlock L40S)",
+"nes":35.29
 }
 }
 ],
@@ -109500,13 +109508,18 @@ true,
 "pages":34,
 "report":"bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
 "best_other_local":{
-"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
-"nes":68.06
+"reader":"LightOnOCR-3 (Sherlock L40S)",
+"nes":88.19,
+"paired_diff_nes":-3.25,
+"paired_diff_ci95":[
+-9.86,
+1.38
+]
 }
 }
 ],
 "queued":[],
-"note":null
+"note":"Within noise of LightOnOCR-3 on 34 test pages (paired difference -3.3 points, 95% CI -9.9 to +1.4; 1 of 34 pages hit the 8,192-token cap)."
 },
 {
 "id":"churro-iberian-hands",
@@ -109543,13 +109556,18 @@ true,
 "pages":40,
 "report":"bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
 "best_other_local":{
-"reader":"PaddleOCR-VL-1.6 (Colab T4)",
-"nes":56.19
+"reader":"LightOnOCR-3 (Sherlock L40S)",
+"nes":72.62,
+"paired_diff_nes":-3.34,
+"paired_diff_ci95":[
+-9.88,
+2.31
+]
 }
 }
 ],
 "queued":[],
-"note":null
+"note":"5 of 40 test pages (12.5%) hit the 8,192-token cap (non-cap NES 79.2%); paired against LightOnOCR-3, the difference is -3.3 points (95% CI -9.9 to +2.3)."
 },
 {
 "id":"churro-dutch-hands",
@@ -109627,8 +109645,8 @@ true,
 "pages":28,
 "report":"bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
 "best_other_local":{
-"reader":"PaddleOCR-VL-1.6 (Colab T4)",
-"nes":21.37
+"reader":"LightOnOCR-3 (Sherlock L40S)",
+"nes":25.78
 }
 }
 ],
@@ -109677,7 +109695,7 @@ true,
 }
 ],
 "queued":[],
-"note":null
+"note":"Only 10 of 40 test pages were pure Latin (84.4% NES, 60.5% Word F1); the rest were Old English (20 pages: 53.6% NES, 14.6% Word F1) or mixed Old English and Latin (10 pages: 68.6% NES, 27.5% Word F1), giving 29.3% Word F1 overall."
 },
 {
 "id":"churro-arabic-hands",
@@ -109749,8 +109767,8 @@ true,
 "pages":20,
 "report":"bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
 "best_other_local":{
-"reader":"Apple Vision",
-"nes":2.2
+"reader":"LightOnOCR-3 (Sherlock L40S)",
+"nes":32.67
 }
 }
 ],
@@ -109903,13 +109921,13 @@ true,
 "pages":40,
 "report":"bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
 "best_other_local":{
-"reader":"PaddleOCR-VL-1.6 (Colab T4 Standard)",
-"nes":82.79
+"reader":"OvisOCR3 (Sherlock L40S)",
+"nes":90.91
 }
 }
 ],
 "queued":[],
-"note":null
+"note":"Tested only on one 1800 Latvian blackletter book whose reference text lacked an independent second review (Tier 2); coverage across 1500\u20131945 books and newspapers is not yet verified."
 },
 {
 "id":"churro-spanish-print",
@@ -110469,8 +110487,8 @@ true,
 "pages":23,
 "report":"bench-corpus/ext-b195-qari-n95-20261220.md",
 "best_other_local":{
-"reader":"PaddleOCR-VL-1.6 (Colab T4)",
-"nes":13.3
+"reader":"Apple Vision",
+"nes":29.73
 }
 }
 ],
@@ -110504,8 +110522,9 @@ true,
 "pages":80,
 "report":"bench-corpus/specialists.md",
 "best_other_local":{
-"reader":"infinity-parser2-pro",
-"nes":54.5
+"reader":"kurrent-v3",
+"nes":64.24,
+"relationship":"fine-tune of this model"
 }
 }
 ],
@@ -208507,14 +208526,66 @@ true,
 "has_sample":false,
 "sample_url":null,
 "sample_image_url":null
+},
+{
+"id":"N235",
+"corpus":"extension",
+"gt_origin":"external-human-unreviewed",
+"gt_tier":"Tier 2",
+"status":"frozen_unscored",
+"region":"mena",
+"region_label":"Middle East & North Africa",
+"era":"1500_1750",
+"era_label":"1500\u20131750 (Early Modern)",
+"period_detail":"1554\u20131650 (AH 961\u20131060)",
+"script":"Arabic",
+"languages":"Arabic",
+"kind":"Ottoman Cairo sharia court register deeds (sijillat), 600 DPI 1-bit scans",
+"medium":"handwriting",
+"medium_label":"Handwriting",
+"pages":10,
+"countries":[
+"EG"
+],
+"place":"Cairo",
+"place_precision":"provenance",
+"place_basis":"Cairo sharia court registers (Mahkamat al-Bab al-'Ali)",
+"lon":31.24,
+"lat":30.04,
+"x":558.16,
+"y":157.05,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"10 cropped deeds from Plates 24, 25, 27, 28, 29 of Salwa Ali Milad, al-Watha'iq al-'Uthmaniyya (Mahkamat al-Bab al-'Ali, Cairo). Tier 2 reference (published scholarly Appendix 1 transcriptions keyed from 200 DPI scans; independent second-human verification pending). Non-CC scholarly book (publish_image: false).",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://archive.org/details/wathayiq-uthmania"
+}
+],
+"licences":[
+"Published scholarly book (Dar al-Thaqafa al-'Ilmiyya, Alexandria); non-CC, sealed"
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
 }
 ],
 "summary":{
-"captured_strata":387,
-"captured_pages":10945,
+"captured_strata":388,
+"captured_pages":10955,
 "frozen_pages":895,
-"extension_pages":10055,
-"total_pages":10950,
+"extension_pages":10065,
+"total_pages":10960,
 "local_ready":130,
 "open_ready":15,
 "cloud_leads":71,
@@ -208586,9 +208657,9 @@ true,
 }
 },
 "totals":{
-"live_strata":384,
+"live_strata":385,
 "base_strata":15,
-"ext_strata":369,
+"ext_strata":370,
 "gemini_scored":209,
 "codex_sol_scored":61,
 "claude_scored":1,
@@ -208599,7 +208670,7 @@ true,
 "1.a":{
 "total":18,
 "complete":5,
-"covered_slots":142,
+"covered_slots":143,
 "total_slots":191
 },
 "1.b":{
@@ -211687,8 +211758,8 @@ true,
 ],
 "headroom_note":"Early Arabic papyrus (N87 0.266) and Genizah cursive (N59 0.313) are very hard; modern Naskh books (E6/N49) are saturated; diverse book, chancery, and regional hands remain open.",
 "material_strategy":"Expand across Arabic's major distinct book, chancery, and regional handwriting traditions (Early Abbasid, Mashriqi Islamic Naskh, Mamluk Tawq\u012b\u02bf, West African S\u016bd\u0101n\u012b, Persianate/Indian Nasta\u02bfl\u012bq, Ottoman provincial sijill\u0101t) plus Bulaq movable type, lithographs, and 20c newspapers.",
-"covered_slots":15,
-"open_slots":5,
+"covered_slots":16,
+"open_slots":4,
 "total_slots":20,
 "complete":false,
 "slots":[
@@ -212306,28 +212377,31 @@ true,
 "notes":"Arabic documents from the Ottoman-era Cairo Genizah. Individual court records, official letters and merchants\u2019 correspondence form a separate draw from bound provincial court registers."
 },
 {
-"tries":[
-{
-"date":"2026-12-24",
-"reason":"2026-12-24: searched Zenodo/HF/HTR-United HTR sets, facsimile editions of Ottoman Arabic court documents (English and Arabic queries); MAKHZAN Ottoman pages are Turkish literary/research manuscripts, ISAM register editions give Latin transliteration, no Arabic facsimile+text pairing confirmed",
-"reopen":"An Arabic court-record or chancery edition with at least 10 facsimile pages beside Arabic-script text (check Khalidi Library and Hebron/Tripoli sharia court hujaj publications in hand), or a released HTR ground truth of 17th-19th century Arabic sijill hands"
-}
-],
-"known_source":{
-"date":"2026-12-24",
-"url":"https://archive.org/details/wathayiq-uthmania",
-"evidence":"Dr. Salwa Ali Milad, al-Watha\u02bciq al-\u02bfUthmaniyya: Dirasa Arshifiyya Watha\u02bciqiyya li-Sijillat Mahkamat al-Bab al-\u02bfAli (Dar al-Thaqafa al-\u02bfIlmiyya, Alexandria; 714 pp., 16.1 MB Image Container PDF wathayiq-uthmania.pdf). Contains 600 DPI (2144x3122) 1-bit scans of Ottoman-era Cairo sharia court register plates 24-38 (PDF pp. 690-709) and register title pages 8-22 (PDF pp. 664-688), paired with line-by-line numbered verbatim Arabic transcriptions in Appendix 1 (PDF pp. 384-500) and Ch. 3 (pp. 197-225). Visually confirmed Plate 24 (PDF p. 690) <-> reg. 14 docs 696/697 (pp. 386-388) and Plate 25/a <-> reg. 61 docs 1632/1634 (p. 389). Unchecked: exact count of crisp, cleanly alignable crops (target >=10) and full manual/proofread transcription of printed Appendix 1 pages (do NOT use noisy Archive.org djvu.txt OCR as truth); non-CC scholarly book -> publish_image: false."
-},
 "slot_id":"ar-hw-ottoman-chancery-sijill",
 "title":"17c\u201319c Ottoman-era Arab provincial court/chancery D\u012bw\u0101n\u012b & Ruq\u02bfa (sijill\u0101t)",
 "modality":"handwriting",
 "format_note":"court register & deed",
 "script":"Arab",
 "period":"1650\u20131915",
-"status":"open",
+"status":"covered",
 "saturated":false,
 "hard_flag":false,
-"strata":[],
+"strata":[
+{
+"stratum":"N235",
+"origin":"ext",
+"pages":10,
+"gemini_nes":null,
+"codex_sol_nes":null,
+"claude_nes":null,
+"local_readers":0,
+"best_cloud_nes":null,
+"best_cloud_reader":null,
+"best_local_nes":null,
+"best_local_reader":null,
+"verdict":"frozen_unscored"
+}
+],
 "lead":"Ottoman Arab sijill editions / HMML / British Library EAP",
 "notes":"Sharia court registers (sijill\u0101t), waqf deeds, and provincial petitions distinct from modern Levantine N1."
 },
@@ -212361,8 +212435,8 @@ true,
 "notes":"Tunisian State Press typography with Maghrebi letter dotting; distinct from Bulaq print and from lithography."
 }
 ],
-"strata_count":22,
-"pages_total":509,
+"strata_count":23,
+"pages_total":519,
 "gemini_scored":12,
 "codex_sol_scored":3,
 "claude_scored":0,
@@ -212673,6 +212747,16 @@ true,
 "notes":"Major non-Ashkenazi cursive tradition (Sephardic Solitreo / Oriental cursive), distinct from Ashkenazi N55."
 },
 {
+"held":{
+"he-brill-aramaic-bowl-spells-v1":"pending"
+},
+"tries":[
+{
+"date":"2026-12-24",
+"reason":"No directly downloadable open-web source pairs >=10 bowl photographs with original-script Hebrew Unicode transcriptions: Montgomery 1913 (IA) has hand-drawn facsimiles + Latin transliteration (0 Hebrew chars in OCR); VMBA (Exeter) is archived and full-size JPGs return 404/503 on Wayback (ORE handle 10871/131583 empty); incantation-bowl-index has 0 Hebrew-script texts and 0-byte media.jsonl; Commons/MMA lack transcriptions; CAL file 70701 has born-digital Hebrew Unicode transcripts for JBA 1-64 without photos. Logged verified Brill library click-through lead he-brill-aramaic-bowl-spells-v1 (DOI 10.1163/9789004229372) pairing 64 colour plates with CAL 70701.",
+"reopen":"Owner downloads Brill Aramaic Bowl Spells Vol. 1 (he-brill-aramaic-bowl-spells-v1) via Stanford proxy, or VMBA/ORE Exeter full-size plates become accessible"
+}
+],
 "slot_id":"he-hw-aramaic-incantation-bowls",
 "title":"Late Antique Babylonian Aramaic incantation bowls (Jewish Babylonian Aramaic ink on clay)",
 "modality":"handwriting",
@@ -212898,6 +212982,11 @@ true,
 "date":"2026-12-24",
 "reason":"Checked Zenodo 23723751 (AI-assisted transcription), HF JIA244601/Handwritten-Historical-Archive-Image-Dataset-of-Modern-China_1840_1949 (cropped single-line/column patches only), M5HisDoc/HisDoc1B (gated institutional application), CHI-KNOW-PO (woodblock), and Chinese Wikisource Index manuscripts (YPL3710 1875 copy and Shanghai Nanzhao copy have only 2/50 proofread pages each; Sibu Congkan drafts are unproofread level-1 bot imports).",
 "reopen":"Open downloadable >=10-page Qing/Republican semi-cursive Chinese manuscript/letters set with page-aligned human transcriptions."
+},
+{
+"date":"2026-12-24",
+"reason":"Second screen checked Hugging Face (hf datasets ls for chinese manuscript/qing/handwriting/historical chinese/xingshu/chinese ocr/guji/traditional chinese ocr: ZihCiLin Lo Chia-Lun already dead-ended as gated 921 text crops, JIA244601 cropped patches, DreamGuestAI/hanji woodblock OCR, calfa-ai/chiknowpo medieval line crops), CHDAC-2022 (Pazhou Lab competition registration portal only; mostly printed/woodblock books), CASIA-AHCDB (gated non-commercial academic application; Siku Quanshu kaishu and Buddhist scriptures), Hoover Institution / Academia Historica / Harvard-Yenching (reading-room/copyright restrictions or printed CC BY-NC-ND gazetteers, no bulk open handwritten GT), Transkribus (general 'Test model Chinese' only, no public downloadable Qing/Republican MS GT), and zh.wikisource Index: Koseinikki (\u822a\u897f\u65e5\u8a18 is Japanese author Mori Ogai's printed Ogai zenshu vol. 35).",
+"reopen":"Open downloadable >=10-page Qing/Republican semi-cursive Chinese manuscript/letters set with full-page images and page-aligned human transcriptions."
 }
 ],
 "slot_id":"zh-hw-xingshu",
@@ -213006,6 +213095,11 @@ true,
 "date":"2026-12-24",
 "reason":"Checked ByteDance/AncientDoc (HF, CC0-1.0, arXiv:2509.09731: Qwen2.5-VL-72B pre-annotated with incomplete proofreading \u2014 \u4e7e\u5764\u6b63\u5207\u5e8f is on shidianguji.com and hallucinates 4 solar terms on page_13; \u519b\u4e8b\u5e03\u8425\u6cd5\u89c4 21 pp. is an unmirrored late-Qing kaishu manuscript but label.csv contains VLM typos \u5169/\u96e8, \u66f0/\u65e5, \u5df1/\u5df2, \u84ec/\u9054, \u9123/\u89e3, \u4f46/\u5766, \u8005/\u770b and omissions), beibeifeng/openguji-rare-gazetteers-ocr (dual-engine AI OCR PaddleOCR-VL-1.8 + Qwen3-VL-8B), zh.wikisource Index: manuscript hits (\u4e89\u7389\u677f/\u660e\u53f2\u9214\u7565 unproofread q1; CU3783374 \u5ea6\u652f\u90e8\u6e05\u7406\u8ca1\u653f\u8655\u6a94\u6848 8 pp. and Koseinikki 9 pp. below 10-page floor), Zenodo Chinese/English queries (Chu Chen-Yu AI-assisted unreviewed series incl. 24812456/24440278; 18549723 unattributed zip; 23678708 <10 zh pages, no images; 14452717 woodblock), and Academia Sinica/NPM (scans/catalogs only, no open page-aligned human GT). See slice note and dead-ends.jsonl.",
 "reopen":"Find an open downloadable >=10-page Ming/Qing formal regular-script (kaishu) archival memorial or copied-book manuscript dataset with independent human-verified page-aligned transcriptions (or independently transcribe >=10 pages of \u519b\u4e8b\u5e03\u8425\u6cd5\u89c4 from ByteDance/AncientDoc)."
+},
+{
+"date":"2026-12-24",
+"reason":"Screened JIA244601/Handwritten-Historical-Archive-Image-Dataset-of-Modern-China_1840_1949 (HF, MIT: 9,452 real images, but 1919-1949 Republican era and single-line/column crops, not full-page Ming/Qing), hiuyi/Ancient-Bench (HF gated institutional form), SCUT-DLVCLab/HisDoc1B & HCIILAB/M5HisDoc (gated behind institutional stamp + recent publications), GoThereGit/EvaHan (registration-gated; ENC-PSL/evahan-ultraglyph is synthetic lines), zh.wikisource Index: additional hits (\u5357\u8a54\u8499\u6bb5\u91ce\u53f2 mostly q1, \u96f2\u5357\u7e23\u8a8c 8 pp. Republican, \u5c01\u795e\u771f\u5f62\u5716 3-4 char portrait captions only), HF/Zenodo API sweeps (kaishu/ming/qing/chaoben/guji/memorial), and NTU/NPM portals (scan/metadata/login only, no open bulk page-aligned human GT). See slice note and dead-ends.jsonl.",
+"reopen":"Find an open downloadable >=10-page Ming/Qing formal regular-script (kaishu) archival memorial or copied-book dataset with independent human-verified page-aligned transcriptions (or independently transcribe >=10 pages of \u519b\u4e8b\u5e03\u8425\u6cd5\u89c4 from ByteDance/AncientDoc, or hand off a verified library facsimile+transcription volume on try 3)."
 }
 ],
 "slot_id":"zh-hw-kaishu-ms",
@@ -213027,6 +213121,11 @@ true,
 "date":"2026-12-24",
 "reason":"Screened HF, Zenodo, GitHub, zh.wikisource Index:, and Academia Sinica/Harvard-Yenching/CText leads: VirtualLUO/Chronicles-OCR (HF license: None, GitHub code Apache-2.0) has 400 \u8349\u4e66 items, but sampled entries are canonical poetry/Heart Sutra/Qianziwen/Mao Zedong/tie copies (Check 1 exposure), mix simplified and traditional chars inconsistently (even within one line), contain [UNK]/\u56d7 placeholders and duplicate rows, and lack archival letter/diary provenance or image licensing. Tongji209/HCSU (cc-by-nc-4.0) is isolated single-character images. Zenodo 25220241 (Chu, Chen-Yu, \u9ad8\u6cc9\u8207\u72ec\u6e5b\u6d88\u606f) is explicitly marked AI-read without full human proofreading (\u5c1a\u672a\u9032\u884c\u5168\u5377\u4eba\u5de5\u6821\u52d8) with 8 main-text frames. Zenodo 8383732 (CHAT_models) and GitHub Ifena-Xia/paddleocr-htr-ancient-chinese release models/scripts only, no GT dataset. zh.wikisource Index: hits (\u5c3a\u7258/\u624b\u672d/\u65e5\u8a18/\u66f8\u672d/\u8349\u66f8/\u4fe1\u672d/\u5bb6\u66f8) are printed manuals, Siku Quanshu volumes, or diaries with 0 Page: proofread entries (429 hit on last two queries). See slice note and dead-ends.jsonl.",
 "reopen":"Find an open downloadable >=10-page 1600-1940 Chinese grass-script (caoshu) archival letter, diary, or draft dataset with independent human-verified page-aligned transcriptions and clear image licensing."
+},
+{
+"date":"2026-12-24",
+"reason":"Screened source_harvest (jarda-c75-1762 unrelated photo; zenodo 14452717 woodblock print), Zenodo API (Chu, Chen-Yu series 24442957/24442795/24444315/24441551/24725679/24763689/25113080/25113178 all explicitly AI-read without human proofreading), GitHub/arXiv APIs (kentang2017/bimai-ocr is model-only with no released gold_test40 GT; zxl4gemini/caoshu-trace workbench only; jinwan1994/HanInpaint-Dataset glyph inpainting), and web leads (JIA244601 single-line crops per dead-end line 681; JieZi/MegaHan97K single-char; ICDAR 2019 HDRC genealogy records; Harvard Dataverse and openmuseum.tw HTTP 403). Found specialist model kinyeah/BiMai-Chaoshu-OCR (Apache-2.0, Qwen3-VL-8B-Instruct LoRA/GGUF). See slice note.",
+"reopen":"Find an open downloadable >=10-page 1600-1940 Chinese grass-script (caoshu) archival letter, diary, or draft dataset with independent human-verified page-aligned transcriptions and clear image licensing, or a published facsimile+transcription scholarly edition for click-through/ILL."
 }
 ],
 "slot_id":"zh-hw-caoshu-cursive",
@@ -213065,6 +213164,11 @@ true,
 "date":"2026-12-24",
 "reason":"No ready page-aligned set found. Lo Chia-luen (HF, gated, non-commercial terms, 921 text crops; not opened) needs the owner's acceptance. CASIA-HWDB is modern collected writing, not archival. Taiwan diary knowledge base returns HTTP 403 to the fetch tool; logged as click-through zh-tdk-wu-xinrong-diary.",
 "reopen":"A browser check of zh-tdk-wu-xinrong-diary, or an open >=10-page set of 1930-1985 pen-written Chinese letters or diaries with human transcriptions."
+},
+{
+"date":"2026-12-24",
+"reason":"No open page-aligned 1930-1985 fountain-pen/ballpoint Chinese cursive archival set found. JIA244601 (1840-1949, MIT) was already logged as single-line/column crops with no full pages; kkkkhanl/churro-chinese-handwritten (Lo Chia-luen) (HF) is gated auto/non-commercial; zh-tdk-wu-xinrong-diary is blocked in the browser by site firewall (do not retry). New checks: SCUT-HCCDoc (modern camera-captured writing, non-commercial research only, Baidu/OneDrive), HIT-MW (modern collected writing, not archival), Wikimedia Commons Lu Xun Complete Manuscripts (1920s-1936, brush rather than fountain-pen/ballpoint), Zenodo 24406306 (Wellcome Or Chinese 13, single-page undated letter, machine-corrected not human-verified), and Zenodo/HF/IA searches returned no open >=10-page 20c pen-written Chinese letter or diary set with human transcriptions.",
+"reopen":"An open >=10-page set of 1930-1985 fountain-pen/ballpoint Chinese letters or diaries with human-verified page-aligned transcriptions (or owner decision on gated Lo Chia-luen / non-commercial SCUT-HCCDoc)."
 }
 ],
 "slot_id":"zh-hw-20c-pen-cursive",
@@ -218689,6 +218793,7 @@ true,
 "N205",
 "N217",
 "N234",
+"N235",
 "N40",
 "N44",
 "N49",
@@ -218701,8 +218806,8 @@ true,
 ],
 "covered":true,
 "covered_via":"tier1",
-"strata_count":22,
-"pages_total":509,
+"strata_count":23,
+"pages_total":519,
 "gemini_scored":12,
 "codex_sol_scored":3,
 "claude_scored":0,
@@ -225395,6 +225500,12 @@ true,
 "script":"Arab",
 "slot_id":"ar-hw-mamluk-chancery-tawqi",
 "modality":"handwriting"
+},
+"N235":{
+"tier":"1.a",
+"language_id":"ar",
+"language_name":"Arabic",
+"slot_id":"ar-hw-ottoman-chancery-sijill"
 }
 }
 }
