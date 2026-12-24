@@ -2174,9 +2174,11 @@
             "format_note": "scroll / manuscript",
             "script": "Hant",
             "period": "600–1150 CE",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "IDP (International Dunhuang Programme) / Gallica / BnF",
+            "strata": [
+              "N212"
+            ],
+            "status_hint": "filled",
+            "lead": "Frozen as N212 (32 pages of Guanxin lun, Dunhuang MS Pelliot chinois 4646, Bingenheimer & Chang TEI edition, Tier 1).",
             "notes": "Non-scriptural medieval Chinese manuscript hand (secular contracts, histories, literary scrolls).",
             "tries": [
               {
@@ -9450,6 +9452,12 @@
       "language_id": "ru",
       "language_name": "Russian",
       "slot_id": "ru-type-19c-20c-news"
+    },
+    "N212": {
+      "tier": "1.a",
+      "language_id": "zh",
+      "language_name": "Chinese",
+      "slot_id": "zh-hw-medieval-dunhuang"
     }
   },
   "updated_date": "2026-12-24",

@@ -235,6 +235,7 @@
     "n208_nl_wikisource_news.py": "9eb4c8bfeb0e24aefd022f42b5ef89ea80a9302c170686285a2a1f4b6a17ee19",
     "n209_sa_muktabodha_pothi.py": "3cfbc8ac5cc835b37ce3b4d4959d322d6a49468a5c7e0fdb422771902cbdbe1d",
     "n211_ru_niva_periodical.py": "1e2f5a085ba175be0fc607739f7cb23c86f58dd51b677c0ab5509c9b944409fc",
+    "n212_zh_dunhuang_guanxinlun.py": "929ed084d8e3afc92cc5ce39e1e57763e0bddd21c4c13c87619784c2fc397cd6",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2637,6 +2638,15 @@
       "publisher": "Russian Wikisource (ru.wikisource.org, ProofreadPage quality levels 3-4) + public-domain Runivers Library scans of Niva on Wikimedia Commons",
       "review_evidence": "13 crisp full-page dense 2-column scans (109,392 chars; 1297-1300x1829-1831 px JPEGs) of Niva (Нива, St. Petersburg illustrated weekly periodical, 1896-1902, pre-1918 orthography with ѣ, і, ъ, ѳ) across 4 issues/volumes (1896 no. 2 p. 44; 1897 nos. 34-35 pp. 181, 182, 185, 186, 212; 1899 no. 16 pp. 398, 399, 402, 403, 404; 1902 no. 19 pp. 496, 498). 11 pages are ProofreadPage level 3 and 2 pages (1902 pp. 496, 498) are double-validated level 4 across 3 distinct human contributors (Lanhiaze, Lordakryl, TheyStoleMyNick; no bot proofreads). Excludes niva1896_p045 (3,673-char HTML comment omitting bottom-right section). Visual contact-sheet QC confirmed every page is upright, unclipped, and legible (small Runivers Library watermark at bottom right). Unambiguous Latin-in-Cyrillic homoglyphs normalized to Cyrillic; deterministic extraction from pinned revisions by n211_ru_niva_periodical.py.",
       "sha256": "f3b7cfd2ffb9a2777c80a4f7e9a91175a00f2bd66b0a5af1f4e02902c312526e",
+      "url_field": "reference_url"
+    },
+    "N212": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "notes": "32 pages, 4,286 CJK chars (4,446 with column breaks). Visual spot-check of split crops p317 and p348 for gutter margin and orientation only; no model transcribed text.",
+      "publisher": "Chung-hwa Institute of Buddhist Studies (Marcus Bingenheimer & Chang Po-Yung, eds., Four Early Chan Texts from Dunhuang)",
+      "review_evidence": "Named scholarly editors (Marcus Bingenheimer and Chang Po-Yung; print edition Shin Wen Feng, Taipei, 2018). Transcribed from BnF Gallica digital facsimiles of Pelliot chinois 4646 (btv1b83002060) in XML/TEI (Zenodo 1133490). 32 full single manuscript pages (317-348) cropped from double-page openings; view 159 right (blank) and view 175 left (349, 2 columns then another text) excluded. Extracted by TEI markup only. Disclosure: 1,076 of 4,326 characters (~25%) are unencoded variant glyphs (<g ref='...'/> inside <orig reg='...'/>), so the editors' regularized Unicode form (@reg) is used. Editorial punctuation (<pc>), pointers (<ptr>), spacing (<space>), and deletions (<del>) omitted; <choice> keeps <sic>.",
+      "sha256": "38096e93a0c4b3fca4d4f2e007e4dee281db0effca6dac3998cf903ced32252f",
       "url_field": "reference_url"
     },
     "N22": {

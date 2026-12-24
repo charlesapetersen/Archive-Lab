@@ -18,14 +18,15 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 342,
-    "tier1_strata": 264,
-    "clusters_total": 1203,
-    "pages_total": 9446,
+    "strata_total": 343,
+    "tier1_strata": 265,
+    "clusters_total": 1235,
+    "pages_total": 9478,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
       "Asháninka|Latn",
+      "Chinese (Classical)|Hant",
       "Classical Chinese / Old Korean (Hanja / Idu)|Hani",
       "Classical Chinese|Hant",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -83,18 +84,18 @@
       "5_pre_modern_paleography": 377,
       "6_underrepresented_languages_scripts": 120,
       "excluded_atlas_only": 285,
-      "unmapped_pending_audit": 111
+      "unmapped_pending_audit": 143
     },
     "by_eligibility_clusters": {
       "eligible": 795,
       "excluded": 285,
-      "pending": 123
+      "pending": 155
     },
     "by_convention_flags_status": {
-      "pending_audit": 1203
+      "pending_audit": 1235
     },
     "by_difficulty_rating": {
-      "pending": 1203
+      "pending": 1235
     }
   },
   "strata": {
@@ -3056,6 +3057,46 @@
         "N211:d0-98-d0-bd-d0-b4-d0-b5-d0-ba-d1-6e5a85",
         "N211:d0-98-d0-bd-d0-b4-d0-b5-d0-ba-d1-725b47",
         "N211:d0-98-d0-bd-d0-b4-d0-b5-d0-ba-d1-f73473"
+      ]
+    },
+    "N212": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 32,
+      "cluster_count": 32,
+      "source_cluster_ids": [
+        "N212:pelliot-chinois-4646-view-f159-le-c0a120",
+        "N212:pelliot-chinois-4646-view-f160-le-779bf5",
+        "N212:pelliot-chinois-4646-view-f160-ri-b7e035",
+        "N212:pelliot-chinois-4646-view-f161-le-528b7c",
+        "N212:pelliot-chinois-4646-view-f161-ri-49a003",
+        "N212:pelliot-chinois-4646-view-f162-le-480dcd",
+        "N212:pelliot-chinois-4646-view-f162-ri-b9f30d",
+        "N212:pelliot-chinois-4646-view-f163-le-c674e2",
+        "N212:pelliot-chinois-4646-view-f163-ri-31a0dc",
+        "N212:pelliot-chinois-4646-view-f164-le-9323b2",
+        "N212:pelliot-chinois-4646-view-f164-ri-6bde2c",
+        "N212:pelliot-chinois-4646-view-f165-le-b6f2bb",
+        "N212:pelliot-chinois-4646-view-f165-ri-1848fe",
+        "N212:pelliot-chinois-4646-view-f166-le-6ba032",
+        "N212:pelliot-chinois-4646-view-f166-ri-f8fb1f",
+        "N212:pelliot-chinois-4646-view-f167-le-3803da",
+        "N212:pelliot-chinois-4646-view-f167-ri-3e83ef",
+        "N212:pelliot-chinois-4646-view-f168-le-0fd38b",
+        "N212:pelliot-chinois-4646-view-f168-ri-212b06",
+        "N212:pelliot-chinois-4646-view-f169-le-5958fa",
+        "N212:pelliot-chinois-4646-view-f169-ri-95f378",
+        "N212:pelliot-chinois-4646-view-f170-le-463118",
+        "N212:pelliot-chinois-4646-view-f170-ri-8ca59a",
+        "N212:pelliot-chinois-4646-view-f171-le-6e71bd",
+        "N212:pelliot-chinois-4646-view-f171-ri-0de1b2",
+        "N212:pelliot-chinois-4646-view-f172-le-9edc69",
+        "N212:pelliot-chinois-4646-view-f172-ri-5ec949",
+        "N212:pelliot-chinois-4646-view-f173-le-c95596",
+        "N212:pelliot-chinois-4646-view-f173-ri-d45a06",
+        "N212:pelliot-chinois-4646-view-f174-le-5f21aa",
+        "N212:pelliot-chinois-4646-view-f174-ri-8d7138",
+        "N212:pelliot-chinois-4646-view-f175-ri-57f518"
       ]
     },
     "N22": {
@@ -29772,6 +29813,1030 @@
         "rus_Cyrl"
       ],
       "fineweb2_below_100m": false
+    },
+    "N212:pelliot-chinois-4646-view-f159-le-c0a120": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f159-le-c0a120",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f160-le-779bf5": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f160-le-779bf5",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f160-ri-b7e035": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f160-ri-b7e035",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f161-le-528b7c": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f161-le-528b7c",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f161-ri-49a003": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f161-ri-49a003",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f162-le-480dcd": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f162-le-480dcd",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f162-ri-b9f30d": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f162-ri-b9f30d",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f163-le-c674e2": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f163-le-c674e2",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f163-ri-31a0dc": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f163-ri-31a0dc",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f164-le-9323b2": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f164-le-9323b2",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f164-ri-6bde2c": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f164-ri-6bde2c",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f165-le-b6f2bb": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f165-le-b6f2bb",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f165-ri-1848fe": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f165-ri-1848fe",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f166-le-6ba032": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f166-le-6ba032",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f166-ri-f8fb1f": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f166-ri-f8fb1f",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f167-le-3803da": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f167-le-3803da",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f167-ri-3e83ef": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f167-ri-3e83ef",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f168-le-0fd38b": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f168-le-0fd38b",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f168-ri-212b06": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f168-ri-212b06",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f169-le-5958fa": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f169-le-5958fa",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f169-ri-95f378": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f169-ri-95f378",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f170-le-463118": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f170-le-463118",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f170-ri-8ca59a": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f170-ri-8ca59a",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f171-le-6e71bd": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f171-le-6e71bd",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f171-ri-0de1b2": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f171-ri-0de1b2",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f172-le-9edc69": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f172-le-9edc69",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f172-ri-5ec949": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f172-ri-5ec949",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f173-le-c95596": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f173-le-c95596",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f173-ri-d45a06": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f173-ri-d45a06",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f174-le-5f21aa": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f174-le-5f21aa",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f174-ri-8d7138": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f174-ri-8d7138",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
+    },
+    "N212:pelliot-chinois-4646-view-f175-ri-57f518": {
+      "source_cluster_id": "N212:pelliot-chinois-4646-view-f175-ri-57f518",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Chinese (Classical)|Hant."
+      },
+      "stratum": "N212",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Hant",
+      "lang_script_family": "chinese-classical_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Chinese (Classical)|Hant"
+      ]
     },
     "N22:bardoli-satyagrahno-itihas": {
       "source_cluster_id": "N22:bardoli-satyagrahno-itihas",
