@@ -44028,14 +44028,6 @@
     "pages": 20
    },
    {
-    "stratum": "L96",
-    "language": "Woleaian / English",
-    "script": "Latn",
-    "era": "1976",
-    "kind": "Two-column bilingual dictionary print (Woleaian-English, with subscripts, smallcaps POS labels, italics, and bracketed glosses)",
-    "pages": 20
-   },
-   {
     "stratum": "L97",
     "language": "Yanesha",
     "script": "Latn",
@@ -45596,12 +45588,12 @@
     "pages": 15
    },
    {
-    "stratum": "N170",
-    "language": "Hiligaynon",
+    "stratum": "N169",
+    "language": "Upper Sorbian",
     "script": "Latn",
-    "era": "1971",
-    "kind": "1971 typewriter typescript reproduced on ERIC microfiche (reading exercises, parallel dialogues, songs, poems, anecdote, and riddles)",
-    "pages": 11
+    "era": "1909 (early 20c Antiqua cultural monthly)",
+    "kind": "1909 Upper Sorbian literary and cultural monthly: two-column body pages from issues 1, 3, 4 and 6",
+    "pages": 31
    },
    {
     "stratum": "N171",
@@ -55240,6 +55232,40 @@
    },
    {
     "stratum": "L110",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.5167536928924648,
+    "nes_answered": 0.5167536928924648,
+    "median_nes": 0.5606060606060606,
+    "word_f1": 0.5159687295167107,
+    "chrf": 0.4332673731179217,
+    "cer": 0.5228582306114643,
+    "nes_ci95": [
+     0.4324781823600932,
+     0.5942275266167412
+    ],
+    "word_f1_ci95": [
+     0.4576294674845497,
+     0.5678548392570124
+    ],
+    "chrf_ci95": [
+     0.35927194399773177,
+     0.5003010955085783
+    ],
+    "chars_read": 11782,
+    "truth_chars": 11814,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 15,
+    "status_counts": {
+     "ok": 15
+    },
+    "report": "bench-corpus/ext-l110-helium-20261223.md"
+   },
+   {
+    "stratum": "L110",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 15,
@@ -55286,6 +55312,40 @@
      0.2024294499288413,
      0.28832388010953763
     ]
+   },
+   {
+    "stratum": "L111",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 34,
+    "with_text": 34,
+    "nes": 0.5948563954126422,
+    "nes_answered": 0.5948563954126422,
+    "median_nes": 0.5400221483942413,
+    "word_f1": 0.5542912800525059,
+    "chrf": 0.6561775098758296,
+    "cer": 0.7254854654292004,
+    "nes_ci95": [
+     0.5352362023886651,
+     0.6600422155098447
+    ],
+    "word_f1_ci95": [
+     0.4883518839959715,
+     0.6231098864164729
+    ],
+    "chrf_ci95": [
+     0.6132546351676055,
+     0.7023353221247717
+    ],
+    "chars_read": 11884,
+    "truth_chars": 7900,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 34,
+    "status_counts": {
+     "ok": 34
+    },
+    "report": "bench-corpus/ext-l111-helium-20261223.md"
    },
    {
     "stratum": "L111",
@@ -55338,6 +55398,40 @@
    },
    {
     "stratum": "L112",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 22,
+    "with_text": 22,
+    "nes": 0.6556580059439118,
+    "nes_answered": 0.6556580059439118,
+    "median_nes": 0.6951775962908677,
+    "word_f1": 0.5410332421897946,
+    "chrf": 0.5259588940952892,
+    "cer": 0.3456476679032909,
+    "nes_ci95": [
+     0.5866668707185912,
+     0.7173201518006866
+    ],
+    "word_f1_ci95": [
+     0.47640304992881977,
+     0.5959493642019805
+    ],
+    "chrf_ci95": [
+     0.463168088334548,
+     0.5805942857574371
+    ],
+    "chars_read": 17335,
+    "truth_chars": 18631,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 22,
+    "status_counts": {
+     "ok": 22
+    },
+    "report": "bench-corpus/ext-l112-helium-20261223.md"
+   },
+   {
+    "stratum": "L112",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 22,
@@ -55387,6 +55481,40 @@
    },
    {
     "stratum": "L113",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 17,
+    "with_text": 17,
+    "nes": 0.9804807041456497,
+    "nes_answered": 0.9804807041456497,
+    "median_nes": 0.9808961444946162,
+    "word_f1": 0.959670192398387,
+    "chrf": 0.9594420607434823,
+    "cer": 0.019649231765937008,
+    "nes_ci95": [
+     0.977105981993968,
+     0.9837419978194711
+    ],
+    "word_f1_ci95": [
+     0.9549281828435581,
+     0.9642938235665692
+    ],
+    "chrf_ci95": [
+     0.9530335617001139,
+     0.9660747801939846
+    ],
+    "chars_read": 33918,
+    "truth_chars": 33773,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 17,
+    "status_counts": {
+     "ok": 17
+    },
+    "report": "bench-corpus/ext-l113-helium-20261223.md"
+   },
+   {
+    "stratum": "L113",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "8k whole-page",
     "pages": 17,
@@ -55433,6 +55561,40 @@
      0.1937531584421988,
      0.29176944504138586
     ]
+   },
+   {
+    "stratum": "L114",
+    "reader": "Gemini Helium (Low, Antigravity subscription)",
+    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.8941834599847198,
+    "nes_answered": 0.8941834599847198,
+    "median_nes": 0.9062663601166483,
+    "word_f1": 0.7891624840182991,
+    "chrf": 0.7597929207915766,
+    "cer": 0.10835277446950144,
+    "nes_ci95": [
+     0.8778531102808502,
+     0.9094545643190824
+    ],
+    "word_f1_ci95": [
+     0.7477371610103078,
+     0.8293220967796485
+    ],
+    "chrf_ci95": [
+     0.7207672341925874,
+     0.7960415787625428
+    ],
+    "chars_read": 16527,
+    "truth_chars": 16289,
+    "terms_found": 0,
+    "terms": 0,
+    "target_script_pages": 20,
+    "status_counts": {
+     "ok": 20
+    },
+    "report": "bench-corpus/ext-l114-helium-20261223.md"
    },
    {
     "stratum": "L114",
@@ -68060,89 +68222,6 @@
     "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
    },
    {
-    "stratum": "L96",
-    "reader": "Apple Vision",
-    "setting": "Automatic language (macOS 27.2.1)",
-    "pages": 20,
-    "with_text": 20,
-    "nes": 0.9630795332666551,
-    "word_f1": 0.9641840681852145,
-    "chars_read": 59659,
-    "truth_chars": 71490,
-    "terms_found": 0,
-    "terms": 0,
-    "nes_ci95": [
-     0.9608022958198135,
-     0.965206823783517
-    ],
-    "word_f1_ci95": [
-     0.959743956182112,
-     0.9684215865296306
-    ]
-   },
-   {
-    "stratum": "L96",
-    "reader": "Gemini Helium (Low, Antigravity subscription)",
-    "setting": "Panel prompt (matched to GPT-6.2 Sol), low effort",
-    "pages": 20,
-    "with_text": 20,
-    "nes": 0.9706457734071778,
-    "nes_answered": 0.9706457734071778,
-    "median_nes": 0.9712940746758358,
-    "word_f1": 0.9964780887990277,
-    "chrf": 0.9359819851434285,
-    "cer": 0.029569130115490165,
-    "nes_ci95": [
-     0.9686521889983901,
-     0.9723989054609161
-    ],
-    "word_f1_ci95": [
-     0.9958670834644376,
-     0.9970339901601115
-    ],
-    "chrf_ci95": [
-     0.9322304113781876,
-     0.9393374110054123
-    ],
-    "chars_read": 59798,
-    "truth_chars": 59355,
-    "terms_found": 0,
-    "terms": 0,
-    "target_script_pages": 20,
-    "status_counts": {
-     "ok": 20
-    },
-    "report": "bench-corpus/ext-l96-helium-20261223.md"
-   },
-   {
-    "stratum": "L96",
-    "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-    "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
-    "pages": 20,
-    "with_text": 20,
-    "nes": 0.9171678491210752,
-    "word_f1": 0.9209546098484644,
-    "chars_read": 72935,
-    "truth_chars": 59355,
-    "terms_found": 0,
-    "terms": 0,
-    "nes_ci95": [
-     0.8333847949959641,
-     0.9613437412510123
-    ],
-    "word_f1_ci95": [
-     0.8463562553801554,
-     0.9612478063749789
-    ],
-    "median_nes": 0.9604459782320148,
-    "cap_pages": 1,
-    "error_pages": 0,
-    "non_cap_nes": 0.9576314654349904,
-    "non_cap_word_f1": 0.9567076105113307,
-    "wall_seconds": 76.42,
-    "report": "bench-corpus/ext-l92-n131-paddle-r100-20261223.md"
-   },
-   {
     "stratum": "L97",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -73034,6 +73113,34 @@
     "non_cap_word_f1": 0.0,
     "wall_seconds": 717.39,
     "report": "bench-corpus/ext-b5a-small-20261216.md"
+   },
+   {
+    "stratum": "N15",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "qari-ocr-v03-2b vLLM T4-hm",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.10568776407594287,
+    "word_f1": 0.001579620277283424,
+    "chars_read": 171662,
+    "truth_chars": 25779,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.08147631819773524,
+     0.13020143915970528
+    ],
+    "word_f1_ci95": [
+     0.00036231884057971015,
+     0.003164568772810667
+    ],
+    "median_nes": 0.14230413234759992,
+    "cap_pages": 17,
+    "error_pages": 0,
+    "non_cap_nes": 0.17011244377645654,
+    "non_cap_word_f1": 0.0019707681840953955,
+    "wall_seconds": 2534.63,
+    "report": "bench-corpus/ext-mc106-qari-ocr-v03-2b-r200-20261223-n15-n8-n49.md"
    },
    {
     "stratum": "N15",
@@ -78733,6 +78840,34 @@
     "report": "bench-corpus/ext-b8-paddle-20261217.md"
    },
    {
+    "stratum": "N49",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "qari-ocr-v03-2b vLLM T4-hm",
+    "pages": 22,
+    "with_text": 22,
+    "nes": 0.5087916613153213,
+    "word_f1": 0.5471506409402791,
+    "chars_read": 69121,
+    "truth_chars": 27654,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.39379265448516637,
+     0.6181455772520711
+    ],
+    "word_f1_ci95": [
+     0.4463734056899653,
+     0.6343327219474234
+    ],
+    "median_nes": 0.6396325096045767,
+    "cap_pages": 4,
+    "error_pages": 0,
+    "non_cap_nes": 0.6070318577364836,
+    "non_cap_word_f1": 0.6126294140517697,
+    "wall_seconds": 1170.76,
+    "report": "bench-corpus/ext-mc106-qari-ocr-v03-2b-r200-20261223-n15-n8-n49.md"
+   },
+   {
     "stratum": "N50",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -84425,6 +84560,34 @@
     "non_cap_word_f1": 0.4005711002899916,
     "wall_seconds": 295.31,
     "report": "bench-corpus/ext-b5a-small-20261216.md"
+   },
+   {
+    "stratum": "N8",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "qari-ocr-v03-2b vLLM T4-hm",
+    "pages": 37,
+    "with_text": 37,
+    "nes": 0.297465999567942,
+    "word_f1": 0.09996263270053606,
+    "chars_read": 176530,
+    "truth_chars": 47493,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.22397317114981172,
+     0.3723836749536845
+    ],
+    "word_f1_ci95": [
+     0.06437450244709172,
+     0.13529383496429934
+    ],
+    "median_nes": 0.15100182149362473,
+    "cap_pages": 18,
+    "error_pages": 0,
+    "non_cap_nes": 0.5003051643183456,
+    "non_cap_word_f1": 0.19455633725551166,
+    "wall_seconds": 1617.6,
+    "report": "bench-corpus/ext-mc106-qari-ocr-v03-2b-r200-20261223-n15-n8-n49.md"
    },
    {
     "stratum": "N8",
@@ -142155,6 +142318,18 @@
         "metric": "strict"
        },
        {
+        "nes": 29.75,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 29.75,
+        "answered_pages": 37,
+        "refused_pages": 0,
+        "pages_scored": 37,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 40.7,
         "reader": "OvisOCR3 (Sherlock L40S)",
         "scope": "stratum",
@@ -144397,6 +144572,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 9.92,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 10.57,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 10.57,
         "answered_pages": 40,
         "refused_pages": 0,
         "pages_scored": 40,
@@ -151582,6 +151769,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 85.71,
+        "answered_pages": 22,
+        "refused_pages": 0,
+        "pages_scored": 22,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 50.88,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 50.88,
         "answered_pages": 22,
         "refused_pages": 0,
         "pages_scored": 22,
@@ -176246,210 +176445,6 @@
      "sample_image_url": null
     },
     {
-     "id": "L96",
-     "corpus": "extension",
-     "gt_origin": "external-human-verified",
-     "gt_tier": "Tier 1",
-     "status": "scored",
-     "region": "oceania",
-     "region_label": "Oceania",
-     "era": "1900_present",
-     "era_label": "1900\u2013Present (20th\u201321st c.)",
-     "period_detail": "1976",
-     "script": "Latin",
-     "languages": "Woleaian, English",
-     "kind": "Two-column bilingual dictionary print (Woleaian-English)",
-     "medium": "print",
-     "medium_label": "Print",
-     "pages": 20,
-     "countries": [
-      "FM",
-      "US"
-     ],
-     "place": "Woleai Atoll, Yap State, Federated States of Micronesia (published Honolulu)",
-     "place_precision": "regional_anchor",
-     "place_basis": "Sohn & Tawerilmang 1976 dictionary fieldwork community (Woleai Atoll, Yap State, FSM); published by University Press of Hawaii, Honolulu.",
-     "lon": 143.86,
-     "lat": 7.38,
-     "x": 855.08,
-     "y": 225.68,
-     "best_cloud": {
-      "nes": 97.06,
-      "reader": "Gemini Helium (Low, Antigravity subscription)",
-      "scope": "stratum",
-      "parent_stratum": null,
-      "nes_strict": 97.06,
-      "answered_pages": 20,
-      "refused_pages": 0,
-      "pages_scored": 20,
-      "completion": 1.0,
-      "metric": "strict"
-     },
-     "best_local": {
-      "nes": 96.31,
-      "reader": "Apple Vision",
-      "scope": "stratum",
-      "parent_stratum": null,
-      "nes_strict": 96.31,
-      "answered_pages": 20,
-      "refused_pages": 0,
-      "pages_scored": 20,
-      "completion": 1.0,
-      "metric": "strict"
-     },
-     "best_app_local": {
-      "nes": 96.31,
-      "reader": "Apple Vision",
-      "scope": "stratum",
-      "parent_stratum": null,
-      "nes_strict": 96.31,
-      "answered_pages": 20,
-      "refused_pages": 0,
-      "pages_scored": 20,
-      "completion": 1.0,
-      "metric": "strict"
-     },
-     "score_scope": "stratum",
-     "score_details": {
-      "cloud": [
-       {
-        "nes": 97.06,
-        "reader": "Gemini Helium (Low, Antigravity subscription)",
-        "scope": "stratum",
-        "parent_stratum": null,
-        "nes_strict": 97.06,
-        "answered_pages": 20,
-        "refused_pages": 0,
-        "pages_scored": 20,
-        "completion": 1.0,
-        "metric": "strict"
-       }
-      ],
-      "local": [
-       {
-        "nes": 91.72,
-        "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-        "scope": "stratum",
-        "parent_stratum": null,
-        "nes_strict": 91.72,
-        "answered_pages": 20,
-        "refused_pages": 0,
-        "pages_scored": 20,
-        "completion": 1.0,
-        "metric": "strict"
-       },
-       {
-        "nes": 96.31,
-        "reader": "Apple Vision",
-        "scope": "stratum",
-        "parent_stratum": null,
-        "nes_strict": 96.31,
-        "answered_pages": 20,
-        "refused_pages": 0,
-        "pages_scored": 20,
-        "completion": 1.0,
-        "metric": "strict"
-       }
-      ]
-     },
-     "parent_stratum": null,
-     "cloud_local_gap": 0.75,
-     "verdict": "local_ready",
-     "note": "First Micronesian (Chuukic) stratum. 20 clean Woleaian-led pages (pp. 3\u201325 excl. pp. 17, 20, 23). UH Press Humanities Open Book EPUB 2019 (CC BY-NC-SA 4.0) aligned to 1976 facsimile (pdf_page = print_page + 22).",
-     "source_links": [
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=25"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://manifold.uhpress.hawaii.edu/projects/woleaian-english-dictionary"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=26"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=27"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=28"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=29"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=30"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=31"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=32"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=33"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=34"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=35"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=36"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=37"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=38"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=40"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=41"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=43"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=44"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=46"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://tekinged.com/books/woleaian_dict/pdfs/wooleaian_dictionary.pdf#page=47"
-      }
-     ],
-     "licences": [
-      "2019 UH Press Open Access edition (NEH/Mellon Humanities Open Book Program): CC BY-NC-SA 4.0 (1976 print \u00a9 The University Press of Hawaii). Private evaluation only."
-     ],
-     "has_sample": false,
-     "sample_url": null,
-     "sample_image_url": null
-    },
-    {
      "id": "L97",
      "corpus": "extension",
      "gt_origin": "external-human-verified",
@@ -179647,7 +179642,18 @@
      "lat": 39.8581,
      "x": 470.29,
      "y": 127.5,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 51.68,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 51.68,
+      "answered_pages": 15,
+      "refused_pages": 0,
+      "pages_scored": 15,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 15.64,
       "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -179674,7 +179680,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 51.68,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 51.68,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 15.64,
@@ -179703,7 +179722,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
+     "cloud_local_gap": 36.04,
      "verdict": "both_struggle",
      "note": "15 single-sheet royal letters and orders in letra cortesana, paired with named municipal archive transcriptions from the 2018 Laminario. The public exhibit and a 2012 scholarly volume predate the indexed edition. Private scans and references.",
      "source_links": [
@@ -180024,7 +180043,18 @@
      "lat": 44.88,
      "x": 271.08,
      "y": 112.52,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 59.49,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 59.49,
+      "answered_pages": 34,
+      "refused_pages": 0,
+      "pages_scored": 34,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 44.57,
       "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -180051,7 +180081,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 59.49,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 59.49,
+        "answered_pages": 34,
+        "refused_pages": 0,
+        "pages_scored": 34,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 44.57,
@@ -180080,7 +180123,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
+     "cloud_local_gap": 14.92,
      "verdict": "both_struggle",
      "note": "Truman Michelson's 1910 field notes and texts in Menominee, in a phonetic Latin orthography with English glosses, recorded in Wisconsin. Reference text is the Smithsonian Transcription Center volunteers' reviewed transcription. Pages with queried or editorial readings are skipped. Exposure cannot be excluded. Private use.",
      "source_links": [
@@ -180657,7 +180700,18 @@
      "lat": 39.8581,
      "x": 470.29,
      "y": 127.5,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 65.57,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 65.57,
+      "answered_pages": 22,
+      "refused_pages": 0,
+      "pages_scored": 22,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 23.66,
       "reader": "Apple Vision",
@@ -180684,7 +180738,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 65.57,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 65.57,
+        "answered_pages": 22,
+        "refused_pages": 0,
+        "pages_scored": 22,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 13.04,
@@ -180713,7 +180780,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
+     "cloud_local_gap": 41.91,
      "verdict": "both_struggle",
      "note": "22 sides from four municipal documents in letra procesal, paired with named municipal archive transcriptions from the 2018 Laminario. Public archive exhibits reproduce some of them. Private scans and references.",
      "source_links": [
@@ -180784,7 +180851,18 @@
      "lat": -17.54,
      "x": 94.66,
      "y": 301.09,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 98.05,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 98.05,
+      "answered_pages": 17,
+      "refused_pages": 0,
+      "pages_scored": 17,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 97.32,
       "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -180811,7 +180889,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 98.05,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 98.05,
+        "answered_pages": 17,
+        "refused_pages": 0,
+        "pages_scored": 17,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 97.32,
@@ -180840,7 +180931,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
+     "cloud_local_gap": 0.73,
      "verdict": "local_ready",
      "note": "Tier 2 reference (single-proofreader Wikisource text).",
      "source_links": [
@@ -180951,7 +181042,18 @@
      "lat": 37.1773,
      "x": 471.22,
      "y": 135.54,
-     "best_cloud": null,
+     "best_cloud": {
+      "nes": 89.42,
+      "reader": "Gemini Helium (Low, Antigravity subscription)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 89.42,
+      "answered_pages": 20,
+      "refused_pages": 0,
+      "pages_scored": 20,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_local": {
       "nes": 62.48,
       "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -180978,7 +181080,20 @@
      },
      "score_scope": "stratum",
      "score_details": {
-      "cloud": [],
+      "cloud": [
+       {
+        "nes": 89.42,
+        "reader": "Gemini Helium (Low, Antigravity subscription)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 89.42,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ],
       "local": [
        {
         "nes": 62.48,
@@ -181007,8 +181122,8 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "cloud_local_gap": 26.94,
+     "verdict": "cloud_leads",
      "note": "20 pages from 17 peninsular depositions, surgeons' certificates and household inventories, 1720s\u20131820s, in the University of Granada's ODE diplomatic edition. Private scans and references.",
      "source_links": [
       {
@@ -187731,102 +187846,6 @@
      "sample_image_url": null
     },
     {
-     "id": "N170",
-     "corpus": "extension",
-     "gt_origin": "external-human-verified",
-     "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
-     "region": "se_asia_other",
-     "region_label": "Southeast Asia & Other",
-     "era": "1900_present",
-     "era_label": "1900\u2013Present (20th\u201321st c.)",
-     "period_detail": "1971",
-     "script": "Latin",
-     "languages": "Hiligaynon",
-     "kind": "1971 typewriter typescript reproduced on ERIC microfiche (reading exercises, parallel dialogues, songs, poems, anecdote, and riddles)",
-     "medium": "print",
-     "medium_label": "Print",
-     "pages": 11,
-     "countries": [
-      "PH"
-     ],
-     "place": "Iloilo City, Panay, Philippines",
-     "place_precision": "regional_anchor",
-     "place_basis": "Core Hiligaynon-speaking region (Western Visayas / Iloilo City, Panay); textbook published in Honolulu by University of Hawaii Press (1971).",
-     "lon": 122.5621,
-     "lat": 10.7202,
-     "x": 798.65,
-     "y": 215.57,
-     "best_cloud": null,
-     "best_local": null,
-     "best_app_local": null,
-     "score_scope": "stratum",
-     "score_details": {
-      "cloud": [],
-      "local": []
-     },
-     "parent_stratum": null,
-     "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
-     "note": "First Hiligaynon stratum (Tier 3 global breadth). 11 visually verified pages from Cecile L. Motus, Hiligaynon Lessons (University of Hawaii Press, 1971; ERIC microfiche ED239484; UH Press Humanities Open Book EPUB, 2019, CC BY-NC-SA 4.0). Authentic microfiche candidate for Degraded & Microfilm Sources.",
-     "source_links": [
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://archive.org/details/micro_IA41153310_0466/page/n434"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://manifold.uhpress.hawaii.edu/projects/hiligaynon-lessons"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://archive.org/details/micro_IA41153310_0466/page/n435"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://archive.org/details/micro_IA41153310_0466/page/n436"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://archive.org/details/micro_IA41153310_0466/page/n437"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://archive.org/details/micro_IA41153310_0466/page/n438"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://archive.org/details/micro_IA41153310_0466/page/n439"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://archive.org/details/micro_IA41153310_0466/page/n440"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://archive.org/details/micro_IA41153310_0466/page/n441"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://archive.org/details/micro_IA41153310_0466/page/n444"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://archive.org/details/micro_IA41153310_0466/page/n445"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://archive.org/details/micro_IA41153310_0466/page/n446"
-      }
-     ],
-     "licences": [
-      "2019 UH Press Open Access edition (NEH/Mellon Humanities Open Book Program): CC BY-NC-SA 4.0 (1971 print \u00a9 University of Hawaii Press; ERIC ED239484 microfiche). Private evaluation only."
-     ],
-     "has_sample": false,
-     "sample_url": null,
-     "sample_image_url": null
-    },
-    {
      "id": "N171",
      "corpus": "extension",
      "gt_origin": "external-human-verified",
@@ -187985,18 +188004,74 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N169",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1909",
+     "script": "Latin",
+     "languages": "Upper Sorbian",
+     "kind": "1909 Upper Sorbian literary and cultural monthly",
+     "medium": "newspaper",
+     "medium_label": "Newspapers",
+     "pages": 31,
+     "countries": [
+      "DE"
+     ],
+     "place": "Bautzen, Germany",
+     "place_precision": "provenance",
+     "place_basis": "Imprint and colophon name Budy\u0161in (Bautzen), Saxony.",
+     "lon": 14.4239,
+     "lat": 51.1814,
+     "x": 512.82,
+     "y": 93.86,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (human transcription without documented review).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/11218527?member=Luzica_1909"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://zenodo.org/records/11218527/files/page.zip"
+      }
+     ],
+     "licences": [
+      "SSPT1 (Katu\u0161\u010d\u00e1k et al., 2024): record metadata says CC BY 4.0, its description also says CC BY-NC-SA. The 1909 periodical is public domain."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 308,
+    "captured_strata": 307,
     "captured_pages": 9194,
     "frozen_pages": 895,
     "extension_pages": 8304,
     "total_pages": 9199,
-    "local_ready": 100,
+    "local_ready": 99,
     "open_ready": 21,
-    "cloud_leads": 69,
-    "both_struggle": 92,
+    "cloud_leads": 70,
+    "both_struggle": 91,
     "awaiting_local": 0,
     "awaiting_cloud": 8
    }
@@ -188043,18 +188118,20 @@
      "showcase_mini_archives": "W52.bench-expand-showcase deferred behind W50.v2-release",
      "withdrawn_strata": [
       "N70",
-      "N126"
+      "N126",
+      "L96",
+      "N170"
      ]
     }
    },
    "totals": {
-    "live_strata": 305,
+    "live_strata": 304,
     "base_strata": 15,
-    "ext_strata": 290,
-    "gemini_scored": 201,
+    "ext_strata": 289,
+    "gemini_scored": 205,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 272
+    "local_any_scored": 271
    },
    "tier1": {
     "summary": {
@@ -189517,12 +189594,12 @@
           "stratum": "L110",
           "origin": "ext",
           "pages": 15,
-          "gemini_nes": null,
+          "gemini_nes": 0.5168,
           "codex_sol_nes": null,
           "claude_nes": null,
           "local_readers": 2,
-          "best_cloud_nes": null,
-          "best_cloud_reader": null,
+          "best_cloud_nes": 0.5168,
+          "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
           "best_local_nes": 0.1564,
           "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
           "verdict": "both_struggle"
@@ -189546,12 +189623,12 @@
           "stratum": "L112",
           "origin": "ext",
           "pages": 22,
-          "gemini_nes": null,
+          "gemini_nes": 0.6557,
           "codex_sol_nes": null,
           "claude_nes": null,
           "local_readers": 2,
-          "best_cloud_nes": null,
-          "best_cloud_reader": null,
+          "best_cloud_nes": 0.6557,
+          "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
           "best_local_nes": 0.2366,
           "best_local_reader": "Apple Vision",
           "verdict": "both_struggle"
@@ -189575,15 +189652,15 @@
           "stratum": "L114",
           "origin": "ext",
           "pages": 20,
-          "gemini_nes": null,
+          "gemini_nes": 0.8942,
           "codex_sol_nes": null,
           "claude_nes": null,
           "local_readers": 2,
-          "best_cloud_nes": null,
-          "best_cloud_reader": null,
+          "best_cloud_nes": 0.8942,
+          "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
           "best_local_nes": 0.6248,
           "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-          "verdict": "both_struggle"
+          "verdict": "cloud_leads"
          }
         ],
         "lead": "",
@@ -189621,10 +189698,10 @@
       ],
       "strata_count": 11,
       "pages_total": 278,
-      "gemini_scored": 7,
+      "gemini_scored": 10,
       "codex_sol_scored": 1,
       "claude_scored": 0,
-      "cloud_scored": 7,
+      "cloud_scored": 10,
       "local_scored": 11,
       "best_gemini_nes": 0.9743,
       "best_cloud_nes": 0.9777,
@@ -191057,7 +191134,7 @@
           "gemini_nes": 0.9888,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 4,
+          "local_readers": 5,
           "best_cloud_nes": 0.9943,
           "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
           "best_local_nes": 0.8891,
@@ -192003,6 +192080,11 @@
         "notes": "Cross-ref Vietnamese Ch\u1eef N\u00f4m (0.610)."
        },
        {
+        "known_source": {
+         "date": "2026-12-23",
+         "url": "https://github.com/hcts-hra/ecpo-data",
+         "evidence": "Heidelberg ECPO's Jing bao, April 1920, 1930 and 1939: page scans with blind double-keyed human text, CC BY 4.0. Ten April 1939 pages are already staged on the Mac in W52.bench-index-gap-fill/jingbao-stage, with their builder in draft-builders/ecpo_jingbao_microfilm.py. The Index draw was dropped only because 21 passages also occur in CHURRO-DS; the overlap rule allows the draw from the original deposit when that is recorded and CHURRO-trained models are excluded. Rerun every pre-freeze check: a review found trimmed line-edge spaces on three pages and an older layout file used for issue 3798."
+        },
         "slot_id": "zh-type-republican-news",
         "title": "Republican-era (1912\u20131949) dense multi-column vertical Traditional newspaper",
         "modality": "type",
@@ -192232,6 +192314,11 @@
         "notes": "Distinct print tradition from Meiji movable type."
        },
        {
+        "known_source": {
+         "date": "2026-12-23",
+         "url": "https://doi.org/10.5281/zenodo.25528414",
+         "evidence": "Tohoku University postwar student-movement papers: 1,105 images with line transcriptions and a print/handwriting flag, CC0. Before drawing, check whether the vendors' transcription began from OCR, and choose pages with one unambiguous reading order, because the publisher supplies none. images.zip is 18.8 GB."
+        },
         "slot_id": "ja-type-20c-mimeo-horiz",
         "title": "Mid-20c Japanese mimeograph (gariban) / postwar horizontal degraded print",
         "modality": "type",
@@ -192288,6 +192375,11 @@
         "notes": "Modernizing Japanese handwriting distinct from Edo kuzushiji."
        },
        {
+        "known_source": {
+         "date": "2026-12-23",
+         "url": "https://doi.org/10.5281/zenodo.25528414",
+         "evidence": "Handwritten pages in the same Tohoku University deposit as ja-type-20c-mimeo-horiz; download it once for both slots. The number of mainly handwritten pages has not been counted, and the same transcription and reading-order checks apply."
+        },
         "slot_id": "ja-hw-showa-pen",
         "title": "Sh\u014dwa / postwar (1925\u20131975) modern pen cursive (vertical & horizontal)",
         "modality": "handwriting",
@@ -192351,7 +192443,7 @@
           "gemini_nes": 0.9156,
           "codex_sol_nes": 0.8728,
           "claude_nes": 0.8124,
-          "local_readers": 7,
+          "local_readers": 8,
           "best_cloud_nes": 0.9339,
           "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
           "best_local_nes": 0.6826,
@@ -192941,6 +193033,11 @@
         "notes": "Bridges modern archival Hindi."
        },
        {
+        "known_source": {
+         "date": "2026-12-23",
+         "url": "https://github.com/ayushbits/pe-ocr-sanskrit",
+         "evidence": "Maheshwari et al. 2022: 512 scanned book pages, 496 with page text that Sanskrit experts corrected from OCR, verified and proofread. The files cover Brahmasutra Bhashyam, Grahalaghava and Goladhyaya. Before drawing, confirm the edition dates, that the pages carry commentary, and the terms (the repository states no licence). CHURRO-DS uses this set (its id is postocr), so record the overlap and exclude CHURRO-trained models."
+        },
         "slot_id": "sa-hi-type-sanskrit-commentary",
         "title": "19c\u2013early 20c Sanskrit scholarly printed edition with commentary/apparatus",
         "modality": "type",
@@ -196518,10 +196615,10 @@
       "covered_via": "tier1",
       "strata_count": 11,
       "pages_total": 278,
-      "gemini_scored": 7,
+      "gemini_scored": 10,
       "codex_sol_scored": 1,
       "claude_scored": 0,
-      "cloud_scored": 7,
+      "cloud_scored": 10,
       "local_scored": 11,
       "best_cloud_nes": 0.9777,
       "best_local_nes": 0.9773
@@ -198550,8 +198647,8 @@
      "North America",
      "Oceania"
     ],
-    "strata_count": 56,
-    "unique_languages": 45,
+    "strata_count": 55,
+    "unique_languages": 44,
     "unique_language_names": [
      "Assamese",
      "Balinese",
@@ -198595,7 +198692,6 @@
      "Victorian Aboriginal languages",
      "Wendat (Huron)",
      "Wiradjuri",
-     "Woleaian",
      "Wolof (Ajami)",
      "Yucatec Maya"
     ],
@@ -198610,7 +198706,7 @@
      "South Asia",
      "Southeast Asia"
     ],
-    "distinct_countries": 30,
+    "distinct_countries": 29,
     "country_names": [
      "Australia",
      "Brazil",
@@ -198620,7 +198716,6 @@
      "Colombia",
      "Cook Islands",
      "Cura\u00e7ao",
-     "Federated States of Micronesia",
      "France",
      "French Guiana",
      "French Polynesia",
@@ -199362,24 +199457,6 @@
       "verdict": "both_struggle"
      },
      {
-      "stratum": "L96",
-      "language": "Woleaian",
-      "script": "Latn",
-      "region": "Oceania",
-      "country": "Federated States of Micronesia",
-      "origin": "ext",
-      "pages": 20,
-      "gemini_nes": 0.9706,
-      "codex_sol_nes": null,
-      "claude_nes": null,
-      "local_readers": 2,
-      "best_cloud_nes": 0.9706,
-      "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-      "best_local_nes": 0.9631,
-      "best_local_reader": "Apple Vision",
-      "verdict": "local_ready"
-     },
-     {
       "stratum": "L99",
       "language": "Cook Islands M\u0101ori (Rarotongan)",
       "script": "Latn",
@@ -199423,12 +199500,12 @@
       "country": "French Polynesia",
       "origin": "ext",
       "pages": 17,
-      "gemini_nes": null,
+      "gemini_nes": 0.9805,
       "codex_sol_nes": null,
       "claude_nes": null,
       "local_readers": 2,
-      "best_cloud_nes": null,
-      "best_cloud_reader": null,
+      "best_cloud_nes": 0.9805,
+      "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
       "best_local_nes": 0.9732,
       "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "verdict": "local_ready"
@@ -199567,12 +199644,12 @@
       "country": "United States",
       "origin": "ext",
       "pages": 34,
-      "gemini_nes": null,
+      "gemini_nes": 0.5949,
       "codex_sol_nes": null,
       "claude_nes": null,
       "local_readers": 2,
-      "best_cloud_nes": null,
-      "best_cloud_reader": null,
+      "best_cloud_nes": 0.5949,
+      "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
       "best_local_nes": 0.4457,
       "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
       "verdict": "both_struggle"
@@ -199671,7 +199748,7 @@
     "by_region": [
      {
       "region": "Oceania",
-      "strata_count": 19,
+      "strata_count": 18,
       "languages": [
        "Cook Islands M\u0101ori (Rarotongan)",
        "Dharug",
@@ -199685,13 +199762,11 @@
        "South Australian Aboriginal languages",
        "Tahitian",
        "Victorian Aboriginal languages",
-       "Wiradjuri",
-       "Woleaian"
+       "Wiradjuri"
       ],
       "countries": [
        "Australia",
        "Cook Islands",
-       "Federated States of Micronesia",
        "French Polynesia",
        "New Caledonia",
        "New Zealand",
@@ -199874,7 +199949,7 @@
      {
       "script": "Latn",
       "outside_t1_t2": false,
-      "strata_count": 44,
+      "strata_count": 43,
       "languages": [
        "Breton",
        "Catalan",
@@ -199912,7 +199987,6 @@
        "Victorian Aboriginal languages",
        "Wendat (Huron)",
        "Wiradjuri",
-       "Woleaian",
        "Yucatec Maya"
       ],
       "regions": [
@@ -201594,15 +201668,6 @@
      "region": "Oceania",
      "country": "United States (Hawaii)"
     },
-    "L96": {
-     "tier": "3",
-     "subgroup": "global_breadth",
-     "language_id": "woleaian",
-     "language_name": "Woleaian",
-     "script": "Latn",
-     "region": "Oceania",
-     "country": "Federated States of Micronesia"
-    },
     "L99": {
      "tier": "3",
      "subgroup": "global_breadth",
@@ -202168,15 +202233,6 @@
      "region": "Southeast Asia",
      "country": "Philippines"
     },
-    "N170": {
-     "tier": "3",
-     "subgroup": "global_breadth",
-     "language_id": "hil",
-     "language_name": "Hiligaynon",
-     "script": "Latn",
-     "region": "Southeast Asia",
-     "country": "Philippines"
-    },
     "N171": {
      "tier": "1.a",
      "language_id": "ar",
@@ -202191,6 +202247,16 @@
      "script": "Latn",
      "region": "Europe",
      "country": "Slovakia"
+    },
+    "N169": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "hsb",
+     "language_name": "Upper Sorbian",
+     "script": "Latn",
+     "region": "Europe",
+     "country": "Germany",
+     "modality": "type"
     }
    }
   }
