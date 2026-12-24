@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 312,
-    "tier1_strata": 249,
-    "clusters_total": 1134,
-    "pages_total": 8748,
+    "strata_total": 313,
+    "tier1_strata": 250,
+    "clusters_total": 1135,
+    "pages_total": 8784,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -35,6 +35,7 @@
       "K'iche' and Spanish|Latn",
       "Kaytetye / English|Latn",
       "Lycian|Lyci",
+      "Malay|Latn",
       "Marquesan|Latn",
       "Menominee and English|Latn",
       "Mixtec and Spanish|Latn",
@@ -70,18 +71,18 @@
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 120,
       "excluded_atlas_only": 239,
-      "unmapped_pending_audit": 105
+      "unmapped_pending_audit": 106
     },
     "by_eligibility_clusters": {
       "eligible": 778,
       "excluded": 239,
-      "pending": 117
+      "pending": 118
     },
     "by_convention_flags_status": {
-      "pending_audit": 1134
+      "pending_audit": 1135
     },
     "by_difficulty_rating": {
-      "pending": 1134
+      "pending": 1135
     }
   },
   "strata": {
@@ -2725,6 +2726,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N187:omilab-hazefirah-gt"
+      ]
+    },
+    "N189": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 36,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N189:id-wikisource-pantoen-1897"
       ]
     },
     "N20": {
@@ -27261,6 +27271,38 @@
         "heb_Hebr"
       ],
       "fineweb2_below_100m": false
+    },
+    "N189:id-wikisource-pantoen-1897": {
+      "source_cluster_id": "N189:id-wikisource-pantoen-1897",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Malay|Latn."
+      },
+      "stratum": "N189",
+      "gt_tier": "Tier 1",
+      "page_count": 36,
+      "script_family": "Latn",
+      "lang_script_family": "malay_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Malay|Latn"
+      ]
     },
     "N20:nicholas-tamil-vocabulary": {
       "source_cluster_id": "N20:nicholas-tamil-vocabulary",
