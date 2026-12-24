@@ -58,6 +58,20 @@ class CompareTests(unittest.TestCase):
             covered = {n for s in PC.starts(length) for n in range(s, s + PC.TILE)}
             self.assertTrue(covered >= set(range(length)), length)
 
+    def test_a_dark_tab_over_faintly_shaded_paper_is_not(self):
+        def shaded(tab: bool) -> bytes:
+            with Image.open(io.BytesIO(page(1))) as image:
+                image = image.convert("L")
+                image.paste(Image.linear_gradient("L").resize((1500, 500)).point(lambda v: 200 + v // 25), (0, 1000))
+                if tab:
+                    ImageDraw.Draw(image).rectangle((600, 1300, 900, 1500), fill=60)
+                out = io.BytesIO()
+                image.save(out, "JPEG", quality=95)
+                return out.getvalue()
+        self.assertTrue(same(shaded(False), shaded(False)))
+        self.assertFalse(same(shaded(False), shaded(True)))
+        self.assertFalse(same(shaded(True), shaded(False)))
+
     def test_a_straightened_copy_with_filled_corners_is_the_same_page(self):
         with Image.open(io.BytesIO(page(1))) as image:
             out = io.BytesIO()
@@ -88,7 +102,7 @@ class CompareTests(unittest.TestCase):
 
 class DecideTests(unittest.TestCase):
     def setUp(self):
-        self.shown = {}
+        self.shown, self.copy_shown = {}, {}
         self.pixels = {"a": [2000, 1500], "b": [4000, 3000], "c": [2000, 1500], "d": [2000, 1500], "x": [9000, 9000]}
         entries = [{"documentUUID": u, "sourceTree": "t", "manifestPath": f"{u}.jpg", "bytes": 10 + i,
                     "derivedRelativePath": f"{u}.pdf", "newMaterial": True, "tags": ["Kept"] + (["Only A"] if u == "a" else [])}
@@ -102,7 +116,7 @@ class DecideTests(unittest.TestCase):
     def decide(self, *matches):
         pairs = [(self.pages[c], self.pages[o]) for c, o, _ in matches]
         rows = {(f"sha-{c}", f"sha-{o}"): {"part": .9 if same else .5, "turn": 0, "detail": 9,
-                                                "originalShown": self.shown.get(c, 1), "copyShown": 1}
+                                                "originalShown": self.shown.get(c, 1), "copyShown": self.copy_shown.get(c, 1)}
                 for c, o, same in matches}
         return PC.decide(self.manifest, pairs, rows, size=self.size)
 
@@ -149,6 +163,18 @@ class DecideTests(unittest.TestCase):
                 raise ValueError("damaged")
         row = PC.measure(self.pages["a"], self.pages["b"], Broken())
         self.assertIn("damaged", PC.verdict(row))
+
+    def test_a_disk_error_stops_the_run_and_is_not_remembered(self):
+        class Gone:
+            def image(self, sha):
+                raise OSError("device not configured")
+        with self.assertRaises(OSError):
+            PC.measure(self.pages["a"], self.pages["b"], Gone())
+
+    def test_what_two_copies_each_leave_out_is_added_up(self):
+        self.shown = {"b": .98}
+        self.copy_shown = {"c": .98}
+        self.assertEqual(self.decide(("b", "a", True), ("c", "a", True))["skipped"], [])
 
     def test_pairs_come_from_the_linked_strips(self):
         first, second = Strip("one", [self.pages["a"]]), Strip("two", [self.pages["b"]])

@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+import fcntl
 import io
 import json
 import os
@@ -46,10 +47,11 @@ REACH = 20               # pixels a part may sit from where the page's alignment
 FEATURES = 3000
 AGREE_MIN = 15           # details that must sit in the same arrangement in both pictures
 TILE_DETAIL = 6.0        # grey-level spread below which a part is blank paper
+CONTRAST_MIN = 0.25      # a part this much fainter in one picture than in the other is not the same part
 FILL_MAX = 0.20          # filled corners are never more of the picture than this
-MEASURE = [EDGE, TILE, REACH, FEATURES, AGREE_MIN, TILE_DETAIL, FILL_MAX]   # a measurement made any other way is made again
+MEASURE = [EDGE, TILE, REACH, FEATURES, AGREE_MIN, TILE_DETAIL, CONTRAST_MIN, FILL_MAX]   # a measurement made any other way is made again
 TILE_MIN = 0.70          # correlation of every part that holds any detail, so a slip or a note over the page fails
-COVER_MIN = 0.94         # share of each picture the image that is used must show
+COVER_MIN = 0.97         # share of each picture the image that is used must show
 cv2.setNumThreads(1)     # the pages themselves run in parallel
 
 
@@ -125,10 +127,16 @@ def compare(raw_a: bytes, raw_b: bytes) -> dict:
         for x in starts(width):
             here = np.s_[y:y + TILE, x:x + TILE]
             seen, p, q = inside[here].astype(bool), first[here], second[here]
-            if seen.mean() < 0.3 or max(p[seen].std(), q[seen].std()) < TILE_DETAIL:
+            if seen.mean() < 0.3:
+                continue
+            fainter, stronger = sorted((float(p[seen].std()), float(q[seen].std())))
+            if stronger < TILE_DETAIL:
+                continue
+            if fainter < CONTRAST_MIN * stronger:
+                parts.append(0.0)
                 continue
             found = cv2.matchTemplate(room[y:y + TILE + 2 * REACH, x:x + TILE + 2 * REACH], p, cv2.TM_CCOEFF_NORMED,
-                                      mask=seen.astype(np.float32)) if p[seen].std() >= 1 else np.zeros(1)
+                                      mask=seen.astype(np.float32))
             parts.append(min(1.0, float(np.where(np.isfinite(found), found, -1).max())))
     return {"agree": agree, "part": round(min(parts, default=-1.0), 4), "detail": len(parts),
             "turn": round(float(np.degrees(np.arctan2(onto[1, 0], onto[0, 0]))) / 90) % 4 * 90,
@@ -177,10 +185,16 @@ def pairs_of(targets) -> list[tuple]:
 
 def measure(copy, original, reader: Reader) -> dict:
     row = {"copySHA": copy.sha, "originalSHA": original.sha, "measure": MEASURE}
+    if copy.sha == original.sha:
+        return {**row, "part": 1.0, "turn": 0, "detail": 1, "originalShown": 1.0, "copyShown": 1.0}
     try:
-        if copy.sha == original.sha:
-            return {**row, "part": 1.0, "turn": 0, "detail": 1, "originalShown": 1.0, "copyShown": 1.0}
-        return {**row, **compare(reader.image(original.sha), reader.image(copy.sha))}
+        pictures = [reader.image(original.sha), reader.image(copy.sha)]
+    except OSError:   # the disk, not the picture: stop, and a rerun measures the pair again
+        raise
+    except Exception as error:
+        return {**row, "reason": f"{type(error).__name__}: {error}"[:200]}
+    try:
+        return {**row, **compare(*pictures)}
     except Exception as error:   # an unreadable picture is not a match: both files are converted
         return {**row, "reason": f"{type(error).__name__}: {error}"[:200]}
 
@@ -234,7 +248,7 @@ def decide(manifest: dict, pairs: list[tuple], rows: dict, size=image_size) -> d
         shown = {uuid: row["copyShown"] for uuid, row in matches} | {original: 1.0}
         if larger["documentUUID"] != original:
             through = measured[larger["documentUUID"]]["originalShown"]
-            shown = {uuid: through if uuid == original else min(through, part) for uuid, part in shown.items()}
+            shown = {uuid: through if uuid == original else through + part - 1 for uuid, part in shown.items()}
             shown[larger["documentUUID"]] = 1.0
         if min(shown.values()) < COVER_MIN:
             for uuid, row in matches:
@@ -266,6 +280,8 @@ def run(state: Path, stage2: Path, kit: Path, stage3: Path, *, limit: int | None
     link_twins(targets, reader.text)
     pairs = pairs_of(targets)
     path = stage3 / "copied-pages.jsonl"
+    lock = (stage3 / "copied-pages.lock").open("w")
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)   # a second run stops here; released when this one exits
     rows = read_rows(path)
     todo = list({(c.sha, o.sha): (c, o) for c, o in pairs if (c.sha, o.sha) not in rows}.values())
     todo.sort(key=lambda p: reader.members.get(p[0].sha, ("", 0, 0))[:2])   # disk order
