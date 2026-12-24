@@ -3432,9 +3432,8 @@
             "tries": [
               {
                 "date": "2026-12-24",
-                "item": "W52.bench-expand-depth",
-                "result": "no_source",
-                "note": "Searched Hugging Face, GitHub, and Zenodo for 9c-12c non-scriptural Erkat'agir (uncial) Armenian MS datasets with open transcriptions. Found nomikos-project/armenian-manuscript-htr (already used in N61) and calfa-co/datalab-dulaurier (19c Orientalist cursive/Dulaurier hand, not Erkat'agir). Nothing qualified."
+                "reason": "Searched Hugging Face, GitHub, and Zenodo for 9c-12c non-scriptural Erkat'agir (uncial) Armenian MS datasets with open transcriptions. Found nomikos-project/armenian-manuscript-htr (already used in N61) and calfa-co/datalab-dulaurier (19c Orientalist cursive/Dulaurier hand, not Erkat'agir). Nothing qualified.",
+                "reopen": "At least 10 pages of one non-scriptural 9c-12c Erkat'agir manuscript with scans and human transcription."
               }
             ]
           },
@@ -3581,7 +3580,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "HMML / British Library EAP / Syriaca.org",
-            "notes": "Everyday Syriac-script archival and Arabic-in-Syriac (Garshuni) correspondence."
+            "notes": "Everyday Syriac-script archival and Arabic-in-Syriac (Garshuni) correspondence.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "No >=10-page scan+human-transcription set found: HF/Zenodo/GitHub searches show no Garshuni or archival Syriac handwriting GT (NOMIKOS Alqosh 65 is 7 literary pages); Wagner (ed.), Handbook and Reader of Ottoman Arabic (OBP, CC BY 4.0, zenodo 19824934) checked: Syriac-script text of one Garshuni bishop's letter (1882) and two short British Library extracts, no manuscript images. Ebied & Al-Jeloo, Shamir letters to Sachau (JAAS 24, 2010, 1-45) not obtained (jaas.org down, academia.edu 403); images unverified.",
+                "reopen": "At least 10 pages of 17c-19c Syriac-script letters or documents with scans and human transcription: e.g. the JAAS 24 Shamir-Sachau article if it reproduces the letters (or their Berlin originals are digitized), or imaged Deir al-Zaferan Garshuni letters with a printed Syriac-script edition."
+              }
+            ]
           }
         ],
         "headroom_note": "N70 (Syriac Gospels) was withdrawn in G1 for Check-1 consistency, and N126 (Syriac New Testament lectionary) on 2026-12-23 under the same rule; Syriac is currently 0 strata!"
