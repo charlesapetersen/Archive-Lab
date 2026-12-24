@@ -26010,3 +26010,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-lang-script-expand-20261224-mc74-qari-n102 -->
 - 2026-12-24 · W52.bench-lang-script-expand (standing slice) · §Benchmark: requeued `n151-n154-n159-n161-qari-r200-20261224b` (`107845`, `p3 r200`, T4 high-mem, 59p) without `N153` (pilot cap on `a6426c`); noted `840963` (`n45-qari`) exited `rc=1` for next-slice diagnosis.
   <!-- /W52.bench-lang-script-expand-20261224-n151-qari-requeue -->
+- 2026-12-24 · W52.bench-lang-script-expand (standing slice) · §Benchmark: found that upkeep's first-read `autoqueue` had queued nothing (macOS refuses the background hook the `Archive Test` volume); ran it from the session and queued `mc126`–`mc128` (`PaddleOCR-VL-1.6`, 480 pages, 23 strata, $0 API). Unscored. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-w52-bench-lang-script-expand-autoqueue-permission.md).
+  <!-- /W52.bench-lang-script-expand-20261224-autoqueue-permission -->
