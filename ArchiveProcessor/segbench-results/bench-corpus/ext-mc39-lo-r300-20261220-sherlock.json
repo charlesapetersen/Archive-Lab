@@ -1,0 +1,153 @@
+{
+  "report": "bench-corpus/ext-mc39-lo-r300-20261220-sherlock.md",
+  "pack_name": "mc39-lo-r300-20261220",
+  "candidate": "lightonocr3-4b",
+  "model": "lightonai/LightOnOCR-3-4B",
+  "revision": "b71010f095dc3735de7ee6b9969bff8f8f50b39a",
+  "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0+cu129",
+    "docling-core": null
+  },
+  "runtime": "Sherlock L40S, vLLM 0.31.0+cu129, torch 2.13.0+cu129, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "input_manifest_sha256": "c2597ee4202db737d166c7e89c40794912c7672b4c9d7f243f4b16ce1f25c03c",
+  "timing": {
+    "pages": 126,
+    "load_seconds": 50.5,
+    "wall_seconds": 238.9,
+    "counts": {
+      "ok": 120,
+      "cap": 6,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "L62",
+      "reader": "LightOnOCR-3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 22,
+      "with_text": 22,
+      "nes": 0.9748268469344069,
+      "word_f1": 0.9888324020846168,
+      "chars_read": 22509,
+      "truth_chars": 22822,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9640050152726584,
+        0.9827235402347331
+      ],
+      "word_f1_ci95": [
+        0.9863019880472383,
+        0.9911124908753615
+      ],
+      "median_nes": 0.9810260014054814,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9748268469344069,
+      "non_cap_word_f1": 0.9888324020846168,
+      "wall_seconds": 23.45,
+      "report": "bench-corpus/ext-mc39-lo-r300-20261220-sherlock.md"
+    },
+    {
+      "stratum": "L64",
+      "reader": "LightOnOCR-3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.7261716403594379,
+      "word_f1": 0.5603232754191064,
+      "chars_read": 120908,
+      "truth_chars": 37148,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.6414481672693787,
+        0.7977356336968294
+      ],
+      "word_f1_ci95": [
+        0.4887214823580413,
+        0.6226999968816518
+      ],
+      "median_nes": 0.8231098430813124,
+      "cap_pages": 4,
+      "error_pages": 0,
+      "non_cap_nes": 0.8029258573345094,
+      "non_cap_word_f1": 0.6195258688242002,
+      "wall_seconds": 133.68,
+      "report": "bench-corpus/ext-mc39-lo-r300-20261220-sherlock.md"
+    },
+    {
+      "stratum": "N96",
+      "reader": "LightOnOCR-3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 24,
+      "with_text": 5,
+      "nes": 0.00637659976603179,
+      "word_f1": 6.598046978094483e-05,
+      "chars_read": 5961,
+      "truth_chars": 5752,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.0013751375137513733,
+        0.013092031295426442
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.00019794140934283454
+      ],
+      "median_nes": 0.0,
+      "cap_pages": 2,
+      "error_pages": 0,
+      "non_cap_nes": 0.005210267191766008,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 45.51,
+      "report": "bench-corpus/ext-mc39-lo-r300-20261220-sherlock.md"
+    },
+    {
+      "stratum": "N98",
+      "reader": "LightOnOCR-3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.9893719938709952,
+      "word_f1": 0.964641276974778,
+      "chars_read": 24628,
+      "truth_chars": 24529,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9858515460150714,
+        0.9925024033078438
+      ],
+      "word_f1_ci95": [
+        0.956026099435566,
+        0.9728556552203866
+      ],
+      "median_nes": 0.9929873772791024,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9893719938709952,
+      "non_cap_word_f1": 0.964641276974778,
+      "wall_seconds": 39.74,
+      "report": "bench-corpus/ext-mc39-lo-r300-20261220-sherlock.md"
+    }
+  ]
+}

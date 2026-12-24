@@ -1,0 +1,181 @@
+{
+  "report": "bench-corpus/ext-mc60-ov-r400-20261221-sherlock.md",
+  "pack_name": "mc60-ov-r400-20261221",
+  "candidate": "ovisocr3",
+  "model": "ATH-MaaS/OvisOCR3",
+  "revision": "5b252386ba615bd464a5a26597560eaba87dae5c",
+  "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0+cu129",
+    "docling-core": null
+  },
+  "runtime": "Sherlock L40S, vLLM 0.31.0+cu129, torch 2.13.0+cu129, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "e037cf0013a757e19eae6d4d701f3b90848449fbebe44d1f8fa7d8ca4a5af9a7"
+  },
+  "input_manifest_sha256": "e5053fc3c5c617f9d18a971b5d014afac35358ec00079325550d63da69a05497",
+  "timing": {
+    "pages": 194,
+    "load_seconds": 41.0,
+    "wall_seconds": 136.3,
+    "counts": {
+      "ok": 157,
+      "cap": 28,
+      "error": 9
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "L34",
+      "reader": "OvisOCR3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.23137331133620057,
+      "word_f1": 0.2656280249587666,
+      "chars_read": 127877,
+      "truth_chars": 33656,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.19713960475564518,
+        0.2633365960741666
+      ],
+      "word_f1_ci95": [
+        0.2148229064039743,
+        0.31574713618600336
+      ],
+      "median_nes": 0.2770199370409234,
+      "cap_pages": 9,
+      "error_pages": 0,
+      "non_cap_nes": 0.2855388287827466,
+      "non_cap_word_f1": 0.3371419884355658,
+      "wall_seconds": 39.0,
+      "report": "bench-corpus/ext-mc60-ov-r400-20261221-sherlock.md"
+    },
+    {
+      "stratum": "N56",
+      "reader": "OvisOCR3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 40,
+      "with_text": 31,
+      "nes": 0.2411867241960489,
+      "word_f1": 0.1706222111118769,
+      "chars_read": 7820,
+      "truth_chars": 26269,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.1537237564931207,
+        0.3356190738802438
+      ],
+      "word_f1_ci95": [
+        0.11131005117683797,
+        0.2358385076898967
+      ],
+      "median_nes": 0.10558252427184467,
+      "cap_pages": 19,
+      "error_pages": 9,
+      "non_cap_nes": 0.6371418579554732,
+      "non_cap_word_f1": 0.41828399183614406,
+      "wall_seconds": 61.68,
+      "report": "bench-corpus/ext-mc60-ov-r400-20261221-sherlock.md"
+    },
+    {
+      "stratum": "N91",
+      "reader": "OvisOCR3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 34,
+      "with_text": 34,
+      "nes": 0.9270119076425489,
+      "word_f1": 0.7178841336950654,
+      "chars_read": 49136,
+      "truth_chars": 49723,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9217729789309016,
+        0.932174983399437
+      ],
+      "word_f1_ci95": [
+        0.6995751156923946,
+        0.735704458861252
+      ],
+      "median_nes": 0.9272189349112426,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9270119076425489,
+      "non_cap_word_f1": 0.7178841336950654,
+      "wall_seconds": 19.58,
+      "report": "bench-corpus/ext-mc60-ov-r400-20261221-sherlock.md"
+    },
+    {
+      "stratum": "N92",
+      "reader": "OvisOCR3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.9667090870544885,
+      "word_f1": 0.9136342715100069,
+      "chars_read": 24636,
+      "truth_chars": 24260,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9635311387025851,
+        0.969856339601816
+      ],
+      "word_f1_ci95": [
+        0.9023650239839508,
+        0.9246470487058908
+      ],
+      "median_nes": 0.9681440443213296,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9667090870544885,
+      "non_cap_word_f1": 0.9136342715100069,
+      "wall_seconds": 7.63,
+      "report": "bench-corpus/ext-mc60-ov-r400-20261221-sherlock.md"
+    },
+    {
+      "stratum": "N98",
+      "reader": "OvisOCR3 (Sherlock L40S)",
+      "setting": "Whole page, greedy (8,192 tok cap)",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.9740366636764959,
+      "word_f1": 0.8854933110505595,
+      "chars_read": 24697,
+      "truth_chars": 24529,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9720012941594656,
+        0.9760861300766772
+      ],
+      "word_f1_ci95": [
+        0.8755308541575433,
+        0.8956633049250498
+      ],
+      "median_nes": 0.9743935309973046,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9740366636764959,
+      "non_cap_word_f1": 0.8854933110505595,
+      "wall_seconds": 11.21,
+      "report": "bench-corpus/ext-mc60-ov-r400-20261221-sherlock.md"
+    }
+  ]
+}

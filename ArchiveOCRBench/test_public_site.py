@@ -345,8 +345,10 @@ class PublicPageTests(unittest.TestCase):
                          (40, "isiXhosa newspaper column prompt, low effort"))
         self.assertEqual((imvo_vision["pages"], imvo_vision["with_text"]), (40, 40))
         self.assertEqual(imvo["best_cloud"]["nes"], round(100 * imvo_sol["nes"], 2))
-        self.assertEqual(imvo["best_local"]["reader"], "Apple Vision")
-        self.assertEqual(imvo["best_local"]["nes"], round(100 * imvo_vision["nes"], 2))
+        # OvisOCR3 now outscores Apple Vision on L17, so check the rule, not a name.
+        imvo_local = {(row["reader"], row["nes"]) for row in imvo["score_details"]["local"]}
+        self.assertIn(("Apple Vision", round(100 * imvo_vision["nes"], 2)), imvo_local)
+        self.assertEqual(imvo["best_local"]["nes"], max(nes for _, nes in imvo_local))
         hawaiian = next(row for row in world_era["items"] if row["id"] == "L14")
         self.assertEqual((hawaiian["pages"], hawaiian["region"], hawaiian["place"]),
                          (35, "oceania", "Honolulu, Hawaiʻi"))
