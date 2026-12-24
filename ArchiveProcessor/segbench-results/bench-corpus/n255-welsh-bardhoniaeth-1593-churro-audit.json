@@ -1,0 +1,111 @@
+{
+  "stratum": "N255",
+  "draw_sha256": "5d73deeaf39d14384afc013d54108233ff2dbb6ff3fb7c13f7777c0edd23b92d",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 865,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "dev-00000-of-00003",
+      "medieval-lat",
+      "medieval-lat/btv1b105437719_f167"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b105437719_f166"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b105437719_f164"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b105437719_f168"
+    ],
+    [
+      "train-00058-of-00101",
+      "medieval-lat",
+      "medieval-lat/btv1b105437719_f165"
+    ]
+  ],
+  "text_identifier_hits": 3,
+  "text_identifier_samples": [
+    [
+      "train-00067-of-00101",
+      "impact",
+      "impact/00538016"
+    ],
+    [
+      "train-00067-of-00101",
+      "impact",
+      "impact/00538051"
+    ],
+    [
+      "train-00092-of-00101",
+      "sloane",
+      "sloane/0012_EPF108491006v"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 253,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 7,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 53820,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "test-00000-of-00003.parquet",
+      128,
+      "p001",
+      "borderline",
+      6,
+      103,
+      0.3926
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      433,
+      "p002",
+      "borderline",
+      6,
+      87,
+      0.2669
+    ]
+  ],
+  "peak_rss_mb": 113.48,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "welsh_language_records": 0
+}

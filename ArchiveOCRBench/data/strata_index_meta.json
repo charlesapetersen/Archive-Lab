@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 387,
-    "tier1_strata": 294,
-    "clusters_total": 1381,
-    "pages_total": 10382,
+    "strata_total": 388,
+    "tier1_strata": 295,
+    "clusters_total": 1382,
+    "pages_total": 10405,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -95,7 +95,7 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 163,
+      "1_historical_print_complex_layout": 164,
       "2_degraded_microfilm": 9,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 175,
@@ -105,15 +105,15 @@
       "unmapped_pending_audit": 185
     },
     "by_eligibility_clusters": {
-      "eligible": 884,
+      "eligible": 885,
       "excluded": 300,
       "pending": 197
     },
     "by_convention_flags_status": {
-      "pending_audit": 1381
+      "pending_audit": 1382
     },
     "by_difficulty_rating": {
-      "pending": 1381
+      "pending": 1382
     }
   },
   "strata": {
@@ -3642,6 +3642,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N254:jba-bowls-2013"
+      ]
+    },
+    "N255": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 23,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N255:eebo-tcp-midleton-1593"
       ]
     },
     "N256": {
@@ -36084,6 +36093,37 @@
       "unmapped_language_scripts": [
         "Jewish Babylonian Aramaic|Hebr"
       ]
+    },
+    "N255:eebo-tcp-midleton-1593": {
+      "source_cluster_id": "N255:eebo-tcp-midleton-1593",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1593 (Early Modern Welsh print))."
+      },
+      "stratum": "N255",
+      "gt_tier": "Tier 1",
+      "page_count": 23,
+      "script_family": "Latn",
+      "lang_script_family": "cym_Latn",
+      "fineweb2_pairs": [
+        "cym_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N256:kalam797": {
       "source_cluster_id": "N256:kalam797",
