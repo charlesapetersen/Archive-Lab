@@ -260,6 +260,7 @@
     "n230_ko_tongnip_sinmun.py": "7e8e07dd638e0b55fc17e12b49892fae28b7f4df6c1cb864fabad0f3c36c3182",
     "n232_ka_typikon_nuskhuri.py": "c9cfed8d9837c02a4ebbd490a6244072fd8cf3f7a97d1e68cb6adf7c94c5e7b4",
     "n233_sv_folke_cursive.py": "34cf01461b302fb923b8f8dc063c9cd7e80c800ab8d357cbc54cf768735a7db4",
+    "n234_mamluk_chancery_documents.py": "065f2bb9ca90c35e6ffee42e87e2be9296747cd42c81d0076c19a48e4140090a",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
@@ -2902,6 +2903,14 @@
       "publisher": "Institutet för språk och folkminnen (Isof) — Folke digital archive",
       "review_evidence": "Named human volunteer transcriptions (`transcribedby`) reviewed and quality-assured by Isof before publication (`transcriptionstatus=published`, `approvedate` recorded; per https://www.isof.se/arkiv-och-insamling/digitala-arkivtjanster/folke/skriva-av-uppteckningar). All 20 pages visually verified as pure everyday cursive handwriting (no typewritten pages, no printed form headers, no `###`/`***` markers). CC-BY 4.0 (Isof open data policy). Tier 1.",
       "sha256": "9560af48f240a62a0d544c981d06eab3db84bed96acd8b8751cd333f22220dce",
+      "url_field": "reference_url"
+    },
+    "N234": {
+      "gt_origin": "external-human-verified",
+      "host": "www.apd.gwi.uni-muenchen.de",
+      "publisher": "The Arabic Papyrology Database (APD, LMU München, www.naher-osten.lmu.de/apd; published scholarly editions by Diem, Thung, and al-ʿAsalī [P.Haram II]) + ONB Vienna IIIF v3 & Internet Archive",
+      "review_evidence": "Thirteen single-side, visually verified Mamluk documentary Arabic paper leaves (1276–1470 CE, 1000_1500): 187 lines, 9,004 chars; 6 ONB Vienna (P.Vind.inv. A.Ch.*, IIIF v3 /full/max/0/default.jpg, full-color) Mamluk chancery decrees (marsūms of Ǧamāladdīn Yūsuf al-ʾAzkā with ʿalāma, tawqīʿ), petition, court protocol, and legal receipt (1276–1470 CE), strictly disjoint from N95; plus 7 single-sheet Haram al-Sharif Jerusalem court documents (P.Haram II, al-ʿAsalī Vol. 2, Amman 1985; Internet Archive item 2_20220514_20220514_1047, rendered at 300 DPI, 1382–1395 CE). Transcriptions from published scholarly editions in APD (papyrustext.jsp) in original-script Arabic Unicode (NFC-normalized, bidi stripped, Arabic-only td cells extracted, 0 lacunae *, 0 brackets/punctuation, 0 sigla ÷/ø/θ, 0 Latin, 0 non-Arabic chars; >=4 lines, >=100 chars). Contact-sheet visual inspection confirmed every recto/verso canvas and plate match. Byte-for-byte reproducible (stage-1 == stage-2). Full pinned CHURRO-DS cbeaba69 audit (n234-mamluk-chancery-churro-audit.json; 107 shards / 99,491 rows, 2,367 Arabic-language / 3,166 Arabic-script records, 30,420 held-out dev/test perceptual pairs, peak RSS 617.88 MB): 0 metadata hits, 0/330 passage hits, 0/99,491 exact image SHA-256 hits, 0/78 intra-draw matches (0 borderline), 0 manifest duplicates, 0/30,420 held-out perceptual matches (0 borderline). Exclude models trained on ONB or P.Haram II APD pairs.",
+      "sha256": "503b5e80929a72316b65537c195924e9eba21510d3b38bff4a0d628b61d93cf9",
       "url_field": "reference_url"
     },
     "N24": {

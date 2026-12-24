@@ -1834,8 +1834,10 @@
             "format_note": "chancery scroll/deed",
             "script": "Arab",
             "period": "1250–1517",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N234"
+            ],
+            "status_hint": "covered",
             "lead": "Sinai Arabic / Haram al-Sharif / Egyptian National Archives / Zenodo",
             "notes": "Canonical Aqlam al-Sitta chancery hands used in decrees, waqf deeds, and diplomatic correspondence.",
             "tries": [
@@ -10211,6 +10213,15 @@
       "tier": "1.b",
       "slot_id": "sv-hw-20c-cursive",
       "language_name": "Swedish"
+    },
+    "N234": {
+      "tier": "1.a",
+      "subgroup": "core",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "script": "Arab",
+      "slot_id": "ar-hw-mamluk-chancery-tawqi",
+      "modality": "handwriting"
     }
   },
   "updated_date": "2026-12-24",
