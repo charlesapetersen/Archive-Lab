@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 290,
+    "strata_total": 291,
     "tier1_strata": 236,
-    "clusters_total": 1052,
-    "pages_total": 8304,
+    "clusters_total": 1053,
+    "pages_total": 8335,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -46,6 +46,7 @@
       "Shipibo-Konibo|Latn",
       "Tahitian|Latn",
       "Turrubul / English|Latn",
+      "Upper Sorbian|Latn",
       "Woleaian / English|Latn",
       "Yanesha|Latn",
       "Yine|Latn"
@@ -57,19 +58,19 @@
       "4_historical_handwriting_cursive": 134,
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 119,
-      "excluded_atlas_only": 194,
+      "excluded_atlas_only": 195,
       "unmapped_pending_audit": 77
     },
     "by_eligibility_clusters": {
       "eligible": 771,
-      "excluded": 194,
+      "excluded": 195,
       "pending": 87
     },
     "by_convention_flags_status": {
-      "pending_audit": 1052
+      "pending_audit": 1053
     },
     "by_difficulty_rating": {
-      "pending": 1052
+      "pending": 1053
     }
   },
   "strata": {
@@ -2428,6 +2429,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N168:cebuano-ang-pulahan-1919"
+      ]
+    },
+    "N169": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 31,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N169:hsb-sspt1-luzica-1909"
       ]
     },
     "N170": {
@@ -24315,6 +24325,38 @@
         "ceb_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "N169:hsb-sspt1-luzica-1909": {
+      "source_cluster_id": "N169:hsb-sspt1-luzica-1909",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N169",
+      "gt_tier": "Tier 2",
+      "page_count": 31,
+      "script_family": "Latn",
+      "lang_script_family": "upper-sorbian_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Upper Sorbian|Latn"
+      ]
     },
     "N170:hiligaynon-lessons-1971": {
       "source_cluster_id": "N170:hiligaynon-lessons-1971",
