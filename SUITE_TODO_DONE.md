@@ -26206,3 +26206,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-3-20261224-th-hw-ms -->
 - 2026-12-24 · W52.bench-expand-acquire-5 (standing slice) · §bench · No freeze for `th-hw-khom-thai` (Khom Thai, Tai Tham or Lanna manuscript, 1650–1900): no source with page scans matched to original-script human text; one try and two dead ends recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-5-th-hw-khom-thai.md).
   <!-- /W52.bench-expand-acquire-5-20261224-th-hw-khom-thai -->
+- 2026-12-24 · W52.bench-expand-acquire-2 (standing slice) · §bench · No freeze for `th-hw-20c-cursive` (20c modern Thai handwritten letters & administrative drafts, 1920–1975): no open-licensed downloadable page-aligned human transcription dataset found; one try and five dead ends recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-2-th-hw-20c-cursive.md)
+  <!-- /W52.bench-expand-acquire-2-20261224-th-hw-20c-cursive -->

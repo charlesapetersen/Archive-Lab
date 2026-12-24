@@ -5568,7 +5568,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "National Archives of Thailand / Thai digital collections",
-            "notes": "Modern pen-written Thai cursive distinct from calligraphic samut thai."
+            "notes": "Modern pen-written Thai cursive distinct from calligraphic samut thai.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Searched Zenodo, Hugging Face, GitHub, Kaggle, Mendeley Data, Figshare, Dataverse, OSF, Transkribus/READ-COOP Model Hub, Internet Archive, British Library EAP, National Archives of Thailand (archives.nat.go.th), Fine Arts Department (finearts.go.th), National Library of Thailand (d-library.nlt.go.th), Vajirayana, and Thai Wikisource (th.wikisource.org). No open-licensed, downloadable, page-aligned 1920-1975 modern pen-written Thai cursive letters or administrative drafts dataset found. Chamchong et al. (ICDAR 2019) collected Thai National Library manuscripts without public raw release (HF mirror already logged as HTTP 401 gated); Burapha-TH and KVIS Thai OCR (Mendeley 10.17632/8nr3pbdk5c.1) are isolated modern characters/digits/syllables; iapp/thai_handwriting_dataset (BEST2019 + Wang) is modern crowdsourced sentences; typhoon-ai/ThaiOCRBench is a modern general VLM benchmark; Transkribus has no public Thai HTR model indexed. On th.wikisource.org, 'จดหมายถึงพจน์ เภกะนันท์ (๑๙๗๐).pdf' (postmarked 2 June 1970) is a single ProofreadPage letter (too short for a 10+ page stratum), while other 'จดหมายเหตุ'/'สาส์นสมเด็จ'/'บันทึกพระยาทรงสุรเดชเมื่อวันปฏิวัติ' items are printed editions.",
+                "reopen": "An open-licensed set of >=10 scanned 1920-1975 modern pen-written Thai handwritten letters or administrative drafts with page-aligned human transcriptions: e.g., a multi-page handwritten ProofreadPage Index on th.wikisource.org, a public release from the National Archives of Thailand (archives.nat.go.th) or university archives (Chulalongkorn/Thammasat/Silpakorn) with paired diplomatic transcriptions, or a newly opened historical Thai HTR dataset on Hugging Face/Zenodo."
+              }
+            ]
           }
         ],
         "headroom_note": "Printed diplomatic record (N23 0.957) is saturated."
