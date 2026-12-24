@@ -1369,6 +1369,20 @@
             "notes": "Codex Suprasliensis (0.880; caveat retained)."
           },
           {
+            "slot_id": "ru-epig-birchbark",
+            "title": "11c Novgorod birchbark documents (incised)",
+            "modality": "handwriting",
+            "format_note": "birchbark letters & records",
+            "script": "Cyrs",
+            "period": "1025–1100",
+            "strata": [
+              "N184"
+            ],
+            "status_hint": "filled",
+            "lead": "gramoty.ru",
+            "notes": "Incised everyday writing; 20 documents."
+          },
+          {
             "slot_id": "ru-hw-19c-cursive",
             "title": "19c–early 20c Russian civil cursive letters",
             "modality": "handwriting",
@@ -8739,6 +8753,14 @@
       "language_id": "sv",
       "language_name": "Swedish",
       "slot_id": "sv-hw-19c-cursive"
+    },
+    "N184": {
+      "tier": "1.a",
+      "language_id": "ru",
+      "language_name": "Russian",
+      "slot_id": "ru-epig-birchbark",
+      "subgroup": "core",
+      "modality": "handwriting"
     }
   },
   "updated_date": "2026-12-24",
