@@ -221,13 +221,18 @@ The candidate's untouched book-level link accuracy remains unmeasured.
 
 ## Agreement between annotation pairs
 
-The Gemini 4 Neon and GPT-6.2 Sol pair agreed on all 12 sampled pages of one-column endnote book 1.
-All 40 links from that pair matched the frozen Claude reference on label, marker position and
-destination. Matches were one-to-one, with exact label and destination page, marker centres
-within 4.8 PDF points, and note anchors within 10 points across and 5 points along the page.
-Two pages had no links in either reference. GPT-6.2 Sol serves as the GPT reader in this
-comparison. The original training-reference pair used Astra. Coverage so far is 12 of 87
-sampled pages. The Claude reference supplies the accuracy scores above.
+The Gemini 4 Neon and GPT-6.2 Sol pair has reached consensus on 23 of 87 sampled pages. Matches were
+one-to-one, with exact label and destination page, marker centres within 4.8 PDF points, and note
+anchors within 10 points across and 5 points along the page. The original training-reference
+pair used GPT-6.2 Astra. The frozen Claude reference supplies the accuracy scores above.
+
+| Book | Sampled pages | Pages with consensus | Claude links on those pages | Links from Gemini and GPT | Matches |
+|---|---:|---:|---:|---:|---:|
+| One-column endnote book 1 | 12 | 12 | 40 | 40 | 40 |
+| One-column endnote book 2 | 12 | 11 | 32 | 32 | 32 |
+
+Two sampled pages in book 1 had no links in either reference. For one page in book 2, the readers
+returned different counts. That page has three links in the frozen Claude reference.
 
 ## Measurement card
 
