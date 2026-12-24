@@ -4866,15 +4866,6 @@ paired with level-4 multilingual Wikisource revisions. The draw adds the
 first Cebuano coverage and awaits scoring.
 [Source review and reconstruction](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-n168-cebuano.md).
 
-### N170 · Hiligaynon microfiche typescript (1971)
-
-Eleven pages (printed pp. 417–424, 427–429; 15,983 chars, JPEG) of 1971
-typewriter typescript reproduced on ERIC microfiche `ED239484` from
-Cecile L. Motus, *Hiligaynon Lessons* (University of Hawaii Press, 1971),
-paired with the 2019 UH Press Humanities Open Book EPUB (`CC BY-NC-SA 4.0`).
-The draw adds the first Hiligaynon coverage and awaits scoring.
-[CHURRO-DS audit](n170-hiligaynon-lessons-churro.json) · [Source review and reconstruction](../../../execution-plans/items/W52.bench-expand-slices/W52.bench-expand-strata-asia-mena-n170-hiligaynon.md).
-
 ### N167 · Assamese prose print
 
 Thirty full scans from a 1905 Assamese examination reader published at
@@ -4979,3 +4970,26 @@ Ten photographs of incised stelae from Gao, Saney, Essuk and Bentia (Mali), date
 
 Thirteen dense full-page JPEGs (2,523–2,680 × 3,520–3,576 px, 49,975 Unicode NFC chars) from Cairo issues 7 (7 Jan 1927, 10 pages) and 8 (14 Jan 1927, 3 pages), paired with Complete-status UT Libraries FromThePage transcriptions (`djcorrea/jaridatalbalagh`), each with 6–12 saved revisions across three distinct contributor accounts. Exclude Transkribus `Early 20th Century Arabic Periodicals v2.0` (same UT project lead; 80 training pages, inventory unpublished). Draw digest `dce2db297f570ed0a4b8d208d3929c60abf9b1e0e634684deaca53eaf20c440f`. [CHURRO-DS audit](n171-ar-al-balagh-churro.json): no metadata, passage, image-hash, intra-draw, manifest, or held-out perceptual matches. Held out (`publish_image=false`). Reader scores are pending.
 [Source and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-n171-ar-al-balagh.md)
+
+### `N170` and `L96` — University of Hawaiʻi Press ebooks: Hiligaynon and Woleaian *(WITHDRAWN 2026-12-23)*
+
+Withdrawn by the owner ("these don't meet our standards at all. Remove both for now."). `N170` was 11 pages of Cecile L.
+Motus, *Hiligaynon Lessons* (1971 typescript on ERIC microfiche `ED239484`). `L96` was 20 pages of Ho-min Sohn and
+Anthony F. Tawerilmang, *Woleaian-English Dictionary* (1976).
+
+The page images are scans of the original printings. The reference text of both is the publisher's 2019 open-access
+EPUB, which was itself converted from scans. The conversion left errors: `latut` for `labut` on Hiligaynon p. 425, and
+stray characters on Woleaian pp. 17, 20 and 23. Those pages were left out of the draws, but no named editor, proofreader
+or review of either EPUB is documented, so machine OCR in the remaining text cannot be ruled out. The other EPUBs of
+the same program (Bikol, Cebuano, Palauan) are not to be frozen for the same reason. What would qualify is a source that
+prints page photographs beside an edited transcription, or a documented human transcription of the original.
+
+Kept: the page images, texts and `source-pairs.jsonl` in `~/Models/archive-suite/bench-corpus/extension-v1/kept/N170/`
+and `kept/L96/` (copies under the same path on `/Volumes/Archive Test/`), the overlap audits
+`n170-hiligaynon-lessons-churro.json` and `l96-woleaian-dictionary-churro-audit.json`, the builders
+`n170_hiligaynon_lessons_1971.py` and `l96_woleaian_dictionary.py`, and the `L96` score rows already recorded in the
+`ext-*.json` files, now marked recall-diagnostic. `N170` had no recorded score. A queued Colab pack that still contains
+either one may finish; mark any such row the same way. Draw digests: `N170` `d0f6a224ffcc0f32249d825664fba8083745a34729f30800c52d761ac7fd77c9`, `L96` `3fc1842e6a379c58865cf186324ab762f09ec866a280a57371669eb03a13c633`.
+
+To reverse: the 31 manifest rows, the registry entries, the coverage entries and the `gt_review.json` records are in Git
+at `f7c0790ac`; restore them and remove both IDs from `policy.exclusions.withdrawn_strata` in `bench_coverage_plan.json`.

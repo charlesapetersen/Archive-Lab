@@ -18,17 +18,16 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 291,
-    "tier1_strata": 236,
-    "clusters_total": 1053,
-    "pages_total": 8335,
+    "strata_total": 289,
+    "tier1_strata": 234,
+    "clusters_total": 1051,
+    "pages_total": 8304,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
       "Dharug (Sydney language) with English|Latn",
       "Fulfulde|Arab",
       "Gamilaraay / Darkinyung / English|Latn",
-      "Hiligaynon|Latn",
       "Imperial Aramaic|Hebr",
       "K'iche' and Spanish|Latn",
       "Kaytetye / English|Latn",
@@ -47,7 +46,6 @@
       "Tahitian|Latn",
       "Turrubul / English|Latn",
       "Upper Sorbian|Latn",
-      "Woleaian / English|Latn",
       "Yanesha|Latn",
       "Yine|Latn"
     ],
@@ -59,18 +57,18 @@
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 119,
       "excluded_atlas_only": 195,
-      "unmapped_pending_audit": 77
+      "unmapped_pending_audit": 75
     },
     "by_eligibility_clusters": {
       "eligible": 771,
       "excluded": 195,
-      "pending": 87
+      "pending": 85
     },
     "by_convention_flags_status": {
-      "pending_audit": 1053
+      "pending_audit": 1051
     },
     "by_difficulty_rating": {
-      "pending": 1053
+      "pending": 1051
     }
   },
   "strata": {
@@ -1549,15 +1547,6 @@
         "L95:schnitzler-briefe-de-lateinschrift"
       ]
     },
-    "L96": {
-      "gt_tier": "Tier 1",
-      "gt_origin": "external-human-verified",
-      "pages": 20,
-      "cluster_count": 1,
-      "source_cluster_ids": [
-        "L96:woleaian-dictionary-1976"
-      ]
-    },
     "L97": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -2438,15 +2427,6 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N169:hsb-sspt1-luzica-1909"
-      ]
-    },
-    "N170": {
-      "gt_tier": "Tier 1",
-      "gt_origin": "external-human-verified",
-      "pages": 11,
-      "cluster_count": 1,
-      "source_cluster_ids": [
-        "N170:hiligaynon-lessons-1971"
       ]
     },
     "N171": {
@@ -14775,38 +14755,6 @@
       ],
       "fineweb2_below_100m": false
     },
-    "L96:woleaian-dictionary-1976": {
-      "source_cluster_id": "L96:woleaian-dictionary-1976",
-      "category": "unmapped_pending_audit",
-      "acquisition_medium": "unknown",
-      "degradation_rating": "pending",
-      "difficulty_rating": "pending",
-      "convention_flags": {
-        "include_running_heads": null,
-        "include_folios": null,
-        "include_marginalia": null,
-        "include_footnotes": null,
-        "join_line_wrap_hyphens": null,
-        "expand_abbreviations": null,
-        "include_deletions": null
-      },
-      "convention_flags_status": "pending_audit",
-      "exposure_status": "none_known",
-      "eligibility": {
-        "status": "pending",
-        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Woleaian / English|Latn."
-      },
-      "stratum": "L96",
-      "gt_tier": "Tier 1",
-      "page_count": 20,
-      "script_family": "Latn",
-      "lang_script_family": "woleaian-english_Latn",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Woleaian / English|Latn"
-      ]
-    },
     "L97:yane-clc6-pdf": {
       "source_cluster_id": "L97:yane-clc6-pdf",
       "category": "unmapped_pending_audit",
@@ -24356,38 +24304,6 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Upper Sorbian|Latn"
-      ]
-    },
-    "N170:hiligaynon-lessons-1971": {
-      "source_cluster_id": "N170:hiligaynon-lessons-1971",
-      "category": "unmapped_pending_audit",
-      "acquisition_medium": "microfilm",
-      "degradation_rating": "pending",
-      "difficulty_rating": "pending",
-      "convention_flags": {
-        "include_running_heads": null,
-        "include_folios": null,
-        "include_marginalia": null,
-        "include_footnotes": null,
-        "join_line_wrap_hyphens": null,
-        "expand_abbreviations": null,
-        "include_deletions": null
-      },
-      "convention_flags_status": "pending_audit",
-      "exposure_status": "none_known",
-      "eligibility": {
-        "status": "pending",
-        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Hiligaynon|Latn."
-      },
-      "stratum": "N170",
-      "gt_tier": "Tier 1",
-      "page_count": 11,
-      "script_family": "Latn",
-      "lang_script_family": "hiligaynon_Latn",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Hiligaynon|Latn"
       ]
     },
     "N171:ar-al-balagh-al-usbui-1927": {

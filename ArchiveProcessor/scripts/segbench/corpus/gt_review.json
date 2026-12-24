@@ -309,7 +309,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "addc82d43b7830ea3b8270da2c0b5340f268106f9cf6d4982807f540f1e2ece7",
+  "readme_sha256": "caba8d1876ca114145f6bf766c3dc4cd7c59a518491db0a08d9740277b460494",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -1495,14 +1495,6 @@
       "sha256": "facc9aa592d7c614043f18ad0987cabb1b749b1bf636eba84b704bec4e3b6591",
       "url_field": "reference_url"
     },
-    "L96": {
-      "gt_origin": "external-human-verified",
-      "host": "manifold.uhpress.hawaii.edu",
-      "publisher": "University of Hawaiʻi Press Humanities Open Book Program (Sohn & Tawerilmang 1976)",
-      "review_evidence": "Ho-min Sohn and Anthony F. Tawerilmang, Woleaian-English Dictionary (University Press of Hawaii, 1976; ISBN 0-8248-0415-5; 2019 UH Press NEH/Mellon Humanities Open Book EPUB, ISBN 9780824882266, CC BY-NC-SA 4.0). 20 clean Woleaian-led two-column dictionary pages (printed pp. 3–16, 18–19, 21–22, 24–25; 71,490 chars). Excluded pp. 17 (U+201A low-9 quote speck), 20 (U+00EF faifïl speck), and 23 (U+00ED speck) found during full-range Unicode screening of pp. 3–31. Deterministic EPUB <body> extraction split on exact 1976 <span class=\"pagebreak-rw\"> anchors; running headers and page numbers omitted; NBSP normalized; NFC plain text. Visual spot-checks on pp. 3, 10, 17, 20, 22, and 25 verified exact pagination offset (pdf_page = print_page + 22), two-column fidelity, subscripts, smallcaps POS labels, and preservation of original 1976 print typos (e.g. p. 10 [=Utlithian gap], p. 22 alcholic tuba tree). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 2,562 anchors, 46,800 held-out perceptual pairs, peak RSS 47.36 MB): 0 Woleaian records, 0 metadata hits, 0 text hits, 0 passage hits, 0 exact image SHA-256 hits, 0 intra-draw matches (48 borderline), 0 manifest duplicates, 0 held-out perceptual matches (57 borderline).",
-      "sha256": "3fc1842e6a379c58865cf186324ab762f09ec866a280a57371669eb03a13c633",
-      "url_field": "reference_url"
-    },
     "L97": {
       "gt_origin": "external-human-verified",
       "host": "github.com",
@@ -2113,14 +2105,6 @@
       "publisher": "SSPT1 ground truth, Katuščák et al. (Zenodo record 11218527, 2024)",
       "review_evidence": "Tier 2: human transcription in Transkribus, PAGE XML marked GT, no documented review and no peer-reviewed dataset paper. All 31 body pages of issues 1, 3, 4 and 6 of the 1909 Upper Sorbian monthly Łužica in the set (PDF pages 305-317, 319-323, 325-333 and 335-338), fixed non-text selection, deterministic extraction by n169_hsb_sspt1_luzica.py from MD5-pinned Zenodo files; no text amended. source-pairs.jsonl SHA-256 c2b4fc7b466132e96c8158ec9f7e0ff1be5a92107b9eece8b40b888b5f423b1a. Reopened 2026-12-23 after owner review: pages are in CHURRO-DS's slovensky subset, copied there from this deposit; CHURRO-3B, every CHURRO-DS-trained model and Transkribus model 78289 are excluded.",
       "sha256": "5afb0bebff2bcb75555f378e8bdc16756f32b70090b7081df88006919b22c4ac",
-      "url_field": "reference_url"
-    },
-    "N170": {
-      "gt_origin": "external-human-verified",
-      "host": "manifold.uhpress.hawaii.edu",
-      "publisher": "University of Hawai'i Press (Humanities Open Book Program, CC BY-NC-SA 4.0)",
-      "review_evidence": "11 pages (printed pp. 417-424, 427-429; PDF pp. 435-442, 445-447, offset +18) visually verified line-by-line against the rendered 1971 ERIC ED239484 microfiche scans. Excluded p. 425 (EPUB OCR typo 'latut' for scan 'labut') and p. 426 (extra EPUB 'MISCELLANEOUS' header absent from scan). Authentic 1971 typescript quirks seen on the scan (e.g. 'amu;', 'Mayag', 'Tutu', 'salamit', 'ahi', 'mak-adtu') are preserved verbatim without silent correction.",
-      "sha256": "d0f6a224ffcc0f32249d825664fba8083745a34729f30800c52d761ac7fd77c9",
       "url_field": "reference_url"
     },
     "N171": {
