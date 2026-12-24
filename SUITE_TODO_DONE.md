@@ -26119,3 +26119,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-2-n222-urdu-phul -->
 - 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · Nothing frozen ($0). First try on `ur-hw-shikasta-admin`: the 1869 *Collection of Urdu Petitions* is a good scan of the target hands but no Urdu-script transcript was found; two Shikast manuals showed none in sampled pages. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-ur-hw-shikasta-admin-try1.md).
   <!-- /W52.bench-expand-acquire-1-20261224-ur-hw-shikasta-admin-try1 -->
+- 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · Nothing frozen ($0). First try on `ta-hw-paper-19c-20c`: the search turned up no page-aligned scan and Tamil transcription pair for 19th–20th century handwriting. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-ta-hw-paper-19c-20c-try1.md).
+  <!-- /W52.bench-expand-acquire-1-20261224-ta-hw-paper-19c-20c-try1 -->
