@@ -15,13 +15,13 @@
     "ill_page_range": null,
     "provider": "Brill via Stanford Libraries"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "interactive-clickthrough-2026-12-24",
   "added_date": "2026-12-24",
-  "notes": "Downloaded 2026-12-24 via Stanford proxy: 301 pp., 97 embedded photographic plates, 43,144 native Unicode Greek chars + 6,681 Coptic chars.",
+  "notes": "Downloaded 2026-12-24 via Stanford proxy: 301 pp., 97 embedded photographic plates, 43,144 native Unicode Greek chars + 6,681 Coptic chars. [2026-12-24 W52.bench-expand-acquire-4: dropped as wrong slot / already covered. P.L.Bat. 37 is a Festschrift of Hieratic/Demotic, documentary Greek papyri (texts 17-21, 23-43, 51-53; already 8 frozen strata N57/N84/N93/N96/N97/N99/N101/N105), 1 Latin letter (text 30), and 9 Coptic documentary ostraca (texts 44-50, 54-55; already covered by cop-hw-doc-papyri N109/N112/N116). It fills neither el-hw-majuscule-late-ant (parchment codex) nor cop-hw-bohairic-paper (13c-19c Bohairic paper).]",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-24",
-    "summary": "Scans/plates and target-script text present: 1 files (19.1 MB), 301 PDF pp. (76 pp. w/ 97 imgs), 0 img files, 799,578 text chars [Latin 93% (627,983), Greek 6% (42,603), Coptic 1% (6,680)]."
+    "summary": "Wrong slot & already covered: P.L.Bat. 37 is documentary Greek papyri (8 strata exist) + 9 Coptic documentary ostraca (cop-hw-doc-papyri covered) + Demotic/Hieratic; fills neither el-hw-majuscule-late-ant nor cop-hw-bohairic-paper."
   }
 }
