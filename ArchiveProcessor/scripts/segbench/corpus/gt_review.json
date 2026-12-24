@@ -278,6 +278,7 @@
     "n97_berlpap_roman_greek_ostraca.py": "cc0143e9dcf5ab5498d43b22d16abf85beb311349c3797123d7c45f1cce95116",
     "n98_is_wikisource_print.py": "d38e2541fbdbc8a10fc2ace5dfcb3f66d0bdfe64e02ab7e14a2cd8730d30065a",
     "n99_berlpap_roman_greek_papyri.py": "01f75a436e33692aba63e8ce27388e7d2d6f59ca2e2e1e12d8dc9a0e94060d28",
+    "n_dicta_rashi.py": "da1032ccc20936503038c425f48e8d414af23740ffdb8995dee5664784395b22",
     "nepalica_e2730_0028.py": "fd470a2bab625c577ef7d5f33e746fadeb9983358bd47579cc06484a3b02183f",
     "nepalica_pairs.py": "5478dc08547624cc8658e9753375946a28eb4d56d4cc7e8031ea771b570e218f",
     "nl_declercq_diary.py": "c1e4ee96f618f7ec1244a8d8e4d61a99cd1a1b6f1ca77421d1b86c935fccb198",
@@ -2304,6 +2305,7 @@
       "gt_origin": "external-human-verified",
       "host": "gramoty.ru",
       "publisher": "gramoty.ru (HSE University and Institute of Slavic Studies RAS), texts after the Yanin and Zaliznyak NGB and DND editions",
+      "review_evidence": "gramoty.ru unspaced readings (HSE University and Institute of Slavic Studies RAS), after the NGB and DND scholarly editions, which each page cites. Extracted by code (novgorod_birchbark.py) with the Zaliznyak notation rules; no truth was changed from a photograph.",
       "sha256": "58bc487931a536cf075455a8da154a4e13e952f663dd9c6421b64d51f5e444be",
       "url_field": "reference_url"
     },
@@ -2313,6 +2315,16 @@
       "publisher": "Danish Wikisource (da.wikisource.org, ProofreadPage quality level 4) + Wikimedia Commons public-domain scans",
       "review_evidence": "36 validated (ProofreadPage level 4, two contributors) pages from three Danish Fraktur books: Mendelssohn tr. Heiberg, Phaedon (1779); Riegels, Noget Spoeg ... Recensent-Vaesen (1789); Thisted, Breve fra Helvede (1866). Pinned revisions, deterministic extraction by n185_da_wikisource_fraktur.py; selection by sha256 order, round-robin across books. Pages with footnotes, lists, wiki links or under 500 characters excluded.",
       "sha256": "1dc93e70b342f735724612ffb9c0c091e47da46fee6766226048a562294cc41d",
+      "url_field": "reference_url"
+    },
+    "N186": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "notes": "14 pages, 10 or more floor met. DictaRashi trained on other pages of the same books.",
+      "publisher": "Dicta: The Israel Center for Text Analysis, DictaRashi released test set (Shmidman et al. 2026, arXiv:2611.29760)",
+      "publisher_work": "https://arxiv.org/abs/2611.29760",
+      "review_evidence": "Independently published test set whose README states domain experts transcribed every line diplomatically. The describing paper is an arXiv technical report, not peer reviewed. Pinned at commit fc3b92ca07a8703b2726a63600afc71d8ba2525d; all SHA256SUMS entries verified; extracted deterministically; no model authored, checked or corrected the reference.",
+      "sha256": "1db19911cbaf5ba50d5de8e6dbc2703432a52170042e764bb8fbd3657a9d3bb3",
       "url_field": "reference_url"
     },
     "N20": {

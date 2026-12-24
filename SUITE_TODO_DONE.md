@@ -25968,3 +25968,4 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-strata-europe-diaspora-n185 -->
 - **W52.bench-expand-strata-ancient slice, 2026-12-24** · §Benchmark: no stratum frozen. Screened Guaraní: *Cacique Lambaré* page images survive in Wayback, but the one transcription found is modernized. Second recorded failed try. Standing item stays open. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-ancient-guarani.md).
   <!-- /W52.bench-expand-strata-ancient-20261224-guarani -->
+- 2026-12-24 · W52.bench-expand-depth (standing; checkpoint, not complete): froze N186, 14 Rashi-script Hebrew print pages (DictaRashi test set, expert transcriptions; DictaRashi itself excluded), filling Tier 1 slot he-type-rashi. Note: `execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-N186-rashi.md`. · §Archive OCR Bench

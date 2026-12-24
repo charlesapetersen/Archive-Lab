@@ -1892,10 +1892,12 @@
             "format_note": "printed commentary",
             "script": "Hebr",
             "period": "1550–1900",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Open: Dicta / Historical Jewish Press / Sefaria facsimiles with human-verified transcription",
-            "notes": "Major distinct Jewish typeface not yet covered."
+            "strata": [
+              "N186"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "N186: 14 DictaRashi test-set pages; no score yet."
           },
           {
             "slot_id": "he-type-19c-20c-news",
@@ -8817,6 +8819,12 @@
       "language_id": "da",
       "language_name": "Danish",
       "slot_id": "da-type-18c-19c-fraktur"
+    },
+    "N186": {
+      "tier": "1.a",
+      "language_id": "he",
+      "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
+      "slot_id": "he-type-rashi"
     }
   },
   "updated_date": "2026-12-24",
