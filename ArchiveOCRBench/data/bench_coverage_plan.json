@@ -2542,7 +2542,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Women's Worlds in Qajar Iran (Harvard) / British Library EAP",
-            "notes": "Everyday bureaucratic and legal cursive distinct from literary Qajar MS (N201)."
+            "notes": "Everyday bureaucratic and legal cursive distinct from literary Qajar MS (N201).",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Searched asnad.org (images and metadata; the edition is a scanned PDF, so no text to extract), Women's Worlds in Qajar Iran (images, no transcriptions seen), Persian Wikisource Page/File namespaces (only a single 1857 petition), Hugging Face (character/synthetic sets).",
+                "reopen": "A published born-digital or Wikisource-proofread transcription of 10 or more pages of Qajar/Pahlavi petitions or administrative letters with page images."
+              }
+            ]
           },
           {
             "slot_id": "fa-hw-20c-tahriri",
@@ -2554,7 +2561,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Harvard Qajar / Iranian oral & archival collections",
-            "notes": "Modern ballpoint/fountain-pen Persian everyday cursive."
+            "notes": "Modern ballpoint/fountain-pen Persian everyday cursive.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "MPHD (Zenodo 22659290, 500 writers, prompt-copy pages): downloaded and viewed; the text is the prompt each writer was asked to copy, no documented check against what was written, paper under review, and Persian is not obscure enough for the Tier 2 fallback. PHTD (Alaei, ICDAR 2011): the Hugging Face copy sana-ngu/PHTD is re-cleaned line crops, not the original pages with page text.",
+                "reopen": "MPHD paper accepted with a stated transcription check (use the per-writer T2 crops, not the shared T1 passage), or the original PHTD pages and Unicode page text from its authors."
+              }
+            ]
           }
         ],
         "headroom_note": "Qajar print (N8 0.934) is surprisingly strong; N201 is not yet scored."
@@ -2598,7 +2612,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Open: Ottoman Turkish Wikisource / SALT Research / OpenITI / HathiTrust verified Ottoman texts",
-            "notes": "Top Tier 1.a gap for Turkish studies."
+            "notes": "Top Tier 1.a gap for Turkish studies.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "MAKHZAN's 248 Ottoman rows are all manuscript; Turkish Wikisource Kastamonu text is Latin-script; wikisource.org Page namespace has no Ottoman book; OpenITI OCR_GS_Data has no Ottoman folder; OttomanPages is layout only; no released original-script page text found.",
+                "reopen": "An Arabic-script Ottoman print dataset with page images and human-verified text is released, or a Wikisource Index of an Ottoman book reaches Proofread on 10+ pages."
+              }
+            ]
           },
           {
             "slot_id": "tr-hw-ottoman-rika",
@@ -2610,7 +2631,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Open: Ottoman HTR datasets (Zenodo/HF) / Austrian National Library / clickthrough",
-            "notes": "Essential distinct hand from modern Arabic."
+            "notes": "Essential distinct hand from modern Arabic.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "MAKHZAN has one riqa page and no rika set of 10; Akis (verimsu, DAS 2024) line text is Latin transliteration; CHURRO Osman Agha text is OCR of a 1980 Latin-script edition; no other original-script source found.",
+                "reopen": "A rika page set with human-verified Arabic-script transcription and 10+ page identities is released (e.g. Akis in original script)."
+              }
+            ]
           },
           {
             "slot_id": "tr-type-latn-news",
@@ -2622,7 +2650,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Open: Gaste Arşivi / Turkish Wikisource verified newspaper",
-            "notes": "Lower priority than Ottoman Arabic script."
+            "notes": "Lower priority than Ottoman Arabic script.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "tr.wikisource newspaper indexes (Kurun 1938, Aksam 1946, Hakimiyet-i Milliye, Futbol) have no 10-page proofread run; no released human-corrected newspaper page set found.",
+                "reopen": "A Wikisource or dataset-paper set of 10+ Turkish newspaper pages with proofread text appears."
+              }
+            ]
           },
           {
             "slot_id": "tr-type-ottoman-news",
@@ -2634,7 +2669,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "SALT Research / Hakkı Tarık Us / Ottoman Press Archives",
-            "notes": "Dense multi-column Ottoman press distinct from Ottoman book print."
+            "notes": "Dense multi-column Ottoman press distinct from Ottoman book print.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "MAKHZAN has no Ottoman print; the NYU periodicals case study transcribes into Latin script; a web search found no released Arabic-script newspaper page text.",
+                "reopen": "An Arabic-script Ottoman newspaper ground-truth set with page images is released."
+              }
+            ]
           },
           {
             "slot_id": "tr-hw-ottoman-nesih",
@@ -2660,7 +2702,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "BOA / SALT / Austrian & Venetian Ottoman archives",
-            "notes": "Distinct chancery script used in fermans, berats, and imperial decrees."
+            "notes": "Distinct chancery script used in fermans, berats, and imperial decrees.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "MAKHZAN has 5 Ottoman divani pages, below the 10-page floor; a web search found no other released divani images with Arabic-script transcription.",
+                "reopen": "10+ divani document pages with human-verified Arabic-script transcription are released."
+              }
+            ]
           },
           {
             "slot_id": "tr-hw-ottoman-talik",
@@ -2672,7 +2721,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Süleymaniye / BnF / Transkribus Ottoman models",
-            "notes": "Distinct Ottoman Taʿlīk (Nestalik) hand used by the ilmiye/kadı courts and poets."
+            "notes": "Distinct Ottoman Taʿlīk (Nestalik) hand used by the ilmiye/kadı courts and poets.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "MAKHZAN has 5 taliq and 3 nastaliq Ottoman pages, below the 10-page floor; Istanbul kadi register releases give published transcriptions without paired original-script pages; the HTR-SICIL data is not released.",
+                "reopen": "HTR-SICIL or another court-register page set with Arabic-script text is released."
+              }
+            ]
           },
           {
             "slot_id": "tr-hw-republican-latn",
@@ -2684,7 +2740,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "SALT Research / Koç University Digital Collections",
-            "notes": "Post-1928 Latin-script Turkish cursive."
+            "notes": "Post-1928 Latin-script Turkish cursive.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "tr.wikisource's validated 21-page Ataturk letter to Biyiklioglu is real Latin-script handwriting, but its text modernises the wording (page 5: 'takarrup ederken' transcribed as 'yakinina gelindigi zaman'); no other 10-page set found.",
+                "reopen": "A diplomatic, human-verified transcription of 10+ Republican-era Turkish handwritten pages is released."
+              }
+            ]
           }
         ],
         "headroom_note": "Republican Latin print (L36 0.982) is saturated; Ottoman Arabic-script print & rika/siyakat handwriting are completely open!"
@@ -2726,7 +2789,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Open: Bangla HTR open datasets / British Library EAP / Bichitra Tagore Archive (check human GT)",
-            "notes": "Top Bengali gap since print is saturated."
+            "notes": "Top Bengali gap since print is saturated.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Found released sets are modern volunteer writing (BanglaWriting, BN-HTRd, Bongabdo, PATRA, AIO-HB); Bangla Dolil is images only; FID4SA-GT Bengali is print; bn.wikisource search shows no Bengali manuscript.",
+                "reopen": "a documented transcription of >=10 pages of 19c-20c Bengali letters or manuscript with page images"
+              }
+            ]
           },
           {
             "slot_id": "bn-type-periodical",
@@ -2738,7 +2808,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Open: Bengali Wikisource (bn.wikisource) ProofreadPage periodicals",
-            "notes": "Tests small-type conjunct density."
+            "notes": "Tests small-type conjunct density.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "bn.wikisource validated (level 4) titles, 14,212 pages across 613 works: no periodical run found by title keyword (only books, incl. a 1930s compilation of newspaper extracts). Level-3 periodical pages not checked.",
+                "reopen": "a named-editor or validated transcription of >=10 pages of an early-20c Bengali periodical issue with page images"
+              }
+            ]
           },
           {
             "slot_id": "bn-type-early-19c-serampore",
