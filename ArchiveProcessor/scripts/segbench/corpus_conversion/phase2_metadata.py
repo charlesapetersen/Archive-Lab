@@ -19,6 +19,13 @@ All state is stored in `/Volumes/Archive Test/W49.colab-corpus-convert-full/stag
     python3 phase2_metadata.py build   [--state STAGE1] [--stage2 STAGE2] [--kit KIT] [--out STAGE3]
     python3 phase2_metadata.py run     [--out STAGE3] [--stage2 STAGE2] [--limit N] [--concurrency 4]
     python3 phase2_metadata.py summary [--out STAGE3]
+
+The same requests can be answered in the owner's Colab session (`run_w49_metadata.ipynb`, §9.4):
+
+    python3 phase2_metadata.py export-colab-pack     --pack-dir PACK [--exclude-pack EARLIER]
+    python3 phase2_metadata.py colab-pilot-reference --pack-dir PACK      # Helium's answers to the first batch
+    python3 phase2_metadata.py check-colab-pack      --pack-dir PACK --results ZIP
+    python3 phase2_metadata.py import-colab-pack     --pack-dir PACK --results ZIP
 """
 
 from __future__ import annotations
@@ -27,17 +34,20 @@ import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import closing
+import gzip
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
 import tempfile
 import threading
 import time
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -526,6 +536,76 @@ def _drain_requested() -> bool:
     return bool(st and Path(st, "drain-request.json").exists())
 
 
+# An answer already stored is never replaced, whichever route gets there second.
+SAVE_RESULT = """
+INSERT INTO results VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT (segment_id) DO UPDATE SET
+    request_sha256=excluded.request_sha256, route=excluded.route, model=excluded.model, status=excluded.status,
+    raw_reply=excluded.raw_reply, normalized_json=excluded.normalized_json, error=excluded.error,
+    updated_at=excluded.updated_at
+WHERE results.status NOT IN ('ok', 'empty-text')
+"""
+NEIGHBOUR_OFFSETS = ((-3, "P3"), (-2, "P2"), (-1, "P1"), (1, "N1"), (2, "N2"), (3, "N3"))
+SEGMENT_COLUMNS = ("segment_id, scope, bucket_priority, folder, folder_order, item_type, "
+                   "subject_tagging, page_keys_json, day_first")
+
+
+class RequestBuilder:
+    """Build each segment's request, and rebuild it from the page keys a Colab pack kept."""
+
+    def __init__(self, ocr_conn: sqlite3.Connection, stage3: Path, segments: list[tuple], vocab: list[str]):
+        self.ocr_conn, self.stage3, self.vocab = ocr_conn, stage3, vocab
+        self.by_folder: dict[str, list[tuple]] = defaultdict(list)
+        for row in segments:
+            self.by_folder[row[3]].append(row)
+        self.position: dict[str, int] = {}
+        for rows in self.by_folder.values():
+            rows.sort(key=lambda r: r[4])
+            self.position.update((row[0], i) for i, row in enumerate(rows))
+        self._pages: dict[str, str] = {}
+
+    def _first_page(self, key: str) -> str:
+        if key not in self._pages:
+            self._pages[key] = _read_page_text(self.ocr_conn, self.stage3, key)
+        return self._pages[key]
+
+    def inputs(self, row: tuple) -> dict:
+        """What the request is made from: page keys only, so a pack can keep it and rebuild the same prompt."""
+        near: list[list[str]] = []
+        if row[1] != "audio":
+            rows, at = self.by_folder[row[3]], self.position[row[0]]
+            for offset, label in NEIGHBOUR_OFFSETS:
+                if 0 <= at + offset < len(rows):
+                    keys = json.loads(rows[at + offset][7])
+                    if keys and self._first_page(keys[0]):
+                        near.append([label, keys[0]])
+        return {"segment_id": row[0], "scope": row[1], "bucket_priority": row[2], "item_type": row[5],
+                "subject_tagging": bool(row[6]), "page_keys": json.loads(row[7]), "day_first": bool(row[8]),
+                "neighbours": near}
+
+    def request(self, inputs: dict) -> dict | None:
+        """The prompt, its hash and the texts its quotes are checked against; None when the pages hold no text."""
+        text = assemble_segment_text(self.ocr_conn, self.stage3, inputs["page_keys"])
+        if not text.strip():
+            return None
+        neighbours = [(label, self._first_page(key)) for label, key in inputs["neighbours"]]
+        prompt = build_prompt(text, neighbours, day_first=inputs["day_first"], item_type=inputs["item_type"],
+                              subject_vocab=self.vocab if inputs["subject_tagging"] else None)
+        return {**inputs, "prompt": prompt, "request_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+                "text": text, "neighbours": neighbours}
+
+
+def normalize_reply(raw: str, request: dict, vocab_set: set[str]) -> dict:
+    norm = M.normalize_unified_reply(raw, request["text"], request["neighbours"], has_image=False)
+    if request["subject_tagging"] and (tags := _extract_subject_tags(raw, vocab_set)):
+        norm["subjectTags"] = tags
+    return norm
+
+
+def _load_vocabulary(directory: Path) -> list[str]:
+    path = directory / "tag-vocabulary.json"
+    return json.loads(path.read_text(encoding="utf-8"))["tags"] if path.is_file() else []
+
+
 def run_metadata(
     stage3: Path,
     stage2: Path,
@@ -541,29 +621,16 @@ def run_metadata(
 ) -> dict:
     db_path = stage3 / "metadata.sqlite"
     ocr_path = stage2 / "ocr.sqlite"
-    vocab_file = stage3 / "tag-vocabulary.json"
-    vocab = json.loads(vocab_file.read_text(encoding="utf-8"))["tags"] if vocab_file.is_file() else []
+    vocab = _load_vocabulary(stage3)
     vocab_set = set(vocab)
 
     with closing(sqlite3.connect(db_path)) as conn:
         conn.executescript(SCHEMA)
         all_segs = conn.execute(
-            "SELECT segment_id, scope, bucket_priority, folder, folder_order, item_type, "
-            "subject_tagging, page_keys_json, day_first FROM segments "
+            f"SELECT {SEGMENT_COLUMNS} FROM segments "
             "ORDER BY bucket_priority, folder, folder_order"
         ).fetchall()
         done_rows = dict(conn.execute("SELECT segment_id, status FROM results").fetchall())
-
-    # Index segments by folder for neighbour lookup
-    by_folder: dict[str, list[tuple]] = defaultdict(list)
-    for row in all_segs:
-        by_folder[row[3]].append(row)
-    for f in by_folder:
-        by_folder[f].sort(key=lambda r: r[4])
-    pos_in_folder: dict[str, tuple[str, int]] = {}
-    for f, flist in by_folder.items():
-        for idx, row in enumerate(flist):
-            pos_in_folder[row[0]] = (f, idx)
 
     todo = []
     for row in all_segs:
@@ -588,56 +655,21 @@ def run_metadata(
     tasks: list[dict] = []
     empty_records: list[tuple] = []
     with closing(sqlite3.connect(f"file:{ocr_path}?mode=ro", uri=True)) as ocr_conn:
-        first_page_cache: dict[str, str] = {}
-
-        def first_text(seg_row: tuple) -> str:
-            sid = seg_row[0]
-            if sid not in first_page_cache:
-                pkeys = json.loads(seg_row[7])
-                first_page_cache[sid] = _read_page_text(ocr_conn, stage3, pkeys[0]) if pkeys else ""
-            return first_page_cache[sid]
-
+        builder = RequestBuilder(ocr_conn, stage3, all_segs, vocab)
         for row in todo:
-            seg_id, seg_scope, _prio, folder, _forder, item_type, subj_flag, pkeys_json, day_first = row
-            pkeys = json.loads(pkeys_json)
-            text = assemble_segment_text(ocr_conn, stage3, pkeys)
-            if not text.strip():
+            request = builder.request(builder.inputs(row))
+            if request is None:
                 empty_records.append((
-                    seg_id, "", "none", "none", "empty-text", None, "{}", None, time.time(),
+                    row[0], "", "none", "none", "empty-text", None, "{}", None, time.time(),
                 ))
-                continue
-            f_list = by_folder[folder]
-            _, idx = pos_in_folder[seg_id]
-            neighbours: list[tuple[str, str]] = []
-            if seg_scope != "audio":
-                for offset, label in ((-3, "P3"), (-2, "P2"), (-1, "P1"), (1, "N1"), (2, "N2"), (3, "N3")):
-                    j = idx + offset
-                    if 0 <= j < len(f_list):
-                        ntxt = first_text(f_list[j])
-                        if ntxt:
-                            neighbours.append((label, ntxt))
-            prompt = build_prompt(
-                text,
-                neighbours,
-                day_first=bool(day_first),
-                item_type=item_type,
-                subject_vocab=vocab if subj_flag else None,
-            )
-            req_sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
-            tasks.append({
-                "segment_id": seg_id,
-                "prompt": prompt,
-                "request_sha256": req_sha,
-                "text": text,
-                "neighbours": neighbours,
-                "subject_tagging": bool(subj_flag),
-            })
+            else:
+                tasks.append(request)
 
     counts = Counter({"empty-text": len(empty_records), "ok": 0, "parse-error": 0, "call-error": 0})
     with closing(sqlite3.connect(db_path)) as conn:
         conn.execute("PRAGMA synchronous=NORMAL")
         if empty_records:
-            conn.executemany("INSERT OR REPLACE INTO results VALUES (?,?,?,?,?,?,?,?,?)", empty_records)
+            conn.executemany(SAVE_RESULT, empty_records)
             conn.commit()
 
         if not tasks:
@@ -670,11 +702,7 @@ def run_metadata(
                                 "call-error", None, None, err, time.time())
                     for attempt in range(2):
                         try:
-                            norm = M.normalize_unified_reply(raw, task["text"], task["neighbours"], has_image=False)
-                            if task["subject_tagging"]:
-                                stags = _extract_subject_tags(raw, vocab_set)
-                                if stags:
-                                    norm["subjectTags"] = stags
+                            norm = normalize_reply(raw, task, vocab_set)
                             return (task["segment_id"], task["request_sha256"], f"agy:{used_model}", used_model,
                                     "ok", raw, json.dumps(norm, sort_keys=True, ensure_ascii=False), None, time.time())
                         except Exception as parse_exc:
@@ -709,7 +737,7 @@ def run_metadata(
                         rec = fut.result()
                         if rec is None:
                             continue
-                        conn.execute("INSERT OR REPLACE INTO results VALUES (?,?,?,?,?,?,?,?,?)", rec)
+                        conn.execute(SAVE_RESULT, rec)
                         counts[rec[4]] += 1
                         processed += 1
                     conn.commit()
@@ -723,214 +751,284 @@ def run_metadata(
     return out
 
 
-def export_colab_pack(
-    stage3: Path,
-    stage2: Path,
-    pack_dir: Path,
-    *,
-    limit: int | None = None,
-    scope: str | None = None,
-    max_priority: int | None = None,
-    shard_size: int = 5000,
-) -> dict:
-    """Export pending Stage 3 metadata prompts as sharded JSONL for Colab CPU `google.colab.ai` (§9.4)."""
-    db_path = stage3 / "metadata.sqlite"
-    ocr_path = stage2 / "ocr.sqlite"
-    vocab_file = stage3 / "tag-vocabulary.json"
-    vocab = json.loads(vocab_file.read_text(encoding="utf-8"))["tags"] if vocab_file.is_file() else []
+COLAB_MODELS = [   # §9.4's order, matched against the names Colab lists; a preview or Lite model never matches
+    r"gemini(-[0-9.]+)?-helium(-\d+)?", r"gemini(-[0-9.]+)?-hydrogen(-\d+)?", r"gemini-3\.8-flash(-\d+)?",
+]
+COLAB_FILES = ("phase2_metadata_colab.py", "run_w49_metadata.ipynb")
+PILOT_PER_GROUP = 12
 
-    with closing(sqlite3.connect(db_path)) as conn:
+
+def _pilot_ids(rows: list[dict]) -> list[str]:
+    """An even spread over each kind of request, so the first batch looks like the whole run."""
+    groups: dict[tuple, list[str]] = defaultdict(list)
+    for row in rows:
+        groups[row["bucket_priority"], row["scope"]].append(row["segment_id"])
+    out: list[str] = []
+    for _, ids in sorted(groups.items()):
+        n = min(PILOT_PER_GROUP, len(ids))
+        out.extend(ids[i * len(ids) // n] for i in range(n))
+    return out
+
+
+def export_colab_pack(stage3: Path, stage2: Path, pack_dir: Path, *, exclude: list[Path] = (),
+                      shard_size: int = 2500) -> dict:
+    """Write the pending requests for the owner's Colab session.
+
+    `upload/` is what goes to Drive. `inputs.jsonl` stays on the Mac: the page keys behind each request, so the
+    import checks quotes against the text that was sent even after the queue has been rebuilt.
+    """
+    if pack_dir.exists():
+        raise SystemExit(f"{pack_dir} exists; a pack is never overwritten")
+    vocab = _load_vocabulary(stage3)
+    with closing(sqlite3.connect(stage3 / "metadata.sqlite")) as conn:
         all_segs = conn.execute(
-            "SELECT segment_id, scope, bucket_priority, folder, folder_order, item_type, "
-            "subject_tagging, page_keys_json, day_first FROM segments "
-            "ORDER BY bucket_priority, folder, folder_order"
+            f"SELECT {SEGMENT_COLUMNS} FROM segments ORDER BY bucket_priority, folder, folder_order"
         ).fetchall()
-        done_rows = dict(conn.execute("SELECT segment_id, status FROM results").fetchall())
+        skip = {r[0] for r in conn.execute("SELECT segment_id FROM results WHERE status IN ('ok', 'empty-text')")}
+    already = len(skip)
+    for earlier in exclude:
+        skip.update(load_pack_inputs(earlier))
 
-    by_folder: dict[str, list[tuple]] = defaultdict(list)
-    for row in all_segs:
-        by_folder[row[3]].append(row)
-    for f in by_folder:
-        by_folder[f].sort(key=lambda r: r[4])
-    pos_in_folder = {row[0]: (f, idx) for f, flist in by_folder.items() for idx, row in enumerate(flist)}
-
-    todo = []
-    for row in all_segs:
-        seg_id, seg_scope, prio = row[0], row[1], row[2]
-        if scope and seg_scope != scope:
-            continue
-        if max_priority is not None and prio > max_priority:
-            continue
-        if done_rows.get(seg_id) in ("ok", "empty-text"):
-            continue
-        todo.append(row)
-    if limit is not None:
-        todo = todo[:limit]
-
-    pack_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    partial = pack_dir.with_name(pack_dir.name + ".partial")
+    if partial.exists():
+        shutil.rmtree(partial)
+    upload = partial / "upload"
+    upload.mkdir(mode=0o700, parents=True)
+    rows: list[dict] = []
     shards: list[dict] = []
-    total_exported = 0
-    empty_skipped = 0
-    with closing(sqlite3.connect(f"file:{ocr_path}?mode=ro", uri=True)) as ocr_conn:
-        first_page_cache: dict[str, str] = {}
+    buf: list[str] = []
+    empty = 0
 
-        def first_text(seg_row: tuple) -> str:
-            sid = seg_row[0]
-            if sid not in first_page_cache:
-                pkeys = json.loads(seg_row[7])
-                first_page_cache[sid] = _read_page_text(ocr_conn, stage3, pkeys[0]) if pkeys else ""
-            return first_page_cache[sid]
-
-        buf: list[str] = []
-
-        def flush_shard() -> None:
-            if not buf:
-                return
-            idx = len(shards)
-            name = f"requests-{idx:03d}.jsonl"
-            data = "".join(buf).encode("utf-8")
-            (pack_dir / name).write_bytes(data)
-            shards.append({
-                "file": name,
-                "count": len(buf),
-                "bytes": len(data),
-                "sha256": hashlib.sha256(data).hexdigest(),
-            })
+    def flush() -> None:
+        if buf:
+            name = f"requests-{len(shards):03d}.jsonl.gz"
+            data = gzip.compress("".join(buf).encode("utf-8"), mtime=0)
+            (upload / name).write_bytes(data)
+            shards.append({"file": name, "count": len(buf), "bytes": len(data),
+                           "sha256": hashlib.sha256(data).hexdigest()})
             buf.clear()
 
-        for row in todo:
-            seg_id, seg_scope, prio, folder, _forder, item_type, subj_flag, pkeys_json, day_first = row
-            pkeys = json.loads(pkeys_json)
-            text = assemble_segment_text(ocr_conn, stage3, pkeys)
-            if not text.strip():
-                empty_skipped += 1
+    with (closing(sqlite3.connect(f"file:{stage2 / 'ocr.sqlite'}?mode=ro", uri=True)) as ocr_conn,
+          (partial / "inputs.jsonl").open("w", encoding="utf-8") as kept):
+        builder = RequestBuilder(ocr_conn, stage3, all_segs, vocab)
+        for row in all_segs:
+            if row[0] in skip:
                 continue
-            f_list = by_folder[folder]
-            _, idx = pos_in_folder[seg_id]
-            neighbours: list[tuple[str, str]] = []
-            if seg_scope != "audio":
-                for offset, label in ((-3, "P3"), (-2, "P2"), (-1, "P1"), (1, "N1"), (2, "N2"), (3, "N3")):
-                    j = idx + offset
-                    if 0 <= j < len(f_list):
-                        ntxt = first_text(f_list[j])
-                        if ntxt:
-                            neighbours.append((label, ntxt))
-            prompt = build_prompt(
-                text,
-                neighbours,
-                day_first=bool(day_first),
-                item_type=item_type,
-                subject_vocab=vocab if subj_flag else None,
-            )
-            req_sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
-            buf.append(json.dumps({
-                "segment_id": seg_id,
-                "scope": seg_scope,
-                "bucket_priority": prio,
-                "request_sha256": req_sha,
-                "prompt": prompt,
-            }, ensure_ascii=False) + "\n")
-            total_exported += 1
+            inputs = builder.inputs(row)
+            request = builder.request(inputs)
+            if request is None:
+                empty += 1
+                continue
+            sha = request["request_sha256"]
+            rows.append(inputs)
+            kept.write(json.dumps({**inputs, "request_sha256": sha}) + "\n")
+            buf.append(json.dumps({"segment_id": row[0], "scope": row[1], "request_sha256": sha,
+                                   "prompt": request["prompt"]}, ensure_ascii=False) + "\n")
             if len(buf) >= shard_size:
-                flush_shard()
-        flush_shard()
+                flush()
+        flush()
 
+    atomic_json(partial / "tag-vocabulary.json", {"count": len(vocab), "tags": vocab})
+    files = {}
+    for name in COLAB_FILES:
+        data = (HERE / name).read_bytes().replace(b"PACK_NAME_HERE", pack_dir.name.encode())
+        (upload / name).write_bytes(data)
+        files[name] = hashlib.sha256(data).hexdigest()
     manifest = {
-        "schema": 1,
+        "schema": 2,
         "item": "W49.colab-corpus-convert-full",
-        "routePreference": ["google/gemini-4-helium", "google/gemini-4-hydrogen", "google/gemini-3.8-flash"],
-        "exported": total_exported,
-        "emptySkipped": empty_skipped,
+        "pack": pack_dir.name,
+        "models": COLAB_MODELS,
+        "exported": len(rows),
+        "byScope": dict(Counter(r["scope"] for r in rows)),
+        "emptySkipped": empty,
+        "alreadyDone": already,
+        "pilot": _pilot_ids(rows),
         "shards": shards,
+        "files": files,
         "createdAt": time.time(),
     }
-    atomic_json(pack_dir / "manifest.json", manifest)
-    return manifest
+    atomic_json(upload / "manifest.json", manifest)
+    partial.rename(pack_dir)
+    return {k: v for k, v in manifest.items() if k not in ("pilot", "shards", "files")} | {
+        "pilot": len(manifest["pilot"]), "shards": len(shards), "uploadBytes": sum(s["bytes"] for s in shards)}
 
 
-def import_colab_pack(stage3: Path, stage2: Path, results_dir: Path) -> dict:
-    """Validate and import JSONL replies from Colab CPU `google.colab.ai` into stage3/metadata.sqlite."""
-    db_path = stage3 / "metadata.sqlite"
-    ocr_path = stage2 / "ocr.sqlite"
-    vocab_file = stage3 / "tag-vocabulary.json"
-    vocab_set = set(json.loads(vocab_file.read_text(encoding="utf-8"))["tags"]) if vocab_file.is_file() else set()
+def load_pack_inputs(pack_dir: Path) -> dict[str, dict]:
+    with (pack_dir / "inputs.jsonl").open(encoding="utf-8") as handle:
+        return {row["segment_id"]: row for row in map(json.loads, handle)}
 
-    with closing(sqlite3.connect(db_path)) as conn:
-        all_segs = conn.execute(
-            "SELECT segment_id, scope, bucket_priority, folder, folder_order, item_type, "
-            "subject_tagging, page_keys_json, day_first FROM segments"
-        ).fetchall()
-    seg_by_id = {r[0]: r for r in all_segs}
-    by_folder: dict[str, list[tuple]] = defaultdict(list)
-    for row in all_segs:
-        by_folder[row[3]].append(row)
-    for f in by_folder:
-        by_folder[f].sort(key=lambda r: r[4])
-    pos_in_folder = {row[0]: (f, idx) for f, flist in by_folder.items() for idx, row in enumerate(flist)}
 
-    counts = Counter({"imported": 0, "parse-error": 0, "skipped-unknown": 0, "call-error": 0})
-    with (
-        closing(sqlite3.connect(db_path)) as conn,
-        closing(sqlite3.connect(f"file:{ocr_path}?mode=ro", uri=True)) as ocr_conn,
-    ):
-        first_page_cache: dict[str, str] = {}
+def read_colab_replies(results: Path) -> dict[str, list[dict]]:
+    """Every saved reply by segment, from the downloaded zip or a folder of the same files."""
+    if results.is_dir():
+        blobs = [p.read_bytes() for p in sorted(results.rglob("replies-*.jsonl"))]
+    else:
+        with zipfile.ZipFile(results) as archive:
+            blobs = [archive.read(n) for n in sorted(archive.namelist())
+                     if Path(n).name.startswith("replies-") and n.endswith(".jsonl")]
+    if not blobs:
+        raise SystemExit(f"no replies-*.jsonl in {results}")
+    return _parse_replies(blobs)
 
-        def first_text(seg_row: tuple) -> str:
-            sid = seg_row[0]
-            if sid not in first_page_cache:
-                pkeys = json.loads(seg_row[7])
-                first_page_cache[sid] = _read_page_text(ocr_conn, stage3, pkeys[0]) if pkeys else ""
-            return first_page_cache[sid]
 
-        for path in sorted(results_dir.glob("*.jsonl")):
-            for line in path.read_text(encoding="utf-8").splitlines():
-                if not line.strip():
-                    continue
+def _parse_replies(blobs: list[bytes]) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = defaultdict(list)
+    for blob in blobs:
+        for line in blob.decode("utf-8", errors="replace").split("\n"):
+            if not line.strip():
+                continue
+            try:
                 rec = json.loads(line)
-                seg_id = rec.get("segment_id")
-                seg = seg_by_id.get(seg_id)
-                if not seg:
-                    counts["skipped-unknown"] += 1
-                    continue
+            except ValueError:   # cut off mid-write; that request is asked again
+                print("skipped a half-written reply", file=sys.stderr)
+                continue
+            out[rec["segment_id"]].append(rec)
+    return out
+
+
+def _judge_replies(stage3: Path, stage2: Path, pack_dir: Path, replies: dict[str, list[dict]]):
+    """Yield (segment_id, status, reply, normalized, error), one per segment, the first usable reply winning."""
+    inputs = load_pack_inputs(pack_dir)
+    vocab = _load_vocabulary(pack_dir)
+    vocab_set = set(vocab)
+    with closing(sqlite3.connect(f"file:{stage2 / 'ocr.sqlite'}?mode=ro", uri=True)) as ocr_conn:
+        builder = RequestBuilder(ocr_conn, stage3, [], vocab)
+        for seg_id, recs in replies.items():
+            kept = inputs.get(seg_id)
+            if kept is None:
+                yield seg_id, "not-in-pack", recs[-1], None, None
+                continue
+            request = builder.request(kept)
+            if request is None or request["request_sha256"] != kept["request_sha256"]:
+                yield seg_id, "source-changed", recs[-1], None, None
+                continue
+            outcome = None
+            for rec in recs:
                 raw = rec.get("text")
-                model = str(rec.get("model") or "google.colab.ai")
-                route = str(rec.get("route") or f"google.colab.ai:{model}")
-                req_sha = str(rec.get("request_sha256") or "")
-                if not isinstance(raw, str) or not raw.strip():
-                    counts["call-error"] += 1
-                    continue
-                pkeys = json.loads(seg[7])
-                text = assemble_segment_text(ocr_conn, stage3, pkeys)
-                neighbours: list[tuple[str, str]] = []
-                if seg[1] != "audio":
-                    f_list = by_folder[seg[3]]
-                    _, idx = pos_in_folder[seg_id]
-                    for offset, label in ((-3, "P3"), (-2, "P2"), (-1, "P1"), (1, "N1"), (2, "N2"), (3, "N3")):
-                        j = idx + offset
-                        if 0 <= j < len(f_list):
-                            ntxt = first_text(f_list[j])
-                            if ntxt:
-                                neighbours.append((label, ntxt))
-                try:
-                    norm = M.normalize_unified_reply(raw, text, neighbours, has_image=False)
-                    if seg[6]:
-                        stags = _extract_subject_tags(raw, vocab_set)
-                        if stags:
-                            norm["subjectTags"] = stags
-                except Exception as exc:
-                    conn.execute(
-                        "INSERT OR REPLACE INTO results VALUES (?,?,?,?,?,?,?,?,?)",
-                        (seg_id, req_sha, route, model, "parse-error", raw, None, f"{type(exc).__name__}: {exc}", time.time()),
-                    )
-                    counts["parse-error"] += 1
-                    continue
-                conn.execute(
-                    "INSERT OR REPLACE INTO results VALUES (?,?,?,?,?,?,?,?,?)",
-                    (seg_id, req_sha, route, model, "ok", raw, json.dumps(norm, sort_keys=True, ensure_ascii=False), None, time.time()),
-                )
-                counts["imported"] += 1
+                if rec.get("request_sha256") != kept["request_sha256"]:
+                    status, norm, error = "other-request", None, None
+                elif not isinstance(raw, str) or not raw.strip():
+                    status, norm, error = "call-error", None, str(rec.get("error") or "empty reply")
+                else:
+                    try:
+                        status, norm, error = "ok", normalize_reply(raw, request, vocab_set), None
+                    except Exception as exc:
+                        status, norm, error = "parse-error", None, f"{type(exc).__name__}: {exc}"
+                if outcome is None or status in ("ok", "parse-error"):
+                    outcome = (seg_id, status, rec, norm, error)
+                if status == "ok":
+                    break
+            yield outcome
+
+
+def import_colab_pack(stage3: Path, stage2: Path, pack_dir: Path, results: Path) -> dict:
+    """Store the replies. A segment already answered keeps its answer, so importing twice changes nothing."""
+    counts: Counter = Counter()
+    replies = read_colab_replies(results)
+    with closing(sqlite3.connect(stage3 / "metadata.sqlite")) as conn:
+        queued = {r[0] for r in conn.execute("SELECT segment_id FROM segments")}
+        done = {r[0] for r in conn.execute("SELECT segment_id FROM results WHERE status IN ('ok', 'empty-text')")}
+        counts["already-answered"] = sum(s in done for s in replies)
+        counts["no-longer-queued"] = sum(s not in queued for s in replies)
+        wanted = {s: r for s, r in replies.items() if s in queued and s not in done}
+        rows = []
+        for seg_id, status, rec, norm, error in _judge_replies(stage3, stage2, pack_dir, wanted):
+            counts[status] += 1
+            if status not in ("ok", "parse-error", "call-error"):
+                continue
+            model = str(rec.get("model") or "unreported")
+            rows.append(
+                (seg_id, rec["request_sha256"], f"google.colab.ai:{model}", model, status, rec.get("text"),
+                 None if norm is None else json.dumps(norm, sort_keys=True, ensure_ascii=False), error, time.time())
+            )
+        conn.executemany(SAVE_RESULT, rows)
         conn.commit()
     return dict(counts)
+
+
+def _comparable(norm: dict) -> dict:
+    def fold(value):
+        return " ".join(str(value or "").casefold().split())
+    return {
+        "date": (norm.get("documentDate") or {}).get("date"),
+        "kind": norm.get("documentKind"),
+        "label": fold((norm.get("containerLabel") or {}).get("text")),
+        "senders": sorted(fold(x["name"]) for x in norm.get("senders") or []),
+        "recipients": sorted(fold(x["name"]) for x in norm.get("recipients") or []),
+    }
+
+
+def pilot_reference(stage3: Path, stage2: Path, pack_dir: Path, *, model: str = PRIMARY_MODEL,
+                    concurrency: int = 2, runner=None) -> dict:
+    """Answer the first batch on the subscription. Kept in the pack, not the queue; a rerun asks only what is left."""
+    path = pack_dir / "pilot-reference.jsonl"
+    have = set(read_reference(pack_dir))
+    pilot = json.loads((pack_dir / "upload" / "manifest.json").read_text(encoding="utf-8"))["pilot"]
+    inputs, counts = load_pack_inputs(pack_dir), Counter()
+    with (closing(sqlite3.connect(f"file:{stage2 / 'ocr.sqlite'}?mode=ro", uri=True)) as ocr_conn,
+          agy_ephemeral.ConversationCleaner(enabled=runner is None) as cleaner,
+          tempfile.TemporaryDirectory(prefix="w49-reference-") as scratch,
+          ThreadPoolExecutor(concurrency) as pool,
+          path.open("a", encoding="utf-8") as out):
+        builder = RequestBuilder(ocr_conn, stage3, [], _load_vocabulary(pack_dir))
+        call = runner or (lambda p, m, d: _agy_call(p, m, d, cleaner=cleaner))
+        requests = {s: builder.request(inputs[s]) for s in pilot if s not in have}
+        changed = [s for s, r in requests.items() if not r or r["request_sha256"] != inputs[s]["request_sha256"]]
+        if changed:
+            raise SystemExit(f"the page text changed after the export: {changed}")
+        futures = {pool.submit(call, r["prompt"], model, Path(scratch)): s for s, r in requests.items()}
+        for future in as_completed(futures):
+            raw, error = future.result()
+            counts["answered" if raw else "failed"] += 1
+            _touch_heartbeat()
+            if raw:
+                seg_id = futures[future]
+                out.write("\n" + json.dumps({"segment_id": seg_id, "request_sha256": inputs[seg_id]["request_sha256"],
+                                      "model": model, "text": raw}, ensure_ascii=False))
+                out.flush()
+            else:
+                print(error, file=sys.stderr)
+    return {"pilot": len(pilot), "alreadyAnswered": len(have), **counts}
+
+
+def read_reference(pack_dir: Path) -> dict[str, list[dict]]:
+    path = pack_dir / "pilot-reference.jsonl"
+    if not path.is_file():
+        return {}
+    return _parse_replies([path.read_bytes()])
+
+
+def check_colab_pack(stage3: Path, stage2: Path, pack_dir: Path, results: Path) -> dict:
+    """What an import would do, and how the first batch compares with the subscription's answers. Writes nothing."""
+    replies = read_colab_replies(results)
+    pilot = json.loads((pack_dir / "upload" / "manifest.json").read_text(encoding="utf-8"))["pilot"]
+    inputs = load_pack_inputs(pack_dir)
+    judged = {j[0]: j for j in _judge_replies(stage3, stage2, pack_dir, replies)}
+    reference = {j[0]: j[3] for j in _judge_replies(stage3, stage2, pack_dir, read_reference(pack_dir)) if j[1] == "ok"}
+    agree: dict[str, Counter] = defaultdict(Counter)
+    differences = []
+    for seg_id in pilot:
+        if seg_id not in judged or judged[seg_id][1] != "ok" or seg_id not in reference:
+            continue
+        ours, theirs = _comparable(judged[seg_id][3]), _comparable(reference[seg_id])
+        for name in ours:
+            if ours[name] or theirs[name]:
+                agree[name]["same" if ours[name] == theirs[name] else "different"] += 1
+                if ours[name] != theirs[name]:
+                    differences.append({"segment": seg_id, "scope": inputs[seg_id]["scope"], "field": name,
+                                        "colab": ours[name], "reference": theirs[name]})
+    return {
+        "replies": len(judged),
+        "byStatus": dict(Counter(j[1] for j in judged.values())),
+        "models": dict(Counter(str(j[2].get("model")) for j in judged.values())),
+        "finish": dict(Counter(str(j[2].get("finish")) for j in judged.values())),
+        "pilotAnswered": sum(s in judged and judged[s][1] == "ok" for s in pilot),
+        "pilot": len(pilot),
+        "agreement": {k: dict(v) for k, v in agree.items()},
+        "problems": [{"segment": j[0], "status": j[1], "error": j[4]} for j in judged.values() if j[1] != "ok"][:40],
+        "differences": differences,
+    }
 
 
 def summarize(stage3: Path) -> dict:
@@ -985,15 +1083,23 @@ def main() -> None:
     p_exp.add_argument("--out", type=Path, default=DEFAULT_STAGE3)
     p_exp.add_argument("--stage2", type=Path, default=DEFAULT_STAGE2)
     p_exp.add_argument("--pack-dir", type=Path, required=True)
-    p_exp.add_argument("--limit", type=int, default=None)
-    p_exp.add_argument("--scope", type=str, default=None)
-    p_exp.add_argument("--max-priority", type=int, default=None)
-    p_exp.add_argument("--shard-size", type=int, default=5000)
+    p_exp.add_argument("--exclude-pack", type=Path, action="append", default=[],
+                       help="An earlier pack still being answered; its segments are left out")
+    p_exp.add_argument("--shard-size", type=int, default=2500)
 
-    p_imp = sub.add_parser("import-colab-pack", help="Import JSONL replies from Colab google.colab.ai into metadata.sqlite")
-    p_imp.add_argument("--out", type=Path, default=DEFAULT_STAGE3)
-    p_imp.add_argument("--stage2", type=Path, default=DEFAULT_STAGE2)
-    p_imp.add_argument("--results-dir", type=Path, required=True)
+    p_ref = sub.add_parser("colab-pilot-reference", help="Answer the pack's first batch on the subscription, to compare")
+    p_ref.add_argument("--out", type=Path, default=DEFAULT_STAGE3)
+    p_ref.add_argument("--stage2", type=Path, default=DEFAULT_STAGE2)
+    p_ref.add_argument("--pack-dir", type=Path, required=True)
+    p_ref.add_argument("--model", default=PRIMARY_MODEL)
+
+    for name, text in (("check-colab-pack", "Read Colab replies and compare the first batch; writes nothing"),
+                       ("import-colab-pack", "Import Colab replies into metadata.sqlite")):
+        p_imp = sub.add_parser(name, help=text)
+        p_imp.add_argument("--out", type=Path, default=DEFAULT_STAGE3)
+        p_imp.add_argument("--stage2", type=Path, default=DEFAULT_STAGE2)
+        p_imp.add_argument("--pack-dir", type=Path, required=True)
+        p_imp.add_argument("--results", type=Path, required=True, help="The downloaded zip, or a folder of replies")
 
     args = cli.parse_args()
     os.umask(0o077)
@@ -1016,12 +1122,15 @@ def main() -> None:
     elif args.cmd == "summary":
         print(json.dumps(summarize(args.out), indent=2))
     elif args.cmd == "export-colab-pack":
-        print(json.dumps(export_colab_pack(
-            args.out, args.stage2, args.pack_dir,
-            limit=args.limit, scope=args.scope, max_priority=args.max_priority, shard_size=args.shard_size,
-        ), indent=2))
+        print(json.dumps(export_colab_pack(args.out, args.stage2, args.pack_dir, exclude=args.exclude_pack,
+                                           shard_size=args.shard_size), indent=2))
+    elif args.cmd == "colab-pilot-reference":
+        print(json.dumps(pilot_reference(args.out, args.stage2, args.pack_dir, model=args.model), indent=2))
+    elif args.cmd == "check-colab-pack":
+        print(json.dumps(check_colab_pack(args.out, args.stage2, args.pack_dir, args.results),
+                         indent=2, ensure_ascii=False))
     elif args.cmd == "import-colab-pack":
-        print(json.dumps(import_colab_pack(args.out, args.stage2, args.results_dir), indent=2))
+        print(json.dumps(import_colab_pack(args.out, args.stage2, args.pack_dir, args.results), indent=2))
 
 
 if __name__ == "__main__":
