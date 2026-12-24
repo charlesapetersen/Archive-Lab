@@ -2640,6 +2640,11 @@
                 "date": "2026-12-24",
                 "reason": "Searched Zenodo, HPMD (canonical texts, mostly shekasteh), MAKHZAN (under 10 non-canonical classical pages), asnad.org (no on-page transcription); Manchester Rylands server refused connections",
                 "reopen": "Check whether Rylands MS 315 (Tazkira-i Nasrabadi, 1680) and other Persian MSS carry full human folio transcriptions once services.digitalcollections.manchester.ac.uk answers; or a named-editor facsimile edition of a non-canonical 1450-1750 codex"
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Checked Manchester Digital Collections (MS 315, MS 838 carry TEI cataloging metadata only, not folio text transcriptions), Leiden Lesson 53 (Or. 494 Shahnama, canonical paleography exercise), Georgian National Centre of Manuscripts Pd fund (images on asnad.org, no on-page transcriptions), OpenITI GitHub (no Tadhkirat/Dastur/Alam-ara). Found strong facsimile lead: Tadhkirat al-Muluk (BL Or. 9496, c. 1725 Safavid administrative manual, 130 folios) in Minorsky 1943 Gibb Memorial NS XVI on archive.org (tadhkirat-al-muluk-1943-minorsky, in.ernet.dli.2015.227105), plus Dastur al-Muluk (Marcinkowski 2002 / Kondo 2018), but no open born-digital Persian transcription matching Or. 9496 was found via web search.",
+                "reopen": "Fetch archive.org/details/tadhkirat-al-muluk-1943-minorsky via fetch-job to inspect Or. 9496 facsimile legibility/script, and check whether a born-digital Persian text of Dabir-Siyaqi (1953/1989) or Dastur al-Muluk exists (e.g. Miras-e Maktoob / Tehran Univ / digital library) to pair >=10 folios without manual transcription."
               }
             ]
           },
