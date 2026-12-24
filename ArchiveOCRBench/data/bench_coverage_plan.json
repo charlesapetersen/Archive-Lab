@@ -3562,7 +3562,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "HMML / vHMML / Staatsbibliothek zu Berlin",
-            "notes": "Canonical East Syriac script family with distinct vowel pointing."
+            "notes": "Canonical East Syriac script family with distinct vowel pointing.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "NOMIKOS Alqosh 65 is 7 pp (below 10-p floor; Borg. sir. 82 held back); KHAMIS (arXiv:2408.13631) is 2024 modern student handwriting; Hatch East Syriac plates (CLX-CLXXXIII) are mostly Peshitta/lectionaries with 1 plate per non-scriptural MS and no transcription; Qoruyo/Sophro Mhiro Zenodo records are model weights only; Vienna Porta Orientis Pilot (Oct 2026) has no open GT release yet.",
+                "reopen": "NOMIKOS releases >=3 more East Syriac pages or Borg. sir. 82; Vienna Porta Orientis / Scriptorium Syriacum publishes open East Syriac GT; or a diplomatic East Syriac MS is aligned folio-by-folio with Digital Syriac Corpus TEI."
+              }
+            ]
           },
           {
             "slot_id": "syc-hw-garshuni-archival",
