@@ -219,6 +219,16 @@ invalid, including two that reached the 512-token generation cap. The 90% diagno
 benchmark was missed.
 The candidate's untouched book-level link accuracy remains unmeasured.
 
+## Agreement between annotation pairs
+
+The Gemini 4 Neon and GPT-6.2 Sol pair agreed on all 12 sampled pages of one-column endnote book 1.
+All 40 links from that pair matched the frozen Claude reference on label, marker position and
+destination. Matches were one-to-one, with exact label and destination page, marker centres
+within 4.8 PDF points, and note anchors within 10 points across and 5 points along the page.
+Two pages had no links in either reference. GPT-6.2 Sol serves as the GPT reader in this
+comparison. The original training-reference pair used Astra. Coverage so far is 12 of 87
+sampled pages. The Claude reference supplies the accuracy scores above.
+
 ## Measurement card
 
 **Truth.** Diagnostic: the sealed panel's frozen reference (dual-model pixel consensus, checksums checked on
