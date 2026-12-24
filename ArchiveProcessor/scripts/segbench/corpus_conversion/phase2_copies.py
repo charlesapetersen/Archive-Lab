@@ -236,9 +236,13 @@ def decide(manifest: dict, pairs: list[tuple], rows: dict, size=image_size) -> d
             groups[original.uuid].append((copy.uuid, row))
     for original, matches in groups.items():
         measured = dict(matches)
+        for uuid in (original, *measured):
+            source_of(manifest, entries[uuid])[0].stat()   # a missing volume stops the run
         try:
             members = [described(uuid) for uuid in (original, *measured)]
         except Exception as error:   # a file that cannot be measured is never a reason to drop another
+            if isinstance(error, OSError) and error.errno:   # the disk's fault, not the file's
+                raise
             for uuid, row in matches:
                 convert_both(uuid, original, row, f"{type(error).__name__}: {error}"[:200])
             continue

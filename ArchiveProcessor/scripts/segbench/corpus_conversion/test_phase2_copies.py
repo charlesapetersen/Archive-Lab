@@ -6,8 +6,9 @@ from pathlib import Path
 import random
 import tempfile
 import unittest
+from unittest import mock
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, UnidentifiedImageError
 
 import phase2_copies as PC
 from phase2_segment import Page, Strip
@@ -107,7 +108,12 @@ class DecideTests(unittest.TestCase):
         entries = [{"documentUUID": u, "sourceTree": "t", "manifestPath": f"{u}.jpg", "bytes": 10 + i,
                     "derivedRelativePath": f"{u}.pdf", "newMaterial": True, "tags": ["Kept"] + (["Only A"] if u == "a" else [])}
                    for i, u in enumerate("abcdx")]
-        self.manifest = {"entries": entries, "sourceRootByTree": {"t": "/t"}, "backupRoot": "/b"}
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        for u in "abcdx":
+            (self.root / f"{u}.jpg").touch()
+        self.manifest = {"entries": entries, "sourceRootByTree": {"t": folder.name}, "backupRoot": folder.name}
         self.pages = {u: Page(u, f"sha-{u}", "IMG") for u in "abcdx"}
 
     def size(self, path):
@@ -125,6 +131,15 @@ class DecideTests(unittest.TestCase):
         self.assertEqual([(r["documentUUID"], r["keptUUID"]) for r in result["skipped"]], [("b", "a"), ("c", "a")])
         self.assertEqual([(r["documentUUID"], r["imageFrom"]["manifestPath"]) for r in result["largerImages"]],
                          [("a", "b.jpg")])
+
+    def test_a_missing_volume_stops_the_run_and_a_damaged_file_does_not(self):
+        with mock.patch.object(self, "size", side_effect=UnidentifiedImageError("damaged")):
+            self.assertEqual(len(self.decide(("b", "a", True))["convertBoth"]), 1)
+        with mock.patch.object(self, "size", side_effect=OSError(5, "Input/output error")), self.assertRaises(OSError):
+            self.decide(("b", "a", True))
+        (self.root / "b.jpg").unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.decide(("b", "a", True))
 
     def test_a_main_corpus_file_is_never_skipped(self):
         for entry in self.manifest["entries"]:
