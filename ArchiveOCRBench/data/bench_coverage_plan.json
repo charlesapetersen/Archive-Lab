@@ -1549,7 +1549,8 @@
             "strata": [
               "E6",
               "N49",
-              "N205"
+              "N205",
+              "N217"
             ],
             "status_hint": "covered",
             "lead": "",
@@ -7076,7 +7077,10 @@
       "tier": "1.a",
       "language_id": "ar",
       "language_name": "Arabic",
-      "slot_id": "ar-type-book"
+      "slot_id": "ar-type-book",
+      "strata": [
+        "N217"
+      ]
     },
     "E7": {
       "tier": "1.a",
@@ -7657,7 +7661,10 @@
       "tier": "1.a",
       "language_id": "ar",
       "language_name": "Arabic",
-      "slot_id": "ar-type-book"
+      "slot_id": "ar-type-book",
+      "strata": [
+        "N217"
+      ]
     },
     "N5": {
       "tier": "1.a",
@@ -9520,7 +9527,10 @@
       "region": "North Africa",
       "country": "Egypt",
       "slot_id": "ar-type-book",
-      "modality": "type"
+      "modality": "type",
+      "strata": [
+        "N217"
+      ]
     },
     "L149": {
       "tier": "3",
@@ -9627,6 +9637,20 @@
       "country": "Italy",
       "slot_id": "xly-epig-ceramic",
       "modality": "handwriting"
+    },
+    "N217": {
+      "tier": "1.a",
+      "subgroup": "core",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "script": "Arab",
+      "region": "North Africa",
+      "country": "Egypt",
+      "slot_id": "ar-type-book",
+      "modality": "type",
+      "strata": [
+        "N217"
+      ]
     }
   },
   "updated_date": "2026-12-24",
