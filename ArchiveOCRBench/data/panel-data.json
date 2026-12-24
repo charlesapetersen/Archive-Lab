@@ -43516,12 +43516,68 @@
     "pages": 16
    },
    {
+    "stratum": "L146",
+    "language": "Sranan Tongo",
+    "script": "Latn",
+    "era": "1997",
+    "kind": "Printed Sranan Tongo folktale book",
+    "pages": 25
+   },
+   {
+    "stratum": "L147",
+    "language": "Nuguria / Takuu / Nukumanu / English",
+    "script": "Latn",
+    "era": "1916",
+    "kind": "printed comparative vocabularies and grammatical notes",
+    "pages": 11
+   },
+   {
+    "stratum": "L148",
+    "language": "Futuna-Aniwa (Aniwan) / English",
+    "script": "Latn",
+    "era": "1894",
+    "kind": "printed song and story texts with translations, notes and vocabularies",
+    "pages": 12
+   },
+   {
+    "stratum": "L149",
+    "language": "Algonquin",
+    "script": "Latn",
+    "era": "Late 19th-century North America (1876)",
+    "kind": "Printed Algonquin historical biography",
+    "pages": 40
+   },
+   {
     "stratum": "L15",
     "language": "Danish",
     "script": "Latn",
     "era": "1692\u20131720",
     "kind": "Handwritten parish register",
     "pages": 40
+   },
+   {
+    "stratum": "L150",
+    "language": "Leuaniua (Ontong Java) / English",
+    "script": "Latn",
+    "era": "1917",
+    "kind": "printed comparative vocabularies and grammatical notes",
+    "pages": 5
+   },
+   {
+    "stratum": "L150",
+    "language": "Rennellese (Mo-ngiki, Mo-ngava) / English",
+    "script": "Latn",
+    "era": "1917",
+    "kind": "printed comparative vocabularies and grammatical notes",
+    "pages": 6
+   },
+   {
+    "stratum": "L150",
+    "language": "Sikaiana / English",
+    "script": "Latn",
+    "era": "1917",
+    "kind": "printed comparative vocabularies and grammatical notes",
+    "pages": 7
    },
    {
     "stratum": "L16",
@@ -46076,6 +46132,14 @@
     "pages": 1
    },
    {
+    "stratum": "N199",
+    "language": "Arabic",
+    "script": "Arab",
+    "era": "Late 19th century (1298 AH / c. 1881 Tunisian movable-type print)",
+    "kind": "Printed verse booklet (Tunisian State Press movable type; calendar astronomy)",
+    "pages": 10
+   },
+   {
     "stratum": "N20",
     "language": "Tamil and English",
     "script": "Taml+Latn",
@@ -46090,6 +46154,70 @@
     "era": "1840",
     "kind": "Printed bilingual vocabulary",
     "pages": 20
+   },
+   {
+    "stratum": "N200",
+    "language": "Japanese",
+    "script": "Jpan",
+    "era": "1924 (Taisho)",
+    "kind": "Taisho pocket diary in vertical cursive pen or brush, kanji and katakana, 1924",
+    "pages": 30
+   },
+   {
+    "stratum": "N201",
+    "language": "Persian",
+    "script": "Arab",
+    "era": "1865 (Qajar)",
+    "kind": "Qajar Persian nastaliq manuscript, military code (1865)",
+    "pages": 35
+   },
+   {
+    "stratum": "N202",
+    "language": "Danish",
+    "script": "Latn",
+    "era": "19c Danish cursive (to 1905)",
+    "kind": "Aarhus-area council minute books (forhandlingsprotokoller)",
+    "pages": 27
+   },
+   {
+    "stratum": "N203",
+    "language": "Danish",
+    "script": "Latn",
+    "era": "20c Danish cursive (1915-1938)",
+    "kind": "Aarhus-area council minute books (forhandlingsprotokoller)",
+    "pages": 24
+   },
+   {
+    "stratum": "N204",
+    "language": "Romanian",
+    "script": "Cyrl",
+    "era": "1847 (Wallachian Cyrillic print)",
+    "kind": "Romanian Cyrillic printed legal code, Bucharest (1847)",
+    "pages": 16
+   },
+   {
+    "stratum": "N205",
+    "language": "Arabic",
+    "script": "Arab",
+    "era": "Mid-20th century (1955 Egyptian government archaeological report on Nubia)",
+    "kind": "Printed government archaeological survey report (Nubia / Nile Valley)",
+    "pages": 30
+   },
+   {
+    "stratum": "N206",
+    "language": "Persian",
+    "script": "Arab",
+    "era": "1926",
+    "kind": "Persian multi-column daily newspaper (1926)",
+    "pages": 15
+   },
+   {
+    "stratum": "N207",
+    "language": "Armenian",
+    "script": "Armn",
+    "era": "1873 (19c Armenian newspaper)",
+    "kind": "19th-century Armenian 4-column newspaper, Tiflis (1873)",
+    "pages": 10
    },
    {
     "stratum": "N22",
@@ -57694,6 +57822,34 @@
     "report": "bench-corpus/ext-b171b-paddle-l14-20261220.md"
    },
    {
+    "stratum": "L140",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Colab raw page read, greedy",
+    "pages": 36,
+    "with_text": 36,
+    "nes": 0.33558723898107856,
+    "word_f1": 0.40672006206291184,
+    "chars_read": 38638,
+    "truth_chars": 26181,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.29347573152270945,
+     0.3857951405457991
+    ],
+    "word_f1_ci95": [
+     0.37559829116164223,
+     0.43251937030458293
+    ],
+    "median_nes": 0.29937106918239,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.34392877072380346,
+    "non_cap_word_f1": 0.41800184362156984,
+    "wall_seconds": 104.71,
+    "report": "bench-corpus/ext-mc129-paddle-r100-auto-20261224.md"
+   },
+   {
     "stratum": "L142",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
@@ -57720,6 +57876,90 @@
     "non_cap_word_f1": 0.8064811092528339,
     "wall_seconds": 208.92,
     "report": "bench-corpus/ext-mc126-paddle-r100-auto-20261224-l142-n184.md"
+   },
+   {
+    "stratum": "L143",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Colab raw page read, greedy",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.9703500568681118,
+    "word_f1": 0.9729573038291183,
+    "chars_read": 27152,
+    "truth_chars": 26770,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9622683852948506,
+     0.9761477052630647
+    ],
+    "word_f1_ci95": [
+     0.9665903801699975,
+     0.9792574681582004
+    ],
+    "median_nes": 0.9761549925484352,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9703500568681118,
+    "non_cap_word_f1": 0.9729573038291183,
+    "wall_seconds": 27.56,
+    "report": "bench-corpus/ext-mc129-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "L144",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Colab raw page read, greedy",
+    "pages": 36,
+    "with_text": 36,
+    "nes": 0.9228558750280883,
+    "word_f1": 0.9047457686829059,
+    "chars_read": 23359,
+    "truth_chars": 23429,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8687804495654948,
+     0.9646123428789244
+    ],
+    "word_f1_ci95": [
+     0.8904461378937563,
+     0.9188619583114233
+    ],
+    "median_nes": 0.973621103117506,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9228558750280883,
+    "non_cap_word_f1": 0.9047457686829059,
+    "wall_seconds": 64.18,
+    "report": "bench-corpus/ext-mc129-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "L145",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Colab raw page read, greedy",
+    "pages": 16,
+    "with_text": 16,
+    "nes": 0.8959529416473819,
+    "word_f1": 0.959440035988692,
+    "chars_read": 27086,
+    "truth_chars": 26935,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8195947512974904,
+     0.9555405280066681
+    ],
+    "word_f1_ci95": [
+     0.948796059303999,
+     0.9695955855153299
+    ],
+    "median_nes": 0.9727891156462585,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8959529416473819,
+    "non_cap_word_f1": 0.959440035988692,
+    "wall_seconds": 35.32,
+    "report": "bench-corpus/ext-mc129-paddle-r100-auto-20261224.md"
    },
    {
     "stratum": "L15",
@@ -75384,6 +75624,34 @@
     "report": "bench-corpus/ext-mc126-paddle-r100-auto-20261224-l142-n184.md"
    },
    {
+    "stratum": "N174",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Colab raw page read, greedy",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.6017951518139887,
+    "word_f1": 0.5134774151031528,
+    "chars_read": 25335,
+    "truth_chars": 19284,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.5565129827314803,
+     0.6337144329751286
+    ],
+    "word_f1_ci95": [
+     0.4735752409107495,
+     0.5459183238514811
+    ],
+    "median_nes": 0.6136101499423299,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.6204204015514208,
+    "non_cap_word_f1": 0.5284622328614429,
+    "wall_seconds": 107.14,
+    "report": "bench-corpus/ext-mc129-paddle-r100-auto-20261224.md"
+   },
+   {
     "stratum": "N175",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
@@ -75410,6 +75678,34 @@
     "non_cap_word_f1": 0.9874772069654768,
     "wall_seconds": 100.5,
     "report": "bench-corpus/ext-mc126-paddle-r100-auto-20261224-l142-n184.md"
+   },
+   {
+    "stratum": "N176",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Colab raw page read, greedy",
+    "pages": 11,
+    "with_text": 11,
+    "nes": 0.37375904358506845,
+    "word_f1": 0.027900481710551036,
+    "chars_read": 16026,
+    "truth_chars": 4743,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.2894520363755919,
+     0.43631338186033003
+    ],
+    "word_f1_ci95": [
+     0.018528210739235315,
+     0.03802196048856906
+    ],
+    "median_nes": 0.4005847953216374,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.4092208090003268,
+    "non_cap_word_f1": 0.03054726340596144,
+    "wall_seconds": 34.09,
+    "report": "bench-corpus/ext-mc129-paddle-r100-auto-20261224.md"
    },
    {
     "stratum": "N178",
@@ -75550,6 +75846,34 @@
     "non_cap_word_f1": 0.08098643843235205,
     "wall_seconds": 440.93,
     "report": "bench-corpus/ext-mc127-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "N182",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Colab raw page read, greedy",
+    "pages": 17,
+    "with_text": 17,
+    "nes": 0.08254048341036144,
+    "word_f1": 0.0,
+    "chars_read": 3934,
+    "truth_chars": 4456,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.07627875911469849,
+     0.08891228858148466
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.08275862068965523,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.08254048341036144,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 52.68,
+    "report": "bench-corpus/ext-mc129-paddle-r100-auto-20261224.md"
    },
    {
     "stratum": "N183",
@@ -191070,7 +191394,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "mena",
      "region_label": "Middle East & North Africa",
      "era": "1900_present",
@@ -191093,16 +191417,40 @@
      "x": 494.08,
      "y": 179.01,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 60.18,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 60.18,
+      "answered_pages": 30,
+      "refused_pages": 0,
+      "pages_scored": 30,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 60.18,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 60.18,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Tier 2 reference (French Wikisource ProofreadPage level 3 single-reader proofread by Linus Wolf). First Tifinagh and first Berber/Amazigh (Ahaggar Tamahaq) stratum in ArchiveOCRBench. Thirty Section II pages (Noms propres de personnes, 759 lines, 24,505 chars incl. 4,632 Tifinagh chars) from Charles de Foucauld (ed. Andr\u00e9 Basset), Dictionnaire abr\u00e9g\u00e9 touareg-fran\u00e7ais de noms propres (Dialecte de l'\u0102haggar), Paris, Larose, 1940. Exclude any model later found trained on French Wikisource Foucauld pages.",
      "source_links": [
       {
@@ -191422,7 +191770,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "east_asia",
      "region_label": "East Asia",
      "era": "1750_1900",
@@ -191445,16 +191793,40 @@
      "x": 663.71,
      "y": 128.66,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 37.38,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 37.38,
+      "answered_pages": 11,
+      "refused_pages": 0,
+      "pages_scored": 11,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 37.38,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 37.38,
+        "answered_pages": 11,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Eleven lossless grayscale manuscript excerpt facsimiles (3570-3820 px wide, 706-896 ppi) from Lund University Library MS Jarring Prov. 328 paired with Eric Schluessel's scholarly born-digital Arabic-script transcriptions (5,671 chars). Distinct manuscript from N118 (Jarring Prov. 9) and N120 (Jarring Prov. 24). Zero U+FFFD after deterministic Calibri ligature decoding.",
      "source_links": [
       {
@@ -191835,7 +192207,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "mesoamerica",
      "region_label": "Mesoamerica",
      "era": "1500_1750",
@@ -191858,16 +192230,40 @@
      "x": 226.96,
      "y": 182.6,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 33.56,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 33.56,
+      "answered_pages": 36,
+      "refused_pages": 0,
+      "pages_scored": 36,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 33.56,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 33.56,
+        "answered_pages": 36,
+        "refused_pages": 0,
+        "pages_scored": 36,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Conversaci\u00f3n en lengua huasteca, IAI Berlin Y 2979 [8]; Hurch and Mel\u00e9ndez Guadarrama edition.",
      "source_links": [
       {
@@ -192203,7 +192599,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "mena",
      "region_label": "Middle East & North Africa",
      "era": "0_1000",
@@ -192227,16 +192623,40 @@
      "x": 559.99,
      "y": 182.0,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 8.25,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 8.25,
+      "answered_pages": 17,
+      "refused_pages": 0,
+      "pages_scored": 17,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 8.25,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 8.25,
+        "answered_pages": 17,
+        "refused_pages": 0,
+        "pages_scored": 17,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Seventeen consecutive manuscript pages with a scholarly line-for-line transcription. First Old Nubian stratum.",
      "source_links": [
       {
@@ -193141,7 +193561,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "oceania",
      "region_label": "Oceania",
      "era": "1900_present",
@@ -193164,16 +193584,40 @@
      "x": 43.52,
      "y": 305.67,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 97.04,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 97.04,
+      "answered_pages": 15,
+      "refused_pages": 0,
+      "pages_scored": 15,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 97.04,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 97.04,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "open_ready",
      "note": "15 single-column pages (one name list in three columns) from one article. Tier 2 reference (human-keyed journal edition without documented page review).",
      "source_links": [
       {
@@ -194078,7 +194522,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "west_europe_americas",
      "region_label": "Western Europe & Americas",
      "era": "1900_present",
@@ -194101,16 +194545,40 @@
      "x": 500.9,
      "y": 121.34,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 92.29,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 92.29,
+      "answered_pages": 36,
+      "refused_pages": 0,
+      "pages_scored": 36,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 92.29,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 92.29,
+        "answered_pages": 36,
+        "refused_pages": 0,
+        "pages_scored": 36,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "open_ready",
      "note": "Original \u00c9cole nationale des chartes deposit (HN2021-OCR-Poesie-Corse, CC BY 4.0; human-transcribed with Simon Gabay QC). Model-scoped contamination: this deposit appears in CHURRO-DS as subset hn-pontenovu and in small-models-for-glam/kraken-ppocrv6-medium; exclude CHURRO-3B and any CHURRO-DS- or OCR-Corse-trained model.",
      "source_links": [
       {
@@ -194330,7 +194798,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "oceania",
      "region_label": "Oceania",
      "era": "1900_present",
@@ -194353,16 +194821,40 @@
      "x": 918.2,
      "y": 285.18,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 89.6,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 89.6,
+      "answered_pages": 16,
+      "refused_pages": 0,
+      "pages_scored": 16,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 89.6,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 89.6,
+        "answered_pages": 16,
+        "refused_pages": 0,
+        "pages_scored": 16,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "open_ready",
      "note": "Tier 2 reference (manually keyed by the University of Auckland digital archive; page-level second review undocumented).",
      "source_links": [
       {
@@ -195048,18 +195540,1943 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "L146",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "south_america",
+     "region_label": "South America",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1997",
+     "script": "Latin",
+     "languages": "Sranan Tongo",
+     "kind": "Printed Sranan Tongo folktale book",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 25,
+     "countries": [
+      "SR"
+     ],
+     "place": "Paramaribo, Suriname",
+     "place_precision": "provenance",
+     "place_basis": "Paramaribo imprint of Heloise Hecbert, Sranan Anansi tori (7th rev. ed., Instituut voor Taalwetenschap, 1997; KITLV Leiden copy M 1997 A 3437). Printed pp. 1-10 and 12-26, DBNL facsimile and independently human-edited diplomatic TEI.",
+     "lon": -55.16682,
+     "lat": 5.86638,
+     "x": 336.03,
+     "y": 230.26,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Twenty-five Sranan Tongo folktale pages (printed pp. 1-10 and 12-26) from Heloise Hecbert's Sranan Anansi tori (Paramaribo, Suriname, 1997). Native scan JPEGs paired with DBNL's diplomatic TEI transcription, preserving original Sranan Tongo orthography and diacritics. Sealed holdout.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=7"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.dbnl.org/nieuws/xml.php?id=hecb001sran02"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=8"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=9"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=10"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=11"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=12"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=13"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=14"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=15"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=16"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=18"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=19"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=20"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=21"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=22"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=23"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=24"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=25"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=26"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=27"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=28"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=29"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=30"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=31"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.dbnl.org/arch/hecb001sran02_01/pag/hecb001sran02_01.pdf#page=32"
+      }
+     ],
+     "licences": [
+      "DBNL labels the edition copyright protected. The original colophon records \u00a9 1983 Instituut voor Taalwetenschap (SIL), all rights reserved for the 1997 revised edition. Private benchmark evaluation only."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L147",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "oceania",
+     "region_label": "Oceania",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1916",
+     "script": "Latin",
+     "languages": "Nuguria, Takuu, Nukumanu / English",
+     "kind": "printed comparative vocabularies of Polynesian outlier languages in a learned journal",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 11,
+     "countries": [
+      "PG"
+     ],
+     "place": "Takuu, Nukumanu and Nuguria atolls, Bougainville, Papua New Guinea",
+     "place_precision": "regional_anchor",
+     "place_basis": "Vocabularies collected on the Nuguria, Takuu and Nukumanu atolls (Thilenius, Parkinson, Friederici), compiled by S. H. Ray.",
+     "lon": 156.99,
+     "lat": -4.75,
+     "x": 889.91,
+     "y": 262.36,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (manually keyed by the University of Auckland digital archive; page-level second review undocumented).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.jps.auckland.ac.nz/document/?wid=1031"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20081015155652id_/http://www.jps.auckland.ac.nz/document/Volume_25_1916/Volume_25%2C_No._98/Polynesian_linguistics._Polynesian_languages_of_the_Solomon_Islands%2C_by_Sidney_H._Ray%2C_p_44-52/p1?action=null"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.jps.auckland.ac.nz/document/?wid=1040"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20081016050616id_/http://www.jps.auckland.ac.nz/document/Volume_25_1916/Volume_25%2C_No._99/Polynesian_linguistics._Polynesian_languages_of_the_Solomon_Islands%2C_Sidney_H._Ray%2C_p_99-103/p1?action=null"
+      }
+     ],
+     "licences": [
+      "Printed 1916, public domain in the United States by age; manually keyed edition from the University of Auckland JPS digital archive, held out and not republished"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N200",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "east_asia",
+     "region_label": "East Asia",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1924",
+     "script": "Japanese",
+     "languages": "Japanese",
+     "kind": "Taisho-era personal diary in cursive pen or brush",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 30,
+     "countries": [
+      "JP"
+     ],
+     "place": "Japan",
+     "place_precision": "regional_anchor",
+     "place_basis": "Diary of a Tokyo educator; one anchor for the volume.",
+     "lon": 139.77,
+     "lat": 35.68,
+     "x": 823.07,
+     "y": 140.04,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Single-day diary pages; edition transcription of the Meiji Gakuin Historical Museum. Held out.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/catalog/mp01015570-200010"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000020"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000040"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000060"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000080"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000110"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000130"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000150"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000200"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000220"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000270"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000290"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000330"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000350"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000390"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000410"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000430"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000460"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000520"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000540"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000560"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000580"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000610"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000650"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000670"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000740"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000760"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000790"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000810"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000870"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://adeac.jp/meijigakuin-sch-arch/texthtml/d100350/mp01015570-200010/ht000890"
+      }
+     ],
+     "licences": [
+      "CC BY 4.0 (catalogue item, Meiji Gakuin Historical Museum Digital Archives)."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N199",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1298 AH / c. 1881",
+     "script": "Arabic (Tunisian movable type, Maghrebi dotting)",
+     "languages": "Arabic",
+     "kind": "Printed verse booklet",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 10,
+     "countries": [
+      "TN"
+     ],
+     "place": "Tunis, Tunisia",
+     "place_precision": "provenance",
+     "place_basis": "The title page records the Tunisian State Press. GeoNames 2464470 supplies the city coordinates.",
+     "lon": 10.16579,
+     "lat": 36.81897,
+     "x": 504.84,
+     "y": 136.62,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Ten pages of a versified treatise on calendar astronomy printed at the Tunisian State Press in 1298 AH.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0641\u0647\u0631\u0633:\u0646\u0638\u0645 \u0627\u0644\u0633\u0648\u0633\u064a \u0641\u064a \u0639\u0644\u0645 \u0627\u0644\u0641\u0644\u0643.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/484282"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/484280"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/484279"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/484278"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/484283"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/484284"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/484285"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/484286"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/484288"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/484290"
+      }
+     ],
+     "licences": [
+      "Page scans: public domain (Tunisian State Press, 1298 AH; Arabic Wikisource PDF). Transcription: Arabic Wikisource, ProofreadPage level 4, CC BY-SA 4.0."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L148",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "oceania",
+     "region_label": "Oceania",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1894",
+     "script": "Latin",
+     "languages": "Futuna-Aniwa (Aniwan) / English",
+     "kind": "printed song and story texts with translations, notes and vocabularies in a learned journal",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 12,
+     "countries": [
+      "VU"
+     ],
+     "place": "Aniwa, Tafea, Vanuatu",
+     "place_precision": "regional_anchor",
+     "place_basis": "Songs and a folk tale in the Aniwan speech, written by natives of Aniwa and published with translations by W. Gray.",
+     "lon": 169.6,
+     "lat": -19.25,
+     "x": 915.63,
+     "y": 306.27,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (manually keyed by the University of Auckland digital archive; page-level second review undocumented).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.jps.auckland.ac.nz/document/?wid=198"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180207180939id_/http://www.jps.auckland.ac.nz/document//Volume_3_1894/Volume_3%2C_No.1%2C_March_1894/A_song_of_Aniwa_%28New_Hebrides%29_by_Maroi_Sore%2C__p_41-45/p1"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.jps.auckland.ac.nz/document/?wid=208"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180211095712id_/http://www.jps.auckland.ac.nz/document//Volume_3_1894/Volume_3%2C_No.2%2C_June_1894/Four_Aniwan_songs%2C_by_Rev_W._Gray%2C_p_93-97/p1"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.jps.auckland.ac.nz/document/?wid=226"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180214062130id_/http://www.jps.auckland.ac.nz/document//Volume_3_1894/Volume_3%2C_No.3%2C_September_1894/Aniwan_folk-lore%2C_by_Rev._W._Gray%2C_p_162-164/p1"
+      }
+     ],
+     "licences": [
+      "Printed 1894, public domain in the United States by age; manually keyed edition from the University of Auckland JPS digital archive, held out and not republished"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N201",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1865 (Qajar)",
+     "script": "Arabic (Perso-Arabic)",
+     "languages": "Persian",
+     "kind": "Manuscript military code in nastaliq",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 35,
+     "countries": [
+      "IR"
+     ],
+     "place": "Tehran, Iran",
+     "place_precision": "regional_anchor",
+     "place_basis": "Code issued in Tehran in 1865.",
+     "lon": 51.389,
+     "lat": 35.689,
+     "x": 606.13,
+     "y": 140.01,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Fair-copy administrative manuscript; Persian Wikisource validated pages.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://fa.wikisource.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA%3A%DA%A9%D8%AA%D8%A7%D8%A8%DA%86%D9%87%20%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%DB%8C%D9%87.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/113810"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/113809"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/113808"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/126304"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/126303"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/126307"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/126308"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/126309"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239913"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239914"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239917"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239918"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239921"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239925"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239926"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239927"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239928"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239929"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239930"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239931"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239933"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239934"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239935"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239936"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239938"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239940"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239941"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239943"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239944"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239946"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239947"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239948"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239949"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239950"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/239951"
+      }
+     ],
+     "licences": [
+      "Page scans: marked public domain on Wikimedia Commons (manuscript of 1865; Majlis Library copy). Transcriptions: Persian Wikisource (fa.wikisource.org), CC BY-SA 4.0."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N202",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "northern_europe",
+     "region_label": "Northern Europe",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1892-1905",
+     "script": "Latin",
+     "languages": "Danish",
+     "kind": "Parish council minute books",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 27,
+     "countries": [
+      "DK"
+     ],
+     "place": "Aarhus, Denmark",
+     "place_precision": "provenance",
+     "place_basis": "Council minute books from parishes around Aarhus held by the Aarhus City Archives.",
+     "lon": 10.2,
+     "lat": 56.16,
+     "x": 502.46,
+     "y": 79.2,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (human transcription without a documented review).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/tree/17b6da815b91a34dbe2f7c20220c664ab601c341?doc_id=175404"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/resolve/17b6da815b91a34dbe2f7c20220c664ab601c341/data/train-00008-of-00055.parquet?doc_id=175404"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/tree/17b6da815b91a34dbe2f7c20220c664ab601c341?doc_id=7780111"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/resolve/17b6da815b91a34dbe2f7c20220c664ab601c341/data/train-00051-of-00055.parquet?doc_id=7780111"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/tree/17b6da815b91a34dbe2f7c20220c664ab601c341?doc_id=7780991"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/resolve/17b6da815b91a34dbe2f7c20220c664ab601c341/data/train-00051-of-00055.parquet?doc_id=7780991"
+      }
+     ],
+     "licences": [
+      "CC BY 4.0 (Aarhus City Archives dataset card); scans are not republished by this benchmark."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N203",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "northern_europe",
+     "region_label": "Northern Europe",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1915-1934",
+     "script": "Latin",
+     "languages": "Danish",
+     "kind": "Parish council minute books",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 24,
+     "countries": [
+      "DK"
+     ],
+     "place": "Aarhus, Denmark",
+     "place_precision": "provenance",
+     "place_basis": "Council minute books from parishes around Aarhus held by the Aarhus City Archives.",
+     "lon": 10.2,
+     "lat": 56.16,
+     "x": 502.46,
+     "y": 79.2,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (human transcription without a documented review).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/tree/17b6da815b91a34dbe2f7c20220c664ab601c341?doc_id=45994"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/resolve/17b6da815b91a34dbe2f7c20220c664ab601c341/data/train-00000-of-00055.parquet?doc_id=45994"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/tree/17b6da815b91a34dbe2f7c20220c664ab601c341?doc_id=7779271"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/resolve/17b6da815b91a34dbe2f7c20220c664ab601c341/data/train-00047-of-00055.parquet?doc_id=7779271"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/tree/17b6da815b91a34dbe2f7c20220c664ab601c341?doc_id=7778451"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/resolve/17b6da815b91a34dbe2f7c20220c664ab601c341/data/train-00047-of-00055.parquet?doc_id=7778451"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/tree/17b6da815b91a34dbe2f7c20220c664ab601c341?doc_id=23739"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/resolve/17b6da815b91a34dbe2f7c20220c664ab601c341/data/train-00000-of-00055.parquet?doc_id=23739"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/tree/17b6da815b91a34dbe2f7c20220c664ab601c341?doc_id=50027"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/resolve/17b6da815b91a34dbe2f7c20220c664ab601c341/data/train-00003-of-00055.parquet?doc_id=50027"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/tree/17b6da815b91a34dbe2f7c20220c664ab601c341?doc_id=60354"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/resolve/17b6da815b91a34dbe2f7c20220c664ab601c341/data/train-00003-of-00055.parquet?doc_id=60354"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/tree/17b6da815b91a34dbe2f7c20220c664ab601c341?doc_id=7664111"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/resolve/17b6da815b91a34dbe2f7c20220c664ab601c341/data/train-00037-of-00055.parquet?doc_id=7664111"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/tree/17b6da815b91a34dbe2f7c20220c664ab601c341?doc_id=175395"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/resolve/17b6da815b91a34dbe2f7c20220c664ab601c341/data/train-00008-of-00055.parquet?doc_id=175395"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/tree/17b6da815b91a34dbe2f7c20220c664ab601c341?doc_id=7764012"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/aarhus-city-archives/historical-danish-handwriting/resolve/17b6da815b91a34dbe2f7c20220c664ab601c341/data/train-00037-of-00055.parquet?doc_id=7764012"
+      }
+     ],
+     "licences": [
+      "CC BY 4.0 (Aarhus City Archives dataset card); scans are not republished by this benchmark."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N204",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "central_eastern_europe",
+     "region_label": "Central & Eastern Europe",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1847 (Wallachian Cyrillic print)",
+     "script": "Cyrillic",
+     "languages": "Romanian",
+     "kind": "Romanian Cyrillic printed legal code, Bucharest (1847)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 16,
+     "countries": [
+      "RO"
+     ],
+     "place": "Bucharest, Romania",
+     "place_precision": "provenance",
+     "place_basis": "Printed in Bucharest at Tipografia Cur\u021bii (ed. Z. Carcaleki), 1847.",
+     "lon": 26.1025,
+     "lat": 44.4268,
+     "x": 541.67,
+     "y": 113.87,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (ro.wikisource ProofreadPage level 3, single human proofreader).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ro.wikisource.org/wiki/Index%3ARegulamentul%20Organic%20%28Wallachia%2C%202nd%20edition%2C%201847%29.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150176"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150056"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150172"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/147358"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/147360"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/147368"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150039"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150040"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150085"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150088"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150110"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150113"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150177"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150179"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150218"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ro.wikisource.org/wiki/Special:PermanentLink/150328"
+      }
+     ],
+     "licences": [
+      "Page scans: public domain (Bucharest, 1847; official Wallachian constitutional text), hosted by Wikimedia Commons. Transcriptions: Romanian Wikisource (ro.wikisource.org), CC BY-SA 4.0."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N207",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1873 (19c Armenian newspaper)",
+     "script": "Armenian",
+     "languages": "Armenian",
+     "kind": "19th-century Armenian 4-column newspaper, Tiflis (1873)",
+     "medium": "newspaper",
+     "medium_label": "Newspapers",
+     "pages": 10,
+     "countries": [
+      "GE",
+      "AM"
+     ],
+     "place": "Tbilisi (Tiflis), Georgia",
+     "place_precision": "provenance",
+     "place_basis": "Weekly Armenian newspaper Mshak published in Tiflis (Tbilisi) in 1873 (ed. Grigor Artsruni).",
+     "lon": 44.8271,
+     "lat": 41.7151,
+     "x": 587.3,
+     "y": 121.95,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (hy.wikisource ProofreadPage: 2 level-4 validated, 8 level-3 proofread).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://hy.wikisource.org/wiki/%D4%BB%D5%B6%D5%A4%D5%A5%D6%84%D5%BD%3AMshak%2C%201873%2C%20issue%203.djvu"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://hy.wikisource.org/wiki/Special:PermanentLink/198752"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://hy.wikisource.org/wiki/Special:PermanentLink/198753"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://hy.wikisource.org/wiki/%D4%BB%D5%B6%D5%A4%D5%A5%D6%84%D5%BD%3AMshak%2C%201873%2C%20issue%204.djvu"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://hy.wikisource.org/wiki/Special:PermanentLink/227138"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://hy.wikisource.org/wiki/%D4%BB%D5%B6%D5%A4%D5%A5%D6%84%D5%BD%3AMshak%2C%201873%2C%20issue%205.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://hy.wikisource.org/wiki/Special:PermanentLink/227384"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://hy.wikisource.org/wiki/Special:PermanentLink/227661"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://hy.wikisource.org/wiki/%D4%BB%D5%B6%D5%A4%D5%A5%D6%84%D5%BD%3AMshak%2C%201873%2C%20issue%206.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://hy.wikisource.org/wiki/Special:PermanentLink/360584"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://hy.wikisource.org/wiki/%D4%BB%D5%B6%D5%A4%D5%A5%D6%84%D5%BD%3AMshak%2C%201873%2C%20issue%208.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://hy.wikisource.org/wiki/Special:PermanentLink/360942"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://hy.wikisource.org/wiki/%D4%BB%D5%B6%D5%A4%D5%A5%D6%84%D5%BD%3AMshak%2C%201873%2C%20issue%209.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://hy.wikisource.org/wiki/Special:PermanentLink/361102"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://hy.wikisource.org/wiki/%D4%BB%D5%B6%D5%A4%D5%A5%D6%84%D5%BD%3AMshak%2C%201873%2C%20issue%2010.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://hy.wikisource.org/wiki/Special:PermanentLink/397715"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://hy.wikisource.org/wiki/%D4%BB%D5%B6%D5%A4%D5%A5%D6%84%D5%BD%3AMshak%2C%201873%2C%20issue%2011.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://hy.wikisource.org/wiki/Special:PermanentLink/397746"
+      }
+     ],
+     "licences": [
+      "Page scans: public domain (Tiflis, 1873; National Library of Armenia scans hosted by Wikimedia Commons). Transcriptions: Armenian Wikisource (hy.wikisource.org), CC BY-SA 4.0."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N205",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1955",
+     "script": "Arabic (Egyptian Naskh movable type)",
+     "languages": "Arabic",
+     "kind": "Printed government archaeological report",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 30,
+     "countries": [
+      "EG"
+     ],
+     "place": "Cairo, Egypt",
+     "place_precision": "provenance",
+     "place_basis": "Official 1955 Cairo government print by the Egyptian Antiquities Department (Ministry of Education) surveying Lower Nubian monuments threatened by the Aswan High Dam. GeoNames 360630 supplies Cairo coordinates.",
+     "lon": 31.24967,
+     "lat": 30.06263,
+     "x": 558.18,
+     "y": 156.98,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Thirty pure-Arabic prose pages of the 1955 Cairo government archaeological report on Lower Nubian monuments threatened by the Aswan High Dam. References are Arabic Wikisource ProofreadPage level-4 pages validated in November 2026.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0641\u0647\u0631\u0633:\u062a\u0642\u0631\u064a\u0631 \u0639\u0646 \u0623\u062b\u0627\u0631 \u0628\u0644\u0627\u062f \u0627\u0644\u0646\u0648\u0628\u0629 \u0627\u0644\u0645\u0647\u062f\u062f\u0629 \u0628\u0627\u0644\u063a\u0631\u0642 \u0644\u0645\u0646\u0627\u0633\u0628\u0629 \u0645\u0634\u0631\u0648\u0639 \u0627\u0644\u0633\u062f \u0627\u0644\u0639\u0627\u0644\u064a.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/645152"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/642523"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/645153"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/642510"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/645155"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/642504"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/642506"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/642508"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/642553"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/642554"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/642557"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/642558"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/643001"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/643716"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/644270"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/643718"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/643719"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/643948"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/645157"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/643950"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/643951"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/643952"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/644715"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/644716"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/644717"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/644718"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/645149"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/644723"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/644724"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/Special:PermanentLink/645151"
+      }
+     ],
+     "licences": [
+      "Page scans: public domain (Egyptian Antiquities Department / Ministry of Education, Cairo 1955; Wikimedia Commons PDF). Transcription: Arabic Wikisource, ProofreadPage level 4 (validated November 2026), CC BY-SA 4.0."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L149",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1876",
+     "script": "Latin",
+     "languages": "Algonquin",
+     "kind": "Printed Algonquin historical biography",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 40,
+     "countries": [
+      "CA"
+     ],
+     "place": "Montreal, Quebec, Canada",
+     "place_precision": "provenance",
+     "place_basis": "Tiohti\u00e0:ke / Montreal imprint of Pierre Cholenec, Catherine Tekakouita (traduction algonquine, trans. Jean-Andr\u00e9 Cuoq; J. Chapleau et Fils, 1876; BAnQ digitization on Wikimedia Commons). DjVu pp. 5-44 (printed pp. 3-42), paired with two-contributor Validated (q=4) ProofreadPage revisions on multilingual Wikisource.",
+     "lon": -73.58781,
+     "lat": 45.50884,
+     "x": 307.09,
+     "y": 110.65,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Forty Algonquin (Anicin\u00e2bemowin) prose pages (DjVu pp. 5-44, printed pp. 3-42) from Pierre Cholenec's Catherine Tekakouita in Jean-Andr\u00e9 Cuoq's Algonquin translation (J. Chapleau et Fils, Montreal, 1876), printed in historical Sulpician orthography using the '8' glyph for /w/. Paired with two-contributor Validated (q=4) multilingual Wikisource ProofreadPage revisions (Tier 1). Sealed holdout.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=5"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590216"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=6"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590217"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=7"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590218"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=8"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590219"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=9"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590220"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=10"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590191"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=11"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590192"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=12"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590193"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=13"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590194"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=14"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590195"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=15"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590196"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=16"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590197"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=17"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590198"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=18"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590199"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=19"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590200"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=20"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590201"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=21"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590202"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=22"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590203"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=23"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590204"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=24"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590205"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=25"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590206"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=26"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590207"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=27"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590208"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=28"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590209"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=29"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590210"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=30"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590211"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=31"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590212"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=32"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590213"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=33"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590214"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=34"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590223"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=35"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590224"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=36"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590225"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=37"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/756101"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=38"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590227"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=39"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590228"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=40"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590229"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=41"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590230"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=42"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590231"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=43"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590232"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Cholenec_-_Catherine_Tekakouita,_trad_algonquine,1876.djvu?page=44"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://wikisource.org/wiki/Special:PermanentLink/590233"
+      }
+     ],
+     "licences": [
+      "Public Domain (1876 J. Chapleau et Fils Montreal imprint via BAnQ / Wikimedia Commons). Wikisource contributors, pinned q4 Validated revisions under CC BY-SA 4.0."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N206",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1926 (early Pahlavi)",
+     "script": "Arabic (Perso-Arabic)",
+     "languages": "Persian",
+     "kind": "Multi-column daily newspaper",
+     "medium": "newspaper",
+     "medium_label": "Newspapers",
+     "pages": 15,
+     "countries": [
+      "IR"
+     ],
+     "place": "Tehran, Iran",
+     "place_precision": "regional_anchor",
+     "place_basis": "Newspaper published in Tehran in 1926.",
+     "lon": 51.389,
+     "lat": 35.689,
+     "x": 606.13,
+     "y": 140.01,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Persian Wikisource proofread pages (single proofreader, Tier 2).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File%3AEttelaat13050419.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/278324"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/278255"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File%3AEttelaat13050519.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/278462"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/278510"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File%3AEttelaat13050520.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/278706"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/278707"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File%3AEttelaat13050523.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/283657"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/283663"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File%3AEttelaat13050524.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/283676"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/283709"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File%3AEttelaat13050525.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/294211"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/294209"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File%3AEttelaat13050526.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/294371"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/294387"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File%3AEttelaat13050527.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://fa.wikisource.org/wiki/Special:PermanentLink/310051"
+      }
+     ],
+     "licences": [
+      "Page scans: marked public domain on Wikimedia Commons (newspaper of 1926). Transcriptions: Persian Wikisource (fa.wikisource.org), CC BY-SA 4.0."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L150",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "oceania",
+     "region_label": "Oceania",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1917",
+     "script": "Latin",
+     "languages": "Sikaiana / Luangiua / Rennellese / English",
+     "kind": "printed comparative vocabularies and grammatical notes in a learned journal",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 18,
+     "countries": [
+      "SB"
+     ],
+     "place": "Polynesian outliers, Solomon Islands",
+     "place_precision": "regional_anchor",
+     "place_basis": "S. H. Ray's vocabularies and notes on the Polynesian languages of Sikaiana, Ontong Java, Rennell and Bellona.",
+     "lon": 162.73,
+     "lat": -8.38,
+     "x": 903.96,
+     "y": 273.35,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (manually keyed by the University of Auckland digital archive; page-level second review undocumented).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.jps.auckland.ac.nz/document/?wid=880"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180203210931id_/http://www.jps.auckland.ac.nz/document//Volume_26_1917/Volume_26%2C_No._1/Polynesian_linguistics%2C_by_Sidney_H._Ray%2C_p_34-44/p1"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.jps.auckland.ac.nz/document/?wid=888"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180210185701id_/http://www.jps.auckland.ac.nz/document//Volume_26_1917/Volume_26%2C_No._3/Polynesian_linguistics%2C_by_Sidney_H._Ray%2C_p_99-105/p1"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.jps.auckland.ac.nz/document/?wid=898"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20110724193850id_/http://www.jps.auckland.ac.nz/document//Volume_26_1917/Volume_26%2C_No._4/Polynesian_linguistics%2C__by_Sidney_H._Ray%2C_p_170-179/p1"
+      }
+     ],
+     "licences": [
+      "Printed 1917, public domain in the United States by age; manually keyed edition from the University of Auckland JPS digital archive, held out and not republished"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 342,
-    "captured_pages": 9955,
+    "captured_strata": 356,
+    "captured_pages": 10258,
     "frozen_pages": 895,
-    "extension_pages": 9065,
-    "total_pages": 9960,
+    "extension_pages": 9368,
+    "total_pages": 10263,
     "local_ready": 99,
-    "open_ready": 29,
+    "open_ready": 32,
     "cloud_leads": 71,
-    "both_struggle": 106,
+    "both_struggle": 110,
     "awaiting_local": 0,
     "awaiting_cloud": 12
    }
@@ -195114,26 +197531,26 @@
     "max_tries": 3
    },
    "totals": {
-    "live_strata": 339,
+    "live_strata": 353,
     "base_strata": 15,
-    "ext_strata": 324,
+    "ext_strata": 338,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 299
+    "local_any_scored": 306
    },
    "tier1": {
     "summary": {
      "1.a": {
       "total": 18,
       "complete": 5,
-      "covered_slots": 130,
-      "total_slots": 189
+      "covered_slots": 134,
+      "total_slots": 190
      },
      "1.b": {
       "total": 21,
-      "complete": 0,
-      "covered_slots": 47,
+      "complete": 1,
+      "covered_slots": 51,
       "total_slots": 113
      }
     },
@@ -198144,9 +200561,9 @@
       ],
       "headroom_note": "Early Arabic papyrus (N87 0.266) and Genizah cursive (N59 0.313) are very hard; modern Naskh books (E6/N49) are saturated; diverse book, chancery, and regional hands remain open.",
       "material_strategy": "Expand across Arabic's major distinct book, chancery, and regional handwriting traditions (Early Abbasid, Mashriqi Islamic Naskh, Mamluk Tawq\u012b\u02bf, West African S\u016bd\u0101n\u012b, Persianate/Indian Nasta\u02bfl\u012bq, Ottoman provincial sijill\u0101t) plus Bulaq movable type, lithographs, and 20c newspapers.",
-      "covered_slots": 13,
+      "covered_slots": 14,
       "open_slots": 6,
-      "total_slots": 19,
+      "total_slots": 20,
       "complete": false,
       "slots": [
        {
@@ -198520,6 +200937,11 @@
           "date": "2026-12-24",
           "reason": "AraMS-28k book_10 (PV Lithograph, 13 pp., 674 lines) verified SHA-256 and inspected: it is Ibn Sina al-Qanun fi al-Tibb Book IV (Fann 1, Fevers), a heavily mirrored canonical classic verbatim on shamela.ws, eshia.ir, and scribd.com (fails Check 1 source exposure). Also gt_raw contains 14.54% harakat imported from an electronic/scholarly edition onto unvocalized lithograph scans, carries Alukah.net watermarks, and sits in the AraMS train split. See slice note and dead-ends.jsonl.",
           "reopen": "Find ten non-canonical Arabic lithograph scans paired with published, human-reviewed transcriptions matching the printed orthography (unvocalized if scans are unvocalized) and clear of electronic text exposure."
+         },
+         {
+          "date": "2026-12-24",
+          "reason": "Arabic Wikisource search for lithograph index or page sets (namespaces 104/106), and web searches for Arabic lithograph ground-truth datasets and Fez lithograph transcriptions: none found. Penn Libraries' digitized Fez lithographs are scans with no published transcription.",
+          "reopen": "Ten non-canonical Arabic lithograph pages with a published human-reviewed transcription of that printing, clear of electronic-text exposure."
          }
         ],
         "slot_id": "ar-type-lithograph",
@@ -198641,6 +201063,11 @@
           "date": "2026-12-24",
           "reason": "2026-12-24 search: no released page-aligned verified Sudani-hand text found; OpenITI MAKHZAN has 3 sudani pages; a 2023 JATIT HTR paper reports a set with no release found; LoC Omar ibn Said has no published Arabic transcription found",
           "reopen": "a released page-aligned Sudani/West African Arabic HTR set or edition with at least ten pages"
+         },
+         {
+          "date": "2026-12-24",
+          "reason": "2026-12-24 second search: editions pairing facsimiles with typed Arabic and a 2025-26 HTR release search; no usable page-aligned Sudani-hand Arabic text found (Lange 1987 Borno chronicle prints 65 pp. of Arabic with only 2 plates on the listing)",
+          "reopen": "a released page-aligned Sudani/West African Arabic HTR set, or an edition with at least ten manuscript pages beside matching typed Arabic"
          }
         ],
         "slot_id": "ar-hw-sudani-west-africa",
@@ -198726,10 +201153,39 @@
         "strata": [],
         "lead": "Ottoman Arab sijill editions / HMML / British Library EAP",
         "notes": "Sharia court registers (sijill\u0101t), waqf deeds, and provincial petitions distinct from modern Levantine N1."
+       },
+       {
+        "slot_id": "ar-type-maghreb-letterpress-19c",
+        "title": "19th-century Maghrebi movable-type Arabic print",
+        "modality": "type",
+        "format_note": "letterpress book",
+        "script": "Arab",
+        "period": "1845\u20131900",
+        "status": "covered",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [
+         {
+          "stratum": "N199",
+          "origin": "ext",
+          "pages": 10,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
+        "lead": "",
+        "notes": "Tunisian State Press typography with Maghrebi letter dotting; distinct from Bulaq print and from lithography."
        }
       ],
-      "strata_count": 18,
-      "pages_total": 436,
+      "strata_count": 19,
+      "pages_total": 446,
       "gemini_scored": 12,
       "codex_sol_scored": 3,
       "claude_scored": 0,
@@ -199427,8 +201883,8 @@
       ],
       "headroom_note": "Edo literary kuzushiji (E13 0.303 Helium / 0.531 Sol) is very hard; Meiji book print (N7 0.952) is strong; woodblock, pre-Edo, komonjo, and Meiji\u2013Sh\u014dwa handwriting remain open.",
       "material_strategy": "Expand across Pre-Edo kanbun/kana, documentary komonjo/s\u014dr\u014dbun, Meiji\u2013Taish\u014d and Sh\u014dwa pen cursive, Edo/Meiji woodblock print, and 20c mimeograph/horizontal print.",
-      "covered_slots": 7,
-      "open_slots": 2,
+      "covered_slots": 8,
+      "open_slots": 1,
       "total_slots": 9,
       "complete": false,
       "slots": [
@@ -199642,22 +202098,32 @@
         "notes": "Documentary samurai, temple, and village archival deeds/petitions distinct from literary kuzushiji (E13)."
        },
        {
-        "known_source": {
-         "date": "2026-12-24",
-         "url": "https://adeac.jp/meijigakuin-sch-arch/top/topg/ibuka-diary/index.html",
-         "evidence": "Meiji Gakuin's digital edition of Ibuka Kajinosuke's handwritten diaries (Meiji and Taish\u014d released) pairs page images with a project committee's transcription. Unchecked: page-level alignment and download route; terms of use; named editor or documented review (tier); how far added punctuation and unified kanji variants depart from the page; English-language entries."
-        },
         "slot_id": "ja-hw-meiji-taisho",
         "title": "Meiji\u2013Taish\u014d (1870\u20131925) brush/pen correspondence, diaries & s\u014dr\u014dbun drafts",
         "modality": "handwriting",
         "format_note": "letters & diaries",
         "script": "Jpan",
         "period": "1870\u20131925",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
-        "lead": "NDL / Minna de Honkoku / Aozora-paired manuscripts",
+        "strata": [
+         {
+          "stratum": "N200",
+          "origin": "ext",
+          "pages": 30,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
+        "lead": "Frozen as N200 (30 single days of Ibuka Kajinosuke's 1924 diary, Meiji Gakuin Historical Museum)",
         "notes": "Modernizing Japanese handwriting distinct from Edo kuzushiji."
        },
        {
@@ -199690,8 +202156,8 @@
         "notes": "Everyday 20c pen-written Japanese archival notebooks and letters."
        }
       ],
-      "strata_count": 8,
-      "pages_total": 207,
+      "strata_count": 9,
+      "pages_total": 237,
       "gemini_scored": 4,
       "codex_sol_scored": 2,
       "claude_scored": 0,
@@ -199714,20 +202180,49 @@
        "Western Asia",
        "Central & South Asia"
       ],
-      "headroom_note": "Qajar Shikasta Nastaliq (N8 0.934) is surprisingly strong; printed Naskh & lithograph are still missing.",
-      "material_strategy": "We already have a strong Qajar Shikasta Nastaliq manuscript (N8); the biggest Persian gaps are printed/lithographed Qajar-era Persian books and modern Persian Naskh print/newspaper.",
-      "covered_slots": 4,
-      "open_slots": 5,
+      "headroom_note": "Qajar print (N8 0.934) is surprisingly strong; N201 is not yet scored.",
+      "material_strategy": "Qajar print (N8) and a Qajar manuscript (N201) are covered; the remaining gaps are Persian newspapers and later cursive hands.",
+      "covered_slots": 6,
+      "open_slots": 3,
       "total_slots": 9,
       "complete": false,
       "slots": [
        {
         "slot_id": "fa-hw-qajar",
-        "title": "Qajar Shikasta Nastaliq manuscript",
+        "title": "Qajar Persian nastaliq or shikasta manuscript",
         "modality": "handwriting",
         "format_note": "archival manuscript",
         "script": "Arab",
         "period": "1800\u20131900",
+        "status": "covered",
+        "saturated": false,
+        "hard_flag": false,
+        "strata": [
+         {
+          "stratum": "N201",
+          "origin": "ext",
+          "pages": 35,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
+        "lead": "",
+        "notes": "N201 is a fair-copy nastaliq manuscript (1865). N8 was listed here by mistake: 36 of its 37 pages are print."
+       },
+       {
+        "slot_id": "fa-type-litho-qajar",
+        "title": "19c\u2013early 20c Persian lithograph or early press",
+        "modality": "type",
+        "format_note": "lithograph / newspaper",
+        "script": "Arab",
+        "period": "1850\u20131925",
         "status": "covered",
         "saturated": false,
         "hard_flag": false,
@@ -199747,22 +202242,8 @@
           "verdict": "cloud_leads"
          }
         ],
-        "lead": "",
-        "notes": "Strong (0.934 Helium / 0.873 Sol)."
-       },
-       {
-        "slot_id": "fa-type-litho-qajar",
-        "title": "19c\u2013early 20c Persian lithograph or early press",
-        "modality": "type",
-        "format_note": "lithograph / newspaper",
-        "script": "Arab",
-        "period": "1850\u20131925",
-        "status": "open",
-        "saturated": false,
-        "hard_flag": false,
-        "strata": [],
         "lead": "Open: Princeton/Harvard Persian Digital Library / OpenITI / Qajar Women's Worlds (verify human GT)",
-        "notes": "Distinct Persian print tradition."
+        "notes": "Distinct Persian print tradition. N8 (letterpress pamphlet and lithographed periodicals, plus one firman page): 0.934 Helium / 0.873 Sol."
        },
        {
         "slot_id": "fa-type-modern-naskh",
@@ -199794,6 +202275,13 @@
         "notes": "Essential baseline Persian type stratum."
        },
        {
+        "tries": [
+         {
+          "date": "2026-12-24",
+          "reason": "Searched Zenodo, HPMD (canonical texts, mostly shekasteh), MAKHZAN (under 10 non-canonical classical pages), asnad.org (no on-page transcription); Manchester Rylands server refused connections",
+          "reopen": "Check whether Rylands MS 315 (Tazkira-i Nasrabadi, 1680) and other Persian MSS carry full human folio transcriptions once services.digitalcollections.manchester.ac.uk answers; or a named-editor facsimile edition of a non-canonical 1450-1750 codex"
+         }
+        ],
         "slot_id": "fa-hw-classical-nastaliq",
         "title": "Pre-Qajar classical Nastaliq manuscript",
         "modality": "handwriting",
@@ -199814,12 +202302,27 @@
         "format_note": "newspaper",
         "script": "Arab",
         "period": "1905\u20131965",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
-        "lead": "Library of Congress / University of Manchester / Women's Worlds in Qajar Iran",
-        "notes": "Multi-column Persian press distinct from modern book typography."
+        "strata": [
+         {
+          "stratum": "N206",
+          "origin": "ext",
+          "pages": 15,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
+        "lead": "",
+        "notes": "N206: 15 proofread (level 3, Tier 2) pages of the Tehran daily Ettelaat, August 1926."
        },
        {
         "slot_id": "fa-hw-naskh-taliq",
@@ -199891,7 +202394,7 @@
         "hard_flag": false,
         "strata": [],
         "lead": "Women's Worlds in Qajar Iran (Harvard) / British Library EAP",
-        "notes": "Everyday bureaucratic and legal cursive distinct from literary Qajar MS (N8)."
+        "notes": "Everyday bureaucratic and legal cursive distinct from literary Qajar MS (N201)."
        },
        {
         "slot_id": "fa-hw-20c-tahriri",
@@ -199908,8 +202411,8 @@
         "notes": "Modern ballpoint/fountain-pen Persian everyday cursive."
        }
       ],
-      "strata_count": 4,
-      "pages_total": 80,
+      "strata_count": 6,
+      "pages_total": 130,
       "gemini_scored": 1,
       "codex_sol_scored": 1,
       "claude_scored": 1,
@@ -200816,6 +203319,13 @@
         "notes": "Dense multi-column Dutch press layout (Delpher-style)."
        },
        {
+        "tries": [
+         {
+          "date": "2026-12-24",
+          "reason": "Faithful Transcriptions (Zenodo 5582483, CC0, hand-transcribed) has only 5 distinct Middle Dutch pages (SBB germ. oct. 6), below the 10-page floor.",
+          "reopen": "A human-transcribed Middle Dutch bookhand or charter set, 1350-1500, with 10 or more page-paired images."
+         }
+        ],
         "slot_id": "nl-hw-medieval-bastarda",
         "title": "14c\u201315c Middle Dutch Littera cursiva / Bastarda manuscript",
         "modality": "handwriting",
@@ -200927,8 +203437,8 @@
       ],
       "headroom_note": "Printed poetry (N16 0.975) and cookbook (N86 0.971) saturated; Classical MS (N61 0.841) solid.",
       "material_strategy": "Armenian is already strongly covered across print (N16, N86) and classical manuscript (N61). No more Tier 1.b slots urgently needed.",
-      "covered_slots": 2,
-      "open_slots": 4,
+      "covered_slots": 3,
+      "open_slots": 3,
       "total_slots": 6,
       "complete": false,
       "slots": [
@@ -201053,16 +203563,31 @@
         "format_note": "early print / newspaper",
         "script": "Armn",
         "period": "1660\u20131925",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N207",
+          "origin": "ext",
+          "pages": 10,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
         "lead": "Fundamental Scientific Library NAS RA / Internet Archive",
         "notes": "Tests early Armenian typography or dense multi-column press distinct from N16/N86."
        }
       ],
-      "strata_count": 3,
-      "pages_total": 101,
+      "strata_count": 4,
+      "pages_total": 111,
       "gemini_scored": 3,
       "codex_sol_scored": 1,
       "claude_scored": 0,
@@ -201091,6 +203616,13 @@
       "complete": false,
       "slots": [
        {
+        "tries": [
+         {
+          "date": "2026-12-24",
+          "reason": "NOMIKOS Alqosh MS 65 has 7 pages; Zenodo 13941501 is automatic transcription; SMMJ 36 was already screened as Peshitta.",
+          "reopen": "At least 10 pages of one non-scriptural Estrangela manuscript with human transcription."
+         }
+        ],
         "slot_id": "syc-hw-estrangela",
         "title": "6c\u201312c Classical Syriac Estrangela non-scriptural manuscript",
         "modality": "handwriting",
@@ -202176,6 +204708,13 @@
         "notes": "0.697."
        },
        {
+        "tries": [
+         {
+          "date": "2026-12-24",
+          "reason": "Web search for Mambo Leo, Habari za Mwezi and Msimulizi page transcriptions: only Msimulizi 1888-1896 has a corrected text, outside this slot's dates",
+          "reopen": "A page-aligned, human-edited transcription of 10+ pages of a 1915-1965 Swahili periodical"
+         }
+        ],
         "slot_id": "sw-type-20c-news",
         "title": "Early\u2013mid 20c Swahili Latin-script newspaper/periodical",
         "modality": "type",
@@ -202633,6 +205172,13 @@
         "notes": "Modern everyday Georgian cursive."
        },
        {
+        "tries": [
+         {
+          "date": "2026-12-24",
+          "reason": "ka.wikisource has two Index files only (an 1832 newspaper already held, and a membership form).",
+          "reopen": "A human-transcribed Georgian newspaper of 1900-1955 with 10 or more page images."
+         }
+        ],
         "slot_id": "ka-type-20c-news",
         "title": "Early\u2013mid 20c Georgian newspaper/periodical",
         "modality": "type",
@@ -202909,6 +205455,13 @@
         "notes": "Pre-modern Czech blackletter typography and diacritics."
        },
        {
+        "tries": [
+         {
+          "date": "2026-12-24",
+          "reason": "HTR-School-Vienna 2025 medieval Czech (10.5281/zenodo.17910066) is an early-16c chronicle, before the slot's 1550 start.",
+          "reopen": "A human-transcribed Czech hand of 1550-1790 with 10 or more page images."
+         }
+        ],
         "slot_id": "cs-hw-early-modern",
         "title": "16c\u201318c Early Modern Czech novogotick\u00e9 / Kurrent-style archival manuscript",
         "modality": "handwriting",
@@ -203092,8 +205645,8 @@
       ],
       "headroom_note": "Latin-script historical print well covered (N66 0.964, L54 0.954).",
       "material_strategy": "Two Latin-script Romanian print strata are saturated (N66, L54). Optional historical **Romanian Cyrillic** (pre-1860) would add genuine script diversity.",
-      "covered_slots": 1,
-      "open_slots": 3,
+      "covered_slots": 2,
+      "open_slots": 2,
       "total_slots": 4,
       "complete": false,
       "slots": [
@@ -203147,10 +205700,25 @@
         "format_note": "early print",
         "script": "Cyrl",
         "period": "1780\u20131860",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N204",
+          "origin": "ext",
+          "pages": 16,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
         "lead": "Reopened 2026-12-23: page scans behind RTS-OCR (Kaggle mariuspenteliuc/rts-ocr), if dated within the period; then Digital Library of Bucharest / Romanian Wikisource pre-1860 Cyrillic",
         "notes": "Distinct historical script transition."
        },
@@ -203183,8 +205751,8 @@
         "notes": "Modern Romanian Latin-script cursive with diacritics."
        }
       ],
-      "strata_count": 2,
-      "pages_total": 78,
+      "strata_count": 3,
+      "pages_total": 94,
       "gemini_scored": 2,
       "codex_sol_scored": 0,
       "claude_scored": 0,
@@ -203367,10 +205935,10 @@
       ],
       "headroom_note": "Both handwriting (L15 0.592) and typescript (L40) are covered!",
       "material_strategy": "Danish covers both hard 17c\u201318c parish handwriting (L15) and 1940s typescripts (L40). Complete for Jan 15.",
-      "covered_slots": 3,
-      "open_slots": 2,
+      "covered_slots": 5,
+      "open_slots": 0,
       "total_slots": 5,
-      "complete": false,
+      "complete": true,
       "slots": [
        {
         "slot_id": "da-hw-parish",
@@ -203466,10 +206034,25 @@
         "format_note": "letters & diaries",
         "script": "Latn",
         "period": "1820\u20131905",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N202",
+          "origin": "ext",
+          "pages": 27,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
         "lead": "Rigsarkivet / Det Kgl. Bibliotek / Transkribus Danish",
         "notes": "Bridges 17c\u201318c gotisk skrift parish registers (L15) and modern cursive."
        },
@@ -203480,16 +206063,31 @@
         "format_note": "letters & notebooks",
         "script": "Latn",
         "period": "1915\u20131975",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N203",
+          "origin": "ext",
+          "pages": 24,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
         "lead": "Det Kgl. Bibliotek / Rigsarkivet",
         "notes": "Modern 20c Danish pen cursive."
        }
       ],
-      "strata_count": 3,
-      "pages_total": 108,
+      "strata_count": 5,
+      "pages_total": 159,
       "gemini_scored": 2,
       "codex_sol_scored": 1,
       "claude_scored": 0,
@@ -203611,6 +206209,13 @@
         "notes": "Rounds out Ethiopic Type axis."
        },
        {
+        "tries": [
+         {
+          "date": "2026-12-24",
+          "reason": "Web search for 14th-16th c. Ge'ez page-level ground truth: Gunda Gunde images carry no transcriptions; DHQ 17.3 transcriptions are unreleased line data; no open facsimile edition of early charters or hagiography seen",
+          "reopen": "A public, human-made original-script transcription of 10+ pages of a non-scriptural 1350-1580 Ge'ez codex with page images"
+         }
+        ],
         "slot_id": "gez-hw-early-ms",
         "title": "14c\u201316c Early/medieval Ge'ez parchment codex (Gunda Gunde / early hand)",
         "modality": "handwriting",
@@ -204149,6 +206754,7 @@
        "N163",
        "N171",
        "N195",
+       "N199",
        "N40",
        "N44",
        "N49",
@@ -204161,8 +206767,8 @@
       ],
       "covered": true,
       "covered_via": "tier1",
-      "strata_count": 18,
-      "pages_total": 436,
+      "strata_count": 19,
+      "pages_total": 446,
       "gemini_scored": 12,
       "codex_sol_scored": 3,
       "claude_scored": 0,
@@ -204351,12 +206957,13 @@
        "N178",
        "N196",
        "N198",
+       "N200",
        "N7"
       ],
       "covered": true,
       "covered_via": "tier1",
-      "strata_count": 8,
-      "pages_total": 207,
+      "strata_count": 9,
+      "pages_total": 237,
       "gemini_scored": 4,
       "codex_sol_scored": 2,
       "claude_scored": 0,
@@ -204553,12 +207160,14 @@
        "L142",
        "N151",
        "N154",
+       "N201",
+       "N206",
        "N8"
       ],
       "covered": true,
       "covered_via": "tier1",
-      "strata_count": 4,
-      "pages_total": 80,
+      "strata_count": 6,
+      "pages_total": 130,
       "gemini_scored": 1,
       "codex_sol_scored": 1,
       "claude_scored": 1,
@@ -206058,6 +208667,11 @@
         "date": "2026-12-23",
         "reason": "3 earlier search notes in dead-ends.jsonl name Somali without a usable source, the latest being 20261223-W52.bench-expand-strata-africa-indian-ocean-setswana.md.",
         "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+       },
+       {
+        "date": "2026-12-24",
+        "reason": "Somali third search (2026-12-24): multilingual Wikisource Akhriski Fududa still has 6 Page entries; web searches surfaced scans of Kirk's 1905 grammar and Reinisch/Schleicher texts but no independent human transcription keyed to those pages",
+        "reopen": "A published diplomatic transcription keyed to at least 10 scanned Somali pages"
        }
       ],
       "live_strata": [],
@@ -206095,6 +208709,11 @@
         "date": "2026-12-24",
         "reason": "Kinyarwanda/Kirundi historical print or manuscript search (2026-12-24): Kinyamateka holdings and modern news text only; no page-aligned transcription seen",
         "reopen": "A published transcription or edition keyed to page scans of pre-2000 Kinyarwanda or Kirundi material"
+       },
+       {
+        "date": "2026-12-24",
+        "reason": "Kinyarwanda/Kirundi third search (2026-12-24): multilingual Wikisource categories hold only anthem pages; Internet Archive Menard grammar is a Google scan with no human transcription; no page-aligned dataset or edition found",
+        "reopen": "A published diplomatic transcription keyed to page scans of pre-2000 Kinyarwanda or Kirundi material"
        }
       ],
       "live_strata": [],
@@ -206131,6 +208750,11 @@
         "date": "2026-12-23",
         "reason": "3 earlier search notes in dead-ends.jsonl name Tigrinya without a usable source, the latest being 20261223-W52.bench-expand-strata-africa-tigrinya-lozi-editions.md.",
         "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+       },
+       {
+        "date": "2026-12-24",
+        "reason": "Tigrinya third search (2026-12-24): the multilingual Wikisource category holds two unrelated pages; web searches found no historical page-image release with human transcription",
+        "reopen": "A published diplomatic transcription keyed to at least 10 scanned Tigrinya pages"
        }
       ],
       "live_strata": [],
@@ -206282,6 +208906,11 @@
        {
         "date": "2026-12-23",
         "reason": "3 earlier search notes in dead-ends.jsonl name Haitian Creole without a usable source, the latest being 20261223-W52.bench-expand-strata-americas-oceania-kwakwala-creole-screen.md.",
+        "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+       },
+       {
+        "date": "2026-12-24",
+        "reason": "Third search (web: 19th-century digitized texts, Gutenberg, Wikisource, Distributed Proofreaders) found no page-aligned human transcription of a Creole work.",
         "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
        }
       ],
@@ -208741,7 +211370,7 @@
      "tier": "1.a",
      "language_id": "fa",
      "language_name": "Persian",
-     "slot_id": "fa-hw-qajar"
+     "slot_id": "fa-type-litho-qajar"
     },
     "N80": {
      "tier": "1.a",
@@ -210307,6 +212936,121 @@
      "language_id": "hu",
      "language_name": "Hungarian",
      "slot_id": "hu-type-book"
+    },
+    "L146": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "srn",
+     "language_name": "Sranan Tongo",
+     "script": "Latn",
+     "region": "Latin America",
+     "country": "Suriname"
+    },
+    "L147": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "nur",
+     "language_name": "Nukuria",
+     "script": "Latn",
+     "region": "Oceania",
+     "country": "Papua New Guinea"
+    },
+    "N200": {
+     "tier": "1.a",
+     "language_id": "ja",
+     "language_name": "Japanese",
+     "slot_id": "ja-hw-meiji-taisho",
+     "subgroup": "core",
+     "modality": "handwriting"
+    },
+    "N199": {
+     "tier": "1.a",
+     "subgroup": "core",
+     "language_id": "ar",
+     "language_name": "Arabic",
+     "script": "Arab",
+     "region": "North Africa",
+     "country": "Tunisia",
+     "slot_id": "ar-type-maghreb-letterpress-19c",
+     "modality": "type"
+    },
+    "L148": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "fut",
+     "language_name": "Futuna-Aniwa",
+     "script": "Latn",
+     "region": "Oceania",
+     "country": "Vanuatu"
+    },
+    "N201": {
+     "tier": "1.a",
+     "language_id": "fa",
+     "language_name": "Persian",
+     "slot_id": "fa-hw-qajar",
+     "subgroup": "core",
+     "modality": "handwriting"
+    },
+    "N202": {
+     "tier": "1.b",
+     "language_id": "da",
+     "language_name": "Danish",
+     "slot_id": "da-hw-19c-cursive"
+    },
+    "N203": {
+     "tier": "1.b",
+     "language_id": "da",
+     "language_name": "Danish",
+     "slot_id": "da-hw-20c-cursive"
+    },
+    "N204": {
+     "tier": "1.b",
+     "language_id": "ro",
+     "language_name": "Romanian",
+     "slot_id": "ro-type-cyrl"
+    },
+    "N207": {
+     "tier": "1.b",
+     "language_id": "hy",
+     "language_name": "Armenian",
+     "slot_id": "hy-type-early-print-news"
+    },
+    "N205": {
+     "tier": "1.a",
+     "subgroup": "core",
+     "language_id": "ar",
+     "language_name": "Arabic",
+     "script": "Arab",
+     "region": "North Africa",
+     "country": "Egypt",
+     "slot_id": "ar-type-book",
+     "modality": "type"
+    },
+    "L149": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "alq",
+     "language_name": "Algonquin",
+     "script": "Latn",
+     "region": "North America",
+     "country": "Canada"
+    },
+    "N206": {
+     "tier": "1.a",
+     "language_id": "fa",
+     "language_name": "Persian",
+     "slot_id": "fa-type-20c-news",
+     "subgroup": "core",
+     "modality": "type"
+    },
+    "L150": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "sky",
+     "language_name": "Sikaiana / Luangiua / Rennellese",
+     "script": "Latn",
+     "region": "Oceania",
+     "country": "Solomon Islands"
     }
    }
   }
