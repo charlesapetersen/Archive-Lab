@@ -109,6 +109,9 @@ enum ManagedOCRModel: String, CaseIterable, Identifiable, Sendable {
                                        peakGB: pick.memoryGiB, downloadGB: 2.621146275,
                                        requiresCompactRuntime: true, files: Self.miniCPMFiles)
         case .churro3B:
+            // On-device 8-bit conversion + validation load (`LocalModelWorker.py download`) measured at 5.11 GiB
+            // lifetime peak (`ri_lifetime_max_phys_footprint`, 12.9 s, mlx-vlm 0.7.4) on an 18 GB Mac — below both
+            // the 10.0 GiB 16–18 GB ceiling and the 5.8 GiB serving `peakGB` (W49.proc-s420-verify / S-421).
             LocalModelSupervisor.Model(name: "CHURRO-3B", repo: rawValue,
                                        revision: "ca2150ea465d5a3d67818c50e234b9422619c75d",
                                        peakGB: pick.memoryGiB, downloadGB: 7.525292232,
@@ -355,6 +358,8 @@ final class ManagedSpecialist: ObservableObject {
                     guard case .installing = self.state else { return }
                     self.state = switch step {
                     case .waiting: .installing("Waiting for another model’s download to finish…", nil)
+                    case .waitingForReading: .installing("Waiting for the current reading run to finish…", nil)
+                    case .preparing: .installing("Preparing \(self.model.name) for this Mac…", nil)
                     case .software: .installing("Installing shared software…", nil)
                     case .model(let share): .installing("Downloading \(self.model.name)…", share)
                     }
@@ -365,6 +370,8 @@ final class ManagedSpecialist: ObservableObject {
                 if supervisor.downloadedBytes(model) > 0 { partial = true }
                 if error as? LocalModelSupervisor.Failure == .tooLarge {
                     state = .failed("The model needs more memory than this Mac can spare.")
+                } else if error as? LocalModelSupervisor.Failure == .conversion {
+                    state = .failed("The downloaded model could not be prepared for this Mac. Check free disk space and try again. If it fails again, remove the model and download it again.")
                 } else if case LocalModelSupervisor.Failure.insufficientSpace(let message) = error {
                     state = .failed(message)
                 } else {
@@ -453,6 +460,8 @@ final class ManagedLocalOCR: ObservableObject {
                     guard case .installing = self.states[m] else { return }
                     self.states[m] = switch step {
                     case .waiting: .installing("Waiting for another model’s download to finish…", nil)
+                    case .waitingForReading: .installing("Waiting for the current reading run to finish…", nil)
+                    case .preparing: .installing("Preparing \(m.model.name) for this Mac…", nil)
                     case .software: .installing("Installing the reader’s software…", nil)
                     case .model(let share): .installing("Downloading \(m.model.name)…", share)
                     }
@@ -511,12 +520,15 @@ final class ManagedLocalOCR: ObservableObject {
         ReaderChoice.managed(m).apply(d)
     }
 
-    private static func failure(_ error: Error) -> String {
+    static func failure(_ error: Error) -> String {
         if case LocalModelSupervisor.Failure.insufficientSpace(let message) = error {
             return message
         }
         if (error as? URLError)?.code == .notConnectedToInternet {
             return "You’re offline. Reconnect to the internet and try the download again."
+        }
+        if error as? LocalModelSupervisor.Failure == .conversion {
+            return "The downloaded model could not be prepared for this Mac. Check free disk space and try again. If it fails again, remove the model and download it again."
         }
         let reason = switch error as? LocalModelSupervisor.Failure {
         case .runtime, .installer: "The installer could not be prepared."

@@ -576,7 +576,13 @@ enum ManagedLocalOCRContract {
         let started = ContinuousClock.now
         do {
             try await s.install(m.model) { step in
-                let name = switch step { case .waiting: "waiting"; case .software: "software"; case .model: "model" }
+                let name = switch step {
+                case .waiting: "waiting"
+                case .waitingForReading: "waitingForReading"
+                case .preparing: "preparing"
+                case .software: "software"
+                case .model: "model"
+                }
                 if steps.last != name { steps.append(name) }
             }
         } catch {

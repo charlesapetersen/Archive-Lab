@@ -91,6 +91,8 @@ final class ManagedGemma: ObservableObject {
                 try await supervisor.install(Self.model) { step in
                     self.installStatus = switch step {
                     case .waiting: "Waiting for another model’s download to finish…"
+                    case .waitingForReading: "Waiting for the current reading run to finish…"
+                    case .preparing: "Preparing Gemma 3 12B for this Mac…"
                     case .software: "Installing the local reader’s software…"
                     case .model(let share): "Downloading Gemma 3 12B (about 8 GB), \(Int(share * 100))%…"
                     }
@@ -126,6 +128,9 @@ final class ManagedGemma: ObservableObject {
     private static func installFailure(_ error: Error) -> String {
         if case LocalModelSupervisor.Failure.insufficientSpace(let message) = error {
             return message
+        }
+        if error as? LocalModelSupervisor.Failure == .conversion {
+            return "The downloaded model could not be prepared for this Mac. Check free disk space and try again. If it fails again, remove the model and download it again in Settings › Models."
         }
         let reason: String
         switch error as? LocalModelSupervisor.Failure {

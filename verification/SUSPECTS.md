@@ -4978,9 +4978,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/LocalModelSupervisor.swift` `install`, `withExclusiveInstallTurn`; `LocalModels/ManagedLocalOCR.swift` install state mapping. Introduced by `bdb3cee7f`.
 - **Would confirm it:** with the S-411 contract fixture, queue CHURRO and then Gemma while a stage is held: Gemma's install never starts and CHURRO's row text stays "Downloading… 99%".
 - **Would clear it:** send `.waiting` (with a message naming the reading run) when the exclusive turn is not immediately available, let non-quantized installs proceed or state why the slot is held, and map conversion/validation/cleanup failures to their own message.
-- **Status:** Open · queued `W49.proc-s420-verify`.
+- **Status:** Fixed · `W49.proc-s420-verify` (2026-12-24, Gemini Neon (Medium); raised by Claude Fable 5.1).
 - **History:**
   - 2026-12-23 W49.proc-arch-review — raised (Reader C; the slot and the missing waiting step verified at `L470-480`, `L548-557`).
+  - 2026-12-24 W49.proc-s420-verify — reproduced on unpatched code in `LocalModelSupervisorContract` (quantized install emitted no waiting step and held `installingModel`, blocking a non-quantized install while a stage was active), then fixed: `LocalModelSupervisor.install` stops download polling and releases `installingModel` before waiting for the reading stage (while keeping `activeInstallModels` for removal/duplicate-install safety and reserving remaining staging disk space in `spaceError(for:)`), emits `.waitingForReading` and `.preparing`, uses per-process cancellers, and maps conversion/validation/cleanup failures to `Failure.conversion` with a non-connection message and remove-and-redownload remedy. Cross-family review by Claude (`claude-sonnet-5-6`) addressed.
 
 ### S-421 · The CHURRO-3B 8-bit conversion's peak memory is unmeasured and untracked on the 16–18 GB Macs it is offered to
 
@@ -4989,9 +4990,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/LocalModelWorker.py` `download`; `LocalModels/LocalModelSupervisor.swift` `install`. Introduced by `bdb3cee7f` (conversion existed before; the coordination left it unmeasured).
 - **Would confirm it:** record the conversion subprocess's lifetime peak memory with the real weights (`$0`, 7.5 GB download, 12.2 GB staging) on an 18 GB Mac and compare with the 10 GB ceiling.
 - **Would clear it:** a measured peak under the ceiling, recorded with the model's figures; otherwise track the conversion as a memory-bearing child or lower its footprint.
-- **Status:** Open · queued `W49.proc-s420-verify`.
+- **Status:** Cleared · `W49.proc-s420-verify` (2026-12-24, Gemini Neon (Medium); raised by Claude Fable 5.1).
 - **History:**
   - 2026-12-23 W49.proc-arch-review — raised (Reader C; inferred from code, no measurement exists).
+  - 2026-12-24 W49.proc-s420-verify — measured real pinned `stanford-oval/churro-3B@ca2150ea465d5a3d67818c50e234b9422619c75d` (`mlx-vlm==0.7.4`, 18 GB Mac, under `heavy-run.py`): `stage` peaked at `0.713 GiB` (`147.17 s`); `download` (SHA-256 verification + 8-bit MLX conversion + `load` validation + staging cleanup) peaked at **`5.113 GiB`** (`5,490,118,592` bytes `ri_lifetime_max_phys_footprint`, `12.92 s`), well below both the `10.0 GiB` 16–18 GB ceiling and CHURRO-3B's `5.8 GiB` serving `peakGB`. Recorded beside `peakGB` in `ManagedLocalOCR.swift` and `LocalModelRoute.swift`; scratch weights deleted.
 
 ### S-422 · Scanned PDFs with Indra Tiny marks every page without printed Latin text as an empty success, with no count
 

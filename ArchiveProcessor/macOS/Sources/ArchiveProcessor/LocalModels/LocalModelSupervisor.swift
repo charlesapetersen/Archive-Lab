@@ -118,7 +118,7 @@ final class LocalModelSupervisor: ObservableObject {
 #endif
 
     enum Failure: Error, Equatable {
-        case runtime, installer, software, model, tooLarge, unload, start, reader, stopped, installing
+        case runtime, installer, software, model, conversion, tooLarge, unload, start, reader, stopped, installing
         case insufficientSpace(String)
     }
 
@@ -136,7 +136,7 @@ final class LocalModelSupervisor: ObservableObject {
     }
 
     /// Which part of an install is running; the model's download says how much of it has arrived (0 to 1).
-    enum InstallStep: Sendable, Equatable { case waiting, software, model(Double) }
+    enum InstallStep: Sendable, Equatable { case waiting, waitingForReading, preparing, software, model(Double) }
 
     private static let uvURL = URL(string: "https://github.com/astral-sh/uv/releases/download/0.11.21/uv-aarch64-apple-darwin.tar.gz")!
     private static let uvDigest = "1f921d491ba5ffeea774eb04d6681ecee379101341cbb1500394993b541bf3f4"
@@ -193,6 +193,9 @@ final class LocalModelSupervisor: ObservableObject {
     private var generation = 0
     /// One install at a time: two would write the shared runtime together.
     @Published private(set) var installingModel: Model?
+    /// Every model currently inside `install(_:)`, including a quantized install waiting for a reading stage after
+    /// releasing `installingModel` so non-quantized downloads can proceed.
+    private var activeInstallModels: Set<Model> = []
     /// Only the installer holding the runtime can report progress. Waiting jobs
     /// must not replace the active name or reset its bar.
     @Published private(set) var downloadFraction: Double?
@@ -436,7 +439,13 @@ final class LocalModelSupervisor: ObservableObject {
             : (FileManager.default.isExecutableFile(atPath: python.path) ? 0 : Int(ManagedOCRModel.softwareGB * 1000))
         let totalStagingMB = Int((model.stagingGB * 1000).rounded(.up))
         let alreadyOnDiskMB = Int(downloadedBytes(model) / 1_000_000)
-        let weightsMB = Self.hasDownloadedWeights(model, storage: storage) ? 0 : max(0, totalStagingMB - alreadyOnDiskMB)
+        var weightsMB = Self.hasDownloadedWeights(model, storage: storage) ? 0 : max(0, totalStagingMB - alreadyOnDiskMB)
+        // Reserve remaining staging headroom for other active installs (e.g. a quantized install waiting to convert).
+        for other in activeInstallModels where other != model && !Self.hasDownloadedWeights(other, storage: storage) {
+            let otherTotal = Int((other.stagingGB * 1000).rounded(.up))
+            let otherOnDisk = Int(downloadedBytes(other) / 1_000_000)
+            weightsMB += max(0, otherTotal - otherOnDisk)
+        }
         return Self.checkDiskSpace(weightsMB: weightsMB, softwareMB: softwareMB,
                                    internalDisk: root, weightsLocation: weights,
                                    sharedDisk: Self.sharesVolume(weights, root),
@@ -467,18 +476,30 @@ final class LocalModelSupervisor: ObservableObject {
         guard model.peakGB <= memoryCeilingGB else { throw Failure.tooLarge }
         guard let script else { throw Failure.runtime }
         let started = generation
-        if installingModel != nil || removing { step(.waiting) }
-        while installingModel != nil || removing { try await wait() }
+        if installingModel != nil || activeInstallModels.contains(model) || removing { step(.waiting) }
+        while installingModel != nil || activeInstallModels.contains(model) || removing { try await wait() }
         guard started == generation else { throw Failure.stopped }
         _ = try weightsRoot(model)
         if let spaceIssue = try spaceError(for: model) { throw Failure.insufficientSpace(spaceIssue) }
-        installingModel = model
+        activeInstallModels.insert(model)
         defer {
-            installingModel = nil
-            downloadFraction = nil
+            activeInstallModels.remove(model)
             wakeAll()
         }
+        var holdsInstallSlot = true
+        installingModel = model
+        func releaseInstallSlot() {
+            guard holdsInstallSlot else { return }
+            holdsInstallSlot = false
+            if installingModel == model {
+                installingModel = nil
+                downloadFraction = nil
+            }
+            wakeAll()
+        }
+        defer { releaseInstallSlot() }
         func report(_ fraction: Double) {
+            guard holdsInstallSlot else { return }
             // Quantization replaces the larger source cache with smaller weights.
             let highWater = max(downloadFraction ?? 0, fraction)
             downloadFraction = highWater
@@ -545,18 +566,27 @@ final class LocalModelSupervisor: ObservableObject {
             }
         }
         defer { progress.cancel() }
-        let finishDownload: @MainActor @Sendable () async throws -> Void = {
+        let finishDownload: @MainActor @Sendable (Failure) async throws -> Void = { failure in
             try await self.run(installerPython, ["-I", script.path, "download"],
-                               model: model, timeout: 7200, failure: .model)
+                               model: model, timeout: 7200, failure: failure)
         }
         if let bits = model.quantizeBits, bits > 0 {
             // The network phase can overlap reads. Conversion and validation load weights, so both need the
             // exclusive model turn after any active stage or request, even when resuming published weights.
             try await run(installerPython, ["-I", script.path, "stage"], model: model, timeout: 7200, failure: .model)
             report(share())
-            try await withExclusiveInstallTurn(started: started, finishDownload)
+            progress.cancel()
+            // Free the download slot before waiting for a long reading stage so non-quantized downloads can proceed.
+            releaseInstallSlot()
+            if busy || removing || stage != nil {
+                step(.waitingForReading)
+            }
+            try await withExclusiveInstallTurn(started: started) {
+                step(.preparing)
+                try await finishDownload(.conversion)
+            }
         } else {
-            try await finishDownload()
+            try await finishDownload(.model)
         }
         progress.cancel()
         try Task.checkCancellation()
@@ -564,7 +594,7 @@ final class LocalModelSupervisor: ObservableObject {
         if preparingCompact {
             if busy || removing || stage != nil {
                 downloadFraction = nil
-                step(.waiting)
+                step(.waitingForReading)
             }
             try await activateCompactRuntime(environment, model: model, started: started)
         } else {
@@ -615,10 +645,10 @@ final class LocalModelSupervisor: ObservableObject {
         guard !changingFolder else { throw LocalModelStorage.Failure.busy }
         storageUsers += 1
         defer { storageUsers -= 1 }
-        guard installingModel != model, !model.requiresCompactRuntime || installingModel == nil else { throw Failure.installing }
+        guard !activeInstallModels.contains(model), !model.requiresCompactRuntime || activeInstallModels.isEmpty else { throw Failure.installing }
         evict(model)
         while busy || removing || stage != nil { try await wait() }
-        guard installingModel != model, !model.requiresCompactRuntime || installingModel == nil else { throw Failure.installing }
+        guard !activeInstallModels.contains(model), !model.requiresCompactRuntime || activeInstallModels.isEmpty else { throw Failure.installing }
         busy = true
         removing = true
         defer {
@@ -650,20 +680,21 @@ final class LocalModelSupervisor: ObservableObject {
             try fm.removeItem(at: compact)
         }
         let others = (try? fm.contentsOfDirectory(atPath: root.appending(path: "installed").path)) ?? []
-        if others.isEmpty, installingModel == nil, resident == nil, fm.fileExists(atPath: root.path) {
+        if others.isEmpty, activeInstallModels.isEmpty, resident == nil, fm.fileExists(atPath: root.path) {
             try fm.removeItem(at: root)
         }
     }
 
-    private var activeInstallCanceller: LocalAgentClient.ProcessCanceller?
+    private var activeInstallCancellers: [UUID: LocalAgentClient.ProcessCanceller] = [:]
     private var activeExternalCancel: (() -> Void)?
 
     private func run(_ binary: URL, _ arguments: [String], model: Model, timeout: TimeInterval,
                      failure: Failure) async throws {
         try Task.checkCancellation()
+        let cancellerID = UUID()
         let canceller = LocalAgentClient.ProcessCanceller()
-        activeInstallCanceller = canceller
-        defer { if activeInstallCanceller === canceller { activeInstallCanceller = nil } }
+        activeInstallCancellers[cancellerID] = canceller
+        defer { activeInstallCancellers.removeValue(forKey: cancellerID) }
         let result = await LocalAgentClient.runAsync(binaryPath: binary.path, args: arguments, stdinText: "",
                                                      timeout: timeout, currentDirectory: root,
                                                      environment: try environment(model), preserveEnvironment: true,
@@ -941,15 +972,15 @@ final class LocalModelSupervisor: ObservableObject {
     /// A detached weights volume affects managed work only. The user's separate
     /// server and other local tools can finish their turn.
     func weightsUnavailable() {
-        activeInstallCanceller?.cancel()
+        for canceller in activeInstallCancellers.values { canceller.cancel() }
         if let child = resident { evict(child.model) }
     }
 
     /// Stops everything at once (the app is quitting). Active downloads and reads in flight are stopped synchronously.
     func stopAll() {
         generation += 1
-        activeInstallCanceller?.cancel()
-        activeInstallCanceller = nil
+        for canceller in activeInstallCancellers.values { canceller.cancel() }
+        activeInstallCancellers.removeAll()
         activeExternalCancel?()
         activeExternalCancel = nil
         idle?.cancel()

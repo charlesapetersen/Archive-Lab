@@ -139,8 +139,10 @@ enum LocalModelRoute {
         ids: [.mlxVLM: "nativ-community/MiniCPM-OCR-1.0-bf16"], handwrittenNES: 84.57,
         maxImageSide: 2048, literalOCRPrompt: "Convert this page to markdown.", stripsMarkdown: true)
 
-    /// W52.proc-local-compact-managed-ocr (owner, 2026-12-22): CHURRO-3B quantized to 8-bit MLX on device (~5.8 GB peak
-    /// on 16 GB+ Macs), using its system-message-only XML prompt and XML-stripping adapter. Opt-in non-commercial only.
+    /// W52.proc-local-compact-managed-ocr (owner, 2026-12-22): CHURRO-3B quantized to 8-bit MLX on device (~5.8 GB
+    /// serving peak on 16 GB+ Macs; on-device 8-bit conversion + validation measured at 5.11 GiB lifetime peak on an
+    /// 18 GB Mac, under the 10.0 GiB ceiling, W49.proc-s420-verify), using its system-message-only XML prompt and
+    /// XML-stripping adapter. Opt-in non-commercial only.
     static let churro3B8 = Pick(
         name: "CHURRO-3B", precision: "8-bit", memoryGiB: 5.8, secondsPerPage: 9.37,
         ids: [.mlxVLM: "stanford-oval/churro-3B"], handwrittenNES: 0,

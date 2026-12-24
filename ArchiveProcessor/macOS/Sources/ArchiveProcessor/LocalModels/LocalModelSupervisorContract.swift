@@ -39,6 +39,8 @@ enum LocalModelSupervisorContract {
                 with open(staged, "wb") as f:
                     f.write(b"x" * 1_000_000)
             if sys.argv[-1] == "download":
+                if repo == "quantized-fail":
+                    sys.exit(1)
                 await_poll("staging-polled")
                 alive = os.path.join(home, "alive")
                 with open(os.path.join(home, "conversion-workers"), "w") as f:
@@ -228,10 +230,13 @@ enum LocalModelSupervisorContract {
         // Start the real install while a reading stage holds a resident worker.
         let quantized = LocalModelSupervisor.Model(name: "Quantized", repo: "quantized-fixture", revision: "1",
                                                    peakGB: 5.8, downloadGB: 0.001, quantizeBits: 8)
+        let alongside = LocalModelSupervisor.Model(name: "Alongside", repo: "model-alongside", revision: "1",
+                                                   peakGB: 8, downloadGB: 0.001)
         let conversionWorkers = root.appending(path: "conversion-workers")
-        let shrunk = root.appending(path: "staging-shrunk")
         var fractions: [Double] = []
-        var reducedSamples = 0
+        var quantizedSteps: [LocalModelSupervisor.InstallStep] = []
+        var sawModelAfterWaiting = false
+        var sawWaiting = false
         do {
             let uv = root.appending(path: "uv-aarch64-apple-darwin/uv")
             let fm = FileManager.default
@@ -242,15 +247,14 @@ enum LocalModelSupervisorContract {
                 _ = await read(b)
                 let task = Task {
                     try await s.install(quantized) { step in
+                        quantizedSteps.append(step)
+                        if step == .waitingForReading { sawWaiting = true }
+                        if step == .preparing { try? Data().write(to: root.appending(path: "conversion-polled")) }
                         guard case .model(let fraction) = step else { return }
+                        if sawWaiting { sawModelAfterWaiting = true }
                         fractions.append(fraction)
                         if fraction >= 0.95 {
                             try? Data().write(to: root.appending(path: "staging-polled"))
-                        }
-                        if fm.fileExists(atPath: shrunk.path) {
-                            reducedSamples += 1
-                            // The first poll can start just before the fixture finishes replacing the files.
-                            if reducedSamples == 2 { try? Data().write(to: root.appending(path: "conversion-polled")) }
                         }
                     }
                 }
@@ -262,13 +266,45 @@ enum LocalModelSupervisorContract {
                       fractions.contains { $0 >= 0.95 } && s.residentModel == b, "\(fractions)")
                 check("S-411 conversion waits for the active reading stage",
                       s.waitingTurnCount > 0 && !fm.fileExists(atPath: conversionWorkers.path))
+                check("S-420 quantized install reports waitingForReading while stage is held",
+                      quantizedSteps.contains(.waitingForReading), "\(quantizedSteps)")
+                do {
+                    try await s.remove(quantized)
+                    check("S-420 removal is still refused while quantized install waits for stage", false, "removed")
+                } catch {
+                    check("S-420 removal is still refused while quantized install waits for stage",
+                          error as? LocalModelSupervisor.Failure == .installing, "\(error)")
+                }
+                let otherTask = Task { try await s.install(alongside) { _ in } }
+                for _ in 0..<160 {
+                    if s.isInstalled(alongside) { break }
+                    try? await Task.sleep(for: .milliseconds(25))
+                }
+                check("S-420 non-quantized install proceeds while quantized install waits for stage",
+                      s.isInstalled(alongside), "installingModel=\(String(describing: s.installingModel))")
+                otherTask.cancel()
+                _ = await otherTask.result
                 return task
             }
             try await install.value
             let workers = try String(contentsOf: conversionWorkers, encoding: .utf8)
             check("S-411 conversion starts after the old worker exits", workers == "0", workers)
-            check("S-411 install progress stays level as staging shrinks",
-                  reducedSamples >= 2 && fractions == fractions.sorted(), "\(fractions)")
+            check("S-420 quantized install reports preparing during conversion",
+                  quantizedSteps.contains(.preparing), "\(quantizedSteps)")
+            check("S-411 install progress stays monotonic and stops before conversion",
+                  !sawModelAfterWaiting && fractions == fractions.sorted(), "\(fractions)")
+            let failingQuantized = LocalModelSupervisor.Model(name: "QuantizedFail", repo: "quantized-fail", revision: "1",
+                                                              peakGB: 5.8, downloadGB: 0.001, quantizeBits: 8)
+            do {
+                try await s.install(failingQuantized) { _ in }
+                check("S-420 conversion failure fails as .conversion", false, "installed")
+            } catch {
+                let isConversion = error as? LocalModelSupervisor.Failure == .conversion
+                let msg = ManagedLocalOCR.failure(error)
+                check("S-420 conversion failure fails as .conversion with non-connection message",
+                      isConversion && !msg.localizedCaseInsensitiveContains("connection") && msg.localizedCaseInsensitiveContains("prepared"),
+                      "\(error): \(msg)")
+            }
         } catch {
             check("S-411 scratch quantized install", false, "\(error)")
         }
