@@ -97,6 +97,7 @@
     "l152_paumotuan_jps_tregear.py": "35a867a6b2267549a65e753b5fdae8878ef2ef6001cb68a5b376396c7823ab1b",
     "l153_pt_traprinq_18c19c.py": "337c9025d0fc42606f372d56417d92122218fe72dd0d4e6ea636789049694ddf",
     "l154_fo_dugvan_varskot.py": "87e1b1cb7e669d74e99389ccd01d0451818e901350f53613ad1e53cdb62f365a",
+    "l155_es_aljamiado_irhas.py": "b976bf9e09706b1d378608912abd8bfdde47af147ee765c159adf9a3e5d94fa5",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
@@ -1108,6 +1109,14 @@
       "publisher_work": "https://github.com/AnnikaSimonsen/FaroeseOCR/tree/09435e4855f004992eae585ac53824a59e4de295",
       "review_evidence": "23 pages, 801 lines from https://github.com/AnnikaSimonsen/FaroeseOCR at commit 09435e4855f004992eae585ac53824a59e4de295. The repository README states the text was OCR scanned from Timarit.is with ABBYY FineReader and proofread by a native speaker; one proofreader, no documented second review, so Tier 2. Truth is fixed line ranges of Dugvan/c1941 and Varskot/c1904, extracted deterministically by l154_fo_dugvan_varskot.py; images are the JPEGs embedded in the upstream PDFs. No text authored, checked or corrected by an LLM or against the scans. Page boundaries were located using the page split of V4ldeLund/Faroese-Historical-Print-OCR (revision 15ee7a315f05548fac78481967717772322151c8), whose text is not used because it carries later model-assisted edits. CHURRO-DS audit: l154-fo-dugvan-varskot-churro-audit.json.",
       "sha256": "026c70f7aad47cb481abaae9a02a188877db45533673b901ab0720426ec227d0",
+      "url_field": "reference_url"
+    },
+    "L155": {
+      "gt_origin": "external-human-verified",
+      "host": "doi.org",
+      "publisher": "IRHAS v1.0.0 (Zenodo 10.5281/zenodo.21824878), Journal of Open Humanities Data data paper 10.5334/johd.646",
+      "review_evidence": "Tier 1: peer-reviewed data paper (10.5334/johd.646); the deposit's CSV names a transcriber (R. Bensalah) and a second reviewer (O. Brisville-Fertin) for both manuscripts, with no prediction model used. Extracted deterministically by l155_es_aljamiado_irhas.py from the ALTO files; page images were viewed only to check legibility and alignment. No text authored, checked or corrected by an LLM or against the scans.",
+      "sha256": "87ca7f7f149917d1f28dbdf9e07bcbf46e1224b0dd27d019bc6bd2763c382e44",
       "url_field": "reference_url"
     },
     "L16": {

@@ -26158,3 +26158,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-2-20261224-id-ms-hw-latn-20c-try1 -->
 - 2026-12-24 · W52.bench-expand-acquire-3 (standing slice) · Nothing frozen ($0). `ko-type-20c-news`: recorded a `known_source` lead (Shanghai Independence News 1919-1926, page images plus typed article text on nmkpg.go.kr); whether that text is human-typed or OCR is unchecked. Note: `execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-3-ko-type-20c-news.md`.
   <!-- /W52.bench-expand-acquire-3-20261224-ko-type-20c-news-lead -->
+- 2026-12-24 · W52.bench-expand-acquire-5 (standing slice) · Froze **L155**, 40 pages of 16th-century Aljamiado manuscripts (Old Spanish in Arabic script; 27,520 chars; Tier 1 IRHAS v1.0.0). CHURRO-DS audit clean; kept mirrors verified. Unscored; $0, 0 CU; published bench copy is behind. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-5-l155-aljamiado.md).
+  <!-- /W52.bench-expand-acquire-5-l155-aljamiado -->

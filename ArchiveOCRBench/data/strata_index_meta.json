@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 361,
-    "tier1_strata": 276,
-    "clusters_total": 1256,
-    "pages_total": 9864,
+    "strata_total": 362,
+    "tier1_strata": 277,
+    "clusters_total": 1258,
+    "pages_total": 9904,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -58,6 +58,7 @@
       "Old East Slavic (Old Novgorod dialect)|Cyrs",
       "Old Georgian|Geor",
       "Old Nubian|Copt",
+      "Old Spanish|Arab",
       "Old Tupi / Portuguese / Latin|Latn",
       "Old Turkic|Orkh",
       "Ottoman Turkish|Arab",
@@ -91,18 +92,18 @@
       "5_pre_modern_paleography": 378,
       "6_underrepresented_languages_scripts": 122,
       "excluded_atlas_only": 292,
-      "unmapped_pending_audit": 150
+      "unmapped_pending_audit": 152
     },
     "by_eligibility_clusters": {
       "eligible": 802,
       "excluded": 292,
-      "pending": 162
+      "pending": 164
     },
     "by_convention_flags_status": {
-      "pending_audit": 1256
+      "pending_audit": 1258
     },
     "by_difficulty_rating": {
-      "pending": 1256
+      "pending": 1258
     }
   },
   "strata": {
@@ -1047,6 +1048,16 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L154:d-gvan-1941-nr-1-annikasimonsen-f-1949d0"
+      ]
+    },
+    "L155": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 40,
+      "cluster_count": 2,
+      "source_cluster_ids": [
+        "L155:madrid-biblioteca-nacional-de-esp-4018ed",
+        "L155:zaragoza-fundaci-n-de-las-cortes-56f2ba"
       ]
     },
     "L16": {
@@ -12455,6 +12466,70 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Faroese|Latn"
+      ]
+    },
+    "L155:madrid-biblioteca-nacional-de-esp-4018ed": {
+      "source_cluster_id": "L155:madrid-biblioteca-nacional-de-esp-4018ed",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Old Spanish|Arab."
+      },
+      "stratum": "L155",
+      "gt_tier": "Tier 1",
+      "page_count": 8,
+      "script_family": "Arab",
+      "lang_script_family": "old-spanish_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Old Spanish|Arab"
+      ]
+    },
+    "L155:zaragoza-fundaci-n-de-las-cortes-56f2ba": {
+      "source_cluster_id": "L155:zaragoza-fundaci-n-de-las-cortes-56f2ba",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Old Spanish|Arab."
+      },
+      "stratum": "L155",
+      "gt_tier": "Tier 1",
+      "page_count": 32,
+      "script_family": "Arab",
+      "lang_script_family": "old-spanish_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Old Spanish|Arab"
       ]
     },
     "L16:padr-n-de-nobles-de-ocotelolco-bn-6ade89": {
