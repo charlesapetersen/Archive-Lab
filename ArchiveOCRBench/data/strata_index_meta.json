@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 346,
+    "strata_total": 347,
     "tier1_strata": 267,
-    "clusters_total": 1238,
-    "pages_total": 9514,
+    "clusters_total": 1239,
+    "pages_total": 9530,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -68,6 +68,7 @@
       "Tahitian|Latn",
       "Tikopia / English|Latn",
       "Tongan / English|Latn",
+      "Tuamotuan (Paumotuan) / English|Latn",
       "Tundra Nenets (with Swedish/Russian glosses)|Latn+Cyrl",
       "Turrubul / English|Latn",
       "Tének (Huastec) and Spanish|Latn",
@@ -84,19 +85,19 @@
       "4_historical_handwriting_cursive": 139,
       "5_pre_modern_paleography": 378,
       "6_underrepresented_languages_scripts": 120,
-      "excluded_atlas_only": 286,
+      "excluded_atlas_only": 287,
       "unmapped_pending_audit": 144
     },
     "by_eligibility_clusters": {
       "eligible": 796,
-      "excluded": 286,
+      "excluded": 287,
       "pending": 156
     },
     "by_convention_flags_status": {
-      "pending_audit": 1238
+      "pending_audit": 1239
     },
     "by_difficulty_rating": {
-      "pending": 1238
+      "pending": 1239
     }
   },
   "strata": {
@@ -1014,6 +1015,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L151:ptwikisource-anchieta-tupi-1595"
+      ]
+    },
+    "L152": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 16,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L152:jps-paumotuan-tregear-1895"
       ]
     },
     "L16": {
@@ -12216,6 +12226,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Old Tupi / Portuguese / Latin|Latn"
+      ]
+    },
+    "L152:jps-paumotuan-tregear-1895": {
+      "source_cluster_id": "L152:jps-paumotuan-tregear-1895",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L152",
+      "gt_tier": "Tier 2",
+      "page_count": 16,
+      "script_family": "Latn",
+      "lang_script_family": "tuamotuan-paumotu-07ab44_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tuamotuan (Paumotuan) / English|Latn"
       ]
     },
     "L16:padr-n-de-nobles-de-ocotelolco-bn-6ade89": {

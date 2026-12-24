@@ -92,6 +92,7 @@
     "l149_cholenec_algonquin_1876.py": "9aee2aca3784336ba17952d9953c6fd0a86f26013e8e8ef53f4c74a52915ac93",
     "l150_solomon_outliers_jps_ray.py": "ae4a84792d504ba319955a91d7146d268d8af0a492f92a9f9ced51b0302d14dd",
     "l151_anchieta_tupi_1595.py": "96f532bc4befcc613eeced58b3e952bcdee520ef76c21ba93866ab8f87b814f7",
+    "l152_paumotuan_jps_tregear.py": "35a867a6b2267549a65e753b5fdae8878ef2ef6001cb68a5b376396c7823ab1b",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
@@ -1068,6 +1069,15 @@
       "publisher": "Portuguese Wikisource (pt.wikisource.org) ProofreadPage contributors over Wikimedia Commons File:Arte de Grammatica da Lingoa mais Vsada na Costa do Brasil (Anchieta 1595).djvu (José de Anchieta, António de Mariz, Coimbra, 1595)",
       "review_evidence": "Thirteen secular 16th-century printed grammar pages (DjVu pp. 7-11, 30-35, 39, 113; folios 1r-3r, 12v-15r, 17r, 54r; 13,546 chars), all Quality Level 4 (Validated by at least two distinct human contributors per page on pt.wikisource.org: Giro720, NogardRyuu, Joaopaulo1511, Tintazul, Trooper57; CC BY-SA 4.0), paired with pinned Wikimedia Commons DjVu scans (SHA-256 08ff8825697ce73899dc4f066adadac7fe5ae8f89d537d860d7a8193bbbf1d7b, rendered 1403x2400, publish_image=false). Deterministic extraction (l151_anchieta_tupi_1595.py) strips running headers, editorial <ref>/<includeonly> blocks, and bottom signatures/catchwords; unwraps p. 32 printed opening sentence; converts layout tables to plain row-major lines; preserves 1595 diplomatic orthography (long-s ſ, ç, tilde contractions, ¶, ✠, 🙰, Old Tupi italics) verbatim, NFC-normalized with zero residual markup. Visual spot-checks verified 1:1 scan-to-text alignment on DjVu pp. 7, 30, 32, 39, and 113.",
       "sha256": "f643758829cf603e94e8d1510f68ad473084444814b6f01a26782e5b3653d1d9",
+      "url_field": "reference_url"
+    },
+    "L152": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "web.archive.org",
+      "publisher": "University of Auckland Library, Journal of the Polynesian Society Digital Archive (Wayback capture)",
+      "review_evidence": "The University of Auckland library documents manual transcription of original page images, TEI markup and institutional editing during assembly. Page-level second review is undocumented, so this is Tier 2. No reference text was authored or corrected for this draw; l152_paumotuan_jps_tregear.py extracts the 16 three-column table pages deterministically (NFC, whitespace collapsed, one line per entry, leader dots dropped, T. heading on p. 73 and COMPARE column heading retained). All 16 page tables have zero blank or truncated headwords and zero footnotes.",
+      "sha256": "bec1d03aeb6246852f5c851586fd2a4362e8f5b6dd941457d5b3283cb72a7c51",
+      "source_url": "https://www.auckland.ac.nz/assets/about-us/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
       "url_field": "reference_url"
     },
     "L16": {
