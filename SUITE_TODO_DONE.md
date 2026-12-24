@@ -26156,3 +26156,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-1-20261224-id-ms-hw-jawi-ms-try1 -->
 - 2026-12-24 · W52.bench-expand-acquire-2 (slice): first try on id-ms-hw-latn-20c; nothing frozen, $0.
   <!-- /W52.bench-expand-acquire-2-20261224-id-ms-hw-latn-20c-try1 -->
+- 2026-12-24 · W52.bench-expand-acquire-3 (standing slice) · Nothing frozen ($0). `ko-type-20c-news`: recorded a `known_source` lead (Shanghai Independence News 1919-1926, page images plus typed article text on nmkpg.go.kr); whether that text is human-typed or OCR is unchecked. Note: `execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-3-ko-type-20c-news.md`.
+  <!-- /W52.bench-expand-acquire-3-20261224-ko-type-20c-news-lead -->
