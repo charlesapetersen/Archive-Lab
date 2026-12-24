@@ -26154,3 +26154,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · Nothing frozen ($0). First try on `id-ms-hw-jawi-ms` (17c–19c Malay Jawi handwritten hikayat/syair MS): no open Jawi-script human transcription dataset found (editions transliterate to Rumi; Wikisource returned HTTP 429); also screened Zenodo (4) and Hugging Face (12) harvest batches and logged 17 dead-ends. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-id-ms-hw-jawi-ms-try1.md).
   <!-- /W52.bench-expand-acquire-1-20261224-id-ms-hw-jawi-ms-try1 -->
+- 2026-12-24 · W52.bench-expand-acquire-2 (slice): first try on id-ms-hw-latn-20c; nothing frozen, $0.
+  <!-- /W52.bench-expand-acquire-2-20261224-id-ms-hw-latn-20c-try1 -->
