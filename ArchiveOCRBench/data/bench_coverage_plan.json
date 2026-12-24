@@ -2847,6 +2847,11 @@
                 "date": "2026-12-24",
                 "reason": "MAKHZAN has no Ottoman print; the NYU periodicals case study transcribes into Latin script; a web search found no released Arabic-script newspaper page text.",
                 "reopen": "An Arabic-script Ottoman newspaper ground-truth set with page images is released."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Checked HF (OttomanNLP/ottoman-turkish-printed-pages + koras0ff/OttomanOCR-search are 62 books with model OCR, not newspapers or human GT; benchmark-test-images has hidden Latin GT; no takvim/servet/ceride/tercuman/tanin/ikdam/mecmua GT sets), Zenodo (22756789 OttomanPageSeg is layout masks only; bestmatch searches returned no Ottoman Arabic-script newspaper GT), tr.wikisource.org Dizin ns=252 (Servet-i Funun, Hazine-i Funun, Hakimiyet-i Milliye are Latin-script transcriptions with arab=0; Ikdam/Yeni Mecmua have 0 Sayfa pages), multilingual wikisource Category:Ottoman & Incubator Ws/ota (0 newspapers), and source_harvest.py --gap (modern Republican PDFs only).",
+                "reopen": "An open-license dataset or Wikisource index releases 10+ 1860-1928 Arabic-script Ottoman newspaper/periodical page images paired with human-verified original Arabic-script text."
               }
             ]
           },
