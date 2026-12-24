@@ -1,0 +1,92 @@
+{
+  "report": "bench-corpus/ext-b240-n116-n134-calamari-20261223.md",
+  "pack_name": "b240-coptic-calamari-cachefix-20261223",
+  "candidate": "coptic-all-calamari",
+  "model": "CopticScriptorium/OCR",
+  "revision": "05fc2691f3cf3e889b630bc63e3a5c24ced63a42",
+  "versions": {
+    "numpy": "2.4.6",
+    "pillow": "13.0.0"
+  },
+  "runtime": "Google Colab T4, Calamari line ensemble",
+  "settings": {
+    "adapter": "calamari",
+    "reduce": "calamari-projection-lines"
+  },
+  "input_manifest_sha256": "aecd2cca3f2fceee413ec062f441dc2e63294384b1f66196ea116daa457bfdd4",
+  "timing": {
+    "pages": 31,
+    "load_seconds": 23.928,
+    "wall_seconds": 1344.796,
+    "counts": {
+      "ok": 139,
+      "cap": 0,
+      "error": 1,
+      "pilot_passed": 2
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N116",
+      "reader": "CopticScriptorium/OCR Calamari (Colab T4)",
+      "setting": "Calamari projection lines",
+      "pages": 20,
+      "with_text": 20,
+      "nes": 0.13282881465799584,
+      "word_f1": 0.0027777777777777775,
+      "chars_read": 948,
+      "truth_chars": 2271,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.11911598578526658,
+        0.14700821586080776
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.008333333333333333
+      ],
+      "median_nes": 0.13186813186813184,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.13282881465799584,
+      "non_cap_word_f1": 0.0027777777777777775,
+      "wall_seconds": 1664.04,
+      "report": "bench-corpus/ext-b240-n116-n134-calamari-20261223.md"
+    },
+    {
+      "stratum": "N134",
+      "reader": "CopticScriptorium/OCR Calamari (Colab T4)",
+      "setting": "Calamari projection lines",
+      "pages": 11,
+      "with_text": 11,
+      "nes": 0.014185665962538917,
+      "word_f1": 0.006269592476489028,
+      "chars_read": 54,
+      "truth_chars": 1105,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.003463203463203461,
+        0.029868693633569213
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.018808777429467086
+      ],
+      "median_nes": 0.008474576271186418,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.014185665962538917,
+      "non_cap_word_f1": 0.006269592476489028,
+      "wall_seconds": 764.25,
+      "report": "bench-corpus/ext-b240-n116-n134-calamari-20261223.md"
+    }
+  ]
+}
