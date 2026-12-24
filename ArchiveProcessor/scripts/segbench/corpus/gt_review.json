@@ -51,6 +51,7 @@
     "iedc_tukharistan.py": "712e3224be861b99697ca82730df527f47ffeb951b61c673feec3c1a0696913f",
     "iip_hebrew_epigraphy.py": "22a85e5f22fe444ead99f96951e73180b300825d4c3a18cbbcc74519b2419d65",
     "is_evening_society.py": "f3db3ade45e5fe9b99bc6a157dc88a8656df6c59bbe37bd787a7abed87a8ac0f",
+    "isicily_elymian_ceramic.py": "4ee5a824736fa019b43176849bf709cd2b7beb6a26a6c6a4278debbc0fe39b73",
     "isicily_greek_stone.py": "43a804faf1f97a1b16d77d12ea4ef6e5f9b85481f2bbb154edcf372ceb9f4598",
     "it_bellini_letters.py": "dde75ed4f01b8cd2d0eb2b964431a23da512ebd8b1cde30975a6f16df6ee7d8b",
     "it_caroso_nobilta.py": "5617ff74c85aafcd887752ccc20d8ec1c59f712bf1da307fcba66fa80559bfcf",
@@ -2695,6 +2696,15 @@
       "publisher": "Greek Wikisource (el.wikisource.org, ProofreadPage quality levels 3-4) + public-domain scan of ΦΕΚ Α 35 (28 February 1947) on Wikimedia Commons",
       "review_evidence": "12 crisp full-page dense 2-column interior scans (69,590 chars; 1280x1817 px JPEGs) of Efimeris tis Kyverniseos (Εφημερίς της Κυβερνήσεως, Τεύχος Πρώτον, Official Government Gazette of Greece), No. 35, 28 February 1947 (pp. 13-24, printed pp. 203-214, polytonic Katharevousa Greek text of the Chicago Convention on International Civil Aviation). p. 13 is ProofreadPage level 4 (validated by Ntetos) and pp. 14-24 are level 3 (proofread by Texniths; 2 distinct human contributors, no bot proofreads). Visual spot-checks on pp. 13, 14, 16, 18, 21, and 24 confirmed all pages are upright, complete, unclipped, and legible with authentic mid-20c archival print noise. Deterministic extraction from pinned revisions by n214_el_fek_1947.py (repairs two unbalanced {{c|... heading brace typos without altering text; keeps printed reading in {{sic|printed|corrected}}; drops running header and page number).",
       "sha256": "f476586ec438c4496a1fde886222d57c057da7a8b883220a6cfd0fb0be4b4a96",
+      "url_field": "reference_url"
+    },
+    "N215": {
+      "gt_origin": "external-human-verified",
+      "host": "sicily.classics.ox.ac.uk",
+      "publisher": "I.Sicily (University of Oxford / Centre for the Study of Ancient Documents; Jonathan R. W. Prag et al.)",
+      "publisher_work": "https://doi.org/10.5281/zenodo.23210545",
+      "review_evidence": "15 incised Elymian ceramic inscriptions (500-480 BCE, Segesta) from the I.Sicily v1.0.1 EpiDoc primary editions, extracted deterministically (fragment b only for ISic020323; section a only for ISic020371) and paired with visually verified cropped Oxford CSAD IIIF photographs. Every crop removes DAI color charts, rulers, display labels, and museum numbers. No truth text was edited.",
+      "sha256": "1be11651695555848c335ca43efeff057689427130b15b7d5a1226d3f15de7a2",
       "url_field": "reference_url"
     },
     "N22": {

@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 348,
-    "tier1_strata": 268,
-    "clusters_total": 1240,
-    "pages_total": 9570,
+    "strata_total": 349,
+    "tier1_strata": 269,
+    "clusters_total": 1241,
+    "pages_total": 9585,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -32,6 +32,7 @@
       "Cook Islands Māori (Rarotongan)|Latn",
       "Corsican|Latn",
       "Dharug (Sydney language) with English|Latn",
+      "Elymian|Grek",
       "Fulfulde|Arab",
       "Futuna-Aniwa (Aniwan) / English|Latn",
       "Gamilaraay / Darkinyung / English|Latn",
@@ -86,18 +87,18 @@
       "5_pre_modern_paleography": 378,
       "6_underrepresented_languages_scripts": 120,
       "excluded_atlas_only": 287,
-      "unmapped_pending_audit": 144
+      "unmapped_pending_audit": 145
     },
     "by_eligibility_clusters": {
       "eligible": 797,
       "excluded": 287,
-      "pending": 156
+      "pending": 157
     },
     "by_convention_flags_status": {
-      "pending_audit": 1240
+      "pending_audit": 1241
     },
     "by_difficulty_rating": {
-      "pending": 1240
+      "pending": 1241
     }
   },
   "strata": {
@@ -3144,6 +3145,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N214:el-wikisource-fek-a35-1947"
+      ]
+    },
+    "N215": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N215:default-jpg"
       ]
     },
     "N22": {
@@ -31041,6 +31051,38 @@
         "ell_Grek"
       ],
       "fineweb2_below_100m": false
+    },
+    "N215:default-jpg": {
+      "source_cluster_id": "N215:default-jpg",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "suspected",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Elymian|Grek."
+      },
+      "stratum": "N215",
+      "gt_tier": "Tier 1",
+      "page_count": 15,
+      "script_family": "Grek",
+      "lang_script_family": "elymian_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Elymian|Grek"
+      ]
     },
     "N22:bardoli-satyagrahno-itihas": {
       "source_cluster_id": "N22:bardoli-satyagrahno-itihas",
