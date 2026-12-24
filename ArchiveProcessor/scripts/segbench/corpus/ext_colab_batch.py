@@ -100,9 +100,9 @@ SCRIPT_SPECIALISTS: dict[str, tuple[str, str]] = {
 }
 
 # Verified T4-compatible specialists that normally target L4 (for opt-in `colab-job submit --fallback-gpu`).
-# Excludes `bandit-ocr` (explicit `dtype: bfloat16`) and `bdrc-tibetan-ocr` (unverified on T4).
+# Excludes `bandit-ocr` (explicit `dtype: bfloat16`), `bdrc-tibetan-ocr` (unverified on T4),
+# and `urdu-nastaliq-qwen3vl-2b` (OOM'd on 15.6 GiB T4 VRAM in b205c/154456; `--high-mem` only adds CPU RAM).
 SPECIALIST_FALLBACK_GPU: dict[str, str] = {
-    'urdu-nastaliq-qwen3vl-2b': 'T4:high-mem',
     'surya-fidel-hhd-ethiopic': 'T4:high-mem',
     'sinhala-pali-lightonocr-1b': 'T4:high-mem',
     'honkoku-ocr': 'T4:high-mem',

@@ -229,7 +229,7 @@ class ExtColabBatchPlanTests(unittest.TestCase):
         with patch.object(ecb, 'SPECIALIST_PILOT_HOLDS', {}):
             _, items = ecb.compute_plan(manifest, [], set())
         specs = {it['stratum']: it for it in items if it['rank'] == ecb.RANK_SPECIALIST}
-        self.assertEqual(specs['N10']['fallback_gpu'], 'T4:high-mem')
+        self.assertIsNone(specs['N10']['fallback_gpu'])
         self.assertEqual(specs['N38']['fallback_gpu'], 'T4:high-mem')
         self.assertIsNone(specs['N9']['fallback_gpu'])
         self.assertEqual(specs['N45']['fallback_gpu'], 'L4')
