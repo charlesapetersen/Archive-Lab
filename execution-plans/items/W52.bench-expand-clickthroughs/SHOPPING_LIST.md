@@ -33,6 +33,10 @@ The 10-page floor (owner, 2026-12-23) reopened candidates previously screened at
 | **Tier 3 Oceania · Chamorro (1799)** | Garrido proclamation (Guam), Library of Congress item 11 | **14 file leaves, eligible sides unverified** | Locate reel 3 and an extractable historical-spelling edition. The standalone journal PDF rasterizes the comparison tables. [Source audit](../W52.bench-expand-slices/20261223-W52.bench-expand-strata-oceania-pacific-chamorro-witnesses.md). |
 | **Tier 1.b · Coptic documentary** | `P.Brux.Bawit` (Alain Delattre, 2007) — monolingual Coptic papyri | **16** | Reopened (`dead-ends.jsonl` L136). 16 single-part XML editions ≥80% Coptic (pair with plates; check dedup vs. `N112`). |
 | **Tier 1.a · Dutch Gothic print (OPEN)** | KB IMPACT project (`lab.kb.nl/dataset/ground-truth-impact-project`) | **10–19?** | Reopened (`dead-ends.jsonl` L104). Re-check exact count of literal long-`ſ` pages without PUA/replacement chars; freeze if ≥10. |
+| **Tier 3 Europe · Upper Sorbian print** | *Łužica* 1909, SSPT1 (Zenodo `11218527`), already downloaded | **31** | Reopened. Rebuild the documented draw, freeze as `N169` with CHURRO-DS-trained models excluded. [Note](../W52.bench-expand-slices/20261223-W52.bench-expand-reopen-overlap-and-floor.md). |
+| **Tier 1.b · Romanian transitional script (OPEN)** | RTS-OCR (Kaggle `mariuspenteliuc/rts-ocr`) | **154 page images in CHURRO-DS** | Reopened. Confirm page scans, page-level human text and dates upstream. [Note](../W52.bench-expand-slices/20261223-W52.bench-expand-reopen-overlap-and-floor.md). |
+| **Tier 3 Americas · Haida** | Swanton, *Haida Texts and Myths*, Skidegate, 1905 (Gutenberg `74172`) | **unverified** | Reopened. Confirm page-aligned human text and exposure; exclude the Haida Tesseract model. [Note](../W52.bench-expand-slices/20261223-W52.bench-expand-reopen-overlap-and-floor.md). |
+| **Tier 2 · Maltese handwriting** | MLRS Miktub `6f0b578e`, corrected pages | **35 before screening** | Reopened. Needs 10 or more non-canonical, non-devotional pages identified by work. [Note](../W52.bench-expand-slices/20261223-W52.bench-expand-reopen-overlap-and-floor.md). |
 
 ---
 
