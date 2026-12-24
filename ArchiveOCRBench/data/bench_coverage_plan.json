@@ -2944,10 +2944,12 @@
             "format_note": "manuscript",
             "script": "Deva",
             "period": "1600–1900",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N209"
+            ],
+            "status_hint": "covered",
             "lead": "Open: GRETIL / SARIT / Cambridge Digital Library / HF Sanskrit HTR sets",
-            "notes": "High scholarly priority for classical Indology."
+            "notes": "N209: 35 Sanskrit Devanagari pothi manuscript folios (Tier 2 external-human-unreviewed, Muktabodha/eGangotri via HF tadad/midf-egangotri-sanskrit pages-reviewed-v0.5). Left open for Tier 1 upgrade if desired; reconciled from stratum_assignments."
           },
           {
             "slot_id": "sa-hi-hw-hindi-mod",
@@ -3141,7 +3143,16 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Torre do Tombo / BND / Zenodo Iberian HTR",
-            "notes": "Medieval Galician-Portuguese and royal chancery paleography."
+            "notes": "Medieval Galician-Portuguese and royal chancery paleography.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "item": "W52.bench-expand-depth",
+                "outcome": "no-freeze",
+                "source": "Arch-W/iForal-Dataset / SSamDav/iforal",
+                "note": "Primary open medieval Portuguese charter dataset (iForal, 1217-1491) is already included in baseline stratum L5 (26 pages)."
+              }
+            ]
           },
           {
             "slot_id": "pt-hw-processual-16c-17c",
@@ -3179,7 +3190,16 @@
             "strata": [],
             "status_hint": "open",
             "lead": "BNDigital Brasil / Arquivo Nacional / Zenodo",
-            "notes": "Modern 20c Portuguese/Brazilian pen cursive."
+            "notes": "Modern 20c Portuguese/Brazilian pen cursive.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "item": "W52.bench-expand-depth",
+                "outcome": "no-freeze",
+                "source": "Zenodo 11637681 (BRESSAY); HF KobayashiShiroe/OCR-pipeline-historical-data; Transkribus AHP",
+                "note": "BRESSAY (Zenodo 11637681) is contemporary essays rather than 20c archival letters/notebooks; HF KobayashiShiroe/OCR-pipeline-historical-data returned HTTP 401; Transkribus AHP Portuguese 19c-20c model data is not openly downloadable."
+              }
+            ]
           }
         ],
         "headroom_note": "Early 20c Brazilian print saturated (E26 0.962); 19c Brazilian cursive (L23 0.796) has headroom."
@@ -3326,7 +3346,16 @@
             "strata": [],
             "status_hint": "open",
             "lead": "NIOD / Dutch digital archives / Zenodo",
-            "notes": "Modern 20c Dutch pen cursive."
+            "notes": "Modern 20c Dutch pen cursive.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "item": "W52.bench-expand-depth",
+                "outcome": "no-freeze",
+                "source": "DANS 10.17026/SS/UUVUW2 (NIOD War Letters 1935-1950); Zenodo 11209325",
+                "note": "NIOD War Letters (DANS 10.17026/SS/UUVUW2) has all TXT/ALTO XML files marked restricted=True; Zenodo 11209325 (Keijser/National Archives) covers 17c-19c VOC and notarial deeds rather than 20c everyday cursive."
+              }
+            ]
           }
         ],
         "headroom_note": "19c science periodical saturated (E27 0.973); colonial handwriting (L31 0.763, L42) has solid headroom."
