@@ -246,6 +246,7 @@ def check_pack(pack: Path) -> dict[str, Any]:
 def cmd_prepare(pack: Path, root: Path, groups: list[str]) -> int:
     """CPU prepare job: verify imports and pre-download HF snapshots into $HF_HOME."""
     from huggingface_hub import snapshot_download
+    check_pack(pack)
 
     manifest = json.loads((pack / "shakeout.json").read_text(encoding="utf-8"))
     selected = [c for c in manifest["candidates"] if c["group"] in groups]

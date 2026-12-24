@@ -151,6 +151,31 @@ class TestIndexShakeout(unittest.TestCase):
         self.assertEqual(image_url, "data:image/jpeg;base64," +
                          S.base64.b64encode(pages[2]["source_id"].encode()).decode())
 
+    def test_real_submit_does_not_need_the_login_nodes_python(self):
+        fake = self.tmp / "bin"
+        fake.mkdir()
+        for name, body in (("python3", "exit 1"), ("sbatch", "echo 123")):
+            (fake / name).write_text("#!/bin/bash\n%s\n" % body)
+            (fake / name).chmod(0o755)
+        env = dict(os.environ, PATH="%s:%s" % (fake, os.environ["PATH"]), SCRATCH=str(self.tmp / "scratch"),
+                   GROUP_HOME=str(self.tmp / "home"), USER="u")
+        env.pop("ARCHIVE_UNATTENDED", None)
+        env.pop("SKIP_PREPARE", None)
+        p = subprocess.run(["bash", str(self.pack / "support/sherlock/index-shakeout/submit.sh"), str(self.pack)],
+                           capture_output=True, text=True, env=env)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        jobs = self.tmp / "scratch/fs-ocr" / self.pack.name / "jobs.tsv"
+        self.assertEqual(len(jobs.read_text().splitlines()), 4)
+
+    def test_prepare_refuses_a_tampered_image_before_any_download(self):
+        manifest = S.check_pack(self.pack)
+        (self.pack / manifest["pages"][0]["image"]).write_bytes(b"different image")
+        hub = mock.Mock()
+        with mock.patch.dict(sys.modules, {"huggingface_hub": hub}):
+            with self.assertRaisesRegex(ValueError, "does not match its pin"):
+                S.cmd_prepare(self.pack, self.tmp / "root", ["l40s-1x"])
+        hub.snapshot_download.assert_not_called()
+
     def test_unattended_submit_is_refused(self):
         p = self.submit()
         self.assertEqual(p.returncode, 2)

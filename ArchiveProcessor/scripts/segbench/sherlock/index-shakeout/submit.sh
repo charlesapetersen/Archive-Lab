@@ -15,8 +15,10 @@ for f in sh.env bin/py index-shakeout/job.sh index-shakeout/shakeout.py; do
   [ -s "$SH_DIR/$f" ] || { echo "pack is missing support/sherlock/$f"; exit 2; }
 done
 [ -s "$PACK/shakeout.json" ] || { echo 'pack is missing shakeout.json'; exit 2; }
-python3 "$SH_DIR/index-shakeout/shakeout.py" check "$PACK"
 if [ "$DRY" = --dry-run ]; then
+  # On the Mac only: Sherlock's own python3 is 3.6 and cannot parse shakeout.py. There the prepare job and each GPU
+  # job make the same check inside the image.
+  python3 "$SH_DIR/index-shakeout/shakeout.py" check "$PACK"
   ROOT="/scratch/users/cp1/fs-ocr/$NAME"
 else
   source "$SH_DIR/sh.env"
