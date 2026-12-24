@@ -26076,3 +26076,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   (`FACSIMILE_SEARCH_20261224.md`). No requests placed; none worth placing. Kept: `~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/bikol-bandala-testimonies-1704/`
   (API item list, 15 images, SHA256SUMS), the lead's inputs; item scratch moved to the Trash.
   <!-- /W52.bench-expand-facsimile-edition-search -->
+- 2026-12-24 · W52.bench-expand-strata-americas-oceania (standing slice) · Filed acquisition leads for the Largillier Miami-Illinois dictionary and Oldendorp's Virgin Islands Dutch Creole dictionary. Recorded the Magens manuscript's page limit and two reference screens. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/2026-12-24-W52.bench-expand-strata-americas-oceania-miami-illinois-carriols.md). · §Archive OCR Bench
+  <!-- /W52.bench-expand-strata-americas-oceania-miami-illinois-carriols -->
