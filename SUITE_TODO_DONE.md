@@ -25954,3 +25954,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 · W52.bench-expand-strata-europe-diaspora (standing slice) · Froze **N183**, 27 pages of 1868-1900 Swedish police handwriting from the Riksarkivet Gothenburg Police Chamber set (Tier 2: human transcription without a documented review; 47,972 chars; pages naming a handwriting model left out); filled `sv-hw-19c-cursive`. Riksarkivet and HTRflow models trained on it are excluded. Not scored. §Benchmark
   <!-- /W52.bench-expand-strata-europe-diaspora-n183 -->
+- 2026-12-24 · W52.bench-expand-strata-asia-mena (standing slice) · §Benchmark: screened Dhivehi, Dzongkha, Turkmen, Uzbek, Mongolian, Lao and Pashto sources; nothing frozen, one try recorded for each. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-asia-mena-thaana-turkic-mongolic-screen.md). Spend was zero dollars.
+  <!-- /W52.bench-expand-strata-asia-mena-20261224-thaana-turkic-mongolic-screen -->
