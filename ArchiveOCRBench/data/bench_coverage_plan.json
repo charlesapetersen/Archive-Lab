@@ -2333,9 +2333,11 @@
             "format_note": "scroll / codex",
             "script": "Jpan",
             "period": "900–1580",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "CODH / NDL / Kyoto University Rare Materials",
+            "strata": [
+              "N196"
+            ],
+            "status_hint": "filled",
+            "lead": "Frozen as N196 (35 pages of 1332–1559 documents, Princeton Komonjo site).",
             "notes": "Pre-Edo classical Japanese/kanbun manuscript traditions distinct from Edo woodblock/kuzushiji."
           },
           {
@@ -2345,9 +2347,11 @@
             "format_note": "archival document",
             "script": "Jpan",
             "period": "1450–1868",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Minna de Honkoku / UTokyo Historiographical Institute / CODH",
+            "strata": [
+              "N198"
+            ],
+            "status_hint": "filled",
+            "lead": "Frozen as N198 (13 pages of 1456–1563 documents, Princeton Komonjo site).",
             "notes": "Documentary samurai, temple, and village archival deeds/petitions distinct from literary kuzushiji (E13)."
           },
           {
@@ -9067,6 +9071,14 @@
       "language_id": "ja",
       "language_name": "Japanese",
       "slot_id": "ja-hw-pre-edo-kanbun",
+      "subgroup": "core",
+      "modality": "handwriting"
+    },
+    "N198": {
+      "tier": "1.a",
+      "language_id": "ja",
+      "language_name": "Japanese",
+      "slot_id": "ja-hw-komonjo-sorobun",
       "subgroup": "core",
       "modality": "handwriting"
     }
