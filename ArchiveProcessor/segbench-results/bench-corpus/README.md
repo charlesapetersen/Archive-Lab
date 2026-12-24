@@ -5057,3 +5057,13 @@ the sixteenth century through 1829. The CHURRO-DS audit and manifest
 comparisons found no overlap. Both private copies include the pinned
 PDF and HTML inputs. OCR scoring is pending.
 [Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-north-sahel-n195-hathaway-genizah.md).
+
+## L146 — Sranan Tongo folktales in print, Suriname (1997)
+
+Twenty-five pages from a single illustrated Paramaribo printing, paired
+with the National Library of the Netherlands’ manually checked DBNL
+edition (Tier 1). The pinned CHURRO-DS and manifest audits found no
+matches. Both private copies include the pinned facsimile and edition
+files. The draw covers late-20th-century printed prose and dialogue.
+OCR scoring is pending.
+[Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-americas-oceania-l146-sranan-anansi.md).

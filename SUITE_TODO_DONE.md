@@ -26021,3 +26021,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - **W52.bench-expand-strata-europe-diaspora slice, 2026-12-24** · §Benchmark: froze **N197**, 36 pages of a Hungarian book printed in Budapest in 1894 (Tier 2). Standing item stays open. Reader scores pending; the published ArchiveOCRBench copy is behind.
   <!-- /W52.bench-expand-strata-europe-diaspora-n197 -->
+
+- 2026-12-24 · W52.bench-expand-strata-americas-oceania (standing slice) · Froze L146, 25 Tier 1 Sranan Tongo pages printed in Paramaribo in 1997. The CHURRO-DS and manifest audits found no overlap. Verified both private copies, 53 files each including the pinned facsimile and reference edition. OCR scoring pending. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-americas-oceania-l146-sranan-anansi.md).
+  <!-- /W52.bench-expand-strata-americas-oceania-l146 -->

@@ -84,6 +84,7 @@
     "l143_niuean_jps_niue_fekai.py": "ab9d4a65b7f7c9d9057786f9dd132743afb66c115283802d5c89ac21f84e1611",
     "l144_corse_muvra.py": "7142da1a7b5be509bdcb0a984f8594b061ac8cd3a566f298b7e896db10405afc",
     "l145_tikopia_jps_durrad.py": "463b11b21e65317586c972bdb1737582a86b97fd12dc472e16404fa44156883c",
+    "l146_sranan_anansi_1997.py": "4649a6b2b535802b79492bda7b321e0778805ebda74dd2abe9adaf580da1e8d8",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
@@ -344,7 +345,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "34ffe0319815dcd51382f9dc6dc072805a2dfb87ff850bc88afea8293ad75f48",
+  "readme_sha256": "01ecf91ee04ab7928189497252e19cf06bd92a8941b3d23618c45dc43c353daa",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -988,6 +989,14 @@
       "review_evidence": "The University of Auckland library documents manual transcription of original page images, TEI markup and institutional editing during assembly. Page-level second review is undocumented, so this is Tier 2. No reference text was authored or corrected for this draw.",
       "sha256": "f3b6a1a97fcfad6f8995fdcc0bf64d4df6fca7f0a9f18158989c6d53bcf2014f",
       "source_url": "https://www.auckland.ac.nz/assets/about-us/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
+      "url_field": "reference_url"
+    },
+    "L146": {
+      "gt_origin": "external-human-verified",
+      "host": "www.dbnl.org",
+      "publisher": "DBNL / National Library of the Netherlands (KB), diplomatic TEI transcription of KITLV Leiden copy M 1997 A 3437.",
+      "review_evidence": "The National Library of the Netherlands documents manual checking and correction of all DBNL texts (https://www.kb.nl/en/over-ons/expertises/OCR#how-does-the-kb-use-ocr). The 2023 edition colophon identifies KITLV Leiden M 1997 A 3437 as the witness and lists editorial interventions on pp. II, 29, 30, 32 and 39, outside this draw. The pinned diplomatic TEI gives 25 Sranan text pages, printed pp. 1–10 and 12–26 (facsimile leaves 7–16 and 18–32). Page 11 is a captionless illustration. The extraction preserves edition spelling and diacritics; DBNL encodes dialogue with single typographic quotes. Original scan JPEG streams match a separate Poppler extraction byte for byte.",
+      "sha256": "fd86146a9bfe56137a00225c3e3d02b806f54d54294824cfd10ea1d677bfe2e2",
       "url_field": "reference_url"
     },
     "L15": {
