@@ -1,0 +1,110 @@
+{
+  "stratum": "N245",
+  "draw_sha256": "7ba28690ac31d7b39f0b398f50a5cb3910e7ffe6c0d78bb9290fee3ef631a253",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 909,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 8,
+  "text_identifier_samples": [
+    [
+      "train-00049-of-00101",
+      "siecle-imprime-18",
+      "siecle-imprime-18/bpt6k6495917k_f15"
+    ],
+    [
+      "train-00049-of-00101",
+      "siecle-imprime-18",
+      "siecle-imprime-18/bpt6k6495917k_f16"
+    ],
+    [
+      "train-00049-of-00101",
+      "siecle-imprime-18",
+      "siecle-imprime-18/bpt6k6495917k_f20"
+    ],
+    [
+      "train-00049-of-00101",
+      "siecle-imprime-18",
+      "siecle-imprime-18/bpt6k6495917k_f22"
+    ],
+    [
+      "train-00062-of-00101",
+      "lidi",
+      "lidi/PirroLigorio_Ja_III_3_034b"
+    ],
+    [
+      "train-00070-of-00101",
+      "impact",
+      "impact/00434627"
+    ],
+    [
+      "train-00070-of-00101",
+      "impact",
+      "impact/00434628"
+    ],
+    [
+      "train-00074-of-00101",
+      "impact",
+      "impact/00441580"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 55,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 25740,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "test-00000-of-00003.parquet",
+      230,
+      "iedc_24_doc_5",
+      "borderline",
+      6,
+      121,
+      0.1085
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      593,
+      "iedc_24_doc_5",
+      "borderline",
+      6,
+      120,
+      0.04
+    ]
+  ],
+  "peak_rss_mb": 74.62,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "bactrian_language_records": 0
+}

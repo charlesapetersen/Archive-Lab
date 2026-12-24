@@ -50,6 +50,7 @@
     "gurna_coptic_ostraca.py": "b2ca3b5bde9ca251a51711a0d2e11e1cb12cd4ec4f0373156e6e9a2d6dd5ca34",
     "hathaway_genizah.py": "69d5b0fb0b0d30fadc40bb659a5d1eadefb3436c6aa1ac999d331a5eefc19bdc",
     "hil_wikisource_talikala.py": "e5bdd8dcaa48b90e22db4a8438c5c9490d7d1c469b3b9b3bc2781fc99fd724d1",
+    "iedc_bactrian.py": "dadfc9be193a24f178719bd8088e88ccbd647e5e6ebf4f5294b44e7cce4f0c91",
     "iedc_tukharistan.py": "712e3224be861b99697ca82730df527f47ffeb951b61c673feec3c1a0696913f",
     "iip_hebrew_epigraphy.py": "22a85e5f22fe444ead99f96951e73180b300825d4c3a18cbbcc74519b2419d65",
     "is_evening_society.py": "f3db3ade45e5fe9b99bc6a157dc88a8656df6c59bbe37bd787a7abed87a8ac0f",
@@ -3002,6 +3003,15 @@
       "publisher_work": "https://wikisource.org/wiki/Index:1934_Pamagconserva_at_Pamaglutung_Filipino.pdf",
       "review_evidence": "Tier 1. 25 evenly spaced ProofreadPage level-4 (Validated by a second contributor) body pages across PDF pp. 5-164 (excluding covers, copyright, ToC, index, advert, level-1/3 pages, and wiki-table/multicol pages). Revision dump and source PDF SHA-256 pinned in pam_wikisource_cookbook.py. Deterministic markup removal; no text corrected. Three page images (PDF pp. 5, 20, 50) visually inspected against Wikisource text: crisp colour scans with authentic foxing and ~99.8% human accuracy in original 1930s Spanish-influenced Kapampangan orthography (qñg, c/qu, ñg). Pre-freeze checks: CHURRO-DS passage, identifier and image audit clear; non-scriptural 1934 printed cookbook; web search found no Kapampangan/Filipino Latin OCR specialist <=9B parameters (only AdrielAmoguis/Baybayin-OCR for Baybayin script).",
       "sha256": "0ba013a744e2fe138aa87bdaf23232a4b58c6d44e44152b889543817017274da",
+      "url_field": "reference_url"
+    },
+    "N245": {
+      "gt_origin": "external-human-verified",
+      "host": "www.invisible-east.org",
+      "publisher": "Invisible East Digital Corpus (University of Oxford), reproducing Nicholas Sims-Williams's published Bactrian Documents from Northern Afghanistan editions",
+      "publisher_work": "https://www.invisible-east.org/corpus/?filter_fk_primary_language=2",
+      "review_evidence": "All 11 documents are marked Gold in IEDC (external peer review through book or journal publication) and reproduce Nicholas Sims-Williams's scholarly Bactrian Greek-script readings. Immutable HTML and JPEG SHA-256 receipts pin each distinct manuscript object (one upright 1r or 1r (open) folio per document; IEDC 13 excluded for Latin 'o' homoglyphs, IEDC 20 for 14/27 bracketed lines, and IEDC 2 because the photograph is upside down 180 deg despite EXIF orientation=1). Normalization strips only combining dot below (U+0323), flattened lowercase ASCII footnote callout letters (a-z), and Leiden bracket delimiters ([]()<> {}), preserving Bactrian Greek letters including sho (ϸ), koppa (ϙ), stigma (ϛ), numeral primes (ʹ), combining overlines (̅), line breaks, and word division. Clay seal impressions are excluded from the reference.",
+      "sha256": "7ba28690ac31d7b39f0b398f50a5cb3910e7ffe6c0d78bb9290fee3ef631a253",
       "url_field": "reference_url"
     },
     "N25": {
