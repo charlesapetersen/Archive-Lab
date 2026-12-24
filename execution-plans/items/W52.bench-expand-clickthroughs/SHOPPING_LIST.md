@@ -61,6 +61,56 @@ The 10-page floor (owner, 2026-12-23) reopened candidates previously screened at
 - **Reference caution for every University of Hawaiʻi Press EPUB:** the text looks like corrected OCR. Compare each page with its scan before use.
 - **Other books from that hub need a scan:** Kusaiean, Kapampangan, Ilokano, Pangasinan and Hiligaynon dictionaries appear on the Internet Archive as original printings, but whether they can be downloaded is unchecked. No Mokilese or Carolinian scan was found there.
 
+**Fourth round, same day: Stanford's subscriptions**
+
+- **Downloaded, for the open slot `yi-hw-early-modern`:** `yiddish-arnheim-turniansky`, from EBSCO. It has 23 letters of 1666 and 1678, each with a facsimile and an original-script transcription.
+- **Brill works through Stanford on `brill.com`, not on `degruyterbrill.com`.** Five books opened. The Edessa, Hatra, Pelevin and Rabghuzi volumes have no usable original-script text (see `dead-ends.jsonl`). Barber's *Print Culture and the First Yoruba Novel* has the Yoruba text, but no scan of the 1957 printing was found.
+- **Not licensed at Stanford:** Akehurst's Agen customs on Brepols; Young's *Fables* on the Meiner e-library; Honemann & Palmer and the 1964 *Dukus Horant* on De Gruyter.
+- **University of Hawaiʻi Press dictionaries still need scans of the original printings.** The open Kapampangan PDF on Project MUSE is newly set type with no page images; the others are probably the same (not opened). SAL3 holds the Kusaiean, Kapampangan, Ilokano, Mokilese and Carolinian printings. For Pangasinan and the Hiligaynon dictionary one query found only the online text.
+- **Best scan request not yet placed:** Rodolphine Young, *Fables de La Fontaine* (1983), printed pp. 10-34. Bollée and Kriegel's electronic edition gives the text, and the fables occupy pp. 10-54.
+- **Navajo:** Special Collections holds the 1953 pre-primer that `americas-navajo-bia-readers` needs.
+- **Collocott's Tongan vocabulary** (https://www.jstor.org/stable/20702026) opens on JSTOR through Stanford; the download needs the owner to accept JSTOR's terms. Auckland's keyed text is still unavailable.
+- **Text only:** Medina García's dissertation on Nahuatl petitions is in the clickthroughs cache under `nahuatl-petitions-medina-garcia`. It has no manuscript photographs.
+- **Stanford print copies, found by one SearchWorks query each (no request placed unless a lead file says so).** A printed transcription still needs a checked digital text before it can serve as a reference.
+  - An Album of Dated Syriac Manuscripts (Syriac): Green Library · The 1946 original is in SAL3. https://searchworks.stanford.edu/view/12143602
+  - Tratado de paleografía española, vols. 2–3 (Spanish, 12th–17th c.): SAL3 storage. https://searchworks.stanford.edu/view/1675927
+  - Russkaia paleografiia (Russian, 11th–19th c.): SAL3 storage · 1966 edition; the 1982 edition is there too. https://searchworks.stanford.edu/view/693231
+  - An Introduction to Chaghatay (Chaghatay): Green Library. https://searchworks.stanford.edu/view/14022710
+  - Specimens of Mediaeval Hebrew Scripts, vols. 1–3 (Hebrew, medieval): Green Library · Hebrew edition; which volumes is not checked. https://searchworks.stanford.edu/view/216352
+  - The Book of Hebrew Script (Hebrew): Green Library · 2002 edition. https://searchworks.stanford.edu/view/5330049
+  - Greek Bookhands of the Early Byzantine Period (Greek, 4th–9th c.): Green Library. https://searchworks.stanford.edu/view/9263452
+  - Dated Greek Manuscripts, Italy (1972) and Great Britain (1980) (Greek, 13th–14th c.): SAL3 storage · Italy volume, 1972. The Great Britain volume is there too. https://searchworks.stanford.edu/view/850581
+  - Codices Latini Antiquiores (Latin, before 800): Green Library. https://searchworks.stanford.edu/view/2212003
+  - Deutsche Handschriften 1100–1400 (German, 1100–1400): SAL3 storage. https://searchworks.stanford.edu/view/1324683
+  - Hebrew and Hebrew-Latin Documents from Medieval England (Hebrew and Latin): Green Library. https://searchworks.stanford.edu/view/11404891
+  - Documentos de época visigoda (Latin, Visigothic): SAL3 storage. https://searchworks.stanford.edu/view/4666368
+  - Sol T. Plaatje: A Life in Letters (Setswana): SAL3 storage. https://searchworks.stanford.edu/view/13869441
+  - La tradition arabico-malgache vue à travers le manuscrit A-6 d'Oslo (Malagasy (Arabic script)): SAL3 storage. https://searchworks.stanford.edu/view/1526243
+  - Chronicles from Gonja (Arabic, Ghana): Green Library. https://searchworks.stanford.edu/view/1249822
+  - Fables de La Fontaine (Seychelles Creole): SAL3 storage. https://searchworks.stanford.edu/view/1510889
+  - Twi Mmebusem, with Lange's edition (Twi): SAL3 storage · Lange, 1990. The 1879 scan is already online. https://searchworks.stanford.edu/view/154282
+  - Kikongo Catechism of 1624 (Kikongo): SAL3 storage. https://searchworks.stanford.edu/view/186731
+  - Recueil des inscriptions de l'Éthiopie, vols. 1–2 (Geʽez and South Arabian): Green Library. https://searchworks.stanford.edu/view/13455608
+  - Samarkandskie dokumenty XV–XVI vv. (Persian and Old Uzbek): Green Library. https://searchworks.stanford.edu/view/1432967
+  - Kusaiean-English Dictionary (Kosraean): SAL3 storage. https://searchworks.stanford.edu/view/883107
+  - Kapampangan Dictionary (Kapampangan): SAL3 storage. https://searchworks.stanford.edu/view/531610
+  - Ilokano Dictionary (Ilokano): SAL3 storage. https://searchworks.stanford.edu/view/531608
+  - Mokilese-English and Carolinian-English Dictionaries (Mokilese; Carolinian): SAL3 storage · Mokilese; the Carolinian is there too. https://searchworks.stanford.edu/view/919343
+  - Han wooden slips from Juyan (Classical Chinese): East Asia Library · 2014 edition; an older 1957 one is there too. https://searchworks.stanford.edu/view/11612298
+  - Becerro Gótico de Valpuesta, vol. 1 (Latin, Visigothic): SAL3 storage · 2010. https://searchworks.stanford.edu/view/9155935
+  - Le Petit Thalamus de Montpellier (Old Occitan): SAL3 storage · 2023. https://searchworks.stanford.edu/view/in00000081238
+  - Dukus Horant (Old Yiddish): SAL3 storage · Fuks, 1957; another copy is in Green. https://searchworks.stanford.edu/view/2181183
+  - Ringelblum's Warsaw Ghetto notes (Yiddish): SAL3 storage · The printed Yiddish edition, 1985. The manuscript scans are still missing. https://searchworks.stanford.edu/view/4477070
+  - Dictionnaire caraïbe-français (Island Carib): Green Library · 1999 edition. https://searchworks.stanford.edu/view/4108014
+  - Early Suriname Creole Texts (Sranan and Saramaccan): SAL3 storage · 1995. https://searchworks.stanford.edu/view/3044271
+  - Cartas mapuche: siglo XIX (Spanish, some Mapudungun): Green Library · 2008. https://searchworks.stanford.edu/view/8123474
+  - Libro de los guardianes y gobernadores de Cuauhtinchan (Nahuatl): SAL3 storage · 1995. https://searchworks.stanford.edu/view/3132700
+  - Little Man's Family (1953) and two other readers (Navajo): Special Collections · 1953 pre-primer. https://searchworks.stanford.edu/view/3042178
+  - Big Wok: Storian blong Wol Wo Tu long Vanuatu (Bislama): SAL3 storage · 1998. https://searchworks.stanford.edu/view/4310137
+  - Words of Batswana: Letters to Mahoko a Becwana, 1883–1896 (Setswana): SAL3 storage · 2006. https://searchworks.stanford.edu/view/6779967
+  - Conversación en lengua huasteca (Tének (Huastec)): Green Library. https://searchworks.stanford.edu/view/13602017
+- **Not found at Stanford by one query, or only in another edition:** Vocabulario en lengua de Mechuacan; Kala Shairi and Liyongo Songs; Àwọn aròfọ̀ orin Ṣobọ Arobiodu; Album of Armenian Paleography; Pashto Reader: Originals; A Pashto Newspaper Reader; Specimina codicum Graecorum Vaticanorum; Chartae Latinae Antiquiores, part 100: Sankt Gallen I; Arabic Palaeography; Mongolic Copies in Chaghatay; Geografija; Códice de Calkiní; Les manuscrits grecs datés, vol. 2; Voici l'histoire de nos ancêtres Anakara; BnF Malayo-polynésien 26, facsimile and commentary; Sorabe manuscript editions; Chronicle of Abdel Ghafur Jumbe Fumu, Grande Comore; Writing Yoruba with Arabic Letters for Islamic Nursery and Primary Schools; Bemba Cultural Data, vol. 1; Potopot: 1937 Boy Scout reports; Ngum a Jemea; Childhood memoir of Bonifatius Foli; Fesseha Giyorgis: travelogue (1895) and Storia d'Etiopia; Consuetudini giuridiche del Seraé; Anthology of Eritrean Weekly News articles; Studi etiopici I: Harar, pp. 284–303; A Reader of the Classical Mongolian Script; The Old Georgian Palimpsest; Antemoro chronicle HB2; Print Culture and the First Yoruba Novel, with the 1957 Ṣẹgilọla; Pangasinan Dictionary; Hiligaynon Dictionary; Dastar-nama; Qānūn, London newspaper; Naples Dioscurides, facsimile and commentary; Register of Ioannis Olokalos, Ierapetra; Livre des coutumes d'Agen (MS 42); Othoi çato etchera; Svabos færøske visehaandskrifter; Il quaderno della Fraternita di Santa Maria di Tricesimo; Wendisches Noth- und Hülfsbüchlein; Jeannot et Thérèse; Jalostotitlán petitions of 1618; The Camarão letters; A Grammar of the Feejeean Language; The manuscripts of Mohi Ruatapu; Marũa Ma Maitũ, in Mũtiiri; Memoir of Phoui Sananikone; Colonial Quechua letters; East Cree Conversation Manual; De eerste Emsinger codex; Duvu Muya, literacy primer; Ancestral Voices (Kamela, 1940); Juliohs Siza; Litaba Tsa Basutu, 1858; Myanmar parabaik catalogue.
+
 ---
 
 ## 0. Already-Logged-In Owner Portals (Zero-Friction Multi-Stratum Mining)
