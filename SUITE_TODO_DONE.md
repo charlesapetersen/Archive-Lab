@@ -26078,3 +26078,10 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-facsimile-edition-search -->
 - 2026-12-24 · W52.bench-expand-strata-americas-oceania (standing slice) · Filed acquisition leads for the Largillier Miami-Illinois dictionary and Oldendorp's Virgin Islands Dutch Creole dictionary. Recorded the Magens manuscript's page limit and two reference screens. Zero pages frozen. [Slice record](execution-plans/items/W52.bench-expand-slices/2026-12-24-W52.bench-expand-strata-americas-oceania-miami-illinois-carriols.md). · §Archive OCR Bench
   <!-- /W52.bench-expand-strata-americas-oceania-miami-illinois-carriols -->
+- [x] **W52.bench-expand-strata-oceania-pacific, slice 2026-12-24: L150 frozen (Sikaiana, Ontong Java, Rennellese)** · §Archive OCR Bench
+  Eighteen pages of S. H. Ray's Polynesian outlier vocabularies and notes (JPS 26, 1917), Tier 2 keyed edition.
+  Reader scores are pending and the published ArchiveOCRBench copy is behind. The standing item stays open. Kept:
+  pages, text and pinned inputs under `~/Models/archive-suite/bench-corpus/extension-v1/kept/L150` and Archive
+  Test. $0.
+  [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-oceania-pacific-l150-solomon-outliers.md).
+  <!-- /W52.bench-expand-strata-oceania-pacific-l150 -->

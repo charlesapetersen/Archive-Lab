@@ -1,0 +1,93 @@
+{
+  "stratum": "L150",
+  "draw_sha256": "c868f18989d27732bc74abb2581ddc93c004cd516a4558722ba39276480cb420",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1176,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 1,
+  "text_identifier_samples": [
+    [
+      "train-00051-of-00101",
+      "voc",
+      "voc/NL-HaNA_1.04.02_7670_0342"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 153,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 5,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 42120,
+  "heldout_matches": [],
+  "heldout_borderline_count": 4,
+  "heldout_borderline_top": [
+    [
+      "dev-00000-of-00003.parquet",
+      285,
+      "v26-p171",
+      "borderline",
+      6,
+      117,
+      0.4067
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      285,
+      "v26-p173",
+      "borderline",
+      6,
+      109,
+      0.3764
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      285,
+      "v26-p105",
+      "borderline",
+      5,
+      95,
+      0.3378
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      285,
+      "v26-p35",
+      "borderline",
+      6,
+      105,
+      0.329
+    ]
+  ],
+  "peak_rss_mb": 47.27,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "english_language_records": 5943
+}

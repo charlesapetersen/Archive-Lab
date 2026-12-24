@@ -90,6 +90,7 @@
     "l147_nuguria_takuu_jps_ray.py": "526c45fc6fa7ea98e46901281f1cd57af2352933cee209ff17f11527df94fb60",
     "l148_aniwa_jps_gray.py": "4aaec369305a069ee9401b999d6e124813f37be797e5cb72d609a8e564da3b80",
     "l149_cholenec_algonquin_1876.py": "9aee2aca3784336ba17952d9953c6fd0a86f26013e8e8ef53f4c74a52915ac93",
+    "l150_solomon_outliers_jps_ray.py": "ae4a84792d504ba319955a91d7146d268d8af0a492f92a9f9ced51b0302d14dd",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
@@ -1042,6 +1043,15 @@
       "publisher": "Danish National Archives DiEm HTR",
       "review_evidence": "40 complete openings (sequences 5–44 of register 0834247701) from the Danish National Archives (Rigsarkivet) DiEm HTR dataset (CC BY 4.0); published PAGE and ALTO transcriptions agree on all 3,391 nonempty lines.",
       "sha256": "f4d8a4cb9947a4ddf2cb3ed5c51517e6df60e68a4aa373c2b6be4ad39fa1b486",
+      "url_field": "reference_url"
+    },
+    "L150": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "web.archive.org",
+      "publisher": "University of Auckland Library, Journal of the Polynesian Society Digital Archive (Wayback captures)",
+      "review_evidence": "The University of Auckland library documents manual transcription of original page images, TEI markup and institutional editing during assembly. Page-level second review is undocumented, so this is Tier 2. No reference text was authored or corrected for this draw; l150_solomon_outliers_jps_ray.py applies L147's extraction (table rows joined, footnote numbers dropped, keyed footnotes placed on their printed pages).",
+      "sha256": "c868f18989d27732bc74abb2581ddc93c004cd516a4558722ba39276480cb420",
+      "source_url": "https://www.auckland.ac.nz/assets/about-us/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
       "url_field": "reference_url"
     },
     "L16": {
@@ -2576,6 +2586,14 @@
       "sha256": "5e2c448e4717307cfec0f229cc7867d2e99d194841e946bc3d0b3b1ac9330c0d",
       "url_field": "reference_url"
     },
+    "N206": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "fa.wikisource.org",
+      "publisher": "Persian Wikisource (fa.wikisource.org, ProofreadPage quality level 3) + Wikimedia Commons scans",
+      "review_evidence": "15 pages (8 issues, August 1926) of the Tehran daily Ettelaat, each proofread (level 3) by one person, not validated by a second. Pinned revisions, deterministic extraction by fa_wikisource_ettelaat.py. Words the transcriber marked illegible (up to 13 marks on a page) are omitted from the reference. No transcription was changed.",
+      "sha256": "72995987eceb3e2db88a9df3825d92850302020328d732cf60ac810c71f0a83a",
+      "url_field": "reference_url"
+    },
     "N207": {
       "gt_origin": "external-human-unreviewed",
       "host": "hy.wikisource.org",
@@ -3213,14 +3231,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N206": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "fa.wikisource.org",
-      "publisher": "Persian Wikisource (fa.wikisource.org, ProofreadPage quality level 3) + Wikimedia Commons scans",
-      "review_evidence": "15 pages (8 issues, August 1926) of the Tehran daily Ettelaat, each proofread (level 3) by one person, not validated by a second. Pinned revisions, deterministic extraction by fa_wikisource_ettelaat.py. Words the transcriber marked illegible (up to 13 marks on a page) are omitted from the reference. No transcription was changed.",
-      "sha256": "72995987eceb3e2db88a9df3825d92850302020328d732cf60ac810c71f0a83a",
       "url_field": "reference_url"
     }
   }
