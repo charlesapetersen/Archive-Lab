@@ -26040,3 +26040,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 - W52.bench-expand-strata-americas-oceania (standing slice, 2026-12-24): screened the 1861 Mutsun grammar and rejected it for source exposure; nothing frozen.
   <!-- /W52.bench-expand-strata-americas-oceania-20261224-mutsun -->
 - 2026-12-24 · W52.bench-expand-strata-africa (standing slice) · Screened Soninke/Mandinka Ajami, Ethiopic and southern-African letter leads; nothing frozen, and the Soninke thesis is still uninspected. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-soninke-ethiopic-screen.md). Spend was zero dollars. · §Bench
+
+- W52.bench-expand-strata-americas-oceania (standing slice, 2026-12-24): screened 1612 Aymara print and searched for Indigenous-language page datasets; nothing frozen.
+  <!-- /W52.bench-expand-strata-americas-oceania-20261224-aymara -->
