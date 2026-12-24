@@ -73,6 +73,22 @@ with zero wrong links and zero duplicates.
 
 Gating saved 728 tiles (28.6%) and 10.57 inference minutes with the same exact links.
 
+## One-column endnote book 2
+
+Both Vision arms landed the same 28 of 35 sampled links, with no wrong or duplicate clicks. Each
+emitted 498 links across the 428-page book. The fixed matcher found the audited Notes opener at
+prepared page index 363 and mapped 654 definitions. Both VLM arms mapped the same definitions,
+landed all 35 links, and emitted 638 links across the book. Neither arm lost an exact Vision link
+or produced a wrong or duplicate scored click.
+
+| VLM arm | Selected pages | Pages with tiles | Tiles | Cached replies | Inference (min) | Estimated benchmark elapsed (min) | Model process peak (GB) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Target-gated | 347 | 347 | 4,808 | 4,808 | 82.94 | 87.46 | — |
+| Whole-book | 428 | 421 | 5,652 | 1,175 | 96.67 | 102.03 | 4.76 |
+
+Gating saved 844 tiles (14.9%) and 13.73 inference minutes with the same exact links. The
+whole-book memory peak covers the replay process that inferred the remaining 4,477 tiles.
+
 ## One-column endnote book 3
 
 Both Vision arms landed 1 of 12 sampled clicks on the right note and got 3 of their 4 emitted clicks
@@ -96,17 +112,16 @@ memory peak covers the replay process that inferred the remaining 1,400 tiles.
 | Work | Prepared pages | References | Pinned Vision exact | Fixed Vision exact | Target-gated exact | Whole-book exact | Target-gated pages with tiles | Whole-book pages with tiles | Target-gated tiles | Whole-book tiles |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | One-column endnote book 1 | 207 | 40 | 0 | 0 | 7 | 7 | 141 | 204 | 1,821 | 2,549 |
+| One-column endnote book 2 | 428 | 35 | 28 | 28 | 35 | 35 | 347 | 421 | 4,808 | 5,652 |
 | One-column endnote book 3 | 260 | 12 | 1 | 1 | 8 | 8 | 202 | 255 | 2,534 | 3,109 |
 | Split-spread endnote book 2 | 168 | 16 | 0 | 0 | 0 | 0 | 148 | 165 | 2,283 | 2,523 |
 | No-notes control | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 43 | 0 | 496 |
 
-The completed comparisons account for 68 of 105 reference links. Both VLM arms landed 15 of those
-68, so the full-panel exact score cannot exceed 52 of 105 (49.5%). Three books remain.
-
-On one-column endnote book 2, both Vision arms landed the same 28 of 35 sampled links, with no
-wrong or duplicate clicks. Each emitted 498 links across the 428-page book. The fixed matcher found
-the audited Notes opener at prepared page index 363 and mapped 654 definitions. The two VLM
-comparisons for this book are still running.
+The completed comparisons account for 103 of 105 reference links. Both VLM arms landed 50 of
+103 exact and made three wrong clicks in 53 scored emissions. Both Vision arms landed 29 of 103
+exact. Gating used 11,446 of the 14,329 whole-book tiles, a reduction of 20.1%, with the same
+exact links. The full-panel exact score cannot exceed 52 of 105 (49.5%). The two remaining
+books contribute one reference each.
 
 ## What changed in the matcher
 
