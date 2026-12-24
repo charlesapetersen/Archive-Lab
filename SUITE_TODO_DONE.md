@@ -25935,3 +25935,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 · W52.bench-expand-strata-oceania-pacific (standing slice) · Froze **L131**, 16 Marquesan journal pages from 1920–1921 (Tier 2 human-keyed reference, 16,520 characters). Checked overlap and verified the exact pack in both private mirrors. Screened out two downloaded leads for reference quality. Unscored. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-oceania-pacific-l131-marquesan.md).
   <!-- /W52.bench-expand-strata-oceania-pacific-l131 -->
+- [x] **W52.bench-expand-strata-americas-oceania-20261224-immigrant-screen — immigrant-language source screen** · §Benchmarks SHIPPED 2026-12-24. Nothing frozen; one Arabic lead (al-Baghdadi, Farah 2007) needs a copy of the edition. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-americas-oceania-immigrant-language-screen.md). Spend was zero dollars.
+  <!-- /W52.bench-expand-strata-americas-oceania-20261224-immigrant-screen -->
