@@ -1,6 +1,6 @@
 # Printed-note definitions and target-gated VLM routing
 
-**W52.proc-note-link-def-and-router · In progress through 2026-12-23**
+**W52.proc-note-link-def-and-router · In progress through 2026-12-24**
 
 The 4-bit local VLM found 228 of 307 body markers on the sealed 8-book panel, but only 95 became exact
 links, because the matcher could not read the note definitions on four books
@@ -238,19 +238,26 @@ The candidate's untouched book-level link accuracy remains unmeasured.
 
 ## Agreement between annotation pairs
 
-The Gemini 4 Neon and GPT-6.2 Sol pair has reached consensus on 35 of 87 sampled pages. Matches were
-one-to-one, with exact label and destination page, marker centres within 4.8 PDF points, and note
-anchors within 10 points across and 5 points along the page. The original training-reference
-pair used GPT-6.2 Astra. The frozen Claude reference supplies the accuracy scores above.
+The Gemini 4 Neon and GPT-6.2 Sol pair has reached consensus on 70 of 87 sampled pages (all six endnote
+books complete; the 15-page no-notes control remains). Matches were one-to-one, with exact label and
+destination page, marker centres within 4.8 PDF points, and note anchors within 10 points across and 5
+points along the page. The original training-reference pair used GPT-6.2 Astra. The frozen Claude
+reference supplies the accuracy scores above.
 
 | Book | Sampled pages | Pages with consensus | Claude links on those pages | Links from Gemini and GPT | Matches |
 |---|---:|---:|---:|---:|---:|
 | One-column endnote book 1 | 12 | 12 | 40 | 40 | 40 |
 | One-column endnote book 2 | 12 | 11 | 32 | 32 | 32 |
+| One-column endnote book 3 | 12 | 12 | 12 | 12 | 12 |
+| One-column endnote book 4 | 12 | 12 | 1 | 1 | 1 |
+| Split-spread endnote book 1 | 12 | 11 | 0 | 0 | 0 |
 | Split-spread endnote book 2 | 12 | 12 | 16 | 16 | 16 |
 
 Two sampled pages in book 1 had no links in either reference. For one page in book 2, the readers
-returned different counts. That page has three links in the frozen Claude reference.
+returned different counts; that page has three links in the frozen Claude reference. On one page in
+split-spread book 1 (page 248, holding its single Claude reference link), both readers proposed the
+same marker and target, but the ink-height check (`note_box_height_oob: 17.3 pt`) held the page for
+adjudication.
 
 ## Measurement card
 
