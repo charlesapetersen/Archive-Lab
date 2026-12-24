@@ -71,7 +71,7 @@
     "l130_ru_wikisource_18c.py": "0b037df517390fc348d5770604950fe0b945e9dd272a388cc5056165fdcc0270",
     "l132_cs_wikisource_simacek.py": "3e8bb18197cb1bda12ec1243c5178e4e14db4b6295e8732c898b63c0664524da",
     "l133_nl_wikisource_tijdinghen.py": "5c1bc1489ae013264fbd22fafd060b3d1c16abd9a62f27744c10b31b789207af",
-    "l135_cs_sspt1_gellert.py": "10606fff8feb7a0afd4c709bfbeafd3a189122e3184c97604ec58606a32644c5",
+    "l135_cs_sspt1_gellert.py": "7cf4c934d41ef0dc12b67adfc5a69e2f4217ba577c036c5edda9b15d898b7619",
     "l136_mixtec_monterrey_arte.py": "d011b15148ef2e5b48d2249cc20f5a7a16145f2b129e4119cfd0bc1c8c63f993",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
@@ -188,6 +188,7 @@
     "n168_cebuano_ang_pulahan.py": "cfba789f339d884753d9dd49394c4769aff4a8467dc99b2937707681610c756b",
     "n170_hiligaynon_lessons_1971.py": "b324e5debc4007cfe4aa3a1078e286510134ed0c5304178f9220ad7082885319",
     "n171_ar_al_balagh_1927.py": "5541cf679966ad9fd551f951aa689f87fd5d406f2213c0b57b7a7aa397118b2d",
+    "n172_sk_sspt1_obzor.py": "9bf5e2bf4dab43e1807ba93d837cea3b9ec4e5e365b09c2b519eb6cc64b87f4a",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -841,8 +842,8 @@
       "gt_origin": "external-human-unreviewed",
       "host": "zenodo.org",
       "publisher": "SSPT1 ground truth, Katuščák et al. (Zenodo record 11218527, 2024)",
-      "review_evidence": "Tier 2: human transcription in Transkribus, PAGE XML marked GT, no documented review and no peer-reviewed dataset paper. All 16 pages of the 1787 Czech Gellert hymnal in the set (PDF pages 154-169), fixed non-text selection, deterministic extraction by l135_cs_sspt1_gellert.py from MD5-pinned Zenodo files; no text amended. source-pairs.jsonl SHA-256 8a9e10bf49c0a52c48c8e4022b3882547279b92fb1bd17f2b88f84d3f950a9fb. The two CHURRO held-out perceptual flags (p159, p167) were opened and are unrelated document-edition pages; no passage or image-byte hit.",
-      "sha256": "0407f9b5bd778d86072707108bdd92dc2a9950139a2d887c5e012ee3bfc1a675",
+      "review_evidence": "Tier 2: human transcription in Transkribus, PAGE XML marked GT, no documented review and no peer-reviewed dataset paper. All 16 pages of the 1787 Czech Gellert hymnal in the set (PDF pages 154-169), fixed non-text selection, deterministic extraction by l135_cs_sspt1_gellert.py from MD5-pinned Zenodo files; no text amended. source-pairs.jsonl SHA-256 8a9e10bf49c0a52c48c8e4022b3882547279b92fb1bd17f2b88f84d3f950a9fb. Correction 2026-12-23: all 16 pages are in CHURRO-DS's slovensky subset (14 train, 2 test), which the passage and image-hash checks at freeze missed; the row contamination field now excludes CHURRO-trained models. No reference text or image changed.",
+      "sha256": "bc30a2417fb8e9be59f456b1b84e6841a6f59a132c0c2c95d026a730625b6fa8",
       "url_field": "reference_url"
     },
     "L136": {
@@ -2119,6 +2120,14 @@
       "publisher": "University of Texas Libraries (FromThePage)",
       "review_evidence": "Thirteen dense full-page scans from Jaridat al-Balagh al-usbui (Cairo, 7 and 14 Jan 1927), each marked Complete on UT Libraries FromThePage with 6–12 saved revisions across three distinct contributor accounts (Jyotsna Vempati, Dale J. Correa, Wael Khattab). Builder pins exact latest page_version_id and HTML SHA-256, rejects diff markup, and strips only the UI page_XXXX heading and invisible U+200F bidi control mark.",
       "sha256": "dce2db297f570ed0a4b8d208d3929c60abf9b1e0e634684deaca53eaf20c440f",
+      "url_field": "reference_url"
+    },
+    "N172": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "zenodo.org",
+      "publisher": "SSPT1 ground truth, Katuščák et al. (Zenodo record 11218527, 2024)",
+      "review_evidence": "Tier 2: human transcription in Transkribus, PAGE XML marked GT, no documented review and no peer-reviewed dataset paper. All 11 distinct pages of the 1866 Slovak periodical Obzor in the set (PDF pages 209-211 and 260-267), fixed non-text selection, deterministic extraction by n172_sk_sspt1_obzor.py from MD5-pinned Zenodo files; no text amended. source-pairs.jsonl SHA-256 badf9b2b479121660f6e7829cd9e92ffab4f939ce288359e63af694aadce492a. All 11 pages are in CHURRO-DS's slovensky subset (train), copied there from this deposit; CHURRO-trained models are excluded.",
+      "sha256": "f391fb45aaa64ac79ba445e49555f28f906033ae81e693d239d89e9090de6304",
       "url_field": "reference_url"
     },
     "N20": {

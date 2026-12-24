@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 289,
+    "strata_total": 290,
     "tier1_strata": 236,
-    "clusters_total": 1051,
-    "pages_total": 8293,
+    "clusters_total": 1052,
+    "pages_total": 8304,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -57,19 +57,19 @@
       "4_historical_handwriting_cursive": 134,
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 119,
-      "excluded_atlas_only": 193,
+      "excluded_atlas_only": 194,
       "unmapped_pending_audit": 77
     },
     "by_eligibility_clusters": {
       "eligible": 771,
-      "excluded": 193,
+      "excluded": 194,
       "pending": 87
     },
     "by_convention_flags_status": {
-      "pending_audit": 1051
+      "pending_audit": 1052
     },
     "by_difficulty_rating": {
-      "pending": 1051
+      "pending": 1052
     }
   },
   "strata": {
@@ -2446,6 +2446,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N171:ar-al-balagh-al-usbui-1927"
+      ]
+    },
+    "N172": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 11,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N172:sk-sspt1-obzor-1866"
       ]
     },
     "N20": {
@@ -24367,6 +24376,37 @@
       "lang_script_family": "arb_Arab",
       "fineweb2_pairs": [
         "arb_Arab"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N172:sk-sspt1-obzor-1866": {
+      "source_cluster_id": "N172:sk-sspt1-obzor-1866",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N172",
+      "gt_tier": "Tier 2",
+      "page_count": 11,
+      "script_family": "Latn",
+      "lang_script_family": "slk_Latn",
+      "fineweb2_pairs": [
+        "slk_Latn"
       ],
       "fineweb2_below_100m": false
     },

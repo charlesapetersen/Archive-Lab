@@ -24,6 +24,10 @@ PAGES = range(154, 170)
 ZIP_MD5 = {"page.zip": "c909a2687cf139528c0d2007896a5a92", "SSPT1.pdf.zip": "f5ffbda81850afb2049dc3b6c5fdd066"}
 RECORD = "https://zenodo.org/records/11218527"
 
+CONTAMINATION = ("CHURRO-DS (release cbeaba69) holds these pages in its `slovensky` subset, taken from this same "
+                 "SSPT1 deposit (train 14 pages, test 2 pages); exclude CHURRO-3B (churro) and every CHURRO-DS-tr"
+                 "ained model, and Transkribus model 78289, which was also trained on the set.")
+
 
 def page_text(xml_bytes: bytes) -> str:
     root = ET.fromstring(xml_bytes)
@@ -101,8 +105,7 @@ def stage(download_dir: Path, out_dir: Path) -> None:
                 "convention": "Line-level diplomatic transcription in print order: long s and print spelling kept, "
                               "German tune headings included, '/' marks as printed. Signature marks and catchwords "
                               "are transcribed on some pages and not others. NFC.",
-                "contamination": "Public Zenodo set used to train Transkribus model 78289; that model must not be "
-                                 "scored on it. CHURRO-DS overlap audit run at freeze.",
+                "contamination": CONTAMINATION,
                 "width": width,
                 "height": height,
                 "truth_lines": len(truth.splitlines()),
