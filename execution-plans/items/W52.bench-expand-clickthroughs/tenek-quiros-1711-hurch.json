@@ -7,14 +7,14 @@
   "access": "library-database",
   "blocker": "The staged copy is a scan of the printed edition with a machine OCR layer. The Digitalia record identifies a publisher ePDF, but its text layer must be verified after authorized library access.",
   "what_to_download": "Open the Digitalia title through Stanford Libraries (SearchWorks database record 9232578) and look for the Iberoamericana/Vervuert ePDF ISBN 9783964563033. Save the publisher file alongside the existing scan in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/tenek-quiros-1711-hurch/. The secular vocabulary section starts at printed p. 141. Confirm that the ePDF contains the publisher typesetting rather than another scan of the print edition.",
-  "notes": "IAI catalogue documents 54 folios in the original. The published review describes facing photographic reproductions and transcriptions. Use secular vocabulary with substantial Tének. Confirm original glyphs, editor additions and usable plate count after access. Owner downloaded 2026-12-22: Arte y vocabulario del idioma huasteco (1711) (254 pp.) staged in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/tenek-quiros-1711-hurch/.",
+  "notes": "IAI catalogue documents 54 folios in the original. The published review describes facing photographic reproductions and transcriptions. Use secular vocabulary with substantial Tének. Confirm original glyphs, editor additions and usable plate count after access. Owner downloaded 2026-12-22: Arte y vocabulario del idioma huasteco (1711) (254 pp.) staged in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/tenek-quiros-1711-hurch/. [2026-12-24 W52.bench-expand-acquire-5: verified via pdfinfo/pdfimages/pdftotext that the staged 33.9 MB PDF (iTextSharp 5.0.6, 2019-05-27) pairs color JPEG scans of the 1711 MS (even pp. 140–150, 879×1305 @ 144 ppi) with 1-bit JBIG2 scans of the printed edition (odd pp. 141–149, 1831×2717 @ 300 ppi) carrying a defective machine OCR text layer (e.g., p. 143: inbatjaP, quitpocars3, capejeP1, quexaP3, quaxrp5, pubeP6, a^adom: lojotf1, caíala). Moved triage.bucket from ready to needs_pair so workers do not loop until the publisher-typeset ePDF (ISBN 9783964563033, Digitalia / SearchWorks 9232578) is supplied.]",
   "status": "downloaded",
   "added_by": "W52.bench-expand-strata-americas-oceania",
   "added_date": "2026-12-22",
   "downloaded_date": "2026-12-22",
   "triage": {
-    "bucket": "ready",
+    "bucket": "needs_pair",
     "checked_date": "2026-12-24",
-    "summary": "Scans/plates and target-script text present: 1 files (33.9 MB), 254 PDF pp. (252 pp. w/ 252 imgs), 0 img files, 235,319 text chars [Latin 100% (204,747)]."
+    "summary": "Facing 1711 MS scans present (even pp., 879×1305 JPEG) with 300 ppi JBIG2 scans of the printed edition (odd pp.), but NO clean human-typeset reference text: embedded text layer is defective machine OCR (spot-checked p. 143). Needs publisher-typeset ePDF (ISBN 9783964563033) from Digitalia / Stanford SearchWorks 9232578."
   }
 }
