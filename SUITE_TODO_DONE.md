@@ -25849,3 +25849,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `d6d0e9ff9` (a
   <!-- /W52.proc-vertical-false-rows -->
 
 - 2026-12-23 · W52.bench-expand-depth (standing slice) · Screened modern Greek correspondence and set the open slot aside pending ten complete scan pages with matching scholarly Greek text. The selector advances to Russian civil cursive. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-greek-modern-correspondence.md)
+
+- 2026-12-23 · W52.bench-expand-depth (standing slice) · Screened Russian civil cursive letters and diaries. The slot remains open pending ten complete manuscript scans with matching reviewed Cyrillic references. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-russian-civil-cursive.md)
