@@ -26006,3 +26006,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W49.proc-s418-verify -->
 - 2026-12-24 · W52.bench-lang-script-expand (standing slice) · §Benchmark: scored 149 QARI replies (`mc20c`, `n146`, `mc118`; 104/149 capped; $0), diagnosed `a6426c` (`n151-n161`: pilot `2/3 ok`, `N153` capped), and fixed `b3ccfb` (`mc112-honkoku`: `rtmdet-s-1280x1280.onnx` expects `1024x1024` input; added `resolve_det_input_size()` + 7/7 tests pass). [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-lang-script-expand-qari-scores-and-honkoku-fix.md).
   <!-- /W52.bench-lang-script-expand-20261224-qari-scores-honkoku-fix -->
+- 2026-12-24 · W52.bench-lang-script-expand (standing slice) · §Benchmark: scored 25 verified QARI replies (`mc74-qari-n102-20261222`: `N102` strict NES 37.92%, word F1 16.09%, 2/25 cap; $0) and verified `b209e-calamari-fix-20261221` superseded by `b240` and `l117-n159-paddle-r100-20261223c` already scored. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-lang-script-expand-mc74-qari-n102.md).
+  <!-- /W52.bench-lang-script-expand-20261224-mc74-qari-n102 -->
