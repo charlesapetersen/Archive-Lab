@@ -270,6 +270,7 @@
     "n242_cs_sspt1_morawske_nowiny.py": "f18285c2377733e68e2dd8ed9f276ae0749ce58b7c94a0b40dae0480adda5084",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n250_openiti_ottoman_print.py": "9e06a43a5f9ec3077c1221357fb42cae0d84edd8a5f3c50632f82dac22052185",
+    "n252_arab_traders_letters.py": "ba3db569864e98e89002b4bb98405b1add0bcd3f8e3d98e6894294879321a9f7",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
@@ -3059,6 +3060,15 @@
       "review_evidence": "Tier 2 reference (external-human-unreviewed; 14 ProofreadPage level 3 Proofread + 1 level 4 Validated [p. 26] body pages across 15 distinct proofreaders). PDF pp. 15-21, 23, 24, 26, 29, 30, 33, 35, 39 (native 300 dpi 1-bit grayscale CCITT/JBIG2 scans extracted losslessly via pdfimages -png; ~2288-2806x3104-3476 px) from Konkani Vishwakosh Vol. 4 (ed. Tanaji Halarnkar, Goa University, Taleigao, Goa, 2000; CC BY-SA 3.0 verified by Commons licensereview 2014-01-28 against library.unigoa.ac.in:8081/xmlui/handle/123456789/597). Deterministic cleaning: strip <noinclude> tags, unwrap {{right|...}}, strip wiki bold/italic markers, NFC-normalize. Visual spot-checks on pp. 2, 13, 15, 20, 25, 26, 30, 39 excluded p. 13 (title banner + diagram) and p. 25 (heavy blotches + halftone illustration); p. 20 retains a clean wrapped inset portrait. 62,341 chars (~96-98% pure Devanagari Unicode). No open-weight <=9B Konkani OCR/HTR specialist found on Hugging Face.",
       "sha256": "d65071818c1c2b34e3c9ab21ad82d72c89dfe3ba631c1649a30dbdf3ba9c15b3",
       "url_field": "reference_url"
+    },
+    "N252": {
+      "gt_origin": "external-human-verified",
+      "host": "brill.com",
+      "publisher": "Brill (Handbook of Oriental Studies Section One, Vol. 165, 2022) / Forschungsbibliothek Schloss Friedenstein Gotha",
+      "publisher_work": "https://brill.com/display/title/61502",
+      "review_evidence": "Ten distinct early nineteenth-century (ca. 1801-1804) Levantine Arabic handwritten merchant-letter recto plates (352 lines, 13,634 chars, draw digest 9c85160a2f1af8be0685bfcf0ede6c5e6e4a2d323fbcc5a09abb94de2f3c3000) from Boris Liebrenz, Arab Traders in Their Own Words (Leiden: Brill, 2022), ISBN 978-90-04-50524-7 (private Stanford-subscription pack; licence_permits_images=false). Letters 6, 16, 17, 29, 37, 50, 177, 67, 84, and 181 across three Gotha shelfmarks (Ms. orient. A 2837, A 2838, A 2840). Note: Brill PDF fig. 28a (p. 340, pencil 59) is actually Letter 177 (A 2837 no. 59), misplaced under Letter 59 in the published PDF, and is paired here with Letter 177's transcription. All 10 plates visually inspected; logical-order Arabic verified against pdftotext for mutool bidi-reversed digit lines; 0 ASCII alnum chars, 0 brackets, 0 tatweel, 0 empty lines. Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 records, precomputed fast index): 2,367 Arabic records, 0 metadata hits, 345 generic city-name 'Gotha' German text hits, 0/531 passage hits, 0/99,491 image SHA hits, 0/45 intra-draw matches, 0/23,400 held-out dev/test perceptual matches (0 borderline), 0 manifest duplicates.",
+      "sha256": "9c85160a2f1af8be0685bfcf0ede6c5e6e4a2d323fbcc5a09abb94de2f3c3000",
+      "url_field": "item_url"
     },
     "N254": {
       "gt_origin": "external-human-verified",

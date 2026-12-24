@@ -1949,6 +1949,20 @@
             "status_hint": "covered",
             "lead": "",
             "notes": "Tunisian State Press typography with Maghrebi letter dotting; distinct from Bulaq print and from lithography."
+          },
+          {
+            "slot_id": "ar-hw-levant-merchant-1800",
+            "title": "Early 19c Levantine Arabic merchant correspondence (Gotha)",
+            "modality": "handwriting",
+            "format_note": "merchant letters on paper",
+            "script": "Arab",
+            "period": "1800–1805",
+            "strata": [
+              "N252"
+            ],
+            "status_hint": "covered",
+            "lead": "Frozen from Stanford-proxy Brill click-through lead arabic-arab-traders-own-words-brill (Liebrenz 2022).",
+            "notes": "Private benchmark pack (licence_permits_images=false): 10 distinct recto plates (Letters 6, 16, 17, 29, 37, 50, 177, 67, 84, 181), 352 lines, 13,634 chars. Brill fig. 28a (p. 340) is Letter 177 (Ms. orient. A 2837, no. 59) misplaced under Letter 59, paired with Letter 177 GT."
           }
         ],
         "headroom_note": "Early Arabic papyrus (N87 0.266) and Genizah cursive (N59 0.313) are very hard; modern Naskh books (E6/N49) are saturated; diverse book, chancery, and regional hands remain open."
@@ -10427,6 +10441,15 @@
       "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
       "script": "Hebr",
       "slot_id": "he-hw-aramaic-incantation-bowls",
+      "subgroup": "core",
+      "modality": "handwriting"
+    },
+    "N252": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "script": "Arab",
+      "slot_id": "ar-hw-levant-merchant-1800",
       "subgroup": "core",
       "modality": "handwriting"
     }
