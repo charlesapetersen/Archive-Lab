@@ -1,0 +1,148 @@
+{
+  "report": "bench-corpus/ext-b240-coptic-calamari-cachefix-20261223.md",
+  "pack_name": "b240-coptic-calamari-cachefix-20261223",
+  "candidate": "coptic-all-calamari",
+  "model": "CopticScriptorium/OCR",
+  "revision": "05fc2691f3cf3e889b630bc63e3a5c24ced63a42",
+  "versions": {
+    "numpy": "2.4.6",
+    "pillow": "13.0.0"
+  },
+  "runtime": "Google Colab T4, Calamari line ensemble",
+  "settings": {
+    "adapter": "calamari",
+    "reduce": "calamari-projection-lines"
+  },
+  "input_manifest_sha256": "e781cd9b9546de8277ab1f5e8d37e14dfb5952bc35b253193faa07209940f4ac",
+  "timing": {
+    "pages": 109,
+    "load_seconds": 44.232,
+    "wall_seconds": 446.15,
+    "counts": {
+      "ok": 2,
+      "cap": 0,
+      "error": 1,
+      "pilot_passed": 2
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N109",
+      "reader": "CopticScriptorium/OCR Calamari (Colab T4)",
+      "setting": "Calamari projection lines",
+      "pages": 25,
+      "with_text": 25,
+      "nes": 0.025480377927134465,
+      "word_f1": 0.018962962962962963,
+      "chars_read": 125,
+      "truth_chars": 1397,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.01767042558353625,
+        0.033940804700174
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.04296296296296297
+      ],
+      "median_nes": 0.023809523809523836,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.025480377927134465,
+      "non_cap_word_f1": 0.018962962962962963,
+      "wall_seconds": 1780.67,
+      "report": "bench-corpus/ext-b240-coptic-calamari-cachefix-20261223.md"
+    },
+    {
+      "stratum": "N112",
+      "reader": "CopticScriptorium/OCR Calamari (Colab T4)",
+      "setting": "Calamari projection lines",
+      "pages": 21,
+      "with_text": 21,
+      "nes": 0.021216155543473305,
+      "word_f1": 0.0,
+      "chars_read": 128,
+      "truth_chars": 2745,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.012386939933950326,
+        0.031040273975601735
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_nes": 0.013333333333333308,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.021216155543473305,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 1480.46,
+      "report": "bench-corpus/ext-b240-coptic-calamari-cachefix-20261223.md"
+    },
+    {
+      "stratum": "N26",
+      "reader": "CopticScriptorium/OCR Calamari (Colab T4)",
+      "setting": "Calamari projection lines",
+      "pages": 40,
+      "with_text": 39,
+      "nes": 0.3965893186886157,
+      "word_f1": 0.10853306717978531,
+      "chars_read": 18434,
+      "truth_chars": 21920,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.33396346952398265,
+        0.4599383840492714
+      ],
+      "word_f1_ci95": [
+        0.09143494544836903,
+        0.1260912886285193
+      ],
+      "median_nes": 0.4275862068965517,
+      "cap_pages": 0,
+      "error_pages": 1,
+      "non_cap_nes": 0.4067582755780674,
+      "non_cap_word_f1": 0.11131596633824134,
+      "wall_seconds": 3644.22,
+      "report": "bench-corpus/ext-b240-coptic-calamari-cachefix-20261223.md"
+    },
+    {
+      "stratum": "N50",
+      "reader": "CopticScriptorium/OCR Calamari (Colab T4)",
+      "setting": "Calamari projection lines",
+      "pages": 23,
+      "with_text": 23,
+      "nes": 0.014124736961482686,
+      "word_f1": 0.0009995002498750624,
+      "chars_read": 627,
+      "truth_chars": 17141,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.008226635055654439,
+        0.02151926299183814
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.0029985007496251873
+      ],
+      "median_nes": 0.008695652173912993,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.014124736961482686,
+      "non_cap_word_f1": 0.0009995002498750624,
+      "wall_seconds": 1684.45,
+      "report": "bench-corpus/ext-b240-coptic-calamari-cachefix-20261223.md"
+    }
+  ]
+}
