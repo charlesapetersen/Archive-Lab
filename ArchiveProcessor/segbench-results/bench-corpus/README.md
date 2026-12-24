@@ -4859,6 +4859,13 @@ returned text on all 30 pages and scored 96.07% mean normalized edit
 similarity.
 [Score and measurement card](ext-l127-gpt-6.2-sol.md) · [Source review and reconstruction](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-l127-volksalmanak-soenda.md).
 
+### N168 · Cebuano microfilm print
+
+Fifteen prose pages from the 1919 Cebu first edition of *Ang pulahan*,
+paired with level-4 multilingual Wikisource revisions. The draw adds the
+first Cebuano coverage and awaits scoring.
+[Source review and reconstruction](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-n168-cebuano.md).
+
 ### N167 · Assamese prose print
 
 Thirty full scans from a 1905 Assamese examination reader published at

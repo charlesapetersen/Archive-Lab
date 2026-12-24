@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 286,
-    "tier1_strata": 233,
-    "clusters_total": 1048,
-    "pages_total": 8254,
+    "strata_total": 287,
+    "tier1_strata": 234,
+    "clusters_total": 1049,
+    "pages_total": 8269,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -51,7 +51,7 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 150,
-      "2_degraded_microfilm": 6,
+      "2_degraded_microfilm": 7,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 134,
       "5_pre_modern_paleography": 367,
@@ -62,13 +62,13 @@
     "by_eligibility_clusters": {
       "eligible": 770,
       "excluded": 193,
-      "pending": 85
+      "pending": 86
     },
     "by_convention_flags_status": {
-      "pending_audit": 1048
+      "pending_audit": 1049
     },
     "by_difficulty_rating": {
-      "pending": 1048
+      "pending": 1049
     }
   },
   "strata": {
@@ -2418,6 +2418,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N167:assamese-reader-1905"
+      ]
+    },
+    "N168": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N168:cebuano-ang-pulahan-1919"
       ]
     },
     "N20": {
@@ -24247,6 +24256,37 @@
         "asm_Beng"
       ],
       "fineweb2_below_100m": true
+    },
+    "N168:cebuano-ang-pulahan-1919": {
+      "source_cluster_id": "N168:cebuano-ang-pulahan-1919",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N168",
+      "gt_tier": "Tier 1",
+      "page_count": 15,
+      "script_family": "Latn",
+      "lang_script_family": "ceb_Latn",
+      "fineweb2_pairs": [
+        "ceb_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N20:nicholas-tamil-vocabulary": {
       "source_cluster_id": "N20:nicholas-tamil-vocabulary",
