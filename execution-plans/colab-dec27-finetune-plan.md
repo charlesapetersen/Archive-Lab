@@ -33,8 +33,8 @@ items:
   - 2A-2: W52.bench-lang-script-expand (STANDING)
   - 2B-1: W46.eval-new-models (STANDING, partial Dec 16, rearmed ~Dec 30)
   - 2B-2: SUPERSEDED (covered by Dec 30 / Jan 13 W46.eval-new-models cadence)
-  - 2C-1: W52.colab-jan15-p2-surplus (OPEN)
-  - 2C-2: W52.colab-jan15-p2-surplus (OPEN, offline teacher distillation)
+  - 2C-1: DONE (W52.colab-jan15-p2-surplus, 95b76a233)
+  - 2C-2: DONE (W52.colab-jan15-p2-surplus, 49a7e5e01; Sherlock, 0 CU)
   - 2C-3: SUPERSEDED (absorbed into W52.bench-lang-script-expand)
   - 1-BUF: SUPERSEDED (20x plan headroom)
   - UNASSIGNED: SUPERSEDED (20x plan headroom)
@@ -52,7 +52,7 @@ items:
 | 1C-1 Arm A / Arm B | DONE *(failed)* / SUPERSEDED | `W52.seg-1c1-mlx-convert-and-gate` (`8b3a65f5c`) | 0.00 CU |
 | 1C-2 *(non-Lincoln continuation)* | DONE *(NO-GO)* | `W46.seg-adapt-second-material-colab-pilot` (`1365ddd1a`) | 0.00 CU |
 | 1C-3 *(96-win scale probe)* | DONE *(Sherlock fallback)* | [Measurement card](../ArchiveProcessor/segbench-results/seg-scale-96win.md) | 0.00 CU |
-| 2C-1 & 2C-2 *(backfill + teacher cache)* | QUEUED | `W52.colab-jan15-p2-surplus` | ≤50.00 CU |
+| 2C-1 & 2C-2 *(backfill + teacher cache)* | DONE (`95b76a233`, `49a7e5e01`) | `W52.colab-jan15-p2-surplus` | 0.00 CU |
 | 1D *(archive & closeout gate)* | QUEUED *(blocked on all above)* | `W52.colab-dec27-archive-close` | 0.00 CU |
 | 2A-1 / 2A-2 / 2B-1 | STANDING | `W52.bench-expand-cloud-hydrogen`, `W52.bench-lang-script-expand`, `W46.eval-new-models` | Standing *(keep ≥350 CU floor)* |
 
