@@ -113,6 +113,14 @@ The 10-page floor (owner, 2026-12-23) reopened candidates previously screened at
 
 ---
 
+## Click-Through Session (2026-12-24)
+
+- **Downloaded:** Dunhuang *Guanxin lun* (`ancient-dunhuang-chan-texts`, images and TEI) and the Community Rule scroll (`ancient-qumran-1qs-columns`, images only; private research use, no republication).
+- **Blocked in the browser too:** the Wu Xinrong diary (`zh-tdk-wu-xinrong-diary`, site firewall). Do not retry.
+- **Needs an account from the owner:** the Miami-Illinois archive (`americas-miami-illinois-ilda`).
+- **Print at Stanford, nothing requested yet:** the two Ethiopian letter volumes (`africa-amharic-rulers-letters`) and the Tian contracts (`zh-tian-contract-documents`).
+- **Not licensed at Stanford:** the Oldendorp Creole dictionary eBook (`americas-carriols-oldendorp-1767`); no manuscript scans are known either.
+
 ## 0. Owner Login Portals (Multi-Stratum Mining)
 
 The owner already has active accounts / sessions at these repositories. Future workers should mine these first before opening new paywalled hunts:

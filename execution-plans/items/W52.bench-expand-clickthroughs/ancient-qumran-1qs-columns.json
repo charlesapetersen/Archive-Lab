@@ -5,9 +5,9 @@
   "title": "Community Rule (1QS), column photographs, Digital Dead Sea Scrolls, Israel Museum",
   "url": "http://dss.collections.imj.org.il/community",
   "access": "web-ui",
-  "blocker": "Automated sessions could not reach the image viewer: the https host failed the TLS handshake from the fetch queue and plain http is refused by the queue. Wikimedia Commons has no column set. Internet Archive copies of the 1950-51 facsimile edition that a title search returned are lending-restricted.",
-  "what_to_download": "Open the Community Rule viewer in a browser and save one photograph of each of the 11 columns, as large as the viewer allows, named col01 to col11, under ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/ancient-qumran-1qs-columns/. The text is fetched separately from ETCBC/dss.",
-  "status": "pending",
+  "blocker": "None for the images. The reference text still has to be fetched and the checks in the notes settled.",
+  "what_to_download": "Already downloaded: col01.jpg to col11.jpg and full-scroll.jpg (32043x4500), assembled from the viewer's own full-size tiles.",
+  "status": "downloaded",
   "pre_vet": {
     "ten_plates": null,
     "original_script_text": null,
@@ -15,5 +15,6 @@
   },
   "added_by": "W52.bench-expand-strata-ancient",
   "added_date": "2026-12-24",
-  "notes": "Reference candidate: https://github.com/ETCBC/dss (CC BY-NC 4.0; built from Martin Abegg's data files; biblical and non-biblical scrolls). Check first: (1) 1QS is well known and widely reproduced, so the source-exposure gate may reject it; (2) whether columns of one scroll may count as separate pages; (3) the dataset's text is Hebrew-script Unicode per column and line, with editorial damage flags that need a deterministic rule."
+  "notes": "Reference candidate: https://github.com/ETCBC/dss (CC BY-NC 4.0; built from Martin Abegg's data files; biblical and non-biblical scrolls). Check first: (1) 1QS is well known and widely reproduced, so the source-exposure gate may reject it; (2) whether columns of one scroll may count as separate pages; (3) the dataset's text is Hebrew-script Unicode per column and line, with editorial damage flags that need a deterministic rule. Interactive session 2026-12-24: the site works over plain http and fails over https. The museum viewer's column boundaries clip text, so the crops were cut at the blank gutters instead; a few marginal signs near a gutter may fall in the neighbouring crop, so check edges against full-scroll.jpg. RIGHTS: the site terms (saved as terms.html) reserve all rights and allow only single copies for research or private study, so the photographs may not be republished. No reference text was fetched.",
+  "downloaded_date": "2026-12-24"
 }

@@ -3,12 +3,13 @@
   "stratum": "zh-hw-medieval-dunhuang",
   "language_script": "Literary Chinese, Dunhuang manuscript bookhand (8th-10th century)",
   "title": "Guanxin lun (Treatise on Observing the Mind), Pelliot chinois 4646",
-  "url": "https://gallica.bnf.fr/ark:/12148/btv1b83002060/f317.item",
+  "url": "https://gallica.bnf.fr/ark:/12148/btv1b83002060/f159.item",
   "access": "owner browser download (Gallica returns HTTP 403 to the fetcher)",
-  "blocker": "Page images only. The transcription is already downloaded (Zenodo 10.5281/zenodo.1133490).",
-  "what_to_download": "The Guanxin lun pages of P.4646: 33 six-column pages, starting at the page titled 觀心論. The edition numbers them 317-349. Whether these equal Gallica view numbers is unverified, so check the title at f317 first. At least 10 consecutive pages (20-33 preferred), highest resolution, keeping the view number in each filename.",
-  "status": "ready",
+  "blocker": "None. Page images and the TEI file are staged together.",
+  "what_to_download": "Already downloaded: 17 full-size Gallica openings, views 159-175 (p4646-f159.jpg to p4646-f175.jpg, about 2440x3770), plus guanxinlun-P-4646.xml.",
+  "status": "downloaded",
   "added_by": "W52.bench-expand-strata-ancient",
   "added_date": "2026-12-24",
-  "notes": "Edition: Bingenheimer and Chang Po-Yung, Four Early Chan Texts from Dunhuang (TEI). Named editors, so a Tier 1 candidate. Zenodo record says CC BY 4.0, the README and file headers say CC BY-SA 4.0. About 25% of P.4646 characters (1076 of 4326) are unencoded variant glyphs, for which only the editors' standard form (orig/@reg) exists as Unicode; disclose this if frozen."
+  "notes": "Edition: Bingenheimer and Chang Po-Yung, Four Early Chan Texts from Dunhuang (TEI). Named editors, so a Tier 1 candidate. Zenodo record says CC BY 4.0, the README and file headers say CC BY-SA 4.0. About 25% of P.4646 characters (1076 of 4326) are unencoded variant glyphs, for which only the editors' standard form (orig/@reg) exists as Unicode; disclose this if frozen. Interactive session 2026-12-24: each Gallica view holds two manuscript pages, right page first. View N holds edition pages 2N-2 (right) and 2N-1 (left), so 317 is the left page of view 159 (its right page is blank) and 349 the left page of view 175. Split every opening before use. The opening columns of pages 317 and 318 were compared with the TEI by eye and match column for column. Page 349 has only two columns of this treatise and then begins another text, so leave it out. Gallica allows about one full-size image a minute (HTTP 429, retry-after 60). Gallica conditions of use: https://gallica.bnf.fr/html/und/conditions-dutilisation-des-contenus-de-gallica",
+  "downloaded_date": "2026-12-24"
 }

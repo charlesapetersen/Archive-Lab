@@ -5,7 +5,7 @@
   "title": "臺灣日記知識庫: 吳新榮日記, postwar entries (1946-1967)",
   "url": "https://taco.ith.sinica.edu.tw/tdk/",
   "access": "waf-clickthrough",
-  "blocker": "HTTP 403 to the session's fetch tool.",
+  "blocker": "The site's Cloudbric firewall returns 403 Forbidden to the owner's automation Chrome as well (checked 2026-12-24). Sessions should not retry.",
   "what_to_download": "Open a postwar Chinese-language day of the 吳新榮 diary in a browser. If a manuscript image is shown beside the text, save 20-40 distinct page images and their transcriptions, plus the terms of use and editorial conventions, under ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/zh-tdk-wu-xinrong-diary/.",
   "pre_vet": {
     "confirmed_plates_ge_10": null,
@@ -17,5 +17,5 @@
   "status": "pending",
   "added_by": "W52.bench-expand-depth",
   "added_date": "2026-12-24",
-  "notes": "Search results from the Institute's archive news say the knowledge base holds full diary text, with 1946-1953 and 1955-1967 additions; the site description says most diaries link manuscript images. Not confirmed for this diary: images, writing instrument, page alignment. Check those first. The diary is entered by day, so align text to page breaks before freeze."
+  "notes": "Search results from the Institute's archive news say the knowledge base holds full diary text, with 1946-1953 and 1955-1967 additions; the site description says most diaries link manuscript images. Not confirmed for this diary: images, writing instrument, page alignment. Check those first. The diary is entered by day, so align text to page breaks before freeze. Interactive session 2026-12-24: blocked in debug Chrome too. The owner could try an ordinary browser; whether this diary shows manuscript images is still unknown."
 }
