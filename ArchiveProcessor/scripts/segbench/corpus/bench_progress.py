@@ -16,6 +16,10 @@ CLI flags:
   --next-cloud-eow claude|codex
                                Prioritize unscored strata for EOW sweep
                                (weak-Gemini strata first, then Tier 1 gaps).
+  --finds                      List open off-list finds, those blocked by an owner rule included.
+  --record-find JSON           Record a good find that fits no open gap (fields: FIND_FIELDS, FIND_TESTS).
+  --close-find ID --status frozen --stratum S | --status rejected --reason R
+                               Close a find once it is frozen or has failed a check.
   --audit                      Check plan vs. live manifests for drift; exit 1 on errors.
   --json                       Emit structured JSON for hooks.py / ArchiveOCRBench.
 
@@ -28,6 +32,12 @@ gaps of the same subtier. It never moves a 1.b slot ahead of an untried 1.a slot
 A slot or Tier 2 language may carry `handed_off: ["<click-through lead id>", ...]` when a likely source
 needs a person. It is held, so --next passes over it, until none of those leads is still in hand
 (see lead_in_hand). It is never counted as covered while held.
+
+An off-list find is a good source that fills no open gap. "Good" (owner, 2026-12-24) means a kind of writing
+not already covered, not saturated, and wanted if the language had two or three times as many strata; an open
+find answers each in FIND_TESTS. It is kept, one JSON line
+each, in W52.bench-expand-slices/off-list-finds.jsonl: status open, frozen or rejected. `blocked_by` names an
+owner rule that bars freezing it for now; only the owner lifts that. Finds never change the order of gaps.
 """
 
 from __future__ import annotations
@@ -35,6 +45,7 @@ from __future__ import annotations
 import argparse
 import collections
 import datetime
+import hashlib
 import json
 import pathlib
 import sys
@@ -46,6 +57,9 @@ DEFAULT_AI_TARGETS = REPO_ROOT / "ArchiveOCRBench" / "data" / "ai_index_targets.
 DEFAULT_AI_META = REPO_ROOT / "ArchiveOCRBench" / "data" / "strata_index_meta.json"
 DEFAULT_BENCH_DIR = REPO_ROOT / "ArchiveProcessor" / "segbench-results" / "bench-corpus"
 DEFAULT_CLICKTHROUGHS_DIR = REPO_ROOT / "execution-plans" / "items" / "W52.bench-expand-clickthroughs"
+DEFAULT_FINDS = REPO_ROOT / "execution-plans" / "items" / "W52.bench-expand-slices" / "off-list-finds.jsonl"
+FIND_FIELDS = ("url", "language", "script", "modality", "period", "what", "scans", "human_text", "unchecked")
+FIND_TESTS = ("nearest_covered", "how_it_differs", "saturation_evidence", "why_wanted")
 DEFAULT_CLICKTHROUGHS_CACHE = pathlib.Path.home() / "Library" / "Caches" / "ArchiveSuiteRehearsal" / "clickthroughs"
 REQUEST_OVERDUE_DAYS = 30
 
@@ -485,10 +499,104 @@ def next_cloud_eow(state: dict[str, Any], provider: str, limit: int = 20) -> lis
     return candidates[:limit]
 
 
+def load_finds(path: pathlib.Path = DEFAULT_FINDS) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def _write_finds(path: pathlib.Path, finds: list[dict[str, Any]]) -> None:
+    path.write_text("".join(json.dumps(f, ensure_ascii=False) + "\n" for f in finds), encoding="utf-8")
+
+
+def record_find(path: pathlib.Path, fields: dict[str, Any], today: str) -> str:
+    """Append one open find. The id comes from the URL, so two sessions cannot hand out the same one."""
+    required = (*FIND_FIELDS, *FIND_TESTS)
+    missing = [k for k in required if not str(fields.get(k) or "").strip()]
+    unknown = sorted(set(fields) - set(required) - {"blocked_by"})
+    if missing or unknown:
+        raise SystemExit(f"A find needs {', '.join(missing) or 'no other fields'}; unknown: {unknown}")
+    url = str(fields["url"]).strip()
+    for old in load_finds(path):
+        if old.get("url") == url:
+            raise SystemExit(f"Already recorded as {old.get('id')} ({old.get('status')}): {url}")
+    find_id = "F-" + hashlib.sha1(url.encode("utf-8")).hexdigest()[:8]
+    row = {"id": find_id, "date": today, **{k: fields[k] for k in required}, "status": "open"}
+    if str(fields.get("blocked_by") or "").strip():
+        row["blocked_by"] = fields["blocked_by"]
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    return find_id
+
+
+def close_find(path: pathlib.Path, find_id: str, status: str, reason: str, stratum: str) -> None:
+    if status == "frozen" and not stratum.strip():
+        raise SystemExit("--status frozen needs --stratum")
+    if status == "rejected" and not reason.strip():
+        raise SystemExit("--status rejected needs --reason")
+    if status not in ("frozen", "rejected"):
+        raise SystemExit("--status must be frozen or rejected")
+    finds = load_finds(path)
+    matches = [f for f in finds if f.get("id") == find_id]
+    if not matches:
+        raise SystemExit(f"No such find: {find_id}")
+    matches[0]["status"] = status
+    if stratum.strip():
+        matches[0]["stratum"] = stratum.strip()
+    if reason.strip():
+        matches[0]["reason"] = reason.strip()
+    _write_finds(path, finds)
+
+
+def audit_finds(path: pathlib.Path, live: Any) -> list[str]:
+    try:
+        finds = load_finds(path)
+    except ValueError as exc:
+        return [f"{path.name} has a line that is not JSON: {exc}"]
+    errors: list[str] = []
+    ids: set[str] = set()
+    urls: set[str] = set()
+    for i, find in enumerate(finds, 1):
+        name = find.get("id") or f"{path.name} line {i}"
+        needed = ("id", "date", *FIND_FIELDS, *(FIND_TESTS if find.get("status") == "open" else ()))
+        missing = [k for k in needed if not str(find.get(k) or "").strip()]
+        if missing:
+            errors.append(f"Find {name} is missing {', '.join(missing)}")
+        if find.get("id") in ids or find.get("url") in urls:
+            errors.append(f"Find {name} repeats an id or URL")
+        ids.add(find.get("id"))
+        urls.add(find.get("url"))
+        status = find.get("status")
+        if status not in ("open", "frozen", "rejected"):
+            errors.append(f"Find {name} status must be open, frozen or rejected")
+        elif status == "frozen" and find.get("stratum") not in live:
+            errors.append(f"Find {name} is frozen but names no live stratum")
+        elif status == "rejected" and not str(find.get("reason") or "").strip():
+            errors.append(f"Find {name} is rejected without a reason")
+    return errors
+
+
+def format_finds(finds: list[dict[str, Any]], include_blocked: bool = False) -> str:
+    opened = [f for f in finds if f.get("status") == "open"]
+    blocked = [f for f in opened if f.get("blocked_by")]
+    shown = opened if include_blocked else [f for f in opened if not f.get("blocked_by")]
+    lines = [f"Off-list finds, good sources with no open gap ({len(shown)} shown; "
+             f"{len(blocked)} of {len(opened)} open wait on an owner rule):"]
+    for f in shown:
+        lines.append(f"  {f['id']} [{f['language']}; {f['modality']}; {f['period']}] {f['what']}")
+        lines.append(f"      {f['url']}")
+        lines.append(f"      nearest: {f.get('nearest_covered')}; differs: {f.get('how_it_differs')}")
+        lines.append(f"      unchecked: {f['unchecked']}")
+        if f.get("blocked_by"):
+            lines.append(f"      BLOCKED: {f['blocked_by']}")
+    return "\n".join(lines)
+
+
 def audit_plan(
     plan_path: pathlib.Path = DEFAULT_PLAN,
     bench_dir: pathlib.Path = DEFAULT_BENCH_DIR,
     clickthroughs_dir: pathlib.Path = DEFAULT_CLICKTHROUGHS_DIR,
+    finds_path: pathlib.Path | None = None,
 ) -> dict[str, Any]:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     live = load_manifests(bench_dir)
@@ -558,6 +666,11 @@ def audit_plan(
     dup_un = sorted(set(un_ids) & t1_ids)
     if dup_un:
         errors.append(f"UN national languages duplicate Tier 1 ids: {dup_un}")
+
+    if finds_path is None and plan_path == DEFAULT_PLAN:
+        finds_path = DEFAULT_FINDS
+    if finds_path is not None:
+        errors.extend(audit_finds(finds_path, live))
 
     return {
         "ok": not errors,
@@ -984,6 +1097,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--record-try", metavar="GAP")
     parser.add_argument("--reason", default="")
     parser.add_argument("--reopen", default="")
+    parser.add_argument("--finds-file", type=pathlib.Path, default=DEFAULT_FINDS)
+    parser.add_argument("--finds", action="store_true")
+    parser.add_argument("--record-find", metavar="JSON")
+    parser.add_argument("--close-find", metavar="ID")
+    parser.add_argument("--status", default="")
+    parser.add_argument("--stratum", default="")
     parser.add_argument("--next-cloud-eow", choices=["claude", "codex"])
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--audit", action="store_true")
@@ -991,7 +1110,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.audit:
-        res = audit_plan(args.plan, args.bench_dir, args.clickthroughs_dir)
+        finds_path = None if args.finds_file == DEFAULT_FINDS else args.finds_file
+        res = audit_plan(args.plan, args.bench_dir, args.clickthroughs_dir, finds_path)
         if args.json:
             print(json.dumps(res, indent=2))
         else:
@@ -1007,6 +1127,29 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{args.record_try}: {count} failed {'try' if count == 1 else 'tries'} recorded")
         return 0
 
+    if args.record_find:
+        try:
+            fields = json.loads(args.record_find)
+        except ValueError as exc:
+            raise SystemExit(f"--record-find takes one JSON object: {exc}")
+        if not isinstance(fields, dict):
+            raise SystemExit("--record-find takes one JSON object")
+        print(record_find(args.finds_file, fields, datetime.date.today().isoformat()))
+        return 0
+
+    if args.close_find:
+        close_find(args.finds_file, args.close_find, args.status, args.reason, args.stratum)
+        print(f"{args.close_find}: {args.status}")
+        return 0
+
+    if args.finds:
+        finds = load_finds(args.finds_file)
+        if args.json:
+            print(json.dumps([f for f in finds if f.get("status") == "open"], indent=2, ensure_ascii=False))
+        else:
+            print(format_finds(finds, include_blocked=True))
+        return 0
+
     state = build_state(args.plan, args.bench_dir, args.clickthroughs_dir)
 
     if args.next_tier:
@@ -1016,11 +1159,13 @@ def main(argv: list[str] | None = None) -> int:
             args.clickthroughs_dir, args.clickthroughs_cache, live_strata=state["_live_strata"]
         )
         requested = load_requested_leads(args.clickthroughs_dir)
+        finds = load_finds(args.finds_file)
         if args.json:
             payload = dict(nxt)
             payload["tried_out"] = tried_out(state)
             payload["requested_leads"] = requested
             payload["ready_downloaded_leads"] = ready_leads
+            payload["off_list_finds"] = [f for f in finds if f.get("status") == "open" and not f.get("blocked_by")]
             if hints is not None:
                 payload["ai_index_hints"] = hints
             print(json.dumps(payload, indent=2, ensure_ascii=False))
@@ -1035,6 +1180,9 @@ def main(argv: list[str] | None = None) -> int:
             waiting = tried_out(state)
             if waiting:
                 print(f"\n{len(waiting)} gaps have had {max_tries(state)} tries and wait for the owner to retire or replace: {', '.join(waiting)}")
+            if any(f.get("status") == "open" for f in finds):
+                print()
+                print(format_finds(finds))
             print("\nTo search one archive for many gaps at once: source_harvest.py --portals, then --batch <archive> --take")
             if hints is not None:
                 print()

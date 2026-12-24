@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import pathlib
 import sys
@@ -571,6 +573,60 @@ class BenchProgressUnitTests(unittest.TestCase):
             if doc.get("status") == "requested":
                 req = doc.get("request") or {}
                 self.assertTrue(req.get("numbers") and req.get("route") and req.get("placed"), path.name)
+
+    def test_off_list_finds_are_recorded_shown_audited_and_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            plan, bench = self._make_fixture(root)
+            finds = root / "off-list-finds.jsonl"
+            fields = {k: "x" for k in (*bp.FIND_FIELDS, *bp.FIND_TESTS)} | {"url": "https://example.org/a", "what": "Free source"}
+
+            def run(*args: str) -> str:
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    bp.main(["--plan", str(plan), "--bench-dir", str(bench), "--finds-file", str(finds),
+                             "--clickthroughs-dir", str(root), "--clickthroughs-cache", str(root), *args])
+                return out.getvalue()
+
+            before = json.loads(run("--next", "tier1", "--json"))
+            find_id = run("--record-find", json.dumps(fields)).strip()
+            run("--record-find", json.dumps(fields | {"url": "https://example.org/b", "what": "Capped source",
+                                                      "blocked_by": "print cap"}))
+            after = json.loads(run("--next", "tier1", "--json"))
+            self.assertEqual([f["id"] for f in after.pop("off_list_finds")], [find_id])
+            before.pop("off_list_finds")
+            self.assertEqual(before, after)  # finds never change which gap is offered
+            text = run("--next", "tier1")
+            self.assertIn("Free source", text)
+            self.assertNotIn("Capped source", text)
+            self.assertIn("Capped source", run("--finds"))
+            with self.assertRaises(SystemExit):
+                bp.record_find(finds, fields, "2026-12-24")  # same URL twice
+            with self.assertRaises(SystemExit):
+                bp.record_find(finds, {"url": "https://example.org/c"}, "2026-12-24")
+
+            def find_errors() -> list[str]:
+                res = bp.audit_plan(plan, bench, root, finds)
+                return [e for e in res["errors"] if e.startswith("Find ")]
+
+            self.assertEqual(find_errors(), [])
+            saved = finds.read_text(encoding="utf-8")
+            for key in bp.FIND_TESTS:  # an open find must answer all three tests of a good find
+                with self.assertRaises(SystemExit):
+                    bp.record_find(finds, fields | {"url": "https://example.org/d", key: " "}, "2026-12-24")
+                rows = bp.load_finds(finds)
+                del rows[0][key]
+                bp._write_finds(finds, rows)
+                self.assertEqual(len(find_errors()), 1, key)
+                finds.write_text(saved, encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                bp.close_find(finds, find_id, "frozen", "", "")
+            with self.assertRaises(SystemExit):
+                bp.close_find(finds, find_id, "rejected", "", "")
+            bp.close_find(finds, find_id, "frozen", "", "N999")
+            self.assertEqual(len(find_errors()), 1)  # not a live stratum
+            bp.close_find(finds, find_id, "frozen", "", "N10")
+            self.assertEqual(find_errors(), [])
 
 
 if __name__ == "__main__":
