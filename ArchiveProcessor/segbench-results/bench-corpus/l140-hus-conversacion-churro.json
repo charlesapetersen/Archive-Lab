@@ -1,0 +1,141 @@
+{
+  "stratum": "L140",
+  "draw_sha256": "0a16f3abca3ddcb7e20ffde1d475dd557d0e5a7984ad1576eee92de2d44f2a9d",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1206,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 18,
+  "text_identifier_samples": [
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662917"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662945"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662944"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663008"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00666818"
+    ],
+    [
+      "train-00003-of-00101",
+      "slovensky",
+      "slovensky/2386879_0035_70957770"
+    ],
+    [
+      "train-00003-of-00101",
+      "slovensky",
+      "slovensky/2386879_0042_70957785"
+    ],
+    [
+      "train-00030-of-00101",
+      "slovensky",
+      "slovensky/2386879_0060_70957782"
+    ],
+    [
+      "train-00030-of-00101",
+      "slovensky",
+      "slovensky/2386879_0070_70957799"
+    ],
+    [
+      "train-00030-of-00101",
+      "slovensky",
+      "slovensky/2386879_0071_70957808"
+    ],
+    [
+      "train-00030-of-00101",
+      "slovensky",
+      "slovensky/2386879_0079_70957812"
+    ],
+    [
+      "train-00030-of-00101",
+      "slovensky",
+      "slovensky/2386879_0443_70958249"
+    ],
+    [
+      "train-00038-of-00101",
+      "hn-kovalewsky",
+      "hn-kovalewsky/MK_1893_2_72"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423225"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00423581"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00488714"
+    ],
+    [
+      "train-00100-of-00101",
+      "slovensky",
+      "slovensky/2386879_0109_70957866"
+    ],
+    [
+      "train-00100-of-00101",
+      "slovensky",
+      "slovensky/2386879_0474_70958264"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 630,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 84240,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 44.02,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "huastec_language_records": 0
+}
