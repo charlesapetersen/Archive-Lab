@@ -78,6 +78,9 @@ class ScratchRepoTests(unittest.TestCase):
                         GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_NAME="t",
                         GIT_COMMITTER_EMAIL="t@example.invalid")
         self.git("init", "-q", "-b", "main")
+        # An automatic repack mid-test changes .git and fails the unchanged-repo snapshot.
+        self.git("config", "gc.auto", "0")
+        self.git("config", "maintenance.auto", "false")
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "init")
         self.script = [sys.executable, str(bench / "rebuild_generated.py")]
