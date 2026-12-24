@@ -197,6 +197,7 @@
     "n174_foucauld_tuareg.py": "13f97d509eda357c710188b67fc9f7e15e290e46aeb73c326acc504a2aaeb62b",
     "n175_ja_tohoku_1976.py": "b02a3e2a3d0f54b7c008b887e0b798863861aa88465e1f5787e75a3052bcc52b",
     "n176_chaghatay_kataki.py": "8a6cf6f5c36a312eedda586bd31f1f2a9cb997173750d4a270ccd294baa82528",
+    "n178_ja_tohoku_hw_1976_1980.py": "2d6f6cb184b9544ca4637e3b57c0c9097447e34fd8a1b0eb31b24fb6d0dfa7a2",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -318,7 +319,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "4f9ffaf125af3aff6b1a9974d18643886a1d8bee83fb974d0a095f04e31e7211",
+  "readme_sha256": "9df15e2b2cfd36ee3a5022d39538da8751cae913e991111f27b609fbe69b76bc",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -2201,6 +2202,14 @@
       "publisher_work": "https://portal.nrich.go.kr/kor/originalUsrView.do?info_idx=8628&menuIdx=502",
       "review_evidence": "Ten distinct ancient Korean stone monuments (501–654 CE; 9 Silla, 1 Baekje), one inscribed face per page (7 museum rubbings, 1 3D digital rubbing, 2 museum stone photographs), paired with pinned NRICH scholarly readings (판독문). Eight readings come from pinned NRICH portal HTML records with zero inline glyph images; two (Buyeo Sataek Jijeok p.36 and Daegu Musul-year p.160) come from the 2020 NRICH monograph PDF with column-by-column verification (p.36 56/56 exact; p.160 184/185 exact plus the single visually verified stacked 十一 ligature in col 1 row 4). Normalization NFKC-folds compatibility ideographs, retains only Hanja/CJK ideographs, and drops lacuna marks (□/▨/▧), face labels, footnotes, and whitespace.",
       "sha256": "5463623c092542c219753ff24f671e78e212d8d13756b421f6b3a150162c8cf7",
+      "url_field": "reference_url"
+    },
+    "N178": {
+      "gt_origin": "external-human-verified",
+      "host": "doi.org",
+      "publisher": "Tohoku University Archives (Shumpei Katakura, Zenodo 25528414 v1.2.0)",
+      "review_evidence": "Ten handwritten (手書き) postwar Japanese archival document pages (1976–1980, Showa 51–55) across ten distinct archival records in the Koichi Sugiyama (8) and Hitoshi Goto (2) collections (CC0 1.0 images and annotations), mixing six horizontal (three single-column, three two-column) and four single-row vertical documents. Manually annotated and transcribed by two commissioned Japan-based contractors under a >=99% double-checked specification (no OCR origin). Every annotation JSON SHA-256 matches metadata.csv; every ToUDA IIIF /full/max/ access JPEG matches exact aspect ratio of img_info (>=2150px shortest side). Reading order is derived spatially from verified bounding boxes (column-aware two-column horizontal ordering, vertical right-to-left column segment joining, collector filing marks 追記メモ on separate lines). Excluded duplicate sugiyamako-08-0047/gotohito-01-0007-00006--0001. Zero inline bracket markers, zero rotated rects, and zero illegible 〓 characters. Clean against CHURRO-DS (all 107 pinned shards, 99,491 records, 23,400 held-out perceptual pairs; zero hits).",
+      "sha256": "2ac56d5a13e9242f9be8bae8e6b80007f399ac7fd60e904a00afb3c55b09aac2",
       "url_field": "reference_url"
     },
     "N20": {

@@ -2179,15 +2179,12 @@
             "format_note": "mimeograph / pamphlet",
             "script": "Jpan",
             "period": "1935–1975",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "NDL Digital Collections / Hoover Institution / Zenodo",
-            "notes": "Major 20c Japanese archival medium (stencil-cut gariban and postwar horizontal documents).",
-            "known_source": {
-              "date": "2026-12-23",
-              "url": "https://doi.org/10.5281/zenodo.25528414",
-              "evidence": "Tohoku University postwar student-movement papers: 1,105 images with line transcriptions and a print/handwriting flag, CC0. Before drawing, check whether the vendors' transcription began from OCR, and choose pages with one unambiguous reading order, because the publisher supplies none. images.zip is 18.8 GB."
-            }
+            "strata": [
+              "N175"
+            ],
+            "status_hint": "filled",
+            "lead": "Frozen as N175 (10 single-column horizontal printed/mimeographed 1976 Tohoku University Archives pages, Zenodo 25528414 CC0-1.0; zero CHURRO-DS overlap).",
+            "notes": "Major 20c Japanese archival medium (stencil-cut gariban and postwar horizontal documents)."
           },
           {
             "slot_id": "ja-hw-pre-edo-kanbun",
@@ -2232,15 +2229,12 @@
             "format_note": "letters & notebooks",
             "script": "Jpan",
             "period": "1925–1975",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "NDL / Japanese modern archival collections",
-            "notes": "Everyday 20c pen-written Japanese archival notebooks and letters.",
-            "known_source": {
-              "date": "2026-12-23",
-              "url": "https://doi.org/10.5281/zenodo.25528414",
-              "evidence": "Handwritten pages in the same Tohoku University deposit as ja-type-20c-mimeo-horiz; download it once for both slots. The number of mainly handwritten pages has not been counted, and the same transcription and reading-order checks apply."
-            }
+            "strata": [
+              "N178"
+            ],
+            "status_hint": "filled",
+            "lead": "Frozen as N178 (10 postwar Showa handwritten Japanese pages, 6 horizontal + 4 vertical across 10 distinct records, Tohoku University Archives / Zenodo 25528414 CC0-1.0; zero CHURRO-DS overlap).",
+            "notes": "Everyday 20c pen-written Japanese archival notebooks and letters."
           }
         ],
         "headroom_note": "Edo literary kuzushiji (E13 0.303 Helium / 0.531 Sol) is very hard; Meiji book print (N7 0.952) is strong; woodblock, pre-Edo, komonjo, and Meiji–Shōwa handwriting remain open."
@@ -8614,6 +8608,12 @@
       "language_name": "Korean",
       "slot_id": "ko-epig-stone",
       "modality": "handwriting"
+    },
+    "N178": {
+      "tier": "1.a",
+      "language_id": "ja",
+      "language_name": "Japanese",
+      "slot_id": "ja-hw-showa-pen"
     }
   },
   "updated_date": "2026-12-24",
