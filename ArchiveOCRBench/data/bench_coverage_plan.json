@@ -1645,9 +1645,11 @@
             "format_note": "newspaper",
             "script": "Arab",
             "period": "1900–1965",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "UT Libraries FromThePage: al-Balagh al-usbui, 7 and 14 January 1927. Twenty full JPEGs with Complete-status Arabic transcripts and revision histories downloaded. Verify independent review and full-page scope before freezing.",
+            "strata": [
+              "N171"
+            ],
+            "status_hint": "filled",
+            "lead": "Frozen as N171 (13 dense multi-column pages, Cairo, 7 & 14 January 1927).",
             "notes": "Dense multi-column press typography and aging newsprint."
           },
           {
@@ -8294,6 +8296,12 @@
       "script": "Latn",
       "region": "Southeast Asia",
       "country": "Philippines"
+    },
+    "N171": {
+      "tier": "1.a",
+      "language_id": "ar",
+      "language_name": "Arabic",
+      "slot_id": "ar-type-20c-news"
     }
   },
   "updated_date": "2026-12-23"
