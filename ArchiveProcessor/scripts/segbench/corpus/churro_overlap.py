@@ -68,9 +68,15 @@ def image_fingerprints(raw_bytes):
     with Image.open(io.BytesIO(raw_bytes)) as im:
         im.load()
         w, h = im.size
-        rgb = im.convert("RGB")
-        pixel_sha = hashlib.sha256(rgb.tobytes()).hexdigest()
+        # Large scans: no second RGB copy and no whole-image byte string, so an audit stays small enough to run
+        # outside the heavy lock (an 86 MP page peaked at 1.6 GB before).
+        rgb = im if im.mode == "RGB" else im.convert("RGB")
+        pixels = hashlib.sha256()
+        for top in range(0, h, 256):
+            pixels.update(rgb.crop((0, top, w, min(h, top + 256))).tobytes())
+        pixel_sha = pixels.hexdigest()
         gray = rgb.convert("L")
+        del rgb
         dhash64 = _dhash(gray, 8, 8)
         # Crop 5% border on each side so dark scan frames never inflate similarity across unrelated pages.
         dx, dy = max(0, int(round(w * 0.05))), max(0, int(round(h * 0.05)))

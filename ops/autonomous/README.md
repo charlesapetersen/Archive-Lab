@@ -74,6 +74,12 @@ the Mac panicked). Those tools are called by absolute path, which a PATH shim ne
 run-guarded.sh in unattended sessions (`tests/prove-heavy-unlocked.sh`, a gate step). A script that runs them
 itself is not seen by the hook; the session prompt tells sessions to wrap it.
 
+**Two page-set scripts are exempt (2026-12-23):** `freeze_stratum.py` and `churro_audit_stream.py`. Wrapped
+freezes had queued up to 43 minutes for a check that takes seconds. `run -- python3 <path to either script> ...`
+runs at once, without the lock; a shell string, pipeline, other interpreter flag or `--sync-index` /
+`--build-fast-index` locks as before. Each script refuses its own memory-heavy paths (the held-out Parquet
+fallback, a scan over 60 megapixels) unless a lock is held; rerun those with `heavy-run.py --no-exempt run --`.
+
 Nested calls reuse ownership only after checking the token and the published child session/ancestry.
 The lock has no age expiry. Child-session and nested-entry records protect surviving tools even if the supervisor
 is killed and a tool closes its inherited descriptor; corrupt or uninspectable records refuse work.

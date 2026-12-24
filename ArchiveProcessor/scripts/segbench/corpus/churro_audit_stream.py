@@ -37,6 +37,8 @@ import sys
 import tempfile
 import unicodedata
 
+from PIL import Image
+
 from churro_overlap import classify_match, image_fingerprints
 
 HERE = Path(__file__).resolve().parent
@@ -59,6 +61,8 @@ FAST_IMAGE_SHA_NAME = "churro-image-sha256.tsv"
 HELDOUT_FP_JSON_NAME = "heldout-fingerprints.json"
 HELDOUT_VEC64_BIN_NAME = "heldout-vec64.bin"
 VEC64_DIM = 4096
+# heavy-run.py runs this script and freeze_stratum.py without the lock; a scan above this peaked at 1 GB.
+MAX_UNLOCKED_MEGAPIXELS = 60
 
 
 def peak_rss_mb() -> float:
@@ -66,6 +70,13 @@ def peak_rss_mb() -> float:
     ru = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     divisor = 1024 * 1024 if sys.platform == "darwin" else 1024
     return round(ru / divisor, 2)
+
+
+def require_heavy_lock(why: str) -> None:
+    """Refuse a memory-heavy path in a process that holds no heavy lock."""
+    if not (os.environ.get("MAC_HEAVY_HELD") or os.environ.get("ARCHIVE_HEAVY_TOKEN")):
+        raise RuntimeError(f"{why}; rerun it under the heavy lock: "
+                           "python3 ops/autonomous/heavy-run.py --no-exempt run -- <same command>")
 
 
 def normalize_text(text: str) -> str:
@@ -1147,6 +1158,14 @@ def run_local_audit(
     shards = json.loads(tree_path.read_text(encoding="utf-8"))
     rows = load_stage_rows(stage_dir, pairs_path=pairs_path)
     pages_dir = stage_dir / "pages"
+    for r in rows:
+        try:
+            with Image.open(find_page_file(pages_dir, r, IMAGE_EXTS)) as im:
+                megapixels = im.width * im.height / 1e6
+        except OSError:
+            continue  # the fingerprint step below reports a missing or unreadable image
+        if megapixels > MAX_UNLOCKED_MEGAPIXELS:
+            require_heavy_lock(f"{r['page_id']} is {megapixels:.0f} megapixels")
 
     texts = [find_page_file(pages_dir, r, (".txt",)).read_text(encoding="utf-8") for r in rows]
     anchors, effective_stride = build_passage_anchors(
@@ -1318,6 +1337,8 @@ def run_local_audit(
             "heldout_borderline_count": 0,
         }
     else:
+        require_heavy_lock("the held-out fingerprint cache is missing or stale, so this audit would stream the "
+                           "Parquet shards (one such run reached the 12.8 GB memory guard)")
         heldout_info = {
             "heldout_perceptual_skipped": False,
             "heldout_perceptual": {

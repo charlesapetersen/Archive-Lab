@@ -1,12 +1,16 @@
 """Unit tests for churro_audit_stream.py on synthetic shards and images (no network)."""
 from __future__ import annotations
 
+import fcntl
 import gzip
 import hashlib
+import importlib.util
 import io
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -14,6 +18,9 @@ from unittest import mock
 from PIL import Image, ImageDraw
 
 import churro_audit_stream as cas
+import churro_overlap
+
+_HEAVY_RUN = Path(__file__).resolve().parents[4] / "ops" / "autonomous" / "heavy-run.py"
 
 
 def _make_jpeg(seed: int) -> bytes:
@@ -98,6 +105,72 @@ def _make_minimal_stage(root: Path, seed: int = 11, text: str = "Chronicle of th
         encoding="utf-8",
     )
     return stage, sha
+
+
+class HeavyLockExemptionTests(unittest.TestCase):
+    """The two freeze-time checks skip the queue; their memory-heavy paths do not."""
+
+    def _run_while_locked(self, state: Path, command: list[str]) -> int | None:
+        """Exit code of `heavy-run.py run -- command` while another job holds heavy.lock; None if it queued."""
+        env = {k: v for k, v in os.environ.items() if k not in ("ARCHIVE_HEAVY_TOKEN", "MAC_HEAVY_HELD")}
+        env.update(MAC_HEAVY_LOCK=str(state / "mac.lock"), AGENT_MANAGER_HEAVY_LOCK="")
+        with (state / "heavy.lock").open("a+") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            try:
+                return subprocess.run([sys.executable, str(_HEAVY_RUN), "--state", str(state), "run", "--", *command],
+                                      env=env, capture_output=True, timeout=8).returncode
+            except subprocess.TimeoutExpired:
+                return None
+
+    def test_exempt_scripts_run_while_the_lock_is_held(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("churro_audit_stream.py", "freeze_stratum.py"):
+                script = str(Path(__file__).resolve().parent / name)
+                self.assertEqual(self._run_while_locked(Path(tmp), ["python3", script, "--help"]), 0, name)
+
+    def test_shell_strings_pipelines_and_index_builds_still_queue(self):
+        heavy = _load_heavy_run()
+        script = str(Path(__file__).resolve().parent / "churro_audit_stream.py")
+        for command in (["bash", "-c", f"python3 {script} --help"],
+                        ["python3", "-c", "pass", script],
+                        ["python3", "-u", script],
+                        ["python3", "build.py", script],
+                        ["python3", "/tmp/freeze_stratum.py"],
+                        ["python3", script, "--sync-index"],
+                        ["python3", script, "--build-fast"],
+                        ["echo", script]):
+            self.assertFalse(heavy.exempt(command), command)
+        self.assertTrue(heavy.exempt(["/usr/bin/python3", script, "--stage", "x", "--skip-heldout-perceptual"]))
+
+    def test_heavy_paths_refuse_without_a_lock(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {}, clear=True):
+            root = Path(tmp)
+            stage, _ = _make_minimal_stage(root)
+            archive = _build_synthetic_inventory(root / "archive", [{"cleaned_transcription": "x"}], ["b" * 64])
+            kwargs = dict(archive_root=archive, expected_shards=1, manifests=[])
+            with mock.patch.object(cas, "MAX_UNLOCKED_MEGAPIXELS", 0.01):
+                with self.assertRaisesRegex(RuntimeError, "megapixels.*--no-exempt"):
+                    cas.run_local_audit(stage, **kwargs)
+            dev_test = archive / cas.DEFAULT_META_DIRNAME / "churro-dev-test"
+            dev_test.mkdir()
+            (dev_test / "dev-00000-of-00001.parquet").write_bytes(b"PAR1")
+            with self.assertRaisesRegex(RuntimeError, "Parquet shards.*--no-exempt"):
+                cas.run_local_audit(stage, **kwargs)
+
+    def test_strip_hashing_matches_a_whole_image_hash(self):
+        im = Image.new("RGB", (40, 700), (1, 2, 3))
+        ImageDraw.Draw(im).rectangle([3, 250, 30, 600], fill=(200, 10, 10))
+        buf = io.BytesIO()
+        im.save(buf, format="PNG")
+        self.assertEqual(churro_overlap.image_fingerprints(buf.getvalue())["pixel_sha256"],
+                         hashlib.sha256(im.tobytes()).hexdigest())
+
+
+def _load_heavy_run():
+    spec = importlib.util.spec_from_file_location("heavy_run_under_test", _HEAVY_RUN)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 class ChurroAuditStreamTests(unittest.TestCase):

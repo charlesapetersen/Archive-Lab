@@ -424,7 +424,30 @@ def stop_load_sampler(sampler, rc):
         pass
 
 
-def run(state, command, ready):
+# Quick checks that run without the lock, even when a session wraps them (2026-12-23): measured at seconds and
+# mostly under 500 MB, while wrapped freezes queued up to 43 minutes. Each refuses its own heavy paths (held-out
+# Parquet, a huge scan) unless a lock is held, and says to use --no-exempt.
+UNLOCKED_SCRIPTS = ("freeze_stratum.py", "churro_audit_stream.py")
+UNLOCKED_DIR = ("ArchiveProcessor", "scripts", "segbench", "corpus")
+
+
+def exempt(command):
+    """True only for `python[3] <that script> ...`: a shell string or pipeline that names it still locks."""
+    if len(command) < 2 or not re.fullmatch(r"python(3(\.\d+)?)?", os.path.basename(command[0])):
+        return False
+    script = Path(command[1]).resolve()
+    if script.name not in UNLOCKED_SCRIPTS or script.parts[-5:-1] != UNLOCKED_DIR or not script.is_file():
+        return False
+    # Building the index streams Parquet. argparse accepts any unambiguous prefix of a flag.
+    return not any(len(a) > 2 and a.startswith("--") and flag.startswith(a.split("=")[0])
+                   for a in command[2:] for flag in ("--sync-index", "--build-fast-index"))
+
+
+def run(state, command, ready, no_exempt=False):
+    if not no_exempt and exempt(command):
+        if ready:
+            ready.write_text("ready\n")
+        os.execvp(command[0], command)
     if held(state):
         protect(state, os.getpid())
         if ready:
@@ -675,6 +698,7 @@ def main():
         "AUTONOMOUS_HEAVY_STATE", str(Path(os.environ.get("AUTONOMOUS_STATE",
         str(Path.home() / ".local/state/archive-autonomous"))) / "heavy"))))
     parser.add_argument("--ready", type=Path)
+    parser.add_argument("--no-exempt", action="store_true", help="take the lock for an UNLOCKED_SCRIPTS command")
     parser.add_argument("action", choices=("run", "held", "enter", "waiting"))
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
@@ -692,7 +716,7 @@ def main():
         command = command[1:]
     if not command:
         parser.error("run requires a command")
-    return run(state, command, args.ready)
+    return run(state, command, args.ready, args.no_exempt)
 
 
 if __name__ == "__main__":
