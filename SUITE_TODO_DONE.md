@@ -26137,3 +26137,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-2-20261224-vi-hw-quocngu-try2 -->
 - 2026-12-24 · W52.bench-expand-acquire-3 (standing slice) · Froze **N224**, 16 pages of the Tamil weekly *Dravida Nadu* (1944–1948; 62,354 chars; Tier 1 Tamil Wikisource level 4), filling `ta-type-20c-periodical`. CHURRO-DS audit clean; kept mirrors written. Unscored; $0, 0 CU; published bench copy is behind. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-3-n224-ta-dravida-nadu.md).
   <!-- /W52.bench-expand-acquire-3-n224-ta-dravida-nadu -->
+
+- 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · Nothing frozen ($0). First try on `vi-type-quocngu-news`: no historical Quốc ngữ newspaper with 10 pages of independent human text was established. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-vi-type-quocngu-news-try1.md).
+  <!-- /W52.bench-expand-acquire-1-20261224-vi-type-quocngu-news-try1 -->
