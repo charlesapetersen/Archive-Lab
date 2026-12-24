@@ -162,10 +162,10 @@
       "pages_per_cluster": 10,
       "target_pages": 150,
       "script_family_cap": 2,
-      "eligible_clusters_total": 368,
-      "eligible_clusters_10plus_pages": 41,
-      "eligible_clusters_10plus_pages_capped_by_script": 13,
-      "eligible_clusters_10plus_pages_capped_by_lang_script": 22,
+      "eligible_clusters_total": 372,
+      "eligible_clusters_10plus_pages": 43,
+      "eligible_clusters_10plus_pages_capped_by_script": 15,
+      "eligible_clusters_10plus_pages_capped_by_lang_script": 24,
       "eligible_10p_script_family_counts": {
         "Arab": 8,
         "Copt": 4,
@@ -174,21 +174,22 @@
         "Grek": 4,
         "Hani": 1,
         "Hebr": 2,
+        "Jpan": 2,
         "Latn": 20
       },
       "difficulty_accessible_floor": 2,
       "difficulty_challenging_floor": 3,
       "accessible_clusters_10plus_pages": 0,
       "challenging_clusters_10plus_pages": 0,
-      "difficulty_pending_clusters_10plus_pages": 41,
+      "difficulty_pending_clusters_10plus_pages": 43,
       "meets_difficulty_floors": false,
       "pending_clusters_total": 0,
       "pending_clusters_10plus_pages": 0,
       "excluded_clusters_total": 0,
-      "shortfall_to_target": 2,
+      "shortfall_to_target": 0,
       "shortfall_to_normal_min": 0,
       "shortfall_to_hard_floor": 0,
-      "category_status": "meets_normal_min"
+      "category_status": "ready"
     },
     "6_underrepresented_languages_scripts": {
       "label": "Underrepresented Languages & Scripts",
@@ -235,11 +236,12 @@
     "active_order": "cat5_before_cat6",
     "cat6_before_cat5": {
       "5_pre_modern_paleography": {
-        "eligible_clusters_10plus_pages": 24,
-        "eligible_clusters_10plus_pages_capped_by_script": 4,
-        "eligible_clusters_10plus_pages_capped_by_lang_script": 10,
+        "eligible_clusters_10plus_pages": 26,
+        "eligible_clusters_10plus_pages_capped_by_script": 6,
+        "eligible_clusters_10plus_pages_capped_by_lang_script": 12,
         "eligible_10p_script_family_counts": {
           "Arab": 6,
+          "Jpan": 2,
           "Latn": 18
         },
         "category_status": "below_floor"
