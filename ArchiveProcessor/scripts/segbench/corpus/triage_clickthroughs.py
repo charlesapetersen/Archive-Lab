@@ -586,8 +586,8 @@ def inspect_cache_dir(cache_dir: pathlib.Path, pdf_timeout: int = 20) -> dict[st
                 scripts.update(sc)
             elif ext == ".json":
                 stats["json_files"] += 1
-                # Count non-fetch-result JSON files (e.g. DTAB manifests) as text metadata
-                if not fn.startswith("fetch-result"):
+                # Count non-metadata JSON files as text (skip fetch-result* and manifest.json)
+                if not fn.startswith("fetch-result") and fn != "manifest.json":
                     c, sc = inspect_text_file(p)
                     stats["external_text_chars"] += c
                     scripts.update(sc)
