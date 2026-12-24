@@ -1925,7 +1925,12 @@
                 "reason": "2026-12-24: searched Zenodo/HF/HTR-United HTR sets, facsimile editions of Ottoman Arabic court documents (English and Arabic queries); MAKHZAN Ottoman pages are Turkish literary/research manuscripts, ISAM register editions give Latin transliteration, no Arabic facsimile+text pairing confirmed",
                 "reopen": "An Arabic court-record or chancery edition with at least 10 facsimile pages beside Arabic-script text (check Khalidi Library and Hebron/Tripoli sharia court hujaj publications in hand), or a released HTR ground truth of 17th-19th century Arabic sijill hands"
               }
-            ]
+            ],
+            "known_source": {
+              "date": "2026-12-24",
+              "url": "https://archive.org/details/wathayiq-uthmania",
+              "evidence": "Dr. Salwa Ali Milad, al-Wathaʼiq al-ʿUthmaniyya: Dirasa Arshifiyya Wathaʼiqiyya li-Sijillat Mahkamat al-Bab al-ʿAli (Dar al-Thaqafa al-ʿIlmiyya, Alexandria; 714 pp., 16.1 MB Image Container PDF wathayiq-uthmania.pdf). Contains 600 DPI (2144x3122) 1-bit scans of Ottoman-era Cairo sharia court register plates 24-38 (PDF pp. 690-709) and register title pages 8-22 (PDF pp. 664-688), paired with line-by-line numbered verbatim Arabic transcriptions in Appendix 1 (PDF pp. 384-500) and Ch. 3 (pp. 197-225). Visually confirmed Plate 24 (PDF p. 690) <-> reg. 14 docs 696/697 (pp. 386-388) and Plate 25/a <-> reg. 61 docs 1632/1634 (p. 389). Unchecked: exact count of crisp, cleanly alignable crops (target >=10) and full manual/proofread transcription of printed Appendix 1 pages (do NOT use noisy Archive.org djvu.txt OCR as truth); non-CC scholarly book -> publish_image: false."
+            }
           },
           {
             "slot_id": "ar-type-maghreb-letterpress-19c",
