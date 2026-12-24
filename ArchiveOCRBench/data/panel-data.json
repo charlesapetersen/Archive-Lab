@@ -81885,6 +81885,34 @@
    },
    {
     "stratum": "N48",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "qari-ocr-v03-2b vLLM T4-hm",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.09942113428063937,
+    "word_f1": 0.003740910377680226,
+    "chars_read": 250838,
+    "truth_chars": 46347,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.07401548703043331,
+     0.12685894368550715
+    ],
+    "word_f1_ci95": [
+     0.0013417620329283756,
+     0.0065067004691284295
+    ],
+    "median_nes": 0.06677495036996928,
+    "cap_pages": 28,
+    "error_pages": 0,
+    "non_cap_nes": 0.21639121005613857,
+    "non_cap_word_f1": 0.01168829638972934,
+    "wall_seconds": 3369.88,
+    "report": "bench-corpus/ext-mc106-qari-ocr-v03-2b-r200-20261223-n48.md"
+   },
+   {
+    "stratum": "N48",
     "reader": "Xiaomi-OCR-0 (Colab T4)",
     "setting": "vLLM greedy, 8192 tok, float16",
     "pages": 40,
@@ -176172,6 +176200,18 @@
         "metric": "strict"
        },
        {
+        "nes": 9.94,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 9.94,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 29.5,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -215332,7 +215372,7 @@
       "gemini_nes": 0.2672,
       "codex_sol_nes": 0.4481,
       "claude_nes": null,
-      "local_readers": 7,
+      "local_readers": 8,
       "best_cloud_nes": 0.4481,
       "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
       "best_local_nes": 0.295,
