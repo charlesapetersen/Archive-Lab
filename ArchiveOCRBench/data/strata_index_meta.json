@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 382,
+    "strata_total": 383,
     "tier1_strata": 290,
-    "clusters_total": 1376,
-    "pages_total": 10310,
+    "clusters_total": 1377,
+    "pages_total": 10325,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -46,6 +46,7 @@
       "Kapampangan|Latn",
       "Kaytetye / English|Latn",
       "Khasi|Latn",
+      "Konkani|Deva",
       "Korean (Classical Hanja)|Hani",
       "Korean / Chinese|Hang+Hani",
       "Korean|Hang+Hani",
@@ -99,19 +100,19 @@
       "4_historical_handwriting_cursive": 174,
       "5_pre_modern_paleography": 414,
       "6_underrepresented_languages_scripts": 131,
-      "excluded_atlas_only": 299,
+      "excluded_atlas_only": 300,
       "unmapped_pending_audit": 183
     },
     "by_eligibility_clusters": {
       "eligible": 882,
-      "excluded": 299,
+      "excluded": 300,
       "pending": 195
     },
     "by_convention_flags_status": {
-      "pending_audit": 1376
+      "pending_audit": 1377
     },
     "by_difficulty_rating": {
-      "pending": 1376
+      "pending": 1377
     }
   },
   "strata": {
@@ -3604,6 +3605,15 @@
       "source_cluster_ids": [
         "N250:hvd-32044018697383",
         "N250:uc1-a0001691237"
+      ]
+    },
+    "N251": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N251:gom-konkani-vishwakosh-v4-2000"
       ]
     },
     "N26": {
@@ -35909,6 +35919,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Ottoman Turkish|Arab"
+      ]
+    },
+    "N251:gom-konkani-vishwakosh-v4-2000": {
+      "source_cluster_id": "N251:gom-konkani-vishwakosh-v4-2000",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N251",
+      "gt_tier": "Tier 2",
+      "page_count": 15,
+      "script_family": "Deva",
+      "lang_script_family": "konkani_Deva",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Konkani|Deva"
       ]
     },
     "N26:coptic-scriptorium": {

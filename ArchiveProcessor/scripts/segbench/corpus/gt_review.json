@@ -3051,6 +3051,15 @@
       "sha256": "737fada7b2258a797e56524845f55390ad319415125711852353fb2d292f2ffb",
       "url_field": "reference_url"
     },
+    "N251": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "wikisource.org",
+      "publisher": "Multilingual Wikisource ProofreadPage contributors (CC BY-SA 3.0); Goa University / Wikimedia Commons scan",
+      "publisher_work": "https://wikisource.org/wiki/Index:Konkani_Vishwakosh_-_Volume_4_Released.pdf",
+      "review_evidence": "Tier 2 reference (external-human-unreviewed; 14 ProofreadPage level 3 Proofread + 1 level 4 Validated [p. 26] body pages across 15 distinct proofreaders). PDF pp. 15-21, 23, 24, 26, 29, 30, 33, 35, 39 (native 300 dpi 1-bit grayscale CCITT/JBIG2 scans extracted losslessly via pdfimages -png; ~2288-2806x3104-3476 px) from Konkani Vishwakosh Vol. 4 (ed. Tanaji Halarnkar, Goa University, Taleigao, Goa, 2000; CC BY-SA 3.0 verified by Commons licensereview 2014-01-28 against library.unigoa.ac.in:8081/xmlui/handle/123456789/597). Deterministic cleaning: strip <noinclude> tags, unwrap {{right|...}}, strip wiki bold/italic markers, NFC-normalize. Visual spot-checks on pp. 2, 13, 15, 20, 25, 26, 30, 39 excluded p. 13 (title banner + diagram) and p. 25 (heavy blotches + halftone illustration); p. 20 retains a clean wrapped inset portrait. 62,341 chars (~96-98% pure Devanagari Unicode). No open-weight <=9B Konkani OCR/HTR specialist found on Hugging Face.",
+      "sha256": "d65071818c1c2b34e3c9ab21ad82d72c89dfe3ba631c1649a30dbdf3ba9c15b3",
+      "url_field": "reference_url"
+    },
     "N26": {
       "gt_origin": "external-human-verified",
       "host": "github.com",
