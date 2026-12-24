@@ -26043,3 +26043,9 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - W52.bench-expand-strata-americas-oceania (standing slice, 2026-12-24): screened 1612 Aymara print and searched for Indigenous-language page datasets; nothing frozen.
   <!-- /W52.bench-expand-strata-americas-oceania-20261224-aymara -->
+- [x] **W52.bench-expand-strata-oceania-pacific, slice 2026-12-24: L148 frozen (Aniwan, Vanuatu)** · §Archive OCR Bench
+  Twelve pages of W. Gray's Aniwan songs and folk-lore (JPS 3, 1894), Tier 2 keyed edition. Reader scores are
+  pending and the published ArchiveOCRBench copy is behind. The standing item stays open. Kept: pages, text and
+  pinned inputs under `~/Models/archive-suite/bench-corpus/extension-v1/kept/L148` and Archive Test. $0.
+  [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-oceania-pacific-l148-aniwa.md).
+  <!-- /W52.bench-expand-strata-oceania-pacific-l148 -->
