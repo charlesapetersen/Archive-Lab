@@ -2,13 +2,15 @@
 
 Many Cold Storage folders repeat a folder in `JPEGS/` with different image bytes. `phase2_segment.link_twins` pairs
 the pages by file name and OCR text; the owner's rule (2026-12-23) is that this is not enough to skip a page. Here
-each pair's upright kit images are compared as pictures. Where they show the same page, one file keeps its place in
+each pair's upright kit images are laid over each other and compared as pictures; one of them has often been cropped
+and straightened by scanning software. Where they show the same page, one file keeps its place in
 the archive and takes the larger image of the two, and the other is listed as skipped. The place that is kept is
 always the original strip's (or the main corpus's), so a document's pages are never divided between two folders, and a
-main-corpus file is never skipped. Where the pictures differ, or an image cannot be read, both files are converted.
+main-corpus file is never skipped. Where the pictures differ, an image cannot be read, or the larger image crops away
+part of what another shows, both files are converted.
 
-    uv run --with pymupdf --with pillow --with numpy python phase2_copies.py run        # resumable
-    uv run --with pymupdf --with pillow --with numpy python phase2_copies.py summary
+    uv run --with pymupdf --with pillow --with numpy --with opencv-python-headless python phase2_copies.py run        # resumable
+    uv run --with pymupdf --with pillow --with numpy --with opencv-python-headless python phase2_copies.py summary
 
 It writes `stage3/copied-pages.jsonl` (one measurement per pair) and `stage3/copied-pages.json` (the decisions, for
 Stage 4 to fold into its manifest). Sources are only read; nothing is deleted.
@@ -25,8 +27,9 @@ import os
 from pathlib import Path
 import sys
 
+import cv2
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -37,34 +40,38 @@ from phase2_metadata import (  # noqa: E402
 )
 from phase2_segment import Reader, Strip, link_twins, load_targets  # noqa: E402
 
-EDGE = 640
+EDGE = 1000
 TILE = 80
-ASPECT = 0.03            # the two pictures' proportions may differ by this much
-WHOLE_MIN = 0.90         # correlation over the whole picture
-TILE_MIN = 0.60          # and in every part of it that holds any detail, so a slip or a note over the page fails
+REACH = 20               # pixels a part may sit from where the page's alignment puts it (a flattened page curl)
+FEATURES = 3000
+AGREE_MIN = 15           # details that must sit in the same arrangement in both pictures
 TILE_DETAIL = 6.0        # grey-level spread below which a part is blank paper
-SHIFT = 6                # pixels one copy may be offset from the other at this size
-MEASURE = [EDGE, TILE, ASPECT, TILE_DETAIL, SHIFT]   # a stored measurement made any other way is made again
+FILL_MAX = 0.20          # filled corners are never more of the picture than this
+MEASURE = [EDGE, TILE, REACH, FEATURES, AGREE_MIN, TILE_DETAIL, FILL_MAX]   # a measurement made any other way is made again
+TILE_MIN = 0.70          # correlation of every part that holds any detail, so a slip or a note over the page fails
+COVER_MIN = 0.94         # share of each picture the image that is used must show
+cv2.setNumThreads(1)     # the pages themselves run in parallel
 
 
-def grey(raw: bytes) -> Image.Image:
+def load(raw: bytes) -> tuple[np.ndarray, np.ndarray]:
+    """The picture in grey, and a mask that leaves out what scanning software filled in when it straightened it."""
     with Image.open(io.BytesIO(raw)) as image:
-        image.draft("L", (EDGE * 2, EDGE * 2))
-        image = image.convert("L")
+        image.draft("RGB", (EDGE, EDGE))
+        image = image.convert("RGB")
     image.thumbnail((EDGE, EDGE), Image.Resampling.LANCZOS)
-    return image
-
-
-def correlation(a: np.ndarray, b: np.ndarray) -> float:
-    a, b = a - a.mean(), b - b.mean()
-    size = float(np.sqrt((a * a).sum() * (b * b).sum()))
-    return float((a * b).sum() / size) if size else 0.0
-
-
-def shifted(a: np.ndarray, b: np.ndarray, dy: int, dx: int) -> tuple[np.ndarray, np.ndarray]:
-    h, w = a.shape
-    return (a[max(0, dy):h + min(0, dy), max(0, dx):w + min(0, dx)],
-            b[max(0, -dy):h + min(0, -dy), max(0, -dx):w + min(0, -dx)])
+    colour = np.asarray(image)
+    height, width = colour.shape[:2]
+    neutral = np.ptp(colour.astype(np.int16), axis=2) <= 3
+    green = colour[..., 1].astype(np.int16)
+    fill = np.zeros((height, width), np.uint8)
+    for y, x in ((0, 0), (0, width - 1), (height - 1, 0), (height - 1, width - 1)):
+        if neutral[y, x] and 60 <= green[y, x] <= 235:
+            flat = (neutral & (np.abs(green - green[y, x]) <= 3)).astype(np.uint8)
+            labels = cv2.connectedComponents(flat, connectivity=4)[1]
+            fill |= (labels == labels[y, x]).astype(np.uint8)
+    if fill.mean() > FILL_MAX:   # a flat scan's own paper, not a filled corner
+        fill[:] = 0
+    return cv2.cvtColor(colour, cv2.COLOR_RGB2GRAY), 1 - cv2.dilate(fill, np.ones((7, 7), np.uint8))
 
 
 def starts(length: int) -> list[int]:
@@ -78,37 +85,55 @@ def verdict(row: dict) -> str | None:
         return row["reason"]
     if not row["detail"]:
         return "blank pages"
-    return None if row["whole"] >= WHOLE_MIN and row["part"] >= TILE_MIN else "different pictures"
+    return None if row["part"] >= TILE_MIN else "different pictures"
+
+
+def align(a: np.ndarray, mask_a: np.ndarray, b: np.ndarray, mask_b: np.ndarray) -> tuple[np.ndarray | None, int]:
+    """The transform that lays `b` over `a`, from details both show in the same arrangement, and how many agree."""
+    sift = cv2.SIFT_create(FEATURES)
+    (points_a, marks_a), (points_b, marks_b) = sift.detectAndCompute(a, mask_a), sift.detectAndCompute(b, mask_b)
+    if min(len(points_a), len(points_b)) < AGREE_MIN:
+        return None, 0
+    found = [m[0] for m in cv2.BFMatcher().knnMatch(marks_b, marks_a, k=2)
+             if len(m) == 2 and m[0].distance < 0.75 * m[1].distance]
+    if len(found) < AGREE_MIN:
+        return None, len(found)
+    onto, agree = cv2.findHomography(np.float32([points_b[m.queryIdx].pt for m in found]),
+                                     np.float32([points_a[m.trainIdx].pt for m in found]),
+                                     cv2.USAC_MAGSAC, 3.0, maxIters=5000, confidence=0.999)
+    count = int(agree.sum()) if onto is not None else 0
+    return (onto if count >= AGREE_MIN and abs(np.linalg.det(onto)) > 1e-3 else None), count
 
 
 def compare(raw_a: bytes, raw_b: bytes) -> dict:
-    """How alike two pictures are: the whole page's correlation and that of its least alike part."""
-    first, second = grey(raw_a), grey(raw_b)
-    best = {"whole": -1.0, "part": -1.0, "turn": 0, "detail": 0, "reason": "different proportions"}
-    for turn in (0, 90, 180, 270):
-        turned = second.rotate(-turn, expand=True) if turn else second
-        if abs(turned.width / turned.height * first.height / first.width - 1) > ASPECT:
-            continue
-        blur = ImageFilter.GaussianBlur(1.2)
-        a = np.asarray(first.filter(blur), dtype=np.float32)
-        b = np.asarray(turned.resize(first.size, Image.Resampling.LANCZOS).filter(blur), dtype=np.float32)
-        offsets = [(dy, dx) for dy in range(-SHIFT, SHIFT + 1, 2) for dx in range(-SHIFT, SHIFT + 1, 2)]
-        coarse = max(offsets, key=lambda o: correlation(*(x[::2, ::2] for x in shifted(a, b, *o))))
-        near = [(coarse[0] + dy, coarse[1] + dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
-        a, b = shifted(a, b, *max(near, key=lambda o: correlation(*shifted(a, b, *o))))
-        whole = correlation(a, b)
-        if whole <= best["whole"]:
-            continue
-        parts = [1.0]
-        for y in starts(a.shape[0]):
-            for x in starts(a.shape[1]):
-                p, q = a[y:y + TILE, x:x + TILE], b[y:y + TILE, x:x + TILE]
-                if max(p.std(), q.std()) >= TILE_DETAIL:
-                    parts.append(correlation(p, q))
-        best = {"whole": round(whole, 4), "part": round(min(parts), 4), "turn": turn, "detail": len(parts) - 1}
-        if whole >= WHOLE_MIN:
-            break
-    return best
+    """Lay the second picture over the first. How much of each the other shows, and how alike the least alike part is.
+
+    One copy is often cropped, straightened or flattened by scanning software, so the pictures are aligned first."""
+    (a, mask_a), (b, mask_b) = load(raw_a), load(raw_b)
+    onto, agree = align(a, mask_a, b, mask_b)
+    if onto is None:
+        return {"agree": agree, "reason": "too little detail in common"}
+    height, width = a.shape
+    laid = cv2.warpPerspective(b, onto, (width, height), borderMode=cv2.BORDER_REPLICATE)
+    shared = mask_a & cv2.warpPerspective(mask_b, onto, (width, height), flags=cv2.INTER_NEAREST)
+    back = mask_b & cv2.warpPerspective(mask_a, np.linalg.inv(onto), b.shape[::-1], flags=cv2.INTER_NEAREST)
+    inside = cv2.erode(shared, np.ones((13, 13), np.uint8), borderType=cv2.BORDER_REPLICATE)
+    first, second = (cv2.GaussianBlur(x, (0, 0), 2).astype(np.float32) for x in (a, laid))
+    room = cv2.copyMakeBorder(second, REACH, REACH, REACH, REACH, cv2.BORDER_REPLICATE)
+    parts = []
+    for y in starts(height):
+        for x in starts(width):
+            here = np.s_[y:y + TILE, x:x + TILE]
+            seen, p, q = inside[here].astype(bool), first[here], second[here]
+            if seen.mean() < 0.3 or max(p[seen].std(), q[seen].std()) < TILE_DETAIL:
+                continue
+            found = cv2.matchTemplate(room[y:y + TILE + 2 * REACH, x:x + TILE + 2 * REACH], p, cv2.TM_CCOEFF_NORMED,
+                                      mask=seen.astype(np.float32)) if p[seen].std() >= 1 else np.zeros(1)
+            parts.append(min(1.0, float(np.where(np.isfinite(found), found, -1).max())))
+    return {"agree": agree, "part": round(min(parts, default=-1.0), 4), "detail": len(parts),
+            "turn": round(float(np.degrees(np.arctan2(onto[1, 0], onto[0, 0]))) / 90) % 4 * 90,
+            "originalShown": round(float(shared.sum() / max(1, mask_a.sum())), 4),
+            "copyShown": round(float(back.sum() / max(1, mask_b.sum())), 4)}
 
 
 def source_of(manifest: dict, entry: dict) -> tuple[Path, dict]:
@@ -154,7 +179,7 @@ def measure(copy, original, reader: Reader) -> dict:
     row = {"copySHA": copy.sha, "originalSHA": original.sha, "measure": MEASURE}
     try:
         if copy.sha == original.sha:
-            return {**row, "whole": 1.0, "part": 1.0, "turn": 0, "detail": 1}
+            return {**row, "part": 1.0, "turn": 0, "detail": 1, "originalShown": 1.0, "copyShown": 1.0}
         return {**row, **compare(reader.image(original.sha), reader.image(copy.sha))}
     except Exception as error:   # an unreadable picture is not a match: both files are converted
         return {**row, "reason": f"{type(error).__name__}: {error}"[:200]}
@@ -182,7 +207,7 @@ def decide(manifest: dict, pairs: list[tuple], rows: dict, size=image_size) -> d
     def convert_both(uuid: str, original: str, row: dict, reason: str) -> None:
         both.append({"documentUUID": uuid, "derivedRelativePath": entries[uuid]["derivedRelativePath"],
                      "originalUUID": original, "originalPath": entries[original]["derivedRelativePath"],
-                     "reason": reason, "whole": row.get("whole"), "part": row.get("part")})
+                     "reason": reason, **{k: row.get(k) for k in ("part", "originalShown", "copyShown")}})
 
     def described(uuid: str) -> dict:
         path, item = source_of(manifest, entries[uuid])
@@ -205,6 +230,16 @@ def decide(manifest: dict, pairs: list[tuple], rows: dict, size=image_size) -> d
             continue
         kept = next((m for m in members if not entries[m["documentUUID"]].get("newMaterial")), members[0])
         larger = max(members, key=lambda m: (m["pixels"][0] * m["pixels"][1], m["bytes"], m is kept))
+        # A copy is only ever measured against the original, so what one copy shows of another goes through it.
+        shown = {uuid: row["copyShown"] for uuid, row in matches} | {original: 1.0}
+        if larger["documentUUID"] != original:
+            through = measured[larger["documentUUID"]]["originalShown"]
+            shown = {uuid: through if uuid == original else min(through, part) for uuid, part in shown.items()}
+            shown[larger["documentUUID"]] = 1.0
+        if min(shown.values()) < COVER_MIN:
+            for uuid, row in matches:
+                convert_both(uuid, original, row, "the larger image leaves part of the page out")
+            continue
         if larger is not kept:
             images.append({"documentUUID": kept["documentUUID"], "derivedRelativePath": kept["derivedRelativePath"],
                            "pixels": kept["pixels"], "imageFrom": larger})
@@ -218,7 +253,7 @@ def decide(manifest: dict, pairs: list[tuple], rows: dict, size=image_size) -> d
                 "keptManifestPath": kept["manifestPath"], "keptPixels": larger["pixels"],
                 "tagsOnlyOnSkipped": sorted(set(entries[uuid].get("tags") or [])
                                             - set(entries[kept["documentUUID"]].get("tags") or [])),
-                **{k: row[k] for k in ("whole", "part", "turn")},
+                **{k: row[k] for k in ("part", "turn", "originalShown", "copyShown")},
             })
     return {name: sorted(found, key=lambda r: r["derivedRelativePath"])
             for name, found in (("skipped", skipped), ("largerImages", images), ("convertBoth", both))}
@@ -249,7 +284,7 @@ def run(state: Path, stage2: Path, kit: Path, stage3: Path, *, limit: int | None
     if left:
         return {"pairs": len(pairs), "left": left}
     result = {"schema": 1, "item": "W49.colab-corpus-convert-full",
-              "rule": {"wholeMin": WHOLE_MIN, "partMin": TILE_MIN, "measure": MEASURE},
+              "rule": {"partMin": TILE_MIN, "shownMin": COVER_MIN, "measure": MEASURE},
               "pairs": len(pairs), **decide(manifest, pairs, rows)}
     atomic_json(stage3 / "copied-pages.json", result)
     return summary(stage3)

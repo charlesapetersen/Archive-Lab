@@ -58,8 +58,29 @@ class CompareTests(unittest.TestCase):
             covered = {n for s in PC.starts(length) for n in range(s, s + PC.TILE)}
             self.assertTrue(covered >= set(range(length)), length)
 
-    def test_other_proportions_and_blank_pages_are_not(self):
-        self.assertEqual(PC.compare(page(1), page(1, size=(1500, 1500)))["reason"], "different proportions")
+    def test_a_straightened_copy_with_filled_corners_is_the_same_page(self):
+        with Image.open(io.BytesIO(page(1))) as image:
+            out = io.BytesIO()
+            image.convert("RGB").rotate(4, fillcolor=(150, 150, 150)).crop((40, 40, 1460, 1960)).save(out, "JPEG")
+        row = PC.compare(page(1), out.getvalue())
+        self.assertIsNone(PC.verdict(row), row)
+        self.assertGreater(row["copyShown"], .98)
+
+    def test_a_crop_says_how_much_of_the_page_it_leaves_out(self):
+        with Image.open(io.BytesIO(page(1))) as image:
+            out = io.BytesIO()
+            image.crop((0, 0, 1500, 1500)).save(out, "JPEG")
+        row = PC.compare(page(1), out.getvalue())
+        self.assertIsNone(PC.verdict(row), row)
+        self.assertAlmostEqual(row["originalShown"], .75, delta=.02)
+        self.assertGreater(row["copyShown"], .98)
+
+    def test_a_flat_grey_scan_is_not_taken_for_a_filled_corner(self):
+        flat = io.BytesIO()
+        Image.new("RGB", (900, 1200), (205, 205, 205)).save(flat, "JPEG")
+        self.assertTrue(PC.load(flat.getvalue())[1].all())
+
+    def test_blank_pages_are_not(self):
         blank = io.BytesIO()
         Image.new("L", (1500, 2000), 205).save(blank, "JPEG")
         self.assertFalse(same(blank.getvalue(), blank.getvalue()))
@@ -67,6 +88,7 @@ class CompareTests(unittest.TestCase):
 
 class DecideTests(unittest.TestCase):
     def setUp(self):
+        self.shown = {}
         self.pixels = {"a": [2000, 1500], "b": [4000, 3000], "c": [2000, 1500], "d": [2000, 1500], "x": [9000, 9000]}
         entries = [{"documentUUID": u, "sourceTree": "t", "manifestPath": f"{u}.jpg", "bytes": 10 + i,
                     "derivedRelativePath": f"{u}.pdf", "newMaterial": True, "tags": ["Kept"] + (["Only A"] if u == "a" else [])}
@@ -79,7 +101,8 @@ class DecideTests(unittest.TestCase):
 
     def decide(self, *matches):
         pairs = [(self.pages[c], self.pages[o]) for c, o, _ in matches]
-        rows = {(f"sha-{c}", f"sha-{o}"): {"whole": .99 if same else .5, "part": .9, "turn": 0, "detail": 9}
+        rows = {(f"sha-{c}", f"sha-{o}"): {"part": .9 if same else .5, "turn": 0, "detail": 9,
+                                                "originalShown": self.shown.get(c, 1), "copyShown": 1}
                 for c, o, same in matches}
         return PC.decide(self.manifest, pairs, rows, size=self.size)
 
@@ -99,6 +122,15 @@ class DecideTests(unittest.TestCase):
 
     def test_equal_pixels_take_the_larger_file(self):
         self.assertEqual(self.decide(("d", "a", True))["largerImages"][0]["imageFrom"]["documentUUID"], "d")
+
+    def test_a_larger_image_that_crops_the_page_converts_both(self):
+        self.shown = {"b": .8}
+        result = self.decide(("b", "a", True), ("c", "a", True))
+        self.assertEqual((result["skipped"], result["largerImages"]), ([], []))
+        self.assertEqual([r["documentUUID"] for r in result["convertBoth"]], ["b", "c"])
+        self.shown = {"c": .8}   # a smaller crop is simply the copy that is skipped
+        self.pixels["c"] = [100, 100]
+        self.assertEqual([r["documentUUID"] for r in self.decide(("c", "a", True))["skipped"]], ["c"])
 
     def test_a_file_that_cannot_be_measured_converts_both(self):
         del self.pixels["b"]
