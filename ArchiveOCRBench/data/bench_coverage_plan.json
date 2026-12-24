@@ -1569,6 +1569,11 @@
                 "date": "2026-12-23",
                 "reason": "Prozhito catalogues suitable notebooks, but the records screened did not establish ten complete manuscript pages with reviewed text keyed to the scan. The wartime-letter portals and Memorial publications did not establish ten such pairs either.",
                 "reopen": "Find ten complete post-1918 Russian notebook or letter sides with original-script, human-reviewed text keyed to scan or folio IDs. For Prozhito, also resolve work-level overlap with both Russian Generic Handwriting models."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Second screen checked Gelfand Archive (scans only; Russian text in print books), Presidential Library prlib.ru Khvalovskaya diary (scans only), Judaica Center Kyiv (catalogue of 2,200 WWII letters), Blavatnik Archive (metadata/translations), Transkribus public Russian 20c models (weights only; MultiHTR models include Prozhito/Memorial), ArchXAI HF model (dataset repo still an empty stub), Prozhito GitHub/HF derivatives (text-only NER), modern datasets (school_notebooks_RU, HWR200, HKR, Limerencii, Kaggle SHIFT Lab — contemporary/prompted, not Soviet-era archival), and the 2025/2026 Imperial-era HTR paper (pre-1918). No >=10-page post-1918 Soviet cursive notebook/letter set with open page-keyed human transcriptions found.",
+                "reopen": "An open, post-1918 Soviet-era Russian cursive diary, notebook, or letter deposit with >=10 complete scanned pages and independently published, human-reviewed, original-script Russian text keyed to scan/folio IDs (with work-level overlap cleared against MultiHTR/Prozhito/Memorial/ArchXAI models)."
               }
             ]
           }
