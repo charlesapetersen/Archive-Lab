@@ -259,6 +259,7 @@
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n230_ko_tongnip_sinmun.py": "7e8e07dd638e0b55fc17e12b49892fae28b7f4df6c1cb864fabad0f3c36c3182",
     "n232_ka_typikon_nuskhuri.py": "c9cfed8d9837c02a4ebbd490a6244072fd8cf3f7a97d1e68cb6adf7c94c5e7b4",
+    "n233_sv_folke_cursive.py": "34cf01461b302fb923b8f8dc063c9cd7e80c800ab8d357cbc54cf768735a7db4",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
@@ -2893,6 +2894,14 @@
       "publisher": "Wardrops' Collection Online, TEI edition of MS. Georg. d. 2 (Bodleian Libraries, 2019)",
       "review_evidence": "Tier 2: a human-made diplomatic TEI transcription (revision log names Nikoloz Aleksidze, 2011, and Irina Lobzhanidze, 2019, who updated it) with no documented second review. Extracted deterministically by n232_ka_typikon_nuskhuri.py; page images were viewed only to check alignment and legibility. No text authored, checked or corrected by an LLM or against the scans.",
       "sha256": "84a5a1e326d74b089ae40a025ddcc12674f856f921f0d38808d0876be57f06c4",
+      "url_field": "reference_url"
+    },
+    "N233": {
+      "gt_origin": "external-human-verified",
+      "host": "ull.isof.se",
+      "publisher": "Institutet för språk och folkminnen (Isof) — Folke digital archive",
+      "review_evidence": "Named human volunteer transcriptions (`transcribedby`) reviewed and quality-assured by Isof before publication (`transcriptionstatus=published`, `approvedate` recorded; per https://www.isof.se/arkiv-och-insamling/digitala-arkivtjanster/folke/skriva-av-uppteckningar). All 20 pages visually verified as pure everyday cursive handwriting (no typewritten pages, no printed form headers, no `###`/`***` markers). CC-BY 4.0 (Isof open data policy). Tier 1.",
+      "sha256": "9560af48f240a62a0d544c981d06eab3db84bed96acd8b8751cd333f22220dce",
       "url_field": "reference_url"
     },
     "N24": {

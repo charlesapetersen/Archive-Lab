@@ -1,0 +1,171 @@
+{
+  "stratum": "N233",
+  "draw_sha256": "9560af48f240a62a0d544c981d06eab3db84bed96acd8b8751cd333f22220dce",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 551,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 198,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/fk00479_1903-07-15_14_4-gt2"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674495"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/0785-398X_1878_07_20_pr-00003"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/0356-0724_1871_07_20_pr-00003"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674497"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/0785-398X_1876_11_18_pr-00002"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/1457-4802_1821-04-28_33_3-gt2"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/1457-4780_1800-02-01_6-7_6-gt2"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00675367"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673712"
+    ],
+    [
+      "dev-00002-of-00003",
+      "norhand",
+      "norhand/no-nb_digimanus_61419_0001"
+    ],
+    [
+      "dev-00002-of-00003",
+      "norhand",
+      "norhand/fljo015_5"
+    ],
+    [
+      "dev-00002-of-00003",
+      "norhand",
+      "norhand/no-nb_digimanus_102719_0003"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00674526"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00674488"
+    ],
+    [
+      "test-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/0356-0724_1909_01_22_pr-00001"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00675352"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00674522"
+    ],
+    [
+      "test-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/0356-4479_1907-04-01_4-5_24-gt2"
+    ],
+    [
+      "test-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/fk00148_1875-06-01_6_4-gt2"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "dev-00002-of-00003.parquet",
+      1119,
+      "liu00029-194496-6",
+      "borderline",
+      6,
+      97,
+      0.4186
+    ],
+    [
+      "test-00002-of-00003.parquet",
+      1127,
+      "liu00029-194496-6",
+      "borderline",
+      6,
+      88,
+      0.4034
+    ]
+  ],
+  "peak_rss_mb": 1220.52,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "swedish_language_records": 822,
+  "script_regex_records": 16738
+}
