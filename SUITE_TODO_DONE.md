@@ -26162,3 +26162,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-5-l155-aljamiado -->
 - 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · §bench · No freeze for `ko-hw-joseon-hanja`: recorded the Academy of Korean Studies cursive-document service as its `known_source` (full-resolution images and text still unreached). $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-ko-hw-joseon-hanja.md).
   <!-- /W52.bench-expand-acquire-1-20261224-ko-hw-joseon-hanja -->
+- 2026-12-24 · W52.bench-expand-acquire-4 (standing slice) · froze N227 ("Sekreta różne", 18th-century Polish manuscript, 10 validated pages, $0); first try on pl-hw-20c-cursive. Standing item stays open.
+  <!-- /W52.bench-expand-acquire-4-20261224-N227 -->

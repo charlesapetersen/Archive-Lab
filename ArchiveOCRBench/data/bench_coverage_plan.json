@@ -4002,8 +4002,10 @@
             "format_note": "archival manuscript",
             "script": "Latn",
             "period": "1550–1790",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N227"
+            ],
+            "status_hint": "covered",
             "lead": "AGAD / Polona / Transkribus Polish collections",
             "notes": "Early modern Polish-Lithuanian Commonwealth archival paleography.",
             "tries": [
@@ -4024,7 +4026,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Polona / Ringelblum & Polish archival collections",
-            "notes": "Modern 20c Polish pen cursive."
+            "notes": "Modern 20c Polish pen cursive.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Zapisy terroru (scans reading-room only), pl.wikisource manuscript indexes (only canonical Baczynski poetry), Zenodo/Europeana: no mid-20c Polish cursive with open aligned scans and human transcription",
+                "reopen": "A downloadable set with >=10 aligned scan/transcription pages of non-canonical 1939-1960 Polish letters, diaries or notebooks"
+              }
+            ]
           }
         ],
         "headroom_note": "Printed fiction (L10 0.963) saturated; L49 newspaper covers multi-column modern print."
@@ -9934,6 +9943,12 @@
       "region": "Europe",
       "country": "Spain",
       "modality": "handwriting"
+    },
+    "N227": {
+      "tier": "1.b",
+      "language_id": "pl",
+      "language_name": "Polish",
+      "slot_id": "pl-hw-early-modern-16c-18c"
     }
   },
   "updated_date": "2026-12-24",

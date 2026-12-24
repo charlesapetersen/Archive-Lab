@@ -252,6 +252,7 @@
     "n223_ta_wikisource_fisheries.py": "4a2bc04e315bd51425010595bfdb09a870ec8e85ca4af5cde62ec2f32a8690bb",
     "n224_ta_wikisource_dravida_nadu.py": "adae30ffbf73472b6d8ea707f7e8de053fe9dd6c4203779336a5b7352c73e6b4",
     "n225_nom_dai_nam_quoc_su.py": "8a8e3856947df9a869d2b5ff6165699e2cb46b2661eaa9da9c667c2df1a21f44",
+    "n227_pl_wikisource_sekreta.py": "89a0bf7be150c6132a934c3c5b4c6bc92752944062620ba0a8ecf6df83408b63",
     "n228_ko_wikisource_yeogeo_yuhae.py": "f99cdc710289a16e18af312507af7759a9a71ebd9965371df8d2d2946bffcb25",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
@@ -2830,6 +2831,15 @@
       "publisher_work": "https://huggingface.co/datasets/Aerbote88/nom-ocr-data",
       "review_evidence": "30 openings of one brush-written Nôm manuscript (slug ai-nam-quoc-su-dien-ca-moq436rw) from Aerbote88/nom-ocr-data at e1a8556de738a7d3262152429594b036fc854996 (parquet SHA-256 88d74e66a9d54e9fd2bd77e0617d8ca1cceceb313896669993ec82d927007dc6). The dataset card says first-pass OCR candidates were all subsequently corrected by one human annotator; no second reviewer or agreement measure is documented, so Tier 2. Pages with more than 2 characters the annotator flagged uncertain are excluded. Private-use code points (glyphs not yet in Unicode) are kept verbatim and no reader is expected to reproduce them. Extracted deterministically by n225_nom_dai_nam_quoc_su.py; no text authored, checked or corrected by an LLM or against the scans. CHURRO-DS audit: n225-nom-dai-nam-quoc-su-churro-audit.json.",
       "sha256": "1a2b3e9a70ecadfb2a3dce0675a884fb1ca3eac462f5a956f91ba79120622924",
+      "url_field": "reference_url"
+    },
+    "N227": {
+      "gt_origin": "external-human-verified",
+      "host": "pl.wikisource.org",
+      "publisher": "Polish Wikisource ProofreadPage contributors (CC BY-SA 4.0); public-domain manuscript scans on Wikimedia Commons",
+      "publisher_work": "https://pl.wikisource.org/wiki/Indeks:Sekreta_r%C3%B3%C5%BCne",
+      "review_evidence": "Tier 1. All 10 pages of the index, each ProofreadPage level 4 (Validated by a second contributor), revisions pinned. Revision dump SHA-256 124c93ab5071328c36614669d329877a31f9e6e449a46d6046d44f357337e3ca; images are Commons 1920 px PNG renditions (SHA-256 pinned in n227_pl_wikisource_sekreta.py) re-encoded as quality-95 JPEG. Two page images compared by eye for page alignment; no text was corrected (Wikisource corrections of scribal slips are undone to the manuscript reading). Pre-freeze checks: CHURRO-DS passage and identifier audit clear; no print edition of the text found by web search; non-scriptural household recipe book, not a canonical work; the text is public on Wikisource. A 2026 Kraken model for historical Polish (lukaszrzepinski/MikolajRej) names no Wikisource or Komierowski source in its model card.",
+      "sha256": "0fe16c6beaba87d1352015921bb1786b7bba369f08a80ff5a1e97bc25a784ebe",
       "url_field": "reference_url"
     },
     "N228": {
