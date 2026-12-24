@@ -2945,7 +2945,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Open: Hindi Wikisource / open Devanagari HTR corpus",
-            "notes": "Bridges modern archival Hindi."
+            "notes": "Bridges modern archival Hindi.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Searched HF/Zenodo/GitHub for 19c-20c Hindi handwritten letters/essays: SIR-Lab/DohaScript (337 images) is modern volunteer-copied couplets rather than archival 1880-1960 letters; MrHimanshu21l/AnciDev (3,058 samples, CC BY-SA 4.0) is line-level crops including scriptural text (hanuman_chalisa), not full archival Hindi pages.",
+                "reopen": "An open archival collection of 1880-1960 handwritten Hindi letters or essays with full-page scans and verified Devanagari transcriptions."
+              }
+            ]
           },
           {
             "slot_id": "sa-hi-type-sanskrit-commentary",
@@ -2971,7 +2978,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "British Library EAP / Rekhta / Hindi Wikisource",
-            "notes": "Multi-column Hindi press layout and small Devanagari conjuncts."
+            "notes": "Multi-column Hindi press layout and small Devanagari conjuncts.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Checked hi.wikisource.org Index:नागरी प्रचारिणी पत्रिका.djvu (1946, vol. 51 no. 4, Vikram Samvat 2003, DLI 2015.427493, 42 pp.): 13 pages flagged शोधित/प्रमाणित (1 cover crop + 12 body pp.). Downloaded DjVu (SHA1 cf3f860ceb75a87ce749ba365a4b29713cfe146a) and inspected images vs. wikitext; rejected because editathon 'शोधित' pages (e.g., p03, p17, p38, p39) carry unproofread raw OCR errors (e.g., ष्टि for दृष्टि, एम. ९० for एम. ए., धमणं for प्रमाण, मवाव for नवाब, हुमा for हुआ). Sampled सरस्वती १६.djvu (1916, 50/500+ pages): all अशोधित. Web searches on HF/Zenodo/GitHub found only small/modern sets (apjanco/hindi-ocr, damerajee/Hindi-OCR-small, Shreeshrii/imageshin).",
+                "reopen": "10+ independently validated (प्रमाणित / multi-reader checked) pages of an early-mid 20c Hindi periodical or newspaper, or a clean ALTA/PAGE-XML historical Hindi press dataset."
+              }
+            ]
           },
           {
             "slot_id": "sa-hi-hw-sanskrit-regional",
@@ -2983,7 +2997,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "NGMPP / British Library EAP / Kyoto / Indology HTR",
-            "notes": "Sanskrit was written in regional scripts across South Asia, not only standard Devanagari."
+            "notes": "Sanskrit was written in regional scripts across South Asia, not only standard Devanagari.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Zenodo 6967421 (Alexander O'Neill Pracalit MSS, CC BY 4.0) is already used by N75 and carries heavy CHURRO-DS overlap (13/40 exact SHA-256). Searched Zenodo/HF/GitHub for Grantha, Śāradā, Newari, and Jaina manuscripts: GHCR is isolated characters; grantha-manuscript-computational-analysis lacks raw scans due to rights; CURIO/UniLipi are model papers without released page-level GT.",
+                "reopen": "A clean, non-CHURRO-overlapping Grantha, Śāradā, Newari, or Jaina Sanskrit manuscript dataset with 10+ full-page scans and original-script Unicode transcriptions."
+              }
+            ]
           },
           {
             "slot_id": "sa-hi-hw-kaithi-admin",
@@ -2995,7 +3016,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "British Library EAP / Bihar & UP State Archives",
-            "notes": "Primary vernacular administrative and legal cursive of 19c Bihar/UP/North India."
+            "notes": "Primary vernacular administrative and legal cursive of 19c Bihar/UP/North India.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Searched GitHub, Zenodo, and Hugging Face for Kaithi OCR/HTR/transcription datasets: no open full-page Kaithi Unicode transcription dataset found.",
+                "reopen": "Release of an open Kaithi administrative/legal manuscript dataset with page images and original-script Kaithi Unicode transcriptions."
+              }
+            ]
           },
           {
             "slot_id": "sa-hi-hw-mahajani-commercial",
@@ -3007,7 +3035,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "British Library EAP / Maharashtra & Rajasthan archives",
-            "notes": "Unspaced/shorthand North & West Indian mercantile-archival cursive (prose letters/petitions, non-tabular)."
+            "notes": "Unspaced/shorthand North & West Indian mercantile-archival cursive (prose letters/petitions, non-tabular).",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Searched HF/Zenodo/GitHub for Modi and Mahajani manuscript datasets: historyHulk/MoDeTrans pairs Modi images with Devanagari transliterations (violates original-script Unicode rule); MODI-HChar (Mendeley) is isolated characters only.",
+                "reopen": "An open Modi or Mahajani prose archival dataset paired with original-script Unicode transcriptions (not Devanagari transliteration)."
+              }
+            ]
           }
         ],
         "headroom_note": "Naval Kishore Press 1900 (N6) covers print; Devanagari handwriting & Sanskrit pothi MSS are open."
