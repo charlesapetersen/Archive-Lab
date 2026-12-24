@@ -1,0 +1,21 @@
+{
+  "id": "cs-janacek-correspondence-musicologica",
+  "stratum": "cs-hw-19c-20c-cursive",
+  "language_script": "Czech (Latin)",
+  "title": "Korespondence Leoše Janáčka (complete critical edition & digital database, MZM / Masaryk University)",
+  "url": "https://korespondencejanacek.musicologica.cz/",
+  "access": "waf-clickthrough",
+  "blocker": "Free user registration/login is required to browse and export individual letter facsimiles and diplomatic transcriptions.",
+  "what_to_download": "Register free on korespondencejanacek.musicologica.cz, filter for Czech-language handwritten letters/postcards (1870s–1928) across multiple correspondents (aim for ≥10 distinct handwritten pages, 20–40 preferred, keeping single-writer vs. multi-writer metadata and call numbers), and save full-resolution facsimile images paired with their diplomatic transcriptions to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/cs-janacek-correspondence-musicologica/.",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "xml_html",
+    "ill_page_range": null,
+    "provider": "Department of Musicology, Masaryk University & Department of the History of Music, Moravian Museum (MZM), Brno"
+  },
+  "status": "pending",
+  "added_by": "W52.bench-expand-acquire-2",
+  "added_date": "2026-12-24",
+  "notes": "Joint critical edition of ~14,000–15,000 items of Leoš Janáček's outgoing and incoming correspondence (Czech Science Foundation / Leoš Janáček Foundation). Every processed item pairs a complete digital photograph (facsimile) of the original manuscript with a scholarly diplomatic transcription preserving original Czech orthography, dialects, and archaisms (human-keyed, not machine OCR). Unchecked behind login: image resolution, download format, and whether Czech-language incoming/outgoing letters have a license notice restricting local benchmark storage. Also noted in earlier search: Europeana Transcribathon hosts Czech WWI diaries (PH007 Josef Hlaváček, PH031 Tomáš Votruba, PH050 Jindřich Nonn, PH345 Josef Ježek) as a secondary backup if needed."
+}
