@@ -26172,3 +26172,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-4-20261224-N231 -->
 - 2026-12-24 · W52.bench-expand-acquire-3 (standing slice) · §bench · Froze **N229**, 23 pages of Joseon-era Hangul brush letters (3,689 chars; Tier 2 AKS readings; sealed), filling `ko-hw-joseon-hangul-gungche`. CHURRO-DS audit clean; kept mirrors verified. Unscored; $0, 0 CU; published bench copy is behind. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-3-n229-ko-eongan.md).
   <!-- /W52.bench-expand-acquire-3-20261224-n229-ko-eongan -->
+- 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · §bench · `ko-hw-joseon-hanja` is now held for its click-through lead. No freeze for `ka-type-mkhedruli`; one try recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-ka-type-mkhedruli.md).
+  <!-- /W52.bench-expand-acquire-1-20261224-ka-type-mkhedruli -->

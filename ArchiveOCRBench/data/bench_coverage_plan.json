@@ -4638,7 +4638,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Open: Georgian Wikisource (ka.wikisource) ProofreadPage / National Parliamentary Library of Georgia",
-            "notes": "Top missing Tier 1.b script."
+            "notes": "Top missing Tier 1.b script.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "ka.wikisource has two Index files (1832 newspaper, membership form); wikisource.org Georgian Page namespace hits (1854 Kartlis Tskhovreba, 1964 Pechevi, a US Constitution) showed no proofread pages; web searches of Zenodo, Hugging Face (synthetic and raw web text only) and TITUS/GNC found no scan paired with human text.",
+                "reopen": "A human-typed or proofread 19th or early 20th century Georgian printed book with 10 or more pages tied to scans, such as proofread pages in the wikisource.org index of the 1854 Chubinov Kartlis Tskhovreba."
+              }
+            ]
           },
           {
             "slot_id": "ka-hw-nuskhuri",
