@@ -41,6 +41,7 @@
     "extract_pagexml.py": "0cb279bdce8103005bb6327763be94eb8cab8cf6bb0ed13959064088512f00db",
     "extract_tei.py": "b33b0eb04dc20711edafecc6685cda2ec7d2355f8e4d410cc7f8a63211a1adf6",
     "extract_wikisource.py": "6abb17ccc291a0ae9ccda4349c94219447a5485317801e9612df3b66f8e12494",
+    "fa_ghani_qajar_letters.py": "f41f1dcc6685b75b0220b9dde52e485c27b2dee98c877260ecebb36eb6d45456",
     "fa_wikisource_ettelaat.py": "9047a06d5b6c5bb3a1c49628dfcbf3243edb5d24942d562e38a68ea9c8b4120a",
     "farmshare_truth96.py": "603689029d42442ed0bf96b1cd22ddef0e7027366fcbc00bc682c769b63ae743",
     "freeze_stratum.py": "3cda2e376158ddc3576d36c555affc85948b7d36a65c7ae861114a8b280263b5",
@@ -3012,6 +3013,15 @@
       "publisher_work": "https://www.invisible-east.org/corpus/?filter_fk_primary_language=2",
       "review_evidence": "All 11 documents are marked Gold in IEDC (external peer review through book or journal publication) and reproduce Nicholas Sims-Williams's scholarly Bactrian Greek-script readings. Immutable HTML and JPEG SHA-256 receipts pin each distinct manuscript object (one upright 1r or 1r (open) folio per document; IEDC 13 excluded for Latin 'o' homoglyphs, IEDC 20 for 14/27 bracketed lines, and IEDC 2 because the photograph is upside down 180 deg despite EXIF orientation=1). Normalization strips only combining dot below (U+0323), flattened lowercase ASCII footnote callout letters (a-z), and Leiden bracket delimiters ([]()<> {}), preserving Bactrian Greek letters including sho (ϸ), koppa (ϙ), stigma (ϛ), numeral primes (ʹ), combining overlines (̅), line breaks, and word division. Clay seal impressions are excluded from the reference.",
       "sha256": "7ba28690ac31d7b39f0b398f50a5cb3910e7ffe6c0d78bb9290fee3ef631a253",
+      "url_field": "reference_url"
+    },
+    "N246": {
+      "gt_origin": "external-human-verified",
+      "host": "ghani.macmillan.yale.edu",
+      "publisher": "Ghassem Ghani Collection, Yale University Library (MS 235), transcribed by Fereydun Vahman and collated against the originals by Saghar Sadeghian",
+      "publisher_work": "https://ghani.macmillan.yale.edu/transcribed-documents/giiia",
+      "review_evidence": "All 15 upright one-page Qajar administrative letters (Amir Kabir to Naser al-Din Shah, Series III-A, Box 1, Folder 12, G III A 1-9, 14-16, 18-20) pair immutable Yale manuscript PDF scans with separately published scholarly Persian transcriptions collated against the originals. Two upside-down scans (giiia-012, giiia-013) were excluded after visual inspection of all 17 fetched pages. Deterministic extraction takes only the letter body between the standalone 'G III A <N>' marker and any 'پانوشت:' footnote, excluding English headers, 'درآمد:' editorial summaries, and footnotes. Marginal diagonal continuation lines are part of the authentic Qajar letter layout and included verbatim. Word-paste U+200B zero-width spaces stripped; Persian U+200C ZWNJ preserved. Note: giiia-019 carries a minor repeated word 'همایون همایون.' in the published HTML; left verbatim per no-silent-edit rule. Images carry a translucent 'The Ghani Collection at Yale' watermark; publish_image=false.",
+      "sha256": "9374b3c81b06bf8fa5ce1d32a6585ea246272bdab9d30352363112b45d406648",
       "url_field": "reference_url"
     },
     "N25": {
