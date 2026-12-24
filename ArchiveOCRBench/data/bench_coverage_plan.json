@@ -1550,6 +1550,11 @@
                 "date": "2026-12-24",
                 "reason": "No open-licensed >=10-page 1480-1695 Muscovite skoropis dataset with page-aligned diplomatic Cyrillic found: Digital Peter (zenodo.4009388) is 1709-1713 (18c, N2); Transkribus Cyrillic handwriting_14th-17th_C is Ruthenian/Lithuanian Metrica; Hugging Face has only OCS, 1757 Bible, or synthetic Serbian Cyrillic; Novgorod Occupation Archive (1611-1617) and Smolensk pilot have no verified public diplomatic export; Kotkov (1968) is text-only; Belyaev (1907/1911) and Kolesnikov/Klein (1913) are paleography manuals without a verified >=10-page diplomatic download pair.",
                 "reopen": "An open-licensed >=10-page 1480-1695 Muscovite chancery skoropis dataset with page-aligned diplomatic historical Cyrillic text (e.g., public Riksarkivet/Gothenburg export for Smolensk or Novgorod Occupation Archive pages, or a verified >=10-page pre-1917 phototype edition with unexpanded original-script readings)."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Searched Hugging Face (via hf CLI), Zenodo, GitHub, HTR-United, Riksarkivet/GU pilot publications, Internet Archive, Presidential Library, Russian Wikisource, and Russian/English web for 15c-17c Muscovite skoropis with paired diplomatic text. Digital Peter dates 1709-1713 (18th c.); Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data has 0 bytes (only .gitattributes and README.md); Rabus/QuantiSlav/Zenodo 7755483/cyrillic-trocr cover uncial/semi-uncial Church Slavonic codices; Novgorod Occupation Archive (1611-1617) and Smolensk pilot have scans/catalogues in Sweden without a verified public diplomatic XML/text export; Belyaev (1907/1911) and chtx.ru/opentextnn.ru are paleography textbooks or excerpts rather than a clean ten-page archival source.",
+                "reopen": "Find a public human-reviewed diplomatic export (PAGE-XML/TEI/text) keyed to page scans for ten complete 15c-17c Muscovite chancery/skoropis pages (e.g., from the Smolensk or Novgorod Occupation Archive pilots, RGADA, or a new Zenodo/GitHub/Hugging Face deposit)."
               }
             ]
           },
