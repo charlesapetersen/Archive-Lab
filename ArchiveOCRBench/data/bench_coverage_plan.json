@@ -3569,13 +3569,12 @@
             "format_note": "archival manuscript",
             "script": "Armn",
             "period": "1600–1880",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N241"
+            ],
+            "status_hint": "covered",
             "lead": "Matenadaran / HMML / British Library EAP",
-            "notes": "Cursive notarial/chancery hand widely used in early modern Armenian archives and mercantile letters.",
-            "handed_off": [
-              "hy-dulaurier-gallica-microfilm"
-            ]
+            "notes": "Cursive notarial/chancery hand widely used in early modern Armenian archives and mercantile letters."
           },
           {
             "slot_id": "hy-hw-shghagir-20c",
@@ -10299,6 +10298,12 @@
       "language": "hu",
       "slot_id": "hu-hw-19c-20c-cursive",
       "note": "19c–20c Hungarian cursive correspondence (dHUpla Kiss József levelezése, 16 clean pages, 282 lines, 8,257 chars)."
+    },
+    "N241": {
+      "language_id": "hy",
+      "language_name": "Armenian",
+      "tier": "1.b",
+      "slot_id": "hy-hw-notrgir-17c-19c"
     }
   },
   "updated_date": "2026-12-24",
