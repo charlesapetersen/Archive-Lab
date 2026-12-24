@@ -111,6 +111,18 @@ final class QuickStartTests: XCTestCase {
         XCTAssertEqual(identified.geminiEffort(preference: .lessTime), .low)
         XCTAssertEqual(identified.geminiEffort(hasRegisters: true), .low)
         XCTAssertEqual(identified.geminiSubscriptionRoute(mix: ["registers": 100]), .hydrogen)
+        // S-416: historicalHebrewHandwriting alone without Hebrew in the profile must never force Medium
+        let englishPrinted = writing(["en"], historicalHebrewHandwriting: true)
+        XCTAssertEqual(englishPrinted.geminiEffort(), .low)
+        XCTAssertEqual(englishPrinted.geminiSubscriptionRoute(mix: ["printed": 100]), .hydrogen)
+        let untaggedHand = writing(historicalHebrewHandwriting: true)
+        XCTAssertEqual(untaggedHand.geminiEffort(), .low)
+        XCTAssertEqual(untaggedHand.geminiSubscriptionRoute(mix: ["handwritten": 100]), .helium)
+        // Hebrew script (without language) or N4 stratum still qualifies when explicitly identified
+        let hebrewScript = writing(nonLatin: true, scripts: ["hebrew"], historicalHebrewHandwriting: true)
+        XCTAssertEqual(hebrewScript.geminiEffort(), .medium)
+        XCTAssertEqual(hebrewScript.geminiSubscriptionRoute(mix: ["handwritten": 100]), .hydrogenMedium)
+        XCTAssertEqual(untaggedHand.geminiSubscriptionRoute(mix: ["handwritten": 100], strata: ["N4": 100]), .hydrogenMedium)
         XCTAssertEqual(writing(["he"]).geminiEffort(), .low)
         XCTAssertEqual(writing(["he"], year: 2020).geminiEffort(), .low)
         XCTAssertEqual(writing(["he"], year: 1650).geminiEffort(), .low)

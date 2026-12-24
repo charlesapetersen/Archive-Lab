@@ -4920,9 +4920,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `packages/ArchiveCore/Sources/ArchiveCore/Collections/CollectionSettingsRecord.swift` `CollectionSettingsVocabulary.labels` (≈L519-540); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsLayers.swift` (`L226`, `L281`, `L371`); `Settings/SettingsInterviews.swift` (`L401`, `L790`). Introduced by `77f2d80a4`, which touched no ArchiveCore file.
 - **Would confirm it:** run `ArchiveProcessor/scripts/test-settings-layers.sh` on unpatched code (the two vocabulary checks fail naming `historicalHebrewHandwriting`), or open a run record written after `77f2d80a4` in Reader.
 - **Would clear it:** add the label to `CollectionSettingsVocabulary.labels` (a shared ArchiveCore change: build and test Reader, Processor and Notes bundles) and keep the two contract checks green.
-- **Status:** Open · queued `W49.proc-s415-verify`.
+- **Status:** Verified & fixed · `W49.proc-s415-verify` (2026-12-24).
 - **History:**
   - 2026-12-23 W49.proc-arch-review — raised (Reader B; confirmed by grep of `packages/ArchiveCore/Sources` for the key: no match).
+  - 2026-12-24 W49.proc-s415-verify (Gemini Neon (Medium)) — confirmed failing on unpatched `ArchiveProcessor/scripts/test-settings-layers.sh` (3 vocabulary checks failed naming `historicalHebrewHandwriting`, `weeklyPlanLimitPercent`, `subscriptionEstimateTier`, and `preference`); fixed in `CollectionSettingsVocabulary.labels` and `CollectionSettingsVocabulary.describe` (`packages/ArchiveCore/Sources/ArchiveCore/Collections/CollectionSettingsRecord.swift`); verified with `lint-write-surface.sh`, `ArchiveCore`, `ProcessorCore`, `ArchiveReaderTests`, `ArchiveNotesTests`, `test-settings-layers.sh`, and `test-settings-sheet.sh` (all pass).
 
 ### S-416 · The historical-Hebrew-handwriting toggle is shown to every user and alone forces Gemini Medium with no Hebrew in the profile
 
@@ -4931,9 +4932,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/QuickStart.swift` `WritingProfile.geminiEffort`, `geminiSubscriptionRoute`; `Views/Settings/SettingsAdvisorSheet.swift` `writingRows`, `writingStep`; `Views/GeneralInterviewView.swift` `SetupReader.geminiThinkingLevel`. Introduced by `77f2d80a4`.
 - **Would confirm it:** a `QuickStartTests` case `WritingProfile(languages: ["en"], …, hasHistoricalHebrewHandwriting: true).geminiSubscriptionRoute(mix: ["printed": 100])` returns `.hydrogenMedium` on unpatched code; an off-screen Tart render of Setup Step 1 for an English typescript collection shows the Hebrew toggle.
 - **Would clear it:** show the toggle only when Hebrew is among the chosen scripts (`scriptShares[.hebrew] > 0`) or languages (`he`), e.g. beside the Hebrew row of `AdvisorScriptChoices`, and require Hebrew in the profile (`isHebrew`) for `geminiEffort` to return Medium, so the tick is evidence about identified Hebrew pages rather than a global switch.
-- **Status:** Open · queued `W49.proc-s415-verify`.
+- **Status:** Verified & fixed · `W49.proc-s415-verify` (2026-12-24).
 - **History:**
   - 2026-12-23 W49.proc-arch-review — raised (Reader B and the reviewer independently; the unconditional placement verified at `SettingsAdvisorSheet.swift:592` and `:1121`).
+  - 2026-12-24 W49.proc-s415-verify (Gemini Neon (Medium)) — confirmed failing on unpatched `QuickStartTests` (`WritingProfile(languages: ["en"], ..., hasHistoricalHebrewHandwriting: true)` returned `.medium` / `.hydrogenMedium`); fixed by adding `WritingProfile.includesHebrew(strata:)`, requiring it in `WritingProfile.geminiEffort`, passing `answers.strata` in `SetupReader.geminiThinkingLevel`, gating the `SettingsAdvisorSheet.writingRows` toggle on `includesHebrew(strata:)`, and clearing the stored flag when Hebrew is absent; verified in `QuickStartTests` and in the headless Tart VM (`testIdentifiedHistoricalHebrewSetupOffersMediumOnAntigravity`, screenshots `setup-step1-no-hebrew.png` and `setup-step1-with-hebrew.png`).
 
 ### S-417 · The Hebrew-handwriting answer is read from the edited layer only while every other writing answer is inherited, so the run record and the routing disagree
 
@@ -4942,9 +4944,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsInterviews.swift` `CollectionInterviewAnswers.init(resolver:)`; `Settings/SettingsLayers.swift` `SettingsResolver.resolveAll` (≈L599). Introduced by `77f2d80a4`.
 - **Would confirm it:** a `SettingsLayersTestDriver` case with General = Hebrew, handwritten, box on, and a project with no own layer: compare `draft.answers.writingProfile.geminiEffort(...)` against `resolver.resolve(.historicalHebrewHandwriting)` and the run record's row.
 - **Would clear it:** either inherit the answer with the mix group it describes, or keep it out of `resolveAll` and the run record when it is not the layer's own; either way the record and the routing agree.
-- **Status:** Open · queued `W49.proc-s415-verify`.
+- **Status:** Verified & fixed · `W49.proc-s415-verify` (2026-12-24).
 - **History:**
   - 2026-12-23 W49.proc-arch-review — raised (Reader B; traced in code, behaviour inferred).
+  - 2026-12-24 W49.proc-s415-verify (Gemini Neon (Medium)) — confirmed in `SettingsInterviews.swift` (`own?.entry(.historicalHebrewHandwriting)` disagreed with `SettingsResolver.resolveAll`); fixed by folding `.historicalHebrewHandwriting` into `CollectionInterviewAnswers.mixGroup` (reading with `group` while preserving own-layer overrides, writing/resetting with `mixGroup` gated on `includesHebrew(strata:)`); added 3 regression checks in `SettingsLayersTestDriver.hebrewHandwritingInheritance()` (all pass).
 
 ### S-418 · Rotate & re-run reads the original photo, so Indra Tiny and managed readers never get the user's chosen turn
 

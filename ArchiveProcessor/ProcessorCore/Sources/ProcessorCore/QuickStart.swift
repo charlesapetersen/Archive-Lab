@@ -115,12 +115,21 @@ public struct WritingProfile: Equatable, Sendable {
             || strata.contains(where: { Self.nonLatinStrata.contains($0.key) && $0.value > 0 })
     }
 
+    public func includesHebrew(strata: [String: Double] = [:]) -> Bool {
+        let effectiveScripts = scripts.union(WritingCatalog.typicalScripts(for: languages))
+        return isHebrew(effectiveScripts: effectiveScripts, strata: strata)
+    }
+
     /// N55 is a small comparison of difficult 17th-century Hebrew cursive (+10.09 NES points,
-    /// n=10, p=0.0545). The user's specific identification is the evidence for offering Medium.
-    /// Batch dates and separate script/kind shares cannot identify which pages contain that hand.
+    /// n=10, p=0.0545). The user's specific identification is the evidence for offering Medium,
+    /// and still requires Hebrew in the profile so a stray flag never forces Medium on non-Hebrew pages.
     public func geminiEffort(preference: GeminiRoutingPreference = .bestMeasured,
+                             strata: [String: Double] = [:],
                              hasRegisters: Bool = false) -> GeminiEffort {
-        preference == .bestMeasured && hasHistoricalHebrewHandwriting && !hasRegisters ? .medium : .low
+        preference == .bestMeasured
+            && hasHistoricalHebrewHandwriting
+            && includesHebrew(strata: strata)
+            && !hasRegisters ? .medium : .low
     }
 
     /// Choose the Gemini model and effort on Antigravity subscription (`agy`) from user preference, historical era,
@@ -142,7 +151,7 @@ public struct WritingProfile: Equatable, Sendable {
                                         strata: [String: Double] = [:],
                                         hasRegisters: Bool = false) -> GeminiSubscriptionRoute {
         let includesRegisters = hasRegisters || (mix["registers"] ?? 0) > 0
-        if geminiEffort(preference: preference, hasRegisters: includesRegisters) == .medium {
+        if geminiEffort(preference: preference, strata: strata, hasRegisters: includesRegisters) == .medium {
             return .hydrogenMedium
         }
 

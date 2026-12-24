@@ -42,6 +42,7 @@ enum SettingsLayersTestDriver {
 
         values()
         resolution(root)
+        hebrewHandwritingInheritance()
         money()
         solverInputs()
         documentWrites(root)
@@ -468,6 +469,52 @@ enum SettingsLayersTestDriver {
         check("the Reader and Notes put every answer in the same words", words)
         eq("the training answers' words are ArchiveCore's", SettingsTraining.wayWords, CollectionSettingsVocabulary.trainingOffWords)
         check("every asked way has words", SettingsTraining.answerableWays.allSatisfy { SettingsTraining.wayWords[$0.way] != nil })
+    }
+
+    /// S-417: `historicalHebrewHandwriting` inherits with the mix group so interview routing and run records agree.
+    private static func hebrewHandwritingInheritance() {
+        var generalAnswers = CollectionInterviewAnswers()
+        generalAnswers.toggleScript(.hebrew)
+        generalAnswers.measuredShares = ["handwritten": 100]
+        generalAnswers.touch(.mix)
+        generalAnswers.hasHistoricalHebrewHandwriting = true
+        generalAnswers.touch(.historicalHebrewHandwriting)
+        var general = SettingsLayer(kind: .general, name: "General")
+        generalAnswers.apply(to: &general, now: day)
+
+        let inheritedResolver = SettingsResolver(general: general, project: nil, collection: nil)
+        let inherited = CollectionInterviewAnswers(resolver: inheritedResolver, own: nil)
+        check("S-417 inherited Hebrew handwriting answer matches resolver and routes Medium",
+              inherited.hasHistoricalHebrewHandwriting
+              && inherited.writingProfile.geminiEffort() == .medium
+              && inheritedResolver.resolve(.historicalHebrewHandwriting).value == SettingsValue.bool(true)
+              && inheritedResolver.resolveAll()[SettingsKey.historicalHebrewHandwriting.rawValue]?.value == SettingsValue.bool(true))
+
+        var englishProject = SettingsLayer(kind: .project, name: "English Letters")
+        var overrideAnswers = CollectionInterviewAnswers(resolver: inheritedResolver, own: englishProject)
+        overrideAnswers.toggleScript(.hebrew)
+        overrideAnswers.toggleLanguage("en")
+        overrideAnswers.apply(to: &englishProject, now: day)
+        let englishResolver = SettingsResolver(general: general, project: englishProject, collection: nil)
+        let englishReopened = CollectionInterviewAnswers(resolver: englishResolver, own: englishProject)
+        check("S-417 replacing Hebrew with English clears inherited Hebrew handwriting in both routing and run record",
+              !englishReopened.hasHistoricalHebrewHandwriting
+              && englishReopened.writingProfile.geminiEffort() == .low
+              && englishResolver.resolve(.historicalHebrewHandwriting).value == SettingsValue.bool(false)
+              && englishResolver.resolveAll()[SettingsKey.historicalHebrewHandwriting.rawValue]?.value == SettingsValue.bool(false))
+
+        var untickedProject = SettingsLayer(kind: .project, name: "Modern Hebrew")
+        var untickedAnswers = CollectionInterviewAnswers(resolver: inheritedResolver, own: untickedProject)
+        untickedAnswers.hasHistoricalHebrewHandwriting = false
+        untickedAnswers.touch(.historicalHebrewHandwriting)
+        untickedAnswers.apply(to: &untickedProject, now: day)
+        let untickedResolver = SettingsResolver(general: general, project: untickedProject, collection: nil)
+        let untickedReopened = CollectionInterviewAnswers(resolver: untickedResolver, own: untickedProject)
+        check("S-417 unticking inherited Hebrew handwriting overrides General in both routing and run record",
+              !untickedReopened.hasHistoricalHebrewHandwriting
+              && untickedReopened.writingProfile.geminiEffort() == .low
+              && untickedResolver.resolve(.historicalHebrewHandwriting).value == SettingsValue.bool(false)
+              && untickedResolver.resolveAll()[SettingsKey.historicalHebrewHandwriting.rawValue]?.value == SettingsValue.bool(false))
     }
 
     /// The snapshot rides in the pending run and batch, survives a write and a read, and changes neither fingerprint.

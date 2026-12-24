@@ -399,7 +399,7 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
     static let keys: [SettingsKey] = [.mix, .period, .languages, .scripts, .batchCeilingUSD, .weeklyPlanLimit, .subscriptionTier, .hours, .checkingMinutes,
                                       .priorities, .preference, .straightenReadingCopy, .staysOnMac, .noTraining,
                                       .verticalText, .diplomaticSpelling, .historicalHebrewHandwriting]
-    static let mixGroup: [SettingsKey] = [.mix, .strata, .scripts, .period, .languages]
+    static let mixGroup: [SettingsKey] = [.mix, .strata, .scripts, .period, .languages, .historicalHebrewHandwriting]
     /// Where the mix shown came from when this layer did not answer it ("the project “Letters”", "your general
     /// settings"); nil when it is this layer's own or there is none.
     var mixInheritedFrom: String?
@@ -463,8 +463,6 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
         straightenReadingCopy = r.resolve(.straightenReadingCopy).value.bool ?? straightenReadingCopy
         staysOnMac = r.resolve(.staysOnMac).value.bool ?? staysOnMac
         noTraining = r.resolve(.noTraining).value.bool ?? noTraining
-        // This identification applies to the material described in this interview.
-        hasHistoricalHebrewHandwriting = own?.entry(.historicalHebrewHandwriting)?.value.bool == true
         verticalText = r.resolve(.verticalText).value.bool ?? verticalText
         diplomaticSpelling = r.resolve(.diplomaticSpelling).value.bool ?? diplomaticSpelling
         // The mix group is read from the one layer that answered the mix.
@@ -475,6 +473,10 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
         }
         languages = group(.languages)?.strings ?? []
         (periodFrom, periodTo) = Self.parsePeriod(group(.period)?.string ?? "")
+        let hebrewFlag = r.resolve(.historicalHebrewHandwriting)
+        hasHistoricalHebrewHandwriting = (hebrewFlag.layer == own?.kind
+            ? hebrewFlag.value
+            : group(.historicalHebrewHandwriting))?.bool == true
         let ranked = (r.resolve(.priorities).value.strings ?? []).compactMap(SettingsPriority.init(rawValue:))
         let w = r.resolve(.weights)
         let stored = w.layer == r.resolve(.priorities).layer ? w.value.numbers ?? [:] : [:]
@@ -749,7 +751,7 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
             if isAnswered(key) { layer.set(key, value, source: source(key)) } else { layer.reset(key) }
         }
         let (mix, strata) = mixAndStrata()
-        let groupAnswered = [SettingsKey.mix, .scripts, .period, .languages].contains(where: isAnswered)
+        let groupAnswered = [SettingsKey.mix, .scripts, .period, .languages, .historicalHebrewHandwriting].contains(where: isAnswered)
         if groupAnswered {
             // The whole group goes into this layer, empty values included, so nothing in it is read from above.
             let given = correctedMix || unmeasuredShares.values.contains { $0 > 0 } || scriptShares.values.contains { $0 > 0 }
@@ -766,6 +768,9 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
             layer.set(.scripts, .strings(scriptsValue), source: .setByUser(now))
             layer.set(.period, .string(periodText), source: .setByUser(now))
             layer.set(.languages, .strings(languages), source: .setByUser(now))
+            layer.set(.historicalHebrewHandwriting,
+                      .bool(hasHistoricalHebrewHandwriting && writingProfile.includesHebrew(strata: strata)),
+                      source: .setByUser(now))
         } else {
             for key in Self.mixGroup { layer.reset(key) }
         }
@@ -787,7 +792,6 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
         put(.straightenReadingCopy, .bool(straightenReadingCopy))
         put(.staysOnMac, .bool(staysOnMac))
         put(.noTraining, .bool(noTraining))
-        put(.historicalHebrewHandwriting, .bool(hasHistoricalHebrewHandwriting))
         put(.verticalText, .bool(verticalText))
         put(.diplomaticSpelling, .bool(diplomaticSpelling))
     }

@@ -2033,7 +2033,13 @@ final class ProcessorUITests: XCTestCase {
         relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestStandInKey", "Gemini"])
         let sheet = app.sheets.firstMatch
         let scroll = sheet.scrollViews.firstMatch
+        // S-416: without Hebrew chosen, the historical-Hebrew-handwriting toggle must stay hidden.
+        XCTAssertTrue(element("ap.advisor.script").waitForExistence(timeout: 5), sheet.debugDescription)
+        attachScreenshot("setup-step1-no-hebrew")
+        XCTAssertFalse(element("ap.advisor.historicalHebrewHandwriting").exists,
+                       "historicalHebrewHandwriting toggle must not be shown when Hebrew is not chosen")
         chooseSetupScript("Hebrew", id: "hebrew")
+        attachScreenshot("setup-step1-with-hebrew")
         identifyHistoricalHebrewHandwriting()
         app.advanceAdvisor(to: "hours")
         let budget = element("ap.advisor.budget")

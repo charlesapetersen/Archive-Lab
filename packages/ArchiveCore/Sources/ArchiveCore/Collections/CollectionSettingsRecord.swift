@@ -527,6 +527,8 @@ public enum CollectionSettingsVocabulary {
         "fineTuning": "Training a model on your corrections",
         "trainingOff": "Keys and plans that do not train on your pages",
         "batchCeilingUSD": "Most to spend on a batch",
+        "weeklyPlanLimitPercent": "Percent of weekly LLM subscription budget",
+        "subscriptionEstimateTier": "Subscription plan tier for estimates",
         "hours": "How long a batch may run",
         "excludedModelFamilies": "Models pages are never sent to",
         "mix": "Kinds of document",
@@ -534,9 +536,10 @@ public enum CollectionSettingsVocabulary {
         "period": "Period",
         "languages": "Languages",
         "scripts": "Scripts",
+        "historicalHebrewHandwriting": "Includes difficult historical Hebrew handwriting",
         "verticalText": "Vertical text layout",
         "diplomaticSpelling": "Diplomatic spelling matters",
-        "preference": "When two choices are close",
+        "preference": "What to favor",
         "priorities": "What matters most",
         "weights": "How much each one counts",
         "staysOnMac": "Pages stay on this Mac",
@@ -591,6 +594,7 @@ public enum CollectionSettingsVocabulary {
             switch key {
             case "batchCeilingUSD" where d == unlimitedBatchCeilingUSD: return "No limit"
             case "batchCeilingUSD", "monthCeilingUSD": return String(format: "$%.2f", d)
+            case "weeklyPlanLimitPercent": return (0...100).contains(d) ? d.formatted() + "%" : "No limit"
             case "hours": return d == 1 ? "1 hour" : String(format: "%g hours", d)
             case "checkingMinutes": return String(format: "%g minutes", d)
             default: return String(format: "%g", d)
@@ -603,8 +607,8 @@ public enum CollectionSettingsVocabulary {
                 words = ["none": "Nothing is spent", "perBatch": "A ceiling for each batch",
                          "perMonth": "A ceiling for each month", "noCeiling": "No ceiling"]
             case "preference":
-                words = ["bestMeasured": "The best measured", "cheapestWithinPoint": "The cheaper, within a point",
-                         "fastestWithinPoint": "The faster, within a point"]
+                words = ["bestMeasured": "The best measured", "cheapestWithinPoint": "Lower cost",
+                         "fastestWithinPoint": "Less time"]
             case "fineTuning":
                 words = ["no": "No", "codingAgent": "With a coding agent", "cluster": "On a cluster"]
             default: words = [:]

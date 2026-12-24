@@ -38,6 +38,7 @@ struct SetupReader {
 
     static func geminiThinkingLevel(profile: WritingProfile, answers: SettingsAnswers) -> ThinkingLevel {
         let effort = profile.geminiEffort(preference: answers.preference.geminiRoutingPreference,
+                                         strata: answers.strata,
                                          hasRegisters: answers.includesRegisters)
         return effort == .medium ? .medium : .low
     }
