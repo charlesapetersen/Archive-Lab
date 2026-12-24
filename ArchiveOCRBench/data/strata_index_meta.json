@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 289,
-    "tier1_strata": 234,
-    "clusters_total": 1051,
-    "pages_total": 8304,
+    "strata_total": 290,
+    "tier1_strata": 235,
+    "clusters_total": 1052,
+    "pages_total": 8314,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
@@ -51,7 +51,7 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 151,
-      "2_degraded_microfilm": 7,
+      "2_degraded_microfilm": 8,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 134,
       "5_pre_modern_paleography": 367,
@@ -62,13 +62,13 @@
     "by_eligibility_clusters": {
       "eligible": 771,
       "excluded": 195,
-      "pending": 85
+      "pending": 86
     },
     "by_convention_flags_status": {
-      "pending_audit": 1051
+      "pending_audit": 1052
     },
     "by_difficulty_rating": {
-      "pending": 1051
+      "pending": 1052
     }
   },
   "strata": {
@@ -2445,6 +2445,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N172:sk-sspt1-obzor-1866"
+      ]
+    },
+    "N173": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N173:ecpo-jing-bao-1939-microfilm"
       ]
     },
     "N20": {
@@ -24365,6 +24374,37 @@
       "lang_script_family": "slk_Latn",
       "fineweb2_pairs": [
         "slk_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N173:ecpo-jing-bao-1939-microfilm": {
+      "source_cluster_id": "N173:ecpo-jing-bao-1939-microfilm",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "microfilm",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "suspected",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N173",
+      "gt_tier": "Tier 1",
+      "page_count": 10,
+      "script_family": "Hani",
+      "lang_script_family": "cmn_Hani",
+      "fineweb2_pairs": [
+        "cmn_Hani"
       ],
       "fineweb2_below_100m": false
     },

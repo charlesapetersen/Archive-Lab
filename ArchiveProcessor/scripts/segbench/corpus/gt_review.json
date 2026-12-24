@@ -190,6 +190,7 @@
     "n170_hiligaynon_lessons_1971.py": "b324e5debc4007cfe4aa3a1078e286510134ed0c5304178f9220ad7082885319",
     "n171_ar_al_balagh_1927.py": "5541cf679966ad9fd551f951aa689f87fd5d406f2213c0b57b7a7aa397118b2d",
     "n172_sk_sspt1_obzor.py": "9bf5e2bf4dab43e1807ba93d837cea3b9ec4e5e365b09c2b519eb6cc64b87f4a",
+    "n173_zh_jingbao_1939.py": "d2ce5088c8147d06c2d09bc387b7cf760d9fb8721d766e854acc0e09c64ee47b",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -310,7 +311,7 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
-  "readme_sha256": "caba8d1876ca114145f6bf766c3dc4cd7c59a518491db0a08d9740277b460494",
+  "readme_sha256": "bafb1484204695244d8b481a2d6ca37281b6ee822144a7a28f8ea8ee5f480603",
   "strata": {
     "E1": {
       "gt_origin": "external-human-verified",
@@ -2122,6 +2123,14 @@
       "publisher": "SSPT1 ground truth, Katuščák et al. (Zenodo record 11218527, 2024)",
       "review_evidence": "Tier 2: human transcription in Transkribus, PAGE XML marked GT, no documented review and no peer-reviewed dataset paper. All 11 distinct pages of the 1866 Slovak periodical Obzor in the set (PDF pages 209-211 and 260-267), fixed non-text selection, deterministic extraction by n172_sk_sspt1_obzor.py from MD5-pinned Zenodo files; no text amended. source-pairs.jsonl SHA-256 badf9b2b479121660f6e7829cd9e92ffab4f939ce288359e63af694aadce492a. All 11 pages are in CHURRO-DS's slovensky subset (train), copied there from this deposit; CHURRO-trained models are excluded.",
       "sha256": "f391fb45aaa64ac79ba445e49555f28f906033ae81e693d239d89e9090de6304",
+      "url_field": "reference_url"
+    },
+    "N173": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "publisher": "Heidelberg University (ECPO — Early Chinese Periodicals Online)",
+      "review_evidence": "Ten cropped numbered newspaper pages from Jing bao (The Crystal, Shanghai, 21–29 April 1939) on Shanghai Library 1986 microfilm. Text comes directly from Heidelberg ECPO's blind double-keyed TEI XML ground truth (CC BY 4.0) at pinned commit 752d0aef78efe416045f21b976d36c2aeed00c3b (archive SHA-256 0068b5cf1a99749dc56b49b0cf812d03cd6399372c133523d16a9f5f4d09b839). Every crop boundary is verified against the publisher's JB-visualGT layout annotations (for issue 3798, the newer '+' export jb_3798_1939-04-24_0002+0003.json with 158 items modified through 2022-08-15 is used). Whitespace normalization matches the publisher's tools/gt_extract.py (ASCII spaces collapsed/stripped while preserving fullwidth U+3000 vertical indentation). Pages with unresolved variant or editorial-text comments are excluded. Acknowledged CHURRO-DS overlap: 21 passage hits / 67 ecpo text-identifier hits (zero image-byte or held-out perceptual matches); original upstream deposit used directly; exclude CHURRO-DS-trained models (e.g. CHURRO-3B) and readers trained on ECPO.",
+      "sha256": "dda878e2de5ed22f03180e25c182a11b278af9b07f3f8ed03446bb2cb776a4ce",
       "url_field": "reference_url"
     },
     "N20": {

@@ -2000,15 +2000,12 @@
             "format_note": "newspaper",
             "script": "Hant",
             "period": "1912–1949",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Internet Archive / Academia Sinica / Chinese Wikisource",
-            "notes": "Dense multi-column Shenbao/Dagongbao-style press distinct from 1912 government gazette (E12).",
-            "known_source": {
-              "date": "2026-12-23",
-              "url": "https://github.com/hcts-hra/ecpo-data",
-              "evidence": "Heidelberg ECPO's Jing bao, April 1920, 1930 and 1939: page scans with blind double-keyed human text, CC BY 4.0. Ten April 1939 pages are already staged on the Mac in W52.bench-index-gap-fill/jingbao-stage, with their builder in draft-builders/ecpo_jingbao_microfilm.py. The Index draw was dropped only because 21 passages also occur in CHURRO-DS; the overlap rule allows the draw from the original deposit when that is recorded and CHURRO-trained models are excluded. Rerun every pre-freeze check: a review found trimmed line-edge spaces on three pages and an older layout file used for issue 3798."
-            }
+            "strata": [
+              "N173"
+            ],
+            "status_hint": "filled",
+            "lead": "Frozen as N173 (10 cropped April 1939 Jing bao microfilm pages, Heidelberg ECPO original deposit; CHURRO-DS overlap acknowledged).",
+            "notes": "Dense multi-column Shenbao/Dagongbao-style press distinct from 1912 government gazette (E12)."
           },
           {
             "slot_id": "zh-hw-medieval-dunhuang",
@@ -8328,6 +8325,12 @@
       "region": "Europe",
       "country": "Germany",
       "modality": "type"
+    },
+    "N173": {
+      "tier": "1.a",
+      "language_id": "zh",
+      "language_name": "Chinese (Classical / Modern)",
+      "slot_id": "zh-type-republican-news"
     }
   },
   "updated_date": "2026-12-23"

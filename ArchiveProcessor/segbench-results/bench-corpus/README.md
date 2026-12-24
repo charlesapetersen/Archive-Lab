@@ -4993,3 +4993,8 @@ either one may finish; mark any such row the same way. Draw digests: `N170` `d0f
 
 To reverse: the 31 manifest rows, the registry entries, the coverage entries and the `gt_review.json` records are in Git
 at `f7c0790ac`; restore them and remove both IDs from `policy.exclusions.withdrawn_strata` in `bench_coverage_plan.json`.
+
+### N173 — Shanghai *Jing bao* (*The Crystal*, April 1939) vertical Traditional newspaper on microfilm
+
+Ten cropped numbered pages (issues 3795–3803, 21–29 April 1939; 27,724 Unicode chars) from Shanghai Library 1986 microfilm, paired with Heidelberg University ECPO's blind double-keyed TEI XML ground truth (CC BY 4.0) at pinned commit `752d0aef78efe416045f21b976d36c2aeed00c3b` (`ecpo-data`, archive SHA-256 `0068b5cf1a99749dc56b49b0cf812d03cd6399372c133523d16a9f5f4d09b839`). Every crop boundary is verified against the publisher's `JB-visualGT` layout annotations (issue 3798 uses the newer `+` export with 158 items through 2022-08-15). Draw digest `dda878e2de5ed22f03180e25c182a11b278af9b07f3f8ed03446bb2cb776a4ce`. [CHURRO-DS audit](n173-zh-jingbao-churro.json): acknowledged upstream overlap (21 passage hits, 67 `ecpo` text-identifier hits; zero image-byte, manifest, intra-draw, or held-out perceptual matches). Uses the original Heidelberg ECPO deposit directly; exclude `CHURRO-3B` and any CHURRO-DS- or ECPO-trained reader. Held out (`publish_image=false`). Reader scores are pending.
+[Source and admission record](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-depth-n173-zh-jingbao.md)
