@@ -1,0 +1,151 @@
+{
+  "stratum": "N219",
+  "draw_sha256": "",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 817,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 57,
+  "text_identifier_samples": [
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663913"
+    ],
+    [
+      "train-00001-of-00101",
+      "impact",
+      "impact/00664041"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/huebner_staatslexicon_1704_page_513"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz009b_1848_page_2"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz021_1848_page_4"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz033_1848_page_4"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz046_1848_page_4"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz240b_1849_page_2"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0143"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0249"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0398"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0427"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0549"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_Anzeigen_0288"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_Anzeigen_0280"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_Anzeigen_0294"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_Anzeigen_0330"
+    ],
+    [
+      "train-00025-of-00101",
+      "reichenau",
+      "reichenau/7483216"
+    ],
+    [
+      "train-00032-of-00101",
+      "codea",
+      "codea/CODEA-2096"
+    ],
+    [
+      "train-00034-of-00101",
+      "notarial",
+      "notarial/170025120000003,0043"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 105,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 1,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 35100,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 72.12,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "bikol_language_records": 0
+}

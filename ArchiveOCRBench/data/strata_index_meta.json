@@ -18,14 +18,15 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 352,
+    "strata_total": 353,
     "tier1_strata": 272,
-    "clusters_total": 1244,
-    "pages_total": 9670,
+    "clusters_total": 1245,
+    "pages_total": 9685,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
       "Asháninka|Latn",
+      "Bikol|Latn",
       "Chinese (Classical)|Hant",
       "Classical Chinese / Old Korean (Hanja / Idu)|Hani",
       "Classical Chinese|Hant",
@@ -86,19 +87,19 @@
       "4_historical_handwriting_cursive": 141,
       "5_pre_modern_paleography": 378,
       "6_underrepresented_languages_scripts": 120,
-      "excluded_atlas_only": 287,
+      "excluded_atlas_only": 288,
       "unmapped_pending_audit": 145
     },
     "by_eligibility_clusters": {
       "eligible": 800,
-      "excluded": 287,
+      "excluded": 288,
       "pending": 157
     },
     "by_convention_flags_status": {
-      "pending_audit": 1244
+      "pending_audit": 1245
     },
     "by_difficulty_rating": {
-      "pending": 1244
+      "pending": 1245
     }
   },
   "strata": {
@@ -3181,6 +3182,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N218:bdrc-tibetan-ocr-benchmark-gyuyig-ms"
+      ]
+    },
+    "N219": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N219:bikol-1762archive-bandala-1704"
       ]
     },
     "N22": {
@@ -31203,6 +31213,38 @@
         "bod_Tibt"
       ],
       "fineweb2_below_100m": false
+    },
+    "N219:bikol-1762archive-bandala-1704": {
+      "source_cluster_id": "N219:bikol-1762archive-bandala-1704",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N219",
+      "gt_tier": "Tier 2",
+      "page_count": 15,
+      "script_family": "Latn",
+      "lang_script_family": "bikol_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Bikol|Latn"
+      ]
     },
     "N22:bardoli-satyagrahno-itihas": {
       "source_cluster_id": "N22:bardoli-satyagrahno-itihas",

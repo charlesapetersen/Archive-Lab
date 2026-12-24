@@ -244,6 +244,7 @@
     "n213_he_qumran_1qs.py": "b3e0af1eb82a4fa66a3670b366d93b092be6ccb09349e6708e1fc1f6c2643f34",
     "n214_el_fek_1947.py": "81c2a6ecb6c7695662a228c724710076a8d072c116695598fa19b751279cd9b5",
     "n217_ar_wikisource_monetary_1915.py": "8cf9bbeac579933581a428acf2fbc0169dd8dc6efe3b29a7ebcd0a8b2eb4518e",
+    "n219_bikol_bandala_1704.py": "d5e5a7f4052e2e29f6ca8887b7a7c0b41d8a1bf6d6c2ff48d8cb113718de27b4",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2734,6 +2735,15 @@
       "publisher_work": "https://huggingface.co/datasets/BDRC/tibetan-ocr-benchmark",
       "review_evidence": "25 clean full-page Tibetan Ume/Gyuyig (Khyugyig rapid cursive) manuscript leaves (189 lines, 19,692 chars; height >= 350 px, 20 of 25 dated 17th–present including both portrait letters and landscape pecha leaves) from BDRC/tibetan-ocr-benchmark (ungated, CC0-1.0, pinned commit a85ca425ba9fcb9c93e3e9fc934ae5bfad118e0f; test-00000-of-00001.parquet, 121,619,456 bytes, SHA-256 989bc9658825a9d648ccbbeb9fd69d34dbb37df40ba26af2ef6b14ec110b6de6). Disjoint from N85 (Uchen manuscripts) and N216 (Uchen blockprints) by row ID and image SHA-256 (0 overlap). Original embedded image bytes preserved (publish_image=false, licence_permits_images=false per BDRC disclaimer). Visual spot-check confirmed bdrc-tibbench-0083 (landscape) and bdrc-tibbench-0616 (portrait). Pinned CHURRO-DS cbeaba69 audit (n218-bdrc-tibetan-gyuyig-churro-audit.json; --require-heldout-perceptual): 0 Tibetan language records, 0 metadata hits, 0 text hits, 0/421 passage hits, 0/99,491 SHA-256 hits, 0/300 intra-draw matches (0 borderline), 0 manifest duplicates, 0/58,500 held-out perceptual matches (0 borderline). Exclude BDRC/tibetan-ocr / Yigdzin checkpoints or models trained/tuned on BDRC/tibetan-ocr-benchmark.",
       "sha256": "c62f1ff6d2a2a39802e8b0c3b474e867a6b2436504fa91063a761ea58e5fc6b1",
+      "url_field": "reference_url"
+    },
+    "N219": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "data.1762archive.org",
+      "publisher": "The 1762 Archive / Repatriating a Lost Archive of the Spanish Pacific (SOAS / Princeton University; FromThePage volunteer transcriptions)",
+      "publisher_work": "https://data.1762archive.org/s/texts/item-set/69276",
+      "review_evidence": "Fifteen 1704 CE Bikol (Latin-script) handwritten archival testimonies regarding royal bandala requisitions (LOPEZ071-00115, 119, 123, 127, 131, 135, 137, 138, 139, 141, 145, 147, 150, 153, 159; 355 lines, 20,440 chars) from LMM 071_8484 (Lopez Library, Manila), hosted by Princeton University Library IIIF / Figgy. Admitted under Tier 2 (external-human-unreviewed) per owner 2026-12-17 hybrid rule: genuinely human-edited FromThePage volunteer transcriptions + English translations (under-resourced historical language with no Tier 1 reviewed edition), page-aligned to scans, original script, non-scripture, >=10 pages. Extracted deterministically from schema:transcript[0] only (entry [1] English translation excluded) via n219_bikol_bandala_1704.py; stripped editorial marginalia wrapper and <span class='unclear'> brackets; no text authored, checked or corrected by an LLM or against the scans. Note: FromThePage volunteers silently expand some manuscript abbreviations and omit folio numbers; Tier 2 noise caveat disclosed. CHURRO-DS audit: n219-bikol-1762archive-bandala-1704-churro-audit.json (0 passage/image/held-out/manifest hits).",
+      "sha256": "235b24f9b3f507b5475debae0fc1fd6a2c40a2b1f2d8a75afb99244f2f9363a0",
       "url_field": "reference_url"
     },
     "N22": {
