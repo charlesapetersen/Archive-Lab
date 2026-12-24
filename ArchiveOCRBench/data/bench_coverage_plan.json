@@ -2732,6 +2732,11 @@
                 "date": "2026-12-24",
                 "reason": "MPHD (Zenodo 22659290, 500 writers, prompt-copy pages): downloaded and viewed; the text is the prompt each writer was asked to copy, no documented check against what was written, paper under review, and Persian is not obscure enough for the Tier 2 fallback. PHTD (Alaei, ICDAR 2011): the Hugging Face copy sana-ngu/PHTD is re-cleaned line crops, not the original pages with page text.",
                 "reopen": "MPHD paper accepted with a stated transcription check (use the per-writer T2 crops, not the shared T1 passage), or the original PHTD pages and Unicode page text from its authors."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Harvard Women's Worlds in Qajar Iran (qajarwomen.org) lists early-20c (1900-1925) correspondence with Persian transcriptions (e.g. items 13331, 13247, 1021B10), but connections from this host hung in fetch-job and failed with URLError Errno 54 (Connection reset by peer) in urllib; Harvard copyright requires permission for redistribution (publish_image: false). Other leads ruled out: MR3z4/persian-handwriting-ocr (already dead-ended: noisy unverified course notes), Khayyam (arXiv:2406.01025, form-filled isolated words/letters/digits, not archival letters/notebooks), Reza2kn/persian-handwriting-pages-369k (synthetic composed pages), HPMD saeed5959 (classical poetry/prose manuscripts, not 20c everyday Tahriri), POH-Db (online writepad strokes), qdl.qa (1900-1950 scans with English summaries/automated OCR, no verified Persian transcripts). Yale Ghassem Ghani MS 235 is already recorded for 19c fa-hw-qajar-pahlavi-admin.",
+                "reopen": "Browser/off-host access to qajarwomen.org (items 13331, 13247, 1021B10 and browse 'View All Items with a Transcription' filtered 1900-1925, verifying original-script diplomatic transcription and rights for publish_image: false), or a newly published open 20c Persian handwritten letter/diary dataset with verified full-page Unicode GT."
               }
             ]
           }
