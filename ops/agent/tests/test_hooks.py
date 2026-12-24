@@ -1091,12 +1091,32 @@ class FinalDayGateTests(Fixture):
         self.assertEqual(rows[0]["status"], "ok")
         self.assertEqual(rows[0]["agents"], ["codex", "claude"])
 
+        # A gemini-only item stays blocked while only other subscriptions are expiring (owner, 2026-12-23).
+        self.write(".maintenance/AUTONOMOUS_PLAN.md", self._plan(" (agent: gemini)"))
+        self.write("SUITE_TODO.md", self._plan(" (agent: gemini)"))
+        rows = self.jsonl(self.hook("queue", ARCHIVE_USAGE_CACHE=cache).stdout)
+        self.assertEqual(rows[0]["status"], "blocked")
+        self.assertIn("final-day gate", rows[0]["reason"])
+
         # Respects explicit (agent: !codex) exclusion.
         self.write(".maintenance/AUTONOMOUS_PLAN.md", self._plan(" (agent: !codex)"))
         self.write("SUITE_TODO.md", self._plan(" (agent: !codex)"))
         rows = self.jsonl(self.hook("queue", ARCHIVE_USAGE_CACHE=cache).stdout)
         self.assertEqual(rows[0]["status"], "ok")
         self.assertEqual(rows[0]["agents"], ["claude"])
+
+    def test_gemini_only_item_unlocks_in_geminis_final_day(self):
+        self.write(".maintenance/AUTONOMOUS_PLAN.md", self._plan(" (agent: gemini)"))
+        self.write("SUITE_TODO.md", self._plan(" (agent: gemini)"))
+        now = time.time()
+        for hours, status in ((25, "blocked"), (23, "ok")):
+            cache = self._cache({"gemini": {"last_good": {"read_at": now - 60, "windows": [
+                {"role": "session", "resets_at": now + 3600, "used_percent": 4.0},
+                {"role": "weekly", "resets_at": now + hours * 3600, "used_percent": 5.0},
+            ]}}})
+            rows = self.jsonl(self.hook("queue", ARCHIVE_USAGE_CACHE=cache).stdout)
+            self.assertEqual(rows[0]["status"], status, hours)
+        self.assertEqual(rows[0]["agents"], ["gemini"])
 
 
 class RotateGroupTests(Fixture):
