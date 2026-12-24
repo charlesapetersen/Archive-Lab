@@ -608,7 +608,7 @@ final class MessageJourneyUITests: XCTestCase {
         XCTAssertTrue(text("Looks like vertical Chinese, Japanese or Korean").exists, app.debugDescription)
         let hint = element("ap.files.remediationHint")
         XCTAssertTrue(hint.exists, app.debugDescription)
-        XCTAssertTrue([hint.label, hint.value as? String ?? ""].contains { $0.contains("Why failed: On vertical Meiji print") },
+        XCTAssertTrue([hint.label, hint.value as? String ?? ""].contains { $0.contains("Why failed: On vertical print") },
                       hint.debugDescription)
         XCTAssertFalse(text("Why flagged: the reader returned no text").exists, "the vertical reason replaces the generic hint")
         shot("processor-vertical-script-summary")

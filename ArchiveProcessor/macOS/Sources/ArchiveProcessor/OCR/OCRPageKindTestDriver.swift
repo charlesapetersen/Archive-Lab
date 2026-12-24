@@ -213,8 +213,11 @@ enum OCRPageKindTestDriver {
         let beforeVisionOCR = PageVisionCache.shared.statistics
         _ = try? await VisionClient(settings: .default).ocr(imageURL: image)
         let afterVisionOCR = PageVisionCache.shared.statistics
+        // W49.proc-s424-verify: pageKindSnapshot skips the vertical-columns check, so Vision OCR on this blank fixture
+        // reuses the cached transcription pass (`reused` increments) and adds one lazy vertical-check entry (`computed + 1`).
         check("6 default Vision OCR reuses the classifier's transcription pass",
-              afterVisionOCR.computed == beforeVisionOCR.computed && afterVisionOCR.reused > beforeVisionOCR.reused)
+              afterVisionOCR.computed == beforeVisionOCR.computed + 1 && afterVisionOCR.reused > beforeVisionOCR.reused,
+              "\(beforeVisionOCR) then \(afterVisionOCR)")
         _ = try? await VisionClient(settings: .default, rotationDegrees: 90).ocr(imageURL: image)
         check("6 a changed turn needs its own transcription pass",
               PageVisionCache.shared.statistics.computed == afterVisionOCR.computed + 1)

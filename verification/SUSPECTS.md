@@ -5028,9 +5028,12 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/VerticalScript.swift` `advice`, `looksVertical(_:orientation:languages:)`; `OCR/VisionClient.swift` `recognise`, `pageKindSnapshot`; `Views/ProcessableItemRow.swift`. Introduced by `ec2adaf81`, `615b6b6c9`, `02cbd7a35`.
 - **Would confirm it:** count Vision requests per page for a cloud run with page-kind routing over sideways, near-empty pages; render the failure hint for a Korean page.
 - **Would clear it:** advice worded for all three scripts (readers measured on vertical print, without "Meiji"), the classifier path skipping the vertical check when the run's reader is not Apple Vision, and a sideways retest at the shipped thresholds recorded in `segbench-results/vertical-script-check.md`.
-- **Status:** Open · queued `W49.proc-s424-verify`.
+- **Status:** Closed (fixed 2026-12-24, `W49.proc-s424-verify`).
 - **History:**
   - 2026-12-23 W49.proc-arch-review — raised (Reader C).
+  - 2026-12-24 W49.proc-s424-verify (Gemini Neon, medium) — reproduced on unpatched `d8a4579cc` in `test-vertical-script.sh`. `VisionClient.pageKindSnapshot` issued five recognition and two rectangle detection requests for both a sideways horizontal Korean page and a vertical Korean page. The advice, failure hint and summary all said “On vertical Meiji print.” After the fix, the classifier’s read issued one recognition request and no rectangle detection requests. A subsequent Apple Vision OCR call reused the initial reading, ran the vertical check and cached its verdict. Claude Sonnet 5.6 independently reviewed the change and identified the cache-count assertion to update in `OCRPageKindTestDriver.swift`.
+  - The sideways retest at the shipped thresholds covered 327 readings. Of 221 near-empty readings, 10 (4.5%) were called vertical, and one fell below the earlier 1.8 floor. See the [measurement and per-reading results](../ArchiveProcessor/segbench-results/vertical-script-check.md#sideways-retest-at-the-shipped-10-floor-w49proc-s424-verify-2026-12-24).
+  - Codex (gpt-6.2-sol) verified the wording in the off-screen Tart VM with `MessageJourneyUITests/testCompletedRunSaysWhichFilesLookLikeVerticalScript` (1 passed). The inspected `processor-vertical-script-summary.png` shows “On vertical print” in the failure hint and run summary. A fresh Debug build and the offline `test-ocr-page-kind.sh`, `test-vertical-script.sh`, `test-vision-page-cache.sh`, and `test-vision-ocr.sh` passed.
 
 ### S-425 · In an Indra Tiny run, a failed local read is overwritten by Indra Tiny's own "no printed Latin text" failure
 

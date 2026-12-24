@@ -119,7 +119,7 @@ enum MessageJourneyFixture {
                                  errorCode: "vision_no_text")
             }
             if label.hasPrefix("vertical-few") {
-                return OCRResult(text: "明治", classification: nil, errorMessage: nil, errorCode: nil,
+                return OCRResult(text: "한글", classification: nil, errorMessage: nil, errorCode: nil,
                                  readPoorly: ReadQualityFlag(visionConfidence: 0.9, verticalScript: true))
             }
             flagged = false

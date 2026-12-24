@@ -35,8 +35,9 @@ struct PageVisionSnapshot: Sendable, Equatable {
     let height: Int
     let lines: [Line]
     /// W50.rc-proc-vertical-cjk-warning: the transcription pass read almost nothing and the page looks like vertical
-    /// columns (`VerticalScript`). Only the Vision reader's pass sets it.
-    var verticalColumns = false
+    /// columns (`VerticalScript`). Nil when the pass came from `PageKindClassifier`, which skips the vertical check;
+    /// `VisionClient.ocr` fills or resolves it when Apple Vision is the reader.
+    var verticalColumns: Bool? = nil
 
     /// Every observation with its top candidate, in Vision's order. `characterBoxes` also records each line's first and
     /// last character boxes (one extra lookup per line; only rotation reads them).

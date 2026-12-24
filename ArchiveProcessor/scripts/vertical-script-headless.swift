@@ -2,7 +2,60 @@ import Foundation
 import CoreGraphics
 import CoreText
 import ImageIO
+import ObjectiveC.runtime
 import UniformTypeIdentifiers
+import Vision
+
+// Counts Vision requests performed through VNImageRequestHandler so S-424 tests can verify that
+// PageKindClassifier's VisionClient.pageKindSnapshot skips VerticalScript's detector and recognizer passes.
+final class VisionRequestCounter: @unchecked Sendable {
+    static let shared = VisionRequestCounter()
+    private let lock = NSLock()
+    private var recognizeCount = 0
+    private var detectCount = 0
+    private var installed = false
+
+    func installIfNeeded() {
+        lock.withLock {
+            guard !installed else { return }
+            installed = true
+            let cls: AnyClass = VNImageRequestHandler.self
+            let origSel = NSSelectorFromString("performRequests:error:")
+            let swizSel = #selector(VNImageRequestHandler.ap_countedPerformRequests(_:error:))
+            if let orig = class_getInstanceMethod(cls, origSel),
+               let swiz = class_getInstanceMethod(cls, swizSel) {
+                method_exchangeImplementations(orig, swiz)
+            }
+        }
+    }
+
+    func reset() {
+        lock.withLock {
+            recognizeCount = 0
+            detectCount = 0
+        }
+    }
+
+    func record(_ requests: [VNRequest]) {
+        lock.withLock {
+            for r in requests {
+                if r is VNRecognizeTextRequest { recognizeCount += 1 }
+                else if r is VNDetectTextRectanglesRequest { detectCount += 1 }
+            }
+        }
+    }
+
+    var counts: (recognize: Int, detect: Int) {
+        lock.withLock { (recognizeCount, detectCount) }
+    }
+}
+
+extension VNImageRequestHandler {
+    @objc func ap_countedPerformRequests(_ requests: [VNRequest], error: NSErrorPointer) -> Bool {
+        VisionRequestCounter.shared.record(requests)
+        return ap_countedPerformRequests(requests, error: error)
+    }
+}
 
 // W50.rc-proc-vertical-cjk-warning — the real VisionClient and VerticalScript on rendered pages: vertical Japanese,
 // Chinese and Korean get the vertical message, a sparse page and one with its columns set close among them; horizontal Japanese,
@@ -60,6 +113,10 @@ struct VerticalScriptHeadlessDriver {
         check("1 the page's message gives the reason only; the advice names the readers and where to choose them",
               !V.message.contains("Sonnet") && V.advice.contains("Claude Sonnet 5.5") && V.advice.contains("Qwen3-VL 8B")
               && V.advice.contains("Settings › Processing › Reader") && V.failureHint.hasPrefix("Why failed: "))
+        check("1 S-424: the advice and failure hint fit all three scripts without naming Meiji",
+              !V.advice.localizedCaseInsensitiveContains("Meiji")
+              && !V.failureHint.localizedCaseInsensitiveContains("Meiji")
+              && !V.summary(files: 1).localizedCaseInsensitiveContains("Meiji"))
         check("1 the message, the row and the summary name all three scripts", [V.message, V.rowNote, V.summary(files: 2)]
               .allSatisfy { $0.contains("vertical Chinese, Japanese or Korean, which Apple Vision cannot read") })
         check("1 the summary counts files and carries the advice", V.summary(files: 1).hasPrefix("1 file looks like")
@@ -139,6 +196,45 @@ struct VerticalScriptHeadlessDriver {
                     check("2 \(name) does not throw", false)
                 }
             }
+        }
+
+        // 3. S-424: PageKindClassifier's VisionClient.pageKindSnapshot must skip VerticalScript's extra Vision passes,
+        // while a subsequent Apple Vision ocr() call on the same page still reuses the snapshot and computes the verdict.
+        VisionRequestCounter.shared.installIfNeeded()
+        PageVisionCache.shared.removeAll()
+        let sidewaysKoreanURL = root.appendingPathComponent("sideways-horizontal-korean.jpg")
+        VisionRequestCounter.shared.reset()
+        let sidewaysSnap = await VisionClient.pageKindSnapshot(imageURL: sidewaysKoreanURL)
+        let sidewaysCounts = VisionRequestCounter.shared.counts
+        note("S-424 pageKindSnapshot(sideways-horizontal-korean): recognize=\(sidewaysCounts.recognize) detect=\(sidewaysCounts.detect)")
+        check("3 S-424: pageKindSnapshot on sideways near-empty page runs 1 recognize and 0 detect requests",
+              sidewaysSnap != nil && sidewaysCounts.recognize == 1 && sidewaysCounts.detect == 0)
+
+        let verticalKoreanURL = root.appendingPathComponent("vertical-korean.jpg")
+        VisionRequestCounter.shared.reset()
+        let verticalSnap = await VisionClient.pageKindSnapshot(imageURL: verticalKoreanURL)
+        let verticalSnapCounts = VisionRequestCounter.shared.counts
+        note("S-424 pageKindSnapshot(vertical-korean): recognize=\(verticalSnapCounts.recognize) detect=\(verticalSnapCounts.detect)")
+        check("3 S-424: pageKindSnapshot on vertical Korean page runs 1 recognize and 0 detect requests",
+              verticalSnap != nil && verticalSnapCounts.recognize == 1 && verticalSnapCounts.detect == 0)
+
+        VisionRequestCounter.shared.reset()
+        do {
+            let afterSnap = try await VisionClient(settings: .default).ocr(imageURL: verticalKoreanURL)
+            let afterSnapCounts = VisionRequestCounter.shared.counts
+            note("S-424 ocr after pageKindSnapshot(vertical-korean): recognize=\(afterSnapCounts.recognize) detect=\(afterSnapCounts.detect) vertical=\(V.marks(afterSnap))")
+            check("3 S-424: Vision ocr() after pageKindSnapshot still flags vertical Korean",
+                  V.marks(afterSnap))
+            check("3 S-424: Vision ocr() after pageKindSnapshot reuses main read and runs vertical check",
+                  afterSnapCounts.detect == 2 && afterSnapCounts.recognize <= 4)
+
+            VisionRequestCounter.shared.reset()
+            let cachedAgain = try await VisionClient(settings: .default).ocr(imageURL: verticalKoreanURL)
+            let cachedCounts = VisionRequestCounter.shared.counts
+            check("3 S-424: repeated Vision ocr() reuses cached main read and vertical verdict",
+                  V.marks(cachedAgain) && cachedCounts.recognize == 0 && cachedCounts.detect == 0)
+        } catch {
+            check("3 S-424: Vision ocr() after pageKindSnapshot does not throw (\(error))", false)
         }
 
         let passed = !results.contains { $0.hasPrefix("FAIL") }

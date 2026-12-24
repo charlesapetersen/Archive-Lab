@@ -48,7 +48,7 @@ enum VerticalScript {
 
     /// Readers that read vertical columns, named without figures: the N7 scores once quoted here were withdrawn by the
     /// 2026-12-14 integrity audit (owner, 2026-12-16: drop the N7 numbers until a rebuilt figure returns).
-    static let advice = "On vertical Meiji print, try a reader that reads columns, such as Claude Sonnet 5.5 or Qwen3-VL 8B, "
+    static let advice = "On vertical print, try a reader that reads columns, such as Claude Sonnet 5.5 or Qwen3-VL 8B, "
         + "which runs on this Mac. Choose one under Settings › Processing › Reader and process the page again."
 
     /// A file's row when Vision kept a few characters of a vertical page.

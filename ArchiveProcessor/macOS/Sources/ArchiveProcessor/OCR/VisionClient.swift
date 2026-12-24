@@ -82,8 +82,10 @@ struct VisionClient: Sendable {
             return OCRResult(text: nil, classification: nil,
                              errorMessage: "Apple Vision OCR settings are invalid.", errorCode: "vision_settings")
         }
-        switch await recognition(imageURL: imageURL, onRecognition: onRecognition) {
-        case .snapshot(let snapshot): return Self.result(snapshot, settings: settings)
+        switch await recognition(imageURL: imageURL, checkVertical: true, onRecognition: onRecognition) {
+        case .snapshot(let snapshot):
+            let verticalColumns = await resolveVerticalColumns(snapshot, imageURL: imageURL)
+            return Self.result(snapshot, verticalColumns: verticalColumns, settings: settings)
         case .imageLoadFailed: throw OCRError.imageLoadFailed
         case .requestFailed(let message):
             return OCRResult(text: nil, classification: nil,
@@ -96,23 +98,26 @@ struct VisionClient: Sendable {
     }
 
     /// Classify an upright photo with the ordinary Vision reading. A later OCR read can consume this pass
-    /// when it uses the same settings and the same orientation.
+    /// when it uses the same settings and the same orientation. Skips the vertical-columns check so cloud and
+    /// managed-model runs do not pay extra Vision passes for a verdict they discard (W49.proc-s424-verify).
     static func pageKindSnapshot(imageURL: URL) async -> PageVisionSnapshot? {
-        guard case .snapshot(let snapshot) = await Self(settings: .default).recognition(imageURL: imageURL)
+        guard case .snapshot(let snapshot) = await Self(settings: .default).recognition(imageURL: imageURL,
+                                                                                       checkVertical: false)
         else { return nil }
         return snapshot
     }
 
     // The cascade, read-poorly check, kind classifier and Vision reader can all consume the first pass for
     // this file identity, turn and recognition profile.
-    private func recognition(imageURL: URL, onRecognition: (@Sendable () -> Void)? = nil) async -> Read {
+    private func recognition(imageURL: URL, checkVertical: Bool, onRecognition: (@Sendable () -> Void)? = nil) async -> Read {
         let (settings, rotationDegrees) = (settings, rotationDegrees)
         let key = PageVisionCache.key(imageURL, rotation: rotationDegrees, profile: Self.profile(settings))
         return await PageVisionCache.shared.value(key, keeps: { if case .snapshot = $0 { true } else { false } }) {
             onRecognition?()
             do {
                 return .snapshot(try await Self.visionQueue.run {
-                    try Self.recognise(imageURL: imageURL, settings: settings, rotationDegrees: rotationDegrees)
+                    try Self.recognise(imageURL: imageURL, settings: settings, rotationDegrees: rotationDegrees,
+                                       checkVertical: checkVertical)
                 })
             } catch OCRError.imageLoadFailed {
                 return .imageLoadFailed
@@ -120,6 +125,27 @@ struct VisionClient: Sendable {
                 return .requestFailed(error.localizedDescription)
             }
         }
+    }
+
+    /// Resolves the vertical-columns verdict for a Vision OCR result. If `snapshot` came from `pageKindSnapshot`
+    /// (`verticalColumns == nil`) and kept at most `VerticalScript.checkAtOrBelow` non-space characters, runs
+    /// `VerticalScript.looksVertical` once and caches the verdict in `PageVisionCache`.
+    private func resolveVerticalColumns(_ snapshot: PageVisionSnapshot, imageURL: URL) async -> Bool {
+        if let verdict = snapshot.verticalColumns { return verdict }
+        let kept = snapshot.lines.reduce(0) { $0 + $1.text.filter { !$0.isWhitespace }.count }
+        guard VerticalScript.needsCheck(keptCharacters: kept) else { return false }
+        let (settings, rotationDegrees) = (settings, rotationDegrees)
+        let key = PageVisionCache.key(imageURL, rotation: rotationDegrees, profile: Self.verticalProfile(settings))
+        let verdict: Bool? = await PageVisionCache.shared.value(key, keeps: { $0 != nil }) {
+            await Self.visionQueue.run {
+                guard let loaded = try? Self.loadImage(imageURL: imageURL, rotationDegrees: rotationDegrees) else {
+                    return nil
+                }
+                return VerticalScript.looksVertical(loaded.image, orientation: loaded.orientation,
+                                                    languages: settings.languages)
+            }
+        }
+        return verdict ?? false
     }
 
     /// One pass's outcome, as the cache keeps it. Only a snapshot is kept; a failure is retried by the next stage.
@@ -149,13 +175,15 @@ struct VisionClient: Sendable {
             + "|\(settings.customWords.joined(separator: "\u{1F}"))"
     }
 
+    private static func verticalProfile(_ settings: VisionOCRSettings) -> String {
+        "vertical|\(settings.languages.joined(separator: ","))"
+    }
+
     /// The blocking Vision pass runs off the cooperative pool (W40.fix-processor-rotation-deadlock): a detached task
     /// still runs there, and the cascade's second reader calls this inside page task groups sized by the worker count.
     private static let visionQueue = VisionQueue(name: "ArchiveProcessor.VisionClient.vision", width: recommendedConcurrency)
 
-    private static func recognise(imageURL: URL, settings: VisionOCRSettings, rotationDegrees: Int) throws -> PageVisionSnapshot {
-        let image: CGImage
-        let orientation: CGImagePropertyOrientation
+    private static func loadImage(imageURL: URL, rotationDegrees: Int) throws -> (image: CGImage, orientation: CGImagePropertyOrientation) {
         if rotationDegrees % 360 == 0 {
             let local: (CGImage, CGImagePropertyOrientation)? = CloudDrivePolicy.withLocalFile(imageURL) {
                 let options = [kCGImageSourceShouldCacheImmediately: true] as CFDictionary
@@ -164,17 +192,20 @@ struct VisionClient: Sendable {
                 return (decoded, storedOrientation(of: source))
             }
             guard let local else { throw OCRError.imageLoadFailed }
-            image = local.0
-            orientation = local.1
+            return local
         } else {
             // The run's clockwise correction is measured after EXIF, as for the label's model image.
             guard let oriented = ImageEncoding.orientedCGImage(url: imageURL),
                   let turned = ImageEncoding.rotate(oriented, byDegreesClockwise: rotationDegrees) else {
                 throw OCRError.imageLoadFailed
             }
-            image = turned
-            orientation = .up
+            return (turned, .up)
         }
+    }
+
+    private static func recognise(imageURL: URL, settings: VisionOCRSettings, rotationDegrees: Int,
+                                  checkVertical: Bool) throws -> PageVisionSnapshot {
+        let (image, orientation) = try loadImage(imageURL: imageURL, rotationDegrees: rotationDegrees)
 
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = settings.usesFastRecognition ? .fast : .accurate
@@ -193,15 +224,19 @@ struct VisionClient: Sendable {
         // W50.rc-proc-vertical-cjk-warning: a page read to almost nothing is asked whether it is set in vertical columns.
         // Counted before the confidence floor, which is not part of the cache key, so a cached verdict holds for
         // every floor; a page with more than 40 low-confidence characters is not checked.
-        let kept = snapshot.lines.reduce(0) { $0 + $1.text.filter { !$0.isWhitespace }.count }
-        if VerticalScript.needsCheck(keptCharacters: kept) {
-            snapshot.verticalColumns = VerticalScript.looksVertical(image, orientation: orientation,
-                                                                    languages: settings.languages)
+        if checkVertical {
+            let kept = snapshot.lines.reduce(0) { $0 + $1.text.filter { !$0.isWhitespace }.count }
+            if VerticalScript.needsCheck(keptCharacters: kept) {
+                snapshot.verticalColumns = VerticalScript.looksVertical(image, orientation: orientation,
+                                                                        languages: settings.languages)
+            } else {
+                snapshot.verticalColumns = false
+            }
         }
         return snapshot
     }
 
-    private static func result(_ snapshot: PageVisionSnapshot, settings: VisionOCRSettings) -> OCRResult {
+    private static func result(_ snapshot: PageVisionSnapshot, verticalColumns: Bool, settings: VisionOCRSettings) -> OCRResult {
         let kept = snapshot.lines.compactMap { line -> (text: String, confidence: Float)? in
             guard line.confidence >= settings.minimumConfidence else { return nil }
             let text = line.text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -211,7 +246,7 @@ struct VisionClient: Sendable {
         guard !lines.isEmpty else {
             // W50.rc-proc-vertical-cjk-warning: say why, and which reader can, when the page is vertical columns.
             return OCRResult(text: nil, classification: nil,
-                             errorMessage: snapshot.verticalColumns
+                             errorMessage: verticalColumns
                                 ? VerticalScript.message : "Apple Vision found no text meeting the confidence threshold.",
                              errorCode: "vision_no_text")
         }
@@ -221,7 +256,7 @@ struct VisionClient: Sendable {
         let confidence = ReadQualityFlag.applies(to: settings) ? ReadQualityFlag.weightedConfidence(kept) : nil
         var flag = confidence.flatMap { $0 < ReadQualityFlag.flagBelow ? ReadQualityFlag(visionConfidence: $0) : nil }
         // W50.rc-proc-vertical-cjk-warning: the few characters of a vertical page are kept, and the page is flagged.
-        if snapshot.verticalColumns { flag = ReadQualityFlag(visionConfidence: confidence, verticalScript: true) }
+        if verticalColumns { flag = ReadQualityFlag(visionConfidence: confidence, verticalScript: true) }
         var result = OCRResult(text: lines.joined(separator: "\n"), classification: nil,
                                rotationDegrees: 0, errorMessage: nil, errorCode: nil, readPoorly: flag)
         if settings == .default { result.visionLineConfidence = confidence }

@@ -1,7 +1,7 @@
 # Apple Vision's vertical-page check for Chinese, Japanese and Korean
 
 The results through “The lower floor” describe the earlier version with three recognition passes. The
-false-positive retest below records the spacing limit and dedicated Korean read.
+false-positive and sideways retests below record the shipped 1.0 floor, spacing limit, and dedicated Korean read.
 
 **Verdict.** When Apple Vision reads almost nothing of a page, the app checks whether the page is set in vertical
 columns, and says so. The 1.0 check caught all 40 N7 Meiji spreads but few other vertical pages: of 221 near-empty
@@ -155,6 +155,25 @@ page widths of detected turned lines at 1.0 and received no warning.
 
 The 1.0 floor ships with the new spacing limit and Korean read. The fresh horizontal sample covers 28
 eligible readings from 75 pages. The earlier sideways results describe the prior version.
+
+## Sideways retest at the shipped 1.0 floor (W49.proc-s424-verify, 2026-12-24)
+
+Retested sideways pages under the shipped `VisionClient` and `VerticalScript` (`minimumTurnedLines = 1.0`,
+`minimumSpacingRatio = 0.2`, four recognition reads including `ko-KR`, `en-US` default, macOS 27.2, $0 API spend).
+Each image was EXIF-transposed and rotated 90° or 270° clockwise with no EXIF orientation tag, as a scanner writes a
+page fed sideways.
+
+| Sideways set (English default) | Readings | Near-empty | Called vertical (1.0 floor) | Of which turned lines < 1.8 |
+|---|---:|---:|---:|---:|
+| First-pass near-empty non-vertical pages, turned both ways | 192 | 130 | 6 (4.6%) | 1 (`pub-btp`, 1.60) |
+| 45 non-vertical extension strata, 3 pages each, turned 90°/270° | 135 | 91 | 4 (4.4%) | 0 |
+| **Combined** | **327** | **221** | **10 (4.5%)** | **1 (0.5%)** |
+
+The four rendered blank controls stayed clear. The 10 sideways readings flagged as vertical kept 0 to 19 characters.
+Nine measured 2.04 to 35.19 page widths of turned lines and would also pass a 1.8 floor with the current checks.
+The remaining reading measured 1.60. In the [per-reading results](vertical-script-check-sideways-retest.tsv), `NA`
+marks fields the report left blank. The three slash-separated counts give characters at confidence floors of 0,
+0.5, and 0.8.
 
 ## Measurement card (earlier three-read check)
 
