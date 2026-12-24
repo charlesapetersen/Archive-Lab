@@ -271,6 +271,7 @@
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n250_openiti_ottoman_print.py": "9e06a43a5f9ec3077c1221357fb42cae0d84edd8a5f3c50632f82dac22052185",
     "n252_arab_traders_letters.py": "ba3db569864e98e89002b4bb98405b1add0bcd3f8e3d98e6894294879321a9f7",
+    "n253_aramaic_bowls_v2.py": "7b598e2b9025959c28bfb60c81a79b8247403960ce755dcaf8d0c063ae892802",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
@@ -3069,6 +3070,14 @@
       "review_evidence": "Ten distinct early nineteenth-century (ca. 1801-1804) Levantine Arabic handwritten merchant-letter recto plates (352 lines, 13,634 chars, draw digest 9c85160a2f1af8be0685bfcf0ede6c5e6e4a2d323fbcc5a09abb94de2f3c3000) from Boris Liebrenz, Arab Traders in Their Own Words (Leiden: Brill, 2022), ISBN 978-90-04-50524-7 (private Stanford-subscription pack; licence_permits_images=false). Letters 6, 16, 17, 29, 37, 50, 177, 67, 84, and 181 across three Gotha shelfmarks (Ms. orient. A 2837, A 2838, A 2840). Note: Brill PDF fig. 28a (p. 340, pencil 59) is actually Letter 177 (A 2837 no. 59), misplaced under Letter 59 in the published PDF, and is paired here with Letter 177's transcription. All 10 plates visually inspected; logical-order Arabic verified against pdftotext for mutool bidi-reversed digit lines; 0 ASCII alnum chars, 0 brackets, 0 tatweel, 0 empty lines. Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 records, precomputed fast index): 2,367 Arabic records, 0 metadata hits, 345 generic city-name 'Gotha' German text hits, 0/531 passage hits, 0/99,491 image SHA hits, 0/45 intra-draw matches, 0/23,400 held-out dev/test perceptual matches (0 borderline), 0 manifest duplicates.",
       "sha256": "9c85160a2f1af8be0685bfcf0ede6c5e6e4a2d323fbcc5a09abb94de2f3c3000",
       "url_field": "item_url"
+    },
+    "N253": {
+      "gt_origin": "external-human-verified",
+      "host": "brill.com",
+      "publisher": "Brill (Shaul Shaked, James Nathan Ford, & Siam Bhayro, Aramaic Bowl Spells: Jewish Babylonian Aramaic Bowls, Vol. 2, 2022)",
+      "review_evidence": "Eleven complete, zero-lacuna Late Antique Jewish Babylonian Aramaic incantation bowls (c. 4th-7th century CE, 0_1000, Iraq/Babylonia, Schøyen Collection): 270 wrapped lines, 6,682 pure Hebrew/Aramaic Unicode chars. Raw embedded bowl photographs extracted via pdfimages -png (strictly type=image, never smask), composited with PDF alpha soft masks onto a pure white canvas with 32px margin (zero caption, header, or translation leakage), blank-image render guard enforced, visually inspected (jba_65, jba_115). Ground truth extracted from the born-digital Brill edition PDF in logical RTL Hebrew Unicode (NFC-normalized, bidi controls stripped, trailing line numbers and English/transliteration column removed, scribal-omission angle-bracket insertions removed per Sigla p. xix, editorial brackets/braces stripped so retained letters match physical ink; zero [...] lacunae, zero [.] missing letters, zero non-Hebrew chars). Pre-freeze CHURRO-DS audit run by freeze_stratum.py.",
+      "sha256": "518e99c3e478df10a6825771e616b6d8e9c0f7f85d301c9da1e81190499e4ad8",
+      "url_field": "reference_url"
     },
     "N254": {
       "gt_origin": "external-human-verified",

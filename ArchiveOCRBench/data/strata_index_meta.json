@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 385,
-    "tier1_strata": 292,
-    "clusters_total": 1379,
-    "pages_total": 10360,
+    "strata_total": 386,
+    "tier1_strata": 293,
+    "clusters_total": 1380,
+    "pages_total": 10371,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -102,18 +102,18 @@
       "5_pre_modern_paleography": 414,
       "6_underrepresented_languages_scripts": 131,
       "excluded_atlas_only": 300,
-      "unmapped_pending_audit": 184
+      "unmapped_pending_audit": 185
     },
     "by_eligibility_clusters": {
       "eligible": 883,
       "excluded": 300,
-      "pending": 196
+      "pending": 197
     },
     "by_convention_flags_status": {
-      "pending_audit": 1379
+      "pending_audit": 1380
     },
     "by_difficulty_rating": {
-      "pending": 1379
+      "pending": 1380
     }
   },
   "strata": {
@@ -3624,6 +3624,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N252:brill-arab-traders-gotha"
+      ]
+    },
+    "N253": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 11,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N253:brill-abs-v2"
       ]
     },
     "N254": {
@@ -36002,6 +36011,38 @@
         "arb_Arab"
       ],
       "fineweb2_below_100m": false
+    },
+    "N253:brill-abs-v2": {
+      "source_cluster_id": "N253:brill-abs-v2",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Jewish Babylonian Aramaic|Hebr."
+      },
+      "stratum": "N253",
+      "gt_tier": "Tier 1",
+      "page_count": 11,
+      "script_family": "Hebr",
+      "lang_script_family": "jewish-babylonian-27e9a3_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Jewish Babylonian Aramaic|Hebr"
+      ]
     },
     "N254:jba-bowls-2013": {
       "source_cluster_id": "N254:jba-bowls-2013",
