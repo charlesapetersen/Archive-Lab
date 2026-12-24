@@ -2177,7 +2177,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Academia Sinica / CText / Harvard-Yenching / Zenodo",
-            "notes": "Highly cursive caoshu private correspondence and drafts, distinct from semi-cursive xingshu."
+            "notes": "Highly cursive caoshu private correspondence and drafts, distinct from semi-cursive xingshu.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Screened HF, Zenodo, GitHub, zh.wikisource Index:, and Academia Sinica/Harvard-Yenching/CText leads: VirtualLUO/Chronicles-OCR (HF license: None, GitHub code Apache-2.0) has 400 草书 items, but sampled entries are canonical poetry/Heart Sutra/Qianziwen/Mao Zedong/tie copies (Check 1 exposure), mix simplified and traditional chars inconsistently (even within one line), contain [UNK]/囗 placeholders and duplicate rows, and lack archival letter/diary provenance or image licensing. Tongji209/HCSU (cc-by-nc-4.0) is isolated single-character images. Zenodo 25220241 (Chu, Chen-Yu, 高泉與独湛消息) is explicitly marked AI-read without full human proofreading (尚未進行全卷人工校勘) with 8 main-text frames. Zenodo 8383732 (CHAT_models) and GitHub Ifena-Xia/paddleocr-htr-ancient-chinese release models/scripts only, no GT dataset. zh.wikisource Index: hits (尺牘/手札/日記/書札/草書/信札/家書) are printed manuals, Siku Quanshu volumes, or diaries with 0 Page: proofread entries (429 hit on last two queries). See slice note and dead-ends.jsonl.",
+                "reopen": "Find an open downloadable >=10-page 1600-1940 Chinese grass-script (caoshu) archival letter, diary, or draft dataset with independent human-verified page-aligned transcriptions and clear image licensing."
+              }
+            ]
           },
           {
             "slot_id": "zh-hw-vernacular-deeds",
