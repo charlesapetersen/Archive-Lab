@@ -1675,7 +1675,7 @@ def _direct_mlx_merge_and_quantize_one(
         cast_predicate = getattr(model, "cast_predicate", lambda _: True)
 
         def set_dtype(k, v):
-            if cast_predicate(k) and mx.issubdtype(v.dtype, mx.floating):
+            if cast_predicate(k) and mx.issubdtype(v.dtype, mx.floating) and v.dtype != mx_dtype:
                 return v.astype(mx_dtype)
             return v
 
@@ -1698,14 +1698,30 @@ def _direct_mlx_merge_and_quantize_one(
             del flat_base, merged_flat
 
             config.setdefault("vision_config", {})
-            target, config = quantize_model(
-                target,
-                config,
-                q_group_size,
-                int(bits),
-                mode=q_mode,
-                quant_predicate=base_quant_predicate,
-            )
+            # Materialize each lazy disk-backed weight on CPU before Metal quantizes it so
+            # slow external volumes cannot trigger macOS GPU command-buffer timeouts.
+            orig_quantize = mx.quantize
+            def _streaming_quantize(w, *q_args, **q_kwargs):
+                mx.eval(w)
+                q_out = orig_quantize(w, *q_args, **q_kwargs)
+                mx.eval(*q_out)
+                del w
+                if hasattr(mx, "clear_cache"):
+                    mx.clear_cache()
+                return q_out
+
+            mx.quantize = _streaming_quantize
+            try:
+                target, config = quantize_model(
+                    target,
+                    config,
+                    q_group_size,
+                    int(bits),
+                    mode=q_mode,
+                    quant_predicate=base_quant_predicate,
+                )
+            finally:
+                mx.quantize = orig_quantize
 
             # Stream-evaluate quantized modules one parent module at a time so each
             # lazy BF16 weight -> FP32 LoRA delta -> quantized (weight, scales, biases)

@@ -908,18 +908,31 @@ def mlx_convert(merged, out, bits):
     the source's files keeping a read-only mode and then fails overwriting tokenizer.json before it writes the
     quantised config.json, which leaves a build that will not load; the copies are made writable (the Vision OCR
     lab's convert-mlx.py)."""
+    import mlx.core as mx
     import shutil
     from mlx_vlm.convert import convert
     copy = shutil.copy
-
+    orig_quantize = mx.quantize
     def writable(src, dst, **kw):
         r = copy(src, dst, **kw)
         os.chmod(r, 0o644)
         return r
+
+    def streaming_quantize(w, *args, **kwargs):
+        mx.eval(w)
+        res = orig_quantize(w, *args, **kwargs)
+        mx.eval(*res)
+        del w
+        if hasattr(mx, "clear_cache"):
+            mx.clear_cache()
+        return res
+
     shutil.copy = writable
+    mx.quantize = streaming_quantize
     try:
         convert(str(merged), str(out), quantize=True, q_bits=bits)
     finally:
+        mx.quantize = orig_quantize
         shutil.copy = copy
 
 

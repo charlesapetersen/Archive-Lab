@@ -369,9 +369,13 @@ def cmd_merge(a):
         t0, box, out = time.time(), Isolated(a.archive, a.work, name), a.work / "rebuilt" / run
         hub_layout(box.root / "hf", *vl)
         shutil.rmtree(out, ignore_errors=True)
-        code = box.run([sys.executable, "-u", HERE / "note_link_vlm_mlx_eval.py", "merge-convert", "--adapter", a.archive / run / adapter,
-                        "--out", out, "--direct-mlx-merge", "--bits", 4, 8, "--min-pixels", 3136, "--max-pixels", 500192],
-                       a.work / "logs" / f"{slug(name)}.log")
+        code = 0
+        for bits in (4, 8):
+            code = box.run([sys.executable, "-u", HERE / "note_link_vlm_mlx_eval.py", "merge-convert", "--adapter", a.archive / run / adapter,
+                            "--out", out, "--direct-mlx-merge", "--bits", bits, "--min-pixels", 3136, "--max-pixels", 500192],
+                           a.work / "logs" / f"{slug(name)}-{bits}bit.log")
+            if code != 0:
+                break
         bad += finish(a, name, t0, code, {b: (out / b, a.archive / run / "mlx" / b) for b in ("mlx-4bit", "mlx-8bit")})
     for seed in ("41", "47"):
         name = f"merge/1C-1-seed-{seed}"
