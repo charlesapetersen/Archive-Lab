@@ -4555,8 +4555,10 @@
             "format_note": "early print",
             "script": "Cyrl",
             "period": "1780–1860",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N204"
+            ],
+            "status_hint": "filled",
             "lead": "Reopened 2026-12-23: page scans behind RTS-OCR (Kaggle mariuspenteliuc/rts-ocr), if dated within the period; then Digital Library of Bucharest / Romanian Wikisource pre-1860 Cyrillic",
             "notes": "Distinct historical script transition."
           },
@@ -9242,6 +9244,12 @@
       "language_id": "da",
       "language_name": "Danish",
       "slot_id": "da-hw-20c-cursive"
+    },
+    "N204": {
+      "tier": "1.b",
+      "language_id": "ro",
+      "language_name": "Romanian",
+      "slot_id": "ro-type-cyrl"
     }
   },
   "updated_date": "2026-12-24",

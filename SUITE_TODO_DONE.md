@@ -26055,3 +26055,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-strata-europe-diaspora-n202-n203 -->
 - 2026-12-24 · W52.bench-expand-strata-africa (standing slice) · Nothing frozen. Ruled out the Soninke Ajami thesis and recorded the first failed try for early Ge'ez manuscripts (`gez-hw-early-ms`). [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-early-geez-soninke-thesis.md). Spend was zero dollars. · §Bench
   <!-- /W52.bench-expand-strata-africa-20261224-early-geez -->
+- 2026-12-24 · W52.bench-expand-strata-europe-diaspora (standing slice) · Froze **N204** (16 body pages, 25,099 chars, of *Regulamentul Organic*, Bucharest, 1847, in pre-1860 Romanian Cyrillic print; `ro.wikisource` level 3, Tier 2, CC BY-SA 4.0); filled `ro-type-cyrl`. CHURRO-DS audit clean (0 hits). Not scored; the published bench copy is behind. Kept: pages and text under `~/Models/archive-suite/bench-corpus/extension-v1/kept/N204` and Archive Test. $0. §Benchmark
+  <!-- /W52.bench-expand-strata-europe-diaspora-n204 -->

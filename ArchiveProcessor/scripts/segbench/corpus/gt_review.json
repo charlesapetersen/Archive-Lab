@@ -40,6 +40,7 @@
     "extract_pagexml.py": "0cb279bdce8103005bb6327763be94eb8cab8cf6bb0ed13959064088512f00db",
     "extract_tei.py": "b33b0eb04dc20711edafecc6685cda2ec7d2355f8e4d410cc7f8a63211a1adf6",
     "extract_wikisource.py": "6abb17ccc291a0ae9ccda4349c94219447a5485317801e9612df3b66f8e12494",
+    "fa_wikisource_ettelaat.py": "9047a06d5b6c5bb3a1c49628dfcbf3243edb5d24942d562e38a68ea9c8b4120a",
     "farmshare_truth96.py": "603689029d42442ed0bf96b1cd22ddef0e7027366fcbc00bc682c769b63ae743",
     "freeze_stratum.py": "3cda2e376158ddc3576d36c555affc85948b7d36a65c7ae861114a8b280263b5",
     "ghazali_coptic_stelae.py": "9a1d6b7dfc31df1ff37c6f06f7e3707d5814531e65bc9ae5919bb71ec698aa1b",
@@ -224,7 +225,9 @@
     "n197_hu_wikisource_print.py": "9f03fd2faff9b73aa24b4ff382a112bd441641aa48a7e5182af5818161fde39c",
     "n198_ja_komonjo.py": "fc5122c831d7a8adf84a5602d4279289fda91cb4383b01a99e422536a7be0834",
     "n199_ar_wikisource_tunis_1881.py": "785677a25442a33e42e8a0ca646c33042d292f1749bec97affad3aa8e6c748a8",
+    "n201_fa_wikisource_nezamiyeh.py": "81dfb7d8f71769b42c6eb28f8c2a7b62c02ef320cacd8bfc172757e478a0d7cb",
     "n202_da_aarhus_minutes.py": "9c5dd47de742d180be7da9b2e41a128cabfd08486dd45295d87fa9455751152a",
+    "n204_ro_wikisource_cyrl.py": "d974986505884cf0cf9d63181516023837f63f66f1e4f88f979215aba0612178",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -348,9 +351,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n201_fa_wikisource_nezamiyeh.py": "81dfb7d8f71769b42c6eb28f8c2a7b62c02ef320cacd8bfc172757e478a0d7cb",
-    "fa_wikisource_ettelaat.py": "9047a06d5b6c5bb3a1c49628dfcbf3243edb5d24942d562e38a68ea9c8b4120a"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "01ecf91ee04ab7928189497252e19cf06bd92a8941b3d23618c45dc43c353daa",
   "strata": {
@@ -2523,6 +2524,14 @@
       "sha256": "ebc5aa9ea867932fa07ca963bfcae70a2ad753c30717c0a3c776b7eece3712b5",
       "url_field": "reference_url"
     },
+    "N201": {
+      "gt_origin": "external-human-verified",
+      "host": "fa.wikisource.org",
+      "publisher": "Persian Wikisource (fa.wikisource.org, ProofreadPage quality level 4) + Wikimedia Commons scan",
+      "review_evidence": "35 pages of the manuscript military code Kitabcheh-ye Qanun-e Nezamiyeh (Tehran, 1282 AH), each at ProofreadPage level 4 with two different human contributors in its history. Pinned revisions, deterministic extraction by n201_fa_wikisource_nezamiyeh.py. All level-4 pages without tables, footnotes, links or illegible/sic marks.",
+      "sha256": "b081e6914ef2db278388f7260b0b14d4397f8dd295e3060f49536d89a7713e47",
+      "url_field": "reference_url"
+    },
     "N202": {
       "gt_origin": "external-human-unreviewed",
       "host": "huggingface.co",
@@ -2537,6 +2546,14 @@
       "publisher": "Aarhus City Archives (volunteer and staff transcribers)",
       "review_evidence": "The dataset card says the transcriptions were made primarily by volunteers and employees of the participating Danish city archives in Transkribus, with proofreading by contributors; it documents no formal conventions or second review. Only pages whose metadata names no handwriting model are drawn. Tier 2.",
       "sha256": "a3b393792e77dfbecdb1694f8831bc063ad84a22fd930483f673c4aa7bc062f9",
+      "url_field": "reference_url"
+    },
+    "N204": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ro.wikisource.org",
+      "publisher": "Romanian Wikisource (ro.wikisource.org, ProofreadPage quality level 3) + Wikimedia Commons public-domain PDF scan",
+      "review_evidence": "16 clean body pages (PDF pp. 7-8, 10-13, 15-24; 25,099 chars) of Regulamentul Organic (Wallachia, 2nd edition, Bucharest: Tipografia Curții / Z. Carcaleki, 1847; OCLC 926251602) in pre-1860 Romanian Cyrillic print. Every page is at ProofreadPage quality level 3 proofread by human contributor TiberiuFr25; p. 14 (containing {{SIC}}) and TOC/front-matter pages are excluded. Deterministic extraction from pinned revisions by n204_ro_wikisource_cyrl.py. Visual contact-sheet QC verified all 16 rendered pages (1280x1755-1785 px) are upright, crisp, single-page letterpress scans.",
+      "sha256": "16ca290f5ec097e0266022a3d02e5c7777f78be3123a43584ec2b314cc24d8a4",
       "url_field": "reference_url"
     },
     "N22": {
@@ -3168,14 +3185,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N201": {
-      "gt_origin": "external-human-verified",
-      "host": "fa.wikisource.org",
-      "publisher": "Persian Wikisource (fa.wikisource.org, ProofreadPage quality level 4) + Wikimedia Commons scan",
-      "review_evidence": "35 pages of the manuscript military code Kitabcheh-ye Qanun-e Nezamiyeh (Tehran, 1282 AH), each at ProofreadPage level 4 with two different human contributors in its history. Pinned revisions, deterministic extraction by n201_fa_wikisource_nezamiyeh.py. All level-4 pages without tables, footnotes, links or illegible/sic marks.",
-      "sha256": "b081e6914ef2db278388f7260b0b14d4397f8dd295e3060f49536d89a7713e47",
       "url_field": "reference_url"
     }
   }

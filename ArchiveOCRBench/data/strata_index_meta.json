@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 332,
+    "strata_total": 333,
     "tier1_strata": 261,
-    "clusters_total": 1173,
-    "pages_total": 9239,
+    "clusters_total": 1174,
+    "pages_total": 9255,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
@@ -54,6 +54,7 @@
       "Old Turkic|Orkh",
       "Ottoman Turkish|Arab",
       "Primitive Irish|Ogam",
+      "Romanian|Cyrl",
       "Samoan|Latn",
       "Sanskrit|Deva",
       "Shipibo-Konibo|Latn",
@@ -76,19 +77,19 @@
       "4_historical_handwriting_cursive": 139,
       "5_pre_modern_paleography": 377,
       "6_underrepresented_languages_scripts": 120,
-      "excluded_atlas_only": 258,
+      "excluded_atlas_only": 259,
       "unmapped_pending_audit": 109
     },
     "by_eligibility_clusters": {
       "eligible": 794,
-      "excluded": 258,
+      "excluded": 259,
       "pending": 121
     },
     "by_convention_flags_status": {
-      "pending_audit": 1173
+      "pending_audit": 1174
     },
     "by_difficulty_rating": {
-      "pending": 1173
+      "pending": 1174
     }
   },
   "strata": {
@@ -2940,6 +2941,15 @@
         "N203:holme-tranbjerg-forhandlingsproto-903f39",
         "N203:holme-tranbjerg-forhandlingsproto-bff442",
         "N203:holme-tranbjerg-forhandlingsproto-ef3a8f"
+      ]
+    },
+    "N204": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 16,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N204:ro-wikisource-regulamentul-organic-1847"
       ]
     },
     "N22": {
@@ -28716,6 +28726,38 @@
         "dan_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "N204:ro-wikisource-regulamentul-organic-1847": {
+      "source_cluster_id": "N204:ro-wikisource-regulamentul-organic-1847",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N204",
+      "gt_tier": "Tier 2",
+      "page_count": 16,
+      "script_family": "Cyrl",
+      "lang_script_family": "romanian_Cyrl",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Romanian|Cyrl"
+      ]
     },
     "N22:bardoli-satyagrahno-itihas": {
       "source_cluster_id": "N22:bardoli-satyagrahno-itihas",
