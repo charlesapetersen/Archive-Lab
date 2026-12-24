@@ -50613,6 +50613,34 @@
    },
    {
     "stratum": "E13",
+    "reader": "Honkoku-OCR (Colab T4)",
+    "setting": "RTMDet-S 1024px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 139p",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.8604321643257211,
+    "word_f1": 0.916962043680312,
+    "chars_read": 19197,
+    "truth_chars": 17877,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8254572934054918,
+     0.8898102393621304
+    ],
+    "word_f1_ci95": [
+     0.8996844361439795,
+     0.9309764126397901
+    ],
+    "median_nes": 0.898989898989899,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8604321643257211,
+    "non_cap_word_f1": 0.916962043680312,
+    "wall_seconds": 302.49,
+    "report": "bench-corpus/ext-mc112r-honkoku-ocr-r200-20261224b.md"
+   },
+   {
+    "stratum": "E13",
     "reader": "LightOnOCR-3 (Sherlock L40S)",
     "setting": "Whole page, greedy (8,192 tok cap)",
     "pages": 40,
@@ -51472,6 +51500,34 @@
      "ok": 40
     },
     "report": "bench-corpus/ext-e18-helium-20261219.md"
+   },
+   {
+    "stratum": "E18",
+    "reader": "Honkoku-OCR (Colab T4)",
+    "setting": "RTMDet-S 1024px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 139p",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.5137897295696299,
+    "word_f1": 0.6937578613623466,
+    "chars_read": 26905,
+    "truth_chars": 15777,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.4993392999997222,
+     0.5277234502359617
+    ],
+    "word_f1_ci95": [
+     0.6829166950322412,
+     0.7049011649572005
+    ],
+    "median_nes": 0.5175983436853002,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.5137897295696299,
+    "non_cap_word_f1": 0.6937578613623466,
+    "wall_seconds": 277.8,
+    "report": "bench-corpus/ext-mc112r-honkoku-ocr-r200-20261224b.md"
    },
    {
     "stratum": "E18",
@@ -55554,6 +55610,34 @@
      "ok": 36
     },
     "report": "bench-corpus/ext-l103-helium-20261223.md"
+   },
+   {
+    "stratum": "L103",
+    "reader": "Honkoku-OCR (Colab T4)",
+    "setting": "RTMDet-S 1024px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 139p",
+    "pages": 36,
+    "with_text": 36,
+    "nes": 0.8143418282998663,
+    "word_f1": 0.8837574350345121,
+    "chars_read": 10932,
+    "truth_chars": 10366,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8036926658822122,
+     0.8238640560981157
+    ],
+    "word_f1_ci95": [
+     0.876178168235456,
+     0.8909478363056533
+    ],
+    "median_nes": 0.8159509202453987,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8143418282998663,
+    "non_cap_word_f1": 0.8837574350345121,
+    "wall_seconds": 158.87,
+    "report": "bench-corpus/ext-mc112r-honkoku-ocr-r200-20261224b.md"
    },
    {
     "stratum": "L103",
@@ -88093,6 +88177,34 @@
    },
    {
     "stratum": "N7",
+    "reader": "Honkoku-OCR (Colab T4)",
+    "setting": "RTMDet-S 1024px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 139p",
+    "pages": 23,
+    "with_text": 23,
+    "nes": 0.773383595770294,
+    "word_f1": 0.8777336819795485,
+    "chars_read": 6275,
+    "truth_chars": 5659,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7330951183312062,
+     0.8087607292822707
+    ],
+    "word_f1_ci95": [
+     0.8573114786863465,
+     0.8961918555212641
+    ],
+    "median_nes": 0.773972602739726,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.773383595770294,
+    "non_cap_word_f1": 0.8777336819795485,
+    "wall_seconds": 86.36,
+    "report": "bench-corpus/ext-mc112r-honkoku-ocr-r200-20261224b.md"
+   },
+   {
+    "stratum": "N7",
     "reader": "LightOnOCR-3-4B (Colab L4)",
     "setting": "Whole page, no prompt, greedy (8,192 tok cap)",
     "pages": 23,
@@ -119211,15 +119323,15 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 32.94,
-      "reader": "PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
+      "nes": 86.04,
+      "reader": "Honkoku-OCR (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 32.94,
-      "answered_pages": 39,
+      "nes_strict": 86.04,
+      "answered_pages": 40,
       "refused_pages": 0,
       "pages_scored": 40,
-      "completion": 0.975,
+      "completion": 1.0,
       "metric": "strict"
      },
      "best_app_local": {
@@ -119288,6 +119400,18 @@
         "metric": "strict"
        },
        {
+        "nes": 86.04,
+        "reader": "Honkoku-OCR (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 86.04,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 17.37,
         "reader": "LightOnOCR-3 (Sherlock L40S)",
         "scope": "stratum",
@@ -119338,8 +119462,8 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 20.12,
-     "verdict": "both_struggle",
+     "cloud_local_gap": -32.98,
+     "verdict": "open_ready",
      "note": "One handwritten chronicle. Each scan shows a full opening. References follow the Minna de Honkoku transcription, with ruby readings omitted.",
      "source_links": [
       {
@@ -121029,6 +121153,18 @@
         "refused_pages": 0,
         "pages_scored": 40,
         "completion": 0.5,
+        "metric": "strict"
+       },
+       {
+        "nes": 51.38,
+        "reader": "Honkoku-OCR (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 51.38,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
         "metric": "strict"
        },
        {
@@ -147675,6 +147811,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 86.76,
+        "answered_pages": 23,
+        "refused_pages": 0,
+        "pages_scored": 23,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 77.34,
+        "reader": "Honkoku-OCR (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 77.34,
         "answered_pages": 23,
         "refused_pages": 0,
         "pages_scored": 23,
@@ -183890,6 +184038,18 @@
       ],
       "local": [
        {
+        "nes": 81.43,
+        "reader": "Honkoku-OCR (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 81.43,
+        "answered_pages": 36,
+        "refused_pages": 0,
+        "pages_scored": 36,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 89.21,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
         "scope": "stratum",
@@ -207127,9 +207287,9 @@
     "extension_pages": 10042,
     "total_pages": 10937,
     "local_ready": 123,
-    "open_ready": 21,
+    "open_ready": 22,
     "cloud_leads": 71,
-    "both_struggle": 139,
+    "both_struggle": 138,
     "awaiting_local": 0,
     "awaiting_cloud": 12
    }
@@ -210221,6 +210381,16 @@
           "date": "2026-12-23",
           "reason": "The Smolensk catalogue pairs some scans with normalized text, the Gothenburg pilot has no verified public diplomatic export, and the screened Russian and Venetian editions did not establish ten full pages with extractable historical Cyrillic.",
           "reopen": "Find a published human-reviewed diplomatic export for ten complete Smolensk or Novgorod manuscript pages keyed to archive image IDs, or ten complete pages from another Muscovite chancery source with equivalent historical Cyrillic text."
+         },
+         {
+          "date": "2026-12-24",
+          "reason": "No open-licensed >=10-page 1480-1695 Muscovite skoropis dataset with page-aligned diplomatic Cyrillic found: Digital Peter (zenodo.4009388) is 1709-1713 (18c, N2); Transkribus Cyrillic handwriting_14th-17th_C is Ruthenian/Lithuanian Metrica; Hugging Face has only OCS, 1757 Bible, or synthetic Serbian Cyrillic; Novgorod Occupation Archive (1611-1617) and Smolensk pilot have no verified public diplomatic export; Kotkov (1968) is text-only; Belyaev (1907/1911) and Kolesnikov/Klein (1913) are paleography manuals without a verified >=10-page diplomatic download pair.",
+          "reopen": "An open-licensed >=10-page 1480-1695 Muscovite chancery skoropis dataset with page-aligned diplomatic historical Cyrillic text (e.g., public Riksarkivet/Gothenburg export for Smolensk or Novgorod Occupation Archive pages, or a verified >=10-page pre-1917 phototype edition with unexpanded original-script readings)."
+         },
+         {
+          "date": "2026-12-24",
+          "reason": "Searched Hugging Face (via hf CLI), Zenodo, GitHub, HTR-United, Riksarkivet/GU pilot publications, Internet Archive, Presidential Library, Russian Wikisource, and Russian/English web for 15c-17c Muscovite skoropis with paired diplomatic text. Digital Peter dates 1709-1713 (18th c.); Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data has 0 bytes (only .gitattributes and README.md); Rabus/QuantiSlav/Zenodo 7755483/cyrillic-trocr cover uncial/semi-uncial Church Slavonic codices; Novgorod Occupation Archive (1611-1617) and Smolensk pilot have scans/catalogues in Sweden without a verified public diplomatic XML/text export; Belyaev (1907/1911) and chtx.ru/opentextnn.ru are paleography textbooks or excerpts rather than a clean ten-page archival source.",
+          "reopen": "Find a public human-reviewed diplomatic export (PAGE-XML/TEI/text) keyed to page scans for ten complete 15c-17c Muscovite chancery/skoropis pages (e.g., from the Smolensk or Novgorod Occupation Archive pilots, RGADA, or a new Zenodo/GitHub/Hugging Face deposit)."
          }
         ],
         "slot_id": "ru-hw-muscovite-skoropis",
@@ -210242,6 +210412,11 @@
           "date": "2026-12-23",
           "reason": "Prozhito catalogues suitable notebooks, but the records screened did not establish ten complete manuscript pages with reviewed text keyed to the scan. The wartime-letter portals and Memorial publications did not establish ten such pairs either.",
           "reopen": "Find ten complete post-1918 Russian notebook or letter sides with original-script, human-reviewed text keyed to scan or folio IDs. For Prozhito, also resolve work-level overlap with both Russian Generic Handwriting models."
+         },
+         {
+          "date": "2026-12-24",
+          "reason": "Second screen checked Gelfand Archive (scans only; Russian text in print books), Presidential Library prlib.ru Khvalovskaya diary (scans only), Judaica Center Kyiv (catalogue of 2,200 WWII letters), Blavatnik Archive (metadata/translations), Transkribus public Russian 20c models (weights only; MultiHTR models include Prozhito/Memorial), ArchXAI HF model (dataset repo still an empty stub), Prozhito GitHub/HF derivatives (text-only NER), modern datasets (school_notebooks_RU, HWR200, HKR, Limerencii, Kaggle SHIFT Lab \u2014 contemporary/prompted, not Soviet-era archival), and the 2025/2026 Imperial-era HTR paper (pre-1918). No >=10-page post-1918 Soviet cursive notebook/letter set with open page-keyed human transcriptions found.",
+          "reopen": "An open, post-1918 Soviet-era Russian cursive diary, notebook, or letter deposit with >=10 complete scanned pages and independently published, human-reviewed, original-script Russian text keyed to scan/folio IDs (with work-level overlap cleared against MultiHTR/Prozhito/Memorial/ArchXAI models)."
          }
         ],
         "slot_id": "ru-hw-20c-soviet-cursive",
@@ -210742,6 +210917,11 @@
           "date": "2026-12-23",
           "reason": "The Leiden Or. 298 scans lack a verified folio-aligned digital edition for this copy. For the Kairouan Book of Vows, the available study documents the hand and date, but ten photographed sides with full transcriptions were not established. See 20261223-W52.bench-expand-depth-early-abbasid-bookhand.md and dead-ends.jsonl.",
           "reopen": "A digitized 800\u20131100 non-scriptural parchment or paper codex in the target hand has at least ten identified folio sides paired with an extractable, human-edited Arabic-script reference for the same copy."
+         },
+         {
+          "date": "2026-12-24",
+          "reason": "Exhaustively checked cached OpenITI MAKHZAN v2026.1.2 TSV (only 1 kufic page: Doc ID 3216, Cod.arab. 1071, date 900); Agapet Zenodo 15473122 holds 13c-17c MSS and sinai-arabic-transcription holds geometry-only PAGE XML; ATHAAR (arXiv:2611.08091) uses Naskh/Nastaliq scientific witnesses with no confirmed 9c-11c Early Abbasid bookhand release; RASM2018/2019 metadata did not surface >=10 verified 800-1100 CE pages in search; Chester Beatty Ar. 3317 is 16c Ibn Tulun, not al-Niffari. See 20261224-W52.bench-expand-acquire-4-ar-hw-early-abbasid-book-try2.md.",
+          "reopen": "An open-licensed 800-1100 CE non-scriptural Arabic parchment or paper codex (or verified witness-dated subset of RASM2018/2019 or OpenITI/MSS) yielding >=10 identified folio sides paired with extractable, human-edited Arabic-script ground truth for the same copy."
          }
         ],
         "slot_id": "ar-hw-early-abbasid-book",
@@ -210839,6 +211019,11 @@
           "date": "2026-12-24",
           "reason": "2026-12-24: OpenITI MAKHZAN v2026.1.2 has only 9 completely transcribed Arabic pages in Persianate hands (Docs 59, 1511, 3196, 3225, 3316, 3332, 4060, 2312); its other taliq/nastaliq pages leave tagged main-text lines untranscribed",
           "reopen": "a new MAKHZAN release or another verified Indo-Persian Arabic manuscript set"
+         },
+         {
+          "date": "2026-12-24",
+          "reason": "2026-12-24 try 2: Checked maximazzik/MAS (ai-forever/MAS, ICDAR 2026, 11,841 expert-transcribed lines from 9 Arabic MSS in Naskh, Taliq, and Nastaliq): HF API/README/docs confirm line-level parquet crops only with no full page images and license:other requiring institution confirmation. Also checked HAAM (Naskh/Maghribi/Kufi only), AraMS-28k (Naskh/Ruqah/Maghrebi/1 lithograph only), HTR-United (no Arabic Nastaliq/Taliq/Bihari sets), UPTI 2.0 (synthetic Urdu Nastaleeq), and Rampur Raza/Khuda Bakhsh/Salar Jung/Zenodo IO Islamic records (catalogues and .odt metadata only).",
+          "reopen": "Full-page open-licensed release of MAS Taliq/Nastaliq manuscripts (e.g. from the Abu Rayhan al-Biruni Institute, Tashkent), a new MAKHZAN release, or another verified >=10-page Indo-Persian/Persianate Arabic scholarly manuscript set with complete page images and diplomatic Arabic transcriptions."
          }
         ],
         "slot_id": "ar-hw-persianate-indian-nastaliq",
@@ -210891,6 +211076,11 @@
           "reopen": "An Arabic court-record or chancery edition with at least 10 facsimile pages beside Arabic-script text (check Khalidi Library and Hebron/Tripoli sharia court hujaj publications in hand), or a released HTR ground truth of 17th-19th century Arabic sijill hands"
          }
         ],
+        "known_source": {
+         "date": "2026-12-24",
+         "url": "https://archive.org/details/wathayiq-uthmania",
+         "evidence": "Dr. Salwa Ali Milad, al-Watha\u02bciq al-\u02bfUthmaniyya: Dirasa Arshifiyya Watha\u02bciqiyya li-Sijillat Mahkamat al-Bab al-\u02bfAli (Dar al-Thaqafa al-\u02bfIlmiyya, Alexandria; 714 pp., 16.1 MB Image Container PDF wathayiq-uthmania.pdf). Contains 600 DPI (2144x3122) 1-bit scans of Ottoman-era Cairo sharia court register plates 24-38 (PDF pp. 690-709) and register title pages 8-22 (PDF pp. 664-688), paired with line-by-line numbered verbatim Arabic transcriptions in Appendix 1 (PDF pp. 384-500) and Ch. 3 (pp. 197-225). Visually confirmed Plate 24 (PDF p. 690) <-> reg. 14 docs 696/697 (pp. 386-388) and Plate 25/a <-> reg. 61 docs 1632/1634 (p. 389). Unchecked: exact count of crisp, cleanly alignable crops (target >=10) and full manual/proofread transcription of printed Appendix 1 pages (do NOT use noisy Archive.org djvu.txt OCR as truth); non-CC scholarly book -> publish_image: false."
+        },
         "slot_id": "ar-hw-ottoman-chancery-sijill",
         "title": "17c\u201319c Ottoman-era Arab provincial court/chancery D\u012bw\u0101n\u012b & Ruq\u02bfa (sijill\u0101t)",
         "modality": "handwriting",
@@ -211693,7 +211883,7 @@
           "gemini_nes": 0.9417,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 5,
+          "local_readers": 6,
           "best_cloud_nes": 0.9522,
           "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
           "best_local_nes": 0.9536,
@@ -211707,7 +211897,7 @@
           "gemini_nes": 0.8984,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.8984,
           "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
           "best_local_nes": 0.8921,
@@ -211736,7 +211926,7 @@
           "gemini_nes": 0.8614,
           "codex_sol_nes": 0.8968,
           "claude_nes": null,
-          "local_readers": 6,
+          "local_readers": 7,
           "best_cloud_nes": 0.8968,
           "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
           "best_local_nes": 0.9115,
@@ -211765,12 +211955,12 @@
           "gemini_nes": 0.3027,
           "codex_sol_nes": 0.5306,
           "claude_nes": null,
-          "local_readers": 5,
+          "local_readers": 6,
           "best_cloud_nes": 0.5306,
           "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
-          "best_local_nes": 0.3294,
-          "best_local_reader": "PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
-          "verdict": "both_struggle"
+          "best_local_nes": 0.8604,
+          "best_local_reader": "Honkoku-OCR (Colab T4)",
+          "verdict": "open_ready"
          }
         ],
         "lead": "",
