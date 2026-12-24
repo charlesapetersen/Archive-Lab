@@ -251,6 +251,7 @@
     "n223_ta_wikisource_fisheries.py": "4a2bc04e315bd51425010595bfdb09a870ec8e85ca4af5cde62ec2f32a8690bb",
     "n224_ta_wikisource_dravida_nadu.py": "adae30ffbf73472b6d8ea707f7e8de053fe9dd6c4203779336a5b7352c73e6b4",
     "n225_nom_dai_nam_quoc_su.py": "8a8e3856947df9a869d2b5ff6165699e2cb46b2661eaa9da9c667c2df1a21f44",
+    "n228_ko_wikisource_yeogeo_yuhae.py": "f99cdc710289a16e18af312507af7759a9a71ebd9965371df8d2d2946bffcb25",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2820,6 +2821,14 @@
       "publisher_work": "https://huggingface.co/datasets/Aerbote88/nom-ocr-data",
       "review_evidence": "30 openings of one brush-written Nôm manuscript (slug ai-nam-quoc-su-dien-ca-moq436rw) from Aerbote88/nom-ocr-data at e1a8556de738a7d3262152429594b036fc854996 (parquet SHA-256 88d74e66a9d54e9fd2bd77e0617d8ca1cceceb313896669993ec82d927007dc6). The dataset card says first-pass OCR candidates were all subsequently corrected by one human annotator; no second reviewer or agreement measure is documented, so Tier 2. Pages with more than 2 characters the annotator flagged uncertain are excluded. Private-use code points (glyphs not yet in Unicode) are kept verbatim and no reader is expected to reproduce them. Extracted deterministically by n225_nom_dai_nam_quoc_su.py; no text authored, checked or corrected by an LLM or against the scans. CHURRO-DS audit: n225-nom-dai-nam-quoc-su-churro-audit.json.",
       "sha256": "1a2b3e9a70ecadfb2a3dce0675a884fb1ca3eac462f5a956f91ba79120622924",
+      "url_field": "reference_url"
+    },
+    "N228": {
+      "gt_origin": "external-human-verified",
+      "host": "ko.wikisource.org",
+      "publisher": "Korean Wikisource (ko.wikisource.org, ProofreadPage level 4) + Kyujanggak Institute scan on Wikimedia Commons",
+      "review_evidence": "Tier 1: all 31 pages are ProofreadPage level 4 at pinned revisions, raised to level 3 and level 4 by two different human contributors (no bots); later bot edits leave the page bodies unchanged. Every level-4 page of the volume was taken. Extracted deterministically by n228_ko_wikisource_yeogeo_yuhae.py from the PDF's unaltered embedded JPEGs. No text authored, checked or corrected by an LLM or against the scans; page images were viewed only to check legibility and alignment.",
+      "sha256": "aea142add289b487349de060069bac1bb40fd0cbf6d467a93160cd0b4ee4e098",
       "url_field": "reference_url"
     },
     "N23": {

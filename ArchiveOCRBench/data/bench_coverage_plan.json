@@ -4390,8 +4390,10 @@
             "format_note": "woodblock book",
             "script": "Kore",
             "period": "1550–1895",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N228"
+            ],
+            "status_hint": "covered",
             "lead": "Kyujanggak / National Library of Korea / Harvard-Yenching",
             "notes": "Pre-modern Korean woodblock typography with archaic Hangul glyphs (arae-a, etc.)."
           },
@@ -9885,6 +9887,12 @@
       "language_id": "vi",
       "language_name": "Vietnamese",
       "slot_id": "vi-hw-nom-kaishu"
+    },
+    "N228": {
+      "tier": "1.b",
+      "language_id": "ko",
+      "language_name": "Korean",
+      "slot_id": "ko-type-woodblock-hangul"
     }
   },
   "updated_date": "2026-12-24",
