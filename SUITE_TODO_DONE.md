@@ -26143,3 +26143,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · Nothing frozen ($0). First try on `vi-hw-nom-cursive`: no handwritten Nôm pages with a human transcription in Nôm characters were found. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-vi-hw-nom-cursive-try1.md).
   <!-- /W52.bench-expand-acquire-1-20261224-vi-hw-nom-cursive-try1 -->
+- 2026-12-24 — **W52.bench-expand-acquire-2 (slice):** froze **N225**, 30 openings of a brush-written Nôm manuscript of *Đại Nam quốc sử diễn ca* (838 lines, 6,671 chars; Tier 2, one annotator) into slot `vi-hw-nom-kaishu`. Not scored; published bench pages are behind until rebuilt. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-2-n225-nom-manuscript.md).
+  <!-- /W52.bench-expand-acquire-2-n225-nom-manuscript -->

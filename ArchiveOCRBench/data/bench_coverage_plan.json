@@ -4121,10 +4121,12 @@
             "format_note": "archival manuscript",
             "script": "Hani",
             "period": "1750–1910",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N225"
+            ],
+            "status_hint": "covered",
             "lead": "Nom Foundation / National Library of Vietnam / Gallica",
-            "notes": "Formal brush-written imperial/literary Chữ Nôm manuscript distinct from woodblock N65."
+            "notes": "Formal brush-written imperial/literary Chữ Nôm manuscript distinct from woodblock N65. N225 is a literary verse-history copy, not an imperial Châu bản record."
           },
           {
             "slot_id": "vi-hw-nom-cursive",
@@ -9865,6 +9867,12 @@
       "language_id": "ta",
       "language_name": "Tamil",
       "slot_id": "ta-type-20c-periodical"
+    },
+    "N225": {
+      "tier": "1.b",
+      "language_id": "vi",
+      "language_name": "Vietnamese",
+      "slot_id": "vi-hw-nom-kaishu"
     }
   },
   "updated_date": "2026-12-24",
