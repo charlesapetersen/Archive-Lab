@@ -3543,7 +3543,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "HMML / vHMML / BnF / British Library",
-            "notes": "Canonical West Syriac cursive bookhand (distinct from Estrangela)."
+            "notes": "Canonical West Syriac cursive bookhand (distinct from Estrangela).",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "No ready non-scriptural West Syriac (Serto) manuscript HTR GT with >=10 pages found across HF, Zenodo, GitHub, HTR-United, and FromThePage: tadad/voobus-syriac-manuscripts (CC-BY 4.0, 75,581 HMML imgs) is explicitly untranscribed (transcription=null); nomikos-project/syriac-manuscript-htr (Alqosh 65) has only 7 East Syriac pages; HTR-School-Vienna/2024--Syriac (ÖNB Cod. Syr. 1, 1554 Serto) is Gospels (Check 1); HTR-School-Vienna/2025-syriac (SMMJ 36) was withdrawn as N126 (NT lectionary); Zenodo 13941501 is automatic transcriptions. Unexplored Route-2 pairing lead: srophe/syriac-corpus has 632 CC-BY 4.0 TEI XMLs (some from single MSS) and Budge 1932 facsimiles Bodleian MS Hunt 52 (Bar Hebraeus Chronography).",
+                "reopen": "A >=10-page non-scriptural West Syriac (Serto) manuscript with human transcription (either HTR GT or a single-witness srophe/syriac-corpus TEI XML paired with an open IIIF/IA facsimile such as Bodleian MS Hunt 52)."
+              }
+            ]
           },
           {
             "slot_id": "syc-hw-east-syriac",
