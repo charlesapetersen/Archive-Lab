@@ -26049,3 +26049,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   pinned inputs under `~/Models/archive-suite/bench-corpus/extension-v1/kept/L148` and Archive Test. $0.
   [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-oceania-pacific-l148-aniwa.md).
   <!-- /W52.bench-expand-strata-oceania-pacific-l148 -->
+- 2026-12-24 · W52.bench-expand-depth (standing; checkpoint, not complete): froze **N201** (35 pages of the 1865 Qajar military-code manuscript *Kitabcheh-ye Qanun-e Nezamiyeh*, Persian Wikisource validated, Tier 1; slot `fa-hw-qajar`) and moved N8, which is mostly print, to `fa-type-litho-qajar`. Not yet scored. Kept: verified N201 mirrors in `~/Models` and `/Volumes/Archive Test`, builder inputs in the bench cache. Note: `execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-fa-qajar-nezamiyeh.md`. · §Archive OCR Bench
+  <!-- /W52.bench-expand-depth-n201 -->

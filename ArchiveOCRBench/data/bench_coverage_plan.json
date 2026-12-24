@@ -2422,21 +2422,21 @@
           "Western Asia",
           "Central & South Asia"
         ],
-        "material_strategy": "We already have a strong Qajar Shikasta Nastaliq manuscript (N8); the biggest Persian gaps are printed/lithographed Qajar-era Persian books and modern Persian Naskh print/newspaper.",
+        "material_strategy": "Qajar print (N8) and a Qajar manuscript (N201) are covered; the remaining gaps are Persian newspapers and later cursive hands.",
         "slots": [
           {
             "slot_id": "fa-hw-qajar",
-            "title": "Qajar Shikasta Nastaliq manuscript",
+            "title": "Qajar Persian nastaliq or shikasta manuscript",
             "modality": "handwriting",
             "format_note": "archival manuscript",
             "script": "Arab",
             "period": "1800–1900",
             "strata": [
-              "N8"
+              "N201"
             ],
             "status_hint": "covered",
             "lead": "",
-            "notes": "Strong (0.934 Helium / 0.873 Sol)."
+            "notes": "N201 is a fair-copy nastaliq manuscript (1865). N8 was listed here by mistake: 36 of its 37 pages are print."
           },
           {
             "slot_id": "fa-type-litho-qajar",
@@ -2445,10 +2445,12 @@
             "format_note": "lithograph / newspaper",
             "script": "Arab",
             "period": "1850–1925",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N8"
+            ],
+            "status_hint": "covered",
             "lead": "Open: Princeton/Harvard Persian Digital Library / OpenITI / Qajar Women's Worlds (verify human GT)",
-            "notes": "Distinct Persian print tradition."
+            "notes": "Distinct Persian print tradition. N8 (letterpress pamphlet and lithographed periodicals, plus one firman page): 0.934 Helium / 0.873 Sol."
           },
           {
             "slot_id": "fa-type-modern-naskh",
@@ -2526,7 +2528,7 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Women's Worlds in Qajar Iran (Harvard) / British Library EAP",
-            "notes": "Everyday bureaucratic and legal cursive distinct from literary Qajar MS (N8)."
+            "notes": "Everyday bureaucratic and legal cursive distinct from literary Qajar MS (N201)."
           },
           {
             "slot_id": "fa-hw-20c-tahriri",
@@ -2541,7 +2543,7 @@
             "notes": "Modern ballpoint/fountain-pen Persian everyday cursive."
           }
         ],
-        "headroom_note": "Qajar Shikasta Nastaliq (N8 0.934) is surprisingly strong; printed Naskh & lithograph are still missing."
+        "headroom_note": "Qajar print (N8 0.934) is surprisingly strong; N201 is not yet scored."
       },
       {
         "id": "tr",
@@ -7590,7 +7592,7 @@
       "tier": "1.a",
       "language_id": "fa",
       "language_name": "Persian",
-      "slot_id": "fa-hw-qajar"
+      "slot_id": "fa-type-litho-qajar"
     },
     "N80": {
       "tier": "1.a",
@@ -9202,6 +9204,14 @@
       "script": "Latn",
       "region": "Oceania",
       "country": "Vanuatu"
+    },
+    "N201": {
+      "tier": "1.a",
+      "language_id": "fa",
+      "language_name": "Persian",
+      "slot_id": "fa-hw-qajar",
+      "subgroup": "core",
+      "modality": "handwriting"
     }
   },
   "updated_date": "2026-12-24",
