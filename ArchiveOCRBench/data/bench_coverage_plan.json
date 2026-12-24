@@ -1923,7 +1923,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Ktiv (NLI) / Tikkoun Sofrim / MiDaS / Zenodo Hebrew HTR",
-            "notes": "Canonical Rabbinic semi-cursive bookhand distinct from square codices and Genizah fragments."
+            "notes": "Canonical Rabbinic semi-cursive bookhand distinct from square codices and Genizah fragments.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "BiblIA rabbinic pages are 11th-century Italian; Sofer Mahir manuscripts are all canonical Tannaitic texts (fail the Check 1 hygiene rule); other releases are code or machine output.",
+                "reopen": "A human transcription of a non-canonical Ashkenazi or Sephardi semi-cursive manuscript (letters, court or community records, responsa autographs, accounts) with page images."
+              }
+            ]
           },
           {
             "slot_id": "he-hw-italian-renaissance",
