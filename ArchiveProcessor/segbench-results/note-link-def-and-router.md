@@ -103,6 +103,11 @@ memory peak covers the replay process that inferred the remaining 1,400 tiles.
 The completed comparisons account for 68 of 105 reference links. Both VLM arms landed 15 of those
 68, so the full-panel exact score cannot exceed 52 of 105 (49.5%). Three books remain.
 
+On one-column endnote book 2, both Vision arms landed the same 28 of 35 sampled links, with no
+wrong or duplicate clicks. Each emitted 498 links across the 428-page book. The fixed matcher found
+the audited Notes opener at prepared page index 363 and mapped 654 definitions. The two VLM
+comparisons for this book are still running.
+
 ## What changed in the matcher
 
 | Failure on the sealed panel | Fix |
