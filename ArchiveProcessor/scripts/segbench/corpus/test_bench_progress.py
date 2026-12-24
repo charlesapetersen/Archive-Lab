@@ -195,6 +195,47 @@ class BenchProgressUnitTests(unittest.TestCase):
             plan_path.write_text(json.dumps(data), encoding="utf-8")
             self.assertIn("la-2", " ".join(bp.audit_plan(plan_path, bench)["errors"]))
 
+    def test_handed_off_gap_is_held_until_the_lead_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            plan_path, bench = self._make_fixture(tmp)
+            leads = tmp / "leads"
+            leads.mkdir()
+            data = json.loads(plan_path.read_text(encoding="utf-8"))
+            slot = data["tier1"]["languages"][1]["slots"][1]
+            slot["handed_off"] = ["ur-album", "ur-second"]
+            data["tier2"]["top_40_languages"][2]["handed_off"] = ["l3-book"]
+            plan_path.write_text(json.dumps(data), encoding="utf-8")
+
+            def lead(name: str, **doc: object) -> None:
+                (leads / f"{name}.json").write_text(json.dumps({"id": name, **doc}), encoding="utf-8")
+
+            def state() -> dict:
+                return bp.build_state(plan_path, bench, leads)
+
+            lead("ur-album", status="pending")
+            lead("ur-second", status="dropped")
+            lead("l3-book", status="requested")
+            urdu = state()["tier1"]["languages"][1]
+            self.assertEqual((urdu["slots"][1]["status"], urdu["complete"], urdu["covered_slots"]), ("open", False, 1))
+            # Both the Tier 1 slot and the third Tier 2 language are held, so the fourth is next.
+            self.assertEqual(bp.pick_next(state(), "tier1")["language_id"], "l4")
+            self.assertIn("temporarily filled: click-through lead ur-album is pending", bp.format_language(state(), "ur"))
+            self.assertTrue(bp.audit_plan(plan_path, bench, leads)["ok"])
+
+            for held in ({"status": "requested"}, {"status": "downloaded"}, {"status": "downloaded", "triage": {"bucket": "ready"}}):
+                lead("ur-album", **held)
+                self.assertNotEqual(bp.pick_next(state(), "tier1").get("slot_id"), "ur-2", held)
+            for over in ({"status": "dropped"}, {"status": "rejected"}, {"status": "frozen"},
+                         {"status": "downloaded", "triage": {"bucket": "needs_pair"}}):
+                lead("ur-album", **over)
+                self.assertEqual(bp.pick_next(state(), "tier1")["slot_id"], "ur-2", over)
+
+            # A missing lead must not hold a gap silently.
+            (leads / "ur-album.json").unlink()
+            self.assertEqual(bp.pick_next(state(), "tier1")["slot_id"], "ur-2")
+            self.assertIn("ur-album", " ".join(bp.audit_plan(plan_path, bench, leads)["errors"]))
+
     def test_next_cloud_eow_prioritizes_weak_gemini_and_skips_scored(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             plan_path, bench = self._make_fixture(pathlib.Path(td))
@@ -482,7 +523,7 @@ class BenchProgressUnitTests(unittest.TestCase):
             self.assertEqual(late(day(2027, 1, 22)), {"no-record", "undated"})
             self.assertEqual(late(day(2027, 2, 5)), {"no-record", "undated", "dated"})
             text = bp.format_requested_leads(bp.load_requested_leads(root, today=day(2027, 1, 1)))
-            self.assertIn("(3; do not look", text)
+            self.assertIn("(3; do not hunt", text)
             self.assertIn("#2, #3; no delivery date)", text)
             self.assertNotIn("open", text)
 

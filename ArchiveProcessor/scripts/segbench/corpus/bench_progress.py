@@ -21,6 +21,9 @@ A Tier 1 slot may carry `set_aside: {date, reason, reopen}` once screened withou
 source: --next passes over it, and it still counts as an open gap.
 An open slot may carry `known_source: {date, url, evidence}`: --next offers such slots before the
 other slots of the same subtier. It never moves a 1.b slot ahead of a 1.a slot.
+A slot or Tier 2 language may carry `handed_off: ["<click-through lead id>", ...]` when a likely source
+needs a person. It is held, so --next passes over it, until none of those leads is still in hand
+(see lead_in_hand). It is never counted as covered while held.
 """
 
 from __future__ import annotations
@@ -155,7 +158,37 @@ def local_reader_count(st_scores: dict[str, dict[str, Any]]) -> int:
     return sum(1 for k in st_scores if k not in cloud)
 
 
-def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path = DEFAULT_BENCH_DIR) -> dict[str, Any]:
+def load_lead(clickthroughs_dir: pathlib.Path, lead_id: str) -> dict[str, Any] | None:
+    try:
+        doc = json.loads((clickthroughs_dir / f"{lead_id}.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return doc if isinstance(doc, dict) else None
+
+
+def lead_in_hand(lead: dict[str, Any] | None) -> str | None:
+    """The lead's status while a person still has it, or its download is ready to freeze; otherwise None."""
+    status = str((lead or {}).get("status") or "").strip().lower()
+    if status in ("pending", "requested"):
+        return status
+    triage = (lead or {}).get("triage")
+    bucket = str((triage if isinstance(triage, dict) else {}).get("bucket") or "").strip().lower()
+    if status == "downloaded" and bucket not in ("drop", "needs_pair", "already_frozen"):
+        return status
+    return None
+
+
+def current_hold(entry: dict[str, Any], clickthroughs_dir: pathlib.Path) -> dict[str, str]:
+    """Lead id -> status for each handed-off lead still in hand; empty means the gap is selectable."""
+    found = {lead_id: lead_in_hand(load_lead(clickthroughs_dir, lead_id)) for lead_id in entry.get("handed_off") or []}
+    return {lead_id: status for lead_id, status in found.items() if status}
+
+
+def build_state(
+    plan_path: pathlib.Path = DEFAULT_PLAN,
+    bench_dir: pathlib.Path = DEFAULT_BENCH_DIR,
+    clickthroughs_dir: pathlib.Path = DEFAULT_CLICKTHROUGHS_DIR,
+) -> dict[str, Any]:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     live_strata = load_manifests(bench_dir)
     scores = load_scores(bench_dir)
@@ -199,7 +232,9 @@ def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path 
             saturated = bool(best_g_values) and max(best_g_values) >= sat_thr
             hard_flag = bool(best_g_values) and min(best_g_values) < hard_thr
             set_aside = sl.get("set_aside") if status == "open" else None
+            held = current_hold(sl, clickthroughs_dir) if status == "open" else {}
             slots_out.append({
+                **({"held": held} if held else {}),
                 **({"set_aside": set_aside} if set_aside else {}),
                 **({"known_source": sl["known_source"]} if status == "open" and sl.get("known_source") else {}),
                 "slot_id": sl["slot_id"],
@@ -243,8 +278,10 @@ def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path 
         t1_ref = entry.get("tier1_ref")
         live_st = [s for s in entry.get("strata", []) if s in live_strata]
         covered = bool(live_st) or (t1_ref in t1_lang_map and t1_lang_map[t1_ref]["covered_slots"] > 0)
+        held = {} if covered else current_hold(entry, clickthroughs_dir)
         top40_out.append({
             **entry,
+            **({"held": held} if held else {}),
             "live_strata": live_st,
             "covered": covered,
             "covered_via": "tier1" if t1_ref else ("tier2" if live_st else None),
@@ -252,8 +289,10 @@ def build_state(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path 
     un_out = []
     for entry in plan["tier2"]["un_national_languages"]:
         live_st = [s for s in entry.get("strata", []) if s in live_strata]
+        held = {} if live_st else current_hold(entry, clickthroughs_dir)
         un_out.append({
             **entry,
+            **({"held": held} if held else {}),
             "live_strata": live_st,
             "covered": bool(live_st),
         })
@@ -327,7 +366,7 @@ def pick_next(state: dict[str, Any], requested_tier: str) -> dict[str, Any]:
                 for lang in state["tier1"]["languages"]
                 if lang["tier"] == subtier
                 for sl in lang["slots"]
-                if sl["status"] == "open" and not sl.get("set_aside")
+                if sl["status"] == "open" and not sl.get("set_aside") and not sl.get("held")
             ]
             if not selectable:
                 continue
@@ -354,7 +393,7 @@ def pick_next(state: dict[str, Any], requested_tier: str) -> dict[str, Any]:
 
     if requested_tier == "tier2":
         for entry in state["tier2"]["top_40_languages"]:
-            if not entry["covered"]:
+            if not entry["covered"] and not entry.get("held"):
                 return {
                     "requested_tier": requested_tier,
                     "selected_tier": "2",
@@ -367,7 +406,7 @@ def pick_next(state: dict[str, Any], requested_tier: str) -> dict[str, Any]:
                     "region": entry["region"],
                     "lead": entry.get("lead", ""),
                 }
-        un_open = [u for u in state["tier2"]["un_national_languages"] if not u["covered"]]
+        un_open = [u for u in state["tier2"]["un_national_languages"] if not u["covered"] and not u.get("held")]
         un_open.sort(key=lambda u: (0 if u.get("priority") else 1, u["id"]))
         if un_open:
             u = un_open[0]
@@ -445,7 +484,11 @@ def next_cloud_eow(state: dict[str, Any], provider: str, limit: int = 20) -> lis
     return candidates[:limit]
 
 
-def audit_plan(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path = DEFAULT_BENCH_DIR) -> dict[str, Any]:
+def audit_plan(
+    plan_path: pathlib.Path = DEFAULT_PLAN,
+    bench_dir: pathlib.Path = DEFAULT_BENCH_DIR,
+    clickthroughs_dir: pathlib.Path = DEFAULT_CLICKTHROUGHS_DIR,
+) -> dict[str, Any]:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     live = load_manifests(bench_dir)
     assignments = plan.get("stratum_assignments", {})
@@ -463,6 +506,19 @@ def audit_plan(plan_path: pathlib.Path = DEFAULT_PLAN, bench_dir: pathlib.Path =
     reappeared = sorted(withdrawn & set(live))
     if reappeared:
         errors.append(f"Withdrawn strata reappeared in live manifests: {reappeared}")
+
+    holders = [(sl["slot_id"], sl) for lang in plan["tier1"]["languages"] for sl in lang["slots"]]
+    holders += [(f"tier2:{e['id']}", e) for key in ("top_40_languages", "un_national_languages") for e in plan["tier2"][key]]
+    for name, entry in holders:
+        if "handed_off" not in entry:
+            continue
+        ids = entry["handed_off"]
+        if not (isinstance(ids, list) and ids and all(isinstance(i, str) for i in ids)):
+            errors.append(f"{name} handed_off needs a list of click-through lead ids")
+            continue
+        for lead_id in ids:
+            if load_lead(clickthroughs_dir, lead_id) is None:
+                errors.append(f"{name} handed_off names a missing or unreadable click-through lead: {lead_id}")
 
     seen_ids: set[str] = set()
     for lang in plan["tier1"]["languages"]:
@@ -552,6 +608,8 @@ def format_language(state: dict[str, Any], query: str) -> str:
         if known:
             lines.append(f"                known source {known.get('date')}: {known.get('url')}")
             lines.append(f"                evidence: {known.get('evidence')}")
+        for lead_id, lead_status in (sl.get("held") or {}).items():
+            lines.append(f"                temporarily filled: click-through lead {lead_id} is {lead_status}")
         note = sl.get("set_aside")
         if note:
             lines.append(f"                set aside {note.get('date')}: {note.get('reason')}")
@@ -879,7 +937,7 @@ def load_requested_leads(
 def format_requested_leads(leads: list[dict[str, Any]]) -> str:
     if not leads:
         return ""
-    lines = [f"Already Requested From A Library ({len(leads)}; do not look for these works or another source for the same material):"]
+    lines = [f"Already Requested From A Library ({len(leads)}; do not hunt for these works; a ready source met in an archive-wide batch is still welcome):"]
     for item in leads:
         when = f"expected {item['expected']}" if item["expected"] else "no delivery date"
         late = "; OVERDUE, ask the owner to check it" if item["overdue"] else ""
@@ -909,7 +967,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.audit:
-        res = audit_plan(args.plan, args.bench_dir)
+        res = audit_plan(args.plan, args.bench_dir, args.clickthroughs_dir)
         if args.json:
             print(json.dumps(res, indent=2))
         else:
@@ -920,7 +978,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  WARN: {w}")
         return 0 if res["ok"] else 1
 
-    state = build_state(args.plan, args.bench_dir)
+    state = build_state(args.plan, args.bench_dir, args.clickthroughs_dir)
 
     if args.next_tier:
         nxt = pick_next(state, args.next_tier)
@@ -944,6 +1002,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(format_requested_leads(requested))
                 print()
             print(json.dumps(nxt, indent=2, ensure_ascii=False))
+            print("\nTo search one archive for many gaps at once: source_harvest.py --portals, then --batch <archive> --take")
             if hints is not None:
                 print()
                 print(format_ai_index_hints(hints))
