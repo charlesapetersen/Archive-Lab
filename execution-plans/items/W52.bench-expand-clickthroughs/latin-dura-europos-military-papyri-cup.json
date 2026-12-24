@@ -14,13 +14,13 @@
     "ill_page_range": null,
     "provider": "Cambridge Core via Stanford Libraries"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "interactive-clickthrough-2026-12-24",
   "added_date": "2026-12-24",
-  "notes": "Downloaded 2026-12-24 via Stanford proxy: 11 chapter PDFs including 11_papyri.pdf (242 MB, 466 pp., 268 photographic plates + born-digital Latin transcriptions of P.Dura 55-145) and 09_whos_who / 10_scripts_and_scribes.",
+  "notes": "Downloaded 2026-12-24 via Stanford proxy: 11 chapter PDFs including 11_papyri.pdf (242 MB, 466 pp., 268 photographic plates + born-digital Latin transcriptions of P.Dura 55-145) and 09_whos_who / 10_scripts_and_scribes. [2026-12-24 W52.bench-expand-acquire-4: dropped as unusable images + wrong slot / already covered. Inspection via pdfimages -list shows 1,122 images in 09_whos_who and 218/268 images in 11_papyri.pdf are tiny 10x16 px glyph icons. Only 50 non-tiny images (>=50 px) exist in 11_papyri.pdf (across 31 pp.), all 150 ppi CMYK JPEG fragments/crops (max 568x277 / 473x678 px, most 143-444 px wide), and 10_scripts_and_scribes holds 68 small 150 ppi paleographical cutouts (max 567x357 px). Text edition transcriptions are heavily fragmented with Leiden dots/brackets. Moreover, P.Dura 55-145 (200-260 CE Roman military cursive papyri) belong to already-covered la-hw-roman-papyri (N90, 34 full-res 1,484-7,297 px Berlpap+DDbDP witnesses), not open slot la-hw-uncial-late-ant (400-800 CE parchment codex).]",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-24",
-    "summary": "Scans/plates and target-script text present: 11 files (317.5 MB), 676 PDF pp. (262 pp. w/ 1478 imgs), 0 img files, 1,012,823 text chars [Latin 100% (792,390), Greek 0% (3,830)]."
+    "summary": "Unusable low-res fragments & wrong slot: 11_papyri.pdf has only 50 non-tiny images (all 150 ppi CMYK JPEG crops, max 568x678 px; 218/268 and 1,122/1,122 in 09_whos_who are 10x16 px icons); P.Dura 55-145 are 200-260 CE military cursive (la-hw-roman-papyri already covered by N90), not 400-800 CE uncial codex."
   }
 }
