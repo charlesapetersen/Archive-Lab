@@ -26174,3 +26174,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-3-20261224-n229-ko-eongan -->
 - 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · §bench · `ko-hw-joseon-hanja` is now held for its click-through lead. No freeze for `ka-type-mkhedruli`; one try recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-ka-type-mkhedruli.md).
   <!-- /W52.bench-expand-acquire-1-20261224-ka-type-mkhedruli -->
+- 2026-12-24 · W52.bench-expand-acquire-4 (standing slice) · §bench · No freeze for `ka-hw-mkhedruli-early` (Georgian Mkhedruli manuscripts): transcriptions found without usable scans; one try recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-4-ka-hw-mkhedruli-early.md).
+  <!-- /W52.bench-expand-acquire-4-20261224-ka-hw-mkhedruli-early -->
