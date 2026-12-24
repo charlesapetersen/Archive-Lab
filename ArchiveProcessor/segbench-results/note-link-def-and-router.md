@@ -200,6 +200,25 @@ The reader is not deterministic: a second run of the same 44 crops gave 47/54 ra
 `fresh-2up-1` (the cached replies are the second run). These are diagnostic books, so the gain is an
 upper bound until the fresh-book check.
 
+## On-device definition reader diagnostic
+
+The standalone `1B-3` 8-bit MLX reader processed the 44 historical footnote crops in 296.5 seconds,
+including model load. All crops matched the archived exclusion fingerprints. The frozen references
+contain 92 definitions inside the crop bounds and three entirely above them. This diagnostic uses
+footnote crops from a worn book and an unsplit facing-page book. The release panel uses one-column
+endnotes on prepared single pages.
+
+| Diagnostic score | Correct / in-frame definitions | Precision | Wrong labels on matched boxes | Unmatched predictions |
+|---|---:|---:|---:|---:|
+| Option A geometry | 19/92 (20.7%) | 19/35 (54.3%) | 9 | 7 |
+| Geometry at IoU ≥ 0.5 | 3/92 (3.3%) | 3/35 (8.6%) | 0 | 32 |
+
+Option A accepts a two-dimensional intersection-over-union of at least 0.3, or a vertical
+intersection-over-union of at least 0.5 with positive horizontal overlap. Three replies were
+invalid, including two that reached the 512-token generation cap. The 90% diagnostic recall
+benchmark was missed.
+The candidate's untouched book-level link accuracy remains unmeasured.
+
 ## Measurement card
 
 **Truth.** Diagnostic: the sealed panel's frozen reference (dual-model pixel consensus, checksums checked on
