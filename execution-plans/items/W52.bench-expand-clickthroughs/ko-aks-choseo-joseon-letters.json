@@ -7,13 +7,18 @@
   "access": "web-ui",
   "blocker": "Full-size page images load only inside the script viewer on archive.aks.ac.kr (vlink.do reading imgnode.do). The fetch queue gets 404 from imgnode.do and 250px thumbnails from thumbimg.do.",
   "what_to_download": "In a browser, open a letter in the viewer and save the full-size image for at least 10 different pages (20 to 40 preferred), keeping each document number. Save under ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/ko-aks-choseo-joseon-letters/. The text does not need saving by hand.",
-  "notes": "Text: https://kostma.aks.ac.kr/segment/docSegmentList.aspx?docId=C_####&all=Y returns XML with each character's Unicode, box, script style and reading-order number, so extraction can be deterministic (checked on C_1739, a 1570 letter by Yi Hwang). No named editor found, so the tier is unsettled. Viewer notice: image use needs the holder's consent (031-730-8873, jsg@aks.ac.kr); record this in the licence field. archive.aks.ac.kr asks for a 5 s crawl delay. Do not use jsg.aks.ac.kr, whose robots.txt bars ClaudeBot.",
+  "notes": "Text: https://kostma.aks.ac.kr/segment/docSegmentList.aspx?docId=C_####&all=Y returns XML with each character's Unicode, box, script style and reading-order number, so extraction can be deterministic (checked on C_1739, a 1570 letter by Yi Hwang). No named editor found, so the tier is unsettled. Viewer notice: image use needs the holder's consent (031-730-8873, jsg@aks.ac.kr); record this in the licence field. archive.aks.ac.kr asks for a 5 s crawl delay. Do not use jsg.aks.ac.kr, whose robots.txt bars ClaudeBot. Click-through session 2026-12-24: stitched 19 full-resolution (~4000x2900 px) DeepZoom Joseon letter images (1570-1890, 19 writers, C_1739..C_1740; C_0294 DZI XML returned 404) via debug Chrome (5 s delay) together with their kostma.aks.ac.kr docSegmentList.aspx character-level XMLs into ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/ko-aks-choseo-joseon-letters/ (manifest.json included).",
   "pre_vet": {
     "plates_10_or_more": true,
     "original_script_transcription": true,
     "clean_text_layer": true
   },
-  "status": "pending",
+  "status": "downloaded",
   "added_by": "W52.bench-expand-acquire-5",
-  "added_date": "2026-12-24"
+  "added_date": "2026-12-24",
+  "triage": {
+    "bucket": "ready",
+    "checked_date": "2026-12-24",
+    "summary": "19 full-resolution (~4000x2900 px) stitched DZI Joseon Hanja cursive letter JPEGs + 20 docSegmentList.aspx character XMLs staged (distinct from N229 ko-aks-eongan Hangul letters; triage_clickthroughs.py token-matched AKS)."
+  }
 }

@@ -115,7 +115,13 @@ The 10-page floor (owner, 2026-12-23) reopened candidates previously screened at
 
 ## Click-Through Session (2026-12-24)
 
-- **Downloaded:** Dunhuang *Guanxin lun* (`ancient-dunhuang-chan-texts`, images and TEI) and the Community Rule scroll (`ancient-qumran-1qs-columns`, images only; private research use, no republication).
+- **Downloaded (pass 1):** Dunhuang *Guanxin lun* (`ancient-dunhuang-chan-texts`, images and TEI) and the Community Rule scroll (`ancient-qumran-1qs-columns`, images only; private research use, no republication).
+- **Downloaded (pass 2, debug Chrome):**
+  - Armenian BnF Fonds Dulaurier (`hy-dulaurier-gallica-microfilm`): all 30 recommended Gallica IIIF microfilm scans + 42 PageXML files staged.
+  - Hungarian dHUpla correspondence (`hu-dhupla-kiss-moricz-correspondence`): 36 high-resolution facsimile JPEGs + 15 full HTML/TEI transcriptions across 15 correspondents from `kiss-jozsef-levelezes`.
+  - isiXhosa *Isigidimi sama-Xosa* (`africa-isixit-isigidimi-sama-xosa`): 40 high-resolution IIIF scans across 5 complete 8-page issues (1874-02-03, 1874-08-01, 1876-01-01, 1876-05-01, 1877-02-01) from NLSA CONTENTdm (`ibali.uct.ac.za` transiently refused connections; ingest worker can pull open `.docx` transcripts from Ibali item set 14536).
+  - Korean AKS Choseo (`ko-aks-choseo-joseon-letters`): 19 full-resolution (~4000×2900 px) stitched DeepZoom Joseon Hanja cursive letters (1570–1890, 19 writers) + matching `docSegmentList.aspx` character-level XMLs.
+- **Checked, not downloadable online:** Czech Janáček correspondence (`cs-janacek-correspondence-musicologica`: site states digital images are viewable only in the MZM Brno reading room or by emailing `hudebni@mzm.cz`); Shakespeare's World IVT (`en-shakespeares-world-ivt`: Harvard Dataverse still offline for winter break).
 - **Blocked in the browser too:** the Wu Xinrong diary (`zh-tdk-wu-xinrong-diary`, site firewall). Do not retry.
 - **Needs an account from the owner:** the Miami-Illinois archive (`americas-miami-illinois-ilda`).
 - **Print at Stanford, nothing requested yet:** the two Ethiopian letter volumes (`africa-amharic-rulers-letters`) and the Tian contracts (`zh-tian-contract-documents`).
