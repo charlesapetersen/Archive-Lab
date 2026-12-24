@@ -1,0 +1,19 @@
+{
+  "id": "ancient-qumran-1qs-columns",
+  "stratum": "Pre-0 BCE Hebrew literary book hand on parchment (unassigned)",
+  "language_script": "Hebrew (Hebrew square script)",
+  "title": "Community Rule (1QS), column photographs, Digital Dead Sea Scrolls, Israel Museum",
+  "url": "http://dss.collections.imj.org.il/community",
+  "access": "web-ui",
+  "blocker": "Automated sessions could not reach the image viewer: the https host failed the TLS handshake from the fetch queue and plain http is refused by the queue. Wikimedia Commons has no column set. Internet Archive copies of the 1950-51 facsimile edition that a title search returned are lending-restricted.",
+  "what_to_download": "Open the Community Rule viewer in a browser and save one photograph of each of the 11 columns, as large as the viewer allows, named col01 to col11, under ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/ancient-qumran-1qs-columns/. The text is fetched separately from ETCBC/dss.",
+  "status": "pending",
+  "pre_vet": {
+    "ten_plates": null,
+    "original_script_text": null,
+    "clean_text_layer": null
+  },
+  "added_by": "W52.bench-expand-strata-ancient",
+  "added_date": "2026-12-24",
+  "notes": "Reference candidate: https://github.com/ETCBC/dss (CC BY-NC 4.0; built from Martin Abegg's data files; biblical and non-biblical scrolls). Check first: (1) 1QS is well known and widely reproduced, so the source-exposure gate may reject it; (2) whether columns of one scroll may count as separate pages; (3) the dataset's text is Hebrew-script Unicode per column and line, with editorial damage flags that need a deterministic rule."
+}
