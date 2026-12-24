@@ -353,6 +353,7 @@
     "openiti_ottoman_nesih.py": "8419f4306d3ae511a53449c929abe50b611fcb43af676b2ec0e1a8dbfdefaf8f",
     "openiti_persian_nafahat.py": "bd9cf86d8708849d4e5716f6042e751ffcae12b2962b8dbd5c699b3dc03cced5",
     "openiti_urdu_kitabat.py": "d9012bd63a9c9149e8756ba3fcecc4b5efdfa987d9ef8a2500db0c25734ddc6b",
+    "osmanlica_rika.py": "c17297054cabc4d798df225a9344e614e626f1b628b94c5fbc51078babea9d9d",
     "pam_wikisource_cookbook.py": "2033552d1928de491b721bd95ebef7e48f0cd4b3ed345c5d3de7aae40e3a3d56",
     "printed_panel.py": "f8076b16c9dc76121ade2369f441b32c11b9120fc807486b99c6a64c6213d838",
     "prompt_contract.py": "38d841ea7d4a09d421e4604dc578ab387e541dd86bec98d1a91d1ed1449f4c9f",
@@ -3022,6 +3023,14 @@
       "publisher_work": "https://ghani.macmillan.yale.edu/transcribed-documents/giiia",
       "review_evidence": "All 15 upright one-page Qajar administrative letters (Amir Kabir to Naser al-Din Shah, Series III-A, Box 1, Folder 12, G III A 1-9, 14-16, 18-20) pair immutable Yale manuscript PDF scans with separately published scholarly Persian transcriptions collated against the originals. Two upside-down scans (giiia-012, giiia-013) were excluded after visual inspection of all 17 fetched pages. Deterministic extraction takes only the letter body between the standalone 'G III A <N>' marker and any 'پانوشت:' footnote, excluding English headers, 'درآمد:' editorial summaries, and footnotes. Marginal diagonal continuation lines are part of the authentic Qajar letter layout and included verbatim. Word-paste U+200B zero-width spaces stripped; Persian U+200C ZWNJ preserved. Note: giiia-019 carries a minor repeated word 'همایون همایون.' in the published HTML; left verbatim per no-silent-edit rule. Images carry a translucent 'The Ghani Collection at Yale' watermark; publish_image=false.",
       "sha256": "9374b3c81b06bf8fa5ce1d32a6585ea246272bdab9d30352363112b45d406648",
+      "url_field": "reference_url"
+    },
+    "N248": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "osmanlica.com",
+      "publisher": "Osmanlica.com (Ottoman-Turkish Handwritten Rik'a Benchmark, created 2021-04-07; cited as 2026)",
+      "review_evidence": "13 highest-resolution archival Ottoman Turkish Rik'a documents (314 lines, 32,139 chars; avg line height 116-214 px, max width 1615-5068 px) from Osmanlica.com RiqaTestset.zip (SHA-256 7368010513b50c46459b0c3ef4afd826e4d75ab78c967808ef3a60abb3d39305), skipping a95f0e28 (overlapping header stamps). Native-resolution line crops stacked vertically right-aligned (RTL) on white canvas (40 px pad, 24 px gap) without resampling. Ground truth is strictly the publisher's original Arabic-script Ottoman layer (riqa/ottoman/*.gt.txt), NFC-normalized, 0 missing/empty/Latin lines. Visual spot-check on 12_246500c0.png confirms genuine 19th-century Ottoman bureaucratic Rik'a matching all 12 lines from 'ازمید متصرفنه' to 'اشعارینه همت ایلمەلری سیاقنده شقه'. Tier 2 pending independent second-human verification. Research/academic benchmark terms (no CC redistribution licence; publish_image: false).",
+      "sha256": "d480a2a4d72bbe6e5ebc2df73e013e317e1cd63ae0b6f502b390504fda1df8af",
       "url_field": "reference_url"
     },
     "N25": {
