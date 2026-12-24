@@ -1,0 +1,21 @@
+{
+  "id": "hu-dhupla-kiss-moricz-correspondence",
+  "stratum": "hu-hw-19c-20c-cursive",
+  "language_script": "Hungarian (Latin)",
+  "title": "dHUpla Hungarian Correspondence & Diaries (Kiss József levelezése, Móricz Zsigmond levelezése 1892–1913 & Tükör 1914–1917, Petőfi Sándor levelezése — OSZK DBK & PIM)",
+  "url": "https://dhupla.hu/collection/kiss-jozsef-levelezes",
+  "access": "browser-clickthrough",
+  "blocker": "Direct curl/wget are denied for this worker, and the background fetch-job helper failed on Python 3.12+ with TypeError: HTTPSConnection.__init__() got an unexpected keyword argument 'key_file' when trying to fetch dhupla.hu.",
+  "what_to_download": "Open https://dhupla.hu/collection/kiss-jozsef-levelezes (and optionally https://dhupla.hu/collection/moricz-zsigmond-levelezes), verify per-item license terms, and download 20–40 distinct handwritten Hungarian letter/postcard pages across multiple correspondents (e.g. 1890s–1920s) paired with their human diplomatic transcriptions (TEI XML or line-aligned text) to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/hu-dhupla-kiss-moricz-correspondence/. Note: avoid using the same pages if a public HTR model trained on OSZK/PIM was exposed to them — check split/exposure and CHURRO-DS overlap before freezing.",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "xml_html",
+    "ill_page_range": null,
+    "provider": "MNMKK National Széchényi Library Digital Humanities Centre (OSZK DBK) & Petőfi Literary Museum (PIM)"
+  },
+  "status": "pending",
+  "added_by": "W52.bench-expand-acquire-5",
+  "added_date": "2026-12-24",
+  "notes": "Three major 19c–20c Hungarian handwriting critical editions on dhupla.hu (TEI XML + manuscript facsimiles, human-transcribed, not synthetic or machine OCR): (1) Kiss József levelezése (https://dhupla.hu/collection/kiss-jozsef-levelezes): ~856 published letters out of ~1,400 from PIM & OSZK across ~450 correspondents (Babits, Ady, Kosztolányi, Móricz, Ignotus, etc.), with segmented manuscript facsimiles linked to human transcriptions. (2) Móricz Zsigmond levelezése 1892–1913 (https://dhupla.hu/collection/moricz-zsigmond-levelezes): 1,541 published manuscripts (letters, postcards, drafts, verse letters) with editorial metadata and facsimiles. (3) Móricz Zsigmond: Tükör (1914–1917): WWI handwritten diaries on dhupla.hu. (4) Petőfi Sándor levelezése: 19th c. correspondence pairing OSZK Copia manuscript facsimiles with Akadémiai Kiadó 1964 diplomatic transcriptions. Unchecked: exact downloadable image resolution, whether raw TEI XML is exposed directly without login, per-item license terms (dhupla.hu displays Creative Commons indicators on visualizations; verify manuscript/transcription reuse rights), and overlap with OSZK/PIM public Transkribus models."
+}

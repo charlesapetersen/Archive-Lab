@@ -5007,9 +5007,17 @@
             "script": "Latn",
             "period": "1840–1965",
             "strata": [],
+            "handed_off": [
+              "hu-dhupla-kiss-moricz-correspondence"
+            ],
             "status_hint": "open",
             "lead": "OSZK / Hungaricana / Zenodo",
             "notes": "Modern Hungarian cursive handwriting.",
+            "known_source": {
+              "date": "2026-12-24",
+              "url": "https://dhupla.hu/collection/kiss-jozsef-levelezes",
+              "evidence": "dHUpla (OSZK DBK & PIM) hosts TEI XML + facsimile critical editions of 19c–20c Hungarian correspondence and diaries: Kiss József levelezése (~856 published letters, ~450 correspondents, segmented manuscript facsimiles), Móricz Zsigmond levelezése 1892–1913 (1,541 manuscripts), Móricz Tükör 1914–1917 WWI diaries, and Petőfi Sándor levelezése (Copia facsimiles). Held on click-through lead hu-dhupla-kiss-moricz-correspondence because direct curl/wget are denied and fetch-job failed on Python 3.12+ (HTTPSConnection key_file TypeError). Unchecked: download format, resolution, per-item license terms, and overlap with OSZK/PIM Transkribus models."
+            },
             "tries": [
               {
                 "date": "2026-12-24",
