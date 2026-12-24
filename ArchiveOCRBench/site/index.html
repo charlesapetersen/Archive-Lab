@@ -44592,6 +44592,14 @@ true,
 "pages":7
 },
 {
+"stratum":"L151",
+"language":"Old Tupi / Portuguese / Latin",
+"script":"Latn",
+"era":"16th century (1595)",
+"kind":"Printed 16th-century grammar (Old Tupi, Portuguese, Latin; long-s \u017f)",
+"pages":13
+},
+{
 "stratum":"L16",
 "language":"Classical Nahuatl",
 "script":"Latn",
@@ -47278,6 +47286,30 @@ true,
 "era":"19th century (1842\u20131846)",
 "kind":"Microfilmed handwritten linguistic field manuscript (two-column parallel text)",
 "pages":20
+},
+{
+"stratum":"N211",
+"language":"Russian",
+"script":"Cyrl",
+"era":"1896-1902 (late 19c-early 20c Russian pre-reform periodical)",
+"kind":"Late 19c-early 20c Russian multi-column illustrated weekly periodical (pre-1918 orthography)",
+"pages":13
+},
+{
+"stratum":"N212",
+"language":"Chinese (Classical)",
+"script":"Hant",
+"era":"8th\u201310th century (Tang\u2013Five Dynasties)",
+"kind":"Dunhuang manuscript bookhand (early kaishu / xiejingti): Chan treatise",
+"pages":32
+},
+{
+"stratum":"N213",
+"language":"Hebrew",
+"script":"Hebr",
+"era":"Hellenistic / Hasmonean (c. 100\u201375 BCE)",
+"kind":"Literary Hebrew parchment scroll column (square script)",
+"pages":11
 },
 {
 "stratum":"N22",
@@ -59132,6 +59164,34 @@ true,
 "non_cap_word_f1":0.959440035988692,
 "wall_seconds":35.32,
 "report":"bench-corpus/ext-mc129-paddle-r100-auto-20261224.md"
+},
+{
+"stratum":"L147",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"vllm-ocr-ext, greedy, max_new_tokens=8192, reduce=plain",
+"pages":11,
+"with_text":11,
+"nes":0.6410903630463398,
+"word_f1":0.8587323907138763,
+"chars_read":24422,
+"truth_chars":15523,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.46490963441491445,
+0.7930737067132536
+],
+"word_f1_ci95":[
+0.7870279757926533,
+0.906661493682977
+],
+"median_nes":0.796343537414966,
+"cap_pages":1,
+"error_pages":0,
+"non_cap_nes":0.699096141085521,
+"non_cap_word_f1":0.861777346956981,
+"wall_seconds":91.94,
+"report":"bench-corpus/ext-mc131-paddle-r100-auto-20261224-l147-n202-n203-n204-n207.md"
 },
 {
 "stratum":"L15",
@@ -77634,6 +77694,90 @@ true,
 "report":"bench-corpus/ext-mc131-paddle-r100-auto-20261224-n201-n205.md"
 },
 {
+"stratum":"N202",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"vllm-ocr-ext, greedy, max_new_tokens=8192, reduce=plain",
+"pages":27,
+"with_text":27,
+"nes":0.31648446650507867,
+"word_f1":0.14776850033591143,
+"chars_read":124236,
+"truth_chars":32920,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.22470573307955957,
+0.4077839694614018
+],
+"word_f1_ci95":[
+0.0972199064038035,
+0.19897241701383056
+],
+"median_nes":0.384375,
+"cap_pages":11,
+"error_pages":0,
+"non_cap_nes":0.5090484245925652,
+"non_cap_word_f1":0.24011020380790304,
+"wall_seconds":431.44,
+"report":"bench-corpus/ext-mc131-paddle-r100-auto-20261224-l147-n202-n203-n204-n207.md"
+},
+{
+"stratum":"N203",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"vllm-ocr-ext, greedy, max_new_tokens=8192, reduce=plain",
+"pages":24,
+"with_text":24,
+"nes":0.2983958449562865,
+"word_f1":0.17249058170821152,
+"chars_read":70999,
+"truth_chars":22088,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.22323396340379983,
+0.3741076401101673
+],
+"word_f1_ci95":[
+0.12457297464131138,
+0.22254880216951675
+],
+"median_nes":0.34807916181606524,
+"cap_pages":7,
+"error_pages":0,
+"non_cap_nes":0.4010617988595839,
+"non_cap_word_f1":0.22963605440655635,
+"wall_seconds":269.18,
+"report":"bench-corpus/ext-mc131-paddle-r100-auto-20261224-l147-n202-n203-n204-n207.md"
+},
+{
+"stratum":"N204",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"vllm-ocr-ext, greedy, max_new_tokens=8192, reduce=plain",
+"pages":16,
+"with_text":16,
+"nes":0.5224022196341959,
+"word_f1":0.25061985157739464,
+"chars_read":26801,
+"truth_chars":20706,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.365825104262157,
+0.6715855146799201
+],
+"word_f1_ci95":[
+0.16299372782586347,
+0.3300310217159289
+],
+"median_nes":0.736842105263158,
+"cap_pages":3,
+"error_pages":0,
+"non_cap_nes":0.6230762358481792,
+"non_cap_word_f1":0.3080236662245073,
+"wall_seconds":214.32,
+"report":"bench-corpus/ext-mc131-paddle-r100-auto-20261224-l147-n202-n203-n204-n207.md"
+},
+{
 "stratum":"N205",
 "reader":"PaddleOCR-VL-1.6 (Colab T4)",
 "setting":"Colab raw page read, greedy",
@@ -77660,6 +77804,62 @@ true,
 "non_cap_word_f1":0.65129595285858,
 "wall_seconds":157.99,
 "report":"bench-corpus/ext-mc131-paddle-r100-auto-20261224-n201-n205.md"
+},
+{
+"stratum":"N206",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"vllm-ocr-ext, greedy, max_new_tokens=8192, reduce=plain",
+"pages":15,
+"with_text":15,
+"nes":0.21239294169680095,
+"word_f1":0.017581865516327774,
+"chars_read":146460,
+"truth_chars":133889,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.17165791354278248,
+0.2475030431788826
+],
+"word_f1_ci95":[
+0.006216022698883001,
+0.030708378581054442
+],
+"median_nes":0.24118803538828815,
+"cap_pages":15,
+"error_pages":0,
+"non_cap_nes":0.0,
+"non_cap_word_f1":0.0,
+"wall_seconds":258.97,
+"report":"bench-corpus/ext-mc131-paddle-r100-auto-20261224-n206.md"
+},
+{
+"stratum":"N207",
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"setting":"vllm-ocr-ext, greedy, max_new_tokens=8192, reduce=plain",
+"pages":10,
+"with_text":10,
+"nes":0.09335588938039817,
+"word_f1":0.002409300954975065,
+"chars_read":140140,
+"truth_chars":101818,
+"terms_found":0,
+"terms":0,
+"nes_ci95":[
+0.08217240010865481,
+0.10786122890457168
+],
+"word_f1_ci95":[
+0.00025670044566823713,
+0.005248598214463848
+],
+"median_nes":0.08784791252485091,
+"cap_pages":10,
+"error_pages":0,
+"non_cap_nes":0.0,
+"non_cap_word_f1":0.0,
+"wall_seconds":133.95,
+"report":"bench-corpus/ext-mc131-paddle-r100-auto-20261224-l147-n202-n203-n204-n207.md"
 },
 {
 "stratum":"N22",
@@ -197390,7 +197590,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-unreviewed",
 "gt_tier":"Tier 2",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"oceania",
 "region_label":"Oceania",
 "era":"1900_present",
@@ -197413,16 +197613,40 @@ true,
 "x":889.91,
 "y":262.36,
 "best_cloud":null,
-"best_local":null,
+"best_local":{
+"nes":64.11,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":64.11,
+"answered_pages":11,
+"refused_pages":0,
+"pages_scored":11,
+"completion":1.0,
+"metric":"strict"
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":64.11,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":64.11,
+"answered_pages":11,
+"refused_pages":0,
+"pages_scored":11,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Tier 2 reference (manually keyed by the University of Auckland digital archive; page-level second review undocumented).",
 "source_links":[
 {
@@ -198006,7 +198230,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-unreviewed",
 "gt_tier":"Tier 2",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"northern_europe",
 "region_label":"Northern Europe",
 "era":"1750_1900",
@@ -198029,16 +198253,40 @@ true,
 "x":502.46,
 "y":79.2,
 "best_cloud":null,
-"best_local":null,
+"best_local":{
+"nes":31.65,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":31.65,
+"answered_pages":27,
+"refused_pages":0,
+"pages_scored":27,
+"completion":1.0,
+"metric":"strict"
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":31.65,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":31.65,
+"answered_pages":27,
+"refused_pages":0,
+"pages_scored":27,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Tier 2 reference (human transcription without a documented review).",
 "source_links":[
 {
@@ -198078,7 +198326,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-unreviewed",
 "gt_tier":"Tier 2",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"northern_europe",
 "region_label":"Northern Europe",
 "era":"1900_present",
@@ -198101,16 +198349,40 @@ true,
 "x":502.46,
 "y":79.2,
 "best_cloud":null,
-"best_local":null,
+"best_local":{
+"nes":29.84,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":29.84,
+"answered_pages":24,
+"refused_pages":0,
+"pages_scored":24,
+"completion":1.0,
+"metric":"strict"
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":29.84,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":29.84,
+"answered_pages":24,
+"refused_pages":0,
+"pages_scored":24,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Tier 2 reference (human transcription without a documented review).",
 "source_links":[
 {
@@ -198198,7 +198470,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-unreviewed",
 "gt_tier":"Tier 2",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"central_eastern_europe",
 "region_label":"Central & Eastern Europe",
 "era":"1750_1900",
@@ -198221,16 +198493,40 @@ true,
 "x":541.67,
 "y":113.87,
 "best_cloud":null,
-"best_local":null,
+"best_local":{
+"nes":52.24,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":52.24,
+"answered_pages":16,
+"refused_pages":0,
+"pages_scored":16,
+"completion":1.0,
+"metric":"strict"
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":52.24,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":52.24,
+"answered_pages":16,
+"refused_pages":0,
+"pages_scored":16,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Tier 2 reference (ro.wikisource ProofreadPage level 3, single human proofreader).",
 "source_links":[
 {
@@ -198314,7 +198610,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-unreviewed",
 "gt_tier":"Tier 2",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"mena",
 "region_label":"Middle East & North Africa",
 "era":"1750_1900",
@@ -198338,16 +198634,40 @@ true,
 "x":587.3,
 "y":121.95,
 "best_cloud":null,
-"best_local":null,
+"best_local":{
+"nes":9.34,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":9.34,
+"answered_pages":10,
+"refused_pages":0,
+"pages_scored":10,
+"completion":1.0,
+"metric":"strict"
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":9.34,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":9.34,
+"answered_pages":10,
+"refused_pages":0,
+"pages_scored":10,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Tier 2 reference (hy.wikisource ProofreadPage: 2 level-4 validated, 8 level-3 proofread).",
 "source_links":[
 {
@@ -198999,7 +199319,7 @@ true,
 "corpus":"extension",
 "gt_origin":"external-human-unreviewed",
 "gt_tier":"Tier 2",
-"status":"frozen_unscored",
+"status":"scored",
 "region":"mena",
 "region_label":"Middle East & North Africa",
 "era":"1900_present",
@@ -199022,16 +199342,40 @@ true,
 "x":606.13,
 "y":140.01,
 "best_cloud":null,
-"best_local":null,
+"best_local":{
+"nes":21.24,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":21.24,
+"answered_pages":15,
+"refused_pages":0,
+"pages_scored":15,
+"completion":1.0,
+"metric":"strict"
+},
 "best_app_local":null,
 "score_scope":"stratum",
 "score_details":{
 "cloud":[],
-"local":[]
+"local":[
+{
+"nes":21.24,
+"reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"scope":"stratum",
+"parent_stratum":null,
+"nes_strict":21.24,
+"answered_pages":15,
+"refused_pages":0,
+"pages_scored":15,
+"completion":1.0,
+"metric":"strict"
+}
+]
 },
 "parent_stratum":null,
 "cloud_local_gap":null,
-"verdict":"frozen_unscored",
+"verdict":"both_struggle",
 "note":"Persian Wikisource proofread pages (single proofreader, Tier 2).",
 "source_links":[
 {
@@ -199454,18 +199798,416 @@ true,
 "has_sample":false,
 "sample_url":null,
 "sample_image_url":null
+},
+{
+"id":"N211",
+"corpus":"extension",
+"gt_origin":"external-human-unreviewed",
+"gt_tier":"Tier 2",
+"status":"frozen_unscored",
+"region":"central_eastern_europe",
+"region_label":"Central & Eastern Europe",
+"era":"1750_1900",
+"era_label":"1750\u20131900 (18th\u201319th c.)",
+"period_detail":"1896-1902 (late 19c-early 20c Russian pre-reform periodical)",
+"script":"Cyrillic",
+"languages":"Russian",
+"kind":"Late 19c-early 20c Russian multi-column illustrated weekly periodical (pre-1918 orthography)",
+"medium":"print",
+"medium_label":"Print",
+"pages":13,
+"countries":[
+"RU"
+],
+"place":"Saint Petersburg, Russia (Russian Empire)",
+"place_precision":"provenance",
+"place_basis":"Thirteen dense 2-column full pages across four volumes (1896, 1897, 1899, 1902) of Niva (\u041d\u0438\u0432\u0430), published in Saint Petersburg by A. F. Marks.",
+"lon":30.3141,
+"lat":59.9386,
+"x":544.86,
+"y":68.1,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"Tier 2 reference (ru.wikisource ProofreadPage levels 3-4, 3 human contributors: Lanhiaze, Lordakryl, TheyStoleMyNick). Fills ru-type-19c-20c-news with dense 2-column pre-1918 weekly periodical (note: not a daily broadsheet newspaper).",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://ru.wikisource.org/wiki/%D0%98%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%3A%D0%9D%D0%B8%D0%B2%D0%B0.%201896.%20%E2%84%961-26.pdf"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5671603"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://ru.wikisource.org/wiki/%D0%98%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%3A%D0%9D%D0%B8%D0%B2%D0%B0.%201897.%20%E2%84%9627-52.pdf"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5691186"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5691187"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5691188"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5691189"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5691193"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://ru.wikisource.org/wiki/%D0%98%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%3A%D0%9D%D0%B8%D0%B2%D0%B0.%201899.%20%E2%84%961-26.pdf"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5835388"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5670099"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5666853"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5666855"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5666854"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://ru.wikisource.org/wiki/%D0%98%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%3A%D0%9D%D0%B8%D0%B2%D0%B0.%201902.%20%E2%84%961-26.pdf"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5761249"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://ru.wikisource.org/wiki/Special:PermanentLink/5677402"
+}
+],
+"licences":[
+"Page scans: public domain (Russian weekly periodical, 1896-1902; scans hosted by Wikimedia Commons from Runivers Library PDFs). Transcriptions: Russian Wikisource (ru.wikisource.org), CC BY-SA 4.0."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"N212",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"east_asia",
+"region_label":"East Asia",
+"era":"0_1000",
+"era_label":"0\u20131000 CE (1st Millennium)",
+"period_detail":"8th\u201310th century (Tang\u2013Five Dynasties)",
+"script":"Chinese (Traditional / Dunhuang bookhand)",
+"languages":"Classical Chinese",
+"kind":"Dunhuang manuscript bookhand (early kaishu / xiejingti): Chan treatise (Guanxin lun)",
+"medium":"handwriting",
+"medium_label":"Handwriting",
+"pages":32,
+"countries":[
+"CN"
+],
+"place":"Dunhuang, Gansu, China",
+"place_precision":"provenance",
+"place_basis":"Dunhuang manuscript Pelliot chinois 4646 (Mogao Caves, Dunhuang), held at Biblioth\u00e8que nationale de France, Paris.",
+"lon":94.8097,
+"lat":40.0422,
+"x":708.64,
+"y":126.95,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"Pelliot chinois 4646 (BnF Gallica btv1b83002060); TEI edition by Bingenheimer & Chang (Zenodo 1133490, CC BY-SA 4.0). ~25% unencoded variant glyphs rendered via editors' @reg Unicode form. Non-commercial research scans; publish_image=false.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f159.item"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://zenodo.org/records/1133490"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f160.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f161.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f162.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f163.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f164.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f165.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f166.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f167.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f168.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f169.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f170.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f171.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f172.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f173.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f174.item"
+},
+{
+"label":"Original archive / source \u2197",
+"url":"https://gallica.bnf.fr/ark:/12148/btv1b83002060/f175.item"
+}
+],
+"licences":[
+"TEI edition (Bingenheimer & Chang 2017): CC BY-SA 4.0 per README/headers (Zenodo record notes CC BY 4.0); BnF Gallica manuscript scans: non-commercial research/private study per Gallica conditions of use. Private evaluation, publish_image=false."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"L151",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"south_america",
+"region_label":"South America",
+"era":"1500_1750",
+"era_label":"1500\u20131750 (Early Modern)",
+"period_detail":"1595",
+"script":"Latin",
+"languages":"Old Tupi / Portuguese / Latin",
+"kind":"Printed 16th-century grammar",
+"medium":"print",
+"medium_label":"Print",
+"pages":13,
+"countries":[
+"BR",
+"PT"
+],
+"place":"Coimbra, Portugal (Old Tupi grammar of coastal Brazil)",
+"place_precision":"provenance",
+"place_basis":"Coimbra imprint of Jos\u00e9 de Anchieta, Arte de Grammatica da Lingoa mais Vsada na Costa do Brasil (Ant\u00f3nio de Mariz, 1595; Wikimedia Commons DjVu). Thirteen Validated (q=4) body pages (DjVu pp. 7-11, 30-35, 39, 113; folios 1r-3r, 12v-15r, 17r, 54r), paired with two-contributor ProofreadPage revisions on Portuguese Wikisource.",
+"lon":-8.41955,
+"lat":40.20564,
+"x":459.71,
+"y":126.46,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"Thirteen secular 16th-century printed grammar pages (folios 1r-3r, 12v-15r, 17r, 54r; 13,546 chars) from Jos\u00e9 de Anchieta, Arte de Grammatica da Lingoa mais Vsada na Costa do Brasil (Coimbra: Ant\u00f3nio de Mariz, 1595), preserving long-s (\u017f), tilde contractions, and diplomatic Old Tupi/Portuguese/Latin typography. Paired with two-contributor Validated (q=4) Portuguese Wikisource ProofreadPage revisions (Tier 1). Distinct from L53 (Lu\u00eds Figueira, Lisbon c. 1621/1628, q=3). Sealed holdout.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"https://commons.wikimedia.org/wiki/File:Arte_de_Grammatica_da_Lingoa_mais_Vsada_na_Costa_do_Brasil_(Anchieta_1595).djvu"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/428487"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/474164"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/428549"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/464937"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/466632"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/428533"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/436687"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/428553"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/428538"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/428537"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/428555"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/428556"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://pt.wikisource.org/wiki/Special:PermanentLink/555275"
+}
+],
+"licences":[
+"Public Domain (1595 Ant\u00f3nio de Mariz Coimbra imprint via Wikimedia Commons). Portuguese Wikisource contributors, pinned q=4 Validated revisions under CC BY-SA 4.0."
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
+},
+{
+"id":"N213",
+"corpus":"extension",
+"gt_origin":"external-human-verified",
+"gt_tier":"Tier 1",
+"status":"frozen_unscored",
+"region":"mena",
+"region_label":"Middle East & North Africa",
+"era":"pre0",
+"era_label":"Pre-0 BCE (Antiquity)",
+"period_detail":"c. 100\u201375 BCE",
+"script":"Hebrew",
+"languages":"Hebrew",
+"kind":"Literary Hebrew parchment scroll columns (Hasmonean formal square bookhand)",
+"medium":"handwriting",
+"medium_label":"Handwriting",
+"pages":11,
+"countries":[
+"IL",
+"PS"
+],
+"place":"Qumran Cave 1, Judean Desert (held at Israel Museum, Jerusalem)",
+"place_precision":"provenance",
+"place_basis":"Discovered at Qumran Cave 1 (31.7414 N, 35.4594 E); housed at the Shrine of the Book, Israel Museum, Jerusalem.",
+"lon":35.4594,
+"lat":31.7414,
+"x":568.25,
+"y":151.91,
+"best_cloud":null,
+"best_local":null,
+"best_app_local":null,
+"score_scope":"stratum",
+"score_details":{
+"cloud":[],
+"local":[]
+},
+"parent_stratum":null,
+"cloud_local_gap":null,
+"verdict":"frozen_unscored",
+"note":"Community Rule (1QS), Digital Dead Sea Scrolls (Israel Museum, private research copy only) + ETCBC/dss v2.0.10 (CC BY-NC 4.0, Martin Abegg's data files). First pre-0 BCE formal Hebrew literary parchment bookhand stratum; distinct from N115 (Cairo Genizah documentary, 836\u2013999 CE), N130 (Idumea Aramaic ostraca, 5th\u20134th c. BCE), and N164 (IIP stone inscriptions & ostraca). Disclosed: canonical scroll with elevated general web exposure.",
+"source_links":[
+{
+"label":"Original archive / source \u2197",
+"url":"http://dss.collections.imj.org.il/community"
+},
+{
+"label":"Reference transcription \u2197",
+"url":"https://github.com/ETCBC/dss"
+}
+],
+"licences":[
+"Israel Museum all rights reserved (research/private study only; images not redistributed); text ETCBC/dss v2.0.10 (CC BY-NC 4.0)"
+],
+"has_sample":false,
+"sample_url":null,
+"sample_image_url":null
 }
 ],
 "summary":{
-"captured_strata":359,
-"captured_pages":10323,
+"captured_strata":363,
+"captured_pages":10392,
 "frozen_pages":895,
-"extension_pages":9433,
-"total_pages":10328,
+"extension_pages":9502,
+"total_pages":10397,
 "local_ready":99,
 "open_ready":37,
 "cloud_leads":71,
-"both_struggle":114,
+"both_struggle":120,
 "awaiting_local":0,
 "awaiting_cloud":13
 }
@@ -199520,21 +200262,21 @@ true,
 "max_tries":3
 },
 "totals":{
-"live_strata":356,
+"live_strata":360,
 "base_strata":15,
-"ext_strata":341,
+"ext_strata":345,
 "gemini_scored":209,
 "codex_sol_scored":61,
 "claude_scored":1,
-"local_any_scored":316
+"local_any_scored":322
 },
 "tier1":{
 "summary":{
 "1.a":{
 "total":18,
 "complete":5,
-"covered_slots":135,
-"total_slots":190
+"covered_slots":138,
+"total_slots":191
 },
 "1.b":{
 "total":21,
@@ -203199,9 +203941,9 @@ true,
 ],
 "headroom_note":"Print saturated (E9 0.959); early-modern cursive (N55 0.417) and Genizah Judaeo-Arabic (N51 0.584) have headroom.",
 "material_strategy":"Square print is covered; Rashi script print is the key unrepresented Jewish print tradition. Do not pile more Genizah fragments onto N51/N64.",
-"covered_slots":8,
+"covered_slots":9,
 "open_slots":4,
-"total_slots":12,
+"total_slots":13,
 "complete":false,
 "slots":[
 {
@@ -203547,10 +204289,39 @@ true,
 ],
 "lead":"Inscriptions of Israel/Palestine (Brown University) EpiDoc",
 "notes":"Forty Hebrew and Aramaic inscriptions and ostraca, mostly Early Roman; unpointed Hebrew-letter reading text."
+},
+{
+"slot_id":"he-hw-qumran-literary",
+"title":"Ancient Qumran literary parchment scroll (Hasmonean square bookhand)",
+"modality":"handwriting",
+"format_note":"parchment scroll",
+"script":"Hebr",
+"period":"100\u201375 BCE",
+"status":"covered",
+"saturated":false,
+"hard_flag":false,
+"strata":[
+{
+"stratum":"N213",
+"origin":"ext",
+"pages":11,
+"gemini_nes":null,
+"codex_sol_nes":null,
+"claude_nes":null,
+"local_readers":0,
+"best_cloud_nes":null,
+"best_cloud_reader":null,
+"best_local_nes":null,
+"best_local_reader":null,
+"verdict":"frozen_unscored"
 }
 ],
-"strata_count":10,
-"pages_total":257,
+"lead":"Digital Dead Sea Scrolls (Israel Museum, private research copy) + ETCBC/dss v2.0.10 (CC BY-NC 4.0, Martin Abegg)",
+"notes":"Community Rule (1QS), 11 stitched parchment columns, 283 lines, strict image-visible Hebrew square consonants. Canonical scroll; elevated general web exposure disclosed."
+}
+],
+"strata_count":11,
+"pages_total":268,
 "gemini_scored":5,
 "codex_sol_scored":2,
 "claude_scored":0,
@@ -203575,8 +204346,8 @@ true,
 ],
 "headroom_note":"Modern Simplified saturated (N5); vertical Traditional Republic-era gazette (E12 0.742) shows headroom.",
 "material_strategy":"Both modern Simplified and 1912 Traditional gazette exist, plus Sino-Vietnamese Ch\u1eef N\u00f4m (N65). Major remaining traditions are woodblock (Ming/Qing) and cursive/semi-cursive handwriting.",
-"covered_slots":5,
-"open_slots":6,
+"covered_slots":6,
+"open_slots":5,
 "total_slots":11,
 "complete":false,
 "slots":[
@@ -203747,24 +204518,32 @@ true,
 "notes":"Dense multi-column Shenbao/Dagongbao-style press distinct from 1912 government gazette (E12)."
 },
 {
-"tries":[
-{
-"date":"2026-12-24",
-"reason":"Searched Hugging Face, Zenodo, GitHub, and zh.wikisource.org for non-scriptural Tang-Song/Dunhuang Chinese manuscript scans paired with human transcriptions: Zenodo 1133490 (Four Early Chan Texts) is already dead-ended (Buddhist texts, no images, Gallica/IDP returned 403); HF has no open Dunhuang Chinese manuscript OCR dataset; zh.wikisource has no Index:-backed proofread Dunhuang secular contract/letter manuscripts; GitHub lists only index repos (ancientml, open-guji) pointing back to IDP/NLC. See slice note and dead-ends.jsonl.",
-"reopen":"Find ten non-scriptural Tang-Song/Dunhuang manuscript sides (secular contracts, letters, histories) with accessible page images and human-reviewed original-script transcriptions clear of electronic exposure."
-}
-],
 "slot_id":"zh-hw-medieval-dunhuang",
 "title":"Tang\u2013Song / Dunhuang non-scriptural manuscript bookhand (xiejingti / early kaishu)",
 "modality":"handwriting",
 "format_note":"scroll / manuscript",
 "script":"Hant",
 "period":"600\u20131150 CE",
-"status":"open",
+"status":"covered",
 "saturated":false,
 "hard_flag":false,
-"strata":[],
-"lead":"IDP (International Dunhuang Programme) / Gallica / BnF",
+"strata":[
+{
+"stratum":"N212",
+"origin":"ext",
+"pages":32,
+"gemini_nes":null,
+"codex_sol_nes":null,
+"claude_nes":null,
+"local_readers":0,
+"best_cloud_nes":null,
+"best_cloud_reader":null,
+"best_local_nes":null,
+"best_local_reader":null,
+"verdict":"frozen_unscored"
+}
+],
+"lead":"Frozen as N212 (32 pages of Guanxin lun, Dunhuang MS Pelliot chinois 4646, Bingenheimer & Chang TEI edition, Tier 1).",
 "notes":"Non-scriptural medieval Chinese manuscript hand (secular contracts, histories, literary scrolls)."
 },
 {
@@ -203848,8 +204627,8 @@ true,
 "notes":"Everyday 20c pen-written Chinese handwriting (distinct from brush calligraphy)."
 }
 ],
-"strata_count":5,
-"pages_total":127,
+"strata_count":6,
+"pages_total":159,
 "gemini_scored":3,
 "codex_sol_scored":2,
 "claude_scored":0,
@@ -204302,12 +205081,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"frozen_unscored"
+"best_local_nes":0.2124,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"verdict":"both_struggle"
 }
 ],
 "lead":"",
@@ -204420,7 +205199,7 @@ true,
 "codex_sol_scored":1,
 "claude_scored":1,
 "cloud_scored":1,
-"local_scored":5,
+"local_scored":6,
 "best_gemini_nes":0.9156,
 "best_cloud_nes":0.9339,
 "best_local_nes":0.918
@@ -204842,8 +205621,8 @@ true,
 ],
 "headroom_note":"Naval Kishore Press 1900 (N6) covers print; Devanagari handwriting & Sanskrit pothi MSS are open.",
 "material_strategy":"1900 Devanagari print (N6) and Gurmukhi Hindustani (N33) exist. Major missing traditions are handwritten Sanskrit/Hindi pothi manuscripts and 19c\u201320c Hindi newspaper/periodical print.",
-"covered_slots":3,
-"open_slots":6,
+"covered_slots":4,
+"open_slots":5,
 "total_slots":9,
 "complete":false,
 "slots":[
@@ -204912,14 +205691,36 @@ true,
 "format_note":"manuscript",
 "script":"Deva",
 "period":"1600\u20131900",
-"status":"open",
+"status":"covered",
 "saturated":false,
 "hard_flag":false,
-"strata":[],
+"strata":[
+{
+"stratum":"N209",
+"origin":"ext",
+"pages":35,
+"gemini_nes":null,
+"codex_sol_nes":null,
+"claude_nes":null,
+"local_readers":0,
+"best_cloud_nes":null,
+"best_cloud_reader":null,
+"best_local_nes":null,
+"best_local_reader":null,
+"verdict":"frozen_unscored"
+}
+],
 "lead":"Open: GRETIL / SARIT / Cambridge Digital Library / HF Sanskrit HTR sets",
-"notes":"High scholarly priority for classical Indology."
+"notes":"N209: 35 Sanskrit Devanagari pothi manuscript folios (Tier 2 external-human-unreviewed, Muktabodha/eGangotri via HF tadad/midf-egangotri-sanskrit pages-reviewed-v0.5). Left open for Tier 1 upgrade if desired; reconciled from stratum_assignments."
 },
 {
+"tries":[
+{
+"date":"2026-12-24",
+"reason":"Searched HF/Zenodo/GitHub for 19c-20c Hindi handwritten letters/essays: SIR-Lab/DohaScript (337 images) is modern volunteer-copied couplets rather than archival 1880-1960 letters; MrHimanshu21l/AnciDev (3,058 samples, CC BY-SA 4.0) is line-level crops including scriptural text (hanuman_chalisa), not full archival Hindi pages.",
+"reopen":"An open archival collection of 1880-1960 handwritten Hindi letters or essays with full-page scans and verified Devanagari transcriptions."
+}
+],
 "slot_id":"sa-hi-hw-hindi-mod",
 "title":"19c\u201320c Hindi handwritten letters/essays",
 "modality":"handwriting",
@@ -204963,6 +205764,13 @@ true,
 "notes":"Dense multi-register Sanskrit scholarly editions (m\u016bla + \u1e6d\u012bk\u0101), distinct from popular Naval Kishore N6."
 },
 {
+"tries":[
+{
+"date":"2026-12-24",
+"reason":"Checked hi.wikisource.org Index:\u0928\u093e\u0917\u0930\u0940 \u092a\u094d\u0930\u091a\u093e\u0930\u093f\u0923\u0940 \u092a\u0924\u094d\u0930\u093f\u0915\u093e.djvu (1946, vol. 51 no. 4, Vikram Samvat 2003, DLI 2015.427493, 42 pp.): 13 pages flagged \u0936\u094b\u0927\u093f\u0924/\u092a\u094d\u0930\u092e\u093e\u0923\u093f\u0924 (1 cover crop + 12 body pp.). Downloaded DjVu (SHA1 cf3f860ceb75a87ce749ba365a4b29713cfe146a) and inspected images vs. wikitext; rejected because editathon '\u0936\u094b\u0927\u093f\u0924' pages (e.g., p03, p17, p38, p39) carry unproofread raw OCR errors (e.g., \u0937\u094d\u091f\u093f for \u0926\u0943\u0937\u094d\u091f\u093f, \u090f\u092e. \u096f\u0966 for \u090f\u092e. \u090f., \u0927\u092e\u0923\u0902 for \u092a\u094d\u0930\u092e\u093e\u0923, \u092e\u0935\u093e\u0935 for \u0928\u0935\u093e\u092c, \u0939\u0941\u092e\u093e for \u0939\u0941\u0906). Sampled \u0938\u0930\u0938\u094d\u0935\u0924\u0940 \u0967\u096c.djvu (1916, 50/500+ pages): all \u0905\u0936\u094b\u0927\u093f\u0924. Web searches on HF/Zenodo/GitHub found only small/modern sets (apjanco/hindi-ocr, damerajee/Hindi-OCR-small, Shreeshrii/imageshin).",
+"reopen":"10+ independently validated (\u092a\u094d\u0930\u092e\u093e\u0923\u093f\u0924 / multi-reader checked) pages of an early-mid 20c Hindi periodical or newspaper, or a clean ALTA/PAGE-XML historical Hindi press dataset."
+}
+],
 "slot_id":"sa-hi-type-hindi-news",
 "title":"Early\u2013mid 20c Hindi Devanagari newspaper/periodical",
 "modality":"type",
@@ -204977,6 +205785,13 @@ true,
 "notes":"Multi-column Hindi press layout and small Devanagari conjuncts."
 },
 {
+"tries":[
+{
+"date":"2026-12-24",
+"reason":"Zenodo 6967421 (Alexander O'Neill Pracalit MSS, CC BY 4.0) is already used by N75 and carries heavy CHURRO-DS overlap (13/40 exact SHA-256). Searched Zenodo/HF/GitHub for Grantha, \u015a\u0101rad\u0101, Newari, and Jaina manuscripts: GHCR is isolated characters; grantha-manuscript-computational-analysis lacks raw scans due to rights; CURIO/UniLipi are model papers without released page-level GT.",
+"reopen":"A clean, non-CHURRO-overlapping Grantha, \u015a\u0101rad\u0101, Newari, or Jaina Sanskrit manuscript dataset with 10+ full-page scans and original-script Unicode transcriptions."
+}
+],
 "slot_id":"sa-hi-hw-sanskrit-regional",
 "title":"Pre-modern Sanskrit manuscript in regional script (Grantha / \u015a\u0101rad\u0101 / Newari / Jaina)",
 "modality":"handwriting",
@@ -204991,6 +205806,13 @@ true,
 "notes":"Sanskrit was written in regional scripts across South Asia, not only standard Devanagari."
 },
 {
+"tries":[
+{
+"date":"2026-12-24",
+"reason":"Searched GitHub, Zenodo, and Hugging Face for Kaithi OCR/HTR/transcription datasets: no open full-page Kaithi Unicode transcription dataset found.",
+"reopen":"Release of an open Kaithi administrative/legal manuscript dataset with page images and original-script Kaithi Unicode transcriptions."
+}
+],
 "slot_id":"sa-hi-hw-kaithi-admin",
 "title":"19c\u2013early 20c North Indian Kaithi administrative & legal cursive Hindi MS",
 "modality":"handwriting",
@@ -205005,6 +205827,13 @@ true,
 "notes":"Primary vernacular administrative and legal cursive of 19c Bihar/UP/North India."
 },
 {
+"tries":[
+{
+"date":"2026-12-24",
+"reason":"Searched HF/Zenodo/GitHub for Modi and Mahajani manuscript datasets: historyHulk/MoDeTrans pairs Modi images with Devanagari transliterations (violates original-script Unicode rule); MODI-HChar (Mendeley) is isolated characters only.",
+"reopen":"An open Modi or Mahajani prose archival dataset paired with original-script Unicode transcriptions (not Devanagari transliteration)."
+}
+],
 "slot_id":"sa-hi-hw-mahajani-commercial",
 "title":"19c\u2013early 20c Mahajani / Modi regional commercial-archival cursive (prose)",
 "modality":"handwriting",
@@ -205019,8 +205848,8 @@ true,
 "notes":"Unspaced/shorthand North & West Indian mercantile-archival cursive (prose letters/petitions, non-tabular)."
 }
 ],
-"strata_count":3,
-"pages_total":100,
+"strata_count":4,
+"pages_total":135,
 "gemini_scored":2,
 "codex_sol_scored":2,
 "claude_scored":0,
@@ -205166,6 +205995,15 @@ true,
 "notes":"Monolingual early modern Portuguese print (L53 is bilingual Portuguese/Old Tupi). N192 (1614, 1778 and 1789 books, Tier 2; the 1789 book is slightly after the slot period), no score yet."
 },
 {
+"tries":[
+{
+"date":"2026-12-24",
+"item":"W52.bench-expand-depth",
+"outcome":"no-freeze",
+"source":"Arch-W/iForal-Dataset / SSamDav/iforal",
+"note":"Primary open medieval Portuguese charter dataset (iForal, 1217-1491) is already included in baseline stratum L5 (26 pages)."
+}
+],
 "slot_id":"pt-hw-medieval-gothic",
 "title":"13c\u201315c Medieval Portuguese Gothic documentary/chronicle hand",
 "modality":"handwriting",
@@ -205223,6 +206061,15 @@ true,
 "notes":"Metropolitan Portuguese counterpart to 19c Brazilian cursive (L23)."
 },
 {
+"tries":[
+{
+"date":"2026-12-24",
+"item":"W52.bench-expand-depth",
+"outcome":"no-freeze",
+"source":"Zenodo 11637681 (BRESSAY); HF KobayashiShiroe/OCR-pipeline-historical-data; Transkribus AHP",
+"note":"BRESSAY (Zenodo 11637681) is contemporary essays rather than 20c archival letters/notebooks; HF KobayashiShiroe/OCR-pipeline-historical-data returned HTTP 401; Transkribus AHP Portuguese 19c-20c model data is not openly downloadable."
+}
+],
 "slot_id":"pt-hw-20c-cursive",
 "title":"20c Lusophone everyday cursive (letters & notebooks)",
 "modality":"handwriting",
@@ -205493,6 +206340,15 @@ true,
 "notes":"Domestic Dutch cursive counterpart to colonial Gold Coast/Caribbean MSS (L31/L42)."
 },
 {
+"tries":[
+{
+"date":"2026-12-24",
+"item":"W52.bench-expand-depth",
+"outcome":"no-freeze",
+"source":"DANS 10.17026/SS/UUVUW2 (NIOD War Letters 1935-1950); Zenodo 11209325",
+"note":"NIOD War Letters (DANS 10.17026/SS/UUVUW2) has all TXT/ALTO XML files marked restricted=True; Zenodo 11209325 (Keijser/National Archives) covers 17c-19c VOC and notarial deeds rather than 20c everyday cursive."
+}
+],
 "slot_id":"nl-hw-20c-cursive",
 "title":"20c everyday Dutch cursive letters & notebooks",
 "modality":"handwriting",
@@ -205669,12 +206525,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"frozen_unscored"
+"best_local_nes":0.0934,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"verdict":"both_struggle"
 }
 ],
 "lead":"Fundamental Scientific Library NAS RA / Internet Archive",
@@ -205687,7 +206543,7 @@ true,
 "codex_sol_scored":1,
 "claude_scored":0,
 "cloud_scored":3,
-"local_scored":3,
+"local_scored":4,
 "best_gemini_nes":0.9756,
 "best_cloud_nes":0.9756,
 "best_local_nes":0.4533
@@ -207806,12 +208662,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"frozen_unscored"
+"best_local_nes":0.5224,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"verdict":"both_struggle"
 }
 ],
 "lead":"Reopened 2026-12-23: page scans behind RTS-OCR (Kaggle mariuspenteliuc/rts-ocr), if dated within the period; then Digital Library of Bucharest / Romanian Wikisource pre-1860 Cyrillic",
@@ -207852,7 +208708,7 @@ true,
 "codex_sol_scored":0,
 "claude_scored":0,
 "cloud_scored":2,
-"local_scored":2,
+"local_scored":3,
 "best_gemini_nes":0.9637,
 "best_cloud_nes":0.9782,
 "best_local_nes":0.9937
@@ -208140,12 +208996,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"frozen_unscored"
+"best_local_nes":0.3165,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"verdict":"both_struggle"
 }
 ],
 "lead":"Rigsarkivet / Det Kgl. Bibliotek / Transkribus Danish",
@@ -208169,12 +209025,12 @@ true,
 "gemini_nes":null,
 "codex_sol_nes":null,
 "claude_nes":null,
-"local_readers":0,
+"local_readers":1,
 "best_cloud_nes":null,
 "best_cloud_reader":null,
-"best_local_nes":null,
-"best_local_reader":null,
-"verdict":"frozen_unscored"
+"best_local_nes":0.2984,
+"best_local_reader":"PaddleOCR-VL-1.6 (Colab T4)",
+"verdict":"both_struggle"
 }
 ],
 "lead":"Det Kgl. Bibliotek / Rigsarkivet",
@@ -208187,7 +209043,7 @@ true,
 "codex_sol_scored":1,
 "claude_scored":0,
 "cloud_scored":2,
-"local_scored":3,
+"local_scored":5,
 "best_gemini_nes":0.9637,
 "best_cloud_nes":0.9637,
 "best_local_nes":0.9667
@@ -208725,13 +209581,14 @@ true,
 "E12",
 "N173",
 "N191",
+"N212",
 "N5",
 "N65"
 ],
 "covered":true,
 "covered_via":"tier1",
-"strata_count":5,
-"pages_total":127,
+"strata_count":6,
+"pages_total":159,
 "gemini_scored":3,
 "codex_sol_scored":2,
 "claude_scored":0,
@@ -208750,13 +209607,14 @@ true,
 "strata":[],
 "live_strata":[
 "N180",
+"N209",
 "N33",
 "N6"
 ],
 "covered":true,
 "covered_via":"tier1",
-"strata_count":3,
-"pages_total":100,
+"strata_count":4,
+"pages_total":135,
 "gemini_scored":2,
 "codex_sol_scored":2,
 "claude_scored":0,
@@ -209267,7 +210125,7 @@ true,
 "codex_sol_scored":1,
 "claude_scored":1,
 "cloud_scored":1,
-"local_scored":5,
+"local_scored":6,
 "best_cloud_nes":0.9339,
 "best_local_nes":0.918
 },
@@ -215204,6 +216062,33 @@ true,
 "script":"Latn+Cyrl",
 "region":"Europe",
 "country":"Finland / Russia"
+},
+"N211":{
+"tier":"1.a",
+"language_id":"ru",
+"language_name":"Russian",
+"slot_id":"ru-type-19c-20c-news"
+},
+"N212":{
+"tier":"1.a",
+"language_id":"zh",
+"language_name":"Chinese",
+"slot_id":"zh-hw-medieval-dunhuang"
+},
+"L151":{
+"tier":"3",
+"subgroup":"global_breadth",
+"language_id":"tpn",
+"language_name":"Old Tupi",
+"script":"Latn",
+"region":"South America",
+"country":"Brazil"
+},
+"N213":{
+"tier":"1.a",
+"language_id":"he",
+"language_name":"Hebrew (+ Aramaic / Judaeo-Arabic)",
+"slot_id":"he-hw-qumran-literary"
 }
 }
 }
