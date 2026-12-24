@@ -64,6 +64,7 @@ DIFFICULTY_CHALLENGING_FLOOR = 3
 AUDITED_CONVENTION_FLAGS: dict[str, dict[str, bool]] = {}
 AUDITED_ACQUISITION_MEDIA: dict[str, str] = {
     "N145": "microfilm",  # SB Zsn 128163 MR; Divergent Discourses corpus paper, RET 74
+    "N170": "microfilm",  # ERIC ED239484 microfiche (micro_IA41153310_0466.pdf)
 }
 AUDITED_DIFFICULTY_RATINGS: dict[str, str] = {}
 

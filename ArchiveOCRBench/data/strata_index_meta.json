@@ -18,16 +18,17 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 287,
-    "tier1_strata": 234,
-    "clusters_total": 1049,
-    "pages_total": 8269,
+    "strata_total": 288,
+    "tier1_strata": 235,
+    "clusters_total": 1050,
+    "pages_total": 8280,
     "unmapped_language_script_pairs": [
       "Asháninka|Latn",
       "Cook Islands Māori (Rarotongan)|Latn",
       "Dharug (Sydney language) with English|Latn",
       "Fulfulde|Arab",
       "Gamilaraay / Darkinyung / English|Latn",
+      "Hiligaynon|Latn",
       "Imperial Aramaic|Hebr",
       "K'iche' and Spanish|Latn",
       "Kaytetye / English|Latn",
@@ -57,18 +58,18 @@
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 119,
       "excluded_atlas_only": 193,
-      "unmapped_pending_audit": 76
+      "unmapped_pending_audit": 77
     },
     "by_eligibility_clusters": {
       "eligible": 770,
       "excluded": 193,
-      "pending": 86
+      "pending": 87
     },
     "by_convention_flags_status": {
-      "pending_audit": 1049
+      "pending_audit": 1050
     },
     "by_difficulty_rating": {
-      "pending": 1049
+      "pending": 1050
     }
   },
   "strata": {
@@ -2427,6 +2428,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N168:cebuano-ang-pulahan-1919"
+      ]
+    },
+    "N170": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 11,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N170:hiligaynon-lessons-1971"
       ]
     },
     "N20": {
@@ -24287,6 +24297,38 @@
         "ceb_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "N170:hiligaynon-lessons-1971": {
+      "source_cluster_id": "N170:hiligaynon-lessons-1971",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "microfilm",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Hiligaynon|Latn."
+      },
+      "stratum": "N170",
+      "gt_tier": "Tier 1",
+      "page_count": 11,
+      "script_family": "Latn",
+      "lang_script_family": "hiligaynon_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Hiligaynon|Latn"
+      ]
     },
     "N20:nicholas-tamil-vocabulary": {
       "source_cluster_id": "N20:nicholas-tamil-vocabulary",

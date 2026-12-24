@@ -4866,6 +4866,15 @@ paired with level-4 multilingual Wikisource revisions. The draw adds the
 first Cebuano coverage and awaits scoring.
 [Source review and reconstruction](../../../execution-plans/items/W52.bench-expand-slices/20261223-W52.bench-expand-strata-asia-mena-n168-cebuano.md).
 
+### N170 · Hiligaynon microfiche typescript (1971)
+
+Eleven pages (printed pp. 417–424, 427–429; 15,983 chars, JPEG) of 1971
+typewriter typescript reproduced on ERIC microfiche `ED239484` from
+Cecile L. Motus, *Hiligaynon Lessons* (University of Hawaii Press, 1971),
+paired with the 2019 UH Press Humanities Open Book EPUB (`CC BY-NC-SA 4.0`).
+The draw adds the first Hiligaynon coverage and awaits scoring.
+[CHURRO-DS audit](n170-hiligaynon-lessons-churro.json) · [Source review and reconstruction](../../../execution-plans/items/W52.bench-expand-slices/W52.bench-expand-strata-asia-mena-n170-hiligaynon.md).
+
 ### N167 · Assamese prose print
 
 Thirty full scans from a 1905 Assamese examination reader published at
