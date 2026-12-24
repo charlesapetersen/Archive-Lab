@@ -45612,6 +45612,14 @@
     "pages": 13
    },
    {
+    "stratum": "N172",
+    "language": "Slovak",
+    "script": "Latn",
+    "era": "1866 (19c Antiqua periodical)",
+    "kind": "1866 Slovak economic periodical: two-column pages, masthead, title page and annual index",
+    "pages": 11
+   },
+   {
     "stratum": "N20",
     "language": "Tamil and English",
     "script": "Taml+Latn",
@@ -187522,14 +187530,70 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N172",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "central_eastern_europe",
+     "region_label": "Central & Eastern Europe",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1866",
+     "script": "Latin",
+     "languages": "Slovak",
+     "kind": "1866 Slovak economic periodical",
+     "medium": "newspaper",
+     "medium_label": "Newspapers",
+     "pages": 11,
+     "countries": [
+      "SK"
+     ],
+     "place": "Skalica",
+     "place_precision": "provenance",
+     "place_basis": "Masthead and title page name Skalica.",
+     "lon": 17.23,
+     "lat": 48.84,
+     "x": 519.76,
+     "y": 100.78,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (human transcription without documented review).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://zenodo.org/records/11218527?member=Obzor_1866"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://zenodo.org/records/11218527/files/page.zip"
+      }
+     ],
+     "licences": [
+      "SSPT1 (Katu\u0161\u010d\u00e1k et al., 2024): record metadata says CC BY 4.0, its description also says CC BY-NC-SA. The 1866 periodical is public domain."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 307,
-    "captured_pages": 9183,
+    "captured_strata": 308,
+    "captured_pages": 9194,
     "frozen_pages": 895,
-    "extension_pages": 8293,
-    "total_pages": 9188,
+    "extension_pages": 8304,
+    "total_pages": 9199,
     "local_ready": 100,
     "open_ready": 21,
     "cloud_leads": 67,
@@ -187585,9 +187649,9 @@
     }
    },
    "totals": {
-    "live_strata": 304,
+    "live_strata": 305,
     "base_strata": 15,
-    "ext_strata": 289,
+    "ext_strata": 290,
     "gemini_scored": 197,
     "codex_sol_scored": 61,
     "claude_scored": 1,
@@ -201704,6 +201768,15 @@
      "language_id": "ar",
      "language_name": "Arabic",
      "slot_id": "ar-type-20c-news"
+    },
+    "N172": {
+     "tier": "2",
+     "subgroup": "un_national",
+     "language_id": "sk",
+     "language_name": "Slovak",
+     "script": "Latn",
+     "region": "Europe",
+     "country": "Slovakia"
     }
    }
   }
