@@ -26223,3 +26223,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-3-20261224-el-hw-postbyz-16c-18c-try2 -->
 - 2026-12-24 · W52.bench-expand-acquire-2 (standing slice) · §bench · No freeze for `ru-hw-19c-cursive` (try 2): the National Archives of Finland's ArchXAI Cyrillic training repository is still empty apart from its README, and Zenodo, Russian Wikisource and web search produced no ten-page draw; one try and two dead ends recorded. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-2-ru-hw-19c-cursive-try2.md)
   <!-- /W52.bench-expand-acquire-2-20261224-ru-hw-19c-cursive-try2 -->
+- 2026-12-24 — **W52.bench-expand-local** slice (standing). Scored Apple Vision on 2,021 frozen pages across 95 extension strata, with text on 1,840; 65 strata paired with cached PaddleOCR. [Measurement card](ArchiveProcessor/segbench-results/bench-corpus/ext-vision-20261224.md) · [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-w52-bench-expand-local-vision.md).
+  <!-- /W52.bench-expand-local-vision-20261224 -->
