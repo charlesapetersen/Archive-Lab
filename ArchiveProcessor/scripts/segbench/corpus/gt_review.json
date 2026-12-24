@@ -209,6 +209,7 @@
     "n183_sv_gbg_police.py": "97df018b8d898611ff207f284348c8545aed9b2e1e2354240db4bfd48e642c2a",
     "n185_da_wikisource_fraktur.py": "d6e35dfbee3b737a92f4297998bcfb7e622cf86bd90c318ab670d1cd9648d8b2",
     "n190_uk_wikisource_print.py": "4aa351e51fee7b3ef5a70623be9e64276adccd6b566859670f2876029b8e89ed",
+    "n191_zhws_ganzhou.py": "76d14dd19ccde047f6c8b3a9d827d7fcb5eb9bf84d75730c642553bd9f69a3b7",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2364,6 +2365,16 @@
       "publisher": "Ukrainian Wikisource (uk.wikisource.org, ProofreadPage quality level 4) + Wikimedia public-domain scans",
       "review_evidence": "36 validated (ProofreadPage level 4) pages from four Lviv books: Makovei, Vesniani buri (1895); Maupassant and Pontoppidan in Ukrainian translation (1899); Kleist, Die Marquise von O in Ukrainian translation (1903). Each page's revision history shows a human proofreader and a different human validator; bot-only steps excluded. Pinned revisions, deterministic extraction by n190_uk_wikisource_print.py; selection by sha256 order, round-robin across books. Pages with footnotes, lists, wiki links or under 500 characters excluded.",
       "sha256": "39679d739dcb4180e7ebc21ca9ef9487068e8b82cea862e9afec58f5b7bda290",
+      "url_field": "reference_url"
+    },
+    "N191": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "zh.wikisource.org",
+      "notes": "24 pages drawn from the pages a non-bot account marked level 3 or 4 with at least 60 Han characters; p.781 left out (ambiguous rare-glyph template). Markup resolved without character changes.",
+      "publisher": "Chinese Wikisource contributors",
+      "publisher_work": "嘉靖贛州府志 (Page: namespace)",
+      "review_evidence": "Tier 2. Base text bot-imported 2018-03-25 (LiouxiaoBot; origin unstated). Human accounts later marked these pages level 3 or 4; on the three such histories checked the proofreading changed no text, and on p.785 about 6%. No documented double transcription.",
+      "sha256": "e9e8020df1609c151610db9562c8d2a8095ed6e3b5d8cd60fff186546c94bddb",
       "url_field": "reference_url"
     },
     "N20": {

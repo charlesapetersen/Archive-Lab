@@ -18,14 +18,15 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 314,
+    "strata_total": 315,
     "tier1_strata": 251,
-    "clusters_total": 1136,
-    "pages_total": 8820,
+    "clusters_total": 1137,
+    "pages_total": 8844,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Asháninka|Latn",
       "Classical Chinese / Old Korean (Hanja / Idu)|Hani",
+      "Classical Chinese|Hant",
       "Cook Islands Māori (Rarotongan)|Latn",
       "Dharug (Sydney language) with English|Latn",
       "Fulfulde|Arab",
@@ -70,19 +71,19 @@
       "4_historical_handwriting_cursive": 135,
       "5_pre_modern_paleography": 367,
       "6_underrepresented_languages_scripts": 120,
-      "excluded_atlas_only": 239,
+      "excluded_atlas_only": 240,
       "unmapped_pending_audit": 106
     },
     "by_eligibility_clusters": {
       "eligible": 779,
-      "excluded": 239,
+      "excluded": 240,
       "pending": 118
     },
     "by_convention_flags_status": {
-      "pending_audit": 1136
+      "pending_audit": 1137
     },
     "by_difficulty_rating": {
-      "pending": 1136
+      "pending": 1137
     }
   },
   "strata": {
@@ -2744,6 +2745,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N190:cluster"
+      ]
+    },
+    "N191": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 24,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N191:zhws-ganzhou-jiajing"
       ]
     },
     "N20": {
@@ -27343,6 +27353,38 @@
         "ukr_Cyrl"
       ],
       "fineweb2_below_100m": false
+    },
+    "N191:zhws-ganzhou-jiajing": {
+      "source_cluster_id": "N191:zhws-ganzhou-jiajing",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N191",
+      "gt_tier": "Tier 2",
+      "page_count": 24,
+      "script_family": "Hant",
+      "lang_script_family": "classical-chinese_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Classical Chinese|Hant"
+      ]
     },
     "N20:nicholas-tamil-vocabulary": {
       "source_cluster_id": "N20:nicholas-tamil-vocabulary",

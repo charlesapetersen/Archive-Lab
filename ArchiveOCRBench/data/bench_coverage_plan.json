@@ -2070,10 +2070,12 @@
             "format_note": "woodblock print",
             "script": "Hant",
             "period": "1550–1900",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Open: Kanseki Repository / CText / Wikisource ZH verified woodblock editions (e.g. Ming/Qing encyclopedias or histories)",
-            "notes": "Distinct printing tradition from movable metal type."
+            "strata": [
+            "N191"
+          ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "Distinct printing tradition from movable metal type. N191 (Jiajing 1536 gazetteer, Tier 2; slightly before the slot period), no score yet."
           },
           {
             "slot_id": "zh-hw-xingshu",
@@ -8920,6 +8922,12 @@
       "language_id": "uk",
       "language_name": "Ukrainian",
       "slot_id": "uk-type-19c-print"
+    },
+    "N191": {
+      "tier": "1.a",
+      "language_id": "zh",
+      "language_name": "Chinese (Classical / Modern)",
+      "slot_id": "zh-type-woodblock"
     }
   },
   "updated_date": "2026-12-24",
