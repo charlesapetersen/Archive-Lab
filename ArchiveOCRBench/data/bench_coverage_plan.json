@@ -3560,8 +3560,10 @@
             "format_note": "manuscript codex",
             "script": "Syrc",
             "period": "1250–1890",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N221"
+            ],
+            "status_hint": "covered",
             "lead": "HMML / vHMML / Staatsbibliothek zu Berlin",
             "notes": "Canonical East Syriac script family with distinct vowel pointing.",
             "tries": [
@@ -9744,6 +9746,17 @@
       "language_id": "syc",
       "language_name": "Classical Syriac",
       "slot_id": "syc-type-print"
+    },
+    "N221": {
+      "tier": "1.b",
+      "subgroup": "1.b",
+      "language_id": "syc",
+      "language_name": "Classical Syriac",
+      "script": "Syrc",
+      "region": "Middle East",
+      "country": "Iraq",
+      "modality": "handwriting",
+      "slot_id": "syc-hw-east-syriac"
     }
   },
   "updated_date": "2026-12-24",

@@ -245,6 +245,7 @@
     "n214_el_fek_1947.py": "81c2a6ecb6c7695662a228c724710076a8d072c116695598fa19b751279cd9b5",
     "n217_ar_wikisource_monetary_1915.py": "8cf9bbeac579933581a428acf2fbc0169dd8dc6efe3b29a7ebcd0a8b2eb4518e",
     "n219_bikol_bandala_1704.py": "d5e5a7f4052e2e29f6ca8887b7a7c0b41d8a1bf6d6c2ff48d8cb113718de27b4",
+    "n221_syc_ahiqar_sachau336.py": "0019940ac37dfc53a0c1eee12cce6b0c3b11ef92c54210fe3b92400304e3a68d",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -3384,6 +3385,15 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N221": {
+      "gt_origin": "external-human-verified",
+      "host": "textgridlab.org",
+      "publisher": "The Story of Ahiqar, Georg-August-Universitaet Goettingen (ed. Simon Birol; CC BY-SA 4.0)",
+      "publisher_work": "https://ahiqar.uni-goettingen.de/",
+      "review_evidence": "Tier 1: scholarly TEI transcription of Berlin Sachau 336 from the DFG-funded Goettingen Ahiqar edition, named editor Simon Birol (TextGrid textgrid:3r671.5, md5 9ee1d22c5e1fdc120b0d1ada18af91f3), with earlier printed transcriptions by Gruenberg (1917) and Guzik (1936) credited as former editors. Extracted deterministically by n221_syc_ahiqar_sachau336.py (scribe's <sic>/<abbr> kept; editorial <corr>, <expan>, <supplied>, <note> dropped). No text authored, checked or corrected by an LLM or against the scans; folio alignment from the Berlin IIIF canvas labels, cross-checked by ink-row counts only.",
+      "sha256": "39d9a96eaed3b9c2767d4e223bdf7802d73b210bc8a76cb644c62be61ffac5c2",
       "url_field": "reference_url"
     }
   }
