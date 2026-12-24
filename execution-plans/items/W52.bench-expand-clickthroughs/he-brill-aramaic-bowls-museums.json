@@ -15,13 +15,13 @@
     "ill_page_range": null,
     "provider": "Brill via Stanford Libraries"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "interactive-clickthrough-2026-12-24",
   "added_date": "2026-12-24",
-  "notes": "Downloaded 2026-12-24 via Stanford proxy: 335 pp., 213 embedded images, 6,258 native Unicode Syriac chars + 49,420 native Unicode Hebrew chars. High-ROI candidate for open Tier 1.b Syriac handwriting slots as well as Aramaic/Hebrew bowls.",
+  "notes": "Downloaded 2026-12-24 via Stanford proxy: 335 pp., 213 embedded images, 6,258 native Unicode Syriac chars + 49,420 native Unicode Hebrew chars. High-ROI candidate for open Tier 1.b Syriac handwriting slots as well as Aramaic/Hebrew bowls. [2026-12-24 W52.bench-expand-acquire-2: dropped — slot already doubly covered + Syriac section wrong script / below floor. Volume is Ford & Morgenstern (2020), Aramaic Incantation Bowls in Museum Collections, Vol. 1: The Frau Professor Hilprecht Collection of Babylonian Antiquities, Jena (Brill MRLA 8, DOI 10.1163/9789004411838). (1) Section I (JBA and Hebrew Bowls): 30 bowls with crisp grayscale full-bowl plates (~952-1047 x 850-1388 px) and born-digital RTL Unicode Hebrew transcriptions (15 complete sequential bowls verified at 106 lines / 5,109 Hebrew chars, 0 Latin/footnote noise); however, Tier 1.a slot he-hw-aramaic-incantation-bowls was already filled by both N253 (11 zero-lacuna JBA bowls, Brill ABS Vol. 2, b9976d760) and N254 (25 lowest-lacuna JBA bowls, Brill ABS Vol. 1, 1762965e8) while this session inspected the PDF. (2) Section II (Syriac Bowls): only 6 bowls (HS 3018, 3039, 3053, 3056, 3062, 3066), all in Manichaean script (not Estrangela), below the 10-plate standalone floor and ineligible for syc-hw-estrangela. (3) Section III (Mandaic Bowls): only 4 bowls, below floor.]",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-24",
-    "summary": "Scans/plates and target-script text present: 1 files (34.2 MB), 335 PDF pp. (141 pp. w/ 213 imgs), 0 img files, 531,216 text chars [Latin 86% (358,638), Hebrew 12% (49,100), Syriac 1% (6,227)]."
+    "summary": "Already covered / below floor / wrong Syriac script: Section I has 30 Jena JBA/Hebrew bowls (15 complete verified), but Tier 1.a he-hw-aramaic-incantation-bowls is now doubly covered by N253 (b9976d760) + N254 (1762965e8); Section II has only 6 Manichaean-script Syriac bowls (not Estrangela, <10 floor); Section III has 4 Mandaic bowls (<10 floor)."
   }
 }
