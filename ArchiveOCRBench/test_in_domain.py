@@ -58,6 +58,32 @@ class Rule(unittest.TestCase):
         other = entry(id="b", exposed_strata=["X2"], checks=[], transfer="unverified-transfer")
         self.assertTrue(any("a: X2 is exposed" in line for line in in_domain.problems(ledger(entry(), other), SCORES, [])))
 
+    def test_best_other_local_must_be_strongest_eligible_local_reader(self):
+        stronger = SCORES + [{"stratum": "X2", "reader": "LightOnOCR-3 (Sherlock L40S)", "nes": 0.91, "pages": 40, "report": "lo.md"}]
+        probs = in_domain.problems(ledger(entry()), stronger, [])
+        self.assertTrue(any("strongest eligible local reader is LightOnOCR-3 (Sherlock L40S) at 91.00" in line for line in probs), probs)
+
+        missing_other = entry(checks=[{**entry()["checks"][0], "best_other_local": None}])
+        probs = in_domain.problems(ledger(missing_other), SCORES, [])
+        self.assertTrue(any("missing best_other_local on X2" in line for line in probs), probs)
+
+    def test_ineligible_readers_do_not_displace_best_other_local(self):
+        extra_scores = SCORES + [
+            {"stratum": "X2", "reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)", "nes": 0.98, "pages": 40, "report": "g.md"},
+            {"stratum": "X2", "reader": "RecallOnly (Colab T4)", "nes": 0.95, "pages": 40, "eligibility": "recall-diagnostic", "report": "r2.md"},
+            {"stratum": "X2", "reader": "PartialDraw (Colab T4)", "nes": 0.96, "pages": 20, "report": "p.md"},
+        ]
+        extra_baseline = [
+            {"stratum": "X2", "route": "contam-spec", "nes": 0.94, "n": 40, "contaminated": "source-overlap"},
+            {"stratum": "X2", "route": "cloud-route", "nes": 0.97, "n": 40, "mode": "cloud"},
+            {"stratum": "X2", "route": "churro-3b", "nes": 0.93, "n": 40},
+        ]
+        # Expose churro-3b on X2 via a second model in the ledger so churro-3b is ineligible as a comparator on X2.
+        data = ledger(entry())
+        data["models"]["churro-3b"] = {"name": "CHURRO-3B", "url": "https://example.org/c", "licence": "Qwen research licence", "terms": "non-commercial"}
+        data["entries"].append(entry(id="c", model="churro-3b", exposed_strata=["X2"], checks=[], transfer="unverified-transfer"))
+        self.assertEqual(in_domain.problems(data, extra_scores, extra_baseline), [])
+
 
 class Views(unittest.TestCase):
     ITEMS = [{"id": name, "script": script, "languages": "Greek", "medium": medium, "period_detail": "1850"}

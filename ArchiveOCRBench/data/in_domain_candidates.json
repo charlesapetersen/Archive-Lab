@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "item": "W52.bench-indomain-candidate-recs",
  "about": "Readers likely to do well on a kind of material because they were trained on similar pages. Kept apart from the leaderboards: a score on an exposed stratum is never quoted here as evidence. Exposure notes are internal; in_domain.public_view drops them.",
  "rule": "transfer-verified: every check on source-disjoint material scored at least 50% NES and came within 5 points of the best other local reader where measured. training-overlap-unknown: the measured scores met those marks and training separation is unverified. did-not-hold-up: a check missed a mark. unverified-transfer: no check is listed.",
@@ -188,8 +188,8 @@
      "pages": 40,
      "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
      "best_other_local": {
-      "reader": "Apple Vision",
-      "nes": 16.24
+      "reader": "LightOnOCR-3 (Sherlock L40S)",
+      "nes": 35.29
      }
     }
    ],
@@ -259,13 +259,18 @@
      "pages": 34,
      "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
      "best_other_local": {
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-      "nes": 68.06
+      "reader": "LightOnOCR-3 (Sherlock L40S)",
+      "nes": 88.19,
+      "paired_diff_nes": -3.25,
+      "paired_diff_ci95": [
+       -9.86,
+       1.38
+      ]
      }
     }
    ],
    "queued": [],
-   "note": null
+   "note": "Within noise of LightOnOCR-3 on 34 test pages (paired difference -3.3 points, 95% CI -9.9 to +1.4; 1 of 34 pages hit the 8,192-token cap)."
   },
   {
    "id": "churro-iberian-hands",
@@ -302,13 +307,18 @@
      "pages": 40,
      "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
      "best_other_local": {
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
-      "nes": 56.19
+      "reader": "LightOnOCR-3 (Sherlock L40S)",
+      "nes": 72.62,
+      "paired_diff_nes": -3.34,
+      "paired_diff_ci95": [
+       -9.88,
+       2.31
+      ]
      }
     }
    ],
    "queued": [],
-   "note": null
+   "note": "5 of 40 test pages (12.5%) hit the 8,192-token cap (non-cap NES 79.2%); paired against LightOnOCR-3, the difference is -3.3 points (95% CI -9.9 to +2.3)."
   },
   {
    "id": "churro-dutch-hands",
@@ -386,8 +396,8 @@
      "pages": 28,
      "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
      "best_other_local": {
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
-      "nes": 21.37
+      "reader": "LightOnOCR-3 (Sherlock L40S)",
+      "nes": 25.78
      }
     }
    ],
@@ -436,7 +446,7 @@
     }
    ],
    "queued": [],
-   "note": null
+   "note": "Only 10 of 40 test pages were pure Latin (84.4% NES, 60.5% Word F1); the rest were Old English (20 pages: 53.6% NES, 14.6% Word F1) or mixed Old English and Latin (10 pages: 68.6% NES, 27.5% Word F1), giving 29.3% Word F1 overall."
   },
   {
    "id": "churro-arabic-hands",
@@ -508,8 +518,8 @@
      "pages": 20,
      "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
      "best_other_local": {
-      "reader": "Apple Vision",
-      "nes": 2.2
+      "reader": "LightOnOCR-3 (Sherlock L40S)",
+      "nes": 32.67
      }
     }
    ],
@@ -662,13 +672,13 @@
      "pages": 40,
      "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
      "best_other_local": {
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-      "nes": 82.79
+      "reader": "OvisOCR3 (Sherlock L40S)",
+      "nes": 90.91
      }
     }
    ],
    "queued": [],
-   "note": null
+   "note": "Tested only on one 1800 Latvian blackletter book whose reference text lacked an independent second review (Tier 2); coverage across 1500–1945 books and newspapers is not yet verified."
   },
   {
    "id": "churro-spanish-print",
@@ -1228,8 +1238,8 @@
      "pages": 23,
      "report": "bench-corpus/ext-b195-qari-n95-20261220.md",
      "best_other_local": {
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
-      "nes": 13.3
+      "reader": "Apple Vision",
+      "nes": 29.73
      }
     }
    ],
@@ -1263,8 +1273,9 @@
      "pages": 80,
      "report": "bench-corpus/specialists.md",
      "best_other_local": {
-      "reader": "infinity-parser2-pro",
-      "nes": 54.5
+      "reader": "kurrent-v3",
+      "nes": 64.24,
+      "relationship": "fine-tune of this model"
      }
     }
    ],

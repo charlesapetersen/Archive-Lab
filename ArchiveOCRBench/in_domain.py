@@ -13,6 +13,20 @@ VERIFIED, UNVERIFIED, FAILED = "transfer-verified", "unverified-transfer", "did-
 OVERLAP_UNKNOWN = "training-overlap-unknown"
 FLOOR, MARGIN = 50.0, 5.0
 TERMS = ("open", "non-commercial")
+CLOUD_TOKENS = ("claude", "gemini", "gpt-", "gpt ", "openai", "anthropic", "subscription", "cloud api")
+MODEL_ALIASES = {
+    "churro-3b": ("churro3b", "fschurro"),
+    "emem-indic": ("ememindic",),
+    "altslate-indic": ("indicocr09b",),
+    "qari-2b": ("qariocr", "fsqari"),
+    "mannheim-german": ("germanhandwriting",),
+    "catmus-medieval": ("catmusmedieval",),
+    "bbaw-greek": ("greekminuscule",),
+    "biblia": ("biblia",),
+    "surya-fidel": ("suryafidel",),
+    "honkoku": ("honkoku",),
+    "bandit": ("banditocr",),
+}
 # The Processor's script and language ids, as the public map words them.
 SCRIPTS = {
     "latin": r"^Latin(?!.*(Fraktur|Kurrent|blackletter))", "fraktur": r"Fraktur|blackletter", "kurrent": r"Kurrent",
@@ -45,17 +59,45 @@ def verdict(entry, model):
     return OVERLAP_UNKNOWN if model.get("training_overlap") else VERIFIED
 
 
+def _is_cloud_reader(reader, row=None):
+    if row and row.get("mode") == "cloud":
+        return True
+    low = reader.casefold()
+    return any(tok in low for tok in CLOUD_TOKENS)
+
+
+def _norm_reader(text):
+    return re.sub(r"[^a-z0-9]+", "", text.casefold())
+
+
+def _model_key_for_reader(reader, exact_readers):
+    if reader in exact_readers:
+        return exact_readers[reader]
+    normalized = _norm_reader(reader)
+    for key, aliases in MODEL_ALIASES.items():
+        if any(alias in normalized for alias in aliases):
+            return key
+    return None
+
+
 def problems(ledger, scores, baseline):
     """What is wrong with the ledger, as sentences. `scores` are the extension scores and `baseline` the rows on the
     frozen strata (`stratum`, `route`, `nes`, `n`), both with NES as a fraction."""
-    out, seen, measured, exposed = [], set(), {}, {}
+    out, seen, measured, exposed, local_pool = [], set(), {}, {}, {}
+    exact_readers = {}
     for row in scores:
         measured.setdefault((row["stratum"], row["reader"]), []).append(
             (100 * row["nes"], row["pages"], row.get("report")))
+        if row.get("eligibility") != "recall-diagnostic" and not _is_cloud_reader(row["reader"], row):
+            local_pool.setdefault(row["stratum"], []).append((100 * row["nes"], int(row["pages"]), row["reader"]))
     for row in baseline:
         measured.setdefault((row["stratum"], row["route"]), []).append((100 * float(row["nes"]), int(row["n"]), None))
+        if not row.get("contaminated") and not _is_cloud_reader(row["route"], row):
+            local_pool.setdefault(row["stratum"], []).append((100 * float(row["nes"]), int(row["n"]), row["route"]))
     for entry in ledger["entries"]:
         exposed.setdefault(entry["model"], set()).update(entry["exposed_strata"])
+        for check in entry["checks"]:
+            exact_readers[check["reader"]] = entry["model"]
     for key, model in ledger["models"].items():
         if model["terms"] not in TERMS or not model["licence"] or not model["url"].startswith("https://"):
             out.append(f"{key}: a listed model needs known terms, a licence and a link")
@@ -90,6 +132,26 @@ def problems(ledger, scores, baseline):
                 if not any(abs(got - nes) <= 0.051 and pages in (None, n) and (report is None or source in (None, report))
                            for got, n, source in rows):
                     out.append(f"{name}: {reader} at {nes} on {check['stratum']} is not in the results")
+            eligible_others = [
+                (got, reader)
+                for got, n, reader in local_pool.get(check["stratum"], [])
+                if n == check["pages"]
+                and reader != check["reader"]
+                and _model_key_for_reader(reader, exact_readers) != entry["model"]
+                and check["stratum"] not in exposed.get(_model_key_for_reader(reader, exact_readers), ())
+            ]
+            if eligible_others:
+                best_nes, best_reader = max(eligible_others, key=lambda item: item[0])
+                if other is None:
+                    out.append(
+                        f"{name}: missing best_other_local on {check['stratum']}; "
+                        f"strongest eligible local reader is {best_reader} at {best_nes:.2f}"
+                    )
+                elif best_nes > other["nes"] + 0.051:
+                    out.append(
+                        f"{name}: best_other_local on {check['stratum']} cites {other['reader']} at {other['nes']}, "
+                        f"but strongest eligible local reader is {best_reader} at {best_nes:.2f}"
+                    )
     return out
 
 
