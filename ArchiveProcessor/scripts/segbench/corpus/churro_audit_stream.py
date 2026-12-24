@@ -17,6 +17,9 @@ Checks performed:
      with `batch_size=1`, `memory_map=True`, and periodic `pa.default_memory_pool().release_unused()`.
   6. Intra-draw perceptual duplicate check across the candidate pages.
   7. Manifest duplicate check against `manifest.jsonl` and `manifest-ext-v1.jsonl`.
+
+`--precheck` runs before a draw is built: it takes a text sample instead of staged pages, reads only the local
+fast index, looks the work up in the dead-end ledger and the manifests, and prints a verdict.
 """
 from __future__ import annotations
 
@@ -1401,6 +1404,199 @@ def run_local_audit(
     return result
 
 
+DEAD_ENDS = REPO / "execution-plans" / "items" / "W52.bench-expand-slices" / "dead-ends.jsonl"
+MANIFEST_URL_FIELDS = ("item_url", "work_url", "edition_url", "reference_url")
+
+
+def _bare_url(url: str) -> str:
+    return re.sub(r"^[a-z]+://(www\.)?", "", url.strip().lower()).rstrip("/")
+
+
+def _find_known_work(id_re: re.Pattern[str] | None, source_url: str, manifests: list[Path], dead_ends: Path,
+                     ignore_stratum: str) -> tuple[list[str], list[str], list[str]]:
+    """(manifest strata that may be this work, other strata or ledger entries at the same URL, dead-end entries).
+
+    One deposit can hold many works, so with identifiers a URL match alone is only reported, not held against
+    the draw; without identifiers it is all there is to go on.
+    """
+    url = _bare_url(source_url)
+    same_work: dict[str, str] = {}
+    same_deposit: set[str] = set()
+    for path in manifests:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            stratum = str(row.get("stratum") or "")
+            if stratum == ignore_stratum or stratum in same_work:
+                continue
+            urls = [_bare_url(str(row[f])) for f in MANIFEST_URL_FIELDS if row.get(f)]
+            named = " ".join(str(row.get(f) or "") for f in ("collection", "source", *MANIFEST_URL_FIELDS))
+            at_url = bool(url) and any(u == url or u.startswith((url + "/", url + "?", url + "#")) for u in urls)
+            if (id_re is not None and id_re.search(named)) or (id_re is None and at_url):
+                same_work[stratum] = str(row.get("collection") or row.get("source") or "")
+            elif at_url:
+                same_deposit.add(stratum)
+    ledger: list[str] = []
+    if dead_ends.is_file():
+        for line in dead_ends.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            named = " ".join(str(row.get(f) or "") for f in ("portal_or_work", "source", "url", "reason"))
+            title = str(row.get("portal_or_work") or row.get("source") or row.get("url") or "")
+            at_url = bool(url) and url in named.lower()
+            if (id_re is not None and id_re.search(named)) or (id_re is None and at_url):
+                ledger.append(f"{title}: {str(row.get('reason') or '')[:240]}")
+            elif at_url:
+                same_deposit.add(f"dead end '{title}'")
+    return ([f"{k}: {v}" for k, v in same_work.items()], sorted(same_deposit - set(same_work)), ledger)
+
+
+def _passage_hits_by_record(anchors: list[str], norm_text_path: Path, temp_dir: Path) -> list[tuple[int, str]]:
+    """(1-based record line, anchor) for every passage hit; record lines match churro-meta-index.tsv."""
+    if not anchors:
+        return []
+    rg_bin = shutil.which("rg")
+    if not rg_bin:
+        with norm_text_path.open("r", encoding="utf-8") as fh:
+            return [(n, a) for n, line in enumerate(fh, start=1) for a in anchors if a in line]
+    anchors_path = temp_dir / "anchors.txt"
+    anchors_path.write_text("\n".join(anchors) + "\n", encoding="utf-8")
+    proc = subprocess.run([rg_bin, "-a", "-n", "-o", "-F", "-f", str(anchors_path), str(norm_text_path)],
+                          capture_output=True, text=True, encoding="utf-8", check=False)
+    if proc.returncode not in (0, 1):
+        raise RuntimeError(f"ripgrep passage matcher exited with rc={proc.returncode}: {proc.stderr.strip()}")
+    return [(int(n), a) for n, _, a in (line.partition(":") for line in proc.stdout.splitlines())]
+
+
+def run_precheck(
+    texts: list[str],
+    *,
+    identifiers_pattern: str = "",
+    language_name: str = "",
+    source_url: str = "",
+    stratum: str = "",
+    local_index_root: Path | None = None,
+    manifests: list[Path] | None = None,
+    dead_ends: Path | None = None,
+    expected_shards: int | None = EXPECTED_SHARDS,
+) -> dict:
+    """Judge a text sample against the local CHURRO-DS fast index, the manifests and the dead-end ledger."""
+    root = local_index_root or DEFAULT_LOCAL_INDEX_ROOT
+    tree_path = root / "churro-tree.json"
+    shards = json.loads(tree_path.read_text(encoding="utf-8")) if tree_path.is_file() else []
+    meta = _load_valid_fast_index(root, tree_path, shards) if shards else None
+    if meta is None or (expected_shards is not None and len(shards) != expected_shards):
+        raise FileNotFoundError(f"no valid CHURRO-DS fast index in {root}; build it with --sync-index")
+    anchors, _ = build_passage_anchors(texts)
+    id_re = re.compile(identifiers_pattern, re.I) if identifiers_pattern else None
+
+    with tempfile.TemporaryDirectory(prefix="churro-precheck-") as tmp:
+        hits = _passage_hits_by_record(anchors, root / FAST_NORM_TEXT_NAME, Path(tmp))
+    id_hits: list[list] = []
+    text_id_hits = 0
+    if id_re is not None:
+        id_hits, text_id_hits, _, _ = _scan_identifiers_and_script_fast(
+            root / FAST_META_INDEX_NAME, root / FAST_CLEAN_TEXT_NAME, id_re, None, identifiers_pattern, "")
+    wanted = {n for n, _ in hits}
+    subset_of: dict[int, str] = {}
+    if wanted:
+        with (root / FAST_META_INDEX_NAME).open("r", encoding="utf-8") as fh:
+            for n, line in enumerate(fh, start=1):
+                if n in wanted:
+                    subset_of[n] = (line.rstrip("\n").split("\t") + [""] * 4)[3]
+    passages = sorted({a for _, a in hits})
+    subsets = Counter(subset_of.get(n, "?") for n in {n for n, _ in hits})
+    samples: dict[str, str] = {}
+    for n, a in hits:
+        samples.setdefault(a, subset_of.get(n, "?"))
+
+    same_work, same_deposit, ledger = _find_known_work(
+        id_re, source_url,
+        manifests if manifests is not None else [RESULTS / "manifest.jsonl", RESULTS / "manifest-ext-v1.jsonl"],
+        dead_ends or DEAD_ENDS, stratum)
+    id_subsets = Counter(str(h[1]) for h in id_hits)
+    overlap = bool(passages or id_hits)
+    aggregator = bool(re.search(r"huggingface\.co/.*churro", source_url, re.I))
+
+    reasons: list[str] = []
+    if not anchors:
+        reasons.append("the sample is under 48 letters and digits, so no passage could be compared")
+    if same_work:
+        reasons.append("the manifests may already hold this work (check 3)")
+    if ledger:
+        reasons.append("the dead-end ledger names it; read why before going on")
+    if overlap and not source_url:
+        reasons.append("overlap found and no --source-url names the deposit the draw would come from")
+    if id_hits and not passages:
+        reasons.append("CHURRO-DS metadata matches the identifiers although the sample's passages do not")
+
+    if overlap and aggregator:
+        verdict = "reject"
+        reasons = ["the source is a CHURRO-DS bundle, whose text is model-cleaned (checks 2 and 5)"]
+    elif reasons:
+        verdict = "needs review"
+    elif overlap:
+        verdict = "usable with exclusions"
+        reasons.append("CHURRO-DS overlaps this text; check 2 allows the draw only on the conditions below")
+    else:
+        verdict = "clear"
+        reasons.append("no CHURRO-DS passage or identifier match, and the work is in neither manifest nor ledger")
+
+    confirm = ["this is a CHURRO-DS pre-check of a sample only: run the full audit on the staged draw, and the "
+               "other check 2 corpora and checks 1 to 5"]
+    confirm.append("the reference is human-made or human-verified and untouched (this tool cannot tell)")
+    if overlap:
+        confirm += [
+            "scans and text come from the original upstream deposit of these subsets, with a rights record, "
+            "never from CHURRO-DS or another aggregator's cleaned bundle",
+            "the hits are the deposit itself, not a generic formula (false positive) or a widely mirrored text",
+            "the manifest contamination note records the overlap and excludes CHURRO-3B and every other model "
+            "trained on CHURRO-DS or the subset, then freeze with --allow-churro-overlap",
+        ]
+    result = {
+        "verdict": verdict,
+        "reasons": reasons,
+        "anchors": len(anchors),
+        "passage_hit_count": len(passages),
+        "passage_subsets": dict(subsets.most_common()),
+        "passage_samples": [[subset, a] for a, subset in list(samples.items())[:5]],
+        "metadata_identifier_hit_count": len(id_hits),
+        "metadata_identifier_subsets": dict(id_subsets.most_common()),
+        "text_identifier_hits": text_id_hits,
+        "manifest_matches": same_work,
+        "same_url_entries": same_deposit,
+        "dead_end_matches": ledger,
+        "confirm": confirm,
+    }
+    if language_name:
+        result["language_records"] = sum(v for k, v in meta["languages"].items() if k.lower() == language_name.lower())
+    return result
+
+
+def _print_precheck(result: dict) -> None:
+    print(f"verdict: {result['verdict']}")
+    for reason in result["reasons"]:
+        print(f"  because {reason}")
+    print(f"passage hits: {result['passage_hit_count']} of {result['anchors']} anchors; records by CHURRO subset: "
+          f"{result['passage_subsets'] or 'none'}")
+    for subset, passage in result["passage_samples"]:
+        print(f"  [{subset}] {passage}")
+    print(f"identifier matches: metadata {result['metadata_identifier_hit_count']} "
+          f"{result['metadata_identifier_subsets'] or ''}, text {result['text_identifier_hits']}")
+    if "language_records" in result:
+        print(f"CHURRO-DS records in that language: {result['language_records']}")
+    for label, key in (("manifest", "manifest_matches"), ("dead end", "dead_end_matches")):
+        for entry in result[key][:8]:
+            print(f"{label}: {entry}")
+    if result["same_url_entries"]:
+        print(f"also at that URL (other works of the deposit): {'; '.join(result['same_url_entries'][:8])}")
+    print("still to confirm:")
+    for line in result["confirm"]:
+        print(f"  - {line}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Lightweight streaming CHURRO-DS pre-freeze overlap & hygiene audit."
@@ -1445,6 +1641,10 @@ def main(argv: list[str] | None = None) -> int:
         help="When used with --sync-index, skip building the precomputed fast index.",
     )
     parser.add_argument("--pairs", type=Path, default=None, help="Optional explicit path to source-pairs.jsonl.")
+    parser.add_argument("--precheck", action="store_true",
+                        help="Judge a text sample before building a draw; uses --sample, --identifiers, --language, --source-url.")
+    parser.add_argument("--sample", action="append", default=[], help="UTF-8 text sample for --precheck (repeatable; - for stdin).")
+    parser.add_argument("--source-url", default="", help="Deposit or work URL the draw would come from (--precheck).")
     args = parser.parse_args(argv)
 
     if args.sync_index:
@@ -1470,6 +1670,19 @@ def main(argv: list[str] | None = None) -> int:
             build_heldout=True,
         )
         print(json.dumps(summary, indent=2, ensure_ascii=False), flush=True)
+        return 0
+
+    if args.precheck:
+        if not args.sample:
+            parser.error("--precheck needs --sample FILE (or - for stdin)")
+        texts = [sys.stdin.read() if f == "-" else Path(f).read_text(encoding="utf-8") for f in args.sample]
+        result = run_precheck(
+            texts, identifiers_pattern=args.identifiers, language_name=args.language, source_url=args.source_url,
+            stratum=args.stratum, local_index_root=args.local_index_root)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        _print_precheck(result)
         return 0
 
     if args.skip_heldout_perceptual and args.require_heldout_perceptual:

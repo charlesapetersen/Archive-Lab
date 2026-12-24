@@ -156,7 +156,11 @@ def _check_audit_gate(audit: dict[str, Any], *, allow_churro_overlap: bool) -> N
         if img_hits or held_hits or passage_hits > 0:
             raise ValueError(
                 f"CHURRO-DS overlap detected (image_hits={len(img_hits)}, heldout_matches={len(held_hits)}, "
-                f"passage_hits={passage_hits}); pass --allow-churro-overlap only for acknowledged upstream corpora"
+                f"passage_hits={passage_hits}). Charter check 2 allows a scoped exclusion: if the scans and "
+                "human-verified text come from the original upstream deposit (never CHURRO-DS's cleaned bundle), "
+                "record the overlap in the contamination note, exclude every CHURRO-DS-trained model from scoring "
+                "the stratum, and rerun with --allow-churro-overlap. `churro_audit_stream.py --precheck` shows "
+                "which subsets matched. Otherwise reject the draw."
             )
 
 

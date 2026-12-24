@@ -229,7 +229,7 @@ class FreezeStratumTests(unittest.TestCase):
             # Inject exact image SHA collision into CHURRO index
             idx = _make_local_index(root, [rows[0]["image_sha256"]])
             fix = _make_repo_fixtures(root)
-            with self.assertRaisesRegex(ValueError, "CHURRO-DS overlap detected"):
+            with self.assertRaisesRegex(ValueError, "CHURRO-DS overlap detected.*original upstream deposit.*exclude every"):
                 fs.freeze_stratum(
                     stage,
                     _sample_meta(),

@@ -851,5 +851,73 @@ class ChurroAuditStreamTests(unittest.TestCase):
             self.assertEqual(res["heldout_matches"][0][3], "perceptual")
 
 
+class PrecheckTests(unittest.TestCase):
+    """--precheck judges a text sample before any page is downloaded or staged."""
+
+    KEPT = "The orchard committee of the upper valley resolved to share the spring water by turns."
+    CLEAN = "Accounts of a harbour pilot, noting tides, cargoes of salt and the price of new rope."
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        record = {"dataset_id": "valleyset", "example_id": "v1", "image": "v1.jpg", "main_language": "English",
+                  "cleaned_transcription": self.KEPT}
+        other = dict(record, dataset_id="otherset", cleaned_transcription="Unrelated parish minutes of a vestry.")
+        self.index = _build_synthetic_local_index(self.root / "index", [other, record], ["0" * 64, "1" * 64])
+        self.assertEqual(cas.main(["--build-fast-index", "--local-index-root", str(self.index),
+                                   "--archive-root", str(self.root / "offline")]), 0)
+        self.manifest = self.root / "manifest.jsonl"
+        self.manifest.write_text(json.dumps({
+            "stratum": "N9", "collection": "Harbour Pilot Daybook",
+            "item_url": "https://deposit.example/records/7?member=pilot"}) + "\n")
+        self.dead = self.root / "dead-ends.jsonl"
+        self.dead.write_text(json.dumps({"portal_or_work": "Lantern Gazette", "reason": "cropped scans"}) + "\n")
+
+    def check(self, text, **kwargs):
+        return cas.run_precheck([text], local_index_root=self.index, manifests=[self.manifest],
+                                dead_ends=self.dead, expected_shards=1, **kwargs)
+
+    def test_clean_sample_is_clear(self):
+        result = self.check(self.CLEAN, source_url="https://deposit.example/records/8", identifiers_pattern="rope co")
+        self.assertEqual(result["verdict"], "clear")
+        self.assertTrue(any("cannot tell" in line for line in result["confirm"]))
+
+    def test_overlap_from_the_original_deposit_names_the_subset_and_conditions(self):
+        result = self.check(self.KEPT, source_url="https://deposit.example/records/8", identifiers_pattern="orchard co")
+        self.assertEqual(result["verdict"], "usable with exclusions")
+        self.assertEqual(result["passage_subsets"], {"valleyset": 1})
+        self.assertEqual(result["passage_samples"][0][0], "valleyset")
+        self.assertTrue(any("original upstream deposit" in line for line in result["confirm"]))
+
+    def test_overlap_without_a_deposit_or_from_the_cleaned_bundle_is_not_usable(self):
+        self.assertEqual(self.check(self.KEPT)["verdict"], "needs review")
+        bundle = "https://huggingface.co/datasets/stanford-oval/churro-dataset"
+        self.assertEqual(self.check(self.KEPT, source_url=bundle)["verdict"], "reject")
+        self.assertEqual(self.check("too short")["verdict"], "needs review")
+
+    def test_known_works_are_flagged_and_a_shared_deposit_is_only_reported(self):
+        self.assertIn("N9", self.check(self.CLEAN, identifiers_pattern="pilot daybook")["manifest_matches"][0])
+        self.assertEqual(self.check(self.CLEAN, identifiers_pattern="lantern gazette")["verdict"], "needs review")
+        shared = self.check(self.CLEAN, identifiers_pattern="salt ledger",
+                            source_url="https://deposit.example/records/7")
+        self.assertEqual((shared["verdict"], shared["same_url_entries"]), ("clear", ["N9"]))
+        self.assertEqual(self.check(self.CLEAN, source_url="https://deposit.example/records/7")["verdict"],
+                         "needs review")
+
+    def test_cli_reads_stdin_without_stage_images(self):
+        done = subprocess.run(
+            [sys.executable, str(Path(cas.__file__)), "--precheck", "--sample", "-", "--local-index-root",
+             str(self.index)], input=self.CLEAN, text=True, capture_output=True)
+        # The CLI insists on the real shard count, so a one-shard index is refused rather than called clear.
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("--sync-index", done.stderr)
+        canned = self.check(self.KEPT)
+        with mock.patch.object(sys, "stdin", io.StringIO(self.KEPT)), \
+                mock.patch.object(cas, "run_precheck", return_value=canned) as run, mock.patch("builtins.print"):
+            self.assertEqual(cas.main(["--precheck", "--sample", "-"]), 0)
+        self.assertEqual(run.call_args.args[0], [self.KEPT])
+
+
 if __name__ == "__main__":
     unittest.main()
