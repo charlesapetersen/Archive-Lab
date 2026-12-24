@@ -1,0 +1,181 @@
+{
+  "report": "bench-corpus/ext-mc118-qari-ocr-v03-2b-r200-20261223.md",
+  "pack_name": "mc118-qari-ocr-v03-2b-r200-20261223",
+  "candidate": "qari-ocr-v03-2b",
+  "model": "NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct",
+  "revision": "dabe11e3990176858b26eacfef3ee16fff1d5970",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "6911242bc0ae67eb68760d7fd3e91d86acb406d60a664787d4b8aec31337cc14"
+  },
+  "input_manifest_sha256": "8f967b6ee9e4e82296fb6a567b374f0d23ad9c3e07c376a6b637021b4d0aa1ca",
+  "timing": {
+    "pages": 77,
+    "load_seconds": 212.2,
+    "wall_seconds": 5371.4,
+    "counts": {
+      "ok": 24,
+      "cap": 53,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N122",
+      "reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "setting": "qari-ocr-v03-2b vLLM T4-hm",
+      "pages": 30,
+      "with_text": 30,
+      "nes": 0.14427143676507997,
+      "word_f1": 0.009652155982585694,
+      "chars_read": 163715,
+      "truth_chars": 18452,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.1071061065379095,
+        0.18327194211026177
+      ],
+      "word_f1_ci95": [
+        0.005180120042519028,
+        0.014636604249510455
+      ],
+      "median_nes": 0.1499436302142052,
+      "cap_pages": 13,
+      "error_pages": 0,
+      "non_cap_nes": 0.2304356568175773,
+      "non_cap_word_f1": 0.015292521101606938,
+      "wall_seconds": 1017.24,
+      "report": "bench-corpus/ext-mc118-qari-ocr-v03-2b-r200-20261223.md"
+    },
+    {
+      "stratum": "N124",
+      "reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "setting": "qari-ocr-v03-2b vLLM T4-hm",
+      "pages": 11,
+      "with_text": 11,
+      "nes": 0.06216237150856494,
+      "word_f1": 0.004644744950321727,
+      "chars_read": 78404,
+      "truth_chars": 9391,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.026064132497401016,
+        0.11105296910919159
+      ],
+      "word_f1_ci95": [
+        0.00010307153164296022,
+        0.011103548857559554
+      ],
+      "median_nes": 0.03347947389398165,
+      "cap_pages": 9,
+      "error_pages": 0,
+      "non_cap_nes": 0.21126315789473682,
+      "non_cap_word_f1": 0.024444444444444446,
+      "wall_seconds": 896.42,
+      "report": "bench-corpus/ext-mc118-qari-ocr-v03-2b-r200-20261223.md"
+    },
+    {
+      "stratum": "N127",
+      "reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "setting": "qari-ocr-v03-2b vLLM T4-hm",
+      "pages": 14,
+      "with_text": 14,
+      "nes": 0.050382002475919195,
+      "word_f1": 0.00318337823431127,
+      "chars_read": 120049,
+      "truth_chars": 12289,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.0327020081521315,
+        0.07563536575331638
+      ],
+      "word_f1_ci95": [
+        0.0006811519230678117,
+        0.006908968724665614
+      ],
+      "median_nes": 0.040320378629289166,
+      "cap_pages": 13,
+      "error_pages": 0,
+      "non_cap_nes": 0.18523489932885906,
+      "non_cap_word_f1": 0.023255813953488372,
+      "wall_seconds": 1397.2,
+      "report": "bench-corpus/ext-mc118-qari-ocr-v03-2b-r200-20261223.md"
+    },
+    {
+      "stratum": "N128",
+      "reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "setting": "qari-ocr-v03-2b vLLM T4-hm",
+      "pages": 10,
+      "with_text": 10,
+      "nes": 0.1357658553783742,
+      "word_f1": 0.03367566420355032,
+      "chars_read": 64790,
+      "truth_chars": 5189,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.04977018090173337,
+        0.2384773303064219
+      ],
+      "word_f1_ci95": [
+        4.927322000492732e-05,
+        0.08348979668533203
+      ],
+      "median_nes": 0.05261453780152181,
+      "cap_pages": 6,
+      "error_pages": 0,
+      "non_cap_nes": 0.2951547166824945,
+      "non_cap_word_f1": 0.08412756898386965,
+      "wall_seconds": 991.31,
+      "report": "bench-corpus/ext-mc118-qari-ocr-v03-2b-r200-20261223.md"
+    },
+    {
+      "stratum": "N139",
+      "reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "setting": "qari-ocr-v03-2b vLLM T4-hm",
+      "pages": 12,
+      "with_text": 12,
+      "nes": 0.09323963439121584,
+      "word_f1": 0.004893652171897213,
+      "chars_read": 112978,
+      "truth_chars": 19142,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.07761049812658814,
+        0.1067551709818294
+      ],
+      "word_f1_ci95": [
+        0.002427809953037182,
+        0.007610877537207031
+      ],
+      "median_nes": 0.10034915298073188,
+      "cap_pages": 12,
+      "error_pages": 0,
+      "non_cap_nes": 0.0,
+      "non_cap_word_f1": 0.0,
+      "wall_seconds": 1393.96,
+      "report": "bench-corpus/ext-mc118-qari-ocr-v03-2b-r200-20261223.md"
+    }
+  ]
+}

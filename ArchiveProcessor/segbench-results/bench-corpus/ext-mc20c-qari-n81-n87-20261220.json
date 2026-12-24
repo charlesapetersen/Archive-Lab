@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-mc20c-qari-n81-n87-20261220.md",
+  "pack_name": "mc20c-qari-n81-n87-20261220",
+  "candidate": "qari-ocr-v03-2b",
+  "model": "NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct",
+  "revision": "dabe11e3990176858b26eacfef3ee16fff1d5970",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "6911242bc0ae67eb68760d7fd3e91d86acb406d60a664787d4b8aec31337cc14"
+  },
+  "input_manifest_sha256": "3a32ea58aa52d1515eb36790de1bd2d8341548de8988923b21bec728b78d2390",
+  "timing": {
+    "pages": 61,
+    "load_seconds": 248.6,
+    "wall_seconds": 1751.2,
+    "counts": {
+      "ok": 15,
+      "cap": 46,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N81",
+      "reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "setting": "qari-ocr-v03-2b vLLM T4-hm",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.09752500029360484,
+      "word_f1": 0.002690058354014931,
+      "chars_read": 224380,
+      "truth_chars": 32613,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.08440210113604489,
+        0.11230576493109083
+      ],
+      "word_f1_ci95": [
+        0.0005084745762711864,
+        0.006181033816575598
+      ],
+      "median_nes": 0.08713954956851189,
+      "cap_pages": 32,
+      "error_pages": 0,
+      "non_cap_nes": 0.16503838764997922,
+      "non_cap_word_f1": 0.009941003074131653,
+      "wall_seconds": 4643.01,
+      "report": "bench-corpus/ext-mc20c-qari-n81-n87-20261220.md"
+    },
+    {
+      "stratum": "N87",
+      "reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "setting": "qari-ocr-v03-2b vLLM T4-hm",
+      "pages": 21,
+      "with_text": 21,
+      "nes": 0.06296752091121734,
+      "word_f1": 0.0008609581398697046,
+      "chars_read": 129228,
+      "truth_chars": 4471,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.033102257623312856,
+        0.0967825426978514
+      ],
+      "word_f1_ci95": [
+        0.0,
+        0.002427383651873448
+      ],
+      "median_nes": 0.016295310941137342,
+      "cap_pages": 14,
+      "error_pages": 0,
+      "non_cap_nes": 0.16585435116246977,
+      "non_cap_word_f1": 0.0021164021164021165,
+      "wall_seconds": 1496.76,
+      "report": "bench-corpus/ext-mc20c-qari-n81-n87-20261220.md"
+    }
+  ]
+}

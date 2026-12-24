@@ -38,6 +38,17 @@ class TestHonkokuOcrExt(unittest.TestCase):
             "f46267754d406431f6e035f9e20b8552af8ff1ab5ca13bcac8f4b1abbd02090c",
         )
         self.assertIn("onnxruntime-gpu", c["pip"])
+        self.assertEqual(c["det_input_size"], 1024)
+
+    def test_resolve_det_input_size(self) -> None:
+        # Concrete ONNX dims override a stale 1280 config (rtmdet-s-1280x1280.onnx expects 1024).
+        self.assertEqual(H.resolve_det_input_size({"det_input_size": 1280}, [1, 3, 1024, 1024]), 1024)
+        # Dynamic or missing ONNX dims fall back to config / default.
+        self.assertEqual(H.resolve_det_input_size({"det_input_size": 1024}, [1, 3, "H", "W"]), 1024)
+        self.assertEqual(H.resolve_det_input_size({}, None), H.DET_INPUT_SIZE)
+        # Non-square ONNX dims fail loudly.
+        with self.assertRaises(ValueError):
+            H.resolve_det_input_size({"det_input_size": 1024}, [1, 3, 1024, 1280])
 
     def test_decode_markup_and_plain_text(self) -> None:
         tok = _FakeTok()

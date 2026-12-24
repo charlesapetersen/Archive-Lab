@@ -132,6 +132,23 @@ def sort_vertical_rtl(
     return out
 
 
+def resolve_det_input_size(entry: dict[str, Any], input_shape: Any = None) -> int:
+    """Resolve square RTMDet input size, preferring concrete ONNX input dims over stale config."""
+    configured = int(entry.get("det_input_size", DET_INPUT_SIZE))
+    if isinstance(input_shape, (list, tuple)) and len(input_shape) >= 4:
+        h, w = input_shape[2], input_shape[3]
+        if isinstance(h, int) and isinstance(w, int) and h > 0 and w > 0:
+            if h != w:
+                raise ValueError(f"Expected square ONNX detector input, got {(h, w)}")
+            if h != configured:
+                print(
+                    f"[honkoku-ocr] ONNX detector expects {h}x{w}; overriding configured det_input_size={configured}",
+                    file=sys.stderr,
+                )
+            return h
+    return configured
+
+
 def compute_letterbox_params(width: int, height: int, target: int = DET_INPUT_SIZE) -> tuple[int, int, float]:
     """Return `(new_w, new_h, scale)` fitting `(width, height)` inside `target x target`."""
     if width <= 0 or height <= 0:
@@ -239,13 +256,14 @@ def _default_pipeline_factory(entry: dict[str, Any]) -> tuple[Callable[[Any], li
     available = ort.get_available_providers()
     ort_providers = [p for p in providers if p in available] or ["CPUExecutionProvider"]
     det_sess = ort.InferenceSession(str(det_path), providers=ort_providers)
-    det_input_name = det_sess.get_inputs()[0].name
+    det_input = det_sess.get_inputs()[0]
+    det_input_name = det_input.name
     score_thr = float(entry.get("det_score_threshold", 0.3))
     nms_thr = float(entry.get("det_nms_threshold", 0.4))
     max_det = int(entry.get("det_max_detections", 100))
     raw_cls = entry.get("det_line_class_ids")
     line_class_ids = {int(c) for c in raw_cls} if raw_cls is not None else None
-    input_size = int(entry.get("det_input_size", DET_INPUT_SIZE))
+    input_size = resolve_det_input_size(entry, getattr(det_input, "shape", None))
 
     def detect_crops(image: Any) -> list[Any]:
         inp, scale = preprocess_det_image(image, target=input_size)
