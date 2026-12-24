@@ -6,13 +6,13 @@
   "url": "https://github.com/magarw/ailla-ocr",
   "blocker": "Source PDFs/scans are hosted on AILLA (https://ailla.utexas.org), which requires a free registered user account to download open-access media files",
   "what_to_download": "Register a free account at https://ailla.utexas.org and download open-access PDFs for the gold-annotated items (e.g. Chuj dictionary CAC002R066I001 [18 pp.] + CAC004R001I001, Sharanahua MCD001R003I103 / R006I103 / R007I103 / R008I103 / R027I103, Zoque ZOH004R001I001) to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/americas-ailla-ocr/. Note: verify publication date & non-scriptural genre per item (quh/13QullaTomasCastroVela2 and quh/2019CandeSQF059 are modern 2013/2019 oral transcripts, not historical).",
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "W52.bench-expand-strata-americas-oceania",
   "added_date": "2026-12-19",
-  "notes": "GitHub repo magarw/ailla-ocr holds 8,669 .txt files including human-corrected gold_annotations/ directories (e.g. CAC002R066I001 Chuj dictionary). Repository has no explicit LICENSE file; treat source scans as copyrighted/non-commercial evaluation (publish_image: false) per 2026-12-17 rule. Staged 2026-12-22 in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/americas-ailla-ocr/: all 8 requested PDFs downloaded after AILLA login (Chuj: CAC002R066I001.pdf, CAC004R001I001.pdf; Zoque: ZOH004R001I001.pdf; Sharanahua: MCD001R003I103.pdf, MCD001R006I103.pdf, MCD001R007I103.pdf, MCD001R008I103.pdf, MCD001R027I103.pdf).",
+  "notes": "GitHub repo magarw/ailla-ocr holds 8,669 .txt files including human-corrected gold_annotations/ directories. Repository has no explicit LICENSE file; treat source scans as copyrighted/non-commercial evaluation (publish_image: false) per 2026-12-17 rule. Staged 2026-12-22 in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/americas-ailla-ocr/ (all 8 PDFs). Audited 2026-12-24 by W52.bench-expand-acquire-1 and DROPPED: 7 of 8 PDFs are born-digital with 0 image pages (CAC002R066I001.pdf 437 pp, ZOH004R001I001.pdf 1968 pp, MCD001R003/R006/R007/R008/R027I103.pdf). Only CAC004R001I001.pdf (127 two-page spreads, Cristina Buenrostro, Chuj de San Mateo Ixtatan, El Colegio de Mexico 2009, ISBN 978-968-12-1376-3) is scanned images, and its 23 gold_annotations/*.txt files (18.txt-40.txt) fail ground-truth quality: dropped lines (e.g. 18.txt drops masan+al and y+alkal+al phonological rules), scrambled reading order across spreads/interlinear blocks (18.txt, 20.txt), dropped/misplaced apostrophes and spaces (19.txt bởian, atzam atz am), and surviving OCR noise characters across the 23 files (ỉ x8, ở x1, ẻ x1, ľ x1, ³ x1). Do not freeze verbatim without independent human re-proofreading. Raw PDFs left untouched in cache.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-24",
-    "summary": "Scans/plates and target-script text present: 8 files (97.3 MB), 2600 PDF pp. (127 pp. w/ 127 imgs), 0 img files, 2,087,677 text chars [Latin 100% (1,655,073), Greek 0% (10)]."
+    "summary": "Dropped 2026-12-24: 7/8 PDFs are born-digital (0 image pages); the sole scanned PDF (CAC004R001I001.pdf, 127 spreads, Chuj 2009) has defective gold_annotations/ (dropped lines, scrambled interlinear reading order, surviving OCR noise chars ỉ/ở/ẻ/ľ/³)."
   }
 }
