@@ -26160,3 +26160,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-3-20261224-ko-type-20c-news-lead -->
 - 2026-12-24 · W52.bench-expand-acquire-5 (standing slice) · Froze **L155**, 40 pages of 16th-century Aljamiado manuscripts (Old Spanish in Arabic script; 27,520 chars; Tier 1 IRHAS v1.0.0). CHURRO-DS audit clean; kept mirrors verified. Unscored; $0, 0 CU; published bench copy is behind. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-5-l155-aljamiado.md).
   <!-- /W52.bench-expand-acquire-5-l155-aljamiado -->
+- 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · §bench · No freeze for `ko-hw-joseon-hanja`: recorded the Academy of Korean Studies cursive-document service as its `known_source` (full-resolution images and text still unreached). $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-ko-hw-joseon-hanja.md).
+  <!-- /W52.bench-expand-acquire-1-20261224-ko-hw-joseon-hanja -->
