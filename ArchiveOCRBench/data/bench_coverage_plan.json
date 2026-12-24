@@ -4221,7 +4221,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "British Library Malay MSS / Leiden Digital Collections / DREAMSEA",
-            "notes": "Handwritten Jawi literary manuscript distinct from lithographed/calligraphed book N54."
+            "notes": "Handwritten Jawi literary manuscript distinct from lithographed/calligraphed book N54.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Searched Zenodo, Hugging Face, GitHub, OpenAlex, Budaya Lab (NUS), DREAMSEA, Leiden, British Library, and SOAS in English and Malay/Indonesian: no open 17c-19c Jawi handwritten hikayat/syair manuscript with >=10 pages of human Jawi-script transcription (scholarly editions such as SOAS MS 37082 / Zenodo 1188770 transliterate into Rumi; Budaya Lab datasets cover 20c print newspapers or layout only; OpenITI MAKHZAN has ~5 Jawi pages). ms/id/mul.wikisource returned HTTP 429 and were not probed further. Also screened Zenodo (4) and Hugging Face (12) harvest batches for Tier 1.a/1.b gaps.",
+                "reopen": ">=10 scanned pages of a 1650-1895 handwritten Malay Jawi hikayat/syair codex paired with an independent human transcription in original Jawi Arabic script (e.g. a ProofreadPage index on ms/id.wikisource once 429 clears, or a published facsimile+Jawi-script edition)."
+              }
+            ]
           },
           {
             "slot_id": "id-ms-hw-jawi-20c",

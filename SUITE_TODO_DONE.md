@@ -26151,3 +26151,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-2-20261224-id-ms-hw-jawi-letters-try1 -->
 - 2026-12-24 · W52.bench-expand-acquire-3 (standing slice) · Froze **N228**, 31 pages of the Joseon woodblock Chinese–Korean glossary *Yeogeo yuhae* vol. 1 (10,591 chars; Tier 1 Korean Wikisource level 4), filling `ko-type-woodblock-hangul`. CHURRO-DS audit clean; kept mirrors verified. Unscored; $0, 0 CU; published bench copy is behind. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-3-n228-ko-yeogeo-yuhae.md).
   <!-- /W52.bench-expand-acquire-3-n228-ko-yeogeo-yuhae -->
+
+- 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · Nothing frozen ($0). First try on `id-ms-hw-jawi-ms` (17c–19c Malay Jawi handwritten hikayat/syair MS): no open Jawi-script human transcription dataset found (editions transliterate to Rumi; Wikisource returned HTTP 429); also screened Zenodo (4) and Hugging Face (12) harvest batches and logged 17 dead-ends. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-id-ms-hw-jawi-ms-try1.md).
+  <!-- /W52.bench-expand-acquire-1-20261224-id-ms-hw-jawi-ms-try1 -->
