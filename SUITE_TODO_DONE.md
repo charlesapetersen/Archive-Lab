@@ -26095,3 +26095,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-showcase -->
 - 2026-12-24 · W52.bench-expand-depth (standing; checkpoint, not complete): tried 13 Persian, Ottoman/Turkish and Bengali gaps; none froze and one failed try was recorded for each. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-fa-tr-bn-tries.md). · §Archive Processor
   <!-- /W52.bench-expand-depth-fa-tr-bn-tries -->
+- 2026-12-24 · W52.bench-expand-strata-africa (standing slice) · Nothing frozen ($0). Logged prechecked click-through lead `africa-isixit-isigidimi-sama-xosa` (*Isigidimi sama-Xosa*, 1874–1888 Lovedale isiXhosa newspaper: UCT Ibali IsiXIT 1-page-per-file `.docx` transcriptions + NLSA CONTENTdm 403-gated scans; CHURRO precheck clear 0/316) and recorded 8 confirmed dead ends across BetaMasaheft/traces, LPCA APS, en.wikisource, UHH FDM, and sacred-texts. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-africa-isigidimi-portal-sweep.md).
+  <!-- /W52.bench-expand-strata-africa-20261224-isigidimi-sweep -->
