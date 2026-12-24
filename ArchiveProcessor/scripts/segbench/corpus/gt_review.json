@@ -386,7 +386,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n238_hu_dhupla_letters.py": "6cb789c03f1cb5698e208a62e3d4c9d57fdcc1ed3821128cad7cafc609610861"
   },
   "readme_sha256": "01ecf91ee04ab7928189497252e19cf06bd92a8941b3d23618c45dc43c353daa",
   "strata": {
@@ -3553,6 +3554,14 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N238": {
+      "gt_origin": "external-human-verified",
+      "host": "dhupla.hu",
+      "publisher": "MNMKK National Széchényi Library Digital Humanities Centre (OSZK DBK) & Petőfi Literary Museum (PIM) — Kiss József levelezése",
+      "review_evidence": "Sixteen clean single-side 19c–20c Hungarian cursive correspondence leaves (c. 1900–1902 CE, 1900_present): 282 lines, 8,257 chars across 10 distinct correspondents from dHUpla Kiss József levelezése (PKELV.5239.* + Szalay Fruzina + Kiss József–Erdős Renée). Diplomatic transcriptions extracted from the paired TEI-derived HTML editions (#facs_N pagebreaks & linebreaks), NFC-normalized preserving historical Hungarian orthography (cz, ugy, etc.); editorial tooltip expansions (div.corr), notes (div.note), labels (span.vm_label), [sic!] markers (div.noteicon.sup), and soft hyphens (¬) stripped. Strict cleanliness gate: zero gaps/lacunae, zero unclear readings, zero brackets/chevrons, >=5 lines, >=150 non-space chars, Hungarian only (French poem PKELV.5239.185_tei facs_3 excluded). Visual inspection of thumbnails (PKELV.5239.142_a.jpg, Kiss József–Erdős Renée) confirmed legible cursive ink and line-by-line fidelity. Byte-for-byte reproducible (stage1 == stage2 = 39c7471fed9b72b8395415c6b92f6ba31955cf09eabe0afb6e0bf3ad36f7526b). Pinned CHURRO-DS cbeaba69 audit (N238-churro-audit.json, 107 shards / 99,491 rows, peak RSS 237.3 MB): 0 metadata hits, 0/307 passage hits, 0/99,491 exact image SHA-256 hits, 0/120 intra-draw matches (0 borderline), 0 manifest duplicates, 0/37,440 held-out perceptual matches (0 borderline). Exclude the Transkribus Hungarian HTR model trained on the József Kiss correspondence corpus.",
+      "sha256": "6e0fd3ab04b001c398a3a5e9b70f97452eee175b9c1f8be1ef7dc1a046dc4dd3",
       "url_field": "reference_url"
     }
   }
