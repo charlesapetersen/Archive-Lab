@@ -5074,7 +5074,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "National Archives of Romania / Biblioteca Digitală a Bucureștilor",
-            "notes": "Wallachian/Moldavian Cyrillic manuscript paleography prior to Latinization."
+            "notes": "Wallachian/Moldavian Cyrillic manuscript paleography prior to Latinization.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "source_harvest had no unseen candidates; searched web, Zenodo, Hugging Face, GitHub (DeLORo/ROCC), Transkribus (Burlacu & Rabus 2021), Arhivele Naționale (descopera.arhivelenationale.ro), biblacad.ro, digibuc.ro, biblioteca-digitala.ro, and ro.wikisource.org. No open downloadable 10+ page archival/chancery manuscript corpus with page-aligned original Cyrillic Unicode transcriptions found (DeLORo/ROCC lacks public corpus download and focuses on Latin transliteration; scholarly editions transliterate to Latin; ro.wikisource only has short texts like 1-leaf Scrisoarea lui Neacșu).",
+                "reopen": "Open downloadable page-aligned Romanian Cyrillic manuscript corpus in original Cyrillic Unicode (e.g., ROCC/Transkribus release with Cyrillic GT, or a scholarly Cyrillic-edition facsimile volume with >=10 plates)."
+              }
+            ]
           },
           {
             "slot_id": "ro-hw-latn-19c-20c",
