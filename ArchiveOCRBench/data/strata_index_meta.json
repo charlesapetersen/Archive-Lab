@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 357,
+    "strata_total": 358,
     "tier1_strata": 274,
-    "clusters_total": 1249,
-    "pages_total": 9764,
+    "clusters_total": 1250,
+    "pages_total": 9787,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -34,6 +34,7 @@
       "Corsican|Latn",
       "Dharug (Sydney language) with English|Latn",
       "Elymian|Grek",
+      "Faroese|Latn",
       "Fulfulde|Arab",
       "Futuna-Aniwa (Aniwan) / English|Latn",
       "Gamilaraay / Darkinyung / English|Latn",
@@ -87,19 +88,19 @@
       "4_historical_handwriting_cursive": 141,
       "5_pre_modern_paleography": 378,
       "6_underrepresented_languages_scripts": 122,
-      "excluded_atlas_only": 290,
+      "excluded_atlas_only": 291,
       "unmapped_pending_audit": 145
     },
     "by_eligibility_clusters": {
       "eligible": 802,
-      "excluded": 290,
+      "excluded": 291,
       "pending": 157
     },
     "by_convention_flags_status": {
-      "pending_audit": 1249
+      "pending_audit": 1250
     },
     "by_difficulty_rating": {
-      "pending": 1249
+      "pending": 1250
     }
   },
   "strata": {
@@ -1035,6 +1036,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L153:traprinq-pt-inquisition-13986218-m8"
+      ]
+    },
+    "L154": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 23,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L154:d-gvan-1941-nr-1-annikasimonsen-f-1949d0"
       ]
     },
     "L16": {
@@ -12382,6 +12392,38 @@
         "por_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L154:d-gvan-1941-nr-1-annikasimonsen-f-1949d0": {
+      "source_cluster_id": "L154:d-gvan-1941-nr-1-annikasimonsen-f-1949d0",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L154",
+      "gt_tier": "Tier 2",
+      "page_count": 23,
+      "script_family": "Latn",
+      "lang_script_family": "faroese_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Faroese|Latn"
+      ]
     },
     "L16:padr-n-de-nobles-de-ocotelolco-bn-6ade89": {
       "source_cluster_id": "L16:padr-n-de-nobles-de-ocotelolco-bn-6ade89",

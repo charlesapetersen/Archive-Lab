@@ -26128,3 +26128,4 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · Nothing frozen ($0). First try on `pl-hw-19c`: 8 validated handwritten Polish letter pages found on pl.wikisource, below the 10-page floor. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-pl-hw-19c-try1.md).
   <!-- /W52.bench-expand-acquire-1-20261224-pl-hw-19c-try1 -->
+- 2026-12-24 — **W52.bench-expand-acquire-2 (slice):** froze **L154**, 23 pages of the Faroese periodicals Várskot (1904) and Dúgvan (1941), Tier 2. Not scored. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-2-l154-faroese-print.md).
