@@ -214,6 +214,7 @@
     "n191_zhws_ganzhou.py": "76d14dd19ccde047f6c8b3a9d827d7fcb5eb9bf84d75730c642553bd9f69a3b7",
     "n192_pt_wikisource_print.py": "33028c8099df60d5146eb1fb00e6389e053fca025eb7f01234636460483cbc31",
     "n193_hausa_ajami_halin_mata.py": "dd890bd46e2bf186b859b9cfffb0a9d2fcabd20a64bf7009cf1f9a9e0f834801",
+    "n194_czech_pulkava.py": "6e262130e57955efece18434fdb344ce574f4824f321169bd75910bf4244c57c",
     "n22_gujarati_print.py": "0e3aaa8e333fceafb44c3ac5d181d07b929e2a075f50029a8041cf5ff779563d",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
@@ -2413,6 +2414,15 @@
       "publisher": "Yousuf et al., Ajami Handwritten Text Recognition Dataset v2 (Zenodo 20392539, CC BY 4.0) — manual ALTO XML partition",
       "review_evidence": "Tier 1: 13 complete manually segmented and transcribed Hausa Ajami pages from Hausa/Waqar Sanin Halin Mata/manual/ in Hausa.zip (MD5 16a4453e6a8192c88b6a071bcb79e2d9), CRC32 verified on range extraction. Deterministic extraction by n193_hausa_ajami_halin_mata.py sorts ALTO TextLines vertically by VPOS across TextBlocks, verifies PNG format/dimensions and markup-free NFC text, and preserves extended Hausa Ajami codepoints (U+069F, U+06A2, U+06A7, U+0752, U+0763, U+08BD, U+08F8). Visually inspected PDF pp. 1, 2, 9, 10, 12, and 13.",
       "sha256": "cdaca8434f1859ab3c9a74eba67f16ad3847b3a57440c081af759f52a241a805",
+      "url_field": "reference_url"
+    },
+    "N194": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "notes": "Every transcribed page of BJ Rkp. 441 IV with no unclear or strikethrough tag.",
+      "publisher": "HTR Winter School 2025 (Zenodo 17910066): participant transcriptions under correcting editors Anna Michalcová, Jitka Filipová and Eliška Pěnkavová",
+      "review_evidence": "The deposit states manual Transkribus transcription with no automatic recognition, by 22 participants under three named correcting editors; every page used has PAGE status GT. Extracted deterministically; no model authored or corrected the reference.",
+      "sha256": "f2b48d2676ee4092b9ed5ca886a915fc14a1b26a82c7b034d0b4277c4ef48711",
       "url_field": "reference_url"
     },
     "N20": {
