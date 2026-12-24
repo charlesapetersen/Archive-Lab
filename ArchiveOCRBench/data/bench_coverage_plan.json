@@ -1231,6 +1231,11 @@
                 "date": "2026-12-23",
                 "reason": "The prior Wikisource screen and the Venetian-print screen (W52.bench-expand-depth greek-venetian-print slice and dead-ends.jsonl) found no eligible edition with 10 scans and matching human-edited page text.",
                 "reopen": "A non-scriptural 1500–1790 Venetian/Aldine-style Greek imprint has at least 10 distinct scanned pages and independently published, edition-specific Greek transcription aligned to the same pages."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Try 2 (2026-12-24): Pogretra (Zenodo 4774200) is 19c classical commentaries; GRPOLY-DB/Polyton-DB cover 1838-1977 plus synthetic lines; CLLG-ACDC (HAL 2026) is distantly supervised line crops and CLLG/CLLG-synth-* is synthetic (old-ancient-greek-print-dataset Zenodo 22098097/24186361 remains restricted); open-greek/byzantine-early-modern-corpus and CLARIN:EL Early Modern Greek (1520-1646) are text-only; AthDGC (Anemi) is a PROIEL treebank workflow without a released Venetian print page-GT benchmark; no open-licensed >=10-page diplomatic page-aligned 1500-1790 Venetian/Aldine imprint found. Side note for el-hw-postbyz-16c-18c: HeptaTAX (github.com/StergiosCha/HeptaTAX) covers 16c Heptanesian notarial acts (handwritten).",
+                "reopen": "A non-scriptural 1500-1790 Venetian/Aldine-style Greek imprint has >=10 distinct scanned pages and independently published, edition-specific, page-aligned Greek transcription (e.g., if CLLG old-ancient-greek-print-dataset opens, or Anagnosis II / AthDGC / a Venetian print HTR project releases page-level GT XML)."
               }
             ]
           },
