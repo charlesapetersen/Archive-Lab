@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 377,
-    "tier1_strata": 286,
-    "clusters_total": 1360,
-    "pages_total": 10234,
+    "strata_total": 378,
+    "tier1_strata": 287,
+    "clusters_total": 1361,
+    "pages_total": 10259,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -42,6 +42,7 @@
       "Imperial Aramaic|Hebr",
       "Indonesian / Malay|Latn",
       "K'iche' and Spanish|Latn",
+      "Kapampangan|Latn",
       "Kaytetye / English|Latn",
       "Khasi|Latn",
       "Korean (Classical Hanja)|Hani",
@@ -97,18 +98,18 @@
       "5_pre_modern_paleography": 414,
       "6_underrepresented_languages_scripts": 131,
       "excluded_atlas_only": 298,
-      "unmapped_pending_audit": 169
+      "unmapped_pending_audit": 170
     },
     "by_eligibility_clusters": {
       "eligible": 881,
       "excluded": 298,
-      "pending": 181
+      "pending": 182
     },
     "by_convention_flags_status": {
-      "pending_audit": 1360
+      "pending_audit": 1361
     },
     "by_difficulty_rating": {
-      "pending": 1360
+      "pending": 1361
     }
   },
   "strata": {
@@ -3535,6 +3536,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N243:kha-ka-niam-1897"
+      ]
+    },
+    "N244": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 25,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N244:mul-wikisource-pamagconserva-1934"
       ]
     },
     "N25": {
@@ -35277,6 +35287,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Khasi|Latn"
+      ]
+    },
+    "N244:mul-wikisource-pamagconserva-1934": {
+      "source_cluster_id": "N244:mul-wikisource-pamagconserva-1934",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Kapampangan|Latn."
+      },
+      "stratum": "N244",
+      "gt_tier": "Tier 1",
+      "page_count": 25,
+      "script_family": "Latn",
+      "lang_script_family": "kapampangan_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Kapampangan|Latn"
       ]
     },
     "N25:dongeng-kucing-setiwelan": {

@@ -351,6 +351,7 @@
     "openiti_ottoman_nesih.py": "8419f4306d3ae511a53449c929abe50b611fcb43af676b2ec0e1a8dbfdefaf8f",
     "openiti_persian_nafahat.py": "bd9cf86d8708849d4e5716f6042e751ffcae12b2962b8dbd5c699b3dc03cced5",
     "openiti_urdu_kitabat.py": "d9012bd63a9c9149e8756ba3fcecc4b5efdfa987d9ef8a2500db0c25734ddc6b",
+    "pam_wikisource_cookbook.py": "2033552d1928de491b721bd95ebef7e48f0cd4b3ed345c5d3de7aae40e3a3d56",
     "printed_panel.py": "f8076b16c9dc76121ade2369f441b32c11b9120fc807486b99c6a64c6213d838",
     "prompt_contract.py": "38d841ea7d4a09d421e4604dc578ab387e541dd86bec98d1a91d1ed1449f4c9f",
     "regions_cells.py": "68eec11c4162c3db294f82f6698783e2accc86037c989c0f1d86f2e6aa793605",
@@ -2992,6 +2993,15 @@
       "publisher_work": "https://wikisource.org/wiki/Index:KA_NIAM_JONG_KI_KHASI_(JEEBON_ROY).pdf",
       "review_evidence": "Tier 1. All 14 ProofreadPage level 4 (Validated) body pages (PDF pp. 5-13, 19-23; native 256 ppi grayscale JPEGs, ~1179-1409x1852-1890) from Ka Niam jong ki Khasi by Babu Jeebon Roy (Ri Khasi Press, Shillong, 1897; author d. 1903; Commons File:KA NIAM JONG KI KHASI (JEEBON ROY).pdf, Public domain). Deterministic template stripping ({{center}}, {{larger}}, {{nodent}}, {{gap}}, {{rule}}), wiki bold/italic markup, and standalone printed page-number headers; NFC-normalized. Visual spot-checks on rendered PDF scans (pp. 5, 10, 19) confirmed authentic late 19th-century Northeast Indian letterpress with slight bleed-through and accurate line/paragraph alignment; minor (~1-2%) proofreader glyph slips preserved verbatim from the published level-4 pages (e.g., p. 5 'kysteng' for printed 'kyrteng', p. 10 'w'/'kňii'/'kåt'/'ù', p. 20-21 'ī'). Non-scriptural ethnographic/cultural treatise covering Chapters I, II, IV, and V (clans, marriage, birth/naming, house-building customs); p. 7 has one passing reference to Leviticus XVII. No open-weight <=9B Khasi OCR/HTR specialist found on Hugging Face.",
       "sha256": "d7be8ee237b006e140e4da2919485fdaa1bc986c832808de6359fbf24a5df680",
+      "url_field": "reference_url"
+    },
+    "N244": {
+      "gt_origin": "external-human-verified",
+      "host": "wikisource.org",
+      "publisher": "Multilingual Wikisource ProofreadPage contributors (CC BY-SA 4.0); Wikimedia Commons / Internet Archive colour scan",
+      "publisher_work": "https://wikisource.org/wiki/Index:1934_Pamagconserva_at_Pamaglutung_Filipino.pdf",
+      "review_evidence": "Tier 1. 25 evenly spaced ProofreadPage level-4 (Validated by a second contributor) body pages across PDF pp. 5-164 (excluding covers, copyright, ToC, index, advert, level-1/3 pages, and wiki-table/multicol pages). Revision dump and source PDF SHA-256 pinned in pam_wikisource_cookbook.py. Deterministic markup removal; no text corrected. Three page images (PDF pp. 5, 20, 50) visually inspected against Wikisource text: crisp colour scans with authentic foxing and ~99.8% human accuracy in original 1930s Spanish-influenced Kapampangan orthography (qñg, c/qu, ñg). Pre-freeze checks: CHURRO-DS passage, identifier and image audit clear; non-scriptural 1934 printed cookbook; web search found no Kapampangan/Filipino Latin OCR specialist <=9B parameters (only AdrielAmoguis/Baybayin-OCR for Baybayin script).",
+      "sha256": "0ba013a744e2fe138aa87bdaf23232a4b58c6d44e44152b889543817017274da",
       "url_field": "reference_url"
     },
     "N25": {
