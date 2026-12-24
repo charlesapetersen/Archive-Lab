@@ -25974,3 +25974,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 · W52.bench-expand-strata-oceania-pacific (standing slice) · Froze **L143**, 15 Niuean journal pages from 1903 (Tier 2 human-keyed reference, 34,377 characters). Unscored. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-strata-oceania-pacific-l143-niuean.md).
   <!-- /W52.bench-expand-strata-oceania-pacific-l143 -->
+- 2026-12-24 · W52.bench-expand-depth (standing; checkpoint, not complete): froze N187, 24 multi-column HaZefirah pages (Berlin 1874, Warsaw 1887; OmiLab PAGE transcriptions, Tier 2 `external-human-unreviewed`; Transkribus models trained on them excluded), filling Tier 1 slot he-type-19c-20c-news. Note: `execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-N187-hazefirah.md`. · §Archive OCR Bench
+  <!-- /W52.bench-expand-depth-20261224-n187 -->

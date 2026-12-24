@@ -280,6 +280,7 @@
     "n98_is_wikisource_print.py": "d38e2541fbdbc8a10fc2ace5dfcb3f66d0bdfe64e02ab7e14a2cd8730d30065a",
     "n99_berlpap_roman_greek_papyri.py": "01f75a436e33692aba63e8ce27388e7d2d6f59ca2e2e1e12d8dc9a0e94060d28",
     "n_dicta_rashi.py": "da1032ccc20936503038c425f48e8d414af23740ffdb8995dee5664784395b22",
+    "n_omilab_hazefirah.py": "1cae8b15e08b5c7883037e1e9e02e48b42f49a3697a9d43128c776f5d081a27a",
     "nepalica_e2730_0028.py": "fd470a2bab625c577ef7d5f33e746fadeb9983358bd47579cc06484a3b02183f",
     "nepalica_pairs.py": "5478dc08547624cc8658e9753375946a28eb4d56d4cc7e8031ea771b570e218f",
     "nl_declercq_diary.py": "c1e4ee96f618f7ec1244a8d8e4d61a99cd1a1b6f1ca77421d1b86c935fccb198",
@@ -2335,6 +2336,16 @@
       "publisher_work": "https://arxiv.org/abs/2611.29760",
       "review_evidence": "Independently published test set whose README states domain experts transcribed every line diplomatically. The describing paper is an arXiv technical report, not peer reviewed. Pinned at commit fc3b92ca07a8703b2726a63600afc71d8ba2525d; all SHA256SUMS entries verified; extracted deterministically; no model authored, checked or corrected the reference.",
       "sha256": "1db19911cbaf5ba50d5de8e6dbc2703432a52170042e764bb8fbd3657a9d3bb3",
+      "url_field": "reference_url"
+    },
+    "N187": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "raw.githubusercontent.com",
+      "notes": "24 pages: four complete issues (1874, 1887). Transkribus models trained on this deposit are excluded.",
+      "publisher": "OMILab (Open University of Israel) Historical Press project, HaZefirah transcriptions",
+      "publisher_work": "https://github.com/omilab/historical_press",
+      "review_evidence": "Tier 2. The DiJeSt project (https://dijest.net/gtmodel/) describes these HaZefirah issues as transcribed within the OmiLab Historical Press project and as part of its human ground truth, but no double check or review protocol is documented, and the PAGE files carry Transkribus status IN_PROGRESS (probably corrected HTR output). ZIP pinned by SHA-256; extracted deterministically; no model authored, checked or corrected the reference here.",
+      "sha256": "5a3ae251b0628d51f72ed2556a878648ac7fd07ecfd7d7523d37c6d81b98a213",
       "url_field": "reference_url"
     },
     "N20": {

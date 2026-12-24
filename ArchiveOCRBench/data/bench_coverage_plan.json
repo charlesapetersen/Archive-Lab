@@ -1906,10 +1906,12 @@
             "format_note": "newspaper",
             "script": "Hebr",
             "period": "1870–1948",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "National Library of Israel (Historical Jewish Press / JPress)",
-            "notes": "Multi-column dense Hebrew press distinct from 19c book print (E9)."
+            "strata": [
+              "N187"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "N187: 24 HaZefirah pages (OmiLab, Tier 2); no score yet."
           },
           {
             "slot_id": "he-hw-medieval-semicursive",
@@ -8835,6 +8837,12 @@
       "script": "Latn",
       "region": "Oceania",
       "country": "Niue"
+    },
+    "N187": {
+      "tier": "1.a",
+      "language_id": "he",
+      "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
+      "slot_id": "he-type-19c-20c-news"
     }
   },
   "updated_date": "2026-12-24",
