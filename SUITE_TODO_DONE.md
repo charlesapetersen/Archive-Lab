@@ -26093,3 +26093,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   - Checked: all 11 page images are embedded byte for byte; both PDFs' identity tags match their companion records; note links resolve; PDFKit finds the guide's search words. The letter's search text is EMMO's modern spelling, placed by eye; the pamphlet's is uncorrected Apple Vision. Not tried in the Processor, Reader or Notes windows (unattended; no app code changed).
   - Bench cache: the item's scratch (downloads and build scripts) was moved to the Trash; nothing kept. The existing exercises and the failure-mode probe list in the item notes are not carried forward as open work.
   <!-- /W52.bench-expand-showcase -->
+- 2026-12-24 · W52.bench-expand-depth (standing; checkpoint, not complete): tried 13 Persian, Ottoman/Turkish and Bengali gaps; none froze and one failed try was recorded for each. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-depth-fa-tr-bn-tries.md). · §Archive Processor
+  <!-- /W52.bench-expand-depth-fa-tr-bn-tries -->
