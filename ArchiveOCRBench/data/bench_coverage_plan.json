@@ -3527,8 +3527,10 @@
             "format_note": "printed book",
             "script": "Syrc",
             "period": "1850–1950",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N220"
+            ],
+            "status_hint": "covered",
             "lead": "Open: Beth Mardutho / Digital Syriac Corpus / Internet Archive facsimiles with verified TEI",
             "notes": "Type contrast against manuscript hand."
           },
@@ -9729,6 +9731,12 @@
       "region": "Southeast Asia",
       "country": "Philippines",
       "modality": "handwriting"
+    },
+    "N220": {
+      "tier": "1.b",
+      "language_id": "syc",
+      "language_name": "Classical Syriac",
+      "slot_id": "syc-type-print"
     }
   },
   "updated_date": "2026-12-24",
