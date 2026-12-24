@@ -4912,3 +4912,124 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **History:**
   - 2026-12-22 W49.proc-arch-review — raised.
   - 2026-12-23 W49.proc-s414-verify — Codex gpt-6.2-sol reproduced the blanket warning in Tart on unpatched app source at `8d3e87603`. Setup now shows in-app download guidance for eligible managed readers and individual instructions for external readers. [Evidence](evidence/processor/W49.proc-s414-verify.md).
+
+### S-415 · The new historicalHebrewHandwriting setting has no shared label, so Reader and Notes show the raw key in every run record
+
+- **Raised:** 2026-12-23 · W49.proc-arch-review · Claude Fable 5.1 at `a086c873a`.
+- **Suspected behaviour:** Commit `77f2d80a4` (`W46.p27-gemini-effort-evidence`) added `SettingsKey.historicalHebrewHandwriting` to `SettingsKey.anyLayer`, `SettingsKey.label` and `CollectionInterviewAnswers.keys`, and `SettingsResolver.resolveAll` writes every catalog key into each collection's run record. The shared vocabulary that Reader and Notes read, `CollectionSettingsVocabulary.labels` in ArchiveCore, has no `"historicalHebrewHandwriting"` entry (its neighbours `verticalText` and `diplomaticSpelling` are at `CollectionSettingsRecord.swift:537-538`), so `CollectionSettingsVocabulary.label()` falls back to the raw key and every new run record shows a row named `historicalHebrewHandwriting` = Off in Reader and Notes. The same gap was repaired once before for five other keys (`W50.beta2-settings-vocabulary`, `1de58973c`). The `SettingsLayersTestDriver` checks "the Reader and Notes know every catalog key's label" (`Set(CollectionSettingsVocabulary.labels.keys) == Set(SettingsKey.catalog.map(\.rawValue))`) and "show every value in this app's own words" (`SettingsLayersTestDriver.swift:431-441`) should now fail; `test-settings-layers.sh` is not part of the health gate, which is why the gate stayed green.
+- **Where:** `packages/ArchiveCore/Sources/ArchiveCore/Collections/CollectionSettingsRecord.swift` `CollectionSettingsVocabulary.labels` (≈L519-540); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsLayers.swift` (`L226`, `L281`, `L371`); `Settings/SettingsInterviews.swift` (`L401`, `L790`). Introduced by `77f2d80a4`, which touched no ArchiveCore file.
+- **Would confirm it:** run `ArchiveProcessor/scripts/test-settings-layers.sh` on unpatched code (the two vocabulary checks fail naming `historicalHebrewHandwriting`), or open a run record written after `77f2d80a4` in Reader.
+- **Would clear it:** add the label to `CollectionSettingsVocabulary.labels` (a shared ArchiveCore change: build and test Reader, Processor and Notes bundles) and keep the two contract checks green.
+- **Status:** Open · queued `W49.proc-s415-verify`.
+- **History:**
+  - 2026-12-23 W49.proc-arch-review — raised (Reader B; confirmed by grep of `packages/ArchiveCore/Sources` for the key: no match).
+
+### S-416 · The historical-Hebrew-handwriting toggle is shown to every user and alone forces Gemini Medium with no Hebrew in the profile
+
+- **Raised:** 2026-12-23 · W49.proc-arch-review · Claude Fable 5.1 at `a086c873a`.
+- **Suspected behaviour:** `77f2d80a4` replaced `WritingProfile.isHardHistoricalPaleography` (which required a handwritten or mixed share and a Hebrew language or script) with `geminiEffort(preference:hasRegisters:)` returning `.medium` whenever `preference == .bestMeasured && hasHistoricalHebrewHandwriting && !hasRegisters` (`ProcessorCore/QuickStart.swift:96-103`), and `geminiSubscriptionRoute` returns `.hydrogenMedium` on that alone (`:145`). The toggle that sets it, "Includes difficult historical Hebrew handwriting", sits unconditionally in `writingRows` (`SettingsAdvisorSheet.swift:1121-1124`), which Setup Step 1 (`writingStep`, `L592`) shows to every user and the Advanced "Writing and layout" disclosure repeats (`L915`), against `CLAUDE.md` §Progressive disclosure rule 1 (zero chrome for unused features). Ticked with English, all printed pages and Best measured: the Antigravity route becomes `gemini-4-hydrogen-medium`; every Gemini API plan becomes Medium through `SetupReader.geminiThinkingLevel` (`GeneralInterviewView.swift:35-39`, `L324`) and is listed as "Limits unverified"; and the combined subscription estimate (`GeneralInterviewView.swift:248`, `estimates.allSatisfy { $0.thinkingLevel != .medium }`) is never within limits, which drops the subscription recommendation even for Claude or Codex users. The value is saved to the target's layer (`SettingsInterviews.swift:790`), so a tick made once on General for a Hebrew batch keeps forcing Medium after the languages change.
+- **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/QuickStart.swift` `WritingProfile.geminiEffort`, `geminiSubscriptionRoute`; `Views/Settings/SettingsAdvisorSheet.swift` `writingRows`, `writingStep`; `Views/GeneralInterviewView.swift` `SetupReader.geminiThinkingLevel`. Introduced by `77f2d80a4`.
+- **Would confirm it:** a `QuickStartTests` case `WritingProfile(languages: ["en"], …, hasHistoricalHebrewHandwriting: true).geminiSubscriptionRoute(mix: ["printed": 100])` returns `.hydrogenMedium` on unpatched code; an off-screen Tart render of Setup Step 1 for an English typescript collection shows the Hebrew toggle.
+- **Would clear it:** show the toggle only when Hebrew is among the chosen scripts (`scriptShares[.hebrew] > 0`) or languages (`he`), e.g. beside the Hebrew row of `AdvisorScriptChoices`, and require Hebrew in the profile (`isHebrew`) for `geminiEffort` to return Medium, so the tick is evidence about identified Hebrew pages rather than a global switch.
+- **Status:** Open · queued `W49.proc-s415-verify`.
+- **History:**
+  - 2026-12-23 W49.proc-arch-review — raised (Reader B and the reviewer independently; the unconditional placement verified at `SettingsAdvisorSheet.swift:592` and `:1121`).
+
+### S-417 · The Hebrew-handwriting answer is read from the edited layer only while every other writing answer is inherited, so the run record and the routing disagree
+
+- **Raised:** 2026-12-23 · W49.proc-arch-review · Claude Fable 5.1 at `a086c873a`.
+- **Suspected behaviour:** `CollectionInterviewAnswers.init(resolver:)` sets `hasHistoricalHebrewHandwriting = own?.entry(.historicalHebrewHandwriting)?.value.bool == true` (`SettingsInterviews.swift:466-467`, with a comment that the identification applies to the interview's own material), while the mix group it belongs with (`.mix, .strata, .scripts, .period, .languages`) is read from whichever layer answered the mix (`:471-489`) and `SettingsResolver.resolveAll` still writes the inherited value into the run record. General defaults saying Hebrew script, all handwritten, box ticked: a project or collection that inherits that mix opens with the box off and routes Low, while its run record logs the inherited `On`.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsInterviews.swift` `CollectionInterviewAnswers.init(resolver:)`; `Settings/SettingsLayers.swift` `SettingsResolver.resolveAll` (≈L599). Introduced by `77f2d80a4`.
+- **Would confirm it:** a `SettingsLayersTestDriver` case with General = Hebrew, handwritten, box on, and a project with no own layer: compare `draft.answers.writingProfile.geminiEffort(...)` against `resolver.resolve(.historicalHebrewHandwriting)` and the run record's row.
+- **Would clear it:** either inherit the answer with the mix group it describes, or keep it out of `resolveAll` and the run record when it is not the layer's own; either way the record and the routing agree.
+- **Status:** Open · queued `W49.proc-s415-verify`.
+- **History:**
+  - 2026-12-23 W49.proc-arch-review — raised (Reader B; traced in code, behaviour inferred).
+
+### S-418 · Rotate & re-run reads the original photo, so Indra Tiny and managed readers never get the user's chosen turn
+
+- **Raised:** 2026-12-23 · W49.proc-arch-review · Claude Fable 5.1 at `a086c873a`.
+- **Suspected behaviour:** The S-406 fix (`17cdedc9a`) gives Indra Tiny an upright copy in `performOCRCallUntracked` from the run's rotation verdict (`readsWithIndraTiny` / `needsUprightCopy`, `OCRProcessor+OCR.swift:2544-2556`). `OCRProcessor.retryOne(index:imageURL:outputDirectory:rotation:)` (`OCRProcessor+Pipeline.swift:4591`, the Rotate & re-run sheet's `onApply` in `OCRView.swift` ≈L949) reads the job's source image with `rotationMode: ocrRun.rotationMode, fixedOrientation:` and no `preparedRotation` (`L4678-4692`), then applies the user's rotation only to the result's `rotationDegrees` after the read (`L4705-4712`). So the upright copy still comes from the detector's verdict, which is deterministic and gives the same wrong answer; with rotation off there is no copy at all. The page fails again with `indra_no_text` (or returns garbage) while the PDF image is rotated as asked. The same gap applies to managed MLX readers (`localGatewayRoute != nil`).
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+Pipeline.swift` `retryOne`; `OCR/OCRProcessor+OCR.swift` `performOCRCallUntracked`; `Views/OCRView.swift` Rotate & re-run `onApply`. A gap in `17cdedc9a` (the rotate-and-re-run path predates it).
+- **Would confirm it:** in `RotationRuleTestDriver`, write a 90° copy of the generated printed page, set up an Indra Tiny job and call `retryOne(index:rotation:)` with the correct turn and rotation mode `.off` (or a stubbed wrong verdict): at HEAD the text lacks `UNIVERSITY ARCHIVES`.
+- **Would clear it:** pass the forced rotation into `performOCRCall` as the prepared verdict (`preparedRotation: .init(file:verdict: .init(correction: rotation))`) so readers that need an upright page read the turned image.
+- **Status:** Open · queued `W49.proc-s418-verify`.
+- **History:**
+  - 2026-12-23 W49.proc-arch-review — raised (Reader A; the `retryOne` call verified at `L4678-4692`).
+
+### S-419 · Process Files and Settings estimate an Indra Tiny run at reading time only, about fifteen times too short
+
+- **Raised:** 2026-12-23 · W49.proc-arch-review · Claude Fable 5.1 at `a086c873a`.
+- **Suspected behaviour:** `7682588d9` excluded Indra Tiny from the shared full-batch estimate (`OCRView.swift:621`, `!usesIndraTiny`) and routes it through `TimeEstimator.estimate(parallelLocalReading: (IndraTinyClient.secondsPerPage, 1))` (`L645-646`), whose reading term is `ceil(n / workers) * secondsPerPage` with no PDF/catalogue output (`TimeEstimator.swift:95-101`); `SettingsEstimateFooter.headline` likewise prints `1000 * IndraTinyClient.secondsPerPage` (`L212`). Apple Vision keeps `SetupProcessEstimate().visionSeconds`, which includes rotation, image preparation and the ~2.33 s/page PDF/catalogue output (`SetupProcessEstimate.swift:24-25`). For 1,000 image pages Process Files shows about 57 min for Vision and about 3 min for Indra Tiny, while the Indra Tiny run also files every page and runs a serial orientation pre-pass first (`prepareLocalRotations`, `OCRProcessor+OCR.swift:1759-1767`). The route table's Indra Tiny figure (0.149 s/page, used by the Advisor) also differs from the 0.18 s/page constant used by Process Files and the footer.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/OCRView.swift` `timeEstimate`; `Views/Settings/SettingsEstimateFooter.swift` `headline`; `Models/TimeEstimator.swift` `estimate`; `Settings/SetupProcessEstimate.swift` `visionSeconds`. Introduced by `7682588d9` (the footer's reading-only figure predates it).
+- **Would confirm it:** time a real Indra Tiny batch of 50 or more photos against the Process Files estimate shown before Start (a measured real batch, per the tried-in-app rule).
+- **Would clear it:** estimate Indra Tiny with the shared full-batch formula, substituting its measured reading time at one worker, and take the per-page figure from one place.
+- **Status:** Open · queued `W49.proc-s418-verify`.
+- **History:**
+  - 2026-12-23 W49.proc-arch-review — raised (Reader A; `TimeEstimator.estimate` and `visionSeconds` verified).
+
+### S-420 · A CHURRO-3B install holds the single install slot while it waits for a reading stage, shows "Downloading… 99%" throughout, and names conversion failures as connection problems
+
+- **Raised:** 2026-12-23 · W49.proc-arch-review · Claude Fable 5.1 at `a086c873a`.
+- **Suspected behaviour:** The S-411 fix (`bdb3cee7f`) stages the weights, then runs conversion and validation inside `withExclusiveInstallTurn`, which waits `while busy || removing || stage != nil` (`LocalModelSupervisor.swift:594-607`). `install` has already taken `installingModel` (`L470-480`, one install at a time) before this wait, so a Process Files batch that keeps a stage open for hours blocks every other queued download (Gemma, Ovis, emem Indic) even though none of them needs the exclusive turn, and the planner orders CHURRO ahead of them. No `.waiting` step is sent on this path (only the compact-runtime path sends one, `L564-568`), so the row reads "Downloading CHURRO-3B…" at its high-water mark (~99%) through the wait, the hashing, the conversion and the validation load. A failure in conversion, validation or the new cleanup is reported by `ManagedLocalOCR.swift:366-372` as "The model could not be downloaded. Check your connection and free disk space", which is wrong for those failures.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/LocalModelSupervisor.swift` `install`, `withExclusiveInstallTurn`; `LocalModels/ManagedLocalOCR.swift` install state mapping. Introduced by `bdb3cee7f`.
+- **Would confirm it:** with the S-411 contract fixture, queue CHURRO and then Gemma while a stage is held: Gemma's install never starts and CHURRO's row text stays "Downloading… 99%".
+- **Would clear it:** send `.waiting` (with a message naming the reading run) when the exclusive turn is not immediately available, let non-quantized installs proceed or state why the slot is held, and map conversion/validation/cleanup failures to their own message.
+- **Status:** Open · queued `W49.proc-s420-verify`.
+- **History:**
+  - 2026-12-23 W49.proc-arch-review — raised (Reader C; the slot and the missing waiting step verified at `L470-480`, `L548-557`).
+
+### S-421 · The CHURRO-3B 8-bit conversion's peak memory is unmeasured and untracked on the 16–18 GB Macs it is offered to
+
+- **Raised:** 2026-12-23 · W49.proc-arch-review · Claude Fable 5.1 at `a086c873a`.
+- **Suspected behaviour:** `LocalModelWorker.py:download()` runs `convert(hf_path:…, quantize=True, q_bits=8)` and then `load(tmp_dir)` in one install subprocess (`L73-86`), reading 7.5 GB of BF16 weights and writing 8-bit ones. The only memory check is `model.peakGB <= memoryCeilingGB` (`LocalModelSupervisor.swift:467`), which tests the serving peak (5.8 GB), and the conversion process is not a tracked worker: no `lastPeakBytes`, no memory-pressure handling. CHURRO-3B is offered on 16 GB Macs whose ceiling is 10 GB (`W52.proc-mac-adaptive-ram-profiles`). The S-411 fix stopped the conversion overlapping another MLX worker, and its commit says "The conversion tests used stand-in weights", so nothing shows the conversion itself stays under the ceiling.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/LocalModelWorker.py` `download`; `LocalModels/LocalModelSupervisor.swift` `install`. Introduced by `bdb3cee7f` (conversion existed before; the coordination left it unmeasured).
+- **Would confirm it:** record the conversion subprocess's lifetime peak memory with the real weights (`$0`, 7.5 GB download, 12.2 GB staging) on an 18 GB Mac and compare with the 10 GB ceiling.
+- **Would clear it:** a measured peak under the ceiling, recorded with the model's figures; otherwise track the conversion as a memory-bearing child or lower its footprint.
+- **Status:** Open · queued `W49.proc-s420-verify`.
+- **History:**
+  - 2026-12-23 W49.proc-arch-review — raised (Reader C; inferred from code, no measurement exists).
+
+### S-422 · Scanned PDFs with Indra Tiny marks every page without printed Latin text as an empty success, with no count
+
+- **Raised:** 2026-12-23 · W49.proc-arch-review · Claude Fable 5.1 at `a086c873a`.
+- **Suspected behaviour:** The S-407 fix (`17cdedc9a`) returns `ScannedPDFPageReading(text: "", handwritten: false)` whenever Indra Tiny answers `indra_no_text` (`ScannedPDFReaderRoute.swift:356-358`, `acceptsIndraNoText`). `IndraTinyClient.ocr` returns that code for any page with no readable printed Latin text: handwriting, Cyrillic, Greek, Hebrew and so on, not only blank flyleaves. A handwritten or non-Latin PDF read with Indra Tiny therefore finishes `.succeeded` with an empty text layer on every page; `ScannedPDFEngine` reports no count of empty pages, and the checkpoint records them as done so a later run under the same reader skips them.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFReaderRoute.swift` `read(_:page:with:customPrompt:acceptsIndraNoText:)`; `OCR/ScannedPDF/ScannedPDFEngine.swift` outcome message. Introduced by `17cdedc9a`.
+- **Would confirm it:** run `ScannedPDFEngine` with the Indra Tiny route on a two-page handwritten or Cyrillic PDF: status `.succeeded`, both pages empty, message silent about it.
+- **Would clear it:** treat only a genuinely blank render as an empty page (an ink test on the render), or report "N pages had no printed Latin text" in the outcome and the file row.
+- **Status:** Open · queued `W49.proc-s418-verify`.
+- **History:**
+  - 2026-12-23 W49.proc-arch-review — raised (Reader A).
+
+### S-423 · The third manual-specialist checkbox puts model-named opt-ins on default surfaces, labels emem Indic "Unavailable", and sends subscription and API users to a Step 4 that offers no download
+
+- **Raised:** 2026-12-23 · W49.proc-arch-review · Claude Fable 5.1 at `a086c873a`.
+- **Suspected behaviour:** `83cba13ab` added `LocalAIPlan.Capability.indicOCR` / `ManagedOCRModel.ememIndic`. `LocalAIPlanner` shows every manual specialist whose model is offered, with nothing installed, both in Settings › Models' "Include in this download" list (`SettingsLocalAI.swift:129-134`, `show(_:in:)` `L205-208`) and uncollapsed in Setup's Fast/Free step (`GeneralInterviewView.swift:618-624`, `SettingsLocalAI.swift:70-79`), so every Mac with 18 GB or more now sees three model-named checkboxes ("MiniCPM-OCR for individual pages", "CHURRO-3B for historical documents (non-commercial)", "emem Indic OCR for Kannada and Gurmukhi print") on a default surface, not gated on the collection's languages, against `CLAUDE.md` §Progressive disclosure rules 1, 3 and 6; the 2026-12-22 pass already noted the two existing checkboxes as "worth collapsing behind a disclosure once additional specialists land". Settings › Advanced shows emem Indic's Quality as "Unavailable" with help text about failed pages scoring zero (`SettingsModelsTab.swift:144-164`) for a model that is simply unmeasured. And `InDomainCandidate.availabilityNote` (`SettingsAdvisorIntake.swift:164`, from `1aabc11ff`) says "Download in Step 4 (Model setup) or Settings › Models" for every offered managed reader, while Step 4 shows the specialists only for the Apple Vision and Local AI choices (`SetupReaderChoices.connection`, `GeneralInterviewView.swift:553-626`), so a subscription or API-key user is pointed at a step that offers no download.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/Settings/SettingsLocalAI.swift` `LocalAIPlanner`; `Views/GeneralInterviewView.swift` `SetupReaderChoices`; `Views/Settings/SettingsModelsTab.swift` `IndividualModelDownloads`; `Settings/SettingsAdvisorIntake.swift` `InDomainCandidate.availabilityNote`. Introduced by `83cba13ab` and `1aabc11ff`.
+- **Would confirm it:** off-screen Tart renders of Settings › Models and the Fast/Free step on an 18 GB profile with nothing installed (three checkboxes), of Settings › Advanced with emem Indic offered ("Unavailable"), and of Step 1 with Kurrent handwriting after choosing API keys followed by Step 4 (no CHURRO).
+- **Would clear it:** one "Specialist readers for particular material" disclosure (collapsed by default, plain archival terms, model IDs in the `?` help), "Not measured" for an unmeasured quality figure, and an availability note that names Step 4 only for the Apple Vision and Local AI choices.
+- **Status:** Open · queued `W49.proc-s423-verify`.
+- **History:**
+  - 2026-12-23 W49.proc-arch-review — raised (Readers B and C and the reviewer; placement verified at `GeneralInterviewView.swift:618-624`).
+
+### S-424 · The vertical-page advice still names Meiji print readers for Korean pages, and the widened check can cost near-empty pages up to four extra Vision reads in runs that discard the verdict
+
+- **Raised:** 2026-12-23 · W49.proc-arch-review · Claude Fable 5.1 at `a086c873a`.
+- **Suspected behaviour:** `615b6b6c9` changed the page message, file-row note and run summary to "vertical Chinese, Japanese or Korean" (one shared verdict through `VerticalScript.marks`), but `VerticalScript.advice` (`VerticalScript.swift:47-52`), appended to the summary and to `failureHint` (`ProcessableItemRow.swift:286`), still reads "On vertical Meiji print, try…", so a Korean page gets advice about Japanese readers. `ec2adaf81` and `02cbd7a35` lowered the layout floor (3.0 → 1.0 page widths, ratio 2.0 → 1.3, a spacing rule, character boxes on both detector passes) and added three recognition reads after the turned one (as shown in Chinese/Japanese, as shown in Arabic at any confidence, turned in Korean), all at `.accurate` (`VerticalScript.swift:131-150`). The check runs inside `VisionClient.recognise` (`VisionClient.swift:197-199`), which also serves `VisionClient.pageKindSnapshot` (`L99-103`) for `PageKindClassifier` (`L262`), so a cloud or managed-model run with page-kind routing pays up to two detector and four recognizer passes on each near-empty page that passes the layout test and then discards the verdict. The 1.0 floor shipped on a fresh horizontal retest of 28 eligible readings, and sideways pages were not retested at 1.0 with the Korean read (the report says the earlier sideways results describe the prior version; at 1.0 they were called vertical 15 times in 190 before).
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/VerticalScript.swift` `advice`, `looksVertical(_:orientation:languages:)`; `OCR/VisionClient.swift` `recognise`, `pageKindSnapshot`; `Views/ProcessableItemRow.swift`. Introduced by `ec2adaf81`, `615b6b6c9`, `02cbd7a35`.
+- **Would confirm it:** count Vision requests per page for a cloud run with page-kind routing over sideways, near-empty pages; render the failure hint for a Korean page.
+- **Would clear it:** advice worded for all three scripts (readers measured on vertical print, without "Meiji"), the classifier path skipping the vertical check when the run's reader is not Apple Vision, and a sideways retest at the shipped thresholds recorded in `segbench-results/vertical-script-check.md`.
+- **Status:** Open · queued `W49.proc-s424-verify`.
+- **History:**
+  - 2026-12-23 W49.proc-arch-review — raised (Reader C).
+
+### S-425 · In an Indra Tiny run, a failed local read is overwritten by Indra Tiny's own "no printed Latin text" failure
+
+- **Raised:** 2026-12-23 · W49.proc-arch-review · Claude Fable 5.1 at `a086c873a`.
+- **Suspected behaviour:** The local-fallback block in `performOCRCallUntracked` (`OCRProcessor+OCR.swift:2611-2623`) re-reads a page whose downloaded MLX reader failed with the run's built-in reader and takes `.detail` unconditionally. With Indra Tiny as the run's reader, a handwritten page routed to an MLX model that fails is re-read by Indra Tiny, which cannot read handwriting, so the MLX error is replaced by "Indra Tiny found no readable printed Latin text" and the record says `localFailed`; the real cause leaves the failure list. The same pattern exists for Vision runs, so it is a loss of diagnostic clarity that `17cdedc9a` extended rather than a regression.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+OCR.swift` `performOCRCallUntracked` local-fallback block. Extended by `17cdedc9a`.
+- **Would confirm it:** a synthetic Indra Tiny run with a stubbed failing local reader on a handwritten page: the result's `errorMessage` names Indra Tiny, not the local failure.
+- **Would clear it:** keep the first error (and name both readers) when the fallback also returns no text.
+- **Status:** Open · queued `W49.proc-s418-verify`.
+- **History:**
+  - 2026-12-23 W49.proc-arch-review — raised (Reader A; low).
