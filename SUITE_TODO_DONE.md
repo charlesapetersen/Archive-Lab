@@ -26140,3 +26140,6 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · Nothing frozen ($0). First try on `vi-type-quocngu-news`: no historical Quốc ngữ newspaper with 10 pages of independent human text was established. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-vi-type-quocngu-news-try1.md).
   <!-- /W52.bench-expand-acquire-1-20261224-vi-type-quocngu-news-try1 -->
+
+- 2026-12-24 · W52.bench-expand-acquire-1 (standing slice) · Nothing frozen ($0). First try on `vi-hw-nom-cursive`: no handwritten Nôm pages with a human transcription in Nôm characters were found. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-1-vi-hw-nom-cursive-try1.md).
+  <!-- /W52.bench-expand-acquire-1-20261224-vi-hw-nom-cursive-try1 -->
