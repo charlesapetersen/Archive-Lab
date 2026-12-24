@@ -4756,7 +4756,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "HMML / BnF / Vatican / Coptic Scriptorium",
-            "notes": "Distinct Bohairic dialect and later paper hand (often with parallel Arabic)."
+            "notes": "Distinct Bohairic dialect and later paper hand (often with parallel Arabic).",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Coptic SCRIPTORIUM Bohairic corpora (keyed or OCRed from printed editions), Hugging Face/web search for Bohairic manuscript HTR sets (SCAM and its leaves are Sahidic; nomikos model card names no manuscripts), Vatican digital-edition search",
+                "reopen": "A page- or line-diplomatic transcription of a non-scriptural Bohairic manuscript with matching page images; unchecked: the nomikos training manifest (kkkamur07/nomikos) and Evelyn-White 1926 Macarius fragments with plates"
+              }
+            ]
           }
         ],
         "headroom_note": "Print and literary parchment have scores. Documentary pottery, papyrus, and Nubian sandstone epigraphy await scoring."
