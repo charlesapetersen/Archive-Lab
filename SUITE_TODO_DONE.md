@@ -26225,3 +26225,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-2-20261224-ru-hw-19c-cursive-try2 -->
 - 2026-12-24 — **W52.bench-expand-local** slice (standing). Scored Apple Vision on 2,021 frozen pages across 95 extension strata, with text on 1,840; 65 strata paired with cached PaddleOCR. [Measurement card](ArchiveProcessor/segbench-results/bench-corpus/ext-vision-20261224.md) · [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-w52-bench-expand-local-vision.md).
   <!-- /W52.bench-expand-local-vision-20261224 -->
+- 2026-12-24 · W52.bench-expand-acquire-5 (standing slice) · §bench · No freeze for `ru-hw-poluustav-14c-16c` (try 2): Zenodo ground-truth searches, the Rabus Old Cyrillic model record, Russian diplomatic/facsimile edition searches and Russian Wikisource gave no page-aligned source; SKAT returned HTTP 410 and stays unchecked. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-W52.bench-expand-acquire-5-ru-hw-poluustav-14c-16c-try2.md)
+  <!-- /W52.bench-expand-acquire-5-20261224-ru-hw-poluustav-14c-16c-try2 -->
