@@ -3877,7 +3877,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "Polona / Kujawsko-Pomorska Digital Library / Wikisource",
-            "notes": "Early modern Polish typography and archaic orthography distinct from 19c L10."
+            "notes": "Early modern Polish typography and archaic orthography distinct from 19c L10.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "Full scan of all 6,751 pl.wikisource Indeks pages found 47 titles matching 1540-1789; 17 sampled editions had 0 with >=10 q=3/4 pages (Bielski Satyry is 1889). Zenodo 11294131 has 3 scans only.",
+                "reopen": "A 1540-1780 Old Polish blackletter/antiqua edition on pl.wikisource, Polona, or Zenodo with >=10 scanned pages and verified human transcriptions."
+              }
+            ]
           },
           {
             "slot_id": "pl-hw-early-modern-16c-18c",
@@ -4349,7 +4356,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "NLI Historical Jewish Press / Yiddish Book Center / YIVO",
-            "notes": "Dense multi-column Yiddish press (Forverts / Haynt style)."
+            "notes": "Dense multi-column Yiddish press (Forverts / Haynt style).",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "yi.wikisource has 0 ProofreadPage Index/Page entries (ns=104/106). No open standalone 1905-1950 Yiddish newspaper OCR GT dataset found on GitHub/HF/Zenodo.",
+                "reopen": "An open-licensed 1905-1950 Eastern Yiddish multi-column newspaper set with >=10 full-page scans and human transcriptions."
+              }
+            ]
           },
           {
             "slot_id": "yi-hw-early-modern",
@@ -4702,7 +4716,14 @@
             "strata": [],
             "status_hint": "open",
             "lead": "OSZK (National Széchényi Library) / REAL / Hungaricana",
-            "notes": "Early modern Hungarian orthography and print."
+            "notes": "Early modern Hungarian orthography and print.",
+            "tries": [
+              {
+                "date": "2026-12-24",
+                "reason": "hu.wikisource has only 23 Index pages total; Bessenyei 1772 has 3 q=3 pages and Trienti Kate has 0 q=3/4 pages. No open standalone RMK/RMNy OCR GT dataset found on Zenodo/HF/GitHub.",
+                "reopen": "An open-licensed 1550-1790 Hungarian print edition with >=10 scanned pages and page-aligned human transcription."
+              }
+            ]
           },
           {
             "slot_id": "hu-hw-early-modern",
