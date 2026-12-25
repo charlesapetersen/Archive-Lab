@@ -45,7 +45,8 @@
         "N126",
         "L96",
         "N170",
-        "N235"
+        "N235",
+        "N305"
       ]
     },
     "max_tries": 3,
@@ -7313,7 +7314,12 @@
                 "reason": "Stanford SearchWorks holds Régi magyarországi nyomtatványok 1473–1600 (2271702, 928 pp., facsimiles); logged hu-rmny-1473-1600.",
                 "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
-            ]
+            ],
+            "known_source": {
+              "date": "2026-12-25",
+              "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/",
+              "evidence": "Orlovszky Géza’s 1998 ELTE source edition marks 12 folios of Idilium I from the 1651 print. OSZK MEK-27673 supplies the corresponding facsimile. N305 was withdrawn after a scan-based amendment. Stage a fresh draw from the pinned edition as published, without scan-based edits, under a new ID. Source pins and download job are in the N305 withdrawal slice record."
+            }
           },
           {
             "slot_id": "hu-hw-early-modern",
@@ -14389,12 +14395,6 @@
       "language_id": "ko",
       "language_name": "Korean",
       "slot_id": "ko-hw-20c-modern"
-    },
-    "N305": {
-      "tier": "1.b",
-      "language_id": "hu",
-      "language_name": "Hungarian",
-      "slot_id": "hu-type-16c-18c-print"
     },
     "L185": {
       "tier": "3",

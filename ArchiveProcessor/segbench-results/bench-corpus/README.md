@@ -5077,3 +5077,12 @@ because it carried that text, which is also from a non-CC book; Git history stil
 Vision row is marked recall-diagnostic. Page files stay in `~/Models/archive-suite/bench-corpus/extension-v1/kept/N235/`
 (copy on `/Volumes/Archive Test/`). Draw digest and overlap audit: `N235-churro-audit.json`. Do not restore it; the
 source qualifies only with a transcription made by a person or published as extractable text.
+
+### `N305` — 1651 Hungarian printed verse *(WITHDRAWN 2026-12-25)*
+
+The builder in `f55434846` amended the published transcription against a scan. The
+12-page draw is withdrawn under the ground-truth rule. Its Apple Vision score is
+retained as a recall diagnostic and excluded from benchmark results. The private
+kept copies and overlap audit are retained for reproducibility. A fresh draw
+requires deterministic extraction of the published ELTE edition under a new ID.
+[Slice record](../../../execution-plans/items/W52.bench-expand-slices/20261225-W52.bench-expand-acquire-4-n305-withdrawal.md).

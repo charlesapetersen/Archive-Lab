@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 473,
+    "strata_total": 472,
     "tier1_strata": 336,
-    "clusters_total": 1535,
-    "pages_total": 11717,
+    "clusters_total": 1534,
+    "pages_total": 11705,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -160,19 +160,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 402,
+      "excluded_atlas_only": 401,
       "unmapped_pending_audit": 212
     },
     "by_eligibility_clusters": {
       "eligible": 904,
-      "excluded": 402,
+      "excluded": 401,
       "pending": 229
     },
     "by_convention_flags_status": {
-      "pending_audit": 1535
+      "pending_audit": 1534
     },
     "by_difficulty_rating": {
-      "pending": 1535
+      "pending": 1534
     }
   },
   "strata": {
@@ -4550,15 +4550,6 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N304:nmkpg-jaryo-chongseo-2-1-ko-hw-1943-1945"
-      ]
-    },
-    "N305": {
-      "gt_tier": "Tier 2",
-      "gt_origin": "external-human-unreviewed",
-      "pages": 12,
-      "cluster_count": 1,
-      "source_cluster_ids": [
-        "N305:oszk-mek-27673-zrinyi-syrenaia-1651"
       ]
     },
     "N306": {
@@ -42298,37 +42289,6 @@
       "lang_script_family": "kor_Hang",
       "fineweb2_pairs": [
         "kor_Hang"
-      ],
-      "fineweb2_below_100m": false
-    },
-    "N305:oszk-mek-27673-zrinyi-syrenaia-1651": {
-      "source_cluster_id": "N305:oszk-mek-27673-zrinyi-syrenaia-1651",
-      "category": "excluded_atlas_only",
-      "acquisition_medium": "unknown",
-      "degradation_rating": "pending",
-      "difficulty_rating": "pending",
-      "convention_flags": {
-        "include_running_heads": null,
-        "include_folios": null,
-        "include_marginalia": null,
-        "include_footnotes": null,
-        "join_line_wrap_hyphens": null,
-        "expand_abbreviations": null,
-        "include_deletions": null
-      },
-      "convention_flags_status": "pending_audit",
-      "exposure_status": "none_known",
-      "eligibility": {
-        "status": "excluded",
-        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
-      },
-      "stratum": "N305",
-      "gt_tier": "Tier 2",
-      "page_count": 12,
-      "script_family": "Latn",
-      "lang_script_family": "hun_Latn",
-      "fineweb2_pairs": [
-        "hun_Latn"
       ],
       "fineweb2_below_100m": false
     },
