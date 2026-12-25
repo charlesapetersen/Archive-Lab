@@ -26365,3 +26365,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 - 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead hu-dhupla-teleki-laszlo-18c (the edition modernises the manuscript spelling); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-teleki -->
 
 - 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead islamic-diplomatic-contacts-60357 (only 4 pages with substantial Arabic text); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-diplomatic-contacts -->
+
+- 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead islamic-documents-histoire-73178 (no 10 aligned image-and-text pages); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-documents-histoire -->
