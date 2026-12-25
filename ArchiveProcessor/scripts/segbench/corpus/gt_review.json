@@ -410,6 +410,8 @@
     "n343_he_bl6356_cairo_pinkas.py": "5fa11c8299d9dd2afd6d7af4efad4bfe8f0ddd6549a436110fcec9668aad7016",
     "n344_he_judean_desert_papyri.py": "5b85f65ccb4a9cd8efc6477acfe920ea8ebe1bfa33f4942a4753122835d2ef4b",
     "n345_uk_transport_1932.py": "f1f10aa046ee579684780140ba7daf5b515727208cb821965b2c33c7665369df",
+    "n346_he_pgp_ottoman_cursive.py": "ad30008f09611e5afb7316cde610d87984d17d0b7b83ad9a30c464089df6b043",
+    "n347_de_heinsberg_1863_tables.py": "f42efc0ab00ec6bcc2009166957f27baef962625aa547e3d285bc0f270d67210",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
@@ -526,8 +528,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n346_he_pgp_ottoman_cursive.py": "ad30008f09611e5afb7316cde610d87984d17d0b7b83ad9a30c464089df6b043"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4516,6 +4517,25 @@
       "sha256": "24725e195f214967813194353c028ded05cf4db8de15f46d4eebb887cdf6f1ec",
       "url_field": "reference_url"
     },
+    "N346": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "geniza.princeton.edu",
+      "notes": "12 visually inspected, unclipped 1766–1828 Ottoman Cairo/Alexandria Sephardic Solitreo and Oriental cursive Geniza manuscripts (16,452 chars, 275 lines, 1800 px IIIF JPEGs from CUDL, JTS Figgy, and NLI). Fills Tier 1.a slot he-hw-sephardic-solitreo (distinct from Ashkenazi N55 and medieval Geniza N51/N64/N115/N257). Private evaluation only (publish_image=false, licence_permits_images=false).",
+      "publisher": "Princeton Geniza Project (princetongenizalab/pgp-text rev 8c965d6badf4) / CUDL / JTS Figgy / NLI IIIF",
+      "review_evidence": "12 visually inspected 1766–1828 Ottoman Cairo/Alexandria Sephardic Solitreo and Oriental cursive Geniza leaves (PGPIDs 11266, 11428, 11429, 11485, 11994, 12887, 16132, 16165, 19244, 19853, 27505, 31284; 16,452 chars, 275 lines). Verified each image matches its exact side (11994 uses verso c1; 16165 stops before folio 2r receipt; 31284 stops before Verso address). PGP structural headers and inline (!) sic markers stripped; 19853 [א]->א; 12887 (הת) stripped to inked קס״ט. Zero remaining brackets, parentheses, question marks, or Latin headers across all 12 files. Tier 2 external-human-unreviewed; publish_image=false.",
+      "sha256": "44b627f74d574d1f737cb81bc4dc68c06c57eb5937bb84c27e6213ae59bb7227",
+      "url_field": "item_url"
+    },
+    "N347": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "de.wikisource.org",
+      "notes": "Public Domain 1861/1863 Prussian district statistical book (Wilhelm Leopold Janßen, Statistik des Kreises Heinsberg. Nach der Aufnahme de 1861, Heinsberg: F. G. Tilgenkamp, 1863; Regierung zu Aachen archival copy on Wikimedia Commons, publish_image=false). German Wikisource ProofreadPage q=4 (double-validated) structured wikitable transcriptions across 12 visually inspected, unclipped, upright Fraktur statistical table pages (PDF pp. 5, 7, 8, 17, 18, 19, 22, 27, 28, 30, 32, 40; 30 tables, 279 rows, 30,440 chars, 367 lines) covering 12 administrative domains (population census, births/marriages, mortality, trades, postal, roads, churches, schools, courts, conscription, direct taxes) with multi-level colspan/rowspan headers, rotated 90 deg vertical Fraktur column headers, dot leaders, ditto marks, braced rows, and Prussian currency (Thlr./Sgr./Pf.). Includes structured tables.json sidecar (SHA-256: 1878f5f7ce010d12742226cdb558bd9a7d0371f13ddc490ceadd280e8b2d4b7a) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Latn cluster alongside N335).",
+      "publisher": "F. G. Tilgenkamp (Heinsberg, 1863); Regierung zu Aachen copy (Public Domain on Wikimedia Commons; proofread q=4 on German Wikisource)",
+      "review_evidence": "Twelve visually inspected 1861/1863 German Fraktur statistical table pages (PDF pp. 5, 7, 8, 17, 18, 19, 22, 27, 28, 30, 32, 40; 30 tables, 279 rows, 30,440 chars, 367 lines; all q=4 validated on de.wikisource.org). Zero leaked wiki/XML/separator artifacts asserted. Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 23,382 German records, fast index used, 58.61 MB peak RSS): 0 metadata hits, 166 unrelated text hits (Fontane/Arrhenius/etc.), 0/985 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches, 0 manifest duplicates.",
+      "script_sha256": "f42efc0ab00ec6bcc2009166957f27baef962625aa547e3d285bc0f270d67210",
+      "sha256": "64cbe6116a4a44bda514ca2aaa844fd2a557d37bac162d208fb589470c535d02",
+      "url_field": "reference_url"
+    },
     "N35": {
       "gt_origin": "external-human-verified",
       "host": "www.kielipankki.fi",
@@ -5048,15 +5068,6 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
-    },
-    "N346": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "geniza.princeton.edu",
-      "notes": "12 visually inspected, unclipped 1766–1828 Ottoman Cairo/Alexandria Sephardic Solitreo and Oriental cursive Geniza manuscripts (16,452 chars, 275 lines, 1800 px IIIF JPEGs from CUDL, JTS Figgy, and NLI). Fills Tier 1.a slot he-hw-sephardic-solitreo (distinct from Ashkenazi N55 and medieval Geniza N51/N64/N115/N257). Private evaluation only (publish_image=false, licence_permits_images=false).",
-      "publisher": "Princeton Geniza Project (princetongenizalab/pgp-text rev 8c965d6badf4) / CUDL / JTS Figgy / NLI IIIF",
-      "review_evidence": "12 visually inspected 1766–1828 Ottoman Cairo/Alexandria Sephardic Solitreo and Oriental cursive Geniza leaves (PGPIDs 11266, 11428, 11429, 11485, 11994, 12887, 16132, 16165, 19244, 19853, 27505, 31284; 16,452 chars, 275 lines). Verified each image matches its exact side (11994 uses verso c1; 16165 stops before folio 2r receipt; 31284 stops before Verso address). PGP structural headers and inline (!) sic markers stripped; 19853 [א]->א; 12887 (הת) stripped to inked קס״ט. Zero remaining brackets, parentheses, question marks, or Latin headers across all 12 files. Tier 2 external-human-unreviewed; publish_image=false.",
-      "sha256": "44b627f74d574d1f737cb81bc4dc68c06c57eb5937bb84c27e6213ae59bb7227",
-      "url_field": "item_url"
     }
   }
 }
