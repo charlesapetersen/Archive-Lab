@@ -47627,6 +47627,30 @@
     "pages": 13
    },
    {
+    "stratum": "N286",
+    "language": "Russian",
+    "script": "Cyrs",
+    "era": "1656",
+    "kind": "17th-century Muscovite chancery diplomatic letter (skoropis with gold illumination), Letter II (7 July 1656, Tsar Aleksei Mikhailovich)",
+    "pages": 1
+   },
+   {
+    "stratum": "N286",
+    "language": "Russian",
+    "script": "Cyrs",
+    "era": "1686",
+    "kind": "17th-century Muscovite chancery diplomatic letter (skoropis with gold illumination), Letter VII (5 November 1686, co-Tsars Ivan V & Peter I)",
+    "pages": 1
+   },
+   {
+    "stratum": "N286",
+    "language": "Russian",
+    "script": "Cyrs",
+    "era": "1695",
+    "kind": "17th-century Muscovite chancery diplomatic letter (skoropis with gold illumination), Letter XIII (18 March 1695, co-Tsars Ivan V & Peter I)",
+    "pages": 1
+   },
+   {
     "stratum": "N29",
     "language": "Malayalam",
     "script": "Mlym",
@@ -225041,14 +225065,66 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N286",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "central_eastern_europe",
+     "region_label": "Central & Eastern Europe",
+     "era": "1500_1750",
+     "era_label": "1500\u20131750 (Early Modern)",
+     "period_detail": "17th century (1656\u20131695, Muscovite chancery diplomatic letters in skoropis)",
+     "script": "Cyrillic (17c skoropis)",
+     "languages": "Russian",
+     "kind": "17th-century Muscovite chancery diplomatic letters (skoropis with gold illumination)",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 3,
+     "countries": [
+      "RU"
+     ],
+     "place": "Moscow (held Archivio di Stato di Venezia, Collegio, Lettere Principi, filza 13)",
+     "place_precision": "provenance",
+     "place_basis": "Archivio di Stato di Venezia, Collegio, Lettere Principi (1426\u20131797), filza 13; Santa Rosa (2012/2013), Padua Research Archive 11577/3423622.",
+     "lon": 37.6173,
+     "lat": 55.7558,
+     "x": 563.06,
+     "y": 80.39,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 1.a Muscovite skoropis slot (ru-hw-muscovite-skoropis), scarce-material fallback specimen (exhausted 3/3 tries). 3 complete diplomatic letters (II 1656-07-07, VII 1686-11-05, XIII 1695-03-18; 14,530 chars) from ASV filza 13 via Santa Rosa (2012/2013) open-access thesis PDF. Upgradeable if >=10p source appears. Clean CHURRO-DS cbeaba69 audit (0 passage/image/heldout hits).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.research.unipd.it/handle/11577/3423622"
+      }
+     ],
+     "licences": [
+      "Open-access institutional repository deposit (Padua Research Archive, accesso aperto / Accesso gratuito); original 1656\u20131695 archival manuscripts in public domain (ASV Venezia)"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 451,
-    "captured_pages": 12120,
+    "captured_strata": 452,
+    "captured_pages": 12123,
     "frozen_pages": 895,
-    "extension_pages": 11230,
-    "total_pages": 12125,
+    "extension_pages": 11233,
+    "total_pages": 12128,
     "local_ready": 153,
     "open_ready": 19,
     "cloud_leads": 68,
@@ -225124,9 +225200,9 @@
     }
    },
    "totals": {
-    "live_strata": 448,
+    "live_strata": 449,
     "base_strata": 15,
-    "ext_strata": 433,
+    "ext_strata": 434,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
@@ -225137,7 +225213,7 @@
      "1.a": {
       "total": 18,
       "complete": 7,
-      "covered_slots": 156,
+      "covered_slots": 157,
       "total_slots": 194
      },
      "1.b": {
@@ -228407,8 +228483,8 @@
       ],
       "headroom_note": "Pre-reform print & 1870 periodical saturated (E7 0.971, N80 0.962); skoropis/cursive retains headroom.",
       "material_strategy": "Pre-reform print and 19c periodical are saturated; prioritize 18c\u201319c cursive correspondence (distinct from Peter I skoropis N2) and Church Slavonic/early-modern print if available.",
-      "covered_slots": 7,
-      "open_slots": 4,
+      "covered_slots": 8,
+      "open_slots": 3,
       "total_slots": 11,
       "complete": false,
       "slots": [
@@ -228745,47 +228821,40 @@
         "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        },
        {
-        "tries": [
-         {
-          "date": "2026-12-23",
-          "reason": "The Smolensk catalogue pairs some scans with normalized text, the Gothenburg pilot has no verified public diplomatic export, and the screened Russian and Venetian editions did not establish ten full pages with extractable historical Cyrillic.",
-          "reopen": "Find a published human-reviewed diplomatic export for ten complete Smolensk or Novgorod manuscript pages keyed to archive image IDs, or ten complete pages from another Muscovite chancery source with equivalent historical Cyrillic text."
-         },
-         {
-          "date": "2026-12-24",
-          "reason": "No open-licensed >=10-page 1480-1695 Muscovite skoropis dataset with page-aligned diplomatic Cyrillic found: Digital Peter (zenodo.4009388) is 1709-1713 (18c, N2); Transkribus Cyrillic handwriting_14th-17th_C is Ruthenian/Lithuanian Metrica; Hugging Face has only OCS, 1757 Bible, or synthetic Serbian Cyrillic; Novgorod Occupation Archive (1611-1617) and Smolensk pilot have no verified public diplomatic export; Kotkov (1968) is text-only; Belyaev (1907/1911) and Kolesnikov/Klein (1913) are paleography manuals without a verified >=10-page diplomatic download pair.",
-          "reopen": "An open-licensed >=10-page 1480-1695 Muscovite chancery skoropis dataset with page-aligned diplomatic historical Cyrillic text (e.g., public Riksarkivet/Gothenburg export for Smolensk or Novgorod Occupation Archive pages, or a verified >=10-page pre-1917 phototype edition with unexpanded original-script readings)."
-         },
-         {
-          "date": "2026-12-24",
-          "reason": "Searched Hugging Face (via hf CLI), Zenodo, GitHub, HTR-United, Riksarkivet/GU pilot publications, Internet Archive, Presidential Library, Russian Wikisource, and Russian/English web for 15c-17c Muscovite skoropis with paired diplomatic text. Digital Peter dates 1709-1713 (18th c.); Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data has 0 bytes (only .gitattributes and README.md); Rabus/QuantiSlav/Zenodo 7755483/cyrillic-trocr cover uncial/semi-uncial Church Slavonic codices; Novgorod Occupation Archive (1611-1617) and Smolensk pilot have scans/catalogues in Sweden without a verified public diplomatic XML/text export; Belyaev (1907/1911) and chtx.ru/opentextnn.ru are paleography textbooks or excerpts rather than a clean ten-page archival source.",
-          "reopen": "Find a public human-reviewed diplomatic export (PAGE-XML/TEI/text) keyed to page scans for ten complete 15c-17c Muscovite chancery/skoropis pages (e.g., from the Smolensk or Novgorod Occupation Archive pilots, RGADA, or a new Zenodo/GitHub/Hugging Face deposit)."
-         }
-        ],
-        "known_source": {
-         "date": "2026-12-24",
-         "url": "https://www.research.unipd.it/handle/11577/3423622",
-         "evidence": "Scarce-material fallback (exhausted 3/3): Rosa Santa (2012), Lettere diplomatiche inedite della Russia alla Serenissima \u2014 3 manuscript photographs paired with scholarly transcriptions (Tier 1, Group C)."
-        },
         "slot_id": "ru-hw-muscovite-skoropis",
         "title": "15c\u201317c Muscovite Skoropis chancery & archival manuscript",
         "modality": "handwriting",
         "format_note": "archival scroll/codex",
         "script": "Cyrs",
         "period": "1480\u20131695",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N286",
+          "origin": "ext",
+          "pages": 3,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
         "lead": "RGADA / Digital Peter / Zenodo Russian HTR",
-        "notes": "Wildly abbreviated Muscovite chancery cursive with superscript vynosnye, much harder than Petrine N2.",
-        "attempts": 3,
+        "notes": "Wildly abbreviated Muscovite chancery cursive with superscript vynosnye, much harder than Petrine N2. Frozen 2026-12-25 as scarce-material fallback specimen N286 (3 complete ASV diplomatic letters, 1656-1695; upgradeable if >=10p source appears).",
+        "attempts": null,
         "max_attempts": 3,
         "is_held": false,
-        "has_known_source": true,
-        "fill_likelihood": "high",
-        "fill_likelihood_label": "High (~70%)",
-        "fill_likelihood_note": "Candidate source logged; awaiting verification."
+        "has_known_source": false,
+        "fill_likelihood": null,
+        "fill_likelihood_label": null,
+        "fill_likelihood_note": null
        },
        {
         "tries": [
@@ -228821,8 +228890,8 @@
         "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        }
       ],
-      "strata_count": 8,
-      "pages_total": 234,
+      "strata_count": 9,
+      "pages_total": 237,
       "gemini_scored": 4,
       "codex_sol_scored": 3,
       "claude_scored": 0,
@@ -230735,6 +230804,11 @@
           "date": "2026-12-25",
           "reason": "Try 1/3 (open repositories & portals): checked source_harvest (CHI-KNOW-PO/Zenodo 14452717 woodblock, Gado2 newspapers, lucasjin/chinese_ocr_llava), Zenodo API (8 EN/ZH queries: no primary deed/contract HTR set), HuggingFace API (14 queries; Kukai-7/ming-qing-ledgers is secondary tabular data from 2022 Amurskaya papers, not primary scans; Lo Chia-luen gated; DreamGuestAI/hanji woodblock; legal QA/synthetic), GitHub API (et28335/chinese-land-deeds covers Pitt EAL.2011.01 but ships no images and explicitly states transcriptions are AI-assisted), HTR-United (only CHI-KNOW-PO), data.gov.tw (0 hits for \u53e4\u6587\u66f8/\u53e4\u5951\u66f8/\u5730\u5951/\u6de1\u65b0\u6a94\u6848/\u5951\u7d04), arXiv API (0 relevant datasets), and web leads for Columbia, Harvard-Yenching, BL EAP (no mainland Huizhou/Ming-Qing deed projects on eap.bl.uk), Brill/De Gruyter/OpenEdition, Academia Sinica/NTU, Kyoto, IA, and Stanford SearchWorks. Wikimedia Commons/zh.wikisource returned HTTP 429 during sweep (unchecked).",
           "reopen": "Open downloadable >=10-page Ming-Qing vernacular/commercial deed, contract, or popular jianzi manuscript set with page-aligned human diplomatic transcriptions, or a verified scholarly facsimile+transcription edition (e.g. Huizhou/Shicang/Qingshui River contracts or Pitt/Stanford Chinese land deeds) cleared for click-through/ILL; also retry Wikimedia Commons/zh.wikisource without 429."
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Try 2/3 (Kyoto IIIF, Wikimedia/Wikisource, Japanese & Western portals, popular MSS): Kyoto University Rare Materials Digital Archive holds two open IIIF collections with attribution (RB00000060 \u4e2d\u56fd\u6e05\u4ee3\u6c11\u56fd\u516c\u79c1\u6587\u66f8\u30b3\u30ec\u30af\u30b7\u30e7\u30f3, 295 scatter items incl. ~147 \u5178\u8ce3/42 \u79df\u4f43; RB00019831 \u4e2d\u56fd\u6e05\u671d\u6c11\u56fd\u671f\u6587\u66f8/\u52a0\u85e4\u96c4\u4e09\u5bc4\u8d08, 50 items 1756-1933), but neither portal attaches bulk diplomatic \u7ffb\u523b/\u91c8\u6587 (only metadata summaries; Kato's \u6cd5\u5b66\u8ad6\u53e2 147(2)/149(1) papers analyze 10 \u80e5\u540f\u7f3a items). Wikimedia Commons (no longer blocked via web search) has museum photos (Category:Luoyang Indenture Documents Museum) and isolated single deeds (e.g. Zhubei c.1908, \u6f6e\u6d77\u5173\u5927\u697c\u5730\u5951.jpg), no >=10p Ming-Qing deed set with human transcriptions; zh.wikisource.org holds only statutory/case-law texts, Shenbao articles, and classical encyclopedias. Also checked ByteDance/AncientDoc (CC0-1.0, Harvard Library ancient books, mostly woodblock print), OpenFormosa/Taiwan Document OCR (1928-present public docs; specialist model OpenFormosa/sikadeer-ocr noted), lhw828/GuWen & ICH-baojuan (typed baojuan text only, no scans), and ioc.u-tokyo.ac.jp, toyo-bunko.or.jp, dl.ndl.go.jp, jstage.jst.go.jp, archive.org, pitt/columbia/harvard/gallica/soas/eap.bl.uk (no open >=10p Ming-Qing deed/jianzi MS set with page-aligned human transcriptions). Existing print-only clickthrough zh-tian-contract-documents (\u7530\u85cf\u5951\u7d04\u6587\u66f8\u7cb9\u7de8, Stanford 4755260, Zhonghua Shuju 2001) remains pending; secondary web descriptions state its \u5f55\u6587 is traditional vertical, but physical verification in East Asia Library (HD928 .T52 2001) is still required before placing a pickup/scan request.",
+          "reopen": "Open >=10-page Ming-Qing vernacular/commercial deed or jianzi MS set with page-aligned human diplomatic transcriptions (e.g. published \u91c8\u6587/\u7ffb\u523b matched to Kyoto RB00000060/RB00019831 IIIF scans), or eyes-on verification of zh-tian-contract-documents (HD928 .T52 2001) traditional-character \u5f55\u6587 for a library scan request."
          }
         ],
         "slot_id": "zh-hw-vernacular-deeds",
@@ -230749,13 +230823,13 @@
         "strata": [],
         "lead": "Huizhou deeds / Columbia / Harvard-Yenching / British Library EAP",
         "notes": "Local historical land deeds, contracts, and popular manuscripts with non-standard abbreviated characters.",
-        "attempts": 1,
+        "attempts": 2,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": "low",
+        "fill_likelihood_label": "Low (~10\u201320%)",
+        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        },
        {
         "tries": [
@@ -233988,6 +234062,11 @@
           "date": "2026-12-24",
           "reason": "Source-harvest candidates for the gap (synthetic renders and news crops only), dead-ends ledger, web probes for Urdu HTR data and facsimile editions of 1880-1960 handwritten letters; UKHD (arXiv 2606.19139) is lithographed books with machine-first text, NUST-UHWR is elicited modern writing",
           "reopen": "A public or library-held set of at least 10 page scans of 1880-1960 handwritten Urdu letters or drafts with independent human transcription, e.g. a facsimile edition with page-matched printed text; not yet searched: Iqbal Academy manuscript facsimiles, SAADA, Indian and Pakistani archive editions in WorldCat/Stanford"
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Try 2/3 (2026-12-25): Checked source_harvest.py --gap (7 undated/synthetic/seen), HF (vettedlance/urdu-nastaliq-1908-eval-sample is 3p 1908 lithograph dictionary; SaimaKausar/urdu_handwritten_part01 is 22 GB UPTI 2.0; ouhd-l online trajectories; Khurram123 poetry couplets), all 31 ur.wikisource ns=252 Index pages (printed/lithographed books only), Zenodo API (23819425 English translation, 13997483 pptx, 20152582 article PDF, 7711168 elicited modern HW), GitHub API (modern/alphabet/model repos), IA advancedsearch (NMRArch-* 1968-1972 image-only; nuqoosh-109-v1/bayaz-e-ghalib-113 lithograph with IA machine OCR only; GatewoodRecord1885-1893 mislabeled English; sikh-era court docs image-only), and BL EAP / QDL / Stanford SearchWorks / Iqbal Academy / Rekhta web probes.",
+          "reopen": "Whole-volume inspection of ur-iqbal-caudhari-letters-1998 (Maktubat-i Iqbal, 1998), or an open/library-held facsimile edition or archival collection releasing >=10 distinct 1880-1960 handwritten Urdu letter/draft page scans paired with independent human Urdu-script Unicode transcription."
          }
         ],
         "slot_id": "ur-hw-nastaliq",
@@ -234002,13 +234081,13 @@
         "strata": [],
         "lead": "Open: Rekhta / Urdu HTR open datasets / British Library Urdu MSS",
         "notes": "Handwriting contrast vs lithograph.",
-        "attempts": 1,
+        "attempts": 2,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": "low",
+        "fill_likelihood_label": "Low (~10\u201320%)",
+        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        },
        {
         "slot_id": "ur-type-20c-news",
@@ -237372,6 +237451,13 @@
         "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
        },
        {
+        "tries": [
+         {
+          "date": "2026-12-25",
+          "reason": "Downloaded & inspected Acta Aethiopica Vol. IV (OAPEN/IA oapen-20.500.12657-49618, 308 pp., 410 ppi facsimiles) and Pankhurst Aethiopica 11 (2008, 4 plates): both English translation only (4 and 0 Ethiopic Unicode chars). habeshahistory.com mirrors Acta Vol. 2/4 English+scans only (0 Ethiopic in body). EAP286/EAP357 have scans only; HHD-Ethiopic/Fidel/PP-OCRv6 are line/char sets; am.wikisource has no paired historical letters. Print lead africa-amharic-rulers-letters remains requested (#111147).",
+          "reopen": "Open-access edition or human Ethiopic Unicode transcription paired with 10+ 19c-early 20c Amharic letter facsimiles (e.g., Oriental Documents II/IX scan delivery #111147 confirming Ethiopic type, or a scholarly TEI/PAGE-XML release)."
+         }
+        ],
         "slot_id": "am-hw-19c-letters",
         "title": "19c\u2013early 20c Amharic royal, diplomatic & archival paper letters/decrees",
         "modality": "handwriting",
@@ -237384,13 +237470,13 @@
         "strata": [],
         "lead": "British Library EAP / SOAS / Ethiopian National Archives",
         "notes": "Cursive epistolary and diplomatic Amharic paper hands distinct from 20c book-style N41.",
-        "attempts": 0,
+        "attempts": 1,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate_high",
-        "fill_likelihood_label": "Mod\u2013High (~60%)",
-        "fill_likelihood_note": "Untried gap; historical handwriting and rare-language sources are harder to locate than print."
+        "fill_likelihood": "moderate",
+        "fill_likelihood_label": "Moderate (~30\u201340%)",
+        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
        }
       ],
       "strata_count": 3,
@@ -238177,13 +238263,14 @@
        "N184",
        "N2",
        "N211",
+       "N286",
        "N35",
        "N80"
       ],
       "covered": true,
       "covered_via": "tier1",
-      "strata_count": 8,
-      "pages_total": 234,
+      "strata_count": 9,
+      "pages_total": 237,
       "gemini_scored": 4,
       "codex_sol_scored": 3,
       "claude_scored": 0,
@@ -246746,6 +246833,17 @@
      "script": "Latn",
      "region": "Latin America",
      "country": "Mexico",
+     "modality": "handwriting"
+    },
+    "N286": {
+     "tier": "1.a",
+     "subgroup": "tier1_language_depth",
+     "language_id": "ru",
+     "language_name": "Russian",
+     "slot_id": "ru-hw-muscovite-skoropis",
+     "script": "Cyrs",
+     "region": "Europe",
+     "country": "Russia",
      "modality": "handwriting"
     }
    }
