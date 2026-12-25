@@ -251871,67 +251871,25 @@ true,
 "fill_likelihood_note":null
 },
 {
-"tries":[
-{
-"date":"2026-12-24",
-"reason":"Checked ByteDance/AncientDoc (HF, CC0-1.0, arXiv:2509.09731: Qwen2.5-VL-72B pre-annotated with incomplete proofreading \u2014 \u4e7e\u5764\u6b63\u5207\u5e8f is on shidianguji.com and hallucinates 4 solar terms on page_13; \u519b\u4e8b\u5e03\u8425\u6cd5\u89c4 21 pp. is an unmirrored late-Qing kaishu manuscript but label.csv contains VLM typos \u5169/\u96e8, \u66f0/\u65e5, \u5df1/\u5df2, \u84ec/\u9054, \u9123/\u89e3, \u4f46/\u5766, \u8005/\u770b and omissions), beibeifeng/openguji-rare-gazetteers-ocr (dual-engine AI OCR PaddleOCR-VL-1.8 + Qwen3-VL-8B), zh.wikisource Index: manuscript hits (\u4e89\u7389\u677f/\u660e\u53f2\u9214\u7565 unproofread q1; CU3783374 \u5ea6\u652f\u90e8\u6e05\u7406\u8ca1\u653f\u8655\u6a94\u6848 8 pp. and Koseinikki 9 pp. below 10-page floor), Zenodo Chinese/English queries (Chu Chen-Yu AI-assisted unreviewed series incl. 24812456/24440278; 18549723 unattributed zip; 23678708 <10 zh pages, no images; 14452717 woodblock), and Academia Sinica/NPM (scans/catalogs only, no open page-aligned human GT). See slice note and dead-ends.jsonl.",
-"reopen":"Find an open downloadable >=10-page Ming/Qing formal regular-script (kaishu) archival memorial or copied-book manuscript dataset with independent human-verified page-aligned transcriptions (or independently transcribe >=10 pages of \u519b\u4e8b\u5e03\u8425\u6cd5\u89c4 from ByteDance/AncientDoc)."
-},
-{
-"date":"2026-12-24",
-"reason":"Screened JIA244601/Handwritten-Historical-Archive-Image-Dataset-of-Modern-China_1840_1949 (HF, MIT: 9,452 real images, but 1919-1949 Republican era and single-line/column crops, not full-page Ming/Qing), hiuyi/Ancient-Bench (HF gated institutional form), SCUT-DLVCLab/HisDoc1B & HCIILAB/M5HisDoc (gated behind institutional stamp + recent publications), GoThereGit/EvaHan (registration-gated; ENC-PSL/evahan-ultraglyph is synthetic lines), zh.wikisource Index: additional hits (\u5357\u8a54\u8499\u6bb5\u91ce\u53f2 mostly q1, \u96f2\u5357\u7e23\u8a8c 8 pp. Republican, \u5c01\u795e\u771f\u5f62\u5716 3-4 char portrait captions only), HF/Zenodo API sweeps (kaishu/ming/qing/chaoben/guji/memorial), and NTU/NPM portals (scan/metadata/login only, no open bulk page-aligned human GT). See slice note and dead-ends.jsonl.",
-"reopen":"Find an open downloadable >=10-page Ming/Qing formal regular-script (kaishu) archival memorial or copied-book dataset with independent human-verified page-aligned transcriptions (or independently transcribe >=10 pages of \u519b\u4e8b\u5e03\u8425\u6cd5\u89c4 from ByteDance/AncientDoc, or hand off a verified library facsimile+transcription volume on try 3)."
-}
-],
-"fallback_candidates":[
-{
-"group":"B",
-"pages":"9",
-"tier":"Tier 1",
-"source":"zh.wikisource Index:Koseinikki (\u822a\u897f\u65e5\u8a18).pdf (9/9 q=4)",
-"url":"https://zh.wikisource.org/wiki/Index:Koseinikki_(%E8%88%AA%E8%A5%BF%E6%97%A5%E8%A8%98).pdf"
-},
-{
-"group":"B",
-"pages":"8",
-"tier":"Tier 1/2",
-"source":"zh.wikisource Index:CU3783374 \u5ea6\u652f\u90e8\u6e05\u7406\u8ca1\u653f\u8655\u6a94\u6848.pdf (6 q=4, 2 other)",
-"url":"https://zh.wikisource.org/"
-},
-{
-"group":"B",
-"pages":"8",
-"tier":"Tier 2",
-"source":"zh.wikisource Index:NLC403-312001079881-79489 \u96f2\u5357\u7e23\u8a8c (7 q=3, 1 q=4)",
-"url":"https://zh.wikisource.org/"
-},
-{
-"group":"B",
-"pages":"<=9",
-"tier":"Tier 1",
-"source":"Brill HO4 chinese-epistolary-letters-26948 Ch. 11 (already downloaded in clickthroughs)",
-"url":""
-}
-],
-"slot_id":"zh-hw-kaishu-ms",
-"title":"Ming/Qing formal regular-script (kaishu) archival memorials & copied books",
+"slot_id":"zh-hw-song-land-deeds",
+"title":"Song dynasty (10c\u201313c) excavated land deeds & commercial contracts",
 "modality":"handwriting",
-"format_note":"archival memorial / MS",
+"format_note":"",
 "script":"Hant",
-"period":"1500\u20131911",
+"period":"10c\u201313c",
 "status":"open",
 "saturated":false,
 "hard_flag":false,
 "strata":[],
-"lead":"Academia Sinica / National Palace Museum / Harvard-Yenching",
-"notes":"Formal brush-written kaishu / guange-ti memorials (dangan) and manuscript books (chaoben).",
-"attempts":2,
+"lead":"Stanford East Asia Library (SearchWorks in00000111419, Chu tu Song dai mai di quan ji shi, 2022, 2 vols.)",
+"notes":"Autonomous substitute for zh-hw-kaishu-ms (2026-12-25). Distinct from existing strata: zh-hw-vernacular-deeds (Ming\u2013Qing), N212 (Tang\u2013Song Dunhuang literary/administrative MSS), N191 (woodblock print)",
+"attempts":0,
 "max_attempts":3,
 "is_held":false,
 "has_known_source":false,
-"fill_likelihood":"low",
-"fill_likelihood_label":"Low (~10\u201320%)",
-"fill_likelihood_note":"2 of 3 search attempts exhausted; prior searches found no qualifying source."
+"fill_likelihood":"moderate_high",
+"fill_likelihood_label":"Mod\u2013High (~60%)",
+"fill_likelihood_note":"Untried gap; historical handwriting and rare-language sources are harder to locate than print."
 },
 {
 "tries":[
