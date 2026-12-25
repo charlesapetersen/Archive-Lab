@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 501,
-    "tier1_strata": 343,
-    "clusters_total": 1608,
-    "pages_total": 12069,
+    "strata_total": 502,
+    "tier1_strata": 344,
+    "clusters_total": 1609,
+    "pages_total": 12087,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -175,22 +175,22 @@
       "1_historical_print_complex_layout": 170,
       "2_degraded_microfilm": 20,
       "3_tables_ledgers": 3,
-      "4_historical_handwriting_cursive": 187,
+      "4_historical_handwriting_cursive": 188,
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 425,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
-      "eligible": 946,
+      "eligible": 947,
       "excluded": 425,
       "pending": 237
     },
     "by_convention_flags_status": {
-      "pending_audit": 1608
+      "pending_audit": 1609
     },
     "by_difficulty_rating": {
-      "pending": 1608
+      "pending": 1609
     }
   },
   "strata": {
@@ -1621,6 +1621,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L204:bontoc-jenks-1905"
+      ]
+    },
+    "L205": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 18,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L205:dh-unibe-lassberg-letters-htr"
       ]
     },
     "L21": {
@@ -15982,6 +15991,37 @@
       "unmapped_language_scripts": [
         "Bontoc Igorot (Central Bontok) / English|Latn"
       ]
+    },
+    "L205:dh-unibe-lassberg-letters-htr": {
+      "source_cluster_id": "L205:dh-unibe-lassberg-letters-htr",
+      "category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (1805-1855 (19th-century German Kurrent personal letters))."
+      },
+      "stratum": "L205",
+      "gt_tier": "Tier 1",
+      "page_count": 18,
+      "script_family": "Latn",
+      "lang_script_family": "deu_Latn",
+      "fineweb2_pairs": [
+        "deu_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "L21:32225996": {
       "source_cluster_id": "L21:32225996",
