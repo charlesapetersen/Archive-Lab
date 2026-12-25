@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 462,
+    "strata_total": 463,
     "tier1_strata": 334,
-    "clusters_total": 1524,
-    "pages_total": 11589,
+    "clusters_total": 1525,
+    "pages_total": 11599,
     "unmapped_language_script_pairs": [
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
@@ -51,6 +51,7 @@
       "Gamilaraay / Darkinyung / English|Latn",
       "Georgian|Geor",
       "Haida|Latn",
+      "Heve (Eudeve)|Latn",
       "Hiligaynon|Latn",
       "Iban (Sea Dayak) and English|Latn",
       "Ilocano|Latn",
@@ -150,19 +151,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 393,
+      "excluded_atlas_only": 394,
       "unmapped_pending_audit": 210
     },
     "by_eligibility_clusters": {
       "eligible": 904,
-      "excluded": 393,
+      "excluded": 394,
       "pending": 227
     },
     "by_convention_flags_status": {
-      "pending_audit": 1524
+      "pending_audit": 1525
     },
     "by_difficulty_rating": {
-      "pending": 1524
+      "pending": 1525
     }
   },
   "strata": {
@@ -1390,6 +1391,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L184:gutenberg-40559-gueguence-brinton-1883"
+      ]
+    },
+    "L185": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L185:gutenberg-14419-heve-smith-1861"
       ]
     },
     "L19": {
@@ -14700,6 +14710,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Nahuatl-Spanish (Nicaraguan)|Latn"
+      ]
+    },
+    "L185:gutenberg-14419-heve-smith-1861": {
+      "source_cluster_id": "L185:gutenberg-14419-heve-smith-1861",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L185",
+      "gt_tier": "Tier 2",
+      "page_count": 10,
+      "script_family": "Latn",
+      "lang_script_family": "heve-eudeve_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Heve (Eudeve)|Latn"
       ]
     },
     "L19:livingstone-bambarre-diary": {

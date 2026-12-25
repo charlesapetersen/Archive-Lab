@@ -134,6 +134,7 @@
     "l182_arawack_brinton_1871.py": "97047f8283cf08e36c3bf269784abdc3078b979acfbb55c06d0d5fea69e48f13",
     "l183_mangue_brinton_1886.py": "9a62693e1ec5c23e9fbc257ff5cd5ae4627f67136d2e6e93782aa2fd90a2b6f0",
     "l184_gueguence_brinton_1883.py": "fe259c0c287f4a206e96b1fee08b5ab8a1e2e7784fd04b8fccb02bed0436b958",
+    "l185_heve_smith_1861.py": "78eabd33f43ec6d95a61f17925581a0c85bd11814a37a7b0c756cc6b53e10b4a",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
     "l21_hassall_letterbook.py": "7d8ea82ed9d2f5ae5650f09b881a359f0d0e3c7549afaa82b6cfa92b905f745a",
@@ -1474,6 +1475,14 @@
       "publisher": "D. G. Brinton (Philadelphia, 1883; Library of Aboriginal American Literature No. III; Internet Archive gueguencecomedyb00brin) & Project Gutenberg #40559",
       "review_evidence": "12 clean printed comedy-ballet dialogue pages (printed even pp. 6–28; PDF pp. 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94; 10,496 chars, 252 lines) from Daniel G. Brinton, M.D., The Güegüence; A Comedy Ballet in the Nahuatl-Spanish Dialect of Nicaragua (Philadelphia: D. G. Brinton, 1883). First Nicaraguan Nahuatl-Spanish dramatic/folkloric dialect stratum (ISO 639-3 nhn/ppl + spa, Glottolog pipi1250; UNESCO Intangible Cultural Heritage El Güegüence / Macho-Ratón). Rendered at 150 DPI from public-domain PDF gueguencecomedyb00brin.pdf; ground truth extracted deterministically by l184_gueguence_brinton_1883.py (stage1 == stage2, source-pairs.jsonl SHA-256 dada488eb467b6f1ab364ddf8414bd8630294ae3eb8f7fbead4f8a92c49263ad) with running page numbers stripped, superscript abbreviation tags flattened (Capn, Algl, Mor, Gobor, Gobr), hyphenated p. 26->28 break restored (deposi- / tarios.), and three visually verified diplomatic reading fixes (paltechùa on p. 6; Mr ? on p. 18; sè los comió on p. 20). Visually verified all 12 scans against the 1883 letterpress pages. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs, 79.45 MB peak RSS; 0 Nahuatl/metadata/passage/SHA/held-out/intradraw matches; 139 unrelated text substring hits). Canonical gt_integrity.draw_digest: 7af0daa40d18fa28e4e53719542c60247f9f46999f644bdf8d96fe6c65437519.",
       "sha256": "7af0daa40d18fa28e4e53719542c60247f9f46999f644bdf8d96fe6c65437519",
+      "url_field": "reference_url"
+    },
+    "L185": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "Cramoisy Press (New York, 1861; Internet Archive grammaticalsketc00smit) & Project Gutenberg #14419",
+      "review_evidence": "10 clean printed linguistic grammar, declension, pronoun, verb morphology, syntax, and numeral pages (printed pp. 9-10, 12-13, 18-23; PDF pp. 15-16, 18-19, 24-29; 25,561 chars, 525 lines) from Buckingham Smith (ed. and trans.), A Grammatical Sketch of the Heve Language (New York: Cramoisy Press, 1861; Shea's Library of American Linguistics, Vol. III). First Heve/Eudeve (ISO 639-3 eud, Glottolog eude1234, extinct Uto-Aztecan Opata-Eudeve branch, Sonora, Mexico) stratum in ArchiveOCRBench. Excludes p. 11 and pp. 14-17 (curly-brace tables), p. 24 (Lord's Prayer example), and pp. 25+ (PG #14419 lacks page markers after p. 25). Rendered at 150 DPI from public-domain PDF grammaticalsketc00smit.pdf; ground truth extracted deterministically by l185_heve_smith_1861.py (stage1 == stage2, source-pairs.jsonl SHA-256 ee099f6c2d0f347cfa0d00ddae22c0606bf472325461f025d6d906b7a33f63d2, draw_digest cc698761bb421d1811ad64b1cb80341f6e8fe913deecc5e88e5d571d897924e4) with visually verified page-break adjustments (split 'expressing' across p. 9/p. 10; trimmed shifted p. 14 demonstrative table after 'No more appear to exist' on p. 13) and one diplomatic reading fix on p. 21 ('betzégnai' -> 'betzéguai'). Visually inspected all 10 rendered pages. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 23,400 held-out perceptual pairs; 0 Heve/passage/SHA/held-out/intradraw matches; 1 unrelated metadata substring hit).",
+      "sha256": "d918e8904a0ce1dbca4dad2abf34b6f88ffb5c939b510c9e3e1087eb3ca6f607",
       "url_field": "reference_url"
     },
     "L19": {
