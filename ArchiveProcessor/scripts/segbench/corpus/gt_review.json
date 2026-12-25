@@ -126,6 +126,7 @@
     "l175_kaqchikel_brinton_1885.py": "a0f28fd7d1f584c189232eead4dedc9e7d9de90745b3b0dd89548481817af031",
     "l176_ulawa_ivens_1913.py": "54cf73874cb87b856233ba54c9519d750b8f7beac85c864bca2ba8d718797d06",
     "l177_selknam_beauvoir_1900.py": "6e42cd465b8a9cae8f9f729858977c6f02ab8ca6600c09882ca6a75403857de2",
+    "l178_mapudungun_valdivia_1684.py": "f805b2ffb28082ddb5de0ee6245a8925335c0696848ff449aee8d9d2a607eab3",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
@@ -1398,6 +1399,15 @@
       "review_evidence": "11 clean two-column printed bilingual Spanish–Selk'nam (Ona) dictionary pages (PDF pp. 13–15, 17–18, 22–23, 25–26, 29, 31; printed pp. 11–13, 15–16, 20–21, 23–24, 27, 29; 17,892 chars, 901 lines), all at Spanish Wikisource ProofreadPage quality 3 (Proofread). Excluded pp. 1–10 (front matter / clipped p. 10), pp. 11–12 (<ref>), p. 16 (ọ anomaly), p. 19 (Cyrillic homoglyphs КНТагер), p. 20 (single-| typo), p. 21 (<br/> and |G typo), p. 24 ({cururo) typo), p. 27 (stray {{), p. 28 ((hartar} typo), p. 30 (brace typos), p. 32 (short end page), p. 33 (proper names list), p. 34 (frase ditto), pp. 35–36 (<ref>/ã). Kept conservatively at Tier 2 (external-human-unreviewed); visual inspection of pp. 13, 15, 17, 20, 23, 29, 31, 33 confirmed crisp, legible, unclipped c. 1900 letterpress print matching ProofreadPage transcription accurately. l177_selknam_beauvoir_1900.py performs mechanical layout stripping only ({{ditto|...}} -> printed '«', table separators joined as single space, italic/bold markers stripped, NFC-normalized; stage1 == stage2 byte-for-byte; zero LLM edits). CHURRO-DS 107-shard audit (cbeaba69) clean (58.05 MB RSS): 0 metadata hits, 0 passage hits (688 anchors), 0/99,491 image SHA-256 hits (incl. source PDF SHA-256), 0/25,740 heldout perceptual matches (0 borderline), 32 unrelated generic French surname mentions of 'beauvoir' in finlam/fondue-cat/laliberte.",
       "sha256": "f45f37a3cf5ef7315411c25daaf6a5a12aaa8b4294c0694c153aae4f84a92091",
       "source_url": "https://es.wikisource.org/wiki/%C3%8Dndice:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf",
+      "url_field": "reference_url"
+    },
+    "L178": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "es.wikisource.org",
+      "publisher": "Spanish Wikisource (es.wikisource.org) ProofreadPage contributors over Wikimedia Commons File:Valdivia, Luis. 1684. Arte y Gramatica General de la lengua que corre en todo el Reyno de Chile, con un Vocabulario y Confessonario.djvu (Sevilla: Thomás López de Haro, 1684 [1606]; Memoria Chilena 8485; Wikidata Q134094925)",
+      "review_evidence": "15 clean late-17th-century printed colonial Mapudungun grammar pages (PDF pp. 9–10, 12–16, 18–25; printed pp. 2–3, 5–9, 11–18; 27,501 chars, 87 paragraph lines): 2 Validated (quality 4: PDF pp. 9–10) and 13 Proofread (quality 3: PDF pp. 12–16, 18–25). All secular grammar chapters (DE LA PRONVNCIACION, Y ORTOGRAPHIA, DECLARACION, DECLINACION, CONIVGACION); excluded front matter (pp. 1–8), table-layout pages (pp. 11, 17), and later Confessonario/religious sections. Kept conservatively at Tier 2 (external-human-unreviewed); visual inspection of pp. 9, 10, 13, 15, 19 confirmed crisp 1684 Seville letterpress with show-through, italic glosses, pilcrows (¶), section marks (§), and fleuron ornaments (❈), and noted minor Wikisource normalizations (long-s ſ -> round s, rare small typos such as p. 13 cimi -> eimi). l178_mapudungun_valdivia_1684.py performs mechanical layout stripping only ({{am}}/{{an}}/{{om}} expanded, {{corr|orig|fix}} kept diplomatic as orig, &#42; -> *, emphasis markers stripped, NFC-normalized; stage1 == stage2 byte-for-byte; zero LLM edits). CHURRO-DS 107-shard audit (cbeaba69) clean (70.81 MB RSS): 0 real metadata hits (3 bare numeric '8485' hits in arletta/impact), 0 passage hits (1,018 anchors), 0/99,491 image SHA-256 hits (incl. source DjVu SHA-256), 0/35,100 heldout perceptual matches (0 borderline), 0 manifest duplicates.",
+      "sha256": "86a053a29223ea12363e27395e79b134b5d27f0272b53ffdd4dd47943cc89051",
+      "source_url": "https://es.wikisource.org/wiki/%C3%8Dndice:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu",
       "url_field": "reference_url"
     },
     "L19": {
