@@ -5046,3 +5046,58 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **History:**
   - 2026-12-23 W49.proc-arch-review — raised (Reader A; low).
   - 2026-12-24 W49.proc-s418-verify (Gemini Neon (Medium)) — reproduced on unpatched code in `RotationRuleTestDriver` (stubbed failing Qwen3-VL 8B local reader on a non-Latin page in an Indra Tiny run had its error overwritten by `"Indra Tiny found no readable printed Latin text on this page."`); fixed in `OCRProcessor+OCR.swift` (`performOCRCallUntracked` local-fallback block preserves the primary error, `errorCode`, and names both readers when the built-in fallback also returns no text); verified PASS in `test-rotation-rule.sh`.
+
+### S-426 · Releasing `installingModel` while CHURRO-3B waits allows concurrent `uv pip install` against shared `env` during conversion
+
+- **Raised:** 2026-12-25 · W50.beta4-h-proc-delta-audit · Gemini Helium (Medium) at `184b44449`.
+- **Suspected behaviour:** After `ea670fde0` released `installingModel` before a quantized install (`CHURRO-3B`, `requiresCompactRuntime == false`, `quantizeBits == 8`) waits in `withExclusiveInstallTurn`, a second non-quantized, non-compact model can enter `install(_:)` immediately while `installingModel == nil`. Because `preparingCompact || !Self.compactRuntimeInstalled(at: root)` is `true` whenever the compact runtime is not installed, the second install runs `uv pip install --python <root>/env/bin/python ... mlx-vlm==0.7.4` on the shared `<root>/env`. `withExclusiveInstallTurn` checks only `busy || removing || stage != nil` and does not wait for an in-flight `uv pip install`, so CHURRO-3B's `<root>/env/bin/python -I LocalModelWorker.py download` conversion can overlap with `uv pip install` targeting `<root>/env`, violating the single-writer runtime invariant.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/LocalModelSupervisor.swift:546-552, 579-587, 624-637` (`install(_:step:)`, `withExclusiveInstallTurn(started:_:)`). Introduced by `ea670fde0`.
+- **Would confirm it:** a `LocalModelSupervisorContract` test where a quantized install `A` releases `installingModel` to wait on an active reading stage, a non-quantized install `B` starts `uv pip install` against `env`, and the stage ends — asserting `A`'s `download`/conversion and `B`'s `uv pip install` never overlap.
+- **Would clear it:** track an in-flight runtime-setup guard (or target env) around lines 542–552 and make `withExclusiveInstallTurn` wait until no `uv` setup targeting the same environment is running.
+- **Status:** Open (queued: `W50.beta4-h-fix-s426-env-setup-lock`).
+- **History:**
+  - 2026-12-25 W50.beta4-h-proc-delta-audit — raised (S2; cross-family audit of `ea670fde0`).
+
+### S-427 · `noteBlocks` `tightNotesHeading` + lowered `minY = 0.065` splits a chapter's Notes block at repeating running headers
+
+- **Raised:** 2026-12-25 · W50.beta4-h-proc-delta-audit · Gemini Helium (Medium) at `184b44449`.
+- **Suspected behaviour:** In `PrintedNoteLinks.noteBlocks`, `minY` for continuation pages was lowered to `0.065`, and line 2241 skips only `isOpenerHeading(line.text)` (`"NOTES"`, `"ENDNOTES"`) at `minY < 0.09`, not chapter-specific running headers (`"Notes to Chapter 2"`, `"Notes to the Introduction"`). On page 2 of a chapter's Notes, a running header at `j == 0` with `minY = 0.060, height = 0.018, midY = 0.069 >= 0.065, width < 0.45` satisfies `tightNotesHeading` (`beforeGap = 0.060 >= 0.0171`), appending a second `NoteBlock` for the same chapter and risking dropped or misaligned note links for the second half of the chapter's notes.
+- **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:2226-2252` (`noteBlocks(in:openerY:openerColumn:isTwoUp:chapters:preferBare:)`). Introduced by `0c29f7290`.
+- **Would confirm it:** a unit test with a 2-page Chapter 2 Notes section whose page 2 begins with running header `"Notes to Chapter 2"` at `minY = 0.060, height = 0.018` above tight-spaced note `13.`, asserting both body markers `1` and `13` link.
+- **Would clear it:** reject `tightNotesHeading` for top-of-page running headers (`minY < 0.10`) or skip repeating backmatter running headers in `noteBlocks`.
+- **Status:** Open (queued: `W50.beta4-h-fix-notelink-s427-s430`).
+- **History:**
+  - 2026-12-25 W50.beta4-h-proc-delta-audit — raised (S2; cross-family audit of `0c29f7290`).
+
+### S-428 · `chapterBlockScore` bounded `-4.0` overshoot penalty lets mismatched `Chapter N == Chapter N` or title-matched blocks pass
+
+- **Raised:** 2026-12-25 · W50.beta4-h-proc-delta-audit · Gemini Helium (Medium) at `184b44449`.
+- **Suspected behaviour:** `chapterBlockScore` gives `+10.0` for matching explicit keys (or `+6.0 * sim` for `sim >= 0.45`) and bounds the overshoot penalty at `-4.0 * Double(overshoot) / Double(bodyNums.count)`. If a wrong `NoteBlock` (multi-part restart, misnumbered OCR, or shifted chapter) has only notes `1..5` while body Chapter 1 has markers `10..15` or `1..45`, the score remains positive (`10.0 - 4.0 = +6.0`, or `4.8 - 4.0 = +0.8` for `sim = 0.8`) even with 0% hits and 100% overshoot, whereas pre-`0c29f7290` rejected the mismatch with `negInf`.
+- **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:1633-1657` (`chapterBlockScore(_:_:bodyMarkers:)`). Introduced by `0c29f7290`.
+- **Would confirm it:** a unit test where body Chapter 1 has markers `1..45` and NoteBlock 1 has only notes `1..5`, asserting the mismatched block is rejected (no links).
+- **Would clear it:** tolerate a small outlier count/fraction (e.g. `overshoot == 1` or `<= 10%`), while returning `negInf` or applying an unbounded penalty when overshoot is substantial or `hits == 0` with `overshoot > 0`.
+- **Status:** Open (queued: `W50.beta4-h-fix-notelink-s427-s430`).
+- **History:**
+  - 2026-12-25 W50.beta4-h-proc-delta-audit — raised (S2; cross-family audit of `0c29f7290`).
+
+### S-429 · `detectBodyChapters` `runningHeaders` filter strips tightly-cropped real chapter openers whose running header repeats the chapter label
+
+- **Raised:** 2026-12-25 · W50.beta4-h-proc-delta-audit · Gemini Helium (Medium) at `184b44449`.
+- **Suspected behaviour:** `detectBodyChapters` builds `runningHeaders` from stripped `minY < 0.12` lines appearing `>= 3` times, and skips any candidate at `minY < 0.11` without a `>1.35x` subtitle line below if `runningHeaders.contains(stripped)`. On a tightly-cropped scan where a real `"CHAPTER 3"` (or `"INTRODUCTION"`, `"CONCLUSION"`, `"PREFACE"`) opener sits at `minY = 0.08` with no `>1.35x` subtitle and subsequent pages carry `"CHAPTER 3 12"` / `"13 CHAPTER 3"`, all collapse to `"chapter 3"` and the real opener page is silently dropped, folding Chapter 3's markers into Chapter 2 (wrong-destination links).
+- **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:1355-1382` (`detectBodyChapters(in:)`). Introduced by `0c29f7290`.
+- **Would confirm it:** a unit test with a tightly-cropped `"CHAPTER 3"` opener at `minY = 0.08` (no `>1.35x` subtitle) followed by 3+ pages with `"CHAPTER 3 12"` / `"13 CHAPTER 3"` running headers, asserting Chapter 3 is detected at its opener page.
+- **Would clear it:** only suppress a `minY < 0.11` line as a running header when it actually carries a folio (`stripped != titleKey(line.text)`), or never suppress the first occurrence of a `runningHeaders` key.
+- **Status:** Open (queued: `W50.beta4-h-fix-notelink-s427-s430`).
+- **History:**
+  - 2026-12-25 W50.beta4-h-proc-delta-audit — raised (S2; cross-family audit of `0c29f7290`).
+
+### S-430 · `fillMissingNumberedChapters` leading-gap recovery can misnumber unnumbered `PART I` / `BOOK` / `VOLUME` / `SECTION` display-title openers as Chapter 1
+
+- **Raised:** 2026-12-25 · W50.beta4-h-proc-delta-audit · Gemini Helium (Medium) at `184b44449`.
+- **Suspected behaviour:** `displayTitleOpener` inside `fillMissingNumberedChapters` does not exclude `PART`, `BOOK`, `VOLUME`, or `SECTION` openers. When a book has an unnumbered `"PART I EARLY YEARS"` display-title opener (corroborated by following running headers), followed by dropped-numeral Chapter 1, dropped-numeral Chapter 2, and detected `"CHAPTER 3"`, `cands.count == first.num - 1` (`2 == 3 - 1`), so `PART I` is assigned `.numbered(1)` and Chapter 1 is shifted to `.numbered(2)`.
+- **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:1425-1467` (`fillMissingNumberedChapters(_:in:)`). Introduced by `0c29f7290`.
+- **Would confirm it:** a unit test with a `"PART I"` display-title opener (corroborated by a following running header), two dropped-numeral chapters, and detected Chapter 3, asserting `"PART I"` is not assigned `.numbered(1)`.
+- **Would clear it:** exclude part/book/volume/section openers in `displayTitleOpener`.
+- **Status:** Open (queued: `W50.beta4-h-fix-notelink-s427-s430`).
+- **History:**
+  - 2026-12-25 W50.beta4-h-proc-delta-audit — raised (S2; cross-family audit of `0c29f7290`).
