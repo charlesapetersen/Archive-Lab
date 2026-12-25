@@ -4321,6 +4321,11 @@
                 "date": "2026-12-24",
                 "reason": "Full scan of all 6,751 pl.wikisource Indeks pages found 47 titles matching 1540-1789; 17 sampled editions had 0 with >=10 q=3/4 pages (Bielski Satyry is 1889). Zenodo 11294131 has 3 scans only.",
                 "reopen": "A 1540-1780 Old Polish blackletter/antiqua edition on pl.wikisource, Polona, or Zenodo with >=10 scanned pages and verified human transcriptions."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Checked new angles: impactcentre/groundtruth-pol (CC-BY 3.0, 4,682 PAGE XMLs across 30 16c-18c Old Polish works incl. Zbior_rytmow_FT 1752, Oekonomika_FT, Ceremonie_FT 1610, Diariusz_FT, Nowe_nowiny_z_Czech_FT — XMLs are ABBYY FineReader 9.0 exports with literal 0xefbfbd replacement bytes and MUFI PUA chars, and the matching .tif images host dl.psnc.pl returns HTTP 403 while HF PiotrSty/impact-psnc-polish-ocr returns HTTP 401), source_harvest --gap (RepOD doi:10.18150/i2ehkx API non-JSON; pl.wikisource undated titles), pl.wikisource ns=102 Indeks API (HTTP 429 rate limit), archive.org (6,935 Polish 1540-1780 scans with ABBYY OCR only, 0 IMPACT GT mirrors), KorBa 2.0 (CQL search only), and Transkribus Polish Schwabacher (1616 Jakub Sliwski/Franciszek Cezary PyLaia model only, no open GT export).",
+                "reopen": "Open access to matching .tif/.jpg scans for impactcentre/groundtruth-pol (with clean UTF-8/verified transcriptions) or PiotrSty/impact-psnc-polish-ocr, or another 1540-1780 Old Polish blackletter/antiqua edition with >=10 scanned pages and verified human transcriptions."
               }
             ]
           },
