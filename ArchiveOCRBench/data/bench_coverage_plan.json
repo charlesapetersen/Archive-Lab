@@ -1600,6 +1600,11 @@
                 "date": "2026-12-25",
                 "reason": "Try 1/3: swept ARRAN (book-1533.pdf Tsiolkovsky Album is 1933 typescript with minor pencil edits + © 2021, not handwriting; 26 printed catalog hits), Zenodo (CyrillicHist 23449078 is 11c-16c masks only), HF (tsiolkovsky-papers text-only; Limerencii/rustensai modern essays, no license), Commons/ru.wikisource (<=4 loose Album pages, rest printed), IA, GitHub, OpenAlex, LOC (403), Prozhito API (404). No open >=10p handwritten paired Russian scientific/expedition notebook found.",
                 "reopen": "Open-licensed >=10p handwritten 1800-1940 Russian scientific/engineering/expedition notebook with page-aligned editorial transcription (e.g., ARRAN/RANAR/RGO/Miklouho-Maclay/Vernadsky/Mendeleev exhibition or archival facsimile)."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Try 2/3: checked prozhito.org (/archive/, /page/terms-of-use/: non-commercial use only and copy-return clause; /api/v1/ & /api/documents/ return 404), tsiolkovsky.org (927-URL sitemap: Album PDF is same 1933 typescript with pencil edits, 1966 PDF is archival inventory, sun-radiation PDFs are printed brochure/Wikisource), e-heritage.ru (connection refused), ar.rgo.ru (Empty page), elib.rgo.ru (403), gmik.ru (search TLS timeout), ranar.spb.ru & isaran.ru (0 direct PDF links to 1800-1940 handwritten notebooks; recent Ad fontes facsimile is 1946 printed proofs), IA advancedsearch (0 paired HW notebooks), Commons API (0 hits for Mendeleev/Vernadsky/Przhevalsky manuscript/diary). No open >=10p handwritten paired Russian scientific/expedition notebook found.",
+                "reopen": "Open-licensed >=10p handwritten 1800-1940 Russian scientific/engineering/expedition notebook with page-aligned editorial transcription, or Stanford SearchWorks / ILL facsimile scan if try 3/3 web sweep also fails."
               }
             ]
           },
