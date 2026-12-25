@@ -44011,6 +44011,14 @@
     "pages": 11
    },
    {
+    "stratum": "L183",
+    "language": "Mangue (Chorotega)",
+    "script": "Latn",
+    "era": "1886",
+    "kind": "19th-century printed linguistic vocabulary, verb paradigms, phrases, and toponyms (Mangue/Chorotega with English glosses and Chiapanec comparisons)",
+    "pages": 13
+   },
+   {
     "stratum": "L19",
     "language": "English",
     "script": "Latn",
@@ -88804,6 +88812,34 @@
     "non_cap_word_f1": 0.4188099361645201,
     "wall_seconds": 62.02,
     "report": "bench-corpus/ext-mc158-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "N287",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "r200 (max_side=2800)",
+    "pages": 5,
+    "with_text": 5,
+    "nes": 0.523082158542811,
+    "word_f1": 0.3022745127996986,
+    "chars_read": 6829,
+    "truth_chars": 4360,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.4856941375966016,
+     0.5601717770132935
+    ],
+    "word_f1_ci95": [
+     0.2632174609041726,
+     0.3388541555944225
+    ],
+    "median_nes": 0.5308641975308642,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.523082158542811,
+    "non_cap_word_f1": 0.3022745127996986,
+    "wall_seconds": 185.62,
+    "report": "bench-corpus/ext-n287-qari-ms2800-r200-20261225b.md"
    },
    {
     "stratum": "N29",
@@ -205286,7 +205322,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1900_present",
@@ -205309,16 +205345,40 @@
      "x": 650.58,
      "y": 143.42,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 52.31,
+      "reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 52.31,
+      "answered_pages": 5,
+      "refused_pages": 0,
+      "pages_scored": 5,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 52.31,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 52.31,
+        "answered_pages": 5,
+        "refused_pages": 0,
+        "pages_scored": 5,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Tier 2 Top-40 #39 Pashto (tier2:ps), scarce-material fallback specimen (exhausted 3/3 engine and 3/3 live tries). 5 complete human-keyed pages (bp173 pg001-004, bp189 pg011; 102 lines, 5,639 chars). Upgradeable if >=10p source appears.",
      "source_links": [
       {
@@ -228625,18 +228685,122 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "L183",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "mesoamerica",
+     "region_label": "Mesoamerica",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1886",
+     "script": "Latin",
+     "languages": "Mangue (Chorotega)",
+     "kind": "19th-century printed linguistic vocabulary, verb paradigms, phrases, and toponyms (Mangue/Chorotega with English glosses and Chiapanec comparisons)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 13,
+     "countries": [
+      "NI"
+     ],
+     "place": "Masaya / Granada / Managua region, Nicaragua (printed in Philadelphia, PA)",
+     "place_precision": "regional_anchor",
+     "place_basis": "Daniel G. Brinton, M.D., Notes on the Mangue; an extinct dialect formerly spoken in Nicaragua (Philadelphia: McCalla & Stavely, Printers, 1886; University of Texas / Internet Archive notesonmanguean00bringoog).",
+     "lon": -86.0941,
+     "lat": 11.9744,
+     "x": 256.46,
+     "y": 211.77,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "First Mangue/Chorotega (ISO 639-3 mom, Glottolog chor1273, extinct Oto-Manguean Chiapanec-Mangue branch) and first Nicaraguan indigenous language stratum in ArchiveOCRBench; 13 crisp printed pages (pp. 10-22 / PDF pp. 17-29), dual-mirrored. Tier 2 reference (external-human-unreviewed; Project Gutenberg #53936 transcription).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n16/mode/1up"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.gutenberg.org/ebooks/53936"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n17/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n18/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n19/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n20/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n21/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n22/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n23/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n24/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n25/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n26/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n27/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/notesonmanguean00bringoog/page/n28/mode/1up"
+      }
+     ],
+     "licences": [
+      "1886 Philadelphia imprint (public domain; Internet Archive NOT_IN_COPYRIGHT) and Project Gutenberg eBook #53936 (public domain in the USA)"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 472,
-    "captured_pages": 12383,
+    "captured_strata": 473,
+    "captured_pages": 12396,
     "frozen_pages": 895,
-    "extension_pages": 11493,
-    "total_pages": 12388,
+    "extension_pages": 11506,
+    "total_pages": 12401,
     "local_ready": 153,
     "open_ready": 24,
     "cloud_leads": 68,
-    "both_struggle": 178,
+    "both_struggle": 179,
     "awaiting_local": 0,
     "awaiting_cloud": 11
    }
@@ -228708,13 +228872,13 @@
     }
    },
    "totals": {
-    "live_strata": 469,
+    "live_strata": 470,
     "base_strata": 15,
-    "ext_strata": 454,
+    "ext_strata": 455,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 416
+    "local_any_scored": 417
    },
    "tier1": {
     "summary": {
@@ -238678,6 +238842,11 @@
           "date": "2026-12-25",
           "reason": "Try 2/3 (2026-12-25): discovered id.wikisource uses ns=102 Indeks / ns=104 Halaman (missed in try 1), screened all 104 TDKGM (Museum Tamansiswa Dewantara Kirti Griya) Indeks pages (119 Halaman, 100 Q3/Q4) and visually inspected all 76 unique Q3/Q4 PDFs. Found 2 genuine handwritten 20c Latin-script Indonesian pages (01.218 (2 2) Soekarno 1967 note L4; 01.237 Soetarwo Wirjoprodjo 1960 letter L3 \u2014 logged in fallback_candidates); remaining ~74 Q3/Q4 TDKGM PDFs are 1945-1965 typewritten letters/decrees/telegrams (some with handwritten signatures/marginalia). Checked Buku Catatan Tahun 1952 (4 L3 printed front-matter pages), Buku Harian S. Nasrudin (14p L0), all 336 ms.wikisource ns=252 Indeks pages, Wikimedia Commons categories (847 TDKGM files total), AWM55/NAA/NEFIS/FromThePage/Zooniverse/Khastara/ANRI, source_harvest (Gado2 only), HF/Zenodo/IA APIs. Nothing meets the 10-page floor.",
           "reopen": "More of the 847 TDKGM files in Commons Category:Letters from Tamansiswa Dewantara Kirti Griya Museum library proofread on id.wikisource (>=8 additional handwritten pages), or Buku Harian S. Nasrudin proofread if handwritten, or NIOD War Letters steward access with >=10 Malay/Indonesian pages"
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Try 3/3 (2026-12-25): swept id.wikisource ns=102 Indeks by keyword (surat/harian/catatan/naskah/arsip/tulisan/kartini, excl. TDKGM; hit HTTP 429 and pivoted immediately per Rule 8), GitHub API (0 relevant repos), Zenodo API (Gado2 printed newspapers only), OpenAlex API, Internet Archive advancedsearch, and web searches of British Library EAP / SOAS / IISH / Huygens ING / Transkribus (Natuurkundige Commissie 1820-1850 is mostly Dutch). No >=10p open 20c Indonesian/Malay Latin-script handwritten GT dataset or facsimile edition found. 2 verified handwritten TDKGM pages remain in fallback_candidates.",
+          "reopen": "More of the 847 TDKGM files on Wikimedia Commons proofread on id.wikisource (>=8 additional handwritten pages), Buku Harian S. Nasrudin proofread if handwritten, NIOD War Letters steward access confirming >=10 Malay/Indonesian pages, or an open 20c Indonesian/Malay Latin-script HTR dataset / facsimile edition."
          }
         ],
         "fallback_candidates": [
@@ -238701,13 +238870,13 @@
         "strata": [],
         "lead": "KITLV / Leiden / Indonesian archival collections",
         "notes": "Modern Latin-script Indonesian/Malay cursive.",
-        "attempts": 2,
+        "attempts": 3,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "low",
-        "fill_likelihood_label": "Low (~10\u201320%)",
-        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
+        "fill_likelihood": "very_low",
+        "fill_likelihood_label": "Very low (<10%)",
+        "fill_likelihood_note": "Exhausted 3/3 search attempts without a qualifying source."
        }
       ],
       "strata_count": 5,
@@ -238851,6 +239020,11 @@
           "date": "2026-12-24",
           "reason": "Web search for 1910-1975 Latin-script Swahili handwriting with transcription: only catalogues and facsimiles (SOAS)",
           "reopen": "A digital edition pairing 10+ handwritten Swahili pages with page-level transcription"
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Try 2/3 empty pass: checked Zenodo API (Mnyampala/Mathieu Roy CC-BY-4.0 deposits 21362077, 25627272-25627278, 25619251, 20068883 are typescripts, not handwriting; 19738559 Maisha ni kugharimia and 19738988 Ugogo are typeset editions; swahili/kiswahili manuscript/handwritten/letter queries returned no HTR corpus), BL EAP (EAP099 Moshi parish/school records, Latin-script Swahili TIFFs without transcriptions), AfricaMuseum Tervuren/Commons (single 1927 Yuhi V Musinga letter / HA.01.0139.2 Ajami, no >=10p transcript), Staatsbibliothek Berlin/Qalamos (Dammann VOHD 24,1 mainly Ajami), Archives of Popular Swahili/LPCA (Vol. 4 Andre Yav is typed/mimeographed, not handwriting), UN Digital Library T/PET.2 (English translations only), HF Datasets (0 Swahili OCR/HTR/manuscript sets), Internet Archive (0 handwritten Swahili books/letters), and Transkribus/READ-COOP (0 hits). Also noted: 7 unique Mnyampala 1966-1967 Mashairi ya Vidato typescript leaves on Zenodo for future typescript/annotated-typescript consideration.",
+          "reopen": "Locate an open page-aligned human transcription of >=10 handwritten Latin-script Swahili pages (1910-1975), e.g., a transcribed batch of BL EAP099 Moshi parish/school records, Shaaban Robert/Mathias Mnyampala handwritten notebooks/letters (not typescripts), or Tanganyika/Zanzibar/Kenya archive correspondence."
          }
         ],
         "slot_id": "sw-hw-latn-20c",
@@ -238865,13 +239039,13 @@
         "strata": [],
         "lead": "SOAS / British Library EAP East Africa",
         "notes": "Latin-script Swahili cursive counterpart to Ajami poetry (N52).",
-        "attempts": 1,
+        "attempts": 2,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": "low",
+        "fill_likelihood_label": "Low (~10\u201320%)",
+        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        }
       ],
       "strata_count": 2,
@@ -239093,6 +239267,11 @@
           "reopen": "Download \u300a\ud2b8\ub7fc\ud3ab \uc5f0\uc8fc\uc790 \ud604\uacbd\uc12d\u300b (archive.much.go.kr) or ko-nmkl-cho-yonhyon-scrapbook-letters, verify >=10 distinct paired manuscript photos + diplomatic original-script Hangul/mixed transcriptions, and freeze."
          }
         ],
+        "known_source": {
+         "date": "2026-12-25",
+         "url": "https://db.history.go.kr/id/pbct_004_0170_0420",
+         "evidence": "National Institute of Korean History, Republic of Korea Provisional Government Sourcebook 42 (2011), Letters I. Download itemFileId=8534971 contains indexed facsimiles; entries 190\u2013230 span 1930\u20131945. The edition preface says mixed Hangul\u2013Hanja letters were transcribed verbatim; Chinese- and Japanese-language originals were translated. Online letter records supply human text. Next: match the edition\u2019s item numbers to facsimiles and isolate at least ten complete handwritten leaves with original-script text, excluding translations, typescript and multi-leaf letters without page breaks. See the 20261225 slot-5 Korean source-screen note."
+        },
         "slot_id": "ko-hw-20c-modern",
         "title": "20c modern Korean pen-written Hangul/mixed correspondence & notebooks",
         "modality": "handwriting",
@@ -239108,10 +239287,10 @@
         "attempts": 1,
         "max_attempts": 3,
         "is_held": false,
-        "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "has_known_source": true,
+        "fill_likelihood": "high",
+        "fill_likelihood_label": "High (~70%)",
+        "fill_likelihood_note": "Candidate source logged; awaiting verification."
        },
        {
         "slot_id": "ko-hw-silla-mokgan",
@@ -239258,6 +239437,11 @@
           "date": "2026-12-24",
           "reason": "yi.wikisource has 0 ProofreadPage Index/Page entries (ns=104/106). No open standalone 1905-1950 Yiddish newspaper OCR GT dataset found on GitHub/HF/Zenodo.",
           "reopen": "An open-licensed 1905-1950 Eastern Yiddish multi-column newspaper set with >=10 full-page scans and human transcriptions."
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Checked Jochre 3/jochre-yiddish-corpus (books, already frozen as N147), DiJeSt gtmodel (Hebrew HaZefirah/HaMeorer/Hed Hamizrach + 51p Yiddish Vaybertaytsh, not 20c newspapers), NLI JPress (Veridian UI + IIIF images with API key, no open bulk human-corrected Yiddish newspaper GT), OmiLab (pilot was Hebrew HaZefirah), L'Dor V'Dor AI Lab (closed Transkribus models only), LoC Chronicling America (Yidishes Tageblatt/Der Morgen Zshurnal/Der Tog have legacy automated OCR only), HF Datasets (synthetic line pairs, ASR, text-only LLMs/PPCHY), Zenodo (PP-OCRv6/Party models, MiDRASH Geniza, Europeana Latin-script newspapers), HeOCR, FromThePage (private USHMM diaries), and shund.org (catalog/text without paired full-page scans).",
+          "reopen": "An open-licensed 1905-1950 Eastern Yiddish multi-column newspaper set with >=10 full-page scans and human transcriptions (original-script Hebrew Unicode)."
          }
         ],
         "slot_id": "yi-type-20c-news",
@@ -239272,13 +239456,13 @@
         "strata": [],
         "lead": "NLI Historical Jewish Press / Yiddish Book Center / YIVO",
         "notes": "Dense multi-column Yiddish press (Forverts / Haynt style).",
-        "attempts": 1,
+        "attempts": 2,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~40\u201350%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; moderate chance on remaining attempts."
+        "fill_likelihood": "low",
+        "fill_likelihood_label": "Low (~15\u201325%)",
+        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        },
        {
         "slot_id": "yi-hw-early-modern",
@@ -243007,10 +243191,10 @@
       "codex_sol_scored": 0,
       "claude_scored": 0,
       "cloud_scored": 0,
-      "local_scored": 0,
+      "local_scored": 1,
       "best_gemini_nes": null,
       "best_cloud_nes": null,
-      "best_local_nes": null,
+      "best_local_nes": 0.5231,
       "attempts": null,
       "max_attempts": 3,
       "is_held": false,
@@ -250826,6 +251010,16 @@
      "language_id": "id-ms",
      "language_name": "Indonesian / Malay (incl. Jawi)",
      "slot_id": "id-ms-hw-jawi-ms"
+    },
+    "L183": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "mom",
+     "language_name": "Mangue (Chorotega)",
+     "script": "Latn",
+     "region": "Latin America",
+     "country": "Nicaragua",
+     "modality": "print"
     }
    }
   }
