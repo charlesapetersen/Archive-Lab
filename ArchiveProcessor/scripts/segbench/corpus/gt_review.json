@@ -348,6 +348,8 @@
     "n303_ka_mkhedruli_charters_16c.py": "01a4d17ebc623ecca85c9ee8611690acfbcdd6dd1e19d5004966d47855f7d4fb",
     "n304_ko_nmkpg_provisional_gov_1943_1945.py": "a8e31684b7b258290fe89e145b1db284ff3f6c92fc07e697499719a3792dfa22",
     "n305_hu_zrinyi_syrenaia_1651.py": "ac5b13a579fb2268675eea3c77f47b6d70907c12ea7f66b09bf5355ee173bdf0",
+    "n306_onondaga_shea_1859.py": "570cdef3a6a758b5e3dee8f525e91423e73e0c5e2847b706f380c21479fdeda7",
+    "n307_rajasthani_macalister_1898.py": "b21c7168abaef9d1dddd3f0ba438c170aed57be730be0256cfbdc73410e5a3f5",
     "n308_ro_nistor_diary.py": "38b650118a62fb040b1018e73585af9a797f666fc2184716393bee78bd637a08",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
@@ -3881,6 +3883,26 @@
       "sha256": "cdb446aa831646a27155b0e6fcf8279b39312f22b8c560ea2948a4ce9f8c2ff6",
       "url_field": "reference_url"
     },
+    "N306": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "notes": "12 consecutive two-column French-Onondaga dictionary pages (pp. 11–22; 32,558 chars, 685 ȣ U+0223 ligatures). Kept conservatively at Tier 2.",
+      "publisher": "Project Gutenberg #15310 (PGDP; 8 -> ȣ U+0223 ou-ligature restored against 1859 Cramoisy Press scans)",
+      "review_evidence": "12 consecutive two-column French-Onondaga dictionary pages (printed pp. 11–22; PDF pp. 27–38; 32,558 total chars, 685 printed ȣ U+0223 Jesuit OU ligatures) from John Gilmary Shea, Dictionnaire françois-onontagué, édité d'après un manuscrit du 17e siècle (Cramoisy Press, 1859; IA dictionnairefran00shea, PDF SHA-256 77191b9856cc573c7762e0ecf4ae7313f65806e2a62772a426dbced37545cf11) paired with Project Gutenberg #15310 (PGDP; HTML SHA-256 19db380f311ead5bb01decc4c770b8fe0ec7b6ea947727bfd74b5388eacbd79e), extracted deterministically by n306_onondaga_shea_1859.py. Restored printed ȣ (U+0223) where PG #15310 used ASCII 8 (0 actual digits 8 on pp. 11–22); footnotes appended at page bottom on pp. 12–13; clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs, 66.08 MB peak RSS; 0 Onondaga/metadata/passage/SHA/intradraw/held-out hits).",
+      "sha256": "64c53e407015f0301f8d4bf999a39f179c5a7e69c85b285af597fc5b604788d9",
+      "tier": 2,
+      "url_field": "reference_url"
+    },
+    "N307": {
+      "gt_origin": "external-human-verified",
+      "host": "dsal.uchicago.edu",
+      "notes": "CC BY-NC-ND 2.0 internal noncommercial evaluation; publish_image=false, licence_permits_images=false.",
+      "publisher": "Digital Dictionaries of South Asia (DSAL), University of Chicago — George Macalister, A Dictionary of the Dialects Spoken in the State of Jeypore (1st ed., Allahabad Mission Press, 1898; DSAL edition updated March 2023; CC BY-NC-ND 2.0)",
+      "review_evidence": "12 spread-out two-column Rajasthani (Dhundhari / State of Jeypore) dictionary pages (printed pp. 2, 4, 5, 8, 10, 16, 19, 22, 25, 28, 30, 32; 722 entries, 24,969 chars incl. trailing newlines) paired with 300-DPI grayscale JPEG page scans (1920x2551). Extracted deterministically by n307_rajasthani_macalister_1898.py, stripping DSAL's added non-Devanagari transliteration <b> tags inside <hw> so only printed Devanagari headwords and English glosses remain; NFC-normalized. All 12 pages visually inspected via contact sheet; full-resolution checks on p02 bottom, p04, p10 (23 entries matched verbatim), and p13 bottom. Excluded pp. 13-14 after catching DSAL systematically mis-keying the 19c Bombay/Calcutta Devanagari झ glyph as भ्क. First Rajasthani (Dhundhari) stratum in ArchiveOCRBench; non-scriptural (Check 1 pass). HF specialist search found no Rajasthani/Dhundhari historical OCR models (only PaddlePaddle devanagari_PP-OCRv5_mobile_rec). Clean pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 84.45 MB peak RSS): 0 Rajasthani records, 0 metadata hits, 0 passage hits (795 anchors), 0 image SHA-256 hits, 0 intradraw matches (66 pairs), 0 held-out perceptual matches (28,080 pairs; 1 borderline), 0 manifest duplicates, 23 unrelated text hits.",
+      "script_sha256": "b21c7168abaef9d1dddd3f0ba438c170aed57be730be0256cfbdc73410e5a3f5",
+      "sha256": "5c267ad0199d3cf96f10566a31cc85ccda8d03d7a7e0901b65f09602ced7ea0c",
+      "url_field": "reference_url"
+    },
     "N308": {
       "gt_origin": "external-human-unreviewed",
       "host": "europeana.transcribathon.eu",
@@ -4452,16 +4474,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N307": {
-      "gt_origin": "external-human-verified",
-      "host": "dsal.uchicago.edu",
-      "notes": "CC BY-NC-ND 2.0 internal noncommercial evaluation; publish_image=false, licence_permits_images=false.",
-      "publisher": "Digital Dictionaries of South Asia (DSAL), University of Chicago — George Macalister, A Dictionary of the Dialects Spoken in the State of Jeypore (1st ed., Allahabad Mission Press, 1898; DSAL edition updated March 2023; CC BY-NC-ND 2.0)",
-      "review_evidence": "12 spread-out two-column Rajasthani (Dhundhari / State of Jeypore) dictionary pages (printed pp. 2, 4, 5, 8, 10, 16, 19, 22, 25, 28, 30, 32; 722 entries, 24,969 chars incl. trailing newlines) paired with 300-DPI grayscale JPEG page scans (1920x2551). Extracted deterministically by n307_rajasthani_macalister_1898.py, stripping DSAL's added non-Devanagari transliteration <b> tags inside <hw> so only printed Devanagari headwords and English glosses remain; NFC-normalized. All 12 pages visually inspected via contact sheet; full-resolution checks on p02 bottom, p04, p10 (23 entries matched verbatim), and p13 bottom. Excluded pp. 13-14 after catching DSAL systematically mis-keying the 19c Bombay/Calcutta Devanagari झ glyph as भ्क. First Rajasthani (Dhundhari) stratum in ArchiveOCRBench; non-scriptural (Check 1 pass). HF specialist search found no Rajasthani/Dhundhari historical OCR models (only PaddlePaddle devanagari_PP-OCRv5_mobile_rec). Clean pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 84.45 MB peak RSS): 0 Rajasthani records, 0 metadata hits, 0 passage hits (795 anchors), 0 image SHA-256 hits, 0 intradraw matches (66 pairs), 0 held-out perceptual matches (28,080 pairs; 1 borderline), 0 manifest duplicates, 23 unrelated text hits.",
-      "script_sha256": "b21c7168abaef9d1dddd3f0ba438c170aed57be730be0256cfbdc73410e5a3f5",
-      "sha256": "5c267ad0199d3cf96f10566a31cc85ccda8d03d7a7e0901b65f09602ced7ea0c",
       "url_field": "reference_url"
     }
   }
