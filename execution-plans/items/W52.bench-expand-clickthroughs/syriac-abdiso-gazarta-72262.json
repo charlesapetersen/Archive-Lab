@@ -14,13 +14,15 @@
     "ill_page_range": null,
     "provider": "Brill via Stanford Libraries"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "interactive-goal-2026-12-24",
   "added_date": "2026-12-24",
   "notes": "Downloaded 2026-12-24 via Stanford proxy: 311 pp., 16 embedded images, 32,250 native Unicode Syriac chars.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-24",
-    "summary": "Scans/plates and target-script text present: 1 files (7.9 MB), 311 PDF pp. (14 pp. w/ 16 imgs), 0 img files, 516,015 text chars [Latin 91% (391,012), Syriac 6% (24,610), Han 2% (8,917)]."
-  }
+    "summary": "Scans/plates and target-script text present: 1 files (7.9 MB), 311 PDF pp. (14 pp. w/ 16 imgs), 0 img files, 516,015 text chars [Latin 91% (391,012), Syriac 6% (24,610), Han 2% (8,917)].",
+    "reason": "W52.bench-expand-acquire-4 (2026-12-24): a born-digital modern monograph, not a scanned source. Its manuscript images are about a dozen illustrative plates with no page-aligned transcription of those folios; the printed Syriac is a critical edition (base manuscript plus apparatus), and the PDF text layer mis-encodes part of the Syriac as Han characters. Under 10 page-aligned pairs (Check 5). Cache kept."
+  },
+  "drop_reason": "W52.bench-expand-acquire-4 (2026-12-24): a born-digital modern monograph, not a scanned source. Its manuscript images are about a dozen illustrative plates with no page-aligned transcription of those folios; the printed Syriac is a critical edition (base manuscript plus apparatus), and the PDF text layer mis-encodes part of the Syriac as Han characters. Under 10 page-aligned pairs (Check 5). Cache kept."
 }
