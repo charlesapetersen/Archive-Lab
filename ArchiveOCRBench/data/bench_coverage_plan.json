@@ -1609,6 +1609,23 @@
                 "reason": "Try 2/3: Checked Hugging Face datasets (sherstpasha/YeniseiGovReports-HWR, MIT, ungated, 124,812 train / 22,623 test from 19c-early 20c Yenisei Governorate reports preserves pre-reform ѣ/ѳ/і/ъ e.g. свѣрхъ/№4046-мъ, but is a 5.02 GB .rar of line/word crops rather than full pages; sherstpasha/StackMix-YeniseiGovReports-HWR is synthetic; Rahvusarhiiv/ru_handwriting_recognition CC0-1.0 44,911 line crops explicitly states 'Text transcriptions follow modern Russian orthography where applicable'; Limerencii/russian-handwriting-ocr is modern essays with no license; Kansallisarkisto/senate_department_of_justice is fi/sv HTR output), Zenodo API (russian/cyrillic handwriting/HTR/archival/Transkribus/metrical book, dataset filter: no open 19c Imperial Russian diplomatic handwritten dataset; 5735580 is LaSER recommendation GT), HTR-United org (31 repos, 0 Russian/Cyrillic), GitHub API (29 repos, modern/synthetic HTR only), ru.wikisource.org ns=106 (insource:\"Type=manuscript\" returned only 2 items: 1916 Gumilev autograph + 1209_1_43_арк_124_151.pdf; метрическая книга=0; губернатор=6 printed books), source_harvest.py --gap (IEEE DataPort 10.21227/q47s-g582 RCH cursive + unrelated Zenodo 5735580), and MultiHTR/Prozhito (GT resides inside Transkribus models 'Russian generic handwriting 1 & 2', not published as open PAGE-XML).",
                 "reopen": "Locate full-page Yenisei Governorate reports paired with sherstpasha/YeniseiGovReports-HWR (or accept word/line-crop fallback if owner relaxes full-page rule); re-check Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data once uploaded; or find an open 1800-1917 Imperial Russian admin/chancery/parish corpus with >=10 full pages of diplomatic pre-reform Unicode."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 1 (Stanford SearchWorks): Searched 'russkaia paleografiia XIX' and 'Russian paleography' (127 hits); found Paleograficheskii al'bom Nerchinskikh dokumentov delovogo pis'ma (893102, 1973, 46 facsims, late 17c-early 18c) and Slaviano-russkaia paleografiia (2195768).",
+                "reopen": "Check 19c-specific Russian paleography albums in SearchWorks."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 2 (Stanford EZproxy Brill/MUSE/De Gruyter + HF): Checked Brill, Project MUSE, De Gruyter Brill, and Hugging Face (ArchXAI Cyrillic still 70B stub; YeniseiGovReports is line crops). No online full-page pre-reform 19c Imperial admin facsimile+Unicode PDF found.",
+                "reopen": "Check Stanford neografiia / 19c paleography print holdings."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 3 (Stanford SearchWorks neografiia/metricheskie knigi): Found Reiser, Russkaia paleografiia novogo vremeni: neografiia (173307, 1982, 135 pp. w/ facsims) and Paleografiia i tekstologiia novogo vremeni (977880, 1970, 336 pp.); filed lead ru-reiser-paleografiia-novogo-vremeni-1982.",
+                "reopen": "Request Stanford digital scan of Reiser (173307) or re-check ArchXAI once uploaded."
+              }
             ]
           },
           {
@@ -1677,6 +1694,23 @@
                 "date": "2026-12-25",
                 "reason": "Try 1/3 empty: screened source_harvest, Zenodo, HF (gated medieval-data/church-slavonic-region & wjbmattingly/old-church-slavonic-zips), GitHub/HTR-United (0 Cyrillic/Slavonic), Commons, ru.wikisource ns=106, IA (oldbelieversongb00unse image-only; pomorskieotvety24 et al. printed), lib-fond.ru (RSL F.272/409, F.272/408, F.310/503 image-only), BL EAP1017 (HTTP 202 WAF), Gallica (403), Nakala (503), and elar.urfu.ru. No open >=10p 18c-19c Old Believer poluustav MS with witness-specific page-aligned human Unicode transcription.",
                 "reopen": "Manual HF access approval for medieval-data/church-slavonic-region or wjbmattingly/old-church-slavonic-zips; or a witness-specific diplomatic transcription for RSL F.272 No.409/F.310 No.503 (Pomorskie otvety) or F.272 No.408 (Vinograd rossiiskii) to pair with lib-fond.ru scans."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 1 (Stanford SearchWorks): Searched 'staroobriadcheskie rukopisi' and 'Old Believers manuscripts' (116 hits); found Staroobriadcheskaia rukopisnaia kniga v sobranii M.A. Maksimova (14447672, 2019, 174 pp. chiefly color facsimiles) and Rukopisi Verkhokam'ia XV-XX vv. (3302762, 1994, 459 pp.).",
+                "reopen": "Check EZproxy Brill/MUSE/De Gruyter for online Old Believer facsimile editions."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 2 (Stanford EZproxy Brill/MUSE/De Gruyter + HF): Checked Brill Scrinium (16/1 Old Believer polemics, text-only), Project MUSE, De Gruyter Brill (Gorgias Old Believer essays), and Hugging Face (0 old-believer datasets). No online facsimile+transcription PDF found.",
+                "reopen": "File Stanford print lead for Maksimov (14447672) / Verkhokam'e (3302762)."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 3 (Stanford SearchWorks verification): Verified physical details of Staroobriadcheskaia rukopisnaia kniga v sobranii M.A. Maksimova (14447672, 2019, 174 pp. chiefly color illustrations, facsimiles) and filed lead ru-maksimov-old-believer-mss-2019.",
+                "reopen": "Request Stanford digital scan of Maksimov (14447672) or pair RSL Pomorian scans with diplomatic edition."
               }
             ]
           }
@@ -14655,6 +14689,23 @@
             "reason": "Try 3 across GitHub (HeOCR/hash, Lotemn102/HebHTR), Hugging Face (ivrit-ai gated modern benchmark, sivan22), Zenodo (MiDRASH/BiblIA/Pinkas/VML-HP only), and Hebrew/English archive searches (NLI/Ktiv, Central Zionist Archives, Gnazim, Jabotinsky, HathiTrust, Internet Archive, HebrewBooks): no open page-aligned human transcription of >=10 pages of 1840-1950 Hebrew cursive found.",
             "reopen": "A human-edited Hebrew-Unicode transcription of >=10 pages of 1840-1950 cursive letters, diaries, or notebooks keyed to downloadable manuscript page images."
           }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 1 (Stanford SearchWorks): Searched 'Hebrew paleography' (86 hits) and Hebrew letter facsimiles; found Meri sihi: igrot 'Ivriyot mi-sof ha-Mizrah (in00000357215, 2023, 217 pp. facsimiles) and confirmed Ada Yardeni Book of Hebrew Script (347 pp. PDF already in ~/Downloads).",
+            "reopen": "Check gated Hugging Face Hebrew handwriting benchmarks and EZproxy publishers."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Authenticated Hugging Face + EZproxy Brill/MUSE/De Gruyter): Unlocked and downloaded gated ivrit-ai/hebrew-handwriting-ocr-benchmark (10 full pages, 225 gold lines) into clickthrough cache; Brill/MUSE/De Gruyter yielded no 1840-1950 Ashkenazi cursive facsimile PDFs.",
+            "reopen": "Verify era/provenance of ivrit-ai pages and file Stanford print lead in00000357215."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Lead filing & triage): Filed downloaded lead he-ivrit-ai-handwriting-benchmark (10 pages, 225 gold lines) and Stanford print lead he-meri-sihi-hebrew-letters-2023 (in00000357215, 217 pp. facsimiles).",
+            "reopen": "Triage he-ivrit-ai-handwriting-benchmark or request scan of in00000357215."
+          }
         ]
       },
       "lead": "NLI / Central Zionist Archives / Zenodo",
@@ -14718,36 +14769,19 @@
         ],
         "live_tries": [
           {
-            "date": "2026-12-24",
-            "portals": [
-              "Stanford SearchWorks",
-              "De Gruyter Brill (Stanford EZproxy)"
-            ],
-            "outcome": "none_found",
-            "reason": "SearchWorks returned biblical NT facsimiles (Jerusalem 90104, Sinai 1413841 — scriptural, excluded) and Kenyon Greek Papyri (1290871); Brill proxy returned Codex Climaci Rescriptus Psalms (scriptural). Need non-scriptural majuscule codex album in Live Try 2.",
-            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+            "date": "2026-12-25",
+            "reason": "Live Try 1 (Stanford SearchWorks): Located Cavallo & Maehler, Greek bookhands of the early Byzantine period, A.D. 300-800 (9263452, 1987); also verified owner already holds the 113.9 MB 175-pp. PDF in ~/Downloads/.",
+            "reopen": "Check EZproxy Brill/MUSE/De Gruyter for online late-antique Greek majuscule editions."
           },
           {
-            "date": "2026-12-24",
-            "portals": [
-              "Stanford SearchWorks (Online-only)",
-              "Project MUSE (Stanford EZproxy)"
-            ],
-            "outcome": "none_found",
-            "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
-            "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Stanford EZproxy Brill/MUSE/De Gruyter + HF): Checked Brill, MUSE, De Gruyter (Archiv fur Papyrusforschung 2026), and HF (nomikos-project/greek-manuscript-htr is 1351 minuscule, not majuscule). No online full-codex majuscule facsimile+Unicode PDF found.",
+            "reopen": "File Cavallo & Maehler lead (9263452) noting local ~/Downloads PDF."
           },
           {
-            "date": "2026-12-24",
-            "portals": [
-              "Stanford SearchWorks (specialist/native-script)",
-              "Cambridge Core (Stanford EZproxy)",
-              "PARADISEC"
-            ],
-            "outcome": "lead_logged",
-            "lead_id": "el-traditio-greek-uncial-loc",
-            "reason": "Found targeted Stanford / Cambridge Core edition on Live Try 3; logged el-traditio-greek-uncial-loc in W52.bench-expand-clickthroughs/.",
-            "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Lead filing): Filed el-cavallo-maehler-greek-bookhands (Stanford 9263452 + local 113.9 MB PDF in ~/Downloads/ with 175 pp. of A.D. 300-800 Greek majuscule plates; needs Unicode Greek transcript pairing).",
+            "reopen": "Stage ~/Downloads Cavallo & Maehler PDF and pair with TLG/papyrus diplomatic Greek text."
           }
         ]
       },
@@ -14812,35 +14846,19 @@
         ],
         "live_tries": [
           {
-            "date": "2026-12-24",
-            "portals": [
-              "Stanford SearchWorks",
-              "De Gruyter Brill (Stanford EZproxy)"
-            ],
-            "outcome": "none_found",
-            "reason": "SearchWorks returned Allen Abbreviations (2195369) and papyri/NT volumes; Brill proxy returned Byzantinische Zeitschrift notices only. Check Brepols / Ebook Central / JSTOR in Live Try 2.",
-            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+            "date": "2026-12-25",
+            "reason": "Live Try 1 (Stanford SearchWorks): Searched 'Post-Byzantine Greek manuscripts facsimiles'; found The post-Byzantine Greek and Slavic archives of the Athonite monastery of Kastamonitou (13980927, 2020, 559 pp., diplomatic edition of 46 documents 1429-1856 with facsimiles).",
+            "reopen": "Check EZproxy Brill/MUSE/De Gruyter for online Post-Byzantine Greek editions."
           },
           {
-            "date": "2026-12-24",
-            "portals": [
-              "Stanford SearchWorks (Online-only)",
-              "Project MUSE (Stanford EZproxy)"
-            ],
-            "outcome": "none_found",
-            "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
-            "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Stanford EZproxy Brill/MUSE/De Gruyter): Checked Brill Frankokratia, MUSE (Post-Byzantine Medical Manuscripts), and De Gruyter Brill (Book Culture, Erudition and Scholarship in Venetian Crete, 10.1515/9783111085616). No online >=10p diplomatic facsimile+text PDF found.",
+            "reopen": "Verify Stanford 13980927 physical details and file lead."
           },
           {
-            "date": "2026-12-24",
-            "portals": [
-              "Stanford SearchWorks (specialist/native-script)",
-              "Cambridge Core (Stanford EZproxy)",
-              "PARADISEC"
-            ],
-            "outcome": "none_found",
-            "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
-            "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Stanford SearchWorks verification): Confirmed 13980927 (2020, 559 pp., illustrations, facsimiles, diplomatic edition of 46 Greek/Slavic documents 1429-1856) and filed lead el-kastamonitou-postbyz-archives-2020.",
+            "reopen": "Request Stanford digital scan of 13980927 (pp. with post-Byzantine Greek charter facsimiles + diplomatic text)."
           }
         ]
       },
@@ -14905,6 +14923,23 @@
             "date": "2026-12-25",
             "reason": "Try 3/3 (2026-12-25, search_web + source_harvest): checked source_harvest --gap (only NT/Braille/Stavronikita literary codices), SigiDoc/DigiByzSeal (seals/epigraphy), Bessarion (inscriptions), EPARCHOS (already N3, 1500-1530 literary codex), Archives de l'Athos (copyrighted monographs; HAL only holds XML-TEI metadata/reviews), Vazelon 1927 / Lembiotissa / Docheiariou / Kastamonitou / Serres (no open paired facsimile+human-encoded corpus), Anemi (modern/post-Byzantine books & catalogues), and Persée/BAdW (secondary articles & ABBYY scans). No open-licensed >=10p 10c-15c Byzantine/South Italian Greek charter corpus with human-encoded Unicode text + legible images found.",
             "reopen": "Browser download of Helios 1980 Patmos vols A/B (el-patmos-byzantine-charters clickthrough) or vol C (2016) if text layer is human-encoded Unicode; human-encoded Greek diplomatic edition aligned to Dölger 1948 plate PDF; or public TEI/PAGE-XML release from ÖAW Patriarchal Register, Archives de l'Athos, or South Italian Greek charter projects."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 1 (Helios EIE browser session + Stanford SearchWorks): Downloaded both volumes of Byzantine Documents of the Monastery of Patmos (b020011.pdf 600 pp., b020021.pdf 340 pp., 1.72M Greek chars, triaged READY as el-patmos-byzantine-charters). SearchWorks also holds 13 vols. of Archives de l'Athos (e.g., 1457951 Actes de Kastamonitou: texte et planches, 5828935 Actes de Kutlumus).",
+            "reopen": "Check EZproxy Brill/MUSE/De Gruyter for complementary Byzantine charter editions."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Stanford EZproxy Brill/MUSE/De Gruyter): Checked Brill, Project MUSE, and De Gruyter Brill; no online Byzantine charter facsimile album supersedes the already-downloaded Patmos 2-vol. set.",
+            "reopen": "Confirm Archives de l'Athos backup holdings in SearchWorks."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Verification): Confirmed el-patmos-byzantine-charters is downloaded and triaged READY (940 pp., 940 img pp., 96% Greek Unicode), with 13 Archives de l'Athos volumes at Stanford (1457951, 5828935, 1457949, 1457950) as print backup.",
+            "reopen": "Freeze directly from downloaded el-patmos-byzantine-charters."
           }
         ]
       },
@@ -14972,15 +15007,19 @@
         ],
         "live_tries": [
           {
-            "date": "2026-12-24",
-            "portals": [
-              "Stanford SearchWorks",
-              "De Gruyter Brill (Stanford EZproxy)"
-            ],
-            "outcome": "lead_logged",
-            "lead_id": "ru-tikhomirov-paleografiia",
-            "reason": "Stanford SearchWorks holds Tikhomirov & Murav'ev Russkaia paleografiia (693231, 287 pp. facsimiles + transcriptions; 1449482) and Chaev (1502248); logged ru-tikhomirov-paleografiia.",
-            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+            "date": "2026-12-25",
+            "reason": "Live Try 1 (Stanford SearchWorks): Located Chaev & Cherepnin, Russkaia paleografiia (1502248, 1946, 212 pp., 19 plates) in addition to Tikhomirov (693231, already requested #111174).",
+            "reopen": "Accept auto-gate on Hugging Face wjbmattingly/wjbmattingly-old-church-slavonic-mixed."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Authenticated Hugging Face + EZproxy Brill/MUSE/De Gruyter): Accepted auto-gate on wjbmattingly/wjbmattingly-old-church-slavonic-mixed (455,315 examples) and verified full-page ('granularity=page') 1541-1552 Muscovite Velikie Minei Chetii (Uspenskii spisok Sin. 992/994/995) with diplomatic historical-Cyrillic Unicode.",
+            "reopen": "Download 20 full-page pairs and triage."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Download & lead filing): Downloaded 20 full-page pairs (14 Uspenskii Sin. 992/994/995 16c Muscovite poluustav pages + 6 earlier OCS pages, ~1 MB/page, 2,400-6,100 Unicode chars/page) into clickthrough cache and filed ru-wjbmattingly-ocs-poluustav.",
+            "reopen": "Triage and freeze 16c Muscovite poluustav pages from ru-wjbmattingly-ocs-poluustav."
           }
         ]
       },
@@ -15045,15 +15084,19 @@
         ],
         "live_tries": [
           {
-            "date": "2026-12-24",
-            "portals": [
-              "Stanford SearchWorks",
-              "De Gruyter Brill (Stanford EZproxy)"
-            ],
-            "outcome": "lead_logged",
-            "lead_id": "ru-dokumenty-velikogo-oktiabria-1967",
-            "reason": "Stanford SearchWorks holds Dokumenty velikogo Oktiabria (2451328, 1967, 24 facsimile leaves + text); logged ru-dokumenty-velikogo-oktiabria-1967.",
-            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+            "date": "2026-12-25",
+            "reason": "Live Try 1 (Stanford SearchWorks): Searched 'Soviet letters facsimile' (33 hits); found Sud'by voiny: pis'ma, vospominaniia, periodika, fotografii (11477470, 2015, 127 pp. w/ facsimiles) and Dokumenty velikogo Oktiabria (2451328, 1967).",
+            "reopen": "Check EZproxy Brill/MUSE/De Gruyter and Hugging Face for 1920-1985 Soviet cursive."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Stanford EZproxy Brill/MUSE/De Gruyter + HF): Checked Brill, MUSE, De Gruyter Brill, and Hugging Face (0 soviet handwriting datasets); no online open-licensed post-1918 Soviet cursive facsimile+Unicode dataset found.",
+            "reopen": "Verify Stanford 11477470 physical details and file print lead."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Stanford SearchWorks verification): Confirmed 11477470 (Sud'by voiny, 2015, 127 pp., illustrations, portraits, facsimiles) and filed lead ru-sudby-voiny-soviet-letters-2015.",
+            "reopen": "Request Stanford digital scan of 11477470 (WWII Soviet cursive letter facsimiles + printed transcriptions)."
           }
         ]
       },
