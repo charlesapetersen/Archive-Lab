@@ -1663,7 +1663,14 @@
             "lead": "IRLI/Pushkinsky Dom, feb-web.ru / pushkin-digital.ru, fedordostoevsky.ru, tolstoy.ru, Commons/IA scholarly facsimile editions, and Zenodo/HF manuscript draft datasets",
             "notes": "Autonomous substitute for ru-hw-old-believer-pomorskii (2026-12-25). Distinct from existing strata: N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), N317 (19c–early 20c clean civil cursive letters), ru-hw-19c-20c-scientific-notes (scientific/engineering/expedition field notebooks), and retired ru-hw-poluustav-14c-16c / ru-hw-20c-soviet-cursive / ru-hw-19c-imperial-admin / ru-hw-old-believer-pomorskii",
             "substituted_from": "ru-hw-old-believer-pomorskii",
-            "distinct_from": "N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), N317 (19c–early 20c clean civil cursive letters), ru-hw-19c-20c-scientific-notes (scientific/engineering/expedition field notebooks), and retired ru-hw-poluustav-14c-16c / ru-hw-20c-soviet-cursive / ru-hw-19c-imperial-admin / ru-hw-old-believer-pomorskii"
+            "distinct_from": "N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), N317 (19c–early 20c clean civil cursive letters), ru-hw-19c-20c-scientific-notes (scientific/engineering/expedition field notebooks), and retired ru-hw-poluustav-14c-16c / ru-hw-20c-soviet-cursive / ru-hw-19c-imperial-admin / ru-hw-old-believer-pomorskii",
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "pushkin.digital public API (14,201 leaves, F.244 op.1) verified but transcripts are modernized post-1918 (yat=0, i=0) vs pre-1918 autograph scans; gt_integrity forbids local-dir edited truth. Swept fedordostoevsky/tolstoy/feb-web/rvb/prozhito/IA/Zenodo/HF/Commons.",
+                "reopen": "Verify pre-1918 facsimile plates in IA novootkrytyiaruk00lern (1909) or Chekhov 1927 notebooks, find post-1918 Russian literary autograph facsimiles with matching post-1918 scholarly text, or get owner ruling on modernized APSS/PSS pushkin.digital transcriptions."
+              }
+            ]
           }
         ],
         "headroom_note": "Pre-reform print & 1870 periodical saturated (E7 0.971, N80 0.962); skoropis/cursive retains headroom."
