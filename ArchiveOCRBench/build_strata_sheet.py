@@ -528,6 +528,8 @@ def build_rows(
     # 6. Retired gaps
     for rg in plan.get("retired_gaps") or []:
         tries = rg.get("tries") or []
+        prev_slot = rg.get("previous_slot") if isinstance(rg.get("previous_slot"), dict) else {}
+        rg_live_tries = rg.get("live_tries") or prev_slot.get("live_tries") or []
         rows.append({
             "tier": "Retired",
             "tier_group": "retired",
@@ -548,8 +550,8 @@ def build_rows(
             "attempts": len(tries),
             "max_attempts": max_tries,
             "tries": tries,
-            "live_tries": rg.get("live_tries") or [],
-            "live_attempts": len(rg.get("live_tries") or []),
+            "live_tries": rg_live_tries,
+            "live_attempts": len(rg_live_tries),
             "fill_likelihood": None,
             "fill_likelihood_label": None,
             "fill_likelihood_pct": -1,
