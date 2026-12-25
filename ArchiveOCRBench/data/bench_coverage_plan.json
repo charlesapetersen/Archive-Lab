@@ -3270,6 +3270,11 @@
                 "date": "2026-12-24",
                 "reason": "Zenodo 6967421 (Alexander O'Neill Pracalit MSS, CC BY 4.0) is already used by N75 and carries heavy CHURRO-DS overlap (13/40 exact SHA-256). Searched Zenodo/HF/GitHub for Grantha, Śāradā, Newari, and Jaina manuscripts: GHCR is isolated characters; grantha-manuscript-computational-analysis lacks raw scans due to rights; CURIO/UniLipi are model papers without released page-level GT.",
                 "reopen": "A clean, non-CHURRO-overlapping Grantha, Śāradā, Newari, or Jaina Sanskrit manuscript dataset with 10+ full-page scans and original-script Unicode transcriptions."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Searched Zenodo API, GitHub API, HF datasets, HTR-United (0/138 matches), and web for Grantha, Śāradā, Newari/Pracalit, Jaina, and Nandinagari full-page Sanskrit MS datasets with original-script Unicode GT: Zenodo 25291470 (Rajarapu et al., 2026-12-17, Devanagari printed + Śāradā handwritten; mirrored by berkimren/sanskrit-manuscript-word-regions-yoloseg) is word-region polygons only; Zenodo 25418102 (Serbaeva 2026-12-19, Newārī Palaeography KSV) is 1,542 isolated akṣara cliplets with transliteration (CC BY-NC 4.0); Zenodo 17268040 is O'Neill's presentation PDF revisiting 6967421 (already N75/CHURRO-overlapping); tadad/midf-egangotri-sanskrit removed its 3 Śāradā volumes on 2026-10-04; Shreeshrii/kraken_grantha is synthetic Noto_Sans_Grantha lines; HordesOfGhost/Newari-OCR has no page-level GT corpus; Mendeley Grantha palm-leaf sets are isolated characters; varunbhoyar/indic-historical-manuscripts is synthetic.",
+                "reopen": "Release of a non-CHURRO-overlapping Grantha, Śāradā, Newari, Nandinagari, or Jaina Sanskrit manuscript dataset with 10+ real full-page scans and original-script Unicode transcriptions."
               }
             ]
           },
