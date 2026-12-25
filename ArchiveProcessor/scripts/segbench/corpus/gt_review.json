@@ -295,6 +295,7 @@
     "n271_dogri_sarvam.py": "54ed66309d2b1f285892c25b86f73d142452e5ef4262a1670b1f9c20ab39b813",
     "n273_sundanese_aksara_nusaaksara.py": "191ba3c94709d841465af49d43ea6d28124cca142e6e61aa556fd0ac15b76cc1",
     "n274_bodo_sarvam.py": "db347414e2e27e55f14405f83459bfe10fab03ec511e954f54c6996bab9913c0",
+    "n275_maithili_sarvam.py": "8a4b999299a0b15e3fd4f8d94b9788b3a7daa905407f022d2b52f72e64804843",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
@@ -3345,6 +3346,15 @@
       "review": "Visual contact-sheet check of all 30 selected blocks plus rejected candidates (synthetic digital renders, trifold brochure templates brx_77/88/89/90, and COVID notice duplicates brx_125..160 excluded). Final 30 blocks from brx_164..219 in test-00000-of-00002.parquet are genuine scanned Bodo Devanagari printed prose books with aged paper texture; draw pinned by SHA-256.",
       "sha256": "3ad30097727657ea2ac1727e211fe9416440a3c0306c7bf07cf2605be5945c4e",
       "source_kind": "Double-reviewed human expert ground truth on genuine photographed/scanned Bodo (Devanagari) printed book prose fiction and dialogue text-block crops from sarvamai/indic-ocr-bench official test split.",
+      "url_field": "item_url"
+    },
+    "N275": {
+      "gt_origin": "external-human-verified",
+      "host": "huggingface.co",
+      "publisher": "Sarvam AI (sarvamai/indic-ocr-bench, Apache 2.0)",
+      "review": "Visual contact-sheet check of all 279 Maithili candidates in test-00001-of-00002.parquet (contact sheets 04-09 inspected). Excluded synthetic exam/COVID notices (mai_181..196), tiny fragments (min_side < 30 px), and Hindi-dialogue-heavy blocks (mai_249, mai_254). Final 30 blocks from mai_197..279 are genuine scanned Maithili Devanagari printed prose fiction and dialogue with aged paper texture; draw pinned by SHA-256.",
+      "sha256": "e4b21cfd83a6212c4f173717fed83023d893d9698fad90421a120d2024758caa",
+      "source_kind": "Double-reviewed human expert ground truth on genuine photographed/scanned Maithili (Devanagari) printed book prose fiction and dialogue text-block crops from sarvamai/indic-ocr-bench official test split.",
       "url_field": "item_url"
     },
     "N29": {
