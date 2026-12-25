@@ -1,0 +1,161 @@
+{
+  "stratum": "L192",
+  "draw_sha256": "81b00e23ede0b304bdb86041197cd6079c2342f6bf44c65f25814a1f727325a5",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 448,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00052-of-00101",
+      "voc",
+      "voc/NL-HaNA_1.04.02_8567_0050"
+    ],
+    [
+      "train-00057-of-00101",
+      "endp",
+      "endp/FRAN_0393_08567_L"
+    ],
+    [
+      "train-00068-of-00101",
+      "impact",
+      "impact/00538567"
+    ],
+    [
+      "train-00078-of-00101",
+      "impact",
+      "impact/00448567"
+    ],
+    [
+      "train-00079-of-00101",
+      "impact",
+      "impact/00485670"
+    ],
+    [
+      "train-00079-of-00101",
+      "impact",
+      "impact/00485671"
+    ],
+    [
+      "train-00079-of-00101",
+      "impact",
+      "impact/00485674"
+    ],
+    [
+      "train-00079-of-00101",
+      "impact",
+      "impact/00485678"
+    ],
+    [
+      "train-00079-of-00101",
+      "impact",
+      "impact/00485675"
+    ],
+    [
+      "train-00079-of-00101",
+      "impact",
+      "impact/00485672"
+    ],
+    [
+      "train-00095-of-00101",
+      "impact",
+      "impact/00488567"
+    ]
+  ],
+  "text_identifier_hits": 8,
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 4,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 6,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      750,
+      "mohawk_hale_1883_p132",
+      "borderline",
+      5,
+      109,
+      0.2655
+    ],
+    [
+      "dev-00002-of-00003.parquet",
+      890,
+      "mohawk_hale_1883_p132",
+      "borderline",
+      5,
+      59,
+      0.2311
+    ],
+    [
+      "dev-00002-of-00003.parquet",
+      875,
+      "mohawk_hale_1883_p130",
+      "borderline",
+      3,
+      69,
+      0.1976
+    ],
+    [
+      "dev-00002-of-00003.parquet",
+      875,
+      "mohawk_hale_1883_p132",
+      "borderline",
+      6,
+      72,
+      0.1838
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      733,
+      "mohawk_hale_1883_p132",
+      "borderline",
+      5,
+      104,
+      -0.0432
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      743,
+      "mohawk_hale_1883_p132",
+      "borderline",
+      5,
+      111,
+      -0.0744
+    ]
+  ],
+  "peak_rss_mb": 51.12,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "mohawk_language_records": 0,
+  "metadata_identifier_note": "All 11 metadata_identifier_hits are unrelated substring matches on digits 8567 (VOC/ENDP/IMPACT IDs)."
+}
