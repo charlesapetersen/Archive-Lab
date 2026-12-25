@@ -296,6 +296,7 @@
     "n273_sundanese_aksara_nusaaksara.py": "191ba3c94709d841465af49d43ea6d28124cca142e6e61aa556fd0ac15b76cc1",
     "n274_bodo_sarvam.py": "db347414e2e27e55f14405f83459bfe10fab03ec511e954f54c6996bab9913c0",
     "n275_maithili_sarvam.py": "8a4b999299a0b15e3fd4f8d94b9788b3a7daa905407f022d2b52f72e64804843",
+    "n278_balinese_print_nusaaksara.py": "0760e62ecb8f4c2993f079a66b7ff54769d4e494f89485fa1498e2e2e514c8ca",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
@@ -3364,6 +3365,15 @@
       "publisher_work": "https://bichitra.jdvu.ac.in/manuscript/manuscript_viewer.php?manid=563&mname=BMSF_005",
       "review_evidence": "Tier 2 reference: Bichitra: Online Tagore Variorum (SCTR, Jadavpur University, funded by Ministry of Culture, Govt. of India) provides human Bengali Unicode transcriptions alongside manuscript images; page-level independent double-review sign-off is undocumented. All 13 selected pages (folios 9, 10, 11, 18, 21, 28, 34, 42, 55, 57, 58, 66, 78; image index = folio + 4) were individually viewed to verify authentic Bengali handwriting, unwatermarked scans, and exact folio-to-transcript alignment. Printed clipping f092 and printed proof f088 were excluded. Cleaning deterministically dropped the editorial *আকাশপ্রদীপ header line, stripped the insertion brace on f011 and paragraph mark ∟ on f066, and removed crossed-out <মোর> (f018) and <করি> (f078). No reference text was authored or rewritten by an LLM.",
       "sha256": "2236511c05983547f814833c3b0ed3d0cb0773151f2ac86aa289a19d652d75a6",
+      "url_field": "reference_url"
+    },
+    "N278": {
+      "gt_origin": "external-human-verified",
+      "host": "huggingface.co",
+      "note": "Tier 1 (external-human-verified, peer-reviewed ACL 2025 dataset paper). 15 consecutive printed Balinese literary prose pages (Bali_2..16, 20,427 pure Unicode Balinese chars, book pp. 7-139) paired with upstream +5 offset full-page JPEGs (image_Bali_7..21.jpg) and Bali_7..21 segmentation boxes; verified pixel-for-pixel (0.9991-1.0000 normalized cross-correlation) and 15/15 exact box counts. Bali_0/1 (Tables of Contents with Latin roman numerals) and Bali_17 (unverified image pair) excluded. publish_image=false (private benchmark storage).",
+      "publisher": "NusaAksara (Adilazuarda et al., ACL 2025)",
+      "script_sha256": "0760e62ecb8f4c2993f079a66b7ff54769d4e494f89485fa1498e2e2e514c8ca",
+      "sha256": "9104fa542aa97e54588f2d1a3abb34a850d501314c912992c96e0efc2163e1ea",
       "url_field": "reference_url"
     },
     "N29": {
