@@ -2695,43 +2695,17 @@
             ]
           },
           {
-            "slot_id": "zh-hw-song-land-deeds",
-            "title": "Song dynasty (10c–13c) excavated land deeds & commercial contracts",
+            "slot_id": "zh-hw-song-letters-chidu",
+            "title": "Song dynasty (10c-13c) semi-cursive/cursive brush letters & epistles (chidu)",
             "modality": "handwriting",
+            "format_note": "letters/epistles (chidu/jiandu)",
             "script": "Hant",
-            "period": "10c–13c",
+            "period": "960-1279 CE",
             "strata": [],
-            "lead": "Stanford East Asia Library (SearchWorks in00000111419, Chu tu Song dai mai di quan ji shi, 2022, 2 vols.)",
-            "notes": "Autonomous substitute for zh-hw-kaishu-ms (2026-12-25). Distinct from existing strata: zh-hw-vernacular-deeds (Ming–Qing), N212 (Tang–Song Dunhuang literary/administrative MSS), N191 (woodblock print)",
-            "substituted_from": "zh-hw-kaishu-ms",
-            "distinct_from": "zh-hw-vernacular-deeds (Ming–Qing), N212 (Tang–Song Dunhuang literary/administrative MSS), N191 (woodblock print)",
-            "source_find": "F-133efbc1",
-            "tries": [
-              {
-                "date": "2026-12-25",
-                "reason": "Try 1/3: verified Stanford seed in00000111419 (Chu tu Song dai mai di quan ji shi, Phoenix Press 2022, 2 vols., 268 Song funerary maidiquan with 280+ rubbings; Traditional Chinese per book61.co.jp, physical check pending) and logged clickthrough zh-song-maidiquan-2022.json; also noted print-only Xin chu Song dai mu zhi bei ke ji lu Di quan juan (2021). Screened open sources: Academia Sinica IHP 墓券資料庫 (has Song entries #76/#77 with Traditional transcriptions; direct image check pending), Harvard CURIOSity (JS-gated), NPM Taipei Open Data (Song rubbings of earlier calligraphy steles), DMCT (Buddhist/Chan MSS), Wikimedia Commons, zh.wikisource, HF (OBIMD/AncientDoc/AncientVision-3T), Zenodo, and IA — no open downloadable >=10p Song deed/maidiquan pair found yet.",
-                "reopen": "Direct check of Academia Sinica IHP 墓券資料庫 rubbing images + Traditional Chinese transcriptions, early-Song (960-1000s) Dunhuang paper contracts via IDP/Gallica/BL, or physical Stanford East Asia Library inspection of in00000111419."
-              },
-              {
-                "date": "2026-12-25",
-                "reason": "Try 2/3: checked Academia Sinica IHP 簡帛金石資料庫/墓券 (#76 慶元五年彭氏念一娘, #77 嘉定四年周氏地券 are text-only without paired open rubbing images; Fu Ssu-nien Library rubbing databases forbid unauthorized download/reproduction); checked Taiwan digitalarchives.tw/culture.tw (only isolated Song stone diquan 88-00259); checked early-Song Dunhuang contracts (P.4525(12) 983 CE 太平興國八年養女契 etc. — IDP/Gallica have scans, but authoritative diplomatic transcriptions Sha Zhi 1998, Tang & Lu 5 vols., and Yamamoto & Ikeda Vol. III are in-copyright print/library-only; P.3458 941 CE and P.3472 948 CE are pre-Song Five Dynasties); checked print-only compilations (Lu Xiqi 2014, Gao Peng 2011, Zhang Chuanxi, Central Minzu Univ. Museum); checked GitHub/HF/Zenodo/IA (no open >=10p Song deed/contract image+GT pair; only AnandaSky report, fojin, metadata indices, secondary books).",
-                "reopen": "Stanford East Asia Library physical check/scan of in00000111419 (clickthrough zh-song-maidiquan-2022) or Toyo Bunko Yamamoto & Ikeda Vol. III (Contracts) / Sha Zhi 1998 library edition paired with open Gallica/IDP scans of dated 960-1000s Dunhuang contracts."
-              }
-            ],
-            "live_tries": [
-              {
-                "date": "2026-12-25",
-                "reason": "Live Try 1 (Brill EZproxy + Zenodo/HF): swept brill-com.stanford.idm.oclc.org (The Ancestors' Instructions Must Not Change, Economy of Western Xia — secondary studies, no Song deed facsimiles) and Zenodo/HF datasets (0 qualifying Song land-deed HTR/OCR corpora)."
-              },
-              {
-                "date": "2026-12-25",
-                "reason": "Live Try 2 (Project MUSE EZproxy): swept muse-jhu-edu.stanford.idm.oclc.org for Song dynasty land contracts/deeds (Late Imperial China articles only, no >=10p paired facsimile+transcription volume)."
-              },
-              {
-                "date": "2026-12-25",
-                "reason": "Live Try 3 (Internet Archive + HTR-United): swept archive.org title index for Song contracts/买地券/契约 and HTR-United catalog (0 qualifying Song land-deed facsimile editions; existing Stanford clickthrough lead zh-song-maidiquan-2022 remains the primary print path)."
-              }
-            ]
+            "lead": "Wikimedia Commons NPM Taipei Open Data (CC BY 4.0): Category:宋賢牋牘 (NPM-故書000241, 20p), Category:宋人牋牘 (NPM-故書000248, 27p), Category:宋人尺牘 (NPM-贈書000337, 5p), Category:宋人法書 (NPM-故書000243..000246, 185p); embedded institutional 釋文 (same pipeline as N349).",
+            "notes": "Autonomous substitute for zh-hw-song-land-deeds (2026-12-25). Distinct from existing strata: Distinct from N212 (Tang-Song Dunhuang manuscript bookhand xiejingti, religious/literary scrolls) and N349 (Qing dynasty 1800-1940 chidu brush letters, 700-800 years later).",
+            "substituted_from": "zh-hw-song-land-deeds",
+            "distinct_from": "Distinct from N212 (Tang-Song Dunhuang manuscript bookhand xiejingti, religious/literary scrolls) and N349 (Qing dynasty 1800-1940 chidu brush letters, 700-800 years later)."
           },
           {
             "slot_id": "zh-hw-caoshu-cursive",
@@ -16472,6 +16446,81 @@
           "reason": "Live Try 3 (Brill EZproxy + Zenodo/HF): swept brill-com.stanford.idm.oclc.org (Customs Duties in the Qing Dynasty /view/title/33180, Central Government Silver Treasury /view/title/32003 — statistical studies, not kaishu archival facsimiles) and HF/Zenodo (0 open kaishu memorial HTR sets; zh-qing-palace-memorials-db remains logged)."
         }
       ]
+    },
+    {
+      "id": "zh-hw-song-land-deeds",
+      "language_id": "zh",
+      "title": "Song dynasty (10c–13c) excavated land deeds & commercial contracts",
+      "modality": "handwriting",
+      "script": "Hant",
+      "period": "10c–13c",
+      "date": "2026-12-25",
+      "reason": "No open downloadable >=10p Song dynasty land-deed/maidiquan or commercial contract dataset found across 3 tries; existing Stanford print clickthrough zh-song-maidiquan-2022 (in00000111419) remains pending physical inspection.",
+      "reopen": "Open >=10p Song land-deed/maidiquan image+diplomatic-GT pair, or Stanford East Asia Library scan of in00000111419 (zh-song-maidiquan-2022).",
+      "tries": [
+        {
+          "date": "2026-12-25",
+          "reason": "Try 1/3: verified Stanford seed in00000111419 (Chu tu Song dai mai di quan ji shi, Phoenix Press 2022, 2 vols., 268 Song funerary maidiquan with 280+ rubbings; Traditional Chinese per book61.co.jp, physical check pending) and logged clickthrough zh-song-maidiquan-2022.json; also noted print-only Xin chu Song dai mu zhi bei ke ji lu Di quan juan (2021). Screened open sources: Academia Sinica IHP 墓券資料庫 (has Song entries #76/#77 with Traditional transcriptions; direct image check pending), Harvard CURIOSity (JS-gated), NPM Taipei Open Data (Song rubbings of earlier calligraphy steles), DMCT (Buddhist/Chan MSS), Wikimedia Commons, zh.wikisource, HF (OBIMD/AncientDoc/AncientVision-3T), Zenodo, and IA — no open downloadable >=10p Song deed/maidiquan pair found yet.",
+          "reopen": "Direct check of Academia Sinica IHP 墓券資料庫 rubbing images + Traditional Chinese transcriptions, early-Song (960-1000s) Dunhuang paper contracts via IDP/Gallica/BL, or physical Stanford East Asia Library inspection of in00000111419."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 2/3: checked Academia Sinica IHP 簡帛金石資料庫/墓券 (#76 慶元五年彭氏念一娘, #77 嘉定四年周氏地券 are text-only without paired open rubbing images; Fu Ssu-nien Library rubbing databases forbid unauthorized download/reproduction); checked Taiwan digitalarchives.tw/culture.tw (only isolated Song stone diquan 88-00259); checked early-Song Dunhuang contracts (P.4525(12) 983 CE 太平興國八年養女契 etc. — IDP/Gallica have scans, but authoritative diplomatic transcriptions Sha Zhi 1998, Tang & Lu 5 vols., and Yamamoto & Ikeda Vol. III are in-copyright print/library-only; P.3458 941 CE and P.3472 948 CE are pre-Song Five Dynasties); checked print-only compilations (Lu Xiqi 2014, Gao Peng 2011, Zhang Chuanxi, Central Minzu Univ. Museum); checked GitHub/HF/Zenodo/IA (no open >=10p Song deed/contract image+GT pair; only AnandaSky report, fojin, metadata indices, secondary books).",
+          "reopen": "Stanford East Asia Library physical check/scan of in00000111419 (clickthrough zh-song-maidiquan-2022) or Toyo Bunko Yamamoto & Ikeda Vol. III (Contracts) / Sha Zhi 1998 library edition paired with open Gallica/IDP scans of dated 960-1000s Dunhuang contracts."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 3/3: checked Wikimedia Commons (Category:Land bonds is Japanese Meiji chiken; Chinese maidiquan items are isolated ceramic photos/gazetteer mentions), zh.wikisource (no >=10p Song deed set), DMCT Ghent/DILA (Buddhist/Chan texts & bianwen, not secular contracts), archive.org (Chen Yuan Daojia Jinshi Lue & bibliographies), and early-Song Dunhuang contracts (963-994 CE; P.4525/S.330 authoritative GT remains in-copyright print). Stanford clickthrough zh-song-maidiquan-2022 (in00000111419) stays pending physical check.",
+          "reopen": "Open >=10p Song land-deed/maidiquan image+diplomatic-GT pair, or Stanford East Asia Library scan of in00000111419 (zh-song-maidiquan-2022)."
+        }
+      ],
+      "replaced_by": "zh-hw-song-letters-chidu",
+      "previous_slot": {
+        "slot_id": "zh-hw-song-land-deeds",
+        "title": "Song dynasty (10c–13c) excavated land deeds & commercial contracts",
+        "modality": "handwriting",
+        "script": "Hant",
+        "period": "10c–13c",
+        "strata": [],
+        "lead": "Stanford East Asia Library (SearchWorks in00000111419, Chu tu Song dai mai di quan ji shi, 2022, 2 vols.)",
+        "notes": "Autonomous substitute for zh-hw-kaishu-ms (2026-12-25). Distinct from existing strata: zh-hw-vernacular-deeds (Ming–Qing), N212 (Tang–Song Dunhuang literary/administrative MSS), N191 (woodblock print)",
+        "substituted_from": "zh-hw-kaishu-ms",
+        "distinct_from": "zh-hw-vernacular-deeds (Ming–Qing), N212 (Tang–Song Dunhuang literary/administrative MSS), N191 (woodblock print)",
+        "source_find": "F-133efbc1",
+        "tries": [
+          {
+            "date": "2026-12-25",
+            "reason": "Try 1/3: verified Stanford seed in00000111419 (Chu tu Song dai mai di quan ji shi, Phoenix Press 2022, 2 vols., 268 Song funerary maidiquan with 280+ rubbings; Traditional Chinese per book61.co.jp, physical check pending) and logged clickthrough zh-song-maidiquan-2022.json; also noted print-only Xin chu Song dai mu zhi bei ke ji lu Di quan juan (2021). Screened open sources: Academia Sinica IHP 墓券資料庫 (has Song entries #76/#77 with Traditional transcriptions; direct image check pending), Harvard CURIOSity (JS-gated), NPM Taipei Open Data (Song rubbings of earlier calligraphy steles), DMCT (Buddhist/Chan MSS), Wikimedia Commons, zh.wikisource, HF (OBIMD/AncientDoc/AncientVision-3T), Zenodo, and IA — no open downloadable >=10p Song deed/maidiquan pair found yet.",
+            "reopen": "Direct check of Academia Sinica IHP 墓券資料庫 rubbing images + Traditional Chinese transcriptions, early-Song (960-1000s) Dunhuang paper contracts via IDP/Gallica/BL, or physical Stanford East Asia Library inspection of in00000111419."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 2/3: checked Academia Sinica IHP 簡帛金石資料庫/墓券 (#76 慶元五年彭氏念一娘, #77 嘉定四年周氏地券 are text-only without paired open rubbing images; Fu Ssu-nien Library rubbing databases forbid unauthorized download/reproduction); checked Taiwan digitalarchives.tw/culture.tw (only isolated Song stone diquan 88-00259); checked early-Song Dunhuang contracts (P.4525(12) 983 CE 太平興國八年養女契 etc. — IDP/Gallica have scans, but authoritative diplomatic transcriptions Sha Zhi 1998, Tang & Lu 5 vols., and Yamamoto & Ikeda Vol. III are in-copyright print/library-only; P.3458 941 CE and P.3472 948 CE are pre-Song Five Dynasties); checked print-only compilations (Lu Xiqi 2014, Gao Peng 2011, Zhang Chuanxi, Central Minzu Univ. Museum); checked GitHub/HF/Zenodo/IA (no open >=10p Song deed/contract image+GT pair; only AnandaSky report, fojin, metadata indices, secondary books).",
+            "reopen": "Stanford East Asia Library physical check/scan of in00000111419 (clickthrough zh-song-maidiquan-2022) or Toyo Bunko Yamamoto & Ikeda Vol. III (Contracts) / Sha Zhi 1998 library edition paired with open Gallica/IDP scans of dated 960-1000s Dunhuang contracts."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 3/3: checked Wikimedia Commons (Category:Land bonds is Japanese Meiji chiken; Chinese maidiquan items are isolated ceramic photos/gazetteer mentions), zh.wikisource (no >=10p Song deed set), DMCT Ghent/DILA (Buddhist/Chan texts & bianwen, not secular contracts), archive.org (Chen Yuan Daojia Jinshi Lue & bibliographies), and early-Song Dunhuang contracts (963-994 CE; P.4525/S.330 authoritative GT remains in-copyright print). Stanford clickthrough zh-song-maidiquan-2022 (in00000111419) stays pending physical check.",
+            "reopen": "Open >=10p Song land-deed/maidiquan image+diplomatic-GT pair, or Stanford East Asia Library scan of in00000111419 (zh-song-maidiquan-2022)."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 1 (Brill EZproxy + Zenodo/HF): swept brill-com.stanford.idm.oclc.org (The Ancestors' Instructions Must Not Change, Economy of Western Xia — secondary studies, no Song deed facsimiles) and Zenodo/HF datasets (0 qualifying Song land-deed HTR/OCR corpora)."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Project MUSE EZproxy): swept muse-jhu-edu.stanford.idm.oclc.org for Song dynasty land contracts/deeds (Late Imperial China articles only, no >=10p paired facsimile+transcription volume)."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Internet Archive + HTR-United): swept archive.org title index for Song contracts/买地券/契约 and HTR-United catalog (0 qualifying Song land-deed facsimile editions; existing Stanford clickthrough lead zh-song-maidiquan-2022 remains the primary print path)."
+          }
+        ]
+      },
+      "lead": "Stanford East Asia Library (SearchWorks in00000111419, Chu tu Song dai mai di quan ji shi, 2022, 2 vols.)",
+      "source_find": "F-133efbc1"
     }
   ],
   "tier4": {
