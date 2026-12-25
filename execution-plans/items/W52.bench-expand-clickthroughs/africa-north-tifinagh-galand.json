@@ -7,9 +7,18 @@
   "access": "known-digitized-text",
   "blocker": "Google Books records a University of Michigan digitization. The full plates and paired Tifinagh edition were unavailable through its public record.",
   "what_to_download": "Locate Lionel Galand (ed.), Belin, 1999, ISBN 9782701121024. Obtain the complete correspondence plates, their numbered original-script Tifinagh editions and any original electronic text with its font metadata. Save privately under ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/africa-north-tifinagh-galand/.",
-  "notes": "The Mucem catalogue documents paired photographs and editor-set Tifinagh (https://mucem.org/notice/b/oai:PMB:36326/). The Unicode proposal reproduces only sample plates. Inventory the complete print edition for at least 20 distinct eligible same-material objects. The electronic original or a documented font mapping must recover Unicode without OCR, rekeying or transliteration. Eligibility remains open. Stanford digital scan request #111006 submitted 2026-12-22 (SAL3 BX4705 .F65 A4 1999, 16 pp. of Tifinagh plates + first 10 pp. of matching Tifinagh letter texts, <=10%; earliest expected delivery 2027-01-05).",
-  "status": "requested",
-  "request": {"numbers": ["459926"], "route": "stanford-scan", "placed": "2026-12-22", "expected": "2027-01-05"},
+  "notes": "The Mucem catalogue documents paired photographs and editor-set Tifinagh (https://mucem.org/notice/b/oai:PMB:36326/). The Unicode proposal reproduces only sample plates. Inventory the complete print edition for at least 20 distinct eligible same-material objects. The electronic original or a documented font mapping must recover Unicode without OCR, rekeying or transliteration. Eligibility remains open. Stanford digital scan request #111006 submitted 2026-12-22 (SAL3 BX4705 .F65 A4 1999, 16 pp. of Tifinagh plates + first 10 pp. of matching Tifinagh letter texts, <=10%; earliest expected delivery 2027-01-05). Cancelled Stanford digitization request #459926 on 2026-12-25: Ahaggar Tamahaq (Tifinagh) already covered by frozen cluster N174.",
+  "status": "dropped",
+  "request": {
+    "numbers": [
+      "459926"
+    ],
+    "route": "stanford-scan",
+    "placed": "2026-12-22",
+    "expected": "2027-01-05"
+  },
   "added_by": "W52.bench-expand-strata-africa-north-sahel",
-  "added_date": "2026-12-22"
+  "added_date": "2026-12-22",
+  "stanford_request_cancelled": "2026-12-25",
+  "stanford_cancelled_ill_id": "459926"
 }
