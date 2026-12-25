@@ -2,6 +2,15 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-25) — Local model reads and progress during installation
+
+- Managed reads wait while their Python environment installs packages. A ready environment has completed
+  setup, and compact-runtime removal retains the working environment if there is no ready fallback.
+  Older portable stores can reuse their weights after completing the standard software setup once.
+  (accepted: S-432, fixed by W49.proc-s432-verify)
+- CHURRO-3B and MiniCPM keep their progress row while waiting for reading to finish. CHURRO-3B
+  also shows its preparation phase. (accepted: S-433, fixed by W49.proc-s432-verify)
+
 ## FIXED (2026-12-25) — Clearing inherited document kinds erased writing answers
 
 - A Project that clears the inherited document kinds keeps its languages and handwriting settings.

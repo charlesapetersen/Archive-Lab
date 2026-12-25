@@ -238,6 +238,12 @@ enum LocalModelSupervisorContract {
         check("2 load A, unload A, load B, in that order", order == ["load A", "unload A", "load B"], "\(order)")
         check("2 the stopped worker's peak memory was read", s.lastPeakBytes > 0, "\(s.lastPeakBytes)")
 
+        do {
+            try await runtimeSetup(scratch: root.appending(path: "setup-contract"), script: script, check: check)
+        } catch {
+            check("S-432/S-433 runtime setup and compact-reader fixture", false, "\(error)")
+        }
+
         // Start the real install while a reading stage holds a resident worker.
         let quantized = LocalModelSupervisor.Model(name: "Quantized", repo: "quantized-fixture", revision: "1",
                                                    peakGB: 5.8, downloadGB: 0.001, quantizeBits: 8)
@@ -277,7 +283,13 @@ enum LocalModelSupervisorContract {
                     try await s.install(quantized) { step in
                         quantizedSteps.append(step)
                         if step == .waitingForReading { sawWaiting = true }
-                        if step == .preparing { try? Data().write(to: root.appending(path: "conversion-polled")) }
+                        if step == .preparing {
+                            let rows = LocalAIProgress.managedRows(s)
+                            check("S-433 conversion shows the preparing row and a spinner",
+                                  rows.contains { $0.name == quantized.name && $0.text.contains("Preparing model") && $0.fraction == nil },
+                                  rows.map(\.text).joined(separator: ", "))
+                            try? Data().write(to: root.appending(path: "conversion-polled"))
+                        }
                         guard case .model(let fraction) = step else { return }
                         if sawWaiting { sawModelAfterWaiting = true }
                         fractions.append(fraction)
@@ -296,6 +308,10 @@ enum LocalModelSupervisorContract {
                       s.waitingTurnCount > 0 && !fm.fileExists(atPath: conversionWorkers.path))
                 check("S-420 quantized install reports waitingForReading while stage is held",
                       quantizedSteps.contains(.waitingForReading), "\(quantizedSteps)")
+                let waitingRows = LocalAIProgress.managedRows(s)
+                check("S-433 CHURRO-3B keeps its progress row after releasing the download slot",
+                      waitingRows.contains { $0.name == quantized.name && $0.text.contains("Waiting for the current reading run") && $0.fraction == nil },
+                      waitingRows.map(\.text).joined(separator: ", "))
                 do {
                     try await s.remove(quantized)
                     check("S-420 removal is still refused while quantized install waits for stage", false, "removed")
@@ -859,6 +875,141 @@ enum LocalModelSupervisorContract {
 
     /// Exercise the signed app's bookmark and the real install/read/remove paths using only
     /// the stand-in worker, a scratch preferences domain and two folders on the scratch volume.
+    private static func runtimeSetup(scratch: URL, script: URL,
+                                     check: (String, Bool, String) -> Void) async throws {
+        let fm = FileManager.default
+        let runtime = scratch.appending(path: "Internal")
+        let folder = scratch.appending(path: "External")
+        let uv = runtime.appending(path: "uv-aarch64-apple-darwin/uv")
+        try fm.createDirectory(at: uv.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try fm.createDirectory(at: folder, withIntermediateDirectories: false)
+        let uvStub = #"""
+        #!/bin/sh
+        set -e
+        if [ "$1" = venv ]; then
+            for target do :; done
+            mkdir -p "$target/bin"
+            cat > "$target/bin/python" <<'PYTHON'
+        #!/bin/sh
+        if [ "$3" = serve ] && [ ! -f "$HOME/packages-finished" ]; then
+            touch "$HOME/premature-serve"
+            exit 1
+        fi
+        exec /usr/bin/python3 "$@"
+        PYTHON
+            chmod +x "$target/bin/python"
+        elif [ "$7" = "$HOME/env/bin/python" ]; then
+            touch "$HOME/pip-started"
+            for _ in $(seq 1 200); do
+                if [ -f "$HOME/release-pip" ]; then
+                    touch "$HOME/packages-finished"
+                    exit 0
+                fi
+                sleep 0.1
+            done
+            exit 1
+        fi
+        """#
+        try Data(uvStub.utf8).write(to: uv)
+        try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: uv.path)
+        let suite = ThrowawayDefaults.name("runtime-setup")
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { ThrowawayDefaults.discard(suite) }
+        let storage = LocalModelStorage(defaults: defaults, runtime: runtime)
+        let s = LocalModelSupervisor.forTest(root: runtime, script: script, storage: storage, memoryGB: 18)
+        defer { s.stopAll() }
+        try await s.setWeightsFolder(folder)
+        let portable = LocalModelSupervisor.Model(name: "Portable", repo: "portable", revision: "1",
+                                                  peakGB: 2, downloadGB: 0.001)
+        let marker = try storage.weightsRoot().appending(path: "installed/portable@1")
+        try fm.createDirectory(at: marker.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data().write(to: marker)
+        // A leftover marker must not make a recreated interpreter look ready mid-install.
+        let staleReady = runtime.appending(path: "env/ready")
+        try fm.createDirectory(at: staleReady.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data().write(to: staleReady)
+        let install = Task { try await s.install(portable) { _ in } }
+        let pipStarted = runtime.appending(path: "pip-started")
+        for _ in 0..<200 {
+            if fm.fileExists(atPath: pipStarted.path) { break }
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        check("S-432 uv has created Python and paused in pip install",
+              fm.fileExists(atPath: pipStarted.path) && fm.isExecutableFile(atPath: runtime.appending(path: "env/bin/python").path), "")
+        check("S-432 Python alone does not mark the runtime ready", !LocalModelSupervisor.runtimeInstalled(at: runtime), "")
+        s.availableBytesOverride = { _ in 100_000_000 }
+        let spaceIssue = try s.spaceError(for: portable)
+        check("S-432 incomplete Python setup still needs room for software", spaceIssue != nil, "")
+        s.availableBytesOverride = nil
+        let read = Task {
+            try await s.withStage(portable) {
+                try await s.read(portable, image: Data(), prompt: "p", maxTokens: 64, timeout: 10)
+            }
+        }
+        let premature = runtime.appending(path: "premature-serve")
+        for _ in 0..<200 {
+            if s.waitingTurnCount > 0 || fm.fileExists(atPath: premature.path) { break }
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        check("S-432 the portable read queues without spawning serve during pip",
+              s.waitingTurnCount > 0 && !fm.fileExists(atPath: premature.path), "\(s.events)")
+        try Data().write(to: runtime.appending(path: "release-pip"))
+        try await install.value
+        let result = await read.result
+        check("S-432 the queued read succeeds after pip completes",
+              (try? result.get().hasPrefix("portable ")) == true, "\(result)")
+        check("S-432 successful setup marks the runtime ready", LocalModelSupervisor.runtimeInstalled(at: runtime), "")
+
+        let compact = LocalModelSupervisor.Model(name: "MiniCPM-OCR", repo: "compact-fixture", revision: "1",
+                                                 peakGB: 2, downloadGB: 0.001, requiresCompactRuntime: true)
+        var compactWait = false
+        let upgrade = try await s.withStage(portable) {
+            let task = Task {
+                try await s.install(compact) { step in
+                    if step == .waitingForReading { compactWait = true }
+                }
+            }
+            for _ in 0..<200 {
+                if compactWait { break }
+                try await Task.sleep(for: .milliseconds(25))
+            }
+            let rows = LocalAIProgress.managedRows(s)
+            check("S-433 MiniCPM shows a reading wait and a spinner after downloading",
+                  compactWait && rows.contains {
+                      $0.name == compact.name && $0.text.contains("Waiting for the current reading run")
+                          && !$0.text.contains(" left") && $0.fraction == nil
+                  }, rows.map(\.text).joined(separator: ", "))
+            return task
+        }
+        try await upgrade.value
+        check("S-433 the post-download row clears after the compact upgrade completes",
+              LocalAIProgress.managedRows(s).isEmpty, "")
+
+        let rollback = scratch.appending(path: "Rollback")
+        let standard = rollback.appending(path: "env")
+        let upgraded = rollback.appending(path: "env-mlx-0.8.5")
+        for environment in [standard, upgraded] {
+            let interpreter = environment.appending(path: "bin/python")
+            try fm.createDirectory(at: interpreter.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try Data("#!/bin/sh\nexit 0\n".utf8).write(to: interpreter)
+            try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: interpreter.path)
+        }
+        let upgradedReady = upgraded.appending(path: "ready")
+        try Data().write(to: upgradedReady)
+        let remaining = rollback.appending(path: "installed/portable@1")
+        try fm.createDirectory(at: remaining.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data().write(to: remaining)
+        try Data().write(to: remaining.deletingLastPathComponent().appending(path: "compact-fixture@1"))
+        let internalModels = LocalModelSupervisor.forTest(root: rollback, script: script, memoryGB: 18)
+        try await internalModels.remove(compact)
+        check("S-432 compact removal keeps the only working runtime",
+              fm.fileExists(atPath: upgradedReady.path) && LocalModelSupervisor.runtimeInstalled(at: rollback), "")
+        try Data().write(to: standard.appending(path: "ready"))
+        try await internalModels.remove(compact)
+        check("S-432 compact removal can roll back to a completed standard runtime",
+              !fm.fileExists(atPath: upgraded.path) && LocalModelSupervisor.runtimeInstalled(at: rollback), "")
+    }
+
     private static func externalStorage(scratch: URL, script: URL, python: URL, model: LocalModelSupervisor.Model,
                                         check: (String, Bool, String) -> Void) async throws {
         let fm = FileManager.default

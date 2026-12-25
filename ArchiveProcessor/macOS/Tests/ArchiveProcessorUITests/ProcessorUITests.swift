@@ -1461,6 +1461,32 @@ final class ProcessorUITests: XCTestCase {
         XCTAssertTrue(element("ap.managedOCR.cancel.qwen3vl-8b").waitForExistence(timeout: 5))
     }
 
+    func testWizardModelProgressRemainsVisibleWhileWaitingForReading() {
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestManagedOCR",
+                         "-APUITestManagedDownloadDiskSpace", "-APUITestManagedDownloadReadingWait"])
+        let slider = showWizardDownloads()
+        slider.coordinate(withNormalizedOffset: CGVector(dx: 0.99, dy: 0.5)).click()
+        element("ap.advisor.next").click()
+        let finish = element("ap.features.save")
+        XCTAssertTrue(finish.waitForExistence(timeout: 5))
+        finish.click()
+
+        let waiting = "Qwen3-VL 8B · Waiting for the current reading run to finish…"
+        func showsWait(_ prefix: String) -> Bool {
+            let rows = app.descendants(matching: .any)
+                .matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix))
+            return rows.allElementsBoundByIndex.contains { renderedText(of: $0).contains(waiting) }
+        }
+        let processWait = waitUntil(15) { showsWait("ap.ocr.modelProgress") }
+        attachScreenshot("processor-local-model-wait-process-files")
+        XCTAssertTrue(processWait, "The waiting message should remain visible in Process Files.")
+
+        openSettings("Models")
+        let settingsWait = waitUntil(5) { showsWait("ap.models.progress") }
+        attachScreenshot("processor-local-model-wait-settings")
+        XCTAssertTrue(settingsWait, "The waiting message should remain visible in Settings.")
+    }
+
     func testWizardCanAddAndCancelAnOptInCompactReaderWithAppleVision() {
         verifyOptInReaderWithAppleVision(id: "compactOCR", model: "MiniCPM-OCR", shortID: "minicpm-ocr")
     }

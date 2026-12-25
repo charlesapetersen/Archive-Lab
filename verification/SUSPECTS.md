@@ -5131,9 +5131,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/LocalModelSupervisor.swift:102-105, 542-570, 642-660, 1046-1052, 1102-1146` (`runtimeInstalled`, `install(_:step:)`, `acquire(_:)`, `worker(for:wanted:)`). Incomplete S-426 fix in `63c9d3975`.
 - **Would confirm it:** a `LocalModelSupervisorContract` test whose `uv` stub creates `env/bin/python` and pauses inside `pip install` while an already-present external-store model calls `read`/`withEndpoint`, observing `worker(for:)` spawn and fail with `.start` before `uv` exits.
 - **Would clear it:** make `acquire(_:)` wait while `settingUpEnvironment` targets the active `python` environment, and gate `runtimeInstalled` on a completion sentinel (matching `compactRuntimeInstalled`).
-- **Status:** Open (queued as `W49.proc-s432-verify`, `(agent: !gemini)`).
+- **Status:** Verified & fixed · `W49.proc-s432-verify` (2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s432-verify · Codex gpt-6.2-sol — The scratch installer paused after creating Python. The old supervisor advertised readiness, launched the portable worker early, and returned `.start`. The fix serializes setup and reads that use the same Python environment. The final smoke suite also verified disk headroom for a partial runtime and compact removal with and without a usable fallback.
 
 
 ### S-433 · `LocalAIProgress` vanishes during CHURRO-3B wait/conversion and flips MiniCPM backwards to `"Preparing software · about 2.62 GB left"`
@@ -5143,9 +5144,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/LocalModelSupervisor.swift:494-502, 598-616` (`releaseInstallSlot`, `install(_:step:)`); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/LocalAIProgress.swift:29-31, 54-74` (`body`, `row(_:mb:fraction:suffix:)`); `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/LocalAIPlan.swift:105-110`. Introduced by `ea670fde0`.
 - **Would confirm it:** a unit/UI test inspecting `LocalAIProgress` state when CHURRO-3B is in `.waitingForReading`/`.preparing` (no row rendered while `installingModel == nil` and `inventory.busy == true`) and when MiniCPM enters `.waitingForReading` (`downloadFraction == nil` renders `"Preparing software · about 2.62 GB left"`).
 - **Would clear it:** surface active waiting/preparing models in `LocalAIProgress` with their real phase text and a spinner (no `"Preparing software"` + full-size remaining regression).
-- **Status:** Open (queued as `W49.proc-s432-verify`, `(agent: !gemini)`).
+- **Status:** Verified & fixed · `W49.proc-s432-verify` (2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s432-verify · Codex gpt-6.2-sol — The old progress view lost CHURRO-3B during the wait and conversion, and showed a full-size estimate for MiniCPM after its download. The headless contracts verified the correct phase and spinner in all three cases. Two focused Tart tests verified the download and waiting rows in Process Files and Settings.
 
 
 ### S-434 · Live Capture Rotate & re-run (`retryFailed(groupIds:rotation:)`) still passes no `preparedRotation` to `ocrTask` / `performOCRCall`
