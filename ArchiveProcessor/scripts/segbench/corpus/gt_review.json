@@ -109,6 +109,7 @@
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l160_en_doddington_1756.py": "d698b6e388bde7372a9500ed2d7f954b98cd30f3155609c3ca0dde5ff986deef",
     "l161_en_defoe_chimera_1720.py": "4860850a527bb524b85ddacc7d48d0bbf084a2e7a8d259ab9d90222e709cc05c",
+    "l163_es_valdes_1586.py": "72391b9d2224369818f5ae4724ee9109c89e7f3c0cfe44d820a324d8e94c6b1d",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
@@ -1204,6 +1205,15 @@
       "publisher_work": "https://github.com/TextCreationPartnership/K050274.000",
       "review_evidence": "Tier 1: ECCO-TCP Phase I (K050274.000, CC0 1.0 Universal) provides human-keyed diplomatic transcriptions preserving original 18th-century long-s (ſ) and printer spelling/typos (711 long-s chars across the 30-page draw). All 30 selected <body> <pb> pages have >=500 chars and zero <gap>/<note>/<unclear>/<figure>/<table>/<list>/<item>/<floatingText>/<expan>/<am>/<ex>/<add>/<del>/non-EOLhyphen <g> tags; 25 contain numeric financial figures. Extracted deterministically by l161_en_defoe_chimera_1720.py from the pinned XML (fa49706b3f0375fe557f8022069fbbf4204d0bff90d437ca9d7c723011e394b9) and Gale ECCO microfilm PDF (d4650878c1920edeb0f8ffe58a8b282c7c28550763c64f48f2a05c1ecd9b8a70). Visual inspection of title page and frames 3, 20, 31, and 72 confirmed authentic 1720 degraded microfilm speckle/breakup, 1-to-1 alignment, and fidelity to printer typos (e.g. prodigiouſlp, Pnblick on f003). No text authored, checked, or corrected by an LLM.",
       "sha256": "5fbebef512ce59162683724801ed4bcc920bd27aa86c1b3c94913927fcf4c628",
+      "url_field": "reference_url"
+    },
+    "L163": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Text Creation Partnership (EEBO-TCP Phase 2, CC0) / Bodleian Library microfilm & ProQuest EEBO via Stanford Libraries (images).",
+      "publisher_work": "https://github.com/TextCreationPartnership/A14252",
+      "review_evidence": "Tier 1: EEBO-TCP Phase 2 (A14252, CC0 1.0) is a keyed diplomatic transcription with Oxford/Michigan editorial proofreading of samples. All 20 selected body pages (frames 4-39) have zero <gap>, <note>, <expan>/<am>/<ex>, and no editorial bullets or brackets. Extracted deterministically by l163_es_valdes_1586.py from the pinned XML (SHA-256 e6cb95371e7a4aa659459e856d2f7d7762e78ff661c2a4107a83ec006780d9d4); 400-DPI 1-bit CCITT two-page microfilm spreads extracted losslessly via pdfimages -png from A14252_Valdes_Dialogo_1586.pdf, ProQuest banner cropped at KEEP_HEIGHT=0.945, and split at the gutter. Sample split pages (f004l, f039r) were viewed only to check legibility, gutter alignment, footer removal, and 1:1 pairing. No text authored, checked, or corrected by an LLM or against the scans.",
+      "sha256": "35a38f5ffb0d1b605b2ecc75c3847d64f5769eb0fd7dc1aab02658a8bac81a27",
       "url_field": "reference_url"
     },
     "L17": {

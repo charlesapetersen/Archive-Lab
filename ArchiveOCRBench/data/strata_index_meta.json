@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 403,
-    "tier1_strata": 305,
-    "clusters_total": 1397,
-    "pages_total": 10725,
+    "strata_total": 404,
+    "tier1_strata": 306,
+    "clusters_total": 1398,
+    "pages_total": 10745,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -105,7 +105,7 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 164,
-      "2_degraded_microfilm": 12,
+      "2_degraded_microfilm": 13,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 176,
       "5_pre_modern_paleography": 416,
@@ -116,13 +116,13 @@
     "by_eligibility_clusters": {
       "eligible": 888,
       "excluded": 305,
-      "pending": 204
+      "pending": 205
     },
     "by_convention_flags_status": {
-      "pending_audit": 1397
+      "pending_audit": 1398
     },
     "by_difficulty_rating": {
-      "pending": 1397
+      "pending": 1398
     }
   },
   "strata": {
@@ -1132,6 +1132,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L161:ecco-tcp-k050274-defoe-chimera-1720"
+      ]
+    },
+    "L163": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L163:eebo-tcp-a14252-valdes-1586"
       ]
     },
     "L17": {
@@ -13234,6 +13243,37 @@
       "lang_script_family": "eng_Latn",
       "fineweb2_pairs": [
         "eng_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L163:eebo-tcp-a14252-valdes-1586": {
+      "source_cluster_id": "L163:eebo-tcp-a14252-valdes-1586",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "L163",
+      "gt_tier": "Tier 1",
+      "page_count": 20,
+      "script_family": "Latn",
+      "lang_script_family": "spa_Latn",
+      "fineweb2_pairs": [
+        "spa_Latn"
       ],
       "fineweb2_below_100m": false
     },
