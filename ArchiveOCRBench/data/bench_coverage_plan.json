@@ -1265,32 +1265,17 @@
             "status_hint": "filled"
           },
           {
-            "slot_id": "el-hw-byz-documentary-charters",
-            "title": "10c–15c CE Byzantine & South Italian Greek documentary charters, monastic acts, or legal deeds",
+            "slot_id": "el-hw-wooden-mummy-labels",
+            "title": "1st–3rd c. CE Greek wooden mummy labels & funerary tablets (T.Berl.Möller / SB)",
             "modality": "handwriting",
-            "format_note": "Manuscript chancery/notarial Greek cursive charters, monastic acts, land-deeds, and legal registers (distinct from literary minuscule codices and Egyptian papyri).",
+            "format_note": "Distinct writing support (wood tags/tablets, incised or inked rough everyday funerary hands, often short bilingual Greek/Demotic layouts), separate from papyrus sheets, ceramic ostraca, stone inscriptions, and parchment codices.",
             "script": "Grek",
-            "period": "10c–15c CE",
+            "period": "100 BCE–400 CE",
             "strata": [],
-            "lead": "Actes de l'Athos / Patmos / South Italian Greek charters (Trinchera / Guillou / Cusa) / Zenodo / HTR-United / Gallica",
-            "notes": "Autonomous substitute for el-hw-majuscule-late-ant (2026-12-25). Distinct from existing strata: el-hw-byz-min (N3/N73 literary minuscule codices), el-hw-palaeologan-scholarly (N135 scholarly cursive), el-hw-papyri-hellenistic/byzantine (Egyptian papyri), el-hw-postbyz-16c-18c (16c-18c post-Byzantine cursive)",
-            "substituted_from": "el-hw-majuscule-late-ant",
-            "distinct_from": "el-hw-byz-min (N3/N73 literary minuscule codices), el-hw-palaeologan-scholarly (N135 scholarly cursive), el-hw-papyri-hellenistic/byzantine (Egyptian papyri), el-hw-postbyz-16c-18c (16c-18c post-Byzantine cursive)",
-            "handed_off": [
-              "el-patmos-byzantine-charters"
-            ],
-            "tries": [
-              {
-                "date": "2026-12-25",
-                "reason": "Try 1/3 (2026-12-25, search_web): no open-licensed >=10p 10c-15c Byzantine/South Italian Greek documentary charter dataset with paired images + full diplomatic transcriptions found across Zenodo (literary/homiletic codices only), GitHub/HTR-United/HF, Pandektis/SearchCulture, ByzAD, Monasterium, Nakala, ÖAW Patriarchal Register, Athos Digital Heritage, IA/MDZ (Trinchera/Cusa/Spata/Miklosich/Dölger), Commons, or el.wikisource.",
-                "reopen": "Direct check of pandektis.ekt.gr/monasterium.net APIs for downloadable full Greek transcriptions paired with charter images; public release of ByzAD/ÖAW Patriarchal Register/Archives de l'Athos XML; or a digitized Dölger (1931/1948) plate+transcription portfolio."
-              },
-              {
-                "date": "2026-12-25",
-                "reason": "Try 2/3 (2026-12-25, search_web + Pandektis OAI-PMH probe): Dölger 1948 text PDF is ABBYY OCR only (per acquire-3); live Pandektis OAI-PMH endpoint (pandektis.ekt.gr/pandektis-oai/request, set hdl_10442_9046, 5,009 records) exposes summaries + incipits in pandektis:dc, and sample Patmos Autokratorika.pdf (10442/124854, 10442/125116) downloaded via /pandektis/bitstream/ are bitmap-only Acrobat PDFWriter 4.05 files (no text layer/fonts, 1-bit stencil images) paired with 350x265px Photoshop web-thumbnail JPEGs (PAT_A_59_1.jpg). typika.fr (ByzAD) returned HTTP 500; SearchCulture aggregator URL returned 404. No open-licensed >=10p 10c-15c Byzantine/South Italian Greek charter corpus with human-encoded Unicode text + legible images found across Zenodo, GitHub, Nakala, HAL, ÖAW, or Italian regional archives (Cusa/Spata/Trinchera/Pergamene di Puglia).",
-                "reopen": "Browser download of Helios 1980 Patmos vols A/B (el-patmos-byzantine-charters clickthrough) or vol C (2016) if text layer is human-encoded Unicode; human-encoded Greek diplomatic edition aligned to Dölger 1948 plate PDF; or public TEI/PAGE-XML release from ÖAW Patriarchal Register, Archives de l'Athos, or South Italian Greek charter projects."
-              }
-            ]
+            "lead": "BerlPap (Ägyptisches Museum Berlin, T.Berl.Möller) / papyri.info (papyri/idp.data EpiDoc XML, CC BY)",
+            "notes": "Autonomous substitute for el-hw-byz-documentary-charters (2026-12-25). Distinct from existing strata: Distinct from el-hw-papyri-hellenistic (N57/N84/N93 papyri & ostraca), el-hw-papyri-byzantine (N96/N97/N99/N101/N105 papyri & ostraca), el-epig-stone (N137 stone inscriptions), el-hw-byz-min (N3/N73 codices), el-hw-palaeologan-scholarly (N135), el-hw-literary-papyri-bookhand, and el-hw-modern-19c-20c; documentary Greek non-codex baseline is strongly unsaturated (N57 0.213, N84 0.093, N93 0.087, N96 0.090, N97 0.083, N99 0.092, N101 0.123, N105 0.100).",
+            "substituted_from": "el-hw-byz-documentary-charters",
+            "distinct_from": "Distinct from el-hw-papyri-hellenistic (N57/N84/N93 papyri & ostraca), el-hw-papyri-byzantine (N96/N97/N99/N101/N105 papyri & ostraca), el-epig-stone (N137 stone inscriptions), el-hw-byz-min (N3/N73 codices), el-hw-palaeologan-scholarly (N135), el-hw-literary-papyri-bookhand, and el-hw-modern-19c-20c; documentary Greek non-codex baseline is strongly unsaturated (N57 0.213, N84 0.093, N93 0.087, N96 0.090, N97 0.083, N99 0.092, N101 0.123, N105 0.100)."
           },
           {
             "slot_id": "el-hw-palaeologan-scholarly",
@@ -14749,6 +14734,73 @@
       },
       "lead": "Venetian Archives / National Library of Greece / Zenodo",
       "format_note": "archival manuscript"
+    },
+    {
+      "id": "el-hw-byz-documentary-charters",
+      "language_id": "el",
+      "title": "10c–15c CE Byzantine & South Italian Greek documentary charters, monastic acts, or legal deeds",
+      "modality": "handwriting",
+      "script": "Grek",
+      "period": "10c–15c CE",
+      "date": "2026-12-25",
+      "reason": "Retired after 3/3 failed tries (2026-12-25) with no open-licensed >=10p 10c-15c Byzantine/South Italian Greek charter corpus pairing legible images with human-encoded Unicode transcriptions. Clickthrough lead el-patmos-byzantine-charters remains filed.",
+      "reopen": "Browser download of Helios 1980 Patmos vols A/B (el-patmos-byzantine-charters clickthrough) or vol C (2016) if text layer is human-encoded Unicode; human-encoded Greek diplomatic edition aligned to Dölger 1948 plate PDF; or public TEI/PAGE-XML release from ÖAW Patriarchal Register, Archives de l'Athos, or South Italian Greek charter projects.",
+      "tries": [
+        {
+          "date": "2026-12-25",
+          "reason": "Try 1/3 (2026-12-25, search_web): no open-licensed >=10p 10c-15c Byzantine/South Italian Greek documentary charter dataset with paired images + full diplomatic transcriptions found across Zenodo (literary/homiletic codices only), GitHub/HTR-United/HF, Pandektis/SearchCulture, ByzAD, Monasterium, Nakala, ÖAW Patriarchal Register, Athos Digital Heritage, IA/MDZ (Trinchera/Cusa/Spata/Miklosich/Dölger), Commons, or el.wikisource.",
+          "reopen": "Direct check of pandektis.ekt.gr/monasterium.net APIs for downloadable full Greek transcriptions paired with charter images; public release of ByzAD/ÖAW Patriarchal Register/Archives de l'Athos XML; or a digitized Dölger (1931/1948) plate+transcription portfolio."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 2/3 (2026-12-25, search_web + Pandektis OAI-PMH probe): Dölger 1948 text PDF is ABBYY OCR only (per acquire-3); live Pandektis OAI-PMH endpoint (pandektis.ekt.gr/pandektis-oai/request, set hdl_10442_9046, 5,009 records) exposes summaries + incipits in pandektis:dc, and sample Patmos Autokratorika.pdf (10442/124854, 10442/125116) downloaded via /pandektis/bitstream/ are bitmap-only Acrobat PDFWriter 4.05 files (no text layer/fonts, 1-bit stencil images) paired with 350x265px Photoshop web-thumbnail JPEGs (PAT_A_59_1.jpg). typika.fr (ByzAD) returned HTTP 500; SearchCulture aggregator URL returned 404. No open-licensed >=10p 10c-15c Byzantine/South Italian Greek charter corpus with human-encoded Unicode text + legible images found across Zenodo, GitHub, Nakala, HAL, ÖAW, or Italian regional archives (Cusa/Spata/Trinchera/Pergamene di Puglia).",
+          "reopen": "Browser download of Helios 1980 Patmos vols A/B (el-patmos-byzantine-charters clickthrough) or vol C (2016) if text layer is human-encoded Unicode; human-encoded Greek diplomatic edition aligned to Dölger 1948 plate PDF; or public TEI/PAGE-XML release from ÖAW Patriarchal Register, Archives de l'Athos, or South Italian Greek charter projects."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 3/3 (2026-12-25, search_web + source_harvest): checked source_harvest --gap (only NT/Braille/Stavronikita literary codices), SigiDoc/DigiByzSeal (seals/epigraphy), Bessarion (inscriptions), EPARCHOS (already N3, 1500-1530 literary codex), Archives de l'Athos (copyrighted monographs; HAL only holds XML-TEI metadata/reviews), Vazelon 1927 / Lembiotissa / Docheiariou / Kastamonitou / Serres (no open paired facsimile+human-encoded corpus), Anemi (modern/post-Byzantine books & catalogues), and Persée/BAdW (secondary articles & ABBYY scans). No open-licensed >=10p 10c-15c Byzantine/South Italian Greek charter corpus with human-encoded Unicode text + legible images found.",
+          "reopen": "Browser download of Helios 1980 Patmos vols A/B (el-patmos-byzantine-charters clickthrough) or vol C (2016) if text layer is human-encoded Unicode; human-encoded Greek diplomatic edition aligned to Dölger 1948 plate PDF; or public TEI/PAGE-XML release from ÖAW Patriarchal Register, Archives de l'Athos, or South Italian Greek charter projects."
+        }
+      ],
+      "replaced_by": "el-hw-wooden-mummy-labels",
+      "previous_slot": {
+        "slot_id": "el-hw-byz-documentary-charters",
+        "title": "10c–15c CE Byzantine & South Italian Greek documentary charters, monastic acts, or legal deeds",
+        "modality": "handwriting",
+        "format_note": "Manuscript chancery/notarial Greek cursive charters, monastic acts, land-deeds, and legal registers (distinct from literary minuscule codices and Egyptian papyri).",
+        "script": "Grek",
+        "period": "10c–15c CE",
+        "strata": [],
+        "lead": "Actes de l'Athos / Patmos / South Italian Greek charters (Trinchera / Guillou / Cusa) / Zenodo / HTR-United / Gallica",
+        "notes": "Autonomous substitute for el-hw-majuscule-late-ant (2026-12-25). Distinct from existing strata: el-hw-byz-min (N3/N73 literary minuscule codices), el-hw-palaeologan-scholarly (N135 scholarly cursive), el-hw-papyri-hellenistic/byzantine (Egyptian papyri), el-hw-postbyz-16c-18c (16c-18c post-Byzantine cursive)",
+        "substituted_from": "el-hw-majuscule-late-ant",
+        "distinct_from": "el-hw-byz-min (N3/N73 literary minuscule codices), el-hw-palaeologan-scholarly (N135 scholarly cursive), el-hw-papyri-hellenistic/byzantine (Egyptian papyri), el-hw-postbyz-16c-18c (16c-18c post-Byzantine cursive)",
+        "handed_off": [
+          "el-patmos-byzantine-charters"
+        ],
+        "tries": [
+          {
+            "date": "2026-12-25",
+            "reason": "Try 1/3 (2026-12-25, search_web): no open-licensed >=10p 10c-15c Byzantine/South Italian Greek documentary charter dataset with paired images + full diplomatic transcriptions found across Zenodo (literary/homiletic codices only), GitHub/HTR-United/HF, Pandektis/SearchCulture, ByzAD, Monasterium, Nakala, ÖAW Patriarchal Register, Athos Digital Heritage, IA/MDZ (Trinchera/Cusa/Spata/Miklosich/Dölger), Commons, or el.wikisource.",
+            "reopen": "Direct check of pandektis.ekt.gr/monasterium.net APIs for downloadable full Greek transcriptions paired with charter images; public release of ByzAD/ÖAW Patriarchal Register/Archives de l'Athos XML; or a digitized Dölger (1931/1948) plate+transcription portfolio."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 2/3 (2026-12-25, search_web + Pandektis OAI-PMH probe): Dölger 1948 text PDF is ABBYY OCR only (per acquire-3); live Pandektis OAI-PMH endpoint (pandektis.ekt.gr/pandektis-oai/request, set hdl_10442_9046, 5,009 records) exposes summaries + incipits in pandektis:dc, and sample Patmos Autokratorika.pdf (10442/124854, 10442/125116) downloaded via /pandektis/bitstream/ are bitmap-only Acrobat PDFWriter 4.05 files (no text layer/fonts, 1-bit stencil images) paired with 350x265px Photoshop web-thumbnail JPEGs (PAT_A_59_1.jpg). typika.fr (ByzAD) returned HTTP 500; SearchCulture aggregator URL returned 404. No open-licensed >=10p 10c-15c Byzantine/South Italian Greek charter corpus with human-encoded Unicode text + legible images found across Zenodo, GitHub, Nakala, HAL, ÖAW, or Italian regional archives (Cusa/Spata/Trinchera/Pergamene di Puglia).",
+            "reopen": "Browser download of Helios 1980 Patmos vols A/B (el-patmos-byzantine-charters clickthrough) or vol C (2016) if text layer is human-encoded Unicode; human-encoded Greek diplomatic edition aligned to Dölger 1948 plate PDF; or public TEI/PAGE-XML release from ÖAW Patriarchal Register, Archives de l'Athos, or South Italian Greek charter projects."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 3/3 (2026-12-25, search_web + source_harvest): checked source_harvest --gap (only NT/Braille/Stavronikita literary codices), SigiDoc/DigiByzSeal (seals/epigraphy), Bessarion (inscriptions), EPARCHOS (already N3, 1500-1530 literary codex), Archives de l'Athos (copyrighted monographs; HAL only holds XML-TEI metadata/reviews), Vazelon 1927 / Lembiotissa / Docheiariou / Kastamonitou / Serres (no open paired facsimile+human-encoded corpus), Anemi (modern/post-Byzantine books & catalogues), and Persée/BAdW (secondary articles & ABBYY scans). No open-licensed >=10p 10c-15c Byzantine/South Italian Greek charter corpus with human-encoded Unicode text + legible images found.",
+            "reopen": "Browser download of Helios 1980 Patmos vols A/B (el-patmos-byzantine-charters clickthrough) or vol C (2016) if text layer is human-encoded Unicode; human-encoded Greek diplomatic edition aligned to Dölger 1948 plate PDF; or public TEI/PAGE-XML release from ÖAW Patriarchal Register, Archives de l'Athos, or South Italian Greek charter projects."
+          }
+        ]
+      },
+      "lead": "Actes de l'Athos / Patmos / South Italian Greek charters (Trinchera / Guillou / Cusa) / Zenodo / HTR-United / Gallica",
+      "handed_off": [
+        "el-patmos-byzantine-charters"
+      ],
+      "format_note": "Manuscript chancery/notarial Greek cursive charters, monastic acts, land-deeds, and legal registers (distinct from literary minuscule codices and Egyptian papyri)."
     }
   ]
 }
