@@ -1646,46 +1646,17 @@
             ]
           },
           {
-            "slot_id": "ru-hw-old-believer-pomorskii",
-            "title": "18c–19c Old Believer Pomorskii/Vyg poluustav & polemical manuscript miscellany",
+            "slot_id": "ru-hw-19c-literary-drafts",
+            "title": "19c–early 20c Russian literary autograph drafts, corrected manuscripts & marginalia",
             "modality": "handwriting",
-            "format_note": "Handwritten Old Believer semi-uncial (poluustav) polemical/historical/miscellany folios (non-scriptural); excludes musical kryuki-only leaves",
-            "script": "Cyrs",
-            "period": "1700–1900",
+            "format_note": "Authorial rough drafts and revised manuscript pages with crossed-out lines, interlinear insertions, marginal edits/sketches, and pre-reform cursive/mixed orthography (distinct from clean fair-copy correspondence N317 and scientific notebooks)",
+            "script": "Cyrl",
+            "period": "1820–1930",
             "strata": [],
-            "lead": "RSL/NLR digital Old Believer collections / Wikimedia Commons / Internet Archive Pomorian poluustav manuscripts with scholarly editions",
-            "notes": "Autonomous substitute for ru-hw-20c-soviet-cursive (2026-12-25). Distinct from existing strata: N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), ru-hw-19c-cursive (19c civil cursive letters), ru-hw-19c-imperial-admin (19c–early 20c Imperial civil admin/chancery/parish), and retired ru-hw-poluustav-14c-16c (14c–16c Muscovite chronicle/legal bookhand)",
-            "substituted_from": "ru-hw-20c-soviet-cursive",
-            "distinct_from": "N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), ru-hw-19c-cursive (19c civil cursive letters), ru-hw-19c-imperial-admin (19c–early 20c Imperial civil admin/chancery/parish), and retired ru-hw-poluustav-14c-16c (14c–16c Muscovite chronicle/legal bookhand)",
-            "tries": [
-              {
-                "date": "2026-12-25",
-                "reason": "Try 1/3 empty: screened source_harvest, Zenodo, HF (gated medieval-data/church-slavonic-region & wjbmattingly/old-church-slavonic-zips), GitHub/HTR-United (0 Cyrillic/Slavonic), Commons, ru.wikisource ns=106, IA (oldbelieversongb00unse image-only; pomorskieotvety24 et al. printed), lib-fond.ru (RSL F.272/409, F.272/408, F.310/503 image-only), BL EAP1017 (HTTP 202 WAF), Gallica (403), Nakala (503), and elar.urfu.ru. No open >=10p 18c-19c Old Believer poluustav MS with witness-specific page-aligned human Unicode transcription.",
-                "reopen": "Manual HF access approval for medieval-data/church-slavonic-region or wjbmattingly/old-church-slavonic-zips; or a witness-specific diplomatic transcription for RSL F.272 No.409/F.310 No.503 (Pomorskie otvety) or F.272 No.408 (Vinograd rossiiskii) to pair with lib-fond.ru scans."
-              },
-              {
-                "date": "2026-12-25",
-                "reason": "Try 2/3 empty: screened HF API (wjbmattingly/wjbmattingly-old-church-slavonic-mixed local cache checked: 11c Katechesen/Suprasliensis, 16c Uspenskii [N323], and 3 11c/12c OCS folios — 0 18c-19c Old Believer; nevmenandr/russian-old-orthography-ocr printed; kgeorgii/wikisource-slavic-ocr printed; Kansallisarkisto/cyrillic-htr-model 401), Zenodo API (7755483 model weights only, 0 PAGE/XML MS datasets), GitHub API (achimrabus repos + keyword searches: 0 open Old Believer GT), Archive.org (oldbelieversongb00unse image-only; 1867 polemical print), Commons (single museum spread photos), Digital Walters (W.916 Semen Denisov Istoriya ca. 1800, 136 fols & W.917 Apocalypse ca. 1800: TEI metadata only, _tei.xml 404), manuscripts.ru (10c-14c MSS only), prlib.ru (image-only Pomorian/Karelian Old Believer miscellanies), ru.wikisource ns=106 (0 relevant hits), and source_harvest.py. No open >=10p 18c-19c Old Believer poluustav MS with witness-specific diplomatic Unicode transcription.",
-                "reopen": "Manual HF access approval for medieval-data/church-slavonic-region or wjbmattingly/old-church-slavonic-zips; witness-specific diplomatic transcription for Digital Walters W.916 (Semen Denisov, ca. 1800, 136 fols) or W.917 (Apocalypse, ca. 1800), or RSL F.272 No.409/408 / F.310 No.503; or open publication of QuantiSlav/Transkribus 18c-19c Old Believer PAGE-XML."
-              }
-            ],
-            "live_tries": [
-              {
-                "date": "2026-12-25",
-                "reason": "Live Try 1 (Stanford SearchWorks): Searched 'staroobriadcheskie rukopisi' and 'Old Believers manuscripts' (116 hits); found Staroobriadcheskaia rukopisnaia kniga v sobranii M.A. Maksimova (14447672, 2019, 174 pp. chiefly color facsimiles) and Rukopisi Verkhokam'ia XV-XX vv. (3302762, 1994, 459 pp.).",
-                "reopen": "Check EZproxy Brill/MUSE/De Gruyter for online Old Believer facsimile editions."
-              },
-              {
-                "date": "2026-12-25",
-                "reason": "Live Try 2 (Stanford EZproxy Brill/MUSE/De Gruyter + HF): Checked Brill Scrinium (16/1 Old Believer polemics, text-only), Project MUSE, De Gruyter Brill (Gorgias Old Believer essays), and Hugging Face (0 old-believer datasets). No online facsimile+transcription PDF found.",
-                "reopen": "File Stanford print lead for Maksimov (14447672) / Verkhokam'e (3302762)."
-              },
-              {
-                "date": "2026-12-25",
-                "reason": "Live Try 3 (Stanford SearchWorks verification): Verified physical details of Staroobriadcheskaia rukopisnaia kniga v sobranii M.A. Maksimova (14447672, 2019, 174 pp. chiefly color illustrations, facsimiles) and filed lead ru-maksimov-old-believer-mss-2019.",
-                "reopen": "Request Stanford digital scan of Maksimov (14447672) or pair RSL Pomorian scans with diplomatic edition."
-              }
-            ]
+            "lead": "IRLI/Pushkinsky Dom, feb-web.ru / pushkin-digital.ru, fedordostoevsky.ru, tolstoy.ru, Commons/IA scholarly facsimile editions, and Zenodo/HF manuscript draft datasets",
+            "notes": "Autonomous substitute for ru-hw-old-believer-pomorskii (2026-12-25). Distinct from existing strata: N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), N317 (19c–early 20c clean civil cursive letters), ru-hw-19c-20c-scientific-notes (scientific/engineering/expedition field notebooks), and retired ru-hw-poluustav-14c-16c / ru-hw-20c-soviet-cursive / ru-hw-19c-imperial-admin / ru-hw-old-believer-pomorskii",
+            "substituted_from": "ru-hw-old-believer-pomorskii",
+            "distinct_from": "N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), N317 (19c–early 20c clean civil cursive letters), ru-hw-19c-20c-scientific-notes (scientific/engineering/expedition field notebooks), and retired ru-hw-poluustav-14c-16c / ru-hw-20c-soviet-cursive / ru-hw-19c-imperial-admin / ru-hw-old-believer-pomorskii"
           }
         ],
         "headroom_note": "Pre-reform print & 1870 periodical saturated (E7 0.971, N80 0.962); skoropis/cursive retains headroom."
@@ -15365,6 +15336,84 @@
         }
       ],
       "replaced_by": "ar-hw-andalusi-iberian"
+    },
+    {
+      "id": "ru-hw-old-believer-pomorskii",
+      "language_id": "ru",
+      "title": "18c–19c Old Believer Pomorskii/Vyg poluustav & polemical manuscript miscellany",
+      "modality": "handwriting",
+      "script": "Cyrs",
+      "period": "1700–1900",
+      "date": "2026-12-25",
+      "reason": "Retired at 3/3 tries: no open >=10p 18c-19c Old Believer poluustav MS with witness-specific diplomatic Unicode transcription across all major archives, HF, Zenodo, GitHub, and Stanford online resources.",
+      "reopen": "Manual HF access approval for medieval-data/church-slavonic-region or wjbmattingly/old-church-slavonic-zips; witness-specific diplomatic transcription for Digital Walters W.916/W.917, BL EAP1017/EAP556, or RSL F.272 No.409/408 / F.310 No.503; or open publication of QuantiSlav/Transkribus 18c-19c Old Believer PAGE-XML.",
+      "tries": [
+        {
+          "date": "2026-12-25",
+          "reason": "Try 1/3 empty: screened source_harvest, Zenodo, HF (gated medieval-data/church-slavonic-region & wjbmattingly/old-church-slavonic-zips), GitHub/HTR-United (0 Cyrillic/Slavonic), Commons, ru.wikisource ns=106, IA (oldbelieversongb00unse image-only; pomorskieotvety24 et al. printed), lib-fond.ru (RSL F.272/409, F.272/408, F.310/503 image-only), BL EAP1017 (HTTP 202 WAF), Gallica (403), Nakala (503), and elar.urfu.ru. No open >=10p 18c-19c Old Believer poluustav MS with witness-specific page-aligned human Unicode transcription.",
+          "reopen": "Manual HF access approval for medieval-data/church-slavonic-region or wjbmattingly/old-church-slavonic-zips; or a witness-specific diplomatic transcription for RSL F.272 No.409/F.310 No.503 (Pomorskie otvety) or F.272 No.408 (Vinograd rossiiskii) to pair with lib-fond.ru scans."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 2/3 empty: screened HF API (wjbmattingly/wjbmattingly-old-church-slavonic-mixed local cache checked: 11c Katechesen/Suprasliensis, 16c Uspenskii [N323], and 3 11c/12c OCS folios — 0 18c-19c Old Believer; nevmenandr/russian-old-orthography-ocr printed; kgeorgii/wikisource-slavic-ocr printed; Kansallisarkisto/cyrillic-htr-model 401), Zenodo API (7755483 model weights only, 0 PAGE/XML MS datasets), GitHub API (achimrabus repos + keyword searches: 0 open Old Believer GT), Archive.org (oldbelieversongb00unse image-only; 1867 polemical print), Commons (single museum spread photos), Digital Walters (W.916 Semen Denisov Istoriya ca. 1800, 136 fols & W.917 Apocalypse ca. 1800: TEI metadata only, _tei.xml 404), manuscripts.ru (10c-14c MSS only), prlib.ru (image-only Pomorian/Karelian Old Believer miscellanies), ru.wikisource ns=106 (0 relevant hits), and source_harvest.py. No open >=10p 18c-19c Old Believer poluustav MS with witness-specific diplomatic Unicode transcription.",
+          "reopen": "Manual HF access approval for medieval-data/church-slavonic-region or wjbmattingly/old-church-slavonic-zips; witness-specific diplomatic transcription for Digital Walters W.916 (Semen Denisov, ca. 1800, 136 fols) or W.917 (Apocalypse, ca. 1800), or RSL F.272 No.409/408 / F.310 No.503; or open publication of QuantiSlav/Transkribus 18c-19c Old Believer PAGE-XML."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 3/3 empty: screened web & APIs for Transkribus/READ-COOP public models, QuantiSlav/Polomac Macarius (johnlockejrr/ocs-mix-indra-ocr card confirms 10c-17c MSS only: Suprasliensis, Cyril of Jerusalem, Methodius Symposion, VMC — 0 18c-19c Old Believer), Zenodo API (old believer/staroobryad/pomorsk/poluustav/Macarius/Polomac/MultiHTR/Cyrillic HTR — only 7755483 model weights), HF API (old-believer/staroobryad/poluustav/ocs-mix/church-slavonic/Prozhito/achimrabus/johnlockejrr — 0 open 18c-19c Old Believer GT), pushkinskijdom.ru (descriptions/illustrations only), US university digital collections (no paired facsimile+diplomatic Unicode), and BL EAP1017/EAP556 (image-only scans, no transcriptions). No open >=10p 18c-19c Old Believer poluustav MS with witness-specific page-aligned human Unicode transcription.",
+          "reopen": "Manual HF access approval for medieval-data/church-slavonic-region or wjbmattingly/old-church-slavonic-zips; witness-specific diplomatic transcription for Digital Walters W.916/W.917, BL EAP1017/EAP556, or RSL F.272 No.409/408 / F.310 No.503; or open publication of QuantiSlav/Transkribus 18c-19c Old Believer PAGE-XML."
+        }
+      ],
+      "replaced_by": "ru-hw-19c-literary-drafts",
+      "previous_slot": {
+        "slot_id": "ru-hw-old-believer-pomorskii",
+        "title": "18c–19c Old Believer Pomorskii/Vyg poluustav & polemical manuscript miscellany",
+        "modality": "handwriting",
+        "format_note": "Handwritten Old Believer semi-uncial (poluustav) polemical/historical/miscellany folios (non-scriptural); excludes musical kryuki-only leaves",
+        "script": "Cyrs",
+        "period": "1700–1900",
+        "strata": [],
+        "lead": "RSL/NLR digital Old Believer collections / Wikimedia Commons / Internet Archive Pomorian poluustav manuscripts with scholarly editions",
+        "notes": "Autonomous substitute for ru-hw-20c-soviet-cursive (2026-12-25). Distinct from existing strata: N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), ru-hw-19c-cursive (19c civil cursive letters), ru-hw-19c-imperial-admin (19c–early 20c Imperial civil admin/chancery/parish), and retired ru-hw-poluustav-14c-16c (14c–16c Muscovite chronicle/legal bookhand)",
+        "substituted_from": "ru-hw-20c-soviet-cursive",
+        "distinct_from": "N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), ru-hw-19c-cursive (19c civil cursive letters), ru-hw-19c-imperial-admin (19c–early 20c Imperial civil admin/chancery/parish), and retired ru-hw-poluustav-14c-16c (14c–16c Muscovite chronicle/legal bookhand)",
+        "tries": [
+          {
+            "date": "2026-12-25",
+            "reason": "Try 1/3 empty: screened source_harvest, Zenodo, HF (gated medieval-data/church-slavonic-region & wjbmattingly/old-church-slavonic-zips), GitHub/HTR-United (0 Cyrillic/Slavonic), Commons, ru.wikisource ns=106, IA (oldbelieversongb00unse image-only; pomorskieotvety24 et al. printed), lib-fond.ru (RSL F.272/409, F.272/408, F.310/503 image-only), BL EAP1017 (HTTP 202 WAF), Gallica (403), Nakala (503), and elar.urfu.ru. No open >=10p 18c-19c Old Believer poluustav MS with witness-specific page-aligned human Unicode transcription.",
+            "reopen": "Manual HF access approval for medieval-data/church-slavonic-region or wjbmattingly/old-church-slavonic-zips; or a witness-specific diplomatic transcription for RSL F.272 No.409/F.310 No.503 (Pomorskie otvety) or F.272 No.408 (Vinograd rossiiskii) to pair with lib-fond.ru scans."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 2/3 empty: screened HF API (wjbmattingly/wjbmattingly-old-church-slavonic-mixed local cache checked: 11c Katechesen/Suprasliensis, 16c Uspenskii [N323], and 3 11c/12c OCS folios — 0 18c-19c Old Believer; nevmenandr/russian-old-orthography-ocr printed; kgeorgii/wikisource-slavic-ocr printed; Kansallisarkisto/cyrillic-htr-model 401), Zenodo API (7755483 model weights only, 0 PAGE/XML MS datasets), GitHub API (achimrabus repos + keyword searches: 0 open Old Believer GT), Archive.org (oldbelieversongb00unse image-only; 1867 polemical print), Commons (single museum spread photos), Digital Walters (W.916 Semen Denisov Istoriya ca. 1800, 136 fols & W.917 Apocalypse ca. 1800: TEI metadata only, _tei.xml 404), manuscripts.ru (10c-14c MSS only), prlib.ru (image-only Pomorian/Karelian Old Believer miscellanies), ru.wikisource ns=106 (0 relevant hits), and source_harvest.py. No open >=10p 18c-19c Old Believer poluustav MS with witness-specific diplomatic Unicode transcription.",
+            "reopen": "Manual HF access approval for medieval-data/church-slavonic-region or wjbmattingly/old-church-slavonic-zips; witness-specific diplomatic transcription for Digital Walters W.916 (Semen Denisov, ca. 1800, 136 fols) or W.917 (Apocalypse, ca. 1800), or RSL F.272 No.409/408 / F.310 No.503; or open publication of QuantiSlav/Transkribus 18c-19c Old Believer PAGE-XML."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 3/3 empty: screened web & APIs for Transkribus/READ-COOP public models, QuantiSlav/Polomac Macarius (johnlockejrr/ocs-mix-indra-ocr card confirms 10c-17c MSS only: Suprasliensis, Cyril of Jerusalem, Methodius Symposion, VMC — 0 18c-19c Old Believer), Zenodo API (old believer/staroobryad/pomorsk/poluustav/Macarius/Polomac/MultiHTR/Cyrillic HTR — only 7755483 model weights), HF API (old-believer/staroobryad/poluustav/ocs-mix/church-slavonic/Prozhito/achimrabus/johnlockejrr — 0 open 18c-19c Old Believer GT), pushkinskijdom.ru (descriptions/illustrations only), US university digital collections (no paired facsimile+diplomatic Unicode), and BL EAP1017/EAP556 (image-only scans, no transcriptions). No open >=10p 18c-19c Old Believer poluustav MS with witness-specific page-aligned human Unicode transcription.",
+            "reopen": "Manual HF access approval for medieval-data/church-slavonic-region or wjbmattingly/old-church-slavonic-zips; witness-specific diplomatic transcription for Digital Walters W.916/W.917, BL EAP1017/EAP556, or RSL F.272 No.409/408 / F.310 No.503; or open publication of QuantiSlav/Transkribus 18c-19c Old Believer PAGE-XML."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 1 (Stanford SearchWorks): Searched 'staroobriadcheskie rukopisi' and 'Old Believers manuscripts' (116 hits); found Staroobriadcheskaia rukopisnaia kniga v sobranii M.A. Maksimova (14447672, 2019, 174 pp. chiefly color facsimiles) and Rukopisi Verkhokam'ia XV-XX vv. (3302762, 1994, 459 pp.).",
+            "reopen": "Check EZproxy Brill/MUSE/De Gruyter for online Old Believer facsimile editions."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Stanford EZproxy Brill/MUSE/De Gruyter + HF): Checked Brill Scrinium (16/1 Old Believer polemics, text-only), Project MUSE, De Gruyter Brill (Gorgias Old Believer essays), and Hugging Face (0 old-believer datasets). No online facsimile+transcription PDF found.",
+            "reopen": "File Stanford print lead for Maksimov (14447672) / Verkhokam'e (3302762)."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Stanford SearchWorks verification): Verified physical details of Staroobriadcheskaia rukopisnaia kniga v sobranii M.A. Maksimova (14447672, 2019, 174 pp. chiefly color illustrations, facsimiles) and filed lead ru-maksimov-old-believer-mss-2019.",
+            "reopen": "Request Stanford digital scan of Maksimov (14447672) or pair RSL Pomorian scans with diplomatic edition."
+          }
+        ]
+      },
+      "lead": "RSL/NLR digital Old Believer collections / Wikimedia Commons / Internet Archive Pomorian poluustav manuscripts with scholarly editions",
+      "format_note": "Handwritten Old Believer semi-uncial (poluustav) polemical/historical/miscellany folios (non-scriptural); excludes musical kryuki-only leaves"
     }
   ],
   "tier4": {
