@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 471,
+    "strata_total": 472,
     "tier1_strata": 336,
-    "clusters_total": 1533,
-    "pages_total": 11696,
+    "clusters_total": 1534,
+    "pages_total": 11706,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -35,6 +35,7 @@
       "Balochi|Arab",
       "Bikol|Latn",
       "Bodo|Deva",
+      "Brahui|Latn",
       "Buginese|Bugi",
       "Central Alaskan Yup'ik|Latn",
       "Chinese (Classical)|Hant",
@@ -158,19 +159,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 400,
+      "excluded_atlas_only": 401,
       "unmapped_pending_audit": 212
     },
     "by_eligibility_clusters": {
       "eligible": 904,
-      "excluded": 400,
+      "excluded": 401,
       "pending": 229
     },
     "by_convention_flags_status": {
-      "pending_audit": 1533
+      "pending_audit": 1534
     },
     "by_difficulty_rating": {
-      "pending": 1533
+      "pending": 1534
     }
   },
   "strata": {
@@ -1434,6 +1435,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L188:gutenberg-69603-waray-romualdez-1908"
+      ]
+    },
+    "L189": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L189:brahui-bellew-1874"
       ]
     },
     "L19": {
@@ -14917,6 +14927,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Waray-Waray (Bisayan)|Latn"
+      ]
+    },
+    "L189:brahui-bellew-1874": {
+      "source_cluster_id": "L189:brahui-bellew-1874",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L189",
+      "gt_tier": "Tier 2",
+      "page_count": 10,
+      "script_family": "Latn",
+      "lang_script_family": "brahui_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Brahui|Latn"
       ]
     },
     "L19:livingstone-bambarre-diary": {

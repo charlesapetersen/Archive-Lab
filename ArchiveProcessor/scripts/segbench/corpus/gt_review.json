@@ -138,6 +138,7 @@
     "l186_abipon_dobrizhoffer_1822.py": "96fdeb9d58446263b5b6e825e83b3bbc0916669f6e5a0cf3b4bfb5e6cc1ec626",
     "l187_lau_ivens_1921.py": "03c301bcc205c8d4d1d76acd798fff23cba232b8e74f0ef1f8b1ad6f08545032",
     "l188_waray_romualdez_1908.py": "9bc1f2454836af1e835c2e848ddfdeff9caed7ae5f1191768cf28dd6163301b1",
+    "l189_brahui_bellew_1874.py": "3194783931c040a87b8c53b158495b3596e37b66c7e9213ce69dee358cbd533d",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
     "l21_hassall_letterbook.py": "7d8ea82ed9d2f5ae5650f09b881a359f0d0e3c7549afaa82b6cfa92b905f745a",
@@ -1515,6 +1516,14 @@
       "publisher": "\"Pag Pahayag\" Co. (Tacloban, 1908; Internet Archive bisayangrammarno00romurich) & Project Gutenberg #69603",
       "review_evidence": "11 clean printed Waray-Waray (Samar-Leyte Bisayan) rhetoric, poetics, epistolary prose, and two-column moral/philosophic/love/sundry songs pages (printed pp. 117-127; PDF pp. 135-145; 15,137 chars, 442 lines) from Norberto Romuáldez y López, A Bisayan Grammar and Notes on Bisayan Rhetoric and Poetics and Filipino Dialectology (Tacloban: \"Pag Pahayag\" Co., 1908). First Waray-Waray (ISO 639-3 war, Glottolog wara1300) stratum in ArchiveOCRBench. Rendered at 150 DPI from public-domain PDF bisayangrammarno00romurich.pdf; ground truth extracted deterministically by l188_waray_romualdez_1908.py (stage1 == stage2, source-pairs.jsonl SHA-256 42535ba7b5ad93c11bcf24de26ad620e6d5db4a29ce48ae76546e9a34528c26e) with span.corr restored to original 1908 printed readings, p. 127 footnote extracted from pb128, and seven visually verified PG typo fixes on p. 124 (sy11ab1es/nime/babayuán/pag-ilsipon/botan/riyán/katokao). Visually inspected all 11 rendered pages. PG encodes the printer's overbar/macron on g/n (velar nasal ng) as combining tilde (U+0303).",
       "sha256": "4d1274bec0ec809f39794f579279502dd886a957bd3376165ec276b405d613ea",
+      "url_field": "reference_url"
+    },
+    "L189": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "Trübner & Co. (London, 1874; Google Books / Internet Archive fromindustotigr00bellgoog) & Project Gutenberg #74127",
+      "review_evidence": "10 consecutive crisp, footnote-free grammar and paradigm pages (printed pp. 473-482; PDF pp. 484-493; 20,024 chars, 673 lines) from Henry Walter Bellew, From the Indus to the Tigris (London: Trübner & Co., 1874, Appendix A: Synoptical Grammar and Vocabulary of the Brahoe Language). First Brahui (ISO 639-3 brh, Dravidian, Balochistan / South Asia) stratum in ArchiveOCRBench. All 10 rendered 200-DPI grayscale pages (1253x1914) visually inspected: crisp 1874 letterpress, wide even margins, zero footnotes, zero watermarks. Ground truth extracted deterministically from Project Gutenberg #74127 (released 2024-07-25) by l189_brahui_bellew_1874.py with visually verified diplomatic fixes (p. 473 declension acute accents: kasarák, kasaryán, urátyán, húlí, húlík, húlityán, húlíkyán; p. 474 'kóchak' -> 'kochak'; p. 478 'num morore' -> 'num marore' and 'ní bank-bar' -> 'ní barak-bar'; p. 480 'wilt have gone.' -> 'will have gone.'). Preserves genuine 1874 printer's typos confirmed on zoomed crops (p. 479 'num barure', 'o hinásas ... had gone.'; p. 481 'num halkere'; p. 482 'o kaloe', 'num khalk mabo be thou beaten.'). Excludes running headers, page numbers, and printer signatures ('2 H', '2 I').",
+      "sha256": "2bd3cd9cddfac9d05aa2e2e3e127768cd23c9103a1234d8b758d2813d1cd480d",
       "url_field": "reference_url"
     },
     "L19": {
