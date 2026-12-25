@@ -43971,6 +43971,14 @@
     "pages": 11
    },
    {
+    "stratum": "L178",
+    "language": "Mapudungun and Spanish",
+    "script": "Latn",
+    "era": "1684",
+    "kind": "late 17th-century printed colonial grammar treatise (Mapudungun and Spanish)",
+    "pages": 15
+   },
+   {
     "stratum": "L19",
     "language": "English",
     "script": "Latn",
@@ -47913,6 +47921,22 @@
     "era": "1904 reprint of 1791 vocabulary (early 20th-century letterpress)",
     "kind": "Early 20th-century printed book (two-column Ojibwe vocabulary, letterpress)",
     "pages": 16
+   },
+   {
+    "stratum": "N293",
+    "language": "Yao",
+    "script": "Latn",
+    "era": "1888 (late 19th-century East African missionary print)",
+    "kind": "Late 19th-century printed book (two-column Yao dictionary, letterpress with show-through)",
+    "pages": 12
+   },
+   {
+    "stratum": "N294",
+    "language": "Mandan",
+    "script": "Latn",
+    "era": "1906 reprint of 1833\u20131834 vocabulary (early 20th-century letterpress)",
+    "kind": "Early 20th-century printed book (two-column Mandan vocabulary, letterpress)",
+    "pages": 14
    },
    {
     "stratum": "N30",
@@ -88032,6 +88056,34 @@
     ]
    },
    {
+    "stratum": "N271",
+    "reader": "IndicOCR-0.9B (Colab T4)",
+    "setting": "vLLM, max_new_tokens 8192, max_model_len 16384, plain",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.7035566584140547,
+    "word_f1": 0.45280778388677145,
+    "chars_read": 9044,
+    "truth_chars": 3814,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6173764833923717,
+     0.7794426021639302
+    ],
+    "word_f1_ci95": [
+     0.36009441516151863,
+     0.5387640215129168
+    ],
+    "median_nes": 0.7777777777777778,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.7275520456115221,
+    "non_cap_word_f1": 0.4684218454001084,
+    "wall_seconds": 64.76,
+    "report": "bench-corpus/ext-mc157-indic-ocr-09b-r200-20261224.md"
+   },
+   {
     "stratum": "N272",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -88152,6 +88204,34 @@
    },
    {
     "stratum": "N274",
+    "reader": "IndicOCR-0.9B (Colab T4)",
+    "setting": "vLLM, max_new_tokens 8192, max_model_len 16384, plain",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.8764550081303224,
+    "word_f1": 0.6716983085284763,
+    "chars_read": 8132,
+    "truth_chars": 8153,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8360809165572936,
+     0.9109017513420443
+    ],
+    "word_f1_ci95": [
+     0.5920668148426423,
+     0.744028100866028
+    ],
+    "median_nes": 0.9176470588235294,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8764550081303224,
+    "non_cap_word_f1": 0.6716983085284763,
+    "wall_seconds": 171.17,
+    "report": "bench-corpus/ext-mc157-indic-ocr-09b-r200-20261224.md"
+   },
+   {
+    "stratum": "N274",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
     "pages": 30,
@@ -88198,6 +88278,34 @@
      0.5939871557688671,
      0.8091637813942579
     ]
+   },
+   {
+    "stratum": "N275",
+    "reader": "IndicOCR-0.9B (Colab T4)",
+    "setting": "vLLM, max_new_tokens 8192, max_model_len 16384, plain",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.9100181191307569,
+    "word_f1": 0.8109784378836283,
+    "chars_read": 15573,
+    "truth_chars": 7834,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8342520512700413,
+     0.9560269754765298
+    ],
+    "word_f1_ci95": [
+     0.7314460127660463,
+     0.8706890992319238
+    ],
+    "median_nes": 0.953125,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.9411936110402678,
+    "non_cap_word_f1": 0.8389432116037534,
+    "wall_seconds": 71.52,
+    "report": "bench-corpus/ext-mc157-indic-ocr-09b-r200-20261224.md"
    },
    {
     "stratum": "N275",
@@ -88250,6 +88358,34 @@
    },
    {
     "stratum": "N276",
+    "reader": "IndicOCR-0.9B (Colab T4)",
+    "setting": "vLLM, max_new_tokens 8192, max_model_len 16384, plain",
+    "pages": 19,
+    "with_text": 19,
+    "nes": 0.8636093222428732,
+    "word_f1": 0.6639423933849047,
+    "chars_read": 27164,
+    "truth_chars": 26660,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8458542914033098,
+     0.8780818171441578
+    ],
+    "word_f1_ci95": [
+     0.6252608174926141,
+     0.6964375479210408
+    ],
+    "median_nes": 0.8730703259005146,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8636093222428732,
+    "non_cap_word_f1": 0.6639423933849047,
+    "wall_seconds": 33.25,
+    "report": "bench-corpus/ext-mc157-indic-ocr-09b-r200-20261224.md"
+   },
+   {
+    "stratum": "N276",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
     "pages": 19,
@@ -88296,6 +88432,34 @@
      0.0,
      0.0
     ]
+   },
+   {
+    "stratum": "N277",
+    "reader": "IndicOCR-0.9B (Colab T4)",
+    "setting": "vLLM, max_new_tokens 8192, max_model_len 16384, plain",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.1658253987151346,
+    "word_f1": 0.04724962222705515,
+    "chars_read": 26945,
+    "truth_chars": 6734,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.052646499429895334,
+     0.29625836878169004
+    ],
+    "word_f1_ci95": [
+     0.004697592483852026,
+     0.09534346058898996
+    ],
+    "median_nes": 0.023708421797593804,
+    "cap_pages": 9,
+    "error_pages": 0,
+    "non_cap_nes": 0.5034429101128155,
+    "non_cap_word_f1": 0.15356127223792923,
+    "wall_seconds": 100.8,
+    "report": "bench-corpus/ext-mc157-indic-ocr-09b-r200-20261224.md"
    },
    {
     "stratum": "N277",
@@ -88394,6 +88558,34 @@
      0.0,
      0.0
     ]
+   },
+   {
+    "stratum": "N279",
+    "reader": "IndicOCR-0.9B (Colab T4)",
+    "setting": "vLLM, max_new_tokens 8192, max_model_len 16384, plain",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.92181061313523,
+    "word_f1": 0.7597081737641923,
+    "chars_read": 9361,
+    "truth_chars": 9511,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9022536284401664,
+     0.9392887860284603
+    ],
+    "word_f1_ci95": [
+     0.7045855756915248,
+     0.8062646215767046
+    ],
+    "median_nes": 0.9358178053830227,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.92181061313523,
+    "non_cap_word_f1": 0.7597081737641923,
+    "wall_seconds": 15.95,
+    "report": "bench-corpus/ext-mc157-indic-ocr-09b-r200-20261224.md"
    },
    {
     "stratum": "N279",
@@ -200439,7 +200631,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1900_present",
@@ -200462,12 +200654,35 @@
      "x": 665.68,
      "y": 148.94,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 70.36,
+      "reader": "IndicOCR-0.9B (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 70.36,
+      "answered_pages": 30,
+      "refused_pages": 0,
+      "pages_scored": 30,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 70.36,
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 70.36,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 63.09,
         "reader": "Apple Vision",
@@ -200484,7 +200699,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "30 longest genuine scanned Dogri (Devanagari) semantic text-block PNG crops from sarvamai/indic-ocr-bench official test split (Apache 2.0; 4,763 chars, 0% pure-white synthetic background, synthetic renders and Gita commentary excluded, double-reviewed by human experts). First Dogri stratum in ArchiveOCRBench. Sealed holdout; publish_image=false.",
      "source_links": [
       {
@@ -200963,6 +201178,18 @@
         "metric": "strict"
        },
        {
+        "nes": 87.65,
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 87.65,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 89.07,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -201142,11 +201369,11 @@
      "y": 168.8,
      "best_cloud": null,
      "best_local": {
-      "nes": 67.12,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 91.0,
+      "reader": "IndicOCR-0.9B (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 67.12,
+      "nes_strict": 91.0,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -201171,6 +201398,18 @@
         "metric": "strict"
        },
        {
+        "nes": 91.0,
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 91.0,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 78.5,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -201186,7 +201425,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "verdict": "open_ready",
      "note": "30 longest genuine scanned Maithili (Devanagari) semantic text-block PNG crops in mai_197..279 from sarvamai/indic-ocr-bench official test split (test-00001-of-00002.parquet; Apache 2.0; 9,665 chars, visually verified, synthetic exam/COVID notices, tiny fragments, and Hindi-dominant blocks mai_249/mai_254 excluded, double-reviewed by human experts). First Maithili stratum in ArchiveOCRBench. Sealed holdout; publish_image=false.",
      "source_links": [
       {
@@ -201383,6 +201622,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 1.24,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 16.58,
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 16.58,
         "answered_pages": 13,
         "refused_pages": 0,
         "pages_scored": 13,
@@ -223904,11 +224155,11 @@
      "y": 175.9,
      "best_cloud": null,
      "best_local": {
-      "nes": 85.63,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 86.36,
+      "reader": "IndicOCR-0.9B (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 85.63,
+      "nes_strict": 86.36,
       "answered_pages": 19,
       "refused_pages": 0,
       "pages_scored": 19,
@@ -223937,6 +224188,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 85.63,
+        "answered_pages": 19,
+        "refused_pages": 0,
+        "pages_scored": 19,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 86.36,
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 86.36,
         "answered_pages": 19,
         "refused_pages": 0,
         "pages_scored": 19,
@@ -224310,11 +224573,11 @@
      "y": 179.11,
      "best_cloud": null,
      "best_local": {
-      "nes": 91.42,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 92.18,
+      "reader": "IndicOCR-0.9B (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 91.42,
+      "nes_strict": 92.18,
       "answered_pages": 15,
       "refused_pages": 0,
       "pages_scored": 15,
@@ -224337,6 +224600,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 92.18,
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 92.18,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 91.42,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -227124,16 +227399,341 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N293",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "east_africa",
+     "region_label": "East Africa",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1888 (late 19th-century East African missionary print)",
+     "script": "Latin",
+     "languages": "Yao, English",
+     "kind": "Late 19th-century printed book (two-column Yao dictionary, letterpress with show-through)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 12,
+     "countries": [
+      "TZ"
+     ],
+     "place": "Zanzibar, Tanzania",
+     "place_precision": "provenance",
+     "place_basis": "Chauncy Maples (ed.), Yao-English Vocabulary (Zanzibar: Universities' Mission Press, 1888; Digi-Hub BV045290969).",
+     "lon": 39.2026,
+     "lat": -6.1659,
+     "x": 582.29,
+     "y": 266.65,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 3 Africa breadth (Yao / Chiyao, yao, Bantu language of Malawi, Mozambique, and Tanzania; first Yao stratum in ArchiveOCRBench). 12 consecutive proofread two-column dictionary pages (printed pp. 1\u201312 / scan pp. 17\u201328, letters A through CHINY; 18,216 total chars, mean 1,518.0 chars/page). Public-domain 1888 Digi-Hub IIIF scans (1200x1972) + quality-level-3 English Wikisource proofread text (publish_image: false). Clean CHURRO-DS cbeaba69 audit.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.digi-hub.de/viewer/!image/BV045290969/5/LOG_0000/"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://en.wikisource.org/wiki/Page:Yao-English_vocabulary_-_Maples_-_1888.pdf/17"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://en.wikisource.org/wiki/Page:Yao-English_vocabulary_-_Maples_-_1888.pdf/18"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://en.wikisource.org/wiki/Page:Yao-English_vocabulary_-_Maples_-_1888.pdf/19"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://en.wikisource.org/wiki/Page:Yao-English_vocabulary_-_Maples_-_1888.pdf/20"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://en.wikisource.org/wiki/Page:Yao-English_vocabulary_-_Maples_-_1888.pdf/21"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://en.wikisource.org/wiki/Page:Yao-English_vocabulary_-_Maples_-_1888.pdf/22"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://en.wikisource.org/wiki/Page:Yao-English_vocabulary_-_Maples_-_1888.pdf/23"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://en.wikisource.org/wiki/Page:Yao-English_vocabulary_-_Maples_-_1888.pdf/24"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://en.wikisource.org/wiki/Page:Yao-English_vocabulary_-_Maples_-_1888.pdf/25"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://en.wikisource.org/wiki/Page:Yao-English_vocabulary_-_Maples_-_1888.pdf/26"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://en.wikisource.org/wiki/Page:Yao-English_vocabulary_-_Maples_-_1888.pdf/27"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://en.wikisource.org/wiki/Page:Yao-English_vocabulary_-_Maples_-_1888.pdf/28"
+      }
+     ],
+     "licences": [
+      "Public domain (1888 Universities' Mission Press, Zanzibar); publish_image=false per ArchiveOCRBench image policy. Ground truth: English Wikisource Index:Yao-English vocabulary - Maples - 1888.pdf (CC BY-SA 4.0 / public domain source text)."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L178",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "south_america",
+     "region_label": "South America",
+     "era": "1500_1750",
+     "era_label": "1500\u20131750 (Early Modern)",
+     "period_detail": "1684",
+     "script": "Latin",
+     "languages": "Mapudungun / Spanish",
+     "kind": "late 17th-century printed colonial grammar treatise (Mapudungun and Spanish)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 15,
+     "countries": [
+      "CL",
+      "ES"
+     ],
+     "place": "Santiago de Chile (printed in Sevilla, Spain)",
+     "place_precision": "regional_anchor",
+     "place_basis": "Luis de Valdivia, S.J., Arte y Gramatica General de la lengua que corre en todo el Reyno de Chile, con un Vocabulario y Confessonario (Sevilla: Thom\u00e1s L\u00f3pez de Haro, 1684 [1606]; Memoria Chilena 8485; Wikidata Q134094925).",
+     "lon": -70.65,
+     "lat": -33.45,
+     "x": 305.19,
+     "y": 349.25,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (Spanish Wikisource ProofreadPage: 2 Validated q4 + 13 Proofread q3 pages; kept conservatively at Tier 2 external-human-unreviewed). 230 years earlier and distinct genre/print tradition from L35 (Manquilef 1914 ethnography).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=9"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588469"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=10"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588470"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=12"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588472"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=13"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588473"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=14"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588474"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=15"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588475"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=16"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588476"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=18"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588478"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=19"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588479"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=20"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588480"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=21"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588481"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=22"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588482"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=23"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588483"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=24"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588484"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu?page=25"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1588485"
+      }
+     ],
+     "licences": [
+      "1684 Seville imprint (author d. 1642), public domain via Memoria Chilena and Wikimedia Commons; Spanish Wikisource transcription CC BY-SA 4.0"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N294",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1906 reprint of 1833\u20131834 vocabulary (early 20th-century letterpress, Latin with vertical stress bar and umlauts)",
+     "script": "Latin",
+     "languages": "Mandan, English",
+     "kind": "Early 20th-century printed book (two-column Mandan\u2013English vocabulary dictionary)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 14,
+     "countries": [
+      "US"
+     ],
+     "place": "Fort Clark / Upper Missouri Mandan villages, North Dakota (printed Cleveland, Ohio, 1906)",
+     "place_precision": "regional_anchor",
+     "place_basis": "Maximilian, Prince of Wied, Travels in the Interior of North America, 1832\u20131834, Part III (ed. Reuben Gold Thwaites, Early Western Travels 1748\u20131846, Vol. XXIV, Cleveland: Arthur H. Clark Co., 1906; Internet Archive earlywesterntr24thwa).",
+     "lon": -101.25,
+     "lat": 47.24,
+     "x": 244.28,
+     "y": 105.52,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 3 North America Indigenous breadth (Mandan / N\u00famangkake, mhq, Siouan family). 14 consecutive, crisp, footnote-free two-column Mandan\u2013English vocabulary pages (pp. 236\u2013249; 32,967 total chars, 1,343 phonetic markers incl. U+030D combining vertical line above). Public-domain 1906 scan (earlywesterntr24thwa.pdf) + Project Gutenberg #48235 (publish_image: false). Tier 2 reference (Project Gutenberg transcription; independent proofreading undocumented). Visually spot-checked pp. 235 (excluded due to footnote tail), 236, 240, 242, 245, 248, 249. Clean CHURRO-DS cbeaba69 audit (68.23 MB peak RSS).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/earlywesterntr24thwa"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.gutenberg.org/cache/epub/48235/pg48235-images.html"
+      }
+     ],
+     "licences": [
+      "Public domain (1906 Arthur H. Clark Co. English translation of Maximilian's 1839\u20131841 German edition); publish_image=false per ArchiveOCRBench image policy. Ground truth: Project Gutenberg #48235 (public domain)."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 461,
-    "captured_pages": 12236,
+    "captured_strata": 464,
+    "captured_pages": 12277,
     "frozen_pages": 895,
-    "extension_pages": 11346,
-    "total_pages": 12241,
+    "extension_pages": 11387,
+    "total_pages": 12282,
     "local_ready": 153,
-    "open_ready": 23,
+    "open_ready": 24,
     "cloud_leads": 68,
     "both_struggle": 178,
     "awaiting_local": 0,
@@ -227207,13 +227807,13 @@
     }
    },
    "totals": {
-    "live_strata": 458,
+    "live_strata": 461,
     "base_strata": 15,
-    "ext_strata": 443,
+    "ext_strata": 446,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 415
+    "local_any_scored": 416
    },
    "tier1": {
     "summary": {
@@ -234066,7 +234666,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.1683,
@@ -234102,11 +234702,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.8563,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+          "best_local_nes": 0.8636,
+          "best_local_reader": "IndicOCR-0.9B (Colab T4)",
           "verdict": "open_ready"
          }
         ],
@@ -234138,11 +234738,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.9142,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+          "best_local_nes": 0.9218,
+          "best_local_reader": "IndicOCR-0.9B (Colab T4)",
           "verdict": "open_ready"
          }
         ],
@@ -234232,7 +234832,7 @@
       "local_scored": 4,
       "best_gemini_nes": 0.984,
       "best_cloud_nes": 0.984,
-      "best_local_nes": 0.9142
+      "best_local_nes": 0.9218
      },
      {
       "id": "sa-hi",
@@ -240209,7 +240809,7 @@
       "cloud_scored": 1,
       "local_scored": 4,
       "best_cloud_nes": 0.984,
-      "best_local_nes": 0.9142,
+      "best_local_nes": 0.9218,
       "attempts": null,
       "max_attempts": 3,
       "is_held": false,
@@ -243482,6 +244082,11 @@
        "date": "2026-12-24",
        "reason": "Resolved Try 1 NusaAksara reopen trigger via hf CLI: checked remaining Jawi (Tier 1 Malay; mixed Hidayah al-Salikin lithograph, modern typeset Bunga Rampai, and school exam) and Jawa (modern Panjebar Semangat magazine with untranscribed Latin transliteration on most pages). Swept SE Asian Wikisources (bjn/shn/gor/bug/war 404); inspected min.wikisource Index_Validated and remaining unexamined works (Anggun/Magek/Siti Kalasun 2021 born-digital Indonesian; Siti Sjamsiah pp. 15/25 failed GT check with rubber-stamped OCR; Si Umbuik Mudo and Balkis level-4 show OCR errors; Adat mendirikan Panghoeloe Oendika 1890 dual-script Jawi+Latin MS shows pervasive amateur Jawi misreadings). Checked MonDevHub/MonCorpusCollection (text-only; specialist janakhpon/monocr noted) and otpayt02/s-gaw-karen-ocr (synthetic, PDFs excluded).",
        "reopen": "Reopen when a non-Tier-1/2 SE Asian dataset with verified original-script page-level human transcriptions and >=10 historical scans is published (or check remaining min.wikisource works such as PDIKM 707/724 1926-1935 periodicals once proofread)."
+      },
+      {
+       "date": "2026-12-25",
+       "reason": "Zero unseen source_harvest.py candidates. Confirmed ban/su/bcl/tl/min.wikisource.org lack Index/Page namespaces; wikisource.org hit 2 consecutive HTTP 429s after surfacing 5 unchecked Waray/Ilokano/Maguindanao Index leads. Pivoted to non-Wikimedia: Zenodo (13 queries; ruled out 16788952 NABaybay and 10325310 Menak 3D stub), HF (23 queries; ruled out synthetic ridloabelian/pegonkitab-bench and 5-row kucingcoder/smart-pegon-image-bench; noted Nuqta-Arabic-OCR-0.8B specialist), GitHub (8 queries; ruled out kmbandillo/baybayin-ocr-dataset), CHURRO upstream (only Tier 1/2), data.univ-lr.fr (401), api.nakala.fr (503).",
+       "reopen": "When Wikimedia 429 clears, audit ProofreadPage level 3/4 status and Check 5 GT quality on the 5 discovered non-scriptural Index leads: Waray (Mga Siday ni Jose Rizal 1961, An-Kaduntan-Han-Bungto-ni-Jose-Rizal-1962, Diccionario espanol-bisaya), Ilokano (Ti Pilibusterismo 1963), and Maguindanao (Cartilla moro-castellana)."
       }
      ],
      "Oceania": [
@@ -243540,8 +244145,8 @@
       }
      ]
     },
-    "strata_count": 78,
-    "unique_languages": 67,
+    "strata_count": 81,
+    "unique_languages": 69,
     "unique_language_names": [
      "Allentiac",
      "Assamese",
@@ -243573,6 +244178,7 @@
      "Kunza (Likan-Antai)",
      "Lenni Lenape (Delaware)",
      "Lower Sorbian",
+     "Mandan",
      "Manipuri",
      "Mapudungun",
      "Mauritian Creole",
@@ -243609,6 +244215,7 @@
      "Wendat (Huron)",
      "Wiradjuri",
      "Wolof (Ajami)",
+     "Yao",
      "Yucatec Maya"
     ],
     "distinct_regions": 8,
@@ -243622,7 +244229,7 @@
      "South Asia",
      "Southeast Asia"
     ],
-    "distinct_countries": 35,
+    "distinct_countries": 36,
     "country_names": [
      "Argentina",
      "Australia",
@@ -243655,6 +244262,7 @@
      "Senegal",
      "Solomon Islands",
      "Spain",
+     "Tanzania",
      "United Kingdom (Wales)",
      "United States",
      "United States (Hawaii)",
@@ -244920,12 +245528,12 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": null,
-      "best_local_reader": null,
-      "verdict": "frozen_unscored"
+      "best_local_nes": 0.7036,
+      "best_local_reader": "IndicOCR-0.9B (Colab T4)",
+      "verdict": "both_struggle"
      },
      {
       "stratum": "L164",
@@ -245088,6 +245696,60 @@
       "best_local_nes": null,
       "best_local_reader": null,
       "verdict": "frozen_unscored"
+     },
+     {
+      "stratum": "N293",
+      "language": "Yao",
+      "script": "Latn",
+      "region": "Africa",
+      "country": "Tanzania",
+      "origin": "ext",
+      "pages": 12,
+      "gemini_nes": null,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": null,
+      "best_cloud_reader": null,
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "frozen_unscored"
+     },
+     {
+      "stratum": "L178",
+      "language": "Mapudungun",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Chile",
+      "origin": "ext",
+      "pages": 15,
+      "gemini_nes": null,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": null,
+      "best_cloud_reader": null,
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "frozen_unscored"
+     },
+     {
+      "stratum": "N294",
+      "language": "Mandan",
+      "script": "Latn",
+      "region": "North America",
+      "country": "United States",
+      "origin": "ext",
+      "pages": 14,
+      "gemini_nes": null,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": null,
+      "best_cloud_reader": null,
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "frozen_unscored"
      }
     ],
     "by_region": [
@@ -245128,13 +245790,14 @@
      },
      {
       "region": "North America",
-      "strata_count": 15,
+      "strata_count": 16,
       "languages": [
        "Cherokee",
        "Classical Nahuatl",
        "Colonial Valley Zapotec",
        "Dakota",
        "Lenni Lenape (Delaware)",
+       "Mandan",
        "Menominee",
        "Nahuatl",
        "Ofo",
@@ -245156,7 +245819,7 @@
      },
      {
       "region": "Latin America",
-      "strata_count": 12,
+      "strata_count": 13,
       "languages": [
        "Allentiac",
        "French Guianese Creole",
@@ -245246,16 +245909,18 @@
      },
      {
       "region": "Africa",
-      "strata_count": 6,
+      "strata_count": 7,
       "languages": [
        "Fulfulde (Ajami)",
        "Mauritian Creole",
-       "Wolof (Ajami)"
+       "Wolof (Ajami)",
+       "Yao"
       ],
       "countries": [
        "Guinea",
        "Mauritius",
-       "Senegal"
+       "Senegal",
+       "Tanzania"
       ],
       "scripts": [
        "Arab",
@@ -245366,7 +246031,7 @@
      {
       "script": "Latn",
       "outside_t1_t2": false,
-      "strata_count": 58,
+      "strata_count": 61,
       "languages": [
        "Allentiac",
        "Bikol",
@@ -245390,6 +246055,7 @@
        "Kunza (Likan-Antai)",
        "Lenni Lenape (Delaware)",
        "Lower Sorbian",
+       "Mandan",
        "Mapudungun",
        "Mauritian Creole",
        "Menominee",
@@ -245419,6 +246085,7 @@
        "Welsh",
        "Wendat (Huron)",
        "Wiradjuri",
+       "Yao",
        "Yucatec Maya"
       ],
       "regions": [
@@ -249017,6 +249684,36 @@
      "script": "Latn",
      "region": "North America",
      "country": "Canada",
+     "modality": "type"
+    },
+    "N293": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "yao",
+     "language_name": "Yao",
+     "script": "Latn",
+     "region": "Africa",
+     "country": "Tanzania",
+     "modality": "print"
+    },
+    "L178": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "arn",
+     "language_name": "Mapudungun",
+     "script": "Latn",
+     "region": "Latin America",
+     "country": "Chile",
+     "modality": "print"
+    },
+    "N294": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "mhq",
+     "language_name": "Mandan",
+     "script": "Latn",
+     "region": "North America",
+     "country": "United States",
      "modality": "type"
     }
    }
