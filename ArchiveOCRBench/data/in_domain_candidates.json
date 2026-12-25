@@ -1,1707 +1,1707 @@
 {
- "version": 1,
- "updated": "2026-12-24",
- "item": "W52.bench-indomain-candidate-recs",
- "about": "Readers likely to do well on a kind of material because they were trained on similar pages. Kept apart from the leaderboards: a score on an exposed stratum is never quoted here as evidence. Exposure notes are internal; in_domain.public_view drops them.",
- "rule": "transfer-verified: every check on source-disjoint material scored at least 50% NES and came within 5 points of the best other local reader where measured. training-overlap-unknown: the measured scores met those marks and training separation is unverified. did-not-hold-up: a check missed a mark. unverified-transfer: no check is listed.",
- "models": {
-  "churro-3b": {
-   "name": "CHURRO-3B",
-   "url": "https://huggingface.co/stanford-oval/churro-3B",
-   "public_url": "https://huggingface.co/models?search=churro-3b",
-   "licence": "Qwen research licence",
-   "terms": "non-commercial"
-  },
-  "emem-indic": {
-   "name": "emem Indic OCR",
-   "url": "https://huggingface.co/ememdev/emem-indic-ocr-v1",
-   "licence": "Apache-2.0",
-   "terms": "open",
-   "training_overlap": "Wikisource was used in training. Edition overlap is unknown, so these scores leave transfer unverified."
-  },
-  "altslate-indic": {
-   "name": "Indic-OCR 0.9B",
-   "url": "https://huggingface.co/altslate/indic-ocr-0.9b",
-   "licence": "Apache-2.0",
-   "terms": "open",
-   "training_overlap": "Wikisource was used in training. Edition overlap is unknown, so these scores leave transfer unverified."
-  },
-  "qari-2b": {
-   "name": "Qari-OCR 2B",
-   "url": "https://huggingface.co/NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct",
-   "licence": "Apache-2.0",
-   "terms": "open",
-   "training_overlap": "Training sources are incompletely documented, so overlap is unknown."
-  },
-  "mannheim-german": {
-   "name": "Mannheim German handwriting (Kraken)",
-   "url": "https://zenodo.org/records/7933463",
-   "licence": "CC BY-SA 4.0",
-   "terms": "open"
-  },
-  "catmus-medieval": {
-   "name": "CATMuS Medieval (Kraken)",
-   "url": "https://zenodo.org/records/12743230",
-   "licence": "CC BY 4.0",
-   "terms": "open"
-  },
-  "bbaw-greek": {
-   "name": "BBAW Greek minuscule (Kraken)",
-   "url": "https://zenodo.org/records/15838142",
-   "licence": "CC BY-SA 4.0",
-   "terms": "open"
-  },
-  "muharaf": {
-   "name": "Muharaf Arabic handwriting (Kraken)",
-   "url": "https://zenodo.org/records/14295489",
-   "licence": "CC BY 4.0",
-   "terms": "open",
-   "names_source": true
-  },
-  "midrash-geniza": {
-   "name": "MiDRASH Hebrew documentary hands (Kraken)",
-   "url": "https://zenodo.org/records/17931017",
-   "licence": "CC BY-NC-SA 4.0",
-   "terms": "non-commercial",
-   "names_source": true
-  },
-  "biblia": {
-   "name": "BiblIA Hebrew manuscripts (Kraken)",
-   "url": "https://zenodo.org/records/5468286",
-   "licence": "CC BY-SA 4.0",
-   "terms": "open",
-   "names_source": true
-  },
-  "old-cyrillic": {
-   "name": "Old Cyrillic uncial and semi-uncial (Kraken)",
-   "url": "https://zenodo.org/records/7755483",
-   "licence": "CC BY 2.0",
-   "terms": "open",
-   "names_source": true
-  },
-  "bdrc-tibetan": {
-   "name": "BDRC Tibetan OCR",
-   "url": "https://huggingface.co/BDRC/tibetan-ocr",
-   "licence": "Apache-2.0",
-   "terms": "open",
-   "names_source": true
-  },
-  "honkoku": {
-   "name": "Honkoku OCR",
-   "url": "https://huggingface.co/yuta1984/honkoku-ocr",
-   "licence": "CC BY-SA 4.0",
-   "terms": "open",
-   "names_source": true
-  },
-  "qoruyo-syriac": {
-   "name": "Qoruyo Eastern Syriac print (Kraken)",
-   "url": "https://zenodo.org/records/17406690",
-   "licence": "CC BY 4.0",
-   "terms": "open"
-  },
-  "surya-fidel": {
-   "name": "Surya Fidel Ethiopic",
-   "url": "https://huggingface.co/kiyam/surya-fidel-hhd-ethiopic",
-   "licence": "CC BY-NC-SA 4.0",
-   "terms": "non-commercial",
-   "names_source": true
-  },
-  "calfa-armenian": {
-   "name": "Calfa Armenian (Tesseract)",
-   "url": "https://huggingface.co/calfa-ai/hye-tesseract",
-   "licence": "CC BY-NC 4.0",
-   "terms": "non-commercial"
-  },
-  "sinhala-pali": {
-   "name": "Sinhala–Pali LightOnOCR",
-   "url": "https://huggingface.co/pathnirvana/sinhala-pali-ocr-lightonocr-1b",
-   "licence": "Apache-2.0",
-   "terms": "open"
-  },
-  "urdu-nastaliq": {
-   "name": "Urdu Nastaliq OCR 2B",
-   "url": "https://huggingface.co/OmgItsAmmer/urdu-nastaliq-ocr-qwen3vl-2b-GGUF",
-   "licence": "Apache-2.0",
-   "terms": "open"
-  },
-  "openiti-persian": {
-   "name": "OpenITI printed Persian (Kraken)",
-   "url": "https://zenodo.org/records/7050336",
-   "licence": "CC0",
-   "terms": "open"
-  },
-  "openiti-ottoman": {
-   "name": "OpenITI printed Ottoman (Kraken)",
-   "url": "https://zenodo.org/records/7050342",
-   "licence": "CC0",
-   "terms": "open"
-  },
-  "bandit": {
-   "name": "Bandit OCR",
-   "url": "https://huggingface.co/dhchoi/bandit-ocr",
-   "licence": "MIT, with the dots.mocr licence for the base model",
-   "terms": "open"
-  }
- },
- "not_listed": {
-  "Coptic Calamari (CopticScriptorium)": "Model terms not found",
-  "ZihCiLin Chinese TrOCR": "Weight licence unstated",
-  "Hausa Ajami v12": "Weight licence unconfirmed; writes Latin-script Hausa",
-  "Vilne Yiddish Hand 1": "Terms not checked",
-  "TRIDIS": "Trained on L7's source, and below CHURRO-3B there",
-  "dh-unibe qwen3.5-4b-german-xix-v2": "Possible training overlap; below the Mannheim model on the same pages",
-  "Qari-OCR 4B": "8.6% on N1",
-  "Javanese PaddleOCR-VL adapter": "Its publisher reports wrong-script output",
-  "RevCity": "No evidence yet that it leads other local readers on English hands",
-  "PP-OCRv6 Ethiopic": "No measured page; the Surya reader covers the same material"
- },
- "entries": [
-  {
-   "id": "churro-german-hands",
-   "model": "churro-3b",
-   "material": "German handwriting, 16th–19th century",
-   "scripts": [
-    "kurrent"
-   ],
-   "languages": [],
-   "years": [
-    1500,
-    1900
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "L6"
-   ],
-   "exposure": "The READ 2017 pages are in CHURRO-DS",
-   "transfer": "transfer-verified",
-   "checks": [
-    {
-     "stratum": "L65",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 82.37,
-     "ci95": [
-      79.92,
-      84.7
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
-     "best_other_local": {
-      "reader": "LightOnOCR-3 (Sherlock L40S)",
-      "nes": 35.29
-     }
+  "version": 1,
+  "updated": "2026-12-24",
+  "item": "W52.bench-indomain-candidate-recs",
+  "about": "Readers likely to do well on a kind of material because they were trained on similar pages. Kept apart from the leaderboards: a score on an exposed stratum is never quoted here as evidence. Exposure notes are internal; in_domain.public_view drops them.",
+  "rule": "transfer-verified: every check on source-disjoint material scored at least 50% NES and came within 5 points of the best other local reader where measured. training-overlap-unknown: the measured scores met those marks and training separation is unverified. did-not-hold-up: a check missed a mark. unverified-transfer: no check is listed.",
+  "models": {
+    "churro-3b": {
+      "name": "CHURRO-3B",
+      "url": "https://huggingface.co/stanford-oval/churro-3B",
+      "public_url": "https://huggingface.co/models?search=churro-3b",
+      "licence": "Qwen research licence",
+      "terms": "non-commercial"
+    },
+    "emem-indic": {
+      "name": "emem Indic OCR",
+      "url": "https://huggingface.co/ememdev/emem-indic-ocr-v1",
+      "licence": "Apache-2.0",
+      "terms": "open",
+      "training_overlap": "Wikisource was used in training. Edition overlap is unknown, so these scores leave transfer unverified."
+    },
+    "altslate-indic": {
+      "name": "Indic-OCR 0.9B",
+      "url": "https://huggingface.co/altslate/indic-ocr-0.9b",
+      "licence": "Apache-2.0",
+      "terms": "open",
+      "training_overlap": "Wikisource was used in training. Edition overlap is unknown, so these scores leave transfer unverified."
+    },
+    "qari-2b": {
+      "name": "Qari-OCR 2B",
+      "url": "https://huggingface.co/NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct",
+      "licence": "Apache-2.0",
+      "terms": "open",
+      "training_overlap": "Training sources are incompletely documented, so overlap is unknown."
+    },
+    "mannheim-german": {
+      "name": "Mannheim German handwriting (Kraken)",
+      "url": "https://zenodo.org/records/7933463",
+      "licence": "CC BY-SA 4.0",
+      "terms": "open"
+    },
+    "catmus-medieval": {
+      "name": "CATMuS Medieval (Kraken)",
+      "url": "https://zenodo.org/records/12743230",
+      "licence": "CC BY 4.0",
+      "terms": "open"
+    },
+    "bbaw-greek": {
+      "name": "BBAW Greek minuscule (Kraken)",
+      "url": "https://zenodo.org/records/15838142",
+      "licence": "CC BY-SA 4.0",
+      "terms": "open"
+    },
+    "muharaf": {
+      "name": "Muharaf Arabic handwriting (Kraken)",
+      "url": "https://zenodo.org/records/14295489",
+      "licence": "CC BY 4.0",
+      "terms": "open",
+      "names_source": true
+    },
+    "midrash-geniza": {
+      "name": "MiDRASH Hebrew documentary hands (Kraken)",
+      "url": "https://zenodo.org/records/17931017",
+      "licence": "CC BY-NC-SA 4.0",
+      "terms": "non-commercial",
+      "names_source": true
+    },
+    "biblia": {
+      "name": "BiblIA Hebrew manuscripts (Kraken)",
+      "url": "https://zenodo.org/records/5468286",
+      "licence": "CC BY-SA 4.0",
+      "terms": "open",
+      "names_source": true
+    },
+    "old-cyrillic": {
+      "name": "Old Cyrillic uncial and semi-uncial (Kraken)",
+      "url": "https://zenodo.org/records/7755483",
+      "licence": "CC BY 2.0",
+      "terms": "open",
+      "names_source": true
+    },
+    "bdrc-tibetan": {
+      "name": "BDRC Tibetan OCR",
+      "url": "https://huggingface.co/BDRC/tibetan-ocr",
+      "licence": "Apache-2.0",
+      "terms": "open",
+      "names_source": true
+    },
+    "honkoku": {
+      "name": "Honkoku OCR",
+      "url": "https://huggingface.co/yuta1984/honkoku-ocr",
+      "licence": "CC BY-SA 4.0",
+      "terms": "open",
+      "names_source": true
+    },
+    "qoruyo-syriac": {
+      "name": "Qoruyo Eastern Syriac print (Kraken)",
+      "url": "https://zenodo.org/records/17406690",
+      "licence": "CC BY 4.0",
+      "terms": "open"
+    },
+    "surya-fidel": {
+      "name": "Surya Fidel Ethiopic",
+      "url": "https://huggingface.co/kiyam/surya-fidel-hhd-ethiopic",
+      "licence": "CC BY-NC-SA 4.0",
+      "terms": "non-commercial",
+      "names_source": true
+    },
+    "calfa-armenian": {
+      "name": "Calfa Armenian (Tesseract)",
+      "url": "https://huggingface.co/calfa-ai/hye-tesseract",
+      "licence": "CC BY-NC 4.0",
+      "terms": "non-commercial"
+    },
+    "sinhala-pali": {
+      "name": "Sinhala–Pali LightOnOCR",
+      "url": "https://huggingface.co/pathnirvana/sinhala-pali-ocr-lightonocr-1b",
+      "licence": "Apache-2.0",
+      "terms": "open"
+    },
+    "urdu-nastaliq": {
+      "name": "Urdu Nastaliq OCR 2B",
+      "url": "https://huggingface.co/OmgItsAmmer/urdu-nastaliq-ocr-qwen3vl-2b-GGUF",
+      "licence": "Apache-2.0",
+      "terms": "open"
+    },
+    "openiti-persian": {
+      "name": "OpenITI printed Persian (Kraken)",
+      "url": "https://zenodo.org/records/7050336",
+      "licence": "CC0",
+      "terms": "open"
+    },
+    "openiti-ottoman": {
+      "name": "OpenITI printed Ottoman (Kraken)",
+      "url": "https://zenodo.org/records/7050342",
+      "licence": "CC0",
+      "terms": "open"
+    },
+    "bandit": {
+      "name": "Bandit OCR",
+      "url": "https://huggingface.co/dhchoi/bandit-ocr",
+      "licence": "MIT, with the dots.mocr licence for the base model",
+      "terms": "open"
     }
-   ],
-   "queued": [],
-   "note": null
   },
-  {
-   "id": "churro-french-hands",
-   "model": "churro-3b",
-   "material": "French handwriting, 17th–20th century",
-   "scripts": [
-    "latin"
-   ],
-   "languages": [
-    "fr"
-   ],
-   "years": [
-    1600,
-    1920
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "E19",
-    "L69"
-   ],
-   "exposure": "CHURRO-DS holds pages from both sources. The L58 freeze explicitly excludes CHURRO-3B, so its scored result is diagnostic only.",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
+  "not_listed": {
+    "Coptic Calamari (CopticScriptorium)": "Model terms not found",
+    "ZihCiLin Chinese TrOCR": "Weight licence unstated",
+    "Hausa Ajami v12": "Weight licence unconfirmed; writes Latin-script Hausa",
+    "Vilne Yiddish Hand 1": "CC-BY-NC-SA-4.0 (vilne_yiddish_8a.mlmodel, doi:10.5281/zenodo.18368111); EXPOSED/EXCLUDED on N300 — trained on the Vilne Yiddish Handwritten Dataset (doi:10.5281/zenodo.17602362), the source dataset of N300.",
+    "TRIDIS": "Trained on L7's source, and below CHURRO-3B there",
+    "dh-unibe qwen3.5-4b-german-xix-v2": "Possible training overlap; below the Mannheim model on the same pages",
+    "Qari-OCR 4B": "8.6% on N1",
+    "Javanese PaddleOCR-VL adapter": "Its publisher reports wrong-script output",
+    "RevCity": "No evidence yet that it leads other local readers on English hands",
+    "PP-OCRv6 Ethiopic": "No measured page; the Surya reader covers the same material"
   },
-  {
-   "id": "churro-medieval-vernacular",
-   "model": "churro-3b",
-   "material": "French and Italian vernacular manuscripts, 14th–16th century",
-   "scripts": [
-    "latin"
-   ],
-   "languages": [
-    "fr",
-    "it"
-   ],
-   "years": [
-    1300,
-    1599
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "E21",
-    "L71"
-   ],
-   "exposure": "CHURRO-DS holds pages from both sources",
-   "transfer": "transfer-verified",
-   "checks": [
+  "entries": [
     {
-     "stratum": "L73",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 84.94,
-     "ci95": [
-      78.46,
-      89.65
-     ],
-     "pages": 34,
-     "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
-     "best_other_local": {
-      "reader": "LightOnOCR-3 (Sherlock L40S)",
-      "nes": 88.19,
-      "paired_diff_nes": -3.25,
-      "paired_diff_ci95": [
-       -9.86,
-       1.38
-      ]
-     }
-    }
-   ],
-   "queued": [],
-   "note": "Within noise of LightOnOCR-3 on 34 test pages (paired difference -3.3 points, 95% CI -9.9 to +1.4; 1 of 34 pages hit the 8,192-token cap)."
-  },
-  {
-   "id": "churro-iberian-hands",
-   "model": "churro-3b",
-   "material": "Spanish and Portuguese archival handwriting, 15th–18th century",
-   "scripts": [
-    "latin"
-   ],
-   "languages": [
-    "es",
-    "pt"
-   ],
-   "years": [
-    1400,
-    1800
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "L5"
-   ],
-   "exposure": "CHURRO-DS lists the Portuguese and Castilian sets",
-   "transfer": "transfer-verified",
-   "checks": [
-    {
-     "stratum": "L64",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 69.27,
-     "ci95": [
-      59.86,
-      77.53
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
-     "best_other_local": {
-      "reader": "LightOnOCR-3 (Sherlock L40S)",
-      "nes": 72.62,
-      "paired_diff_nes": -3.34,
-      "paired_diff_ci95": [
-       -9.88,
-       2.31
-      ]
-     }
-    }
-   ],
-   "queued": [],
-   "note": "5 of 40 test pages (12.5%) hit the 8,192-token cap (non-cap NES 79.2%); paired against LightOnOCR-3, the difference is -3.3 points (95% CI -9.9 to +2.3)."
-  },
-  {
-   "id": "churro-dutch-hands",
-   "model": "churro-3b",
-   "material": "Dutch archival handwriting, 17th–18th century",
-   "scripts": [
-    "latin"
-   ],
-   "languages": [
-    "nl"
-   ],
-   "years": [
-    1600,
-    1800
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "L5"
-   ],
-   "exposure": "CHURRO-DS lists the Dutch set",
-   "transfer": "did-not-hold-up",
-   "checks": [
-    {
-     "stratum": "L75",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 40.92,
-     "ci95": [
-      24.3,
-      57.21
-     ],
-     "pages": 20,
-     "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
-     "best_other_local": {
-      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
-      "nes": 28.81
-     }
-    }
-   ],
-   "queued": [],
-   "note": "9/20 pages hit the 8,192-token cap; non-cap NES was 74.4%"
-  },
-  {
-   "id": "churro-charters",
-   "model": "churro-3b",
-   "material": "Medieval Latin charters",
-   "scripts": [
-    "latin"
-   ],
-   "languages": [
-    "la"
-   ],
-   "years": [
-    1000,
-    1599
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "L7"
-   ],
-   "exposure": "CHURRO-DS lists the charter set",
-   "transfer": "did-not-hold-up",
-   "checks": [
-    {
-     "stratum": "N63",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 37.42,
-     "ci95": [
-      25.29,
-      49.49
-     ],
-     "pages": 28,
-     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
-     "best_other_local": {
-      "reader": "LightOnOCR-3 (Sherlock L40S)",
-      "nes": 25.78
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "churro-caroline",
-   "model": "churro-3b",
-   "material": "Latin manuscripts in Caroline minuscule, 9th–10th century",
-   "scripts": [
-    "latin"
-   ],
-   "languages": [
-    "la"
-   ],
-   "years": [
-    700,
-    1100
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N58",
-    "N62",
-    "N78"
-   ],
-   "exposure": "CHURRO-DS holds pages from the same collections",
-   "transfer": "transfer-verified",
-   "checks": [
-    {
-     "stratum": "N68",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 65.04,
-     "ci95": [
-      59.52,
-      70.19
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
-     "best_other_local": {
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
-      "nes": 44.44
-     }
-    }
-   ],
-   "queued": [],
-   "note": "Only 10 of 40 test pages were pure Latin (84.4% NES, 60.5% Word F1); the rest were Old English (20 pages: 53.6% NES, 14.6% Word F1) or mixed Old English and Latin (10 pages: 68.6% NES, 27.5% Word F1), giving 29.3% Word F1 overall."
-  },
-  {
-   "id": "churro-arabic-hands",
-   "model": "churro-3b",
-   "material": "Arabic manuscripts",
-   "scripts": [
-    "arabic"
-   ],
-   "languages": [
-    "ar"
-   ],
-   "years": null,
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N1",
-    "N53"
-   ],
-   "exposure": "CHURRO-DS holds pages from both sources",
-   "transfer": "did-not-hold-up",
-   "checks": [
-    {
-     "stratum": "N69",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 34.32,
-     "ci95": [
-      24.94,
-      43.89
-     ],
-     "pages": 20,
-     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
-     "best_other_local": {
-      "reader": "Apple Vision",
-      "nes": 79.02
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "churro-hebrew-hands",
-   "model": "churro-3b",
-   "material": "Hebrew manuscripts",
-   "scripts": [
-    "hebrew"
-   ],
-   "languages": [],
-   "years": null,
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N4",
-    "N55"
-   ],
-   "exposure": "CHURRO-DS holds pages from both sources",
-   "transfer": "did-not-hold-up",
-   "checks": [
-    {
-     "stratum": "N64",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 28.8,
-     "ci95": [
-      16.79,
-      41.14
-     ],
-     "pages": 20,
-     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
-     "best_other_local": {
-      "reader": "LightOnOCR-3 (Sherlock L40S)",
-      "nes": 32.67
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "churro-greek-papyri",
-   "model": "churro-3b",
-   "material": "Greek documentary papyri",
-   "scripts": [
-    "greek"
-   ],
-   "languages": [
-    "grc"
-   ],
-   "years": [
-    -400,
-    700
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N57"
-   ],
-   "exposure": "CHURRO-DS holds pages from the same source",
-   "transfer": "did-not-hold-up",
-   "checks": [
-    {
-     "stratum": "N84",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 0.03,
-     "ci95": [
-      0.0,
-      0.09
-     ],
-     "pages": 32,
-     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
-     "best_other_local": {
-      "reader": "Apple Vision",
-      "nes": 2.34
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "churro-greek-minuscule",
-   "model": "churro-3b",
-   "material": "Greek manuscripts in minuscule",
-   "scripts": [
-    "greek"
-   ],
-   "languages": [
-    "grc"
-   ],
-   "years": [
-    800,
-    1600
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N3",
-    "N73"
-   ],
-   "exposure": "CHURRO-DS holds pages from both sources",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "churro-devanagari",
-   "model": "churro-3b",
-   "material": "Devanagari documents, 18th–20th century",
-   "scripts": [
-    "devanagari"
-   ],
-   "languages": [],
-   "years": [
-    1700,
-    1960
-   ],
-   "media": [
-    "handwriting",
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [
-    "N6"
-   ],
-   "exposure": "8 of the 40 pages are in the CHURRO-DS test split",
-   "transfer": "did-not-hold-up",
-   "checks": [
-    {
-     "stratum": "N110",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 28.89,
-     "ci95": [
-      19.49,
-      37.87
-     ],
-     "pages": 21,
-     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
-     "best_other_local": {
-      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
-      "nes": 27.68
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "churro-fraktur",
-   "model": "churro-3b",
-   "material": "Books and newspapers in Fraktur or blackletter",
-   "scripts": [
-    "fraktur"
-   ],
-   "languages": [],
-   "years": [
-    1500,
-    1945
-   ],
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [
-    "L8",
-    "L59",
-    "L68"
-   ],
-   "exposure": "CHURRO-DS holds pages from all three sources",
-   "transfer": "transfer-verified",
-   "checks": [
-    {
-     "stratum": "N106",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 92.89,
-     "ci95": [
-      92.13,
-      93.59
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
-     "best_other_local": {
-      "reader": "OvisOCR3 (Sherlock L40S)",
-      "nes": 90.91
-     }
-    }
-   ],
-   "queued": [],
-   "note": "Tested only on one 1800 Latvian blackletter book whose reference text lacked an independent second review (Tier 2); coverage across 1500–1945 books and newspapers is not yet verified."
-  },
-  {
-   "id": "churro-spanish-print",
-   "model": "churro-3b",
-   "material": "Spanish books and periodicals, 19th century",
-   "scripts": [
-    "latin"
-   ],
-   "languages": [
-    "es"
-   ],
-   "years": [
-    1800,
-    1920
-   ],
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [
-    "E23"
-   ],
-   "exposure": "CHURRO-DS holds pages from the same source",
-   "transfer": "transfer-verified",
-   "checks": [
-    {
-     "stratum": "L13",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 91.2,
-     "ci95": [
-      82.7,
-      97.3
-     ],
-     "pages": 35,
-     "report": "bench-corpus/ext-b3-churro-3b-20261216.md",
-     "best_other_local": {
-      "reader": "OvisOCR3 (Colab L4)",
-      "nes": 95.4
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "churro-typescripts",
-   "model": "churro-3b",
-   "material": "English and French typescripts, 20th century",
-   "scripts": [
-    "latin"
-   ],
-   "languages": [
-    "en",
-    "fr"
-   ],
-   "years": [
-    1890,
-    1990
-   ],
-   "media": [
-    "typescript"
-   ],
-   "exposed_strata": [
-    "E24",
-    "L3"
-   ],
-   "exposure": "CHURRO-DS holds pages from the same sources",
-   "transfer": "transfer-verified",
-   "checks": [
-    {
-     "stratum": "E3",
-     "reader": "CHURRO-3B (Colab T4)",
-     "nes": 93.8,
-     "ci95": [
-      89.8,
-      96.9
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-b3-churro-3b-20261216.md",
-     "best_other_local": {
-      "reader": "LightOnOCR-3-4B (Colab L4)",
-      "nes": 91.7
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "churro-newar",
-   "model": "churro-3b",
-   "material": "Newar manuscripts",
-   "scripts": [
-    "Newa"
-   ],
-   "languages": [],
-   "years": null,
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N75"
-   ],
-   "exposure": "CHURRO-DS holds pages from the same source",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "churro-khmer",
-   "model": "churro-3b",
-   "material": "Khmer palm-leaf manuscripts",
-   "scripts": [
-    "Khmr"
-   ],
-   "languages": [],
-   "years": null,
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N94"
-   ],
-   "exposure": "CHURRO-DS holds pages from the same source",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "churro-nordic-hands",
-   "model": "churro-3b",
-   "material": "Danish and Norwegian handwriting",
-   "scripts": [
-    "latin"
-   ],
-   "languages": [
-    "da",
-    "no"
-   ],
-   "years": [
-    1600,
-    1940
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N56"
-   ],
-   "exposure": "CHURRO-DS holds pages from the same source",
-   "transfer": "did-not-hold-up",
-   "checks": [
-    {
-     "stratum": "L15",
-     "reader": "CHURRO-3B (Colab L4)",
-     "nes": 22.8,
-     "ci95": [
-      13.6,
-      32.2
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-b1b-churro-3b-20261216.md",
-     "best_other_local": {
-      "reader": "LightOnOCR-3-4B (Colab L4)",
-      "nes": 18.6
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "emem-indic-print",
-   "model": "emem-indic",
-   "material": "Printed books in Malayalam, Kannada, Gurmukhi and Gujarati",
-   "scripts": [
-    "Mlym",
-    "Knda",
-    "Guru",
-    "Gujr"
-   ],
-   "languages": [],
-   "years": [
-    1800,
-    2026
-   ],
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
-   "transfer": "training-overlap-unknown",
-   "checks": [
-    {
-     "stratum": "N29",
-     "reader": "emem-indic-ocr-v1 (Colab T4)",
-     "nes": 78.9,
-     "ci95": [
-      75.2,
-      81.1
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
-     "best_other_local": {
-      "reader": "IndicOCR-0.9B (Colab T4)",
-      "nes": 75.23,
-      "relationship": "parent model"
-     }
+      "id": "churro-german-hands",
+      "model": "churro-3b",
+      "material": "German handwriting, 16th–19th century",
+      "scripts": [
+        "kurrent"
+      ],
+      "languages": [],
+      "years": [
+        1500,
+        1900
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "L6"
+      ],
+      "exposure": "The READ 2017 pages are in CHURRO-DS",
+      "transfer": "transfer-verified",
+      "checks": [
+        {
+          "stratum": "L65",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 82.37,
+          "ci95": [
+            79.92,
+            84.7
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
+          "best_other_local": {
+            "reader": "LightOnOCR-3 (Sherlock L40S)",
+            "nes": 35.29
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
     },
     {
-     "stratum": "N31",
-     "reader": "emem-indic-ocr-v1 (Colab T4)",
-     "nes": 90.1,
-     "ci95": [
-      89.2,
-      91.0
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
-     "best_other_local": {
-      "reader": "IndicOCR-0.9B (Colab T4)",
-      "nes": 83.8,
-      "relationship": "parent model"
-     }
+      "id": "churro-french-hands",
+      "model": "churro-3b",
+      "material": "French handwriting, 17th–20th century",
+      "scripts": [
+        "latin"
+      ],
+      "languages": [
+        "fr"
+      ],
+      "years": [
+        1600,
+        1920
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "E19",
+        "L69"
+      ],
+      "exposure": "CHURRO-DS holds pages from both sources. The L58 freeze explicitly excludes CHURRO-3B, so its scored result is diagnostic only.",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
     },
     {
-     "stratum": "N33",
-     "reader": "emem-indic-ocr-v1 (Colab T4)",
-     "nes": 89.4,
-     "ci95": [
-      87.3,
-      90.7
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
-     "best_other_local": {
-      "reader": "IndicOCR-0.9B (Colab T4)",
-      "nes": 86.79,
-      "relationship": "parent model"
-     }
+      "id": "churro-medieval-vernacular",
+      "model": "churro-3b",
+      "material": "French and Italian vernacular manuscripts, 14th–16th century",
+      "scripts": [
+        "latin"
+      ],
+      "languages": [
+        "fr",
+        "it"
+      ],
+      "years": [
+        1300,
+        1599
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "E21",
+        "L71"
+      ],
+      "exposure": "CHURRO-DS holds pages from both sources",
+      "transfer": "transfer-verified",
+      "checks": [
+        {
+          "stratum": "L73",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 84.94,
+          "ci95": [
+            78.46,
+            89.65
+          ],
+          "pages": 34,
+          "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
+          "best_other_local": {
+            "reader": "LightOnOCR-3 (Sherlock L40S)",
+            "nes": 88.19,
+            "paired_diff_nes": -3.25,
+            "paired_diff_ci95": [
+              -9.86,
+              1.38
+            ]
+          }
+        }
+      ],
+      "queued": [],
+      "note": "Within noise of LightOnOCR-3 on 34 test pages (paired difference -3.3 points, 95% CI -9.9 to +1.4; 1 of 34 pages hit the 8,192-token cap)."
     },
     {
-     "stratum": "N22",
-     "reader": "emem-indic-ocr-v1 (Colab T4)",
-     "nes": 89.8,
-     "ci95": [
-      87.8,
-      91.0
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-b6-spec-emem-indic-20261217.md",
-     "best_other_local": {
-      "reader": "Indic-OCR-0.9B (Colab T4)",
-      "nes": 89.99,
-      "relationship": "parent model"
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "emem-indic-marathi",
-   "model": "emem-indic",
-   "material": "Printed Marathi books",
-   "scripts": [
-    "devanagari"
-   ],
-   "languages": [
-    "mr"
-   ],
-   "years": [
-    1800,
-    2026
-   ],
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
-   "transfer": "training-overlap-unknown",
-   "checks": [
-    {
-     "stratum": "N89",
-     "reader": "emem-indic-ocr-v1 (Colab T4)",
-     "nes": 90.7,
-     "ci95": [
-      90.2,
-      91.1
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-mc22-emem-indic-n20-n89-20261220.md",
-     "best_other_local": {
-      "reader": "Apple Vision",
-      "nes": 93.14
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "emem-indic-telugu",
-   "model": "emem-indic",
-   "material": "Printed Telugu books",
-   "scripts": [
-    "Telu"
-   ],
-   "languages": [],
-   "years": [
-    1800,
-    2026
-   ],
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
-   "transfer": "training-overlap-unknown",
-   "checks": [
-    {
-     "stratum": "N32",
-     "reader": "emem-indic-ocr-v1 (Colab T4)",
-     "nes": 75.9,
-     "ci95": [
-      71.8,
-      78.5
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
-     "best_other_local": {
-      "reader": "IndicOCR-0.9B (Colab T4)",
-      "nes": 77.07,
-      "relationship": "parent model"
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "emem-indic-odia",
-   "model": "emem-indic",
-   "material": "Printed Odia books",
-   "scripts": [
-    "Orya"
-   ],
-   "languages": [],
-   "years": [
-    1800,
-    2026
-   ],
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
-   "transfer": "training-overlap-unknown",
-   "checks": [
-    {
-     "stratum": "N30",
-     "reader": "emem-indic-ocr-v1 (Colab T4)",
-     "nes": 53.8,
-     "ci95": [
-      48.9,
-      58.2
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
-     "best_other_local": {
-      "reader": "IndicOCR-0.9B (Colab T4)",
-      "nes": 36.22,
-      "relationship": "parent model"
-     }
-    }
-   ],
-   "queued": [],
-   "note": "It misreads about half the text, so check every page."
-  },
-  {
-   "id": "altslate-indic-bengali",
-   "model": "altslate-indic",
-   "material": "Printed Bengali books",
-   "scripts": [
-    "Beng"
-   ],
-   "languages": [],
-   "years": [
-    1800,
-    2026
-   ],
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
-   "transfer": "training-overlap-unknown",
-   "checks": [
-    {
-     "stratum": "N11",
-     "reader": "Indic-OCR-0.9B (Colab T4)",
-     "nes": 89.3,
-     "ci95": [
-      84.4,
-      93.1
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-b6-spec-indic-20261217.md",
-     "best_other_local": {
-      "reader": "PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
-      "nes": 91.1
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "altslate-indic-telugu",
-   "model": "altslate-indic",
-   "material": "Printed Telugu books",
-   "scripts": [
-    "Telu"
-   ],
-   "languages": [],
-   "years": [
-    1800,
-    2026
-   ],
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
-   "transfer": "training-overlap-unknown",
-   "checks": [
-    {
-     "stratum": "N32",
-     "reader": "IndicOCR-0.9B (Colab T4)",
-     "nes": 77.1,
-     "ci95": [
-      72.4,
-      80.1
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-mc24-indic-n29-n33-20261220.md",
-     "best_other_local": {
-      "reader": "emem-indic-ocr-v1 (Colab T4)",
-      "nes": 75.86,
-      "relationship": "fine-tune of this model"
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "altslate-indic-tamil",
-   "model": "altslate-indic",
-   "material": "Printed Tamil",
-   "scripts": [
-    "Taml"
-   ],
-   "languages": [],
-   "years": null,
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
-   "transfer": "did-not-hold-up",
-   "checks": [
-    {
-     "stratum": "N20",
-     "reader": "Indic-OCR-0.9B (Colab T4)",
-     "nes": 44.6,
-     "ci95": [
-      35.5,
-      53.5
-     ],
-     "pages": 36,
-     "report": "bench-corpus/ext-mc21-indic-n20-n89-20261220.md",
-     "best_other_local": {
-      "reader": "Apple Vision",
-      "nes": 49.76
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "qari-arabic",
-   "model": "qari-2b",
-   "material": "Arabic print and handwriting",
-   "scripts": [
-    "arabic"
-   ],
-   "languages": [],
-   "years": null,
-   "media": [
-    "handwriting",
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Full training list unpublished",
-   "transfer": "did-not-hold-up",
-   "checks": [
-    {
-     "stratum": "E6",
-     "reader": "Qari-OCR-v0.3-VL-2B (Colab T4)",
-     "nes": 61.0,
-     "ci95": [
-      52.9,
-      67.7
-     ],
-     "pages": 30,
-     "report": "bench-corpus/ext-b6-spec-qari-20261217.md",
-     "best_other_local": {
-      "reader": "OvisOCR3 (Colab L4)",
-      "nes": 95.6
-     }
+      "id": "churro-iberian-hands",
+      "model": "churro-3b",
+      "material": "Spanish and Portuguese archival handwriting, 15th–18th century",
+      "scripts": [
+        "latin"
+      ],
+      "languages": [
+        "es",
+        "pt"
+      ],
+      "years": [
+        1400,
+        1800
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "L5"
+      ],
+      "exposure": "CHURRO-DS lists the Portuguese and Castilian sets",
+      "transfer": "transfer-verified",
+      "checks": [
+        {
+          "stratum": "L64",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 69.27,
+          "ci95": [
+            59.86,
+            77.53
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
+          "best_other_local": {
+            "reader": "LightOnOCR-3 (Sherlock L40S)",
+            "nes": 72.62,
+            "paired_diff_nes": -3.34,
+            "paired_diff_ci95": [
+              -9.88,
+              2.31
+            ]
+          }
+        }
+      ],
+      "queued": [],
+      "note": "5 of 40 test pages (12.5%) hit the 8,192-token cap (non-cap NES 79.2%); paired against LightOnOCR-3, the difference is -3.3 points (95% CI -9.9 to +2.3)."
     },
     {
-     "stratum": "N44",
-     "reader": "Qari-OCR-v0.3-VL-2B (Colab T4)",
-     "nes": 35.9,
-     "ci95": [
-      30.0,
-      41.6
-     ],
-     "pages": 40,
-     "report": "bench-corpus/ext-b6-spec-qari-20261217.md",
-     "best_other_local": {
-      "reader": "Apple Vision",
-      "nes": 72.6
-     }
+      "id": "churro-dutch-hands",
+      "model": "churro-3b",
+      "material": "Dutch archival handwriting, 17th–18th century",
+      "scripts": [
+        "latin"
+      ],
+      "languages": [
+        "nl"
+      ],
+      "years": [
+        1600,
+        1800
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "L5"
+      ],
+      "exposure": "CHURRO-DS lists the Dutch set",
+      "transfer": "did-not-hold-up",
+      "checks": [
+        {
+          "stratum": "L75",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 40.92,
+          "ci95": [
+            24.3,
+            57.21
+          ],
+          "pages": 20,
+          "report": "bench-corpus/ext-indom-ch-hands-a-churro-3b-20261222.md",
+          "best_other_local": {
+            "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+            "nes": 28.81
+          }
+        }
+      ],
+      "queued": [],
+      "note": "9/20 pages hit the 8,192-token cap; non-cap NES was 74.4%"
     },
     {
-     "stratum": "N95",
-     "reader": "QARI-OCR v0.3 2B (Colab T4)",
-     "nes": 7.1,
-     "ci95": [
-      4.2,
-      10.3
-     ],
-     "pages": 23,
-     "report": "bench-corpus/ext-b195-qari-n95-20261220.md",
-     "best_other_local": {
-      "reader": "Apple Vision",
-      "nes": 29.73
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "mannheim-german-hands",
-   "model": "mannheim-german",
-   "material": "German handwriting, 16th–19th century",
-   "scripts": [
-    "kurrent"
-   ],
-   "languages": [],
-   "years": [
-    1500,
-    1900
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [],
-   "exposure": "No bench source in its published training list",
-   "transfer": "transfer-verified",
-   "checks": [
+      "id": "churro-charters",
+      "model": "churro-3b",
+      "material": "Medieval Latin charters",
+      "scripts": [
+        "latin"
+      ],
+      "languages": [
+        "la"
+      ],
+      "years": [
+        1000,
+        1599
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "L7"
+      ],
+      "exposure": "CHURRO-DS lists the charter set",
+      "transfer": "did-not-hold-up",
+      "checks": [
+        {
+          "stratum": "N63",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 37.42,
+          "ci95": [
+            25.29,
+            49.49
+          ],
+          "pages": 28,
+          "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+          "best_other_local": {
+            "reader": "LightOnOCR-3 (Sherlock L40S)",
+            "nes": 25.78
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
     {
-     "stratum": "L6",
-     "reader": "german-handwriting",
-     "nes": 72.6,
-     "ci95": null,
-     "pages": 80,
-     "report": "bench-corpus/specialists.md",
-     "best_other_local": {
-      "reader": "kurrent-v3",
-      "nes": 64.24,
-      "relationship": "fine-tune of this model"
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "catmus-iberian-hands",
-   "model": "catmus-medieval",
-   "material": "Spanish and Portuguese archival handwriting, 15th–18th century",
-   "scripts": [
-    "latin"
-   ],
-   "languages": [
-    "es",
-    "pt"
-   ],
-   "years": [
-    1400,
-    1800
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [],
-   "exposure": "No bench source in its published training list",
-   "transfer": "transfer-verified",
-   "checks": [
+      "id": "churro-caroline",
+      "model": "churro-3b",
+      "material": "Latin manuscripts in Caroline minuscule, 9th–10th century",
+      "scripts": [
+        "latin"
+      ],
+      "languages": [
+        "la"
+      ],
+      "years": [
+        700,
+        1100
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N58",
+        "N62",
+        "N78"
+      ],
+      "exposure": "CHURRO-DS holds pages from the same collections",
+      "transfer": "transfer-verified",
+      "checks": [
+        {
+          "stratum": "N68",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 65.04,
+          "ci95": [
+            59.52,
+            70.19
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+          "best_other_local": {
+            "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+            "nes": 44.44
+          }
+        }
+      ],
+      "queued": [],
+      "note": "Only 10 of 40 test pages were pure Latin (84.4% NES, 60.5% Word F1); the rest were Old English (20 pages: 53.6% NES, 14.6% Word F1) or mixed Old English and Latin (10 pages: 68.6% NES, 27.5% Word F1), giving 29.3% Word F1 overall."
+    },
     {
-     "stratum": "L5",
-     "reader": "catmus-medieval",
-     "nes": 65.6,
-     "ci95": null,
-     "pages": 80,
-     "report": "bench-corpus/specialists.md",
-     "best_other_local": {
-      "reader": "lightonocr3-4b",
-      "nes": 58.9
-     }
-    }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "catmus-charters",
-   "model": "catmus-medieval",
-   "material": "Medieval Latin charters",
-   "scripts": [
-    "latin"
-   ],
-   "languages": [
-    "la"
-   ],
-   "years": [
-    1000,
-    1599
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [],
-   "exposure": "No bench source in its published training list",
-   "transfer": "did-not-hold-up",
-   "checks": [
+      "id": "churro-arabic-hands",
+      "model": "churro-3b",
+      "material": "Arabic manuscripts",
+      "scripts": [
+        "arabic"
+      ],
+      "languages": [
+        "ar"
+      ],
+      "years": null,
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N1",
+        "N53"
+      ],
+      "exposure": "CHURRO-DS holds pages from both sources",
+      "transfer": "did-not-hold-up",
+      "checks": [
+        {
+          "stratum": "N69",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 34.32,
+          "ci95": [
+            24.94,
+            43.89
+          ],
+          "pages": 20,
+          "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+          "best_other_local": {
+            "reader": "Apple Vision",
+            "nes": 79.02
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
     {
-     "stratum": "L7",
-     "reader": "catmus-medieval",
-     "nes": 38.7,
-     "ci95": null,
-     "pages": 80,
-     "report": "bench-corpus/specialists.md",
-     "best_other_local": {
-      "reader": "xiaomi-ocr-0",
-      "nes": 43.9
-     }
+      "id": "churro-hebrew-hands",
+      "model": "churro-3b",
+      "material": "Hebrew manuscripts",
+      "scripts": [
+        "hebrew"
+      ],
+      "languages": [],
+      "years": null,
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N4",
+        "N55"
+      ],
+      "exposure": "CHURRO-DS holds pages from both sources",
+      "transfer": "did-not-hold-up",
+      "checks": [
+        {
+          "stratum": "N64",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 28.8,
+          "ci95": [
+            16.79,
+            41.14
+          ],
+          "pages": 20,
+          "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+          "best_other_local": {
+            "reader": "LightOnOCR-3 (Sherlock L40S)",
+            "nes": 32.67
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "churro-greek-papyri",
+      "model": "churro-3b",
+      "material": "Greek documentary papyri",
+      "scripts": [
+        "greek"
+      ],
+      "languages": [
+        "grc"
+      ],
+      "years": [
+        -400,
+        700
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N57"
+      ],
+      "exposure": "CHURRO-DS holds pages from the same source",
+      "transfer": "did-not-hold-up",
+      "checks": [
+        {
+          "stratum": "N84",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 0.03,
+          "ci95": [
+            0.0,
+            0.09
+          ],
+          "pages": 32,
+          "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+          "best_other_local": {
+            "reader": "Apple Vision",
+            "nes": 2.34
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "churro-greek-minuscule",
+      "model": "churro-3b",
+      "material": "Greek manuscripts in minuscule",
+      "scripts": [
+        "greek"
+      ],
+      "languages": [
+        "grc"
+      ],
+      "years": [
+        800,
+        1600
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N3",
+        "N73"
+      ],
+      "exposure": "CHURRO-DS holds pages from both sources",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "churro-devanagari",
+      "model": "churro-3b",
+      "material": "Devanagari documents, 18th–20th century",
+      "scripts": [
+        "devanagari"
+      ],
+      "languages": [],
+      "years": [
+        1700,
+        1960
+      ],
+      "media": [
+        "handwriting",
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [
+        "N6"
+      ],
+      "exposure": "8 of the 40 pages are in the CHURRO-DS test split",
+      "transfer": "did-not-hold-up",
+      "checks": [
+        {
+          "stratum": "N110",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 28.89,
+          "ci95": [
+            19.49,
+            37.87
+          ],
+          "pages": 21,
+          "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+          "best_other_local": {
+            "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+            "nes": 27.68
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "churro-fraktur",
+      "model": "churro-3b",
+      "material": "Books and newspapers in Fraktur or blackletter",
+      "scripts": [
+        "fraktur"
+      ],
+      "languages": [],
+      "years": [
+        1500,
+        1945
+      ],
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [
+        "L8",
+        "L59",
+        "L68"
+      ],
+      "exposure": "CHURRO-DS holds pages from all three sources",
+      "transfer": "transfer-verified",
+      "checks": [
+        {
+          "stratum": "N106",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 92.89,
+          "ci95": [
+            92.13,
+            93.59
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-indom-ch-hands-b-churro-3b-20261222.md",
+          "best_other_local": {
+            "reader": "OvisOCR3 (Sherlock L40S)",
+            "nes": 90.91
+          }
+        }
+      ],
+      "queued": [],
+      "note": "Tested only on one 1800 Latvian blackletter book whose reference text lacked an independent second review (Tier 2); coverage across 1500–1945 books and newspapers is not yet verified."
+    },
+    {
+      "id": "churro-spanish-print",
+      "model": "churro-3b",
+      "material": "Spanish books and periodicals, 19th century",
+      "scripts": [
+        "latin"
+      ],
+      "languages": [
+        "es"
+      ],
+      "years": [
+        1800,
+        1920
+      ],
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [
+        "E23"
+      ],
+      "exposure": "CHURRO-DS holds pages from the same source",
+      "transfer": "transfer-verified",
+      "checks": [
+        {
+          "stratum": "L13",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 91.2,
+          "ci95": [
+            82.7,
+            97.3
+          ],
+          "pages": 35,
+          "report": "bench-corpus/ext-b3-churro-3b-20261216.md",
+          "best_other_local": {
+            "reader": "OvisOCR3 (Colab L4)",
+            "nes": 95.4
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "churro-typescripts",
+      "model": "churro-3b",
+      "material": "English and French typescripts, 20th century",
+      "scripts": [
+        "latin"
+      ],
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "years": [
+        1890,
+        1990
+      ],
+      "media": [
+        "typescript"
+      ],
+      "exposed_strata": [
+        "E24",
+        "L3"
+      ],
+      "exposure": "CHURRO-DS holds pages from the same sources",
+      "transfer": "transfer-verified",
+      "checks": [
+        {
+          "stratum": "E3",
+          "reader": "CHURRO-3B (Colab T4)",
+          "nes": 93.8,
+          "ci95": [
+            89.8,
+            96.9
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-b3-churro-3b-20261216.md",
+          "best_other_local": {
+            "reader": "LightOnOCR-3-4B (Colab L4)",
+            "nes": 91.7
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "churro-newar",
+      "model": "churro-3b",
+      "material": "Newar manuscripts",
+      "scripts": [
+        "Newa"
+      ],
+      "languages": [],
+      "years": null,
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N75"
+      ],
+      "exposure": "CHURRO-DS holds pages from the same source",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "churro-khmer",
+      "model": "churro-3b",
+      "material": "Khmer palm-leaf manuscripts",
+      "scripts": [
+        "Khmr"
+      ],
+      "languages": [],
+      "years": null,
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N94"
+      ],
+      "exposure": "CHURRO-DS holds pages from the same source",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "churro-nordic-hands",
+      "model": "churro-3b",
+      "material": "Danish and Norwegian handwriting",
+      "scripts": [
+        "latin"
+      ],
+      "languages": [
+        "da",
+        "no"
+      ],
+      "years": [
+        1600,
+        1940
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N56"
+      ],
+      "exposure": "CHURRO-DS holds pages from the same source",
+      "transfer": "did-not-hold-up",
+      "checks": [
+        {
+          "stratum": "L15",
+          "reader": "CHURRO-3B (Colab L4)",
+          "nes": 22.8,
+          "ci95": [
+            13.6,
+            32.2
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-b1b-churro-3b-20261216.md",
+          "best_other_local": {
+            "reader": "LightOnOCR-3-4B (Colab L4)",
+            "nes": 18.6
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "emem-indic-print",
+      "model": "emem-indic",
+      "material": "Printed books in Malayalam, Kannada, Gurmukhi and Gujarati",
+      "scripts": [
+        "Mlym",
+        "Knda",
+        "Guru",
+        "Gujr"
+      ],
+      "languages": [],
+      "years": [
+        1800,
+        2026
+      ],
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+      "transfer": "training-overlap-unknown",
+      "checks": [
+        {
+          "stratum": "N29",
+          "reader": "emem-indic-ocr-v1 (Colab T4)",
+          "nes": 78.9,
+          "ci95": [
+            75.2,
+            81.1
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
+          "best_other_local": {
+            "reader": "IndicOCR-0.9B (Colab T4)",
+            "nes": 75.23,
+            "relationship": "parent model"
+          }
+        },
+        {
+          "stratum": "N31",
+          "reader": "emem-indic-ocr-v1 (Colab T4)",
+          "nes": 90.1,
+          "ci95": [
+            89.2,
+            91.0
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
+          "best_other_local": {
+            "reader": "IndicOCR-0.9B (Colab T4)",
+            "nes": 83.8,
+            "relationship": "parent model"
+          }
+        },
+        {
+          "stratum": "N33",
+          "reader": "emem-indic-ocr-v1 (Colab T4)",
+          "nes": 89.4,
+          "ci95": [
+            87.3,
+            90.7
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
+          "best_other_local": {
+            "reader": "IndicOCR-0.9B (Colab T4)",
+            "nes": 86.79,
+            "relationship": "parent model"
+          }
+        },
+        {
+          "stratum": "N22",
+          "reader": "emem-indic-ocr-v1 (Colab T4)",
+          "nes": 89.8,
+          "ci95": [
+            87.8,
+            91.0
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-b6-spec-emem-indic-20261217.md",
+          "best_other_local": {
+            "reader": "Indic-OCR-0.9B (Colab T4)",
+            "nes": 89.99,
+            "relationship": "parent model"
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "emem-indic-marathi",
+      "model": "emem-indic",
+      "material": "Printed Marathi books",
+      "scripts": [
+        "devanagari"
+      ],
+      "languages": [
+        "mr"
+      ],
+      "years": [
+        1800,
+        2026
+      ],
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+      "transfer": "training-overlap-unknown",
+      "checks": [
+        {
+          "stratum": "N89",
+          "reader": "emem-indic-ocr-v1 (Colab T4)",
+          "nes": 90.7,
+          "ci95": [
+            90.2,
+            91.1
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-mc22-emem-indic-n20-n89-20261220.md",
+          "best_other_local": {
+            "reader": "Apple Vision",
+            "nes": 93.14
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "emem-indic-telugu",
+      "model": "emem-indic",
+      "material": "Printed Telugu books",
+      "scripts": [
+        "Telu"
+      ],
+      "languages": [],
+      "years": [
+        1800,
+        2026
+      ],
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+      "transfer": "training-overlap-unknown",
+      "checks": [
+        {
+          "stratum": "N32",
+          "reader": "emem-indic-ocr-v1 (Colab T4)",
+          "nes": 75.9,
+          "ci95": [
+            71.8,
+            78.5
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
+          "best_other_local": {
+            "reader": "IndicOCR-0.9B (Colab T4)",
+            "nes": 77.07,
+            "relationship": "parent model"
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "emem-indic-odia",
+      "model": "emem-indic",
+      "material": "Printed Odia books",
+      "scripts": [
+        "Orya"
+      ],
+      "languages": [],
+      "years": [
+        1800,
+        2026
+      ],
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+      "transfer": "training-overlap-unknown",
+      "checks": [
+        {
+          "stratum": "N30",
+          "reader": "emem-indic-ocr-v1 (Colab T4)",
+          "nes": 53.8,
+          "ci95": [
+            48.9,
+            58.2
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-mc25-emem-indic-n29-n33-20261220.md",
+          "best_other_local": {
+            "reader": "IndicOCR-0.9B (Colab T4)",
+            "nes": 36.22,
+            "relationship": "parent model"
+          }
+        }
+      ],
+      "queued": [],
+      "note": "It misreads about half the text, so check every page."
+    },
+    {
+      "id": "altslate-indic-bengali",
+      "model": "altslate-indic",
+      "material": "Printed Bengali books",
+      "scripts": [
+        "Beng"
+      ],
+      "languages": [],
+      "years": [
+        1800,
+        2026
+      ],
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+      "transfer": "training-overlap-unknown",
+      "checks": [
+        {
+          "stratum": "N11",
+          "reader": "Indic-OCR-0.9B (Colab T4)",
+          "nes": 89.3,
+          "ci95": [
+            84.4,
+            93.1
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-b6-spec-indic-20261217.md",
+          "best_other_local": {
+            "reader": "PaddleOCR-VL 1.6 bf16 (Mac, MLX)",
+            "nes": 91.1
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "altslate-indic-telugu",
+      "model": "altslate-indic",
+      "material": "Printed Telugu books",
+      "scripts": [
+        "Telu"
+      ],
+      "languages": [],
+      "years": [
+        1800,
+        2026
+      ],
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+      "transfer": "training-overlap-unknown",
+      "checks": [
+        {
+          "stratum": "N32",
+          "reader": "IndicOCR-0.9B (Colab T4)",
+          "nes": 77.1,
+          "ci95": [
+            72.4,
+            80.1
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-mc24-indic-n29-n33-20261220.md",
+          "best_other_local": {
+            "reader": "emem-indic-ocr-v1 (Colab T4)",
+            "nes": 75.86,
+            "relationship": "fine-tune of this model"
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "altslate-indic-tamil",
+      "model": "altslate-indic",
+      "material": "Printed Tamil",
+      "scripts": [
+        "Taml"
+      ],
+      "languages": [],
+      "years": null,
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Wikisource training is documented for Indic-OCR-0.9B, the parent of emem Indic OCR. Exact edition overlap is unknown.",
+      "transfer": "did-not-hold-up",
+      "checks": [
+        {
+          "stratum": "N20",
+          "reader": "Indic-OCR-0.9B (Colab T4)",
+          "nes": 44.6,
+          "ci95": [
+            35.5,
+            53.5
+          ],
+          "pages": 36,
+          "report": "bench-corpus/ext-mc21-indic-n20-n89-20261220.md",
+          "best_other_local": {
+            "reader": "Apple Vision",
+            "nes": 49.76
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "qari-arabic",
+      "model": "qari-2b",
+      "material": "Arabic print and handwriting",
+      "scripts": [
+        "arabic"
+      ],
+      "languages": [],
+      "years": null,
+      "media": [
+        "handwriting",
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Full training list unpublished",
+      "transfer": "did-not-hold-up",
+      "checks": [
+        {
+          "stratum": "E6",
+          "reader": "Qari-OCR-v0.3-VL-2B (Colab T4)",
+          "nes": 61.0,
+          "ci95": [
+            52.9,
+            67.7
+          ],
+          "pages": 30,
+          "report": "bench-corpus/ext-b6-spec-qari-20261217.md",
+          "best_other_local": {
+            "reader": "OvisOCR3 (Colab L4)",
+            "nes": 95.6
+          }
+        },
+        {
+          "stratum": "N44",
+          "reader": "Qari-OCR-v0.3-VL-2B (Colab T4)",
+          "nes": 35.9,
+          "ci95": [
+            30.0,
+            41.6
+          ],
+          "pages": 40,
+          "report": "bench-corpus/ext-b6-spec-qari-20261217.md",
+          "best_other_local": {
+            "reader": "Apple Vision",
+            "nes": 72.6
+          }
+        },
+        {
+          "stratum": "N95",
+          "reader": "QARI-OCR v0.3 2B (Colab T4)",
+          "nes": 7.1,
+          "ci95": [
+            4.2,
+            10.3
+          ],
+          "pages": 23,
+          "report": "bench-corpus/ext-b195-qari-n95-20261220.md",
+          "best_other_local": {
+            "reader": "Apple Vision",
+            "nes": 29.73
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "mannheim-german-hands",
+      "model": "mannheim-german",
+      "material": "German handwriting, 16th–19th century",
+      "scripts": [
+        "kurrent"
+      ],
+      "languages": [],
+      "years": [
+        1500,
+        1900
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [],
+      "exposure": "No bench source in its published training list",
+      "transfer": "transfer-verified",
+      "checks": [
+        {
+          "stratum": "L6",
+          "reader": "german-handwriting",
+          "nes": 72.6,
+          "ci95": null,
+          "pages": 80,
+          "report": "bench-corpus/specialists.md",
+          "best_other_local": {
+            "reader": "kurrent-v3",
+            "nes": 64.24,
+            "relationship": "fine-tune of this model"
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "catmus-iberian-hands",
+      "model": "catmus-medieval",
+      "material": "Spanish and Portuguese archival handwriting, 15th–18th century",
+      "scripts": [
+        "latin"
+      ],
+      "languages": [
+        "es",
+        "pt"
+      ],
+      "years": [
+        1400,
+        1800
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [],
+      "exposure": "No bench source in its published training list",
+      "transfer": "transfer-verified",
+      "checks": [
+        {
+          "stratum": "L5",
+          "reader": "catmus-medieval",
+          "nes": 65.6,
+          "ci95": null,
+          "pages": 80,
+          "report": "bench-corpus/specialists.md",
+          "best_other_local": {
+            "reader": "lightonocr3-4b",
+            "nes": 58.9
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "catmus-charters",
+      "model": "catmus-medieval",
+      "material": "Medieval Latin charters",
+      "scripts": [
+        "latin"
+      ],
+      "languages": [
+        "la"
+      ],
+      "years": [
+        1000,
+        1599
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [],
+      "exposure": "No bench source in its published training list",
+      "transfer": "did-not-hold-up",
+      "checks": [
+        {
+          "stratum": "L7",
+          "reader": "catmus-medieval",
+          "nes": 38.7,
+          "ci95": null,
+          "pages": 80,
+          "report": "bench-corpus/specialists.md",
+          "best_other_local": {
+            "reader": "xiaomi-ocr-0",
+            "nes": 43.9
+          }
+        }
+      ],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "bbaw-greek-minuscule",
+      "model": "bbaw-greek",
+      "material": "Greek manuscripts in minuscule",
+      "scripts": [
+        "greek"
+      ],
+      "languages": [
+        "grc"
+      ],
+      "years": [
+        800,
+        1600
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N3"
+      ],
+      "exposure": "Training list unpublished, so overlap with N3 is unknown",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "muharaf-arabic",
+      "model": "muharaf",
+      "material": "Arabic handwriting, 19th–20th century",
+      "scripts": [
+        "arabic"
+      ],
+      "languages": [
+        "ar"
+      ],
+      "years": [
+        1800,
+        1950
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N1"
+      ],
+      "exposure": "N1 is drawn from its training set",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "midrash-hebrew-documents",
+      "model": "midrash-geniza",
+      "material": "Medieval Hebrew and Judaeo-Arabic documents",
+      "scripts": [
+        "hebrew"
+      ],
+      "languages": [],
+      "years": [
+        900,
+        1500
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N51",
+        "N59",
+        "N64"
+      ],
+      "exposure": "Trained on the source of these strata",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "biblia-hebrew",
+      "model": "biblia",
+      "material": "Medieval Hebrew book hands",
+      "scripts": [
+        "hebrew"
+      ],
+      "languages": [],
+      "years": [
+        1000,
+        1550
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N4"
+      ],
+      "exposure": "N4 is drawn from its training set",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "old-cyrillic-uncial",
+      "model": "old-cyrillic",
+      "material": "Church Slavonic manuscripts",
+      "scripts": [
+        "cyrillic"
+      ],
+      "languages": [
+        "cu"
+      ],
+      "years": [
+        900,
+        1700
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N35"
+      ],
+      "exposure": "The N35 codex is a named training source",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "bdrc-tibetan",
+      "model": "bdrc-tibetan",
+      "material": "Tibetan pecha and woodblock prints",
+      "scripts": [
+        "Tibt"
+      ],
+      "languages": [],
+      "years": null,
+      "media": [
+        "handwriting",
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [
+        "N21",
+        "N85",
+        "N103"
+      ],
+      "exposure": "N85's source is in its training data; N21 and N103 are not yet audited",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "honkoku-kuzushiji",
+      "model": "honkoku",
+      "material": "Japanese kuzushiji",
+      "scripts": [
+        "japanese"
+      ],
+      "languages": [],
+      "years": [
+        1600,
+        1900
+      ],
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "E13"
+      ],
+      "exposure": "Same transcription project; not yet audited page by page",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "qoruyo-syriac-print",
+      "model": "qoruyo-syriac",
+      "material": "Printed Eastern Syriac",
+      "scripts": [
+        "Syrc"
+      ],
+      "languages": [],
+      "years": null,
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Not run on the bench",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "surya-fidel-ethiopic",
+      "model": "surya-fidel",
+      "material": "Ge’ez and Amharic manuscripts",
+      "scripts": [
+        "Ethi"
+      ],
+      "languages": [],
+      "years": null,
+      "media": [
+        "handwriting"
+      ],
+      "exposed_strata": [
+        "N14"
+      ],
+      "exposure": "Trained on HHD-Ethiopic; not yet audited against N14",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "calfa-armenian-print",
+      "model": "calfa-armenian",
+      "material": "Printed Armenian",
+      "scripts": [
+        "Armn"
+      ],
+      "languages": [],
+      "years": null,
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Training editions unpublished; not run on the bench",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "sinhala-print",
+      "model": "sinhala-pali",
+      "material": "Printed Sinhala, and Pali in Sinhala script",
+      "scripts": [
+        "Sinh"
+      ],
+      "languages": [],
+      "years": null,
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Trained on Buddhist printed editions; not run on the bench",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "urdu-nastaliq",
+      "model": "urdu-nastaliq",
+      "material": "Urdu in Nastaliq",
+      "scripts": [
+        "persianOttomanUrdu"
+      ],
+      "languages": [
+        "ur"
+      ],
+      "years": null,
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Lists Rekhta, UNB and UrduDoc; not run on N10",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "openiti-persian-print",
+      "model": "openiti-persian",
+      "material": "Printed Persian",
+      "scripts": [
+        "persianOttomanUrdu"
+      ],
+      "languages": [
+        "fa"
+      ],
+      "years": null,
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Not run on the bench",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "openiti-ottoman-print",
+      "model": "openiti-ottoman",
+      "material": "Printed Ottoman Turkish",
+      "scripts": [
+        "persianOttomanUrdu"
+      ],
+      "languages": [
+        "ota",
+        "tr"
+      ],
+      "years": null,
+      "media": [
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Not run on the bench",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
+    },
+    {
+      "id": "bandit-hanja",
+      "model": "bandit",
+      "material": "Korean historical records in Hanja columns",
+      "scripts": [
+        "korean"
+      ],
+      "languages": [],
+      "years": null,
+      "media": [
+        "handwriting",
+        "print",
+        "newspaper"
+      ],
+      "exposed_strata": [],
+      "exposure": "Trained on the Sillok and AI Hub sets; not run on the bench",
+      "transfer": "unverified-transfer",
+      "checks": [],
+      "queued": [],
+      "note": null
     }
-   ],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "bbaw-greek-minuscule",
-   "model": "bbaw-greek",
-   "material": "Greek manuscripts in minuscule",
-   "scripts": [
-    "greek"
-   ],
-   "languages": [
-    "grc"
-   ],
-   "years": [
-    800,
-    1600
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N3"
-   ],
-   "exposure": "Training list unpublished, so overlap with N3 is unknown",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "muharaf-arabic",
-   "model": "muharaf",
-   "material": "Arabic handwriting, 19th–20th century",
-   "scripts": [
-    "arabic"
-   ],
-   "languages": [
-    "ar"
-   ],
-   "years": [
-    1800,
-    1950
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N1"
-   ],
-   "exposure": "N1 is drawn from its training set",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "midrash-hebrew-documents",
-   "model": "midrash-geniza",
-   "material": "Medieval Hebrew and Judaeo-Arabic documents",
-   "scripts": [
-    "hebrew"
-   ],
-   "languages": [],
-   "years": [
-    900,
-    1500
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N51",
-    "N59",
-    "N64"
-   ],
-   "exposure": "Trained on the source of these strata",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "biblia-hebrew",
-   "model": "biblia",
-   "material": "Medieval Hebrew book hands",
-   "scripts": [
-    "hebrew"
-   ],
-   "languages": [],
-   "years": [
-    1000,
-    1550
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N4"
-   ],
-   "exposure": "N4 is drawn from its training set",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "old-cyrillic-uncial",
-   "model": "old-cyrillic",
-   "material": "Church Slavonic manuscripts",
-   "scripts": [
-    "cyrillic"
-   ],
-   "languages": [
-    "cu"
-   ],
-   "years": [
-    900,
-    1700
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N35"
-   ],
-   "exposure": "The N35 codex is a named training source",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "bdrc-tibetan",
-   "model": "bdrc-tibetan",
-   "material": "Tibetan pecha and woodblock prints",
-   "scripts": [
-    "Tibt"
-   ],
-   "languages": [],
-   "years": null,
-   "media": [
-    "handwriting",
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [
-    "N21",
-    "N85",
-    "N103"
-   ],
-   "exposure": "N85's source is in its training data; N21 and N103 are not yet audited",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "honkoku-kuzushiji",
-   "model": "honkoku",
-   "material": "Japanese kuzushiji",
-   "scripts": [
-    "japanese"
-   ],
-   "languages": [],
-   "years": [
-    1600,
-    1900
-   ],
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "E13"
-   ],
-   "exposure": "Same transcription project; not yet audited page by page",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "qoruyo-syriac-print",
-   "model": "qoruyo-syriac",
-   "material": "Printed Eastern Syriac",
-   "scripts": [
-    "Syrc"
-   ],
-   "languages": [],
-   "years": null,
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Not run on the bench",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "surya-fidel-ethiopic",
-   "model": "surya-fidel",
-   "material": "Ge’ez and Amharic manuscripts",
-   "scripts": [
-    "Ethi"
-   ],
-   "languages": [],
-   "years": null,
-   "media": [
-    "handwriting"
-   ],
-   "exposed_strata": [
-    "N14"
-   ],
-   "exposure": "Trained on HHD-Ethiopic; not yet audited against N14",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "calfa-armenian-print",
-   "model": "calfa-armenian",
-   "material": "Printed Armenian",
-   "scripts": [
-    "Armn"
-   ],
-   "languages": [],
-   "years": null,
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Training editions unpublished; not run on the bench",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "sinhala-print",
-   "model": "sinhala-pali",
-   "material": "Printed Sinhala, and Pali in Sinhala script",
-   "scripts": [
-    "Sinh"
-   ],
-   "languages": [],
-   "years": null,
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Trained on Buddhist printed editions; not run on the bench",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "urdu-nastaliq",
-   "model": "urdu-nastaliq",
-   "material": "Urdu in Nastaliq",
-   "scripts": [
-    "persianOttomanUrdu"
-   ],
-   "languages": [
-    "ur"
-   ],
-   "years": null,
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Lists Rekhta, UNB and UrduDoc; not run on N10",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "openiti-persian-print",
-   "model": "openiti-persian",
-   "material": "Printed Persian",
-   "scripts": [
-    "persianOttomanUrdu"
-   ],
-   "languages": [
-    "fa"
-   ],
-   "years": null,
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Not run on the bench",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "openiti-ottoman-print",
-   "model": "openiti-ottoman",
-   "material": "Printed Ottoman Turkish",
-   "scripts": [
-    "persianOttomanUrdu"
-   ],
-   "languages": [
-    "ota",
-    "tr"
-   ],
-   "years": null,
-   "media": [
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Not run on the bench",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  },
-  {
-   "id": "bandit-hanja",
-   "model": "bandit",
-   "material": "Korean historical records in Hanja columns",
-   "scripts": [
-    "korean"
-   ],
-   "languages": [],
-   "years": null,
-   "media": [
-    "handwriting",
-    "print",
-    "newspaper"
-   ],
-   "exposed_strata": [],
-   "exposure": "Trained on the Sillok and AI Hub sets; not run on the bench",
-   "transfer": "unverified-transfer",
-   "checks": [],
-   "queued": [],
-   "note": null
-  }
- ]
+  ]
 }
