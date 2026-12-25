@@ -353,6 +353,7 @@
     "n306_onondaga_shea_1859.py": "570cdef3a6a758b5e3dee8f525e91423e73e0c5e2847b706f380c21479fdeda7",
     "n307_rajasthani_macalister_1898.py": "b21c7168abaef9d1dddd3f0ba438c170aed57be730be0256cfbdc73410e5a3f5",
     "n308_ro_nistor_diary.py": "38b650118a62fb040b1018e73585af9a797f666fc2184716393bee78bd637a08",
+    "n309_balochi_academy_nastaliq.py": "e99f0746943b6ba76e6d1360e6471434fb39ba16e524c40641374905b885b7fe",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
@@ -3927,6 +3928,16 @@
       "publisher": "Europeana 1914-1918 / Transcribathon.eu (Biblioteca Județeană Octavian Goga Cluj, CC BY-SA 3.0)",
       "review_evidence": "14 clean, illustration-free, single-page, pure Romanian Latin-script cursive diary pages (Story 106191 items 1070082, 1070085, 1070088, 1070094, 1070097, 1070100, 1070108, 1070114, 1070118, 1070196, 1070202, 1070208, 1070220, 1070226; order indices 13, 16, 19, 25, 28, 31, 37, 40, 43, 121, 127, 133, 145, 151; 24,051 chars, 284 lines, mean 1,717.9 chars/page) from Dumitru Nistor, prizonier de război în Japonia (1914-1918, Europeana 1914-1918 contribution 6191, CC BY-SA 3.0, held by Biblioteca Județeană 'Octavian Goga' Cluj). Every page has CompletionStatus='Review', TranscriptionSource='manual', and March-April 2017 timestamp (8 years before the 2025 Transkribus Processing API run) across 10 distinct human volunteers. All 14 native ~1190x1600 RGB JPEG scans visually inspected; illustrated pages (ord 34 Franz Joseph portrait, ord 49 illuminated drop-cap) excluded. Historical/dialectal spellings and diacritics (ò, ḑ, î, â, ă, ș, ț) preserved verbatim; inline HTML tags stripped with empty string to avoid spurious intra-word spaces. Kept conservatively at Tier 2 (external-human-unreviewed) with publish_image=false per extension policy. Deterministic builder n308_ro_nistor_diary.py (stage1 == stage2, draw_digest c8aa96968867a6b60f30a4040badd046c01e797bd28f5798a288102565bfddc6). Clean pinned CHURRO-DS cbeaba69 audit (71.83 MB peak RSS): 154 Romanian language records, 1 unrelated substring metadata hit (impact/00419586), 7 text identifier hits, 0/911 passage hits, 0/99,491 image SHA-256 hits, 0/32,760 held-out perceptual matches (0 borderline), 0 intradraw matches (0 borderline), 0 manifest duplicates. Exposure note: Gordea et al. (2026, doi:10.5281/zenodo.18890949) tested Transkribus Titan I bis on chapter 1 (starting CER ~15.26%).",
       "sha256": "0c426e3e0c567ee2863f4f2b5e0d4e41af2a1711f0fb51ad319e886f9ed9d141",
+      "url_field": "reference_url"
+    },
+    "N309": {
+      "gt_origin": "external-human-verified",
+      "host": "huggingface.co",
+      "notes": "CC BY 4.0 (publish_image=false, licence_permits_images=true). Provider human-verified claim by Balochi Academy; project_native_reviewed=false. NOTE: shah-bakhsh/BalOCR LoRA adapter trained on academy_ocr_v1 train split must NOT be evaluated as unseen on N309.",
+      "publisher": "Balochi Academy NLP Ecosystem / Thaheer Production — Balochi OCR Ground Truth Dataset v1.0 (2026-05-01), redistributed in shah-bakhsh/BalDataset BalOCR-Dataset-v2.zip (CC BY 4.0)",
+      "review_evidence": "12 spotless, multi-paragraph Balochi Nastaliq printed book pages (b1, b68, b75, b77, b82, b90, b101, b103, b107, b109, b121, b123; 156 paragraphs, 24,152 chars) from an undated modern Balochi translation of African folktales with occasional English story titles and parenthetical teller names. Selected from BalOCR-Dataset-v2.zip strictly from exact original_path_and_dimension_check records with zero red/blue digital spellcheck squiggles (excluding garbled 1000412*.png PDF extractions and English-only 1000414477.png). All 12 pages visually inspected across contact sheets (sheet1-3.png); full-res checks on b68, b75, and b103 confirmed verbatim Nastaliq word/diacritic/punctuation fidelity. First Balochi (bal) stratum in ArchiveOCRBench; non-scriptural (Check 1 pass). Clean pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 53.5 MB peak RSS): 0 Balochi records, 0 metadata hits, 0 text identifier hits, 0 passage hits (821 anchors), 0 image SHA-256 hits, 0 intradraw matches (66 pairs, 0 borderline), 0 held-out perceptual matches (28,080 pairs, 0 borderline), 0 manifest duplicates.",
+      "script_sha256": "e99f0746943b6ba76e6d1360e6471434fb39ba16e524c40641374905b885b7fe",
+      "sha256": "c69e23805df9bcf1cdced9211e7e2e2961a064172e9cb36e71bea7f03a0354d2",
       "url_field": "reference_url"
     },
     "N31": {
