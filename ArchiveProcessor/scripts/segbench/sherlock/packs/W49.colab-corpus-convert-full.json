@@ -1,56 +1,38 @@
 {
   "tag": "W49.colab-corpus-convert-full",
-  "pack": "corpus-phase2-20261220",
-  "mac": "artifacts/corpus-phase2-20261220",
-  "submit": "support/corpus-phase2/submit.sh",
-  "jobs": 39,
-  "gpu_hours": 391.5,
+  "pack": "w49-stage3-metadata-20261224b",
+  "mac": "artifacts/w49-stage3-metadata-20261224b",
+  "submit": "support/submit.sh",
+  "jobs": 6,
+  "gpu_hours": 24.75,
   "review": "execution-plans/items/W49.colab-corpus-convert-full.md",
   "imports": [
-    {"dir": "code/institutional-compute", "modules": ["cluster_ocr"]},
-    {"modules": ["vllm"]}
+    {
+      "dir": "support",
+      "modules": [
+        "run_metadata_vllm"
+      ]
+    },
+    {
+      "modules": [
+        "vllm"
+      ]
+    }
   ],
   "creates": [
-    "$FS_ROOT/corpus-phase2-20261220",
-    "$GROUP_HOME/$USER/archive-suite/sherlock-results/corpus-phase2-20261220",
-    "$SCRATCH/cache/pip",
-    "$SH_SHIM/sitecustomize.py"
+    "$FS_ROOT/w49-stage3-metadata-20261224b",
+    "$GROUP_HOME/$USER/archive-suite/sherlock-results/w49-stage3-metadata-20261224b"
   ],
   "provenance": [
-    "kit.json",
-    "pages-000.jsonl",
-    "pages-001.jsonl",
-    "pages-002.jsonl",
-    "pages-003.jsonl",
-    "pages-004.jsonl",
-    "pages-005.jsonl",
-    "pages-006.jsonl",
-    "pages-007.jsonl",
-    "pages-008.jsonl",
-    "pages-009.jsonl",
-    "pages-010.jsonl",
-    "pages-011.jsonl",
-    "pages-012.jsonl",
-    "pages-013.jsonl",
-    "pages-014.jsonl",
-    "pages-015.jsonl",
-    "pages-016.jsonl",
-    "pages-017.jsonl",
-    "pages-018.jsonl",
-    "pages-019.jsonl",
-    "pages-020.jsonl",
-    "pages-021.jsonl",
-    "pages-022.jsonl",
-    "pages-023.jsonl",
-    "pages-024.jsonl"
+    "manifest.json"
   ],
   "requires": [
-    "$FS_ROOT/corpus-phase2-20261220/kit/kit.json"
+    "$HF_HOME/hub/models--Qwen--Qwen3.6-35B-A3B-FP8"
   ],
-  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/corpus-phase2-20261220",
+  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/w49-stage3-metadata-20261224b",
   "collect": [
-    "$FS_ROOT/corpus-phase2-20261220/jobs.tsv",
-    "$FS_ROOT/corpus-phase2-20261220/logs"
+    "$FS_ROOT/w49-stage3-metadata-20261224b/jobs.tsv",
+    "$FS_ROOT/w49-stage3-metadata-20261224b/logs"
   ],
-  "release": "out-35b.tar and out-9b.tar collected into the Mac artifact; unpack and run phase2_compare.py to build frontier-queue.jsonl, then run Stage 3 metadata and hold before Stage 4 PDF assembly"
+  "release": "results fetched: import the pilot and results zips with phase2_metadata.py import-colab-pack (pack stage3/w49-metadata-20261224b), then hold before Stage 4; build no PDFs"
 }
