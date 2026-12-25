@@ -123,6 +123,7 @@
     "l172_zoque_berendt_1862.py": "e7050debd27239d3ccada2a5a086b71758e1ac62ce7e789abbe886015c082fb8",
     "l173_allentiac_valdivia_1607.py": "3e1daa741e17ed5f6db59c6bf190785778141a32e875baeb491f363957d9bf07",
     "l174_otomi_huichapan.py": "46fbd358de626245d3855110490eac60c1e5af3fdeaa30a123863f852a1fe010",
+    "l175_kaqchikel_brinton_1885.py": "a0f28fd7d1f584c189232eead4dedc9e7d9de90745b3b0dd89548481817af031",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
@@ -1364,6 +1365,16 @@
       "publisher": "David Charles Wright Carr (diplomatic paleographic transcription of Códice de Huichapan, 2015 revision, © 2001); INAH / BNAH photographic facsimiles",
       "review_evidence": "Tier 1 scholarly diplomatic paleographic transcription of Códice de Huichapan (BNAH Testimonios Pictográficos 35-60, c. 1632, San Mateo Huichapan) by David Charles Wright Carr (El-Codice-de-Huichapan_Wright-Carr_2015.pdf, Microsoft Word 2013 native text, 41 pp.). Paired 1-to-1 with 12 full-resolution INAH photographic folio JPGs (codice_1137..1152, ~2100x3000 RGB) from https://repositorio.inah.gob.mx/o-53547. All 12 folios (f01r, f01v, f04v, f06r, f07v, f12v, f14r, f25v, f27r, f27v, f31r, f32r) visually verified against folio images and Wright-Carr PDF headings/incipits; editorial apparatus brackets ([borrado], [roto], [ilegible], [al margen ...], [entre renglones:], [?], [tachado: ...]) stripped deterministically by l174_otomi_huichapan.py while retaining diplomatic 17c Franciscan Otomí orthography and inline abbreviation expansions (s[an] -> san, a[ñ]os -> años). publish_image=false; copyrighted transcription text kept in private rehearsal cache only, never redistributed in git.",
       "sha256": "01a4038349a8e610c82b9c6ea632c5aabbc25b83426838668ec572c53d86f42e",
+      "url_field": "reference_url"
+    },
+    "L175": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "en.wikisource.org",
+      "note": "Tier 3 Latin America (Kaqchikel Maya, new language). 16 proofread (level-3) even-numbered Kaqchikel-only pages of Brinton (1885) Annals of the Cakchiquels (24,224 chars). Colonial Parra glyphs preserved in Unicode Latin Extended-D (ꜫ/Ꜭ/ꜭ/ꜯ). publish_image=false.",
+      "publisher": "English Wikisource (en.wikisource.org ProofreadPage level 3)",
+      "review_evidence": "16 clean zero-template level-3 proofread even pages (DjVu pp. 74, 78, 80, 86, 90, 92, 94, 96, 102, 108, 110, 112, 116, 120, 130, 150; printed pp. 68, 72, 74, 80, 84, 86, 88, 90, 96, 102, 104, 106, 110, 114, 124, 144; 24,224 chars) from Daniel G. Brinton (ed.), The Annals of the Cakchiquels (Philadelphia, 1885; IA annalsofcakchiqu00darich via Wikimedia Commons File:The_Annals_of_the_Cakchiquels.djvu; DjVu SHA-256 155852ababceb86409f040c0b57052ca0f1eb2bd4ea116a0327189393cf640d2). Visual spot-check of p074, p102, and p150 confirmed exact character fidelity including colonial Parra letters (ꜫ U+A72B, Ꜭ/ꜭ U+A72C/U+A72D, ꜯ U+A72F). Zero LLM edits. Pinned CHURRO-DS cbeaba69 107-shard audit (99,491 rows, 0 Kaqchikel records) clean: 0 metadata/passage/image-SHA/intradraw/heldout perceptual hits (50.67 MB peak RSS; 2 incidental Europeana/NewsEye-Fin text-identifier substring hits with 0 passage match).",
+      "script_sha256": "a0f28fd7d1f584c189232eead4dedc9e7d9de90745b3b0dd89548481817af031",
+      "sha256": "a72c1aba7d9cb614aaefb045291e089508d085a9b1b3524a5ab312764a8f975b",
       "url_field": "reference_url"
     },
     "L19": {
@@ -3597,6 +3608,15 @@
       "sha256": "eee8b096a6e5895d53ba47452d05becdfab1907293a19c43aae4466284291feb",
       "url_field": "item_url"
     },
+    "N288": {
+      "gt_origin": "external-human-verified",
+      "host": "huggingface.co",
+      "publisher": "GiangLuu/historical-vietnamese-newspaper-ocr (CC BY-NC 4.0 project contributions; scans courtesy of Huỳnh Chiếu Đẳng, Quán Ven Đường – Kho Sách Xưa)",
+      "publisher_work": "https://huggingface.co/datasets/GiangLuu/historical-vietnamese-newspaper-ocr",
+      "review_evidence": "Tier 1: 20 balanced strictly clean pages (10 Phong Hóa 1932–1936 Hanoi 3-column weekly + 10 Phụ Nữ Tân Văn 1929–1934 Saigon 2-column weekly; 99,291 chars; 20 distinct issues; 12 from release test split + 8 crisp dev pages) from GiangLuu/historical-vietnamese-newspaper-ocr (released 2026-12-24; dev.parquet SHA-256 23a0dbb0ff6a2a05f8a7e23a5f18143dcfdeb453dbb59650a3047a10a0f5224c; test.parquet SHA-256 cff62aedefecd152e710706d2caf0870a75bec36c3dad9e6764165be9ecd513f). Manually reviewed by a Vietnamese-speaking annotator preserving historical spelling, diacritics, hyphens, punctuation, headings, captions, and ads in reading order; zero `[...]` or `[reconstructed]` brackets. Built deterministically by n288_vi_quocngu_news.py (byte-for-byte reproducible, source-pairs.jsonl SHA-256 f80f13d44983019db1c529f2b1479ef4dc1b1e16351909f0586692130cc02951). Visually verified PH_185_p002, PH_001_p010, PNTV_059_p013_L, and PNTV_061_p017 against the scans (noted decorative unaccented woodblock headline 'CONG VIEC TRONG BEP' on PNTV_061_p017 and drop-cap 'O' for 'Ở' on PH_185_p002). Pinned CHURRO-DS cbeaba69 audit clean (n288-vi-quocngu-news-churro-audit.json, 107 shards / 99,491 rows, peak RSS 90.8 MB: 0 metadata/text/passage/SHA/intradraw/held-out/manifest hits).",
+      "sha256": "9c27d0836e35cb7e0dd8545758cfd11b54cf8f5c8e82ee99abe41b8d3b0621aa",
+      "url_field": "reference_url"
+    },
     "N289": {
       "gt_origin": "external-human-unreviewed",
       "host": "wikisource.org",
@@ -3613,6 +3633,15 @@
       "publisher": "Malayalam Wikisource contributors",
       "review_evidence": "40 Malayalam Wikisource VALIDATED (level 4, two-contributor) pages of Keralolpatti (1868) from the pinned indic_wikisource snapshot, mechanically verified for quality==VALIDATED.",
       "sha256": "71de3bd2097424fbbefad9fa64be0240985673cd5b0ae1866f928dbc4ffa6e1a",
+      "url_field": "reference_url"
+    },
+    "N290": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ms.wikisource.org",
+      "publisher": "Malay Wikisource (ms.wikisource.org) proofreading contributors (Hadithfajri, Hakimi97) against Wikimedia Commons / Leiden University Libraries facsimiles",
+      "publisher_work": "https://ms.wikisource.org/wiki/Kategori:Laman_indeks_karya_yang_asal_dalam_bahasa_Melayu_bertulisan_Jawi",
+      "review_evidence": "13 Proofread (pagequality level 3) Jawi-script pages (10,260 chars total) from four genuine 19c handwritten Malay Jawi literary manuscripts: Syair Rakis (Brunei, c. 1845-1847, pp. 1-9, public domain), Syair Sultan Abdul Muluk (Leiden Or. 1740, p. 7 full 4-column spread, CC BY 4.0), Syair Sinyor Kista (Leiden Or. 1895, p. 8 illuminated opening spread + p. 61 closing folio, CC BY 4.0), and Hikayat Si Miskin (Leiden Or. 3319, p. 9 illuminated opening spread, CC BY 4.0). Unproofread level 1 pages excluded (Or. 1696 p8/p9, Or. 1740 p8/p101). Visually inspected rakis_p01, rakis_p02, or1740_p07, or1895_p08, or1895_p61, and or3319_p09: crisp handwritten Jawi calligraphy matching Wikisource transcriptions with minor human typos preserved verbatim (zero LLM edits). Deterministic builder n290_id_ms_hw_jawi_ms.py (stage1 == stage2, 27/27 files identical, draw_digest b941bae21c9b87d9fc60326b4b6bedee627253f5a27eb55409ca433fefa85fc5). Pinned CHURRO-DS cbeaba69 audit (n290-id-ms-hw-jawi-ms-churro-audit.json, 107 shards / 99,491 rows, peak RSS 103.14 MB): 0 metadata hits, 0/395 passage hits, 0/99,491 exact image SHA-256 hits, 0/78 intra-draw matches, 0/30,420 held-out perceptual matches (1 borderline), 0 manifest duplicates, 1 Malay language record, 3 generic text_identifier_hits.",
+      "sha256": "2cb60fefbb8a2e4b3a55aa1351f728095fdacabf664106cb48af79c40d5ad47e",
       "url_field": "reference_url"
     },
     "N30": {
@@ -4186,24 +4215,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N288": {
-      "gt_origin": "external-human-verified",
-      "host": "huggingface.co",
-      "publisher": "GiangLuu/historical-vietnamese-newspaper-ocr (CC BY-NC 4.0 project contributions; scans courtesy of Huỳnh Chiếu Đẳng, Quán Ven Đường – Kho Sách Xưa)",
-      "publisher_work": "https://huggingface.co/datasets/GiangLuu/historical-vietnamese-newspaper-ocr",
-      "review_evidence": "Tier 1: 20 balanced strictly clean pages (10 Phong Hóa 1932–1936 Hanoi 3-column weekly + 10 Phụ Nữ Tân Văn 1929–1934 Saigon 2-column weekly; 99,291 chars; 20 distinct issues; 12 from release test split + 8 crisp dev pages) from GiangLuu/historical-vietnamese-newspaper-ocr (released 2026-12-24; dev.parquet SHA-256 23a0dbb0ff6a2a05f8a7e23a5f18143dcfdeb453dbb59650a3047a10a0f5224c; test.parquet SHA-256 cff62aedefecd152e710706d2caf0870a75bec36c3dad9e6764165be9ecd513f). Manually reviewed by a Vietnamese-speaking annotator preserving historical spelling, diacritics, hyphens, punctuation, headings, captions, and ads in reading order; zero `[...]` or `[reconstructed]` brackets. Built deterministically by n288_vi_quocngu_news.py (byte-for-byte reproducible, source-pairs.jsonl SHA-256 f80f13d44983019db1c529f2b1479ef4dc1b1e16351909f0586692130cc02951). Visually verified PH_185_p002, PH_001_p010, PNTV_059_p013_L, and PNTV_061_p017 against the scans (noted decorative unaccented woodblock headline 'CONG VIEC TRONG BEP' on PNTV_061_p017 and drop-cap 'O' for 'Ở' on PH_185_p002). Pinned CHURRO-DS cbeaba69 audit clean (n288-vi-quocngu-news-churro-audit.json, 107 shards / 99,491 rows, peak RSS 90.8 MB: 0 metadata/text/passage/SHA/intradraw/held-out/manifest hits).",
-      "sha256": "9c27d0836e35cb7e0dd8545758cfd11b54cf8f5c8e82ee99abe41b8d3b0621aa",
-      "url_field": "reference_url"
-    },
-    "N290": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "ms.wikisource.org",
-      "publisher": "Malay Wikisource (ms.wikisource.org) proofreading contributors (Hadithfajri, Hakimi97) against Wikimedia Commons / Leiden University Libraries facsimiles",
-      "publisher_work": "https://ms.wikisource.org/wiki/Kategori:Laman_indeks_karya_yang_asal_dalam_bahasa_Melayu_bertulisan_Jawi",
-      "review_evidence": "13 Proofread (pagequality level 3) Jawi-script pages (10,260 chars total) from four genuine 19c handwritten Malay Jawi literary manuscripts: Syair Rakis (Brunei, c. 1845-1847, pp. 1-9, public domain), Syair Sultan Abdul Muluk (Leiden Or. 1740, p. 7 full 4-column spread, CC BY 4.0), Syair Sinyor Kista (Leiden Or. 1895, p. 8 illuminated opening spread + p. 61 closing folio, CC BY 4.0), and Hikayat Si Miskin (Leiden Or. 3319, p. 9 illuminated opening spread, CC BY 4.0). Unproofread level 1 pages excluded (Or. 1696 p8/p9, Or. 1740 p8/p101). Visually inspected rakis_p01, rakis_p02, or1740_p07, or1895_p08, or1895_p61, and or3319_p09: crisp handwritten Jawi calligraphy matching Wikisource transcriptions with minor human typos preserved verbatim (zero LLM edits). Deterministic builder n290_id_ms_hw_jawi_ms.py (stage1 == stage2, 27/27 files identical, draw_digest b941bae21c9b87d9fc60326b4b6bedee627253f5a27eb55409ca433fefa85fc5). Pinned CHURRO-DS cbeaba69 audit (n290-id-ms-hw-jawi-ms-churro-audit.json, 107 shards / 99,491 rows, peak RSS 103.14 MB): 0 metadata hits, 0/395 passage hits, 0/99,491 exact image SHA-256 hits, 0/78 intra-draw matches, 0/30,420 held-out perceptual matches (1 borderline), 0 manifest duplicates, 1 Malay language record, 3 generic text_identifier_hits.",
-      "sha256": "2cb60fefbb8a2e4b3a55aa1351f728095fdacabf664106cb48af79c40d5ad47e",
       "url_field": "reference_url"
     }
   }
