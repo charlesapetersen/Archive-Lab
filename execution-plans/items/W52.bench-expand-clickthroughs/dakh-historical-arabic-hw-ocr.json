@@ -1,0 +1,21 @@
+{
+  "id": "dakh-historical-arabic-hw-ocr",
+  "stratum": "new (Arabic historical handwritten pages, 8 distinct books)",
+  "language_script": "Arabic (Arabic)",
+  "title": "Dakh/Historical-Arabic-Handwritten-OCR (Hugging Face, gated auto)",
+  "url": "https://huggingface.co/datasets/Dakh/Historical-Arabic-Handwritten-OCR",
+  "access": "manual-gate",
+  "blocker": "Hugging Face dataset is gated=auto (HTTP 401 on raw README/files without accepting Apache 2.0 terms while signed in).",
+  "what_to_download": "Open in browser signed into Hugging Face, accept the gated Apache 2.0 terms (auto-approved), and download all 40 paired .png/.txt files (0500..0539) plus README.md to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/dakh-historical-arabic-hw-ocr/.",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "paired_txt_per_page",
+    "ill_page_range": null,
+    "provider": "Hugging Face / Dakh"
+  },
+  "status": "pending",
+  "added_by": "W52.bench-expand-acquire-2",
+  "added_date": "2026-12-25",
+  "notes": "HF API lists license=apache-2.0, language=ar, size_categories=n<1K, 82 files (0500.png/txt..0539.png/txt plus .gitattributes). Description states experts meticulously transcribed 40 historical Arabic handwritten pages (5 pages from each of 8 distinct books across different geographies and centuries). Once downloaded, check README/provenance for dates, scripts, CHURRO-DS overlap, and which open Arabic Tier 1.a slots (ar-hw-early-abbasid-book, ar-hw-sudani-west-africa, ar-hw-persianate-indian-nastaliq, ar-hw-ottoman-chancery-sijill) each book can fill."
+}
