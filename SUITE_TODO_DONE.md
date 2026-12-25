@@ -26386,3 +26386,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead persian-mss-hungary-38142 (catalogue; excerpts only, no page transcriptions); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-persian-hungary -->
 - 2026-12-24 W52.bench-expand-acquire-1 slice: dropped lead persian-arabic-birnbaum-38641 (catalogue, no page transcriptions); nothing frozen. The recovered uncommitted el-type-early-modern-venice screen was not reapplied: slot 5 had already recorded try 2 on that gap. $0. · §bench <!-- /W52.bench-expand-acquire-1-20261224-birnbaum -->
+
+- 2026-12-24 W52.bench-expand-acquire-1 slice: returned lead tenek-quiros-1711-hurch to needs_pair and recorded its text layer as machine OCR, so re-triage cannot mark it ready again; nothing frozen. $0. · §bench <!-- /W52.bench-expand-acquire-1-20261224-tenek -->
