@@ -147,6 +147,7 @@
     "l195_jamaican_jekyll_1907.py": "0ce600ad6638ae1c470e32485932f149e28105db17e7167ed01bd61373484e94",
     "l196_wiradyuri_mathews_1904.py": "131f540811ceec1d0bcb47e538a37bc9e61ea92096b5a35fbf094dd4dc40cdc4",
     "l197_creole_gombo_hearn_1885.py": "09f2a8b90a4dd248fb358fddd1bb3ef76d347ac8c13a224cce617449d1f6d678",
+    "l199_bagobo_gisbert_1892.py": "5670e0f597986022a04b80966631af6ea49956b13c81ff2f36dc1eebe5cecc89",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
     "l21_hassall_letterbook.py": "7d8ea82ed9d2f5ae5650f09b881a359f0d0e3c7549afaa82b6cfa92b905f745a",
@@ -376,6 +377,7 @@
     "n319_braj_rahim_1926.py": "1d7d7962563abd47c5fd2f47528e77545c583cdffeea0b943a8575795b27f7c8",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
     "n320_awadhi_padmavat_1924.py": "211ac871ce533de6e0689631665615bef5e0fad1ed8eaac3973d450e33f5b7e7",
+    "n321_uk_javorskyj_skoropys_1691_1698.py": "17579852c587ded34e4509451b38b761322d4f3c20c999fb84f01c70e2c4b7ad",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
@@ -494,8 +496,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n321_uk_javorskyj_skoropys_1691_1698.py": "17579852c587ded34e4509451b38b761322d4f3c20c999fb84f01c70e2c4b7ad"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -1620,6 +1621,14 @@
       "publisher": "Will H. Coleman, New York (1885; Internet Archive gombozhbeslitt00hearuoft, University of Toronto) & Project Gutenberg #44866 (PGDP)",
       "review_evidence": "12 consecutive crisp single-column dictionary pages (printed pp. 27-38; PDF pp. 35-46; proverbs 219-341; 53 page-local footnotes) from Lafcadio Hearn, 'Gombo Zhèbes.' Little Dictionary of Creole Proverbs, Selected from Six Creole Dialects (New York: Will H. Coleman, 1885). Covers six French-lexifier Creole dialects, predominantly Caribbean/Latin America: Martinique (42), Trinidad (18), Hayti (7), Guyane/Guyana (5), plus Louisiana (20) and Mauritius (30). Sample pages visually inspected (pp. 27, 33, 34, 38): sharp 1885 letterpress, wide even margins, zero clipping, zero watermarks. Ground truth extracted deterministically from Project Gutenberg #44866 (PGDP) by l197_creole_gombo_hearn_1885.py with page-local footnote renumbering, stripped underscore italic markup, normalized em-dashes, and zero stray [NNN] markers.",
       "sha256": "aba60ff0717bb3efd1dc66795fc4f1a142e0b2f740cb646a7b4fe55ce0627fc1",
+      "url_field": "reference_url"
+    },
+    "L199": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "Estab. Tipo-Litográfico de Ramírez y Compañía (Manila, 1892; Internet Archive University of Michigan scan aeg8685.0001.001.umich.edu) & Project Gutenberg #27326",
+      "review_evidence": "12 consecutive crisp two-column letterpress dictionary body pages (printed pp. 6–17; PDF pp. 218–229; 20,209 chars, 621 lines) from P. Mateo Gisbert, S.J., Diccionario Bagobo—Español (Manila, 1892). First Bagobo / Tagabawa (ISO 639-3 bgs, Glottolog taga1271, Mindanao Manobo) stratum in ArchiveOCRBench. All 12 rendered pages visually inspected: sharp 1892 two-column Manila typography with vertical rule, full example sentences, no clipping or watermarks. Ground truth extracted deterministically from Project Gutenberg #27326 by l199_bagobo_gisbert_1892.py with cross-page splits, APÉNDICE exclusions (Agot., Bal-ling.), velar nasal g̃ (g+U+0303) restored where visually printed, and verified PG typos corrected against the 1892 UMich scans (p. 16 'abus.' kept diplomatically as printed, noted in the book's ERRATAS table).",
+      "sha256": "d44c85b6a0d898f00926c4bdb74378d1121babcad192440ca0a19ca30c104c51",
       "url_field": "reference_url"
     },
     "L20": {
@@ -4157,6 +4166,14 @@
       "sha256": "6832869ab6f7cb1e4b3b8fb78a6f6039dd1f32a0524c0977d8b0465fdc8fd119",
       "url_field": "reference_url"
     },
+    "N321": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "doi.org",
+      "publisher": "Brill Open Access (Studies in Slavic Literature and Poetics, 2025, CC BY-NC 4.0); RGIA f. 834, op. 2, d. 1592 a/b/v",
+      "review_evidence": "12 clean, full-page 17th-century Ukrainian/Ruthenian skoropys autograph sermon leaves (27,459 chars, 325 lines; 1691-1698, Kyiv Cave Monastery) extracted from Stefan Javorskyjs Sermons 1691-1698 (Brogi, Yaremenko et al. eds., Brill 2025, ISBN 978-90-04-73756-3, CC BY-NC 4.0, SearchWorks in00001167662). Plates are unmodified embedded RGB JPEGs (768 px wide, 645-832 px tall; publish_image=false because plates carry RGIA permission notices). Transcriptions follow Yaremenkos diplomatic Cyrillic edition (pp. 361-363), preserving historical graphemes, titlos, payeroks, and autograph Latin/Polish words; cleaned strictly of typesetter artifacts (running headers, footnotes, superscript callouts, line-break hyphens, pypdf spacing around combining titlos). Verified all 12 folio boundaries against manuscript images. Clean pinned CHURRO-DS cbeaba69 audit (148.06 MB peak RSS): 0 Ukrainian records, 0 metadata hits, 352 generic rgia substring text_identifier_hits, 0/1,073 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
+      "sha256": "3751decc24d74e4180208fdee8760e233f4baffd612e92471896067d9317c97d",
+      "url_field": "reference_url"
+    },
     "N33": {
       "gt_origin": "external-human-verified",
       "host": "pa.wikisource.org",
@@ -4704,14 +4721,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N321": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "doi.org",
-      "publisher": "Brill Open Access (Studies in Slavic Literature and Poetics, 2025, CC BY-NC 4.0); RGIA f. 834, op. 2, d. 1592 a/b/v",
-      "review_evidence": "12 clean, full-page 17th-century Ukrainian/Ruthenian skoropys autograph sermon leaves (27,459 chars, 325 lines; 1691-1698, Kyiv Cave Monastery) extracted from Stefan Javorskyjs Sermons 1691-1698 (Brogi, Yaremenko et al. eds., Brill 2025, ISBN 978-90-04-73756-3, CC BY-NC 4.0, SearchWorks in00001167662). Plates are unmodified embedded RGB JPEGs (768 px wide, 645-832 px tall; publish_image=false because plates carry RGIA permission notices). Transcriptions follow Yaremenkos diplomatic Cyrillic edition (pp. 361-363), preserving historical graphemes, titlos, payeroks, and autograph Latin/Polish words; cleaned strictly of typesetter artifacts (running headers, footnotes, superscript callouts, line-break hyphens, pypdf spacing around combining titlos). Verified all 12 folio boundaries against manuscript images. Clean pinned CHURRO-DS cbeaba69 audit (148.06 MB peak RSS): 0 Ukrainian records, 0 metadata hits, 352 generic rgia substring text_identifier_hits, 0/1,073 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
-      "sha256": "3751decc24d74e4180208fdee8760e233f4baffd612e92471896067d9317c97d",
       "url_field": "reference_url"
     }
   }

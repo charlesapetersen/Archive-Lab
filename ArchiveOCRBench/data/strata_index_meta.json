@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 489,
+    "strata_total": 491,
     "tier1_strata": 342,
-    "clusters_total": 1589,
-    "pages_total": 11924,
+    "clusters_total": 1591,
+    "pages_total": 11948,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -32,6 +32,7 @@
       "Asháninka|Latn",
       "Awadhi|Deva",
       "Bactrian|Grek",
+      "Bagobo (Tagabawa) / Spanish|Latn",
       "Balochi|Arab",
       "Bikol|Latn",
       "Bodo|Deva",
@@ -169,19 +170,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 412,
+      "excluded_atlas_only": 414,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 946,
-      "excluded": 412,
+      "excluded": 414,
       "pending": 231
     },
     "by_convention_flags_status": {
-      "pending_audit": 1589
+      "pending_audit": 1591
     },
     "by_difficulty_rating": {
-      "pending": 1589
+      "pending": 1591
     }
   },
   "strata": {
@@ -1535,6 +1536,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L197:creole-gombo-hearn-1885"
+      ]
+    },
+    "L199": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L199:bagobo-gisbert-1892"
       ]
     },
     "L20": {
@@ -15456,6 +15466,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "French-lexifier Creole (Martinican / Trinidadian / Haitian / French Guianese / Louisiana / Mauritian) / French / English|Latn"
+      ]
+    },
+    "L199:bagobo-gisbert-1892": {
+      "source_cluster_id": "L199:bagobo-gisbert-1892",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L199",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "bagobo-tagabawa-spanish_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Bagobo (Tagabawa) / Spanish|Latn"
       ]
     },
     "L20:commons-baissac-folklore-maurice-1888": {

@@ -1,0 +1,154 @@
+{
+  "stratum": "L199",
+  "draw_sha256": "d44c85b6a0d898f00926c4bdb74378d1121babcad192440ca0a19ca30c104c51",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 740,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 6,
+  "text_identifier_samples": [
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0471"
+    ],
+    [
+      "train-00027-of-00101",
+      "salamanca",
+      "salamanca/W0011_page136"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_68"
+    ],
+    [
+      "train-00038-of-00101",
+      "ftd",
+      "ftd/Bottin3_1854a-74"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/train_7552"
+    ],
+    [
+      "train-00068-of-00101",
+      "impact",
+      "impact/00538446"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 13,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 8,
+  "heldout_borderline_top": [
+    [
+      "test-00001-of-00003.parquet",
+      524,
+      "p226",
+      "borderline",
+      6,
+      119,
+      0.4027
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      540,
+      "p224",
+      "borderline",
+      6,
+      105,
+      0.3638
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      487,
+      "p222",
+      "borderline",
+      5,
+      108,
+      0.3525
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      502,
+      "p228",
+      "borderline",
+      4,
+      113,
+      0.3419
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      502,
+      "p222",
+      "borderline",
+      4,
+      117,
+      0.3285
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      280,
+      "p228",
+      "borderline",
+      5,
+      95,
+      0.306
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      502,
+      "p220",
+      "borderline",
+      5,
+      108,
+      0.2855
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      69,
+      "p223",
+      "borderline",
+      6,
+      98,
+      0.2431
+    ]
+  ],
+  "peak_rss_mb": 42.3,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "bagobo_language_records": 0
+}
