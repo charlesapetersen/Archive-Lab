@@ -530,7 +530,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n350_el_plbat37_greek_papyri.py": "1dafa2d572bc9343341859d00c961f5c479552c2b7ccb02ce3fb66769d443f66"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5091,6 +5092,16 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
+    },
+    "N350": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "brill.com",
+      "notes": "12 visually inspected Roman & Byzantine Greek documentary papyrus plates from P. L. Bat. 37 (Brill 2021, ed. Stolk & van Loon; 7,705 chars, 266 lines) across 6 collections (GWU, EES/BL, ÖNB Vienna, Yale Beinecke, Marshall Univ., UB Giessen). Includes tax ledger (P. Marshall Univ. recto, 3 cols), land register (P. Brit. Lib. 3057 recto, 3 cols), list of ousiai (P. Fay. inv. 346 recto), contracts, deposition, and letters. Private evaluation only (publish_image=false, licence_permits_images=false).",
+      "publisher": "Koninklijke Brill NV (P. L. Bat. 37, ISBN 978-90-04-43900-9)",
+      "review_evidence": "All 12 native grayscale plates extracted via pdfimages and visually inspected for legibility and unclipped content. Visible-only diplomatic Greek Unicode GT extracted deterministically by n350_el_plbat37_greek_papyri.py; assertions passed for zero PUA, zero brackets/parens, zero Latin words, and zero apparatus/translation leakage. Tier 2 external-human-unreviewed; publish_image=false.",
+      "script_sha256": "1dafa2d572bc9343341859d00c961f5c479552c2b7ccb02ce3fb66769d443f66",
+      "sha256": "933f0463a10b7a0710a830af050d015f9ade7caf0c454fe79e3dd1a57e1faf6d",
+      "url_field": "item_url"
     }
   }
 }
