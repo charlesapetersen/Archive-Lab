@@ -5235,9 +5235,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:807-818, 2158-2177, 2248-2265` (`backmatterEndnotes`, `inlinePageRange(_:)`, `inlineRangeEndnotes(...)`). Introduced by `2e02cefb2`.
 - **Would confirm it:** a `PrintedNoteLinksTests` unit test where a flush-left wrapped line directly below note 2 (`minX == leftMargin`, normal line spacing) reads `"University Press (pp. 15-20)"` before real `"Chapter 1 (pp. 10-14)"` and `"Chapter 2 (pp. 15-20)"`, observing Chapter 1 dropped and Chapter 2's markers wrongly linked to the earlier block's notes.
 - **Would clear it:** require vertical isolation (`beforeGap`) or heading typography for inline-range headings, validate ranges against verified body folios, prevent a single outlier range from locking out lower subsequent headings, and avoid preempting when explicit `noteBlocks` match `chapters`.
-- **Status:** Open (queued as `W49.proc-s440-verify`, `(agent: !gemini)`).
+- **Status:** Fixed in `W49.proc-s440-verify` (2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S1; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s440-verify · claude-opus-5-6 — reproduced on unpatched `129af7c1b`: a wrapped "University Press (pp. 15-20)" lost note 3 of its chapter, and one citing pages 250-265 left the book with no links. Fix: `opensSection` and `rangesInPageOrder` in `inlineRangeEndnotes`.
 
 
 ### S-441 · `inlineRangeEndnotes` indexes `linkedByBlock` by `populatedBlocks` index while reading by `blockScopes` index, corrupting `BackmatterScope.linked` when any block is skipped
@@ -5247,9 +5248,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:2297-2366` (`inlineRangeEndnotes(...)`). Introduced by `2e02cefb2`.
 - **Would confirm it:** a unit test calling `PrintedNoteLinks.unlinkedTargets(in:)` / `backmatterRouting(in:)` on an inline-range book where block 0 hits `continue` (e.g. starts at note 4 or has an unmatched folio span) and blocks 1–3 have mixed linked/unlinked notes, observing block 1's already-linked labels still appear as unlinked and block 2's unlinked labels are suppressed.
 - **Would clear it:** record `let scopeIndex = blockScopes.count` before `blockScopes.append` and store `scopeIndex` in `CandidateLink.blockIndex`.
-- **Status:** Open (queued as `W49.proc-s440-verify`, `(agent: !gemini)`).
+- **Status:** Fixed in `W49.proc-s440-verify` (2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s440-verify · claude-opus-5-6 — reproduced on unpatched `129af7c1b`: with the first section skipped, every definition of the later sections was reported unlinked. Fix: `blockIndex` is the scope's position in `blockScopes`.
 
 
 ### S-442 · Verso running headers with folios at `y = 0.06..0.09` are misparsed as bare/hanging note anchors in `inlineRangeEndnotes` and `noteBlocks`
@@ -5259,9 +5261,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:2237-2264, 2620-2644` (`inlineRangeEndnotes(...)`, `noteBlocks(...)`). Introduced by `60ae586b1`/`2e02cefb2`.
 - **Would confirm it:** (a) a continuous-numbering inline-range unit test with detached `"242"` beside `"NOTES"` (or merged `"242 Book Title"`) at `y = 0.060` on block 0's continuation page, observing blocks 1 and 2 emit 0 links; (b) a `noteBlocks` test with `"242 Book Title"` at `y = 0.060`, observing `backmatterRouting` reports phantom definition `"242"`.
 - **Would clear it:** exclude top-of-page running-header-band lines (`i > 0 && line.box.minY < 0.09`) from bare/hanging note anchor parsing (or guard all folio-led top lines regardless of sibling text), and strip leading/trailing folios before `notesHeading` on continuation-top lines.
-- **Status:** Open (queued as `W49.proc-s440-verify`, `(agent: !gemini)`).
+- **Status:** Fixed in `W49.proc-s440-verify` (2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s440-verify · claude-opus-5-6 — reproduced on unpatched `129af7c1b`: a folio of 242 in the running header ended continuous numbering (2 of 7 links kept) and was reported as note 242 of its chapter; a heading merged with its folio was missed. Fix: `isRunningHeaderFolio` and `headingText`.
 
 
 ### S-443 · `backmatterEndnotes` drops `inlineRanged` on two zero-link fallbacks, and `linkSingleSequence()`/`articleEndnotes()` omit `isPlateCaptionPage` and `isPlausibleBodyMarker`
@@ -5271,9 +5274,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:751, 761, 781, 833, 893, 1090` (`backmatterEndnotes`, `linkSingleSequence`, `articleEndnotes`). Introduced by `2e02cefb2`.
 - **Would confirm it:** (a) an inline-range book with 0 Vision markers and 1 body `"Introduction"` heading whose Notes headings don't match `notesHeading`, observing `backmatterRouting(in:)` returns `mappedDefinitions == 0`; (b) a continuous-numbering or per-essay test with a `"Plate 6."` caption page or microscopic dust-speck marker matching an endnote, observing a spurious link emitted.
 - **Would clear it:** return `inlineRanged ?? ranged ?? ...` on lines 833 and 893, and apply `isPlateCaptionPage` and `isPlausibleBodyMarker` in `linkSingleSequence()` and `articleEndnotes()`.
-- **Status:** Open (queued as `W49.proc-s440-verify`, `(agent: !gemini)`).
+- **Status:** Fixed in `W49.proc-s440-verify` (2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S3; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s440-verify · claude-opus-5-6 — reproduced on unpatched `129af7c1b`: a body heading cut the mapped definitions from 6 to 2, and a plate caption or a speck was linked as note 3. Fix: both fallbacks return `inlineRanged` first, and `bodyMarkers` applies both marker guards.
 
 
 ### S-444 · Unaligned printed pages in Scanned PDFs are mislabelled as "handwritten pages" in both the UI summary and the written PDF text-page header

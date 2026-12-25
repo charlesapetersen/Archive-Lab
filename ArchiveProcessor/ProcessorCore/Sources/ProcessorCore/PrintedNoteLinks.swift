@@ -805,7 +805,7 @@ public enum PrintedNoteLinks {
                 var preBody = false
                 for (ci, col) in cols.enumerated() where ci <= openerColumn {
                     let maxY: CGFloat = ci == openerColumn ? openerY : 1.0
-                    preMarkers += col.markers.filter { $0.label.number != nil && $0.box.maxY < maxY }
+                    preMarkers += bodyMarkers(in: col, on: openerPage, above: maxY)
                     if !preBody {
                         preBody = col.lines.contains {
                             $0.box.minY >= 0.12 && $0.box.maxY < maxY && $0.box.width >= 0.16
@@ -815,7 +815,7 @@ public enum PrintedNoteLinks {
                 openerMarkers = preMarkers
                 openerHasBody = !preMarkers.isEmpty || preBody
             } else {
-                openerMarkers = openerPage.markers.filter { $0.label.number != nil && $0.box.maxY < openerY }
+                openerMarkers = bodyMarkers(in: openerPage, on: openerPage, above: openerY)
                 openerHasBody = !openerMarkers.isEmpty || openerPage.lines.contains {
                     $0.box.minY >= 0.12 && $0.box.maxY < openerY && $0.box.width >= 0.25
                 }
@@ -835,7 +835,7 @@ public enum PrintedNoteLinks {
                 let cols = isTwoUp ? [lp.page] : splitColumnsSafe(in: lp.page)
                 return cols.flatMap { col -> [(Page, Site)] in
                     let cutoff = footnoteStart(in: col).map { col.lines[$0].box.minY } ?? 1
-                    return col.markers.filter { $0.label.number != nil && $0.box.maxY < cutoff }.map { (lp.page, $0) }
+                    return bodyMarkers(in: col, on: lp.page, above: cutoff).map { (lp.page, $0) }
                 }
             }
             // Include markers above the opener heading on the opener logical page itself.
@@ -887,7 +887,7 @@ public enum PrintedNoteLinks {
         if blocks.isEmpty || isContinuousAcrossBlocks(blocks) {
             let singleAttempt = linkSingleSequence()
             if !singleAttempt.links.isEmpty { return singleAttempt }
-            if blocks.isEmpty { return ranged ?? singleAttempt }
+            if blocks.isEmpty { return inlineRanged ?? ranged ?? singleAttempt }
         }
 
         // Clean each backmatter block with LIS so 1 OCR glitch never nukes an 80-note chapter.
@@ -947,7 +947,7 @@ public enum PrintedNoteLinks {
 
         if aligned.isEmpty {
             routeUnresolved(flatSites + blocks.flatMap(\.sites), through: bodyLogical, in: &result)
-            return ranged ?? result
+            return inlineRanged ?? ranged ?? result
         }
 
         for (ci, bi) in aligned {
@@ -1144,7 +1144,7 @@ public enum PrintedNoteLinks {
             for ci in bodyStart...openerColumn {
                 let (page, col) = columns[ci]
                 let cutoff = ci == openerColumn ? openerY : (footnoteStart(in: col).map { col.lines[$0].box.minY } ?? 1)
-                let colMarkers = sortMarkersInReadingOrder(col.markers.filter { $0.label.number != nil && $0.box.maxY < cutoff })
+                let colMarkers = sortMarkersInReadingOrder(bodyMarkers(in: col, on: page, above: cutoff))
                 markers += colMarkers.map { (page, $0) }
                 if ci < openerColumn || !colMarkers.isEmpty
                     || col.lines.contains(where: { $0.box.minY >= 0.12 && $0.box.maxY < cutoff && $0.box.width >= 0.16 }) {
@@ -1685,6 +1685,14 @@ public enum PrintedNoteLinks {
     /// Reject standalone photo-plate / figure caption pages with no body prose: requires
     /// caption punctuation ("Plate 6.", "Figure 2:") and a compact caption layout band so a
     /// short prose page opening with "Figure 2 shows the distribution..." is never suppressed.
+    private static func bodyMarkers(in col: Page, on page: Page, above cutoff: CGFloat) -> [Site] {
+        guard !isPlateCaptionPage(page) else { return [] }
+        let medH = medianHeight(col.lines)
+        return col.markers.filter {
+            $0.label.number != nil && $0.box.maxY < cutoff && isPlausibleBodyMarker($0, medianLineHeight: medH)
+        }
+    }
+
     private static func isPlateCaptionPage(_ page: Page) -> Bool {
         guard (1...6).contains(page.lines.count), let first = page.lines.first, let last = page.lines.last else {
             return false
@@ -2235,6 +2243,61 @@ public enum PrintedNoteLinks {
         return lo...hi
     }
 
+    private typealias RangedBlock = (range: ClosedRange<Int>, sites: [(Page, Site)])
+
+    /// Keeps the longest run of sections whose page ranges do not go backwards, so one misread heading cannot
+    /// lock out the chapters after it. Notes under a dropped heading go to the section before it, unless they restart.
+    private static func rangesInPageOrder(_ blocks: [RangedBlock]) -> [RangedBlock] {
+        var best: [(count: Int, sites: Int, previous: Int?)] = []
+        for (i, block) in blocks.enumerated() {
+            let previous = blocks[..<i].indices.filter { blocks[$0].range.lowerBound <= block.range.lowerBound }
+                .max { (best[$0].count, best[$0].sites) < (best[$1].count, best[$1].sites) }
+            best.append(((previous.map { best[$0].count } ?? 0) + 1,
+                         (previous.map { best[$0].sites } ?? 0) + block.sites.count, previous))
+        }
+        var kept = Set<Int>()
+        var next = best.indices.max { (best[$0].count, best[$0].sites) < (best[$1].count, best[$1].sites) }
+        while let i = next {
+            kept.insert(i)
+            next = best[i].previous
+        }
+        var result: [RangedBlock] = []
+        for (i, block) in blocks.enumerated() {
+            if kept.contains(i) {
+                result.append(block)
+            } else if !result.isEmpty, let first = block.sites.first?.1.label.number,
+                      first > result[result.count - 1].sites.last?.1.label.number ?? 0 {
+                result[result.count - 1].sites += block.sites
+            }
+        }
+        return result
+    }
+
+    /// A page number in the running header of a Notes page, "242 Book Title" or "242" beside the title, reads like
+    /// a note number. A note at the top of the page follows on from the note before it.
+    private static func isRunningHeaderFolio(at index: Int, in lines: [Line], after previous: Int?) -> Bool {
+        let line = lines[index]
+        guard line.box.minY < 0.09 else { return false }
+        let text = line.text.trimmingCharacters(in: .whitespaces)
+        guard let match = text.prefixMatch(of: #/([1-9][0-9]{0,3})(?=$|\s+\p{L})/#),
+              let number = Int(match.1), number > 1 else { return false }
+        if match.0.count == text.count {
+            let beside = lines.indices.filter {
+                $0 != index && abs(lines[$0].box.midY - line.box.midY) <= line.box.height * 0.85
+            }
+            if beside.contains(where: { isOpenerHeading(lines[$0].text) }) { return true }
+            guard !beside.isEmpty else { return false }
+        }
+        if let previous {
+            if number > previous, number <= previous + 3 { return false }
+            if number >= previous + 20 { return true }
+        }
+        let below = lines[(index + 1)...].filter { $0.box.minY >= line.box.maxY }
+        guard let next = below.first else { return false }
+        let gaps = zip(below, below.dropFirst()).map { $1.box.minY - $0.box.maxY }.filter { $0 > 0 }.sorted()
+        return next.box.minY - line.box.maxY >= (gaps.isEmpty ? 0 : gaps[gaps.count / 2]) + line.box.height * 0.5
+    }
+
     /// Backmatter Notes organized into essay/chapter sections headed with inline printed page spans
     /// such as `"Introduction: Reviewing Meritocracy (pp. 1-14)"`. Maps each Notes block directly
     /// to body pages whose verified printed folios fall inside its span.
@@ -2273,7 +2336,49 @@ public enum PrintedNoteLinks {
         }
 
         // Scan backmatter for inline "(pp. lo-hi)" section headings and their following note anchors.
-        var blocks: [(range: ClosedRange<Int>, sites: [(Page, Site)])] = []
+        var blocks: [RangedBlock] = []
+        var numbers: [Int] = []  // Notes read since the last heading.
+        var lastNumber: Int?  // Not reset by a heading: numbering can run through the book.
+        let bodyFolios = Set(bodyLogical.compactMap(resolvedFolio))
+
+        // A wrapped citation, "University Press (pp. 15-20)", reads like a heading. A heading restarts the
+        // numbering or has more space above it than the lines of a note have between them.
+        func opensSection(_ range: ClosedRange<Int>, at j: Int, in col: Page, continuation: Bool,
+                          leftMargin: CGFloat) -> Bool {
+            if blocks.isEmpty && numbers.isEmpty { return true }
+            let lines = col.lines
+            func noteNumber(at index: Int) -> Int? {
+                let line = lines[index]
+                let site = anchor(line, in: col, allowRaised: true,
+                                  allowBare: preferBare || line.box.minX <= leftMargin + 0.045,
+                                  allowOCRDigitConfusions: true)
+                    ?? hangingNumberAnchor(at: index, in: lines, leftMargin: leftMargin)
+                    ?? ocrLeadingOneAnchor(line)
+                return site?.label.number
+            }
+            if j + 1 < lines.count {
+                var next = noteNumber(at: j + 1)
+                if next == nil, j + 2 < lines.count,
+                   abs(lines[j + 2].box.midY - lines[j + 1].box.midY) < lines[j + 1].box.height * 0.5 {
+                    next = noteNumber(at: j + 2)
+                }
+                if let next, next == 1 || (next <= 3 && numbers.contains(next) && numbers.last != next - 1) { return true }
+            }
+            guard range.contains(where: bodyFolios.contains) else { return false }
+            let atTop = lines[..<j].allSatisfy { continuation && $0.box.minY < 0.09 }
+            if atTop, range.lowerBound > blocks.last?.range.upperBound ?? 0 { return true }
+
+            let gaps = zip(lines, lines.dropFirst()).filter { $1.box.midY - $0.box.midY > $0.box.height * 0.5 }
+                .map { $1.box.minY - $0.box.maxY }.sorted()
+            guard !gaps.isEmpty else { return false }
+            let lineGap = gaps[gaps.count / 4]
+            // The title can wrap, so look for the space above its first line.
+            for k in stride(from: j, through: max(1, j - 2), by: -1) where k > 0 {
+                if k < j, noteNumber(at: k) != nil { return false }
+                if lines[k].box.minY - lines[k - 1].box.maxY >= lineGap + lines[k].box.height * 0.5 { return true }
+            }
+            return false
+        }
         outer: for (i, lp) in backLogical.enumerated() {
             let cols: [Page]
             if i == 0 && openerColumn != nil {
@@ -2312,19 +2417,21 @@ public enum PrintedNoteLinks {
                     let startsLikeHeading = trimmed.first.map { $0.isUppercase || $0 == "(" || $0 == "（" } ?? false
                     if site == nil,
                        let rng = inlinePageRange(trimmed),
-                       headingIsolated || (startsLikeHeading && line.box.minX <= leftMargin + 0.03) {
-                        // Guard against a stray citation "(pp. 17-26)" by requiring non-decreasing ranges.
-                        if let prev = blocks.last, rng.lowerBound < prev.range.lowerBound {
-                            continue
-                        }
+                       headingIsolated || (startsLikeHeading && line.box.minX <= leftMargin + 0.03),
+                       opensSection(rng, at: j, in: col, continuation: i > 0, leftMargin: leftMargin) {
                         blocks.append((range: rng, sites: []))
-                    } else if let site, !blocks.isEmpty {
-                        blocks[blocks.count - 1].sites.append((lp.page, site))
+                        numbers = []
+                    } else if let site, !(i > 0 && isRunningHeaderFolio(at: j, in: col.lines, after: lastNumber)) {
+                        if let number = site.label.number {
+                            numbers.append(number)
+                            lastNumber = number
+                        }
+                        if !blocks.isEmpty { blocks[blocks.count - 1].sites.append((lp.page, site)) }
                     }
                 }
             }
         }
-        let populatedBlocks = blocks.filter { !$0.sites.isEmpty }
+        let populatedBlocks = rangesInPageOrder(blocks.filter { !$0.sites.isEmpty })
         guard populatedBlocks.count >= 3 else { return nil }
 
         struct CandidateLink {
@@ -2353,7 +2460,7 @@ public enum PrintedNoteLinks {
         var blockScopes: [(bodyPages: [Int], definitions: Set<Label>)] = []
         var prevMaxNoteNum = 0
 
-        for (blockIdx, block) in populatedBlocks.enumerated() {
+        for block in populatedBlocks {
             let slice = bodyLogical.filter { lp in
                 guard let f = resolvedFolio(for: lp) else { return false }
                 return block.range.contains(f)
@@ -2394,10 +2501,12 @@ public enum PrintedNoteLinks {
                 }
                 accepted = matched.filter { local[$0.0.index]?.contains($0.1.label) != true }
             }
+            // Skipped blocks have no scope, so links refer to the scope's own position.
+            let scopeIndex = blockScopes.count
             for (page, marker) in accepted {
                 if let target = targets[marker.label] {
                     pendingLinks.append(CandidateLink(
-                        blockIndex: blockIdx,
+                        blockIndex: scopeIndex,
                         sourcePage: page,
                         marker: marker,
                         targetPage: target.0,
@@ -2656,14 +2765,34 @@ public enum PrintedNoteLinks {
     ) -> [NoteBlock] {
         var blocks: [NoteBlock] = []
         var pendingLeadingOne: (Page, Site)?
+        var lastNumber: Int? { blocks.last { !$0.sites.isEmpty }?.sites.last?.1.label.number }
+        // "242 Notes to Chapter 2" at the top of a page is the heading merged with the page number.
+        func headingText(at index: Int, in lines: [Line], atTop: Bool) -> String {
+            let text = lines[index].text.trimmingCharacters(in: .whitespaces)
+            guard atTop else { return text }
+            if let match = text.wholeMatch(of: #/[1-9][0-9]{0,3}\s+(\p{L}.*)/#),
+               isRunningHeaderFolio(at: index, in: lines, after: lastNumber) {
+                let rest = String(match.1)
+                if rest.lowercased().hasPrefix("notes ") || sectionHeading(rest) != nil { return rest }
+            }
+            if let match = text.wholeMatch(of: #/(.*\S)\s+[1-9][0-9]{1,3}/#),
+               let (key, _) = notesHeading(String(match.1), chapters: chapters) {
+                // The number can be the section's own: "Appendix 12".
+                let whole = notesHeading(text, chapters: chapters)
+                if whole == nil || whole?.0 == key { return String(match.1) }
+            }
+            return text
+        }
         for (i, lp) in backLogical.enumerated() {
             let cols: [Page]
             if i == 0 && openerColumn != nil {
                 cols = isTwoUp ? [lp.page] : splitColumnsSafe(in: lp.page)
             } else {
-                cols = splitNotesColumns(in: lp.page, isTwoUp: isTwoUp) {
-                    isOpenerHeading($0.text) || isStopSectionHeading($0.text)
-                        || notesHeading($0.text, chapters: chapters) != nil
+                cols = splitNotesColumns(in: lp.page, isTwoUp: isTwoUp) { line in
+                    let index = lp.page.lines.firstIndex { $0.box == line.box }
+                    let text = index.map { headingText(at: $0, in: lp.page.lines, atTop: line.box.minY < 0.10) } ?? line.text
+                    return isOpenerHeading(line.text) || isStopSectionHeading(line.text)
+                        || notesHeading(text, chapters: chapters) != nil
                 }
             }
             for (ci, col) in cols.enumerated() {
@@ -2695,6 +2824,9 @@ public enum PrintedNoteLinks {
                            isOpenerHeading(heading.text) || notesHeading(heading.text, chapters: chapters) != nil {
                             return nil
                         }
+                    }
+                    if i > 0, isRunningHeaderFolio(at: index, in: col.lines, after: lastNumber) {
+                        return nil
                     }
                     let allowBare = preferBare || line.box.minX <= leftMargin + 0.045
                     return anchor(line, in: col, allowRaised: true, allowBare: allowBare,
@@ -2743,7 +2875,7 @@ public enum PrintedNoteLinks {
                         && noteAnchor(at: nextIndex)?.label.number == 1
                         && sectionHeading(line.text, allowOCRDigitConfusions: true) != nil
                     if headingIsolated || tightNotesHeading || wrappedAllCapsHeading || explicitHeadingBeforeNoteOne,
-                       let (secKey, secTitle) = notesHeading(line.text, chapters: chapters) {
+                       let (secKey, secTitle) = notesHeading(headingText(at: j, in: col.lines, atTop: atContinuationTop), chapters: chapters) {
                         if atContinuationTop, let last = blocks.last, last.key == secKey,
                            titlesAgreeForRunningHeader(secTitle, last.title) {
                             // A repeated running header continues the current block unless the

@@ -9,6 +9,17 @@ Tracked bugs we've chosen to come back to later. Each entry has enough context t
 - A References heading on a two-column page could drop entries from the left column, or the whole list when
   the heading stood inside one column. (accepted: S-439, fixed by W49.proc-s438-verify)
 
+## FIXED (2026-12-25) — Notes headed by page range could lose links or link to the wrong chapter
+
+- A citation such as "University Press (pp. 15-20)" on its own line was taken as a section heading, so later
+  notes were lost or linked to the wrong chapter. (accepted: S-440, fixed by W49.proc-s440-verify)
+- When a Notes section was skipped, notes already linked in later sections were still reported as unlinked.
+  (accepted: S-441, fixed by W49.proc-s440-verify)
+- The page number in the header of a Notes page could be read as a note number. (accepted: S-442, fixed by
+  W49.proc-s440-verify)
+- Notes sections could lose their page ranges when a chapter heading was also read, and plate captions or
+  specks could be linked as note markers. (accepted: S-443, fixed by W49.proc-s440-verify)
+
 ## FIXED (2026-12-25) — Scanned PDFs labelled printed pages as handwritten
 
 - When a reading cannot be matched to a printed scan, its companion text pages and the completion
