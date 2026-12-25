@@ -166,7 +166,9 @@ class TestPhase2AssembleEndToEnd(unittest.TestCase):
             nm_small = backup / "Archival Photos JPEGS/NewColl/00001_copy.jpg"
             nm_large = cold / "To Process : Cold Storage Backup/05 Final Tagging/00001_copy.jpg"
             nm_small_sha = _make_jpeg(nm_small, "Small copy", size=(300, 200))
-            nm_large_sha = _make_jpeg(nm_large, "Large copy", size=(600, 400))
+            # 1596x1126 produces a fractional 792 x 558.7669 pt MediaBox that round-trips
+            # through qpdf with a 1-ULP (1.1e-13 pt) Quartz parse diff; guards SearchableArchival.check.
+            nm_large_sha = _make_jpeg(nm_large, "Large copy", size=(1596, 1126))
 
             zero_jpg = backup / "Archival Photos/BoxA/00003_empty.jpg"
             zero_jpg.parent.mkdir(parents=True, exist_ok=True)

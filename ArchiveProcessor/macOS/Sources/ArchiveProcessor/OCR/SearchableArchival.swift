@@ -182,7 +182,8 @@ enum SearchableArchival {
                         guard let old = doc.page(at: i),
                               let page = replacing?.index == index ? replacement?.page(at: 0) : old,
                               index < made.pageCount, let p = made.page(at: index),
-                              p.bounds(for: .mediaBox) == page.bounds(for: .mediaBox), p.rotation == page.rotation,
+                              ReOCRPreservationCheck.sameRect(p.bounds(for: .mediaBox), page.bounds(for: .mediaBox)),
+                              p.rotation == page.rotation,
                               (p.string ?? "") == (page.string ?? ""),
                               annotationsAgree(old, p, offset: base) else {
                             throw Failure.check("page \(index + 1) does not read back as it was")
@@ -227,12 +228,14 @@ enum SearchableArchival {
                 return copied == nil && a.action == nil && b.action == nil &&
                     a.value(forAnnotationKey: .destination) == nil && b.value(forAnnotationKey: .destination) == nil
             }
-            guard let old = destination.page, let new = copied?.page,
+            guard let old = destination.page, let copied, let new = copied.page,
                   let oldDoc = before.document, let newDoc = after.document,
                   old.document === oldDoc, new.document === newDoc else { return false }
             let index = oldDoc.index(for: old)
             return (0..<oldDoc.pageCount).contains(index) && index + offset == newDoc.index(for: new) &&
-                destination.point == copied?.point && destination.zoom == copied?.zoom
+                ReOCRPreservationCheck.sameReal(destination.point.x, copied.point.x) &&
+                ReOCRPreservationCheck.sameReal(destination.point.y, copied.point.y) &&
+                ReOCRPreservationCheck.sameReal(destination.zoom, copied.zoom)
         }
     }
 

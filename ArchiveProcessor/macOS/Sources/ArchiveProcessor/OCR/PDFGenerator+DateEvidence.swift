@@ -114,7 +114,8 @@ extension PDFGenerator {
         for offset in roles.indices where inXMP || offset != index {
             guard let before = doc.page(at: offset), let after = made.page(at: offset),
                   before.pageRef != nil, after.pageRef != nil,
-                  after.bounds(for: .mediaBox) == before.bounds(for: .mediaBox), after.rotation == before.rotation,
+                  ReOCRPreservationCheck.sameRect(after.bounds(for: .mediaBox), before.bounds(for: .mediaBox)),
+                  after.rotation == before.rotation,
                   Self.squashed(after.string ?? "") == Self.squashed(before.string ?? "") else {
                 return .skipped("an unchanged page does not read back")
             }
