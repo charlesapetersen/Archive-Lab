@@ -1,0 +1,177 @@
+{
+  "stratum": "N295",
+  "draw_sha256": "",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 2247,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "dev-00001-of-00003",
+      "fondue-es-print-19",
+      "fondue-es-print-19/eduardo_l_holmberg_horacio_horaciokalibangolosautomatas_pdf_page_15"
+    ],
+    [
+      "test-00001-of-00003",
+      "fondue-es-print-19",
+      "fondue-es-print-19/eduardo_l_holmberg_horacio_horaciokalibangolosautomatas_pdf_page_12"
+    ],
+    [
+      "train-00073-of-00101",
+      "fondue-es-print-19",
+      "fondue-es-print-19/eduardo_l_holmberg_horacio_horaciokalibangolosautomatas_pdf_page_17"
+    ],
+    [
+      "train-00073-of-00101",
+      "fondue-es-print-19",
+      "fondue-es-print-19/eduardo_l_holmberg_horacio_horaciokalibangolosautomatas_pdf_page_6"
+    ],
+    [
+      "train-00073-of-00101",
+      "fondue-es-print-19",
+      "fondue-es-print-19/eduardo_l_holmberg_horacio_horaciokalibangolosautomatas_pdf_page_9"
+    ]
+  ],
+  "text_identifier_hits": 1122,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "entangled",
+      "entangled/00000694"
+    ],
+    [
+      "dev-00000-of-00003",
+      "slovensky",
+      "slovensky/2386879_0463_70958259"
+    ],
+    [
+      "dev-00000-of-00003",
+      "codea",
+      "codea/CODEA-1894"
+    ],
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00674850"
+    ],
+    [
+      "dev-00000-of-00003",
+      "medieval-lat",
+      "medieval-lat/btv1b105437719_f167"
+    ],
+    [
+      "dev-00000-of-00003",
+      "lidi",
+      "lidi/PirroLigorio_Ja_III_3_091a"
+    ],
+    [
+      "dev-00000-of-00003",
+      "bln",
+      "bln/3206228201"
+    ],
+    [
+      "dev-00001-of-00003",
+      "impact",
+      "impact/00447550"
+    ],
+    [
+      "dev-00001-of-00003",
+      "muharaf",
+      "muharaf/JoM_Kobayat_0325"
+    ],
+    [
+      "test-00000-of-00003",
+      "aldicam",
+      "aldicam/ALDICAM-0550"
+    ],
+    [
+      "test-00000-of-00003",
+      "bln",
+      "bln/3206274525"
+    ],
+    [
+      "test-00001-of-00003",
+      "ecpo",
+      "ecpo/jb_1329_1930-04-21_0001+0004"
+    ],
+    [
+      "test-00001-of-00003",
+      "fondue-chapbooks",
+      "fondue-chapbooks/Varios_435_16"
+    ],
+    [
+      "test-00001-of-00003",
+      "fondue-chapbooks",
+      "fondue-chapbooks/Varios_435_6"
+    ],
+    [
+      "test-00002-of-00003",
+      "impact",
+      "impact/00421371"
+    ],
+    [
+      "test-00002-of-00003",
+      "impact",
+      "impact/00422945"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663754"
+    ],
+    [
+      "train-00001-of-00101",
+      "impact",
+      "impact/00664022"
+    ],
+    [
+      "train-00003-of-00101",
+      "slovensky",
+      "slovensky/2386879_0044_70957786"
+    ],
+    [
+      "train-00003-of-00101",
+      "dta",
+      "dta/509926_page_5"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 11,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 206.14,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "iban_language_records": 0
+}

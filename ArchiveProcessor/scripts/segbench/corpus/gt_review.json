@@ -452,7 +452,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n295_iban_howell_1900.py": "4baba3c607fbf6f3238d77fd8bfde41f36293a6c42104bd074fdf0febbf6d862"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -4290,6 +4291,14 @@
       "publisher": "F. C. and J. Rivington, London (1814, Wikimedia Commons DjVu) & English Wikisource (Index:A voyage to Abyssinia (Salt).djvu, proofread by Sp1nd01)",
       "review_evidence": "12 consecutive proofread (level 3) multi-column Horn & East African comparative vocabulary pages (printed pp. 403–414 / DjVu pp. 411–422; 16,203 total chars, mean 1,350.2 chars/page) from Henry Salt, A Voyage to Abyssinia (London, 1814), Appendix No. I. Public-domain Wikimedia Commons DjVu renders (1280x2177/2178 RGB JPEG) paired with English Wikisource human-proofread text extracted deterministically by l179_salt_abyssinia_1814.py. Visually spot-checked pp. 411, 413, 415, 417, 419, and 422 against the 1814 letterpress scans; applied verified Check 1 typo fix on p. 411 ('Arré, or burra.' -> 'Arré, or bura.'). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs; 0 Afar/metadata/passage/SHA/held-out/intradraw matches).",
       "sha256": "b6d50dfeaa636973197014b49a2ad7e2fadcec82f1086351da734cb9ffbf8f85",
+      "url_field": "reference_url"
+    },
+    "N295": {
+      "gt_origin": "external-human-verified",
+      "host": "en.wikisource.org",
+      "publisher": "American Mission Press, Singapore (1900, IA aseadyakdiction00bailgoog) & English Wikisource (Index:A SEA Dyak Dictionary in alphabetical parts, with examples and quotations shewing the use and meaning of words.pdf, proofread by Cerevisae)",
+      "review_evidence": "12 consecutive proofread (level 3) two-column Sea Dayak (Iban) dictionary pages (printed pp. 1–12, WS pp. 13–24, IA pp. 18–29, letters A–BALUT; 60,645 total chars, mean 5,053.8 chars/page) from William Howell & D. J. S. Bailey, A Sea Dyak Dictionary (Singapore, 1900). Public-domain Google Books / IA scans (907x1423 RGB PNG at 160 DPI) paired with English Wikisource human-proofread text extracted deterministically by n295_iban_howell_1900.py. Visually spot-checked pp. 1, 2, 3, 5, 7, and 12 against the 1900 letterpress scans; applied verified Check 1 typo fixes on p. 2 (lya->Iya x3), p. 5 ('Andaa ,'->'Andaa,'), p. 7 (lya->Iya, 'bendar, antu'->'bendar antu', 'Put it. on'->'Put it on'), and p. 12 ('wrap up. entangle.'->'wrap up, entangle.', 'bendar.'->'bendar,'). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs, 206.14 MB peak RSS; 0 Iban/passage/SHA/held-out/intradraw matches).",
+      "sha256": "0a1d09825717316cd1822a5f075dc2b59ba887bad07e2e0b3949936a4a0a1197",
       "url_field": "reference_url"
     }
   }
