@@ -247165,6 +247165,11 @@ true,
 "date":"2026-12-24",
 "reason":"Coptic SCRIPTORIUM Bohairic corpora (keyed or OCRed from printed editions), Hugging Face/web search for Bohairic manuscript HTR sets (SCAM and its leaves are Sahidic; nomikos model card names no manuscripts), Vatican digital-edition search",
 "reopen":"A page- or line-diplomatic transcription of a non-scriptural Bohairic manuscript with matching page images. Checked 2026-12-24: kkkamur07/nomikos training-pipeline release card (coptic-manuscript-htr) is Sahidic CLM 359 only (no images). Unchecked: whether Evelyn-White 1926 (monasteriesofwdi01evel, 34 MB PDF on IA) has >=10 Bohairic plates paired with Unicode text elsewhere (none found on GitHub)."
+},
+{
+"date":"2026-12-25",
+"reason":"Checked Evelyn-White 1926 (monasteriesofwdi01evel_djvu.txt List of Plates: mostly parchment; only ~5 paper plates incl. Appendix I XXIV B), CoptOT/BCEP VMR API (312 Bohairic Euchologia = 0 transcribed even w/ includePrivateTranscriptions=ALL; bo 3003L/3005L lectionaries = 1/0 published transcribed pages; bo 3000L-3015L = 0), Zenodo API (9 bohairic hits, no MS GT), Hugging Face (0 bohairic/copto-arabic datasets), Figshare API (CSLA/articles only), paths-erc/coptic-texts (Middle Egypt CMCL text-only), IA (inventories/Kircher 1643 print). NAKALA returned HTTP 503; GitHub search API rate-limited (403).",
+"reopen":"A >=10-page non-scriptural or bilingual 13c-19c Bohairic Coptic paper manuscript with page-aligned diplomatic transcription (e.g., when BCEP publishes transcriptions for its 312 Euchologia, or a diplomatic Copto-Arabic scala/colophon/hagiography facsimile+text dataset appears on NAKALA/GitHub/Zenodo)."
 }
 ],
 "slot_id":"cop-hw-bohairic-paper",
@@ -247179,13 +247184,13 @@ true,
 "strata":[],
 "lead":"HMML / BnF / Vatican / Coptic Scriptorium",
 "notes":"Distinct Bohairic dialect and later paper hand (often with parallel Arabic).",
-"attempts":1,
+"attempts":2,
 "max_attempts":3,
 "is_held":false,
 "has_known_source":false,
-"fill_likelihood":"moderate",
-"fill_likelihood_label":"Moderate (~30\u201340%)",
-"fill_likelihood_note":"1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+"fill_likelihood":"low",
+"fill_likelihood_label":"Low (~10\u201320%)",
+"fill_likelihood_note":"2 of 3 search attempts exhausted; prior searches found no qualifying source."
 }
 ],
 "strata_count":6,
@@ -247334,6 +247339,11 @@ true,
 "date":"2026-12-24",
 "reason":"Harvest list plus English and Thai web searches for Tham (Lanna, Khun, Lu) and Khom manuscripts with page-aligned original-script text; only printed type, Thai-script transcriptions or images without text",
 "reopen":"An edition with 10+ manuscript facsimile pages matched to Tham or Khom-script text (check Peltier editions in a library; retry lanna-manuscripts.efeo.fr)"
+},
+{
+"date":"2026-12-25",
+"reason":"Try 2/3: lanna-manuscripts.efeo.fr still 503; screened DLNTM/lannamanuscripts.net, DREAMSEA wp-json, IA lanna-tripitaka-ln-dhamma-script (373 ms PDFs, corrupt Tesseract OCR) & universal-tripitaka-siamrath-thai-khom (2026 typeset), HF Snppuzzle/LannaUpdate{,V2} (romanized word class_label) & empty khom-samut-character-refs, GitHub NaNoBotCo (crawler/VLM pipeline, no human GT), Zenodo, Commons, th.wikisource, Peltier web/IA \u2014 no >=10p manuscript with human original-script GT",
+"reopen":"lanna-manuscripts.efeo.fr back online with original-script transcriptions; a library/catalogue check confirming a Peltier or other Khom/Tai Tham edition has >=10 manuscript plates paired with Khmer/Tai Tham Unicode text; or a new human-transcribed Tai Tham/Khom manuscript HTR dataset"
 }
 ],
 "slot_id":"th-hw-khom-thai",
@@ -247348,13 +247358,13 @@ true,
 "strata":[],
 "lead":"British Library EAP / DREAMSEA / National Library of Thailand",
 "notes":"Major pre-modern Thai/Siamese scholarly script tradition alongside standard Thai script.",
-"attempts":1,
+"attempts":2,
 "max_attempts":3,
 "is_held":false,
 "has_known_source":false,
-"fill_likelihood":"moderate",
-"fill_likelihood_label":"Moderate (~30\u201340%)",
-"fill_likelihood_note":"1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+"fill_likelihood":"low",
+"fill_likelihood_label":"Low (~10\u201320%)",
+"fill_likelihood_note":"2 of 3 search attempts exhausted; prior searches found no qualifying source."
 },
 {
 "tries":[
