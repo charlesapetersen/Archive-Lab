@@ -1,0 +1,151 @@
+{
+  "stratum": "L172",
+  "draw_sha256": "",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 107,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 107,
+  "text_identifier_samples": [
+    [
+      "train-00006-of-00101",
+      "dta",
+      "dta/brehm_thierleben02_1865_page_4"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos04_1858_page_118"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/lohenstein_agrippina_1665_page_5"
+    ],
+    [
+      "train-00023-of-00101",
+      "fraktur",
+      "fraktur/kath_1830_035_00005"
+    ],
+    [
+      "train-00030-of-00101",
+      "aldicam",
+      "aldicam/ALDICAM-0501"
+    ],
+    [
+      "train-00030-of-00101",
+      "codea",
+      "codea/CODEA-0024"
+    ],
+    [
+      "train-00030-of-00101",
+      "codea",
+      "codea/CODEA-0037"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0887"
+    ],
+    [
+      "train-00032-of-00101",
+      "codea",
+      "codea/CODEA-1979"
+    ],
+    [
+      "train-00032-of-00101",
+      "codea",
+      "codea/CODEA-2031"
+    ],
+    [
+      "train-00032-of-00101",
+      "codea",
+      "codea/CODEA-2030"
+    ],
+    [
+      "train-00032-of-00101",
+      "codea",
+      "codea/CODEA-2057"
+    ],
+    [
+      "train-00032-of-00101",
+      "codea",
+      "codea/CODEA-2244"
+    ],
+    [
+      "train-00032-of-00101",
+      "codea",
+      "codea/CODEA-2418"
+    ],
+    [
+      "train-00032-of-00101",
+      "codea",
+      "codea/CODEA-2467"
+    ],
+    [
+      "train-00032-of-00101",
+      "codea",
+      "codea/CODEA-2489"
+    ],
+    [
+      "train-00032-of-00101",
+      "codea",
+      "codea/CODEA-2711"
+    ],
+    [
+      "train-00033-of-00101",
+      "codea",
+      "codea/CODEA-3157"
+    ],
+    [
+      "train-00033-of-00101",
+      "codea",
+      "codea/CODEA-3186"
+    ],
+    [
+      "train-00033-of-00101",
+      "codea",
+      "codea/CODEA-3207"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 55,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 10,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 25740,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 50.95,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "spanish_language_records": 12938
+}

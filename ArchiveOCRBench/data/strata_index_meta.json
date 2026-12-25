@@ -5041,6 +5041,15 @@
         "N99:staatliche-museen-zu-berlin-berlp-eda1b9",
         "N99:staatliche-museen-zu-berlin-berlp-fa97c5"
       ]
+    },
+    "L172": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 11,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L172:es-wikisource-zoque-berendt-1862"
+      ]
     }
   },
   "clusters": {
@@ -51092,6 +51101,38 @@
         "grc_Grek"
       ],
       "fineweb2_below_100m": true
+    },
+    "L172:es-wikisource-zoque-berendt-1862": {
+      "source_cluster_id": "L172:es-wikisource-zoque-berendt-1862",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L172",
+      "gt_tier": "Tier 2",
+      "page_count": 11,
+      "script_family": "Latn",
+      "lang_script_family": "tapijulapa-zoque_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tapijulapa Zoque and Spanish|Latn"
+      ]
     }
   }
 }
