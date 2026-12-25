@@ -276,6 +276,7 @@
     "n253_aramaic_bowls_v2.py": "7b598e2b9025959c28bfb60c81a79b8247403960ce755dcaf8d0c063ae892802",
     "n257_genizah_pirqa.py": "53d579e5fe2be1340a7b773f9561e483c0c856b96c1f02b530aff99b49c4370d",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
+    "n260_santali_wikisource.py": "44e18bab9de9eae45bc2d3dbc122fcd9519a31eefa993430990041a5305c9452",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
@@ -3140,6 +3141,15 @@
       "publisher": "Coptic Scriptorium",
       "review_evidence": "40 pages of Georgy Sobhy’s 1919 Cairo edition of The Martyrdom of Saint Helias paired with the named scholarly Coptic Scriptorium edition annotated by Lydia Bremer-McCollum and Caroline T. Schroeder (CC BY 4.0).",
       "sha256": "a85433c928de2081a09f1ac0da092dcc128bb714a9b32788a24cc825196e03f1",
+      "url_field": "reference_url"
+    },
+    "N260": {
+      "gt_origin": "external-human-verified",
+      "host": "wikisource.org",
+      "publisher": "Wikisource (multilingual) Validated pages; page scans CC BY-SA 4.0 from the same Index.",
+      "publisher_work": "https://wikisource.org/wiki/Index:ᱜᱟᱱᱟᱝ_ᱟᱨ_ᱪᱤᱴᱷᱤ_ᱥᱟᱠᱟᱢ.pdf",
+      "review_evidence": "Tier 1: every selected page is Wikisource ProofreadPage level 4 (Validated, two contributors), pinned by revision ID. Extracted deterministically by n260_santali_wikisource.py from saved MediaWiki API responses; page images were viewed only to check legibility and alignment. No text authored, checked or corrected by an LLM or against the scans.",
+      "sha256": "b0e66c7abad7fd5fd66da23e95b2bf4b6850da238e90b3d8908b560546724f4a",
       "url_field": "reference_url"
     },
     "N27": {

@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 391,
-    "tier1_strata": 298,
-    "clusters_total": 1385,
-    "pages_total": 10465,
+    "strata_total": 392,
+    "tier1_strata": 299,
+    "clusters_total": 1386,
+    "pages_total": 10495,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -76,6 +76,7 @@
       "Romanian|Cyrl",
       "Samoan|Latn",
       "Sanskrit|Deva",
+      "Santali|Olck",
       "Scots|Latn",
       "Shipibo-Konibo|Latn",
       "Sikaiana / English|Latn",
@@ -103,18 +104,18 @@
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 131,
       "excluded_atlas_only": 300,
-      "unmapped_pending_audit": 186
+      "unmapped_pending_audit": 187
     },
     "by_eligibility_clusters": {
       "eligible": 887,
       "excluded": 300,
-      "pending": 198
+      "pending": 199
     },
     "by_convention_flags_status": {
-      "pending_audit": 1385
+      "pending_audit": 1386
     },
     "by_difficulty_rating": {
-      "pending": 1385
+      "pending": 1386
     }
   },
   "strata": {
@@ -3697,6 +3698,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N26:coptic-scriptorium"
+      ]
+    },
+    "N260": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N260:wikisource-sat-ganang-ar-chithi"
       ]
     },
     "N27": {
@@ -36308,6 +36318,38 @@
         "cop_Copt"
       ],
       "fineweb2_below_100m": true
+    },
+    "N260:wikisource-sat-ganang-ar-chithi": {
+      "source_cluster_id": "N260:wikisource-sat-ganang-ar-chithi",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Santali|Olck."
+      },
+      "stratum": "N260",
+      "gt_tier": "Tier 1",
+      "page_count": 30,
+      "script_family": "Olck",
+      "lang_script_family": "santali_Olck",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Santali|Olck"
+      ]
     },
     "N27:0": {
       "source_cluster_id": "N27:0",
