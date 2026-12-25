@@ -454,7 +454,78 @@ def build_rows(
             "substituted_from": "",
         })
 
-    # 5. Retired gaps
+    # 5. Tier 4 tracks (benchmark formats & 3x Tier 1/2 expansion)
+    t4_plan = plan.get("tier4") or {}
+    t4_tracks = t4_plan.get("tracks") or []
+    t4_tries_map = t4_plan.get("track_tries") or {}
+    t4_live_map = t4_plan.get("track_live_tries") or {}
+    # Match clickthrough leads whose stratum references tier4:<track>
+    t4_leads_by_track: dict[str, list[dict[str, Any]]] = {str(tr["id"]): [] for tr in t4_tracks}
+    if CLICKTHROUGHS_DIR.is_dir():
+        for lp in sorted(CLICKTHROUGHS_DIR.glob("*.json")):
+            try:
+                ldoc = json.loads(lp.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            sfield = str(ldoc.get("stratum") or "")
+            for tid in t4_leads_by_track:
+                if f"tier4:{tid}" in sfield:
+                    t4_leads_by_track[tid].append({
+                        "id": ldoc.get("id") or lp.stem,
+                        "status": ldoc.get("status") or "pending",
+                        "title": ldoc.get("title") or lp.stem,
+                        "url": ldoc.get("url") or "",
+                        "access": ldoc.get("access") or "",
+                        "blocker": ldoc.get("blocker") or "",
+                        "request": ldoc.get("request"),
+                    })
+                    break
+
+    for tr in t4_tracks:
+        tid = str(tr["id"])
+        tries = t4_tries_map.get(tid) or []
+        ltries = t4_live_map.get(tid) or []
+        fu = t4_leads_by_track.get(tid) or []
+        rows.append({
+            "tier": "Tier 4",
+            "tier_group": "4",
+            "tier_sort": 5,
+            "language": "Cross-script",
+            "language_id": f"tier4:{tid}",
+            "slot_id": f"tier4:{tid}",
+            "title": tr.get("title") or tid,
+            "subtitle": "Benchmark formats & 3× Tier 1/2 expansion track",
+            "modality": "Mixed",
+            "script": "Multi",
+            "period": "All eras",
+            "status": "open",
+            "status_label": "Open",
+            "status_sort": 1,
+            "saturated": False,
+            "hard_flag": False,
+            "attempts": len(tries),
+            "max_attempts": max_tries,
+            "tries": tries,
+            "live_tries": ltries,
+            "live_attempts": len(ltries),
+            "fill_likelihood": "high",
+            "fill_likelihood_label": "High",
+            "fill_likelihood_pct": 85,
+            "fill_likelihood_note": f"Active Tier 4 track with {len(fu)} filed leads ({sum(1 for x in fu if x['status']=='downloaded')} downloaded, {sum(1 for x in fu if x['status']=='requested')} requested).",
+            "strata": [],
+            "strata_count": 0,
+            "pages_total": 0,
+            "best_cloud_nes": None,
+            "best_local_nes": None,
+            "lead": tr.get("lead") or "",
+            "notes": "",
+            "known_source": None,
+            "fallback_candidates": [],
+            "manual_followups": fu,
+            "substituted_from": "",
+        })
+
+    # 6. Retired gaps
     for rg in plan.get("retired_gaps") or []:
         tries = rg.get("tries") or []
         rows.append({
@@ -495,9 +566,34 @@ def build_rows(
             "substituted_from": "",
         })
 
+    # Load ArchiveOCR-Index v1.0 7-category summary
+    index_categories: list[dict[str, Any]] = []
+    ai_targets_path = BENCH_DIR / "data" / "ai_index_targets.json"
+    if ai_targets_path.is_file():
+        try:
+            ai_doc = json.loads(ai_targets_path.read_text(encoding="utf-8"))
+            for cid, c in (ai_doc.get("categories") or {}).items():
+                index_categories.append({
+                    "id": cid,
+                    "label": c.get("label") or cid,
+                    "conditional": bool(c.get("conditional")),
+                    "status": c.get("category_status") or "unknown",
+                    "capped_10p": int(c.get("eligible_clusters_10plus_pages_capped_by_script") or 0),
+                    "uncapped_10p": int(c.get("eligible_clusters_10plus_pages") or 0),
+                    "pending_10p": int(c.get("pending_clusters_10plus_pages") or 0),
+                    "target": int(c.get("target_clusters") or 15),
+                    "floor": int(c.get("hard_floor") or 10),
+                    "shortfall_target": int(c.get("shortfall_to_target") or 0),
+                    "marg_10p": c.get("has_marginalia_clusters_10p"),
+                    "mixed_10p": c.get("has_mixed_print_hw_clusters_10p"),
+                })
+        except (OSError, json.JSONDecodeError):
+            pass
+
     return {
         "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "max_tries": max_tries,
+        "index_categories": index_categories,
         "rows": rows,
     }
 
@@ -715,7 +811,7 @@ footer {
     <div>
       <p class="kicker">ArchiveOCRBench · Internal Review Sheet</p>
       <h1>All Strata &amp; Acquisition Progress Sheet</h1>
-      <p class="subtitle">Sortable master table across Tiers 1.a, 1.b, 2, 3, and retired gaps — with search attempt histories, rough fill-likelihood estimates, candidate leads, manual follow-up click-throughs, and measured OCR scores.</p>
+      <p class="subtitle">Sortable master table across Tiers 1.a, 1.b, 2, 3, 4 (benchmark formats &amp; 3× expansion), and retired gaps — plus the live 7-category ArchiveOCR-Index v1.0 scorecard, search attempt histories, manual follow-up leads, and measured OCR scores.</p>
     </div>
     <nav class="nav-links" aria-label="Related sheets">
       <a href="index.html">Internal Bench Dashboard</a>
@@ -728,6 +824,14 @@ footer {
   <div class="note-box">
     <strong>Internal working sheet (Option A sealed holdout):</strong> This view includes full leads, click-through URLs, and failed-attempt notes for owner review and acquisition triage. It lives only in <code>ArchiveOCRBench/site/</code> and is never exported to <code>public/</code>. <strong>Est. Likelihood</strong> is a rough heuristic based on prior attempts against the 3-attempt cap, modality (type vs. handwriting), and whether a candidate source or manual follow-up lead is already in hand.
   </div>
+
+  <section class="card" id="index-cat-card" style="margin-bottom:1.1rem; padding:1rem 1.2rem;">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.5rem; margin-bottom:.65rem;">
+      <strong style="font-family:var(--mono); font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; color:var(--navy);">ArchiveOCR-Index v1.0 · All 7 Categories (15×10 target · 10 floor · ≤2/script)</strong>
+      <span style="font-size:.76rem; color:var(--muted);">Source: <code>ai_index_targets.json</code></span>
+    </div>
+    <div id="index-cat-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:.55rem;"></div>
+  </section>
 
   <section class="card">
     <div class="controls">
@@ -1046,7 +1150,36 @@ function renderDetailCell(r) {
   return td;
 }
 
+function renderIndexCategories() {
+  const grid = document.getElementById("index-cat-grid");
+  if (!grid) return;
+  grid.replaceChildren();
+  const cats = DATA.index_categories || [];
+  for (const c of cats) {
+    const box = el("div", null, null);
+    box.style.cssText = "background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:.55rem .7rem; font-size:.78rem;";
+    const stColor = c.status === "ready" ? "#1e6f43" : (c.status === "meets_normal_min" ? "#25578d" : "#a34a00");
+    const head = el("div", null, null);
+    head.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:.4rem; margin-bottom:.25rem;";
+    const lbl = el("strong", c.label + (c.conditional ? " *" : ""));
+    lbl.style.fontSize = ".79rem";
+    const st = el("span", c.status);
+    st.style.cssText = `font-family:var(--mono); font-size:.69rem; font-weight:700; color:${stColor};`;
+    head.append(lbl, st);
+    const meta = el("div", `Capped: ${c.capped_10p}/${c.target} (uncapped ${c.uncapped_10p}, pend ${c.pending_10p})`);
+    meta.style.cssText = "font-family:var(--mono); font-size:.72rem; color:var(--muted);";
+    box.append(head, meta);
+    if (c.marg_10p != null || c.mixed_10p != null) {
+      const sub = el("div", `marg10p=${c.marg_10p ?? 0} · mixed10p=${c.mixed_10p ?? 0}`);
+      sub.style.cssText = "font-family:var(--mono); font-size:.7rem; color:var(--muted); margin-top:.15rem;";
+      box.append(sub);
+    }
+    grid.append(box);
+  }
+}
+
 function renderAll() {
+  renderIndexCategories();
   const all = DATA.rows;
   renderPills("tier-filters", [
     ["all", `All (${all.length})`],
@@ -1054,6 +1187,7 @@ function renderAll() {
     ["1.b", `Tier 1.b (${all.filter(r => r.tier_group === "1.b").length})`],
     ["2", `Tier 2 (${all.filter(r => r.tier_group === "2").length})`],
     ["3", `Tier 3 (${all.filter(r => r.tier_group === "3").length})`],
+    ["4", `Tier 4 (${all.filter(r => r.tier_group === "4").length})`],
     ["retired", `Retired (${all.filter(r => r.tier_group === "retired").length})`],
   ], "tier");
 
