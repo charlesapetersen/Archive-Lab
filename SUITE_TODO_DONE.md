@@ -26361,3 +26361,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 - 2026-12-24 · §bench · `W52.bench-expand-acquire-2` slice (standing, stays open): dropped ready lead `hebrew-taylor-schechter-70581` (under 10 eligible non-scripture Hebrew-script sides); nothing frozen.  <!-- /W52.bench-expand-acquire-2-20261224-ts70581 -->
 
 - 2026-12-24 W52.bench-expand-acquire-3 slice: held lead hu-dhupla-kassak-a-tett (23 candidate pages) for an owner call on its ground-truth tier; nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-atett -->
+
+- 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead hu-dhupla-teleki-laszlo-18c (the edition modernises the manuscript spelling); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-teleki -->
