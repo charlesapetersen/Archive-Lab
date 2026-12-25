@@ -236,6 +236,37 @@ class WorkerTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "differs from the pinned release"):
                     self.snapshot(local_only=True)
 
+    def test_pin_image_processor_overrides_conflicting_defaults(self):
+        ip = SimpleNamespace(
+            min_pixels=65536,
+            max_pixels=16777216,
+            size={"shortest_edge": 65536, "longest_edge": 16777216},
+        )
+        processor = SimpleNamespace(image_processor=ip)
+        self.model.load.return_value = (SimpleNamespace(config={}), processor)
+        with patch.dict(os.environ, ARCHIVE_MODEL_MIN_PIXELS="3136", ARCHIVE_MODEL_MAX_PIXELS="500192"):
+            self.post("/read", {"image": base64.b64encode(b"photo").decode(), "prompt": "label"})
+        self.assertEqual(ip.min_pixels, 3136)
+        self.assertEqual(ip.max_pixels, 500192)
+        self.assertEqual(ip.size, {"shortest_edge": 3136, "longest_edge": 500192})
+
+    def test_pin_image_processor_noop_when_unset_and_rejects_invalid(self):
+        ip = SimpleNamespace(min_pixels=65536, max_pixels=16777216, size={"shortest_edge": 65536, "longest_edge": 16777216})
+        processor = SimpleNamespace(image_processor=ip)
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("ARCHIVE_MODEL_MIN_PIXELS", None)
+            os.environ.pop("ARCHIVE_MODEL_MAX_PIXELS", None)
+            self.worker.pin_image_processor(processor)
+        self.assertEqual(ip.min_pixels, 65536)
+        self.assertEqual(ip.max_pixels, 16777216)
+        with patch.dict(os.environ, ARCHIVE_MODEL_MIN_PIXELS="3136"):
+            os.environ.pop("ARCHIVE_MODEL_MAX_PIXELS", None)
+            with self.assertRaises(ValueError):
+                self.worker.pin_image_processor(processor)
+        with patch.dict(os.environ, ARCHIVE_MODEL_MIN_PIXELS="500192", ARCHIVE_MODEL_MAX_PIXELS="3136"):
+            with self.assertRaises(ValueError):
+                self.worker.pin_image_processor(processor)
+
 
 if __name__ == "__main__":
     unittest.main()

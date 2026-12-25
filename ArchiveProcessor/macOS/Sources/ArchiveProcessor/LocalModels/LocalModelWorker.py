@@ -140,6 +140,33 @@ def snapshot(local_only=False, cache_dir=None, verify_files=True):
     return model_path
 
 
+def pin_image_processor(processor):
+    """Pin image-processor pixel bounds when ARCHIVE_MODEL_MIN_PIXELS / MAX_PIXELS are set (P26-8)."""
+    raw_min = (os.environ.get("ARCHIVE_MODEL_MIN_PIXELS") or "").strip()
+    raw_max = (os.environ.get("ARCHIVE_MODEL_MAX_PIXELS") or "").strip()
+    if not raw_min and not raw_max:
+        return
+    if not raw_min or not raw_max:
+        raise ValueError("ARCHIVE_MODEL_MIN_PIXELS and ARCHIVE_MODEL_MAX_PIXELS must both be set")
+    min_pixels = int(raw_min)
+    max_pixels = int(raw_max)
+    if min_pixels <= 0 or max_pixels < min_pixels:
+        raise ValueError(f"invalid pixel bounds: min={min_pixels}, max={max_pixels}")
+    ip = getattr(processor, "image_processor", None)
+    if ip is None:
+        return
+    if hasattr(ip, "min_pixels"):
+        ip.min_pixels = min_pixels
+    if hasattr(ip, "max_pixels"):
+        ip.max_pixels = max_pixels
+    size = getattr(ip, "size", None)
+    if isinstance(size, dict):
+        size["shortest_edge"] = min_pixels
+        size["longest_edge"] = max_pixels
+    elif hasattr(ip, "size"):
+        ip.size = {"shortest_edge": min_pixels, "longest_edge": max_pixels}
+
+
 def serve(secret):
     # No SIGTERM handler: the supervisor's stop at app quit relies on SIGTERM's default action (and stdin closing).
     # The parent keeps stdin open. EOF lets an idle worker exit cleanly and bounds
@@ -171,6 +198,7 @@ def serve(secret):
     else:
         local_path = snapshot(local_only=True)
         model, processor = load(local_path, trust_remote_code=False) if FILES else load(local_path)
+    pin_image_processor(processor)
 
     def chat_inputs(data):
         """The prompt text (or structured messages when a system role is present) and images, in order."""
