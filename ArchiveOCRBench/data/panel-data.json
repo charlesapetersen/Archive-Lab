@@ -49075,6 +49075,102 @@
     "pages": 12
    },
    {
+    "stratum": "N333",
+    "language": "English",
+    "script": "Latn",
+    "era": "Late 20th century (1988\u20131999 US archival forms, faxes & memos)",
+    "kind": "Late-20c archival US scanned form (47th TCRC conference registration form)",
+    "pages": 1
+   },
+   {
+    "stratum": "N333",
+    "language": "English",
+    "script": "Latn",
+    "era": "Late 20th century (1988\u20131999 US archival forms, faxes & memos)",
+    "kind": "Late-20c archival US scanned form (Asbestos litigation legal case form)",
+    "pages": 1
+   },
+   {
+    "stratum": "N333",
+    "language": "English",
+    "script": "Latn",
+    "era": "Late 20th century (1988\u20131999 US archival forms, faxes & memos)",
+    "kind": "Late-20c archival US scanned form (Commonwealth of Massachusetts Form CPF 22 campaign finance report)",
+    "pages": 1
+   },
+   {
+    "stratum": "N333",
+    "language": "English",
+    "script": "Latn",
+    "era": "Late 20th century (1988\u20131999 US archival forms, faxes & memos)",
+    "kind": "Late-20c archival US scanned form (Competitive product introduction progress report (typed + handwritten note))",
+    "pages": 1
+   },
+   {
+    "stratum": "N333",
+    "language": "English",
+    "script": "Latn",
+    "era": "Late 20th century (1988\u20131999 US archival forms, faxes & memos)",
+    "kind": "Late-20c archival US scanned form (Coupon code registration form (printed + handwritten entries & signature))",
+    "pages": 1
+   },
+   {
+    "stratum": "N333",
+    "language": "English",
+    "script": "Latn",
+    "era": "Late 20th century (1988\u20131999 US archival forms, faxes & memos)",
+    "kind": "Late-20c archival US scanned form (Laboratory cigarette sample sheet)",
+    "pages": 1
+   },
+   {
+    "stratum": "N333",
+    "language": "English",
+    "script": "Latn",
+    "era": "Late 20th century (1988\u20131999 US archival forms, faxes & memos)",
+    "kind": "Late-20c archival US scanned form (Lorillard Media Services magazine insertion order)",
+    "pages": 1
+   },
+   {
+    "stratum": "N333",
+    "language": "English",
+    "script": "Latn",
+    "era": "Late 20th century (1988\u20131999 US archival forms, faxes & memos)",
+    "kind": "Late-20c archival US scanned form (Marden-Kane sweepstakes second prize winner form)",
+    "pages": 1
+   },
+   {
+    "stratum": "N333",
+    "language": "English",
+    "script": "Latn",
+    "era": "Late 20th century (1988\u20131999 US archival forms, faxes & memos)",
+    "kind": "Late-20c archival US scanned form (Ohio Attorney General confidential facsimile cover sheet)",
+    "pages": 1
+   },
+   {
+    "stratum": "N333",
+    "language": "English",
+    "script": "Latn",
+    "era": "Late 20th century (1988\u20131999 US archival forms, faxes & memos)",
+    "kind": "Late-20c archival US scanned form (Purchase requisition form (grid + checkboxes + handwritten order no. & signature))",
+    "pages": 1
+   },
+   {
+    "stratum": "N333",
+    "language": "English",
+    "script": "Latn",
+    "era": "Late 20th century (1988\u20131999 US archival forms, faxes & memos)",
+    "kind": "Late-20c archival US scanned form (RJRT request for change form F-1001 (checkboxes + handwritten order & signatures))",
+    "pages": 1
+   },
+   {
+    "stratum": "N333",
+    "language": "English",
+    "script": "Latn",
+    "era": "Late 20th century (1988\u20131999 US archival forms, faxes & memos)",
+    "kind": "Late-20c archival US scanned form (Records retention schedule reconciliation form)",
+    "pages": 1
+   },
+   {
     "stratum": "N34",
     "language": "Welsh",
     "script": "Latn",
@@ -64379,6 +64475,34 @@
     ]
    },
    {
+    "stratum": "L178",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.8907457020985662,
+    "word_f1": 0.7260782721236487,
+    "chars_read": 22539,
+    "truth_chars": 22639,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8836241287614351,
+     0.8982711531889984
+    ],
+    "word_f1_ci95": [
+     0.7016891754203524,
+     0.7483245144057551
+    ],
+    "median_nes": 0.8849252013808976,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8907457020985662,
+    "non_cap_word_f1": 0.7260782721236487,
+    "wall_seconds": 47.46,
+    "report": "bench-corpus/ext-mc168-paddle-r100-auto-20261225.md"
+   },
+   {
     "stratum": "L179",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -64398,6 +64522,34 @@
      0.5818662291541211,
      0.7785712568988757
     ]
+   },
+   {
+    "stratum": "L179",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.505534352100417,
+    "word_f1": 0.7511349820114054,
+    "chars_read": 26287,
+    "truth_chars": 13451,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.3627923103416735,
+     0.6501369019058327
+    ],
+    "word_f1_ci95": [
+     0.6094081765235663,
+     0.8512026496113223
+    ],
+    "median_nes": 0.5331920903954802,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.5478468140179243,
+    "non_cap_word_f1": 0.8144224156300862,
+    "wall_seconds": 37.9,
+    "report": "bench-corpus/ext-mc168-paddle-r100-auto-20261225.md"
    },
    {
     "stratum": "L180",
@@ -64421,6 +64573,34 @@
     ]
    },
    {
+    "stratum": "L180",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192",
+    "pages": 22,
+    "with_text": 22,
+    "nes": 0.9445300960221131,
+    "word_f1": 0.9112933393225472,
+    "chars_read": 21499,
+    "truth_chars": 20569,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9356280324638433,
+     0.9518287890218468
+    ],
+    "word_f1_ci95": [
+     0.8998510052047507,
+     0.9226542969912416
+    ],
+    "median_nes": 0.9493670886075949,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9445300960221131,
+    "non_cap_word_f1": 0.9112933393225472,
+    "wall_seconds": 47.74,
+    "report": "bench-corpus/ext-mc168-paddle-r100-auto-20261225.md"
+   },
+   {
     "stratum": "L181",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -64440,6 +64620,34 @@
      0.8107418789387393,
      0.8502438059579414
     ]
+   },
+   {
+    "stratum": "L181",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.9489725095472944,
+    "word_f1": 0.8748545618636387,
+    "chars_read": 15633,
+    "truth_chars": 15301,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9408669169335468,
+     0.9564678064058667
+    ],
+    "word_f1_ci95": [
+     0.8522429869733468,
+     0.8974937275357172
+    ],
+    "median_nes": 0.9497751124437781,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9489725095472944,
+    "non_cap_word_f1": 0.8748545618636387,
+    "wall_seconds": 24.19,
+    "report": "bench-corpus/ext-mc168-paddle-r100-auto-20261225.md"
    },
    {
     "stratum": "L182",
@@ -64463,6 +64671,34 @@
     ]
    },
    {
+    "stratum": "L182",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192",
+    "pages": 11,
+    "with_text": 11,
+    "nes": 0.8710311002135107,
+    "word_f1": 0.911500117153399,
+    "chars_read": 29738,
+    "truth_chars": 29520,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.736651984083236,
+     0.9639622513956884
+    ],
+    "word_f1_ci95": [
+     0.8814847589049871,
+     0.9367384267325772
+    ],
+    "median_nes": 0.9691656590084643,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8710311002135107,
+    "non_cap_word_f1": 0.911500117153399,
+    "wall_seconds": 17.8,
+    "report": "bench-corpus/ext-mc168-paddle-r100-auto-20261225.md"
+   },
+   {
     "stratum": "L183",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -64482,6 +64718,34 @@
      0.895694330506837,
      0.9230951994115213
     ]
+   },
+   {
+    "stratum": "L183",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.9663870834140614,
+    "word_f1": 0.914798625528142,
+    "chars_read": 13329,
+    "truth_chars": 13167,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9557051868374712,
+     0.9757710805721671
+    ],
+    "word_f1_ci95": [
+     0.8943015698018878,
+     0.9344119566639411
+    ],
+    "median_nes": 0.9770240700218819,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9663870834140614,
+    "non_cap_word_f1": 0.914798625528142,
+    "wall_seconds": 21.06,
+    "report": "bench-corpus/ext-mc168-paddle-r100-auto-20261225.md"
    },
    {
     "stratum": "L184",
@@ -64505,6 +64769,34 @@
     ]
    },
    {
+    "stratum": "L184",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.9541756885253875,
+    "word_f1": 0.9076686386887406,
+    "chars_read": 9080,
+    "truth_chars": 8859,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9435764397791897,
+     0.9635867937226305
+    ],
+    "word_f1_ci95": [
+     0.8825380802385667,
+     0.9283078670209314
+    ],
+    "median_nes": 0.9576659038901602,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9541756885253875,
+    "non_cap_word_f1": 0.9076686386887406,
+    "wall_seconds": 19.95,
+    "report": "bench-corpus/ext-mc168-paddle-r100-auto-20261225.md"
+   },
+   {
     "stratum": "L185",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -64524,6 +64816,34 @@
      0.9226193776552813,
      0.9480934450158575
     ]
+   },
+   {
+    "stratum": "L185",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.9730364025289882,
+    "word_f1": 0.9328454548136685,
+    "chars_read": 21158,
+    "truth_chars": 21109,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9644537162634107,
+     0.9799195150615203
+    ],
+    "word_f1_ci95": [
+     0.9196550935769932,
+     0.9461809372453551
+    ],
+    "median_nes": 0.9732753262896209,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9730364025289882,
+    "non_cap_word_f1": 0.9328454548136685,
+    "wall_seconds": 21.26,
+    "report": "bench-corpus/ext-mc168-paddle-r100-auto-20261225.md"
    },
    {
     "stratum": "L186",
@@ -148788,11 +149108,11 @@
      "y": 349.25,
      "best_cloud": null,
      "best_local": {
-      "nes": 87.64,
-      "reader": "Apple Vision",
+      "nes": 89.07,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 87.64,
+      "nes_strict": 89.07,
       "answered_pages": 15,
       "refused_pages": 0,
       "pages_scored": 15,
@@ -148815,6 +149135,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 89.07,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 89.07,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 87.64,
         "reader": "Apple Vision",
@@ -148993,11 +149325,11 @@
      "y": 207.16,
      "best_cloud": null,
      "best_local": {
-      "nes": 46.75,
-      "reader": "Apple Vision",
+      "nes": 50.55,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 46.75,
+      "nes_strict": 50.55,
       "answered_pages": 12,
       "refused_pages": 0,
       "pages_scored": 12,
@@ -149020,6 +149352,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 50.55,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 50.55,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 46.75,
         "reader": "Apple Vision",
@@ -149156,6 +149500,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 94.45,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 94.45,
+        "answered_pages": 22,
+        "refused_pages": 0,
+        "pages_scored": 22,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 94.63,
         "reader": "Apple Vision",
@@ -149304,11 +149660,11 @@
      "y": 305.15,
      "best_cloud": null,
      "best_local": {
-      "nes": 93.7,
-      "reader": "Apple Vision",
+      "nes": 94.9,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 93.7,
+      "nes_strict": 94.9,
       "answered_pages": 15,
       "refused_pages": 0,
       "pages_scored": 15,
@@ -149331,6 +149687,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 94.9,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 94.9,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 93.7,
         "reader": "Apple Vision",
@@ -149480,6 +149848,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 87.1,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 87.1,
+        "answered_pages": 11,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 89.56,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -149583,11 +149963,11 @@
      "y": 211.77,
      "best_cloud": null,
      "best_local": {
-      "nes": 96.5,
-      "reader": "Apple Vision",
+      "nes": 96.64,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 96.5,
+      "nes_strict": 96.64,
       "answered_pages": 13,
       "refused_pages": 0,
       "pages_scored": 13,
@@ -149610,6 +149990,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 96.64,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.64,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 96.5,
         "reader": "Apple Vision",
@@ -149750,6 +150142,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 95.42,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 95.42,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 95.98,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -149857,11 +150261,11 @@
      "y": 159.97,
      "best_cloud": null,
      "best_local": {
-      "nes": 96.61,
-      "reader": "Apple Vision",
+      "nes": 97.3,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 96.61,
+      "nes_strict": 97.3,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -149884,6 +150288,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 97.3,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 97.3,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 96.61,
         "reader": "Apple Vision",
@@ -242049,14 +242465,158 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N333",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "Late 20th century (1988-1999 US archival scanned forms, faxes & requisitions)",
+     "script": "Latn",
+     "languages": "English",
+     "kind": "Late-20c archival US scanned forms (mixed print, typewriter, handwriting, checkboxes, stamps, faxes)",
+     "medium": "ledger_form",
+     "medium_label": "Ledgers & Forms",
+     "pages": 12,
+     "countries": [
+      "US"
+     ],
+     "place": "United States (corporate/legal/state offices)",
+     "place_precision": "provenance",
+     "place_basis": "US corporate, legal, laboratory, and state agency forms archived in UCSF Truth Tobacco Industry Documents / RVL-CDIP (FUNSD test split, 1988-1999)",
+     "lon": -73.98,
+     "lat": 40.75,
+     "x": 302.15,
+     "y": 124.83,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "12 distinct templates from the official FUNSD test split (Jaume et al., ICDAR 2019; nielsr/funsd parquet SHA-256 268d70be5399...). Tier 2 reference (external-human-unreviewed). Exclude models trained/fine-tuned on FUNSD or RVL-CDIP.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd#82092117.png"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd/blob/main/data/test-00000-of-00001.parquet#82092117.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd#82250337_0338.png"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd/blob/main/data/test-00000-of-00001.parquet#82250337_0338.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd#82504862.png"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd/blob/main/data/test-00000-of-00001.parquet#82504862.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd#83996357.png"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd/blob/main/data/test-00000-of-00001.parquet#83996357.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd#85201976.png"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd/blob/main/data/test-00000-of-00001.parquet#85201976.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd#86263525.png"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd/blob/main/data/test-00000-of-00001.parquet#86263525.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd#87093315_87093318.png"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd/blob/main/data/test-00000-of-00001.parquet#87093315_87093318.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd#87147607.png"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd/blob/main/data/test-00000-of-00001.parquet#87147607.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd#87332450.png"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd/blob/main/data/test-00000-of-00001.parquet#87332450.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd#87528321.png"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd/blob/main/data/test-00000-of-00001.parquet#87528321.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd#91814768_91814769.png"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd/blob/main/data/test-00000-of-00001.parquet#91814768_91814769.png"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd#93106788.png"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://huggingface.co/datasets/nielsr/funsd/blob/main/data/test-00000-of-00001.parquet#93106788.png"
+      }
+     ],
+     "licences": [
+      "FUNSD (Jaume, Ekenel & Thiran, ICDAR 2019) \u2014 non-commercial research use; source scans from RVL-CDIP / UCSF Truth Tobacco Industry Documents archive. publish_image=false."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 527,
-    "captured_pages": 13061,
+    "captured_strata": 528,
+    "captured_pages": 13073,
     "frozen_pages": 895,
-    "extension_pages": 12171,
-    "total_pages": 13066,
+    "extension_pages": 12183,
+    "total_pages": 13078,
     "local_ready": 187,
     "open_ready": 24,
     "cloud_leads": 68,
@@ -242130,9 +242690,9 @@
     "exhausted_rolls_to": "tier4"
    },
    "totals": {
-    "live_strata": 524,
+    "live_strata": 525,
     "base_strata": 15,
-    "ext_strata": 509,
+    "ext_strata": 510,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
@@ -245777,6 +246337,11 @@
           "date": "2026-12-25",
           "reason": "Try 1/3: swept ARRAN (book-1533.pdf Tsiolkovsky Album is 1933 typescript with minor pencil edits + \u00a9 2021, not handwriting; 26 printed catalog hits), Zenodo (CyrillicHist 23449078 is 11c-16c masks only), HF (tsiolkovsky-papers text-only; Limerencii/rustensai modern essays, no license), Commons/ru.wikisource (<=4 loose Album pages, rest printed), IA, GitHub, OpenAlex, LOC (403), Prozhito API (404). No open >=10p handwritten paired Russian scientific/expedition notebook found.",
           "reopen": "Open-licensed >=10p handwritten 1800-1940 Russian scientific/engineering/expedition notebook with page-aligned editorial transcription (e.g., ARRAN/RANAR/RGO/Miklouho-Maclay/Vernadsky/Mendeleev exhibition or archival facsimile)."
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Try 2/3: checked prozhito.org (/archive/, /page/terms-of-use/: non-commercial use only and copy-return clause; /api/v1/ & /api/documents/ return 404), tsiolkovsky.org (927-URL sitemap: Album PDF is same 1933 typescript with pencil edits, 1966 PDF is archival inventory, sun-radiation PDFs are printed brochure/Wikisource), e-heritage.ru (connection refused), ar.rgo.ru (Empty page), elib.rgo.ru (403), gmik.ru (search TLS timeout), ranar.spb.ru & isaran.ru (0 direct PDF links to 1800-1940 handwritten notebooks; recent Ad fontes facsimile is 1946 printed proofs), IA advancedsearch (0 paired HW notebooks), Commons API (0 hits for Mendeleev/Vernadsky/Przhevalsky manuscript/diary). No open >=10p handwritten paired Russian scientific/expedition notebook found.",
+          "reopen": "Open-licensed >=10p handwritten 1800-1940 Russian scientific/engineering/expedition notebook with page-aligned editorial transcription, or Stanford SearchWorks / ILL facsimile scan if try 3/3 web sweep also fails."
          }
         ],
         "slot_id": "ru-hw-19c-20c-scientific-notes",
@@ -245791,13 +246356,13 @@
         "strata": [],
         "lead": "RAN Archive / Tsiolkovsky / Vernadsky / Miklouho-Maclay / Russian Wikisource & Wikimedia Commons digitized scholarly notebooks with editorial transcriptions",
         "notes": "Autonomous substitute for ru-hw-19c-imperial-admin (2026-12-25). Distinct from existing strata: Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), civil cursive correspondence (ru-hw-19c-cursive / N317), Old Believer poluustav (ru-hw-old-believer-pomorskii), and retired Imperial admin registers (ru-hw-19c-imperial-admin): handwritten scientific/technical field notebooks and drafts with diagrams, abbreviations, and marginalia.",
-        "attempts": 1,
+        "attempts": 2,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": "low",
+        "fill_likelihood_label": "Low (~10\u201320%)",
+        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        },
        {
         "slot_id": "ru-hw-muscovite-skoropis",
@@ -245841,6 +246406,11 @@
           "date": "2026-12-25",
           "reason": "pushkin.digital public API (14,201 leaves, F.244 op.1) verified but transcripts are modernized post-1918 (yat=0, i=0) vs pre-1918 autograph scans; gt_integrity forbids local-dir edited truth. Swept fedordostoevsky/tolstoy/feb-web/rvb/prozhito/IA/Zenodo/HF/Commons.",
           "reopen": "Verify pre-1918 facsimile plates in IA novootkrytyiaruk00lern (1909) or Chekhov 1927 notebooks, find post-1918 Russian literary autograph facsimiles with matching post-1918 scholarly text, or get owner ruling on modernized APSS/PSS pushkin.digital transcriptions."
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Visually inspected IA novootkrytyiaruk00lern (1909, 54 pp., 1 plate) and tekstyimaterialyvyp2zapisnyeknizhkia11 (1927 Chekhov notebooks, 148 pp., 3 plates) \u2014 both <10p. Found OpenReview ICLR 2026 ozzMu93fxx (1,550 Personal Diaries lines, PDF 403, unreleased) and Pushkin 1995-96 Rabochie tetradi on IA (4 image-only facsimile volumes). Swept HF (ArchXAI_Cyrillic empty, achimrabus weights only), GitHub, Zenodo, and IA pre-/post-1918 queries.",
+          "reopen": "Public release of OpenReview ozzMu93fxx Personal Diaries subset (Akhmetov et al.), >=10p facsimile+matching-orthography edition on prlib.ru/imwerden.de/ed-imli.ru/Stanford ILL, or owner ruling on modernized pushkin.digital transcriptions."
          }
         ],
         "slot_id": "ru-hw-19c-literary-drafts",
@@ -245855,13 +246425,13 @@
         "strata": [],
         "lead": "IRLI/Pushkinsky Dom, feb-web.ru / pushkin-digital.ru, fedordostoevsky.ru, tolstoy.ru, Commons/IA scholarly facsimile editions, and Zenodo/HF manuscript draft datasets",
         "notes": "Autonomous substitute for ru-hw-old-believer-pomorskii (2026-12-25). Distinct from existing strata: N35 (10c\u201311c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c\u201317c Muscovite skoropis chancery), N2 (18c Petrine skoropis), N317 (19c\u2013early 20c clean civil cursive letters), ru-hw-19c-20c-scientific-notes (scientific/engineering/expedition field notebooks), and retired ru-hw-poluustav-14c-16c / ru-hw-20c-soviet-cursive / ru-hw-19c-imperial-admin / ru-hw-old-believer-pomorskii",
-        "attempts": 1,
+        "attempts": 2,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": "low",
+        "fill_likelihood_label": "Low (~10\u201320%)",
+        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        }
       ],
       "strata_count": 10,
@@ -246551,6 +247121,11 @@
           "date": "2026-12-25",
           "reason": "Try 1/3 (2026-12-25): screened source_harvest.py (12 general/scriptural/previously-seen hits incl. IO Islamic 635 Zenodo 5732285, AraMS-28k, VML-MOC, MiDRASH), Zenodo, Hugging Face, GitHub/HTR-United, HAL, CSIC, and archive.org. Verified RASAM-1/2 (17c-19c BULAC Maghribi; N40=MS.ARA.609), TariMa (18c-19c North African; N53), ai-forever/MAS (Naskh/Ta'liq/Nastaliq only), HAAM (Muharaf/MOJ-DB masks), WrIHAM (writer ID, no text GT), and IRHAS/Aljamiado (Romance in Arab script, covered by L155). Identified 4 strong facsimile+edition leads for Try 2/fetch-job/Stanford check: (1) Gonzalez Palencia (1926-1930) Los mozarabes de Toledo (4 vols, 12c-13c Iberian Arabic legal deeds with plates & transcriptions; PDFs reported on archivo.toledo.es / realacademiatoledo.es); (2) Ribera & Asin Palacios (1912) Manuscritos arabes y aljamiados (archive.org/details/manuscritosarabe00ribeuoft, 10-18 plates; check Arabic vs Aljamiado ratio); (3) Alarcon y Santon (1940) Archivo de la Corona de Aragon Arabic diplomatic docs (13c-15c incl. Nasrid Granada); (4) Seco de Lucena (1961) Documentos arabigo-granadinos (in copyright, Stanford/ILL candidate).",
           "reopen": "Fetch & inspect Gonzalez Palencia Los mozarabes de Toledo PDFs (archivo.toledo.es / realacademiatoledo.es) and archive.org/details/manuscritosarabe00ribeuoft plate counts, or locate an open >=10p Andalusi/Nasrid Arabic HTR dataset or facsimile+transcription edition."
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Try 2/3 (2026-12-25): fetched & inspected Try 1's IA leads plus OpenITI MAKHZAN and Zenodo/HF sweeps. (1) Gonzalez Palencia (1926-1930) Los mozarabes de Toledo vols 1-4 (IA los-mozarabes-de-toledo-en-los-siglos-xii-y-xiii-vol-4; 332+348+604+517 pp.): 0 facsimile plates of Arabic docs (low-text pages in vols 3-4 are blank section dividers; Spanish summaries/translations + study/indices only). (2) Ribera & Asin Palacios (1912) Manuscritos arabes y aljamiados (IA manuscritosarabe00ribeuoft, 376 pp.): 18 plates at end, only 10 (Lam. 1-10) are 11c-15c Arabic (1043-1486 CE incl. 1429 Nasrid Berja letter, 1440 Guadalajara testamento); the rest are post-1500/Aljamiado/Morisco amulets/Hebrew-script; crucially catalogue has no diplomatic full-page transcriptions of those plates. (3) Alarcon y Santon (1940) Archivo de la Corona de Aragon Arabic diplomatic docs: no open PDF/IA scan found. (4) OpenITI MAKHZAN (Zenodo 19861912, 1,497 rows): all 45 maghribi rows are al-Jazuli Dala'il al-khayrat (devotional/canonical, North African, post-15c; excluded); 0 Andalusi/Nasrid archival MSS. (5) Zenodo & HF sweeps found 0 open >=10p Andalusi/Nasrid Arabic HTR datasets.",
+          "reopen": "Fetch & inspect Mariano Gaspar Remiro (1911) Documentos arabes de la corte nazari de Granada (RABM 3a epoca XXI pp. 330-339, 531-535 & XXIII pp. 137-148, 411-423; digitized on bibliotecadigitaldeandalucia.es) and (1916) Correspondencia diplomatica entre Granada y Fez (BDA id=10737982) for >=10 paired Nasrid facsimile plates + Arabic transcriptions, or check Seco de Lucena (1961) via Stanford/ILL."
          }
         ],
         "slot_id": "ar-hw-andalusi-iberian",
@@ -246565,13 +247140,13 @@
         "strata": [],
         "lead": "CSIC (Documentos ar\u00e1bigo-granadinos / Al-Maktaba) / BNE / Archivo Hist\u00f3rico Nacional / Zenodo / HTR-United",
         "notes": "Distinct medieval Western Islamic Iberian/Andalus\u012b tradition (separate from 18c\u201319c Maghrebi scholarly treatises N40/N53, Mashriqi naskh N153, and Mamluk chancery N234). Substituted 1-for-1 for retired ar-hw-sudani-west-africa (try 3/3).",
-        "attempts": 1,
+        "attempts": 2,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": "low",
+        "fill_likelihood_label": "Low (~10\u201320%)",
+        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        },
        {
         "tries": [
@@ -260285,11 +260860,11 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": 0.8764,
-      "best_local_reader": "Apple Vision",
+      "best_local_nes": 0.8907,
+      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "verdict": "local_ready"
      },
      {
@@ -260321,11 +260896,11 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": 0.4675,
-      "best_local_reader": "Apple Vision",
+      "best_local_nes": 0.5055,
+      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "verdict": "both_struggle"
      },
      {
@@ -260357,7 +260932,7 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
       "best_local_nes": 0.9463,
@@ -260375,11 +260950,11 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": 0.937,
-      "best_local_reader": "Apple Vision",
+      "best_local_nes": 0.949,
+      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "verdict": "local_ready"
      },
      {
@@ -260393,7 +260968,7 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
       "best_local_nes": 0.8956,
@@ -265100,6 +265675,17 @@
      "region": "MENA",
      "country": "Ottoman Palestine",
      "modality": "handwriting"
+    },
+    "N333": {
+     "tier": "4",
+     "subgroup": "tier4_forms_mixed_ephemera",
+     "track_id": "forms-mixed-ephemera",
+     "language_id": "en",
+     "language_name": "English",
+     "script": "Latn",
+     "region": "North America",
+     "country": "United States",
+     "modality": "mixed"
     }
    }
   }
