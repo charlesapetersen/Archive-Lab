@@ -439,7 +439,8 @@
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
     "n258_hu_kassak_a_tett.py": "9f8397c0b83a8d08fe47be2e4204343c721b28db6f7e1f7b9da64cc840cf478e",
-    "n286_ru_muscovite_skoropis.py": "4df0f833c0ca041eb2e709de770d6d28bfdc3afe118b1c3a2dfd4e771e5ea95f"
+    "n286_ru_muscovite_skoropis.py": "4df0f833c0ca041eb2e709de770d6d28bfdc3afe118b1c3a2dfd4e771e5ea95f",
+    "n287_ps_acku_pashto.py": "a77b44f67d2b17e13d34cb8dc2440818b0b39b105d1b1c98013090ec80e1943b"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -4162,6 +4163,16 @@
       "review_evidence": "Scarce-material fallback specimen stratum (3 complete 17c Muscovite chancery diplomatic letters: II 1656-07-07, VII 1686-11-05, XIII 1695-03-18; 14,530 chars total; Archivio di Stato di Venezia, Collegio, Lettere Principi, filza 13) for Tier 1.a slot ru-hw-muscovite-skoropis (exhausted 3/3 tries). Human philological transcription by Santa Rosa (2012/2013) extracted deterministically by n286_ru_muscovite_skoropis.py from PDF content streams with visually verified KirillicaWincyr/BlackadderITC to Unicode mapping; editorial bars/page numbers/Italian footnotes stripped; accidental Latin homoglyphs normalized to Cyrillic; NFC single paragraph; zero LLM edits. Byte-for-byte reproducible (stage1 == stage2, source_pairs_sha256 9aecd7e06e2d47fc3ed68e60424e625cb24bcbed0321ca9b18edd68afbde9aba). Pinned CHURRO-DS cbeaba69 audit (n286-ru-muscovite-skoropis-churro-audit.json, 107 shards / 99,491 rows, peak RSS 257.02 MB): 0 metadata hits, 0/591 passage hits, 0/99,491 image SHA-256 hits, 0/3 intra-draw matches, 0/7,020 held-out perceptual matches (0 borderline), 0 manifest duplicates.",
       "sha256": "9e681532b88ad6e6d5d7fdd242f3b18b7d6f48d4ab161091ec244df676d028ae",
       "url_field": "reference_url",
+      "scarce_fallback": true
+    },
+    "N287": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "publisher": "Han & Rychlik, Pashto-Dataset (Afghanistan Centre at Kabul University monographs; ITAL 40(1), 2021, doi:10.6017/ital.v40i1.12553)",
+      "publisher_work": "https://github.com/yhan818/Pashto-Dataset/tree/d9be05c704ec43c20dbecec4968d69784452ae61",
+      "review_evidence": "Scarce-material fallback specimen stratum (5 complete printed Pashto pages: azu_acku_bp173_4_ray62_1381 pg001-004 [2002 CE] and azu_acku_bp189_5_bay29_pay23_1385 pg011 [2006 CE]; 102 lines, 5,639 chars total) for exhausted Tier 2 Top-40 #39 gap tier2:ps (3/3 engine tries and 3/3 live-session tries). Manual line-by-line Pashto transcription by Han & Rychlik (2021) extracted deterministically by n287_ps_acku_pashto.py from publisher XLSX worksheets in row order (header row and explicit NULL/Null noise-crop rows omitted; NFC-normalized LF-joined; printed page numbers preserved verbatim; zero LLM edits). All 5 full-page PNGs visually checked against all XLSX rows confirming complete whole-page coverage; all skipped NULL/Null crops checked as noise speckles or horizontal top rule. Lossless original PNG bytes copied verbatim from pinned GitHub ZIP (SHA-256 31d5d4f3ec5b5f88efdf547bba9599b0545ca61174873b88018d198115e84da9). Byte-for-byte reproducible (stage1 == stage2, source_pairs_sha256 c96207b6cec45f3bdc539ca643734eee839b847485c60ff678bfbd637a2e015e). Pinned CHURRO-DS cbeaba69 audit (n287-ps-acku-pashto-churro-audit.json, 107 shards / 99,491 rows, peak RSS 424.61 MB): 0 Pashto records, 0 metadata hits, 0/203 passage hits, 0/99,491 image SHA-256 hits, 0/10 intra-draw matches, 0/11,700 held-out perceptual matches (0 borderline), 0 manifest duplicates.",
+      "sha256": "eee8b096a6e5895d53ba47452d05becdfab1907293a19c43aae4466284291feb",
+      "url_field": "item_url",
       "scarce_fallback": true
     }
   }

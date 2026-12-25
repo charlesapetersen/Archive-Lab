@@ -1,0 +1,151 @@
+{
+  "stratum": "N287",
+  "draw_sha256": "c96207b6cec45f3bdc539ca643734eee839b847485c60ff678bfbd637a2e015e",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 203,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 72,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1916_166_0035"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/0356-0724_1872_01_27_pr-00004"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662820"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662821"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_naturgeschichte_1814_page_116"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/elssholtz_gartenbaw_1666_page_7"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/fontane_tweed_1860_page_188"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_189"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_194"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_215"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_218"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_223"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_268"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_264"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_282"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_368"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/liszt_voelkerrecht_1898_page_201"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_czernowitzer1630_1909_page_7"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_czernowitzer572_1905_page_8"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_maehrisches30_1884_page_7"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 10,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 11700,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 424.61,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "pashto_language_records": 0
+}
