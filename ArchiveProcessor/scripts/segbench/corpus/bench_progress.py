@@ -553,11 +553,26 @@ def tier_own_gaps(state: dict[str, Any], tier: str) -> list[tuple[int, dict[str,
             }))
     else:
         return []
+    policy = state.get("policy") or {}
+    std_floor = int(policy.get("standard_page_floor", 10))
+    scarce_floor = int(policy.get("scarce_page_floor", 1))
+    scarce_min_tries = int(policy.get("scarce_min_tries", 2))
     for entry, item in out:
         if entry.get("known_source"):
             item["known_source"] = entry["known_source"]
+        n_tries = len(tries_of(entry))
         if entry.get("tries"):
             item["earlier_tries"] = entry["tries"]
+        if n_tries >= scarce_min_tries:
+            item["page_floor"] = scarce_floor
+            item["scarce_fallback_eligible"] = True
+            item["page_floor_note"] = (
+                f"Scarce-material fallback active ({n_tries} prior tries): {scarce_floor}–{std_floor - 1} "
+                f"genuine human-transcribed pages may be frozen as a short/specimen stratum "
+                f"(excluded from {std_floor}-page ArchiveOCR-Index clusters; upgradeable later if a >={std_floor}p source is found)."
+            )
+        else:
+            item["page_floor"] = std_floor
     return [(0 if entry.get("known_source") else len(tries_of(entry)), item) for entry, item in out]
 
 
