@@ -7779,6 +7779,11 @@
                 "date": "2026-12-24",
                 "reason": "Web search for page-level 1920-1980 Amharic print ground truth: only line/word datasets (HHD-Ethiopic, Fidel)",
                 "reopen": "A page-aligned, human-edited original-script transcription of a scanned Amharic book, 10+ pages"
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Searched source_harvest (0 unseen), Zenodo API (amharic/ethiopic/geez datasets + print/ocr/xml), HF Datasets API (habasm/ethiopic-lens synthetic, deepcopy/Ethiopic-OCR cropped 1.3KB/img, row_col_amharic char-level, HHD-Ethiopic/Fidel line-level), GitHub API (joearid ADOCR line-level, dikubab Tana/Waliya LMDB words, 0 ALTO/PAGE-XML/TEI/Transkribus), Multilingual/en Wikisource & Incubator (no am.wikisource, no Ws/am, only 2 polyglot scripture pages in Category:Am), IA (81 texts 1900-1985, e.g. haile-selassie-visit-to-japan 1931, raw Tesseract 5.3.0 only), BetaMasaheft repos (manuscripts/TEI), GlotOCR-Bench (synthetic), and Polacek TEI dictionary (born-digital Word->TEI->PDF)",
+                "reopen": "A page-aligned, human-edited original-script transcription (e.g. proofread PAGE-XML/ALTO/TEI/TXT) of a real scanned 20c Amharic printed book, 10+ pages (not synthetic renders, line/word crops, or raw Tesseract OCR)"
               }
             ],
             "live_tries": [
