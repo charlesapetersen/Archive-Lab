@@ -646,6 +646,7 @@ def detect_marginalia_and_mixed_traits(
         w in blob
         for w in (
             "mixed print",
+            "mixed typed/printed and handwritten",
             "print+handwriting",
             "print + handwriting",
             "handwritten insertion",
@@ -653,6 +654,9 @@ def detect_marginalia_and_mixed_traits(
             "annotated typescript",
             "filled-in form",
             "pre-printed form",
+            "questionnaire forms with handwritten",
+            "printed book proof with handwritten",
+            "handwritten fill-ins",
         )
     )
     return has_marginalia, has_mixed_print_hw
@@ -688,8 +692,9 @@ def classify_category_and_eligibility(
     earliest = earliest_year_from_era(era_text)
     is_latin_script = all(sc in ("Latn", "Latin") for _, sc in raw_pairs)
 
-    # 3. Tables & Ledgers (conditional — non-tabular forms deferred out of v1.0)
-    if medium == "ledger_form" or any(w in kind_blob for w in ("ledger", "census table", "shipping table", "market table")):
+    # 3. Tables & Ledgers (conditional — non-tabular questionnaire forms route to Cat 7, not Cat 3 grid metric)
+    is_nontabular_form = "questionnaire form" in kind_blob
+    if (not is_nontabular_form) and (medium == "ledger_form" or any(w in kind_blob for w in ("ledger", "census table", "shipping table", "market table"))):
         return (
             "3_tables_ledgers",
             {"status": "pending", "reason": "Tables & Ledgers candidate pending Stage P3 scorer validation."},
