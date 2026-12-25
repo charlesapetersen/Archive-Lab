@@ -412,6 +412,7 @@
     "n345_uk_transport_1932.py": "f1f10aa046ee579684780140ba7daf5b515727208cb821965b2c33c7665369df",
     "n346_he_pgp_ottoman_cursive.py": "ad30008f09611e5afb7316cde610d87984d17d0b7b83ad9a30c464089df6b043",
     "n347_de_heinsberg_1863_tables.py": "f42efc0ab00ec6bcc2009166957f27baef962625aa547e3d285bc0f270d67210",
+    "n348_de_hgaf_forms.py": "a0fd7a9eb8f873d4f895e8c9f5e36e394fde41cd9b741a5c985044ec1a9e0455",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
@@ -4535,6 +4536,15 @@
       "review_evidence": "Twelve visually inspected 1861/1863 German Fraktur statistical table pages (PDF pp. 5, 7, 8, 17, 18, 19, 22, 27, 28, 30, 32, 40; 30 tables, 279 rows, 30,440 chars, 367 lines; all q=4 validated on de.wikisource.org). Zero leaked wiki/XML/separator artifacts asserted. Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 23,382 German records, fast index used, 58.61 MB peak RSS): 0 metadata hits, 166 unrelated text hits (Fontane/Arrhenius/etc.), 0/985 passage hits, 0/99,491 exact image SHA-256 hits (incl. source PDF SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches, 0 manifest duplicates.",
       "script_sha256": "f42efc0ab00ec6bcc2009166957f27baef962625aa547e3d285bc0f270d67210",
       "sha256": "64cbe6116a4a44bda514ca2aaa844fd2a557d37bac162d208fb589470c535d02",
+      "url_field": "reference_url"
+    },
+    "N348": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "note": "Tier 1 (external-human-verified): human-verified ink ground truth from HGAF v1.0.0 (Zenodo 22934701, published 2026-09-24, CC BY 4.0). 12 distinct participants (doc_id 1..89 step 8; 4 simple delimited Layout A, 4 compact tabular Layout B, 4 unboxed open Layout C; 220 lines, 4,319 chars). Synthetic Faker/LLM field contents (zero real PII); real 300 dpi scanned paper forms filled in by hand; cropped above Unterschrift so 100% of visible ink and print is covered by GT. publish_image=false.",
+      "publisher": "Kalmbach, Bast & Wagner (2026-09-24), HGAF v1.0.0 (Zenodo 22934701, CC BY 4.0)",
+      "review_evidence": "Inspected n348_de_hgaf_forms.py (SHA-256 a0fd7a9eb8f873d4f895e8c9f5e36e394fde41cd9b741a5c985044ec1a9e0455): deterministic ZIP/JSON parser reading HGAF v1.0.0 (Zenodo 22934701, CC BY 4.0, published 2026-09-24, MD5 f3600ccf3bf16d464362e399390ddb54, SHA-256 4ecb6fedd39dd2efba930633618a009660f98baf8ce2204b0c68584266edbf90) with zero AI/LLM transcription calls. Visually inspected raw 300 dpi scans (A-001, A-025, B-009, B-020, C-017, C-040) and cropped outputs (A-049, B-057, B-081, C-089): zero clipped Kommentar lines, zero leaked Unterschrift signatures; selected Studiengang checkbox normalized to X (note B-057 uses a checkmark). Post-CHURRO-DS release; clean CHURRO-DS cbeaba69 audit (N348-churro-audit.json, 0 hits). Dual-mirrored to ~/Models and /Volumes/Archive Test/Models kept/N348/.",
+      "sha256": "46e46efa4f7bf21ad2514b988d61e1d47e1ea74f5daf4311bbe8179d28a6d604",
       "url_field": "reference_url"
     },
     "N35": {
