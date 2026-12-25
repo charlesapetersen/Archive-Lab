@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 421,
-    "tier1_strata": 319,
-    "clusters_total": 1468,
-    "pages_total": 11063,
+    "strata_total": 424,
+    "tier1_strata": 321,
+    "clusters_total": 1471,
+    "pages_total": 11105,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -58,8 +58,10 @@
       "Korean (Classical Hanja)|Hani",
       "Korean / Chinese|Hang+Hani",
       "Korean|Hang+Hani",
+      "Kunza (Likan-Antai / Atacameño) and Spanish|Latn",
       "Leuaniua (Ontong Java) / English|Latn",
       "Lycian|Lyci",
+      "Madurese|Latn",
       "Maithili|Deva",
       "Makhuwa|Latn",
       "Malay|Latn",
@@ -101,6 +103,7 @@
       "Tahitian|Latn",
       "Tamil|Taml",
       "Tikopia / English|Latn",
+      "Tlingit|Latn",
       "Tongan / English|Latn",
       "Tuamotuan (Paumotuan) / English|Latn",
       "Tulu|Knda",
@@ -121,19 +124,19 @@
       "4_historical_handwriting_cursive": 197,
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 343,
-      "unmapped_pending_audit": 198
+      "excluded_atlas_only": 344,
+      "unmapped_pending_audit": 200
     },
     "by_eligibility_clusters": {
       "eligible": 910,
-      "excluded": 343,
-      "pending": 215
+      "excluded": 344,
+      "pending": 217
     },
     "by_convention_flags_status": {
-      "pending_audit": 1468
+      "pending_audit": 1471
     },
     "by_difficulty_rating": {
-      "pending": 1468
+      "pending": 1471
     }
   },
   "strata": {
@@ -1199,6 +1202,24 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L167:min-wikisource-kabar-si-oemboet-m-053ef9"
+      ]
+    },
+    "L168": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L168:es-wikisource-kunza-schuller-1907"
+      ]
+    },
+    "L169": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L169:mad-wikisource-pangghellar-bhoeddhi-1915"
       ]
     },
     "L17": {
@@ -4066,6 +4087,15 @@
         "N281:508-dagboek-ernest-clarysse-wwi-b-f47e3e"
       ]
     },
+    "N282": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N282:swanton-1909-tlingit"
+      ]
+    },
     "N29": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -4971,24 +5001,6 @@
         "N99:staatliche-museen-zu-berlin-berlp-ecc289",
         "N99:staatliche-museen-zu-berlin-berlp-eda1b9",
         "N99:staatliche-museen-zu-berlin-berlp-fa97c5"
-      ]
-    },
-    "L168": {
-      "gt_tier": "Tier 2",
-      "gt_origin": "external-human-unreviewed",
-      "pages": 15,
-      "cluster_count": 1,
-      "source_cluster_ids": [
-        "L168:commons-schuller-kunza-1907"
-      ]
-    },
-    "N282": {
-      "gt_tier": "Tier 1",
-      "gt_origin": "external-human-verified",
-      "pages": 12,
-      "cluster_count": 1,
-      "source_cluster_ids": [
-        "N282:swanton-1909-tlingit"
       ]
     }
   },
@@ -13732,6 +13744,70 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Minangkabau|Latn"
+      ]
+    },
+    "L168:es-wikisource-kunza-schuller-1907": {
+      "source_cluster_id": "L168:es-wikisource-kunza-schuller-1907",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L168",
+      "gt_tier": "Tier 2",
+      "page_count": 15,
+      "script_family": "Latn",
+      "lang_script_family": "kunza-likan-antai-3d0cd8_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Kunza (Likan-Antai / Atacameño) and Spanish|Latn"
+      ]
+    },
+    "L169:mad-wikisource-pangghellar-bhoeddhi-1915": {
+      "source_cluster_id": "L169:mad-wikisource-pangghellar-bhoeddhi-1915",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Madurese|Latn."
+      },
+      "stratum": "L169",
+      "gt_tier": "Tier 1",
+      "page_count": 15,
+      "script_family": "Latn",
+      "lang_script_family": "madurese_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Madurese|Latn"
       ]
     },
     "L17:index-html": {
@@ -39806,6 +39882,38 @@
       ],
       "fineweb2_below_100m": false
     },
+    "N282:swanton-1909-tlingit": {
+      "source_cluster_id": "N282:swanton-1909-tlingit",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Tlingit|Latn."
+      },
+      "stratum": "N282",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "tlingit_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tlingit|Latn"
+      ]
+    },
     "N29:malayalam-wikisource": {
       "source_cluster_id": "N29:malayalam-wikisource",
       "category": "1_historical_print_complex_layout",
@@ -50818,38 +50926,6 @@
         "grc_Grek"
       ],
       "fineweb2_below_100m": true
-    },
-    "N282:swanton-1909-tlingit": {
-      "source_cluster_id": "N282:swanton-1909-tlingit",
-      "category": "unmapped_pending_audit",
-      "acquisition_medium": "unknown",
-      "degradation_rating": "pending",
-      "difficulty_rating": "pending",
-      "convention_flags": {
-        "include_running_heads": false,
-        "include_folios": false,
-        "include_marginalia": false,
-        "include_footnotes": false,
-        "join_line_wrap_hyphens": null,
-        "expand_abbreviations": false,
-        "include_deletions": null
-      },
-      "convention_flags_status": "pending_audit",
-      "exposure_status": "none_known",
-      "eligibility": {
-        "status": "pending",
-        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Tlingit|Latn."
-      },
-      "stratum": "N282",
-      "gt_tier": "Tier 1",
-      "page_count": 12,
-      "script_family": "Latn",
-      "lang_script_family": "tlingit_Latn",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Tlingit|Latn"
-      ]
     }
   }
 }
