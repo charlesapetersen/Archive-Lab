@@ -151,6 +151,7 @@
     "l199_bagobo_gisbert_1892.py": "5670e0f597986022a04b80966631af6ea49956b13c81ff2f36dc1eebe5cecc89",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l200_creek_gatschet_1884.py": "d5279fd92a8a2a4badc82499bccf1a641c0492cae909f54b16572060debe9390",
+    "l201_seri_hewitt_1898.py": "1b52b91d30f07dea8c9d44a9ee3fbf5bedaa0c042b9e5614425752935d14ac39",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
     "l21_hassall_letterbook.py": "7d8ea82ed9d2f5ae5650f09b881a359f0d0e3c7549afaa82b6cfa92b905f745a",
     "l23_cartas_brasileiras.py": "1254346ff35d8fb93ce9036126dfc4c5ef9743eeb2a5095000764b50e61b3007",
@@ -1663,6 +1664,14 @@
       "review_evidence": "12 crisp secular Muscogee/Creek (mus, Muskogean) pages (18358 chars, 392 lines) from Albert S. Gatschet, A Migration Legend of the Creek Indians, vol. 1 (Philadelphia: D. G. Brinton, 1884; IA migrationcreek00gatsrich, PDF SHA-256 55ecd1c45334166d504f821c1c058a5be37d12ac5de070e99a86ef35678dbf75) paired with Project Gutenberg #49031 (TXT SHA-256 d7864563c81c06ccf00e8d0104cd3d63ab88ea818892097986ee87885137ff11). Visual inspection of rendered 1884 scans verified sharpness, phonetic diacritics (acute, macron, breve, diaeresis, Greek chi, turned apostrophe), page breaks, and zero stray markup; running headers, page digits, printer signature, and footnotes excluded. HF specialist search: 0 models for muscogee/creek/mvskoke/muskogean/hitchiti OCR.",
       "sha256": "7afa69a4d6c3cdc3b0378ba965d41810bbd5b402c318761d247639e6e8ddc097",
       "tier": 2,
+      "url_field": "reference_url"
+    },
+    "L201": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "Project Gutenberg (eBook #49403, PGDP); original 1898 Smithsonian Institution, Bureau of American Ethnology, 17th Annual Report Part 1 (IA annualreportofbu17smit, Smithsonian Libraries non-Google scan)",
+      "review_evidence": "12 prose-first pages (printed pp. 300*, 301*, 312*, 313*, 315*, 318*, 323*, 324*, 326*, 327*, 341*, 344*; PDF pp. 520-564, constant offset +220; 45,697 chars, 161 lines, 200 dpi PNG) from J. N. B. Hewitt, 'Comparative Lexicology' [Serian and Yuman], in W J McGee, The Seri Indians (Washington: GPO, 1898). Visually inspected against Smithsonian scans. Deterministic builder l201_seri_hewitt_1898.py (stage_a == stage_b, source-pairs.jsonl SHA-256 a83cb14558fe2f7081188d373ecf309dff0f2010aaa0a7af24df124fe53d4091). Restored page-local footnote marker '1' (PG #49403 renumbers as 332, 335, 336, 343), fixed '194-195.' -> '194–195.', 'ẖooak;, “two”' -> 'ẖooak, “two”', p. 327* '“they face”' -> '“thy face”', replaced PG '{' table brace encodings with semicolons, and stripped trailing Index letters on p. 344*.",
+      "sha256": "0ca68948555973701350bbc9734a633c2bc3b8bffa431adab026b65ca2dfc3ae",
       "url_field": "reference_url"
     },
     "L21": {
