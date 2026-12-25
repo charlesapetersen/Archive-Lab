@@ -335,7 +335,7 @@ class TestPhase2AssembleEndToEnd(unittest.TestCase):
                 [
                     ("pk_p1", "August 31, 1972\nDear Colleague, fresh Qwen3.6 OCR text.", None, "fallback", None, "typewritten"),
                     ("pk_label", "BOX 12\nLABOR FILES", None, "BOX 12", None, "printed"),
-                    ("pk_m0", "Multi page one OCR.", None, None, None, "printed"),
+                    ("pk_m0", "\n".join(f"Dense broadsheet line {i}" for i in range(1, 901)) + "\nFINAL_BROADSHEET_SENTINEL_LINE", None, None, None, "printed"),
                     ("pk_m1", "Multi page two OCR.", None, None, None, "printed"),
                     ("pk_nm_small", "Small copy OCR", None, None, None, "printed"),
                     ("pk_nm_large", "Large copy OCR from Cold Storage", None, None, None, "printed"),
@@ -423,6 +423,16 @@ class TestPhase2AssembleEndToEnd(unittest.TestCase):
                 self.assertIn("archivesuite:pageRoles", xmp)
             finally:
                 doc.close()
+
+            # Verify 900-line broadsheet page scales uniformly to <=14,400pt without clipping
+            mdoc = fitz.open(str(output / "BoxA/00002_multi.pdf"))
+            try:
+                p2 = mdoc.load_page(1)
+                self.assertLessEqual(p2.rect.height, 14400.0)
+                self.assertLessEqual(p2.rect.width, 14400.0)
+                self.assertIn("FINAL_BROADSHEET_SENTINEL_LINE", p2.get_text())
+            finally:
+                mdoc.close()
 
             # Verify new-material AI subject tags + skipped copy absent + largerImages used
             self.assertFalse((output / "New Conversions To Review/Cold Storage/05 Final Tagging/00001_copy.pdf").exists())

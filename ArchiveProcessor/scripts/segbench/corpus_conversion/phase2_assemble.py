@@ -25,6 +25,7 @@ import json
 import os
 from pathlib import Path
 import queue
+import random
 import select
 import shutil
 import sqlite3
@@ -712,11 +713,23 @@ def _process_convert_item(
         "pages": pages_payload,
     }
     item_timeout = max(90.0, 45.0 * max(1, int(entry["pageCount"])))
-    try:
-        receipt = worker.send(filing, timeout_s=item_timeout)
-    except TimeoutError:
-        # Transient Apple Vision/ANE stalls clear immediately on a fresh worker process.
-        receipt = worker.send(filing, timeout_s=item_timeout)
+    receipt = None
+    for attempt in range(6):
+        try:
+            receipt = worker.send(filing, timeout_s=item_timeout)
+            break
+        except TimeoutError:
+            if attempt >= 1:
+                raise
+            # Transient Apple Vision/ANE stalls clear immediately on a fresh worker process.
+            continue
+        except RuntimeError as exc:
+            # Concurrent workers filing into the same folder can briefly contend on CataloguePairFiler's lock.
+            if "busy" in str(exc).lower() and attempt < 5:
+                time.sleep(0.3 * (2 ** attempt) + random.uniform(0.0, 0.25))
+                continue
+            raise
+    assert receipt is not None
     dst_pdf = output / rel
     dst_comp = dst_pdf.with_name(dst_pdf.name + ".archivesuite.json")
     if get_xattr(dst_pdf, FINDER_TAGS) is not None or ((get_xattr(dst_pdf, FINDER_INFO) or bytes(32))[9] & 14):

@@ -1061,6 +1061,7 @@ struct PDFGenerator {
         }
 
         // --- Measure + lay out the body in N columns ---
+        let maxPDFAMediaBox: CGFloat = 14_400
         let columnGap: CGFloat = cols > 1 ? 18 : 0
         let columnWidth = (fullTextWidth - columnGap * CGFloat(cols - 1)) / CGFloat(cols)
 
@@ -1108,15 +1109,23 @@ struct PDFGenerator {
         let totalTextHeight = headerHeight + bodyHeight
         let pageHeight = max(792, totalTextHeight + 2 * margin)
         let pageSize = CGSize(width: pageWidth, height: pageHeight)
+        // ISO 19005-2:2011 clause 6.1.13 (PDF/A-2b) caps MediaBox dimensions at 14,400 pt.
+        // Scale the coordinate space uniformly when a very dense page exceeds that so 100% of
+        // vector text remains drawn and extractable in both single- and multi-column layouts.
+        let scale = pageHeight > maxPDFAMediaBox ? (maxPDFAMediaBox / pageHeight) : 1.0
+        let mediaSize = CGSize(width: max(3, pageWidth * scale), height: min(maxPDFAMediaBox, pageHeight * scale))
 
         let pdfData = NSMutableData()
-        var mediaBox = CGRect(origin: .zero, size: pageSize)
+        var mediaBox = CGRect(origin: .zero, size: mediaSize)
         guard let consumer = CGDataConsumer(data: pdfData as CFMutableData),
               let context = CGContext(consumer: consumer, mediaBox: &mediaBox, nil) else {
             return PDFPage()
         }
 
         context.beginPDFPage(nil)
+        if scale < 1.0 {
+            context.scaleBy(x: scale, y: scale)
+        }
         context.setFillColor(CGColor.white)
         context.fill(CGRect(origin: .zero, size: pageSize))
 
