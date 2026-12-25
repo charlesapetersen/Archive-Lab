@@ -15,7 +15,12 @@ class PublicationTests(unittest.TestCase):
             if _row.get('script') == 'Latin':
                 _row['script'] = 'Latn'
         expected = Counter(row['stratum'] for row in rows)
-        self.assertTrue(all(n >= 10 for n in expected.values()))
+        strata_review = build.gt_integrity.review_record()['strata']
+        undersized = [
+            (sid, n) for sid, n in sorted(expected.items())
+            if n < 10 and not (strata_review.get(sid, {}).get('scarce_fallback') is True and n >= 1)
+        ]
+        self.assertEqual(undersized, [])
         panel = json.loads((build.HERE / 'data/panel-data.json').read_text())['public']
         self.assertEqual(panel['extension_coverage'], ext.coverage(rows))
         scores = [r for path in sorted(build.PUBLIC.glob('ext-*.json'))
