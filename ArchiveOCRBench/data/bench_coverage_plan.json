@@ -1580,41 +1580,17 @@
             ]
           },
           {
-            "slot_id": "ru-hw-poluustav-14c-16c",
-            "title": "14c–16c Muscovite Poluustav (semi-uncial) chronicle/legal bookhand",
+            "slot_id": "ru-hw-19c-imperial-admin",
+            "title": "19c–early 20c Imperial Russian civil administrative, chancery & parish registers",
             "modality": "handwriting",
-            "format_note": "manuscript codex",
-            "script": "Cyrs",
-            "period": "1350–1600",
+            "format_note": "archival administrative & parish registers (pre-1918 Cyrillic cursive)",
+            "script": "Cyrl",
+            "period": "1800–1917",
             "strata": [],
-            "status_hint": "open",
-            "lead": "RSL / NLR / Zenodo Slavonic HTR",
-            "notes": "Workhorse medieval Russian bookhand between 11c Ustav (N35) and Skoropis.",
-            "tries": [
-              {
-                "date": "2026-12-23",
-                "reason": "The digitized Sof. 1527 legal witness lacks a verified folio-aligned diplomatic text. The screened Sofia and Novgorod chronicle editions replace historical letters, and the paired Nikitin edition covers a widely reprinted classic.",
-                "reopen": "Find a lesser-circulated 1350–1600 semi-uncial chronicle or legal witness with ten distinct full-page scans and extractable, human-reviewed historical Cyrillic keyed to the same folio sides."
-              },
-              {
-                "date": "2026-12-24",
-                "reason": "Try 2: Zenodo HTR/ground-truth searches, the Rabus Old Cyrillic model record (training text from VMC, Suprasliensis and Cyril of Jerusalem; no page-and-transcript deposit found), Russian diplomatic/facsimile edition searches, Russian Wikisource Page/Index search, and the SKAT hagiography corpus (project pages returned HTTP 410) gave no page-aligned source.",
-                "reopen": "A deposit of page images with historical-Cyrillic transcription for a 1350-1600 East Slavic poluustav witness (e.g. VMC ground truth behind the Rabus models), or SKAT coming back with folio-keyed transcriptions of manuscripts whose page scans are online."
-              }
-            ],
-            "live_tries": [
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks",
-                  "De Gruyter Brill (Stanford EZproxy)"
-                ],
-                "outcome": "lead_logged",
-                "lead_id": "ru-tikhomirov-paleografiia",
-                "reason": "Stanford SearchWorks holds Tikhomirov & Murav'ev Russkaia paleografiia (693231, 287 pp. facsimiles + transcriptions; 1449482) and Chaev (1502248); logged ru-tikhomirov-paleografiia.",
-                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
-              }
-            ]
+            "lead": "Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data (Hugging Face README, ungated Dec 2026 release from National Archives of Finland / Estonia / Latvia Interreg ArchXAI project)",
+            "notes": "Autonomous substitute for ru-hw-poluustav-14c-16c (2026-12-25). Distinct from existing strata: Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), and personal correspondence (ru-hw-19c-cursive): formal Imperial Russian civil administrative, chancery, and parish register handwriting in pre-1918 Cyrillic.",
+            "substituted_from": "ru-hw-poluustav-14c-16c",
+            "distinct_from": "Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), and personal correspondence (ru-hw-19c-cursive): formal Imperial Russian civil administrative, chancery, and parish register handwriting in pre-1918 Cyrillic."
           },
           {
             "slot_id": "ru-hw-muscovite-skoropis",
@@ -14804,6 +14780,79 @@
         "el-patmos-byzantine-charters"
       ],
       "format_note": "Manuscript chancery/notarial Greek cursive charters, monastic acts, land-deeds, and legal registers (distinct from literary minuscule codices and Egyptian papyri)."
+    },
+    {
+      "id": "ru-hw-poluustav-14c-16c",
+      "language_id": "ru",
+      "title": "14c–16c Muscovite Poluustav (semi-uncial) chronicle/legal bookhand",
+      "modality": "handwriting",
+      "script": "Cyrs",
+      "period": "1350–1600",
+      "date": "2026-12-25",
+      "reason": "ru-hw-poluustav-14c-16c exhausted 3/3 tries with no ungated page-aligned semi-uncial source; substitute 1-for-1 handwriting slot targeting Imperial Russian administrative/parish cursive backed by the Dec 2026 ungated ArchXAI Cyrillic HTR release.",
+      "reopen": "An ungated, open-licensed >=10p deposit of 1350-1600 East Slavic semi-uncial (poluustav) non-scriptural chronicle or legal manuscript page images paired with folio-aligned diplomatic historical-Cyrillic Unicode transcriptions appears (e.g., VMC/QuantiSlav ground truth exported outside gated HF repos).",
+      "tries": [
+        {
+          "date": "2026-12-23",
+          "reason": "The digitized Sof. 1527 legal witness lacks a verified folio-aligned diplomatic text. The screened Sofia and Novgorod chronicle editions replace historical letters, and the paired Nikitin edition covers a widely reprinted classic.",
+          "reopen": "Find a lesser-circulated 1350–1600 semi-uncial chronicle or legal witness with ten distinct full-page scans and extractable, human-reviewed historical Cyrillic keyed to the same folio sides."
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "Try 2: Zenodo HTR/ground-truth searches, the Rabus Old Cyrillic model record (training text from VMC, Suprasliensis and Cyril of Jerusalem; no page-and-transcript deposit found), Russian diplomatic/facsimile edition searches, Russian Wikisource Page/Index search, and the SKAT hagiography corpus (project pages returned HTTP 410) gave no page-aligned source.",
+          "reopen": "A deposit of page images with historical-Cyrillic transcription for a 1350-1600 East Slavic poluustav witness (e.g. VMC ground truth behind the Rabus models), or SKAT coming back with folio-keyed transcriptions of manuscripts whose page scans are online."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 3/3 exhausted 14c-16c Muscovite Poluustav semi-uncial chronicle/legal bookhand: Hugging Face datasets (medieval-data/church-slavonic-region manual gate, wjbmattingly/old-church-slavonic-zips manual gate, wjbmattingly/wjbmattingly-old-church-slavonic-mixed auto gate) are all gated; Zenodo 10.5281/zenodo.7755483 publishes only model weights without page/GT deposits; GitHub HTR-United/Polyscriptor/TOROT/RNC/Birchbark carry no page-aligned semi-uncial image+diplomatic-Unicode pairs; Internet Archive PSRL editions (Pravda Russkaya 1940, Sudebniki 1915, N1L 1950) and Wikimedia/NLR Laurentian Codex 1377 either lack folio-paired diplomatic text or cover canonical/widely reprinted chronicles already screened out in try 1.",
+          "reopen": "An ungated, open-licensed >=10p deposit of 1350-1600 East Slavic semi-uncial (poluustav) non-scriptural chronicle or legal manuscript page images paired with folio-aligned diplomatic historical-Cyrillic Unicode transcriptions appears (e.g., VMC/QuantiSlav ground truth exported outside gated HF repos)."
+        }
+      ],
+      "replaced_by": "ru-hw-19c-imperial-admin",
+      "previous_slot": {
+        "slot_id": "ru-hw-poluustav-14c-16c",
+        "title": "14c–16c Muscovite Poluustav (semi-uncial) chronicle/legal bookhand",
+        "modality": "handwriting",
+        "format_note": "manuscript codex",
+        "script": "Cyrs",
+        "period": "1350–1600",
+        "strata": [],
+        "status_hint": "open",
+        "lead": "RSL / NLR / Zenodo Slavonic HTR",
+        "notes": "Workhorse medieval Russian bookhand between 11c Ustav (N35) and Skoropis.",
+        "tries": [
+          {
+            "date": "2026-12-23",
+            "reason": "The digitized Sof. 1527 legal witness lacks a verified folio-aligned diplomatic text. The screened Sofia and Novgorod chronicle editions replace historical letters, and the paired Nikitin edition covers a widely reprinted classic.",
+            "reopen": "Find a lesser-circulated 1350–1600 semi-uncial chronicle or legal witness with ten distinct full-page scans and extractable, human-reviewed historical Cyrillic keyed to the same folio sides."
+          },
+          {
+            "date": "2026-12-24",
+            "reason": "Try 2: Zenodo HTR/ground-truth searches, the Rabus Old Cyrillic model record (training text from VMC, Suprasliensis and Cyril of Jerusalem; no page-and-transcript deposit found), Russian diplomatic/facsimile edition searches, Russian Wikisource Page/Index search, and the SKAT hagiography corpus (project pages returned HTTP 410) gave no page-aligned source.",
+            "reopen": "A deposit of page images with historical-Cyrillic transcription for a 1350-1600 East Slavic poluustav witness (e.g. VMC ground truth behind the Rabus models), or SKAT coming back with folio-keyed transcriptions of manuscripts whose page scans are online."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 3/3 exhausted 14c-16c Muscovite Poluustav semi-uncial chronicle/legal bookhand: Hugging Face datasets (medieval-data/church-slavonic-region manual gate, wjbmattingly/old-church-slavonic-zips manual gate, wjbmattingly/wjbmattingly-old-church-slavonic-mixed auto gate) are all gated; Zenodo 10.5281/zenodo.7755483 publishes only model weights without page/GT deposits; GitHub HTR-United/Polyscriptor/TOROT/RNC/Birchbark carry no page-aligned semi-uncial image+diplomatic-Unicode pairs; Internet Archive PSRL editions (Pravda Russkaya 1940, Sudebniki 1915, N1L 1950) and Wikimedia/NLR Laurentian Codex 1377 either lack folio-paired diplomatic text or cover canonical/widely reprinted chronicles already screened out in try 1.",
+            "reopen": "An ungated, open-licensed >=10p deposit of 1350-1600 East Slavic semi-uncial (poluustav) non-scriptural chronicle or legal manuscript page images paired with folio-aligned diplomatic historical-Cyrillic Unicode transcriptions appears (e.g., VMC/QuantiSlav ground truth exported outside gated HF repos)."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "lead_logged",
+            "lead_id": "ru-tikhomirov-paleografiia",
+            "reason": "Stanford SearchWorks holds Tikhomirov & Murav'ev Russkaia paleografiia (693231, 287 pp. facsimiles + transcriptions; 1449482) and Chaev (1502248); logged ru-tikhomirov-paleografiia.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
+        ]
+      },
+      "lead": "RSL / NLR / Zenodo Slavonic HTR",
+      "format_note": "manuscript codex"
     }
   ]
 }
