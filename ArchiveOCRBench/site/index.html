@@ -245942,6 +245942,13 @@ true,
 "fill_likelihood_note":null
 },
 {
+"tries":[
+{
+"date":"2026-12-25",
+"reason":"Try 1/3: swept ARRAN (book-1533.pdf Tsiolkovsky Album is 1933 typescript with minor pencil edits + \u00a9 2021, not handwriting; 26 printed catalog hits), Zenodo (CyrillicHist 23449078 is 11c-16c masks only), HF (tsiolkovsky-papers text-only; Limerencii/rustensai modern essays, no license), Commons/ru.wikisource (<=4 loose Album pages, rest printed), IA, GitHub, OpenAlex, LOC (403), Prozhito API (404). No open >=10p handwritten paired Russian scientific/expedition notebook found.",
+"reopen":"Open-licensed >=10p handwritten 1800-1940 Russian scientific/engineering/expedition notebook with page-aligned editorial transcription (e.g., ARRAN/RANAR/RGO/Miklouho-Maclay/Vernadsky/Mendeleev exhibition or archival facsimile)."
+}
+],
 "slot_id":"ru-hw-19c-20c-scientific-notes",
 "title":"19c\u2013early 20c Russian scientific, engineering & expedition field notebooks",
 "modality":"handwriting",
@@ -245954,13 +245961,13 @@ true,
 "strata":[],
 "lead":"RAN Archive / Tsiolkovsky / Vernadsky / Miklouho-Maclay / Russian Wikisource & Wikimedia Commons digitized scholarly notebooks with editorial transcriptions",
 "notes":"Autonomous substitute for ru-hw-19c-imperial-admin (2026-12-25). Distinct from existing strata: Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), civil cursive correspondence (ru-hw-19c-cursive / N317), Old Believer poluustav (ru-hw-old-believer-pomorskii), and retired Imperial admin registers (ru-hw-19c-imperial-admin): handwritten scientific/technical field notebooks and drafts with diagrams, abbreviations, and marginalia.",
-"attempts":0,
+"attempts":1,
 "max_attempts":3,
 "is_held":false,
 "has_known_source":false,
-"fill_likelihood":"moderate_high",
-"fill_likelihood_label":"Mod\u2013High (~60%)",
-"fill_likelihood_note":"Untried gap; historical handwriting and rare-language sources are harder to locate than print."
+"fill_likelihood":"moderate",
+"fill_likelihood_label":"Moderate (~30\u201340%)",
+"fill_likelihood_note":"1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
 },
 {
 "slot_id":"ru-hw-muscovite-skoropis",
@@ -246702,6 +246709,13 @@ true,
 "fill_likelihood_note":null
 },
 {
+"tries":[
+{
+"date":"2026-12-25",
+"reason":"Try 1/3 (2026-12-25): screened source_harvest.py (12 general/scriptural/previously-seen hits incl. IO Islamic 635 Zenodo 5732285, AraMS-28k, VML-MOC, MiDRASH), Zenodo, Hugging Face, GitHub/HTR-United, HAL, CSIC, and archive.org. Verified RASAM-1/2 (17c-19c BULAC Maghribi; N40=MS.ARA.609), TariMa (18c-19c North African; N53), ai-forever/MAS (Naskh/Ta'liq/Nastaliq only), HAAM (Muharaf/MOJ-DB masks), WrIHAM (writer ID, no text GT), and IRHAS/Aljamiado (Romance in Arab script, covered by L155). Identified 4 strong facsimile+edition leads for Try 2/fetch-job/Stanford check: (1) Gonzalez Palencia (1926-1930) Los mozarabes de Toledo (4 vols, 12c-13c Iberian Arabic legal deeds with plates & transcriptions; PDFs reported on archivo.toledo.es / realacademiatoledo.es); (2) Ribera & Asin Palacios (1912) Manuscritos arabes y aljamiados (archive.org/details/manuscritosarabe00ribeuoft, 10-18 plates; check Arabic vs Aljamiado ratio); (3) Alarcon y Santon (1940) Archivo de la Corona de Aragon Arabic diplomatic docs (13c-15c incl. Nasrid Granada); (4) Seco de Lucena (1961) Documentos arabigo-granadinos (in copyright, Stanford/ILL candidate).",
+"reopen":"Fetch & inspect Gonzalez Palencia Los mozarabes de Toledo PDFs (archivo.toledo.es / realacademiatoledo.es) and archive.org/details/manuscritosarabe00ribeuoft plate counts, or locate an open >=10p Andalusi/Nasrid Arabic HTR dataset or facsimile+transcription edition."
+}
+],
 "slot_id":"ar-hw-andalusi-iberian",
 "title":"11c\u201315c Andalus\u012b / Nasrid Iberian Arabic legal, archival & scholarly manuscript",
 "modality":"handwriting",
@@ -246714,13 +246728,13 @@ true,
 "strata":[],
 "lead":"CSIC (Documentos ar\u00e1bigo-granadinos / Al-Maktaba) / BNE / Archivo Hist\u00f3rico Nacional / Zenodo / HTR-United",
 "notes":"Distinct medieval Western Islamic Iberian/Andalus\u012b tradition (separate from 18c\u201319c Maghrebi scholarly treatises N40/N53, Mashriqi naskh N153, and Mamluk chancery N234). Substituted 1-for-1 for retired ar-hw-sudani-west-africa (try 3/3).",
-"attempts":0,
+"attempts":1,
 "max_attempts":3,
 "is_held":false,
 "has_known_source":false,
-"fill_likelihood":"moderate_high",
-"fill_likelihood_label":"Mod\u2013High (~60%)",
-"fill_likelihood_note":"Untried gap; historical handwriting and rare-language sources are harder to locate than print."
+"fill_likelihood":"moderate",
+"fill_likelihood_label":"Moderate (~30\u201340%)",
+"fill_likelihood_note":"1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
 },
 {
 "tries":[
@@ -246806,37 +246820,25 @@ true,
 "fill_likelihood_note":null
 },
 {
-"tries":[
-{
-"date":"2026-12-24",
-"reason":"2026-12-24: searched Zenodo/HF/HTR-United HTR sets, facsimile editions of Ottoman Arabic court documents (English and Arabic queries); MAKHZAN Ottoman pages are Turkish literary/research manuscripts, ISAM register editions give Latin transliteration, no Arabic facsimile+text pairing confirmed",
-"reopen":"An Arabic court-record or chancery edition with at least 10 facsimile pages beside Arabic-script text (check Khalidi Library and Hebron/Tripoli sharia court hujaj publications in hand), or a released HTR ground truth of 17th-19th century Arabic sijill hands"
-},
-{
-"date":"2026-12-24",
-"reason":"W52.bench-expand-acquire-4 2026-12-24: known source archive.org/details/wathayiq-uthmania fails Check 5: an image-only scan of a printed book, so its Appendix 1 transcriptions exist as text only through OCR. English and Arabic web searches found catalogues and studies, no confirmed facsimile+digital Arabic text pairing; archive.org/details/2019_20200317 (Hebron court documents, 2019) not opened, its page does not say it has facsimiles.",
-"reopen":"A born-digital or hand-keyed Arabic transcription of at least 10 facsimile court-record pages (e.g. a born-digital PDF of the Milad study, or confirmation that the Hebron compilation pairs originals with typed text), or released HTR ground truth"
-}
-],
-"slot_id":"ar-hw-ottoman-chancery-sijill",
-"title":"17c\u201319c Ottoman-era Arab provincial court/chancery D\u012bw\u0101n\u012b & Ruq\u02bfa (sijill\u0101t)",
+"slot_id":"ar-hw-20c-personal-letters-notebooks",
+"title":"20c Arabic personal letters, diaries & administrative notebooks",
 "modality":"handwriting",
-"format_note":"court register & deed",
+"format_note":"personal letter, diary & notebook",
 "script":"Arab",
-"period":"1650\u20131915",
+"period":"1900\u20131975",
 "status":"open",
 "saturated":false,
 "hard_flag":false,
 "strata":[],
-"lead":"Ottoman Arab sijill editions / HMML / British Library EAP",
-"notes":"Sharia court registers (sijill\u0101t), waqf deeds, and provincial petitions distinct from modern Levantine N1.",
-"attempts":2,
+"lead":"QDL correspondence / Khazaaen / Zenodo / Internet Archive / HF Arabic HTR sets",
+"notes":"Autonomous substitute for ar-hw-ottoman-chancery-sijill (2026-12-25). Distinct from existing strata: N1 (19c-20c Levantine everyday cursive Muharaf), N252 (1800 Gotha merchant correspondence), N195 (Ottoman Egypt Genizah documentary)",
+"attempts":0,
 "max_attempts":3,
 "is_held":false,
 "has_known_source":false,
-"fill_likelihood":"low",
-"fill_likelihood_label":"Low (~10\u201320%)",
-"fill_likelihood_note":"2 of 3 search attempts exhausted; prior searches found no qualifying source."
+"fill_likelihood":"moderate_high",
+"fill_likelihood_label":"Mod\u2013High (~60%)",
+"fill_likelihood_note":"Untried gap; historical handwriting and rare-language sources are harder to locate than print."
 },
 {
 "slot_id":"ar-type-maghreb-letterpress-19c",
