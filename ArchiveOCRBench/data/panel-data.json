@@ -244981,37 +244981,25 @@
         "fill_likelihood_note": null
        },
        {
-        "tries": [
-         {
-          "date": "2026-12-25",
-          "reason": "Try 1/3 empty: screened source_harvest, Zenodo, HF (gated medieval-data/church-slavonic-region & wjbmattingly/old-church-slavonic-zips), GitHub/HTR-United (0 Cyrillic/Slavonic), Commons, ru.wikisource ns=106, IA (oldbelieversongb00unse image-only; pomorskieotvety24 et al. printed), lib-fond.ru (RSL F.272/409, F.272/408, F.310/503 image-only), BL EAP1017 (HTTP 202 WAF), Gallica (403), Nakala (503), and elar.urfu.ru. No open >=10p 18c-19c Old Believer poluustav MS with witness-specific page-aligned human Unicode transcription.",
-          "reopen": "Manual HF access approval for medieval-data/church-slavonic-region or wjbmattingly/old-church-slavonic-zips; or a witness-specific diplomatic transcription for RSL F.272 No.409/F.310 No.503 (Pomorskie otvety) or F.272 No.408 (Vinograd rossiiskii) to pair with lib-fond.ru scans."
-         },
-         {
-          "date": "2026-12-25",
-          "reason": "Try 2/3 empty: screened HF API (wjbmattingly/wjbmattingly-old-church-slavonic-mixed local cache checked: 11c Katechesen/Suprasliensis, 16c Uspenskii [N323], and 3 11c/12c OCS folios \u2014 0 18c-19c Old Believer; nevmenandr/russian-old-orthography-ocr printed; kgeorgii/wikisource-slavic-ocr printed; Kansallisarkisto/cyrillic-htr-model 401), Zenodo API (7755483 model weights only, 0 PAGE/XML MS datasets), GitHub API (achimrabus repos + keyword searches: 0 open Old Believer GT), Archive.org (oldbelieversongb00unse image-only; 1867 polemical print), Commons (single museum spread photos), Digital Walters (W.916 Semen Denisov Istoriya ca. 1800, 136 fols & W.917 Apocalypse ca. 1800: TEI metadata only, _tei.xml 404), manuscripts.ru (10c-14c MSS only), prlib.ru (image-only Pomorian/Karelian Old Believer miscellanies), ru.wikisource ns=106 (0 relevant hits), and source_harvest.py. No open >=10p 18c-19c Old Believer poluustav MS with witness-specific diplomatic Unicode transcription.",
-          "reopen": "Manual HF access approval for medieval-data/church-slavonic-region or wjbmattingly/old-church-slavonic-zips; witness-specific diplomatic transcription for Digital Walters W.916 (Semen Denisov, ca. 1800, 136 fols) or W.917 (Apocalypse, ca. 1800), or RSL F.272 No.409/408 / F.310 No.503; or open publication of QuantiSlav/Transkribus 18c-19c Old Believer PAGE-XML."
-         }
-        ],
-        "slot_id": "ru-hw-old-believer-pomorskii",
-        "title": "18c\u201319c Old Believer Pomorskii/Vyg poluustav & polemical manuscript miscellany",
+        "slot_id": "ru-hw-19c-literary-drafts",
+        "title": "19c\u2013early 20c Russian literary autograph drafts, corrected manuscripts & marginalia",
         "modality": "handwriting",
-        "format_note": "Handwritten Old Believer semi-uncial (poluustav) polemical/historical/miscellany folios (non-scriptural); excludes musical kryuki-only leaves",
-        "script": "Cyrs",
-        "period": "1700\u20131900",
+        "format_note": "Authorial rough drafts and revised manuscript pages with crossed-out lines, interlinear insertions, marginal edits/sketches, and pre-reform cursive/mixed orthography (distinct from clean fair-copy correspondence N317 and scientific notebooks)",
+        "script": "Cyrl",
+        "period": "1820\u20131930",
         "status": "open",
         "saturated": false,
         "hard_flag": false,
         "strata": [],
-        "lead": "RSL/NLR digital Old Believer collections / Wikimedia Commons / Internet Archive Pomorian poluustav manuscripts with scholarly editions",
-        "notes": "Autonomous substitute for ru-hw-20c-soviet-cursive (2026-12-25). Distinct from existing strata: N35 (10c\u201311c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c\u201317c Muscovite skoropis chancery), N2 (18c Petrine skoropis), ru-hw-19c-cursive (19c civil cursive letters), ru-hw-19c-imperial-admin (19c\u2013early 20c Imperial civil admin/chancery/parish), and retired ru-hw-poluustav-14c-16c (14c\u201316c Muscovite chronicle/legal bookhand)",
-        "attempts": 2,
+        "lead": "IRLI/Pushkinsky Dom, feb-web.ru / pushkin-digital.ru, fedordostoevsky.ru, tolstoy.ru, Commons/IA scholarly facsimile editions, and Zenodo/HF manuscript draft datasets",
+        "notes": "Autonomous substitute for ru-hw-old-believer-pomorskii (2026-12-25). Distinct from existing strata: N35 (10c\u201311c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c\u201317c Muscovite skoropis chancery), N2 (18c Petrine skoropis), N317 (19c\u2013early 20c clean civil cursive letters), ru-hw-19c-20c-scientific-notes (scientific/engineering/expedition field notebooks), and retired ru-hw-poluustav-14c-16c / ru-hw-20c-soviet-cursive / ru-hw-19c-imperial-admin / ru-hw-old-believer-pomorskii",
+        "attempts": 0,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "low",
-        "fill_likelihood_label": "Low (~10\u201320%)",
-        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
+        "fill_likelihood": "moderate_high",
+        "fill_likelihood_label": "Mod\u2013High (~60%)",
+        "fill_likelihood_note": "Untried gap; historical handwriting and rare-language sources are harder to locate than print."
        }
       ],
       "strata_count": 10,
@@ -245727,6 +245715,11 @@
           "date": "2026-12-24",
           "reason": "2026-12-24 try 2: Checked maximazzik/MAS (ai-forever/MAS, ICDAR 2026, 11,841 expert-transcribed lines from 9 Arabic MSS in Naskh, Taliq, and Nastaliq): HF API/README/docs confirm line-level parquet crops only with no full page images and license:other requiring institution confirmation. Also checked HAAM (Naskh/Maghribi/Kufi only), AraMS-28k (Naskh/Ruqah/Maghrebi/1 lithograph only), HTR-United (no Arabic Nastaliq/Taliq/Bihari sets), UPTI 2.0 (synthetic Urdu Nastaleeq), and Rampur Raza/Khuda Bakhsh/Salar Jung/Zenodo IO Islamic records (catalogues and .odt metadata only).",
           "reopen": "Full-page open-licensed release of MAS Taliq/Nastaliq manuscripts (e.g. from the Abu Rayhan al-Biruni Institute, Tashkent), a new MAKHZAN release, or another verified >=10-page Indo-Persian/Persianate Arabic scholarly manuscript set with complete page images and diplomatic Arabic transcriptions."
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "2026-12-25 try 3/3: Found ATHAAR (arXiv:2611.08091v1, 2026-11-05, El Jamiy et al. / IRIT Toulouse, 169p/3,893 lines PAGE-XML), which explicitly includes 40 pages of Arabic Nasta\u02bfl\u012bq across 4 witnesses of al-B\u012br\u016bn\u012b's al-Q\u0101n\u016bn al-Mas\u02bf\u016bd\u012b: Ms02 (Berlin, 275; 19th c., 11p/290 ln), Ms05 (Hyderabad, 374; 17th c., 8p/156 ln), Ms08 (Istanbul, 1498; 12th c., 12p/231 ln), and Ms10 (Istanbul, 65; 18th c., 9p/180 ln). However, the paper explicitly states 'We will make the corpus available upon acceptance' \u2014 no public release URL on Zenodo/GitHub/HF/OcciData exists yet. Also checked Iskandar (gitlab.huma-num.fr/lipa/iskandar: Middle Arabic popular literature), RASM2018/2019 (no confirmed >=10p Nasta\u02bfl\u012bq/Ta\u02bfl\u012bq/Bih\u0101r\u012b subset), OpenITI MAKHZAN (no newer Zenodo release past v2026.1.2, still 9 completely transcribed Persianate Arabic pages), Bih\u0101r\u012b script surveys (overwhelmingly Qur'ans, scriptural, no HTR dataset), and Arabic-script queries (\u0646\u0633\u062a\u0639\u0644\u064a\u0642/\u062a\u0639\u0644\u064a\u0642/\u0628\u0647\u0627\u0631\u064a + \u0645\u062e\u0637\u0648\u0637 + \u062a\u062d\u0642\u064a\u0642/PDF returned studies/catalogues only). See 20261225-W52.bench-expand-acquire-3-ar-hw-persianate-indian-nastaliq-try3.md.",
+          "reopen": "Public release of the ATHAAR corpus (arXiv:2611.08091v1; specifically Ms02 Berlin 275 [11p Nasta\u02bfl\u012bq], Ms05 Hyderabad 374 [8p], Ms08 Istanbul 1498 [12p], Ms10 Istanbul 65 [9p]), an open-licensed full-page release of maximazzik/MAS Ta\u02bfl\u012bq/Nasta\u02bfl\u012bq MSS, a new OpenITI MAKHZAN release beyond v2026.1.2, or another verified >=10p non-scriptural Persianate/Indo-Islamic Arabic manuscript set."
          }
         ],
         "fallback_candidates": [
@@ -245750,13 +245743,13 @@
         "strata": [],
         "lead": "British Library / Rampur Raza / Qatar Digital Library / OpenITI",
         "notes": "Huge scholarly corpus of Arabic-language works copied in Persianate/Indian scripts rather than Mashriqi Naskh.",
-        "attempts": 2,
+        "attempts": 3,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "low",
-        "fill_likelihood_label": "Low (~10\u201320%)",
-        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
+        "fill_likelihood": "very_low",
+        "fill_likelihood_label": "Very low (<10%)",
+        "fill_likelihood_note": "Exhausted 3/3 search attempts without a qualifying source."
        },
        {
         "slot_id": "ar-hw-ottoman-egypt-documentary",
@@ -248042,6 +248035,9 @@
         "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        },
        {
+        "held": {
+         "tr-afetinan-medeni-bilgiler-1969": "downloaded"
+        },
         "tries": [
          {
           "date": "2026-12-24",
@@ -248077,11 +248073,11 @@
         "notes": "Post-1928 Latin-script Turkish cursive.",
         "attempts": 2,
         "max_attempts": 3,
-        "is_held": false,
+        "is_held": true,
         "has_known_source": false,
-        "fill_likelihood": "low",
-        "fill_likelihood_label": "Low (~10\u201320%)",
-        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
+        "fill_likelihood": "moderate",
+        "fill_likelihood_label": "Moderate (~50%)",
+        "fill_likelihood_note": "Candidate lead held for manual follow-up."
        }
       ],
       "strata_count": 4,
