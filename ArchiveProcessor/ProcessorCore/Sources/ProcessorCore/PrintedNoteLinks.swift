@@ -63,15 +63,23 @@ public enum PrintedNoteLinks {
 
         public var isSingleColumn: Bool {
             // Two independently numbered columns cannot safely share a reading order.
+            // Academic 2-column layouts and 2-column Notes sections often have narrow gutters (0.012-0.025).
             var splitRows = 0
-            for (i, line) in lines.enumerated() where line.box.width >= 0.18 {
+            var narrowSplitRows = 0
+            for (i, line) in lines.enumerated() where line.box.width >= 0.16 {
                 for next in lines.dropFirst(i + 1) {
-                    if next.box.minY > line.box.midY { break }
+                    if next.box.minY >= line.box.maxY { break }
                     let gap = max(line.box.minX - next.box.maxX, next.box.minX - line.box.maxX)
-                    if next.box.width >= 0.18, gap >= 0.035 {
-                        splitRows += 1
-                        if splitRows == 3 { return false }
-                        break
+                    if next.box.width >= 0.16 {
+                        if gap >= 0.035 {
+                            splitRows += 1
+                            if splitRows == 3 { return false }
+                            break
+                        } else if gap >= 0.012 {
+                            narrowSplitRows += 1
+                            if narrowSplitRows == 5 { return false }
+                            break
+                        }
                     }
                 }
             }
@@ -152,7 +160,7 @@ public enum PrintedNoteLinks {
                 if !open.isEmpty { targets[page.index, default: []].formUnion(open) }
             }
         }
-        if let notes, notes.backmatterOpener != nil {
+        if let notes, notes.backmatterOpener != nil || !notes.backmatterScopes.isEmpty {
             for (index, labels) in backmatterTargets(notes) {
                 targets[index, default: []].formUnion(labels)
             }
@@ -273,33 +281,59 @@ public enum PrintedNoteLinks {
         return result
     }
 
-    /// Splits a 2-column or 2-up facing-page scan along its vertical gutter so each column can be
-    /// linked independently (W49.proc-footnote-links-recovery). Returns `[page]` when single-column,
-    /// or `[]` when a multi-column page has no clean 2-column gutter.
-    public static func splitColumns(in page: Page) -> [Page] {
-        if page.isSingleColumn { return [page] }
+    /// Finds the vertical gutter x-coordinate separating a 2-column or 2-up page, centered in the
+    /// actual empty band between left and right columns so markers near column edges stay on their side.
+    private static func gutterSplitX(in page: Page) -> CGFloat? {
         let body = page.lines.filter { $0.box.width >= 0.10 }
-        guard body.count >= 6 else { return [] }
+        guard body.count >= 6 else { return nil }
+        let tol: CGFloat = 0.008
         var bestX: CGFloat?
         var bestCrossing = Int.max
+        var bestGap: CGFloat = -1
         var bestDist = CGFloat.greatestFiniteMagnitude
-        for step in 36...64 {
-            let x = CGFloat(step) / 100.0
+        for step in 72...128 {
+            let x = CGFloat(step) / 200.0
             var left = 0, right = 0, crossing = 0
+            var leftEdges: [CGFloat] = []
+            var rightEdges: [CGFloat] = []
             for line in body {
-                if line.box.maxX <= x + 0.012 { left += 1 }
-                else if line.box.minX >= x - 0.012 { right += 1 }
-                else { crossing += 1 }
+                if line.box.maxX <= x + tol {
+                    left += 1
+                    leftEdges.append(line.box.maxX)
+                } else if line.box.minX >= x - tol {
+                    right += 1
+                    rightEdges.append(line.box.minX)
+                } else if line.box.width >= 0.35 || !(isOpenerHeading(line.text) || isStopSectionHeading(line.text) || sectionHeading(line.text) != nil) {
+                    crossing += 1
+                }
             }
             guard left >= 3, right >= 3, crossing * 5 <= body.count else { continue }
-            let dist = abs(x - 0.5)
-            if crossing < bestCrossing || (crossing == bestCrossing && dist < bestDist) {
+            leftEdges.sort()
+            rightEdges.sort()
+            let leftEdge = leftEdges[(leftEdges.count * 9) / 10]
+            let rightEdge = rightEdges[rightEdges.count / 10]
+            let gap = rightEdge - leftEdge
+            let centered = gap > 0 ? (leftEdge + rightEdge) / 2.0 : x
+            let dist = abs(centered - 0.5)
+            if crossing < bestCrossing
+                || (crossing == bestCrossing && gap > bestGap + 0.004)
+                || (crossing == bestCrossing && abs(gap - bestGap) <= 0.004 && dist < bestDist)
+            {
                 bestCrossing = crossing
+                bestGap = gap
                 bestDist = dist
-                bestX = x
+                bestX = centered
             }
         }
-        guard let splitX = bestX else { return [] }
+        return bestX
+    }
+
+    /// Splits a 2-column or 2-up facing-page scan along its vertical gutter so each column can be
+    /// linked independently (W49.proc-footnote-links-recovery, W52.note-link-endnote-layouts).
+    /// Returns `[page]` when single-column, or `[]` when a multi-column page has no clean 2-column gutter.
+    public static func splitColumns(in page: Page) -> [Page] {
+        if page.isSingleColumn { return [page] }
+        guard let splitX = gutterSplitX(in: page) else { return [] }
         func half(_ isLeft: Bool) -> Page {
             let keep: (CGRect) -> Bool = { box in
                 // Drop full-width spanning lines (e.g. centered page headers) from column-local matching.
@@ -317,6 +351,70 @@ public enum PrintedNoteLinks {
         }
         let halves = [half(true), half(false)].filter(\.isSingleColumn)
         return halves.count == 2 ? halves : []
+    }
+
+    /// True when `line` sits centered over or straddling `splitX` with no sibling line on the same row.
+    private static func isSpanningHeadingLine(_ line: Line, at index: Int, in lines: [Line], splitX: CGFloat) -> Bool {
+        let straddles = line.box.minX < splitX - 0.01 && line.box.maxX > splitX + 0.01
+        let centered = abs(line.box.midX - splitX) <= 0.05
+        guard straddles || centered else { return false }
+        let hasRowSibling = lines.indices.contains { j in
+            guard j != index else { return false }
+            let other = lines[j]
+            return abs(other.box.midY - line.box.midY) < max(line.box.height, other.box.height) * 0.9
+        }
+        return !hasRowSibling && isolatedOpener(index, in: lines)
+    }
+
+    /// Partitions a 2-column Notes page around spanning headings (e.g. centered "NOTES" or "Chapter 2")
+    /// so each horizontal band reads left column then right column without dropping or misassigning headings.
+    private static func splitNotesColumns(
+        in page: Page,
+        isTwoUp: Bool,
+        isSpanning: (Line) -> Bool
+    ) -> [Page] {
+        if isTwoUp { return [page] }
+        let cols = splitColumns(in: page)
+        guard cols.count == 2, let splitX = gutterSplitX(in: page) else {
+            return cols.isEmpty ? [page] : cols
+        }
+        let spanningIndices = page.lines.indices.filter { j in
+            let line = page.lines[j]
+            return isSpanning(line) && isSpanningHeadingLine(line, at: j, in: page.lines, splitX: splitX)
+        }
+        guard !spanningIndices.isEmpty else { return cols }
+
+        func sliceBand(from minY: CGFloat, to maxY: CGFloat) -> [Page] {
+            let inBand: (CGRect) -> Bool = { $0.midY > minY && $0.midY < maxY }
+            func half(_ isLeft: Bool) -> Page {
+                let keep: (CGRect) -> Bool = { box in
+                    guard inBand(box) else { return false }
+                    if box.minX < splitX - 0.02 && box.maxX > splitX + 0.02 && box.width > 0.55 { return false }
+                    return isLeft ? box.midX < splitX : box.midX >= splitX
+                }
+                return Page(
+                    index: page.index,
+                    lines: page.lines.filter { keep($0.box) },
+                    markers: page.markers.filter { keep($0.box) },
+                    raisedLabels: page.raisedLabels.filter { keep($0.box) },
+                    toPDF: page.toPDF,
+                    rules: page.rules
+                )
+            }
+            return [half(true), half(false)].filter { !$0.lines.isEmpty || !$0.markers.isEmpty }
+        }
+
+        var result: [Page] = []
+        var cursorY: CGFloat = -1
+        for idx in spanningIndices {
+            let hdr = page.lines[idx]
+            result += sliceBand(from: cursorY, to: hdr.box.minY)
+            result.append(Page(index: page.index, lines: [hdr], markers: [], raisedLabels: [],
+                               toPDF: page.toPDF, rules: []))
+            cursorY = hdr.box.maxY
+        }
+        result += sliceBand(from: cursorY, to: 2)
+        return result.isEmpty ? cols : result
     }
 
     private static func footnotes(in page: Page) -> [(Site, Site)] {
@@ -567,10 +665,12 @@ public enum PrintedNoteLinks {
         if let ranged, !ranged.links.isEmpty {
             return ranged
         }
-        if let articles = articleEndnotes(in: pages), !articles.links.isEmpty { return articles }
-        guard let opener = findBackmatterOpener(in: logical) else { return ranged }
+        if let articles = articleEndnotes(in: pages),
+           !articles.links.isEmpty || !articles.backmatterScopes.isEmpty { return articles }
+        guard let opener = findBackmatterOpener(in: logical, isTwoUp: isTwoUp) else { return ranged }
         let startLogical = opener.logicalIdx
         let openerY = opener.openerY
+        let openerColumn = opener.openerColumn
         let startPageIndex = logical[startLogical].page.index
         let bodyLogical = Array(logical[..<startLogical])
 
@@ -584,8 +684,10 @@ public enum PrintedNoteLinks {
 
         // Collect flat backmatter sites and chaptered blocks from logical[startLogical...].
         let backLogical = Array(logical[startLogical...])
-        let preferBare = sectionPrefersBareAnchors(in: backLogical, openerY: openerY, isTwoUp: isTwoUp)
-        let flatSites = flatNoteSites(in: backLogical, openerY: openerY, isTwoUp: isTwoUp, preferBare: preferBare)
+        let preferBare = sectionPrefersBareAnchors(in: backLogical, openerY: openerY,
+                                                   openerColumn: openerColumn, isTwoUp: isTwoUp)
+        let flatSites = flatNoteSites(in: backLogical, openerY: openerY,
+                                      openerColumn: openerColumn, isTwoUp: isTwoUp, preferBare: preferBare)
 
         // Recognizing note starts gives the marker pass something to look for even when the
         // document has too little evidence to assign those starts to a chapter or emit links.
@@ -604,9 +706,28 @@ public enum PrintedNoteLinks {
             let possible = Set(flatSites.map(\.1.label))
             for lp in bodyLogical { singleResult.labelsByBodyPage[lp.page.index, default: []].formUnion(possible) }
             let openerPage = logical[startLogical].page
-            let openerMarkers = openerPage.markers.filter { $0.label.number != nil && $0.box.maxY < openerY }
-            let openerHasBody = !openerMarkers.isEmpty || openerPage.lines.contains {
-                $0.box.minY >= 0.12 && $0.box.maxY < openerY && $0.box.width >= 0.25
+            let openerMarkers: [Site]
+            let openerHasBody: Bool
+            if let openerColumn, !isTwoUp {
+                let cols = splitColumnsSafe(in: openerPage)
+                var preMarkers: [Site] = []
+                var preBody = false
+                for (ci, col) in cols.enumerated() where ci <= openerColumn {
+                    let maxY: CGFloat = ci == openerColumn ? openerY : 1.0
+                    preMarkers += col.markers.filter { $0.label.number != nil && $0.box.maxY < maxY }
+                    if !preBody {
+                        preBody = col.lines.contains {
+                            $0.box.minY >= 0.12 && $0.box.maxY < maxY && $0.box.width >= 0.16
+                        }
+                    }
+                }
+                openerMarkers = preMarkers
+                openerHasBody = !preMarkers.isEmpty || preBody
+            } else {
+                openerMarkers = openerPage.markers.filter { $0.label.number != nil && $0.box.maxY < openerY }
+                openerHasBody = !openerMarkers.isEmpty || openerPage.lines.contains {
+                    $0.box.minY >= 0.12 && $0.box.maxY < openerY && $0.box.width >= 0.25
+                }
             }
             // LIS on backmatter anchors so 1 stray wrapped number ("15 May") never aborts the whole article.
             var singleNotes = longestIncreasingSites(flatSites)
@@ -651,7 +772,8 @@ public enum PrintedNoteLinks {
             return single.links.isEmpty ? ranged ?? single : single
         }
 
-        var blocks = noteBlocks(in: backLogical, openerY: openerY, isTwoUp: isTwoUp, chapters: chapters, preferBare: preferBare)
+        var blocks = noteBlocks(in: backLogical, openerY: openerY, openerColumn: openerColumn,
+                                isTwoUp: isTwoUp, chapters: chapters, preferBare: preferBare)
 
         // Check for continuous book-wide numbering across chapters (no chapter headings in Notes,
         // or chapter blocks whose numbers continue monotonically instead of restarting at 1).
@@ -759,28 +881,43 @@ public enum PrintedNoteLinks {
         return result.links.isEmpty ? ranged ?? result : result
     }
 
-    /// W52.proc-note-link-def-and-router: a journal issue or an edited volume in which each piece ends with its
-    /// own Notes heading, often part-way down one column of a 2-column page. Each section's notes link to the
-    /// markers between the previous section's last note and its heading. Every later heading must have body
-    /// with markers before it, so a backmatter whose chapters each carry a Notes heading keeps the
-    /// backmatter path; and a section's body starts after its last restart of the marker numbers, so an
-    /// earlier piece whose heading was not read never takes these notes.
+    /// W52.proc-note-link-def-and-router + W52.note-link-endnote-layouts: a journal issue or an edited volume
+    /// in which each essay or chapter ends with its own Notes heading (single-column, 2-column, or part-way down
+    /// one column of a 2-column page). Each section's notes link to the markers between the previous section's
+    /// last note and its heading, and populate per-section `BackmatterScope`s for target-gated routing.
     private static func articleEndnotes(in pages: [Page]) -> Endnotes? {
-        let columns: [(page: Page, col: Page)] = pages.flatMap { page in splitColumnsSafe(in: page).map { (page, $0) } }
+        let pagePosition = Dictionary(pages.enumerated().map { ($0.element.index, $0.offset) },
+                                      uniquingKeysWith: { first, _ in first })
+        let columns: [(page: Page, col: Page)] = pages.flatMap { page in
+            splitNotesColumns(in: page, isTwoUp: false) {
+                isArticleNotesOpener($0.text) || isStopSectionHeading($0.text)
+            }.map { (page, $0) }
+        }
         var headerCounts: [String: Int] = [:]
+        var topOpenerPagePositions: Set<Int> = []
         for c in columns {
-            for key in Set(c.col.lines.filter { $0.box.minY < 0.12 }.map { stripFolioFromHeading($0.text) }) {
+            let topLines = c.col.lines.filter { $0.box.minY < 0.12 }
+            for key in Set(topLines.map { stripFolioFromHeading($0.text) }) where !key.isEmpty {
                 headerCounts[key, default: 0] += 1
+            }
+            if topLines.contains(where: { isArticleNotesOpener($0.text) && !hasTrailingFolio($0.text) }),
+               let pos = pagePosition[c.page.index] {
+                topOpenerPagePositions.insert(pos)
             }
         }
         var openers: [(column: Int, line: Int)] = []
         for (ci, c) in columns.enumerated() {
+            let pos = pagePosition[c.page.index] ?? -10
             for j in c.col.lines.indices {
                 let line = c.col.lines[j]
+                let key = stripFolioFromHeading(line.text)
                 // A contents line ("Notes 245") is not a heading: the heading itself carries no page number.
-                guard (0.05...0.92).contains(line.box.minY), isOpenerHeading(line.text),
-                      stripFolioFromHeading(line.text) == titleKey(line.text), isolated(j, in: c.col.lines),
-                      !(line.box.minY < 0.12 && headerCounts[stripFolioFromHeading(line.text), default: 0] >= 3)
+                let headingIsolated = c.col.lines.count == 1 || isolated(j, in: c.col.lines)
+                let isContinuationRH = line.box.minY < 0.12
+                    && headerCounts[key, default: 0] >= 3
+                    && topOpenerPagePositions.contains(pos - 1)
+                guard (0.05...0.92).contains(line.box.minY), isArticleNotesOpener(line.text),
+                      !hasTrailingFolio(line.text), headingIsolated, !isContinuationRH
                 else { continue }
                 openers.append((ci, j))
                 break
@@ -792,8 +929,36 @@ public enum PrintedNoteLinks {
             let xs = col.lines.map(\.box.minX).sorted()
             return xs.isEmpty ? 0 : xs[xs.count / 10]
         }
-        // Each section's notes run from its heading until a column with no further note start, a stop heading
-        // (References, Bibliography) or the next heading.
+        func isChapterBoundary(_ line: Line, at j: Int, in lines: [Line]) -> Bool {
+            guard line.box.minY < 0.45 else { return false }
+            let trimmed = line.text.trimmingCharacters(in: .whitespaces)
+            guard !trimmed.hasSuffix("."), !trimmed.hasSuffix(","), !trimmed.hasSuffix(";") else { return false }
+            guard lines.count == 1 || isolated(j, in: lines) else { return false }
+            guard let (key, title) = sectionHeading(line.text) else { return false }
+            if case .numbered = key { return true }
+            return title.split(separator: " ").count <= 4
+        }
+        func columnHasContinuationAnchor(_ col: Page, after prev: Int) -> Bool {
+            let margin = leftMargin(col)
+            for j in col.lines.indices {
+                let line = col.lines[j]
+                guard line.box.midY <= 0.96 else { continue }
+                let headingIsolated = col.lines.count == 1 || isolated(j, in: col.lines)
+                if (headingIsolated && isStopSectionHeading(line.text)) || isChapterBoundary(line, at: j, in: col.lines) {
+                    return false
+                }
+                let site = anchor(line, in: col, allowRaised: true,
+                                  allowBare: line.box.minX <= margin + 0.045)
+                    ?? hangingNumberAnchor(at: j, in: col.lines, leftMargin: margin)
+                if let n = site?.label.number, (prev + 1)...(prev + 4) ~= n {
+                    return true
+                }
+            }
+            return false
+        }
+        // Each section's notes run from its heading until a column with no further note start
+        // (allowing 1 continuation column when a long note spans a column break), a stop/chapter heading,
+        // or the next Notes heading.
         struct Section { let opener: (column: Int, line: Int); var sites: [(Page, Site)]; var lastColumn: Int }
         var sections: [Section] = []
         for (k, opener) in openers.enumerated() {
@@ -807,15 +972,26 @@ public enum PrintedNoteLinks {
                 for j in col.lines.indices where ci > opener.column || j > opener.line {
                     let line = col.lines[j]
                     guard line.box.midY <= 0.96 else { continue }
-                    if isStopSectionHeading(line.text), isolated(j, in: col.lines) { last = ci; break scan }
+                    let headingIsolated = col.lines.count == 1 || isolated(j, in: col.lines)
+                    if headingIsolated && isStopSectionHeading(line.text) { last = ci; break scan }
+                    if ci > opener.column && isChapterBoundary(line, at: j, in: col.lines) { break scan }
                     guard let site = anchor(line, in: col, allowRaised: true,
-                                            allowBare: line.box.minX <= margin + 0.045) else { continue }
+                                            allowBare: line.box.minX <= margin + 0.045)
+                            ?? hangingNumberAnchor(at: j, in: col.lines, leftMargin: margin) else { continue }
                     if let prev = sites.last?.1.label.number, let n = site.label.number, n <= prev, found == 0,
                        ci > opener.column { break scan }
                     sites.append((columns[ci].page, site))
                     found += 1
                 }
-                if found == 0 && ci > opener.column { break }
+                if found == 0 && ci > opener.column {
+                    if let prev = sites.last?.1.label.number,
+                       ci + 1 < limit,
+                       columnHasContinuationAnchor(columns[ci + 1].col, after: prev) {
+                        last = ci
+                        continue
+                    }
+                    break
+                }
                 last = ci
             }
             // One piece numbers its notes once. Notes that start again at 1 are a chaptered backmatter.
@@ -838,11 +1014,16 @@ public enum PrintedNoteLinks {
             let openerY = columns[openerColumn].col.lines[section.opener.line].box.minY
             guard bodyStart <= openerColumn else { return nil }
             var markers: [(Page, Site)] = []
+            var bodyPageSet = Set<Int>()
             for ci in bodyStart...openerColumn {
                 let (page, col) = columns[ci]
                 let cutoff = ci == openerColumn ? openerY : (footnoteStart(in: col).map { col.lines[$0].box.minY } ?? 1)
-                markers += sortMarkersInReadingOrder(col.markers.filter { $0.label.number != nil && $0.box.maxY < cutoff })
-                    .map { (page, $0) }
+                let colMarkers = sortMarkersInReadingOrder(col.markers.filter { $0.label.number != nil && $0.box.maxY < cutoff })
+                markers += colMarkers.map { (page, $0) }
+                if ci < openerColumn || !colMarkers.isEmpty
+                    || col.lines.contains(where: { $0.box.minY >= 0.12 && $0.box.maxY < cutoff && $0.box.width >= 0.16 }) {
+                    bodyPageSet.insert(page.index)
+                }
             }
             // A later heading straight after the previous notes, with no marked body column between, is a chapter
             // heading inside one backmatter.
@@ -865,20 +1046,47 @@ public enum PrintedNoteLinks {
                 }
                 runningMax = max(runningMax, n)
             }
+            if restart > 0, let restartPage = markers[restart].0.index as Int? {
+                bodyPageSet = bodyPageSet.filter { $0 >= restartPage }
+            }
             markers = Array(markers[restart...])
             let notes = interpolateMissingAnchors(in: section.sites, bodyLabels: Set(markers.compactMap(\.1.label.number)))
             let possible = Set(notes.map(\.1.label))
-            for item in markers { result.labelsByBodyPage[item.0.index, default: []].formUnion(possible) }
+            let bodyPages = bodyPageSet.sorted()
+            for pg in bodyPages { result.labelsByBodyPage[pg, default: []].formUnion(possible) }
             guard notes.count >= 2, let firstNum = notes.first?.1.label.number, firstNum <= 3 else { continue }
             let targets = Dictionary(notes.map { ($0.1.label, $0) }, uniquingKeysWith: { first, _ in first })
             let inRange = markers.filter { targets[$0.1.label] != nil }
             let matched = resolveBodyMarkersLIS(inRange)
-            guard matched.count >= 2, matched.count * 2 >= inRange.count else { continue }
-            result.links += matched.compactMap { page, marker -> Link? in
+            let accepted = matched.count >= 2 && matched.count * 2 >= inRange.count ? matched : []
+            result.links += accepted.compactMap { page, marker -> Link? in
                 targets[marker.label].map { link(marker, page, $0.1, $0.0) }
             }
+            result.backmatterScopes.append(BackmatterScope(bodyPages: bodyPages,
+                                                          definitions: Set(targets.keys),
+                                                          linked: accepted.map { ($0.0.index, $0.1.label) }))
         }
         return result
+    }
+
+    private static func isArticleNotesOpener(_ text: String) -> Bool {
+        if isOpenerHeading(text) { return true }
+        let key = titleKey(text)
+        if key.wholeMatch(of: #/notes\s+(?:to|for|on)\s+(?:chapter|chap|ch|essay|part)\s+(?:[a-z]+|[1-9][0-9]?)/#) != nil {
+            return true
+        }
+        if key.wholeMatch(of: #/(?:chapter|chap|ch|essay|part)\s+(?:[a-z]+|[1-9][0-9]?)\s+notes/#) != nil {
+            return true
+        }
+        return false
+    }
+
+    private static func hasTrailingFolio(_ text: String) -> Bool {
+        if isOpenerHeading(text) {
+            return stripFolioFromHeading(text) != titleKey(text)
+        }
+        // Per-chapter openers ("Notes to Chapter 1") legitimately end in their chapter number.
+        return false
     }
 
     private static func splitColumnsSafe(in page: Page) -> [Page] {
@@ -921,9 +1129,13 @@ public enum PrintedNoteLinks {
         return true
     }
 
-    /// W49.proc-endnote-neon-fixes (P1.4): multi-candidate opener ranker on split logical pages,
-    /// starting at 25% of the PDF and filtering repeating running headers ("NOTES" at y < 0.12).
-    private static func findBackmatterOpener(in logical: [LogicalPage]) -> (logicalIdx: Int, openerY: CGFloat)? {
+    /// W49.proc-endnote-neon-fixes (P1.4) + W52.note-link-endnote-layouts: multi-candidate opener ranker on split
+    /// logical pages, starting at 25% of the PDF, filtering repeating running headers ("NOTES" at y < 0.12), and
+    /// locating openers that sit inside one column of a 2-column Notes page (`openerColumn = 0` or `1`).
+    private static func findBackmatterOpener(
+        in logical: [LogicalPage],
+        isTwoUp: Bool = false
+    ) -> (logicalIdx: Int, openerY: CGFloat, openerColumn: Int?)? {
         guard logical.count >= 2 else { return nil }
         let startScan = max(1, logical.count / 4)
 
@@ -935,15 +1147,84 @@ public enum PrintedNoteLinks {
         }
         let runningHeaders = Set(headerCounts.filter { $0.value >= 3 }.keys)
 
+        func hasAnchor(in page: Page, fromY: CGFloat = 0) -> Bool {
+            let xs = page.lines.map(\.box.minX).sorted()
+            let margin = xs.isEmpty ? 0.0 : xs[xs.count / 10]
+            return page.lines.indices.contains { j in
+                let ln = page.lines[j]
+                guard ln.box.minY >= fromY else { return false }
+                return anchor(ln, in: page, allowRaised: true, allowBare: true) != nil
+                    || hangingNumberAnchor(at: j, in: page.lines, leftMargin: margin) != nil
+            }
+        }
+
         struct Candidate {
             let logicalIdx: Int
             let openerY: CGFloat
+            let openerColumn: Int?
             let isRunningHeader: Bool
             let hasFollowingAnchors: Bool
         }
         var candidates: [Candidate] = []
         for idx in startScan..<logical.count {
-            let lines = logical[idx].page.lines
+            let page = logical[idx].page
+            let cols = isTwoUp ? [] : splitColumns(in: page)
+            let nextPagesHaveAnchor = (idx + 1..<min(logical.count, idx + 3)).contains { ni in
+                let np = logical[ni].page
+                let npCols = isTwoUp ? [np] : splitColumnsSafe(in: np)
+                return npCols.contains { hasAnchor(in: $0) }
+            }
+
+            if cols.count == 2, let splitX = gutterSplitX(in: page) {
+                // First check for a spanning/centered opener across both columns.
+                let spanningHit = page.lines.indices.first { j in
+                    let line = page.lines[j]
+                    return (0.05...0.65).contains(line.box.minY)
+                        && isOpenerHeading(line.text)
+                        && isSpanningHeadingLine(line, at: j, in: page.lines, splitX: splitX)
+                }
+                if let hitIdx = spanningHit {
+                    let line = page.lines[hitIdx]
+                    let key = stripFolioFromHeading(line.text)
+                    let isRH = line.box.minY < 0.12 && runningHeaders.contains(key)
+                    let samePageHasAnchor = cols.contains { hasAnchor(in: $0, fromY: line.box.maxY) }
+                    candidates.append(Candidate(
+                        logicalIdx: idx,
+                        openerY: line.box.minY,
+                        openerColumn: nil,
+                        isRunningHeader: isRH,
+                        hasFollowingAnchors: samePageHasAnchor || nextPagesHaveAnchor
+                    ))
+                    continue
+                }
+                // Otherwise check each column independently (e.g. NOTES starting mid-column on a 2-column page).
+                var foundInColumn = false
+                for (ci, col) in cols.enumerated() {
+                    guard let hitIdx = col.lines.indices.first(where: { j in
+                        let line = col.lines[j]
+                        return (0.05...0.75).contains(line.box.minY)
+                            && isOpenerHeading(line.text)
+                            && isolatedOpener(j, in: col.lines)
+                    }) else { continue }
+                    let line = col.lines[hitIdx]
+                    let key = stripFolioFromHeading(line.text)
+                    let isRH = line.box.minY < 0.12 && runningHeaders.contains(key)
+                    let sameColAnchor = hasAnchor(in: col, fromY: line.box.maxY)
+                    let nextColAnchor = ci == 0 && hasAnchor(in: cols[1])
+                    candidates.append(Candidate(
+                        logicalIdx: idx,
+                        openerY: line.box.minY,
+                        openerColumn: ci,
+                        isRunningHeader: isRH,
+                        hasFollowingAnchors: sameColAnchor || nextColAnchor || nextPagesHaveAnchor
+                    ))
+                    foundInColumn = true
+                    break
+                }
+                if foundInColumn { continue }
+            }
+
+            let lines = page.lines
             let hits = lines.indices.filter { j in
                 let line = lines[j]
                 guard (0.05...0.65).contains(line.box.minY), isOpenerHeading(line.text) else { return false }
@@ -953,18 +1234,11 @@ public enum PrintedNoteLinks {
             let line = lines[hitIdx]
             let key = stripFolioFromHeading(line.text)
             let isRH = line.box.minY < 0.12 && runningHeaders.contains(key)
-            // Check whether anchors appear below this heading or on the next 2 logical pages.
-            let samePageHasAnchor = lines[(hitIdx + 1)...].contains {
-                anchor($0, in: logical[idx].page, allowRaised: true, allowBare: true) != nil
-            }
-            let nextPagesHaveAnchor = (idx + 1..<min(logical.count, idx + 3)).contains { ni in
-                logical[ni].page.lines.contains {
-                    anchor($0, in: logical[ni].page, allowRaised: true, allowBare: true) != nil
-                }
-            }
+            let samePageHasAnchor = hasAnchor(in: page, fromY: line.box.maxY)
             candidates.append(Candidate(
                 logicalIdx: idx,
                 openerY: line.box.minY,
+                openerColumn: nil,
                 isRunningHeader: isRH,
                 hasFollowingAnchors: samePageHasAnchor || nextPagesHaveAnchor
             ))
@@ -975,13 +1249,13 @@ public enum PrintedNoteLinks {
         // (or earliest non-running-header if none have anchors yet).
         let nonRH = candidates.filter { !$0.isRunningHeader }
         if let best = nonRH.first(where: \.hasFollowingAnchors) {
-            return (best.logicalIdx, best.openerY)
+            return (best.logicalIdx, best.openerY, best.openerColumn)
         }
         if nonRH.count == 1, let only = nonRH.first {
-            return (only.logicalIdx, only.openerY)
+            return (only.logicalIdx, only.openerY, only.openerColumn)
         }
         if let bestRH = candidates.first(where: \.hasFollowingAnchors) {
-            return (bestRH.logicalIdx, bestRH.openerY)
+            return (bestRH.logicalIdx, bestRH.openerY, bestRH.openerColumn)
         }
         return nil
     }
@@ -1086,30 +1360,44 @@ public enum PrintedNoteLinks {
         return parts.joined(separator: " ")
     }
 
-    /// W49.proc-endnote-neon-fixes (P1.5): detect title-only chapters from runs of >= 3 consecutive
-    /// body pages sharing the same running header (y < 0.12).
+    /// W49.proc-endnote-neon-fixes (P1.5) + W52.note-link-endnote-layouts: detect title-only chapters/essays
+    /// from runs of consecutive body pages sharing the same running header (y < 0.12), falling back to
+    /// alternating verso/recto parity runs (common in edited volumes where verso carries book title or author
+    /// and recto carries the essay title).
     private static func detectRunningHeaderChapters(in bodyLogical: [LogicalPage]) -> [Chapter] {
         guard bodyLogical.count >= 6 else { return [] }
-        var runs: [(title: String, start: Int, count: Int)] = []
-        for (idx, lp) in bodyLogical.enumerated() {
-            let candidates = lp.page.lines
+        let headers: [String?] = bodyLogical.map { lp in
+            lp.page.lines
                 .filter { $0.box.minY < 0.12 && $0.box.width >= 0.10 }
                 .map { stripFolioFromHeading($0.text) }
-                .filter { $0.split(separator: " ").count >= 2 && !isOpenerHeading($0) }
-            guard let hdr = candidates.first else { continue }
-            if let last = runs.last, last.title == hdr {
-                runs[runs.count - 1].count += 1
-            } else {
-                runs.append((hdr, max(0, idx - 1), 1))
+                .first { $0.split(separator: " ").count >= 2 && !isOpenerHeading($0) }
+        }
+        func collectRuns(indices: [Int], minCount: Int, leadBack: Int) -> [Chapter] {
+            var runs: [(title: String, start: Int, count: Int)] = []
+            for idx in indices {
+                guard let hdr = headers[idx] else { continue }
+                if let last = runs.last, last.title == hdr {
+                    runs[runs.count - 1].count += 1
+                } else {
+                    runs.append((hdr, max(0, idx - leadBack), 1))
+                }
+            }
+            let valid = runs.filter { $0.count >= minCount }
+            // Ignore a single book-title running header repeating on all pages.
+            let distinctTitles = Set(valid.map(\.title))
+            guard distinctTitles.count >= 2 else { return [] }
+            return valid.map {
+                Chapter(key: .titled($0.title), title: $0.title, startLogical: $0.start, isBareNumberOpener: false)
             }
         }
-        let valid = runs.filter { $0.count >= 3 }
-        // Ignore a single book-title running header repeating on all pages.
-        let distinctTitles = Set(valid.map(\.title))
-        guard distinctTitles.count >= 2 else { return [] }
-        return valid.map {
-            Chapter(key: .titled($0.title), title: $0.title, startLogical: $0.start, isBareNumberOpener: false)
-        }
+        let consecutive = collectRuns(indices: Array(bodyLogical.indices), minCount: 3, leadBack: 1)
+        if !consecutive.isEmpty { return consecutive }
+        let odd = collectRuns(indices: bodyLogical.indices.filter { $0 % 2 == 1 }, minCount: 2, leadBack: 1)
+        let even = collectRuns(indices: bodyLogical.indices.filter { $0 % 2 == 0 }, minCount: 2, leadBack: 1)
+        if !odd.isEmpty && even.isEmpty { return odd }
+        if !even.isEmpty && odd.isEmpty { return even }
+        // Both parities vary (e.g. verso = author, recto = essay title); recto is standard for essay titles.
+        return odd
     }
 
     /// W49.proc-endnote-neon-fixes (P1.5): O(M*K) Needleman-Wunsch Run-DP chapter aligner.
@@ -1565,14 +1853,25 @@ public enum PrintedNoteLinks {
     private static func sectionPrefersBareAnchors(
         in backLogical: [LogicalPage],
         openerY: CGFloat,
+        openerColumn: Int? = nil,
         isTwoUp: Bool
     ) -> Bool {
         var strictTotal = 0
         var bareOnlyTotal = 0
         for (i, lp) in backLogical.prefix(12).enumerated() {
             let cols = isTwoUp ? [lp.page] : splitColumnsSafe(in: lp.page)
-            for col in cols {
-                let minY: CGFloat = (i == 0 && openerY > 0) ? openerY + 0.005 : 0.08
+            for (ci, col) in cols.enumerated() {
+                if i == 0, let openerColumn, ci < openerColumn { continue }
+                let minY: CGFloat
+                if i == 0 && openerY > 0 {
+                    if let openerColumn {
+                        minY = (ci == openerColumn) ? openerY + 0.005 : 0.08
+                    } else {
+                        minY = openerY + 0.005
+                    }
+                } else {
+                    minY = 0.08
+                }
                 let slice = col.lines.filter { $0.box.midY >= minY && $0.box.midY <= 0.96 }
                 guard !slice.isEmpty else { continue }
                 let xs = slice.map(\.box.minX).sorted()
@@ -1591,16 +1890,47 @@ public enum PrintedNoteLinks {
         return bareOnlyTotal > strictTotal
     }
 
+    /// W52.note-link-endnote-layouts: in hanging-indent Notes columns, Vision often splits the
+    /// note number ("16") into its own narrow left-margin line beside the note's first text line.
+    private static func hangingNumberAnchor(at index: Int, in lines: [Line], leftMargin: CGFloat) -> Site? {
+        let line = lines[index]
+        guard line.box.minX <= leftMargin + 0.045, line.box.width <= 0.06 else { return nil }
+        let trimmed = line.text.trimmingCharacters(in: .whitespaces)
+        guard let match = trimmed.wholeMatch(of: #/([1-9][0-9]{0,2})[.):]?/#),
+              let label = Label(match.1) else { return nil }
+        let siblings = lines.indices.compactMap { j -> Line? in
+            guard j != index else { return nil }
+            let other = lines[j]
+            guard other.box.minX >= line.box.maxX - 0.01,
+                  other.box.minX <= line.box.maxX + 0.06,
+                  abs(other.box.midY - line.box.midY) <= max(line.box.height, other.box.height) * 0.85
+            else { return nil }
+            let t = other.text.trimmingCharacters(in: .whitespaces)
+            guard t.prefixMatch(of: #/[\p{L}"'“‘(\[]/#) != nil else { return nil }
+            return other
+        }
+        guard let textLine = siblings.min(by: { $0.box.minX < $1.box.minX }) else { return nil }
+        return Site(label: label, box: line.box.union(textLine.box))
+    }
+
     private static func backmatterAnchors(in page: Page, fromY: CGFloat, preferBare: Bool) -> [Site] {
         let slice = page.lines.filter { $0.box.midY >= fromY && $0.box.midY <= 0.96 }
         guard !slice.isEmpty else { return [] }
-        let strict = slice.compactMap { anchor($0, in: page, allowRaised: true, allowBare: false) }
-        if !preferBare && strict.count >= 2 { return strict }
         let xs = slice.map(\.box.minX).sorted()
         let leftMargin = xs[xs.count / 10]
-        let bare = slice.compactMap { line -> Site? in
-            guard line.box.minX <= leftMargin + 0.045 else { return nil }
-            return anchor(line, in: page, allowRaised: true, allowBare: true)
+        let strict = slice.indices.compactMap { j -> Site? in
+            anchor(slice[j], in: page, allowRaised: true, allowBare: false)
+                ?? hangingNumberAnchor(at: j, in: slice, leftMargin: leftMargin)
+        }
+        if !preferBare && strict.count >= 2 { return strict }
+        let bare = slice.indices.compactMap { j -> Site? in
+            let line = slice[j]
+            if line.box.minX <= leftMargin + 0.045,
+               let site = anchor(line, in: page, allowRaised: true, allowBare: true)
+                    ?? hangingNumberAnchor(at: j, in: slice, leftMargin: leftMargin) {
+                return site
+            }
+            return anchor(line, in: page, allowRaised: true, allowBare: false)
         }
         if preferBare { return bare.isEmpty ? strict : bare }
         return bare.count > strict.count ? bare : strict
@@ -1609,26 +1939,46 @@ public enum PrintedNoteLinks {
     private static func flatNoteSites(
         in backLogical: [LogicalPage],
         openerY: CGFloat,
+        openerColumn: Int? = nil,
         isTwoUp: Bool,
         preferBare: Bool
     ) -> [(Page, Site)] {
         var sites: [(Page, Site)] = []
         for (i, lp) in backLogical.enumerated() {
-            let cols = isTwoUp ? [lp.page] : splitColumnsSafe(in: lp.page)
-            for col in cols {
-                let minY: CGFloat = (i == 0) ? openerY + 0.005 : 0.08
+            let cols: [Page]
+            if i == 0 && openerColumn != nil {
+                cols = isTwoUp ? [lp.page] : splitColumnsSafe(in: lp.page)
+            } else {
+                cols = splitNotesColumns(in: lp.page, isTwoUp: isTwoUp) {
+                    isOpenerHeading($0.text) || isStopSectionHeading($0.text)
+                }
+            }
+            for (ci, col) in cols.enumerated() {
+                if i == 0, let openerColumn, ci < openerColumn { continue }
+                let minY: CGFloat
+                if i == 0 {
+                    if let openerColumn {
+                        minY = (ci == openerColumn) ? openerY + 0.005 : 0.08
+                    } else {
+                        minY = openerY + 0.005
+                    }
+                } else {
+                    minY = 0.08
+                }
                 let xs = col.lines.map(\.box.minX).sorted()
                 let leftMargin = xs.isEmpty ? 0.0 : xs[xs.count / 10]
                 var stopped = false
                 for j in col.lines.indices {
                     let line = col.lines[j]
                     guard line.box.midY >= minY, line.box.midY <= 0.96 else { continue }
-                    if isStopSectionHeading(line.text), isolated(j, in: col.lines) {
+                    if isStopSectionHeading(line.text),
+                       col.lines.count == 1 || isolated(j, in: col.lines) {
                         stopped = true
                         break
                     }
                     let allowBare = preferBare && line.box.minX <= leftMargin + 0.045
-                    if let site = anchor(line, in: col, allowRaised: true, allowBare: allowBare) {
+                    if let site = anchor(line, in: col, allowRaised: true, allowBare: allowBare)
+                        ?? hangingNumberAnchor(at: j, in: col.lines, leftMargin: leftMargin) {
                         sites.append((lp.page, site))
                     }
                 }
@@ -1641,27 +1991,48 @@ public enum PrintedNoteLinks {
     private static func noteBlocks(
         in backLogical: [LogicalPage],
         openerY: CGFloat,
+        openerColumn: Int? = nil,
         isTwoUp: Bool,
         chapters: [Chapter],
         preferBare: Bool
     ) -> [NoteBlock] {
         var blocks: [NoteBlock] = []
         for (i, lp) in backLogical.enumerated() {
-            let cols = isTwoUp ? [lp.page] : splitColumnsSafe(in: lp.page)
-            for col in cols {
-                let minY: CGFloat = (i == 0) ? openerY + 0.005 : 0.08
+            let cols: [Page]
+            if i == 0 && openerColumn != nil {
+                cols = isTwoUp ? [lp.page] : splitColumnsSafe(in: lp.page)
+            } else {
+                cols = splitNotesColumns(in: lp.page, isTwoUp: isTwoUp) {
+                    isOpenerHeading($0.text) || isStopSectionHeading($0.text)
+                        || notesHeading($0.text, chapters: chapters) != nil
+                }
+            }
+            for (ci, col) in cols.enumerated() {
+                if i == 0, let openerColumn, ci < openerColumn { continue }
+                let minY: CGFloat
+                if i == 0 {
+                    if let openerColumn {
+                        minY = (ci == openerColumn) ? openerY + 0.005 : 0.08
+                    } else {
+                        minY = openerY + 0.005
+                    }
+                } else {
+                    minY = 0.08
+                }
                 let xs = col.lines.map(\.box.minX).sorted()
                 let leftMargin = xs.isEmpty ? 0.0 : xs[xs.count / 10]
                 for j in col.lines.indices {
                     let line = col.lines[j]
                     guard line.box.midY >= minY, line.box.midY <= 0.96 else { continue }
-                    if isStopSectionHeading(line.text), isolated(j, in: col.lines) { return blocks }
-                    if isolated(j, in: col.lines),
+                    let headingIsolated = col.lines.count == 1 || isolated(j, in: col.lines)
+                    if isStopSectionHeading(line.text), headingIsolated { return blocks }
+                    if headingIsolated,
                        let (secKey, secTitle) = notesHeading(line.text, chapters: chapters) {
                         blocks.append(NoteBlock(key: secKey, title: secTitle))
                     } else if !blocks.isEmpty {
                         let allowBare = preferBare || line.box.minX <= leftMargin + 0.045
-                        if let site = anchor(line, in: col, allowRaised: true, allowBare: allowBare) {
+                        if let site = anchor(line, in: col, allowRaised: true, allowBare: allowBare)
+                            ?? hangingNumberAnchor(at: j, in: col.lines, leftMargin: leftMargin) {
                             blocks[blocks.count - 1].sites.append((lp.page, site))
                         }
                     }
