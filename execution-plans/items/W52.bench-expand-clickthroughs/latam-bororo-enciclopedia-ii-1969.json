@@ -1,0 +1,21 @@
+{
+  "id": "latam-bororo-enciclopedia-ii-1969",
+  "stratum": "unassigned",
+  "language_script": "Bororo (Latin, Bororoan / Macro-Jê, Mato Grosso, Brazil)",
+  "title": "Enciclopédia Bororo, vol. II: Lendas e antropônimos (Albisetti & Venturelli, 1969)",
+  "url": "https://github.com/LanguageStructure/Bororo-Corpus/tree/main/CorBo_vNext/texts/enciclopedia-bororo-ii",
+  "access": "library-database",
+  "blocker": "Vol. I (1962) is on Biblioteca Digital Curt Nimuendajú (etnolinguistica.org), but Vol. II (1969, 1,269 pp.) is under copyright and not freely downloadable online. Stanford University Libraries SearchWorks holds the multi-volume Enciclopédia bororo set.",
+  "what_to_download": "Request a Stanford Library scan / ILL PDF of 36 pages (2.8% of the 1,269-page volume, well under the 10% cap): pp. 25-49 (Lenda 2: Os chefes Baitogogo e Aroia Kurireu lutam contra os Kaiamo-doge) and pp. 79-89 (Lenda 3: Os chefes Baitogogo e Aroia Kurireu embelezam os rios). Save PDF to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/latam-bororo-enciclopedia-ii-1969/. Paired CC BY 4.0 page-indexed transcriptions are already open on GitHub/Zenodo (DOI 10.5281/zenodo.25393533): CorBo_vNext/texts/enciclopedia-bororo-ii/transcricao/lenda02.txt and lenda03.txt.",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "scan_only_ill",
+    "ill_page_range": "25-49, 79-89 (36 pp. of 1,269 pp., 2.8%)",
+    "provider": "Stanford University Libraries (SearchWorks: Enciclopédia bororo, Albisetti & Venturelli, Campo Grande: Faculdade Dom Aquino de Filosofia, Ciências e Letras / Museu Regional Dom Bosco, 1969)"
+  },
+  "status": "pending",
+  "added_by": "W52.bench-expand-acquire-3",
+  "added_date": "2026-12-24",
+  "notes": "Uncovered language AND family (Bororo, ISO 639-3 bor, Bororoan / Macro-Jê). 100% secular traditional legends (Lenda 2 & Lenda 3 — heroic/clan narratives, avoiding Lenda 1 flood myth and any catechetical/biblical collections in CorBo). CorBo (v0.12.0, Zenodo 25393533, CC BY 4.0) contains 43 legends (2,452 sentences) transcribed directly from page images with @pagina N markers, preserving exact printed Bororo diacritics (ẹ ọ ụ k̲ d̲ t̲ č ǰ), hyphens, apostrophes, and 1969 Portuguese circumflexes (source column in enciclopedia_ii_parallel.tsv). Complex interlinear layout (Bororo line + word-for-word Portuguese gloss + running narrative/translation + footnotes). Lenda 4 (pp. 91-109, 19 pp.) is an optional backup range. Note: HF/Zenodo check found no Bororo OCR specialist; CHURRO-DS check to be run when scans arrive."
+}
