@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 405,
-    "tier1_strata": 307,
-    "clusters_total": 1399,
-    "pages_total": 10760,
+    "strata_total": 406,
+    "tier1_strata": 308,
+    "clusters_total": 1400,
+    "pages_total": 10790,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -46,6 +46,7 @@
       "Jewish Babylonian Aramaic|Hebr",
       "K'iche' and Spanish|Latn",
       "Kapampangan|Latn",
+      "Kashmiri|Arab",
       "Kaytetye / English|Latn",
       "Khasi|Latn",
       "Konkani|Deva",
@@ -111,18 +112,18 @@
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 132,
       "excluded_atlas_only": 305,
-      "unmapped_pending_audit": 189
+      "unmapped_pending_audit": 190
     },
     "by_eligibility_clusters": {
       "eligible": 888,
       "excluded": 305,
-      "pending": 206
+      "pending": 207
     },
     "by_convention_flags_status": {
-      "pending_audit": 1399
+      "pending_audit": 1400
     },
     "by_difficulty_rating": {
-      "pending": 1399
+      "pending": 1400
     }
   },
   "strata": {
@@ -3856,6 +3857,15 @@
         "N27:sde715b",
         "N27:sme666",
         "N27:tl675a"
+      ]
+    },
+    "N270": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N270:sarvam-indic-ocr-bench-kas"
       ]
     },
     "N29": {
@@ -37428,6 +37438,38 @@
         "spa_Latn"
       ],
       "fineweb2_below_100m": true
+    },
+    "N270:sarvam-indic-ocr-bench-kas": {
+      "source_cluster_id": "N270:sarvam-indic-ocr-bench-kas",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Kashmiri|Arab."
+      },
+      "stratum": "N270",
+      "gt_tier": "Tier 1",
+      "page_count": 30,
+      "script_family": "Arab",
+      "lang_script_family": "kashmiri_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Kashmiri|Arab"
+      ]
     },
     "N29:malayalam-wikisource": {
       "source_cluster_id": "N29:malayalam-wikisource",
