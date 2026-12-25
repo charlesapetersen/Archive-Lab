@@ -15418,6 +15418,21 @@
           "date": "2026-12-25",
           "reason": "Live Sweep 3 (Authenticated Hugging Face + Stanford Digital Repository): Screened HF ('ledger', 'table ocr', 'census handwriting', 'accounting book' — only synthetic/model-output tables, no real historical ledger GT) and SDR Online Digital Collections (4082933 Baldwin Locomotive Works records 1854-1985, scans-only).",
           "reopen": "Pair Stanford print leads (9854775, 11832403) or POPP/TCP/DTA TEI table corpora."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 4 (Brill EZproxy direct PDFs): Downloaded Brill 71496 (The Library of Ahmad Pasha al-Jazzar, 73.3 MB, 642 pp., 106 pages with manuscript inventory/catalogue images, 137,260 Arabic Unicode chars) into clickthrough cache as t4-brill-jazzar-library-register. Also screened Brill 769, 71322, 62388.",
+          "reopen": "Triage and freeze t4-brill-jazzar-library-register."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 5 (Internet Archive public-domain facsimiles): Queried IA advancedsearch for account books, tax registers, parish registers, and Bills of Mortality (found 1733 Augsburg & 1753 Barbados/Europe Bills of Mortality in Phil. Trans. R. Soc.).",
+          "reopen": "Check Phil. Trans. Bills of Mortality or pair Stanford 9854775 / 11832403."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 6 (Brill/MUSE secondary + Stanford request check): Screened Brill 22105 (Huygens manuscript catalogue/concordance), 16325 (Yiddish Publications from the Netherlands), and MUSE History of the Book; verified Stanford 9854775 is GRE-STACKS (Green Library reduced hours until Jan 3, 2027; requests.stanford.edu rate-limited batch POST).",
+          "reopen": "Submit individual Stanford Green scan requests for 9854775 and 11832403 once Green reopens Jan 4."
         }
       ],
       "forms-mixed-ephemera": [
@@ -15435,6 +15450,21 @@
           "date": "2026-12-25",
           "reason": "Live Sweep 3 (Authenticated Hugging Face + Stanford Digital Repository): Screened HF ('historical forms' = 0 hits) and SDR Online Digital Collections (24 hits including 4085197 Stanford family papers 1833-1964 and 4084278 Bracero letters 1943, scans-only).",
           "reopen": "Pair SDR forms/receipts or request Stanford print leads."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 4 (Brill EZproxy + MUSE): Screened Brill 12210 (From al-Andalus to Khurasan), 8842 (Papyrology and Early Islamic Egypt), 61267, 63509, and MUSE 107302 (Preserving on Paper: 17c Englishwomen's Receipt Books). Non-OA Brill titles require EBSCO/chapter view rather than direct whole-book PDF.",
+          "reopen": "Check Brill 26297 (25 Arabic Quseir business documents) or 61396 (Elephantine Aramaic papyri) via chapter view."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 5 (Internet Archive public-domain facsimiles): Found 3 Phil. Trans. 1733-1753 Bills of Mortality tabular forms (Augsburg 1501-1733, Bridgetown Barbados, European cities).",
+          "reopen": "Pair open-access historical printed forms/receipts with verified human transcriptions."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 6 (Brill secondary): Screened Brill 26297 (25 Arabic business documents from Quseir al-Qadim), 61396 (New Aramaic Papyri from Elephantine in Berlin), and 59207 (From Qom to Barcelona); whole-book PDF download not licensed on Brill platform.",
+          "reopen": "Check Stanford print/EBSCO holdings for 26297 and 61396."
         }
       ],
       "degraded-microfilm": [
@@ -15452,6 +15482,21 @@
           "date": "2026-12-25",
           "reason": "Live Sweep 3 (Authenticated Hugging Face + Stanford Digital Repository): Screened HF ('microfilm ocr' = 0 hits; 'degraded ocr' = racineai/ocr-pdf-degraded which is synthetically degraded, excluded by Cat 2 real-degradation rule) and SDR Online Digital Collections (10 hits, scans-only).",
           "reopen": "Fold two-rater degradation ratings on existing 14 corpus clusters (W52.bench-index-degradation-fold)."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 4 (Brill EZproxy + MUSE): Screened Brill 27198 and MUSE 98012 (Soviet Samizdat) & 40646 (Uncensored: Samizdat Novels); text-only monographs without >=10p degraded facsimile plates.",
+          "reopen": "Fold owner two-rater degradation sheet on existing 14 Cat 2 candidates."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 5 (Internet Archive public-domain facsimiles): Found B-001-002-564 (Russian Samizdat Art, 1986) and russiasotherwrit0000scam_o8f0 (Russia's other writers: Samizdat, 1971); secondary/English translations.",
+          "reopen": "Request Stanford in00001188027 (Belarus samizdat facsimiles 2025) when Green reopens."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 6 (Brill secondary + Stanford request check): Screened Brill 54726 (Armenia between Byzantium and the Orient) and checked in00001188027 on requests.stanford.edu (rate-limited/Green closure).",
+          "reopen": "Complete W52.bench-index-degradation-fold on existing 14 corpus clusters."
         }
       ],
       "complex-layout-marginalia": [
@@ -15469,6 +15514,21 @@
           "date": "2026-12-25",
           "reason": "Live Sweep 3 (Authenticated Hugging Face + Stanford Digital Repository): Screened HF ('marginalia' = stephenbtl/marginalia-drolleries-dataset, image-caption LoRA only, no transcription) and SDR Online Digital Collections (54 hits including 14723499 California Eagle 1879 multi-column newspaper, scans-only).",
           "reopen": "Pair Stanford 4261567 or multi-column historical newspapers with human transcripts."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 4 (Brill EZproxy + MUSE): Screened Brill 2264, 15273, 22910 (Brill's Companion to Ancient Greek Scholarship), and MUSE articles on Malory/Canterbury Tales/Shakespeare marginalia.",
+          "reopen": "Check Brill 58634 / 17099 (Glossa Ordinaria) via chapter view or Stanford print."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 5 (Internet Archive public-domain facsimiles): Found aratousoleospha00arat (1672 Greek/Latin Aratus with Theon's scholia) and manuscriptstrans0000gunt (Paleologan Euripidean scholia, 1995).",
+          "reopen": "Pair 1672 Aratus scholia or Stanford 4261567 (First Folio marginalia) with verified transcripts."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 6 (Brill secondary): Screened Brill 58634 (Translating the Hebrew Bible in Medieval Iberia), 31322, 14645, and 17099 (The Glossa Ordinaria); whole-book PDF download not licensed directly on Brill.",
+          "reopen": "Request Stanford 4261567 once Green Library reopens Jan 4."
         }
       ],
       "t1-t2-handwriting-3x": [
@@ -15486,6 +15546,21 @@
           "date": "2026-12-25",
           "reason": "Live Sweep 3 (Authenticated Hugging Face + Stanford Digital Repository): Audited SDR Online Digital Collections (82 hits including 9142741 Diplomatic manuscript documents 1404-1781, 4084278 Bracero letters 1943, 5086309 musician letters 1833-1925) and confirmed t4-brill-islamic-holographs-2020 ready for triage.",
           "reopen": "Freeze t4-brill-islamic-holographs-2020 and request Stanford 14464156 / 862908."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 4 (Brill EZproxy + Medeni Bilgiler staging): Staged Medeni Bilgiler ve M. Kemal Ataturk'un El Yazilari (tr-afetinan-medeni-bilgiler-1969, 21.5 MB, 578 pp., 578 img pp., 746,920 chars, 47,609 Turkish diacritics) and screened Brill 25746, 25598 (Turkic Medical Treatise), 7695 (Letters of Khwaja Ahrar), 8510 (Sinan's Autobiographies).",
+          "reopen": "Triage and freeze tr-afetinan-medeni-bilgiler-1969 and t4-brill-islamic-holographs-2020."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 5 (Internet Archive public-domain facsimiles): Checked IA for Album de l'arabisant (0 hits) and palaeography albums (shakespeareshan00moregoog 1916, Thompson Handbook of Greek and Latin Palaeography 1893).",
+          "reopen": "Request Stanford 14464156 (Album de l'arabisant 1856) and 862908 (Grieve 1954)."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 6 (Brill secondary): Screened Brill 36027 (Codex Amrensis 1) and 35192; whole-book PDF not directly licensed on Brill platform.",
+          "reopen": "Freeze already-downloaded t4-brill-islamic-holographs-2020 and tr-afetinan-medeni-bilgiler-1969."
         }
       ],
       "t1-t2-print-3x": [
@@ -15503,6 +15578,21 @@
           "date": "2026-12-25",
           "reason": "Live Sweep 3 (Authenticated Hugging Face + Stanford Digital Repository): Screened SDR Online Digital Collections (17 hits including 2922639 anti-Napoleon broadsides 1803, 11876946 San Francisco lithographs 1847-20c, 6780453 California lithographs 1850-1908 — image collections without transcriptions).",
           "reopen": "Pair Stanford 8226770 or SDR broadsides with verified transcriptions."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 4 (Brill EZproxy + MUSE): Screened Brill 13304 (Crows, Cranes & Camellias), 18678 (From Woodblocks to the Internet), 65053 (Dynamic Spread of Buddhist Print Culture), and MUSE 127772 (Broadside Ballad in Early Modern England).",
+          "reopen": "Check Brill 58560 / 58153 via EBSCO or chapter view."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 5 (Internet Archive public-domain facsimiles): Checked IA for woodblock/broadside/lithograph facsimile editions; no clean >=10p human-encoded Unicode pair beyond already-indexed collections.",
+          "reopen": "Request Stanford 8226770 (Mercator 1930) or check NIJL/EBBA."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Live Sweep 6 (Brill secondary): Screened Brill 58560 (Through a Forest of Chancellors) and 58153 (Knowing the Amorous Man); whole-book PDF not directly licensed on Brill platform.",
+          "reopen": "Request Stanford 8226770 once Green Library reopens Jan 4."
         }
       ]
     }

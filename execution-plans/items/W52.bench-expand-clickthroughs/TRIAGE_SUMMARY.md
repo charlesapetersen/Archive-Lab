@@ -7,20 +7,21 @@ Generated: `2026-12-25` by `ArchiveProcessor/scripts/segbench/corpus/triage_clic
 | Bucket | Count | Action |
 |---|---:|---|
 | `already_frozen` | 0 | Synced JSON `status` → `"frozen"` + `frozen_stratum` |
-| `ready` | 1 | Immediately extractable (scans + target-script text present) — queue for regional freeze workers |
+| `ready` | 2 | Immediately extractable (scans + target-script text present) — queue for regional freeze workers |
 | `needs_pair` | 5 | Missing either ≥10 photographic plates/scans OR clean Unicode target-script text (check legacy font / pair edition) |
 | `drop` | 2 | Unsuitable (<10-page floor, empty/corrupt, or transliteration-only without plates) |
-| **Total triaged** | **8** | |
+| **Total triaged** | **9** | |
 
 ## Already Frozen (Status Synced) (0)
 
 _None._
 
-## Ready for Immediate Extraction (1)
+## Ready for Immediate Extraction (2)
 
 | Lead ID | Language / Script | Stratum / Target | Triage Summary |
 |---|---|---|---|
-| `t4-brill-islamic-holographs-2020` | Arabic & Persian (Arab, authorial holograph manuscripts) | tier4:t1-t2-handwriting-3x (Tier 4 / Arabic-Persian Islamic holographs) | Scans/plates and target-script text present: 1 files (72.5 MB), 474 PDF pp. (107 pp. w/ 1087 imgs), 0 img files, 750,533 text chars [Latin 93% (608,294), Arabic 6% (40,046), Modifier 0% (2,016)]. |
+| `t4-brill-jazzar-library-register` | Arabic & Ottoman Turkish (Arab, 18c manuscript inventory register/catalogue) | tier4:tables-ledgers (Tier 4 / 18c Ottoman-Arabic library inventory register) | Scans/plates and target-script text present: 1 files (73.3 MB), 642 PDF pp. (106 pp. w/ 155 imgs), 0 img files, 1,618,107 text chars [Latin 90% (1,266,727), Arabic 9% (128,108), Modifier 1% (7,250)]. |
+| `tr-afetinan-medeni-bilgiler-1969` | Turkish (Latin, post-1928 Republican handwriting) | tr-hw-republican-latn | Scans/plates and target-script text present: 1 files (21.5 MB), 578 PDF pp. (578 pp. w/ 578 imgs), 0 img files, 631,951 text chars [Latin 100% (594,822)]. |
 
 ## Needs Pair (Scans-Only, Text-Only, or Legacy Font) (5)
 
