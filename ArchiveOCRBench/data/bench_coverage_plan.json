@@ -1584,46 +1584,17 @@
             ]
           },
           {
-            "slot_id": "ru-hw-19c-imperial-admin",
-            "title": "19c–early 20c Imperial Russian civil administrative, chancery & parish registers",
+            "slot_id": "ru-hw-19c-20c-scientific-notes",
+            "title": "19c–early 20c Russian scientific, engineering & expedition field notebooks",
             "modality": "handwriting",
-            "format_note": "archival administrative & parish registers (pre-1918 Cyrillic cursive)",
+            "format_note": "Handwritten scientific/engineering/expedition notebooks, technical drafts, sketches & marginal calculations (non-literary, non-canonical)",
             "script": "Cyrl",
-            "period": "1800–1917",
+            "period": "1800–1940",
             "strata": [],
-            "lead": "Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data (Hugging Face README, ungated Dec 2026 release from National Archives of Finland / Estonia / Latvia Interreg ArchXAI project)",
-            "notes": "Autonomous substitute for ru-hw-poluustav-14c-16c (2026-12-25). Distinct from existing strata: Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), and personal correspondence (ru-hw-19c-cursive): formal Imperial Russian civil administrative, chancery, and parish register handwriting in pre-1918 Cyrillic.",
-            "substituted_from": "ru-hw-poluustav-14c-16c",
-            "distinct_from": "Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), and personal correspondence (ru-hw-19c-cursive): formal Imperial Russian civil administrative, chancery, and parish register handwriting in pre-1918 Cyrillic.",
-            "tries": [
-              {
-                "date": "2026-12-25",
-                "reason": "Try 1/3: Lead Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data (HF SHA 5f906772578dac26dff159635548edeb30a433db, created 2026-12-04) is a 70-byte placeholder README with no data files. Related ArchXAI release Rahvusarhiiv/ru_handwriting_complete (CC0-1.0, 1,834p, SHA b64a63e1f81112cf35e9cf7f3a7cdadd8100ee6a) has rich Imperial Russian chancery/admin/parish documents (EAA.296.10.14 71p+12p, EAA.29.2.748 11p, EAA.40.1.91 17p, EAA.2623.1.36 18p, EAA.1946.1.21 114p, etc.), but full character audit across all 1,834 pages finds final ъ=39,392 vs ѣ=4, і=7, ѳ=0, ѵ=0; visual check of EAA.296.10.14 p.14 confirms scan writes послѣ/указанія/строеній/счисленія/населенія/матеріалы/умѣренное/прошло while PAGE XML modernizes ѣ->е and і->и (plus minor wording drift: умеренные/прошли). Zenodo ArchXAI records (24918496, 24919372) are 35-byte container pointers; Zenodo 7755483 is Old Cyrillic model weights only; ai-forever/htr_datasets covers 1690s-1720s DigitalPeter + modern forms/notebooks; ru.wikisource ns=106 returned 1667 census (too early) before HTTP 429 on insource Type=manuscript query; script.byu.edu Russian documents URL returned 404.",
-                "reopen": "Re-check Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data once data files are uploaded (and verify pre-reform ѣ/і/ѳ/ъ preserved verbatim); retry ru.wikisource.org ns=106 insource:\"Type=manuscript\" for 1800-1917 validated archival files; or locate an open 1800-1917 Imperial Russian admin/chancery/parish corpus with >=10 diplomatic pre-reform Unicode pages."
-              },
-              {
-                "date": "2026-12-25",
-                "reason": "Try 2/3: Checked Hugging Face datasets (sherstpasha/YeniseiGovReports-HWR, MIT, ungated, 124,812 train / 22,623 test from 19c-early 20c Yenisei Governorate reports preserves pre-reform ѣ/ѳ/і/ъ e.g. свѣрхъ/№4046-мъ, but is a 5.02 GB .rar of line/word crops rather than full pages; sherstpasha/StackMix-YeniseiGovReports-HWR is synthetic; Rahvusarhiiv/ru_handwriting_recognition CC0-1.0 44,911 line crops explicitly states 'Text transcriptions follow modern Russian orthography where applicable'; Limerencii/russian-handwriting-ocr is modern essays with no license; Kansallisarkisto/senate_department_of_justice is fi/sv HTR output), Zenodo API (russian/cyrillic handwriting/HTR/archival/Transkribus/metrical book, dataset filter: no open 19c Imperial Russian diplomatic handwritten dataset; 5735580 is LaSER recommendation GT), HTR-United org (31 repos, 0 Russian/Cyrillic), GitHub API (29 repos, modern/synthetic HTR only), ru.wikisource.org ns=106 (insource:\"Type=manuscript\" returned only 2 items: 1916 Gumilev autograph + 1209_1_43_арк_124_151.pdf; метрическая книга=0; губернатор=6 printed books), source_harvest.py --gap (IEEE DataPort 10.21227/q47s-g582 RCH cursive + unrelated Zenodo 5735580), and MultiHTR/Prozhito (GT resides inside Transkribus models 'Russian generic handwriting 1 & 2', not published as open PAGE-XML).",
-                "reopen": "Locate full-page Yenisei Governorate reports paired with sherstpasha/YeniseiGovReports-HWR (or accept word/line-crop fallback if owner relaxes full-page rule); re-check Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data once uploaded; or find an open 1800-1917 Imperial Russian admin/chancery/parish corpus with >=10 full pages of diplomatic pre-reform Unicode."
-              }
-            ],
-            "live_tries": [
-              {
-                "date": "2026-12-25",
-                "reason": "Live Try 1 (Stanford SearchWorks): Searched 'russkaia paleografiia XIX' and 'Russian paleography' (127 hits); found Paleograficheskii al'bom Nerchinskikh dokumentov delovogo pis'ma (893102, 1973, 46 facsims, late 17c-early 18c) and Slaviano-russkaia paleografiia (2195768).",
-                "reopen": "Check 19c-specific Russian paleography albums in SearchWorks."
-              },
-              {
-                "date": "2026-12-25",
-                "reason": "Live Try 2 (Stanford EZproxy Brill/MUSE/De Gruyter + HF): Checked Brill, Project MUSE, De Gruyter Brill, and Hugging Face (ArchXAI Cyrillic still 70B stub; YeniseiGovReports is line crops). No online full-page pre-reform 19c Imperial admin facsimile+Unicode PDF found.",
-                "reopen": "Check Stanford neografiia / 19c paleography print holdings."
-              },
-              {
-                "date": "2026-12-25",
-                "reason": "Live Try 3 (Stanford SearchWorks neografiia/metricheskie knigi): Found Reiser, Russkaia paleografiia novogo vremeni: neografiia (173307, 1982, 135 pp. w/ facsims) and Paleografiia i tekstologiia novogo vremeni (977880, 1970, 336 pp.); filed lead ru-reiser-paleografiia-novogo-vremeni-1982.",
-                "reopen": "Request Stanford digital scan of Reiser (173307) or re-check ArchXAI once uploaded."
-              }
-            ]
+            "lead": "RAN Archive / Tsiolkovsky / Vernadsky / Miklouho-Maclay / Russian Wikisource & Wikimedia Commons digitized scholarly notebooks with editorial transcriptions",
+            "notes": "Autonomous substitute for ru-hw-19c-imperial-admin (2026-12-25). Distinct from existing strata: Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), civil cursive correspondence (ru-hw-19c-cursive / N317), Old Believer poluustav (ru-hw-old-believer-pomorskii), and retired Imperial admin registers (ru-hw-19c-imperial-admin): handwritten scientific/technical field notebooks and drafts with diagrams, abbreviations, and marginalia.",
+            "substituted_from": "ru-hw-19c-imperial-admin",
+            "distinct_from": "Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), civil cursive correspondence (ru-hw-19c-cursive / N317), Old Believer poluustav (ru-hw-old-believer-pomorskii), and retired Imperial admin registers (ru-hw-19c-imperial-admin): handwritten scientific/technical field notebooks and drafts with diagrams, abbreviations, and marginalia."
           },
           {
             "slot_id": "ru-hw-muscovite-skoropis",
@@ -15288,6 +15259,84 @@
       },
       "lead": "Prozhito (diaries) / Memorial / Zenodo Cyrillic HTR",
       "format_note": "letters & notebooks"
+    },
+    {
+      "id": "ru-hw-19c-imperial-admin",
+      "language_id": "ru",
+      "title": "19c–early 20c Imperial Russian civil administrative, chancery & parish registers",
+      "modality": "handwriting",
+      "script": "Cyrl",
+      "period": "1800–1917",
+      "date": "2026-12-25",
+      "reason": "Retired at 3/3 tries: no open-licensed >=10p 1800–1917 Imperial Russian civil admin/chancery/parish corpus with diplomatic pre-reform Unicode (ArchXAI_Cyrillic_htr_training_data still 70B stub; Rahvusarhiiv/ru_handwriting_complete modernizes ѣ->е and і->и; YeniseiGovReports-HWR is line/word crops only; dmalch/kirillovo-records and verso-genealogy/articles lack bundled archive scans; Stanford scan lead ru-reiser-paleografiia-novogo-vremeni-1982 remains queued).",
+      "reopen": "Re-check Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data once data files are uploaded (verify pre-reform ѣ/і/ѳ/ъ preserved verbatim); pair dmalch/kirillovo-records with open-licensed scans if released; locate full-page Yenisei Governorate reports paired with sherstpasha/YeniseiGovReports-HWR; or fulfill Stanford scan request ru-reiser-paleografiia-novogo-vremeni-1982 (SearchWorks 173307).",
+      "tries": [
+        {
+          "date": "2026-12-25",
+          "reason": "Try 1/3: Lead Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data (HF SHA 5f906772578dac26dff159635548edeb30a433db, created 2026-12-04) is a 70-byte placeholder README with no data files. Related ArchXAI release Rahvusarhiiv/ru_handwriting_complete (CC0-1.0, 1,834p, SHA b64a63e1f81112cf35e9cf7f3a7cdadd8100ee6a) has rich Imperial Russian chancery/admin/parish documents (EAA.296.10.14 71p+12p, EAA.29.2.748 11p, EAA.40.1.91 17p, EAA.2623.1.36 18p, EAA.1946.1.21 114p, etc.), but full character audit across all 1,834 pages finds final ъ=39,392 vs ѣ=4, і=7, ѳ=0, ѵ=0; visual check of EAA.296.10.14 p.14 confirms scan writes послѣ/указанія/строеній/счисленія/населенія/матеріалы/умѣренное/прошло while PAGE XML modernizes ѣ->е and і->и (plus minor wording drift: умеренные/прошли). Zenodo ArchXAI records (24918496, 24919372) are 35-byte container pointers; Zenodo 7755483 is Old Cyrillic model weights only; ai-forever/htr_datasets covers 1690s-1720s DigitalPeter + modern forms/notebooks; ru.wikisource ns=106 returned 1667 census (too early) before HTTP 429 on insource Type=manuscript query; script.byu.edu Russian documents URL returned 404.",
+          "reopen": "Re-check Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data once data files are uploaded (and verify pre-reform ѣ/і/ѳ/ъ preserved verbatim); retry ru.wikisource.org ns=106 insource:\"Type=manuscript\" for 1800-1917 validated archival files; or locate an open 1800-1917 Imperial Russian admin/chancery/parish corpus with >=10 diplomatic pre-reform Unicode pages."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 2/3: Checked Hugging Face datasets (sherstpasha/YeniseiGovReports-HWR, MIT, ungated, 124,812 train / 22,623 test from 19c-early 20c Yenisei Governorate reports preserves pre-reform ѣ/ѳ/і/ъ e.g. свѣрхъ/№4046-мъ, but is a 5.02 GB .rar of line/word crops rather than full pages; sherstpasha/StackMix-YeniseiGovReports-HWR is synthetic; Rahvusarhiiv/ru_handwriting_recognition CC0-1.0 44,911 line crops explicitly states 'Text transcriptions follow modern Russian orthography where applicable'; Limerencii/russian-handwriting-ocr is modern essays with no license; Kansallisarkisto/senate_department_of_justice is fi/sv HTR output), Zenodo API (russian/cyrillic handwriting/HTR/archival/Transkribus/metrical book, dataset filter: no open 19c Imperial Russian diplomatic handwritten dataset; 5735580 is LaSER recommendation GT), HTR-United org (31 repos, 0 Russian/Cyrillic), GitHub API (29 repos, modern/synthetic HTR only), ru.wikisource.org ns=106 (insource:\"Type=manuscript\" returned only 2 items: 1916 Gumilev autograph + 1209_1_43_арк_124_151.pdf; метрическая книга=0; губернатор=6 printed books), source_harvest.py --gap (IEEE DataPort 10.21227/q47s-g582 RCH cursive + unrelated Zenodo 5735580), and MultiHTR/Prozhito (GT resides inside Transkribus models 'Russian generic handwriting 1 & 2', not published as open PAGE-XML).",
+          "reopen": "Locate full-page Yenisei Governorate reports paired with sherstpasha/YeniseiGovReports-HWR (or accept word/line-crop fallback if owner relaxes full-page rule); re-check Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data once uploaded; or find an open 1800-1917 Imperial Russian admin/chancery/parish corpus with >=10 full pages of diplomatic pre-reform Unicode."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 3/3: Checked new Russian genealogy/HTR sources not covered in tries 1–2: dmalch/kirillovo-records (CC BY 4.0, updated 2026-12-23, 421 verso DSL files of 1719–1926 Tambov/Penza metric books & revision lists with pre-reform orthography, but transcriptions only — no full-page scan images bundled, rights remain with GAPO/GARO/GATO/RGADA/TsGARM); verso-genealogy/articles (CC BY 4.0, benchmark tables/charts only, 2 sample crops, archive images excluded); achimrabus/crnn-ctc-russian (Apache 2.0 model weights only, internal Transkribus GT); Kansallisarkisto HF org (5 datasets; ArchXAI_Cyrillic_htr_training_data still .gitattributes + README.md at SHA 5f906772578dac26dff159635548edeb30a433db); Rahvusarhiiv HF org (7 datasets, no new pre-reform release); sherstpasha HF org (8 datasets; YeniseiGovReports-HWR README confirms train/test line/word crops only, no full pages; YeniseiGovReports-PRT is printed fragments); Harvard Dataverse API (403), Figshare API (0 relevant), OSF API (0 relevant), OpenAlex (ArchXAI Zenodo pointer 10.5281/zenodo.24919371 only). No open-licensed >=10p 1800–1917 Imperial Russian civil admin/chancery/parish corpus with diplomatic pre-reform Unicode.",
+          "reopen": "Re-check Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data once data files are uploaded (verify pre-reform ѣ/і/ѳ/ъ preserved verbatim); pair dmalch/kirillovo-records with open-licensed scans if released; locate full-page Yenisei Governorate reports paired with sherstpasha/YeniseiGovReports-HWR; or fulfill Stanford scan request ru-reiser-paleografiia-novogo-vremeni-1982 (SearchWorks 173307)."
+        }
+      ],
+      "replaced_by": "ru-hw-19c-20c-scientific-notes",
+      "previous_slot": {
+        "slot_id": "ru-hw-19c-imperial-admin",
+        "title": "19c–early 20c Imperial Russian civil administrative, chancery & parish registers",
+        "modality": "handwriting",
+        "format_note": "archival administrative & parish registers (pre-1918 Cyrillic cursive)",
+        "script": "Cyrl",
+        "period": "1800–1917",
+        "strata": [],
+        "lead": "Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data (Hugging Face README, ungated Dec 2026 release from National Archives of Finland / Estonia / Latvia Interreg ArchXAI project)",
+        "notes": "Autonomous substitute for ru-hw-poluustav-14c-16c (2026-12-25). Distinct from existing strata: Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), and personal correspondence (ru-hw-19c-cursive): formal Imperial Russian civil administrative, chancery, and parish register handwriting in pre-1918 Cyrillic.",
+        "substituted_from": "ru-hw-poluustav-14c-16c",
+        "distinct_from": "Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), and personal correspondence (ru-hw-19c-cursive): formal Imperial Russian civil administrative, chancery, and parish register handwriting in pre-1918 Cyrillic.",
+        "tries": [
+          {
+            "date": "2026-12-25",
+            "reason": "Try 1/3: Lead Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data (HF SHA 5f906772578dac26dff159635548edeb30a433db, created 2026-12-04) is a 70-byte placeholder README with no data files. Related ArchXAI release Rahvusarhiiv/ru_handwriting_complete (CC0-1.0, 1,834p, SHA b64a63e1f81112cf35e9cf7f3a7cdadd8100ee6a) has rich Imperial Russian chancery/admin/parish documents (EAA.296.10.14 71p+12p, EAA.29.2.748 11p, EAA.40.1.91 17p, EAA.2623.1.36 18p, EAA.1946.1.21 114p, etc.), but full character audit across all 1,834 pages finds final ъ=39,392 vs ѣ=4, і=7, ѳ=0, ѵ=0; visual check of EAA.296.10.14 p.14 confirms scan writes послѣ/указанія/строеній/счисленія/населенія/матеріалы/умѣренное/прошло while PAGE XML modernizes ѣ->е and і->и (plus minor wording drift: умеренные/прошли). Zenodo ArchXAI records (24918496, 24919372) are 35-byte container pointers; Zenodo 7755483 is Old Cyrillic model weights only; ai-forever/htr_datasets covers 1690s-1720s DigitalPeter + modern forms/notebooks; ru.wikisource ns=106 returned 1667 census (too early) before HTTP 429 on insource Type=manuscript query; script.byu.edu Russian documents URL returned 404.",
+            "reopen": "Re-check Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data once data files are uploaded (and verify pre-reform ѣ/і/ѳ/ъ preserved verbatim); retry ru.wikisource.org ns=106 insource:\"Type=manuscript\" for 1800-1917 validated archival files; or locate an open 1800-1917 Imperial Russian admin/chancery/parish corpus with >=10 diplomatic pre-reform Unicode pages."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 2/3: Checked Hugging Face datasets (sherstpasha/YeniseiGovReports-HWR, MIT, ungated, 124,812 train / 22,623 test from 19c-early 20c Yenisei Governorate reports preserves pre-reform ѣ/ѳ/і/ъ e.g. свѣрхъ/№4046-мъ, but is a 5.02 GB .rar of line/word crops rather than full pages; sherstpasha/StackMix-YeniseiGovReports-HWR is synthetic; Rahvusarhiiv/ru_handwriting_recognition CC0-1.0 44,911 line crops explicitly states 'Text transcriptions follow modern Russian orthography where applicable'; Limerencii/russian-handwriting-ocr is modern essays with no license; Kansallisarkisto/senate_department_of_justice is fi/sv HTR output), Zenodo API (russian/cyrillic handwriting/HTR/archival/Transkribus/metrical book, dataset filter: no open 19c Imperial Russian diplomatic handwritten dataset; 5735580 is LaSER recommendation GT), HTR-United org (31 repos, 0 Russian/Cyrillic), GitHub API (29 repos, modern/synthetic HTR only), ru.wikisource.org ns=106 (insource:\"Type=manuscript\" returned only 2 items: 1916 Gumilev autograph + 1209_1_43_арк_124_151.pdf; метрическая книга=0; губернатор=6 printed books), source_harvest.py --gap (IEEE DataPort 10.21227/q47s-g582 RCH cursive + unrelated Zenodo 5735580), and MultiHTR/Prozhito (GT resides inside Transkribus models 'Russian generic handwriting 1 & 2', not published as open PAGE-XML).",
+            "reopen": "Locate full-page Yenisei Governorate reports paired with sherstpasha/YeniseiGovReports-HWR (or accept word/line-crop fallback if owner relaxes full-page rule); re-check Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data once uploaded; or find an open 1800-1917 Imperial Russian admin/chancery/parish corpus with >=10 full pages of diplomatic pre-reform Unicode."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 3/3: Checked new Russian genealogy/HTR sources not covered in tries 1–2: dmalch/kirillovo-records (CC BY 4.0, updated 2026-12-23, 421 verso DSL files of 1719–1926 Tambov/Penza metric books & revision lists with pre-reform orthography, but transcriptions only — no full-page scan images bundled, rights remain with GAPO/GARO/GATO/RGADA/TsGARM); verso-genealogy/articles (CC BY 4.0, benchmark tables/charts only, 2 sample crops, archive images excluded); achimrabus/crnn-ctc-russian (Apache 2.0 model weights only, internal Transkribus GT); Kansallisarkisto HF org (5 datasets; ArchXAI_Cyrillic_htr_training_data still .gitattributes + README.md at SHA 5f906772578dac26dff159635548edeb30a433db); Rahvusarhiiv HF org (7 datasets, no new pre-reform release); sherstpasha HF org (8 datasets; YeniseiGovReports-HWR README confirms train/test line/word crops only, no full pages; YeniseiGovReports-PRT is printed fragments); Harvard Dataverse API (403), Figshare API (0 relevant), OSF API (0 relevant), OpenAlex (ArchXAI Zenodo pointer 10.5281/zenodo.24919371 only). No open-licensed >=10p 1800–1917 Imperial Russian civil admin/chancery/parish corpus with diplomatic pre-reform Unicode.",
+            "reopen": "Re-check Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data once data files are uploaded (verify pre-reform ѣ/і/ѳ/ъ preserved verbatim); pair dmalch/kirillovo-records with open-licensed scans if released; locate full-page Yenisei Governorate reports paired with sherstpasha/YeniseiGovReports-HWR; or fulfill Stanford scan request ru-reiser-paleografiia-novogo-vremeni-1982 (SearchWorks 173307)."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 1 (Stanford SearchWorks): Searched 'russkaia paleografiia XIX' and 'Russian paleography' (127 hits); found Paleograficheskii al'bom Nerchinskikh dokumentov delovogo pis'ma (893102, 1973, 46 facsims, late 17c-early 18c) and Slaviano-russkaia paleografiia (2195768).",
+            "reopen": "Check 19c-specific Russian paleography albums in SearchWorks."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Stanford EZproxy Brill/MUSE/De Gruyter + HF): Checked Brill, Project MUSE, De Gruyter Brill, and Hugging Face (ArchXAI Cyrillic still 70B stub; YeniseiGovReports is line crops). No online full-page pre-reform 19c Imperial admin facsimile+Unicode PDF found.",
+            "reopen": "Check Stanford neografiia / 19c paleography print holdings."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Stanford SearchWorks neografiia/metricheskie knigi): Found Reiser, Russkaia paleografiia novogo vremeni: neografiia (173307, 1982, 135 pp. w/ facsims) and Paleografiia i tekstologiia novogo vremeni (977880, 1970, 336 pp.); filed lead ru-reiser-paleografiia-novogo-vremeni-1982.",
+            "reopen": "Request Stanford digital scan of Reiser (173307) or re-check ArchXAI once uploaded."
+          }
+        ]
+      },
+      "lead": "Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data (Hugging Face README, ungated Dec 2026 release from National Archives of Finland / Estonia / Latvia Interreg ArchXAI project)",
+      "format_note": "archival administrative & parish registers (pre-1918 Cyrillic cursive)"
     }
   ],
   "tier4": {
