@@ -44003,6 +44003,14 @@
     "pages": 15
    },
    {
+    "stratum": "L182",
+    "language": "Arawak (Lokono)",
+    "script": "Latn",
+    "era": "1871",
+    "kind": "19th-century printed linguistic grammar, paradigms, and comparative vocabulary (Arawak/Lokono and Ta\u00edno with English glosses)",
+    "pages": 11
+   },
+   {
     "stratum": "L19",
     "language": "English",
     "script": "Latn",
@@ -228384,14 +228392,111 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "L182",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1871",
+     "script": "Latin",
+     "languages": "Arawak (Lokono)",
+     "kind": "19th-century printed linguistic grammar, paradigms, and comparative vocabulary (Arawak/Lokono and Ta\u00edno with English glosses)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 11,
+     "countries": [
+      "GY",
+      "SR"
+     ],
+     "place": "Guiana (Guyana / Suriname; printed in Philadelphia, PA)",
+     "place_precision": "regional_anchor",
+     "place_basis": "Daniel G. Brinton, M.D., The Arawack Language of Guiana in its Linguistic and Ethnological Relations (Philadelphia: McCalla & Stavely, 1871; Transactions of the American Philosophical Society; University of California Libraries / Internet Archive arawacklanguageo00brinrich).",
+     "lon": -58.1553,
+     "lat": 6.8013,
+     "x": 328.32,
+     "y": 227.43,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "First Arawakan-family stratum (ISO 639-3 arw) in ArchiveOCRBench; 11 printed pages (pp. 1\u20138, 12\u201314) of grammar, paradigms, and Ta\u00edno/Arawak comparative vocabulary with footnotes reattached and Greek \u03c0\u03bf\u03b9\u03b7\u03c4\u03b1\u03b9 verified. Tier 2 external-human-unreviewed; unscored.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/arawacklanguageo00brinrich/page/n8/mode/1up"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.gutenberg.org/ebooks/31273"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/arawacklanguageo00brinrich/page/n9/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/arawacklanguageo00brinrich/page/n10/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/arawacklanguageo00brinrich/page/n11/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/arawacklanguageo00brinrich/page/n12/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/arawacklanguageo00brinrich/page/n13/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/arawacklanguageo00brinrich/page/n14/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/arawacklanguageo00brinrich/page/n15/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/arawacklanguageo00brinrich/page/n19/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/arawacklanguageo00brinrich/page/n20/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/arawacklanguageo00brinrich/page/n21/mode/1up"
+      }
+     ],
+     "licences": [
+      "1871 Philadelphia imprint (public domain; Internet Archive NOT_IN_COPYRIGHT) and Project Gutenberg eBook #31273 (public domain in the USA)"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 470,
-    "captured_pages": 12362,
+    "captured_strata": 471,
+    "captured_pages": 12373,
     "frozen_pages": 895,
-    "extension_pages": 11472,
-    "total_pages": 12367,
+    "extension_pages": 11483,
+    "total_pages": 12378,
     "local_ready": 153,
     "open_ready": 24,
     "cloud_leads": 68,
@@ -228467,9 +228572,9 @@
     }
    },
    "totals": {
-    "live_strata": 467,
+    "live_strata": 468,
     "base_strata": 15,
-    "ext_strata": 452,
+    "ext_strata": 453,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
@@ -238400,6 +238505,11 @@
           "date": "2026-12-24",
           "reason": "FromThePage Mulaika Jawi project (Sulu letters, 30 scans): only about 8 text pages and the quoted transcriptions are romanised; Malay Wikisource title search showed no letters; LoC Farquhar letters offer romanisation and translation; no HF/Zenodo letter set seen in web search",
           "reopen": "At least 10 handwritten Jawi letter pages with a page-aligned Jawi-script transcription: check A Jawi Sourcebook, Sarakata 'Surat-Surat dari Aceh' editions (ML 447), and St Petersburg 17c-18c Malay letter editions for Jawi-text (not rumi) transcriptions"
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Checked all try-1 reopen leads plus Dutch 19c facsimile workbooks, Leiden, HF, and Budaya Lab: A Jawi Sourcebook (IMW 43(125), 2015) uses LoC romanisation; Sarakata ML 447 (Perpusnas) scans require OPAC request and Rakhadiyanti & Limbong (2020) prints Rumi; St Petersburg Likhachev letters (IOM RAS, Katkova) have no open Jawi-script transcription set; Klinkert (1885) companion (1916) and Gonggrijp (1894) are Latin transliterations; Klinkert (1903, 15 plates) is HathiTrust partner-restricted; Kruijt (1886) UU record shows lithographed copies without verified Jawi printed GT; Budaya Lab / HF Jawi datasets are newspapers (mevsg/Jawi-OCR-v1), text/synthetic, or Islamic heritage; Leiden Cod. Or. 2238/2240/2241 hold scans with romanised Drewes-archive notes. source_harvest.py --gap returned only Gado2 (newspapers).",
+          "reopen": "Verify >=10 handwritten Jawi letter facsimiles paired with original-script Jawi (Arabic Unicode) transcription: check Marsden (1812) Grammar of the Malayan Language (IA grammarofmalayan00mars_2) epistolary specimens, Klinkert (1903) Facsimil\u00e9s van eenige Maleische brieven (if HathiTrust/library access reveals Jawi printed transcripts), Kruijt (1886) Tweede vijf en twintig kopie\u00ebn (UU repository), or any DBP/PNM/Perpusnas/Transkribus edition publishing Jawi-script letter transcriptions."
          }
         ],
         "slot_id": "id-ms-hw-jawi-letters",
@@ -238414,13 +238524,13 @@
         "strata": [],
         "lead": "British Library / Leiden / DREAMSEA / SOAS",
         "notes": "Cursive Jawi epistolary/diplomatic hands across the Malay world.",
-        "attempts": 1,
+        "attempts": 2,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": "low",
+        "fill_likelihood_label": "Low (~10\u201320%)",
+        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        },
        {
         "tries": [
@@ -244805,11 +244915,12 @@
       }
      ]
     },
-    "strata_count": 85,
-    "unique_languages": 72,
+    "strata_count": 86,
+    "unique_languages": 73,
     "unique_language_names": [
      "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic",
      "Allentiac",
+     "Arawak (Lokono)",
      "Assamese",
      "Balinese",
      "Bikol",
@@ -244892,7 +245003,7 @@
      "South Asia",
      "Southeast Asia"
     ],
-    "distinct_countries": 39,
+    "distinct_countries": 40,
     "country_names": [
      "Argentina",
      "Australia",
@@ -244913,6 +245024,7 @@
      "Germany",
      "Guatemala",
      "Guinea",
+     "Guyana",
      "India",
      "Indonesia",
      "Italy",
@@ -246488,6 +246600,24 @@
       "best_local_nes": null,
       "best_local_reader": null,
       "verdict": "frozen_unscored"
+     },
+     {
+      "stratum": "L182",
+      "language": "Arawak (Lokono)",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Guyana",
+      "origin": "ext",
+      "pages": 11,
+      "gemini_nes": null,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": null,
+      "best_cloud_reader": null,
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "frozen_unscored"
      }
     ],
     "by_region": [
@@ -246557,9 +246687,10 @@
      },
      {
       "region": "Latin America",
-      "strata_count": 14,
+      "strata_count": 15,
       "languages": [
        "Allentiac",
+       "Arawak (Lokono)",
        "French Guianese Creole",
        "K'iche'",
        "Kariri (Kipe\u00e1)",
@@ -246581,6 +246712,7 @@
        "Cura\u00e7ao",
        "French Guiana",
        "Guatemala",
+       "Guyana",
        "Mexico",
        "Peru"
       ],
@@ -246776,10 +246908,11 @@
      {
       "script": "Latn",
       "outside_t1_t2": false,
-      "strata_count": 65,
+      "strata_count": 66,
       "languages": [
        "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic",
        "Allentiac",
+       "Arawak (Lokono)",
        "Bikol",
        "Breton",
        "Catalan",
@@ -250522,6 +250655,16 @@
      "language_id": "el",
      "language_name": "Greek (Ancient / Byzantine / Modern)",
      "slot_id": "el-hw-papyri-byzantine"
+    },
+    "L182": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "arw",
+     "language_name": "Arawak (Lokono)",
+     "script": "Latn",
+     "region": "Latin America",
+     "country": "Guyana",
+     "modality": "print"
     }
    }
   }
