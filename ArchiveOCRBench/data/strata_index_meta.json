@@ -18,16 +18,17 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 508,
+    "strata_total": 509,
     "tier1_strata": 346,
-    "clusters_total": 1621,
-    "pages_total": 12159,
+    "clusters_total": 1622,
+    "pages_total": 12144,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
       "Allentiac and Spanish|Latn",
+      "Arabic (with Persian & Ottoman Turkish entries)|Arab",
       "Arawak (Lokono)|Latn",
       "Asháninka|Latn",
       "Awadhi|Deva",
@@ -178,20 +179,20 @@
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 188,
       "5_pre_modern_paleography": 456,
-      "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 429,
+      "6_underrepresented_languages_scripts": 132,
+      "excluded_atlas_only": 431,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
-      "eligible": 947,
-      "excluded": 429,
+      "eligible": 946,
+      "excluded": 431,
       "pending": 245
     },
     "by_convention_flags_status": {
-      "pending_audit": 1621
+      "pending_audit": 1622
     },
     "by_difficulty_rating": {
-      "pending": 1621
+      "pending": 1622
     }
   },
   "strata": {
@@ -1132,10 +1133,11 @@
     "L154": {
       "gt_tier": "Tier 2",
       "gt_origin": "external-human-unreviewed",
-      "pages": 23,
-      "cluster_count": 1,
+      "pages": 19,
+      "cluster_count": 2,
       "source_cluster_ids": [
-        "L154:d-gvan-1941-nr-1-annikasimonsen-f-1949d0"
+        "L154:d-gvan-1941-nr-1-annikasimonsen-f-1949d0",
+        "L154:v-rskot-nr-1-annikasimonsen-faroeseocr"
       ]
     },
     "L155": {
@@ -5009,6 +5011,24 @@
         "N330:zenodo-24510659-es-peru-outpatient-forms"
       ]
     },
+    "N331": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N331:ja-kanpo-1889-electoral-tables"
+      ]
+    },
+    "N332": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N332:brill-71496-jazzar-library-register"
+      ]
+    },
     "N34": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -5131,12 +5151,11 @@
     "N48": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
-      "pages": 40,
-      "cluster_count": 3,
+      "pages": 17,
+      "cluster_count": 2,
       "source_cluster_ids": [
         "N48:040-002500976",
-        "N48:040-002500992",
-        "N48:ubbiteg-fooraas-bi"
+        "N48:040-002500992"
       ]
     },
     "N49": {
@@ -5869,15 +5888,6 @@
         "N99:staatliche-museen-zu-berlin-berlp-ecc289",
         "N99:staatliche-museen-zu-berlin-berlp-eda1b9",
         "N99:staatliche-museen-zu-berlin-berlp-fa97c5"
-      ]
-    },
-    "N331": {
-      "gt_tier": "Tier 2",
-      "gt_origin": "external-human-unreviewed",
-      "pages": 12,
-      "cluster_count": 1,
-      "source_cluster_ids": [
-        "N331:ja-kanpo-1889-electoral-tables"
       ]
     }
   },
@@ -14078,7 +14088,39 @@
       },
       "stratum": "L154",
       "gt_tier": "Tier 2",
-      "page_count": 23,
+      "page_count": 15,
+      "script_family": "Latn",
+      "lang_script_family": "faroese_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Faroese|Latn"
+      ]
+    },
+    "L154:v-rskot-nr-1-annikasimonsen-faroeseocr": {
+      "source_cluster_id": "L154:v-rskot-nr-1-annikasimonsen-faroeseocr",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L154",
+      "gt_tier": "Tier 2",
+      "page_count": 4,
       "script_family": "Latn",
       "lang_script_family": "faroese_Latn",
       "fineweb2_pairs": [],
@@ -45626,6 +45668,69 @@
       ],
       "fineweb2_below_100m": false
     },
+    "N331:ja-kanpo-1889-electoral-tables": {
+      "source_cluster_id": "N331:ja-kanpo-1889-electoral-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N331",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Jpan",
+      "lang_script_family": "jpn_Jpan",
+      "fineweb2_pairs": [
+        "jpn_Jpan"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N332:brill-71496-jazzar-library-register": {
+      "source_cluster_id": "N332:brill-71496-jazzar-library-register",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N332",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Arab",
+      "lang_script_family": "arabic-with-persi-611c1a_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Arabic (with Persian & Ottoman Turkish entries)|Arab"
+      ]
+    },
     "N34:welsh-wikisource": {
       "source_cluster_id": "N34:welsh-wikisource",
       "category": "1_historical_print_complex_layout",
@@ -46858,7 +46963,7 @@
       },
       "stratum": "N48",
       "gt_tier": "Tier 1",
-      "page_count": 3,
+      "page_count": 15,
       "script_family": "Arab",
       "lang_script_family": "wol_Arab",
       "fineweb2_pairs": [
@@ -46889,38 +46994,7 @@
       },
       "stratum": "N48",
       "gt_tier": "Tier 1",
-      "page_count": 12,
-      "script_family": "Arab",
-      "lang_script_family": "wol_Arab",
-      "fineweb2_pairs": [
-        "wol_Arab"
-      ],
-      "fineweb2_below_100m": true
-    },
-    "N48:ubbiteg-fooraas-bi": {
-      "source_cluster_id": "N48:ubbiteg-fooraas-bi",
-      "category": "6_underrepresented_languages_scripts",
-      "acquisition_medium": "unknown",
-      "degradation_rating": "pending",
-      "difficulty_rating": "pending",
-      "convention_flags": {
-        "include_running_heads": null,
-        "include_folios": null,
-        "include_marginalia": null,
-        "include_footnotes": null,
-        "join_line_wrap_hyphens": null,
-        "expand_abbreviations": null,
-        "include_deletions": null
-      },
-      "convention_flags_status": "pending_audit",
-      "exposure_status": "none_known",
-      "eligibility": {
-        "status": "eligible",
-        "reason": "FineWeb-2 <100M words (wol_Arab)."
-      },
-      "stratum": "N48",
-      "gt_tier": "Tier 1",
-      "page_count": 25,
+      "page_count": 2,
       "script_family": "Arab",
       "lang_script_family": "wol_Arab",
       "fineweb2_pairs": [
@@ -56483,35 +56557,6 @@
         "grc_Grek"
       ],
       "fineweb2_below_100m": true
-    },
-    "N331:ja-kanpo-1889-electoral-tables": {
-      "source_cluster_id": "N331:ja-kanpo-1889-electoral-tables",
-      "category": "excluded_atlas_only",
-      "acquisition_medium": "print",
-      "degradation_rating": "pending",
-      "difficulty_rating": "pending",
-      "convention_flags": {
-        "include_running_heads": null,
-        "include_folios": null,
-        "include_marginalia": null,
-        "include_footnotes": null,
-        "join_line_wrap_hyphens": null,
-        "expand_abbreviations": null,
-        "include_deletions": null
-      },
-      "convention_flags_status": "pending_audit",
-      "exposure_status": "none_known",
-      "eligibility": {
-        "status": "excluded",
-        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
-      },
-      "stratum": "N331",
-      "gt_tier": "Tier 2",
-      "page_count": 12,
-      "script_family": "Jpan",
-      "lang_script_family": "Japanese|Jpan",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false
     }
   }
 }

@@ -10262,6 +10262,26 @@
         "JP"
       ],
       "medium": "print"
+    },
+    "N332": {
+      "lon": 35.0715,
+      "lat": 32.9271,
+      "place": "Acre (Akka), Ottoman Palestine",
+      "precision": "provenance",
+      "basis": "al-Jazzar Mosque waqf library inventory composed in Acre, 1804-1805 (1219 AH); facsimile & edition published by Brill (2025).",
+      "region": "mena",
+      "era": "1750_1900",
+      "period_detail": "1804-1805 (1219 AH, late Ottoman Palestine waqf library inventory register)",
+      "script": "Arab",
+      "languages": "Arabic, Persian, Ottoman Turkish",
+      "kind": "Handwritten Ottoman Palestine library waqf inventory register (4-column card grid, 1804-1805)",
+      "corpus": "extension",
+      "note": "Tier 4 tables-ledgers (Brill 2025, DOI 10.1163/9789004720527, CC BY-NC-ND 4.0, publish_image=false). 12 single manuscript pages cropped from 6 facsimile spreads (pp. 56-57, 60-69; 304 structured book-register cards, 18,886 chars) covering History, Lexicography, Medicine, Astronomy, Geometry, Chemistry, Persian, and Ottoman Turkish books. Ground truth from Said Aljoumani's 2025 scholarly edition (doi:10.1163/9789004720527_028) in logical Unicode order. Specialist OCR search (HF <=9B Arabic/Ottoman handwriting): Qwen3-VL / Chandra / AraOCR / Kraken Arabic models noted in W52.bench-script-specialist-models; no open <=9B model fine-tuned on Ottoman waqf inventory card grids found. Tier 2 reference (external-human-unreviewed: scholarly 2025 Brill edition by Said Aljoumani extracted from PDF text layer with deterministic kerning/bidi normalization; independent second-pass proofreading of every card undocumented).",
+      "countries": [
+        "IL",
+        "PS"
+      ],
+      "medium": "ledger_form"
     }
   }
 }
