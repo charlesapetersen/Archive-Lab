@@ -125,6 +125,7 @@
     "l174_otomi_huichapan.py": "46fbd358de626245d3855110490eac60c1e5af3fdeaa30a123863f852a1fe010",
     "l175_kaqchikel_brinton_1885.py": "a0f28fd7d1f584c189232eead4dedc9e7d9de90745b3b0dd89548481817af031",
     "l176_ulawa_ivens_1913.py": "54cf73874cb87b856233ba54c9519d750b8f7beac85c864bca2ba8d718797d06",
+    "l177_selknam_beauvoir_1900.py": "6e42cd465b8a9cae8f9f729858977c6f02ab8ca6600c09882ca6a75403857de2",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
@@ -1384,9 +1385,18 @@
       "host": "web.archive.org",
       "publisher": "University of Auckland Library, Journal of the Polynesian Society Digital Archive (Wayback captures)",
       "review_evidence": "The University of Auckland library documents manual transcription of original page images, TEI markup and institutional editing during assembly. Page-level second review is undocumented, so this is Tier 2. No reference text was authored or corrected for this draw; l176_ulawa_ivens_1913.py only extracts page segments and NFC-normalizes the keyed text (0 footnotes across all 4 parts).",
+      "sha256": "460ab89b60996d171b3d5ea0ff19baa56bafcb5a87214b31562369f1c983a3a7",
       "source_url": "https://www.auckland.ac.nz/assets/about-us/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
-      "url_field": "reference_url",
-      "sha256": "460ab89b60996d171b3d5ea0ff19baa56bafcb5a87214b31562369f1c983a3a7"
+      "url_field": "reference_url"
+    },
+    "L177": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "es.wikisource.org",
+      "publisher": "Spanish Wikisource (es.wikisource.org) ProofreadPage contributors over Wikimedia Commons File:Pequeño diccionario del idioma fueguino-ona - José María Beauvoir.pdf (José María Beauvoir, Buenos Aires: Escuela Tipográfica Salesiana, c. 1900; Academia Argentina de Letras; Wikidata Q51883986)",
+      "review_evidence": "11 clean two-column printed bilingual Spanish–Selk'nam (Ona) dictionary pages (PDF pp. 13–15, 17–18, 22–23, 25–26, 29, 31; printed pp. 11–13, 15–16, 20–21, 23–24, 27, 29; 17,892 chars, 901 lines), all at Spanish Wikisource ProofreadPage quality 3 (Proofread). Excluded pp. 1–10 (front matter / clipped p. 10), pp. 11–12 (<ref>), p. 16 (ọ anomaly), p. 19 (Cyrillic homoglyphs КНТагер), p. 20 (single-| typo), p. 21 (<br/> and |G typo), p. 24 ({cururo) typo), p. 27 (stray {{), p. 28 ((hartar} typo), p. 30 (brace typos), p. 32 (short end page), p. 33 (proper names list), p. 34 (frase ditto), pp. 35–36 (<ref>/ã). Kept conservatively at Tier 2 (external-human-unreviewed); visual inspection of pp. 13, 15, 17, 20, 23, 29, 31, 33 confirmed crisp, legible, unclipped c. 1900 letterpress print matching ProofreadPage transcription accurately. l177_selknam_beauvoir_1900.py performs mechanical layout stripping only ({{ditto|...}} -> printed '«', table separators joined as single space, italic/bold markers stripped, NFC-normalized; stage1 == stage2 byte-for-byte; zero LLM edits). CHURRO-DS 107-shard audit (cbeaba69) clean (58.05 MB RSS): 0 metadata hits, 0 passage hits (688 anchors), 0/99,491 image SHA-256 hits (incl. source PDF SHA-256), 0/25,740 heldout perceptual matches (0 borderline), 32 unrelated generic French surname mentions of 'beauvoir' in finlam/fondue-cat/laliberte.",
+      "sha256": "f45f37a3cf5ef7315411c25daaf6a5a12aaa8b4294c0694c153aae4f84a92091",
+      "source_url": "https://es.wikisource.org/wiki/%C3%8Dndice:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf",
+      "url_field": "reference_url"
     },
     "L19": {
       "gt_origin": "external-human-verified",
