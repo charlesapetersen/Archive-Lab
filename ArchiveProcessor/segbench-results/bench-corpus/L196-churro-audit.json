@@ -1,0 +1,158 @@
+{
+  "stratum": "L196",
+  "draw_sha256": "00f67b6478b9823fef8cc6882e0f5a552e03d83a0c9ddd8aec73e710b6d2c864",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1083,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00093-of-00101",
+      "impact",
+      "impact/00418978"
+    ]
+  ],
+  "text_identifier_hits": 23,
+  "text_identifier_samples": [
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/nn_weltgeschichte0216_1744_page_7"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/nn_weltgeschichte0273_1744_page_5"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2858"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2971"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_7033"
+    ],
+    [
+      "train-00049-of-00101",
+      "tapus",
+      "tapus/europeana-random-selection_9200519_ark__12148_btv1b10010277r"
+    ],
+    [
+      "train-00055-of-00101",
+      "mariages",
+      "mariages/FRAN_0056_00002_L"
+    ],
+    [
+      "train-00058-of-00101",
+      "bln",
+      "bln/3200801613"
+    ],
+    [
+      "train-00058-of-00101",
+      "bln",
+      "bln/3200809849"
+    ],
+    [
+      "train-00058-of-00101",
+      "bln",
+      "bln/3200810209"
+    ],
+    [
+      "train-00059-of-00101",
+      "bln",
+      "bln/3200812741"
+    ],
+    [
+      "train-00059-of-00101",
+      "bln",
+      "bln/3200813268"
+    ],
+    [
+      "train-00059-of-00101",
+      "bln",
+      "bln/3206201955"
+    ],
+    [
+      "train-00059-of-00101",
+      "europeana",
+      "europeana/00008086"
+    ],
+    [
+      "train-00059-of-00101",
+      "europeana",
+      "europeana/00008153"
+    ],
+    [
+      "train-00059-of-00101",
+      "europeana",
+      "europeana/00322470"
+    ],
+    [
+      "train-00059-of-00101",
+      "europeana",
+      "europeana/00322471"
+    ],
+    [
+      "train-00059-of-00101",
+      "europeana",
+      "europeana/00322598"
+    ],
+    [
+      "train-00059-of-00101",
+      "europeana",
+      "europeana/00322599"
+    ],
+    [
+      "train-00059-of-00101",
+      "finlam",
+      "finlam/train_197"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 2,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 3364.97,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "wiradyuri_language_records": 0,
+  "script_regex_records": 66667
+}
