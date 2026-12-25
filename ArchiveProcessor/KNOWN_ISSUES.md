@@ -638,7 +638,7 @@ checks the surrounding lines before taking a prose mention of a chapter as a new
 
 ## FIXED (W52.note-link-endnote-layouts-fix) — Two-column and per-essay Notes could yield zero links (2026-12-24)
 
-- The matcher now reads folios separated from running titles by colons, follows the Roman-to-Arabic folio transition, and keeps an ambiguous numbering restart within its own essay. On the two books that reproduced the failures, saved V2 marker detections yielded 61/62 exact links, with one wrong entry from a misread marker. Substituting the reference body markers yielded 62/62 exact. [Replay results](segbench-results/note-link-endnote-layouts-fresh.md#repair-replay-w52note-link-endnote-layouts-fix)
+- The matcher now reads folios separated from running titles by colons, follows the Roman-to-Arabic folio transition, and keeps an ambiguous numbering restart within its own essay. On the two books that reproduced the failures, saved V2 marker detections yielded 61/62 exact links, with one wrong entry from a misread marker. Substituting the reference body markers yielded 62/62 exact. [Replay results](segbench-results/note-link-endnote-layouts-fresh.md#repair-replay-w52note-link-endnote-layouts-fix) (accepted: fixed in W52.note-link-endnote-layouts-fix)
 
 ## Experimental LoRA-400 boxes miss printed note glyphs (2026-12-06)
 
