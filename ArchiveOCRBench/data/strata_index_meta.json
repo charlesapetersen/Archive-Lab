@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 389,
-    "tier1_strata": 297,
-    "clusters_total": 1383,
-    "pages_total": 10428,
+    "strata_total": 390,
+    "tier1_strata": 298,
+    "clusters_total": 1384,
+    "pages_total": 10455,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -76,6 +76,7 @@
       "Romanian|Cyrl",
       "Samoan|Latn",
       "Sanskrit|Deva",
+      "Scots|Latn",
       "Shipibo-Konibo|Latn",
       "Sikaiana / English|Latn",
       "Sranan Tongo|Latn",
@@ -102,18 +103,18 @@
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 131,
       "excluded_atlas_only": 299,
-      "unmapped_pending_audit": 185
+      "unmapped_pending_audit": 186
     },
     "by_eligibility_clusters": {
       "eligible": 887,
       "excluded": 299,
-      "pending": 197
+      "pending": 198
     },
     "by_convention_flags_status": {
-      "pending_audit": 1383
+      "pending_audit": 1384
     },
     "by_difficulty_rating": {
-      "pending": 1383
+      "pending": 1384
     }
   },
   "strata": {
@@ -1068,6 +1069,15 @@
       "source_cluster_ids": [
         "L155:madrid-biblioteca-nacional-de-esp-4018ed",
         "L155:zaragoza-fundaci-n-de-las-cortes-56f2ba"
+      ]
+    },
+    "L156": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 27,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L156:eebo-tcp-a07656-montgomerie-1597"
       ]
     },
     "L16": {
@@ -12881,6 +12891,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Old Spanish|Arab"
+      ]
+    },
+    "L156:eebo-tcp-a07656-montgomerie-1597": {
+      "source_cluster_id": "L156:eebo-tcp-a07656-montgomerie-1597",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Scots|Latn."
+      },
+      "stratum": "L156",
+      "gt_tier": "Tier 1",
+      "page_count": 27,
+      "script_family": "Latn",
+      "lang_script_family": "scots_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Scots|Latn"
       ]
     },
     "L16:padr-n-de-nobles-de-ocotelolco-bn-6ade89": {
