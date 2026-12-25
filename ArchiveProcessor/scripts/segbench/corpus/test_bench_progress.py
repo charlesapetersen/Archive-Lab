@@ -258,19 +258,41 @@ class BenchProgressUnitTests(unittest.TestCase):
             def state() -> dict:
                 return bp.build_state(plan_path, bench, leads)
 
-            lead("ur-album", status="pending")
+            lead("ur-album", status="pending", high_confidence_hold=True)
             lead("ur-second", status="dropped")
-            lead("l3-book", status="requested")
+            lead("l3-book", status="requested", high_confidence_hold=True)
             urdu = state()["tier1"]["languages"][1]
             self.assertEqual((urdu["slots"][1]["status"], urdu["complete"], urdu["covered_slots"]), ("open", False, 1))
+            # Owner rule (2026-12-24): pending/requested leads hold ONLY when high-confidence AND >=3 tries.
+            self.assertEqual(bp.pick_next(state(), "tier1")["slot_id"], "ur-2")
+            self.assertTrue(bp.audit_plan(plan_path, bench, leads)["ok"])
+
+            # Give ur-2 three tries and l3 three tries so high-confidence pending/requested holds activate.
+            data = json.loads(plan_path.read_text(encoding="utf-8"))
+            note = {"date": "2026-12-24", "reason": "searched", "reopen": "new scans"}
+            data["tier1"]["languages"][1]["slots"][1]["tries"] = [note, note, note]
+            data["tier2"]["top_40_languages"][2]["tries"] = [note, note, note]
+            plan_path.write_text(json.dumps(data), encoding="utf-8")
+
             # Both the Tier 1 slot and the third Tier 2 language are held, so the fourth is next.
             self.assertEqual(bp.pick_next(state(), "tier1")["language_id"], "l4")
             self.assertIn("temporarily filled: click-through lead ur-album is pending", bp.format_language(state(), "ur"))
             self.assertTrue(bp.audit_plan(plan_path, bench, leads)["ok"])
 
-            for held in ({"status": "requested"}, {"status": "downloaded"}, {"status": "downloaded", "triage": {"bucket": "ready"}}):
+            for held in (
+                {"status": "requested", "high_confidence_hold": True},
+                {"status": "downloaded"},
+                {"status": "downloaded", "triage": {"bucket": "ready"}},
+            ):
                 lead("ur-album", **held)
                 self.assertNotEqual(bp.pick_next(state(), "tier1").get("slot_id"), "ur-2", held)
+            # Low-confidence pending/requested leads do not hold even with >=3 tries.
+            for unheld in ({"status": "pending"}, {"status": "requested"}):
+                lead("ur-album", **unheld)
+                self.assertFalse(state()["tier1"]["languages"][1]["slots"][1].get("held"), unheld)
+            # Clear tries back to 0 so unheld slot ur-2 is selected again for over/missing checks.
+            data["tier1"]["languages"][1]["slots"][1]["tries"] = []
+            plan_path.write_text(json.dumps(data), encoding="utf-8")
             for over in ({"status": "dropped"}, {"status": "rejected"}, {"status": "frozen"},
                          {"status": "downloaded", "triage": {"bucket": "needs_pair"}}):
                 lead("ur-album", **over)
@@ -319,7 +341,7 @@ class BenchProgressUnitTests(unittest.TestCase):
         pub = bp.public_state(state)
         self.assertFalse(any(k.startswith("_") for k in pub))
         self.assertNotIn("ai_index_hints", pub)
-        self.assertEqual(len(state["tier1"]["languages"]), 39)
+        self.assertEqual(len(state["tier1"]["languages"]), 49)
         self.assertEqual(state["tier2"]["top_40_total"], 40)
         self.assertIn("ArchiveOCRBench Coverage Progress", bp.format_summary(state))
         self.assertIn("Turkish", bp.format_language(state, "tr"))
@@ -400,7 +422,8 @@ class BenchProgressUnitTests(unittest.TestCase):
             self.assertEqual(pg["marginalia_commentaries"]["pending_audit_clusters"], 1)
             self.assertEqual(pg["mixed_script"]["clusters_total"], 1)
             self.assertEqual(pg["mixed_script"]["bilingual_multi_pair_clusters"], 2)
-            self.assertEqual(pg["typed_with_handwritten_edits"]["status"], "untracked_in_sidecar")
+            self.assertEqual(pg["typed_with_handwritten_edits"]["status"], "tracked")
+            self.assertEqual(pg["typed_with_handwritten_edits"]["tagged_clusters"], 0)
 
             # CLI --next --json keeps pick_next keys and adds sibling ai_index_hints
             buf = io.StringIO()
@@ -1171,7 +1194,10 @@ class BenchProgressUnitTests(unittest.TestCase):
             plan_path, bench = self._make_fixture(root)
             leads_dir = root / "leads"
             leads_dir.mkdir()
-            (leads_dir / "ur-pending.json").write_text(json.dumps({"id": "ur-pending", "status": "pending"}), encoding="utf-8")
+            (leads_dir / "ur-pending.json").write_text(
+                json.dumps({"id": "ur-pending", "status": "pending", "high_confidence_hold": True}),
+                encoding="utf-8",
+            )
 
             note = {"date": "2026-12-24", "reason": "searched", "reopen": "new scans"}
             data = json.loads(plan_path.read_text(encoding="utf-8"))

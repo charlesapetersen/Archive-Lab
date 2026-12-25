@@ -79,6 +79,16 @@ LANGUAGES: dict[str, tuple[str, str, str]] = {
     "rw": ("kinyarwanda|kirundi", "rw kin rn run", ""), "ti": ("tigrinya", "ti tir", ""),
     "ht": ("haitian", "ht hat", ""), "gn": ("guarani|guaraní", "gn grn", ""),
     "qu": ("quechua|aymara", "qu que ay aym", ""), "sm-to-fj": ("samoan|tongan|fijian", "sm smo to ton fj fij", ""),
+    "cu": ("church slavonic|old church slavonic|glagolitic", "cu chu", ""),
+    "ca-oc": ("catalan|occitan|provençal|provencal", "ca cat oc oci pro", "ca oc"),
+    "is-non": ("icelandic|old norse|norse", "is isl ice non", "is"),
+    "ga-cy": ("irish|gaelic|welsh", "ga gle sga mga cy cym wel wlm", "ga cy"),
+    "my": ("burmese|myanmar", "my mya bur", "my"),
+    "km": ("khmer|cambodian", "km khm", "km"),
+    "jv": ("javanese", "jv jav", "jv"),
+    "chg-ug": ("chaghatay|chagatai|old uyghur|uyghur|uighur", "chg ug uig oui", ""),
+    "mr-gu": ("marathi|gujarati|modi", "mr mar gu guj", "mr gu"),
+    "te-kn": ("telugu|kannada", "te tel kn kan", "te kn"),
 }
 ISO_TO_PLAN = {code: lid for lid, (_, codes, _w) in LANGUAGES.items() for code in codes.split()}
 # Three-letter codes of other Tier 2 languages, so a covered one is recognised instead of looking new.
