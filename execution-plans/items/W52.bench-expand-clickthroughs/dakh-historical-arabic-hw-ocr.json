@@ -14,13 +14,13 @@
     "ill_page_range": null,
     "provider": "Hugging Face / Dakh"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "W52.bench-expand-acquire-2",
   "added_date": "2026-12-25",
-  "notes": "HF API lists license=apache-2.0, language=ar, size_categories=n<1K, 82 files (0500.png/txt..0539.png/txt plus .gitattributes). Description states experts meticulously transcribed 40 historical Arabic handwritten pages (5 pages from each of 8 distinct books across different geographies and centuries). Once downloaded, check README/provenance for dates, scripts, CHURRO-DS overlap, and which open Arabic Tier 1.a slots (ar-hw-early-abbasid-book, ar-hw-sudani-west-africa, ar-hw-persianate-indian-nastaliq, ar-hw-ottoman-chancery-sijill) each book can fill.\nDownloaded 2026-12-25 via hf CLI (authenticated as charlesapetersen): 40 paired .png/.txt files (0500..0539) + README.md (Apache 2.0) into ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/dakh-historical-arabic-hw-ocr/.",
+  "notes": "HF API lists license=apache-2.0, language=ar, size_categories=n<1K, 82 files (0500.png/txt..0539.png/txt plus .gitattributes). Description states experts meticulously transcribed 40 historical Arabic handwritten pages (5 pages from each of 8 distinct books across different geographies and centuries). Once downloaded, check README/provenance for dates, scripts, CHURRO-DS overlap, and which open Arabic Tier 1.a slots (ar-hw-early-abbasid-book, ar-hw-sudani-west-africa, ar-hw-persianate-indian-nastaliq, ar-hw-ottoman-chancery-sijill) each book can fill.\nDownloaded 2026-12-25 via hf CLI (authenticated as charlesapetersen): 40 paired .png/.txt files (0500..0539) + README.md (Apache 2.0) into ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/dakh-historical-arabic-hw-ocr/.\nDropped 2026-12-25 by W52.bench-expand-acquire-1: visually inspected all 8 manuscript blocks (0500-0539) and ran churro_audit_stream.py --precheck (0/210 CHURRO-DS passage hits; flagged dead-ends.jsonl). Confirmed verbatim mirror/duplicate of sherif1313/Historical-Arabic-Handwritten-OCR (Mendeley xz6f8bw3w8.1 / PMC11381460 / Islamic University of Madinah 40 pages), already screened 2026-12-24 and rejected by owner ('Not a good find (owner, 2026-12-24). Already covered: Mashriqi naskh is N153.').",
   "triage": {
-    "bucket": "ready",
+    "bucket": "dropped",
     "checked_date": "2026-12-25",
-    "summary": "Scans/plates and target-script text present: 245 files (10.4 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 40 img files, 38,205 text chars [Arabic 81% (23,300), Latin 19% (5,614)]."
+    "summary": "Duplicate mirror of rejected Islamic University of Madinah 40-page dataset (sherif1313/Historical-Arabic-Handwritten-OCR, Mendeley xz6f8bw3w8.1, PMC11381460). Already covered: Mashriqi Naskh is N153 (owner, 2026-12-24)."
   }
 }
