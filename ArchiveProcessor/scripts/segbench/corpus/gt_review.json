@@ -140,6 +140,7 @@
     "l188_waray_romualdez_1908.py": "9bc1f2454836af1e835c2e848ddfdeff9caed7ae5f1191768cf28dd6163301b1",
     "l189_brahui_bellew_1874.py": "3194783931c040a87b8c53b158495b3596e37b66c7e9213ce69dee358cbd533d",
     "l190_mutsun_arroyo_1861.py": "2892688243332fb2036596aa36486a13326e1bf28a900457cb0c6b4e258d19a1",
+    "l191_maguindanao_cartilla_1887.py": "1a1b2e055e15ebf3d0756c0ce7406d54d7ccc244f4570003c3b55be853f5d566",
     "l192_mohawk_hale_1883.py": "7bea55adfa12aea81809a7c85d4236bcb56ea66ec03c077d33f1d1b8c362163d",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
@@ -1551,6 +1552,14 @@
       "review_evidence": "11 consecutive crisp single-column pages (printed pp. 38-48; PDF pp. 48-58; 28,054 total chars, 70 lines) from Felipe Arroyo de la Cuesta, Extracto de la gramatica mutsun (Nueva-York: Cramoisy Press, 1861; Shea's Library of American Linguistics IV; IA extractodelagram00arro, PDF SHA-256 a905b9ab9f41052b6a7bc91e7965acaa9c911f4251880283001df31aa9c0a6a2) paired with Project Gutenberg #11081 (TXT SHA-256 6c1ab15d0c191a250b260eca4bd5a7eaf0c633cfeafb39ad0a9658e8e09e68c2; updated 2024-10-28). All 11 scans visually inspected; Check 1 fixes applied (§ 1-3, Cati at irugmin, cames). HF specialist search: 0 models for mutsun/ohlone/costanoan/ramaytush/rumsen OCR.",
       "sha256": "abf8b46b526cf0d70a87b87da372b6d853bb86d6b18c2d3eb302f13f549d0abd",
       "tier": 2,
+      "url_field": "reference_url"
+    },
+    "L191": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "wikisource.org",
+      "publisher": "Imprenta y Litografía de M. Perez, hijo (Binondo, Manila, 1887; Biblioteca Nacional de España scan via Wikimedia Commons) & Wikisource",
+      "review_evidence": "12 consecutive Latin-script secular vocabulary/phrase pages (Lessons 4–8, PDF pp. 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42 = printed pp. 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37; 1,482 chars, 76 lines) from Jacinto Juanmartí (attributed), Cartilla moro-castellana para los maguindanaos (Manila: Imprenta y Litografía de M. Perez, hijo, San Jacinto 30.—Binondo, 1887). First Maguindanao (ISO 639-3 mdh, Glottolog magu1243) stratum in ArchiveOCRBench. Interleaved Jawi/Arabic odd pages excluded due to incomplete level-3 harakat; Lesson 9 Bismillah (PDF p. 44+) excluded. Rendered at 150 DPI from public-domain BNE PDF (SHA-256 2db8cbbccc9ed73469256b33e24fccdc9988e70b442a1f30eacef26e1cce1880), bottom 4% cropped deterministically to remove modern BNE digital watermark. Ground truth extracted deterministically by l191_maguindanao_cartilla_1887.py from pinned Wikisource revids (stage1 == stage2, source-pairs.jsonl SHA-256 95c18999caf7c0ae028a753efe1182196f0ab2300679e4b683b4aeaf631db855) with two visually verified Check 1 typo fixes (Enum.—Seis. -> Enum—Seis. on p. 26; Su uaga.—El hombro. -> Su uaga,—El hombro. on p. 38). Visually inspected all 12/12 rendered pages. Preserves 1887 Spanish-Philippine g̃ (U+0067 U+0303), ñ, historical accents, and original misprint nang̃a (p. 38). Zero CHURRO-DS cbeaba69 overlap (45.86 MB peak RSS).",
+      "sha256": "fcb63bb26643e66710592d45ea541599278fb629f3ad07c9a8a8a27b66abd4bd",
       "url_field": "reference_url"
     },
     "L192": {

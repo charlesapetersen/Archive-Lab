@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 481,
+    "strata_total": 482,
     "tier1_strata": 341,
-    "clusters_total": 1581,
-    "pages_total": 11828,
+    "clusters_total": 1582,
+    "pages_total": 11840,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -80,6 +80,7 @@
       "Leuaniua (Ontong Java) / English|Latn",
       "Lycian|Lyci",
       "Madurese|Latn",
+      "Maguindanao|Latn",
       "Maithili|Deva",
       "Makhuwa|Latn",
       "Malay|Arab",
@@ -162,19 +163,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 405,
+      "excluded_atlas_only": 406,
       "unmapped_pending_audit": 213
     },
     "by_eligibility_clusters": {
       "eligible": 946,
-      "excluded": 405,
+      "excluded": 406,
       "pending": 230
     },
     "by_convention_flags_status": {
-      "pending_audit": 1581
+      "pending_audit": 1582
     },
     "by_difficulty_rating": {
-      "pending": 1581
+      "pending": 1582
     }
   },
   "strata": {
@@ -1465,6 +1466,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L190:ia-extractodelagram00arro-pg11081"
+      ]
+    },
+    "L191": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L191:wikisource-mdh-cartilla-1887"
       ]
     },
     "L192": {
@@ -15144,6 +15154,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Mutsun|Latn"
+      ]
+    },
+    "L191:wikisource-mdh-cartilla-1887": {
+      "source_cluster_id": "L191:wikisource-mdh-cartilla-1887",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L191",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "maguindanao_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Maguindanao|Latn"
       ]
     },
     "L192:ia-iroquoisbookofri00hale-pg8567": {
