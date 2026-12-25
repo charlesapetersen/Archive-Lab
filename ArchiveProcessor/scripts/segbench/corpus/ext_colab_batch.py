@@ -977,7 +977,13 @@ def plan_consolidations(
         cands_sha = hashlib.sha256(cands_canon).hexdigest()
         # Local results are already rejected above, so a stale --upload-results flag is a no-op
         # and should neither block consolidation nor be carried into the fresh consolidated pack.
-        extra_flags = tuple(flag for flag in parsed['extra_flags'] if flag != ('--upload-results', None))
+        # Likewise, consolidated jobs under the Colab lane always run with --no-release (without
+        # calling plan-edit.sh release, which caused false rc=1 on fb46a4), so normalize it out
+        # of the grouping key and append it unconditionally in consolidate().
+        extra_flags = tuple(
+            flag for flag in parsed['extra_flags']
+            if flag not in {('--upload-results', None), ('--no-release', None)}
+        )
         key = (
             int(job.get('priority', 2)),
             int(job.get('rank', 500)),
@@ -1185,7 +1191,7 @@ def consolidate(args: argparse.Namespace) -> int:
                 run_argv.append(fk)
                 if fv is not None:
                     run_argv.append(fv)
-            run_argv.extend(['--max-wall-s', str(pl['runner_max_wall_s'])])
+            run_argv.extend(['--no-release', '--max-wall-s', str(pl['runner_max_wall_s'])])
 
             base_opts = [
                 '--project', pl['project'],

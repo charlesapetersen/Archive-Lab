@@ -389,7 +389,7 @@ class ExtColabBatchPlanTests(unittest.TestCase):
                     'cwd': '/tmp', 'priority': 3, 'rank': 200, 'submitted': float(i), 'max_wall_s': 21600,
                     'fallback_gpu': 'T4:high-mem',
                     'argv': ['python3', 'ArchiveProcessor/scripts/segbench/colab/colab_cli_run.py',
-                             'run', f'p{i}', '--gpu', 'L4', '--no-release', '--tag', ecb.CONSOLIDATE_ITEM],
+                             'run', f'p{i}', '--gpu', 'L4'] + (['--no-release'] if i == 2 else []) + ['--tag', ecb.CONSOLIDATE_ITEM],
                 }
                 for i in (1, 2)
             ]
@@ -432,6 +432,7 @@ class ExtColabBatchPlanTests(unittest.TestCase):
             self.assertEqual(replace_cmds[0][1:4], ['replace', '--replaces', 'j1,j2'])
             self.assertIn('--fallback-gpu', replace_cmds[0])
             self.assertIn('--dest', replace_cmds[0])
+            self.assertEqual(replace_cmds[0].count('--no-release'), 1)
             self.assertEqual(parsed_a['applied'][0]['cancelled_ids'], ['j1', 'j2'])
 
             # Case 1b: if atomic `replace` fails/is refused, consolidation skips cleanly without racy submit+cancel
