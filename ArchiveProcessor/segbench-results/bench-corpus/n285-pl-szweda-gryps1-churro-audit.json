@@ -1,0 +1,161 @@
+{
+  "stratum": "N285",
+  "draw_sha256": "",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 484,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 30,
+  "text_identifier_samples": [
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/achenwall_staatswissenschaft_1749_page_315"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/micraelius_pommernland07_1639_page_2"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz244_1849_page_2"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz291ii_1849_page_1"
+    ],
+    [
+      "train-00022-of-00101",
+      "dta",
+      "dta/zesen_helikon02_1641_page_9"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0119"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0155"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0165"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0185"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0195"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0201"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0253"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0277"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0354"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0353"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0384"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0379"
+    ],
+    [
+      "train-00024-of-00101",
+      "newseye-aus",
+      "newseye-aus/ONB_ibn_19110701_008"
+    ],
+    [
+      "train-00024-of-00101",
+      "newseye-aus",
+      "newseye-aus/ONB_krz_19110701_002"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_440"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 78,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 9,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 30420,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "dev-00000-of-00003.parquet",
+      221,
+      "p14",
+      "borderline",
+      6,
+      84,
+      0.5858
+    ]
+  ],
+  "peak_rss_mb": 90.34,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "polish_language_records": 2781
+}

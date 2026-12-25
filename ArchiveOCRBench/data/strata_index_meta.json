@@ -18,13 +18,14 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 428,
-    "tier1_strata": 324,
-    "clusters_total": 1475,
-    "pages_total": 11158,
+    "strata_total": 431,
+    "tier1_strata": 325,
+    "clusters_total": 1478,
+    "pages_total": 11195,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
+      "Allentiac and Spanish|Latn",
       "Asháninka|Latn",
       "Bactrian|Grek",
       "Bikol|Latn",
@@ -105,6 +106,7 @@
       "Sundanese|Sund",
       "Tahitian|Latn",
       "Tamil|Taml",
+      "Tapijulapa Zoque and Spanish|Latn",
       "Tikopia / English|Latn",
       "Tlingit|Latn",
       "Tongan / English|Latn",
@@ -124,22 +126,22 @@
       "1_historical_print_complex_layout": 164,
       "2_degraded_microfilm": 14,
       "3_tables_ledgers": 3,
-      "4_historical_handwriting_cursive": 197,
+      "4_historical_handwriting_cursive": 198,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 345,
+      "excluded_atlas_only": 347,
       "unmapped_pending_audit": 202
     },
     "by_eligibility_clusters": {
-      "eligible": 911,
-      "excluded": 345,
+      "eligible": 912,
+      "excluded": 347,
       "pending": 219
     },
     "by_convention_flags_status": {
-      "pending_audit": 1475
+      "pending_audit": 1478
     },
     "by_difficulty_rating": {
-      "pending": 1475
+      "pending": 1478
     }
   },
   "strata": {
@@ -1250,6 +1252,24 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L171:ilocano-wikisource-gaerlan-1909"
+      ]
+    },
+    "L172": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 11,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L172:es-wikisource-zoque-berendt-1862"
+      ]
+    },
+    "L173": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L173:es-wikisource-allentiac-valdivia-1607"
       ]
     },
     "L19": {
@@ -4135,6 +4155,15 @@
         "N284:syc-serto-vat147-1234"
       ]
     },
+    "N285": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N285:pl-szweda-gryps1-1942"
+      ]
+    },
     "N29": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -5040,24 +5069,6 @@
         "N99:staatliche-museen-zu-berlin-berlp-ecc289",
         "N99:staatliche-museen-zu-berlin-berlp-eda1b9",
         "N99:staatliche-museen-zu-berlin-berlp-fa97c5"
-      ]
-    },
-    "L172": {
-      "gt_tier": "Tier 2",
-      "gt_origin": "external-human-unreviewed",
-      "pages": 11,
-      "cluster_count": 1,
-      "source_cluster_ids": [
-        "L172:es-wikisource-zoque-berendt-1862"
-      ]
-    },
-    "L173": {
-      "gt_tier": "Tier 2",
-      "gt_origin": "external-human-unreviewed",
-      "pages": 13,
-      "cluster_count": 1,
-      "source_cluster_ids": [
-        "L173:es-wikisource-allentiac-valdivia-1607"
       ]
     }
   },
@@ -13960,6 +13971,70 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Ilocano|Latn"
+      ]
+    },
+    "L172:es-wikisource-zoque-berendt-1862": {
+      "source_cluster_id": "L172:es-wikisource-zoque-berendt-1862",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L172",
+      "gt_tier": "Tier 2",
+      "page_count": 11,
+      "script_family": "Latn",
+      "lang_script_family": "tapijulapa-zoque-2b5e2f_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tapijulapa Zoque and Spanish|Latn"
+      ]
+    },
+    "L173:es-wikisource-allentiac-valdivia-1607": {
+      "source_cluster_id": "L173:es-wikisource-allentiac-valdivia-1607",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L173",
+      "gt_tier": "Tier 2",
+      "page_count": 13,
+      "script_family": "Latn",
+      "lang_script_family": "allentiac-and-spanish_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Allentiac and Spanish|Latn"
       ]
     },
     "L19:livingstone-bambarre-diary": {
@@ -40098,6 +40173,37 @@
       ],
       "fineweb2_below_100m": true
     },
+    "N285:pl-szweda-gryps1-1942": {
+      "source_cluster_id": "N285:pl-szweda-gryps1-1942",
+      "category": "4_historical_handwriting_cursive",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Post-1500 historical handwriting/cursive (1942 Polish handwritten clandestine camp letter (graphite pencil))."
+      },
+      "stratum": "N285",
+      "gt_tier": "Tier 1",
+      "page_count": 13,
+      "script_family": "Latn",
+      "lang_script_family": "pol_Latn",
+      "fineweb2_pairs": [
+        "pol_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
     "N29:malayalam-wikisource": {
       "source_cluster_id": "N29:malayalam-wikisource",
       "category": "1_historical_print_complex_layout",
@@ -51110,70 +51216,6 @@
         "grc_Grek"
       ],
       "fineweb2_below_100m": true
-    },
-    "L172:es-wikisource-zoque-berendt-1862": {
-      "source_cluster_id": "L172:es-wikisource-zoque-berendt-1862",
-      "category": "excluded_atlas_only",
-      "acquisition_medium": "unknown",
-      "degradation_rating": "pending",
-      "difficulty_rating": "pending",
-      "convention_flags": {
-        "include_running_heads": null,
-        "include_folios": null,
-        "include_marginalia": null,
-        "include_footnotes": null,
-        "join_line_wrap_hyphens": null,
-        "expand_abbreviations": null,
-        "include_deletions": null
-      },
-      "convention_flags_status": "pending_audit",
-      "exposure_status": "none_known",
-      "eligibility": {
-        "status": "excluded",
-        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
-      },
-      "stratum": "L172",
-      "gt_tier": "Tier 2",
-      "page_count": 11,
-      "script_family": "Latn",
-      "lang_script_family": "tapijulapa-zoque_Latn",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Tapijulapa Zoque and Spanish|Latn"
-      ]
-    },
-    "L173:es-wikisource-allentiac-valdivia-1607": {
-      "source_cluster_id": "L173:es-wikisource-allentiac-valdivia-1607",
-      "category": "excluded_atlas_only",
-      "acquisition_medium": "unknown",
-      "degradation_rating": "pending",
-      "difficulty_rating": "pending",
-      "convention_flags": {
-        "include_running_heads": null,
-        "include_folios": null,
-        "include_marginalia": null,
-        "include_footnotes": null,
-        "join_line_wrap_hyphens": null,
-        "expand_abbreviations": null,
-        "include_deletions": null
-      },
-      "convention_flags_status": "pending_audit",
-      "exposure_status": "none_known",
-      "eligibility": {
-        "status": "excluded",
-        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
-      },
-      "stratum": "L173",
-      "gt_tier": "Tier 2",
-      "page_count": 13,
-      "script_family": "Latn",
-      "lang_script_family": "allentiac_Latn",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Allentiac and Spanish|Latn"
-      ]
     }
   }
 }

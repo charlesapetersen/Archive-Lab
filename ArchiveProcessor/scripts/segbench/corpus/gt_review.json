@@ -435,7 +435,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n285_pl_szweda_gryps1.py": "14ffbfe226454e077782ee47a1b3ba561d7b5a9ca43a77d8b935cb846cc3a5d6"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -4122,6 +4123,15 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N285": {
+      "gt_origin": "external-human-verified",
+      "host": "tei.nplp.pl",
+      "publisher": "IBL PAN TEI Panorama (Patriotyzm i pamięć w wybranych egodokumentach, 2023; CC BY 4.0 texts; Archiwum Państwowego Muzeum Auschwitz-Birkenau scans)",
+      "publisher_work": "https://tei.nplp.pl/documents/1751",
+      "review_evidence": "Tier 1: scholarly human TEI-XML transcription of Fr. Konrad Szweda's Gryps nr 1 (March 1942, KL Auschwitz, v1813 SHA-256 7b02142328d868b833cd68e0300e083104b559c82975d1518c75b320c481d5603) aligned 1-to-1 with 13 archival JPEG scans in v1814 (SHA-256 1569d94622bdc75e0895621ef4cd51a98d9e7830e88db7adb0e4ae7272f252aa; div 6 empty, skipped). Extracted deterministically by n285_pl_szweda_gryps1.py stripping modern editorial <note>, <desc>, HTML comments, and <mod rendition='adding'> expansions so GT matches the handwritten ink. Visually verified on p01, p07, and p14: authentic faint 1942 graphite cursive on lined paper matching XML line-for-line; minor source typos noted (p07 '0 Boże' for 'O Boże', p14 'Krawczykom' for 'Krafczykom' and omitted 'vos' before 'omnipotens Deus').",
+      "sha256": "33e5eb47ab09918178bf53e1f58e178b1de277c3c9a7957965113bc0bb039740",
       "url_field": "reference_url"
     }
   }
