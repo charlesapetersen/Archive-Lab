@@ -15,6 +15,7 @@ import os
 import re
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import tarfile
@@ -270,6 +271,23 @@ SMOKE_MAX_TOKENS = 2048
 LOAD_DEADLINE_S = 1500.0
 
 
+def _pick_free_port() -> int:
+    """Bind an ephemeral localhost port so co-located Sherlock jobs never collide on port 18000."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
+
+def _server_has_model(server: str, repo_id: str) -> bool:
+    import urllib.request
+
+    with urllib.request.urlopen(server + "/v1/models", timeout=2) as resp:
+        if resp.status != 200:
+            return False
+        payload = json.loads(resp.read())
+    return any(m.get("id") == repo_id for m in payload.get("data", []))
+
+
 def chat_request(cand: dict[str, Any], page: dict[str, Any], image: bytes) -> dict[str, Any]:
     url = f"data:{page['image_media_type']};base64," + base64.b64encode(image).decode()
     body: dict[str, Any] = {
@@ -286,7 +304,7 @@ def chat_request(cand: dict[str, Any], page: dict[str, Any], image: bytes) -> di
     return body
 
 
-def read_pages(cand: dict[str, Any], pages: list[dict[str, Any]], pack: Path) -> list[dict[str, Any]]:
+def read_pages(cand: dict[str, Any], pages: list[dict[str, Any]], pack: Path, server: str = SERVER) -> list[dict[str, Any]]:
     """Send each page to the running server. A page that raises is recorded and the rest are still sent."""
     import urllib.request
 
@@ -300,7 +318,7 @@ def read_pages(cand: dict[str, Any], pages: list[dict[str, Any]], pack: Path) ->
         }
         try:
             data = json.dumps(chat_request(cand, page, (pack / page["image"]).read_bytes())).encode()
-            req = urllib.request.Request(SERVER + "/v1/chat/completions", data=data,
+            req = urllib.request.Request(server + "/v1/chat/completions", data=data,
                                          headers={"Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=600) as resp:
                 reply = json.loads(resp.read())
@@ -342,13 +360,15 @@ def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], out_file: 
     log_file: the error tail alone lost the cause of gemma-4-31b-it's failure (job 56814560), and an undrained
     pipe would stall a server that logs more than the pipe holds."""
     t0 = time.monotonic()
+    port = _pick_free_port()
+    server = f"http://127.0.0.1:{port}"
     cmd = [
         sys.executable, "-m", "vllm.entrypoints.openai.api_server",
         "--model", cand["repo_id"],
         "--tensor-parallel-size", str(cand["tp"]),
         "--max-model-len", str(cand["max_model_len"]),
         "--gpu-memory-utilization", str(cand["gpu_memory_utilization"]),
-        "--port", "18000",
+        "--port", str(port),
         *cand.get("extra_args", []),
     ]
     rec: dict[str, Any] = {
@@ -356,6 +376,7 @@ def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], out_file: 
         "repo_id": cand["repo_id"],
         "group": cand["group"],
         "tp": cand["tp"],
+        "port": port,
         "command": cmd,
         "page_count": len(pages),
     }
@@ -368,23 +389,22 @@ def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], out_file: 
             proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         rec["server_log"] = str(log_file)
         try:
-            import urllib.request
             deadline = time.monotonic() + LOAD_DEADLINE_S
             ready = False
             while time.monotonic() < deadline:
                 if proc.poll() is not None:
                     break
                 try:
-                    with urllib.request.urlopen(SERVER + "/health", timeout=2) as resp:
-                        if resp.status == 200:
-                            ready = True
-                            break
+                    if _server_has_model(server, cand["repo_id"]):
+                        ready = True
+                        break
                 except Exception:
-                    time.sleep(5)
+                    pass
+                time.sleep(5)
             rec["load_seconds"] = round(time.monotonic() - t0, 1)
             rec["status"] = "server_ready" if ready else "server_failed"
             if ready:
-                rec["pages"] = read_pages(cand, pages, pack)
+                rec["pages"] = read_pages(cand, pages, pack, server=server)
                 rec["pages_answered"] = sum(p["answered"] for p in rec["pages"])
                 rec["pages_capped"] = sum(p.get("capped", False) for p in rec["pages"])
             else:

@@ -16,6 +16,7 @@ import os
 import random
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -371,8 +372,25 @@ def _is_done(path: Path) -> bool:
         return False
 
 
+def _pick_free_port() -> int:
+    """Bind an ephemeral localhost port so co-located Sherlock jobs never collide on port 18000."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
+
+def _server_has_model(server: str, repo_id: str) -> bool:
+    import urllib.request
+
+    with urllib.request.urlopen(server + "/v1/models", timeout=2) as resp:
+        if resp.status != 200:
+            return False
+        payload = json.loads(resp.read())
+    return any(m.get("id") == repo_id for m in payload.get("data", []))
+
+
 def _read_one_page(cand: dict[str, Any], page: dict[str, Any], prompt_text: str,
-                   pack: Path, out_path: Path) -> dict[str, Any]:
+                   pack: Path, out_path: Path, server: str = SERVER) -> dict[str, Any]:
     import urllib.request
 
     t0 = time.monotonic()
@@ -390,7 +408,7 @@ def _read_one_page(cand: dict[str, Any], page: dict[str, Any], prompt_text: str,
     }
     try:
         data = json.dumps(chat_request(cand, page, prompt_text, (pack / page["image"]).read_bytes())).encode()
-        req = urllib.request.Request(SERVER + "/v1/chat/completions", data=data,
+        req = urllib.request.Request(server + "/v1/chat/completions", data=data,
                                      headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=600) as resp:
             reply = json.loads(resp.read())
@@ -422,6 +440,8 @@ def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], prompts: d
         return summary
 
     t0 = time.monotonic()
+    port = _pick_free_port()
+    server = f"http://127.0.0.1:{port}"
     cmd = [
         sys.executable, "-m", "vllm.entrypoints.openai.api_server",
         "--model", cand["repo_id"],
@@ -429,12 +449,12 @@ def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], prompts: d
         "--max-model-len", str(cand["max_model_len"]),
         "--max-num-seqs", str(cand.get("max_num_seqs", 32)),
         "--gpu-memory-utilization", str(cand["gpu_memory_utilization"]),
-        "--port", "18000",
+        "--port", str(port),
         *cand.get("extra_args", []),
     ]
     rec: dict[str, Any] = {
         "model_id": cand["model_id"], "repo_id": cand["repo_id"], "group": cand["group"],
-        "tp": cand["tp"], "command": cmd, "pages": len(pages), "skipped": skipped,
+        "tp": cand["tp"], "port": port, "command": cmd, "pages": len(pages), "skipped": skipped,
     }
     try:
         import vllm  # noqa: F401
@@ -444,19 +464,18 @@ def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], prompts: d
             proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         rec["server_log"] = str(log_file)
         try:
-            import urllib.request
             deadline = time.monotonic() + LOAD_DEADLINE_S
             ready = False
             while time.monotonic() < deadline:
                 if proc.poll() is not None:
                     break
                 try:
-                    with urllib.request.urlopen(SERVER + "/health", timeout=2) as resp:
-                        if resp.status == 200:
-                            ready = True
-                            break
+                    if _server_has_model(server, cand["repo_id"]):
+                        ready = True
+                        break
                 except Exception:
-                    time.sleep(5)
+                    pass
+                time.sleep(5)
             rec["load_seconds"] = round(time.monotonic() - t0, 1)
             if not ready:
                 rec["status"] = "server_failed"
@@ -469,6 +488,7 @@ def _run_one_model(cand: dict[str, Any], pages: list[dict[str, Any]], prompts: d
                         pool.submit(
                             _read_one_page, cand, p, prompts[p["prompt_sha256"]], pack,
                             model_dir / f"{cache_key(p['image_sha256'], p['prompt_sha256'])}.json",
+                            server,
                         )
                         for p in todo
                     ]

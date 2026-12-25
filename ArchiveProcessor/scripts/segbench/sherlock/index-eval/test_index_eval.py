@@ -95,6 +95,34 @@ class TestIndexEval(unittest.TestCase):
             self.assertEqual(summary["skipped"], 1)
             self.assertEqual(summary["ran"], 0)
 
+    def test_pick_free_port_and_server_has_model(self) -> None:
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        import threading
+
+        port = E._pick_free_port()
+        self.assertGreater(port, 0)
+
+        class _H(BaseHTTPRequestHandler):
+            def do_GET(self):
+                body = json.dumps({"data": [{"id": "Qwen/Qwen3-VL-8B-Instruct"}]}).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(body)
+            def log_message(self, *args):
+                pass
+
+        srv = HTTPServer(("127.0.0.1", 0), _H)
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            url = f"http://127.0.0.1:{srv.server_port}"
+            self.assertTrue(E._server_has_model(url, "Qwen/Qwen3-VL-8B-Instruct"))
+            self.assertFalse(E._server_has_model(url, "google/gemma-4-31b-it"))
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

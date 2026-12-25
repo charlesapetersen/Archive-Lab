@@ -120,7 +120,7 @@ class TestIndexShakeout(unittest.TestCase):
 
         def urlopen(req, timeout):
             if isinstance(req, str):
-                return Reply()
+                return Reply(json.dumps({"data": [{"id": c["repo_id"]} for c in S.CANDIDATES]}).encode())
             sent.append(json.loads(req.data))
             if len(sent) == 2:
                 raise OSError("boom")
@@ -163,7 +163,7 @@ class TestIndexShakeout(unittest.TestCase):
 
         def urlopen(req, timeout):
             if isinstance(req, str):
-                return Reply()
+                return Reply(json.dumps({"data": [{"id": c["repo_id"]} for c in S.CANDIDATES]}).encode())
             return Reply(json.dumps({
                 "choices": [{"message": {"content": "text"}, "finish_reason": "stop"}]}).encode())
 
