@@ -247725,6 +247725,11 @@
           "date": "2026-12-25",
           "reason": "Try 2/3 (2026-12-25): fetched & inspected Try 1's IA leads plus OpenITI MAKHZAN and Zenodo/HF sweeps. (1) Gonzalez Palencia (1926-1930) Los mozarabes de Toledo vols 1-4 (IA los-mozarabes-de-toledo-en-los-siglos-xii-y-xiii-vol-4; 332+348+604+517 pp.): 0 facsimile plates of Arabic docs (low-text pages in vols 3-4 are blank section dividers; Spanish summaries/translations + study/indices only). (2) Ribera & Asin Palacios (1912) Manuscritos arabes y aljamiados (IA manuscritosarabe00ribeuoft, 376 pp.): 18 plates at end, only 10 (Lam. 1-10) are 11c-15c Arabic (1043-1486 CE incl. 1429 Nasrid Berja letter, 1440 Guadalajara testamento); the rest are post-1500/Aljamiado/Morisco amulets/Hebrew-script; crucially catalogue has no diplomatic full-page transcriptions of those plates. (3) Alarcon y Santon (1940) Archivo de la Corona de Aragon Arabic diplomatic docs: no open PDF/IA scan found. (4) OpenITI MAKHZAN (Zenodo 19861912, 1,497 rows): all 45 maghribi rows are al-Jazuli Dala'il al-khayrat (devotional/canonical, North African, post-15c; excluded); 0 Andalusi/Nasrid archival MSS. (5) Zenodo & HF sweeps found 0 open >=10p Andalusi/Nasrid Arabic HTR datasets.",
           "reopen": "Fetch & inspect Mariano Gaspar Remiro (1911) Documentos arabes de la corte nazari de Granada (RABM 3a epoca XXI pp. 330-339, 531-535 & XXIII pp. 137-148, 411-423; digitized on bibliotecadigitaldeandalucia.es) and (1916) Correspondencia diplomatica entre Granada y Fez (BDA id=10737982) for >=10 paired Nasrid facsimile plates + Arabic transcriptions, or check Seco de Lucena (1961) via Stanford/ILL."
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Try 3/3 (2026-12-25): verified prior Gaspar Remiro 1907 hand-off (1242a47a3, no IA mirror; 1911 has 6 plates, Seco de Lucena 1961 has 8 plates & in copyright). Probed CALD (cald.irht.cnrs.fr, IRHT Sentinel Guard outage) and PARES Cartas Arabes (ACA, HTTP 403; Alarcon y Santon 1940 has no open PDF). Checked Hoenerbach (1965, in copyright, no open PDF), Gunzburg (1896 Ibn Quzman, no IA PDF), Moritz (1905, pre-11c & Qur'an plates), and Zenodo/HF/GitHub/CSIC sweeps (only RASAM 1/2 17c-19c, TariMa 18c-19c, AraMS-28k, IRHAS Aljamiado). Kept open (not retired) pending click-through ar-gaspar-remiro-escrituras-granada-1907 and live_tries.",
+          "reopen": "Human click-through download of ar-gaspar-remiro-escrituras-granada-1907 (HathiTrust harvard.32044019842427), CALD returning online, or live-session search via Stanford/EZproxy (e.g. Hoenerbach 1965, Alarcon y Santon 1940, or Pre-Modern Arabic Documents Brill F-eaef95f8)."
          }
         ],
         "slot_id": "ar-hw-andalusi-iberian",
@@ -247739,13 +247744,13 @@
         "strata": [],
         "lead": "CSIC (Documentos ar\u00e1bigo-granadinos / Al-Maktaba) / BNE / Archivo Hist\u00f3rico Nacional / Zenodo / HTR-United",
         "notes": "Distinct medieval Western Islamic Iberian/Andalus\u012b tradition (separate from 18c\u201319c Maghrebi scholarly treatises N40/N53, Mashriqi naskh N153, and Mamluk chancery N234). Substituted 1-for-1 for retired ar-hw-sudani-west-africa (try 3/3).",
-        "attempts": 2,
+        "attempts": 3,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "low",
-        "fill_likelihood_label": "Low (~10\u201320%)",
-        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
+        "fill_likelihood": "very_low",
+        "fill_likelihood_label": "Very low (<10%)",
+        "fill_likelihood_note": "Exhausted 3/3 search attempts without a qualifying source."
        },
        {
         "tries": [
@@ -247831,6 +247836,9 @@
         "fill_likelihood_note": null
        },
        {
+        "held": {
+         "ar-omar-al-saleh-memoir-1951-1965": "pending"
+        },
         "tries": [
          {
           "date": "2026-12-25",
@@ -247841,6 +247849,11 @@
           "date": "2026-12-25",
           "reason": "W52.bench-expand-acquire-5 2026-12-25 try 2/3: checked both unopened try-1 leads and broadened sweep. (1) Sami 'Amr diary (Yawmiyyat Sha'b Filastini, 2017 Arabic ed. with facsimile presentation) is in-copyright with no open online edition. (2) LoC Eltaher Collection (1912-1974 correspondence) provides scans only, no Arabic text transcripts. (3) Katrina Sa'ade Letters Collection (Planet Bethlehem / Sussex Figshare, 100+ CC BY 4.0 1930-1939 Palestinian handwritten Arabic letters, e.g. 7262984, 7262996): downloaded and verified sample PDFs (aa.pdf scan + ab.pdf English translation); checked dataset items with !=2 files (7263299 single PDF, 7263131 3rd PDF), no Arabic-script transcriptions. (4) Palestinian Museum Digital Archive (palarchive.org) Khalil al-Sakakini diaries offer scans + archival summaries only. (5) Wasif Jawhariyyeh & Ihsan al-Turjman memoirs on IA/Scribd are printed/copyrighted editions. (6) Zenodo/HF/GitHub/Nakala/IA sweeps: Muharaf/Fihris already in N1 (distinct_from); AraMS-28k is 13 classical MSS + 1 lithograph; HAAM is classical COCO segmentation; TranscriboQuest Arabic (13757996) is 16c with 0 files; AHLA (10845222) is modern bank cheque words; Historical-Arabic-Handwritten-OCR / Mendeley xz6f8bw3w8.1 is classical Madinah library MSS; TariMa is 17c-19c; Nakala Roux-Alkunki/Seurat/Golvin are fragments/1983/French. Still no open >=10p 1900-1975 page+Arabic-GT source outside the gated Omar Al-Saleh lead (ar-omar-al-saleh-memoir-1951-1965).",
           "reopen": "Hugging Face access approved for ar-omar-al-saleh-memoir-1951-1965 (U4RASD/omar-al-saleh-manuscripts-full), or a newly published open 1900-1975 Arabic letter/diary/notebook dataset with page scans and human Arabic-script transcriptions (unopened: Khazaaen.org individual transcribed items; Nakala Fonds Roux-Alkunki MS 119/195a plate count; verifying 7263131's 3rd PDF pb_ks_ksl_019340220-0055ac.pdf)."
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "W52.bench-expand-acquire-3 2026-12-25 try 3/3: checked unopened try-2 leads and broadened sweeps. (1) Sussex Figshare 7263131 3rd PDF (pb_ks_ksl_019340220-0055ac.pdf, 92,621 bytes) downloaded & verified via pdfinfo/pdftotext: 1p Word doc containing English translation only (Jiryes to Suleiman, 1934), no Arabic transcription. (2) Nakala Fonds Roux-Alkunki: MS 119 (10.34847/nkl.23cbl3t3) catalogue confirms incomplete fragments only; MS 195a (10.34847/nkl.b84da673, Lettres cherifiennes) API returned HTTP 503 during live check (plate count unverified). (3) Khazaaen.org returns HTTP 403 to direct programmatic fetch; public search shows community ephemera/diaries/letters with no known bulk open page+Arabic-GT dataset. (4) HF/Zenodo/GitHub/IA/web sweeps: amjad-awad/Arabic-Handwritten-Text-Recognition-Dataset (457p, ungated) README confirms re-upload of Muharaf (already N1); MBZUAI/DuwatBench is calligraphic/stylized scripts (55% Thuluth); Zenodo 21800019 (SAQR) is modern synthetic-to-real line crops; Zenodo 6855441 (HHD_v0_2) is isolated Hebrew chars; Zenodo 17643901 (Hammer-Purgstall) is 1790s-1850s mainly German; IA 1900-1975 Arabic handwritten queries return 0 personal-letter/diary/notebook hits (only Ibn Sina editions / English diaries); Fihris.org/Nassour is the Muharaf/ScribeArabic ecosystem; U4RASD/omar-al-saleh-manuscripts-full remains gated=manual (segments is gated=auto, line crops). Reached max_tries=3 with no open >=10p 1900-1975 page+Arabic-GT source.",
+          "reopen": "HF manual access approved for ar-omar-al-saleh-memoir-1951-1965 (U4RASD/omar-al-saleh-manuscripts-full), or a newly published open 1900-1975 Arabic letter/diary/notebook dataset pairing page scans with human Arabic-script transcriptions (unverified: Nakala MS 195a 10.34847/nkl.b84da673 once API recovers from HTTP 503; Khazaaen.org individual items via browser)."
          }
         ],
         "slot_id": "ar-hw-20c-personal-letters-notebooks",
@@ -247855,13 +247868,13 @@
         "strata": [],
         "lead": "QDL correspondence / Khazaaen / Zenodo / Internet Archive / HF Arabic HTR sets",
         "notes": "Autonomous substitute for ar-hw-ottoman-chancery-sijill (2026-12-25). Distinct from existing strata: N1 (19c-20c Levantine everyday cursive Muharaf), N252 (1800 Gotha merchant correspondence), N195 (Ottoman Egypt Genizah documentary)",
-        "attempts": 2,
+        "attempts": 3,
         "max_attempts": 3,
-        "is_held": false,
+        "is_held": true,
         "has_known_source": false,
-        "fill_likelihood": "low",
-        "fill_likelihood_label": "Low (~10\u201320%)",
-        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
+        "fill_likelihood": "moderate",
+        "fill_likelihood_label": "Moderate (~50%)",
+        "fill_likelihood_note": "Candidate lead held for manual follow-up."
        },
        {
         "slot_id": "ar-type-maghreb-letterpress-19c",
@@ -250078,6 +250091,9 @@
         "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        },
        {
+        "held": {
+         "tr-afetinan-medeni-bilgiler-1969": "downloaded"
+        },
         "tries": [
          {
           "date": "2026-12-24",
@@ -250113,11 +250129,11 @@
         "notes": "Post-1928 Latin-script Turkish cursive.",
         "attempts": 2,
         "max_attempts": 3,
-        "is_held": false,
+        "is_held": true,
         "has_known_source": false,
-        "fill_likelihood": "low",
-        "fill_likelihood_label": "Low (~10\u201320%)",
-        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
+        "fill_likelihood": "moderate",
+        "fill_likelihood_label": "Moderate (~50%)",
+        "fill_likelihood_note": "Candidate lead held for manual follow-up."
        }
       ],
       "strata_count": 4,
