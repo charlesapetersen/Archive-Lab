@@ -2239,6 +2239,118 @@
         79
       ],
       "reader": "Qwen3.6-27B FP8"
+    },
+    {
+      "route": "glm-ocr",
+      "group": "L13",
+      "arm": "pp-doclayoutv3",
+      "metric": "Unicode word F1",
+      "n": 35,
+      "whole": 0.9343879542644173,
+      "regions": 0.9502701481987968,
+      "delta": {
+        "n": 35,
+        "delta": 0.015882193934379594,
+        "p": 0.7576242375762424,
+        "lo": -0.029419400004927716,
+        "hi": 0.08063674098479716
+      },
+      "strict": {
+        "n": 35,
+        "delta": 0.02314586259606073,
+        "p": 0.5258474152584741,
+        "lo": -0.02688990567344609,
+        "hi": 0.08885666277132585
+      },
+      "answered": [
+        34,
+        35
+      ],
+      "reader": "GLM-OCR"
+    },
+    {
+      "route": "lightonocr3-4b",
+      "group": "L13",
+      "arm": "pp-doclayoutv3",
+      "metric": "Unicode word F1",
+      "n": 35,
+      "whole": 0.8769802020873544,
+      "regions": 0.9363954854620709,
+      "delta": {
+        "n": 35,
+        "delta": 0.059415283374716514,
+        "p": 0.12738726127387262,
+        "lo": -0.006026806660363006,
+        "hi": 0.14438093834496274
+      },
+      "strict": {
+        "n": 35,
+        "delta": 0.04139442985396117,
+        "p": 0.0704929507049295,
+        "lo": 0.0076124051263334195,
+        "hi": 0.08400601346181864
+      },
+      "answered": [
+        35,
+        35
+      ],
+      "reader": "LightOnOCR-3 4B"
+    },
+    {
+      "route": "glm-ocr",
+      "group": "E27",
+      "arm": "pp-doclayoutv3",
+      "metric": "Unicode word F1",
+      "n": 20,
+      "whole": 0.9812022975622445,
+      "regions": 0.9841383650223067,
+      "delta": {
+        "n": 20,
+        "delta": 0.002936067460062164,
+        "p": 0.38616138386161386,
+        "lo": -0.002551416876335355,
+        "hi": 0.00947805095115552
+      },
+      "strict": {
+        "n": 20,
+        "delta": -0.003341337930404703,
+        "p": 0.019998000199980003,
+        "lo": -0.007394062013567871,
+        "hi": -0.0005612567842986415
+      },
+      "answered": [
+        20,
+        20
+      ],
+      "reader": "GLM-OCR"
+    },
+    {
+      "route": "lightonocr3-4b",
+      "group": "E27",
+      "arm": "pp-doclayoutv3",
+      "metric": "Unicode word F1",
+      "n": 20,
+      "whole": 0.9839029366720489,
+      "regions": 0.9619138735636377,
+      "delta": {
+        "n": 20,
+        "delta": -0.021989063108411235,
+        "p": 9.999000099990002e-05,
+        "lo": -0.0279813394154181,
+        "hi": -0.016386427667368825
+      },
+      "strict": {
+        "n": 20,
+        "delta": -0.00787064430690873,
+        "p": 9.999000099990002e-05,
+        "lo": -0.010349753196144257,
+        "hi": -0.005599886502317736
+      },
+      "answered": [
+        20,
+        20
+      ],
+      "reader": "LightOnOCR-3 4B"
     }
   ],
   "paid": {
@@ -2279,5 +2391,36 @@
       }
     }
   },
-  "periodical_runs": {}
+  "periodical_runs": {
+    "glm-ocr": {
+      "runtime_seconds": 200.0,
+      "requests": 463,
+      "capped": 1,
+      "errors": 0,
+      "model": "zai-org/GLM-OCR",
+      "revision": "2e85a62840ccac27daa451df36c736c4636b8628",
+      "max_new_tokens": 8192,
+      "versions": {
+        "torch": "2.13.0",
+        "transformers": "5.17.0",
+        "vllm": "0.31.0",
+        "docling-core": null
+      }
+    },
+    "lightonocr3-4b": {
+      "runtime_seconds": 531.3,
+      "requests": 463,
+      "capped": 0,
+      "errors": 0,
+      "model": "lightonai/LightOnOCR-3-4B",
+      "revision": "b71010f095dc3735de7ee6b9969bff8f8f50b39a",
+      "max_new_tokens": 8192,
+      "versions": {
+        "torch": "2.13.0",
+        "transformers": "5.17.0",
+        "vllm": "0.31.0",
+        "docling-core": null
+      }
+    }
+  }
 }

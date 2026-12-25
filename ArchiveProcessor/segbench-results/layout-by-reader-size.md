@@ -16,7 +16,12 @@ The paired tables and source figures are in [the score data](layout-by-reader-si
 
 ## Periodical coverage
 
-The two Colab packs await results. The paired Spanish and Dutch periodical figures are pending.
+The small Colab pack (`w46-layout-size-periodicals-small`: GLM-OCR and LightOnOCR-3 4B on L4) completed all 463 verified requests (55 whole pages + 408 PP-DocLayoutV3 regions):
+
+- **L13 (Spanish science periodical, *Revista del Jardín Zoológico*, 35 pages):** both small open readers show positive point estimates for PP regions, though both order-free 95% page-bootstrap intervals cross zero — GLM-OCR +1.6 points [−2.9, +8.1] (whole 93.4, regions 95.0; one whole-page request, `revista-jardin-zoologico-buenos-ayres__issue-iv-117`, hit the 8,192-token cap and scored 0 whole vs. full regions) and LightOnOCR-3 4B +5.9 points [−0.6, +14.4] (whole 87.7, regions 93.6; strict NES +4.1 [+0.8, +8.4]).
+- **E27 (Dutch science periodical, *Album der Natuur*, 20 pages):** PP regions give no order-free gain for GLM-OCR (+0.3 [−0.3, +0.9]; strict NES −0.3 [−0.7, −0.1]) and a clear loss for LightOnOCR-3 4B (−2.2 [−2.8, −1.6]; strict NES −0.8 [−1.0, −0.6]).
+
+The large Colab pack (`w46-layout-size-periodicals-large`: Qwen3.6-27B FP8 on A100/G4) is still pending after Dec 24 allocation refusals; its paired periodical rows will be added once that run completes.
 
 ## Paired results
 
@@ -78,6 +83,17 @@ when a request returned no text.
 | L4 | Qwen3.6-27B FP8 | 80 | 69.9 | 59.7 | -10.2 [-16.1, -3.9] | -15.9 [-22.5, -8.8] |
 
 Gemini 3.8 Flash settled 881 new requests for $1.7823. 5 had unusable replies.
+
+### Periodicals (L13 and E27)
+
+| Page group | Reader | Pages | Whole word F1 | Region word F1 | Δ word F1 | Δ strict NES |
+|---|---|---:|---:|---:|---:|---:|
+| L13 | GLM-OCR | 35 | 93.4 | 95.0 | +1.6 [-2.9, +8.1] | +2.3 [-2.7, +8.9] |
+| L13 | LightOnOCR-3 4B | 35 | 87.7 | 93.6 | +5.9 [-0.6, +14.4] | +4.1 [+0.8, +8.4] |
+| E27 | GLM-OCR | 20 | 98.1 | 98.4 | +0.3 [-0.3, +0.9] | -0.3 [-0.7, -0.1] |
+| E27 | LightOnOCR-3 4B | 20 | 98.4 | 96.2 | -2.2 [-2.8, -1.6] | -0.8 [-1.0, -0.6] |
+
+GLM-OCR ran 463 verified requests in 200.0 s (1 capped whole-page request on L13, 0 errors; answered 34/35 whole, 35/35 regions on L13, and 20/20 both arms on E27). LightOnOCR-3 4B ran 463 verified requests in 531.3 s (0 capped, 0 errors; answered 35/35 on L13 and 20/20 on E27). Qwen3.6-27B FP8 periodical rows are pending.
 
 ## Measurement card
 
