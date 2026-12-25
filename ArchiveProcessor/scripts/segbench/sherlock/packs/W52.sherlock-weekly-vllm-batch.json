@@ -1,10 +1,10 @@
 {
   "tag": "W52.sherlock-weekly-vllm-batch",
-  "pack": "sherlock-weekly-vllm-20261224",
-  "mac": "artifacts/sherlock-weekly-vllm-20261224",
+  "pack": "sherlock-weekly-vllm-20261224b",
+  "mac": "artifacts/sherlock-weekly-vllm-20261224b",
   "submit": "support/sherlock/weekly-vllm/submit.sh",
-  "jobs": 2,
-  "gpu_hours": 8,
+  "jobs": 3,
+  "gpu_hours": 20,
   "review": "execution-plans/items/W52.sherlock-weekly-vllm-batch.md",
   "imports": [
     {
@@ -15,13 +15,13 @@
     }
   ],
   "creates": [
-    "$FS_ROOT/sherlock-weekly-vllm-20261224",
-    "$GROUP_HOME/$USER/archive-suite/sherlock-results/sherlock-weekly-vllm-20261224"
+    "$FS_ROOT/sherlock-weekly-vllm-20261224b",
+    "$GROUP_HOME/$USER/archive-suite/sherlock-results/sherlock-weekly-vllm-20261224b"
   ],
-  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/sherlock-weekly-vllm-20261224",
+  "results": "$GROUP_HOME/$USER/archive-suite/sherlock-results/sherlock-weekly-vllm-20261224b",
   "collect": [
-    "$FS_ROOT/sherlock-weekly-vllm-20261224/jobs.tsv",
-    "$FS_ROOT/sherlock-weekly-vllm-20261224/logs"
+    "$FS_ROOT/sherlock-weekly-vllm-20261224b/jobs.tsv",
+    "$FS_ROOT/sherlock-weekly-vllm-20261224b/logs"
   ],
-  "release": "results fetched: run weekly_vllm.py import on the bundle, then release W52.ovis-max-pixels-probe for its paired scorer; the weekly item stays open"
+  "release": "results fetched: run weekly_vllm.py import on the bundle, then score under W52.bench-lang-script-expand (Sherlock L40S runtime) and W52.ovis-max-pixels-retry-capped; the weekly item stays open"
 }
