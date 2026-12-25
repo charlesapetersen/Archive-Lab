@@ -490,7 +490,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "l195_jamaican_jekyll_1907.py": "0ce600ad6638ae1c470e32485932f149e28105db17e7167ed01bd61373484e94"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4665,6 +4666,14 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "L195": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "Folk-Lore Society / David Nutt (London, 1907; Internet Archive jamaicansongstor00jeky_0) & Project Gutenberg #35410",
+      "review_evidence": "12 clean printed Jamaican Patois folklore pages (Annancy trickster tales, printed pp. 11, 20, 23-24, 31-35, 60, 63, 78; PDF pp. 55, 64, 67-68, 75-79, 104, 107, 122; 16,747 chars, 333 lines) from Walter Jekyll (comp. & ed.), Jamaican Song and Story (London: Folk-Lore Society / David Nutt, 1907). First Jamaican Patois / Caribbean English-lexifier Creole (ISO 639-3 jam, Glottolog jama1262) stratum in ArchiveOCRBench. Excludes pages with musical notation/staves, footnote markers, or image plates. Rendered at 150 DPI from public-domain PDF jamaicansongstor00jeky_0.pdf; ground truth extracted deterministically by l195_jamaican_jekyll_1907.py (stage1 == stage2, source-pairs.jsonl SHA-256 9aab7219e6c628ce617216eaf7f2e3bc48040c384064e6db5e0e143e94eee35d) with two visually verified diplomatic fixes: printed p. 11 (PDF p. 55) 'Margaret-Powell-Alone!' -> 'Marg'ret-Powell-Alone!', and printed p. 31 (PDF p. 75) stripped trailing closing quote added by PG where the 1907 print omits it. Visually inspected rendered pages pp. 11 and 31 (plus prior session checks on pp. 20, 23, 32, 33, 35, 60, 63, 78).",
+      "sha256": "229f1c7dbd75d2a5d4ac8fe5bf0659ea22ca6ae3c23169151917570caf77c1a4",
       "url_field": "reference_url"
     }
   }
