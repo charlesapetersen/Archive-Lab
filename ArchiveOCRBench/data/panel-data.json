@@ -234289,7 +234289,7 @@
      "1.b": {
       "total": 21,
       "complete": 4,
-      "covered_slots": 80,
+      "covered_slots": 81,
       "total_slots": 114
      }
     },
@@ -245680,8 +245680,8 @@
       ],
       "headroom_note": "Postwar typescript (L39) covered; add 19c\u201320c print or handwriting.",
       "material_strategy": "Postwar Hungarian typescripts (L39) are frozen; add one 19c\u201320c Hungarian printed book or periodical.",
-      "covered_slots": 3,
-      "open_slots": 2,
+      "covered_slots": 4,
+      "open_slots": 1,
       "total_slots": 5,
       "complete": false,
       "slots": [
@@ -245758,46 +245758,40 @@
         "fill_likelihood_note": null
        },
        {
-        "tries": [
-         {
-          "date": "2026-12-24",
-          "reason": "hu.wikisource has only 23 Index pages total; Bessenyei 1772 has 3 q=3 pages and Trienti Kate has 0 q=3/4 pages. No open standalone RMK/RMNy OCR GT dataset found on Zenodo/HF/GitHub.",
-          "reopen": "An open-licensed 1550-1790 Hungarian print edition with >=10 scanned pages and page-aligned human transcription."
-         }
-        ],
-        "known_source": {
-         "date": "2026-12-25",
-         "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/",
-         "evidence": "Orlovszky G\u00e9za\u2019s 1998 ELTE source edition marks 12 folios of Idilium I from the 1651 print. OSZK MEK-27673 supplies the corresponding facsimile. N305 was withdrawn after a scan-based amendment. Stage a fresh draw from the pinned edition as published, without scan-based edits, under a new ID. Source pins and download job are in the N305 withdrawal slice record."
-        },
-        "fallback_candidates": [
-         {
-          "group": "C",
-          "pages": "3",
-          "tier": "Tier 2",
-          "source": "hu.wikisource Index:Bessenyei Gyorgy - Agis tragediaja 1772.djvu (3 q=3 pages)",
-          "url": "https://hu.wikisource.org/"
-         }
-        ],
         "slot_id": "hu-type-16c-18c-print",
         "title": "16c\u201318c Early Modern Hungarian printed book",
         "modality": "type",
         "format_note": "printed book",
         "script": "Latn",
         "period": "1550\u20131790",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N314",
+          "origin": "ext",
+          "pages": 13,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
         "lead": "OSZK (National Sz\u00e9ch\u00e9nyi Library) / REAL / Hungaricana",
         "notes": "Early modern Hungarian orthography and print.",
-        "attempts": 1,
+        "attempts": null,
         "max_attempts": 3,
         "is_held": false,
-        "has_known_source": true,
-        "fill_likelihood": "high",
-        "fill_likelihood_label": "High (~70%)",
-        "fill_likelihood_note": "Candidate source logged; awaiting verification."
+        "has_known_source": false,
+        "fill_likelihood": null,
+        "fill_likelihood_label": null,
+        "fill_likelihood_note": null
        },
        {
         "tries": [
@@ -245869,8 +245863,8 @@
         "fill_likelihood_note": null
        }
       ],
-      "strata_count": 3,
-      "pages_total": 82,
+      "strata_count": 4,
+      "pages_total": 95,
       "gemini_scored": 1,
       "codex_sol_scored": 0,
       "claude_scored": 0,
