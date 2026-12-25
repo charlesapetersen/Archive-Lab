@@ -14,10 +14,10 @@
     "ill_page_range": null,
     "provider": "ProQuest EEBO (Stanford Libraries) + EEBO-TCP (CC0)"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "interactive-goal-2026-12-24",
   "added_date": "2026-12-24",
-  "notes": "Downloaded 2026-12-24 via Stanford ProQuest EEBO + GitHub TextCreationPartnership/A03836: 15 spreads (30 printed Latin pages, 1605 secular political treatise) paired with 102 KB CC0 human-keyed TEI XML.",
+  "notes": "Downloaded 2026-12-24 via Stanford ProQuest EEBO + GitHub TextCreationPartnership/A03836: 15 spreads (30 printed Latin pages, 1605 secular political treatise) paired with 102 KB CC0 human-keyed TEI XML. Dropped 2026-12-24 (W52.bench-expand-acquire-3): the TEI silently expands the print's macron abbreviations (page shows nō, omniū, oleū; the XML has non, omnium, oleum, with no tag marking the expansion and no macron anywhere), so the text is not faithful to the page and a correct diplomatic reading would be scored as error.",
   "triage": {
     "bucket": "ready",
     "checked_date": "2026-12-24",
