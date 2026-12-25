@@ -34,7 +34,7 @@ public enum CataloguePDFCopy {
     /// qpdf save, so the candidate no longer keeps the original's bytes as a prefix; Processor history keeps those.
     public static func replacingIdentity(in candidate: Data, replacing old: CataloguePDFIdentity,
                                          with identity: CataloguePDFIdentity, run: Run) throws -> Data {
-        try withCatalogueMetadata(candidate, identity: identity, run: run) { existing in
+        try withXMPMetadata(candidate, expectedIdentity: identity, run: run) { existing in
             guard let existing, let xmp = identity.replacing(old, in: existing) else {
                 throw Failure.check("the revised PDF's metadata could not safely carry its new content generation")
             }
@@ -42,11 +42,43 @@ public enum CataloguePDFCopy {
         }
     }
 
+    /// W52.pdf-drop-burned-in-header — updates XMP `pageHeaders` (and optionally `pageRoles` and `CataloguePDFIdentity`)
+    /// on a verified Improve OCR candidate in one qpdf pass, verified by `ReOCRPreservationCheck`.
+    public static func updatingHeaders(in candidate: Data, pageHeaders: [String?], pageRoles: [PDFPageRole]? = nil,
+                                       replacing oldIdentity: CataloguePDFIdentity? = nil,
+                                       with newIdentity: CataloguePDFIdentity? = nil, run: Run) throws -> Data {
+        let wantedHeaders = pageHeaders.map { $0.flatMap { let s = PDFHeaderCarrier.storable($0); return s.isEmpty ? nil : s } }
+        return try withXMPMetadata(candidate, expectedIdentity: newIdentity, expectedHeaders: wantedHeaders,
+                                   expectedRoles: pageRoles, run: run) { existing in
+            let base = existing ?? Data("""
+                <x:xmpmeta xmlns:x="adobe:ns:meta/">
+                <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+                </rdf:RDF></x:xmpmeta>
+                """.utf8)
+            guard var xmp = PDFHeaderCarrier.replacing(pages: pageHeaders, roles: pageRoles, in: base) else {
+                throw Failure.check("the revised PDF's metadata could not safely carry its updated page headers")
+            }
+            if let oldIdentity, let newIdentity {
+                guard let replaced = newIdentity.replacing(oldIdentity, in: xmp) else {
+                    throw Failure.check("the revised PDF's metadata could not safely carry its new content generation")
+                }
+                xmp = replaced
+            }
+            return xmp
+        }
+    }
+
     /// `original` with its catalog's XMP replaced by what `metadata` makes of the existing packet (nil: none), as a
     /// full qpdf save that keeps every stream as it is; refused unless the preservation check finds only that change
-    /// and the result reads back `identity`.
+    /// and the result reads back the expected XMP properties.
     private static func withCatalogueMetadata(_ original: Data, identity: CataloguePDFIdentity, run: Run,
                                               metadata: (Data?) throws -> Data) throws -> Data {
+        try withXMPMetadata(original, expectedIdentity: identity, run: run, metadata: metadata)
+    }
+
+    private static func withXMPMetadata(_ original: Data, expectedIdentity: CataloguePDFIdentity? = nil,
+                                        expectedHeaders: [String?]? = nil, expectedRoles: [PDFPageRole]? = nil,
+                                        run: Run, metadata: (Data?) throws -> Data) throws -> Data {
         guard let originalDoc = ReOCRPreservationCheck.document(original), originalDoc.numberOfPages > 0,
               !originalDoc.isEncrypted, let catalog = originalDoc.catalog,
               !isSignedOrCertified(original) else {
@@ -91,9 +123,17 @@ public enum CataloguePDFCopy {
         let candidate = try Data(contentsOf: output)
         let problems = ReOCRPreservationCheck.problems(original: original, candidate: candidate, replacing: [],
                                                        requiresOriginalPrefix: false, catalogueMetadata: xmp)
-        guard problems.isEmpty, let written = ReOCRPreservationCheck.document(candidate),
-              CataloguePDFIdentity.identity(in: written) == identity else {
-            throw Failure.check(problems.first ?? "the copied catalogue identity could not be verified")
+        guard problems.isEmpty, let written = ReOCRPreservationCheck.document(candidate) else {
+            throw Failure.check(problems.first ?? "the copied metadata could not be verified")
+        }
+        if let expectedIdentity, CataloguePDFIdentity.identity(in: written) != expectedIdentity {
+            throw Failure.check("the copied catalogue identity could not be verified")
+        }
+        if let expectedHeaders, PDFHeaderCarrier.pages(of: written) != expectedHeaders {
+            throw Failure.check("the copied page headers could not be verified")
+        }
+        if let expectedRoles, PDFHeaderCarrier.roles(of: written) != expectedRoles {
+            throw Failure.check("the copied page roles could not be verified")
         }
         return candidate
     }

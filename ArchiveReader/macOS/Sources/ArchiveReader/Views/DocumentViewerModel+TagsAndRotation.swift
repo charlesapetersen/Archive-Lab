@@ -46,8 +46,14 @@ extension DocumentViewerModel {
     var textPageReading: String? {
         let key = pageIdentity
         if let cached = readingCache, cached.key == key { return cached.value }
-        // A searchable page has no text page; its header is in the document's XMP (W42.int-s5-searchable).
-        let header = textPage.map { PDFHeaderParser.parse($0).header } ?? carriedHeader(at: pagePairs.imagePageIndex(pair: pair))
+        // W52.pdf-drop-burned-in-header: text-page and searchable-page headers live in XMP (`PDFHeaderCarrier`),
+        // with inline text-page parsing kept as fallback for pre-W52 files.
+        let header: PDFPageHeader?
+        if let textIndex = pagePairs.textPageIndex(pair: pair) {
+            header = carriedHeader(at: textIndex) ?? page(at: textIndex).flatMap { PDFHeaderParser.parse($0).header }
+        } else {
+            header = carriedHeader(at: pagePairs.imagePageIndex(pair: pair))
+        }
         var parts: [String] = []
         if let p = header?.provenance { parts += [p.provider, p.model] }
         if let k = header?.kind { parts.append(k.displayName) }

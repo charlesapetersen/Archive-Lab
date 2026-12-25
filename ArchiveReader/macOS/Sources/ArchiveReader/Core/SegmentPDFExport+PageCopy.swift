@@ -6,16 +6,15 @@ extension SegmentPDFExport {
     /// The combined PDF and the count of generated links to pages outside the export.
     static func makePDF(_ pages: [Page], identity: CataloguePDFIdentity, companion: CatalogueRecord) throws
         -> (pdf: Data, strippedPrintedLinks: Int) {
-        let headers: [String?] = pages.indices.map { index in
+        let roles: [PDFPageRole] = pages.indices.map { index in
             let page = pages[index]
+            if pages.indices.contains(index + 1), canPair(page, pages[index + 1]) { return .image }
+            if index > 0, canPair(pages[index - 1], page) { return .text }
+            return .searchable
+        }
+        let headers: [String?] = pages.map { page in
             if let header = page.header, !header.isEmpty { return header }
-            // Empty XMP entries describe a pair. Give standalone pages a non-header XMP entry
-            // so a scan at a document boundary cannot become the next document's text page.
-            if (pages.indices.contains(index + 1) && canPair(page, pages[index + 1]))
-                || (index > 0 && canPair(pages[index - 1], page)) {
-                return nil
-            }
-            return " "
+            return nil
         }
         guard let copier = SegmentPDFObjectCopy.make() else { throw Failure.invalidOutput }
         var sourceIndices: [UTF8Key: Int] = [:]
@@ -59,11 +58,12 @@ extension SegmentPDFExport {
         </rdf:RDF></x:xmpmeta>
         <?xpacket end="w"?>
         """.utf8)
-        guard let withHeaders = PDFHeaderCarrier.adding(pages: headers, to: packet),
+        guard let withHeaders = PDFHeaderCarrier.adding(pages: headers, roles: roles, to: packet),
               let metadata = identity.adding(to: withHeaders),
               let bytes = copier.pdf(metadata: metadata), let reloaded = PDFDocument(data: bytes),
               let cg = reloaded.documentRef, let observed = CataloguePDFIdentity.identity(in: cg),
               observed == identity, PDFHeaderCarrier.pages(of: cg) == headers,
+              PDFHeaderCarrier.roles(of: cg) == roles,
               reloaded.pageCount == pages.count else { throw Failure.invalidOutput }
         let occurrence = CatalogueAssociation.Occurrence(rootInstanceID: UUID(), relativePath: "combined.pdf")
         let pdf = CatalogueAssociation.VerifiedPDF(occurrence: occurrence, fileID: observed.fileID,
@@ -91,7 +91,7 @@ extension SegmentPDFExport {
 
     private static func canPair(_ image: Page, _ text: Page) -> Bool {
         guard image.document == text.document, image.catalogue["role"] as? String == "image",
-              text.catalogue["role"] as? String == "text", image.header == nil, text.header == nil else { return false }
+              text.catalogue["role"] as? String == "text", image.header == nil else { return false }
         if image.sourcePath.utf8.elementsEqual(text.sourcePath.utf8), image.sourceIndex + 1 == text.sourceIndex {
             return true
         }

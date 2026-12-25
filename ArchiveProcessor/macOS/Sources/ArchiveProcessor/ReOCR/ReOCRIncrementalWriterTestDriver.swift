@@ -116,8 +116,8 @@ enum ReOCRIncrementalWriterTestDriver {
             check("1 page 2 reads the new text", pageText(cand, 1).contains("A better reading of page one."),
                   pageText(cand, 1))
             check("1 page 2 no longer reads the old text", !pageText(cand, 1).contains("The old reading"))
-            check("1 the new page header says its kind",
-                  pageText(cand, 1).contains("\(PDFHeaderParser.kindPrefix)handwritten"))
+            check("1 page 2 carries pure OCR body text with no burned-in header",
+                  !pageText(cand, 1).contains("Extracted text."))
             check("1 the candidate passes the preservation check on its own",
                   ReOCRPreservationCheck.problems(original: two, candidate: cand, replacing: [1]).isEmpty)
             lines.append("INFO two-page: original \(two.count) bytes, candidate \(cand.count) bytes")

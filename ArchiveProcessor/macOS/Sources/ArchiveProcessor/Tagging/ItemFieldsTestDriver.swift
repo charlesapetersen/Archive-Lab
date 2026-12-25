@@ -258,8 +258,11 @@ enum ItemFieldsTestDriver {
         _ = try? PDFGenerator().generate(imageURL: image, result: result, model: model, outputURL: pdf,
                                          originalFileName: "scan_001.jpg",
                                          sourceDates: PDFSourceDates(documentDate: "1967"), pageKind: .printed)
+        func parsePair(_ data: Data) -> ParsedPDFTextPage? {
+            PDFDocument(data: data).flatMap { PDFHeaderParser.parse(in: $0, at: 1) }
+        }
         guard let original = try? Data(contentsOf: pdf),
-              let oldHeader = PDFDocument(data: original)?.page(at: 1).map({ PDFHeaderParser.parse($0) })?.header else {
+              let oldHeader = parsePair(original)?.header else {
             check("5 a generated pair", false); return
         }
         let fields = ItemFieldResult(route: "g", outcome: .read(.init(
@@ -277,7 +280,7 @@ enum ItemFieldsTestDriver {
         _ = try? gen.generate(imageURL: image, result: result, model: model, outputURL: olderURL,
                               originalFileName: "scan_001.jpg", sourceDates: headerFields, pageKind: .printed)
         guard let added = try? Data(contentsOf: olderURL) else { check("5 an older pair with the lines", false); return }
-        let back = PDFDocument(data: added)?.page(at: 1).map { PDFHeaderParser.parse($0) }
+        let back = parsePair(added)
         var expected = oldHeader
         expected.dateEvidence = "image; page 1"
         expected.itemFields = fields
@@ -289,7 +292,7 @@ enum ItemFieldsTestDriver {
             var want = expected
             want.classification = "Box"
             check("5 a class rewrite keeps the older lines",
-                  PDFDocument(data: boxed)?.page(at: 1).map { PDFHeaderParser.parse($0) }?.header == want)
+                  parsePair(boxed)?.header == want)
         } else { check("5 a class rewrite keeps the older lines", false) }
         let long = PDFItemFields(documentKind: "report", publication: PDFItemFields.lineValue(String(repeating: "Long ", count: 40)))
         let longURL = tmp.appendingPathComponent("long.pdf")
@@ -298,7 +301,7 @@ enum ItemFieldsTestDriver {
         if let longData = try? Data(contentsOf: longURL),
            case .rewrite(let l) = gen.classificationRewrite(of: longData, sourceName: "scan_001.jpg", classification: "Box",
                                                             body: text, textColumns: 2) {
-            let lp = PDFDocument(data: l)?.page(at: 1).map { PDFHeaderParser.parse($0) }
+            let lp = parsePair(l)
             check("5 an older long value is kept fitted to one line and reads back whole (two text columns)",
                   lp?.header?.itemFields == long && PDFGenerator.squashed(lp?.body ?? "") == PDFGenerator.squashed(text),
                   "\(String(describing: lp?.header?.itemFields))")
@@ -321,7 +324,7 @@ enum ItemFieldsTestDriver {
            case .rewrite(let dated) = gen.classificationRewrite(of: data, sourceName: nbspName, classification: "Box",
                                                                 body: text, textColumns: 1) {
             let bytes = String(decoding: dated, as: UTF8.self)
-            let back = PDFDocument(data: dated)?.page(at: 1).map { PDFHeaderParser.parse($0) }?.header
+            let back = parsePair(dated)?.header
             check("5 a U+00A0 name: rewritten keeping both kinds of line, as PDF/A, with no unwritten object",
                   back?.classification == "Box" && back?.dateEvidence == "image; page 1" && back?.itemFields == fields
                   && bytes.contains("<pdfaid:part>2</pdfaid:part>") && !bytes.contains("0000000000 00000 n"),
@@ -341,7 +344,7 @@ enum ItemFieldsTestDriver {
         dates.itemFields = PDFItemFields(documentKind: "letter", recipientPlace: "Boston, MA")
         _ = try? PDFGenerator().generate(imageURL: image, result: result, model: model, outputURL: live,
                                          originalFileName: "scan_001.jpg", sourceDates: dates, pageKind: .typewritten)
-        let lh = PDFDocument(url: live)?.page(at: 1).map { PDFHeaderParser.parse($0) }
+        let lh = (try? Data(contentsOf: live)).flatMap(parsePair)
         check("5 render time: the lines read back after the document date, the body whole",
               lh?.header?.itemFields == dates.itemFields && lh?.header?.documentDate == "1958"
               && PDFGenerator.squashed(lh?.body ?? "") == PDFGenerator.squashed(text), "\(String(describing: lh))")
@@ -640,11 +643,11 @@ enum ItemFieldsTestDriver {
               && article?.publication?.evidence?.first?.route == "Gateway · " + UnifiedMetadata.gatewayModel,
               "\(String(describing: article))")
         func header(_ name: String) -> PDFPageHeader? {
-            guard let u = gOut[name], let page = PDFDocument(url: u)?.page(at: 1) else { return nil }
-            return PDFHeaderParser.parse(page).header
+            guard let u = gOut[name], let doc = PDFDocument(url: u) else { return nil }
+            return PDFHeaderParser.pageHeader(in: doc, at: 1)
         }
-        let ah = header("A"), a1 = PDFDocument(url: tmp.appendingPathComponent("gateway/A1.pdf"))?.page(at: 1)
-            .flatMap { PDFHeaderParser.parse($0).header }
+        let ah = header("A"), a1 = PDFDocument(url: tmp.appendingPathComponent("gateway/A1.pdf"))
+            .flatMap { PDFHeaderParser.pageHeader(in: $0, at: 1) }
         // W49.storage-drop-dead-copies: the fields are catalogue facts; no page 2 carries an item-field line.
         check("4 A: neither page 2 carries an item-field or date line",
               ah?.itemFields.isEmpty == true && a1?.itemFields.isEmpty == true && ah?.documentDate == nil
@@ -677,8 +680,8 @@ enum ItemFieldsTestDriver {
               keyUnified.count == 2 && keyUnified.allSatisfy { $0.images == 0 && $0.model != UnifiedMetadata.gatewayModel }
               && Set(keyUnified.map(\.marker)) == ["DOCA", "DOCL"], "\(keyUnified)")
         let keyFields = fields(key, keySources["A"])
-        let keyHeader = PDFDocument(url: tmp.appendingPathComponent("key/A0.pdf"))?.page(at: 1)
-            .flatMap { PDFHeaderParser.parse($0).header }
+        let keyHeader = PDFDocument(url: tmp.appendingPathComponent("key/A0.pdf"))
+            .flatMap { PDFHeaderParser.pageHeader(in: $0, at: 1) }
         check("4 a key route: no item-field lines", keyHeader != nil && keyHeader?.itemFields.isEmpty == true)
         // The one reply's publication reaches the catalogue as a tag fact (no evidence); its title, an item field,
         // does not.
@@ -711,8 +714,8 @@ enum ItemFieldsTestDriver {
               && local?.documentKind?.evidence?.first?.route == macRoute
               && local?.byline?.evidence?.first?.route == macRoute
               && local?.publicationDate?.evidence?.first?.route == macRoute)
-        let macHeader = PDFDocument(url: tmp.appendingPathComponent("mac/A0.pdf"))?.page(at: 1)
-            .flatMap { PDFHeaderParser.parse($0).header }
+        let macHeader = PDFDocument(url: tmp.appendingPathComponent("mac/A0.pdf"))
+            .flatMap { PDFHeaderParser.pageHeader(in: $0, at: 1) }
         check("4 Mac route: page 2 carries no item-field line",
               macHeader != nil && macHeader?.itemFields.isEmpty == true, "\(String(describing: macHeader))")
     }

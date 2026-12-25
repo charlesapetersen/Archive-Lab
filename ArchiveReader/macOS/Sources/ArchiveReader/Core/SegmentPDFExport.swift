@@ -423,7 +423,7 @@ enum SegmentPDFExport {
                     switch roles[index] {
                     case .image:
                         header = roles.indices.contains(index + 1) && roles[index + 1] == .text
-                            ? source.pdf.page(at: index + 1).flatMap { PDFHeaderParser.parse($0).header } : nil
+                            ? PDFHeaderParser.pageHeader(in: source.pdf, at: index + 1) : nil
                     case .text: header = nil  // already considered with its image
                     case .searchable: header = carried?[index].flatMap { PDFHeaderParser.parse($0).header }
                     }

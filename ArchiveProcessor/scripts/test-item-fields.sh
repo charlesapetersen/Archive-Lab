@@ -50,14 +50,26 @@ for f in nbsp-original.pdf nbsp-dated.pdf; do
     fi
 done
 python3 - "$keep" <<'PY'
-import sys
+import sys, xml.etree.ElementTree as ET
 from pypdf import PdfReader
 keep = sys.argv[1]
 name = open(f'{keep}/nbsp-name.txt', encoding='utf-8').read()
+NS = {
+    'rdf': 'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
+    'as': 'https://github.com/charlesapetersen/Archive-Suite/ns/pdf/1.0/',
+}
 for f in ('nbsp-original.pdf', 'nbsp-dated.pdf'):
-    # pypdf ends a line with an ordinary space; only that is taken off.
-    lines = [ln.strip(' ') for ln in PdfReader(f'{keep}/{f}').pages[1].extract_text().splitlines()]
+    reader = PdfReader(f'{keep}/{f}')
+    page2 = reader.pages[1].extract_text()
+    if 'Extracted text.' in page2:
+        sys.exit(f'FAIL {f}: page 2 still carries a burned-in header: {page2[:80]!r}')
+    raw_xmp = reader.trailer['/Root']['/Metadata'].get_data().decode('utf-8')
+    root = ET.fromstring(raw_xmp[raw_xmp.index('<x:xmpmeta'):raw_xmp.rindex('</x:xmpmeta>') + len('</x:xmpmeta>')])
+    items = [li.text or '' for li in root.findall('.//as:pageHeaders/rdf:Seq/rdf:li', NS)]
+    if len(items) < 2:
+        sys.exit(f'FAIL {f}: missing XMP pageHeaders ({items!r})')
+    lines = items[1].splitlines()
     if len(lines) < 2 or lines[1] != name:
-        sys.exit(f'FAIL {f}: the name line is {lines[1:2]!r}, not {name!r}')
-print('PASS the U+00A0 name reads back byte for byte, and qpdf --check is clean, before and after the rewrite')
+        sys.exit(f'FAIL {f}: the XMP name line is {lines[1:2]!r}, not {name!r}')
+print('PASS the U+00A0 name reads back byte for byte from XMP, page 2 is pure body, and qpdf --check is clean')
 PY

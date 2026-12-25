@@ -272,8 +272,10 @@ Processor emits **one PDF per input image**, same base filename (`PDFGenerator`)
   axes. Straightening can add white corners to keep the entire photo in view. In the test corpus page 1 carries
   **no** text layer; **in production the image page will often also carry a searchable text layer**,
   so a consumer's copy/find must work on whichever pane holds the selection.
-- **Page 2** — the OCR text as **real selectable text**, on a single dynamically-tall page (no
-  overflow to page 3).
+- **Page 2** — **pure OCR body text** as **real selectable text**, on a single dynamically-tall page (no
+  overflow to page 3, and **no burned-in metadata header**, `W52.pdf-drop-burned-in-header`, owner 2026-12-25).
+  Document/filing metadata lives in the `.archivesuite.json` catalogue sidecar (`SPEC/catalogue.md`); per-page
+  processing provenance and explicit page roles live in invisible PDF/A-2b XMP (`PDFHeaderCarrier` / `PDFPageRole`).
 - **The file is PDF/A-2b** (W42.int-s5, `PDFGenerator.writeArchival`, merged documents too): XMP `pdfaid` part 2,
   conformance B, an sRGB output intent, the XMP stored unfiltered. Nothing in the suite reads the declaration; a
   consumer must not depend on it beyond what PDF/A-2b promises.
@@ -305,45 +307,55 @@ layer, and **no text page**. Chosen per input format and page kind by the `searc
 A handwritten, mixed or register page is always written as the pair, whatever the setting: every handwritten page
 keeps its text page (owner, 2026-11-17). Readers need nothing new; a file may mix the two forms already.
 
-- **The header's carrier is the document's XMP**, not a text page and not the Info dictionary (PDF/A-2 requires
-  every Info entry to match an XMP property anyway, and the header is per page). Property `archivesuite:pageHeaders`
-  in namespace `https://github.com/charlesapetersen/Archive-Suite/ns/pdf/1.0/`, an `rdf:Seq` of Text, declared by a
-  PDF/A extension schema in the same packet. **One entry per physical page, in page order:** a searchable page's
-  header block exactly as a text page would carry it (the `Extracted text.` sentinel to its last field, LF-separated,
-  no blank separator, no body), or an **empty** entry for a page of an image-plus-text pair, whose header stays on
-  its own text page. Characters XML 1.0 cannot hold are dropped. Core `PDFHeaderCarrier` writes and reads it.
-- **Page roles** (Core `PDFPageRole.roles(of:)`): with a list whose count is the page count, a page with a header is
-  `searchable`, and the pages without one pair up in order, image then text; an image left before a searchable page or
-  at the end has no text page. With no list, or one whose count differs (the file was edited, and the list is
-  ignored), a file is pairs (even pages images, odd pages text) only when one of its first eight odd pages (pages 2,
-  4, …, 16 counting from 1) parses as a text page with a header; otherwise it is an ordinary PDF not made by the Processor, and every page is `searchable` with no header:
+- **The header and page-role carrier is the document's XMP** (`W42.int-s5-searchable`, extended to image+text pairs
+  in `W52.pdf-drop-burned-in-header`), never burned visibly onto Page 2 and not in the Info dictionary (PDF/A-2
+  requires every Info entry to match an XMP property anyway, and both lists are per page). Namespace
+  `https://github.com/charlesapetersen/Archive-Suite/ns/pdf/1.0/` (prefix `archivesuite`), declared by a PDF/A
+  extension schema in the same packet, carries two `rdf:Seq` of Text properties with **one entry per physical page,
+  in page order**:
+  - `archivesuite:pageHeaders`: the page's processing provenance header block (the `Extracted text.` sentinel to its
+    last field, LF-separated, no blank separator, no body) on every `.text` and `.searchable` page, or an **empty**
+    entry on an `.image` page (or a page with no header). Characters XML 1.0 cannot hold are dropped.
+  - `archivesuite:pageRoles`: each physical page's explicit role (`image`, `text`, or `searchable`).
+  Core `PDFHeaderCarrier` writes and reads both.
+- **Page roles** (Core `PDFPageRole.roles(of:)`): when `archivesuite:pageRoles` is present with count equal to
+  `pageCount` and every entry is a valid role, those roles are authoritative (so standalone pair PDFs copied without
+  their sidecar unambiguously identify `[image, text]` even though Page 2 has no visible header). Otherwise, with
+  only `archivesuite:pageHeaders` matching `pageCount`, a page with a header is `searchable` and pages without one
+  pair up in order, image then text; an image left before a searchable page or at the end has no text page. With no
+  list that fits (none, or the file was edited), a file is pairs (even pages images, odd pages text) only when one
+  of its first eight odd pages (pages 2, 4, …, 16 counting from 1) parses as a legacy text page with an inline
+  header; otherwise it is an ordinary PDF not made by the Processor, and every page is `searchable` with no header:
   its own page, its text its own layer, no text page beside it (W40.reader-plain-pdf).
-- **Reading it.** `PDFHeaderParser.extract` parses each carried header with the same grammar as a text page
-  (`parse(_ text:)`); the page's own text (its layer) is the body. `textPages` then holds every text page *and* every
-  searchable page (`pageIndex` is the physical page, so no longer only odd); `pageRoles` says which. `strippedBody`
-  and `classification` come from page 0 when it is searchable, from page 1 otherwise. `fullBody` holds each
-  searchable page's header before its text, as a text page's string holds it.
+- **Reading it.** `PDFHeaderParser.extract` parses each carried header with the same grammar (`parse(_ text:)`); the
+  page's own text is pure body (for both `.text` and `.searchable` pages, with inline `parse(_ page:)` retained only
+  as fallback for uncarried legacy files). `textPages` holds every text page *and* every searchable page (`pageIndex`
+  is the physical page); `pageRoles` says which. `strippedBody` and `classification` come from page 0 when it is
+  searchable, from page 1 otherwise. `fullBody` holds each page's carried header before its text, and `searchBody` /
+  `processingHeader` keep body and provenance separate for Reader FTS.
 - **The layer.** Placed on Vision's lines where the reading aligns with them (`vision-lines-aligned`); otherwise the
   reading's own lines, unplaced, down the image (route `unplaced`: handwriting, a kind the placement rule keeps off
   the image, a reading that does not align), and the run log names those pages. Arabic-script, Hebrew, CJK
   and Devanagari readings can use either layer route. The positioned route requires matching OCR geometry.
   The searchable form is written as a pair if it cannot hold the reading, including Thai, missing text,
   an incomplete layer, or an image that cannot be embedded. The run log says why.
-- **Merges may mix the forms** (`mergeDocumentPDFs`): each source's pages in order, the merged XMP's list built from
-  each source's (empty for its pair pages). A merge with no searchable page writes no list.
-- **What changes it.** The date-evidence line (W46.date-route-header) is written into the carried header, the page
-  copied unchanged. Improve OCR updates the searchable layer while preserving the displayed scan and its
-  dimensions. In a pair it can also replace the separate text page. See [Improve OCR](improve-ocr.md).
+- **Merges may mix the forms** (`mergeDocumentPDFs`): each source's pages in order, the merged XMP's `pageHeaders`
+  and `pageRoles` built from each source's lists.
+- **What changes it.** Classification rewrites (`PDFGenerator.classificationRewrite`) update the carried XMP header
+  in place without redrawing Page 2. Improve OCR updates the searchable layer while preserving the displayed scan and
+  its dimensions; in a pair it replaces the text page with pure body text and updates its carried XMP header (and
+  catalogue content revision when adopted) via `SearchableArchival.updateMetadata`. See [Improve OCR](improve-ocr.md).
 - **Compressed (W42.int-s5-compress)** where `jbig2` and `qpdf` are found: the page takes the same shape as
   the paired image page, rebuilt as Vision OCR rebuilds its pages (a 1-bit JBIG2 image or MRC layers, VisionOCRKit
   `CompressedPage`), and the file is finished without a redraw (`SearchableArchival`: qpdf copies the pages and adds
-  the XMP, unfiltered, and an sRGB output intent; no Info dictionary). Merges with a searchable page and a
-  class rewrite of one go the same way. Without the tools the page is written as before (the image as embedded,
-  through Quartz) and the run log says so. Readers see no difference: the roles, the list and the layer are the same.
+  the XMP, unfiltered, and an sRGB output intent; no Info dictionary). Merges and XMP header rewrites go the same way.
+  Without the tools the page is written as before (the image as embedded, through Quartz) and the run log says so.
+  Readers see no difference: the roles, the lists and the layer are the same.
 - Still PDF/A-2b; veraPDF validates the extension schema. No migration is written because there is nothing to migrate.
 
-**Page-2 header** (built by `PDFGenerator.headerBlock`; parsed by both
-Processor `OCR/PDFTextExtractor.swift` and Reader `Search/PDFTextExtractor.swift`):
+**XMP header block grammar** (built by `PDFGenerator.headerBlock`, stored in `archivesuite:pageHeaders`; parsed by
+Core `PDFHeaderParser` for both Processor `OCR/PDFTextExtractor.swift` and Reader `Search/PDFTextExtractor.swift`;
+no longer burned visibly onto Page 2 as of `W52.pdf-drop-burned-in-header`):
 
 ```
 Extracted text.

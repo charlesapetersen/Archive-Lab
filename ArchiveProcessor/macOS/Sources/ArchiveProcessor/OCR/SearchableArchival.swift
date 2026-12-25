@@ -52,6 +52,16 @@ enum SearchableArchival {
         }
     }
 
+    static func updateMetadata(of candidate: Data, pageHeaders: [String?], pageRoles: [PDFPageRole]? = nil,
+                               replacing oldIdentity: CataloguePDFIdentity? = nil,
+                               with newIdentity: CataloguePDFIdentity? = nil) throws -> Data {
+        try ReOCRIncrementalWriter.eligibility(of: candidate).get()
+        return try withCatalogueRunner {
+            try CataloguePDFCopy.updatingHeaders(in: candidate, pageHeaders: pageHeaders, pageRoles: pageRoles,
+                                                 replacing: oldIdentity, with: newIdentity, run: $0)
+        }
+    }
+
     private static func withCatalogueRunner(_ body: (CataloguePDFCopy.Run) throws -> Data) throws -> Data {
         guard let qpdf = CompressedPage.qpdf else { throw Failure.noQPDF }
         var budget: PDFChildBudget?
@@ -65,15 +75,15 @@ enum SearchableArchival {
     }
 
     /// `sources`' pages in order as one PDF/A-2b file at `url`, written atomically. `pageHeaders`: one entry per page
-    /// of the result (`PDFHeaderCarrier`), nil for a pair's page. Returns any warning from the note-link pass.
+    /// of the result (`PDFHeaderCarrier`), nil for an empty slot. Returns any warning from the note-link pass.
     @discardableResult
-    static func write(_ sources: [URL], pageHeaders: [String?], to url: URL, budget: PDFChildBudget,
-                      catalogueIdentity: CataloguePDFIdentity? = nil, linkPrintedNotes: Bool = false,
-                      linkPrintedNavigation: Bool = false,
+    static func write(_ sources: [URL], pageHeaders: [String?], pageRoles: [PDFPageRole]? = nil, to url: URL,
+                      budget: PDFChildBudget, catalogueIdentity: CataloguePDFIdentity? = nil,
+                      linkPrintedNotes: Bool = false, linkPrintedNavigation: Bool = false,
                       noteScans: [Int: PDFNoteLinkWriter.Scan] = [:]) throws -> NoteLinkReport {
         let dir = try PDFGenerator.stagingDirectory(in: url.deletingLastPathComponent())
         defer { try? FileManager.default.removeItem(at: dir) }
-        let candidate = try prepare(sources, pageHeaders: pageHeaders, in: dir, budget: budget,
+        let candidate = try prepare(sources, pageHeaders: pageHeaders, pageRoles: pageRoles, in: dir, budget: budget,
                                     catalogueIdentity: catalogueIdentity)
         // The candidate has passed read-back. If linking is requested, its scan owns any remaining deadline.
         let addLinks = linkPrintedNotes || linkPrintedNavigation
@@ -87,24 +97,25 @@ enum SearchableArchival {
     }
 
     /// The bounded header-edit API still returns bytes.
-    static func data(_ sources: [URL], pageHeaders: [String?], budget: PDFChildBudget? = nil,
-                     catalogueIdentity: CataloguePDFIdentity? = nil,
+    static func data(_ sources: [URL], pageHeaders: [String?], pageRoles: [PDFPageRole]? = nil,
+                     budget: PDFChildBudget? = nil, catalogueIdentity: CataloguePDFIdentity? = nil,
                      replacing: (index: Int, page: URL)? = nil) throws -> Data {
         let budget = budget ?? PDFChildBudget(seconds: PDFChildBudget.secondsPerPage * Double(max(1, pageHeaders.count)))
         let dir = try PDFGenerator.stagingDirectory(in: FileManager.default.temporaryDirectory)
         defer { try? FileManager.default.removeItem(at: dir) }
-        let candidate = try prepare(sources, pageHeaders: pageHeaders, in: dir, budget: budget,
+        let candidate = try prepare(sources, pageHeaders: pageHeaders, pageRoles: pageRoles, in: dir, budget: budget,
                                     catalogueIdentity: catalogueIdentity, replacing: replacing)
         try budget.check()
         return try Data(contentsOf: candidate)
     }
 
-    private static func prepare(_ sources: [URL], pageHeaders: [String?], in dir: URL, budget: PDFChildBudget,
-                                catalogueIdentity: CataloguePDFIdentity?,
+    private static func prepare(_ sources: [URL], pageHeaders: [String?], pageRoles: [PDFPageRole]?, in dir: URL,
+                                budget: PDFChildBudget, catalogueIdentity: CataloguePDFIdentity?,
                                 replacing: (index: Int, page: URL)? = nil) throws -> URL {
         try budget.check()
         guard let qpdf = CompressedPage.qpdf else { throw Failure.noQPDF }
-        guard !sources.isEmpty, !pageHeaders.isEmpty else { throw PDFError.writeFailed }
+        guard !sources.isEmpty, !pageHeaders.isEmpty,
+              pageRoles == nil || pageRoles?.count == pageHeaders.count else { throw PDFError.writeFailed }
 
         let merged = dir.appendingPathComponent("merged.pdf"), patch = dir.appendingPathComponent("patch.json")
         let out = dir.appendingPathComponent("out.pdf")
@@ -123,7 +134,7 @@ enum SearchableArchival {
         }
         try run(qpdf, ["--empty", "--pages"] + selection + ["--", merged.path], budget: budget)
         let shape = try jsonShape(qpdf, merged, budget: budget)
-        guard let xmp = metadata(pageHeaders: pageHeaders, catalogueIdentity: catalogueIdentity),
+        guard let xmp = metadata(pageHeaders: pageHeaders, pageRoles: pageRoles, catalogueIdentity: catalogueIdentity),
               let icc = CGColorSpace(name: CGColorSpace.sRGB)?.copyICCData() as Data? else {
             throw Failure.check("the metadata could not be made")
         }
@@ -147,15 +158,15 @@ enum SearchableArchival {
         try JSONSerialization.data(withJSONObject: update, options: .withoutEscapingSlashes).write(to: patch)
         try run(qpdf, [merged.path, "--update-from-json=" + patch.path, "--newline-before-endstream", out.path], budget: budget)
 
-        try check(out, against: sources, pageHeaders: pageHeaders, xmp: xmp, catalogueIdentity: catalogueIdentity,
-                  budget: budget, replacing: replacing)
+        try check(out, against: sources, pageHeaders: pageHeaders, pageRoles: pageRoles, xmp: xmp,
+                  catalogueIdentity: catalogueIdentity, budget: budget, replacing: replacing)
         return out
     }
 
     /// The result opens with every page in order, each with its source's size, turn and text, its XMP as written
-    /// (unfiltered, so PDFium's rewrite in an Improve OCR revision keeps it) and the header list as given.
-    private static func check(_ url: URL, against sources: [URL], pageHeaders: [String?], xmp: Data,
-                              catalogueIdentity: CataloguePDFIdentity?, budget: PDFChildBudget,
+    /// (unfiltered, so PDFium's rewrite in an Improve OCR revision keeps it) and the header/role lists as given.
+    private static func check(_ url: URL, against sources: [URL], pageHeaders: [String?], pageRoles: [PDFPageRole]?,
+                              xmp: Data, catalogueIdentity: CataloguePDFIdentity?, budget: PDFChildBudget,
                               replacing: (index: Int, page: URL)?) throws {
         guard let made = PDFDocument(url: url), let ref = made.documentRef else { throw Failure.check("the file does not open") }
         guard made.pageCount == pageHeaders.count else { throw Failure.check("the header list does not fit the pages") }
@@ -190,8 +201,11 @@ enum SearchableArchival {
             throw Failure.check("the XMP does not read back as written")
         }
         let wanted = pageHeaders.map { $0.flatMap { $0.isEmpty ? nil : $0 } }
-        if wanted.contains(where: { $0 != nil }), PDFHeaderCarrier.pages(of: ref) != wanted {
+        if (pageRoles != nil || wanted.contains(where: { $0 != nil })), PDFHeaderCarrier.pages(of: ref) != wanted {
             throw Failure.check("the headers do not read back")
+        }
+        if let pageRoles, PDFHeaderCarrier.roles(of: ref) != pageRoles {
+            throw Failure.check("the page roles do not read back")
         }
         if let catalogueIdentity, CataloguePDFIdentity.identity(in: ref) != catalogueIdentity {
             throw Failure.check("the catalogue identity does not read back")
@@ -222,8 +236,8 @@ enum SearchableArchival {
         }
     }
 
-    /// The XMP packet: PDF/A-2b's identification, the tool and the time, and the header list when a page has one.
-    static func metadata(pageHeaders: [String?], date: Date = Date(),
+    /// The XMP packet: PDF/A-2b's identification, the tool and the time, and the header/role lists when present.
+    static func metadata(pageHeaders: [String?], pageRoles: [PDFPageRole]? = nil, date: Date = Date(),
                          catalogueIdentity: CataloguePDFIdentity? = nil) -> Data? {
         let stamp = ISO8601DateFormatter.string(from: date, timeZone: .current,
                                                 formatOptions: [.withInternetDateTime])
@@ -245,8 +259,10 @@ enum SearchableArchival {
             <?xpacket end="w"?>
             """
         var packet = Data(base.utf8)
-        if pageHeaders.contains(where: { $0?.isEmpty == false }) {
-            guard let withHeaders = PDFHeaderCarrier.adding(pages: pageHeaders, to: packet) else { return nil }
+        if pageRoles != nil || pageHeaders.contains(where: { $0?.isEmpty == false }) {
+            guard let withHeaders = PDFHeaderCarrier.adding(pages: pageHeaders, roles: pageRoles, to: packet) else {
+                return nil
+            }
             packet = withHeaders
         }
         if let catalogueIdentity { return catalogueIdentity.adding(to: packet) }

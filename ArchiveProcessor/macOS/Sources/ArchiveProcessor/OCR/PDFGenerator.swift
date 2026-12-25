@@ -232,11 +232,15 @@ struct PDFGenerator {
             ? visionInk.map(PrintedNoteLinks.lines(from:)) ?? [] : []
         let scan = Self.noteScan(imageLines, eligible: scanEligible)
 
-        // The searchable form has no text page: its header goes to the XMP (`PDFHeaderCarrier`).
-        var pageHeaders: [String?]?
+        // W52.pdf-drop-burned-in-header: per-page processing provenance and explicit page roles live in
+        // invisible PDF/A-2b XMP (`PDFHeaderCarrier` / `PDFPageRole`) for both searchable and pair forms.
+        // Page 2 of a pair carries pure OCR body text with no burned-in metadata header.
+        let pageHeaders: [String?]
+        let pageRoles: [PDFPageRole]
         var compression: String?
         if form == .searchable {
             pageHeaders = [header.carried]
+            pageRoles = [.searchable]
             if let searchable {
                 let written = writeCompressedSearchable(searchable.image, lines: searchable.lines, ink: searchable.ink,
                                                         unplaced: layer.route == .unplaced, reading: result.text ?? "",
@@ -254,12 +258,15 @@ struct PDFGenerator {
                 }
             }
         } else {
-            pdfDocument.insert(textPage(header: header, result: result, textColumns: textColumns, notice: textPageNotice),
+            pageHeaders = [nil, header.carried]
+            pageRoles = [.image, .text]
+            pdfDocument.insert(textPage(result: result, textColumns: textColumns, notice: textPageNotice),
                                at: pdfDocument.pageCount)
         }
 
         try Task.checkCancellation()
         let noteLinks = try Self.writeArchival(pdfDocument, to: outputURL, pageHeaders: pageHeaders,
+                                               pageRoles: pageRoles,
                                                catalogueIdentity: catalogueIdentity,
                                                linkPrintedNotes: linkThisPage, linkPrintedNavigation: navigateThisPage,
                                                placedLayer: placedLayer,
@@ -330,7 +337,8 @@ struct PDFGenerator {
             return ("the compressed page is not the image's size", nil, .init())
         }
         do {
-            let noteLinks = try SearchableArchival.write([page], pageHeaders: [header], to: url, budget: budget,
+            let noteLinks = try SearchableArchival.write([page], pageHeaders: [header], pageRoles: [.searchable],
+                                                         to: url, budget: budget,
                                                          catalogueIdentity: catalogueIdentity,
                                                          linkPrintedNotes: linkPrintedNotes, linkPrintedNavigation: linkPrintedNavigation,
                                                          noteScans: [0: noteScan].compactMapValues { $0 })
@@ -354,6 +362,7 @@ struct PDFGenerator {
     /// Returns any warning from the note-link pass.
     @discardableResult
     static func writeArchival(_ document: PDFDocument, to url: URL, pageHeaders: [String?]? = nil,
+                              pageRoles: [PDFPageRole]? = nil,
                               catalogueIdentity: CataloguePDFIdentity? = nil, linkPrintedNotes: Bool = false,
                               linkPrintedNavigation: Bool = false,
                               placedLayer: (lines: TextLayer.Lines, unplaced: Int)? = nil,
@@ -375,11 +384,13 @@ struct PDFGenerator {
                   }) else { throw PDFError.writeFailed }
             let budget = PDFChildBudget(seconds: PDFChildBudget.secondsPerPage * Double(count))
             return try SearchableArchival.write([source], pageHeaders: pageHeaders ?? Array(repeating: nil, count: count),
+                pageRoles: pageRoles,
                 to: url, budget: budget, catalogueIdentity: catalogueIdentity,
                 linkPrintedNotes: linkPrintedNotes, linkPrintedNavigation: linkPrintedNavigation,
                 noteScans: [0: scan].compactMapValues { $0 })
         }
-        return try writeQuartz(to: url, pageCount: count, pageHeaders: pageHeaders, catalogueIdentity: catalogueIdentity,
+        return try writeQuartz(to: url, pageCount: count, pageHeaders: pageHeaders, pageRoles: pageRoles,
+                               catalogueIdentity: catalogueIdentity,
                                linkPrintedNotes: linkPrintedNotes, linkPrintedNavigation: linkPrintedNavigation,
                                noteScans: [0: scan].compactMapValues { $0 }, placedLayer: placedLayer) { context in
             for index in 0..<count {
@@ -391,12 +402,14 @@ struct PDFGenerator {
 
     /// The bounded header-edit API still returns bytes. The main output and merge paths write to URLs.
     static func archivalData(_ document: PDFDocument, pageHeaders: [String?]? = nil,
+                             pageRoles: [PDFPageRole]? = nil,
                              catalogueIdentity: CataloguePDFIdentity? = nil) -> Data? {
         do {
             let dir = try stagingDirectory(in: FileManager.default.temporaryDirectory)
             defer { try? FileManager.default.removeItem(at: dir) }
             let url = dir.appendingPathComponent("out.pdf")
-            try writeArchival(document, to: url, pageHeaders: pageHeaders, catalogueIdentity: catalogueIdentity)
+            try writeArchival(document, to: url, pageHeaders: pageHeaders, pageRoles: pageRoles,
+                              catalogueIdentity: catalogueIdentity)
             return try Data(contentsOf: url)
         } catch { return nil }
     }
@@ -450,18 +463,21 @@ struct PDFGenerator {
 
     @discardableResult
     private static func writeQuartz(to url: URL, pageCount: Int, pageHeaders: [String?]?,
+                                    pageRoles: [PDFPageRole]? = nil,
                                     catalogueIdentity: CataloguePDFIdentity?, linkPrintedNotes: Bool = false,
                                     linkPrintedNavigation: Bool = false,
                                     noteScans: [Int: PDFNoteLinkWriter.Scan] = [:],
                                     placedLayer: (lines: TextLayer.Lines, unplaced: Int)? = nil,
                                     draw: (CGContext) throws -> Void) throws -> NoteLinkReport {
-        guard pageCount > 0, pageHeaders == nil || pageHeaders?.count == pageCount else { throw PDFError.writeFailed }
+        guard pageCount > 0, pageHeaders == nil || pageHeaders?.count == pageCount,
+              pageRoles == nil || pageRoles?.count == pageCount else { throw PDFError.writeFailed }
         let dir = try stagingDirectory(in: url.deletingLastPathComponent())
         defer { try? FileManager.default.removeItem(at: dir) }
         let raw = dir.appendingPathComponent("quartz.pdf")
         try drawQuartz(to: raw, draw: draw)
         var candidate = try ArchivalFinish.finishFile(raw, rewritten: dir.appendingPathComponent("finished.pdf"),
                                                       expectedPages: pageCount, pageHeaders: pageHeaders,
+                                                      pageRoles: pageRoles,
                                                       catalogueIdentity: catalogueIdentity)
         if let placedLayer {
             let layered = dir.appendingPathComponent("layered.pdf")
@@ -876,18 +892,15 @@ struct PDFGenerator {
     // MARK: - Text Page
 
     /// The text page alone, as a one-page PDF: what Improve OCR puts in place of an old text page
-    /// (`ReOCRIncrementalWriter`), made exactly as `generate` makes it. Nil when PDFKit cannot serialize it.
+    /// (`ReOCRIncrementalWriter`), made with pure OCR body text and no burned-in header (`W52.pdf-drop-burned-in-header`).
+    /// Provenance metadata is written to invisible XMP by the caller. Nil when PDFKit cannot serialize it.
     func textPageData(result: OCRResult, model: LLMModel, originalFileName: String? = nil,
                       gatewayDisplayName: String? = nil, localAgentDisplayName: String? = nil,
                       localAgentModelName: String? = nil, textColumns: Int = 1,
                       sourceDates: PDFSourceDates? = nil, pageKind: OCRPageKind? = nil,
                       straightenedDegrees: Double? = nil) -> Data? {
-        let header = headerBlock(result: result, model: model, originalFileName: originalFileName,
-                                 gatewayDisplayName: gatewayDisplayName, localAgentDisplayName: localAgentDisplayName,
-                                 localAgentModelName: localAgentModelName, sourceDates: sourceDates, pageKind: pageKind,
-                                 straightenedDegrees: straightenedDegrees)
         let doc = PDFDocument()
-        doc.insert(textPage(header: header, result: result, textColumns: textColumns), at: 0)
+        doc.insert(textPage(result: result, textColumns: textColumns), at: 0)
         // PDFKit, not `archivalData`: PDFKit writes the page's own `/Rotate 0`, so the page shows upright in a file whose
         // page tree passes a turn down to its pages, and a page with no image has nothing PDFKit's write breaks PDF/A on.
         return doc.dataRepresentation()
@@ -960,8 +973,8 @@ struct PDFGenerator {
         return HeaderBlock(text: headerLine, fitRanges: fitRanges)
     }
 
-    private func textPage(header: HeaderBlock, result: OCRResult, textColumns: Int, notice: String? = nil) -> PDFPage {
-        layoutTextPage(headerLine: header.text, fitRanges: header.fitRanges, bodyText: notice ?? Self.textPageBody(result),
+    private func textPage(result: OCRResult, textColumns: Int, notice: String? = nil) -> PDFPage {
+        layoutTextPage(headerLine: "", fitRanges: [], bodyText: notice ?? Self.textPageBody(result),
                        textColumns: textColumns)
     }
 
@@ -1033,15 +1046,18 @@ struct PDFGenerator {
         // --- Measure the header (always single-column, full width) ---
         let headerFS = CTFramesetterCreateWithAttributedString(headerString as CFAttributedString)
         let headerRange = CFRangeMake(0, headerString.length)
-        let headerMeasured = CTFramesetterSuggestFrameSizeWithConstraints(
-            headerFS, headerRange, nil, CGSize(width: fullTextWidth, height: .greatestFiniteMagnitude), nil)
-        var headerHeight = ceil(headerMeasured.height) + 4
-        for _ in 0..<50 {
-            let r = CGRect(x: 0, y: 0, width: fullTextWidth, height: headerHeight)
-            let f = CTFramesetterCreateFrame(headerFS, headerRange, CGPath(rect: r, transform: nil), nil)
-            let v = CTFrameGetVisibleStringRange(f)
-            if v.location + v.length >= headerString.length { break }
-            headerHeight += 24
+        var headerHeight: CGFloat = 0
+        if headerString.length > 0 {
+            let headerMeasured = CTFramesetterSuggestFrameSizeWithConstraints(
+                headerFS, headerRange, nil, CGSize(width: fullTextWidth, height: .greatestFiniteMagnitude), nil)
+            headerHeight = ceil(headerMeasured.height) + 4
+            for _ in 0..<50 {
+                let r = CGRect(x: 0, y: 0, width: fullTextWidth, height: headerHeight)
+                let f = CTFramesetterCreateFrame(headerFS, headerRange, CGPath(rect: r, transform: nil), nil)
+                let v = CTFrameGetVisibleStringRange(f)
+                if v.location + v.length >= headerString.length { break }
+                headerHeight += 24
+            }
         }
 
         // --- Measure + lay out the body in N columns ---
@@ -1104,11 +1120,13 @@ struct PDFGenerator {
         context.setFillColor(CGColor.white)
         context.fill(CGRect(origin: .zero, size: pageSize))
 
-        // --- Draw the header (single-column, full width, at the top) ---
+        // --- Draw the header (single-column, full width, at the top) when present ---
         let headerOriginY = pageHeight - margin - headerHeight
-        let headerRect = CGRect(x: margin, y: headerOriginY, width: fullTextWidth, height: headerHeight)
-        let headerFrame = CTFramesetterCreateFrame(headerFS, headerRange, CGPath(rect: headerRect, transform: nil), nil)
-        CTFrameDraw(headerFrame, context)
+        if headerString.length > 0 {
+            let headerRect = CGRect(x: margin, y: headerOriginY, width: fullTextWidth, height: headerHeight)
+            let headerFrame = CTFramesetterCreateFrame(headerFS, headerRange, CGPath(rect: headerRect, transform: nil), nil)
+            CTFrameDraw(headerFrame, context)
+        }
 
         // --- Draw the body columns ---
         if cols == 1 {
@@ -1190,15 +1208,16 @@ struct PDFGenerator {
                            firstPageScans: [URL: PDFNoteLinkWriter.Scan] = [:])
         throws -> NoteLinkReport {
         try Task.checkCancellation()
-        let (sources, pageHeaders, scans) = try Self.mergeMetadata(
+        let (sources, pageHeaders, pageRoles, scans) = try Self.mergeMetadata(
             sourcePDFs, scansNeeded: linkPrintedNotes || linkPrintedNavigation, firstPageScans: firstPageScans)
         let pageCount = sources.reduce(0) { $0 + $1.count }
         let needsObjectCopy = sources.contains(where: \.needsObjectCopy)
-        if pageHeaders != nil || needsObjectCopy {
+        if pageHeaders != nil || pageRoles != nil || needsObjectCopy {
             do {
                 let budget = PDFChildBudget(seconds: PDFChildBudget.secondsPerPage * Double(pageCount))
                 return try SearchableArchival.write(sourcePDFs,
                                                     pageHeaders: pageHeaders ?? Array(repeating: nil, count: pageCount),
+                                                    pageRoles: pageRoles,
                                                     to: outputURL, budget: budget, catalogueIdentity: catalogueIdentity,
                                                     linkPrintedNotes: linkPrintedNotes, linkPrintedNavigation: linkPrintedNavigation,
                                                     noteScans: scans)
@@ -1209,6 +1228,7 @@ struct PDFGenerator {
             }
         }
         return try Self.writeQuartz(to: outputURL, pageCount: pageCount, pageHeaders: pageHeaders,
+                                    pageRoles: pageRoles,
                                     catalogueIdentity: catalogueIdentity, linkPrintedNotes: linkPrintedNotes,
                                     linkPrintedNavigation: linkPrintedNavigation, noteScans: scans) { context in
             for source in sources {
@@ -1217,6 +1237,7 @@ struct PDFGenerator {
                     // Reopen one source at a time and refuse a changed page count or carrier.
                     guard let doc = PDFDocument(url: source.url), !doc.isLocked, doc.pageCount == source.count,
                           doc.documentRef.flatMap(PDFHeaderCarrier.pages(of:)) == source.carried,
+                          doc.documentRef.flatMap(PDFHeaderCarrier.roles(of:)) == source.carriedRoles,
                           !Self.needsObjectCopy(doc) else {
                         throw PDFError.sourceUnreadable(source.url)
                     }
@@ -1236,6 +1257,7 @@ struct PDFGenerator {
         let url: URL
         let count: Int
         let carried: [String?]?
+        let carriedRoles: [PDFPageRole]?
         let needsObjectCopy: Bool
     }
 
@@ -1252,9 +1274,11 @@ struct PDFGenerator {
 
     private static func mergeMetadata(
         _ sourcePDFs: [URL], scansNeeded: Bool, firstPageScans: [URL: PDFNoteLinkWriter.Scan]
-    ) throws -> ([MergeSource], [String?]?, [Int: PDFNoteLinkWriter.Scan]) {
+    ) throws -> ([MergeSource], [String?]?, [PDFPageRole]?, [Int: PDFNoteLinkWriter.Scan]) {
         var sources: [MergeSource] = []
         var headers: [String?] = []
+        var allRoles: [PDFPageRole] = []
+        var hasExplicitRoles = false
         var scans: [Int: PDFNoteLinkWriter.Scan] = [:]
         var openImage: URL?
         for (n, url) in sourcePDFs.enumerated() {
@@ -1262,10 +1286,16 @@ struct PDFGenerator {
             try autoreleasepool {
                 guard let doc = PDFDocument(url: url), !doc.isLocked else { throw PDFError.sourceUnreadable(url) }
                 let count = doc.pageCount
-                let carried = doc.documentRef.flatMap(PDFHeaderCarrier.pages(of:))
-                // A list that does not fit would be read as pairs and its headers lost.
+                let carrier = doc.documentRef.map(PDFHeaderCarrier.metadata(of:))
+                let carried = carrier?.headers
+                let carriedRoles = carrier?.roles
+                // A list that does not fit would be read as pairs and its headers/roles lost.
                 if let carried, carried.count != count { throw PDFError.sourceUnreadable(url) }
-                let roles = carried.map { PDFPageRole.roles(carried: $0, pageCount: count) } ?? PDFPageRole.pairs(count)
+                if let carriedRoles, carriedRoles.count != count { throw PDFError.sourceUnreadable(url) }
+                if carriedRoles != nil { hasExplicitRoles = true }
+                let roles = carriedRoles
+                    ?? carried.map { PDFPageRole.roles(carried: $0, pageCount: count) }
+                    ?? PDFPageRole.pairs(count)
                 if n < sourcePDFs.count - 1, roles.last == .image, openImage == nil { openImage = url }
                 if scansNeeded {
                     for index in roles.indices where roles[index] != .text {
@@ -1275,7 +1305,8 @@ struct PDFGenerator {
                         if roles[index] == .searchable {
                             header = carried?[index].flatMap { PDFHeaderParser.parse($0).header }
                         } else if roles.indices.contains(index + 1), roles[index + 1] == .text {
-                            header = doc.page(at: index + 1).flatMap { PDFHeaderParser.parse($0).header }
+                            header = carried?[index + 1].flatMap { PDFHeaderParser.parse($0).header }
+                                ?? doc.page(at: index + 1).flatMap { PDFHeaderParser.parse($0).header }
                         } else {
                             header = nil
                         }
@@ -1286,14 +1317,18 @@ struct PDFGenerator {
                         }
                     }
                 }
-                sources.append(MergeSource(url: url, count: count, carried: carried, needsObjectCopy: needsObjectCopy(doc)))
+                sources.append(MergeSource(url: url, count: count, carried: carried, carriedRoles: carriedRoles,
+                                           needsObjectCopy: needsObjectCopy(doc)))
                 headers.append(contentsOf: carried ?? Array(repeating: nil, count: count))
+                allRoles.append(contentsOf: roles)
             }
         }
-        let pageHeaders: [String?]? = headers.contains { $0 != nil } ? headers : nil
-        // A carried list would pair a trailing image with the next source's page.
+        let hasHeaders = headers.contains { $0 != nil }
+        let pageHeaders: [String?]? = (hasHeaders || hasExplicitRoles) ? headers : nil
+        let pageRoles: [PDFPageRole]? = (hasExplicitRoles || hasHeaders) ? allRoles : nil
+        // A lone trailing image before another source is refused.
         if pageHeaders != nil, let openImage { throw PDFError.sourceUnreadable(openImage) }
-        return (sources, pageHeaders, scans)
+        return (sources, pageHeaders, pageRoles, scans)
     }
 }
 

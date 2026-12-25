@@ -230,7 +230,7 @@ enum ReaderManualReviewIntake {
                         && first.sourcePageID == second.sourcePageID
                 } else {
                     pair = fallback[index] == .image && fallback[index + 1] == .text
-                        && pdf.page(at: index + 1).map { PDFHeaderParser.parse($0).header != nil } == true
+                        && PDFHeaderParser.pageHeader(in: pdf, at: index + 1) != nil
                 }
                 if pair { indices.append(index + 1) }
             }

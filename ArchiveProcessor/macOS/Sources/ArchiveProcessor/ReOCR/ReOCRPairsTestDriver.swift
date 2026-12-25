@@ -147,16 +147,16 @@ enum ReOCRPairsTestDriver {
             // 3. Replacement pages.
             let reading = OCRResult(text: "A much better reading of image 1.", classification: .folderLabel,
                                     errorMessage: nil, errorCode: nil)
-            let page = try ReOCRPairs.replacementPage(for: p1[0], result: reading, model: model, kind: .handwritten)
-            guard let newPage = PDFDocument(data: page)?.page(at: 0) else { check("3 the page is made", false); return }
-            let parsed = PDFHeaderParser.parse(newPage)
-            let h = parsed.header
+            let rep = try ReOCRPairs.replacement(for: p1[0], result: reading, model: model, kind: .handwritten)
+            guard let newPage = PDFDocument(data: rep.page)?.page(at: 0) else { check("3 the page is made", false); return }
+            let h: PDFPageHeader? = rep.header
+            let bodyText = (newPage.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
             check("3 the original filename reads back as before", h?.originalFilename == p1[0].header?.originalFilename, "\(String(describing: h))")
             check("3 the classification is the pair's, not the reading's", h?.classification == "Document Start")
             check("3 the source date is kept", h?.documentDate == "12 March 1952" && h?.sentWith == nil)
             check("3 the new Kind is written", h?.kind == .handwritten)
             check("3 the new reader is named", h?.provenance?.model == model.displayName, "\(String(describing: h?.provenance))")
-            check("3 the body is the new text", parsed.body.contains("A much better reading") && !parsed.body.contains("Old reading"))
+            check("3 the body is the new text", bodyText.contains("A much better reading") && !bodyText.contains("Old reading") && !bodyText.contains("Extracted text."))
             // S-061: Improve OCR honors textColumns when rewriting page 2.
             let longBody = (1...28).map {
                 "Paragraph \($0): Archival correspondence regarding fiscal allocations and committee minutes for the spring term."
@@ -164,15 +164,14 @@ enum ReOCRPairsTestDriver {
             let longReading = OCRResult(text: longBody, classification: nil, errorMessage: nil, errorCode: nil)
             let oneColData = try ReOCRPairs.replacementPage(for: p1[0], result: longReading, model: model,
                                                             kind: .typewritten, textColumns: 1)
-            let twoColData = try ReOCRPairs.replacementPage(for: p1[0], result: longReading, model: model,
-                                                            kind: .typewritten, textColumns: 2)
+            let twoCol = try ReOCRPairs.replacement(for: p1[0], result: longReading, model: model,
+                                                    kind: .typewritten, textColumns: 2)
             let oneColDoc = PDFDocument(data: oneColData)
-            let twoColDoc = PDFDocument(data: twoColData)
+            let twoColDoc = PDFDocument(data: twoCol.page)
             let oneColPage = oneColDoc?.page(at: 0)
             let twoColPage = twoColDoc?.page(at: 0)
             let oneColHeight = oneColPage?.bounds(for: .mediaBox).height ?? 0
             let twoColHeight = twoColPage?.bounds(for: .mediaBox).height ?? 0
-            let twoColParsed = twoColPage.map { PDFHeaderParser.parse($0) }
             let oneColBounds = oneColPage.flatMap { page in
                 oneColDoc?.findString("Paragraph 28", withOptions: []).first?.bounds(for: page)
             }
@@ -183,7 +182,7 @@ enum ReOCRPairsTestDriver {
             let twoColRight = twoColBounds.map { !$0.isNull && !$0.isEmpty && $0.minX > 300 } ?? false
             check("3 S-061 replacementPage lays out two columns when textColumns is 2",
                   twoColHeight > 0 && twoColHeight < oneColHeight && oneColLeft && twoColRight
-                    && twoColParsed?.header?.originalFilename == p1[0].header?.originalFilename,
+                    && twoCol.header.originalFilename == p1[0].header?.originalFilename,
                   "1-col h=\(oneColHeight) b=\(String(describing: oneColBounds)) 2-col h=\(twoColHeight) b=\(String(describing: twoColBounds))")
             do {
                 _ = try ReOCRPairs.replacementPage(for: p1[0], result: OCRResult(text: "  \n", classification: nil,
@@ -207,19 +206,24 @@ enum ReOCRPairsTestDriver {
             case .success(let pl):
                 check("3 a long underscored name is read", pl[0].header?.originalFilename?.replacingOccurrences(of: "\n", with: "") == longName,
                       "\(String(describing: pl[0].header?.originalFilename))")
-                let made = try? ReOCRPairs.replacementPage(for: pl[0], result: reading, model: model, kind: nil)
-                let kept = made.flatMap { PDFDocument(data: $0)?.page(at: 0) }.map { PDFHeaderParser.parse($0) }
-                check("3 a long underscored name is kept", kept?.header?.originalFilename?.replacingOccurrences(of: "\n", with: "") == longName
-                      && kept?.header?.provenance != nil, "\(String(describing: kept?.header))")
+                let made = try? ReOCRPairs.replacement(for: pl[0], result: reading, model: model, kind: nil)
+                check("3 a long underscored name is kept", made?.header.originalFilename?.replacingOccurrences(of: "\n", with: "") == longName
+                      && made?.header.provenance != nil, "\(String(describing: made?.header))")
             case .failure(let r):
                 check("3 a long underscored name is read", false, "\(r)")
             }
 
             // 4. End to end on the middle pair.
-            let mid = try ReOCRPairs.replacementPage(for: p3[1], result: OCRResult(text: "New reading of image 3.",
-                                                     classification: nil, errorMessage: nil, errorCode: nil),
-                                                     model: model, kind: .printed)
-            let cand = try ReOCRIncrementalWriter.candidate(original: three, replacements: [p3[1].textIndex: mid])
+            let mid = try ReOCRPairs.replacement(for: p3[1], result: OCRResult(text: "New reading of image 3.",
+                                                 classification: nil, errorMessage: nil, errorCode: nil),
+                                                 model: model, kind: .printed)
+            var cand = try ReOCRIncrementalWriter.candidate(original: three, replacements: [p3[1].textIndex: mid.page])
+            if let doc = PDFDocument(data: three), let ref = doc.documentRef,
+               var headers = PDFHeaderCarrier.pages(of: ref), headers.count == doc.pageCount {
+                headers[p3[1].textIndex] = mid.carriedHeader
+                cand = try SearchableArchival.updateMetadata(of: cand, pageHeaders: headers,
+                                                             pageRoles: PDFPageRole.roles(of: doc))
+            }
             guard case .success(let after) = ReOCRPairs.validate(cand) else { check("4 the candidate validates", false); return }
             check("4 the candidate still has three pairs", after.count == 3)
             check("4 pair 2 has its new Kind and kept classification",

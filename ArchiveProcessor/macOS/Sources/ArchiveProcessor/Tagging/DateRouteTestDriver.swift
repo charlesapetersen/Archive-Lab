@@ -475,8 +475,11 @@ enum DateRouteTestDriver {
         let pdf = tmp.appendingPathComponent("scan_001.pdf")
         _ = try? PDFGenerator().generate(imageURL: image, result: result, model: model, outputURL: pdf,
                                          originalFileName: "scan_001.jpg", pageKind: .typewritten)
+        func parsePair(_ data: Data) -> ParsedPDFTextPage? {
+            PDFDocument(data: data).flatMap { PDFHeaderParser.parse(in: $0, at: 1) }
+        }
         guard let original = try? Data(contentsOf: pdf),
-              let oldHeader = PDFDocument(data: original)?.page(at: 1).map({ PDFHeaderParser.parse($0) })?.header else {
+              let oldHeader = parsePair(original)?.header else {
             check("4 a generated pair", false); return
         }
         let gen = PDFGenerator()
@@ -488,7 +491,7 @@ enum DateRouteTestDriver {
         _ = try? gen.generate(imageURL: image, result: result, model: model, outputURL: datedURL,
                               originalFileName: "scan_001.jpg", sourceDates: fields, pageKind: .typewritten)
         guard let added = try? Data(contentsOf: datedURL) else { check("4 an older dated pair", false); return }
-        let back = PDFDocument(data: added)?.page(at: 1).map { PDFHeaderParser.parse($0) }
+        let back = parsePair(added)
         var expected = oldHeader
         expected.documentDate = fields.documentDate
         expected.sentWith = fields.sentWith
@@ -506,7 +509,7 @@ enum DateRouteTestDriver {
         if let longData = try? Data(contentsOf: longURL),
            case .rewrite(let long) = gen.classificationRewrite(of: longData, sourceName: "scan_001.jpg", classification: "Box",
                                                                body: text, textColumns: 2) {
-            let lp = PDFDocument(data: long)?.page(at: 1).map { PDFHeaderParser.parse($0) }
+            let lp = parsePair(long)
             check("4 an older long line is kept fitted to one line and reads back whole (two text columns)",
                   lp?.header?.dateEvidence == h && PDFGenerator.squashed(lp?.body ?? "") == PDFGenerator.squashed(text), "\(String(describing: lp))")
         } else { check("4 an older long line is kept fitted to one line and reads back whole (two text columns)", false) }
@@ -552,7 +555,7 @@ enum DateRouteTestDriver {
         // W40.fix-processor-review-classification-stale — the Classification line follows a review's class.
         if case .rewrite(let boxed) = gen.classificationRewrite(of: added, sourceName: "scan_001.jpg", classification: "Box",
                                                                  body: text, textColumns: 1) {
-            let bp = PDFDocument(data: boxed)?.page(at: 1).map { PDFHeaderParser.parse($0) }
+            let bp = parsePair(boxed)
             var want = expected
             want.classification = "Box"
             check("4c rewrite changes the Classification line; the evidence, every other line and the body read back unchanged",
@@ -565,7 +568,7 @@ enum DateRouteTestDriver {
         if case .rewrite(let bare) = gen.classificationRewrite(of: added, sourceName: "scan_001.jpg", classification: nil,
                                                                 body: text, textColumns: 1) {
             check("4c nil removes the line",
-                  PDFDocument(data: bare)?.page(at: 1).map { PDFHeaderParser.parse($0) }?.header?.classification == nil)
+                  parsePair(bare)?.header?.classification == nil)
         } else { check("4c nil removes the line", false) }
         if let twoData = try? Data(contentsOf: two), case .skipped = gen.classificationRewrite(
             of: twoData, sourceName: "scan_001.jpg", classification: "Box", body: text, textColumns: 1) {
@@ -582,7 +585,7 @@ enum DateRouteTestDriver {
         job.appliedTags = ["1957", "Date Uncertain"]
         p.jobs = [job]
         p.outputURLMap = [image: pdf]
-        func pageTwo(_ url: URL) -> PDFPageHeader? { PDFDocument(url: url)?.page(at: 1).flatMap { PDFHeaderParser.parse($0).header } }
+        func pageTwo(_ url: URL) -> PDFPageHeader? { PDFDocument(url: url).flatMap { PDFHeaderParser.pageHeader(in: $0, at: 1) } }
         p.updateClassification(at: 0, to: .boxLabel)
         let edited = pageTwo(pdf)
         check("4c an edit rewrites page 2's Classification, the evidence line kept",
@@ -1155,9 +1158,8 @@ enum DateRouteTestDriver {
               !dTags.contains("1951") && !dTags.contains("1950") && dTags.contains("Date Uncertain")
               && dd?.evidenceClass == DateRoute.EvidenceClass.none && dd?.year == nil && dd?.quote == nil, "\(dTags)")
         func header(_ out: [String: URL], _ m: String) -> ParsedPDFTextPage? {
-            guard let pdf = out[m],
-                  let doc = PDFDocument(url: pdf), doc.pageCount == 2, let page = doc.page(at: 1) else { return nil }
-            return PDFHeaderParser.parse(page)
+            guard let pdf = out[m], let doc = PDFDocument(url: pdf), doc.pageCount == 2 else { return nil }
+            return PDFHeaderParser.parse(in: doc, at: 1)
         }
         // W49.storage-drop-dead-copies: page 2 carries no date lines; the dates and their evidence are catalogue facts,
         // which `rememberCatalogueFields` builds from the tags and the decision the processor holds for each page.
@@ -1857,8 +1859,8 @@ enum DateRouteTestDriver {
                 && evidence?.observedValue?.date == ArchiveDate.parse(wireValue: observed ?? value)
         }
         func evidence(_ gid: String) -> String? {
-            guard let pdf = staged(gid)?.pdfURLs.first, let doc = PDFDocument(url: pdf), let page = doc.page(at: 1) else { return nil }
-            return PDFHeaderParser.parse(page).header?.dateEvidence
+            guard let pdf = staged(gid)?.pdfURLs.first, let doc = PDFDocument(url: pdf) else { return nil }
+            return PDFHeaderParser.pageHeader(in: doc, at: 1)?.dateEvidence
         }
 
         check("6 Live: one metadata call each, with its page image, dated three (not D or E, whose phone years win)",

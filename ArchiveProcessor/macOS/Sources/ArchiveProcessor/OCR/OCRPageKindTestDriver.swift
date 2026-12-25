@@ -291,15 +291,18 @@ enum OCRPageKindTestDriver {
               (try? JSONDecoder().decode(OCRResult.self, from: Data(older.utf8)))?.pageReader == nil)
         let pdfURL = root.appendingPathComponent("page.pdf")
         _ = try? PDFGenerator().generate(imageURL: image, result: r, model: claude, outputURL: pdfURL)
-        let header = PDFDocument(url: pdfURL)?.page(at: 1)?.string ?? ""
+        let extracted = PDFHeaderParser.extract(pdfURL)
+        let header = extracted?.processingHeader ?? ""
+        let page2Text = PDFDocument(url: pdfURL)?.page(at: 1)?.string ?? ""
         check("6 the PDF header names the model that read the page, not the run's",
-              header.contains("Gemini \u{00B7} \(flash.displayName)") && !header.contains(claude.displayName))
-        let parsedHeader = PDFHeaderParser.parse(header)
+              header.contains("Gemini \u{00B7} \(flash.displayName)") && !header.contains(claude.displayName)
+              && !page2Text.contains("Extracted text."))
+        let parsedHeader = extracted?.textPages.first?.header
         check("6 structured header round-trips Kind, actual reader and body together",
-              parsedHeader.header?.kind == .typewritten
-              && parsedHeader.header?.provenance?.provider == "Gemini"
-              && parsedHeader.header?.provenance?.model == flash.displayName
-              && parsedHeader.body == r.text)
+              parsedHeader?.kind == .typewritten
+              && parsedHeader?.provenance?.provider == "Gemini"
+              && parsedHeader?.provenance?.model == flash.displayName
+              && extracted?.strippedBody == r.text)
         check("6 the reclassify copy keeps the record",
               r.with(classification: .documentContinuation, rotationDegrees: 90).pageReader == r.pageReader)
 

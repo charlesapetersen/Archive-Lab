@@ -31,8 +31,11 @@ extension PDFGenerator {
     private func headerRewrite(of pdf: Data, sourceName: String, body: String, textColumns: Int,
                                allowMerged: Bool = false, change: (inout PDFPageHeader) -> Void) -> DateEvidenceRewrite {
         guard let doc = PDFDocument(data: pdf), !doc.isLocked else { return .skipped("not readable") }
-        let carried = doc.documentRef.flatMap(PDFHeaderCarrier.pages(of:))
-        guard carried == nil || carried?.count == doc.pageCount else { return .skipped("the header list does not fit") }
+        let carrier = doc.documentRef.map(PDFHeaderCarrier.metadata(of:))
+        let carried = carrier?.headers
+        let carriedRoles = carrier?.roles
+        guard carried == nil || carried?.count == doc.pageCount,
+              carriedRoles == nil || carriedRoles?.count == doc.pageCount else { return .skipped("the header list does not fit") }
         // An unfiled working PDF carries its catalogue identity from its write (W49.proc-identity-at-write): kept.
         let identity = doc.documentRef.flatMap(CataloguePDFIdentity.identity(in:))
         let roles = PDFPageRole.roles(of: doc)
@@ -42,15 +45,17 @@ extension PDFGenerator {
 
         // Merged files may mix pairs and searchable pages. A searchable layer's word check can
         // match a superset of the reading, so require a unique name before checking the body.
-        var match: (index: Int, parsed: ParsedPDFTextPage)?
+        var match: (index: Int, parsed: ParsedPDFTextPage, inXMP: Bool)?
         for (index, role) in roles.enumerated() where role != .image {
             guard let page = doc.page(at: index) else { return .skipped("a page is missing") }
-            let parsed = role == .searchable ? carried?[index].map(PDFHeaderParser.parse) : PDFHeaderParser.parse(page)
+            let xmpHeader = carried?[index]
+            let inXMP = role == .searchable || xmpHeader != nil
+            let parsed = inXMP ? xmpHeader.map(PDFHeaderParser.parse) : PDFHeaderParser.parse(page)
             guard let parsed, let old = parsed.header, Self.namesSource(old, sourceName) else { continue }
             guard match == nil else { return .skipped("more than one page matches the source name") }
-            match = (index, parsed)
+            match = (index, parsed, inXMP)
         }
-        guard let (index, parsed) = match, let old = parsed.header, let page = doc.page(at: index) else {
+        guard let (index, parsed, inXMP) = match, let old = parsed.header, let page = doc.page(at: index) else {
             return .skipped("no header matches the source name")
         }
         guard let provenance = old.rawProvenance, old.provenance != nil,
@@ -59,9 +64,14 @@ extension PDFGenerator {
         }
         let searchable = roles[index] == .searchable
         let bodyKey = Self.squashed(body)
-        let matchesReading = searchable
-            ? parsed.body.isEmpty && OutputForm.holds(page.string ?? "", every: body)
-            : Self.squashed(parsed.body) == bodyKey
+        let matchesReading: Bool
+        if searchable {
+            matchesReading = parsed.body.isEmpty && OutputForm.holds(page.string ?? "", every: body)
+        } else if inXMP {
+            matchesReading = parsed.body.isEmpty && Self.squashed(page.string ?? "") == bodyKey
+        } else {
+            matchesReading = Self.squashed(parsed.body) == bodyKey
+        }
         guard matchesReading else { return .skipped("the page's text is not this run's") }
 
         var expected = old
@@ -71,8 +81,8 @@ extension PDFGenerator {
         let (header, fit) = Self.headerText(expected, name: sourceName, provenance: provenance)
         var newHeaders = carried
         let replacement: PDFPage?
-        if searchable {
-            newHeaders?[index] = header
+        if inXMP {
+            newHeaders?[index] = PDFHeaderCarrier.storable(header)
             expected.originalFilename = Self.headerFileName(sourceName)
             replacement = nil
         } else {
@@ -82,9 +92,10 @@ extension PDFGenerator {
 
         let data: Data?
         let needsObjectCopy = Self.needsObjectCopy(doc)
-        if newHeaders != nil || needsObjectCopy {
+        if newHeaders != nil || carriedRoles != nil || needsObjectCopy {
             data = Self.searchableRewrite(doc, original: pdf,
                                           pageHeaders: newHeaders ?? Array(repeating: nil, count: doc.pageCount),
+                                          pageRoles: carriedRoles,
                                           replacing: replacement.map { (index, $0) }, catalogueIdentity: identity,
                                           needsObjectCopy: needsObjectCopy)
         } else {
@@ -95,11 +106,12 @@ extension PDFGenerator {
         }
         guard let data, let made = PDFDocument(data: data), made.pageCount == doc.pageCount,
               made.documentRef.flatMap(PDFHeaderCarrier.pages(of:)) == newHeaders,
+              made.documentRef.flatMap(PDFHeaderCarrier.roles(of:)) == carriedRoles,
               made.documentRef.flatMap(CataloguePDFIdentity.identity(in:)) == identity else {
             return .skipped("the new file does not read back")
         }
 
-        for offset in roles.indices where searchable || offset != index {
+        for offset in roles.indices where inXMP || offset != index {
             guard let before = doc.page(at: offset), let after = made.page(at: offset),
                   before.pageRef != nil, after.pageRef != nil,
                   after.bounds(for: .mediaBox) == before.bounds(for: .mediaBox), after.rotation == before.rotation,
@@ -107,10 +119,10 @@ extension PDFGenerator {
                 return .skipped("an unchanged page does not read back")
             }
         }
-        let readBack = searchable ? newHeaders?[index].map(PDFHeaderParser.parse)
+        let readBack = inXMP ? newHeaders?[index].map(PDFHeaderParser.parse)
             : made.page(at: index).map(PDFHeaderParser.parse)
         guard let readBack, readBack.header == expected,
-              Self.squashed(readBack.body) == (searchable ? "" : bodyKey) else {
+              Self.squashed(readBack.body) == (inXMP ? "" : bodyKey) else {
             return .skipped("the new header does not read back as expected")
         }
         return .rewrite(data)
@@ -157,6 +169,7 @@ extension PDFGenerator {
 
     /// Use qpdf to keep the searchable pages' compressed streams. Quartz is the fallback used by merge.
     private static func searchableRewrite(_ doc: PDFDocument, original pdf: Data, pageHeaders: [String?],
+                                          pageRoles: [PDFPageRole]? = nil,
                                           replacing: (index: Int, page: PDFPage)?,
                                           catalogueIdentity: CataloguePDFIdentity?, needsObjectCopy: Bool) -> Data? {
         guard !Task.isCancelled else { return nil }
@@ -173,10 +186,12 @@ extension PDFGenerator {
                 guard let newBytes = archivalData(replacement) else { throw PDFError.writeFailed }
                 let newPage = dir.appendingPathComponent("page.pdf")
                 try newBytes.write(to: newPage, options: .withoutOverwriting)
-                return try SearchableArchival.data([url], pageHeaders: pageHeaders, catalogueIdentity: catalogueIdentity,
+                return try SearchableArchival.data([url], pageHeaders: pageHeaders, pageRoles: pageRoles,
+                                                   catalogueIdentity: catalogueIdentity,
                                                    replacing: (replacing.index, newPage))
             }
-            return try SearchableArchival.data([url], pageHeaders: pageHeaders, catalogueIdentity: catalogueIdentity)
+            return try SearchableArchival.data([url], pageHeaders: pageHeaders, pageRoles: pageRoles,
+                                               catalogueIdentity: catalogueIdentity)
         } catch {
             guard !Task.isCancelled else { return nil }
             guard !needsObjectCopy else {
@@ -189,10 +204,10 @@ extension PDFGenerator {
         }
         if let replacing {
             guard let out = withReplacement(in: doc, at: replacing.index, page: replacing.page) else { return nil }
-            return archivalData(out, pageHeaders: pageHeaders, catalogueIdentity: catalogueIdentity)
+            return archivalData(out, pageHeaders: pageHeaders, pageRoles: pageRoles, catalogueIdentity: catalogueIdentity)
         }
         guard (0..<doc.pageCount).allSatisfy({ doc.page(at: $0)?.pageRef != nil }) else { return nil }
-        return archivalData(doc, pageHeaders: pageHeaders, catalogueIdentity: catalogueIdentity)
+        return archivalData(doc, pageHeaders: pageHeaders, pageRoles: pageRoles, catalogueIdentity: catalogueIdentity)
     }
 
     /// Text with every white space removed: PDFKit's read-back changes line breaks and spacing, never the characters.

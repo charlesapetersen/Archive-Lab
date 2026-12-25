@@ -163,18 +163,25 @@ public struct ExtractedContent: Sendable {
     }
 }
 
-/// W42.int-s5-searchable — what one physical page of an output is. With a carrier list (`PDFHeaderCarrier`) that has an
-/// entry for every page, a page with a header is a searchable page, and the pages without one pair up in order, image
-/// then text (an image left at the end, or before a searchable page, has no text page). Without a list that fits (none,
-/// or the file was edited), a file is pairs (even pages images, odd pages text) only when one of its odd pages reads as
-/// a SPEC text page, header and all (W40.reader-plain-pdf); otherwise it is an ordinary PDF, not made by the Processor,
-/// and every page is its own page with no text page beside it.
+/// W42.int-s5-searchable / W52.pdf-drop-burned-in-header — what one physical page of an output is.
+/// With an explicit `archivesuite:pageRoles` list (`PDFHeaderCarrier`) whose count matches `pageCount`, those roles
+/// are authoritative. Otherwise, with a `pageHeaders` list whose count matches `pageCount`, a page with a header is
+/// `searchable` and pages without one pair up in order, image then text (an image left at the end, or before a
+/// searchable page, has no text page). Without a list that fits (none, or the file was edited), a file is pairs
+/// (even pages images, odd pages text) only when one of its odd pages reads as a SPEC text page with an inline
+/// header (W40.reader-plain-pdf); otherwise it is an ordinary PDF and every page is `.searchable`.
 public enum PDFPageRole: String, Sendable, Equatable {
     case image, text, searchable
 
     public static func roles(of document: PDFDocument) -> [PDFPageRole] {
-        if let carried = document.documentRef.flatMap(PDFHeaderCarrier.pages(of:)), carried.count == document.pageCount {
-            return roles(carried: carried, pageCount: document.pageCount)
+        if let ref = document.documentRef {
+            let carried = PDFHeaderCarrier.metadata(of: ref)
+            if let explicit = carried.roles, explicit.count == document.pageCount {
+                return explicit
+            }
+            if let headers = carried.headers, headers.count == document.pageCount {
+                return roles(carried: headers, pageCount: document.pageCount)
+            }
         }
         return uncarried(document)
     }
@@ -264,9 +271,12 @@ public enum PDFHeaderParser {
 
     public static func extract(_ url: URL) -> ExtractedContent? {
         guard let doc = PDFDocument(url: url), !doc.isLocked else { return nil }
-        // A list that does not fit is not read (`PDFPageRole`), so no page takes its header from it.
-        let carried = doc.documentRef.flatMap(PDFHeaderCarrier.pages(of:)).flatMap { $0.count == doc.pageCount ? $0 : nil }
-        let roles = carried.map { PDFPageRole.roles(carried: $0, pageCount: doc.pageCount) }
+        // A list that does not fit is not read (`PDFPageRole`), so no page takes its header or role from it.
+        let carrier = doc.documentRef.map(PDFHeaderCarrier.metadata(of:))
+        let carried = carrier?.headers.flatMap { $0.count == doc.pageCount ? $0 : nil }
+        let explicitRoles = carrier?.roles.flatMap { $0.count == doc.pageCount ? $0 : nil }
+        let roles = explicitRoles
+            ?? carried.map { PDFPageRole.roles(carried: $0, pageCount: doc.pageCount) }
             ?? PDFPageRole.uncarried(doc)
         var texts: [String] = []
         var bodies: [String] = []
@@ -277,7 +287,7 @@ public enum PDFHeaderParser {
             guard let page = doc.page(at: i) else { continue }
             let text = page.string ?? ""
             let carriedText = carried?[i]
-            // A merged PDF may contain a processing page outside the paired layout the viewer inferred.
+            // A merged PDF may contain a legacy processing page outside the paired layout the viewer inferred.
             let inline = carriedText == nil && (roles[i] == .text || text.contains("Extracted text.")) ? parse(page) : nil
             let carriedHeader = carriedText.flatMap { parse($0).header }
             let headerText = carriedHeader == nil ? (inline?.headerText ?? "") : (carriedText ?? "")
@@ -295,9 +305,19 @@ public enum PDFHeaderParser {
                         body: text.trimmingCharacters(in: .whitespacesAndNewlines))
                 }
             case .text:
+                // W52.pdf-drop-burned-in-header: text page carries pure body; its header lives in XMP when present.
+                let pageHeader = carriedHeader ?? inline?.header
+                if carriedHeader != nil, let carriedText { texts.append(carriedText) }
                 if !text.isEmpty { texts.append(text) }
-                textPages.append(PDFTextPageMetadata(pageIndex: i, header: inline?.header))
-                if firstTextPage == nil { firstTextPage = inline }
+                textPages.append(PDFTextPageMetadata(pageIndex: i, header: pageHeader))
+                if firstTextPage == nil {
+                    if let carriedHeader {
+                        firstTextPage = ParsedPDFTextPage(header: carriedHeader,
+                            body: text.trimmingCharacters(in: .whitespacesAndNewlines))
+                    } else {
+                        firstTextPage = inline
+                    }
+                }
             case .image:
                 if !text.isEmpty { texts.append(text) }
             }
@@ -311,16 +331,43 @@ public enum PDFHeaderParser {
             processingHeader: headers.joined(separator: "\n"))
     }
 
+    /// The header of physical page `index` in `doc`: reads XMP (`PDFHeaderCarrier`) first when the list fits,
+    /// falling back to an inline text-page header when absent.
+    public static func pageHeader(in doc: PDFDocument, at index: Int) -> PDFPageHeader? {
+        guard index >= 0, index < doc.pageCount else { return nil }
+        if let carried = doc.documentRef.flatMap(PDFHeaderCarrier.pages(of:)),
+           carried.count == doc.pageCount, let text = carried[index] {
+            return parse(text).header
+        }
+        return doc.page(at: index).flatMap { parse($0).header }
+    }
+
+    /// Parses physical page `index` in `doc`, reading its header from XMP (`PDFHeaderCarrier`) when carried
+    /// (with the page's visible text as body) and falling back to inline text-page parsing otherwise.
+    public static func parse(in doc: PDFDocument, at index: Int) -> ParsedPDFTextPage? {
+        guard index >= 0, index < doc.pageCount, let page = doc.page(at: index) else { return nil }
+        if let carried = doc.documentRef.flatMap(PDFHeaderCarrier.pages(of:)),
+           carried.count == doc.pageCount, let text = carried[index] {
+            return ParsedPDFTextPage(header: parse(text).header,
+                                     body: (page.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines),
+                                     headerLineCount: 0, headerText: text)
+        }
+        return parse(page)
+    }
+
     /// The header of every text page and searchable page of `doc`, in page order (`PDFPageRole`), without the bodies:
     /// for a caller that summarizes Kind or reader across a file.
     public static func textPageHeaders(_ doc: PDFDocument) -> [PDFPageHeader?] {
         // A list that does not fit is not read (`PDFPageRole`), so no page takes its header from it.
-        let carried = doc.documentRef.flatMap(PDFHeaderCarrier.pages(of:)).flatMap { $0.count == doc.pageCount ? $0 : nil }
+        let carrier = doc.documentRef.map(PDFHeaderCarrier.metadata(of:))
+        let carried = carrier?.headers.flatMap { $0.count == doc.pageCount ? $0 : nil }
         let roles = PDFPageRole.roles(of: doc)
         return roles.indices.compactMap { i -> PDFPageHeader?? in
             switch roles[i] {
             case .image: return nil
-            case .text: return .some(doc.page(at: i).flatMap { parse($0).header })
+            case .text:
+                if let text = carried?[i] { return .some(parse(text).header) }
+                return .some(doc.page(at: i).flatMap { parse($0).header })
             case .searchable: return .some(carried?[i].flatMap { parse($0).header })
             }
         }

@@ -114,12 +114,33 @@ def display_date(f):
 
 
 def page2_header(pdf: Path):
-    """Page 2's header by the SPEC's layout, read with pypdf; None when page 2 does not start with the sentinel."""
+    """Page 2's header by the SPEC's layout, read independently with pypdf from XMP `archivesuite:pageHeaders`
+    (W52.pdf-drop-burned-in-header), falling back to inline page-2 text for legacy files."""
+    import xml.etree.ElementTree as ET
     from pypdf import PdfReader
     reader = PdfReader(str(pdf))
     if len(reader.pages) < 2:
         return None, len(reader.pages)
-    lines = [ln.rstrip() for ln in (reader.pages[1].extract_text() or "").splitlines()]
+    carried = None
+    try:
+        meta_obj = reader.trailer["/Root"].get("/Metadata")
+        if meta_obj is not None:
+            raw_xmp = meta_obj.get_object().get_data().decode("utf-8", errors="strict")
+            start = raw_xmp.find("<x:xmpmeta")
+            end = raw_xmp.rfind("</x:xmpmeta>")
+            if start != -1 and end != -1:
+                root = ET.fromstring(raw_xmp[start:end + len("</x:xmpmeta>")])
+                ns = {
+                    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+                    "as": "https://github.com/charlesapetersen/Archive-Suite/ns/pdf/1.0/",
+                }
+                items = [li.text or "" for li in root.findall(".//as:pageHeaders/rdf:Seq/rdf:li", ns)]
+                if len(items) == len(reader.pages) and items[1]:
+                    carried = items[1]
+    except Exception:
+        carried = None
+    source_text = carried if carried is not None else (reader.pages[1].extract_text() or "")
+    lines = [ln.rstrip() for ln in source_text.splitlines()]
     if not lines or lines[0] != "Extracted text.":
         return None, len(reader.pages)
     h = {"originalFilename": None, "provenance": None}

@@ -179,7 +179,8 @@ extension SegmentPDFExport {
         switch roles[index] {
         case .image:
             guard roles.indices.contains(index + 1), roles[index + 1] == .text else { return nil }
-            return pdf.page(at: index + 1).flatMap { PDFHeaderParser.parse($0).header }
+            return carried?[index + 1].flatMap { PDFHeaderParser.parse($0).header }
+                ?? pdf.page(at: index + 1).flatMap { PDFHeaderParser.parse($0).header }
         case .text: return nil
         case .searchable: return carried?[index].flatMap { PDFHeaderParser.parse($0).header }
         }

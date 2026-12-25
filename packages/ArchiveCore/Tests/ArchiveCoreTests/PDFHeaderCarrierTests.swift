@@ -87,7 +87,7 @@ final class PDFHeaderCarrierTests: XCTestCase {
     }
 
     /// W40.reader-plain-pdf — pages drawn with selectable text; `carried` adds the XMP list.
-    private func writePDF(_ pages: [String], carried: [String?]? = nil) throws -> URL {
+    private func writePDF(_ pages: [String], carried: [String?]? = nil, roles: [PDFPageRole]? = nil) throws -> URL {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("carrier-\(UUID().uuidString).pdf")
         var bounds = CGRect(x: 0, y: 0, width: 612, height: 792)
         let context = try XCTUnwrap(CGContext(url as CFURL, mediaBox: &bounds, nil))
@@ -100,7 +100,7 @@ final class PDFHeaderCarrierTests: XCTestCase {
             context.endPDFPage()
         }
         if let carried {
-            context.addDocumentMetadata(try XCTUnwrap(PDFHeaderCarrier.adding(pages: carried, to: Data(quartz.utf8))) as CFData)
+            context.addDocumentMetadata(try XCTUnwrap(PDFHeaderCarrier.adding(pages: carried, roles: roles, to: Data(quartz.utf8))) as CFData)
         }
         context.closePDF()
         return url
@@ -188,5 +188,47 @@ final class PDFHeaderCarrierTests: XCTestCase {
         let paired = try writePDF(["Image", textPage], carried: [header])
         defer { try? FileManager.default.removeItem(at: paired) }
         XCTAssertEqual(PDFHeaderParser.extract(paired)?.pageRoles, [.image, .text])
+    }
+
+    func testExplicitPageRolesAndPureTextPageInXMP() throws {
+        // W52.pdf-drop-burned-in-header: Page 2 holds pure OCR body text with no burned-in header;
+        // provenance and explicit page roles live in invisible XMP.
+        let url = try writePDF(["", "Dear Sir, this is pure OCR body text."],
+                               carried: [nil, header],
+                               roles: [.image, .text])
+        defer { try? FileManager.default.removeItem(at: url) }
+        let doc = try XCTUnwrap(PDFDocument(url: url))
+        XCTAssertEqual(PDFPageRole.roles(of: doc), [.image, .text])
+        XCTAssertEqual(PDFHeaderCarrier.roles(of: try XCTUnwrap(doc.documentRef)), [.image, .text])
+        XCTAssertFalse((doc.page(at: 1)?.string ?? "").contains("Extracted text."))
+
+        let content = try XCTUnwrap(PDFHeaderParser.extract(url))
+        XCTAssertEqual(content.pageRoles, [.image, .text])
+        XCTAssertEqual(content.textPages.map(\.pageIndex), [1])
+        XCTAssertEqual(content.textPages[0].header?.kind, .printed)
+        XCTAssertEqual(content.textPages[0].header?.originalFilename, "memo & <copy>.jpg")
+        XCTAssertEqual(content.strippedBody, "Dear Sir, this is pure OCR body text.")
+        XCTAssertEqual(content.searchBody, "Dear Sir, this is pure OCR body text.")
+        XCTAssertEqual(content.processingHeader, header)
+        XCTAssertEqual(PDFHeaderParser.textPageHeaders(doc).count, 1)
+        XCTAssertEqual(PDFHeaderParser.textPageHeaders(doc)[0]?.kind, .printed)
+        XCTAssertEqual(PDFHeaderParser.pageHeader(in: doc, at: 1)?.kind, .printed)
+
+        let targets = try XCTUnwrap(ImproveOCRPageLayout.targets(in: doc))
+        XCTAssertEqual(targets.count, 1)
+        XCTAssertEqual(targets[0].imageIndex, 0)
+        XCTAssertEqual(targets[0].textIndex, 1)
+        XCTAssertEqual(targets[0].header?.kind, .printed)
+    }
+
+    func testReplacingXMPHeadersAndRolesPreservesCatalogueIdentity() throws {
+        let id = CataloguePDFIdentity(fileID: UUID(), contentRevision: UUID())
+        let base = try XCTUnwrap(PDFHeaderCarrier.adding(pages: [nil, header], roles: [.image, .text], to: Data(quartz.utf8)))
+        let withID = try XCTUnwrap(id.adding(to: base))
+        let updatedHeader = "Extracted text.\nmemo & <copy>.jpg\nAnthropic \u{00B7} Claude \u{00B7} 25 December 2026\nKind: handwritten"
+        let replaced = try XCTUnwrap(PDFHeaderCarrier.replacing(pages: [nil, updatedHeader], roles: [.image, .text], in: withID))
+        XCTAssertEqual(PDFHeaderCarrier.pages(inXMP: replaced), [nil, updatedHeader])
+        XCTAssertEqual(PDFHeaderCarrier.roles(inXMP: replaced), [.image, .text])
+        XCTAssertEqual(CataloguePDFIdentity.identity(inXMP: replaced), id)
     }
 }

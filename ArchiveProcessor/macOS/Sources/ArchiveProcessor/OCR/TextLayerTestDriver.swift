@@ -105,7 +105,8 @@ enum TextLayerTestDriver {
             guard let doc = PDFDocument(url: out), doc.pageCount == 2, let image = doc.page(at: 0), let text = doc.page(at: 1)
             else { check("2 \(name) two pages", false); continue }
             check("2 \(name) the text page is page 2",
-                  text.string?.hasPrefix("Extracted text.") == true, String(text.string?.prefix(40) ?? ""))
+                  text.string?.contains("MEMORANDUM") == true && text.string?.contains("Extracted text.") == false
+                  && PDFHeaderParser.pageHeader(in: doc, at: 1) != nil, String(text.string?.prefix(40) ?? ""))
             check("2 \(name) the archival image retains the glyphless OCR font",
                   image.pageRef.map(TextLayer.hasGlyphlessOCR) == true)
             let layer = image.string ?? ""
@@ -296,11 +297,10 @@ enum TextLayerTestDriver {
         do {
             let newReading = OCRResult(text: "A better reading.", classification: nil,
                                        errorMessage: nil, errorCode: nil)
-            let data = try ReOCRPairs.replacementPage(for: pair, result: newReading,
-                                                      model: LLMModel.appleVisionModels[0], kind: .typewritten)
-            let page = PDFDocument(data: data)?.page(at: 0)
+            let rep = try ReOCRPairs.replacement(for: pair, result: newReading,
+                                                 model: LLMModel.appleVisionModels[0], kind: .typewritten)
             check("4 Improve OCR keeps the turn of the same image",
-                  page.flatMap { PDFHeaderParser.parse($0).header?.straightenedDegrees } == expected)
+                  rep.header.straightenedDegrees == expected)
             let merged = dir.appendingPathComponent("skewed-mixed.pdf")
             try gen.mergeDocumentPDFs(sourcePDFs: [pairURL, levelURL, searchableURL], outputURL: merged)
             check("4 a mixed merge keeps the turn for each source page",
@@ -818,7 +818,8 @@ enum TextLayerTestDriver {
         if let doc = PDFDocument(url: hand), let content = PDFHeaderParser.extract(hand) {
             let handText = doc.page(at: 1)?.string ?? ""
             check("7 hand: two pages, the text page holding every word", doc.pageCount == 2
-                  && words.allSatisfy { handText.contains($0) } && handText.contains("Extracted text."), "\(doc.pageCount)")
+                  && words.allSatisfy { handText.contains($0) } && !handText.contains("Extracted text.")
+                  && content.textPages.first?.header?.kind == .handwritten, "\(doc.pageCount)")
             check("7 hand: Core reads an image and its text page", content.pageRoles == [.image, .text], "\(content.pageRoles)")
         } else { check("7 hand: written and read back", false) }
         let plain = OCRResult(text: reading, classification: nil, rotationDegrees: 0, errorMessage: nil, errorCode: nil)

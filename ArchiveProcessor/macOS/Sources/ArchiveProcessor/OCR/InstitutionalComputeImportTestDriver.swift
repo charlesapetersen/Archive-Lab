@@ -225,10 +225,13 @@ enum InstitutionalComputeImportTestDriver {
                   output?.layer.route == .visionLinesAligned && placed == farmShareText,
                   "\(String(describing: output?.layer)); selected \(String(describing: placed))")
         } else { check("the corrected PDF has an image page", false) }
+        let extracted = PDFHeaderParser.extract(pdf)
         let page2 = written?.page(at: 1)?.string ?? ""
+        let procHeader = extracted?.processingHeader ?? ""
         check("the PDF header names FarmShare, its model, precision and job in the provider/model positions",
-              page2.contains("FarmShare \u{00B7} Qwen3.6-27B-FP8 (FP8 weights, fp8 KV cache, job 1849739) \u{00B7} ")
-              && page2.contains("BOX-ONE text from FarmShare"), String(page2.prefix(200)))
+              procHeader.contains("FarmShare \u{00B7} Qwen3.6-27B-FP8 (FP8 weights, fp8 KV cache, job 1849739) \u{00B7} ")
+              && page2.contains("BOX-ONE text from FarmShare") && !page2.contains("Extracted text."),
+              String(procHeader.prefix(200)))
         let parsed = PDFHeaderParser.extract(pdf)?.textPages.first?.header
         check("the shared parser reads the imported reader, precision and Kind together",
               parsed?.provenance?.provider == "FarmShare" && parsed?.provenance?.model == matched.imported?.headerModel
@@ -241,10 +244,12 @@ enum InstitutionalComputeImportTestDriver {
             _ = try? PDFGenerator().generate(imageURL: box2, result: other, model: flash, outputURL: otherPDF,
                                              originalFileName: "001.jpg")
             let otherPage = PDFDocument(url: otherPDF)?.page(at: 1)
-            let otherText = otherPage?.string ?? ""
+            let otherExtracted = PDFHeaderParser.extract(otherPDF)
+            let otherHeader = otherExtracted?.processingHeader ?? ""
             check("a second institution's PDF names its own cluster, not FarmShare",
-                  otherText.contains("Example University Atlas · Qwen3.6-27B-FP8")
-                  && !otherText.contains("FarmShare"), String(otherText.prefix(200)))
+                  otherHeader.contains("Example University Atlas · Qwen3.6-27B-FP8")
+                  && !otherHeader.contains("FarmShare")
+                  && !(otherPage?.string ?? "").contains("Extracted text."), String(otherHeader.prefix(200)))
             check("the Reader's production parser strips the entire long cluster header, including the date",
                   PDFHeaderParser.extract(otherPDF)?.strippedBody.trimmingCharacters(in: .whitespacesAndNewlines)
                     == "BOX-TWO text from Example University", PDFHeaderParser.extract(otherPDF)?.strippedBody ?? "")

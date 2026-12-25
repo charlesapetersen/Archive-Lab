@@ -2652,9 +2652,9 @@ extension OCRProcessor {
 
     nonisolated static func rewriteClassificationHeader(_ w: ClassificationHeaderWork,
                                                         textColumns: Int) -> PDFGenerator.DateEvidenceRewrite {
-        // Most pages keep their proposal: settle that from the text page alone, unread bytes.
+        // Most pages keep their proposal: settle that from the text page's header alone, unread bytes.
         if let doc = PDFDocument(url: w.outputPDF), doc.pageCount == 2, PDFPageRole.roles(of: doc) == [.image, .text],
-           let page = doc.page(at: 1), let header = PDFHeaderParser.parse(page).header,
+           let header = PDFHeaderParser.pageHeader(in: doc, at: 1),
            header.classification == w.classification {
             return .unchanged
         }

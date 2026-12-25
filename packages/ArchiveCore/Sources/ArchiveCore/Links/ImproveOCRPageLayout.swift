@@ -20,13 +20,17 @@ public enum ImproveOCRPageLayout {
     public static func targets(in document: PDFDocument) -> [Pair]? {
         let count = document.pageCount
         guard !document.isEncrypted, !document.isLocked, count > 0 else { return nil }
-        let carrier = document.documentRef.flatMap(PDFHeaderCarrier.pages(of:))
-        let carried = carrier.flatMap { $0.count == count ? $0 : nil }
-        let roles = PDFPageRole.roles(carried: carried ?? [], pageCount: count)
+        let carrier = document.documentRef.map(PDFHeaderCarrier.metadata(of:))
+        let carried = carrier?.headers.flatMap { $0.count == count ? $0 : nil }
+        let explicitRoles = carrier?.roles.flatMap { $0.count == count ? $0 : nil }
+        let roles = explicitRoles
+            ?? carried.map { PDFPageRole.roles(carried: $0, pageCount: count) }
+            ?? PDFPageRole.pairs(count)
         var headers: [PDFPageHeader?] = []
         for index in 0..<count {
             guard let page = document.page(at: index) else { return nil }
-            headers.append(PDFHeaderParser.parse(page).header)
+            let carriedHeader = carried?[index].flatMap { PDFHeaderParser.parse($0).header }
+            headers.append(carriedHeader ?? PDFHeaderParser.parse(page).header)
         }
 
         let classifications: Set<String> = ["Box", "Folder", "Document Start", "Continuation"]

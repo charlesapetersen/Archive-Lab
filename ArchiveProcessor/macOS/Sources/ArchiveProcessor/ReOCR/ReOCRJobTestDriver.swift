@@ -348,7 +348,7 @@ enum ReOCRJobTestDriver {
             let review = try await j.start(file: f, root: archive(d), kinds: [1: .forms], model: model, read: reader.read)
             check("4 the reader is told the chosen Kind", reader.calls.first?.kind == .forms)
             _ = try j.accept(review)
-            let header = PDFDocument(url: f)?.page(at: 1).flatMap { PDFHeaderParser.parse($0).header }
+            let header = PDFDocument(url: f).flatMap { PDFHeaderParser.pageHeader(in: $0, at: 1) }
             check("4 the new header has the chosen Kind", header?.kind == .forms, "\(String(describing: header))")
         }
     }
@@ -728,7 +728,7 @@ enum ReOCRJobTestDriver {
             check("12 the review reports the image page's layer change", review.replacedImagePages == [0])
             _ = try j.accept(review)
             check("12 the image page's searchable text matches the review", text(pdf, 0).uppercased().contains("IMPROVED READING"))
-            let header = PDFDocument(url: pdf)?.page(at: 1).flatMap { PDFHeaderParser.parse($0).header }
+            let header = PDFDocument(url: pdf).flatMap { PDFHeaderParser.pageHeader(in: $0, at: 1) }
             check("12 the header names Vision as the reader", header?.provenance?.model == vision.displayName,
                   "\(String(describing: header?.provenance))")
             var notReady = row
@@ -794,7 +794,7 @@ enum ReOCRJobTestDriver {
                 if let r = runs.first(where: { $0.fileID == unknown.path }), let review = try? r.outcome.get(),
                    let row = m.groups.first(where: { $0.kind == .forms }).flatMap({ m.chosenRow($0) }) {
                     _ = try j.accept(review)
-                    let h = PDFDocument(url: unknown)?.page(at: 1).flatMap { PDFHeaderParser.parse($0).header }
+                    let h = PDFDocument(url: unknown).flatMap { PDFHeaderParser.pageHeader(in: $0, at: 1) }
                     check("13 the new header names the chosen row's model and the Kind",
                           h?.kind == .forms && h?.provenance?.model == row.provider.models.first { $0.id == row.modelID }?.displayName,
                           "\(String(describing: h)) \(row.id)")

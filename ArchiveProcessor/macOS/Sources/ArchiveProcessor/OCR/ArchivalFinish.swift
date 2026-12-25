@@ -40,7 +40,7 @@ enum ArchivalFinish {
         }
 
         func verifies(_ bytes: Data, document: CGPDFDocument, expectedPages: Int, pageHeaders: [String?]?,
-                      catalogueIdentity: CataloguePDFIdentity?) -> Bool {
+                      pageRoles: [PDFPageRole]?, catalogueIdentity: CataloguePDFIdentity?) -> Bool {
             guard document.numberOfPages == expectedPages,
                   entries.indices.allSatisfy({ i in
                       let entry = entries[i]
@@ -51,50 +51,54 @@ enum ArchivalFinish {
             if let pageHeaders, PDFHeaderCarrier.pages(of: document) != pageHeaders.map({ $0 == "" ? nil : $0 }) {
                 return false
             }
+            if let pageRoles, PDFHeaderCarrier.roles(of: document) != pageRoles { return false }
             if let catalogueIdentity, CataloguePDFIdentity.identity(in: document) != catalogueIdentity { return false }
             return true
         }
     }
 
     /// The in-memory repair used for small, already in-memory edits.
-    static func finished(_ pdf: Data, pageHeaders: [String?]? = nil,
+    static func finished(_ pdf: Data, pageHeaders: [String?]? = nil, pageRoles: [PDFPageRole]? = nil,
                          catalogueIdentity: CataloguePDFIdentity? = nil) -> Data? {
         let pdf = Data(pdf)   // start index 0, so offsets index it directly
-        let fallback = pageHeaders == nil && catalogueIdentity == nil ? pdf : nil
+        let fallback = pageHeaders == nil && pageRoles == nil && catalogueIdentity == nil ? pdf : nil
         guard let before = document(pdf), let rewrite = rewrite(pdf, document: before, pageHeaders: pageHeaders,
+                                                               pageRoles: pageRoles,
                                                                catalogueIdentity: catalogueIdentity) else { return fallback }
         var out = Data(pdf[rewrite.prefix])
         if let metadata = rewrite.metadata { out.append(metadata.object) }
         out.append(pdf[rewrite.suffix])
         out.append(rewrite.crossReferences)
         guard let after = document(out), rewrite.verifies(out, document: after, expectedPages: before.numberOfPages,
-                                                           pageHeaders: pageHeaders, catalogueIdentity: catalogueIdentity)
+                                                           pageHeaders: pageHeaders, pageRoles: pageRoles,
+                                                           catalogueIdentity: catalogueIdentity)
         else { return fallback }
         return out
     }
 
     /// Repairs a closed Quartz PDF in private scratch space. The memory maps are only used for the xref and object
     /// headers. Copy the body with bounded reads so touching its image streams does not fault in the entire map.
-    /// The raw Quartz output is acceptable only if neither of the caller's metadata fields is required.
+    /// The raw Quartz output is acceptable only if none of the caller's metadata fields is required.
     static func finishFile(_ raw: URL, rewritten: URL, expectedPages: Int, pageHeaders: [String?]?,
-                           catalogueIdentity: CataloguePDFIdentity?) throws -> URL {
+                           pageRoles: [PDFPageRole]? = nil, catalogueIdentity: CataloguePDFIdentity?) throws -> URL {
         let pdf = try Data(contentsOf: raw, options: .alwaysMapped)
         guard String(decoding: pdf.suffix(64), as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
                 .hasSuffix("%%EOF"),
               let before = CGPDFDocument(raw as CFURL), before.numberOfPages == expectedPages else {
             throw PDFError.writeFailed
         }
-        if let rewrite = rewrite(pdf, document: before, pageHeaders: pageHeaders, catalogueIdentity: catalogueIdentity) {
+        if let rewrite = rewrite(pdf, document: before, pageHeaders: pageHeaders, pageRoles: pageRoles,
+                                 catalogueIdentity: catalogueIdentity) {
             guard FileManager.default.createFile(atPath: rewritten.path, contents: nil) else { throw PDFError.writeFailed }
             try copy(rewrite, from: raw, to: rewritten)
             let bytes = try Data(contentsOf: rewritten, options: .alwaysMapped)
             if let after = CGPDFDocument(rewritten as CFURL),
                rewrite.verifies(bytes, document: after, expectedPages: expectedPages, pageHeaders: pageHeaders,
-                                catalogueIdentity: catalogueIdentity) {
+                                pageRoles: pageRoles, catalogueIdentity: catalogueIdentity) {
                 return rewritten
             }
         }
-        guard pageHeaders == nil, catalogueIdentity == nil else { throw PDFError.writeFailed }
+        guard pageHeaders == nil, pageRoles == nil, catalogueIdentity == nil else { throw PDFError.writeFailed }
         return raw
     }
 
@@ -126,7 +130,7 @@ enum ArchivalFinish {
     }
 
     private static func rewrite(_ pdf: Data, document: CGPDFDocument, pageHeaders: [String?]?,
-                                catalogueIdentity: CataloguePDFIdentity?) -> Rewrite? {
+                                pageRoles: [PDFPageRole]?, catalogueIdentity: CataloguePDFIdentity?) -> Rewrite? {
         guard let table = xrefTable(pdf) else { return nil }
         var entries = table.entries
         // Entry 0 points to the first free object, each free entry to the next, and the last to 0.
@@ -139,13 +143,13 @@ enum ArchivalFinish {
             }
         }
         let plain = unfilteredMetadata(pdf, document: document, table: table, pageHeaders: pageHeaders,
-                                       catalogueIdentity: catalogueIdentity)
+                                       pageRoles: pageRoles, catalogueIdentity: catalogueIdentity)
         if let plain {
             let delta = plain.object.count - plain.range.count
             for i in entries.indices where entries[i].inUse && entries[i].offset > plain.range.lowerBound {
                 entries[i].offset += delta
             }
-        } else if pageHeaders != nil || catalogueIdentity != nil || unwritten.isEmpty { return nil }
+        } else if pageHeaders != nil || pageRoles != nil || catalogueIdentity != nil || unwritten.isEmpty { return nil }
         guard entries.allSatisfy({ (0...9_999_999_999).contains($0.offset) }) else { return nil }
         return Rewrite(entries: entries, bodyEnd: table.start, metadata: plain, trailer: table.trailer)
     }
@@ -184,7 +188,8 @@ enum ArchivalFinish {
 
     /// The catalog's metadata object rewritten unfiltered: the bytes it replaces, the new object and the XMP.
     private static func unfilteredMetadata(_ pdf: Data, document: CGPDFDocument, table: Xref,
-                                           pageHeaders: [String?]?, catalogueIdentity: CataloguePDFIdentity?)
+                                           pageHeaders: [String?]?, pageRoles: [PDFPageRole]?,
+                                           catalogueIdentity: CataloguePDFIdentity?)
         -> (range: Range<Int>, object: Data, xmp: Data)? {
         func bounds(of number: Int) -> Range<Int>? {
             guard table.entries.indices.contains(number), table.entries[number].inUse else { return nil }
@@ -194,7 +199,10 @@ enum ArchivalFinish {
             return start..<upper
         }
         guard let quartz = metadata(of: document), !quartz.isEmpty,
-              let headerPacket = pageHeaders == nil ? quartz : PDFHeaderCarrier.adding(pages: pageHeaders ?? [], to: quartz),
+              let headerPacket = (pageHeaders == nil && pageRoles == nil)
+                  ? quartz
+                  : PDFHeaderCarrier.adding(pages: pageHeaders ?? Array(repeating: nil, count: pageRoles?.count ?? 0),
+                                            roles: pageRoles, to: quartz),
               let xmp = catalogueIdentity == nil ? headerPacket : catalogueIdentity?.adding(to: headerPacket),
               let root = firstMatch(#"/Root (\d+) 0 R"#, in: table.trailer),
               let rootBounds = bounds(of: root),

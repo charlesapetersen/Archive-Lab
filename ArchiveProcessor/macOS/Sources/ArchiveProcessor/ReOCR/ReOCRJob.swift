@@ -126,6 +126,7 @@ struct ReOCRJob {
                             flaggedAtReview: flaggedAtReview, textPages: selected.map(\.textIndex))
         var results: [PairResult] = []
         var replacements: [Int: Data] = [:]
+        var updatedHeaders: [Int: String] = [:]
         var layers: [Int: ReOCRLayer] = [:]
         let original: Data
         do {
@@ -162,13 +163,14 @@ struct ReOCRJob {
                     if pair.isSearchable {
                         written = pair.header?.kind
                     } else {
-                        let page = try ReOCRPairs.replacementPage(
+                        let replaced = try ReOCRPairs.replacement(
                             for: pair, result: reading, model: pageModel, kind: kind,
                             textColumns: textColumns,
                             gatewayDisplayName: gatewayDisplayName, localAgentDisplayName: localAgentDisplayName,
                             localAgentModelName: localAgentModelName)
-                        replacements[pair.textIndex] = page
-                        written = PDFDocument(data: page)?.page(at: 0).flatMap { PDFHeaderParser.parse($0).header?.kind }
+                        replacements[pair.textIndex] = replaced.page
+                        updatedHeaders[pair.textIndex] = replaced.carriedHeader
+                        written = replaced.header.kind
                     }
                     let hasLayer = existingLayers.contains(pair.imageIndex)
                     let layoutKind = TextLayerRule.kind(explicit: kind, result: reading)
@@ -205,16 +207,71 @@ struct ReOCRJob {
         }
         // New text is a new content generation: a verified catalogue pair gets it in the candidate's identity, and the
         // job's record keeps the step so the companion follows after publication, at launch recovery too.
+        // W52.pdf-drop-burned-in-header: replaced text pages carry pure body text and store their updated provenance
+        // in invisible XMP (`archivesuite:pageHeaders` + `archivesuite:pageRoles`).
         let catalogue = ReOCRCatalogue.plan(
             root: root.url, relativePath: ReOCRImageInput.storedPath(of: file, in: root.url) ?? key.relativePath,
             snapshot: original)
+
+        var finalBytes = updated.bytes
+        if !updatedHeaders.isEmpty {
+            guard let doc = PDFDocument(data: original) else {
+                return review(problem: "The original PDF could not be read for XMP provenance update.", catalogue: catalogue)
+            }
+            let count = doc.pageCount
+            let carrier = doc.documentRef.map(PDFHeaderCarrier.metadata(of:))
+            var mergedHeaders = carrier?.headers.flatMap { $0.count == count ? $0 : nil }
+                ?? Array(repeating: nil, count: count)
+            let pageRoles = carrier?.roles.flatMap { $0.count == count ? $0 : nil } ?? PDFPageRole.roles(of: doc)
+            for (index, header) in updatedHeaders where mergedHeaders.indices.contains(index) {
+                mergedHeaders[index] = header
+            }
+            if case .advance(let step) = catalogue {
+                let oldID = CataloguePDFIdentity(fileID: step.fileID, contentRevision: step.from)
+                let newID = CataloguePDFIdentity(fileID: step.fileID, contentRevision: step.to)
+                let stamped: Data
+                do {
+                    stamped = try SearchableArchival.updateMetadata(
+                        of: finalBytes, pageHeaders: mergedHeaders, pageRoles: pageRoles,
+                        replacing: oldID, with: newID)
+                } catch {
+                    // Fall back to updating headers without advancing the catalogue identity if identity stamping failed.
+                    do {
+                        finalBytes = try SearchableArchival.updateMetadata(
+                            of: updated.bytes, pageHeaders: mergedHeaders, pageRoles: pageRoles)
+                        return review(finalBytes, updatedLayers: updated.layerPages,
+                                      catalogue: .unresolved("the new text could not be given the record's new version"))
+                    } catch {
+                        return review(problem: "The revised PDF's XMP provenance could not be updated: \(error)",
+                                      catalogue: catalogue)
+                    }
+                }
+                do {
+                    var planned = record
+                    planned.catalogue = step
+                    try writer.writeRecord(planned, named: Record.file, for: op.journal.operationID)
+                    return review(stamped, updatedLayers: updated.layerPages, catalogue: catalogue)
+                } catch {
+                    return review(problem: "The job's record could not keep the catalogue step: \(error)", catalogue: catalogue)
+                }
+            }
+            do {
+                finalBytes = try SearchableArchival.updateMetadata(
+                    of: finalBytes, pageHeaders: mergedHeaders, pageRoles: pageRoles)
+            } catch {
+                return review(problem: "The revised PDF's XMP provenance could not be updated: \(error)",
+                              catalogue: catalogue)
+            }
+            return review(finalBytes, updatedLayers: updated.layerPages, catalogue: catalogue)
+        }
+
         guard case .advance(let step) = catalogue else {
-            return review(updated.bytes, updatedLayers: updated.layerPages, catalogue: catalogue)
+            return review(finalBytes, updatedLayers: updated.layerPages, catalogue: catalogue)
         }
         // A candidate that cannot carry the new generation is still offered, as before this step: it keeps the old
         // identity, the companion is not touched, and the review says so.
-        guard let stamped = try? ReOCRCatalogue.stamp(updated.bytes, for: step) else {
-            return review(updated.bytes, updatedLayers: updated.layerPages,
+        guard let stamped = try? ReOCRCatalogue.stamp(finalBytes, for: step) else {
+            return review(finalBytes, updatedLayers: updated.layerPages,
                           catalogue: .unresolved("the new text could not be given the record's new version"))
         }
         do {
