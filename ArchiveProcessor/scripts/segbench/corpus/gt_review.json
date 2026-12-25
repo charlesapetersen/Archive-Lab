@@ -514,7 +514,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n335_fr_sarthe_1829_tables.py": "378d16e14ff0a6bdd25711cc47734b05c6f4c823a1d8715dd6544d0f15c45769"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4918,6 +4919,16 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N335": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "fr.wikisource.org",
+      "notes": "Public Domain 1829 French statistical & topographical dictionary (J. R. Pesche, Dictionnaire topographique, historique et statistique de la Sarthe, Tome I, Le Mans: Monnoyer, 1829; Université d'Ottawa DjVu on Wikimedia Commons, publish_image=false). French Wikisource ProofreadPage q=3/q=4 structured wikitable transcriptions across 12 visually inspected, unclipped, watermark-free letterpress pages (DjVu pp. 460 [q=4], 462, 466, 467, 469, 470, 473, 498, 499, 500, 501 [landscape rotated 90 deg CW upright], 502; 18 tables, 446 rows, 18,894 chars, 488 lines) with 3 visually verified diplomatic fixes (p. 462 Sainte-Jame-sur-Sarlhe -> Sainte-Jame-sur-Sarthe; p. 498 116640/445296 -> 116640/443296; p. 501 doans -> dans and 1 Kil. de 25 au degré 0.0225000 -> 0.2250000). Includes structured tables.json sidecar for ArchiveOCR-Index Cat 3 (Tables & Ledgers, first Latn script family cluster).",
+      "publisher": "Monnoyer, Imprimeur du Roi (Le Mans) / Bachelier (Paris), 1829; Université d'Ottawa scan (Public Domain on Wikimedia Commons; proofread q=3/q=4 on French Wikisource)",
+      "review_evidence": "Twelve visually inspected, unclipped, watermark-free 1829 French letterpress table pages from Pesche, Dictionnaire topographique, historique et statistique de la Sarthe, Tome I (DjVu pp. 460 [q=4 Validated], 462, 466, 467, 469, 470, 473, 498, 499, 500, 501 [rotated 90 deg CW upright], 502; 18 tables, 446 rows, 18,894 chars, 488 lines; excluded clipped p. 494 and edge-trimmed p. 471). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 18,275 French records, 337.95 MB peak RSS, fast index used): 0/620 passage hits, 0/99,491 exact image SHA-256 hits (including source DjVu SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches, 0 manifest duplicates, 1 unrelated metadata substring hit (dta/peschel_voelkerkunde_1874_page_1 matching \"pesche\"), and 1,949 generic text hits.",
+      "script_sha256": "378d16e14ff0a6bdd25711cc47734b05c6f4c823a1d8715dd6544d0f15c45769",
+      "sha256": "522469d4157c6642ad3dfeff084022fba77422779770e5c03340c59659879928",
       "url_field": "reference_url"
     }
   }
