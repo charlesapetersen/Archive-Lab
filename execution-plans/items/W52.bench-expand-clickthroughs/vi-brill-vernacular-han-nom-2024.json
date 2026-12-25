@@ -8,19 +8,19 @@
   "blocker": "De Gruyter Brill online via Stanford EZproxy (10.1515/9783111382746; print SearchWorks in00000170011); full online access confirmed.",
   "what_to_download": "Download the Vietnamese Chữ Nôm chapters (native PDF via Stanford EZproxy) and check for >=10 Chữ Nôm manuscript facsimiles + original-character transcriptions.",
   "pre_vet": {
-    "confirmed_plates_ge_10": null,
+    "confirmed_plates_ge_10": false,
     "confirmed_original_script": true,
     "text_layer_type": "native_digital",
     "ill_page_range": null,
     "provider": "De Gruyter Brill (Stanford EZproxy)"
   },
-  "notes": "Live Try 1 (2026-12-24): Confirmed full Stanford EZproxy online access.\nDownloaded 10.1515_9783111382746.pdf (19 MB, 354 pp., 65 pages with images) via De Gruyter Brill Stanford EZproxy on 2026-12-25.",
-  "status": "downloaded",
+  "notes": "Live Try 1 (2026-12-24): Confirmed full Stanford EZproxy online access.\nDownloaded 10.1515_9783111382746.pdf (19 MB, 354 pp., 65 pages with images) via De Gruyter Brill Stanford EZproxy on 2026-12-25.\nDropped 2026-12-25 (W52.bench-expand-acquire-2): verified PDF is open-access (CC BY-NC-ND 4.0), and the sole Vietnamese Chữ Nôm chapter (Shimizu Masaaki, book pp. 97–114 / PDF pp. 105–121, Kyoto University W007a Fo shuo tian di ba yang jing) reproduces only 2 manuscript folios (Fig. 3 / Appendix 1 01a1–01a5 on PDF p. 120 and Fig. 4 / Appendix 2 02a1–02a5 on PDF p. 121, each sliced into 5 horizontal strips) — far below the >=10-page minimum. Other chapters also lack >=10 paired Chữ Nôm plates (Meng Yuanyao Zhuang pp. 259–268: ~5 sample pages + covers/editions; Estévez Lanten Yao pp. 217–218: 2 spreads of EAP1126-1-5-35; Cawthorne Kim Mun Yao: 2 pages of short excerpts).",
+  "status": "dropped",
   "added_by": "live-session-try1-stanford",
   "added_date": "2026-12-24",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-25",
-    "summary": "Scans/plates and target-script text present: 1 files (20.2 MB), 354 PDF pp. (65 pp. w/ 2376 imgs), 0 img files, 647,633 text chars [Latin 99% (582,240), Han 1% (7,790), Kana 0% (106)]."
+    "summary": "Only 2 Vietnamese Chữ Nôm manuscript folios reproduced (Shimizu Masaaki, Appendices 1-2, PDF pp. 120-121, Kyoto Univ. W007a, sliced into 5 horizontal strips each), far below >=10-page bar. Other chapters are non-Vietnamese (Zhuang/Yao/Hokkien/Cantonese) with only 2-5 sample plates each. Dropped."
   }
 }
