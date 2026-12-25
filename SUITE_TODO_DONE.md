@@ -26358,3 +26358,4 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 - 2026-12-24 · §bench · `W52.bench-expand-acquire-2` slice (standing, stays open): dropped ready lead `hebrew-scribal-practices-judean-72931` (plates have English captions, no transcription); nothing frozen. Record: `execution-plans/items/W52.bench-expand-slices/20261224-acquire-2-tov-scribal-practices.md`.  <!-- /W52.bench-expand-acquire-2-20261224-tov -->
 
 - 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead hebrew-genizah-sefer-tagin-56898 (no deterministic faithful per-image reference). · §bench <!-- /W52.bench-expand-acquire-3-20261224-sefer-tagin -->
+- 2026-12-24 · §bench · `W52.bench-expand-acquire-2` slice (standing, stays open): dropped ready lead `hebrew-taylor-schechter-70581` (under 10 eligible non-scripture Hebrew-script sides); nothing frozen.  <!-- /W52.bench-expand-acquire-2-20261224-ts70581 -->
