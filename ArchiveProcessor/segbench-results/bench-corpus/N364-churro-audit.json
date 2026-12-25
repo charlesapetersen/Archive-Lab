@@ -1,0 +1,161 @@
+{
+  "stratum": "N364",
+  "draw_sha256": "a61eb0378d50241d06617dac6b3b3c77c7b2c33f0df8f9782e520e49e0abf5c0",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1899,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 42,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00674234"
+    ],
+    [
+      "test-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0111"
+    ],
+    [
+      "test-00000-of-00003",
+      "fraktur",
+      "fraktur/litrdsch_1875_0146"
+    ],
+    [
+      "train-00006-of-00101",
+      "dta",
+      "dta/brockes_vergnuegen09_1748_page_102"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/campe_theophron01_1783_page_209"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/dilthey_poetik_1887_page_1"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/fontane_brandenburg01_1862_page_273"
+    ],
+    [
+      "train-00009-of-00101",
+      "dta",
+      "dta/fontane_brandenburg01_1862_page_329"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gauss_lehrsaetze_1840_page_37"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gauss_lehrsaetze_1840_page_44"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gauss_lehrsaetze_1840_page_55"
+    ],
+    [
+      "train-00013-of-00101",
+      "dta",
+      "dta/hering_lichtsinn_1878_page_101"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_aequinoktial01_1859_page_8"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_lebenskraft_1795_page_6"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/ludwig_physiologie02_1856_page_9"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/natorp_sozialpaedagogik_1899_page_59"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_bayerische270_1850_page_1"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_buergerrecht_1912_page_3"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_maehrisches122_1895_page_4"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz180b_1848_page_2"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      678,
+      "EHRI-DR-19421116-US_05",
+      "borderline",
+      6,
+      68,
+      0.3461
+    ]
+  ],
+  "peak_rss_mb": 118.73,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "english_language_records": 5943
+}

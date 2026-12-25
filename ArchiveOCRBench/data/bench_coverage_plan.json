@@ -434,8 +434,10 @@
             "format_note": "mimeo/carbon",
             "script": "Latn",
             "period": "1930–1985",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N364"
+            ],
+            "status_hint": "covered",
             "lead": "NARA / FRUS / Internet Archive",
             "notes": "",
             "live_tries": [
@@ -451,7 +453,8 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face): swept Zenodo (YALTAi 6814770, Anglo-Norman Floire et Blancheflor 17093715 text-only) & HF for new English historical/Scots/maritime/census full-page corpora."
               }
-            ]
+            ],
+            "stratum": "N364"
           },
           {
             "slot_id": "en-hw-anglo-norman-12c-14c",
@@ -21485,6 +21488,13 @@
       "language_name": "English",
       "slot_id": "en-type-18c-colonial-americas",
       "note": "12 clean octavo pages (21,031 chars) from A Short Narrative of the Horrid Massacre in Boston (1770, Boston: Edes & Gill and T. & J. Fleet; Boston Public Library shortnarrativeof00bost + Evans-TCP N09070 CC0)."
+    },
+    "N364": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-type-20c-mimeo-carbon",
+      "note": "20 full pages (854 lines, 48,119 chars) across 8 mid-20c English mimeographed, spirit-duplicated & carbon-copy archival documents (1938–1945) from FloChiff/ehri-dataset data/english (CC BY 4.0, publish_image=false)."
     }
   },
   "updated_date": "2026-12-25",
