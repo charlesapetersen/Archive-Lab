@@ -8203,6 +8203,11 @@
                 "date": "2026-12-24",
                 "reason": "Harvest list plus English and Thai web searches for Tham (Lanna, Khun, Lu) and Khom manuscripts with page-aligned original-script text; only printed type, Thai-script transcriptions or images without text",
                 "reopen": "An edition with 10+ manuscript facsimile pages matched to Tham or Khom-script text (check Peltier editions in a library; retry lanna-manuscripts.efeo.fr)"
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Try 2/3: lanna-manuscripts.efeo.fr still 503; screened DLNTM/lannamanuscripts.net, DREAMSEA wp-json, IA lanna-tripitaka-ln-dhamma-script (373 ms PDFs, corrupt Tesseract OCR) & universal-tripitaka-siamrath-thai-khom (2026 typeset), HF Snppuzzle/LannaUpdate{,V2} (romanized word class_label) & empty khom-samut-character-refs, GitHub NaNoBotCo (crawler/VLM pipeline, no human GT), Zenodo, Commons, th.wikisource, Peltier web/IA — no >=10p manuscript with human original-script GT",
+                "reopen": "lanna-manuscripts.efeo.fr back online with original-script transcriptions; a library/catalogue check confirming a Peltier or other Khom/Tai Tham edition has >=10 manuscript plates paired with Khmer/Tai Tham Unicode text; or a new human-transcribed Tai Tham/Khom manuscript HTR dataset"
               }
             ],
             "live_tries": [
