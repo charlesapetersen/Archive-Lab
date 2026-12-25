@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 494,
+    "strata_total": 495,
     "tier1_strata": 342,
-    "clusters_total": 1596,
-    "pages_total": 11984,
+    "clusters_total": 1597,
+    "pages_total": 11996,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -102,6 +102,7 @@
       "Mizo|Latn",
       "Mohawk|Latn",
       "Moriori|Latn",
+      "Muscogee (Creek)|Latn",
       "Mutsun|Latn",
       "Nahuatl and Spanish|Latn",
       "Nahuatl-Spanish (Nicaraguan)|Latn",
@@ -173,19 +174,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 419,
+      "excluded_atlas_only": 420,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 946,
-      "excluded": 419,
+      "excluded": 420,
       "pending": 231
     },
     "by_convention_flags_status": {
-      "pending_audit": 1596
+      "pending_audit": 1597
     },
     "by_difficulty_rating": {
-      "pending": 1596
+      "pending": 1597
     }
   },
   "strata": {
@@ -1566,6 +1567,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L20:commons-baissac-folklore-maurice-1888"
+      ]
+    },
+    "L200": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L200:ia-migrationcreek00gatsrich-pg49031"
       ]
     },
     "L21": {
@@ -15595,6 +15605,38 @@
         "fra_Latn"
       ],
       "fineweb2_below_100m": true
+    },
+    "L200:ia-migrationcreek00gatsrich-pg49031": {
+      "source_cluster_id": "L200:ia-migrationcreek00gatsrich-pg49031",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L200",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "muscogee-creek_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Muscogee (Creek)|Latn"
+      ]
     },
     "L21:32225996": {
       "source_cluster_id": "L21:32225996",
