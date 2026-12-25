@@ -18,16 +18,17 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 395,
-    "tier1_strata": 299,
-    "clusters_total": 1389,
-    "pages_total": 10550,
+    "strata_total": 396,
+    "tier1_strata": 300,
+    "clusters_total": 1390,
+    "pages_total": 10563,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
       "Asháninka|Latn",
       "Bactrian|Grek",
       "Bikol|Latn",
+      "Buginese|Bugi",
       "Chinese (Classical)|Hant",
       "Classical Chinese / Old Korean (Hanja / Idu)|Hani",
       "Classical Chinese|Hant",
@@ -107,18 +108,18 @@
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 131,
       "excluded_atlas_only": 303,
-      "unmapped_pending_audit": 187
+      "unmapped_pending_audit": 188
     },
     "by_eligibility_clusters": {
       "eligible": 887,
       "excluded": 303,
-      "pending": 199
+      "pending": 200
     },
     "by_convention_flags_status": {
-      "pending_audit": 1389
+      "pending_audit": 1390
     },
     "by_difficulty_rating": {
-      "pending": 1389
+      "pending": 1390
     }
   },
   "strata": {
@@ -3737,6 +3738,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N264:hellosindh-sd-ocr-benchmark"
+      ]
+    },
+    "N265": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N265:nusaaksara-bug-lontara"
       ]
     },
     "N27": {
@@ -36475,6 +36485,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Sindhi|Arab"
+      ]
+    },
+    "N265:nusaaksara-bug-lontara": {
+      "source_cluster_id": "N265:nusaaksara-bug-lontara",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Buginese|Bugi."
+      },
+      "stratum": "N265",
+      "gt_tier": "Tier 1",
+      "page_count": 13,
+      "script_family": "Bugi",
+      "lang_script_family": "buginese_Bugi",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Buginese|Bugi"
       ]
     },
     "N27:0": {
