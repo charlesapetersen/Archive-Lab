@@ -6985,6 +6985,11 @@
                 "date": "2026-12-25",
                 "reason": "Searched HF/Zenodo/GitHub/Figshare/Transkribus/archive.org/uk.wikisource/archives.gov.ua: lang-uk/perestoroha-ocr (slavon_ocr) is 20c scholar index cards, not 16c-18c skoropys; achimrabus/crnn-ctc-prosta-mova (Continslav) is printed prosta mova model weights; Figshare Ukrainian Historical Manuscript HTR Dataset is word/char crops; Transkribus Ruthenian Chuhaister is proprietary 19c-21c model. Internet Archive Naukova Dumka volumes (aktova_knyha_zhytomyrskoho_miskoho_uriadu_kintsia_16_st 1965, aktova1611 2002, 15841644 1991, dilova_i_narodno_rozmovna_mova_18_st 1976) are printed text editions with unchecked illustrative plate counts (likely <10).",
                 "reopen": "Open >=10p 16c-18c Ruthenian/Ukrainian skoropys diplomatic edition or HTR dataset preserving original letters, or direct download/plate-count check of Peredriienko 1976 (dilova_i_narodno_rozmovna_mova_18_st) and Knyha Kyivs'koho pidkomors'koho sudu 1991 (15841644)."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Checked source_harvest HF candidates (JoTalbot & JustQuiteMadMax ukrainian-handwritten-text-full-pages, both mirrors of modern Kaggle annyhnatiuk/ukrainian-handwritten-text), Zenodo API (skoropys 0 hits; skoropis only Russian skoropis-12 zenodo:22933888; ruthenian/old ukrainian/prosta mova secondary works only), IA metadata (15841644 empty; 5-12-003205-2, dilova_i_narodno_rozmovna_mova_18_st, aktova_knyha_zhytomyrskoho_miskoho_uriadu_kintsia_16_st, aktova1611 printed text editions), and Lithuanian Metrica Book 47 (no open diplomatic page-GT export).",
+                "reopen": "Open >=10p 16c-18c Ruthenian/Ukrainian skoropys diplomatic edition or HTR dataset preserving original letters (e.g., Lithuanian Metrica Book 47 ground-truth export), or arrival/triage of click-through lead uk-javorskyj-sermons-2025."
               }
             ],
             "live_tries": [
