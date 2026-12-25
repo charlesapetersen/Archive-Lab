@@ -1,0 +1,20 @@
+{
+  "id": "ru-txm-labelle-1758",
+  "stratum": "ru-hw-18c-literary-faircopy (Tier 1.a Russian)",
+  "language_script": "Russian (Cyrl, 18c handwriting, original spelling)",
+  "title": "Povest' o Labele i zvere (1758), Khionia Demidova's manuscript translation; electronic edition by L. A. Kurysheva and A. Lavrentiev (2019)",
+  "url": "https://txm-ihrim.huma-num.fr/txm/?command=edition&path=/LABELLE&textid=LaBelle-ru&editions=dipl,facs&pageid=5",
+  "access": "web-ui",
+  "blocker": "The diplomatic text loads, but the facsimile pane is blank. Its images point to http://perso.ens-lyon.fr/alexei.lavrentev/img/LaBelle-ru/labelle_Page_NN.jpg; an https fetch gave nothing and the Wayback Machine lookup returned no copy.",
+  "what_to_download": "All page scans of the Russian manuscript (labelle_Page_NN.jpg). Try the image address in an ordinary browser; if dead, ask the editors or Saratov University library (rare books, no. 456). The text can be extracted from the portal by script.",
+  "pre_vet": {
+    "plates_10_or_more": null,
+    "original_script_transcription": true,
+    "clean_text_layer": true,
+    "text_layer_type": "xml_html"
+  },
+  "status": "pending",
+  "added_by": "W52.bench-expand-acquire-2",
+  "added_date": "2026-12-25",
+  "notes": "71 page views in the viewer; only a few text pages were read, so the count of text-bearing manuscript pages is unconfirmed. No scan has been seen, so the hand and its difference from N2 are unconfirmed. No open licence seen; the portal asks for citation. Source-exposure and CHURRO checks not run."
+}

@@ -1661,29 +1661,17 @@
             ]
           },
           {
-            "slot_id": "ru-hw-19c-literary-drafts",
-            "title": "19c–early 20c Russian literary autograph drafts, corrected manuscripts & marginalia",
+            "slot_id": "ru-hw-18c-literary-faircopy",
+            "title": "18c Russian secular literary fair-copy manuscripts (translated tales, plays & gift books)",
             "modality": "handwriting",
-            "format_note": "Authorial rough drafts and revised manuscript pages with crossed-out lines, interlinear insertions, marginal edits/sketches, and pre-reform cursive/mixed orthography (distinct from clean fair-copy correspondence N317 and scientific notebooks)",
+            "format_note": "Clean literary fair copies in civil-era bookhand or cursive, with a diplomatic text in the original spelling; not letters, office papers or author drafts",
             "script": "Cyrl",
-            "period": "1820–1930",
+            "period": "1740–1800",
             "strata": [],
-            "lead": "IRLI/Pushkinsky Dom, feb-web.ru / pushkin-digital.ru, fedordostoevsky.ru, tolstoy.ru, Commons/IA scholarly facsimile editions, and Zenodo/HF manuscript draft datasets",
-            "notes": "Autonomous substitute for ru-hw-old-believer-pomorskii (2026-12-25). Distinct from existing strata: N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), N317 (19c–early 20c clean civil cursive letters), ru-hw-19c-20c-scientific-notes (scientific/engineering/expedition field notebooks), and retired ru-hw-poluustav-14c-16c / ru-hw-20c-soviet-cursive / ru-hw-19c-imperial-admin / ru-hw-old-believer-pomorskii",
-            "substituted_from": "ru-hw-old-believer-pomorskii",
-            "distinct_from": "N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), N317 (19c–early 20c clean civil cursive letters), ru-hw-19c-20c-scientific-notes (scientific/engineering/expedition field notebooks), and retired ru-hw-poluustav-14c-16c / ru-hw-20c-soviet-cursive / ru-hw-19c-imperial-admin / ru-hw-old-believer-pomorskii",
-            "tries": [
-              {
-                "date": "2026-12-25",
-                "reason": "pushkin.digital public API (14,201 leaves, F.244 op.1) verified but transcripts are modernized post-1918 (yat=0, i=0) vs pre-1918 autograph scans; gt_integrity forbids local-dir edited truth. Swept fedordostoevsky/tolstoy/feb-web/rvb/prozhito/IA/Zenodo/HF/Commons.",
-                "reopen": "Verify pre-1918 facsimile plates in IA novootkrytyiaruk00lern (1909) or Chekhov 1927 notebooks, find post-1918 Russian literary autograph facsimiles with matching post-1918 scholarly text, or get owner ruling on modernized APSS/PSS pushkin.digital transcriptions."
-              },
-              {
-                "date": "2026-12-25",
-                "reason": "Visually inspected IA novootkrytyiaruk00lern (1909, 54 pp., 1 plate) and tekstyimaterialyvyp2zapisnyeknizhkia11 (1927 Chekhov notebooks, 148 pp., 3 plates) — both <10p. Found OpenReview ICLR 2026 ozzMu93fxx (1,550 Personal Diaries lines, PDF 403, unreleased) and Pushkin 1995-96 Rabochie tetradi on IA (4 image-only facsimile volumes). Swept HF (ArchXAI_Cyrillic empty, achimrabus weights only), GitHub, Zenodo, and IA pre-/post-1918 queries.",
-                "reopen": "Public release of OpenReview ozzMu93fxx Personal Diaries subset (Akhmetov et al.), >=10p facsimile+matching-orthography edition on prlib.ru/imwerden.de/ed-imli.ru/Stanford ILL, or owner ruling on modernized pushkin.digital transcriptions."
-              }
-            ]
+            "lead": "TXM IHRIM portal corpus LABELLE: 1758 Demidova manuscript tale, named-editor diplomatic Unicode text, 71 page views; page scans not yet obtained (see click-through ru-txm-labelle-1758)",
+            "notes": "Autonomous substitute for ru-hw-19c-literary-drafts (2026-12-25). Distinct from existing strata: N2 (Peter the Great's own early-18c hand), N286 (Muscovite skoropis chancery), N317 (19c–early 20c civil letters), N334 (scientific notebooks), N35 (OCS parchment), N184 (birchbark), and retired ru-hw-19c-literary-drafts and ru-hw-old-believer-pomorskii (poluustav)",
+            "substituted_from": "ru-hw-19c-literary-drafts",
+            "distinct_from": "N2 (Peter the Great's own early-18c hand), N286 (Muscovite skoropis chancery), N317 (19c–early 20c civil letters), N334 (scientific notebooks), N35 (OCS parchment), N184 (birchbark), and retired ru-hw-19c-literary-drafts and ru-hw-old-believer-pomorskii (poluustav)"
           }
         ],
         "headroom_note": "Pre-reform print & 1870 periodical saturated (E7 0.971, N80 0.962); skoropis/cursive retains headroom."
@@ -15613,6 +15601,67 @@
       },
       "lead": "Ottoman Arab sijill editions / HMML / British Library EAP",
       "format_note": "court register & deed"
+    },
+    {
+      "id": "ru-hw-19c-literary-drafts",
+      "language_id": "ru",
+      "title": "19c–early 20c Russian literary autograph drafts, corrected manuscripts & marginalia",
+      "modality": "handwriting",
+      "script": "Cyrl",
+      "period": "1820–1930",
+      "date": "2026-12-25",
+      "reason": "ru-hw-19c-literary-drafts reached 3/3 tries with no >=10p set of writers' draft scans paired with Unicode text in the manuscripts' own spelling.",
+      "reopen": "The Pushkin House Dostoevsky text panels are filled with original-spelling Unicode, or another writer's drafts appear with >=10 scans and page-keyed text in the manuscript's own spelling, or the owner rules on modernized pushkin.digital transcriptions.",
+      "tries": [
+        {
+          "date": "2026-12-25",
+          "reason": "pushkin.digital public API (14,201 leaves, F.244 op.1) verified but transcripts are modernized post-1918 (yat=0, i=0) vs pre-1918 autograph scans; gt_integrity forbids local-dir edited truth. Swept fedordostoevsky/tolstoy/feb-web/rvb/prozhito/IA/Zenodo/HF/Commons.",
+          "reopen": "Verify pre-1918 facsimile plates in IA novootkrytyiaruk00lern (1909) or Chekhov 1927 notebooks, find post-1918 Russian literary autograph facsimiles with matching post-1918 scholarly text, or get owner ruling on modernized APSS/PSS pushkin.digital transcriptions."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Visually inspected IA novootkrytyiaruk00lern (1909, 54 pp., 1 plate) and tekstyimaterialyvyp2zapisnyeknizhkia11 (1927 Chekhov notebooks, 148 pp., 3 plates) — both <10p. Found OpenReview ICLR 2026 ozzMu93fxx (1,550 Personal Diaries lines, PDF 403, unreleased) and Pushkin 1995-96 Rabochie tetradi on IA (4 image-only facsimile volumes). Swept HF (ArchXAI_Cyrillic empty, achimrabus weights only), GitHub, Zenodo, and IA pre-/post-1918 queries.",
+          "reopen": "Public release of OpenReview ozzMu93fxx Personal Diaries subset (Akhmetov et al.), >=10p facsimile+matching-orthography edition on prlib.ru/imwerden.de/ed-imli.ru/Stanford ILL, or owner ruling on modernized pushkin.digital transcriptions."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 3/3: the live Pushkin House Dostoevsky site files 12 units (~990 pages) under diplomatic transcription, but the one opened is a picture with modern-spelling type, the text panel was empty on all 31 sampled pages, and the site bars downloading high-resolution files. Barsht et al. (2021) modernizes spelling. A PetrSU article (2016 no. 3) keeps original spelling but shows only 7 notebook pages, an account ledger (images not inspected). The Ivanov and Mandelstam portals (item pages not all opened) and focused searches gave no scan paired with same-spelling Unicode text.",
+          "reopen": "The Pushkin House Dostoevsky text panels are filled with original-spelling Unicode, or another writer's drafts appear with >=10 scans and page-keyed text in the manuscript's own spelling, or the owner rules on modernized pushkin.digital transcriptions."
+        }
+      ],
+      "replaced_by": "ru-hw-18c-literary-faircopy",
+      "previous_slot": {
+        "slot_id": "ru-hw-19c-literary-drafts",
+        "title": "19c–early 20c Russian literary autograph drafts, corrected manuscripts & marginalia",
+        "modality": "handwriting",
+        "format_note": "Authorial rough drafts and revised manuscript pages with crossed-out lines, interlinear insertions, marginal edits/sketches, and pre-reform cursive/mixed orthography (distinct from clean fair-copy correspondence N317 and scientific notebooks)",
+        "script": "Cyrl",
+        "period": "1820–1930",
+        "strata": [],
+        "lead": "IRLI/Pushkinsky Dom, feb-web.ru / pushkin-digital.ru, fedordostoevsky.ru, tolstoy.ru, Commons/IA scholarly facsimile editions, and Zenodo/HF manuscript draft datasets",
+        "notes": "Autonomous substitute for ru-hw-old-believer-pomorskii (2026-12-25). Distinct from existing strata: N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), N317 (19c–early 20c clean civil cursive letters), ru-hw-19c-20c-scientific-notes (scientific/engineering/expedition field notebooks), and retired ru-hw-poluustav-14c-16c / ru-hw-20c-soviet-cursive / ru-hw-19c-imperial-admin / ru-hw-old-believer-pomorskii",
+        "substituted_from": "ru-hw-old-believer-pomorskii",
+        "distinct_from": "N35 (10c–11c OCS parchment), N184 (11c Novgorod birchbark), N286 (15c–17c Muscovite skoropis chancery), N2 (18c Petrine skoropis), N317 (19c–early 20c clean civil cursive letters), ru-hw-19c-20c-scientific-notes (scientific/engineering/expedition field notebooks), and retired ru-hw-poluustav-14c-16c / ru-hw-20c-soviet-cursive / ru-hw-19c-imperial-admin / ru-hw-old-believer-pomorskii",
+        "tries": [
+          {
+            "date": "2026-12-25",
+            "reason": "pushkin.digital public API (14,201 leaves, F.244 op.1) verified but transcripts are modernized post-1918 (yat=0, i=0) vs pre-1918 autograph scans; gt_integrity forbids local-dir edited truth. Swept fedordostoevsky/tolstoy/feb-web/rvb/prozhito/IA/Zenodo/HF/Commons.",
+            "reopen": "Verify pre-1918 facsimile plates in IA novootkrytyiaruk00lern (1909) or Chekhov 1927 notebooks, find post-1918 Russian literary autograph facsimiles with matching post-1918 scholarly text, or get owner ruling on modernized APSS/PSS pushkin.digital transcriptions."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Visually inspected IA novootkrytyiaruk00lern (1909, 54 pp., 1 plate) and tekstyimaterialyvyp2zapisnyeknizhkia11 (1927 Chekhov notebooks, 148 pp., 3 plates) — both <10p. Found OpenReview ICLR 2026 ozzMu93fxx (1,550 Personal Diaries lines, PDF 403, unreleased) and Pushkin 1995-96 Rabochie tetradi on IA (4 image-only facsimile volumes). Swept HF (ArchXAI_Cyrillic empty, achimrabus weights only), GitHub, Zenodo, and IA pre-/post-1918 queries.",
+            "reopen": "Public release of OpenReview ozzMu93fxx Personal Diaries subset (Akhmetov et al.), >=10p facsimile+matching-orthography edition on prlib.ru/imwerden.de/ed-imli.ru/Stanford ILL, or owner ruling on modernized pushkin.digital transcriptions."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 3/3: the live Pushkin House Dostoevsky site files 12 units (~990 pages) under diplomatic transcription, but the one opened is a picture with modern-spelling type, the text panel was empty on all 31 sampled pages, and the site bars downloading high-resolution files. Barsht et al. (2021) modernizes spelling. A PetrSU article (2016 no. 3) keeps original spelling but shows only 7 notebook pages, an account ledger (images not inspected). The Ivanov and Mandelstam portals (item pages not all opened) and focused searches gave no scan paired with same-spelling Unicode text.",
+            "reopen": "The Pushkin House Dostoevsky text panels are filled with original-spelling Unicode, or another writer's drafts appear with >=10 scans and page-keyed text in the manuscript's own spelling, or the owner rules on modernized pushkin.digital transcriptions."
+          }
+        ]
+      },
+      "lead": "IRLI/Pushkinsky Dom, feb-web.ru / pushkin-digital.ru, fedordostoevsky.ru, tolstoy.ru, Commons/IA scholarly facsimile editions, and Zenodo/HF manuscript draft datasets",
+      "format_note": "Authorial rough drafts and revised manuscript pages with crossed-out lines, interlinear insertions, marginal edits/sketches, and pre-reform cursive/mixed orthography (distinct from clean fair-copy correspondence N317 and scientific notebooks)"
     }
   ],
   "tier4": {
