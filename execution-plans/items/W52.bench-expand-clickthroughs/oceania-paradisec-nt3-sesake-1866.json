@@ -14,13 +14,15 @@
     "ill_page_range": null,
     "provider": "PARADISEC (authenticated session)"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "interactive-goal-2026-12-24",
   "added_date": "2026-12-24",
   "notes": "Downloaded 2026-12-24 via authenticated PARADISEC session (Charles Petersen): 1866 handwritten Sesake (Vanuatu, Austronesian/Oceanic) vocabulary scans (NT3-SESAKE-IMAGES.pdf, 102.4 MB) paired with human-transcribed NT3-SESAKE-TEXT.txt (55.3 KB). Non-scriptural.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-24",
-    "summary": "Scans/plates and target-script text present: 2 files (102.4 MB), 65 PDF pp. (65 pp. w/ 65 imgs), 0 img files, 40,773 text chars [Latin 100% (31,374)]."
-  }
+    "summary": "Scans/plates and target-script text present: 2 files (102.4 MB), 65 PDF pp. (65 pp. w/ 65 imgs), 0 img files, 40,773 text chars [Latin 100% (31,374)].",
+    "reason": "W52.bench-expand-acquire-4 (2026-12-24): the scan is an 1866 printed book (Melanesian Mission Press), not a handwritten manuscript. NT3-SESAKE-TEXT.txt is a lexical database (typed, marked 'not yet proofread'), not a page transcription: interlinear English glosses are collected on separate lines without positions, the two facing pages are merged into records, and italic n is written 'NW'. Faithful page reference text cannot be extracted deterministically (Check 5). Cache kept."
+  },
+  "drop_reason": "W52.bench-expand-acquire-4 (2026-12-24): the scan is an 1866 printed book (Melanesian Mission Press), not a handwritten manuscript. NT3-SESAKE-TEXT.txt is a lexical database (typed, marked 'not yet proofread'), not a page transcription: interlinear English glosses are collected on separate lines without positions, the two facing pages are merged into records, and italic n is written 'NW'. Faithful page reference text cannot be extracted deterministically (Check 5). Cache kept."
 }
