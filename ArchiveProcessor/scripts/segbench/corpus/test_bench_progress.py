@@ -148,7 +148,7 @@ class BenchProgressUnitTests(unittest.TestCase):
                 return bp.record_try(plan_path, gap, "looked", "scans appear", "2026-12-24")
 
             order = []
-            while pick() != "3":
+            while pick() != "4":
                 order.append(pick())
                 fail(order[-1] if order[-1] in ("en-3", "ur-2") else f"tier2:{order[-1]}")
             once = order[:len(order) // 3]
@@ -159,7 +159,7 @@ class BenchProgressUnitTests(unittest.TestCase):
 
             state = bp.build_state(plan_path, bench)
             self.assertEqual(set(bp.tried_out(state)[:2]), {"en-3", "ur-2"})
-            self.assertEqual((pick("tier2"), state["tier1"]["summary"]["1.b"]["complete"]), ("3", 0))  # still open gaps
+            self.assertEqual((pick("tier2"), state["tier1"]["summary"]["1.b"]["complete"]), ("4", 0))  # still open gaps
             self.assertIn("try 3, 2026-12-24: looked", bp.format_language(state, "ur"))
             self.assertTrue(bp.audit_plan(plan_path, bench)["ok"])
 
@@ -663,14 +663,14 @@ class BenchProgressUnitTests(unittest.TestCase):
             return plan_path, bench
 
         cases = [
-            ("all_active_0_tries", 0, 0, {"tier1": 0.7, "tier2": 0.15, "tier3": 0.15}),
-            ("t2_exhausted_t1_0", 0, None, {"tier1": 0.85, "tier2": 0.0, "tier3": 0.15}),
-            ("t2_exhausted_t1_1", 1, None, {"tier1": 0.5525, "tier2": 0.0, "tier3": 0.4475}),
-            ("t2_exhausted_t1_2", 2, None, {"tier1": 0.2975, "tier2": 0.0, "tier3": 0.7025}),
-            ("t1_1_t2_0", 1, 0, {"tier1": 0.455, "tier2": 0.2725, "tier3": 0.2725}),
-            ("t1_exhausted_t2_0", None, 0, {"tier1": 0.0, "tier2": 0.85, "tier3": 0.15}),
-            ("both_exhausted", None, None, {"tier1": 0.0, "tier2": 0.0, "tier3": 1.0}),
-            ("t1_tried_out_t2_tried_out", 3, 3, {"tier1": 0.0, "tier2": 0.0, "tier3": 1.0}),
+            ("all_active_0_tries", 0, 0, {"tier1": 0.7, "tier2": 0.05, "tier3": 0.05, "tier4": 0.2}),
+            ("t2_exhausted_t1_0", 0, None, {"tier1": 0.7, "tier2": 0.0, "tier3": 0.05, "tier4": 0.25}),
+            ("t2_exhausted_t1_1_no_taper", 1, None, {"tier1": 0.7, "tier2": 0.0, "tier3": 0.05, "tier4": 0.25}),
+            ("t2_exhausted_t1_2_no_taper", 2, None, {"tier1": 0.7, "tier2": 0.0, "tier3": 0.05, "tier4": 0.25}),
+            ("t1_1_t2_0_no_taper", 1, 0, {"tier1": 0.7, "tier2": 0.05, "tier3": 0.05, "tier4": 0.2}),
+            ("t1_exhausted_t2_0", None, 0, {"tier1": 0.0, "tier2": 0.05, "tier3": 0.05, "tier4": 0.9}),
+            ("both_exhausted", None, None, {"tier1": 0.0, "tier2": 0.0, "tier3": 0.05, "tier4": 0.95}),
+            ("t1_tried_out_t2_tried_out", 3, 3, {"tier1": 0.0, "tier2": 0.0, "tier3": 0.05, "tier4": 0.95}),
         ]
         for label, t1_tries, t2_tries, expected in cases:
             with self.subTest(label), tempfile.TemporaryDirectory() as td:
@@ -728,7 +728,7 @@ class BenchProgressUnitTests(unittest.TestCase):
                 window_hours=48,
                 now=now,
             )
-            self.assertEqual(effort["sessions"], {"tier1": 1, "tier2": 1, "tier3": 1})
+            self.assertEqual(effort["sessions"], {"tier1": 1, "tier2": 1, "tier3": 1, "tier4": 0})
             self.assertAlmostEqual(effort["completed_hours"]["tier1"], 600.0 / 3600.0, places=3)
             self.assertAlmostEqual(effort["completed_hours"]["tier2"], 0.5, places=3)
             self.assertAlmostEqual(effort["completed_hours"]["tier3"], 1.0, places=3)
@@ -777,7 +777,7 @@ class BenchProgressUnitTests(unittest.TestCase):
             gap_ids = [c["gap_id"] for c in claims]
             self.assertEqual(len(set(gap_ids)), 5, f"Expected 5 distinct gaps, got {gap_ids}")
             tier_counts = bp.collections.Counter(c["chosen_tier"] for c in claims)
-            self.assertEqual(tier_counts, {"tier1": 4, "tier3": 1})
+            self.assertEqual(tier_counts, {"tier1": 3, "tier4": 1, "tier3": 1})
 
             # Same worker re-claiming replaces its own prior lease
             old_w1_gap = claims[0]["gap_id"]
@@ -819,7 +819,7 @@ class BenchProgressUnitTests(unittest.TestCase):
                 ])
             self.assertEqual(rc_es, 0)
             es_data = json.loads(out_es_json.getvalue())
-            self.assertEqual(es_data["effective_weights"], {"tier1": 0.85, "tier2": 0.0, "tier3": 0.15})
+            self.assertEqual(es_data["effective_weights"], {"tier1": 0.7, "tier2": 0.0, "tier3": 0.05, "tier4": 0.25})
             self.assertEqual(len(es_data["active_leases"]), 4)
 
             out_es_txt = io.StringIO()
@@ -1122,19 +1122,21 @@ class BenchProgressUnitTests(unittest.TestCase):
             claimed = result["claimed"]
             assert isinstance(claimed, dict)
             # Because state was rebuilt INSIDE the lease lock, ur-2 is already covered and cannot be leased!
+            # With Tier 1 exhausted, its 70% spills over to Tier 4 (90% effective weight).
             self.assertNotEqual(claimed.get("gap_id"), "ur-2")
-            self.assertEqual(claimed.get("chosen_tier"), "tier2")
+            self.assertEqual(claimed.get("chosen_tier"), "tier4")
 
     def test_regression_no_duplicate_tier3_lease_and_no_unclaimed_work(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = pathlib.Path(td)
             plan_path, bench = self._make_fixture(root)
             data = json.loads(plan_path.read_text(encoding="utf-8"))
-            # Exhaust Tier 2; keep 1 open Tier 1 slot (ur-2) and 2 Tier 3 priority regions
+            # Exhaust Tier 2; keep 1 open Tier 1 slot (ur-2), 2 Tier 3 priority regions, and 1 Tier 4 track
             for key in ("top_40_languages", "un_national_languages"):
                 for entry in data["tier2"][key]:
                     if not entry.get("tier1_ref") and not entry.get("strata"):
                         entry["strata"] = ["N25"]
+            data["tier4"] = {"tracks": [{"id": "tables-ledgers", "title": "Tables", "lead": "Tables"}], "track_tries": {}}
             plan_path.write_text(json.dumps(data), encoding="utf-8")
 
             state_dir = root / "state"
@@ -1143,20 +1145,24 @@ class BenchProgressUnitTests(unittest.TestCase):
             c1 = bp.claim_next(None, "W52.bench-expand-acquire-1", plan_path=plan_path, bench_dir=bench, clickthroughs_dir=root / "no-ct", state_dir=state_dir, now=t0)
             c2 = bp.claim_next(None, "W52.bench-expand-acquire-2", plan_path=plan_path, bench_dir=bench, clickthroughs_dir=root / "no-ct", state_dir=state_dir, now=t0 + 1)
             c3 = bp.claim_next(None, "W52.bench-expand-acquire-3", plan_path=plan_path, bench_dir=bench, clickthroughs_dir=root / "no-ct", state_dir=state_dir, now=t0 + 2)
-            self.assertEqual({c1["gap_id"], c2["gap_id"], c3["gap_id"]}, {"ur-2", "tier3:Sub-Saharan Africa", "tier3:North America"})
+            c4 = bp.claim_next(None, "W52.bench-expand-acquire-4", plan_path=plan_path, bench_dir=bench, clickthroughs_dir=root / "no-ct", state_dir=state_dir, now=t0 + 3)
+            self.assertEqual(
+                {c1["gap_id"], c2["gap_id"], c3["gap_id"], c4["gap_id"]},
+                {"ur-2", "tier4:tables-ledgers", "tier3:Sub-Saharan Africa", "tier3:North America"},
+            )
 
             log_lines_before = effort_log.read_text(encoding="utf-8").splitlines()
-            leases_before = bp.load_active_leases(state_dir=state_dir, now=t0 + 3)
-            self.assertEqual(len(leases_before), 3)
+            leases_before = bp.load_active_leases(state_dir=state_dir, now=t0 + 4)
+            self.assertEqual(len(leases_before), 4)
 
-            # 4th worker: all Tier 1 gaps and all Tier 3 priority regions are leased -> structured no_unclaimed_work
-            c4 = bp.claim_next(None, "W52.bench-expand-acquire-4", plan_path=plan_path, bench_dir=bench, clickthroughs_dir=root / "no-ct", state_dir=state_dir, now=t0 + 3)
-            self.assertTrue(c4.get("no_unclaimed_work"))
-            self.assertIsNone(c4.get("selected_tier"))
-            self.assertIn("effort_status", c4)
-            self.assertNotIn("lease", c4)
+            # 5th worker: all Tier 1 gaps, Tier 3 priority regions, and Tier 4 tracks are leased -> structured no_unclaimed_work
+            c5 = bp.claim_next(None, "W52.bench-expand-acquire-5", plan_path=plan_path, bench_dir=bench, clickthroughs_dir=root / "no-ct", state_dir=state_dir, now=t0 + 4)
+            self.assertTrue(c5.get("no_unclaimed_work"))
+            self.assertIsNone(c5.get("selected_tier"))
+            self.assertIn("effort_status", c5)
+            self.assertNotIn("lease", c5)
             # No duplicate lease created and no line appended to effort_log
-            self.assertEqual(len(bp.load_active_leases(state_dir=state_dir, now=t0 + 3)), 3)
+            self.assertEqual(len(bp.load_active_leases(state_dir=state_dir, now=t0 + 4)), 4)
             self.assertEqual(effort_log.read_text(encoding="utf-8").splitlines(), log_lines_before)
 
     def test_regression_substitute_gap_refuses_held_and_known_source(self) -> None:
@@ -1565,7 +1571,7 @@ class BenchProgressUnitTests(unittest.TestCase):
             ])
             eff = bp.measure_recent_effort(state_dir=state_dir, window_hours=48, now=2000.0)
             self.assertEqual(eff["total_hours"], 0.0)
-            self.assertEqual(eff["sessions"], {"tier1": 0, "tier2": 0, "tier3": 0})
+            self.assertEqual(eff["sessions"], {"tier1": 0, "tier2": 0, "tier3": 0, "tier4": 0})
 
     def test_hardening_substitute_gap_self_diff_and_previous_slot_preservation(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -1630,7 +1636,8 @@ class BenchProgressUnitTests(unittest.TestCase):
             root = pathlib.Path(td)
             plan_path, bench = self._make_fixture(root)
             data = json.loads(plan_path.read_text(encoding="utf-8"))
-            # Exhaust Tier 1 and Tier 2 so auto claim picks Tier 3 directly.
+            # Exhaust Tier 1 and Tier 2; give Tier 3 full weight so auto claim exercises Tier 3 rotation directly.
+            data["policy"]["effort_split"] = {"tier1": 0.0, "tier2": 0.0, "tier3": 1.0, "tier4": 0.0}
             data["tier1"]["languages"][1]["slots"][1]["strata"] = ["N10"]
             for key in ("top_40_languages", "un_national_languages"):
                 for entry in data["tier2"][key]:
@@ -1713,9 +1720,11 @@ class BenchProgressUnitTests(unittest.TestCase):
     def test_live_plan_has_effort_controller_policy(self) -> None:
         plan = json.loads(bp.DEFAULT_PLAN.read_text(encoding="utf-8"))
         pol = plan["policy"]
-        self.assertEqual(pol["retry_taper"], {"0": 1.0, "1": 0.65, "2": 0.35})
+        self.assertEqual(pol["effort_split"], {"tier1": 0.7, "tier2": 0.05, "tier3": 0.05, "tier4": 0.2})
+        self.assertNotIn("retry_taper", pol)
         self.assertEqual(pol["effort_window_hours"], 48)
-        self.assertEqual(pol["exhausted_tier2_rolls_to"], "tier1")
+        self.assertEqual(pol["exhausted_rolls_to"], "tier4")
+        self.assertEqual(len(plan["tier4"]["tracks"]), 6)
         self.assertEqual(pol["substitute_guardrails"], {
             "allow_autonomous": True,
             "no_handwriting_to_type_downgrade": True,

@@ -5,14 +5,16 @@
   "policy": {
     "effort_split": {
       "tier1": 0.7,
-      "tier2": 0.15,
-      "tier3": 0.15
+      "tier2": 0.05,
+      "tier3": 0.05,
+      "tier4": 0.2
     },
     "rollover_order": [
       "1.a",
       "1.b",
       "2",
-      "3"
+      "3",
+      "4"
     ],
     "primary_axis": "handwriting_vs_type",
     "saturation_nes_threshold": 0.94,
@@ -53,19 +55,14 @@
     "standard_page_floor": 10,
     "scarce_page_floor": 1,
     "scarce_min_tries": 3,
-    "retry_taper": {
-      "0": 1.0,
-      "1": 0.65,
-      "2": 0.35
-    },
     "effort_window_hours": 48,
-    "exhausted_tier2_rolls_to": "tier1",
     "substitute_guardrails": {
       "allow_autonomous": true,
       "no_handwriting_to_type_downgrade": true,
       "one_for_one_cap": true,
       "max_tries_required": 3
-    }
+    },
+    "exhausted_rolls_to": "tier4"
   },
   "tier1": {
     "description": "Major scholarly languages — complete Tier 1.a (18 core) first, then roll automatically into Tier 1.b (9 owner-specified + 12 recommended scholarly).",
@@ -15169,5 +15166,41 @@
       "lead": "Prozhito (diaries) / Memorial / Zenodo Cyrillic HTR",
       "format_note": "letters & notebooks"
     }
-  ]
+  ],
+  "tier4": {
+    "description": "Benchmark-essential formats (tables & ledgers, forms & mixed print+handwriting, degraded/microfilm, complex layouts/marginalia/multi-column/vertical) plus material that would be included in Tier 1 or Tier 2 if strata counts were expanded 3x (new kinds of handwriting, print, scripts, genres, and periods).",
+    "tracks": [
+      {
+        "id": "tables-ledgers",
+        "title": "Tables, Ledgers & Financial/Census Registers (Index Cat 3)",
+        "lead": "Acquire a >=10p printed or handwritten historical table, accounting ledger, census/tax/parish register, or tabular schedule with human-verified cell/row truth for ArchiveOCR-Index Cat 3 (<=2 clusters per script family)."
+      },
+      {
+        "id": "forms-mixed-ephemera",
+        "title": "Structured Forms, Receipts, Carbon/Typewritten & Mixed Print+Handwriting",
+        "lead": "Acquire a >=10p corpus of pre-printed forms filled in by hand, certificates, receipts, dossiers, telegrams, carbon copies, stencil mimeographs, or mixed print+handwriting archival ephemera."
+      },
+      {
+        "id": "degraded-microfilm",
+        "title": "Degraded, Microfilm, Stencil & Low-Contrast Sources (Index Cat 2)",
+        "lead": "Acquire a >=10p genuinely degraded, microfilm/microfiche, bleed-through, faded-ink, stained, or photocopy/mimeograph archival corpus with diplomatic human text for ArchiveOCR-Index Cat 2."
+      },
+      {
+        "id": "complex-layout-marginalia",
+        "title": "Complex Layouts, Marginalia, Multi-Column & Vertical Scripts (Index Cat 1)",
+        "lead": "Acquire a >=10p complex-layout corpus: dense multi-column newspapers/periodicals, marginalia/scholia/commentaries, apparatus criticus, bilingual parallel columns, or vertical East Asian layouts."
+      },
+      {
+        "id": "t1-t2-handwriting-3x",
+        "title": "Tier 1 & Tier 2 Expanded Handwriting (3x depth + Index Cat 4/5)",
+        "lead": "Acquire a >=10p handwriting stratum that would belong in Tier 1 or Tier 2 if strata counts were expanded 3x: new hands, regional scripts, documentary genres, or periods (prioritizing non-Latin Cat 4 shortfalls and off-list finds)."
+      },
+      {
+        "id": "t1-t2-print-3x",
+        "title": "Tier 1 & Tier 2 Expanded Print, Woodblock & Type (3x depth)",
+        "lead": "Acquire a >=10p print/woodblock/lithograph/newspaper/typescript stratum that would belong in Tier 1 or Tier 2 if strata counts were expanded 3x: distinct typography, genres, scripts, or periods not yet covered."
+      }
+    ],
+    "track_tries": {}
+  }
 }

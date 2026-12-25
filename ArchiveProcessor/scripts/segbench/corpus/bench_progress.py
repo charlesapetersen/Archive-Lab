@@ -10,14 +10,14 @@ Reads:
 CLI flags:
   --summary                    Print concise scorecard across Tier 1/2/3.
   --language <id-or-name>      Show full per-language fill plan and live scores.
-  --next tier1|tier2|tier3|auto
-                               Pick the open gap with the fewest tries; ties go 1.a -> 1.b -> 2, then 3.
-                               `auto` previews the dynamic effort controller without writing a lease.
+  --next tier1|tier2|tier3|tier4|auto
+                               Pick the open gap with the fewest tries; ties go 1.a -> 1.b -> 2, spilling over to 4.
+                               `auto` previews the dynamic 70/5/5/20 effort controller without writing a lease.
   --claim WORKER_TAG           Claim the next gap via the dynamic effort controller and write a lease.
   --release-lease WORKER_TAG   Release any active gap lease held by WORKER_TAG.
   --effort-status              Show effective tier weights, rolling wall-clock effort, deficits, and leases.
   --record-try GAP --reason R --reopen C
-                               Log one failed search for a gap (a slot id, tier2:<language id>, or tier3:<region>).
+                               Log one failed search for a gap (a slot id, tier2:<language id>, tier3:<region>, or tier4:<track>).
   --substitute-gap OLD_SLOT_ID Replace a tried-out Tier 1 slot 1-for-1 with a new in-language slot.
   --next-cloud-eow claude|codex
                                Prioritize unscored strata for EOW sweep
@@ -82,8 +82,58 @@ FIND_TESTS = ("nearest_covered", "how_it_differs", "saturation_evidence", "why_w
 DEFAULT_CLICKTHROUGHS_CACHE = pathlib.Path.home() / "Library" / "Caches" / "ArchiveSuiteRehearsal" / "clickthroughs"
 REQUEST_OVERDUE_DAYS = 30
 
-DEFAULT_EFFORT_SPLIT: dict[str, float] = {"tier1": 0.70, "tier2": 0.15, "tier3": 0.15}
-DEFAULT_RETRY_TAPER: dict[int, float] = {0: 1.0, 1: 0.65, 2: 0.35}
+EFFORT_TIERS: tuple[str, ...] = ("tier1", "tier2", "tier3", "tier4")
+DEFAULT_EFFORT_SPLIT: dict[str, float] = {"tier1": 0.70, "tier2": 0.05, "tier3": 0.05, "tier4": 0.20}
+DEFAULT_TIER4_TRACKS: list[dict[str, str]] = [
+    {
+        "id": "tables-ledgers",
+        "title": "Tables, Ledgers & Financial/Census Registers (Index Cat 3)",
+        "lead": (
+            "Acquire a >=10p printed or handwritten historical table, accounting ledger, census/tax/parish register, "
+            "or tabular schedule with human-verified cell/row truth for ArchiveOCR-Index Cat 3 (<=2 clusters per script family)."
+        ),
+    },
+    {
+        "id": "forms-mixed-ephemera",
+        "title": "Structured Forms, Receipts, Carbon/Typewritten & Mixed Print+Handwriting",
+        "lead": (
+            "Acquire a >=10p corpus of pre-printed forms filled in by hand, certificates, receipts, dossiers, "
+            "telegrams, carbon copies, stencil mimeographs, or mixed print+handwriting archival ephemera."
+        ),
+    },
+    {
+        "id": "degraded-microfilm",
+        "title": "Degraded, Microfilm, Stencil & Low-Contrast Sources (Index Cat 2)",
+        "lead": (
+            "Acquire a >=10p genuinely degraded, microfilm/microfiche, bleed-through, faded-ink, stained, "
+            "or photocopy/mimeograph archival corpus with diplomatic human text for ArchiveOCR-Index Cat 2."
+        ),
+    },
+    {
+        "id": "complex-layout-marginalia",
+        "title": "Complex Layouts, Marginalia, Multi-Column & Vertical Scripts (Index Cat 1)",
+        "lead": (
+            "Acquire a >=10p complex-layout corpus: dense multi-column newspapers/periodicals, marginalia/scholia/"
+            "commentaries, apparatus criticus, bilingual parallel columns, or vertical East Asian layouts."
+        ),
+    },
+    {
+        "id": "t1-t2-handwriting-3x",
+        "title": "Tier 1 & Tier 2 Expanded Handwriting (3x depth + Index Cat 4/5)",
+        "lead": (
+            "Acquire a >=10p handwriting stratum that would belong in Tier 1 or Tier 2 if strata counts were expanded 3x: "
+            "new hands, regional scripts, documentary genres, or periods (prioritizing non-Latin Cat 4 shortfalls and off-list finds)."
+        ),
+    },
+    {
+        "id": "t1-t2-print-3x",
+        "title": "Tier 1 & Tier 2 Expanded Print, Woodblock & Type (3x depth)",
+        "lead": (
+            "Acquire a >=10p print/woodblock/lithograph/newspaper/typescript stratum that would belong in Tier 1 or Tier 2 "
+            "if strata counts were expanded 3x: distinct typography, genres, scripts, or periods not yet covered."
+        ),
+    },
+]
 DEFAULT_EFFORT_WINDOW_HOURS = 48.0
 DEFAULT_LEASE_TTL_SECONDS = 10800
 DEFAULT_MEDIAN_SESSION_SECONDS = 900.0
@@ -542,6 +592,14 @@ def build_state(
             "scripts_outside_t1_t2": t3_scripts_outside,
             "strata": t3_live,
         },
+        "tier4": {
+            "tracks": list((plan.get("tier4") or {}).get("tracks") or DEFAULT_TIER4_TRACKS),
+            "track_tries": {
+                k: list(v)
+                for k, v in ((plan.get("tier4") or {}).get("track_tries") or {}).items()
+                if isinstance(v, list)
+            },
+        },
         "stratum_assignments": plan.get("stratum_assignments", {}),
         "_live_strata": live_strata,
         "_scores": scores,
@@ -622,30 +680,6 @@ def tier_own_gaps(state: dict[str, Any], tier: str) -> list[tuple[int, dict[str,
     return [(0 if entry.get("known_source") else len(tries_of(entry)), item) for entry, item in out]
 
 
-def _parse_retry_taper(policy: dict[str, Any]) -> dict[int, float]:
-    raw = policy.get("retry_taper")
-    if not isinstance(raw, dict) or not raw:
-        return dict(DEFAULT_RETRY_TAPER)
-    parsed: dict[int, float] = {}
-    for k, v in raw.items():
-        try:
-            parsed[int(k)] = max(0.0, min(1.0, float(v)))
-        except (TypeError, ValueError):
-            continue
-    return parsed or dict(DEFAULT_RETRY_TAPER)
-
-
-def _taper_multiplier(min_tries: int | None, mt: int, taper_map: dict[int, float]) -> float:
-    if min_tries is None or min_tries >= mt:
-        return 0.0
-    if min_tries in taper_map:
-        return taper_map[min_tries]
-    le_keys = [k for k in taper_map if k <= min_tries]
-    if le_keys:
-        return taper_map[max(le_keys)]
-    return 0.35
-
-
 def _tier_supply_stats(state: dict[str, Any], tier: str) -> dict[str, Any]:
     mt = max_tries(state)
     own = tier_own_gaps(state, tier)
@@ -680,90 +714,61 @@ def _tier_supply_stats(state: dict[str, Any], tier: str) -> dict[str, Any]:
 
 
 def compute_effective_weights(state: dict[str, Any]) -> dict[str, Any]:
-    """Compute supply- and difficulty-aware effective effort weights across Tier 1/2/3."""
+    """Compute supply-aware effective effort weights across Tier 1/2/3/4 (no retry taper; blocked tiers spill to Tier 4)."""
     policy = state.get("policy") or {}
     raw_split = policy.get("effort_split") or {}
     w1_raw = float(raw_split.get("tier1", DEFAULT_EFFORT_SPLIT["tier1"]))
     w2_raw = float(raw_split.get("tier2", DEFAULT_EFFORT_SPLIT["tier2"]))
     w3_raw = float(raw_split.get("tier3", DEFAULT_EFFORT_SPLIT["tier3"]))
-    total_raw = w1_raw + w2_raw + w3_raw
+    w4_raw = float(raw_split.get("tier4", DEFAULT_EFFORT_SPLIT["tier4"]))
+    total_raw = w1_raw + w2_raw + w3_raw + w4_raw
     if total_raw <= 0:
-        w1_base, w2_base, w3_base = (
-            DEFAULT_EFFORT_SPLIT["tier1"],
-            DEFAULT_EFFORT_SPLIT["tier2"],
-            DEFAULT_EFFORT_SPLIT["tier3"],
-        )
+        w1_base = DEFAULT_EFFORT_SPLIT["tier1"]
+        w2_base = DEFAULT_EFFORT_SPLIT["tier2"]
+        w3_base = DEFAULT_EFFORT_SPLIT["tier3"]
+        w4_base = DEFAULT_EFFORT_SPLIT["tier4"]
     else:
         w1_base = w1_raw / total_raw
         w2_base = w2_raw / total_raw
         w3_base = w3_raw / total_raw
+        w4_base = w4_raw / total_raw
 
     t1_supply = _tier_supply_stats(state, "tier1")
     t2_supply = _tier_supply_stats(state, "tier2")
     t1_active = t1_supply["searchable"] > 0
     t2_active = t2_supply["searchable"] > 0
+    t3_regions = state.get("tier3", {}).get("priority_regions") or ["Sub-Saharan Africa", "Central Asia", "Oceania"]
+    t3_active = len(t3_regions) > 0
 
-    w1, w2, w3 = w1_base, w2_base, w3_base
+    w1, w2, w3, w4 = w1_base, w2_base, w3_base, w4_base
     reasons: list[str] = []
 
-    # Step 1: Exhausted-tier redistribution
-    rolls_to = str(policy.get("exhausted_tier2_rolls_to", "tier1")).strip().lower()
-    if not t2_active:
-        if t1_active and rolls_to == "tier1":
-            w1 += w2
-            w2 = 0.0
-            reasons.append(f"Tier 2 has 0 searchable gaps; its {w2_base * 100:.0f}% rolled up to Tier 1")
-        else:
-            w3 += w2
-            w2 = 0.0
-            reasons.append(f"Tier 2 has 0 searchable gaps; its {w2_base * 100:.0f}% rolled down to Tier 3")
-    if not t1_active:
-        if t2_active:
-            w2 += w1
-            w1 = 0.0
-            reasons.append(f"Tier 1 has 0 searchable gaps; its {w1_base * 100:.0f}% rolled down to Tier 2")
-        else:
-            w3 += w1
-            w1 = 0.0
-            reasons.append(f"Tier 1 has 0 searchable gaps; its {w1_base * 100:.0f}% rolled down to Tier 3")
-
-    # Step 2: Difficulty taper by lowest active try count
-    mt = max_tries(state)
-    taper_map = _parse_retry_taper(policy)
-    if t1_active:
-        m1 = _taper_multiplier(t1_supply["min_tries"], mt, taper_map)
-        if m1 < 1.0:
-            spill1 = w1 * (1.0 - m1)
-            w1 *= m1
-            lower_w2 = w2_base if t2_active else 0.0
-            lower_w3 = w3_base
-            lower_sum = lower_w2 + lower_w3
-            if lower_sum > 0:
-                if t2_active:
-                    w2 += spill1 * (lower_w2 / lower_sum)
-                w3 += spill1 * (lower_w3 / lower_sum)
-            else:
-                w3 += spill1
-            reasons.append(
-                f"Tier 1 min tries={t1_supply['min_tries']}; tapered by {m1:.2f}x, spilling freed share downward"
-            )
-    if t2_active:
-        m2 = _taper_multiplier(t2_supply["min_tries"], mt, taper_map)
-        if m2 < 1.0:
-            spill2 = w2 * (1.0 - m2)
-            w2 *= m2
-            w3 += spill2
-            reasons.append(
-                f"Tier 2 min tries={t2_supply['min_tries']}; tapered by {m2:.2f}x, spilling freed share to Tier 3"
-            )
+    # Spillover: any tier that cannot move forward spills its freed weight to Tier 4 (no retry taper).
+    if not t2_active and w2 > 0:
+        w4 += w2
+        w2 = 0.0
+        reasons.append(f"Tier 2 has 0 searchable gaps; its {w2_base * 100:.0f}% spilled over to Tier 4")
+    if not t1_active and w1 > 0:
+        w4 += w1
+        w1 = 0.0
+        reasons.append(f"Tier 1 has 0 searchable gaps; its {w1_base * 100:.0f}% spilled over to Tier 4")
+    if not t3_active and w3 > 0:
+        w4 += w3
+        w3 = 0.0
+        reasons.append(f"Tier 3 has 0 active priority regions; its {w3_base * 100:.0f}% spilled over to Tier 4")
 
     if not reasons:
-        reasons.append("All active tiers at base weights (min tries=0)")
+        reasons.append("All active tiers at base weights (retry taper disabled)")
 
-    eff = {"tier1": round(w1, 4), "tier2": round(w2, 4), "tier3": round(w3, 4)}
+    eff = {
+        "tier1": round(w1, 4),
+        "tier2": round(w2, 4),
+        "tier3": round(w3, 4),
+        "tier4": round(w4, 4),
+    }
     diff = round(1.0 - sum(eff.values()), 4)
     if diff != 0:
-        target_k = "tier3" if eff["tier3"] > 0 else max(eff, key=lambda k: eff[k])
+        target_k = "tier4" if eff["tier4"] > 0 else max(eff, key=lambda k: eff[k])
         eff[target_k] = round(eff[target_k] + diff, 4)
 
     return {
@@ -771,6 +776,7 @@ def compute_effective_weights(state: dict[str, Any]) -> dict[str, Any]:
             "tier1": round(w1_base, 4),
             "tier2": round(w2_base, 4),
             "tier3": round(w3_base, 4),
+            "tier4": round(w4_base, 4),
         },
         "tier_supply": {
             "tier1": t1_supply,
@@ -949,7 +955,7 @@ def measure_recent_effort(
                 continue
             wtag = str(row.get("worker_tag") or "")
             tier = str(row.get("tier") or "")
-            if wtag and tier in ("tier1", "tier2", "tier3"):
+            if wtag and tier in EFFORT_TIERS:
                 effort_by_worker[wtag].append((claim_idx, row))
                 claim_idx += 1
         for rows in effort_by_worker.values():
@@ -987,7 +993,7 @@ def measure_recent_effort(
             overlapping_rows.append(row)
     overlapping_rows.sort(key=lambda r: (float(r.get("started") or 0.0), float(r.get("duration") or 0.0)))
 
-    tiers = ("tier1", "tier2", "tier3")
+    tiers = EFFORT_TIERS
     completed_seconds: dict[str, float] = {t: 0.0 for t in tiers}
     completed_sessions: dict[str, int] = {t: 0 for t in tiers}
     all_durations: list[float] = []
@@ -1181,6 +1187,32 @@ def _select_tier3_region(
     return best_region, item
 
 
+def _select_tier4_track(
+    state: dict[str, Any],
+    tracks: list[dict[str, str]],
+    requested_tier: str,
+) -> tuple[str, dict[str, Any]]:
+    """Pick the Tier 4 benchmark-formats / 3x-expansion track with the fewest failed passes (preserving track priority order)."""
+    track_tries = (state.get("tier4") or {}).get("track_tries") or {}
+    best_idx, best_track = min(
+        enumerate(tracks),
+        key=lambda pair: (len(track_tries.get(pair[1]["id"]) or []), pair[0]),
+    )
+    track_id = str(best_track["id"])
+    earlier = track_tries.get(track_id) or []
+    item: dict[str, Any] = {
+        "requested_tier": requested_tier,
+        "selected_tier": "4",
+        "rolled_over": False,
+        "track_id": track_id,
+        "title": str(best_track.get("title") or track_id),
+        "lead": str(best_track.get("lead") or ""),
+    }
+    if earlier:
+        item["earlier_tries"] = list(earlier)
+    return track_id, item
+
+
 def _choose_auto_target(
     state: dict[str, Any],
     eff: dict[str, Any],
@@ -1201,13 +1233,19 @@ def _choose_auto_target(
     ]
     priorities = state["tier3"]["priority_regions"] or ["Sub-Saharan Africa", "Central Asia", "Oceania"]
     unleased_regions = [r for r in priorities if f"tier3:{r}" not in leased_gap_ids]
+    t4_tracks = (state.get("tier4") or {}).get("tracks") or DEFAULT_TIER4_TRACKS
+    unleased_tracks = [tr for tr in t4_tracks if f"tier4:{tr['id']}" not in leased_gap_ids]
 
     candidates: list[str] = []
     if eff["effective_weights"]["tier1"] > 0 and t1_unclaimed:
         candidates.append("tier1")
     if eff["effective_weights"]["tier2"] > 0 and t2_unclaimed:
         candidates.append("tier2")
-    if unleased_regions and (eff["effective_weights"]["tier3"] > 0 or not candidates):
+    if eff["effective_weights"]["tier3"] > 0 and unleased_regions:
+        candidates.append("tier3")
+    if unleased_tracks and (eff["effective_weights"]["tier4"] > 0 or not candidates):
+        candidates.append("tier4")
+    if not candidates and unleased_regions:
         candidates.append("tier3")
 
     if not candidates:
@@ -1217,12 +1255,12 @@ def _choose_auto_target(
             "selected_tier": None,
             "chosen_tier": None,
             "gap_id": None,
-            "reason": "All searchable gaps and Tier 3 priority regions are currently leased by active workers.",
+            "reason": "All searchable gaps, Tier 3 priority regions, and Tier 4 tracks are currently leased by active workers.",
             "effective_weights": dict(eff["effective_weights"]),
             "actual_shares_before": dict(effort["actual_shares"]),
         }
 
-    tier_order = {"tier1": 0, "tier2": 1, "tier3": 2}
+    tier_order = {"tier1": 0, "tier2": 1, "tier3": 2, "tier4": 3}
     chosen_tier = max(
         candidates,
         key=lambda t: (
@@ -1238,9 +1276,12 @@ def _choose_auto_target(
     elif chosen_tier == "tier2":
         item = dict(min(t2_unclaimed, key=lambda pair: pair[0])[1])
         lease_key = f"tier2:{item['language_id']}"
-    else:
+    elif chosen_tier == "tier3":
         best_region, item = _select_tier3_region(state, unleased_regions, "auto")
         lease_key = f"tier3:{best_region}"
+    else:
+        best_track_id, item = _select_tier4_track(state, unleased_tracks, "auto")
+        lease_key = f"tier4:{best_track_id}"
 
     item["requested_tier"] = "auto"
     item["chosen_tier"] = chosen_tier
@@ -1258,7 +1299,7 @@ def _assemble_effort_status(
 ) -> dict[str, Any]:
     deficits = {
         t: round(eff["effective_weights"][t] - effort["actual_shares"][t], 4)
-        for t in ("tier1", "tier2", "tier3")
+        for t in EFFORT_TIERS
     }
     return {
         "base_weights": eff["base_weights"],
@@ -1310,8 +1351,13 @@ def format_effort_status(status: dict[str, Any]) -> str:
         f"Bench-Expand Effort Controller (rolling {effort['window_hours']:.0f}h window; total={effort['total_hours']:.2f}h):",
         "  Tier    Base    Eff    Actual   Deficit    Hours (done+live)  Sessions  Supply",
     ]
-    for t in ("tier1", "tier2", "tier3"):
-        sup_str = "open breadth"
+    for t in EFFORT_TIERS:
+        if t == "tier3":
+            sup_str = "open breadth"
+        elif t == "tier4":
+            sup_str = "benchmark formats & 3x T1/T2"
+        else:
+            sup_str = "open"
         if t in supply:
             s = supply[t]
             min_s = "-" if s["min_tries"] is None else str(s["min_tries"])
@@ -1898,18 +1944,23 @@ def tried_out(state: dict[str, Any]) -> list[str]:
 
 
 def pick_next(state: dict[str, Any], requested_tier: str) -> dict[str, Any]:
-    """The open gap with the fewest failed tries; ties go 1.a -> 1.b -> 2. Tier 3 when none is left to try."""
+    """The open gap with the fewest failed tries; ties go 1.a -> 1.b -> 2. Spills over to Tier 4 when none is left."""
     if requested_tier == "auto":
         return preview_next_auto(state)
     if requested_tier in ("tier1", "tier2"):
         gaps = [(n, item) for n, item in searchable_gaps(state, requested_tier) if n < max_tries(state)]
         if gaps:
             return min(gaps, key=lambda pair: pair[0])[1]  # min() keeps the order above among equals
-        return {**pick_next(state, "tier3"), "requested_tier": requested_tier, "rolled_over": True}
+        return {**pick_next(state, "tier4"), "requested_tier": requested_tier, "rolled_over": True}
 
-    # tier3
-    priorities = state["tier3"]["priority_regions"] or ["Sub-Saharan Africa", "Central Asia", "Oceania"]
-    _, item = _select_tier3_region(state, priorities, requested_tier)
+    if requested_tier == "tier3":
+        priorities = state["tier3"]["priority_regions"] or ["Sub-Saharan Africa", "Central Asia", "Oceania"]
+        _, item = _select_tier3_region(state, priorities, requested_tier)
+        return item
+
+    # tier4
+    tracks = (state.get("tier4") or {}).get("tracks") or DEFAULT_TIER4_TRACKS
+    _, item = _select_tier4_track(state, tracks, requested_tier)
     return item
 
 
@@ -2189,10 +2240,23 @@ def record_try(plan_path: pathlib.Path, gap: str, reason: str, reopen: str, toda
             region_tries.setdefault(region, []).append(note)
             _atomic_write_text(plan_path, json.dumps(plan, indent=2, ensure_ascii=False) + "\n")
             return len(region_tries[region])
+        if gap.startswith("tier4:"):
+            track_id = gap[len("tier4:"):]
+            tracks = (plan.get("tier4") or {}).get("tracks") or DEFAULT_TIER4_TRACKS
+            valid_ids = [str(tr["id"]) for tr in tracks]
+            if track_id not in valid_ids:
+                raise SystemExit(
+                    f"No Tier 4 track {track_id!r}; expected one of: {', '.join(valid_ids)}."
+                )
+            t4 = plan.setdefault("tier4", {"tracks": list(DEFAULT_TIER4_TRACKS)})
+            track_tries = t4.setdefault("track_tries", {})
+            track_tries.setdefault(track_id, []).append(note)
+            _atomic_write_text(plan_path, json.dumps(plan, indent=2, ensure_ascii=False) + "\n")
+            return len(track_tries[track_id])
         entries = {sl["slot_id"]: sl for lang in plan["tier1"]["languages"] for sl in lang["slots"]}
         entries.update({f"tier2:{e['id']}": e for key in ("top_40_languages", "un_national_languages") for e in plan["tier2"][key]})
         if gap not in entries:
-            raise SystemExit(f"No gap {gap!r}: give a Tier 1 slot id, tier2:<language id>, or tier3:<region>.")
+            raise SystemExit(f"No gap {gap!r}: give a Tier 1 slot id, tier2:<language id>, tier3:<region>, or tier4:<track>.")
         entries[gap].setdefault("tries", []).append(note)
         _atomic_write_text(plan_path, json.dumps(plan, indent=2, ensure_ascii=False) + "\n")
         return len(tries_of(entries[gap]))
@@ -2579,7 +2643,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--leases-dir", type=pathlib.Path, default=None)
     parser.add_argument("--summary", action="store_true")
     parser.add_argument("--language", type=str)
-    parser.add_argument("--next", dest="next_tier", choices=["tier1", "tier2", "tier3", "auto"])
+    parser.add_argument("--next", dest="next_tier", choices=["tier1", "tier2", "tier3", "tier4", "auto"])
     parser.add_argument("--claim", metavar="WORKER_TAG")
     parser.add_argument("--release-lease", metavar="WORKER_TAG")
     parser.add_argument("--lease-token", default=None)
