@@ -362,6 +362,7 @@
     "n312_ajmc_greek_commentary.py": "0fac10c52f6b43293e687a5f2842c44b0a26153a94ec7d5270c1c72a55d46ca2",
     "n313_cs730_edictus_rothari.py": "7d9c4b01de8c3394c60d07b8646052d2ee7204f70dc9a3feb3a1d617ea0b76e8",
     "n314_hu_zrinyi_syrenaia_1651.py": "af2de1955df69aa591f759a7f1240ca5505beade37e39827799d4ebd267c6350",
+    "n315_berlpap_dclp_greek_literary_papyri.py": "2d5313782984ad31a24cf3243434ec26c64633445f86d95cb5afac036ca172d2",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
@@ -4019,6 +4020,15 @@
       "review_evidence": "Replacement for withdrawn N305 (strict declared windows-1250 decoding, zero encoding overrides, zero scan-based edits). 13 unmodified pages (12,630 chars, 390 lines; source-pairs.jsonl SHA-256 49f78bafeefa47f1cefa8e4298ee19f92560b95702527d3e6bec035061df9d64) of Gróf Zrínyi Miklós, Adriai tengernek Syrenaia (Bécs: Kosmerovi Máte, 1651; RMK I. 842 / RMNy 2360; OSZK MEK-27673 explicitly marked 'Nem jogvédett' / public domain; PDF SHA-256 963a75fbf717dfce6769eb20f1d8773b626c4ed9527ed600ed5bf78856206b24): 8 clean folios from Idilium I (tidil1.htm SHA-256 6ba554ef0c8216d5c5f6d4747e9b2bd8c919c09b7de7640b724e2ca08e93c4b9: [A1v], [A2v], [A3r], [A4r], [A4v], [B1r], [B1v], [B2r]) + 5 clean folios from Idilium II (tidil2.htm SHA-256 9cebbbd52ab7bb7d4c2d7fcd7b7d361a96d6b28bc87aa8c1a6217a19fa975a24: [B3r], [B3v], [B4r], [C1r], [C1v]). Excluded without scan-based amendments: [A1r], [A2r], [A3v], [B4v] (ambiguous legacy bytes 0xe0/0xe6) and [B2v] (published HTML typo '7l.'). Deterministic builder n314_hu_zrinyi_syrenaia_1651.py (stage1 == stage2, draw_digest 119887f4793787ffbbd88a211a2725c0d22b08958528376f95f517725b25029b). Kept conservatively at Tier 2 (external-human-unreviewed) with publish_image=false. Clean pinned CHURRO-DS cbeaba69 audit: 2 Hungarian language records, 0 metadata hits, 2 generic text_identifier_hits, 0/485 passage hits, 0/99,491 image SHA-256 hits (incl. source PDF), 0/30,420 held-out perceptual matches (0 borderline), 0 intradraw matches (5 borderline from shared decorative printer borders), 0 manifest duplicates.",
       "sha256": "9a7131beb67cf49883aaa8f2d35b4deaa066e0a7223174030f32df06251fb7e3",
       "url_field": "reference_url"
+    },
+    "N315": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Digital Corpus of Literary Papyri (DCLP, CC BY 3.0) via papyri/idp.data + Staatliche Museen zu Berlin — Berlpap",
+      "review_evidence": "18 single-column, single-textpart, non-scriptural 3c BCE–3c CE Greek literary & sub-literary bookhand papyri (371 lines, 6,068 chars; 100% Greek alphabetic letters vs Latin, 0 PUA, cb=0; source-pairs.jsonl SHA-256 79c85ff1b4465d93d0c87645bec9efaa5abe398881e31a8acc064e8375015fde, draw digest aba0450eadc8976a1e837407d89d95713d41060157a45eef80f9d4bed1e16567). Deterministic Leiden-stripped diplomatic extraction via n315_berlpap_dclp_greek_literary_papyri.py (SHA-256 2d5313782984ad31a24cf3243434ec26c64633445f86d95cb5afac036ca172d2). Visual contact-sheet QC over 22 resolved single-image Berlpap candidates excluded tm60125 (multi-column roll), tm63375 (narrow vertical sliver), tm63976 (heavily lacunose), and tm63371 (single Latin 'o' typo in published XML). Genres span epic (Iliad 1, 3, 11, 16, 20; Odyssey 10), lyric/epigram (P. Schub. 10, tm59061, tm59116), tragedy (Bkt. 10 10), philosophy (Epistemologia stoica tm63357), oratory/prose (tm63062, tm63769, tm63981, tm63360), and medicine/science (tm63071, tm63975). Dual-mirrored & SHA-256 verified (37 files, 14,677,996 bytes) on ~/Models and /Volumes/Archive Test/Models. Clean pinned CHURRO-DS cbeaba69 audit: 0 metadata hits, 0/206 passage hits, 0/99,491 image SHA-256 hits, 0/42,120 held-out perceptual matches (1 unrelated borderline at hamming=6, cos=0.3773), 0/153 intradraw matches, 0 manifest duplicates.",
+      "sha256": "aba0450eadc8976a1e837407d89d95713d41060157a45eef80f9d4bed1e16567",
+      "url_field": "reference_url",
+      "publisher_work": "https://berlpap.smb.museum/"
     },
     "N32": {
       "gt_origin": "external-human-verified",

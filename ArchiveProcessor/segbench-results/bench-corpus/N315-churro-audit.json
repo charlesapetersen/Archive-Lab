@@ -1,0 +1,162 @@
+{
+  "stratum": "N315",
+  "draw_sha256": "aba0450eadc8976a1e837407d89d95713d41060157a45eef80f9d4bed1e16567",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 206,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 66,
+  "text_identifier_samples": [
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/marx_kapital0302_1894_page_103"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/marx_kapital0302_1894_page_113"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/marx_kapital0302_1894_page_20"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/marx_kapital0302_1894_page_138"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/marx_kapital0302_1894_page_38"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/marx_kapital0302_1894_page_91"
+    ],
+    [
+      "train-00017-of-00101",
+      "dta",
+      "dta/marx_kapital0302_1894_page_9"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz095_1848_page_2"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz194b_1849_page_1"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0257"
+    ],
+    [
+      "train-00024-of-00101",
+      "reichsanzeiger",
+      "reichsanzeiger/1879_2_0016"
+    ],
+    [
+      "train-00033-of-00101",
+      "codea",
+      "codea/CODEA-3455"
+    ],
+    [
+      "train-00033-of-00101",
+      "codea",
+      "codea/CODEA-3505"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_173"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_440"
+    ],
+    [
+      "train-00036-of-00101",
+      "fondue-cat",
+      "fondue-cat/IMAGO_Cat_Paris_1969_Cat_Paris_1969_typo_0003"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_328"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_426"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/train_1073"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1076"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 153,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 42120,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "dev-00000-of-00003.parquet",
+      133,
+      "berlpap-dclp-tm63357",
+      "borderline",
+      6,
+      109,
+      0.3773
+    ]
+  ],
+  "peak_rss_mb": 298.19,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "greek_language_records": 434,
+  "script_regex_records": 1964
+}
