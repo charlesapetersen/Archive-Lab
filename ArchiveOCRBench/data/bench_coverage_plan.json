@@ -2931,6 +2931,11 @@
                 "date": "2026-12-24",
                 "reason": "MAKHZAN has 5 Ottoman divani pages, below the 10-page floor; a web search found no other released divani images with Arabic-script transcription.",
                 "reopen": "10+ divani document pages with human-verified Arabic-script transcription are released."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Try 2 (2026-12-24): Screened all 26 HF ottoman + 9 osmanli datasets (no Divani Arabic-script page GT; osmanlica-bench-v1/XyperAI text-only, Akis/Nufus/ott-ledger Latin), MBZUAI/DuwatBench (~230 Diwani samples are Arabic calligraphy panels ~7.5 words/sample from LoC/NYPL/Pinterest, not Ottoman decrees), CahidArda/ferman-1851 (1 document < 10p floor), scriptott (IYTE crowdsourcing platform, no released GT export found), Zenodo (MAKHZAN 5 divani pages, LOTUC Latin poetry), T.C. Devlet Arsivleri Muhimme Defterleri (Latin transliteration/summaries), and source_harvest.py --gap (0 unseen candidates).",
+                "reopen": "An open-license dataset or facsimile edition releases >=10 distinct 16c-19c Ottoman imperial or provincial Divani chancery document pages (fermans, berats, buyuruldus, muhimme registers) paired with human-verified original Arabic-script Ottoman Turkish transcription."
               }
             ]
           },
