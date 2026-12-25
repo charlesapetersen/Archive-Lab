@@ -26392,3 +26392,4 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 - 2026-12-24 W52.bench-expand-acquire-3 slice: froze L156 (Older Scots print, Montgomerie 1597, 27 pages, Tier 1 EEBO-TCP), unscored. · §bench <!-- /W52.bench-expand-acquire-3-20261224-l156 -->
 - 2026-12-24 · W52.bench-lang-script-expand (standing slice) · Merged two queued QARI packs into one 165-page job and completed the Tatar access-request record; nothing new to score. $0. [Slice record](execution-plans/items/W52.bench-expand-slices/20261224-w52-bench-lang-script-expand-consolidate-tatar-request.md).
   <!-- /W52.bench-lang-script-expand-20261224-consolidate-tatar -->
+- 2026-12-24 W52.bench-expand-acquire-5 slice: nothing frozen for tier3:Central Asia (Karakalpak, Uyghur and Manchu Wikisource pages have no scans; the Sakha books with proofread text have no scan file). $0. · §bench <!-- /W52.bench-expand-acquire-5-20261224-central-asia -->
