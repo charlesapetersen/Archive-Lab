@@ -1318,14 +1318,21 @@ public enum PrintedNoteLinks {
         return before >= box.height * 0.45 && after >= box.height * 0.30
     }
 
-    private static func stripFolioFromHeading(_ text: String) -> String {
-        // Runs on every line of a book, so plain word checks instead of regexes.
+    private static func isFolioToken(_ word: Substring) -> Bool {
+        (1...4).contains(word.utf8.count) && word.utf8.allSatisfy { (48...57).contains($0) }
+    }
+
+    private static func stripFolioFromHeading(_ text: String, preservingSectionNumber: Bool = false) -> String {
+        // Runs on every line of a book, so use plain word checks for leading and trailing folios.
         var words = titleKey(text).split(separator: " ")
-        func isFolio(_ word: Substring) -> Bool {
-            word.utf8.count <= 4 && word.utf8.allSatisfy { (48...57).contains($0) }
+        if words.count > 1, isFolioToken(words[0]) { words.removeFirst() }
+        if words.count > 1, isFolioToken(words[words.count - 1]) {
+            if preservingSectionNumber,
+               let (_, title) = sectionHeading(words.joined(separator: " ")), title.isEmpty {
+                return words.joined(separator: " ")
+            }
+            words.removeLast()
         }
-        if words.count > 1, isFolio(words[0]) { words.removeFirst() }
-        if words.count > 1, isFolio(words[words.count - 1]) { words.removeLast() }
         return words.joined(separator: " ")
     }
 
@@ -1354,12 +1361,14 @@ public enum PrintedNoteLinks {
     private static func detectBodyChapters(in bodyLogical: [LogicalPage]) -> [Chapter] {
         var headerCounts: [String: Int] = [:]
         for lp in bodyLogical {
-            let keys = Set(lp.page.lines.filter { $0.box.minY < 0.12 }.map { stripFolioFromHeading($0.text) })
+            let keys = Set(lp.page.lines.filter { $0.box.minY < 0.12 }
+                .map { stripFolioFromHeading($0.text, preservingSectionNumber: true) })
             for k in keys where !k.isEmpty { headerCounts[k, default: 0] += 1 }
         }
         let runningHeaders = Set(headerCounts.filter { $0.value >= 3 }.keys)
 
-        let detected: [Chapter] = bodyLogical.enumerated().compactMap { offset, lp -> Chapter? in
+        var detected: [Chapter] = []
+        pages: for (offset, lp) in bodyLogical.enumerated() {
             let lines = lp.page.lines
             let medH = medianHeight(lines)
             for i in lines.indices {
@@ -1371,18 +1380,28 @@ public enum PrintedNoteLinks {
                 } ?? false
                 let isIso = isolated(i, in: lines) || (before >= line.box.height * 0.45 && hasLargeTitleBelow)
                 guard isIso else { continue }
+                let section = sectionHeading(line.text)
                 if line.box.minY < 0.11, !hasLargeTitleBelow {
-                    let stripped = stripFolioFromHeading(line.text)
-                    if runningHeaders.contains(stripped) { continue }
-                    if let (secKey, _) = sectionHeading(line.text),
-                       case .named = secKey,
-                       hasTrailingFolio(line.text) || stripped != titleKey(line.text) {
+                    let stripped = stripFolioFromHeading(line.text, preservingSectionNumber: true)
+                    let hasFolio = stripped != titleKey(line.text)
+                    if let (key, title) = section, let last = detected.last, key == last.key,
+                       hasFolio || titlesAgreeForRunningHeader(title, last.title) {
+                        continue
+                    }
+                    if runningHeaders.contains(stripped) {
+                        // A bare cropped opener can share its text with later running headers.
+                        // A recurring book title like "Introduction to Modern Europe" cannot.
+                        guard !hasFolio, let (key, title) = section, title.isEmpty,
+                              !detected.contains(where: { $0.key == key }) else { continue }
+                    }
+                    if hasFolio, let (key, _) = section, case .named = key {
                         continue
                     }
                 }
-                if let (key, title) = sectionHeading(line.text), !insideProse(i, in: lines) {
+                if let (key, title) = section, !insideProse(i, in: lines) {
                     let fullTitle = title.isEmpty ? nextTitleLines(after: i, in: lines, medianHeight: medH) : title
-                    return Chapter(key: key, title: fullTitle, startLogical: offset, isBareNumberOpener: false)
+                    detected.append(Chapter(key: key, title: fullTitle, startLogical: offset, isBareNumberOpener: false))
+                    continue pages
                 }
                 // Bare numeral / Roman / word opener ("1", "I", "ONE") directly above a larger-font title line.
                 if line.box.minY >= 0.06,
@@ -1394,12 +1413,12 @@ public enum PrintedNoteLinks {
                    lines[i + 1].box.minY - line.box.maxY < line.box.height * 3.5 {
                     let fullTitle = nextTitleLines(after: i, in: lines, medianHeight: medH)
                     if !fullTitle.isEmpty {
-                        return Chapter(key: .numbered(bareNum), title: fullTitle, startLogical: offset,
-                                       isBareNumberOpener: true)
+                        detected.append(Chapter(key: .numbered(bareNum), title: fullTitle, startLogical: offset,
+                                                isBareNumberOpener: true))
+                        continue pages
                     }
                 }
             }
-            return nil
         }
         return fillMissingNumberedChapters(detected, in: bodyLogical)
     }
@@ -1433,6 +1452,11 @@ public enum PrintedNoteLinks {
             if lines.count > 1, lines[1].box.height >= medH * 1.5 { lastTitleIdx = 1 }
             let rawTitle = lines[0...lastTitleIdx].map(\.text).joined(separator: " ")
             let title = titleKey(rawTitle)
+            let titleWords = title.split(separator: " ")
+            if let label = titleWords.first, ["part", "book", "volume", "section"].contains(label),
+               titleWords.count == 1 || chapterNumber(String(titleWords[1])) != nil {
+                return nil
+            }
             guard !title.isEmpty,
                   !isOpenerHeading(rawTitle),
                   !isStopSectionHeading(rawTitle),
@@ -1648,8 +1672,10 @@ public enum PrintedNoteLinks {
             if let nMax = backSet.max() {
                 let overshoot = bodyNums.filter { $0 > nMax + 3 }.count
                 if overshoot > 0 {
-                    // Bounded ratio penalty: a single noisy OCR outlier (e.g. 998 on a worn scan)
-                    // must not wipe out an explicit Chapter N == Chapter N alignment.
+                    // Allow an isolated OCR outlier, or sparse noise in a long sequence, when
+                    // other markers support the alignment. A heading alone cannot override a
+                    // substantially different number range.
+                    guard hits > 0, overshoot == 1 || overshoot <= bodyNums.count / 10 else { return negInf }
                     score -= 4.0 * Double(overshoot) / Double(bodyNums.count)
                 }
             }
@@ -1665,6 +1691,11 @@ public enum PrintedNoteLinks {
         let inter = Double(ta.intersection(tb).count)
         let denom = Double(min(ta.count, tb.count))
         return inter / denom
+    }
+
+    /// Used only after the explicit section keys agree. A running header can omit or shorten the title.
+    private static func titlesAgreeForRunningHeader(_ a: String, _ b: String) -> Bool {
+        a.isEmpty || b.isEmpty || a == b || titleTokenSimilarity(a, b) >= 0.6
     }
 
     /// W49.proc-endnote-neon-fixes (P2.7): synthesize a single missing anchor k between k-1 and k+1
@@ -2235,6 +2266,27 @@ public enum PrintedNoteLinks {
                 }
                 let xs = col.lines.map(\.box.minX).sorted()
                 let leftMargin = xs.isEmpty ? 0.0 : xs[xs.count / 10]
+                func isFolio(_ line: Line, beside heading: Line) -> Bool {
+                    i > 0 && line.box.minY < 0.09
+                        && abs(heading.box.midY - line.box.midY) <= line.box.height * 0.85
+                        && (line.box.maxX <= heading.box.minX || heading.box.maxX <= line.box.minX)
+                        && isFolioToken(line.text.trimmingCharacters(in: .whitespaces)[...])
+                }
+                func noteAnchor(at index: Int) -> Site? {
+                    let line = col.lines[index]
+                    // A folio beside a running heading looks like a detached hanging note number.
+                    for neighbor in [index - 1, index + 1] where col.lines.indices.contains(neighbor) {
+                        let heading = col.lines[neighbor]
+                        if isFolio(line, beside: heading),
+                           isOpenerHeading(heading.text) || notesHeading(heading.text, chapters: chapters) != nil {
+                            return nil
+                        }
+                    }
+                    let allowBare = preferBare || line.box.minX <= leftMargin + 0.045
+                    return anchor(line, in: col, allowRaised: true, allowBare: allowBare,
+                                  allowOCRDigitConfusions: true)
+                        ?? hangingNumberAnchor(at: index, in: col.lines, leftMargin: leftMargin)
+                }
                 for j in col.lines.indices {
                     let line = col.lines[j]
                     guard line.box.midY >= minY, line.box.midY <= 0.96 else { continue }
@@ -2242,19 +2294,36 @@ public enum PrintedNoteLinks {
                     let headingIsolated = col.lines.count == 1 || isolated(j, in: col.lines)
                     if isStopSectionHeading(line.text), headingIsolated { return blocks }
                     let beforeGap = j == 0 ? line.box.minY : line.box.minY - col.lines[j - 1].box.maxY
+                    let atContinuationTop = i > 0 && line.box.minY < 0.10 && col.lines[..<j].allSatisfy {
+                        $0.box.midY < minY || ($0.box.minY < 0.09
+                            && (isOpenerHeading($0.text)
+                                || isFolioToken($0.text.trimmingCharacters(in: .whitespaces)[...])))
+                    }
+                    var nextIndex = j + 1
+                    if atContinuationTop, col.lines.indices.contains(nextIndex),
+                       isFolio(col.lines[nextIndex], beside: line) {
+                        nextIndex += 1
+                    }
                     let tightNotesHeading = line.box.width < 0.45
-                        && beforeGap >= line.box.height * 0.95
-                        && (j + 1 == col.lines.count
-                            || col.lines[j + 1].box.minY >= line.box.maxY - line.box.height * 0.15)
+                        && (beforeGap >= line.box.height * 0.95 || atContinuationTop)
+                        && (nextIndex == col.lines.count
+                            || col.lines[nextIndex].box.minY >= line.box.maxY - line.box.height * 0.15)
                     if headingIsolated || tightNotesHeading,
                        let (secKey, secTitle) = notesHeading(line.text, chapters: chapters) {
+                        if atContinuationTop, let last = blocks.last, last.key == secKey,
+                           titlesAgreeForRunningHeader(secTitle, last.title) {
+                            // A repeated running header continues the current block unless the
+                            // next note restarts a low number already seen in that block.
+                            let nextNumber = col.lines.indices.contains(nextIndex) ? noteAnchor(at: nextIndex)?.label.number : nil
+                            let restarts = nextNumber.map { number in
+                                number <= 2 && last.sites.contains { $0.1.label.number == number }
+                            } ?? false
+                            if !restarts { continue }
+                        }
                         blocks.append(NoteBlock(key: secKey, title: secTitle))
                         pendingLeadingOne = nil
                     } else if !blocks.isEmpty {
-                        let allowBare = preferBare || line.box.minX <= leftMargin + 0.045
-                        if let site = anchor(line, in: col, allowRaised: true, allowBare: allowBare,
-                                             allowOCRDigitConfusions: true)
-                            ?? hangingNumberAnchor(at: j, in: col.lines, leftMargin: leftMargin) {
+                        if let site = noteAnchor(at: j) {
                             if let pending = pendingLeadingOne {
                                 if blocks[blocks.count - 1].sites.isEmpty, site.label.number == 2 {
                                     blocks[blocks.count - 1].sites.append(pending)

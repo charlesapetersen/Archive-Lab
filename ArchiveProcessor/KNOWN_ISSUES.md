@@ -2,6 +2,14 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-25) — Printed endnote links on worn or tightly cropped scans
+
+- Repeated chapter Notes headers keep continuation notes in the original chapter block. A chapter
+  heading needs support from the note numbers when many body markers exceed the block's range.
+  Cropped chapter openers survive repeated page headers, and numbered part, book, volume and section
+  dividers are excluded when recovering missing chapter numbers.
+  (accepted: S-427, S-428, S-429, S-430, fixed by W50.beta4-h-fix-notelink-s427-s430)
+
 ## FIXED (2026-12-25) — CHURRO-3B conversion during local model setup
 
 - CHURRO-3B conversion and Python package setup wait for each other when they use the same environment.

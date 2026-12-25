@@ -5066,9 +5066,11 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:2226-2252` (`noteBlocks(in:openerY:openerColumn:isTwoUp:chapters:preferBare:)`). Introduced by `0c29f7290`.
 - **Would confirm it:** a unit test with a 2-page Chapter 2 Notes section whose page 2 begins with running header `"Notes to Chapter 2"` at `minY = 0.060, height = 0.018` above tight-spaced note `13.`, asserting both body markers `1` and `13` link.
 - **Would clear it:** reject `tightNotesHeading` for top-of-page running headers (`minY < 0.10`) or skip repeating backmatter running headers in `noteBlocks`.
-- **Status:** Open (queued: `W50.beta4-h-fix-notelink-s427-s430`).
+- **Status:** Fixed by `W50.beta4-h-fix-notelink-s427-s430`.
 - **History:**
   - 2026-12-25 W50.beta4-h-proc-delta-audit — raised (S2; cross-family audit of `0c29f7290`).
+  - 2026-12-25 W50.beta4-h-fix-notelink-s427-s430 (Codex gpt-6.2-sol) — reproduced in `PrintedNoteLinkLowQualityTests`. The baseline dropped both Chapter 2 links when the repeated page-top heading split the block. The regression verifies the first and continuation notes link to their respective pages.
+
 
 ### S-428 · `chapterBlockScore` bounded `-4.0` overshoot penalty lets mismatched `Chapter N == Chapter N` or title-matched blocks pass
 
@@ -5077,9 +5079,11 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:1633-1657` (`chapterBlockScore(_:_:bodyMarkers:)`). Introduced by `0c29f7290`.
 - **Would confirm it:** a unit test where body Chapter 1 has markers `1..45` and NoteBlock 1 has only notes `1..5`, asserting the mismatched block is rejected (no links).
 - **Would clear it:** tolerate a small outlier count/fraction (e.g. `overshoot == 1` or `<= 10%`), while returning `negInf` or applying an unbounded penalty when overshoot is substantial or `hits == 0` with `overshoot > 0`.
-- **Status:** Open (queued: `W50.beta4-h-fix-notelink-s427-s430`).
+- **Status:** Fixed by `W50.beta4-h-fix-notelink-s427-s430`.
 - **History:**
   - 2026-12-25 W50.beta4-h-proc-delta-audit — raised (S2; cross-family audit of `0c29f7290`).
+  - 2026-12-25 W50.beta4-h-fix-notelink-s427-s430 (Codex gpt-6.2-sol) — reproduced in `PrintedNoteLinkLowQualityTests`. The baseline scoped a block even with zero marker hits and emitted five incorrect links when the numbers overlapped by chance. The regression checks explicit chapter and title-derived headings. An isolated OCR outlier still passes the existing recovery test.
+
 
 ### S-429 · `detectBodyChapters` `runningHeaders` filter strips tightly-cropped real chapter openers whose running header repeats the chapter label
 
@@ -5088,9 +5092,11 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:1355-1382` (`detectBodyChapters(in:)`). Introduced by `0c29f7290`.
 - **Would confirm it:** a unit test with a tightly-cropped `"CHAPTER 3"` opener at `minY = 0.08` (no `>1.35x` subtitle) followed by 3+ pages with `"CHAPTER 3 12"` / `"13 CHAPTER 3"` running headers, asserting Chapter 3 is detected at its opener page.
 - **Would clear it:** only suppress a `minY < 0.11` line as a running header when it actually carries a folio (`stripped != titleKey(line.text)`), or never suppress the first occurrence of a `runningHeaders` key.
-- **Status:** Open (queued: `W50.beta4-h-fix-notelink-s427-s430`).
+- **Status:** Fixed by `W50.beta4-h-fix-notelink-s427-s430`.
 - **History:**
   - 2026-12-25 W50.beta4-h-proc-delta-audit — raised (S2; cross-family audit of `0c29f7290`).
+  - 2026-12-25 W50.beta4-h-fix-notelink-s427-s430 (Codex gpt-6.2-sol) — reproduced in `PrintedNoteLinkLowQualityTests`. The baseline dropped the real cropped opener and linked only the pages with decorated running headers. The regression checks the full chapter and both left- and right-hand folios.
+
 
 ### S-430 · `fillMissingNumberedChapters` leading-gap recovery can misnumber unnumbered `PART I` / `BOOK` / `VOLUME` / `SECTION` display-title openers as Chapter 1
 
@@ -5099,6 +5105,7 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:1425-1467` (`fillMissingNumberedChapters(_:in:)`). Introduced by `0c29f7290`.
 - **Would confirm it:** a unit test with a `"PART I"` display-title opener (corroborated by a following running header), two dropped-numeral chapters, and detected Chapter 3, asserting `"PART I"` is not assigned `.numbered(1)`.
 - **Would clear it:** exclude part/book/volume/section openers in `displayTitleOpener`.
-- **Status:** Open (queued: `W50.beta4-h-fix-notelink-s427-s430`).
+- **Status:** Fixed by `W50.beta4-h-fix-notelink-s427-s430`.
 - **History:**
   - 2026-12-25 W50.beta4-h-proc-delta-audit — raised (S2; cross-family audit of `0c29f7290`).
+  - 2026-12-25 W50.beta4-h-fix-notelink-s427-s430 (Codex gpt-6.2-sol) — reproduced in `PrintedNoteLinkLowQualityTests`. The baseline let a division title either crowd out two corroborated chapter openers or take a missing chapter number. The regression covers part, book, volume and section labels with complete and incomplete corroboration.

@@ -175,6 +175,170 @@ final class PrintedNoteLinkLowQualityTests: XCTestCase {
         XCTAssertEqual(links.map { [$0.source, $0.target] }, [[0, 7], [0, 7], [2, 7], [2, 7], [4, 8], [4, 8], [6, 8], [6, 8]])
     }
 
+    func testRepeatedChapterNotesHeaderKeepsContinuationInSameBlock() {
+        let pages = [
+            page(0, [line("Chapter 1", y: 0.15)], markers: ["1", "2"]),
+            page(1, [line("Chapter 2", y: 0.15)], markers: ["1"]),
+            page(2, [line("Further body text.", y: 0.15)], markers: ["13"]),
+            page(3, [
+                line("NOTES", y: 0.14, width: 0.16),
+                line("Chapter 1", y: 0.22, width: 0.16),
+                line("1. First source for chapter one.", y: 0.28),
+                line("2. Second source for chapter one.", y: 0.32),
+                line("Notes to Chapter 2", y: 0.40, width: 0.24),
+                line("1. First source for chapter two.", y: 0.46),
+            ]),
+            page(4, [
+                line("Notes to Chapter 2", y: 0.060, width: 0.24),
+                line("13. Later source for chapter two.", y: 0.080),
+            ]),
+        ]
+        XCTAssertEqual(Notes.find(in: pages).map { [$0.source, $0.target] },
+                       [[0, 3], [0, 3], [1, 3], [2, 4]])
+
+        var titled = pages
+        var firstNotes = pages[3].lines
+        firstNotes[4] = line("Chapter 2: Trade Routes of the Atlantic", y: 0.40, width: 0.36)
+        titled[3] = page(3, firstNotes)
+        for firstHeader in [line("208", y: 0.060, x: 0.04, width: 0.04),
+                            line("NOTES", y: 0.035, width: 0.12)] {
+            for chapterHeader in ["Notes to Chapter 2", "Notes to Chapter 2: Trade Routes"] {
+                titled[4] = page(4, [
+                    firstHeader,
+                    line(chapterHeader, y: 0.060, width: 0.31),
+                    pages[4].lines[1],
+                ])
+                XCTAssertEqual(Notes.find(in: titled).map { [$0.source, $0.target] },
+                               [[0, 3], [0, 3], [1, 3], [2, 4]], chapterHeader)
+            }
+        }
+    }
+
+    func testSameHeadingWithRestartedNoteNumbersStartsNewBlock() {
+        let pages = [
+            page(0, [line("Chapter 2", y: 0.15)], markers: ["1", "2"]),
+            page(1, [line("Chapter 2", y: 0.15)], markers: ["1", "2"]),
+            page(2, [
+                line("NOTES", y: 0.14, width: 0.16),
+                line("Chapter 2", y: 0.22, width: 0.16),
+                line("1. First source in the first part.", y: 0.28),
+                line("2. Second source in the first part.", y: 0.32),
+            ]),
+            page(3, [
+                line("Chapter 2", y: 0.07, width: 0.16),
+                line("1. First source in the second part.", y: 0.11),
+                line("2. Second source in the second part.", y: 0.15),
+            ]),
+        ]
+        XCTAssertEqual(Notes.find(in: pages).map { [$0.source, $0.target] }, [[0, 2], [0, 2], [1, 3], [1, 3]])
+
+        var withTrailingFolio = pages
+        var restart = pages[3].lines
+        restart.insert(line("209", y: 0.07, x: 0.88, width: 0.04), at: 1)
+        withTrailingFolio[3] = page(3, restart)
+        XCTAssertEqual(Notes.find(in: withTrailingFolio).map { [$0.source, $0.target] },
+                       [[0, 2], [0, 2], [1, 3], [1, 3]])
+    }
+
+    func testMatchingChapterHeadingCannotOverrideCompetingNumberRange() {
+        for heading in ["Chapter 1", "Trade and Taxes"] {
+            let notes = page(1, [
+                line("NOTES", y: 0.14, width: 0.16),
+                line(heading, y: 0.22, width: 0.24),
+            ] + (1...5).map { line("\($0). Source for the chapter.", y: 0.30 + CGFloat($0) * 0.04) })
+            // 10...15 cannot refer to the block. The second case also has five accidental
+            // matches, enough to pass the final per-link coverage gate on the old alignment.
+            for markers in [(10...15).map(String.init), [1, 2, 3, 4, 5, 10, 11, 12, 13].map(String.init)] {
+                let pages = [
+                    page(0, [line("Chapter 1 Trade and Taxes", y: 0.16, width: 0.28)], markers: markers),
+                    notes,
+                ]
+                XCTAssertEqual(Notes.backmatterRouting(in: pages).mappedDefinitions, 0, heading)
+                XCTAssertTrue(Notes.find(in: pages).isEmpty, heading)
+            }
+        }
+    }
+
+    func testTightlyCroppedNumberedOpenerSurvivesRepeatingRunningHeaders() {
+        let pages = [
+            page(0, [line("CHAPTER 2", y: 0.15, width: 0.18)], markers: ["1", "2"]),
+            page(1, [
+                line("CHAPTER 3", y: 0.08, width: 0.18),
+                line("The following chapter begins here.", y: 0.16),
+                line("Its body uses the ordinary text size.", y: 0.19),
+            ], markers: ["1"]),
+            page(2, [line("CHAPTER 3", y: 0.06, width: 0.18),
+                     line("The chapter continues.", y: 0.15)], markers: ["2"]),
+            page(3, [line("CHAPTER 3", y: 0.06, width: 0.18),
+                     line("The chapter continues again.", y: 0.15)], markers: ["3"]),
+            page(4, [line("CHAPTER 3 12", y: 0.06, width: 0.20),
+                     line("A page with its folio on the right.", y: 0.15)], markers: ["4"]),
+            page(5, [line("13 CHAPTER 3", y: 0.06, width: 0.20),
+                     line("A page with its folio on the left.", y: 0.15)], markers: ["5"]),
+            page(6, [
+                line("NOTES", y: 0.14, width: 0.16),
+                line("Chapter 2", y: 0.22, width: 0.16),
+                line("1. First source for chapter two.", y: 0.28),
+                line("2. Second source for chapter two.", y: 0.32),
+            ]),
+            page(7, [line("Chapter 3", y: 0.15, width: 0.16)]
+                + (1...5).map { line("\($0). Source for chapter three.", y: 0.19 + CGFloat($0) * 0.04) }),
+        ]
+        XCTAssertEqual(Notes.find(in: pages).map { [$0.source, $0.target] },
+                       [[0, 6], [0, 6], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7]])
+    }
+
+    func testShortChaptersIgnoreRepeatedSectionLabelsAndBookTitle() {
+        let prose = line("The argument continues on this page.", y: 0.16)
+        let titleHeader = line("Introduction to Modern Europe", y: 0.06, width: 0.26)
+        let pages = [
+            page(0, [line("CHAPTER 1: Trade Routes of the Atlantic", y: 0.16)], markers: ["1"]),
+            page(1, [line("CHAPTER 1: TRADE ROUTES", y: 0.06, width: 0.24), prose], markers: ["2"]),
+            page(2, [titleHeader, prose], markers: ["3"]),
+            page(3, [titleHeader, prose], markers: ["4"]),
+            page(4, [titleHeader, prose], markers: ["5"]),
+            page(5, [
+                line("NOTES", y: 0.14, width: 0.16),
+                line("Chapter 1", y: 0.22, width: 0.16),
+            ] + (1...5).map { line("\($0). Source for chapter one.", y: 0.27 + CGFloat($0) * 0.04) }),
+        ]
+        XCTAssertEqual(Notes.find(in: pages).map(\.source), [0, 1, 2, 3, 4])
+    }
+
+    func testPartTitleDoesNotTakeNumberOfChapterWithDroppedNumeral() {
+        for partTitle in ["PART I", "BOOK I", "VOLUME I", "SECTION I"] {
+            func displayPage(_ index: Int, _ title: String) -> Notes.Page {
+                page(index, [
+                    line(title, y: 0.20, width: 0.30, height: 0.055),
+                    line("Opening paragraph on this page.", y: 0.38),
+                    line("The paragraph continues.", y: 0.41),
+                ], markers: ["1", "2"])
+            }
+            func runningPage(_ index: Int, _ title: String) -> Notes.Page {
+                page(index, [line(title, y: 0.05, width: 0.30), line("Text on the following page.", y: 0.15)])
+            }
+            let pages = [
+                displayPage(0, partTitle), runningPage(1, partTitle),
+                displayPage(2, "Early Years"), runningPage(3, "Early Years"),
+                displayPage(4, "Later Years"), runningPage(5, "Later Years"),
+                page(6, [line("Chapter 3", y: 0.15)], markers: ["1", "2"]),
+                page(7, [line("Chapter 4", y: 0.15)], markers: ["1", "2"]),
+                page(8, [line("NOTES", y: 0.14, width: 0.16)] + (1...4).flatMap { number in
+                    let y = 0.22 + CGFloat(number - 1) * 0.17
+                    return [
+                        line("Chapter \(number)", y: y, width: 0.16),
+                        line("1. First source for the chapter.", y: y + 0.05),
+                        line("2. Second source for the chapter.", y: y + 0.09),
+                    ]
+                }),
+            ]
+            XCTAssertEqual(Notes.find(in: pages).map(\.source), [2, 2, 4, 4, 6, 6, 7, 7], partTitle)
+            // With only one corroborated chapter title, the part must not fill the other slot.
+            let missingCorroboration = pages.filter { $0.index != 5 }
+            XCTAssertEqual(Notes.find(in: missingCorroboration).map(\.source), [6, 6, 7, 7], partTitle)
+        }
+    }
+
     func testUnconfirmedLeadingRomanIWithoutNoteTwoIsNotTreatedAsNoteOne() {
         let body = [
             page(0, [
