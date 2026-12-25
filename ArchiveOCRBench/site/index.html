@@ -247259,6 +247259,11 @@ true,
 "date":"2026-12-24",
 "reason":"Checked Zenodo API (samut thai, samut khoi, thai manuscript, thai handwritten, thai HTR, \u0e43\u0e1a\u0e25\u0e32\u0e19, \u0e2a\u0e21\u0e38\u0e14\u0e44\u0e17\u0e22), Hugging Face Datasets API, GitHub API, HTR-United catalog.json (138 entries, 0 Thai), Thai Wikisource Index NS 252, Internet Archive API, Wikimedia Commons categories, and institutional portals (National Library of Thailand digital.nlt.go.th, Vajirayana, British Library EAP, DREAMSEA/CrossAsia, thaimanuscripts.de). HF fwgpiyawudk/RapeepornChamchong_Thai_Handwritten_Scripts_from_Ancient_Manuscripts returns HTTP 401 Unauthorized (gated/private); thanapatchara/khom-samut-character-refs is empty (.gitattributes only); iapp/thai_handwriting_dataset and sivakorn-su/thai-handwriting-textdisjoint-v1 are modern crowdsourced sentences (BEST2019 + Wang); typhoon-ai/ThaiOCRBench is a modern multi-task VLM benchmark; finema-lab/thai-ocr-corrected-test-progress is a boolean review table only. Thai Wikisource NS 252 has only a single 1-page autograph letter (\u0e14\u0e31\u0e0a\u0e19\u0e35:\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22 \u0e23.\u0e58 \u0e16\u0e36\u0e07\u0e2a\u0e21\u0e40\u0e14\u0e47\u0e08\u0e22\u0e48\u0e32 (\u0e51\u0e50-\u0e52\u0e51).jpg); IA 19SiameseManuscriptss is a single image with no transcription; IA 20240216_20240216_1639 is a 2024 PDF with auto-OCR only. Wellcome Collection Thai MS images on Commons lack paired transcriptions. No open-licensed >=10-page 1800-1940 Thai handwritten samut thai dataset with human diplomatic transcriptions found.",
 "reopen":"An open-licensed set of >=10 scanned 1800-1940 Thai handwritten samut thai / folding-book manuscript pages with independent original-script human transcription: e.g. if fwgpiyawudk/RapeepornChamchong_Thai_Handwritten_Scripts_from_Ancient_Manuscripts becomes publicly accessible, or if NLT / BL EAP / DREAMSEA / Mahasarakham University releases page-aligned diplomatic GT."
+},
+{
+"date":"2026-12-25",
+"reason":"Try 2/3: checked source_harvest candidates \u2014 Kaggle rapeepornchamchong/handwritten-scripts-from-thai-ancient-archives is publicly listed (12.8 MB, license: Unknown, empty description) but consists of 1-4 KB word/line crops (a001_01_01.png + .gt.txt, 25 bytes) not full pages; HF DuckerMaster/Thai-OCR-Error is text-only post-OCR JSONL; HF fwgpiyawudk/Thai_Insurance_Docs_OCR is modern insurance docs; Zenodo 23537563 is unrelated (DeepSeagrass). IA queries for 'samut thai'/'samut khoi' and 'siamese manuscript facsimile' returned 0 hits. Web search for SAC/Fine Arts/NLT/Siam Society confirmed catalogues and printed editions (\u0e1b\u0e23\u0e34\u0e27\u0e23\u0e23\u0e15), no bulk open-licensed page-aligned samut thai HTR GT.",
+"reopen":"Open-licensed dataset of >=10 full-page 1800-1940 Thai handwritten samut thai folding-book scans with independent human original-script transcription (not line/word crops), e.g., from NLT, SAC, Siam Society, Mahasarakham University, or BL EAP."
 }
 ],
 "slot_id":"th-hw-ms",
@@ -247273,13 +247278,13 @@ true,
 "strata":[],
 "lead":"Open: Thai Digital Archives / British Library EAP / Thai Wikisource",
 "notes":"Contrasts against clean print.",
-"attempts":1,
+"attempts":2,
 "max_attempts":3,
 "is_held":false,
 "has_known_source":false,
-"fill_likelihood":"moderate",
-"fill_likelihood_label":"Moderate (~30\u201340%)",
-"fill_likelihood_note":"1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+"fill_likelihood":"low",
+"fill_likelihood_label":"Low (~10\u201320%)",
+"fill_likelihood_note":"2 of 3 search attempts exhausted; prior searches found no qualifying source."
 },
 {
 "tries":[
