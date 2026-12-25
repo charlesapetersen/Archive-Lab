@@ -1,0 +1,151 @@
+{
+  "stratum": "N263",
+  "draw_sha256": "8ffb9d2a123e2f819fb600aee7c1bd5b410a59148bb3f67dfa49bf6826f5062d",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 751,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 177,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "saintgall",
+      "saintgall/csg562-042"
+    ],
+    [
+      "test-00000-of-00003",
+      "salamanca",
+      "salamanca/W0011_page685"
+    ],
+    [
+      "train-00008-of-00101",
+      "dta",
+      "dta/dannhauer_catechismus08_1666_page_8"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehler_woerterbuch03_1798_page_740"
+    ],
+    [
+      "train-00011-of-00101",
+      "dta",
+      "dta/gottschall_poetik_1858_page_1"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/heffter_voelkerrecht_1844_page_39"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_415"
+    ],
+    [
+      "train-00016-of-00101",
+      "dta",
+      "dta/lavater_fragmente01_1775_page_3"
+    ],
+    [
+      "train-00021-of-00101",
+      "dta",
+      "dta/schickard_nebensonnen_1633_page_2"
+    ],
+    [
+      "train-00025-of-00101",
+      "boccace",
+      "boccace/Inc59_021"
+    ],
+    [
+      "train-00025-of-00101",
+      "dta",
+      "dta/523602_page_6"
+    ],
+    [
+      "train-00025-of-00101",
+      "dta",
+      "dta/523698a_page_4"
+    ],
+    [
+      "train-00025-of-00101",
+      "reichenau",
+      "reichenau/4036871"
+    ],
+    [
+      "train-00025-of-00101",
+      "reichenau",
+      "reichenau/4136525"
+    ],
+    [
+      "train-00025-of-00101",
+      "reichenau",
+      "reichenau/4136531"
+    ],
+    [
+      "train-00025-of-00101",
+      "reichenau",
+      "reichenau/7474170"
+    ],
+    [
+      "train-00025-of-00101",
+      "reichenau",
+      "reichenau/7474221"
+    ],
+    [
+      "train-00025-of-00101",
+      "reichenau",
+      "reichenau/7549445"
+    ],
+    [
+      "train-00025-of-00101",
+      "reichenau",
+      "reichenau/7552166"
+    ],
+    [
+      "train-00025-of-00101",
+      "reichenau",
+      "reichenau/7552177"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 435,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 70200,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 124.17,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "makhuwa_language_records": 0
+}
