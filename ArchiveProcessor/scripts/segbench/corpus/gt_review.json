@@ -363,6 +363,7 @@
     "n313_cs730_edictus_rothari.py": "7d9c4b01de8c3394c60d07b8646052d2ee7204f70dc9a3feb3a1d617ea0b76e8",
     "n314_hu_zrinyi_syrenaia_1651.py": "af2de1955df69aa591f759a7f1240ca5505beade37e39827799d4ebd267c6350",
     "n315_berlpap_dclp_greek_literary_papyri.py": "2d5313782984ad31a24cf3243434ec26c64633445f86d95cb5afac036ca172d2",
+    "n316_berlpap_greek_wooden_mummy_labels.py": "027ff3994e3b3fc732bc2cde765d0f4eb30f60b3cb99d05d19001148f84230ce",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
@@ -4025,10 +4026,19 @@
       "gt_origin": "external-human-verified",
       "host": "raw.githubusercontent.com",
       "publisher": "Digital Corpus of Literary Papyri (DCLP, CC BY 3.0) via papyri/idp.data + Staatliche Museen zu Berlin — Berlpap",
+      "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "18 single-column, single-textpart, non-scriptural 3c BCE–3c CE Greek literary & sub-literary bookhand papyri (371 lines, 6,068 chars; 100% Greek alphabetic letters vs Latin, 0 PUA, cb=0; source-pairs.jsonl SHA-256 79c85ff1b4465d93d0c87645bec9efaa5abe398881e31a8acc064e8375015fde, draw digest aba0450eadc8976a1e837407d89d95713d41060157a45eef80f9d4bed1e16567). Deterministic Leiden-stripped diplomatic extraction via n315_berlpap_dclp_greek_literary_papyri.py (SHA-256 2d5313782984ad31a24cf3243434ec26c64633445f86d95cb5afac036ca172d2). Visual contact-sheet QC over 22 resolved single-image Berlpap candidates excluded tm60125 (multi-column roll), tm63375 (narrow vertical sliver), tm63976 (heavily lacunose), and tm63371 (single Latin 'o' typo in published XML). Genres span epic (Iliad 1, 3, 11, 16, 20; Odyssey 10), lyric/epigram (P. Schub. 10, tm59061, tm59116), tragedy (Bkt. 10 10), philosophy (Epistemologia stoica tm63357), oratory/prose (tm63062, tm63769, tm63981, tm63360), and medicine/science (tm63071, tm63975). Dual-mirrored & SHA-256 verified (37 files, 14,677,996 bytes) on ~/Models and /Volumes/Archive Test/Models. Clean pinned CHURRO-DS cbeaba69 audit: 0 metadata hits, 0/206 passage hits, 0/99,491 image SHA-256 hits, 0/42,120 held-out perceptual matches (1 unrelated borderline at hamming=6, cos=0.3773), 0/153 intradraw matches, 0 manifest duplicates.",
       "sha256": "aba0450eadc8976a1e837407d89d95713d41060157a45eef80f9d4bed1e16567",
-      "url_field": "reference_url",
-      "publisher_work": "https://berlpap.smb.museum/"
+      "url_field": "reference_url"
+    },
+    "N316": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Duke Databank of Documentary Papyri (DDbDP, CC BY 3.0) via papyri/idp.data + Staatliche Museen zu Berlin — Berlpap",
+      "publisher_work": "https://berlpap.smb.museum/",
+      "review_evidence": "20 single-side, single-textpart, non-forgery 1st–4th c. CE Greek wooden mummy labels (73 lines, 1,117 diplomatic Greek Unicode chars; 100% BMP pure Greek alphabetic text, 0 Latin, 0 PUA, 0 non-BMP, cb=0; source-pairs.jsonl SHA-256 ed2c64e26fda606288cbc63ec931a7922e66b5403e2f7706c060151d8f6a902c). Deterministic Leiden-stripped extraction via n316_berlpap_greek_wooden_mummy_labels.py (SHA-256 027ff3994e3b3fc732bc2cde765d0f4eb30f60b3cb99d05d19001148f84230ce). Visual contact-sheet QC over top 26 single-image Berlpap DDbDP-paired wooden labels excluded tm40274 (faint), tm40409 (faint/worn), tm40280 (edge-clipped bottom lines), tm40454 (tiny vertical portrait text), tm40159 (faint vertical), and tm40161 (non-BMP U+10175 half-year symbol). Mix of inked and carved/incised hands on wood (including tabula ansata funerary tags). Clean pinned CHURRO-DS cbeaba69 audit (0 metadata hits, 0 passage hits, 0/99,491 image SHA-256 hits, 0/46,800 held-out perceptual matches, 0/190 intradraw matches, 0 manifest duplicates).",
+      "sha256": "16f84df0d555889c951c2c7400843c6381e72cbdaab3b620192e6fb5f1f29c07",
+      "url_field": "reference_url"
     },
     "N32": {
       "gt_origin": "external-human-verified",

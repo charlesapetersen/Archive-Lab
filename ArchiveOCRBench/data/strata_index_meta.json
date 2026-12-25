@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 477,
-    "tier1_strata": 339,
-    "clusters_total": 1558,
-    "pages_total": 11772,
+    "strata_total": 478,
+    "tier1_strata": 340,
+    "clusters_total": 1578,
+    "pages_total": 11792,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -159,20 +159,20 @@
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 436,
-      "6_underrepresented_languages_scripts": 133,
+      "6_underrepresented_languages_scripts": 153,
       "excluded_atlas_only": 403,
       "unmapped_pending_audit": 212
     },
     "by_eligibility_clusters": {
-      "eligible": 926,
+      "eligible": 946,
       "excluded": 403,
       "pending": 229
     },
     "by_convention_flags_status": {
-      "pending_audit": 1558
+      "pending_audit": 1578
     },
     "by_difficulty_rating": {
-      "pending": 1558
+      "pending": 1578
     }
   },
   "strata": {
@@ -4668,6 +4668,34 @@
         "N315:staatliche-museen-zu-berlin-berlp-c0026a",
         "N315:staatliche-museen-zu-berlin-berlp-c6a2e8",
         "N315:staatliche-museen-zu-berlin-berlp-dbcdd3"
+      ]
+    },
+    "N316": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 20,
+      "source_cluster_ids": [
+        "N316:staatliche-museen-zu-berlin-berlp-00ba72",
+        "N316:staatliche-museen-zu-berlin-berlp-00f3df",
+        "N316:staatliche-museen-zu-berlin-berlp-18c0ec",
+        "N316:staatliche-museen-zu-berlin-berlp-18e629",
+        "N316:staatliche-museen-zu-berlin-berlp-2d3dfc",
+        "N316:staatliche-museen-zu-berlin-berlp-3a6b9e",
+        "N316:staatliche-museen-zu-berlin-berlp-3b21e1",
+        "N316:staatliche-museen-zu-berlin-berlp-4cb97b",
+        "N316:staatliche-museen-zu-berlin-berlp-4e196e",
+        "N316:staatliche-museen-zu-berlin-berlp-5af4e1",
+        "N316:staatliche-museen-zu-berlin-berlp-67322d",
+        "N316:staatliche-museen-zu-berlin-berlp-6e2143",
+        "N316:staatliche-museen-zu-berlin-berlp-716664",
+        "N316:staatliche-museen-zu-berlin-berlp-725ea5",
+        "N316:staatliche-museen-zu-berlin-berlp-85549c",
+        "N316:staatliche-museen-zu-berlin-berlp-86a4f5",
+        "N316:staatliche-museen-zu-berlin-berlp-9ba93e",
+        "N316:staatliche-museen-zu-berlin-berlp-a1b2af",
+        "N316:staatliche-museen-zu-berlin-berlp-a247ee",
+        "N316:staatliche-museen-zu-berlin-berlp-e4c9d6"
       ]
     },
     "N32": {
@@ -43281,6 +43309,626 @@
         "reason": "Pre-modern paleography (3rd c. BCE–3rd c. CE (Greek literary & sub-literary papyri, bookhand))."
       },
       "stratum": "N315",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-00ba72": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-00ba72",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-00f3df": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-00f3df",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-18c0ec": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-18c0ec",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-18e629": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-18e629",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-2d3dfc": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-2d3dfc",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-3a6b9e": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-3a6b9e",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-3b21e1": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-3b21e1",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-4cb97b": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-4cb97b",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-4e196e": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-4e196e",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-5af4e1": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-5af4e1",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-67322d": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-67322d",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-6e2143": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-6e2143",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-716664": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-716664",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-725ea5": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-725ea5",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-85549c": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-85549c",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-86a4f5": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-86a4f5",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-9ba93e": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-9ba93e",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-a1b2af": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-a1b2af",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-a247ee": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-a247ee",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "grc_Grek",
+      "fineweb2_pairs": [
+        "grc_Grek"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N316:staatliche-museen-zu-berlin-berlp-e4c9d6": {
+      "source_cluster_id": "N316:staatliche-museen-zu-berlin-berlp-e4c9d6",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (grc_Grek)."
+      },
+      "stratum": "N316",
       "gt_tier": "Tier 1",
       "page_count": 1,
       "script_family": "Grek",
