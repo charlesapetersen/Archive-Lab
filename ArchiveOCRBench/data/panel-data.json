@@ -48259,14 +48259,6 @@
     "pages": 1
    },
    {
-    "stratum": "N305",
-    "language": "Hungarian",
-    "script": "Latn",
-    "era": "1651",
-    "kind": "17th-century printed Hungarian book (baroque antiqua poetry with borders)",
-    "pages": 12
-   },
-   {
     "stratum": "N306",
     "language": "Onondaga",
     "script": "Latn",
@@ -90717,27 +90709,6 @@
     "word_f1_ci95": [
      0.0,
      0.04
-    ]
-   },
-   {
-    "stratum": "N305",
-    "reader": "Apple Vision",
-    "setting": "Automatic language (macOS 27.2.1)",
-    "pages": 12,
-    "with_text": 12,
-    "nes": 0.9230854028400715,
-    "word_f1": 0.7081107576865117,
-    "chars_read": 9806,
-    "truth_chars": 11516,
-    "terms_found": 0,
-    "terms": 0,
-    "nes_ci95": [
-     0.916899325320481,
-     0.9288303330109752
-    ],
-    "word_f1_ci95": [
-     0.6875986895509806,
-     0.7272640167129006
     ]
    },
    {
@@ -232259,186 +232230,6 @@
      "sample_image_url": null
     },
     {
-     "id": "N305",
-     "corpus": "extension",
-     "gt_origin": "external-human-unreviewed",
-     "gt_tier": "Tier 2",
-     "status": "scored",
-     "region": "central_eastern_europe",
-     "region_label": "Central & Eastern Europe",
-     "era": "1500_1750",
-     "era_label": "1500\u20131750 (Early Modern)",
-     "period_detail": "1651 (17th c.)",
-     "script": "Latn",
-     "languages": "Hungarian",
-     "kind": "17th-century printed Hungarian book (baroque antiqua poetry with borders)",
-     "medium": "print",
-     "medium_label": "Print",
-     "pages": 12,
-     "countries": [
-      "AT",
-      "HU"
-     ],
-     "place": "Vienna, Austria (printed for Hungarian readership)",
-     "place_precision": "provenance",
-     "place_basis": "Imprint on title page: B\u00e9chben [Wien], Kosmerovi M\u00e1te [Matth\u00e4us Cosmerovius], M.DC.LI. (1651); OSZK MEK-27673 (RMK I. 842 / RMNy 2360).",
-     "lon": 16.3738,
-     "lat": 48.2082,
-     "x": 517.92,
-     "y": 102.65,
-     "best_cloud": null,
-     "best_local": {
-      "nes": 92.31,
-      "reader": "Apple Vision",
-      "scope": "stratum",
-      "parent_stratum": null,
-      "nes_strict": 92.31,
-      "answered_pages": 12,
-      "refused_pages": 0,
-      "pages_scored": 12,
-      "completion": 1.0,
-      "metric": "strict"
-     },
-     "best_app_local": {
-      "nes": 92.31,
-      "reader": "Apple Vision",
-      "scope": "stratum",
-      "parent_stratum": null,
-      "nes_strict": 92.31,
-      "answered_pages": 12,
-      "refused_pages": 0,
-      "pages_scored": 12,
-      "completion": 1.0,
-      "metric": "strict"
-     },
-     "score_scope": "stratum",
-     "score_details": {
-      "cloud": [],
-      "local": [
-       {
-        "nes": 92.31,
-        "reader": "Apple Vision",
-        "scope": "stratum",
-        "parent_stratum": null,
-        "nes_strict": 92.31,
-        "answered_pages": 12,
-        "refused_pages": 0,
-        "pages_scored": 12,
-        "completion": 1.0,
-        "metric": "strict"
-       }
-      ]
-     },
-     "parent_stratum": null,
-     "cloud_local_gap": null,
-     "verdict": "local_ready",
-     "note": "12 complete pages of Zr\u00ednyi Mikl\u00f3s, Adriai tengernek Syrenaia (1651), Idilium I (stanzas 1-71, [A1r]-[B2v]), printed in Vienna by Matth\u00e4us Cosmerovius with decorative borders, woodcut initial, long-s (\u017f), and 17c Hungarian orthography. Closes Tier 1.b coverage slot hu-type-16c-18c-print. Tier 2 reference (Orlovszky G\u00e9za, ELTE BTK, 1998 diplomatic edition).",
-     "source_links": [
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://mek.oszk.hu/27600/27673/#page=13"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/1651/tidil1.htm#A1r"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://mek.oszk.hu/27600/27673/#page=14"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/1651/tidil1.htm#A1v"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://mek.oszk.hu/27600/27673/#page=15"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/1651/tidil1.htm#A2r"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://mek.oszk.hu/27600/27673/#page=16"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/1651/tidil1.htm#A2v"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://mek.oszk.hu/27600/27673/#page=17"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/1651/tidil1.htm#A3r"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://mek.oszk.hu/27600/27673/#page=18"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/1651/tidil1.htm#A3v"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://mek.oszk.hu/27600/27673/#page=19"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/1651/tidil1.htm#A4r"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://mek.oszk.hu/27600/27673/#page=20"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/1651/tidil1.htm#A4v"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://mek.oszk.hu/27600/27673/#page=21"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/1651/tidil1.htm#B1r"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://mek.oszk.hu/27600/27673/#page=22"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/1651/tidil1.htm#B1v"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://mek.oszk.hu/27600/27673/#page=23"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/1651/tidil1.htm#B2r"
-      },
-      {
-       "label": "Original archive / source \u2197",
-       "url": "https://mek.oszk.hu/27600/27673/#page=24"
-      },
-      {
-       "label": "Reference transcription \u2197",
-       "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/1651/tidil1.htm#B2v"
-      }
-     ],
-     "licences": [
-      "Public domain (1651 Vienna printed book; OSZK MEK-27673 explicitly notes 'Nem jogv\u00e9dett'); scholarly web transcription by Orlovszky G\u00e9za (ELTE BTK, 1998)."
-     ],
-     "has_sample": false,
-     "sample_url": null,
-     "sample_image_url": null
-    },
-    {
      "id": "L185",
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
@@ -233658,12 +233449,12 @@
     }
    ],
    "summary": {
-    "captured_strata": 491,
-    "captured_pages": 12607,
+    "captured_strata": 490,
+    "captured_pages": 12595,
     "frozen_pages": 895,
-    "extension_pages": 11717,
-    "total_pages": 12612,
-    "local_ready": 174,
+    "extension_pages": 11705,
+    "total_pages": 12600,
+    "local_ready": 173,
     "open_ready": 23,
     "cloud_leads": 68,
     "both_struggle": 197,
@@ -233716,7 +233507,8 @@
       "N126",
       "L96",
       "N170",
-      "N235"
+      "N235",
+      "N305"
      ]
     },
     "max_tries": 3,
@@ -233738,13 +233530,13 @@
     }
    },
    "totals": {
-    "live_strata": 488,
+    "live_strata": 487,
     "base_strata": 15,
-    "ext_strata": 473,
+    "ext_strata": 472,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 458
+    "local_any_scored": 457
    },
    "tier1": {
     "summary": {
@@ -245208,6 +245000,11 @@
           "reopen": "An open-licensed 1550-1790 Hungarian print edition with >=10 scanned pages and page-aligned human transcription."
          }
         ],
+        "known_source": {
+         "date": "2026-12-25",
+         "url": "https://magyar-irodalom.elte.hu/gepesk/zrinyi/",
+         "evidence": "Orlovszky G\u00e9za\u2019s 1998 ELTE source edition marks 12 folios of Idilium I from the 1651 print. OSZK MEK-27673 supplies the corresponding facsimile. N305 was withdrawn after a scan-based amendment. Stage a fresh draw from the pinned edition as published, without scan-based edits, under a new ID. Source pins and download job are in the N305 withdrawal slice record."
+        },
         "fallback_candidates": [
          {
           "group": "C",
@@ -245232,10 +245029,10 @@
         "attempts": 1,
         "max_attempts": 3,
         "is_held": false,
-        "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~40\u201350%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; moderate chance on remaining attempts."
+        "has_known_source": true,
+        "fill_likelihood": "high",
+        "fill_likelihood_label": "High (~70%)",
+        "fill_likelihood_note": "Candidate source logged; awaiting verification."
        },
        {
         "tries": [
@@ -246067,6 +245864,11 @@
           "date": "2026-12-24",
           "reason": "Web search for 14th-16th c. Ge'ez page-level ground truth: Gunda Gunde images carry no transcriptions; DHQ 17.3 transcriptions are unreleased line data; no open facsimile edition of early charters or hagiography seen",
           "reopen": "A public, human-made original-script transcription of 10+ pages of a non-scriptural 1350-1580 Ge'ez codex with page images"
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Checked BNFabb247.xml directly (<origDate notBefore=1800 notAfter=1888/>: 19c, 12 sides/22 <pb> per col, 10,877 Ethiopic chars, Gallica ark:/12148/btv1b100878765 \u2014 does not match 1350-1580 early hand); checked Hamburg FDR API (10039 concept record, files=0; 9784/1512/14070/17928/17933 files=0); Zenodo API (4893456 Golden Gospel of Ham metadata zip, biblical); GitHub bookbreakdown/geez-lab (AI-generated Opus/Sonnet readings, not human GT); HF Nexuss0781/Geez-OCR-Dataset (empty repo); IA advancedsearch (only printed catalogues, gospels, 18c-20c MSS, or Budge 1906 BM Or. 723 printed Ethiopic+English with machine OCR); Nakala API 503; GitHub search API 403 after 1st query; OpenAlex OA search (no 14c-16c facsimile+Ethiopic GT).",
+          "reopen": "A public, human-made original-script Ge'ez transcription of 10+ pages of a non-scriptural 1350-1580 codex paired with open page scans (e.g., an open-access diplomatic edition or Beta Masaheft TEI file with 1350-1580 origDate, >=10 <pb> sides, and non-403 IIIF scans)."
          }
         ],
         "fallback_candidates": [
@@ -246097,13 +245899,13 @@
         "strata": [],
         "lead": "Beta ma\u1e63\u0101\u1e25\u01ddft / HMML / British Library EAP Ethiopia",
         "notes": "Early Ethiopian monumental/archaic bookhand distinct from later Gondarine hands (N14/N67).",
-        "attempts": 1,
+        "attempts": 2,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": "low",
+        "fill_likelihood_label": "Low (~10\u201320%)",
+        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        },
        {
         "tries": [
@@ -246111,6 +245913,11 @@
           "date": "2026-12-25",
           "reason": "Downloaded & inspected Acta Aethiopica Vol. IV (OAPEN/IA oapen-20.500.12657-49618, 308 pp., 410 ppi facsimiles) and Pankhurst Aethiopica 11 (2008, 4 plates): both English translation only (4 and 0 Ethiopic Unicode chars). habeshahistory.com mirrors Acta Vol. 2/4 English+scans only (0 Ethiopic in body). EAP286/EAP357 have scans only; HHD-Ethiopic/Fidel/PP-OCRv6 are line/char sets; am.wikisource has no paired historical letters. Print lead africa-amharic-rulers-letters remains requested (#111147).",
           "reopen": "Open-access edition or human Ethiopic Unicode transcription paired with 10+ 19c-early 20c Amharic letter facsimiles (e.g., Oriental Documents II/IX scan delivery #111147 confirming Ethiopic type, or a scholarly TEI/PAGE-XML release)."
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Try 2/3: checked source_harvest (only Hamburg FDR 10039/10040, already dead-ended as Ge'ez Deggwa spreadsheets w/o images), Internet Archive (actaaethiopica0000unse is CDL access-restricted-item:true; atseyohannesivtekletsadiqmekuriafessehaatlawcollection empty; English & Amharic-script queries for letters/decrees/Tewodros/Menelik returned only modern magazines/novels/Bible tracts; Armbruster Initia Amharica & Hertslet Map of Africa by Treaty are printed books/treaties), Zenodo API (6 queries: only NLP sets, HHD-Ethiopic line crops, coins, unrelated European PageXML), HF Datasets API (only already-dead-ended line/char sets), GitHub API (0 hits for amharic/ethiopic pagexml/transkribus/manuscript ocr), Wikimedia Commons API (0 hits for Amharic/Menelik/Tewodros/Yohannes letter). OpenAlex returned 429. Print lead africa-amharic-rulers-letters (#111147) remains requested.",
+          "reopen": "Open-access downloadable edition or TEI/PAGE-XML pairing >=10 19c-early 20c Amharic royal/archival letter facsimiles with original Ethiopic Unicode transcriptions (e.g. Oriental Documents scan delivery #111147, Acta Aethiopica Vol. I-III open digital edition with Amharic layer, or a future HTR-United/Zenodo Amharic letter release)."
          }
         ],
         "slot_id": "am-hw-19c-letters",
@@ -246125,13 +245932,13 @@
         "strata": [],
         "lead": "British Library EAP / SOAS / Ethiopian National Archives",
         "notes": "Cursive epistolary and diplomatic Amharic paper hands distinct from 20c book-style N41.",
-        "attempts": 1,
+        "attempts": 2,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": "low",
+        "fill_likelihood_label": "Low (~10\u201320%)",
+        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        }
       ],
       "strata_count": 3,
@@ -256072,12 +255879,6 @@
      "language_id": "ko",
      "language_name": "Korean",
      "slot_id": "ko-hw-20c-modern"
-    },
-    "N305": {
-     "tier": "1.b",
-     "language_id": "hu",
-     "language_name": "Hungarian",
-     "slot_id": "hu-type-16c-18c-print"
     },
     "L185": {
      "tier": "3",
