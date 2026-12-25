@@ -168,6 +168,10 @@ SPECIALIST_PILOT_HOLDS: dict[tuple[str, str], str] = {
         'N206',
         'qari-ocr-v03-2b',
     ): '7616fe (mc141-qari-r200-20261224) pilot 1/3 ok; fa-wikisource-ettelaat-newspaper-1926__ettelaat-13050527-1 looped HTML to 8192-token cap (13305 chars)',
+    (
+        'N298',
+        'qari-ocr-v03-2b',
+    ): '14fcdd (n298-qari-r200-20261225c) pilot 0/3 looped Arabic HTML to 8192-token cap on Malay Jawi cursive manuscript (leiden-or3346-syair-kampung-gelam-1847)',
 }
 
 
