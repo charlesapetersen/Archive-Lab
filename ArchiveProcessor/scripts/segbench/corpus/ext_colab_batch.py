@@ -142,6 +142,10 @@ SPECIALIST_PILOT_HOLDS: dict[tuple[str, str], str] = {
         'qari-ocr-v03-2b',
     ): 'a6426c (n151-n161-qari-r200-20261223) pilot 2/3 ok; 3201_751169 hit 8192-token cap (11736 chars)',
     (
+        'N151',
+        'qari-ocr-v03-2b',
+    ): '52e046 (mc138) pilot 2/3 ok; openiti-makhzan-sayf-al-muluk-loc-1790s 135_21332 hit the 8192-token cap (8209 chars)',
+    (
         'N163',
         'qari-ocr-v03-2b',
     ): 'ba21ea (n163-n171-qari-r200-20261223) pilot 2/3 ok; liege-25806 ran to the 8192-token cap',

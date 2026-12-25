@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-n223-n224-indic-ocr-09b-r200-20261224.md",
+  "pack_name": "n223-n224-indic-r200-20261224b",
+  "candidate": "indic-ocr-09b",
+  "model": "altslate/indic-ocr-0.9b",
+  "revision": "a163620cbcf9e97a8cbc07f84e4b8ee50c82b401",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "d715a33c90db45b3c55e06be0210b87cbc9d97c0b84dc5d30edc331f8e65e2ff"
+  },
+  "input_manifest_sha256": "548d6980ac7a02484838ef35fb54851b0e128322855a78cd48818d207bcdbdb0",
+  "timing": {
+    "pages": 28,
+    "load_seconds": 142.2,
+    "wall_seconds": 254.9,
+    "counts": {
+      "ok": 21,
+      "cap": 7,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N223",
+      "reader": "Indic-OCR 0.9B (Colab T4)",
+      "setting": "r200",
+      "pages": 12,
+      "with_text": 12,
+      "nes": 0.9436014984374759,
+      "word_f1": 0.745289790775205,
+      "chars_read": 22383,
+      "truth_chars": 22410,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.9357908688805295,
+        0.9494273426299337
+      ],
+      "word_f1_ci95": [
+        0.7260547401581589,
+        0.7622813949907875
+      ],
+      "median_nes": 0.9462585034013605,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.9436014984374759,
+      "non_cap_word_f1": 0.745289790775205,
+      "wall_seconds": 116.82,
+      "report": "bench-corpus/ext-n223-n224-indic-ocr-09b-r200-20261224.md"
+    },
+    {
+      "stratum": "N224",
+      "reader": "Indic-OCR 0.9B (Colab T4)",
+      "setting": "r200",
+      "pages": 16,
+      "with_text": 16,
+      "nes": 0.38257062746331294,
+      "word_f1": 0.27084709237818194,
+      "chars_read": 80744,
+      "truth_chars": 55855,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.24951171527471427,
+        0.5193695088802259
+      ],
+      "word_f1_ci95": [
+        0.17481512727852838,
+        0.36790129877203936
+      ],
+      "median_nes": 0.42521994134897356,
+      "cap_pages": 7,
+      "error_pages": 0,
+      "non_cap_nes": 0.5824016331988491,
+      "non_cap_word_f1": 0.42793510307088733,
+      "wall_seconds": 152.19,
+      "report": "bench-corpus/ext-n223-n224-indic-ocr-09b-r200-20261224.md"
+    }
+  ]
+}
