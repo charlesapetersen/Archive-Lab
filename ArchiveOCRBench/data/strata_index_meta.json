@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 390,
+    "strata_total": 391,
     "tier1_strata": 298,
-    "clusters_total": 1384,
-    "pages_total": 10455,
+    "clusters_total": 1385,
+    "pages_total": 10465,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -102,19 +102,19 @@
       "4_historical_handwriting_cursive": 176,
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 131,
-      "excluded_atlas_only": 299,
+      "excluded_atlas_only": 300,
       "unmapped_pending_audit": 186
     },
     "by_eligibility_clusters": {
       "eligible": 887,
-      "excluded": 299,
+      "excluded": 300,
       "pending": 198
     },
     "by_convention_flags_status": {
-      "pending_audit": 1384
+      "pending_audit": 1385
     },
     "by_difficulty_rating": {
-      "pending": 1384
+      "pending": 1385
     }
   },
   "strata": {
@@ -1078,6 +1078,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L156:eebo-tcp-a07656-montgomerie-1597"
+      ]
+    },
+    "L157": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 10,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L157:bolles-xiu-chronicles"
       ]
     },
     "L16": {
@@ -12924,6 +12933,37 @@
       "unmapped_language_scripts": [
         "Scots|Latn"
       ]
+    },
+    "L157:bolles-xiu-chronicles": {
+      "source_cluster_id": "L157:bolles-xiu-chronicles",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L157",
+      "gt_tier": "Tier 2",
+      "page_count": 10,
+      "script_family": "Latn",
+      "lang_script_family": "yua_Latn",
+      "fineweb2_pairs": [
+        "yua_Latn"
+      ],
+      "fineweb2_below_100m": true
     },
     "L16:padr-n-de-nobles-de-ocotelolco-bn-6ade89": {
       "source_cluster_id": "L16:padr-n-de-nobles-de-ocotelolco-bn-6ade89",
