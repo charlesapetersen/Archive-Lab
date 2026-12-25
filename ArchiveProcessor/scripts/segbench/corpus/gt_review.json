@@ -361,6 +361,7 @@
     "n311_chrysostom_savile_1612.py": "ae0b7ecfc1a33eb7b56d58dfd3501805f1d0e8fc11ade29568a9827ddee1bf60",
     "n312_ajmc_greek_commentary.py": "0fac10c52f6b43293e687a5f2842c44b0a26153a94ec7d5270c1c72a55d46ca2",
     "n313_cs730_edictus_rothari.py": "7d9c4b01de8c3394c60d07b8646052d2ee7204f70dc9a3feb3a1d617ea0b76e8",
+    "n314_hu_zrinyi_syrenaia_1651.py": "af2de1955df69aa591f759a7f1240ca5505beade37e39827799d4ebd267c6350",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
@@ -4009,6 +4010,14 @@
       "publisher_work": "https://edizionicafoscari.unive.it/en/edizioni/libri/979-12-5742-051-2/st-gallen-stiftsbibliothek-cod-sang-730/",
       "review_evidence": "12 clean, undamaged, non-scriptural 7th-century Roman uncial parchment manuscript pages (pp. 4, 12, 18, 19, 20, 23, 29, 31, 32, 34, 38, 59; 237 lines, 7,118 chars) from St. Gallen, Stiftsbibliothek, Cod. Sang. 730 (Edictum Rothari, CLA VII 949, c. 670-700 CE; e-codices IIIF 1800px JPEGs, Public Domain Mark 1.0) paired with Edizioni Ca' Foscari's open-access diplomatic-interpretative TEI/XML edition (CS730_ER_diplomatic.xml from tei.zip, Public Domain Mark 1.0). Extracted deterministically by n313_cs730_edictus_rothari.py keeping <expan>, <orig>, <sic>, and scribal <add>, skipping <del>, later-hand marginal numerals (<add hand=unknown>), and later page numbers (<fw>); 0 PUA, 0 odd chars, 0 whitespace glitches. All 12 scans visually inspected (p. 47 rejected for severe blue reagent damage; p. 16/21 rejected for cut/repaired bottoms; p. 33 rejected for fading; p. 63/66/67/71 skipped for heavier tint). HF specialist search: 0 public models for uncial/rothari/CS730/Sang. 730 OCR.",
       "sha256": "3258a97beda4f995a868bb5c0910f4ddf8a912d5c00f20b5e0f7fe96c6cf0788",
+      "url_field": "reference_url"
+    },
+    "N314": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "magyar-irodalom.elte.hu",
+      "publisher": "ELTE BTK Gépeskönyv (Orlovszky Géza, 1998) parallel edition + OSZK MEK-27673 (1651 Vienna print scan)",
+      "review_evidence": "Replacement for withdrawn N305 (strict declared windows-1250 decoding, zero encoding overrides, zero scan-based edits). 13 unmodified pages (12,630 chars, 390 lines; source-pairs.jsonl SHA-256 49f78bafeefa47f1cefa8e4298ee19f92560b95702527d3e6bec035061df9d64) of Gróf Zrínyi Miklós, Adriai tengernek Syrenaia (Bécs: Kosmerovi Máte, 1651; RMK I. 842 / RMNy 2360; OSZK MEK-27673 explicitly marked 'Nem jogvédett' / public domain; PDF SHA-256 963a75fbf717dfce6769eb20f1d8773b626c4ed9527ed600ed5bf78856206b24): 8 clean folios from Idilium I (tidil1.htm SHA-256 6ba554ef0c8216d5c5f6d4747e9b2bd8c919c09b7de7640b724e2ca08e93c4b9: [A1v], [A2v], [A3r], [A4r], [A4v], [B1r], [B1v], [B2r]) + 5 clean folios from Idilium II (tidil2.htm SHA-256 9cebbbd52ab7bb7d4c2d7fcd7b7d361a96d6b28bc87aa8c1a6217a19fa975a24: [B3r], [B3v], [B4r], [C1r], [C1v]). Excluded without scan-based amendments: [A1r], [A2r], [A3v], [B4v] (ambiguous legacy bytes 0xe0/0xe6) and [B2v] (published HTML typo '7l.'). Deterministic builder n314_hu_zrinyi_syrenaia_1651.py (stage1 == stage2, draw_digest 119887f4793787ffbbd88a211a2725c0d22b08958528376f95f517725b25029b). Kept conservatively at Tier 2 (external-human-unreviewed) with publish_image=false. Clean pinned CHURRO-DS cbeaba69 audit: 2 Hungarian language records, 0 metadata hits, 2 generic text_identifier_hits, 0/485 passage hits, 0/99,491 image SHA-256 hits (incl. source PDF), 0/30,420 held-out perceptual matches (0 borderline), 0 intradraw matches (5 borderline from shared decorative printer borders), 0 manifest duplicates.",
+      "sha256": "9a7131beb67cf49883aaa8f2d35b4deaa066e0a7223174030f32df06251fb7e3",
       "url_field": "reference_url"
     },
     "N32": {
