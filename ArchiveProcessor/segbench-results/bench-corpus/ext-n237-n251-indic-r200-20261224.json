@@ -1,0 +1,97 @@
+{
+  "report": "bench-corpus/ext-n237-n251-indic-r200-20261224.md",
+  "pack_name": "n237-n251-indic-r200-20261224",
+  "candidate": "indic-ocr-09b",
+  "model": "altslate/indic-ocr-0.9b",
+  "revision": "a163620cbcf9e97a8cbc07f84e4b8ee50c82b401",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "vllm": "0.31.0",
+    "docling-core": null
+  },
+  "runtime": "Google Colab T4, vLLM 0.31.0, torch 2.13.0, transformers 5.17.0",
+  "settings": {
+    "adapter": "vllm",
+    "greedy": true,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "reduce": "plain",
+    "prompt_sha256": "d715a33c90db45b3c55e06be0210b87cbc9d97c0b84dc5d30edc331f8e65e2ff"
+  },
+  "input_manifest_sha256": "52a09ff8b93971066b1b4d83d0f84bd0c7211638be63fe32bd26316cffb2ade9",
+  "timing": {
+    "pages": 45,
+    "load_seconds": 137.3,
+    "wall_seconds": 238.5,
+    "counts": {
+      "ok": 41,
+      "cap": 4,
+      "error": 0
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N237",
+      "reader": "Indic-OCR 0.9B (Colab T4)",
+      "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+      "pages": 30,
+      "with_text": 30,
+      "nes": 0.7896886601518679,
+      "word_f1": 0.48616808995019956,
+      "chars_read": 16822,
+      "truth_chars": 17782,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.7751728645047358,
+        0.8040761355560447
+      ],
+      "word_f1_ci95": [
+        0.4639609461541588,
+        0.5098235466728749
+      ],
+      "median_nes": 0.7980049875311721,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.7896886601518679,
+      "non_cap_word_f1": 0.48616808995019956,
+      "wall_seconds": 102.16,
+      "report": "bench-corpus/ext-n237-n251-indic-r200-20261224.md"
+    },
+    {
+      "stratum": "N251",
+      "reader": "Indic-OCR 0.9B (Colab T4)",
+      "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+      "pages": 15,
+      "with_text": 15,
+      "nes": 0.4618645255056932,
+      "word_f1": 0.40030114230058955,
+      "chars_read": 71196,
+      "truth_chars": 53348,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.3695216981414668,
+        0.5574726306623617
+      ],
+      "word_f1_ci95": [
+        0.3283153872975484,
+        0.4684886712259626
+      ],
+      "median_nes": 0.45238095238095233,
+      "cap_pages": 4,
+      "error_pages": 0,
+      "non_cap_nes": 0.5465708588052819,
+      "non_cap_word_f1": 0.47246174900216703,
+      "wall_seconds": 149.47,
+      "report": "bench-corpus/ext-n237-n251-indic-r200-20261224.md"
+    }
+  ]
+}
