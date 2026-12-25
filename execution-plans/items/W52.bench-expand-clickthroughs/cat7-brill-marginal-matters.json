@@ -12,8 +12,8 @@
   "added_date": "2026-12-25",
   "notes": "Downloaded 2026-12-25: 106.5 MB, 433 pp., 72 img pp., 2,756 Arabic chars.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-25",
-    "summary": "Scans/plates and target-script text present: 1 files (106.5 MB), 433 PDF pp. (72 pp. w/ 165 imgs), 0 img files, 855,119 text chars [Latin 99% (755,226), Arabic 1% (4,427), Modifier 0% (2,463)]."
+    "summary": "Brill PDF 9789004720695-71616.pdf (Marginal Matters: Explorations into Commenting and Glossing Techniques in Arabic Manuscript Cultures, ed. Stefanie Brinkmann, Bibliotheca Arabica vol. 1, 2026, 433 pp., 106.5 MB) is an edited scholarly volume of English essays, not a paired archival facsimile+GT edition. Of 165 embedded images across 72 pages, only 36 are >=800x800 px (scattered cover slices, manuscript figure crops, and diagrams, alongside tiny symbol glyphs), and only 20 pages have >=80 Arabic chars (peak PDF p.277: 387 Arabic chars out of 2,549 total chars, English prose with short quoted/translated marginalia excerpts). In addition, the embedded Arabic PDF font layer emits broken ToUnicode mappings (U+FFFD replacement characters in pdftotext). No >=10p coherent archival document set with full-page original-script diplomatic Unicode transcriptions exists in the PDF. Dropped 2026-12-25 by W52.bench-expand-acquire-3."
   }
 }
