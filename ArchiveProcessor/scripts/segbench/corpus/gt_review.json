@@ -436,7 +436,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n258_hu_kassak_a_tett.py": "9f8397c0b83a8d08fe47be2e4204343c721b28db6f7e1f7b9da64cc840cf478e"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -4132,6 +4133,15 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N258": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "dhupla.hu",
+      "publisher": "MNMKK National Széchényi Library Digital Humanities Centre (OSZK DBK) — A Tett (ed. Kassák Lajos)",
+      "publisher_work": "https://dhupla.hu/collection/kassak-lajos-a-tett",
+      "review_evidence": "Tier 2 (external-human-unreviewed) institutional human-encoded digital source edition (cleared 2026-12-24, owner walkthrough Decision 3, Option B): dHUpla names TEI encoder Salamon Teodóra and platform-level editors without a named issue editor or documented review statement. 23 clean printed periodical pages from A Tett issues 1–2 (1915 CE, Budapest; 778 lines, 38,986 chars; 1360x1760 RGB scans). Extracted deterministically by n258_hu_kassak_a_tett.py from <br class='pagebreak'> segments; stripped div.note, div.noteicon.sup, and anchor links; retained named-entity text inside div.noteicon.full. Excluded footnote pages (10, 15, 17, 22), two-article pages (21, 22), and foreign-name reordering pages (10, 15, 31, 35). Visually verified on atett-1.facs.3, atett-1.facs.11, and atett-2.facs.27: crisp 1915 Hungarian print matching TEI verbatim including original print typos (Bómai, LEHETŐSEGEK, csuf); running printed page numbers omitted by HTML edition. Byte-for-byte reproducible (stage1 == stage2 = 911756b95ee7f8cb305b4511c3d9e8de348c7ad98796eb5d92d8577e910f2f75). Pinned CHURRO-DS cbeaba69 audit (n258-hu-kassak-a-tett-churro-audit.json, 107 shards / 99,491 rows, peak RSS 53.58 MB): 0 metadata hits, 0/1,545 passage hits, 0/99,491 exact image SHA-256 hits, 0/253 intra-draw matches, 0 manifest duplicates, 0/53,820 held-out perceptual matches (1 borderline), 11 generic text hits on word-boundary regex.",
+      "sha256": "322815c7ed07214ac33fe588873d6fe7bf581f934ff382e46f966c304b2faa4b",
       "url_field": "reference_url"
     }
   }
