@@ -1434,6 +1434,20 @@
             "status_hint": "covered",
             "lead": "I.Sicily v1.0.1 EpiDoc + Oxford IIIF",
             "notes": "Epigraphic witness, distinct from the papyrus and ostraca slots; 14 pages."
+          },
+          {
+            "slot_id": "el-type-early-modern-venice",
+            "title": "16c–18c Early Modern Greek printed book (Venetian/Aldine ligatures)",
+            "modality": "type",
+            "format_note": "printed book (cursive ligature Greek type)",
+            "script": "Grek",
+            "period": "1500–1790",
+            "strata": [
+              "N311"
+            ],
+            "status_hint": "filled",
+            "lead": "Anemi / BSB / First1KGreek / Internet Archive / pharos-alexandria/ocr-greek_cursive",
+            "notes": "Filled 2026-12-25 by N311 (John Chrysostom, Savile edition, Tom. V, Eton: John Norton, 1612; 12 full folio pages, 44,451 chars, BSB Munich bsb10870413, Aldine/Grecs-du-Roi Silver Letter cursive Greek ligature typeface; human GT from pharos-alexandria/ocr-greek_cursive gt/Savile). Supersedes same-day empty-pass retirement d373ba989 while leaving el-type-19c-commentary-apparatus open as a depth slot."
           }
         ],
         "headroom_note": "Documentary Greek papyri (N57 0.112, N84 0.093) and Byzantine minuscule (N73 0.404) show major headroom; polytonic modern print (E8 0.974) is saturated."
@@ -14478,6 +14492,12 @@
       "region": "Europe",
       "country": "Germany",
       "modality": "type"
+    },
+    "N311": {
+      "tier": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-type-early-modern-venice"
     }
   },
   "updated_date": "2026-12-25",
@@ -14541,79 +14561,6 @@
       },
       "lead": "NLI / Central Zionist Archives / Zenodo",
       "format_note": "letters & diaries"
-    },
-    {
-      "id": "el-type-early-modern-venice",
-      "language_id": "el",
-      "title": "16c–18c Early Modern Greek printed book (Venetian/Aldine ligatures)",
-      "modality": "type",
-      "script": "Grek",
-      "period": "1500–1790",
-      "date": "2026-12-25",
-      "reason": "el-type-early-modern-venice exhausted max_tries=3 (2026-12-23, 2026-12-24, 2026-12-25) with no open-licensed >=10-page 1500-1790 Venetian/Aldine Greek imprint paired with edition-specific page-aligned human transcription.",
-      "reopen": "A non-scriptural 1500-1790 Venetian/Aldine-style Greek imprint appears with >=10 distinct scanned pages and independently published, edition-specific, page-aligned human Greek transcription (e.g., if CLLG old-ancient-greek-print-dataset Zenodo 22098097/24186361 opens access or a Venetian print HTR project releases page-level PAGE-XML/ALTO).",
-      "tries": [
-        {
-          "date": "2026-12-23",
-          "reason": "The prior Wikisource screen and the Venetian-print screen (W52.bench-expand-depth greek-venetian-print slice and dead-ends.jsonl) found no eligible edition with 10 scans and matching human-edited page text.",
-          "reopen": "A non-scriptural 1500–1790 Venetian/Aldine-style Greek imprint has at least 10 distinct scanned pages and independently published, edition-specific Greek transcription aligned to the same pages."
-        },
-        {
-          "date": "2026-12-24",
-          "reason": "Try 2 (2026-12-24): Pogretra (Zenodo 4774200) is 19c classical commentaries; GRPOLY-DB/Polyton-DB cover 1838-1977 plus synthetic lines; CLLG-ACDC (HAL 2026) is distantly supervised line crops and CLLG/CLLG-synth-* is synthetic (old-ancient-greek-print-dataset Zenodo 22098097/24186361 remains restricted); open-greek/byzantine-early-modern-corpus and CLARIN:EL Early Modern Greek (1520-1646) are text-only; AthDGC (Anemi) is a PROIEL treebank workflow without a released Venetian print page-GT benchmark; no open-licensed >=10-page diplomatic page-aligned 1500-1790 Venetian/Aldine imprint found. Side note for el-hw-postbyz-16c-18c: HeptaTAX (github.com/StergiosCha/HeptaTAX) covers 16c Heptanesian notarial acts (handwritten).",
-          "reopen": "A non-scriptural 1500-1790 Venetian/Aldine-style Greek imprint has >=10 distinct scanned pages and independently published, edition-specific, page-aligned Greek transcription (e.g., if CLLG old-ancient-greek-print-dataset opens, or Anagnosis II / AthDGC / a Venetian print HTR project releases page-level GT XML)."
-        },
-        {
-          "date": "2026-12-25",
-          "reason": "Try 3 (2026-12-25): Checked PatristicTextArchive/GreekHTR (9c-12c medieval minuscule MSS, not print), fffoivos/greek-ocr-lines (mixed modern/polytonic line crops, not a single 1500-1790 Venetian edition), kperi/Kalchas (CRNN recognizer, no 16c-18c Venetian page GT), chreul/OCR_Testdata_EarlyPrintedBooks (predominantly Latin/German early prints), EPARCHOS (1500-1530 handwritten codex, Addit. 6791), Transkribus/HTR-United/OCR4all public models & datasets, and el.wikisource/grc.wikisource scans. Across all 3 tries no open-licensed, non-scriptural >=10-page 1500-1790 Venetian/Aldine Greek printed book with edition-specific page-aligned human transcription exists.",
-          "reopen": "A non-scriptural 1500-1790 Venetian/Aldine-style Greek imprint appears with >=10 distinct scanned pages and independently published, edition-specific, page-aligned human Greek transcription (e.g., if CLLG old-ancient-greek-print-dataset Zenodo 22098097/24186361 opens access or a Venetian print HTR project releases page-level PAGE-XML/ALTO)."
-        }
-      ],
-      "replaced_by": "el-type-19c-commentary-apparatus",
-      "previous_slot": {
-        "slot_id": "el-type-early-modern-venice",
-        "title": "16c–18c Early Modern Greek printed book (Venetian/Aldine ligatures)",
-        "modality": "type",
-        "format_note": "printed book",
-        "script": "Grek",
-        "period": "1500–1790",
-        "strata": [],
-        "status_hint": "open",
-        "lead": "Anemi / BSB / First1KGreek / Internet Archive",
-        "notes": "Ligature-rich early modern Greek typography, far harder than 19c–20c polytonic book type (E8).",
-        "tries": [
-          {
-            "date": "2026-12-23",
-            "reason": "The prior Wikisource screen and the Venetian-print screen (W52.bench-expand-depth greek-venetian-print slice and dead-ends.jsonl) found no eligible edition with 10 scans and matching human-edited page text.",
-            "reopen": "A non-scriptural 1500–1790 Venetian/Aldine-style Greek imprint has at least 10 distinct scanned pages and independently published, edition-specific Greek transcription aligned to the same pages."
-          },
-          {
-            "date": "2026-12-24",
-            "reason": "Try 2 (2026-12-24): Pogretra (Zenodo 4774200) is 19c classical commentaries; GRPOLY-DB/Polyton-DB cover 1838-1977 plus synthetic lines; CLLG-ACDC (HAL 2026) is distantly supervised line crops and CLLG/CLLG-synth-* is synthetic (old-ancient-greek-print-dataset Zenodo 22098097/24186361 remains restricted); open-greek/byzantine-early-modern-corpus and CLARIN:EL Early Modern Greek (1520-1646) are text-only; AthDGC (Anemi) is a PROIEL treebank workflow without a released Venetian print page-GT benchmark; no open-licensed >=10-page diplomatic page-aligned 1500-1790 Venetian/Aldine imprint found. Side note for el-hw-postbyz-16c-18c: HeptaTAX (github.com/StergiosCha/HeptaTAX) covers 16c Heptanesian notarial acts (handwritten).",
-            "reopen": "A non-scriptural 1500-1790 Venetian/Aldine-style Greek imprint has >=10 distinct scanned pages and independently published, edition-specific, page-aligned Greek transcription (e.g., if CLLG old-ancient-greek-print-dataset opens, or Anagnosis II / AthDGC / a Venetian print HTR project releases page-level GT XML)."
-          },
-          {
-            "date": "2026-12-25",
-            "reason": "Try 3 (2026-12-25): Checked PatristicTextArchive/GreekHTR (9c-12c medieval minuscule MSS, not print), fffoivos/greek-ocr-lines (mixed modern/polytonic line crops, not a single 1500-1790 Venetian edition), kperi/Kalchas (CRNN recognizer, no 16c-18c Venetian page GT), chreul/OCR_Testdata_EarlyPrintedBooks (predominantly Latin/German early prints), EPARCHOS (1500-1530 handwritten codex, Addit. 6791), Transkribus/HTR-United/OCR4all public models & datasets, and el.wikisource/grc.wikisource scans. Across all 3 tries no open-licensed, non-scriptural >=10-page 1500-1790 Venetian/Aldine Greek printed book with edition-specific page-aligned human transcription exists.",
-            "reopen": "A non-scriptural 1500-1790 Venetian/Aldine-style Greek imprint appears with >=10 distinct scanned pages and independently published, edition-specific, page-aligned human Greek transcription (e.g., if CLLG old-ancient-greek-print-dataset Zenodo 22098097/24186361 opens access or a Venetian print HTR project releases page-level PAGE-XML/ALTO)."
-          }
-        ],
-        "live_tries": [
-          {
-            "date": "2026-12-24",
-            "portals": [
-              "Stanford SearchWorks",
-              "De Gruyter Brill (Stanford EZproxy)"
-            ],
-            "outcome": "lead_logged",
-            "lead_id": "el-barker-aldus-greek-type",
-            "reason": "Stanford SearchWorks holds Barker Aldus Manutius Greek Script & Type (2334024/203500) and Staikos (11816477); logged el-barker-aldus-greek-type. Brill proxy returned secondary chapters only.",
-            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
-          }
-        ]
-      },
-      "lead": "Anemi / BSB / First1KGreek / Internet Archive",
-      "format_note": "printed book"
     },
     {
       "id": "el-hw-majuscule-late-ant",
