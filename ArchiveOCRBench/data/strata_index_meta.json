@@ -18,11 +18,12 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 446,
-    "tier1_strata": 330,
-    "clusters_total": 1508,
-    "pages_total": 11387,
+    "strata_total": 447,
+    "tier1_strata": 331,
+    "clusters_total": 1509,
+    "pages_total": 11399,
     "unmapped_language_script_pairs": [
+      "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
       "Allentiac and Spanish|Latn",
@@ -136,7 +137,7 @@
     "by_category_clusters": {
       "1_historical_print_complex_layout": 166,
       "2_degraded_microfilm": 14,
-      "3_tables_ledgers": 3,
+      "3_tables_ledgers": 4,
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
@@ -146,13 +147,13 @@
     "by_eligibility_clusters": {
       "eligible": 903,
       "excluded": 381,
-      "pending": 224
+      "pending": 225
     },
     "by_convention_flags_status": {
-      "pending_audit": 1508
+      "pending_audit": 1509
     },
     "by_difficulty_rating": {
-      "pending": 1508
+      "pending": 1509
     }
   },
   "strata": {
@@ -1326,6 +1327,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L178:es-wikisource-mapudungun-valdivia-1684"
+      ]
+    },
+    "L179": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L179:commons-salt-abyssinia-1814"
       ]
     },
     "L19": {
@@ -14357,6 +14367,38 @@
         "spa_Latn"
       ],
       "fineweb2_below_100m": true
+    },
+    "L179:commons-salt-abyssinia-1814": {
+      "source_cluster_id": "L179:commons-salt-abyssinia-1814",
+      "category": "3_tables_ledgers",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Tables & Ledgers candidate pending Stage P3 scorer validation."
+      },
+      "stratum": "L179",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "afar-saho-nara-be-8e15ab_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn"
+      ]
     },
     "L19:livingstone-bambarre-diary": {
       "source_cluster_id": "L19:livingstone-bambarre-diary",
