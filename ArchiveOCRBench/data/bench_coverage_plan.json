@@ -2121,11 +2121,21 @@
             "format_note": "personal letter, diary & notebook",
             "script": "Arab",
             "period": "1900–1975",
+            "handed_off": [
+              "ar-omar-al-saleh-memoir-1951-1965"
+            ],
             "strata": [],
             "lead": "QDL correspondence / Khazaaen / Zenodo / Internet Archive / HF Arabic HTR sets",
             "notes": "Autonomous substitute for ar-hw-ottoman-chancery-sijill (2026-12-25). Distinct from existing strata: N1 (19c-20c Levantine everyday cursive Muharaf), N252 (1800 Gotha merchant correspondence), N195 (Ottoman Egypt Genizah documentary)",
             "substituted_from": "ar-hw-ottoman-chancery-sijill",
-            "distinct_from": "N1 (19c-20c Levantine everyday cursive Muharaf), N252 (1800 Gotha merchant correspondence), N195 (Ottoman Egypt Genizah documentary)"
+            "distinct_from": "N1 (19c-20c Levantine everyday cursive Muharaf), N252 (1800 Gotha merchant correspondence), N195 (Ottoman Egypt Genizah documentary)",
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "W52.bench-expand-acquire-5 2026-12-25: best match found but behind a manual access gate: Omar Al-Saleh memoir notebooks 1951-1965 (HF U4RASD/omar-al-saleh-manuscripts-full, CC-BY-4.0, page PDFs + DOCX), handed off as ar-omar-al-saleh-memoir-1951-1965. Ungated Misraj/AR_Nakba_* copies are line crops. Zenodo dataset search (11 records), HF 'arabic handwritten' search (5), palestine-memory.org, palpapers.net and web searches gave no other open 1900-1975 page+transcription source.",
+                "reopen": "Hugging Face access approved for the Omar Al-Saleh set, or another open 20c Arabic letter/diary/notebook source with page scans and human Arabic-script text (unopened: Sami 'Amr diary edition; LoC Eltaher Collection)"
+              }
+            ]
           },
           {
             "slot_id": "ar-type-maghreb-letterpress-19c",

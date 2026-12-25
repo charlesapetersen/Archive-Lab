@@ -26701,3 +26701,5 @@ Gemini Neon (High) reviewed the 13 Processor source commits after `a086c873a` (a
   <!-- /W50.beta4-h-dmg-regression -->
 
 - 2026-12-25 (W52.bench-expand-acquire-1, ru-hw-19c-literary-drafts try 1/3): Verified unauthenticated pushkin.digital API (14,201 Pushkin F.244 op.1 autograph scans, 1005-2481px RGB) + scholarly APSS/PSS textology, inspected 21 leaves; transcripts are modernized post-1918 (yat=0, i=0) vs pre-1918 autograph scans and gt_integrity.py forbids agent-edited local truth files. Swept fedordostoevsky/tolstoy/feb-web/rvb/prozhito/IA/Zenodo/HF/Commons; flagged IA novootkrytyiaruk00lern (1909) & Chekhov 1927 notebooks for try 2/3. $0.
+
+- 2026-12-25 (W52.bench-expand-acquire-5, ar-hw-20c-personal-letters-notebooks try 1/3): froze nothing. Omar Al-Saleh memoir notebooks 1951-1965 (HF, CC BY 4.0, manual gate) handed off as click-through lead ar-omar-al-saleh-memoir-1951-1965; DOCX provenance and page alignment unchecked. Zenodo, HF and web searches gave no other open fit. $0.
