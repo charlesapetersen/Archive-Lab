@@ -450,7 +450,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n294_mandan_maximilian_1906.py": "e38f07b30e1e680c3a2308188e94f33c0b83acab61f1c25dc60b1c9c93ad1d52"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -4272,6 +4273,14 @@
       "publisher": "Universities' Mission Press, Zanzibar (1888, Digi-Hub BV045290969) & English Wikisource (Index:Yao-English vocabulary - Maples - 1888.pdf, proofread by Treebitt)",
       "review_evidence": "12 consecutive proofread (level 3) two-column Yao-English vocabulary pages (printed pp. 1–12, scan pp. 17–28, letters A through CHINY; 18,216 total chars, mean 1,518.0 chars/page) from Chauncy Maples (ed.), Yao-English Vocabulary (Zanzibar, 1888). Public-domain Digi-Hub IIIF scans (1200x1972 RGB JPEG) paired with English Wikisource human-proofread text extracted deterministically by n293_yao_maples_1888.py. Visually spot-checked pp. 17, 18, 20, 22, and 27 against the 1888 letterpress scans; applied verified Check 1 typo fixes on p. 17 (son in low -> son in law) and p. 27 (Chinjila ku, -> Chinjila ku-,). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs; 0 Yao/metadata/passage/SHA/held-out/intradraw matches).",
       "sha256": "9483666eef8a6a8967cf0ec2eb58fd030097114192d5878f2af835936b7385fb",
+      "url_field": "reference_url"
+    },
+    "N294": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "Arthur H. Clark Co. (Cleveland, 1906; Internet Archive earlywesterntr24thwa) & Project Gutenberg #48235",
+      "review_evidence": "14 consecutive, crisp, footnote-free two-column Mandan–English vocabulary pages (pp. 236–249; 32,967 total chars, 1,343 Mandan phonetic markers) from Maximilian, Prince of Wied's Travels in the Interior of North America, 1832–1834, Part III (Thwaites, ed., Early Western Travels 1748–1846, Vol. XXIV, 1906). Rendered at 300 DPI from public-domain PDF earlywesterntr24thwa.pdf (offset PDF p. = printed p. + 6), scaled to 2,000 px longer edge (RGB JPEG q=92). Ground truth extracted deterministically by n294_mandan_maximilian_1906.py (SHA-256 e38f07b30e1e...) from human-proofread PG #48235. Visually spot-checked pp. 235 (excluded due to bottom footnote tail), 236, 240, 242, 245, 248, and 249 against the scans. Clean CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows; 0 Mandan records, 0 metadata hits, 0 passage hits across 1,187 anchors, 0 image SHA hits, 0 intradraw matches, 0 held-out perceptual hits across 32,760 pairs; 313 unrelated European mentions of '\\bmaximilian\\b'; peak RSS 68.23 MB).",
+      "sha256": "9071266d5e7bde9ac158debc8f1ab0faa86f4a8891f153a2642a38be505943ef",
       "url_field": "reference_url"
     }
   }
