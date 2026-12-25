@@ -152,6 +152,7 @@
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l200_creek_gatschet_1884.py": "d5279fd92a8a2a4badc82499bccf1a641c0492cae909f54b16572060debe9390",
     "l201_seri_hewitt_1898.py": "1b52b91d30f07dea8c9d44a9ee3fbf5bedaa0c042b9e5614425752935d14ac39",
+    "l203_ehri_polish_degraded.py": "6b1c0d301daffbb5cd2c4f521098b67f7a26dd8e85163caf1548801370b0f3d5",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
     "l21_hassall_letterbook.py": "7d8ea82ed9d2f5ae5650f09b881a359f0d0e3c7549afaa82b6cfa92b905f745a",
     "l23_cartas_brasileiras.py": "1254346ff35d8fb93ce9036126dfc4c5ef9743eeb2a5095000764b50e61b3007",
@@ -1673,6 +1674,16 @@
       "publisher": "Project Gutenberg (eBook #49403, PGDP); original 1898 Smithsonian Institution, Bureau of American Ethnology, 17th Annual Report Part 1 (IA annualreportofbu17smit, Smithsonian Libraries non-Google scan)",
       "review_evidence": "12 prose-first pages (printed pp. 300*, 301*, 312*, 313*, 315*, 318*, 323*, 324*, 326*, 327*, 341*, 344*; PDF pp. 520-564, constant offset +220; 45,697 chars, 161 lines, 200 dpi PNG) from J. N. B. Hewitt, 'Comparative Lexicology' [Serian and Yuman], in W J McGee, The Seri Indians (Washington: GPO, 1898). Visually inspected against Smithsonian scans. Deterministic builder l201_seri_hewitt_1898.py (stage_a == stage_b, source-pairs.jsonl SHA-256 a83cb14558fe2f7081188d373ecf309dff0f2010aaa0a7af24df124fe53d4091). Restored page-local footnote marker '1' (PG #49403 renumbers as 332, 335, 336, 343), fixed '194-195.' -> '194–195.', 'ẖooak;, “two”' -> 'ẖooak, “two”', p. 327* '“they face”' -> '“thy face”', replaced PG '{' table brace encodings with semicolons, and stripped trailing Index letters on p. 344*.",
       "sha256": "0ca68948555973701350bbc9734a633c2bc3b8bffa431adab026b65ca2dfc3ae",
+      "url_field": "reference_url"
+    },
+    "L203": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "EHRI Multilingual Dataset (European Holocaust Research Infrastructure; Floriane Chiffoleau, Michal Frankl, Magdalena Sedlická, Daniela Bartáková et al.)",
+      "publisher_work": "https://github.com/FloChiff/ehri-dataset",
+      "review_evidence": "15 full pages across 6 postwar Polish survivor testimonies (1945–1946, Jewish Historical Institute in Warsaw / ŻIH fond 301: 301/106 6p, 301/201 1p, 301/884 5p, 301/905 1p, 301/945 1p, 301/965 1p) from FloChiff/ehri-dataset (data/polish, CC BY 4.0): edited human transcriptions from EHRI Online Editions with named institutional scholars/archivists in htr-united.yml. Explicitly documented in the EHRI README as 'many with fading writing'; visually inspected 2026-12-25 and confirmed faded low-contrast typewriter ribbon / carbon-like impressions on yellowed/darkened brittle paper with punch holes, smudges, creases, and tight single-spaced lines (acquired for tier4:degraded-microfilm / ArchiveOCR-Index Cat 2). Text extracted deterministically from ALTO v4 XML via l203_ehri_polish_degraded.py (sorted by VPOS, HPOS; NFC; zero text edits; marginal handwritten archival folder numbers/notes and struck-out line ends excluded per EHRI). Spot-checked ZIH3010106_01 line-by-line against the scan. Exclude all EHRI-dataset-trained Kraken models (including ehri_nfd_9720.mlmodel).",
+      "sha256": "9692df273d45c15f33040467ce51430b297ef2cdf729f48a4999dd03065f8ab1",
+      "track": "depth",
       "url_field": "reference_url"
     },
     "L21": {

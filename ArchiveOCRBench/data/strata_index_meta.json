@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 498,
-    "tier1_strata": 342,
-    "clusters_total": 1600,
-    "pages_total": 12030,
+    "strata_total": 499,
+    "tier1_strata": 343,
+    "clusters_total": 1606,
+    "pages_total": 12045,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -172,7 +172,7 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 170,
-      "2_degraded_microfilm": 14,
+      "2_degraded_microfilm": 20,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 456,
@@ -183,13 +183,13 @@
     "by_eligibility_clusters": {
       "eligible": 946,
       "excluded": 423,
-      "pending": 231
+      "pending": 237
     },
     "by_convention_flags_status": {
-      "pending_audit": 1600
+      "pending_audit": 1606
     },
     "by_difficulty_rating": {
-      "pending": 1600
+      "pending": 1606
     }
   },
   "strata": {
@@ -1597,6 +1597,20 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L202:noongar-moore-1842"
+      ]
+    },
+    "L203": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 15,
+      "cluster_count": 6,
+      "source_cluster_ids": [
+        "L203:ehri-online-editions-ih-fond-301-0d9265",
+        "L203:ehri-online-editions-ih-fond-301-140d8f",
+        "L203:ehri-online-editions-ih-fond-301-1a96aa",
+        "L203:ehri-online-editions-ih-fond-301-75b902",
+        "L203:ehri-online-editions-ih-fond-301-78837f",
+        "L203:ehri-online-editions-ih-fond-301-ca2fa3"
       ]
     },
     "L21": {
@@ -15731,6 +15745,192 @@
       "unmapped_language_scripts": [
         "Noongar (Nyungar) / English|Latn"
       ]
+    },
+    "L203:ehri-online-editions-ih-fond-301-0d9265": {
+      "source_cluster_id": "L203:ehri-online-editions-ih-fond-301-0d9265",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "L203",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "pol_Latn",
+      "fineweb2_pairs": [
+        "pol_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L203:ehri-online-editions-ih-fond-301-140d8f": {
+      "source_cluster_id": "L203:ehri-online-editions-ih-fond-301-140d8f",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "L203",
+      "gt_tier": "Tier 1",
+      "page_count": 5,
+      "script_family": "Latn",
+      "lang_script_family": "pol_Latn",
+      "fineweb2_pairs": [
+        "pol_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L203:ehri-online-editions-ih-fond-301-1a96aa": {
+      "source_cluster_id": "L203:ehri-online-editions-ih-fond-301-1a96aa",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "L203",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "pol_Latn",
+      "fineweb2_pairs": [
+        "pol_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L203:ehri-online-editions-ih-fond-301-75b902": {
+      "source_cluster_id": "L203:ehri-online-editions-ih-fond-301-75b902",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "L203",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "pol_Latn",
+      "fineweb2_pairs": [
+        "pol_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L203:ehri-online-editions-ih-fond-301-78837f": {
+      "source_cluster_id": "L203:ehri-online-editions-ih-fond-301-78837f",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "L203",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Latn",
+      "lang_script_family": "pol_Latn",
+      "fineweb2_pairs": [
+        "pol_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "L203:ehri-online-editions-ih-fond-301-ca2fa3": {
+      "source_cluster_id": "L203:ehri-online-editions-ih-fond-301-ca2fa3",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "L203",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "pol_Latn",
+      "fineweb2_pairs": [
+        "pol_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "L21:32225996": {
       "source_cluster_id": "L21:32225996",
