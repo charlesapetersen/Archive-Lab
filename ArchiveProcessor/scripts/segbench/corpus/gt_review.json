@@ -136,6 +136,7 @@
     "l184_gueguence_brinton_1883.py": "fe259c0c287f4a206e96b1fee08b5ab8a1e2e7784fd04b8fccb02bed0436b958",
     "l185_heve_smith_1861.py": "78eabd33f43ec6d95a61f17925581a0c85bd11814a37a7b0c756cc6b53e10b4a",
     "l186_abipon_dobrizhoffer_1822.py": "96fdeb9d58446263b5b6e825e83b3bbc0916669f6e5a0cf3b4bfb5e6cc1ec626",
+    "l187_lau_ivens_1921.py": "03c301bcc205c8d4d1d76acd798fff23cba232b8e74f0ef1f8b1ad6f08545032",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
     "l21_hassall_letterbook.py": "7d8ea82ed9d2f5ae5650f09b881a359f0d0e3c7549afaa82b6cfa92b905f745a",
@@ -1495,6 +1496,14 @@
       "publisher": "John Murray (London, 1822; Internet Archive accountofabipone02dobr_1) & Project Gutenberg #50621",
       "review_evidence": "12 clean printed indigenous language description, syntax, verb morphology, derivations, synonym lists, and particles pages (printed pp. 167, 177-179, 184, 186-187, 189-190, 197-199; PDF pp. 177, 187-189, 194, 196-197, 199-200, 207-209; 15,206 chars, 343 lines) from Martin Dobrizhoffer (trans. Sara Coleridge), An Account of the Abipones, an Equestrian People of Paraguay, Vol. II (London: John Murray, 1822). First Abipón (ISO 639-3 axb, Glottolog abip1241, extinct Guaicuruan language of the Gran Chaco, Argentina/Paraguay) stratum in ArchiveOCRBench. Excludes p. 171 (shifted page boundary in PG #50621), table pages (pp. 162, 166, 172), and religious/low-Abipón narrative pages. Rendered at 150 DPI from public-domain PDF accountofabipone02dobr_1.pdf; ground truth extracted deterministically by l186_abipon_dobrizhoffer_1822.py (stage1 == stage2, source-pairs.jsonl SHA-256 e7cb02a8e0907543db60ab8069acda5b93abe737a3e8806dd618f1bb7ca47429) with visually verified diplomatic fixes (normalized PG's ř/Ř U+0159/U+0158 back to the 1822 print's r̂/R̂, 66 occurrences across 10 pages, and fixed p. 198 'Origeenu' -> 'Origeena'). Visually inspected all 12 rendered pages. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs; 0 Abipón/passage/SHA/held-out/intradraw matches; 3 unrelated BnF ARK substring hits for '50621' and 1 unrelated 1791 German text hit).",
       "sha256": "192d27399e3d4bd1b5ca3cdacacf3a0f7a1656f2a8945647bf66bc7ba4b882ff",
+      "url_field": "reference_url"
+    },
+    "L187": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "Carnegie Institution of Washington (Pub. No. 300, 1921; University of Toronto / Internet Archive grammarvocabular00ivenuoft) & Project Gutenberg #5762",
+      "review_evidence": "12 consecutive crisp single-column vocabulary pages (printed pp. 28-39; PDF pp. 38-49; 26,687 chars, 436 lines) from Walter G. Ivens, Grammar and Vocabulary of the Lau Language: Solomon Islands (Carnegie Institution of Washington, Pub. No. 300, 1921). First Lau (ISO 639-3 llu, Southeast Solomonic / Oceanic, Malaita, Solomon Islands) stratum in ArchiveOCRBench. All 12 rendered pages visually inspected: razor-sharp letterpress, wide even margins, zero clipping, zero footnotes, zero watermarks. Ground truth extracted deterministically from Project Gutenberg #5762 by l187_lau_ivens_1921.py with visually verified restoration of 18 Sa'a diaeresis vowels (U+00E4 'ä') dropped in PG ASCII (noted in PG transcriber note) and minor PG punctuation/apostrophe fixes (p. 33 'S. daro'i' -> 'S. daro'i.', p. 34 'S. dau' -> 'S. däu.', p. 36 'S. ha'lisi' -> 'S. hä'lisi.', p. 39 'S. hau' -> 'S. häu.'). Preserves 1921 orthography and genuine printer's line duplication on p. 28 ('agamere'/'agamolu').",
+      "sha256": "95ec48589fe04919e6c6b93102137349a11ff7a39eb8dab9f49a95250ca29183",
       "url_field": "reference_url"
     },
     "L19": {

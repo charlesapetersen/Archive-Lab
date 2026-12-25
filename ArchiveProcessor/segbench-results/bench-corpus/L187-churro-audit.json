@@ -1,0 +1,197 @@
+{
+  "stratum": "L187",
+  "draw_sha256": "95ec48589fe04919e6c6b93102137349a11ff7a39eb8dab9f49a95250ca29183",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 899,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00665762"
+    ],
+    [
+      "train-00043-of-00101",
+      "laliberte",
+      "laliberte/train_5762"
+    ],
+    [
+      "train-00050-of-00101",
+      "arletta",
+      "arletta/3152_Livens_a-0004_proc_rewrite"
+    ],
+    [
+      "train-00050-of-00101",
+      "arletta",
+      "arletta/3174_Livens_b-0015_proc_rewrite"
+    ],
+    [
+      "train-00050-of-00101",
+      "arletta",
+      "arletta/3182_Livens_b-0023_proc_rewrite"
+    ],
+    [
+      "train-00050-of-00101",
+      "arletta",
+      "arletta/3161_Livens_b-0002_proc_rewrite"
+    ],
+    [
+      "train-00050-of-00101",
+      "arletta",
+      "arletta/3197_Livens_b-0038_proc_rewrite"
+    ],
+    [
+      "train-00071-of-00101",
+      "impact",
+      "impact/00435762"
+    ],
+    [
+      "train-00077-of-00101",
+      "impact",
+      "impact/00445762"
+    ]
+  ],
+  "text_identifier_hits": 41,
+  "text_identifier_samples": [
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00662834"
+    ],
+    [
+      "train-00001-of-00101",
+      "impact",
+      "impact/00665193"
+    ],
+    [
+      "train-00001-of-00101",
+      "impact",
+      "impact/00665194"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00666435"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00666461"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00666477"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00666616"
+    ],
+    [
+      "train-00002-of-00101",
+      "impact",
+      "impact/00666630"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/huebner_staatslexicon_1704_page_458"
+    ],
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/mueller_kunst_1830_page_526"
+    ],
+    [
+      "train-00025-of-00101",
+      "dta",
+      "dta/luetkemann_leiden_1654_page_57"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1820"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1984"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2336"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2961"
+    ],
+    [
+      "train-00041-of-00101",
+      "laliberte",
+      "laliberte/train_3638"
+    ],
+    [
+      "train-00043-of-00101",
+      "laliberte",
+      "laliberte/train_55"
+    ],
+    [
+      "train-00046-of-00101",
+      "laliberte",
+      "laliberte/val_436"
+    ],
+    [
+      "train-00050-of-00101",
+      "arletta",
+      "arletta/1537_2. MA#30827-0013_proc_rewrite"
+    ],
+    [
+      "train-00051-of-00101",
+      "voc",
+      "voc/NL-HaNA_1.04.02_8041_2084"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 1,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 35.64,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "lau_language_records": 0
+}
