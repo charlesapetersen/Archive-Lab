@@ -995,7 +995,11 @@ public enum PrintedNoteLinks {
         // Each section's notes run from its heading until a column with no further note start
         // (allowing 1 continuation column when a long note spans a column break), a stop/chapter heading,
         // or the next Notes heading.
-        struct Section { let opener: (column: Int, line: Int); var sites: [(Page, Site)]; var lastColumn: Int }
+        struct Section {
+            let opener: (column: Int, line: Int)
+            let sites: [(Page, Site)]
+            let lastColumn: Int
+        }
         var sections: [Section] = []
         for (k, opener) in openers.enumerated() {
             let limit = k + 1 < openers.count ? openers[k + 1].column : columns.count
@@ -1030,13 +1034,16 @@ public enum PrintedNoteLinks {
                 }
                 last = ci
             }
-            // One piece numbers its notes once. Notes that start again at 1 are a chaptered backmatter.
+            // A genuine restart reuses labels. A folio between notes 1 and 2 is only an outlier.
+            // Keep the boundary of an ambiguous section so its body cannot leak into the next essay.
             let numbers = sites.compactMap(\.1.label.number)
-            if numbers.indices.dropFirst().contains(where: { i in
+            let restarted = numbers.indices.dropFirst().contains { i in
                 numbers[i] <= 3 && numbers[i] < numbers[i - 1] &&
-                    numbers.dropFirst(i + 1).prefix(3).contains { $0 == numbers[i] + 1 || $0 == numbers[i] + 2 }
-            }) { return nil }
-            sections.append(Section(opener: opener, sites: longestIncreasingSites(sites), lastColumn: last))
+                    numbers.dropFirst(i + 1).prefix(3).contains { $0 == numbers[i] + 1 || $0 == numbers[i] + 2 } &&
+                    Set(numbers[..<i]).intersection(numbers[i...]).count >= 2
+            }
+            sections.append(Section(opener: opener, sites: restarted ? [] : longestIncreasingSites(sites),
+                                    lastColumn: last))
         }
 
         var result = Endnotes(startsAtPage: Int.max)
@@ -1048,7 +1055,7 @@ public enum PrintedNoteLinks {
             defer { bodyStart = section.lastColumn + 1 }
             let openerColumn = section.opener.column
             let openerY = columns[openerColumn].col.lines[section.opener.line].box.minY
-            guard bodyStart <= openerColumn else { return nil }
+            guard bodyStart <= openerColumn, !section.sites.isEmpty else { continue }
             var markers: [(Page, Site)] = []
             var bodyPageSet = Set<Int>()
             for ci in bodyStart...openerColumn {
@@ -1063,20 +1070,19 @@ public enum PrintedNoteLinks {
             }
             // A later heading straight after the previous notes, with no marked body column between, is a chapter
             // heading inside one backmatter.
-            if k > 0, bodyStart == openerColumn, markers.count < 2 { return nil }
+            if k > 0, bodyStart == openerColumn, markers.count < 2 { continue }
             // Keep the body after the last restart of the numbering (a piece whose own heading was not read): a
             // drop of four or more (or back to 1 or 2 from a short piece) that the next markers continue from, after
-            // which at least two numbers already
-            // used come round again. Its first numbers may be unread too; a 2-column page read slightly out of
-            // order drops without repeating.
+            // which at least two numbers already used come round again. A return to the old run before
+            // any low successor makes the drop an outlier, as when OCR reads 130, 31, 132, 33, 134.
             var runningMax = 0
             var restart = 0
             for (i, item) in markers.enumerated() {
                 guard let n = item.1.label.number else { continue }
                 if i > restart, n + 4 <= runningMax || (n <= 2 && n + 2 <= runningMax),
-                   markers.dropFirst(i + 1).prefix(3).contains(where: {
-                    ($0.1.label.number ?? 0) > n && ($0.1.label.number ?? 0) <= n + 3
-                }), Set(markers[restart..<i].map(\.1.label)).intersection(markers[i...].map(\.1.label)).count >= 2 {
+                   markers.dropFirst(i + 1).prefix(3).map({ $0.1.label.number ?? 0 })
+                    .prefix(while: { $0 < runningMax }).contains(where: { (n + 1...n + 3).contains($0) }),
+                   Set(markers[restart..<i].map(\.1.label)).intersection(markers[i...].map(\.1.label)).count >= 2 {
                     restart = i
                     runningMax = 0
                 }
@@ -1102,7 +1108,7 @@ public enum PrintedNoteLinks {
                                                           definitions: Set(targets.keys),
                                                           linked: accepted.map { ($0.0.index, $0.1.label) }))
         }
-        return result
+        return result.backmatterScopes.count >= 2 ? result : nil
     }
 
     private static func isArticleNotesOpener(_ text: String) -> Bool {
@@ -1677,9 +1683,22 @@ public enum PrintedNoteLinks {
                     abs(other.folio - other.slot - offset) <= 1
             }.count >= 2
         }
-        func resolvedFolio(for lp: LogicalPage) -> Int {
+        // Roman front matter forms a separate folio run. Require three agreeing printed folios
+        // before projecting it onto nearby unread or misread headings.
+        let romanFolios = bodyLogical.compactMap { lp in
+            romanPageFolio(in: lp.page).map { (slot: lp.slot, offset: $0 - lp.slot) }
+        }
+        let romanRun = Dictionary(grouping: romanFolios, by: \.offset).values.first {
+            $0.count >= 3 && $0.count * 2 > romanFolios.count
+        } ?? []
+        func resolvedFolio(for lp: LogicalPage) -> Int? {
             let nearest = knownFolios.min { abs($0.slot - lp.slot) < abs($1.slot - lp.slot) }
-            return lp.slot + (nearest.map { $0.folio - $0.slot } ?? globalOffset)
+            let arabic = lp.slot + (nearest.map { $0.folio - $0.slot } ?? globalOffset)
+            if arabic >= 1 { return arabic }
+            guard let roman = romanRun.min(by: { abs($0.slot - lp.slot) < abs($1.slot - lp.slot) }),
+                  abs(roman.slot - lp.slot) <= 4 else { return nil }
+            let folio = lp.slot + roman.offset
+            return (romanFolioBase + 1 ..< 0).contains(folio) ? folio : nil
         }
 
         // Collect all body marker numbers for gap interpolation.
@@ -1706,7 +1725,8 @@ public enum PrintedNoteLinks {
                 if let explicit = rangeByIndex[idx] {
                     rng = explicit
                 } else if idx < first {
-                    rng = 1...firstRange.upperBound
+                    let firstFolio = firstRange.lowerBound < 0 ? romanFolioBase + 1 : 1
+                    rng = firstFolio...firstRange.upperBound
                 } else if let prev = indices.last(where: { $0 < idx }).flatMap({ rangeByIndex[$0] }),
                           let next = indices.first(where: { $0 > idx }).flatMap({ rangeByIndex[$0] }),
                           prev.upperBound <= next.lowerBound + 2 {
@@ -1757,8 +1777,7 @@ public enum PrintedNoteLinks {
         var pairedPages = Array(repeating: Set<Int>(), count: backAnchors.count)
         var lastPageMaxOrdinal = -1
         for lp in bodyLogical {
-            let folio = resolvedFolio(for: lp)
-            guard folio >= 1 else { continue }
+            guard let folio = resolvedFolio(for: lp) else { continue }
             var covering = backAnchors.indices.filter { backAnchors[$0].range.contains(folio) }
             if covering.isEmpty {
                 // R3: ±1 folio slack when a publisher running-head has a 1-page gap.
@@ -1862,6 +1881,14 @@ public enum PrintedNoteLinks {
         // Normalize digit-adjacent OCR "o" -> "0" (e.g. "52-6o" -> "52-60") without regex lookbehind.
         s = s.replacing(#/([0-9])o/#, with: { "\($0.1)0" })
         s = s.replacing(#/o([0-9])/#, with: { "0\($0.1)" })
+        s = normalizeRomanFolio(s)
+        if let match = s.firstMatch(of: #/notes\s+(?:to|for|on)\s+(?:pages?\s+|pp?\.\s*)([ivxlc]+)(?:\s*[-–—]\s*([ivxlc]+|[1-9][0-9]{0,3}))?\b(?!\s*[-–—])/#),
+           let lo = romanFolio(match.1) {
+            guard let end = match.2 else { return lo...lo }
+            guard let hi = romanFolio(end) ?? Int(end), hi >= lo,
+                  hi < 0 || (1...80).contains(hi) else { return nil }
+            return lo...hi
+        }
         let match = s.firstMatch(of: #/notes\s+(?:to|for|on)\s*p{1,2}\.?\s*([1-9][0-9]{0,3})(?:\s*[-–—]\s*([0-9]{1,4}))?/#)
             ?? s.firstMatch(of: #/notes\s+(?:to|for|on)\s+pages?\s+([1-9][0-9]{0,3})(?:\s*[-–—]\s*([0-9]{1,4}))?/#)
         guard let match, let lo = Int(match.1) else { return nil }
@@ -1879,6 +1906,31 @@ public enum PrintedNoteLinks {
         return lo...hi
     }
 
+    // Negative ordinals keep Roman i...xcix before Arabic 1, including a running heading
+    // such as "Notes to Pages xxvii–4" at the transition between the two sequences.
+    private static let romanFolioBase = -100
+
+    private static func normalizeRomanFolio(_ text: String) -> String {
+        text.replacingOccurrences(of: "х", with: "x").replacingOccurrences(of: "і", with: "i")
+    }
+
+    private static func romanFolio(_ text: Substring) -> Int? {
+        guard !text.isEmpty, text.wholeMatch(of: #/(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})/#) != nil else { return nil }
+        let values = text.compactMap { ["i": 1, "v": 5, "x": 10, "l": 50, "c": 100][$0] }
+        let subtract = zip(values, values.dropFirst()).filter { $0 < $1 }.reduce(0) { $0 + $1.0 }
+        return romanFolioBase + values.reduce(0, +) - 2 * subtract
+    }
+
+    private static func romanPageFolio(in page: Page) -> Int? {
+        for line in page.lines.prefix(while: { $0.box.minY < 0.12 }) {
+            let parts = normalizeRomanFolio(line.text.lowercased()).split(separator: ":", maxSplits: 1)
+            guard parts.count == 2 || line.box.width < 0.12 else { continue }
+            let candidates = parts.compactMap { romanFolio($0.trimmingCharacters(in: .whitespaces)[...]) }
+            if candidates.count == 1 { return candidates.first }
+        }
+        return nil
+    }
+
     private static func pageFolio(in page: Page) -> Int? {
         let candidates = page.lines.compactMap { line -> Int? in
             guard (line.box.minY < 0.12 || line.box.maxY > 0.90), line.box.width < 0.12 else { return nil }
@@ -1893,9 +1945,9 @@ public enum PrintedNoteLinks {
         for line in page.lines.prefix(while: { $0.box.minY < 0.14 }) {
             let text = line.text.trimmingCharacters(in: .whitespaces)
             let match = text.wholeMatch(of: #/([1-9][0-9]{0,3})\s+\p{L}[^0-9]*/#)
-                ?? text.wholeMatch(of: #/([1-9][0-9]{0,3})\s*[/|]\s*\p{L}[^0-9]*/#)
+                ?? text.wholeMatch(of: #/([1-9][0-9]{0,3})\s*[:/|]\s*\p{L}[^0-9]*/#)
             if let match, let folio = Int(match.1) { return folio }
-            if let match = text.wholeMatch(of: #/[^0-9]*\p{L}\s+(?:[/|]\s*)?([1-9][0-9]{0,3})/#),
+            if let match = text.wholeMatch(of: #/[^0-9]*\p{L}(?:\s+|\s*[:/|]\s*)([1-9][0-9]{0,3})/#),
                let folio = Int(match.1) { return folio }
         }
         return nil

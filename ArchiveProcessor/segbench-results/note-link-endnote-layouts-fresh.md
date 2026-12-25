@@ -55,3 +55,41 @@ All 18 reopened scratch PDFs (6 Vision replays across `pinned`, `pre_layouts`, `
 - **Comparison.** Identical prepared PDFs, Apple Vision evidence, frozen references, and strict reopened-PDF scorer across `55edf6f25` (pinned), `75f6e1cb8^` (pre-layouts), and `970df682e` (current). V2 tiles were shared between `pre_layouts` and `current` via tile cache.
 - **Noise.** Deterministic replay on two books (one per layout); no rerun spread and no cross-book confidence interval.
 - **Scope.** Evaluates the matcher and frozen 4-bit localizer on two fresh books (one two-column Notes monograph, one edited volume with per-essay Notes) through scratch-PDF write and reopen; V2 ran on the 24 scored pages rather than all 610 pages (whole-book oracle and Vision arms confirm `970df682e` emits 0 links book-wide on both books).
+
+## Repair replay (W52.note-link-endnote-layouts-fix)
+
+The repaired matcher recognises both Notes layouts. With exact body markers supplied, all 62 reference links
+reach the correct entries. The two-column book now opens Notes at scan 285 and maps 707 numbered definitions
+using the printed page ranges. The folio reader accepts colons between titles and page numbers and uses a
+separately corroborated run for Roman-numbered front matter. A Notes running head can span the transition to
+Arabic numbering.
+
+In the edited volume, a running folio read between notes 1 and 2 had triggered a whole-book restart check.
+The matcher now requires repeated note numbers to corroborate a restart and confines an ambiguous section
+to its own essay. It also preserves the earlier body pages of a long essay when the markers briefly drop from
+three digits to two and then return to the same sequence.
+
+| Book | Body-marker evidence | Exact | Wrong | Duplicates | Whole-book PDF links |
+|---|---|---:|---:|---:|---:|
+| Two-column Notes | Apple Vision | 7/22 | 1 | 0 | 250 |
+| Two-column Notes | Saved V2 detections | 21/22 | 1 | 0 | 264 |
+| Two-column Notes | Reference markers | 22/22 | 0 | 0 | 264 |
+| Per-essay Notes | Apple Vision | 24/40 | 0 | 0 | 335 |
+| Per-essay Notes | Saved V2 detections | 40/40 | 0 | 0 | 351 |
+| Per-essay Notes | Reference markers | 40/40 | 0 | 0 | 351 |
+| **Both books** | **Apple Vision** | **31/62** | **1** | **0** | **585** |
+| **Both books** | **Saved V2 detections** | **61/62** | **1** | **0** | **615** |
+| **Both books** | **Reference markers** | **62/62** | **0** | **0** | **615** |
+
+All 13 Vision links and all 23 V2 links scored exact before the regression still score exact. The four control
+pages have zero links. Each wrong link follows a separate misread body marker on the two-column book. Vision
+read 37 as 47, and V2 read 1 as 11. The V2 replay reaches 98.4% exact, with 1 of 62 scored clicks (1.6%)
+going to the wrong entry.
+
+This is a diagnostic rescore on the original two books after inspecting their failures. It reuses the frozen
+references, whole-book Vision evidence and saved V2 detections from the measurement card above. The six
+scratch PDFs were rescored after reopening with strict click geometry, and all six passed `qpdf --check`.
+
+The earlier eight-book panel provides a separate regression check against `970df682e`. On identical saved
+evidence, Vision remained at 86/307 exact and V2 at 133/307 exact. Each arm retained the same single wrong
+link, with zero duplicates, control-page links or exact links lost.

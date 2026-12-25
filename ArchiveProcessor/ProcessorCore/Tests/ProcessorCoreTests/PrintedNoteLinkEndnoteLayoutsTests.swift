@@ -188,6 +188,31 @@ final class PrintedNoteLinkEndnoteLayoutsTests: XCTestCase {
         XCTAssertEqual(links.map(\.note.minY), [0.20, 0.26, 0.32])
     }
 
+    func testTwoColumnRangedNotesWithColonFoliosAndRomanFrontMatter() {
+        let folios = ["viii : Preface", "Preface : ix", "x : Preface", "Preface",
+                      "1 : Introduction", "Introduction:2", "3:Introduction", "Introduction : 4", "5 : Introduction"]
+        let markers: [Int: [String]] = [3: ["1", "2"], 5: ["5"], 7: ["6"]]
+        let body = folios.enumerated().map { index, folio in
+            page(index, [line(folio, y: 0.06, width: 0.35)] + bodyLines(from: 0.14, to: 0.75),
+                 markers: (markers[index] ?? []).enumerated().map { site($1, y: 0.22 + 0.1 * CGFloat($0)) })
+        }
+        let opener = page(9, [line("Notes", y: 0.12, x: 0.40, width: 0.15),
+                              line("1. Initial front matter citation.", y: 0.24)])
+        let roman = page(10, [line("250 : Notes to Pages xi–xi", y: 0.06, width: 0.34),
+                              line("2. Front matter citation in the right column.", y: 0.25, x: 0.56, width: 0.36)]
+                         + bodyLines(from: 0.14, to: 0.25, x: 0.10, width: 0.36)
+                         + bodyLines(from: 0.14, to: 0.25, x: 0.56, width: 0.36))
+        let transition = page(11, [line("Notes to Pages xi–2 : 251", y: 0.06, width: 0.35),
+                                  line("5. Citation at the end of a mixed folio range.", y: 0.24)])
+        let arabic = page(12, [line("252 : Notes to Pages 3–5", y: 0.06, width: 0.35),
+                               line("6. Citation after the numbering transition.", y: 0.24)])
+        let book = body + [opener, roman, transition, arabic]
+        XCTAssertEqual(NoteLinks.backmatterRouting(in: book).startsAtPage, 9)
+        let links = NoteLinks.find(in: book)
+        XCTAssertEqual(links.map { [$0.source, $0.target] }, [[3, 9], [3, 10], [5, 11], [7, 12]])
+        XCTAssertEqual(links.first(where: { $0.target == 10 })?.note.minX, 0.56)
+    }
+
     // MARK: Per-essay and per-chapter Notes in edited volumes
 
     func testThreeEssaysWithTopOfPageNotesHeadingsAreNotRejectedAsRunningHeaders() {
@@ -206,6 +231,44 @@ final class PrintedNoteLinkEndnoteLayoutsTests: XCTestCase {
         let links = NoteLinks.find(in: book)
         XCTAssertEqual(links.map { [$0.source, $0.target] },
                        [[0, 1], [0, 1], [2, 3], [2, 3], [4, 5], [4, 5]])
+    }
+
+    func testRunningFolioBetweenNotesOneAndTwoDoesNotLookLikeAnEssayRestart() {
+        let first = page(1, [line("Notes", y: 0.12), line("1. First note of the essay.", y: 0.24)])
+        let continuation = page(2, [
+            line("246", y: 0.065, width: 0.033), line("AUTHOR NAME", y: 0.065, x: 0.17, width: 0.15),
+            line("2. Second note of the essay.", y: 0.14), line("3. Third note of the essay.", y: 0.20),
+        ])
+        let last = page(4, [line("Notes", y: 0.12), line("1. First note of the next essay.", y: 0.24),
+                            line("2. Second note of the next essay.", y: 0.30)])
+        let book = [bodyPage(0, ["1", "2", "3"]), first, continuation, bodyPage(3, ["1", "2"]), last]
+        XCTAssertEqual(NoteLinks.find(in: book).map { [$0.source, $0.target] },
+                       [[0, 1], [0, 2], [0, 2], [3, 4], [3, 4]])
+    }
+
+    func testAmbiguousNumberingInOneEssayDoesNotDiscardIndependentEssays() {
+        func notes(_ index: Int, labels: [Int]) -> NoteLinks.Page {
+            page(index, [line("Notes", y: 0.12)] + labels.enumerated().map {
+                line("\($1). A numbered citation.", y: 0.24 + 0.05 * CGFloat($0))
+            })
+        }
+        let book = [bodyPage(0, ["1", "2"]), notes(1, labels: [1, 2]),
+                    bodyPage(2, ["1", "2"]), notes(3, labels: [1, 2, 3, 1, 2]),
+                    bodyPage(4, ["1", "2"]), notes(5, labels: [1, 2])]
+        XCTAssertEqual(NoteLinks.find(in: book).map { [$0.source, $0.target] },
+                       [[0, 1], [0, 1], [4, 5], [4, 5]])
+        XCTAssertNil(NoteLinks.backmatterRouting(in: book).unlinkedTargets[2])
+    }
+
+    func testTruncatedThreeDigitMarkersDoNotDiscardEarlierEssayPages() {
+        let firstNotes = page(1, [line("Notes", y: 0.12), line("1. First note of the essay.", y: 0.24),
+                                  line("2. Second note of the essay.", y: 0.30)])
+        let lastNotes = page(5, [line("Notes", y: 0.12)] + [1, 2, 31, 33, 130, 132, 134].enumerated().map {
+            line("\($1). A numbered citation.", y: 0.24 + 0.05 * CGFloat($0))
+        })
+        let book = [bodyPage(0, ["1", "2"]), firstNotes, bodyPage(2, ["1", "2", "31", "33"]),
+                    bodyPage(3, ["130", "31", "132", "33"]), bodyPage(4, ["134"]), lastNotes]
+        XCTAssertEqual(NoteLinks.find(in: book).filter { $0.target == 5 }.map(\.source), [2, 2, 2, 2, 3, 3, 4])
     }
 
     func testEssayNotesStartingMidPageTreatNextPageRunningHeaderAsContinuation() {
