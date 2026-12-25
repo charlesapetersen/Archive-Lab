@@ -14,13 +14,13 @@
     "ill_page_range": null,
     "provider": "Gale ECCO (Stanford Libraries) + ECCO-TCP (CC0)"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "interactive-goal-2026-12-24",
   "added_date": "2026-12-24",
-  "notes": "Downloaded 2026-12-24 via Stanford Gale ECCO + GitHub TextCreationPartnership/K009746.000: 29 pp. of 1762 print containing Erse/Gaelic and English text on microfilm paired with 65.5 KB CC0 TEI XML.",
+  "notes": "Downloaded 2026-12-24 via Stanford Gale ECCO + GitHub TextCreationPartnership/K009746.000: 29 pp. of 1762 print containing Erse/Gaelic and English text on microfilm paired with 65.5 KB CC0 TEI XML. 2026-12-24 W52.bench-expand-acquire-2: dropped; the Gaelic label was wrong and the English-only remainder is over the print cap.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-24",
-    "summary": "Scans/plates and target-script text present: 2 files (0.8 MB), 29 PDF pp. (28 pp. w/ 28 imgs), 0 img files, 31,303 text chars [Latin 100% (29,203)]."
+    "summary": "Dropped: the ECCO-TCP XML (K009746.000) holds English text only (xml:lang eng, 28 pages, no Gaelic/Erse), and English print is already over the two-stratum cap (Check 4; E1 covers 18c long-s letterpress)."
   }
 }
