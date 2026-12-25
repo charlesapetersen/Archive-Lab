@@ -407,6 +407,7 @@
     "n340_zh_ntl_tw_1954_tables.py": "9edbbcdb50ed275f8e1044e031c3c1be9eff7c3e5b816077d693549f47e55f5d",
     "n341_de_semper_proofs.py": "5c582eb07fdd39b0e34e5ccfd099561ea7e30f474b7e5862f4d886eecc71d44b",
     "n342_ru_labelle_1758.py": "78c1e72b448c0e41fd18a31bfb8d318fbc6c189fb7de5b76c73ef108da54f1c6",
+    "n345_uk_transport_1932.py": "f1f10aa046ee579684780140ba7daf5b515727208cb821965b2c33c7665369df",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
@@ -4481,6 +4482,16 @@
       "publisher": "L. A. Kurysheva & A. M. Lavrentiev (2019), TXM-IHRIM / Saratov State University Rare Books MS no. 456",
       "review_evidence": "12 clean, visually inspected 1758 Russian secular literary fair-copy manuscript leaves (fols. 2r-32v, 5,149 chars, 162 lines, 1350x1800 RGB JPEGs) from Kh. G. Demidova's Povest' o Labele i zvere (Saratov State University MS no. 456; TXM-IHRIM dipl layer by Kurysheva & Lavrentiev 2019). Zero corr/milestone/anchor tags on selected pages; two visually verified diplomatic fixes applied (pid=9 NBSP inside oskudali; pid=66 double-t svѣttѣ). Original 1758 orthography preserved. Tier 2 external-human-unreviewed; publish_image=false.",
       "sha256": "1f77eab9d13697327c33f340fa065a0ecc0bbf688f32bc0c60bfabf5d17bad47",
+      "url_field": "reference_url"
+    },
+    "N345": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "uk.wikisource.org",
+      "notes": "Public Domain 1932 Ukrainian SSR transport statistics book (Ye. I. Miloslavskyi, Transport Ukrayiny v zavershalnomu rotsi p'yatyrichky, Kharkiv: Hospodarstvo Ukrayiny, 1932; Google Books scan on Wikimedia Commons, publish_image=false). Ukrainian Wikisource ProofreadPage q=3 structured wikitable transcriptions across 12 visually inspected, unclipped letterpress table pages (PDF pp. 16, 19, 21, 22, 30, 31, 32, 37, 42, 43, 46, 49; printed pp. 12, 15, 17, 18, 26, 27, 28, 33, 38, 39, 42, 45; 21 tables, 216 rows, 15,993 chars, 266 lines) covering rail, river, road, and air transport plan vs execution with multi-level colspan/rowspan headers, rotated vertical sub-headers, dot leaders, ditto marks, stacked fraction cells, footnotes, and 1932 Kharkiv orthography. PDF p. 16 (landscape) rotated 90 deg CW upright. Four visually verified OCR fixes applied (p019 48,1->40,1; p030 strayRule '390,5 1'->'390,5' and '-'->'—'; p032 'Федорівна'->'Федорівка'; p043 'Союзи.'->'Союзн.'). Includes structured tables.json sidecar (SHA-256: fbbd5b04f3d15d3acd1ebbed4cd66914062735b71f97bf88993783bce06d2b22) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; second Cyrl cluster alongside N325).",
+      "publisher": "Hospodarstvo Ukrayiny (Kharkiv, 1932); Google Books scan (Public Domain on Wikimedia Commons; proofread q=3 on Ukrainian Wikisource)",
+      "review_evidence": "Twelve visually inspected 1932 Ukrainian letterpress statistical table pages (PDF pp. 16, 19, 21, 22, 30, 31, 32, 37, 42, 43, 46, 49; 21 tables, 216 rows, 15,993 chars, 266 lines; p. 16 rotated 90 deg CW upright and re-inspected; zoomed crops verified p019/p032/p043 OCR fixes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 0 Ukrainian records, fast index used): 0/533 passage hits, 0/99,491 exact image SHA-256 hits (including source PDF SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches, 0 manifest duplicates, 0 metadata/text identifier hits.",
+      "script_sha256": "f1f10aa046ee579684780140ba7daf5b515727208cb821965b2c33c7665369df",
+      "sha256": "24725e195f214967813194353c028ded05cf4db8de15f46d4eebb887cdf6f1ec",
       "url_field": "reference_url"
     },
     "N35": {
