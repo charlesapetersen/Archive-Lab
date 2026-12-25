@@ -54,7 +54,7 @@ DEFAULT_ALLOCATOR_PATH = Path.home() / ".local" / "state" / "archive-autonomous"
 BUILD_PY = HERE / "build.py"
 
 VALID_PRECISIONS = ("provenance", "regional_anchor", "planned_anchor")
-VALID_COVERAGE_TIERS = ("1.a", "1.b", "2", "3")
+VALID_COVERAGE_TIERS = ("1.a", "1.b", "2", "3", "4")
 STRATUM_ID_RE = re.compile(r"^[A-Za-z0-9]+$")
 COUNTRY_CODE_RE = re.compile(r"^[A-Z]{2}$")
 
