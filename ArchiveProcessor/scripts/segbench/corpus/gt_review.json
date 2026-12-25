@@ -512,7 +512,8 @@
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n331_ja_kanpo_1889_tables.py": "7afebcdb3b0831fbf49e1cecc172cb89106b724f4a4ba46a59d23762e374e038"
+    "n331_ja_kanpo_1889_tables.py": "7afebcdb3b0831fbf49e1cecc172cb89106b724f4a4ba46a59d23762e374e038",
+    "n333_en_funsd_forms.py": "0cc9e1584a65f3216462880fc56fbc08e45e3e09b53a244b8f29903ad4a4e1e9"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4899,6 +4900,14 @@
       "sha256": "89fbce996edc86361c8c30b41ed74531314943d23f4c752ea3de36a2951a4d5f",
       "url_field": "reference_url",
       "review_evidence": "Public Domain 1889-02-11 (Meiji 22) Japanese Official Gazette (Kanpo Gogai, NDL2944926) House of Representatives Election Law Appendix electoral apportionment tables (publish_image=false). Japanese Wikisource ProofreadPage q=3 structured wikitable transcriptions across 12 visually inspected, unclipped vertical right-to-left letterpress pages (PDF pp. 32, 33, 34, 35, 37, 39, 41, 43, 45, 47, 48, 49; 12 tables, 535 rows, 4,318 chars, 513 lines) with multi-level rowspan (2-10) and colspan (2-3) braced hierarchy spanning 20 prefectures, structured tables.json sidecar, IVS variation selectors stripped, CJK compatibility ideographs NFC-normalized (preserving kyujitai kanji), p. 49 layout tags cleaned, and 1 visually verified diplomatic fix on PDF p. 49 (北大隈郡 -> 北大隅郡). Tier 2 reference (external-human-unreviewed). Pinned CHURRO-DS cbeaba69 audit (41.42 MB peak RSS): 0 metadata hits, 10 generic text hits, 0/113 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches, 0/66 intradraw matches, 0 manifest duplicates."
+    },
+    "N333": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "huggingface.co",
+      "notes": "12 distinct archival US scanned form templates from the official FUNSD test split (1988-1999: fax cover sheet, progress report with handwritten marginalia, legal case form, coupon registration form with handwritten entries & signature, sweepstakes winner form, records retention form, lab sample sheet, purchase requisition grid with checkboxes & handwritten order/signature, conference registration form, RJRT change request F-1001 with checkboxes & signatures, Massachusetts Form CPF 22 campaign finance report, magazine insertion order; publish_image=false). Reading-order text reconstructed from human-annotated FUNSD word boxes grouped into horizontal rows (y_tol=11 in 0..1000 space), rotated right-margin Bates stamps appended last. Tier 2 reference (external-human-unreviewed: minor published FUNSD tokenization quirks preserved, cursive signatures excluded per FUNSD scheme).",
+      "publisher": "FUNSD (Jaume, Ekenel & Thiran, ICDAR 2019; arXiv:1905.13538); RVL-CDIP / UCSF Truth Tobacco Industry Documents (HF mirror nielsr/funsd)",
+      "sha256": "41ec0360d90c816601526eacd238a0b37327d66bba8d8f9e693897886f1a0764",
+      "url_field": "reference_url"
     }
   }
 }
