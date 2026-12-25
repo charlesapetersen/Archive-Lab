@@ -105,6 +105,7 @@
     "l155_es_aljamiado_irhas.py": "b976bf9e09706b1d378608912abd8bfdde47af147ee765c159adf9a3e5d94fa5",
     "l156_sco_montgomerie_1597.py": "673a9cc05642da47f6b21c9f0da788c43730c30602e5701bdd185ba18cf090cc",
     "l157_yucatec_xiu_bolles.py": "e9f17e50fc20b73fc9027fb75442a009abbd73632752c98ae3a713d93990f63b",
+    "l159_nheengatu_o_selvagem_1876.py": "dc8ae36a6059e43f81c6d89a7de1ec55fdbf5b10f60c8a7bcafbbec2acb1c0ad",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l160_en_doddington_1756.py": "d698b6e388bde7372a9500ed2d7f954b98cd30f3155609c3ca0dde5ff986deef",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
@@ -1167,6 +1168,15 @@
       "publisher_work": "Xiu Chronicles, facsimile and transcription",
       "review_evidence": "Born-digital text of the pinned PDF; no independent review is documented.",
       "sha256": "e2d9cfeb5d163e47effa9f045180764e60ae5bff525e0eb1bcd88b6b28b10ace",
+      "url_field": "reference_url"
+    },
+    "L159": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "pt.wikisource.org",
+      "publisher": "Portuguese Wikisource (pt.wikisource.org) ProofreadPage contributors over public-domain Biblioteca Digital do Senado Federal scan of José Vieira Couto de Magalhães, O Selvagem (1st ed., Rio de Janeiro: Typographia da Reforma, 1876).",
+      "publisher_work": "https://pt.wikisource.org/wiki/Galeria:O_Selvagem_(Senado_Federal).pdf",
+      "review_evidence": "Twelve interlinear Nheengatu-Portuguese legend pages (PDF pp. 210-217, 223-225, 230; book pp. 164-171, 177-179, 184; 10,599 chars; 250 DPI PNG renders ~1260x2100, publish_image=false) from pinned 2025 pt.wikisource.org ProofreadPage revisions (1 validated level-4 page, p. 210; 11 proofread level-3 pages; all by human contributor Trooper57, CC BY-SA 4.0). Extracted deterministically by l159_nheengatu_o_selvagem_1876.py (running headers excluded, footnotes appended in document order, {{til|yrl|...}} grouped as paired Nheengatu/Portuguese lines, {{cor}}/{{corr}}/{{sic}} keep the printed reading, {{reconstruído}} unwrapped, single Cyrillic homoglyph pair ха->xa on p. 223 normalized to Latin, NFC). Visual audit of all 12 page images confirmed crisp authentic 1876 interlinear letterpress and noted minor single-proofread wiki typos left unedited (e.g., p. 212 pitána for pitúna; p. 214 dise for disse; p. 223 arvire, asssim, dropped 'se'; p. 224 Pi̙pór, ele). No text authored or rewritten by an LLM.",
+      "sha256": "b3231b86f68e9d873c7b37a2c0359b3dd6e00a98c82ff4b36b9c460acc5a714c",
       "url_field": "reference_url"
     },
     "L16": {
