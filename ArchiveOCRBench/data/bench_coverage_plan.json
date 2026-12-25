@@ -10653,6 +10653,11 @@
           "date": "2026-12-25",
           "reason": "Checked ODADS Digital Archive of Dungan Studies (69 Primary Source PDFs, 0 paired transcription files), HF API (25 Central Asian/Siberian queries: lab-ii/sakha-ocr 401, lab-ii/sakha-ocr-synth synthetic, treoa/turkic-ocr-generated-data synthetic, failed09/bashkir-trocr-base weights only, chagatai-project/ocr 401), Zenodo API (15 unseen language queries: balti/ladakhi/sibe/xibe/chuvash/sakha/yakut/buryat/tuvan/dungan/evenki/wakhi/shughni/altun yaruk — papers only), and web-screened Old Uyghur Altun Yaruk Sudur (DergiPark, no public dataset) and Dai Matsui Old Uigur Administrative Orders (book, likely Latin transliteration). sah/ba/cv/os.wikisource.org returned HTTP 429 immediately (Rule 8 stop). Found langdoc/unified-northern-alphabet-ocr (Fenno-Ugrica UNA 1930s primers: Tundra Nenets already frozen; Kildin Saami, Northern Mansi, Northern Selkup are Uralic/North Eurasia rather than Central Asia).",
           "reopen": "Public release of Old Uyghur Altun Yaruk Sudur annotated dataset, CA-OCR-Bench (Zenodo 25051047), ManjugisunTranscript 242p Manchu GT, un-gating of chagatai-project/ocr or lab-ii/sakha-ocr, or >=10 proofread pages on sah/crh/old-tatar Wikisource Index works."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Re-verified Zenodo 25051047 (CA-OCR-Bench still 2.2.pdf only) and HF FlagRain/TangutOCR-Bench (still line/column crops, license:other). Searched Internet Archive (5 Central Asian query groups: wikisource-77619 born-digital export; oyirad-ayalun-u-uges-un-toli, GrammarOfTheMongol-kalmykLanguage, rosettaproject_sah_vocab-1, dictionnairetur00courgoog IA OCR only), mongoliancorpus.org/sources (3 altaica.ru PDF links; directory unlisted), and web screens for Old Uyghur/Orkhon/Kalmyk/Oirat/Tangut/Chuvash/Sakha/Bashkir/Tatar. No new >=10p scan+human-GT pair found.",
+          "reopen": "Public release of CA-OCR-Bench (Zenodo 25051047), Old Uyghur Altun Yaruk Sudur annotated dataset, ManjugisunTranscript 242p Manchu GT, un-gating of chagatai-project/ocr or lab-ii/sakha-ocr, or >=10 proofread pages on sah/crh/Old Tatar Wikisource Index works."
         }
       ],
       "North America": [
