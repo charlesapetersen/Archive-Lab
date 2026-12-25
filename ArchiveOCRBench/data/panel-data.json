@@ -62203,6 +62203,146 @@
     ]
    },
    {
+    "stratum": "L165",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 14,
+    "with_text": 14,
+    "nes": 0.7329941379942257,
+    "word_f1": 0.49506728008250966,
+    "chars_read": 4085,
+    "truth_chars": 4204,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6760957923024805,
+     0.7853809930935076
+    ],
+    "word_f1_ci95": [
+     0.44049683849332666,
+     0.5531920953952317
+    ],
+    "median_nes": 0.7604938271604939,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7329941379942257,
+    "non_cap_word_f1": 0.49506728008250966,
+    "wall_seconds": 15.89,
+    "report": "bench-corpus/ext-mc158-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "L166",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.6394607346309974,
+    "word_f1": 0.22706411441321162,
+    "chars_read": 5144,
+    "truth_chars": 5381,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.5887133231689697,
+     0.6803720731886055
+    ],
+    "word_f1_ci95": [
+     0.17747690697591648,
+     0.27790804239396166
+    ],
+    "median_nes": 0.6793650793650794,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.6394607346309974,
+    "non_cap_word_f1": 0.22706411441321162,
+    "wall_seconds": 13.71,
+    "report": "bench-corpus/ext-mc158-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "L167",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.9194252344305353,
+    "word_f1": 0.6165145228814938,
+    "chars_read": 16684,
+    "truth_chars": 16303,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9142127949733106,
+     0.9243252880734948
+    ],
+    "word_f1_ci95": [
+     0.5779175383090878,
+     0.6533246192587371
+    ],
+    "median_nes": 0.9201725997842503,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9194252344305353,
+    "non_cap_word_f1": 0.6165145228814938,
+    "wall_seconds": 23.55,
+    "report": "bench-corpus/ext-mc158-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "L168",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.3904727124104009,
+    "word_f1": 0.908991744743284,
+    "chars_read": 12290,
+    "truth_chars": 12587,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.3030718589706241,
+     0.5031153964740072
+    ],
+    "word_f1_ci95": [
+     0.8861516811722939,
+     0.928915801764578
+    ],
+    "median_nes": 0.30309072781655033,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.3904727124104009,
+    "non_cap_word_f1": 0.908991744743284,
+    "wall_seconds": 24.33,
+    "report": "bench-corpus/ext-mc158-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "L169",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.8849814689971252,
+    "word_f1": 0.4666731807319651,
+    "chars_read": 19480,
+    "truth_chars": 19312,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8720997628727001,
+     0.8964459543295189
+    ],
+    "word_f1_ci95": [
+     0.4112136146108141,
+     0.5170870030955124
+    ],
+    "median_nes": 0.8824082784571966,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8849814689971252,
+    "non_cap_word_f1": 0.4666731807319651,
+    "wall_seconds": 26.48,
+    "report": "bench-corpus/ext-mc158-paddle-r100-auto-20261224.md"
+   },
+   {
     "stratum": "L17",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -88068,6 +88208,34 @@
     ]
    },
    {
+    "stratum": "N279",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.9142139034636726,
+    "word_f1": 0.7650368445350467,
+    "chars_read": 9379,
+    "truth_chars": 9511,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9039420668519179,
+     0.9233054483591179
+    ],
+    "word_f1_ci95": [
+     0.7411133245795294,
+     0.7895939173237766
+    ],
+    "median_nes": 0.9182795698924731,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9142139034636726,
+    "non_cap_word_f1": 0.7650368445350467,
+    "wall_seconds": 29.04,
+    "report": "bench-corpus/ext-mc158-paddle-r100-auto-20261224.md"
+   },
+   {
     "stratum": "N280",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -88087,6 +88255,34 @@
      0.08090103141472232,
      0.13085077137866566
     ]
+   },
+   {
+    "stratum": "N280",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.1917201641592238,
+    "word_f1": 0.013769783402691776,
+    "chars_read": 8220,
+    "truth_chars": 21045,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.17950928789235565,
+     0.20631194009565057
+    ],
+    "word_f1_ci95": [
+     0.0040732953895260505,
+     0.026016995720060155
+    ],
+    "median_nes": 0.18762677484787016,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.1917201641592238,
+    "non_cap_word_f1": 0.013769783402691776,
+    "wall_seconds": 28.03,
+    "report": "bench-corpus/ext-mc158-paddle-r100-auto-20261224.md"
    },
    {
     "stratum": "N280",
@@ -88136,6 +88332,34 @@
      0.20511271654837054,
      0.25867014185404313
     ]
+   },
+   {
+    "stratum": "N281",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.6506262331725424,
+    "word_f1": 0.39799976081589444,
+    "chars_read": 22960,
+    "truth_chars": 22950,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.569757292091962,
+     0.7136813331326484
+    ],
+    "word_f1_ci95": [
+     0.33640097022988746,
+     0.45204729136797983
+    ],
+    "median_nes": 0.6818526955201215,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.6816050505248619,
+    "non_cap_word_f1": 0.4188099361645201,
+    "wall_seconds": 62.02,
+    "report": "bench-corpus/ext-mc158-paddle-r100-auto-20261224.md"
    },
    {
     "stratum": "N29",
@@ -223708,6 +223932,18 @@
         "metric": "strict"
        },
        {
+        "nes": 19.17,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 19.17,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 33.42,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -223815,11 +224051,11 @@
      "y": 179.11,
      "best_cloud": null,
      "best_local": {
-      "nes": 20.07,
-      "reader": "Apple Vision",
+      "nes": 91.42,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 20.07,
+      "nes_strict": 91.42,
       "answered_pages": 15,
       "refused_pages": 0,
       "pages_scored": 15,
@@ -223843,6 +224079,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 91.42,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 91.42,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 20.07,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -223858,7 +224106,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "verdict": "open_ready",
      "note": "Tier 2 reference (Bengali Wikisource ProofreadPage level-3 single-contributor proofread text; minor single-character typos noted on p. 150 spot-check).",
      "source_links": [
       {
@@ -224018,11 +224266,11 @@
      "y": 94.13,
      "best_cloud": null,
      "best_local": {
-      "nes": 44.1,
-      "reader": "Apple Vision",
+      "nes": 65.06,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 44.1,
+      "nes_strict": 65.06,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -224045,6 +224293,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 65.06,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 65.06,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 44.1,
         "reader": "Apple Vision",
@@ -224109,11 +224369,11 @@
      "y": 130.92,
      "best_cloud": null,
      "best_local": {
-      "nes": 64.47,
-      "reader": "Apple Vision",
+      "nes": 73.3,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 64.47,
+      "nes_strict": 73.3,
       "answered_pages": 14,
       "refused_pages": 0,
       "pages_scored": 14,
@@ -224136,6 +224396,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 73.3,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 73.3,
+        "answered_pages": 14,
+        "refused_pages": 0,
+        "pages_scored": 14,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 64.47,
         "reader": "Apple Vision",
@@ -224280,7 +224552,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "west_europe_americas",
      "region_label": "Western Europe & Americas",
      "era": "1000_1500",
@@ -224303,16 +224575,40 @@
      "x": 488.47,
      "y": 94.24,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 63.95,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 63.95,
+      "answered_pages": 12,
+      "refused_pages": 0,
+      "pages_scored": 12,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 63.95,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 63.95,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Tier 1.a Dutch medieval manuscript slot (nl-hw-medieval-bastarda). 12 complete folios (1r\u20136v, 233 lines) from BSB MDZ bsb00088340 (Public Domain Mark 1.0) paired with controlcorpus-v1 xml_M.xml (CC BY 4.0 / CC BY-SA 4.0).",
      "source_links": [
       {
@@ -224380,7 +224676,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "se_asia_other",
      "region_label": "Southeast Asia & Other",
      "era": "1750_1900",
@@ -224404,16 +224700,40 @@
      "x": 742.46,
      "y": 250.86,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 91.94,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 91.94,
+      "answered_pages": 15,
+      "refused_pages": 0,
+      "pages_scored": 15,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 91.94,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 91.94,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "open_ready",
      "note": "Public-domain 1896 print (KITLV 0173 2187); 15 validated min.wikisource.org pages (PDF pp. 14\u201328, book pp. 7\u201321), Van Ophuijsen orthography. publish_image=false.",
      "source_links": [
       {
@@ -224493,7 +224813,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_america",
      "region_label": "South America",
      "era": "1900_present",
@@ -224516,16 +224836,40 @@
      "x": 306.13,
      "y": 317.37,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 39.05,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 39.05,
+      "answered_pages": 15,
+      "refused_pages": 0,
+      "pages_scored": 15,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 39.05,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 39.05,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "Tier 2 reference (Spanish Wikisource ProofreadPage: 15 quality-3 proofread pages; single-reviewer q3 status remains Tier 2 external-human-unreviewed).",
      "source_links": [
       {
@@ -224717,7 +225061,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "se_asia_other",
      "region_label": "Southeast Asia & Other",
      "era": "1900_present",
@@ -224741,16 +225085,40 @@
      "x": 775.93,
      "y": 269.32,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 88.5,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 88.5,
+      "answered_pages": 15,
+      "refused_pages": 0,
+      "pages_scored": 15,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 88.5,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 88.5,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "open_ready",
      "note": "KB/Delpher MMKB31:037617000 (Leiden UB Br P 97-1823/1824); 15 validated mad.wikisource.org pages (Djilid I p. 114, Djilid II pp. 8\u201398), colonial orthography with retroflex & vowel diacritics. publish_image=false.",
      "source_links": [
       {
@@ -225842,9 +226210,9 @@
     "extension_pages": 11260,
     "total_pages": 12155,
     "local_ready": 153,
-    "open_ready": 20,
+    "open_ready": 23,
     "cloud_leads": 68,
-    "both_struggle": 176,
+    "both_struggle": 177,
     "awaiting_local": 0,
     "awaiting_cloud": 11
    }
@@ -225922,7 +226290,7 @@
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 410
+    "local_any_scored": 414
    },
    "tier1": {
     "summary": {
@@ -232847,12 +233215,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.2007,
-          "best_local_reader": "Apple Vision",
-          "verdict": "both_struggle"
+          "best_local_nes": 0.9142,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+          "verdict": "open_ready"
          }
         ],
         "lead": "British Library EAP / Internet Archive / Wikisource Bengali",
@@ -232941,7 +233309,7 @@
       "local_scored": 4,
       "best_gemini_nes": 0.984,
       "best_cloud_nes": 0.984,
-      "best_local_nes": 0.911
+      "best_local_nes": 0.9142
      },
      {
       "id": "sa-hi",
@@ -233576,11 +233944,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.6447,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.733,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
           "verdict": "both_struggle"
          }
         ],
@@ -233824,12 +234192,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 0,
+          "local_readers": 1,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": null,
-          "best_local_reader": null,
-          "verdict": "frozen_unscored"
+          "best_local_nes": 0.6395,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+          "verdict": "both_struggle"
          }
         ],
         "lead": "DBNL / KB / Zenodo Dutch HTR",
@@ -233932,11 +234300,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.441,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.6506,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
           "verdict": "both_struggle"
          }
         ],
@@ -233957,7 +234325,7 @@
       "codex_sol_scored": 0,
       "claude_scored": 0,
       "cloud_scored": 4,
-      "local_scored": 8,
+      "local_scored": 9,
       "best_gemini_nes": 0.9727,
       "best_cloud_nes": 0.9727,
       "best_local_nes": 0.9934
@@ -238918,7 +239286,7 @@
       "cloud_scored": 1,
       "local_scored": 4,
       "best_cloud_nes": 0.984,
-      "best_local_nes": 0.911,
+      "best_local_nes": 0.9142,
       "attempts": null,
       "max_attempts": 3,
       "is_held": false,
@@ -240230,7 +240598,7 @@
       "codex_sol_scored": 0,
       "claude_scored": 0,
       "cloud_scored": 4,
-      "local_scored": 8,
+      "local_scored": 9,
       "best_cloud_nes": 0.9727,
       "best_local_nes": 0.9934,
       "attempts": null,
@@ -243652,12 +244020,12 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 0,
+      "local_readers": 1,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": null,
-      "best_local_reader": null,
-      "verdict": "frozen_unscored"
+      "best_local_nes": 0.3905,
+      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "verdict": "both_struggle"
      },
      {
       "stratum": "N282",
