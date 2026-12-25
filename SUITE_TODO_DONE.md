@@ -26383,3 +26383,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 - 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead oceania-paradisec-ac2-unua-capell (supplied texts are respelled linguistic re-editions, not page transcriptions; only 10 page images); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-unua -->
 
 - 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead oceania-paradisec-nt3-storian-nafsan (the only text is a revised typed three-column edition, not page-aligned with the notebook); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-nafsan -->
+
+- 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead persian-mss-hungary-38142 (catalogue; excerpts only, no page transcriptions); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-persian-hungary -->
