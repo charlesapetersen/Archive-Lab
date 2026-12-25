@@ -291,6 +291,7 @@
     "n268_manipuri_sarvam.py": "3e07d860b2a81d7b660a6d47e13afb968744ccbb724a22c4ed947e2c3c412477",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
     "n270_kashmiri_sarvam.py": "545f206c3f244cfa512c3aac16e12d812e796097a4797b98512f3738bb08947a",
+    "n271_dogri_sarvam.py": "54ed66309d2b1f285892c25b86f73d142452e5ef4262a1670b1f9c20ab39b813",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
@@ -3297,6 +3298,15 @@
       "review": "Visual check of 10 sample blocks (kas_153, kas_37, kas_14, kas_138, kas_122, kas_235, kas_53, kas_165, kas_45, kas_28, kas_160, kas_157) caught and excluded synthetic born-digital 2021 exam-notice renders; final 30 blocks all have 0% pure-white synthetic background and are genuine scanned Kashmiri Perso-Arabic Nastaliq book/poetry/prose pages; draw pinned by SHA-256.",
       "sha256": "cc134e1de8c6a6c2b296b6e7cb5b39393cae77937237ce3fae09d7756dd3e60c",
       "source_kind": "Double-reviewed human expert ground truth on genuine photographed/scanned Kashmiri (Perso-Arabic Nastaliq) book pages, poetry, literary criticism, cultural essays, and calligraphic/handwritten prose text-block crops from sarvamai/indic-ocr-bench official test split.",
+      "url_field": "item_url"
+    },
+    "N271": {
+      "gt_origin": "external-human-verified",
+      "host": "huggingface.co",
+      "publisher": "Sarvam AI (sarvamai/indic-ocr-bench, Apache 2.0)",
+      "review": "Visual contact-sheet check of all 30 selected blocks plus rejected candidates (doi_1, doi_4, doi_10, doi_11, doi_64 synthetic UI/caption renders; doi_300, doi_301, doi_302 Gita commentary excluded). Final 30 blocks all have 0% pure-white synthetic background and are genuine scanned Dogri Devanagari printed book prose, drama, essays, and verse couplets; draw pinned by SHA-256.",
+      "sha256": "7d72c8d52e3bcd024f0ec734aba19826f32a3ef78e9f45304c084e1a84b1c424",
+      "source_kind": "Double-reviewed human expert ground truth on genuine photographed/scanned Dogri (Devanagari) book pages, prose fiction, dramatic dialogue, essays, and verse couplet text-block crops from sarvamai/indic-ocr-bench official test split.",
       "url_field": "item_url"
     },
     "N29": {
