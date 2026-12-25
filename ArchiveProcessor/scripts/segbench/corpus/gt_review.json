@@ -277,6 +277,7 @@
     "n257_genizah_pirqa.py": "53d579e5fe2be1340a7b773f9561e483c0c856b96c1f02b530aff99b49c4370d",
     "n25_javanese_print.py": "7008e4b181de9bc1a29349b820716cdef161d6ba3db9b3fb4ec939b0cf116993",
     "n260_santali_wikisource.py": "44e18bab9de9eae45bc2d3dbc122fcd9519a31eefa993430990041a5305c9452",
+    "n262_mizo_wikisource.py": "cedff35e99ae8e933752b6977f34fd8c90b03122c0a02aebb2faffc1380741e0",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
@@ -3150,6 +3151,15 @@
       "publisher_work": "https://wikisource.org/wiki/Index:ᱜᱟᱱᱟᱝ_ᱟᱨ_ᱪᱤᱴᱷᱤ_ᱥᱟᱠᱟᱢ.pdf",
       "review_evidence": "Tier 1: every selected page is Wikisource ProofreadPage level 4 (Validated, two contributors), pinned by revision ID. Extracted deterministically by n260_santali_wikisource.py from saved MediaWiki API responses; page images were viewed only to check legibility and alignment. No text authored, checked or corrected by an LLM or against the scans.",
       "sha256": "b0e66c7abad7fd5fd66da23e95b2bf4b6850da238e90b3d8908b560546724f4a",
+      "url_field": "reference_url"
+    },
+    "N262": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "wikisource.org",
+      "publisher": "Wikisource (multilingual) Proofread pages; page scans from the same Index.",
+      "publisher_work": "https://wikisource.org/wiki/Index:Mizo_Chanchin_-_Liangkhaia.pdf",
+      "review_evidence": "Tier 2: every selected page is Wikisource ProofreadPage level 3 (Proofread by one contributor, not Validated), pinned by revision ID. Extracted deterministically by n262_mizo_wikisource.py from a saved MediaWiki API response; page images were viewed only to check legibility, alignment and page layout (which decided the exclusions). No text authored, checked or corrected by an LLM or against the scans.",
+      "sha256": "9ded761f94cf5a0445d24a80e0f8fd28eed0834065ed02aa70c190566d7d90d2",
       "url_field": "reference_url"
     },
     "N27": {

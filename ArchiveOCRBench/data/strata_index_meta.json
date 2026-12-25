@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 392,
+    "strata_total": 393,
     "tier1_strata": 299,
-    "clusters_total": 1386,
-    "pages_total": 10495,
+    "clusters_total": 1387,
+    "pages_total": 10508,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -57,6 +57,7 @@
       "Marquesan|Latn",
       "Menominee and English|Latn",
       "Mixtec and Spanish|Latn",
+      "Mizo|Latn",
       "Moriori|Latn",
       "Nahuatl and Spanish|Latn",
       "Nahuatl|Latn",
@@ -103,19 +104,19 @@
       "4_historical_handwriting_cursive": 176,
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 131,
-      "excluded_atlas_only": 300,
+      "excluded_atlas_only": 301,
       "unmapped_pending_audit": 187
     },
     "by_eligibility_clusters": {
       "eligible": 887,
-      "excluded": 300,
+      "excluded": 301,
       "pending": 199
     },
     "by_convention_flags_status": {
-      "pending_audit": 1386
+      "pending_audit": 1387
     },
     "by_difficulty_rating": {
-      "pending": 1386
+      "pending": 1387
     }
   },
   "strata": {
@@ -3707,6 +3708,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N260:wikisource-sat-ganang-ar-chithi"
+      ]
+    },
+    "N262": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N262:wikisource-lus-mizo-chanchin"
       ]
     },
     "N27": {
@@ -36349,6 +36359,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Santali|Olck"
+      ]
+    },
+    "N262:wikisource-lus-mizo-chanchin": {
+      "source_cluster_id": "N262:wikisource-lus-mizo-chanchin",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N262",
+      "gt_tier": "Tier 2",
+      "page_count": 13,
+      "script_family": "Latn",
+      "lang_script_family": "mizo_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Mizo|Latn"
       ]
     },
     "N27:0": {
