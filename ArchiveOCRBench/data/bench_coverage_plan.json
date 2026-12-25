@@ -4366,6 +4366,11 @@
                 "date": "2026-12-24",
                 "reason": "Zapisy terroru (scans reading-room only), pl.wikisource manuscript indexes (only canonical Baczynski poetry), Zenodo/Europeana: no mid-20c Polish cursive with open aligned scans and human transcription",
                 "reopen": "A downloadable set with >=10 aligned scan/transcription pages of non-canonical 1939-1960 Polish letters, diaries or notebooks"
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Checked new angles: source_harvest --gap (0 unseen); HF IHPAN/LightOnOCR-2-1B-htr-polish-1 (LoRA only, 860 20c Polish MS pages kept private) and HF datasets (0 handwritten); GitHub (only freezer3/otwarte-metryki old parish registers); FloChiff/ehri-dataset data/polish (15 TIFF+ALTO XML confirmed typewritten, not cursive); Zenodo 21209241 Sloboda 1942 testimony (95 KB transcription PDF only, no scans) and 14517103 Osiecka (analysis PDF only); pl.wikisource Indeks: (ns=102) sweep (new find Memoriał 1980 rękopis.pdf has 11p but is untranscribed Postęp=do przepisania; 1944-1945 indexes are printed laws/books); Transkribus Polski Bizon/Wieszcz (models only); Kaggle PHCD (modern isolated chars).",
+                "reopen": "Open downloadable >=10p page-aligned 1935-1975 Polish everyday cursive letters, diaries or notebooks with human transcriptions (e.g. if IHPAN releases its 860-page MS corpus, Memoriał 1980 is transcribed, or a Polona/Szukaj w Archiwach/ŻIH/RepOD/Zenodo GT set appears)."
               }
             ]
           }
