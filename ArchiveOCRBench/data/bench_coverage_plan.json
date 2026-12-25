@@ -7459,6 +7459,11 @@
                 "date": "2026-12-24",
                 "reason": "source_harvest had no unseen candidates; searched web, Zenodo, Hugging Face, GitHub (DeLORo/ROCC), Transkribus (Burlacu & Rabus 2021), Arhivele Naționale (descopera.arhivelenationale.ro), biblacad.ro, digibuc.ro, biblioteca-digitala.ro, and ro.wikisource.org. No open downloadable 10+ page archival/chancery manuscript corpus with page-aligned original Cyrillic Unicode transcriptions found (DeLORo/ROCC lacks public corpus download and focuses on Latin transliteration; scholarly editions transliterate to Latin; ro.wikisource only has short texts like 1-leaf Scrisoarea lui Neacșu).",
                 "reopen": "Open downloadable page-aligned Romanian Cyrillic manuscript corpus in original Cyrillic Unicode (e.g., ROCC/Transkribus release with Cyrillic GT, or a scholarly Cyrillic-edition facsimile volume with >=10 plates)."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Try 2/3: searched Zenodo API (exact phrase & type=dataset: Romanian Cyrillic=0, Old Romanian=1 unrelated, romanian+cyrillic=6 unrelated/antimis, cyrillic+transkribus=0, chancery+romanian=0, chirilic=0), Hugging Face Datasets API (0 relevant), web (DeLORo/ROCC GitHub schemas only; Burlacu & Rabus 2021/polyscriptor no public GT export; mariuspenteliuc/rts-ocr is 1833-1864 hybrid Cyrillic-Latin transitional script; HeDy/FolkAI is Soviet Moldavian printed folklore; Transcribathon IJDC 2026 has no standalone release), Archive.org (downloaded & inspected Bianu & Cartojan 1940 ed. 3 Album de paleografie romaneasca, 58 pp./42 plates: crisp PD manuscript & chancery facsimiles including 1702 Brancoveanu hrisov and 1821 Divan order, but plate-only with 0 Cyrillic transcriptions; Tocilescu 1346-1603 is Slavonic not Romanian; Virtosu 1968 is in copyright), Wikimedia Commons (Venelin 1840 is Slavonic), and BCU Iasi/Cluj DSpace (catalog records only).",
+                "reopen": "Open downloadable page-aligned Romanian Cyrillic archival/chancery manuscript corpus in original Cyrillic Unicode (>=10 pages), OR published public-domain/open Cyrillic transcriptions matching Bianu & Cartojan (1940) plates XXIII-XXXVII."
               }
             ],
             "live_tries": [
