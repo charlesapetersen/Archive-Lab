@@ -4633,6 +4633,16 @@
       "sha256": "ac30808286c2841c16f410c77a010b76922bf682ac7ce3c652f1a83dee1be989",
       "url_field": "reference_url"
     },
+    "N357": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "huggingface.co",
+      "note": "Tier 2 (external-human-unreviewed): 12 real 20th-century archival ephemera / mixed print+handwriting / typescript pages (1918–1988, 25,066 chars, 237 lines) from University of Iowa Libraries DIY History (redistributed in original page size via Teklia/ATR-benchmark test split, rows 101–112). Zero AI/LLM transcription. publish_image=false.",
+      "publisher": "University of Iowa Libraries (DIY History) via Teklia/ATR-benchmark",
+      "review_evidence": "Inspected n357_diy_social_justice.py (SHA-256 5467f0e9b0eabb1612b3e2870dba4fd9b1aafbb95dc4f46f49088e497e72a570): deterministic JPEG/NFC-text stager reading 12 DIY Social Justice pages downloaded from Teklia/ATR-benchmark test split (not Churro-* subsets). Visually inspected all 12 scans (diy_06..diy_17): 6 mixed print+handwriting (letterhead, newspaper clipping w/ annotation, declassified FBI memo w/ FOIA notes, underground paper w/ signatures, CDF letterhead letter, pre-printed State of Iowa MEMORANDUM form), 2 typescript/clipping, 4 handwritten ephemera (incl. bilingual EN/ES essay and LULAC meeting notes). Bracketed archival notations retained verbatim.",
+      "script_sha256": "5467f0e9b0eabb1612b3e2870dba4fd9b1aafbb95dc4f46f49088e497e72a570",
+      "sha256": "cc451fcc451236eaf6ffec59b679a0e6f899b135109c4640c927a2747ccfdaea",
+      "url_field": "reference_url"
+    },
     "N37": {
       "gt_origin": "external-human-unreviewed",
       "host": "ban.wikisource.org",
