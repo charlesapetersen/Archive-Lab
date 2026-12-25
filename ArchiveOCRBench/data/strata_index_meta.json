@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 396,
+    "strata_total": 397,
     "tier1_strata": 300,
-    "clusters_total": 1390,
-    "pages_total": 10563,
+    "clusters_total": 1391,
+    "pages_total": 10593,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -74,6 +74,7 @@
       "Old Turkic|Orkh",
       "Ottoman Turkish|Arab",
       "Ottoman Turkish|Arabic",
+      "Pali|Sinh",
       "Primitive Irish|Ogam",
       "Rennellese (Mo-ngiki, Mo-ngava) / English|Latn",
       "Romanian|Cyrl",
@@ -107,19 +108,19 @@
       "4_historical_handwriting_cursive": 176,
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 131,
-      "excluded_atlas_only": 303,
+      "excluded_atlas_only": 304,
       "unmapped_pending_audit": 188
     },
     "by_eligibility_clusters": {
       "eligible": 887,
-      "excluded": 303,
+      "excluded": 304,
       "pending": 200
     },
     "by_convention_flags_status": {
-      "pending_audit": 1390
+      "pending_audit": 1391
     },
     "by_difficulty_rating": {
-      "pending": 1390
+      "pending": 1391
     }
   },
   "strata": {
@@ -4679,6 +4680,15 @@
         "N99:staatliche-museen-zu-berlin-berlp-ecc289",
         "N99:staatliche-museen-zu-berlin-berlp-eda1b9",
         "N99:staatliche-museen-zu-berlin-berlp-fa97c5"
+      ]
+    },
+    "N266": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N266:pathnirvana-bjt-pali-test"
       ]
     }
   },
@@ -48075,6 +48085,38 @@
         "grc_Grek"
       ],
       "fineweb2_below_100m": true
+    },
+    "N266:pathnirvana-bjt-pali-test": {
+      "source_cluster_id": "N266:pathnirvana-bjt-pali-test",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": false,
+        "include_folios": false,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": false,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N266",
+      "gt_tier": "Tier 2",
+      "page_count": 30,
+      "script_family": "Sinh",
+      "lang_script_family": "pali_Sinh",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Pali|Sinh"
+      ]
     }
   }
 }

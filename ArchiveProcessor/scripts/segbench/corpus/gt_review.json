@@ -280,6 +280,8 @@
     "n262_mizo_wikisource.py": "cedff35e99ae8e933752b6977f34fd8c90b03122c0a02aebb2faffc1380741e0",
     "n263_emakhuwa_macua.py": "7672dfc725e253c03cf2a756f597588f1a01cb1132c64db81230aec030540fef",
     "n264_sindhi_hellosindh.py": "f4ff33dc5c84c2cd2612a1df4d17a5ff9ee98fea5d5c9d4466d24b87a8acd3e5",
+    "n265_bugis_lontara_nusaaksara.py": "1f6069d3c1a5ccacd0faddca12450cbecae901fdd4929101cc67de2256259080",
+    "n266_pali_pathnirvana.py": "1f2ab5103ae26aa54da169e63f755f3ac8b51371c77224a04e6f60a37079fdef",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
@@ -403,8 +405,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n265_bugis_lontara_nusaaksara.py": "1f6069d3c1a5ccacd0faddca12450cbecae901fdd4929101cc67de2256259080"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -3183,6 +3184,24 @@
       "sha256": "24834516c02e6405a05ecc00bc80c253bbaa636c62d32be3d456d0320641e86f",
       "url_field": "reference_url"
     },
+    "N265": {
+      "gt_origin": "external-human-verified",
+      "host": "huggingface.co",
+      "publisher": "Adilazuarda et al., NusaAksara (ACL 2025 long papers), a peer-reviewed dataset paper.",
+      "publisher_work": "https://aclanthology.org/2025.acl-long.1377/",
+      "review_evidence": "Peer-reviewed dataset paper: annotators typed the line transcriptions and a second human validation phase followed. Extracted deterministically by n265_bugis_lontara_nusaaksara.py from the pinned dataset parquets; page images were viewed only to check pairing, line coverage and order (which excluded one page). No text authored, checked or corrected by an LLM or against the scans.",
+      "sha256": "bf4f028c76fc1045f4c46e8198dce68921b4d40d546fb249094840f89725d1c7",
+      "url_field": "reference_url"
+    },
+    "N266": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "huggingface.co",
+      "publisher": "Path Nirvana Foundation (pathnirvana/sinhala-pali-ocr); Buddha Jayanti Tripitaka (Sri Lanka government edition) / tipitaka.lk.",
+      "publisher_work": "https://huggingface.co/datasets/pathnirvana/sinhala-pali-ocr",
+      "review_evidence": "Tier 2: 30 full-page Pali scans in Sinhala script (10 evenly spaced pages each from held-out BJT test volumes 12, 29 and 47; crop=None, prompt=None, no **bold** markdown markup, >=700 chars). Human-entered Unicode Pali text from tipitaka.lk aligned to printed lines; dataset card notes ~1-2% character differences vs physical print. Extracted deterministically by n266_pali_pathnirvana.py from pinned test-00000-of-00001.parquet SHA-256; three sample pages (bjt/12/218, bjt/29/180, bjt/47/192) were visually inspected for legibility, script alignment and layout. No text authored, checked or corrected by an LLM.",
+      "sha256": "b5a369f29050595068c8df8526558fe11063636581878e3d35c687bcc91a9e22",
+      "url_field": "reference_url"
+    },
     "N27": {
       "gt_origin": "external-human-verified",
       "host": "ticha.haverford.edu",
@@ -3771,15 +3790,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N265": {
-      "gt_origin": "external-human-verified",
-      "host": "huggingface.co",
-      "publisher": "Adilazuarda et al., NusaAksara (ACL 2025 long papers), a peer-reviewed dataset paper.",
-      "publisher_work": "https://aclanthology.org/2025.acl-long.1377/",
-      "review_evidence": "Peer-reviewed dataset paper: annotators typed the line transcriptions and a second human validation phase followed. Extracted deterministically by n265_bugis_lontara_nusaaksara.py from the pinned dataset parquets; page images were viewed only to check pairing, line coverage and order (which excluded one page). No text authored, checked or corrected by an LLM or against the scans.",
-      "sha256": "bf4f028c76fc1045f4c46e8198dce68921b4d40d546fb249094840f89725d1c7",
       "url_field": "reference_url"
     }
   }
