@@ -76,18 +76,35 @@ public enum BibliographyCitationLinks {
 
     private static func bibliographyOpener(in pages: [PrintedNoteLinks.Page]) -> (Int, Int)? {
         let half = max(1, pages.count / 2)
-        var hits: [(Int, Int)] = []
+        var hits: [(page: Int, line: Int, acrossPage: Bool)] = []
         for i in half..<pages.count {
             let lines = pages[i].lines
             for j in lines.indices {
                 let line = lines[j]
                 guard (0.04...0.85).contains(line.box.minY),
-                      bibHeadings.contains(foldKey(line.text)),
-                      isIsolated(j, in: lines) else { continue }
-                hits.append((i, j))
+                      bibHeadings.contains(foldKey(line.text)) else { continue }
+                let acrossPage = isIsolated(j, in: lines)
+                guard acrossPage || isIsolatedInColumn(line, of: pages[i]) else { continue }
+                hits.append((i, j, acrossPage))
             }
         }
-        return hits.count == 1 ? hits.first : nil
+        guard let first = hits.first else { return nil }
+        // The section's own running header, repeated at the top of its later pages, is not a second bibliography.
+        let repeatsFirst = hits.dropFirst().allSatisfy {
+            $0.page > first.page && pages[$0.page].lines[$0.line].box.minY < 0.12 && !$0.acrossPage
+        }
+        if repeatsFirst { return (first.page, first.line) }
+        // Two sections are ambiguous, but a word standing alone in one column (a table's head) is weaker evidence.
+        let clear = hits.filter(\.acrossPage)
+        return clear.count == 1 ? clear.first.map { ($0.page, $0.line) } : nil
+    }
+
+    /// A heading inside one column of a 2-column page has lines of the other column level with it.
+    private static func isIsolatedInColumn(_ line: PrintedNoteLinks.Line, of page: PrintedNoteLinks.Page) -> Bool {
+        let cols = PrintedNoteLinks.splitColumns(in: page)
+        return cols.count == 2 && cols.contains { col in
+            col.lines.firstIndex(of: line).map { isIsolated($0, in: col.lines) } ?? false
+        }
     }
 
     private static func isIsolated(_ i: Int, in lines: [PrintedNoteLinks.Line]) -> Bool {
@@ -106,12 +123,11 @@ public enum BibliographyCitationLinks {
 
         for i in start..<pages.count {
             let page = pages[i]
-            let cols = PrintedNoteLinks.splitColumns(in: page)
+            let cols = i == start ? PrintedNoteLinks.regions(in: page, belowHeading: openerLine)
+                : PrintedNoteLinks.splitColumns(in: page)
             let regions = cols.isEmpty ? [page] : cols
-            for (cIdx, col) in regions.enumerated() {
-                let drop = (i == start && cIdx == 0) ? openerLine + 1 : 0
-                let bodyLines = Array(col.lines.dropFirst(min(drop, col.lines.count)))
-                    .filter { (0.06...0.96).contains($0.box.midY) }
+            for col in regions {
+                let bodyLines = col.lines.filter { (0.06...0.96).contains($0.box.midY) }
                 guard !bodyLines.isEmpty else { continue }
 
                 let xs = bodyLines.map(\.box.minX).sorted()

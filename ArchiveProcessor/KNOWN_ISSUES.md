@@ -2,6 +2,13 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-25) — Two-column articles and books could lose their note and reference links
+
+- A portrait two-column document of four or more pages was read as scans of facing pages, so its endnotes
+  could get no links. (accepted: S-438, fixed by W49.proc-s438-verify)
+- A References heading on a two-column page could drop entries from the left column, or the whole list when
+  the heading stood inside one column. (accepted: S-439, fixed by W49.proc-s438-verify)
+
 ## FIXED (2026-12-25) — Scanned PDFs labelled printed pages as handwritten
 
 - When a reading cannot be matched to a printed scan, its companion text pages and the completion

@@ -392,6 +392,28 @@ public enum PrintedNoteLinks {
         return !hasRowSibling && isolatedOpener(index, in: lines)
     }
 
+    /// The regions of `page` below the section heading at `index`, in reading order (S-439). A heading across the
+    /// gutter starts both columns below it; one inside a column leaves everything before it to the previous section.
+    static func regions(in page: Page, belowHeading index: Int) -> [Page] {
+        let heading = page.lines[index]
+        func below(_ region: Page) -> Page {
+            let keep: (CGRect) -> Bool = { $0.midY > heading.box.maxY }
+            return Page(index: region.index, lines: region.lines.filter { $0 != heading && keep($0.box) },
+                        markers: region.markers.filter { keep($0.box) },
+                        raisedLabels: region.raisedLabels.filter { keep($0.box) }, toPDF: region.toPDF, rules: region.rules)
+        }
+        let cols = splitColumns(in: page)
+        guard cols.count == 2, let splitX = gutterSplitX(in: page) else { return [below(page)] }
+        let crossesGutter = heading.box.minX < splitX - 0.01 && heading.box.maxX > splitX + 0.01
+        if crossesGutter, !page.lines.contains(where: { other in
+            other != heading && other.box.width >= 0.08
+                && abs(other.box.midY - heading.box.midY) < max(other.box.height, heading.box.height) * 0.9
+        }) {
+            return cols.map(below)
+        }
+        return heading.box.midX < splitX ? [below(cols[0]), cols[1]] : [below(cols[1])]
+    }
+
     /// Partitions a 2-column Notes page around spanning headings (e.g. centered "NOTES" or "Chapter 2")
     /// so each horizontal band reads left column then right column without dropping or misassigning headings.
     private static func splitNotesColumns(
@@ -623,8 +645,8 @@ public enum PrintedNoteLinks {
     /// W49.proc-endnote-neon-fixes (P0.2): uniform logical-page splitter for 1-up and 2-up books,
     /// sorting markers per logical page in stable reading order.
     private static func splitLogicalPages(in pages: [Page]) -> (isTwoUp: Bool, logical: [LogicalPage]) {
-        let twoUpCount = pages.filter { splitColumns(in: $0).count == 2 }.count
-        let isTwoUp = pages.count >= 4 && twoUpCount * 2 >= max(4, pages.count)
+        let columns = pages.map { splitColumns(in: $0) }
+        let isTwoUp = isFacingPageBook(pages, columns: columns)
         // Production counts scans in reading order because the PDF may contain OCR companions.
         // Sparse replay can supply the original positions of scans in the sampled book.
         let logical: [LogicalPage] = pages.enumerated().flatMap { position, page -> [LogicalPage] in
@@ -633,7 +655,7 @@ public enum PrintedNoteLinks {
                 return [LogicalPage(slot: scanSlot, page: withSortedMarkers(page))]
             }
             let leftSlot = scanSlot * 2
-            let cols = splitColumns(in: page)
+            let cols = columns[position]
             if cols.count == 2 {
                 return [
                     LogicalPage(slot: leftSlot, page: withSortedMarkers(cols[0])),
@@ -662,6 +684,41 @@ public enum PrintedNoteLinks {
             ]
         }
         return (isTwoUp, logical)
+    }
+
+    /// Whether most scans show two facing pages rather than one page set in two columns (S-438). Both split at a
+    /// central gutter, so the evidence is the folios (each facing page prints its own) and then the scan's shape.
+    /// A scan of unknown shape counts as one page: its columns still read in order, while a page wrongly halved
+    /// loses its centered headings and shifts every folio.
+    private static func isFacingPageBook(_ pages: [Page], columns: [[Page]]) -> Bool {
+        let split = pages.indices.filter { columns[$0].count == 2 }
+        guard pages.count >= 4, split.count * 2 >= max(4, pages.count) else { return false }
+        var pairs = 0
+        // `slot` is where the lone folio sits if every scan is two pages.
+        var single: [(scan: Int, slot: Int, folio: Int)] = []
+        for i in split {
+            let folios = columns[i].map { pageFolio(in: $0) }
+            if let left = folios[0], let right = folios[1] {
+                if right == left + 1 { pairs += 1 }
+            } else if let folio = folios[0] ?? folios[1] {
+                let scan = pages[i].scanSlot ?? i
+                single.append((scan, scan * 2 + (folios[0] == nil ? 1 : 0), folio))
+            }
+        }
+        if pairs >= 2, pairs * 2 >= single.count { return true }
+        // The transform's axes are the scan's displayed width and height, whatever the PDF rotation.
+        let wide = split.filter { i in
+            let t = pages[i].toPDF
+            return hypot(t.a, t.b) > hypot(t.c, t.d) * 1.1
+        }
+        guard wide.count * 2 > split.count else { return false }
+        // A wide sheet can still be one page: its lone folio then rises by one a scan, not by two.
+        let steps = zip(single, single.dropFirst())
+        // A right-hand folio followed by a left-hand one rises by one either way, so it says nothing.
+        let telling = steps.filter { $1.slot - $0.slot != $1.scan - $0.scan }
+        let facing = telling.filter { $1.folio - $0.folio == $1.slot - $0.slot }.count
+        let onePage = telling.filter { $1.folio - $0.folio == $1.scan - $0.scan }.count
+        return !(onePage >= 2 && onePage > facing)
     }
 
     private static func withSortedMarkers(_ page: Page) -> Page {
@@ -2044,10 +2101,12 @@ public enum PrintedNoteLinks {
             guard !covering.isEmpty else { continue }
             result.labelsByBodyPage[lp.page.index, default: []].formUnion(covering.map { backAnchors[$0].site.label })
             for ordinal in covering { candidatePages[ordinal].insert(lp.page.index) }
-            let cutoff = footnoteStart(in: lp.page).map { lp.page.lines[$0].box.minY } ?? 1
-            let medH = medianHeight(lp.page.lines)
-            let bodyMarkers = lp.page.markers.filter {
-                $0.label.number != nil && $0.box.maxY < cutoff && isPlausibleBodyMarker($0, medianLineHeight: medH)
+            let bodyMarkers = (isTwoUp ? [lp.page] : splitColumnsSafe(in: lp.page)).flatMap { col -> [Site] in
+                let cutoff = footnoteStart(in: col).map { col.lines[$0].box.minY } ?? 1
+                let medH = medianHeight(col.lines)
+                return col.markers.filter {
+                    $0.label.number != nil && $0.box.maxY < cutoff && isPlausibleBodyMarker($0, medianLineHeight: medH)
+                }
             }
             guard !bodyMarkers.isEmpty else { continue }
             let markersByLabel = Dictionary(grouping: bodyMarkers, by: \.label)

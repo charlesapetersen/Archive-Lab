@@ -5209,9 +5209,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:64-96, 349-369, 397-444, 625-665, 1253` (`Page.isSingleColumn`, `splitColumns(in:)`, `splitNotesColumns(in:isTwoUp:isSpanning:)`, `splitLogicalPages(in:)`, `findBackmatterOpener(in:isTwoUp:)`). Exposed by `de30038f8`/`dff89ec4c`.
 - **Would confirm it:** a `PrintedNoteLinksTests` unit test with a 4-page 2-column article (3 two-column body pages + 1 two-column Notes page with centered `"NOTES"`, notes 1–4 in left column and 5–8 in right column) or an 8-page 2-column book with 1 folio/page and `"Notes to pp. …"` headings; `PrintedNoteLinks.find(in:)` returns `[]`.
 - **Would clear it:** distinguish 2-up facing-page spreads from 1-up 2-column single pages in `splitLogicalPages(in:)` (e.g., via independent per-half folios/running headers or landscape page aspect ratio from `toPDF`) rather than equating `splitColumns.count == 2` with `isTwoUp`.
-- **Status:** Open (queued as `W49.proc-s438-verify`, `(agent: !gemini)`).
+- **Status:** Fixed in `W49.proc-s438-verify` (2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S1; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s438-verify · claude-opus-5-6 — reproduced on unpatched `55900e541`: a four-page two-column article with centered NOTES and an eight-page two-column book with one folio a page both gave no links. Fix: `isFacingPageBook` needs paired folios or wide scans before a split page counts as two pages. Wide scans with one readable folio still read as facing pages.
 
 
 ### S-439 · `BibliographyCitationLinks.parseEntries` indexes split `cols[0].lines` using an unsplit `page.lines` index (`openerLine`), dropping entries on 2-column pages
@@ -5221,9 +5222,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/BibliographyCitationLinks.swift:77-91, 107-115` (`bibliographyOpener(in:)`, `parseEntries(in:start:openerLine:)`). Exposed by `de30038f8`/`dff89ec4c`.
 - **Would confirm it:** a unit test calling `BibliographyCitationLinks.find(in:)` on a narrow-gutter (`0.02`) 2-column paper whose References page has a running header and centered `"References"` (`openerLine = 1, midX = 0.50`) above 2-column references, observing citations to the first left-column entry return 0 links.
 - **Would clear it:** locate the bibliography opener in split-column coordinates (`openerY` / `openerColumn`, matching `PrintedNoteLinks`) instead of indexing `cols[0].lines` with an unsplit `page.lines` index.
-- **Status:** Open (queued as `W49.proc-s438-verify`, `(agent: !gemini)`).
+- **Status:** Fixed in `W49.proc-s438-verify` (2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s438-verify · claude-opus-5-6 — reproduced on unpatched `55900e541`: a centered References heading under a running header kept 2 of 6 links; a heading inside the left or right column gave none. Fix: `parseEntries` reads the regions below the heading (`PrintedNoteLinks.regions`), and the heading may stand alone in its column.
 
 
 ### S-440 · `inlineRangeEndnotes` treats flush-left wrapped note citations ending in `(p. N)` / `(pp. lo-hi)` as section headings, dropping chapters and emitting wrong cross-chapter links
