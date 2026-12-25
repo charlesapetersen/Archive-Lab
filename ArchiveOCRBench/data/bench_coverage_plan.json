@@ -10451,6 +10451,11 @@
           "date": "2026-12-24",
           "reason": "Resolved Try 1 NusaAksara reopen trigger via hf CLI: checked remaining Jawi (Tier 1 Malay; mixed Hidayah al-Salikin lithograph, modern typeset Bunga Rampai, and school exam) and Jawa (modern Panjebar Semangat magazine with untranscribed Latin transliteration on most pages). Swept SE Asian Wikisources (bjn/shn/gor/bug/war 404); inspected min.wikisource Index_Validated and remaining unexamined works (Anggun/Magek/Siti Kalasun 2021 born-digital Indonesian; Siti Sjamsiah pp. 15/25 failed GT check with rubber-stamped OCR; Si Umbuik Mudo and Balkis level-4 show OCR errors; Adat mendirikan Panghoeloe Oendika 1890 dual-script Jawi+Latin MS shows pervasive amateur Jawi misreadings). Checked MonDevHub/MonCorpusCollection (text-only; specialist janakhpon/monocr noted) and otpayt02/s-gaw-karen-ocr (synthetic, PDFs excluded).",
           "reopen": "Reopen when a non-Tier-1/2 SE Asian dataset with verified original-script page-level human transcriptions and >=10 historical scans is published (or check remaining min.wikisource works such as PDIKM 707/724 1926-1935 periodicals once proofread)."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Zero unseen source_harvest.py candidates. Confirmed ban/su/bcl/tl/min.wikisource.org lack Index/Page namespaces; wikisource.org hit 2 consecutive HTTP 429s after surfacing 5 unchecked Waray/Ilokano/Maguindanao Index leads. Pivoted to non-Wikimedia: Zenodo (13 queries; ruled out 16788952 NABaybay and 10325310 Menak 3D stub), HF (23 queries; ruled out synthetic ridloabelian/pegonkitab-bench and 5-row kucingcoder/smart-pegon-image-bench; noted Nuqta-Arabic-OCR-0.8B specialist), GitHub (8 queries; ruled out kmbandillo/baybayin-ocr-dataset), CHURRO upstream (only Tier 1/2), data.univ-lr.fr (401), api.nakala.fr (503).",
+          "reopen": "When Wikimedia 429 clears, audit ProofreadPage level 3/4 status and Check 5 GT quality on the 5 discovered non-scriptural Index leads: Waray (Mga Siday ni Jose Rizal 1961, An-Kaduntan-Han-Bungto-ni-Jose-Rizal-1962, Diccionario espanol-bisaya), Ilokano (Ti Pilibusterismo 1963), and Maguindanao (Cartilla moro-castellana)."
         }
       ],
       "Oceania": [
