@@ -48291,6 +48291,14 @@
     "pages": 40
    },
    {
+    "stratum": "N310",
+    "language": "Central Alaskan Yup'ik",
+    "script": "Latn",
+    "era": "1896",
+    "kind": "19th-century printed English\u2013Central Alaskan Yup'ik (Bristol Bay / Alaska Peninsula; historically titled Aleutian Indian) vocabulary",
+    "pages": 12
+   },
+   {
     "stratum": "N32",
     "language": "Telugu",
     "script": "Telu",
@@ -232959,14 +232967,114 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N310",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1896 Lowman & Hanford letterpress (single-column English\u2013Central Alaskan Yup'ik vocabulary with typographic dash-leaders and curly-brace glosses)",
+     "script": "Latin",
+     "languages": "Central Alaskan Yup'ik (Bristol Bay / Alaska Peninsula), English",
+     "kind": "19th-century printed book (single-column English\u2013Central Alaskan Yup'ik bilingual vocabulary)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 12,
+     "countries": [
+      "US"
+     ],
+     "place": "Ugashik / Egegik / Sulima River, Alaska Peninsula (printed Seattle, 1896)",
+     "place_precision": "regional_anchor",
+     "place_basis": "Charles A. Lee, Aleutian Indian and English Dictionary (Seattle: Lowman & Hanford, 1896; Internet Archive aleutianindianen00leec).",
+     "lon": -157.42,
+     "lat": 57.5,
+     "x": 136.79,
+     "y": 75.26,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 3 North America Indigenous breadth (Central Alaskan Yup'ik, esu, Bristol Bay / Alaska Peninsula dialects; historically titled 'Aleutian Indian' \u2014 distinct from St. Lawrence Island Yupik ess / L78). 12 consecutive crisp single-column pages (pp. 5\u201316; 6,766 chars, 309 lines). Public-domain 1896 scan (aleutianindianen00leec.pdf, Queen's University Library copy) + Project Gutenberg #10040 (publish_image: false). Tier 2 reference (Check 1 verified line-by-line against all 12 scans; NFC normalized).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/aleutianindianen00leec/page/n6/mode/1up"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.gutenberg.org/ebooks/10040"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/aleutianindianen00leec/page/n7/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/aleutianindianen00leec/page/n8/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/aleutianindianen00leec/page/n9/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/aleutianindianen00leec/page/n10/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/aleutianindianen00leec/page/n11/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/aleutianindianen00leec/page/n12/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/aleutianindianen00leec/page/n13/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/aleutianindianen00leec/page/n14/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/aleutianindianen00leec/page/n15/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/aleutianindianen00leec/page/n16/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/aleutianindianen00leec/page/n17/mode/1up"
+      }
+     ],
+     "licences": [
+      "Public domain (1896 Lowman & Hanford publication; US copyright expired); Project Gutenberg #10040."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 488,
-    "captured_pages": 12574,
+    "captured_strata": 489,
+    "captured_pages": 12586,
     "frozen_pages": 895,
-    "extension_pages": 11684,
-    "total_pages": 12579,
+    "extension_pages": 11696,
+    "total_pages": 12591,
     "local_ready": 174,
     "open_ready": 22,
     "cloud_leads": 68,
@@ -233042,9 +233150,9 @@
     }
    },
    "totals": {
-    "live_strata": 485,
+    "live_strata": 486,
     "base_strata": 15,
-    "ext_strata": 470,
+    "ext_strata": 471,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
@@ -255441,6 +255549,16 @@
      "script": "Latn",
      "region": "Southeast Asia",
      "country": "Philippines"
+    },
+    "N310": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "esu",
+     "language_name": "Central Alaskan Yup'ik",
+     "script": "Latn",
+     "region": "North America",
+     "country": "United States",
+     "modality": "type"
     }
    }
   }
