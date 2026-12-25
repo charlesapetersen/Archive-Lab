@@ -4292,6 +4292,11 @@
                 "date": "2026-12-24",
                 "reason": "Searched Zenodo, Hugging Face, web and pl.wikisource indexes; only 8 validated handwritten letter pages (Federowski 1883 x4, 1898 x1, Teodorowicz 1931 x3), below the 10-page floor",
                 "reopen": "2 or more further proofread/validated handwritten Polish letter or diary pages from 1840-1945 on pl.wikisource, or a Polona/EHRI/Zenodo set with 10 or more scans and human transcriptions"
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Checked new angles: source_harvest --gap (Figshare 34855710 is word/char crops only; Zenodo 22926639 false positive), FloChiff/ehri-dataset (Polish sub-corpus primarily typewritten), GitHub gsgalezowski/quantum_archival (Kraśnik civil registers), RepOD icm.edu.pl (databases/metadata only), Transkribus Polski Wieszcz / Polish M2 (models only), and Polona/CBJ/Delet Portal (no open >=10p page-aligned Polish handwritten letter/diary GT package).",
+                "reopen": "Open downloadable >=10p page-aligned Polish handwritten letter/diary set (1840-1945) with human transcriptions (e.g. Polona, EHRI, ŻIH Delet/CBJ, RepOD, Zenodo), or 2+ further proofread/validated pages on pl.wikisource."
               }
             ]
           },
