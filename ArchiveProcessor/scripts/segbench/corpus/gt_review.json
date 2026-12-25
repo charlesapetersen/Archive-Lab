@@ -365,6 +365,7 @@
     "n315_berlpap_dclp_greek_literary_papyri.py": "2d5313782984ad31a24cf3243434ec26c64633445f86d95cb5afac036ca172d2",
     "n316_berlpap_greek_wooden_mummy_labels.py": "027ff3994e3b3fc732bc2cde765d0f4eb30f60b3cb99d05d19001148f84230ce",
     "n317_ru_edasi_cursive_1934_1937.py": "e4ce1d32aa642166dd205f8c2feb3e9d6105a761dac3864ab8affe0038dfe6fa",
+    "n318_lagoos_hase_1841_greek_diary.py": "906e7b9ae9078eb0e5d71eecb082ff74ff0bfa24456cf49040145ca686ee7bf2",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
@@ -4047,6 +4048,15 @@
       "publisher": "National Archives of Estonia (Rahvusarhiiv) ArchXAI; HF Rahvusarhiiv/ru_handwriting_complete (CC0-1.0)",
       "review_evidence": "12 clean, diverse-hand, pure-Russian handwritten civil cursive letters and statements (9,948 chars, 287 lines; 8+ writers, ink and pencil, plain and lined paper; post-1918 modern Russian orthography matching the scans) drawn from ERAF.62.3.1 (10 pages, 1934-1935) and ERAF.62.1.212 (2 pages, 1937) inside Rahvusarhiiv/ru_handwriting_complete (commit b64a63e1f81112cf35e9cf7f3a7cdadd8100ee6a, created 2026-11-27, CC0-1.0; Russian.parquet 3,108,477,131 bytes, SHA-256 195a2b32a8681afcc713dbab807c4c581c3ad866dfd0c9ff306248615ae78805). Pre-1918 EAA.* files in the same parquet were NOT selected because their PAGE XML transcripts normalize yat/decimal-i to e/i while keeping hard sign. Unmodified PAGE XML <TextLine>/<TextEquiv><Unicode> extraction in <ReadingOrder> order, zero scan-based edits; occasional transcriber typos retained verbatim, so conservatively Tier 2 (external-human-unreviewed) with publish_image=false. Clean pinned CHURRO-DS cbeaba69 audit (202.61 MB peak RSS): 11 Russian records, 0 metadata hits, 35 generic substring text_identifier_hits (e.g., Italian 'edasi'/'vedasi'), 0/378 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches (4 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates. Note: Kansallisarkisto/cyrillic-large-handwritten was developed in the same ArchXAI project and should be treated as potentially exposed.",
       "sha256": "e38d5905c345fd7c345ce245d93e52a8f317847a0dd833aa7141e17f2cc46921",
+      "url_field": "reference_url"
+    },
+    "N318": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "publisher": "LAGOOS project (FWF Grant DOI 10.55776/Y1519, University of Innsbruck) / Klassik Stiftung Weimar (GSA 108/2925)",
+      "publisher_work": "https://ores.klassik-stiftung.de/ords/f?p=401:2:::::P2_QUELLE,P2_ID:1,432006",
+      "review_evidence": "12 non-consecutive diary pages (pp. 18, 30, 46, 51, 57, 69, 79, 96, 103, 114, 141, 154; Jan–Sep 1841) of Karl Benedikt Hase's 'secret' Greek diary (GSA 108/2925, Klassik Stiftung Weimar). Scans: Weimar IIIF manifest 432006 (Public Domain, 1025–1066x1600 RGB). Transcriptions: LAGOOS TEI/XML (Zenodo 21623964, published 2026-07-27, CC-BY-4.0, FWF Grant 10.55776/Y1519). 299 lines, 17,762 chars (Grek=13,617, Latn=460, 96.7% Greek vs Latin; Latn is printed French pocket-diary calendar headers physically present on the page). Modern editorial English regesta (<hi font-style: italic>) deterministically excluded; zero <unclear>/<gap>/<blackening>/<del>/<note>; zero PUA. Register note: 19c Paris diary written in archaising/Ancient Greek cursive handwriting with scholarly abbreviations expanded by LAGOOS editors. Visual 3x4 contact sheet QC passed (all 12 upright, crisp, legible). Dual-mirrored & SHA-256 verified (25 files, 5,912,989 bytes) on ~/Models and /Volumes/Archive Test/Models. Clean pinned CHURRO-DS cbeaba69 audit: 0 metadata hits, 0/700 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
+      "sha256": "ee85cbe527bdfc7777109278d9dec540e9752e210fb2db2b74434b825f71078e",
       "url_field": "reference_url"
     },
     "N32": {

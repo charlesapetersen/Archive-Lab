@@ -1,0 +1,151 @@
+{
+  "stratum": "N318",
+  "draw_sha256": "0fa320175d38e56afec670505fe50150a1b9ec0156063df8821bbe9351fcbf05",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 700,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 2068,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "ahisto",
+      "ahisto/822_180"
+    ],
+    [
+      "dev-00000-of-00003",
+      "fondue-art",
+      "fondue-art/german_1874_aarau_joyeux_1874_aarau_pdf_page_5"
+    ],
+    [
+      "dev-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0435"
+    ],
+    [
+      "dev-00000-of-00003",
+      "reichsanzeiger",
+      "reichsanzeiger/1885_5_0055"
+    ],
+    [
+      "dev-00000-of-00003",
+      "medieval-literary",
+      "medieval-literary/Kbr_398_5_page08"
+    ],
+    [
+      "dev-00000-of-00003",
+      "ocr-data",
+      "ocr-data/anneofgeierstein02scot_178"
+    ],
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00008336"
+    ],
+    [
+      "dev-00000-of-00003",
+      "finlam",
+      "finlam/train_131"
+    ],
+    [
+      "dev-00000-of-00003",
+      "voc",
+      "voc/NL-HlmNHA_1617_1702_0147"
+    ],
+    [
+      "dev-00000-of-00003",
+      "konzils",
+      "konzils/1794-95-00000110"
+    ],
+    [
+      "dev-00001-of-00003",
+      "entangled",
+      "entangled/00000239"
+    ],
+    [
+      "dev-00001-of-00003",
+      "impact",
+      "impact/00537963"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/576474_0003_23676390"
+    ],
+    [
+      "dev-00001-of-00003",
+      "impact",
+      "impact/00434483"
+    ],
+    [
+      "dev-00001-of-00003",
+      "fondue-chapbooks",
+      "fondue-chapbooks/Varios_435_15"
+    ],
+    [
+      "dev-00002-of-00003",
+      "reid2019",
+      "reid2019/279_42_B_41_0003"
+    ],
+    [
+      "dev-00002-of-00003",
+      "reid2019",
+      "reid2019/00787322"
+    ],
+    [
+      "test-00000-of-00003",
+      "germany",
+      "germany/Koelnische_Zeitung_1924_0111"
+    ],
+    [
+      "test-00000-of-00003",
+      "europeana",
+      "europeana/00675669"
+    ],
+    [
+      "test-00000-of-00003",
+      "nzz",
+      "nzz/19430929_0_0_a1_p1_1"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 559.39,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "greek_language_records": 434
+}

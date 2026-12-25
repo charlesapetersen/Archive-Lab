@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 479,
-    "tier1_strata": 340,
-    "clusters_total": 1579,
-    "pages_total": 11804,
+    "strata_total": 480,
+    "tier1_strata": 341,
+    "clusters_total": 1580,
+    "pages_total": 11816,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -54,6 +54,7 @@
       "Futuna-Aniwa (Aniwan) / English|Latn",
       "Gamilaraay / Darkinyung / English|Latn",
       "Georgian|Geor",
+      "Greek (19c archaising/Ancient Greek diary with printed French date headers)|Grek",
       "Haida|Latn",
       "Heve (Eudeve)|Latn",
       "Hiligaynon|Latn",
@@ -161,18 +162,18 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 404,
-      "unmapped_pending_audit": 212
+      "unmapped_pending_audit": 213
     },
     "by_eligibility_clusters": {
       "eligible": 946,
       "excluded": 404,
-      "pending": 229
+      "pending": 230
     },
     "by_convention_flags_status": {
-      "pending_audit": 1579
+      "pending_audit": 1580
     },
     "by_difficulty_rating": {
-      "pending": 1579
+      "pending": 1580
     }
   },
   "strata": {
@@ -4705,6 +4706,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N317:search"
+      ]
+    },
+    "N318": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N318:lagoos-hase-1841-greek-diary"
       ]
     },
     "N32": {
@@ -43977,6 +43987,38 @@
         "rus_Cyrl"
       ],
       "fineweb2_below_100m": false
+    },
+    "N318:lagoos-hase-1841-greek-diary": {
+      "source_cluster_id": "N318:lagoos-hase-1841-greek-diary",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Greek (19c archaising/Ancient Greek diary with printed French date headers)|Grek."
+      },
+      "stratum": "N318",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Grek",
+      "lang_script_family": "greek-19c-archais-3bd5a5_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Greek (19c archaising/Ancient Greek diary with printed French date headers)|Grek"
+      ]
     },
     "N32:telugu-wikisource": {
       "source_cluster_id": "N32:telugu-wikisource",
