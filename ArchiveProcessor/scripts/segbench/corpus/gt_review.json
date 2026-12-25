@@ -400,6 +400,7 @@
     "n335_fr_sarthe_1829_tables.py": "378d16e14ff0a6bdd25711cc47734b05c6f4c823a1d8715dd6544d0f15c45769",
     "n336_ja_tohoku_ephemera.py": "2c694b9772a4986a3d3dc252c2f9af82c3c8166bdbcd6405d9adafbac6462b03",
     "n337_arc_elephantine_papyri.py": "2f6a6ed4fa542855bb9d4c248828843741c03cf4d742cbbf02083c3edbc8f24b",
+    "n338_zh_lingyan_ge_prefaces.py": "abfb0e2672913e98af780e57f78eb14197e99994f4ae58b4d91030967750f539",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
@@ -4410,6 +4411,15 @@
       "script_sha256": "2f6a6ed4fa542855bb9d4c248828843741c03cf4d742cbbf02083c3edbc8f24b",
       "sha256": "716ab226aa163a19996b6241df8ab6b9f7020117564102c9cb50987b2f6b6a65",
       "url_field": "reference_url"
+    },
+    "N338": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "brill.com",
+      "notes": "12 unique 17th-century Qing Suzhou woodblock-carved calligraphic preface leaves (1668–1669, Lingyan ge, carved by Zhu Gui / 朱圭 for Wumen Zhuhu tang / 吳門柱笏堂) spanning 5 calligraphers (Xiao Zhen, Tong Pengnian, Shen Bai, Yuan Fang, Liu Yuan) + Zhu Gui's colophon. 126 vertical columns, 1,814 chars, Traditional Chinese (Hant), NFC, unpunctuated. Tier 4 t1-t2-print-3x expansion of Classical Chinese woodblock print. Private evaluation only (publish_image=false, EZproxy scholarly monograph).",
+      "publisher": "Harvard University Asia Center / Brill (Harvard-Yenching Institute Monographs 66, Anne Burkus-Chasson 2010)",
+      "review_evidence": "All 12 extracted preface images (PDF pp. 290–299, 302–303; duplicate p. 305 MD5 excluded) visually verified against Burkus-Chasson (2010) Appendix Classical Chinese transcriptions. Split one line per vertical woodblock column (right-to-left, top-to-bottom), modern editorial punctuation and seal glosses omitted. Exact character-level diff check across all 5 prefaces confirmed only verified PDF typesetting typos/variants corrected (歷歷為->歷歷焉, 鳴呼->嗚呼, 大低->大抵, 靈异->靈異, 檀長->擅長, 异->異, 班孟監->班孟堅, 虎->虎頭, 浦湘->瀟湘, 小虫->小蟲, 一住六戴->一住六載, 志為->志焉, 毌->毋). Resized to max 2048px long edge grayscale JPEG q90.",
+      "sha256": "edf1dc44c761fbd22b086512420db43c0151b62419ce5ccfe906d4f89b63510c",
+      "url_field": "edition_url"
     },
     "N34": {
       "gt_origin": "external-human-verified",
