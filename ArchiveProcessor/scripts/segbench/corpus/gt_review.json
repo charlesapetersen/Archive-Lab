@@ -345,6 +345,7 @@
     "n300_yi_vilne_htr.py": "97bfd8c96ac6839f39a2674ed7fff7e890b15bd18216ed0c40e3fdd775a3ca60",
     "n302_georgian_ioseliani_1936.py": "0c95e24dfbc7ad53cd75081a16716360601d3cc579de0c75b9d575c13a0e1bfd",
     "n303_ka_mkhedruli_charters_16c.py": "01a4d17ebc623ecca85c9ee8611690acfbcdd6dd1e19d5004966d47855f7d4fb",
+    "n304_ko_nmkpg_provisional_gov_1943_1945.py": "a8e31684b7b258290fe89e145b1db284ff3f6c92fc07e697499719a3792dfa22",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
@@ -3851,6 +3852,14 @@
       "publisher": "Georgian Wikisource (ka.wikisource.org) Corpus IV charter transcriptions + NPLG Iverieli 1234/552687 (2016) color plates",
       "review_evidence": "10 complete 16th-century original parchment/paper Georgian Mkhedruli charters (1512-1586; 10,747 chars, 61 lines; source-pairs.jsonl SHA-256 a2978c7e1748ce6f98123b2d2f9309ebc7e5805456fd1840d6dbf17f72b86d7c) from Qartuli istoriuli sabutebis korpusi, vol. IV (Tbilisi: National Centre of Manuscripts & National Archives of Georgia, 2016; NPLG Iverieli 1234/552687; PDF SHA-256 268cd9b77ef25adb563f5c108d69a06a198f39ecee95c560416e4e5af8a01b1f), covering fonds 1448 (1448-61, 1448-5569, 1448-2330), Ad (Ad-623, Ad-13, Ad-720), Qd (Qd-6994, Qd-1674, Qd-8624), and Hd (Hd-14427a). Each 200 DPI color plate is cropped cleanly above the modern printed Georgian caption and paired with pinned ka.wikisource.org MediaWiki revision IDs/SHA-256 digests extracted deterministically by n303_ka_mkhedruli_charters_16c.py (stage1 == stage2). Zero Latin/markup/ellipsis remnants. Abbreviations expanded and medieval punctuation modernized per the Corpus IV scholarly edition. Kept conservatively at Tier 2 (external-human-unreviewed) with publish_image=false (reading-room restriction noted on NPLG metadata). Clean pinned CHURRO-DS cbeaba69 audit (47.23 MB peak RSS): 0 Georgian language records, 1 script-regex record, 0 metadata hits, 0/430 passage hits, 0/99,491 image SHA-256 hits (incl. source PDF), 0/23,400 held-out perceptual matches (1 low-corr borderline), 0 intradraw matches, 0 manifest duplicates.",
       "sha256": "fcd151abc0fe4e28bfb192cbe2b98f2ced257fba9ce799f728419a944e132f76",
+      "url_field": "reference_url"
+    },
+    "N304": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.nmkpg.go.kr",
+      "publisher": "National Memorial of the Korean Provisional Government (NMKPG), Daehanminguk Imsijeongbu Jaryo Chongseo Vol. 2, Book 1 (2023; idnbr=2026000770; KOGL Type 4)",
+      "review_evidence": "10 complete 20th-century (1943-1945) handwritten Korean mixed Hangul-Hanja single-leaf correspondence, official notices, oath, and memos (3,061 chars, 113 lines; source-pairs.jsonl SHA-256 33c24ea631a650ecc7946c9fddb3cb73cd7d66aead6de46a1d5c2a8b8a7cfac0) from NMKPG Daehanminguk Imsijeongbu Jaryo Chongseo Vol. 2, Book 1: Jo So-ang Sojang Daehanminguk Imsijeongbu Jaryo I (2023; idnbr=2026000770; KOGL Type 4 / OPEN04; PDF SHA-256 d0955d9b04ed03682afc06f0b44589222fb96b5d07ca1d0c0cf0ada5340acf3e). Multiple hands (Cha Ri-seok, Jo Wan-gu, Son Du-hwan, Yi Chung-mo / Yi Chun-gang, Jo So-ang, secretariat/committee). Native embedded full-color PNGs extracted via pdfimages -png (p.041 cropped at x=[700, 1722] to remove blank facing page; p.056 selects letter img-001.png). Diplomatic 원문 transcriptions extracted deterministically via pdftotext -bbox-layout sorted by column bucket and y0 with 0.35pt word-gap joining (stage1 == stage2); zero illegible □, Latin, or markup remnants. On p.040 the printed edition omits the handwritten signature line '財務部長 趙琬九' and has minor slips ('作來送處' vs '作表送交', '總務課辦理' vs '總務科辦理'); kept verbatim at Tier 2 (external-human-unreviewed) with publish_image=false (KOGL Type 4). Clean pinned CHURRO-DS cbeaba69 audit: 0 Korean language records, 0 metadata hits, 0/166 passage hits, 0/99,491 image SHA-256 hits (incl. source PDF), 0/23,400 held-out perceptual matches, 0 intradraw matches, 0 manifest duplicates.",
+      "sha256": "84b4d7930a9772d0e53656501b0fab17b079a4ac54776ec6fad49c8aa9fde5ae",
       "url_field": "reference_url"
     },
     "N31": {
