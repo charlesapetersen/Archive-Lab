@@ -7628,6 +7628,11 @@
           "date": "2026-12-24",
           "reason": "Confirmed all 22 Eighth Schedule languages already covered (incl. N268/N270/N271/N274/N275 from sarvamai/indic-ocr-bench). Screened source_harvest (0 unseen), 37 HF queries (filed manual-gate lead south-asia-saraiki-ocr-themohal; downloaded and visually rejected vriti31/AnciDev due to binarized line bleed and GT typos), 16 Zenodo API queries (3 text/article/bbox-only hits), and Indic Wikisources (HTTP 429 on 13/14).",
           "reopen": "Manual access granted for themohal/saraiki-ocr-general-dataset (verified real scans), Wikisource 429 clears for Indic non-Eighth-Schedule Index search, or a >=10p scan+human-GT dataset appears for Saraiki/Balochi/Bhojpuri/Sylheti/Garo/Kokborok/Mundari/Gondi/Prakrit/Sharada/Tirhuta/Lepcha/Limbu."
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "Web/arXiv/GitHub/Mendeley/HF sweep for non-Eighth-Schedule South Asian languages (Bhojpuri, Magahi, Awadhi, Braj, Chhattisgarhi, Rajasthani, Garhwali, Kumaoni, Khasi, Garo, Kokborok, Mundari, Ho, Kurukh, Gondi, Sora, Chakma, Lepcha, Limbu, Saurashtra, Prakrit, Balochi, Brahui, Hindko, Balti, Ladakhi, Shina, Khowar, Burushaski) and historical scripts (Grantha, Sharada, Tirhuta, Kaithi, Modi, Sylheti Nagri): 0 unseen source_harvest.py candidates. Confirmed Khasi is already N243, Newar Pracalit Zenodo 6967421 is already N75, Sanskrit eGangotri is N209, and PLATTER/CHIPS + indic-ocr-bench cover only already-covered major Indic languages. Screened and logged GlotOCR-bench (synthetic renders), MWirelabs/ne-ocr & garo-ocr (model weights only), BengaliAI/SylhetiNagriOCR (synthetic pipeline), Mendeley Grantha zjtd63zhz6 (isolated chars), InscriptionOCR Ashokan Brahmi/Prakrit (isolated stone chars), Chakma Mendeley HCR (isolated chars), sdmy/kokborok & speed-tb/kokborok (text-only), and balochiml/Mozilla Data Collective Brahui/Balti/Wakhi (text-only).",
+          "reopen": "Manual access granted for themohal/saraiki-ocr-general-dataset (verified real scans), MWirelabs or another group publishes raw page-level GT for Garo/Kokborok/Naga, or a >=10p non-synthetic scan+human-GT dataset appears for Bhojpuri/Awadhi/Braj/Rajasthani/Balochi/Brahui/Mundari/Gondi/Prakrit/Chakma/Lepcha/Limbu/Saurashtra/Grantha/Sharada/Tirhuta/Sylheti Nagri."
         }
       ]
     }
