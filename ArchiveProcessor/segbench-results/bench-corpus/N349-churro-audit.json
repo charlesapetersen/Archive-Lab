@@ -1,0 +1,151 @@
+{
+  "stratum": "N349",
+  "draw_sha256": "8333ce6d3c3e5cc37ab86b733d8239d42cba6e68ec607e7b97718b8eb9ff9a74",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 39,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 124,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "ecpo",
+      "ecpo/jb_3800_1939-04-26_0006+0007"
+    ],
+    [
+      "train-00004-of-00101",
+      "dta",
+      "dta/achenwall_staatswissenschaft_1749_page_67"
+    ],
+    [
+      "train-00025-of-00101",
+      "reichenau",
+      "reichenau/6879434"
+    ],
+    [
+      "train-00025-of-00101",
+      "reichenau",
+      "reichenau/6879436"
+    ],
+    [
+      "train-00030-of-00101",
+      "codea",
+      "codea/CODEA-0026"
+    ],
+    [
+      "train-00030-of-00101",
+      "codea",
+      "codea/CODEA-0025"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0204"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0203"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0274"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0277"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0294"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0307"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0296"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0349"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0384"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0392"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0489"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0532"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-1047"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-1192"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 78,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 30420,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 94.83,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "chinese_language_records": 5179
+}

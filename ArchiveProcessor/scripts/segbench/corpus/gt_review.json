@@ -413,6 +413,7 @@
     "n346_he_pgp_ottoman_cursive.py": "ad30008f09611e5afb7316cde610d87984d17d0b7b83ad9a30c464089df6b043",
     "n347_de_heinsberg_1863_tables.py": "f42efc0ab00ec6bcc2009166957f27baef962625aa547e3d285bc0f270d67210",
     "n348_de_hgaf_forms.py": "a0fd7a9eb8f873d4f895e8c9f5e36e394fde41cd9b741a5c985044ec1a9e0455",
+    "n349_zh_npm_qing_letters.py": "e57fcf5c3dd5a3e06824ba4d8cb64bd9a511ce208969499e79fde27021eb1971",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
@@ -4546,6 +4547,16 @@
       "review_evidence": "Inspected n348_de_hgaf_forms.py (SHA-256 a0fd7a9eb8f873d4f895e8c9f5e36e394fde41cd9b741a5c985044ec1a9e0455): deterministic ZIP/JSON parser reading HGAF v1.0.0 (Zenodo 22934701, CC BY 4.0, published 2026-09-24, MD5 f3600ccf3bf16d464362e399390ddb54, SHA-256 4ecb6fedd39dd2efba930633618a009660f98baf8ce2204b0c68584266edbf90) with zero AI/LLM transcription calls. Visually inspected raw 300 dpi scans (A-001, A-025, B-009, B-020, C-017, C-040) and cropped outputs (A-049, B-057, B-081, C-089): zero clipped Kommentar lines, zero leaked Unterschrift signatures; selected Studiengang checkbox normalized to X (note B-057 uses a checkmark). Post-CHURRO-DS release; clean CHURRO-DS cbeaba69 audit (N348-churro-audit.json, 0 hits). Dual-mirrored to ~/Models and /Volumes/Archive Test/Models kept/N348/.",
       "sha256": "46e46efa4f7bf21ad2514b988d61e1d47e1ea74f5daf4311bbe8179d28a6d604",
       "url_field": "reference_url"
+    },
+    "N349": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "commons.wikimedia.org",
+      "note": "Tier 1.a zh-hw-xingshu (13 single-leaf Qing dynasty semi-cursive & cursive brush letter sheets across 8 authors from National Palace Museum Taipei Open Data, CC BY 4.0). Tightly cropped to remove museum plaques & color charts.",
+      "publisher": "National Palace Museum, Taipei (Open Data 書畫類, CC BY 4.0; archived via bookget-py on Wikimedia Commons Category:清人尺牘).",
+      "review_evidence": "Inspected n349_zh_npm_qing_letters.py (SHA-256 e57fcf5c3dd5a3e06824ba4d8cb64bd9a511ce208969499e79fde27021eb1971): deterministic pdftotext extractor for NPM Open Data 釋文（各記錄） field + Pillow tight sheet cropper, zero AI/LLM transcription calls. Visually inspected all 13 cropped 300 ppi leaves (contact_sheet.jpg, recrop_check.jpg, fixed2.jpg) plus side-by-side splits for the 3 two-leaf letters (lu_runxiang_782, wang_boxin_457, zeng_guoquan_094). 13 leaves, 8 authors, 1443 chars, publish_image=true (CC BY 4.0). Clean CHURRO-DS cbeaba69 audit (94.83 MB peak RSS, fast_index_used=true, 0 metadata hits, 0/39 passage hits, 0/99,491 image SHA-256 hits, 0/30,420 held-out perceptual matches, 0/78 intradraw matches, 0 manifest duplicates). Dual-mirrored 27/27 files (62,989,099 B) SHA-256 verified to ~/Models and /Volumes/Archive Test (draw_sha256=8333ce6d3c3e5cc37ab86b733d8239d42cba6e68ec607e7b97718b8eb9ff9a74).",
+      "script_sha256": "e57fcf5c3dd5a3e06824ba4d8cb64bd9a511ce208969499e79fde27021eb1971",
+      "sha256": "8333ce6d3c3e5cc37ab86b733d8239d42cba6e68ec607e7b97718b8eb9ff9a74",
+      "url_field": "edition_url"
     },
     "N35": {
       "gt_origin": "external-human-verified",
