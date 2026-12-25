@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 433,
-    "tier1_strata": 325,
-    "clusters_total": 1491,
-    "pages_total": 11230,
+    "strata_total": 434,
+    "tier1_strata": 326,
+    "clusters_total": 1492,
+    "pages_total": 11233,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -96,6 +96,7 @@
       "Primitive Irish|Ogam",
       "Rennellese (Mo-ngiki, Mo-ngava) / English|Latn",
       "Romanian|Cyrl",
+      "Russian|Cyrs",
       "Samoan|Latn",
       "Sanskrit|Deva",
       "Santali|Olck",
@@ -131,18 +132,18 @@
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 370,
-      "unmapped_pending_audit": 203
+      "unmapped_pending_audit": 204
     },
     "by_eligibility_clusters": {
       "eligible": 901,
       "excluded": 370,
-      "pending": 220
+      "pending": 221
     },
     "by_convention_flags_status": {
-      "pending_audit": 1491
+      "pending_audit": 1492
     },
     "by_difficulty_rating": {
-      "pending": 1491
+      "pending": 1492
     }
   },
   "strata": {
@@ -4192,6 +4193,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N285:pl-szweda-gryps1-1942"
+      ]
+    },
+    "N286": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 3,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N286:asv-venice-muscovite-skoropis"
       ]
     },
     "N29": {
@@ -40637,6 +40647,38 @@
         "pol_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "N286:asv-venice-muscovite-skoropis": {
+      "source_cluster_id": "N286:asv-venice-muscovite-skoropis",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Russian|Cyrs."
+      },
+      "stratum": "N286",
+      "gt_tier": "Tier 1",
+      "page_count": 3,
+      "script_family": "Cyrs",
+      "lang_script_family": "russian_Cyrs",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Russian|Cyrs"
+      ]
     },
     "N29:malayalam-wikisource": {
       "source_cluster_id": "N29:malayalam-wikisource",

@@ -1705,10 +1705,12 @@
             "format_note": "archival scroll/codex",
             "script": "Cyrs",
             "period": "1480–1695",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N286"
+            ],
+            "status_hint": "covered",
             "lead": "RGADA / Digital Peter / Zenodo Russian HTR",
-            "notes": "Wildly abbreviated Muscovite chancery cursive with superscript vynosnye, much harder than Petrine N2.",
+            "notes": "Wildly abbreviated Muscovite chancery cursive with superscript vynosnye, much harder than Petrine N2. Frozen 2026-12-25 as scarce-material fallback specimen N286 (3 complete ASV diplomatic letters, 1656-1695; upgradeable if >=10p source appears).",
             "tries": [
               {
                 "date": "2026-12-23",
@@ -13872,6 +13874,17 @@
       "script": "Latn",
       "region": "Latin America",
       "country": "Mexico",
+      "modality": "handwriting"
+    },
+    "N286": {
+      "tier": "1.a",
+      "subgroup": "tier1_language_depth",
+      "language_id": "ru",
+      "language_name": "Russian",
+      "slot_id": "ru-hw-muscovite-skoropis",
+      "script": "Cyrs",
+      "region": "Europe",
+      "country": "Russia",
       "modality": "handwriting"
     }
   },

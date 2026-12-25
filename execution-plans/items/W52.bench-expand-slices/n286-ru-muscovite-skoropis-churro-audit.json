@@ -1,0 +1,152 @@
+{
+  "stratum": "N286",
+  "draw_sha256": "9aecd7e06e2d47fc3ed68e60424e625cb24bcbed0321ca9b18edd68afbde9aba",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 591,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 1066,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "codea",
+      "codea/CODEA-0221"
+    ],
+    [
+      "dev-00000-of-00003",
+      "aldicam",
+      "aldicam/ALDICAM-0003"
+    ],
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00674850"
+    ],
+    [
+      "dev-00000-of-00003",
+      "codea",
+      "codea/CODEA-0466"
+    ],
+    [
+      "dev-00000-of-00003",
+      "episearch",
+      "episearch/astori_letters_1-13"
+    ],
+    [
+      "dev-00001-of-00003",
+      "episearch",
+      "episearch/f1r"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674547"
+    ],
+    [
+      "dev-00001-of-00003",
+      "salamanca",
+      "salamanca/W0010_page786"
+    ],
+    [
+      "dev-00001-of-00003",
+      "impact",
+      "impact/00447212"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0072"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0016"
+    ],
+    [
+      "dev-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0040"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00674549"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0151"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0099"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0067"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0070"
+    ],
+    [
+      "test-00002-of-00003",
+      "iehhr2017",
+      "iehhr2017/Volum_069_Registres_0142"
+    ],
+    [
+      "test-00002-of-00003",
+      "iforal",
+      "iforal/foral_de_pinhel_1217_1"
+    ],
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00630931"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 3,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 7020,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 257.02,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "russian_language_records": 11,
+  "script_regex_records": 1208
+}

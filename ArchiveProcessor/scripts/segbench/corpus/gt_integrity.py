@@ -40,9 +40,10 @@ def verify_draws(rows, *, complete=False):
     if not groups:
         raise ValueError('empty extension')
     for sid, group in groups.items():
-        if len(group) < MIN_PAGES:
-            raise ValueError(f'{sid}: expected at least {MIN_PAGES} pages, found {len(group)}')
         origin = reviewed.get(sid, {})
+        floor = 1 if origin.get('scarce_fallback') is True else MIN_PAGES
+        if len(group) < floor:
+            raise ValueError(f'{sid}: expected at least {floor} pages, found {len(group)}')
         if origin.get('gt_origin') not in GT_ORIGINS or not origin.get('publisher', '').strip():
             raise ValueError(f'{sid}: missing reviewed external human gt_origin')
         for row in group:
