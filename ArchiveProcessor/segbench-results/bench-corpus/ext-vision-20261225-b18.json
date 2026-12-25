@@ -1,0 +1,191 @@
+{
+ "report": "bench-corpus/ext-vision-20261225-b18.md",
+ "runtime": "Apple Vision VNRecognizeTextRequest, system default revision, macOS 27.2.1 (26B131)",
+ "settings": {
+  "recognition": "accurate",
+  "language": "automatic",
+  "language_correction": true,
+  "input": "whole frozen page",
+  "text_order": "observation order; right-to-left columns for ['E18', 'L103', 'N65']"
+ },
+ "input_draw_sha256": {
+  "L193": "b6b22a8ac8d107bc519841fe8dc1ddff4f053b86376167bcffed4980cc6bf65b",
+  "L194": "ea9668648ce22094f98d5093f2666e962637b0eadc2f4c489ab95a962d5eb459",
+  "L195": "229f1c7dbd75d2a5d4ac8fe5bf0659ea22ca6ae3c23169151917570caf77c1a4",
+  "L196": "00f67b6478b9823fef8cc6882e0f5a552e03d83a0c9ddd8aec73e710b6d2c864",
+  "N320": "6832869ab6f7cb1e4b3b8fb78a6f6039dd1f32a0524c0977d8b0465fdc8fd119",
+  "N321": "3751decc24d74e4180208fdee8760e233f4baffd612e92471896067d9317c97d"
+ },
+ "runner_sha256": "7fcea7ffc5c2f287f1dcb775d5f9edf17060856635fb9932f4ca0619605db7cc",
+ "timing": {
+  "L193": {
+   "pages": 12,
+   "wall_seconds": 4.74
+  },
+  "L194": {
+   "pages": 12,
+   "wall_seconds": 4.12
+  },
+  "L195": {
+   "pages": 12,
+   "wall_seconds": 3.47
+  },
+  "L196": {
+   "pages": 12,
+   "wall_seconds": 4.18
+  },
+  "N320": {
+   "pages": 12,
+   "wall_seconds": 2.98
+  },
+  "N321": {
+   "pages": 12,
+   "wall_seconds": 1.85
+  }
+ },
+ "gt_tier": {
+  "L193": 2,
+  "L194": 2,
+  "L195": 2,
+  "L196": 2,
+  "N320": 2,
+  "N321": 2
+ },
+ "skipped_strata": [],
+ "real_spend_usd": 0,
+ "colab_units": 0,
+ "bootstrap": {
+  "unit": "page",
+  "iterations": 10000,
+  "seed": 52
+ },
+ "paired_vision_minus_paddle": {},
+ "rows": [
+  {
+   "stratum": "L193",
+   "reader": "Apple Vision",
+   "setting": "Automatic language (macOS 27.2.1)",
+   "pages": 12,
+   "with_text": 12,
+   "nes": 0.9670512828373207,
+   "word_f1": 0.916252328341633,
+   "chars_read": 20657,
+   "truth_chars": 24684,
+   "terms_found": 0,
+   "terms": 0,
+   "nes_ci95": [
+    0.9543345685522753,
+    0.9771600045143244
+   ],
+   "word_f1_ci95": [
+    0.9017890162222963,
+    0.9286747070821372
+   ]
+  },
+  {
+   "stratum": "L194",
+   "reader": "Apple Vision",
+   "setting": "Automatic language (macOS 27.2.1)",
+   "pages": 12,
+   "with_text": 12,
+   "nes": 0.8964106662791068,
+   "word_f1": 0.9476370251635166,
+   "chars_read": 15559,
+   "truth_chars": 17587,
+   "terms_found": 0,
+   "terms": 0,
+   "nes_ci95": [
+    0.7728596524367392,
+    0.9741698168282822
+   ],
+   "word_f1_ci95": [
+    0.9320066864375557,
+    0.9615680440712954
+   ]
+  },
+  {
+   "stratum": "L195",
+   "reader": "Apple Vision",
+   "setting": "Automatic language (macOS 27.2.1)",
+   "pages": 12,
+   "with_text": 12,
+   "nes": 0.970275852123076,
+   "word_f1": 0.9688511014938918,
+   "chars_read": 13717,
+   "truth_chars": 16747,
+   "terms_found": 0,
+   "terms": 0,
+   "nes_ci95": [
+    0.9650735721661804,
+    0.974907042318836
+   ],
+   "word_f1_ci95": [
+    0.9571420565051092,
+    0.9790454431492432
+   ]
+  },
+  {
+   "stratum": "L196",
+   "reader": "Apple Vision",
+   "setting": "Automatic language (macOS 27.2.1)",
+   "pages": 12,
+   "with_text": 12,
+   "nes": 0.8913676288418104,
+   "word_f1": 0.916952067257388,
+   "chars_read": 23339,
+   "truth_chars": 28090,
+   "terms_found": 0,
+   "terms": 0,
+   "nes_ci95": [
+    0.8480690408784769,
+    0.928994522605512
+   ],
+   "word_f1_ci95": [
+    0.8932034152597604,
+    0.9395845890725982
+   ]
+  },
+  {
+   "stratum": "N320",
+   "reader": "Apple Vision",
+   "setting": "Automatic language (macOS 27.2.1)",
+   "pages": 12,
+   "with_text": 12,
+   "nes": 0.7901345174591504,
+   "word_f1": 0.6817172009297096,
+   "chars_read": 16660,
+   "truth_chars": 20090,
+   "terms_found": 0,
+   "terms": 0,
+   "nes_ci95": [
+    0.7664499516591832,
+    0.8112571252124399
+   ],
+   "word_f1_ci95": [
+    0.652199227223524,
+    0.7055541618707465
+   ]
+  },
+  {
+   "stratum": "N321",
+   "reader": "Apple Vision",
+   "setting": "Automatic language (macOS 27.2.1)",
+   "pages": 12,
+   "with_text": 12,
+   "nes": 0.0721982024952049,
+   "word_f1": 0.0165396429347027,
+   "chars_read": 3239,
+   "truth_chars": 27459,
+   "terms_found": 0,
+   "terms": 0,
+   "nes_ci95": [
+    0.04833934136239859,
+    0.09464399643978061
+   ],
+   "word_f1_ci95": [
+    0.009962308397105251,
+    0.02282016055592834
+   ]
+  }
+ ]
+}
