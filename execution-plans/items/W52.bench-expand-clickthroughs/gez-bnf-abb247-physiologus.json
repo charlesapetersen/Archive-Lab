@@ -1,0 +1,21 @@
+{
+  "id": "gez-bnf-abb247-physiologus",
+  "stratum": "gez-hw-early-ms (Tier 1.b)",
+  "language_script": "Classical Ethiopic / Ge'ez (Ethi)",
+  "title": "Ge'ez Physiologus — BnF Éthiopien d'Abbadie 247 (Beta maṣāḥǝft BNFabb247.xml)",
+  "url": "https://gallica.bnf.fr/",
+  "access": "waf-clickthrough",
+  "blocker": "Gallica IIIF returned HTTP 403 to scripted fetch; previously dropped under old 20-page floor (11 transcribed folios now pass the 10-page floor).",
+  "what_to_download": "Open BnF Éthiopien d'Abbadie 247 on Gallica in the browser, verify manuscript date fits 14c–16c (gez-hw-early-ms), and download the 11 folio scans matching BetaMasaheft/Manuscripts ParisBNF/abb/BNFabb247.xml to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/gez-bnf-abb247-physiologus/.",
+  "pre_vet": {
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "xml_html",
+    "ill_page_range": null,
+    "provider": "BnF Gallica + Beta maṣāḥǝft (GitHub TEI XML)"
+  },
+  "status": "pending",
+  "added_by": "W52.bench-lang-script-expand",
+  "added_date": "2026-12-24",
+  "notes": "Group A lead recovered from 20261217-W52.bench-expand-strata-africa-n49-tunis-freeze.md (L24). 11 transcribed folios in BetaMasaheft/Manuscripts ParisBNF/abb/BNFabb247.xml (Tier 1 scholarly TEI). Also check Beta maṣāḥǝft EMML1832 (7 clean sides) as scarce fallback if needed."
+}

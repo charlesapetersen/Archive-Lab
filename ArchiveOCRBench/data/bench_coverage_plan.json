@@ -51,7 +51,7 @@
     "max_tries": 3,
     "standard_page_floor": 10,
     "scarce_page_floor": 1,
-    "scarce_min_tries": 2,
+    "scarce_min_tries": 3,
     "retry_taper": {
       "0": 1.0,
       "1": 0.65,
@@ -1560,7 +1560,12 @@
                 "reason": "Searched Hugging Face (via hf CLI), Zenodo, GitHub, HTR-United, Riksarkivet/GU pilot publications, Internet Archive, Presidential Library, Russian Wikisource, and Russian/English web for 15c-17c Muscovite skoropis with paired diplomatic text. Digital Peter dates 1709-1713 (18th c.); Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data has 0 bytes (only .gitattributes and README.md); Rabus/QuantiSlav/Zenodo 7755483/cyrillic-trocr cover uncial/semi-uncial Church Slavonic codices; Novgorod Occupation Archive (1611-1617) and Smolensk pilot have scans/catalogues in Sweden without a verified public diplomatic XML/text export; Belyaev (1907/1911) and chtx.ru/opentextnn.ru are paleography textbooks or excerpts rather than a clean ten-page archival source.",
                 "reopen": "Find a public human-reviewed diplomatic export (PAGE-XML/TEI/text) keyed to page scans for ten complete 15c-17c Muscovite chancery/skoropis pages (e.g., from the Smolensk or Novgorod Occupation Archive pilots, RGADA, or a new Zenodo/GitHub/Hugging Face deposit)."
               }
-            ]
+            ],
+            "known_source": {
+              "date": "2026-12-24",
+              "url": "https://www.research.unipd.it/handle/11577/3423622",
+              "evidence": "Scarce-material fallback (exhausted 3/3): Rosa Santa (2012), Lettere diplomatiche inedite della Russia alla Serenissima — 3 manuscript photographs paired with scholarly transcriptions (Tier 1, Group C)."
+            }
           },
           {
             "slot_id": "ru-hw-20c-soviet-cursive",
@@ -1815,6 +1820,15 @@
                 "reason": "Exhaustively checked cached OpenITI MAKHZAN v2026.1.2 TSV (only 1 kufic page: Doc ID 3216, Cod.arab. 1071, date 900); Agapet Zenodo 15473122 holds 13c-17c MSS and sinai-arabic-transcription holds geometry-only PAGE XML; ATHAAR (arXiv:2611.08091) uses Naskh/Nastaliq scientific witnesses with no confirmed 9c-11c Early Abbasid bookhand release; RASM2018/2019 metadata did not surface >=10 verified 800-1100 CE pages in search; Chester Beatty Ar. 3317 is 16c Ibn Tulun, not al-Niffari. See 20261224-W52.bench-expand-acquire-4-ar-hw-early-abbasid-book-try2.md.",
                 "reopen": "An open-licensed 800-1100 CE non-scriptural Arabic parchment or paper codex (or verified witness-dated subset of RASM2018/2019 or OpenITI/MSS) yielding >=10 identified folio sides paired with extractable, human-edited Arabic-script ground truth for the same copy."
               }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "C",
+                "pages": "1",
+                "tier": "Tier 1",
+                "source": "OpenITI MAKHZAN v2026.1.2 Doc ID 3216 (BSB Cod.arab. 1071, date 900, Kufic — 1 page)",
+                "url": "https://zenodo.org/records/19861912"
+              }
             ]
           },
           {
@@ -1874,6 +1888,15 @@
                 "reason": "2026-12-24 second search: editions pairing facsimiles with typed Arabic and a 2025-26 HTR release search; no usable page-aligned Sudani-hand Arabic text found (Lange 1987 Borno chronicle prints 65 pp. of Arabic with only 2 plates on the listing)",
                 "reopen": "a released page-aligned Sudani/West African Arabic HTR set, or an edition with at least ten manuscript pages beside matching typed Arabic"
               }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "C",
+                "pages": "2",
+                "tier": "Tier 1",
+                "source": "Lange (1987) Borno chronicle (2 plates — logged in clickthroughs: ar-lange-1987-borno-chronicle)",
+                "url": ""
+              }
             ]
           },
           {
@@ -1897,6 +1920,15 @@
                 "date": "2026-12-24",
                 "reason": "2026-12-24 try 2: Checked maximazzik/MAS (ai-forever/MAS, ICDAR 2026, 11,841 expert-transcribed lines from 9 Arabic MSS in Naskh, Taliq, and Nastaliq): HF API/README/docs confirm line-level parquet crops only with no full page images and license:other requiring institution confirmation. Also checked HAAM (Naskh/Maghribi/Kufi only), AraMS-28k (Naskh/Ruqah/Maghrebi/1 lithograph only), HTR-United (no Arabic Nastaliq/Taliq/Bihari sets), UPTI 2.0 (synthetic Urdu Nastaleeq), and Rampur Raza/Khuda Bakhsh/Salar Jung/Zenodo IO Islamic records (catalogues and .odt metadata only).",
                 "reopen": "Full-page open-licensed release of MAS Taliq/Nastaliq manuscripts (e.g. from the Abu Rayhan al-Biruni Institute, Tashkent), a new MAKHZAN release, or another verified >=10-page Indo-Persian/Persianate Arabic scholarly manuscript set with complete page images and diplomatic Arabic transcriptions."
+              }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "B",
+                "pages": "9",
+                "tier": "Tier 1",
+                "source": "OpenITI MAKHZAN v2026.1.2 (Docs 59, 1511, 3196, 3225, 3316, 3332, 4060, 2312)",
+                "url": "https://zenodo.org/records/19861912"
               }
             ]
           },
@@ -2106,6 +2138,15 @@
                 "reason": "HTR-School-Vienna/2025-hebrew (BL Or. 10037 Mishneh Torah, 62 pages) passes CHURRO-DS precheck (0/338 anchors) but is flagged twice in dead-ends.jsonl as a heavily mirrored canonical classic (Check 1); BGU Pinkas (Zenodo 3569694) is already N55; VML-HP/VML-HP-ext lack full-page transcriptions; Abrahams/Stokes/Loewe Starrs and Jewish Charters (1930-1932) is restricted/fragmented on archive.org; Davis (1888) and Nuremberg Memorbuch editions (Lowe 1881, Salfeld 1898) lack paired open page-image sets; Tarazona cathedral fragments are square Sephardi script; Transkribus models (IGRA Sfardi, DiJeSt 3.0, Pinkas Brody) are weights/view-only.",
                 "reopen": "A human transcription of a non-canonical 12c-16c Ashkenazi or Sephardi semi-cursive manuscript (letters, court/community records, responsa autographs, accounts, scientific/medical treatises) with >=10 downloadable page images."
               }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "B",
+                "pages": "8",
+                "tier": "Tier 1",
+                "source": "Princeton Geniza Project (pgp-text rev 43092628) — 8 zero-bracket Aramaic canvases (7 docs)",
+                "url": "https://geniza.princeton.edu/"
+              }
             ]
           },
           {
@@ -2153,6 +2194,22 @@
                 "date": "2026-12-24",
                 "reason": "Second screen checked HeOCR catalog, Transkribus (IGRA Sfardi view-only/restricted; Heb_Sefaradic_Semi_Cursive_15 1454 Spain out of period; Western Sephardic Diaspora Romanized/Portuguese/Spanish; DiJeSt 2.0/3.0 predominantly print), Stanford/SUP Sa'adi Besalel a-Levi (Romanized transliteration only), UW Sephardic Studies Digital Collection & UAlberta Ariel Bension Collection (scans/catalogue only), VML-HP-ext (script-class labels only), BiblIA/MiDRASH (medieval bookhands / auto Kraken), and HF datasets (modern lines / isolated letters). No >=10-page open original-script human transcription of 18c-19c Sephardic Solitreo or Oriental/Maghrebi cursive found.",
                 "reopen": "An open-licensed Hebrew-letter human transcription of >=10 pages of 18th-19th century Sephardic Solitreo, Maghrebi, or Oriental cursive with aligned page images (e.g. IGRA Sfardi granting reuse export, a Hebrew-script layer for Sa'adi Besalel a-Levi or UW SSDC, or Ahmed's 2028 Brill Venus edition)."
+              }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "B",
+                "pages": "6",
+                "tier": "Tier 1",
+                "source": "Princeton Geniza Project (pgp-text rev 43092628) — 6 post-1500 Ottoman Egypt zero-bracket canvases",
+                "url": "https://geniza.princeton.edu/"
+              },
+              {
+                "group": "C",
+                "pages": "3",
+                "tier": "Tier 1",
+                "source": "Ahmed (2020) Algerian Judaeo-Arabic Prize Papers (logged in clickthroughs: he-ahmed-2020-algerian-prize-papers)",
+                "url": ""
               }
             ]
           },
@@ -2391,6 +2448,36 @@
                 "reason": "Screened JIA244601/Handwritten-Historical-Archive-Image-Dataset-of-Modern-China_1840_1949 (HF, MIT: 9,452 real images, but 1919-1949 Republican era and single-line/column crops, not full-page Ming/Qing), hiuyi/Ancient-Bench (HF gated institutional form), SCUT-DLVCLab/HisDoc1B & HCIILAB/M5HisDoc (gated behind institutional stamp + recent publications), GoThereGit/EvaHan (registration-gated; ENC-PSL/evahan-ultraglyph is synthetic lines), zh.wikisource Index: additional hits (南詔蒙段野史 mostly q1, 雲南縣誌 8 pp. Republican, 封神真形圖 3-4 char portrait captions only), HF/Zenodo API sweeps (kaishu/ming/qing/chaoben/guji/memorial), and NTU/NPM portals (scan/metadata/login only, no open bulk page-aligned human GT). See slice note and dead-ends.jsonl.",
                 "reopen": "Find an open downloadable >=10-page Ming/Qing formal regular-script (kaishu) archival memorial or copied-book dataset with independent human-verified page-aligned transcriptions (or independently transcribe >=10 pages of 军事布营法规 from ByteDance/AncientDoc, or hand off a verified library facsimile+transcription volume on try 3)."
               }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "B",
+                "pages": "9",
+                "tier": "Tier 1",
+                "source": "zh.wikisource Index:Koseinikki (航西日記).pdf (9/9 q=4)",
+                "url": "https://zh.wikisource.org/wiki/Index:Koseinikki_(%E8%88%AA%E8%A5%BF%E6%97%A5%E8%A8%98).pdf"
+              },
+              {
+                "group": "B",
+                "pages": "8",
+                "tier": "Tier 1/2",
+                "source": "zh.wikisource Index:CU3783374 度支部清理財政處檔案.pdf (6 q=4, 2 other)",
+                "url": "https://zh.wikisource.org/"
+              },
+              {
+                "group": "B",
+                "pages": "8",
+                "tier": "Tier 2",
+                "source": "zh.wikisource Index:NLC403-312001079881-79489 雲南縣誌 (7 q=3, 1 q=4)",
+                "url": "https://zh.wikisource.org/"
+              },
+              {
+                "group": "B",
+                "pages": "<=9",
+                "tier": "Tier 1",
+                "source": "Brill HO4 chinese-epistolary-letters-26948 Ch. 11 (already downloaded in clickthroughs)",
+                "url": ""
+              }
             ]
           },
           {
@@ -2453,6 +2540,15 @@
                 "date": "2026-12-24",
                 "reason": "No open page-aligned 1930-1985 fountain-pen/ballpoint Chinese cursive archival set found. JIA244601 (1840-1949, MIT) was already logged as single-line/column crops with no full pages; kkkkhanl/churro-chinese-handwritten (Lo Chia-luen) (HF) is gated auto/non-commercial; zh-tdk-wu-xinrong-diary is blocked in the browser by site firewall (do not retry). New checks: SCUT-HCCDoc (modern camera-captured writing, non-commercial research only, Baidu/OneDrive), HIT-MW (modern collected writing, not archival), Wikimedia Commons Lu Xun Complete Manuscripts (1920s-1936, brush rather than fountain-pen/ballpoint), Zenodo 24406306 (Wellcome Or Chinese 13, single-page undated letter, machine-corrected not human-verified), and Zenodo/HF/IA searches returned no open >=10-page 20c pen-written Chinese letter or diary set with human transcriptions.",
                 "reopen": "An open >=10-page set of 1930-1985 fountain-pen/ballpoint Chinese letters or diaries with human-verified page-aligned transcriptions (or owner decision on gated Lo Chia-luen / non-commercial SCUT-HCCDoc)."
+              }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "C",
+                "pages": "2",
+                "tier": "Tier 1",
+                "source": "1980 Chinese-Indonesian Mingshu destiny manuscript (Zenodo 25078596, CC BY 4.0, 2 folded sheets)",
+                "url": "https://zenodo.org/records/25078596"
               }
             ]
           }
@@ -2692,6 +2788,15 @@
                 "date": "2026-12-24",
                 "reason": "Checked Manchester Digital Collections (MS 315, MS 838 carry TEI cataloging metadata only, not folio text transcriptions), Leiden Lesson 53 (Or. 494 Shahnama, canonical paleography exercise), Georgian National Centre of Manuscripts Pd fund (images on asnad.org, no on-page transcriptions), OpenITI GitHub (no Tadhkirat/Dastur/Alam-ara). Found strong facsimile lead: Tadhkirat al-Muluk (BL Or. 9496, c. 1725 Safavid administrative manual, 130 folios) in Minorsky 1943 Gibb Memorial NS XVI on archive.org (tadhkirat-al-muluk-1943-minorsky, in.ernet.dli.2015.227105), plus Dastur al-Muluk (Marcinkowski 2002 / Kondo 2018), but no open born-digital Persian transcription matching Or. 9496 was found via web search.",
                 "reopen": "Fetch archive.org/details/tadhkirat-al-muluk-1943-minorsky via fetch-job to inspect Or. 9496 facsimile legibility/script, and check whether a born-digital Persian text of Dabir-Siyaqi (1953/1989) or Dastur al-Muluk exists (e.g. Miras-e Maktoob / Tehran Univ / digital library) to pair >=10 folios without manual transcription."
+              }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "B",
+                "pages": "9",
+                "tier": "Tier 1",
+                "source": "OpenITI MAKHZAN v2026.1.2 (Docs 38, 47_10100, 79, 3341 — non-canonical classical Nastaliq)",
+                "url": "https://zenodo.org/records/19861912"
               }
             ]
           },
@@ -2940,6 +3045,22 @@
                 "reason": "Try 2 (2026-12-24): Screened all 26 HF ottoman + 9 osmanli datasets (no Divani Arabic-script page GT; osmanlica-bench-v1/XyperAI text-only, Akis/Nufus/ott-ledger Latin), MBZUAI/DuwatBench (~230 Diwani samples are Arabic calligraphy panels ~7.5 words/sample from LoC/NYPL/Pinterest, not Ottoman decrees), CahidArda/ferman-1851 (1 document < 10p floor), scriptott (IYTE crowdsourcing platform, no released GT export found), Zenodo (MAKHZAN 5 divani pages, LOTUC Latin poetry), T.C. Devlet Arsivleri Muhimme Defterleri (Latin transliteration/summaries), and source_harvest.py --gap (0 unseen candidates).",
                 "reopen": "An open-license dataset or facsimile edition releases >=10 distinct 16c-19c Ottoman imperial or provincial Divani chancery document pages (fermans, berats, buyuruldus, muhimme registers) paired with human-verified original Arabic-script Ottoman Turkish transcription."
               }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "B",
+                "pages": "5",
+                "tier": "Tier 1",
+                "source": "OpenITI MAKHZAN v2026.1.2 (5 Ottoman Divani pages)",
+                "url": "https://zenodo.org/records/19861912"
+              },
+              {
+                "group": "C",
+                "pages": "1",
+                "tier": "Tier 1/2",
+                "source": "CahidArda/ferman-1851 (1851 Feraset-i Serife Berati)",
+                "url": "https://github.com/CahidArda/ferman-1851"
+              }
             ]
           },
           {
@@ -2963,6 +3084,15 @@
                 "date": "2026-12-24",
                 "reason": "Verified MAKHZAN metadata directly: 5 Ottoman taliq pages (4 Behcet el-fetava Leipzig Cod. Turc. 104, 1 Kitab-i Tava'if-i asere Leiden Or. 1076) + 3 nastaliq (2 Baleybelen mixed, 1 Serh-i Hafiz Ottoman/Persian), below 10-page floor (2 A'jab al-'ujab pages are naskh with ta'liq tilt). Transkribus models (Ottoman Fatwa Manuscript by makifberber, MultiHTR OttomanTurkish_generic) and IYTE Etykette/Scriptott publish no open GT dataset; Osmanlica-com/OttomanPages is layout-only; Akis-Ottoman-Dataset is predominantly Nesih; Archive.org Osmanli Arsivinde Seyhulislam Fetvalari (2015) has Latin transliteration rather than Arabic-script Unicode.",
                 "reopen": "Open release of GT pages from Ottoman Fatwa Manuscript / MultiHTR / HTR-Sicil / IYTE Scriptott, or 5+ additional Ottoman taliq pages with original-script Arabic Unicode transcriptions."
+              }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "B",
+                "pages": "5-8",
+                "tier": "Tier 1",
+                "source": "OpenITI MAKHZAN v2026.1.2 (5 Ottoman taliq: Leipzig Cod. Turc. 104 + Leiden Or. 1076; +3 nastaliq)",
+                "url": "https://zenodo.org/records/19861912"
               }
             ]
           },
@@ -2991,6 +3121,15 @@
             ],
             "handed_off": [
               "tr-afetinan-medeni-bilgiler-1969"
+            ],
+            "fallback_candidates": [
+              {
+                "group": "C",
+                "pages": "3",
+                "tier": "Tier 2",
+                "source": "tr.wikisource Dizin:Cemal Gursel'den Ethem Menderes'e mektup.pdf (3 handwritten pages)",
+                "url": "https://tr.wikisource.org/"
+              }
             ]
           }
         ],
@@ -3885,6 +4024,15 @@
                 "reason": "No >=10p open Garshuni/Syriac archival+correspondence scan+Syriac-script transcription found on try 2: Zenodo 23304340 (Basci 2026 Mor Behnam Kurdish Garshuni PDF) inspected (15 specimen photos, only 40 Syriac chars, Turkish classification only); Sophro Mhiro (Zenodo 17406773) weights-only/mostly Biblical; htr-school-vienna 2024--Syriac & 2025-syriac are literary/Biblical; HF garshuni/karshuni empty; nomikos-project/syriac-manuscript-htr still 7 literary pages; IA/Commons/Wikisource have no archival GT pairs; hugoye hv17n2dinno returns HTTP 403; syriacheritageproject.org ZFRN CEN 001 (1870 register, 171 leaves) is published by Gorgias Press 2009 (copyrighted) with scans gated at vHMML; BL Or. 9326 (Shamir letters) not found digitized.",
                 "reopen": "At least 10 pages of 17c-19c Garshuni or Syriac-script archival letters/documents with open scans and Syriac-script human transcription (e.g. digitized BL Or. 9326 paired with an open edition, or an open transcription of Deir al-Za'faran/Mardin ZFRN CEN 001 or other Garshuni archival registers/letters)."
               }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "B",
+                "pages": "7",
+                "tier": "Tier 1",
+                "source": "nomikos-project/syriac-manuscript-htr (Alqosh NDS MS 65, CC BY 4.0 — note: East Syriac literary, not archival Garshuni)",
+                "url": "https://huggingface.co/datasets/nomikos-project/syriac-manuscript-htr"
+              }
             ]
           }
         ],
@@ -4308,6 +4456,15 @@
                 "reason": "Checked new angles: source_harvest --gap (Figshare 34855710 is word/char crops only; Zenodo 22926639 false positive), FloChiff/ehri-dataset (Polish sub-corpus primarily typewritten), GitHub gsgalezowski/quantum_archival (Kraśnik civil registers), RepOD icm.edu.pl (databases/metadata only), Transkribus Polski Wieszcz / Polish M2 (models only), and Polona/CBJ/Delet Portal (no open >=10p page-aligned Polish handwritten letter/diary GT package).",
                 "reopen": "Open downloadable >=10p page-aligned Polish handwritten letter/diary set (1840-1945) with human transcriptions (e.g. Polona, EHRI, ŻIH Delet/CBJ, RepOD, Zenodo), or 2+ further proofread/validated pages on pl.wikisource."
               }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "B",
+                "pages": "8",
+                "tier": "Tier 1",
+                "source": "pl.wikisource handwritten letters (Federowski 1883 x4, 1898 x1, Teodorowicz 1931 x3 — all q=4)",
+                "url": "https://pl.wikisource.org/"
+              }
             ]
           },
           {
@@ -4465,6 +4622,15 @@
                 "reason": "vi.wikisource periodical scans have about six proofread pages; no Vietnamese historical newspaper dataset with independent human text found; Nu Gioi Chung images and typed Phu Nu Tan Van articles have no page-aligned text.",
                 "reopen": "At least 10 page-aligned human-typed pages of a 1915-1965 Quoc ngu newspaper or periodical."
               }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "B",
+                "pages": "~6",
+                "tier": "Tier 2",
+                "source": "vi.wikisource periodical scans (Nam Phong, Cuu Quoc, Gia Dinh bao, Cong bao — q=3/4)",
+                "url": "https://vi.wikisource.org/"
+              }
             ]
           },
           {
@@ -4580,6 +4746,15 @@
                 "date": "2026-12-24",
                 "reason": "Searched Zenodo, Hugging Face, GitHub, OpenAlex, Budaya Lab (NUS), DREAMSEA, Leiden, British Library, and SOAS in English and Malay/Indonesian: no open 17c-19c Jawi handwritten hikayat/syair manuscript with >=10 pages of human Jawi-script transcription (scholarly editions such as SOAS MS 37082 / Zenodo 1188770 transliterate into Rumi; Budaya Lab datasets cover 20c print newspapers or layout only; OpenITI MAKHZAN has ~5 Jawi pages). ms/id/mul.wikisource returned HTTP 429 and were not probed further. Also screened Zenodo (4) and Hugging Face (12) harvest batches for Tier 1.a/1.b gaps.",
                 "reopen": ">=10 scanned pages of a 1650-1895 handwritten Malay Jawi hikayat/syair codex paired with an independent human transcription in original Jawi Arabic script (e.g. a ProofreadPage index on ms/id.wikisource once 429 clears, or a published facsimile+Jawi-script edition)."
+              }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "B",
+                "pages": "~5",
+                "tier": "Tier 1",
+                "source": "OpenITI MAKHZAN v2026.1.2 (~5 Malay Jawi manuscript pages)",
+                "url": "https://zenodo.org/records/19861912"
               }
             ]
           },
@@ -5338,6 +5513,15 @@
                 "reason": "hu.wikisource has only 23 Index pages total; Bessenyei 1772 has 3 q=3 pages and Trienti Kate has 0 q=3/4 pages. No open standalone RMK/RMNy OCR GT dataset found on Zenodo/HF/GitHub.",
                 "reopen": "An open-licensed 1550-1790 Hungarian print edition with >=10 scanned pages and page-aligned human transcription."
               }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "C",
+                "pages": "3",
+                "tier": "Tier 2",
+                "source": "hu.wikisource Index:Bessenyei Gyorgy - Agis tragediaja 1772.djvu (3 q=3 pages)",
+                "url": "https://hu.wikisource.org/"
+              }
             ]
           },
           {
@@ -5725,6 +5909,25 @@
                 "reason": "Web search for 14th-16th c. Ge'ez page-level ground truth: Gunda Gunde images carry no transcriptions; DHQ 17.3 transcriptions are unreleased line data; no open facsimile edition of early charters or hagiography seen",
                 "reopen": "A public, human-made original-script transcription of 10+ pages of a non-scriptural 1350-1580 Ge'ez codex with page images"
               }
+            ],
+            "handed_off": [
+              "gez-bnf-abb247-physiologus"
+            ],
+            "fallback_candidates": [
+              {
+                "group": "A",
+                "pages": "11",
+                "tier": "Tier 1",
+                "source": "Beta Masaheft BNFabb247.xml (BnF Ethiopien d'Abbadie 247 — clickthrough gez-bnf-abb247-physiologus)",
+                "url": "https://gallica.bnf.fr/"
+              },
+              {
+                "group": "B",
+                "pages": "7",
+                "tier": "Tier 1",
+                "source": "Beta Masaheft EMML1832 TEI (Archives of Hayq documentary additions, 7 clean sides)",
+                "url": "https://github.com/BetaMasaheft/Manuscripts"
+              }
             ]
           },
           {
@@ -5906,6 +6109,15 @@
                 "reason": "Second try (new ground beyond try 1): systematically queried th.wikisource.org Index NS 252 by periodical/press keywords (สยามแพทย์, สยามรัฐ, ราชกิจจานุเบกษา, วารสาร, หนังสือพิมพ์, จดหมายเหตุ, รัฐสภาสาร, ดุสิตสมิต, ไทยเขษม, ศรีกรุง, ประชาชาติ, ศิลปากร) and ProofreadPage fields (ประเภท=วารสาร/หนังสือพิมพ์/นิตยสาร/จุลสาร, จากวารสาร=); searched HF Datasets API (thai newspaper/periodical/magazine/gazette/historical, siamese, siam, bangkok, ratchakitcha), Zenodo API (thai newspaper/periodical/ocr, siamese newspaper, bangkok recorder), and web searches for Chulalongkorn (digital.car.chula.ac.th), Thammasat (digital.library.tu.ac.th), SEADL (sea.lib.niu.edu), CRL (crl.edu), and archive.org. Results: ประเภท=หนังสือพิมพ์/นิตยสาร/จุลสาร all 0 hits; 550 non-COVID ประเภท=วารสาร hits are Royal Gazette legal acts/decrees (single-column official notices, not dense multi-column newspapers; also covered via PDF text in OpenThaiOCR-Bench-v1). สยามแพทย์ - ๒๔๖๗.pdf (29/29 q=3) is a 1924 cremation medical book (ประเภท=หนังสือ), not a periodical. Sayamrat 2475.djvu (27/29 q=3) is a 1932 printed history book (ประเภท=หนังสือ), not a newspaper issue. สยามรัฐเปลี่ยนแปลงการปกครองฯ (๑) - ๒๔๗๕.pdf is only 4 pages. TU Digital Collections (Prachachat) and Chula Digital Collections hold historical Thai newspapers but without open-licensed downloadable human-verified transcriptions (some TU full text restricted to university members). No open-licensed >=10-page 1910-1965 Thai newspaper/periodical dataset with human-verified page-aligned Unicode text found.",
                 "reopen": "Open-licensed >=10-page 1910-1965 Thai multi-column newspaper/periodical scan set with human-verified original-script Unicode transcriptions (e.g. proofread th.wikisource.org issues of รัฐสภาสาร or another periodical, SEA-DocScene data upload, or Chula/TU/NLT/Kyoto CSEAS releasing paired human transcriptions)."
               }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "C",
+                "pages": "4",
+                "tier": "Tier 2",
+                "source": "th.wikisource ดัชนี:สยามรัฐเปลี่ยนแปลงการปกครองฯ (๑) - ๒๔๗๕.pdf (4 pages)",
+                "url": "https://th.wikisource.org/"
+              }
             ]
           },
           {
@@ -5943,6 +6155,15 @@
                 "date": "2026-12-24",
                 "reason": "Searched Zenodo, Hugging Face, GitHub, Kaggle, Mendeley Data, Figshare, Dataverse, OSF, Transkribus/READ-COOP Model Hub, Internet Archive, British Library EAP, National Archives of Thailand (archives.nat.go.th), Fine Arts Department (finearts.go.th), National Library of Thailand (d-library.nlt.go.th), Vajirayana, and Thai Wikisource (th.wikisource.org). No open-licensed, downloadable, page-aligned 1920-1975 modern pen-written Thai cursive letters or administrative drafts dataset found. Chamchong et al. (ICDAR 2019) collected Thai National Library manuscripts without public raw release (HF mirror already logged as HTTP 401 gated); Burapha-TH and KVIS Thai OCR (Mendeley 10.17632/8nr3pbdk5c.1) are isolated modern characters/digits/syllables; iapp/thai_handwriting_dataset (BEST2019 + Wang) is modern crowdsourced sentences; typhoon-ai/ThaiOCRBench is a modern general VLM benchmark; Transkribus has no public Thai HTR model indexed. On th.wikisource.org, 'จดหมายถึงพจน์ เภกะนันท์ (๑๙๗๐).pdf' (postmarked 2 June 1970) is a single ProofreadPage letter (too short for a 10+ page stratum), while other 'จดหมายเหตุ'/'สาส์นสมเด็จ'/'บันทึกพระยาทรงสุรเดชเมื่อวันปฏิวัติ' items are printed editions.",
                 "reopen": "An open-licensed set of >=10 scanned 1920-1975 modern pen-written Thai handwritten letters or administrative drafts with page-aligned human transcriptions: e.g., a multi-page handwritten ProofreadPage Index on th.wikisource.org, a public release from the National Archives of Thailand (archives.nat.go.th) or university archives (Chulalongkorn/Thammasat/Silpakorn) with paired diplomatic transcriptions, or a newly opened historical Thai HTR dataset on Hugging Face/Zenodo."
+              }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "C",
+                "pages": "1",
+                "tier": "Tier 2",
+                "source": "th.wikisource จดหมายถึงพจน์ เภกะนันท์ (๑๙๗๐).pdf (1 ProofreadPage handwritten letter)",
+                "url": "https://th.wikisource.org/"
               }
             ]
           }
@@ -6384,6 +6605,9 @@
             "reason": "2026-12-24 screen: multilingual Wikisource (unproofread pages only), Internet Archive, Hugging Face, CA-OCR-Bench.",
             "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
           }
+        ],
+        "handed_off": [
+          "uz-bukhara-inqilabining-tarikhi-2010"
         ]
       },
       {
@@ -6411,7 +6635,12 @@
             "reason": "2026-12-24 screen, metadata only: two Hugging Face and GitHub page sets without documented historical scans or transcribers.",
             "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
           }
-        ]
+        ],
+        "known_source": {
+          "date": "2026-12-24",
+          "url": "https://github.com/yhan818/Pashto-Dataset/tree/d9be05c704ec43c20dbecec4968d69784452ae61",
+          "evidence": "Scarce-material fallback (exhausted 3/3): Han & Rychlik Pashto-Dataset non-Qur'an pages (azu_acku_bp173_4_ray62_1381 pg001-004 + bp189 pg011) — 5 pages with manual transcription (Tier 1, Group B; verify full-page line coverage)."
+        }
       },
       {
         "rank": 40,
@@ -6739,6 +6968,15 @@
             "reason": "2 earlier search notes in dead-ends.jsonl name Tajik without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-open-slot-dataset-sweep.md.",
             "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
           }
+        ],
+        "fallback_candidates": [
+          {
+            "group": "B",
+            "pages": "~5",
+            "tier": "Tier 2",
+            "source": "Multilingual Wikisource Namunai adabiyoti tojik (Cyrillic index, pp. 3-7)",
+            "url": "https://wikisource.org/"
+          }
         ]
       },
       {
@@ -6972,7 +7210,12 @@
             "reason": "Somali third search (2026-12-24): multilingual Wikisource Akhriski Fududa still has 6 Page entries; web searches surfaced scans of Kirk's 1905 grammar and Reinisch/Schleicher texts but no independent human transcription keyed to those pages",
             "reopen": "A published diplomatic transcription keyed to at least 10 scanned Somali pages"
           }
-        ]
+        ],
+        "known_source": {
+          "date": "2026-12-24",
+          "url": "https://wikisource.org/wiki/Index:Akhriski_Fududa.djvu",
+          "evidence": "Scarce-material fallback (exhausted 3/3): 1909 Somali Akhriski Fududa on multilingual Wikisource — 6 Page: entries (Tier 2, Group B)."
+        }
       },
       {
         "id": "rw",
@@ -7031,7 +7274,12 @@
             "reason": "Tigrinya third search (2026-12-24): the multilingual Wikisource category holds two unrelated pages; web searches found no historical page-image release with human transcription",
             "reopen": "A published diplomatic transcription keyed to at least 10 scanned Tigrinya pages"
           }
-        ]
+        ],
+        "known_source": {
+          "date": "2026-12-24",
+          "url": "https://github.com/BetaMasaheft/Manuscripts",
+          "evidence": "Scarce-material fallback (exhausted 3/3): Beta Masaheft BLorient2263.xml & ESmr001.xml (xml:lang='ti') — 1-2 <pb> edition divs (Tier 1, Group C)."
+        }
       },
       {
         "id": "st-tn-zu",
@@ -7148,6 +7396,9 @@
             "reason": "Third try (2026-12-24, web search): no original-spelling transcription aligned to >=10 facsimile pages and no released Guarani HTR ground truth found beyond the sources already screened.",
             "reopen": "A released page-level Guarani HTR/OCR dataset, or a named editor's original-spelling transcription of >=10 pages with facsimiles."
           }
+        ],
+        "handed_off": [
+          "gn-guarinihape-tecocue-2016"
         ]
       },
       {

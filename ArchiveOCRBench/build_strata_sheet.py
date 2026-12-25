@@ -285,6 +285,7 @@ def build_rows(
                 "lead": sl.get("lead") or "",
                 "notes": sl.get("notes") or "",
                 "known_source": sl.get("known_source") or None,
+                "fallback_candidates": sl.get("fallback_candidates") or [],
                 "manual_followups": followups,
                 "substituted_from": sl.get("substituted_from") or "",
             })
@@ -340,6 +341,7 @@ def build_rows(
             "lead": entry.get("lead") or "",
             "notes": "",
             "known_source": entry.get("known_source") or None,
+            "fallback_candidates": entry.get("fallback_candidates") or [],
             "manual_followups": followups,
             "substituted_from": "",
         })
@@ -394,6 +396,7 @@ def build_rows(
             "lead": entry.get("lead") or "",
             "notes": "",
             "known_source": entry.get("known_source") or None,
+            "fallback_candidates": entry.get("fallback_candidates") or [],
             "manual_followups": followups,
             "substituted_from": "",
         })
@@ -924,6 +927,24 @@ function renderDetailCell(r) {
       ks.append(ev);
     }
     td.append(ks);
+  }
+
+  if (r.fallback_candidates && r.fallback_candidates.length) {
+    const det = el("details", null, "tries-details");
+    if (state.expandAll) det.open = true;
+    det.append(el("summary", `Scarce fallback candidates (${r.fallback_candidates.length} on hand after Try 3)`));
+    r.fallback_candidates.forEach(fb => {
+      const te = el("div", null, "try-entry");
+      te.append(badge(`Grp ${fb.group || "?"}`, "is-open"), document.createTextNode(" "), badge(`${fb.pages || "?"}p`, "is-held"), document.createTextNode(" "));
+      if (fb.tier) te.append(badge(fb.tier, "is-t1"), document.createTextNode(" "));
+      appendLinkedText(te, fb.source || "");
+      if (fb.url) {
+        te.append(document.createTextNode(" · "));
+        appendLinkedText(te, fb.url);
+      }
+      det.append(te);
+    });
+    td.append(det);
   }
 
   if (r.manual_followups && r.manual_followups.length) {

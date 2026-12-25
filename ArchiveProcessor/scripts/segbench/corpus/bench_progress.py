@@ -382,6 +382,7 @@ def build_state(
                 **({"held": held} if held else {}),
                 **({"tries": tries} if tries else {}),
                 **({"known_source": sl["known_source"]} if status == "open" and sl.get("known_source") else {}),
+                **({"fallback_candidates": sl["fallback_candidates"]} if status == "open" and sl.get("fallback_candidates") else {}),
                 "slot_id": sl["slot_id"],
                 "title": sl["title"],
                 "modality": sl["modality"],
@@ -556,10 +557,12 @@ def tier_own_gaps(state: dict[str, Any], tier: str) -> list[tuple[int, dict[str,
     policy = state.get("policy") or {}
     std_floor = int(policy.get("standard_page_floor", 10))
     scarce_floor = int(policy.get("scarce_page_floor", 1))
-    scarce_min_tries = int(policy.get("scarce_min_tries", 2))
+    scarce_min_tries = int(policy.get("scarce_min_tries", 3))
     for entry, item in out:
         if entry.get("known_source"):
             item["known_source"] = entry["known_source"]
+        if entry.get("fallback_candidates"):
+            item["fallback_candidates"] = entry["fallback_candidates"]
         n_tries = len(tries_of(entry))
         if entry.get("tries"):
             item["earlier_tries"] = entry["tries"]
@@ -567,12 +570,16 @@ def tier_own_gaps(state: dict[str, Any], tier: str) -> list[tuple[int, dict[str,
             item["page_floor"] = scarce_floor
             item["scarce_fallback_eligible"] = True
             item["page_floor_note"] = (
-                f"Scarce-material fallback active ({n_tries} prior tries): {scarce_floor}–{std_floor - 1} "
-                f"genuine human-transcribed pages may be frozen as a short/specimen stratum "
+                f"Exhausted ({n_tries}/{scarce_min_tries} tries): scarce-material fallback active — "
+                f"{scarce_floor}–{std_floor - 1} genuine human-transcribed pages may be frozen as a short/specimen stratum "
                 f"(excluded from {std_floor}-page ArchiveOCR-Index clusters; upgradeable later if a >={std_floor}p source is found)."
             )
         else:
             item["page_floor"] = std_floor
+            item["page_floor_note"] = (
+                f"Standard {std_floor}-page floor (try {n_tries + 1}/{scarce_min_tries}): exhaust full search for >={std_floor}p; "
+                f"log any clean 1–{std_floor - 1}p find in fallback_candidates without stopping early."
+            )
     return [(0 if entry.get("known_source") else len(tries_of(entry)), item) for entry, item in out]
 
 
@@ -1812,11 +1819,32 @@ def searchable_gaps(state: dict[str, Any], requested_tier: str) -> list[tuple[in
             "region": e["region"],
             "lead": e.get("lead", ""),
         }))
+    policy = state.get("policy") or {}
+    std_floor = int(policy.get("standard_page_floor", 10))
+    scarce_floor = int(policy.get("scarce_page_floor", 1))
+    scarce_min_tries = int(policy.get("scarce_min_tries", 3))
     for entry, item in out:
         if entry.get("known_source"):
             item["known_source"] = entry["known_source"]
+        if entry.get("fallback_candidates"):
+            item["fallback_candidates"] = entry["fallback_candidates"]
+        n_tries = len(entry.get("tries") or [])
         if entry.get("tries"):
             item["earlier_tries"] = entry["tries"]
+        if n_tries >= scarce_min_tries:
+            item["page_floor"] = scarce_floor
+            item["scarce_fallback_eligible"] = True
+            item["page_floor_note"] = (
+                f"Exhausted ({n_tries}/{scarce_min_tries} tries): scarce-material fallback active — "
+                f"{scarce_floor}–{std_floor - 1} genuine human-transcribed pages may be frozen as a short/specimen stratum "
+                f"(excluded from {std_floor}-page ArchiveOCR-Index clusters; upgradeable later if a >={std_floor}p source is found)."
+            )
+        else:
+            item["page_floor"] = std_floor
+            item["page_floor_note"] = (
+                f"Standard {std_floor}-page floor (try {n_tries + 1}/{scarce_min_tries}): exhaust full search for >={std_floor}p; "
+                f"log any clean 1–{std_floor - 1}p find in fallback_candidates without stopping early."
+            )
     return [(0 if entry.get("known_source") else len(entry.get("tries") or []), item) for entry, item in out]
 
 
