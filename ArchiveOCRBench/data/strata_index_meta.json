@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 448,
+    "strata_total": 449,
     "tier1_strata": 332,
-    "clusters_total": 1510,
-    "pages_total": 11411,
+    "clusters_total": 1511,
+    "pages_total": 11433,
     "unmapped_language_script_pairs": [
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
@@ -142,19 +142,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 381,
+      "excluded_atlas_only": 382,
       "unmapped_pending_audit": 208
     },
     "by_eligibility_clusters": {
       "eligible": 903,
-      "excluded": 381,
+      "excluded": 382,
       "pending": 226
     },
     "by_convention_flags_status": {
-      "pending_audit": 1510
+      "pending_audit": 1511
     },
     "by_difficulty_rating": {
-      "pending": 1510
+      "pending": 1511
     }
   },
   "strata": {
@@ -1337,6 +1337,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L179:commons-salt-abyssinia-1814"
+      ]
+    },
+    "L180": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 22,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L180:gutenberg-20205-yucatec-maya-chic-7d115b"
       ]
     },
     "L19": {
@@ -14409,6 +14418,37 @@
       "unmapped_language_scripts": [
         "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn"
       ]
+    },
+    "L180:gutenberg-20205-yucatec-maya-chic-7d115b": {
+      "source_cluster_id": "L180:gutenberg-20205-yucatec-maya-chic-7d115b",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L180",
+      "gt_tier": "Tier 2",
+      "page_count": 22,
+      "script_family": "Latn",
+      "lang_script_family": "yua_Latn",
+      "fineweb2_pairs": [
+        "yua_Latn"
+      ],
+      "fineweb2_below_100m": true
     },
     "L19:livingstone-bambarre-diary": {
       "source_cluster_id": "L19:livingstone-bambarre-diary",

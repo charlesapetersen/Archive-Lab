@@ -129,6 +129,7 @@
     "l178_mapudungun_valdivia_1684.py": "f805b2ffb28082ddb5de0ee6245a8925335c0696848ff449aee8d9d2a607eab3",
     "l179_salt_abyssinia_1814.py": "cd5c8918c5a50cf37afd335d42b937c260443b64492abd51d0432e40b1589ac1",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
+    "l180_yucatec_maya_chicxulub_1882.py": "4fd25c90429f78075ffac289e4190c1d13d0b980a1a4619307669014043f4289",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
     "l21_hassall_letterbook.py": "7d8ea82ed9d2f5ae5650f09b881a359f0d0e3c7549afaa82b6cfa92b905f745a",
@@ -331,6 +332,7 @@
     "n292_ojibwe_long_1904.py": "25c20429e58f32591d8995d2ef29ed068cd935699211ec626cd9e249175167f9",
     "n293_yao_maples_1888.py": "8c66e717148964dee343bd0f7622abf5d0942479eb307227805c343f8a9178a4",
     "n294_mandan_maximilian_1906.py": "e38f07b30e1e680c3a2308188e94f33c0b83acab61f1c25dc60b1c9c93ad1d52",
+    "n295_iban_howell_1900.py": "4baba3c607fbf6f3238d77fd8bfde41f36293a6c42104bd074fdf0febbf6d862",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
@@ -452,8 +454,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n295_iban_howell_1900.py": "4baba3c607fbf6f3238d77fd8bfde41f36293a6c42104bd074fdf0febbf6d862"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -1411,6 +1412,23 @@
       "review_evidence": "15 clean late-17th-century printed colonial Mapudungun grammar pages (PDF pp. 9–10, 12–16, 18–25; printed pp. 2–3, 5–9, 11–18; 27,501 chars, 87 paragraph lines): 2 Validated (quality 4: PDF pp. 9–10) and 13 Proofread (quality 3: PDF pp. 12–16, 18–25). All secular grammar chapters (DE LA PRONVNCIACION, Y ORTOGRAPHIA, DECLARACION, DECLINACION, CONIVGACION); excluded front matter (pp. 1–8), table-layout pages (pp. 11, 17), and later Confessonario/religious sections. Kept conservatively at Tier 2 (external-human-unreviewed); visual inspection of pp. 9, 10, 13, 15, 19 confirmed crisp 1684 Seville letterpress with show-through, italic glosses, pilcrows (¶), section marks (§), and fleuron ornaments (❈), and noted minor Wikisource normalizations (long-s ſ -> round s, rare small typos such as p. 13 cimi -> eimi). l178_mapudungun_valdivia_1684.py performs mechanical layout stripping only ({{am}}/{{an}}/{{om}} expanded, {{corr|orig|fix}} kept diplomatic as orig, &#42; -> *, emphasis markers stripped, NFC-normalized; stage1 == stage2 byte-for-byte; zero LLM edits). CHURRO-DS 107-shard audit (cbeaba69) clean (70.81 MB RSS): 0 real metadata hits (3 bare numeric '8485' hits in arletta/impact), 0 passage hits (1,018 anchors), 0/99,491 image SHA-256 hits (incl. source DjVu SHA-256), 0/35,100 heldout perceptual matches (0 borderline), 0 manifest duplicates.",
       "sha256": "86a053a29223ea12363e27395e79b134b5d27f0272b53ffdd4dd47943cc89051",
       "source_url": "https://es.wikisource.org/wiki/%C3%8Dndice:Valdivia,_Luis._1684._Arte_y_Gramatica_General_de_la_lengua_que_corre_en_todo_el_Reyno_de_Chile,_con_un_Vocabulario_y_Confessonario.djvu",
+      "url_field": "reference_url"
+    },
+    "L179": {
+      "gt_origin": "external-human-verified",
+      "host": "en.wikisource.org",
+      "publisher": "F. C. and J. Rivington, London (1814, Wikimedia Commons DjVu) & English Wikisource (Index:A voyage to Abyssinia (Salt).djvu, proofread by Sp1nd01)",
+      "review_evidence": "12 consecutive proofread (level 3) multi-column Horn & East African comparative vocabulary pages (printed pp. 403–414 / DjVu pp. 411–422; 16,203 total chars, mean 1,350.2 chars/page) from Henry Salt, A Voyage to Abyssinia (London, 1814), Appendix No. I. Public-domain Wikimedia Commons DjVu renders (1280x2177/2178 RGB JPEG) paired with English Wikisource human-proofread text extracted deterministically by l179_salt_abyssinia_1814.py. Visually spot-checked pp. 411, 413, 415, 417, 419, and 422 against the 1814 letterpress scans; applied verified Check 1 typo fix on p. 411 ('Arré, or burra.' -> 'Arré, or bura.'). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs; 0 Afar/metadata/passage/SHA/held-out/intradraw matches).",
+      "sha256": "b6d50dfeaa636973197014b49a2ad7e2fadcec82f1086351da734cb9ffbf8f85",
+      "url_field": "reference_url"
+    },
+    "L180": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "D. G. Brinton (Philadelphia, 1882; Library of Aboriginal American Literature No. I; Getty Research Institute / Internet Archive mayachronicles00briniala) & Project Gutenberg #20205",
+      "review_evidence": "22 consecutive clean late-19th-century printed Yucatec Maya historical chronicle pages (section V: The Chronicle of Chac Xulub Chen by Nakuk Pech, 1562; printed pp. 193–214, PDF pp. 201–222; 25,392 chars, 60 paragraph lines; 113 reversed-c ɔ/Ɔ and 80 barred-h ħ/Ħ). First printed Yucatec Maya stratum in ArchiveOCRBench (distinct medium and era from L157 1643–1788 handwritten Xiu papers and L81 1847–1857 handwritten Caste War letters). Public-domain 1882 scan (mayachronicles00briniala.pdf, SHA-256 666a1909cb974b7792a4152209832548f9705844065cb5f10eb9384a632ddc71, rendered at 200 DPI PNG) paired with human-proofread Project Gutenberg #20205 HTML (pg20205-images.html, SHA-256 b9b95314af306bcb5e93c11f0b472ab6bafc4e57a1a60e41a48104fe3646e424). Kept conservatively at Tier 2 (external-human-unreviewed). Visual inspection of PDF pp. 201, 202, 206, 210, 214, 218, 222 confirmed crisp 1882 letterpress with reversed-c (ɔ/Ɔ), barred-h (ħ/Ħ), italic glosses, superscript D^n/D^on, and exact diplomatic preservation (incl. p. 198 yahaubiI). l180_yucatec_maya_chicxulub_1882.py performs mechanical HTML layout stripping only (stage1 == stage2 byte-for-byte; gt_integrity.check_builder PASS). CHURRO-DS 107-shard audit (cbeaba69) clean (38.62 MB peak RSS): 0 metadata hits, 0 passage hits (966 anchors), 0/99,491 image SHA-256 hits (incl. source PDF SHA-256), 0/51,480 heldout perceptual matches (0 borderline), 0 intradraw matches, 0 manifest duplicates, 2 unrelated bare-numeric text_identifier_hits (europeana/00008332, impact/00423132).",
+      "sha256": "70289abe531a0cd9128646f1faf53472dedb42ff9a8d7799cf9b6e1fc4690e36",
+      "source_url": "https://www.gutenberg.org/ebooks/20205",
       "url_field": "reference_url"
     },
     "L19": {
@@ -3688,6 +3706,38 @@
       "sha256": "75ed5ef5b0918f67fd49266371b7373ae3a66f584121c59aa58d6df3bb5aa917",
       "url_field": "reference_url"
     },
+    "N292": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "Arthur H. Clark Co. (Cleveland, 1904; Internet Archive earlywesterntrav02thwauoft) & Project Gutenberg #75593 (released 2025-03-11)",
+      "review_evidence": "16 crisp, footnote-free two-column Chippeway–English vocabulary pages (pp. 289–304; 11,454 total chars, 312 Ojibwe phonetic acute/stress markers) from John Long's 1791 vocabulary reprinted in Thwaites (ed.), Early Western Travels 1748–1846, Vol. II (1904). Rendered at 300 DPI from public-domain PDF earlywesterntrav02thwauoft.pdf (offset PDF p. = printed p. + 6), scaled to 2,000 px longer edge (RGB JPEG q=92). Ground truth extracted deterministically by n292_ojibwe_long_1904.py (SHA-256 25c20429e58f...) from human-proofread PG #75593 (released 2025-03-11). Visually spot-checked pp. 289, 290, 293, 300, and 304 against the scans; applied verified Check 1 typo fix on p. 293 (Cwween -> Cáwween) and normalized PGDP ´ (U+00B4) to printed right single quote ’ (U+2019). Clean CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows; 0 Ojibwe records, 0 metadata hits, 0 passage hits across 435 anchors, 0 image SHA hits, 0 intradraw matches, 0 held-out perceptual hits across 37,440 pairs; 8 unrelated English text_identifier hits; peak RSS 52.95 MB).",
+      "sha256": "efb6fa987599d4a6c076473f682c3396dec8f9040da675e70796758820ac7747",
+      "url_field": "reference_url"
+    },
+    "N293": {
+      "gt_origin": "external-human-verified",
+      "host": "en.wikisource.org",
+      "publisher": "Universities' Mission Press, Zanzibar (1888, Digi-Hub BV045290969) & English Wikisource (Index:Yao-English vocabulary - Maples - 1888.pdf, proofread by Treebitt)",
+      "review_evidence": "12 consecutive proofread (level 3) two-column Yao-English vocabulary pages (printed pp. 1–12, scan pp. 17–28, letters A through CHINY; 18,216 total chars, mean 1,518.0 chars/page) from Chauncy Maples (ed.), Yao-English Vocabulary (Zanzibar, 1888). Public-domain Digi-Hub IIIF scans (1200x1972 RGB JPEG) paired with English Wikisource human-proofread text extracted deterministically by n293_yao_maples_1888.py. Visually spot-checked pp. 17, 18, 20, 22, and 27 against the 1888 letterpress scans; applied verified Check 1 typo fixes on p. 17 (son in low -> son in law) and p. 27 (Chinjila ku, -> Chinjila ku-,). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs; 0 Yao/metadata/passage/SHA/held-out/intradraw matches).",
+      "sha256": "9483666eef8a6a8967cf0ec2eb58fd030097114192d5878f2af835936b7385fb",
+      "url_field": "reference_url"
+    },
+    "N294": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "Arthur H. Clark Co. (Cleveland, 1906; Internet Archive earlywesterntr24thwa) & Project Gutenberg #48235",
+      "review_evidence": "14 consecutive, crisp, footnote-free two-column Mandan–English vocabulary pages (pp. 236–249; 32,967 total chars, 1,343 Mandan phonetic markers) from Maximilian, Prince of Wied's Travels in the Interior of North America, 1832–1834, Part III (Thwaites, ed., Early Western Travels 1748–1846, Vol. XXIV, 1906). Rendered at 300 DPI from public-domain PDF earlywesterntr24thwa.pdf (offset PDF p. = printed p. + 6), scaled to 2,000 px longer edge (RGB JPEG q=92). Ground truth extracted deterministically by n294_mandan_maximilian_1906.py (SHA-256 e38f07b30e1e...) from human-proofread PG #48235. Visually spot-checked pp. 235 (excluded due to bottom footnote tail), 236, 240, 242, 245, 248, and 249 against the scans. Clean CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows; 0 Mandan records, 0 metadata hits, 0 passage hits across 1,187 anchors, 0 image SHA hits, 0 intradraw matches, 0 held-out perceptual hits across 32,760 pairs; 313 unrelated European mentions of '\\bmaximilian\\b'; peak RSS 68.23 MB).",
+      "sha256": "9071266d5e7bde9ac158debc8f1ab0faa86f4a8891f153a2642a38be505943ef",
+      "url_field": "reference_url"
+    },
+    "N295": {
+      "gt_origin": "external-human-verified",
+      "host": "en.wikisource.org",
+      "publisher": "American Mission Press, Singapore (1900, IA aseadyakdiction00bailgoog) & English Wikisource (Index:A SEA Dyak Dictionary in alphabetical parts, with examples and quotations shewing the use and meaning of words.pdf, proofread by Cerevisae)",
+      "review_evidence": "12 consecutive proofread (level 3) two-column Sea Dayak (Iban) dictionary pages (printed pp. 1–12, WS pp. 13–24, IA pp. 18–29, letters A–BALUT; 60,645 total chars, mean 5,053.8 chars/page) from William Howell & D. J. S. Bailey, A Sea Dyak Dictionary (Singapore, 1900). Public-domain Google Books / IA scans (907x1423 RGB PNG at 160 DPI) paired with English Wikisource human-proofread text extracted deterministically by n295_iban_howell_1900.py. Visually spot-checked pp. 1, 2, 3, 5, 7, and 12 against the 1900 letterpress scans; applied verified Check 1 typo fixes on p. 2 (lya->Iya x3), p. 5 ('Andaa ,'->'Andaa,'), p. 7 (lya->Iya, 'bendar, antu'->'bendar antu', 'Put it. on'->'Put it on'), and p. 12 ('wrap up. entangle.'->'wrap up, entangle.', 'bendar.'->'bendar,'). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs, 206.14 MB peak RSS; 0 Iban/passage/SHA/held-out/intradraw matches).",
+      "sha256": "0a1d09825717316cd1822a5f075dc2b59ba887bad07e2e0b3949936a4a0a1197",
+      "url_field": "reference_url"
+    },
     "N30": {
       "gt_origin": "external-human-verified",
       "host": "or.wikisource.org",
@@ -4259,46 +4309,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N292": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "www.gutenberg.org",
-      "publisher": "Arthur H. Clark Co. (Cleveland, 1904; Internet Archive earlywesterntrav02thwauoft) & Project Gutenberg #75593 (released 2025-03-11)",
-      "review_evidence": "16 crisp, footnote-free two-column Chippeway–English vocabulary pages (pp. 289–304; 11,454 total chars, 312 Ojibwe phonetic acute/stress markers) from John Long's 1791 vocabulary reprinted in Thwaites (ed.), Early Western Travels 1748–1846, Vol. II (1904). Rendered at 300 DPI from public-domain PDF earlywesterntrav02thwauoft.pdf (offset PDF p. = printed p. + 6), scaled to 2,000 px longer edge (RGB JPEG q=92). Ground truth extracted deterministically by n292_ojibwe_long_1904.py (SHA-256 25c20429e58f...) from human-proofread PG #75593 (released 2025-03-11). Visually spot-checked pp. 289, 290, 293, 300, and 304 against the scans; applied verified Check 1 typo fix on p. 293 (Cwween -> Cáwween) and normalized PGDP ´ (U+00B4) to printed right single quote ’ (U+2019). Clean CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows; 0 Ojibwe records, 0 metadata hits, 0 passage hits across 435 anchors, 0 image SHA hits, 0 intradraw matches, 0 held-out perceptual hits across 37,440 pairs; 8 unrelated English text_identifier hits; peak RSS 52.95 MB).",
-      "sha256": "efb6fa987599d4a6c076473f682c3396dec8f9040da675e70796758820ac7747",
-      "url_field": "reference_url"
-    },
-    "N293": {
-      "gt_origin": "external-human-verified",
-      "host": "en.wikisource.org",
-      "publisher": "Universities' Mission Press, Zanzibar (1888, Digi-Hub BV045290969) & English Wikisource (Index:Yao-English vocabulary - Maples - 1888.pdf, proofread by Treebitt)",
-      "review_evidence": "12 consecutive proofread (level 3) two-column Yao-English vocabulary pages (printed pp. 1–12, scan pp. 17–28, letters A through CHINY; 18,216 total chars, mean 1,518.0 chars/page) from Chauncy Maples (ed.), Yao-English Vocabulary (Zanzibar, 1888). Public-domain Digi-Hub IIIF scans (1200x1972 RGB JPEG) paired with English Wikisource human-proofread text extracted deterministically by n293_yao_maples_1888.py. Visually spot-checked pp. 17, 18, 20, 22, and 27 against the 1888 letterpress scans; applied verified Check 1 typo fixes on p. 17 (son in low -> son in law) and p. 27 (Chinjila ku, -> Chinjila ku-,). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs; 0 Yao/metadata/passage/SHA/held-out/intradraw matches).",
-      "sha256": "9483666eef8a6a8967cf0ec2eb58fd030097114192d5878f2af835936b7385fb",
-      "url_field": "reference_url"
-    },
-    "N294": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "www.gutenberg.org",
-      "publisher": "Arthur H. Clark Co. (Cleveland, 1906; Internet Archive earlywesterntr24thwa) & Project Gutenberg #48235",
-      "review_evidence": "14 consecutive, crisp, footnote-free two-column Mandan–English vocabulary pages (pp. 236–249; 32,967 total chars, 1,343 Mandan phonetic markers) from Maximilian, Prince of Wied's Travels in the Interior of North America, 1832–1834, Part III (Thwaites, ed., Early Western Travels 1748–1846, Vol. XXIV, 1906). Rendered at 300 DPI from public-domain PDF earlywesterntr24thwa.pdf (offset PDF p. = printed p. + 6), scaled to 2,000 px longer edge (RGB JPEG q=92). Ground truth extracted deterministically by n294_mandan_maximilian_1906.py (SHA-256 e38f07b30e1e...) from human-proofread PG #48235. Visually spot-checked pp. 235 (excluded due to bottom footnote tail), 236, 240, 242, 245, 248, and 249 against the scans. Clean CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows; 0 Mandan records, 0 metadata hits, 0 passage hits across 1,187 anchors, 0 image SHA hits, 0 intradraw matches, 0 held-out perceptual hits across 32,760 pairs; 313 unrelated European mentions of '\\bmaximilian\\b'; peak RSS 68.23 MB).",
-      "sha256": "9071266d5e7bde9ac158debc8f1ab0faa86f4a8891f153a2642a38be505943ef",
-      "url_field": "reference_url"
-    },
-    "L179": {
-      "gt_origin": "external-human-verified",
-      "host": "en.wikisource.org",
-      "publisher": "F. C. and J. Rivington, London (1814, Wikimedia Commons DjVu) & English Wikisource (Index:A voyage to Abyssinia (Salt).djvu, proofread by Sp1nd01)",
-      "review_evidence": "12 consecutive proofread (level 3) multi-column Horn & East African comparative vocabulary pages (printed pp. 403–414 / DjVu pp. 411–422; 16,203 total chars, mean 1,350.2 chars/page) from Henry Salt, A Voyage to Abyssinia (London, 1814), Appendix No. I. Public-domain Wikimedia Commons DjVu renders (1280x2177/2178 RGB JPEG) paired with English Wikisource human-proofread text extracted deterministically by l179_salt_abyssinia_1814.py. Visually spot-checked pp. 411, 413, 415, 417, 419, and 422 against the 1814 letterpress scans; applied verified Check 1 typo fix on p. 411 ('Arré, or burra.' -> 'Arré, or bura.'). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs; 0 Afar/metadata/passage/SHA/held-out/intradraw matches).",
-      "sha256": "b6d50dfeaa636973197014b49a2ad7e2fadcec82f1086351da734cb9ffbf8f85",
-      "url_field": "reference_url"
-    },
-    "N295": {
-      "gt_origin": "external-human-verified",
-      "host": "en.wikisource.org",
-      "publisher": "American Mission Press, Singapore (1900, IA aseadyakdiction00bailgoog) & English Wikisource (Index:A SEA Dyak Dictionary in alphabetical parts, with examples and quotations shewing the use and meaning of words.pdf, proofread by Cerevisae)",
-      "review_evidence": "12 consecutive proofread (level 3) two-column Sea Dayak (Iban) dictionary pages (printed pp. 1–12, WS pp. 13–24, IA pp. 18–29, letters A–BALUT; 60,645 total chars, mean 5,053.8 chars/page) from William Howell & D. J. S. Bailey, A Sea Dyak Dictionary (Singapore, 1900). Public-domain Google Books / IA scans (907x1423 RGB PNG at 160 DPI) paired with English Wikisource human-proofread text extracted deterministically by n295_iban_howell_1900.py. Visually spot-checked pp. 1, 2, 3, 5, 7, and 12 against the 1900 letterpress scans; applied verified Check 1 typo fixes on p. 2 (lya->Iya x3), p. 5 ('Andaa ,'->'Andaa,'), p. 7 (lya->Iya, 'bendar, antu'->'bendar antu', 'Put it. on'->'Put it on'), and p. 12 ('wrap up. entangle.'->'wrap up, entangle.', 'bendar.'->'bendar,'). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs, 206.14 MB peak RSS; 0 Iban/passage/SHA/held-out/intradraw matches).",
-      "sha256": "0a1d09825717316cd1822a5f075dc2b59ba887bad07e2e0b3949936a4a0a1197",
       "url_field": "reference_url"
     }
   }

@@ -10454,6 +10454,13 @@
         "script": "Latn",
         "region": "Southeast Asia",
         "country": "Malaysia"
+      },
+      {
+        "stratum": "L180",
+        "language": "Yucatec Maya",
+        "script": "Latn",
+        "region": "Latin America",
+        "country": "Mexico"
       }
     ],
     "region_tries": {
@@ -11304,12 +11311,161 @@
       "region": "Oceania",
       "country": "Federated States of Micronesia / New Caledonia"
     },
+    "L165": {
+      "tier": "1.a",
+      "language_id": "pt",
+      "language_name": "Portuguese",
+      "slot_id": "pt-hw-20c-cursive",
+      "status": "covered",
+      "note": "14p BNP/E3 1915-1935 Fernando Pessoa archival handwritten notebook & loose-leaf manuscripts (cceh/pessoa-corpus, CC BY 4.0)."
+    },
+    "L166": {
+      "tier": "1.a",
+      "language_id": "nl",
+      "language_name": "Dutch",
+      "slot_id": "nl-hw-medieval-bastarda"
+    },
+    "L167": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "minangkabau",
+      "language_name": "Minangkabau",
+      "script": "Latn",
+      "region": "Southeast Asia",
+      "country": "Indonesia",
+      "modality": "print"
+    },
+    "L168": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "kuz",
+      "language_name": "Kunza (Likan-Antai)",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Chile",
+      "modality": "print"
+    },
+    "L169": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "madurese",
+      "language_name": "Madurese",
+      "script": "Latn",
+      "region": "Southeast Asia",
+      "country": "Indonesia",
+      "modality": "print"
+    },
     "L17": {
       "tier": "2",
       "subgroup": "un_national",
       "language_id": "st-tn-zu",
       "language_name": "Southern Bantu official (Zulu/Xhosa/Sotho/Tswana)",
       "slot_id": "t2-un-st-tn-zu"
+    },
+    "L170": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "piv",
+      "language_name": "Pileni (Vaeakau-Taumako)",
+      "script": "Latn",
+      "region": "Oceania",
+      "country": "Solomon Islands",
+      "modality": "print"
+    },
+    "L171": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "ilocano",
+      "language_name": "Ilocano",
+      "script": "Latn",
+      "region": "Southeast Asia",
+      "country": "Philippines",
+      "modality": "print"
+    },
+    "L172": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "zoq",
+      "language_name": "Tapijulapa Zoque",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Mexico",
+      "modality": "handwriting"
+    },
+    "L173": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "alle1238",
+      "language_name": "Allentiac",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Argentina",
+      "modality": "print"
+    },
+    "L174": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "otomi",
+      "language_name": "Otomí (Hñähñu)",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Mexico",
+      "modality": "handwriting"
+    },
+    "L175": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "cak",
+      "language_name": "Kaqchikel Maya",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Guatemala",
+      "modality": "print"
+    },
+    "L176": {
+      "tier": "3",
+      "language_id": "ulawa",
+      "language_name": "Ulawa (Sa'a-Ulawa)",
+      "region": "Oceania"
+    },
+    "L177": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "ona",
+      "language_name": "Selk'nam (Ona)",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Argentina",
+      "modality": "print"
+    },
+    "L178": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "arn",
+      "language_name": "Mapudungun",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Chile",
+      "modality": "print"
+    },
+    "L179": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "aar",
+      "language_name": "Afar (with Saho, Nara, Beja, Fur, Agaw, Gumuz, Tigre, Amharic)",
+      "script": "Latn",
+      "region": "Africa",
+      "country": "Ethiopia",
+      "modality": "print"
+    },
+    "L180": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "yua",
+      "language_name": "Yucatec Maya",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Mexico"
     },
     "L19": {
       "tier": "1.a",
@@ -13133,6 +13289,13 @@
       "subgroup": "core",
       "modality": "handwriting"
     },
+    "N258": {
+      "tier": "1.b",
+      "language_id": "hu",
+      "slot_id": null,
+      "region": "Europe",
+      "note": "Depth expansion: A Tett (1915, ed. Kassák Lajos, issues 1–2, 23 pages, Tier 2 external-human-unreviewed, dHUpla / OSZK DBK; cleared 2026-12-24)."
+    },
     "N259": {
       "tier": "1.b",
       "language_id": "hu",
@@ -13308,6 +13471,12 @@
       "country": "India",
       "modality": "print"
     },
+    "N276": {
+      "tier": "1.a",
+      "language_id": "bn",
+      "language_name": "Bengali",
+      "slot_id": "bn-type-periodical"
+    },
     "N277": {
       "tier": "1.a",
       "language_id": "bn",
@@ -13325,12 +13494,168 @@
       "country": "Indonesia",
       "modality": "print"
     },
+    "N279": {
+      "tier": "1.a",
+      "language_id": "bn",
+      "language_name": "Bengali",
+      "slot_id": "bn-type-early-19c-serampore"
+    },
+    "N280": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "jv",
+      "language_name": "Javanese",
+      "slot_id": "t2-top40-jv",
+      "script": "Arab",
+      "region": "Southeast Asia",
+      "country": "Indonesia",
+      "modality": "print"
+    },
+    "N281": {
+      "tier": "1.a",
+      "language_id": "nl",
+      "language_name": "Dutch",
+      "slot_id": "nl-hw-20c-cursive"
+    },
+    "N282": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "tlingit",
+      "language_name": "Tlingit",
+      "script": "Latn",
+      "region": "North America",
+      "country": "United States",
+      "modality": "type"
+    },
+    "N283": {
+      "tier": "1.b",
+      "subgroup": "tier1_language_depth",
+      "language_id": "syc",
+      "language_name": "Classical Syriac",
+      "slot_id": "syc-hw-estrangela",
+      "script": "Syrc",
+      "region": "Middle East",
+      "country": "Syria",
+      "modality": "handwriting"
+    },
+    "N284": {
+      "tier": "1.b",
+      "language_id": "syc",
+      "slot_id": "syc-hw-serto-west",
+      "language_name": "Classical Syriac"
+    },
+    "N285": {
+      "tier": "1.b",
+      "language_id": "pl",
+      "language_name": "Polish",
+      "slot_id": "pl-hw-19c"
+    },
+    "N286": {
+      "tier": "1.a",
+      "subgroup": "tier1_language_depth",
+      "language_id": "ru",
+      "language_name": "Russian",
+      "slot_id": "ru-hw-muscovite-skoropis",
+      "script": "Cyrs",
+      "region": "Europe",
+      "country": "Russia",
+      "modality": "handwriting"
+    },
+    "N287": {
+      "tier": "2",
+      "subgroup": "top_40",
+      "language_id": "ps",
+      "language_name": "Pashto",
+      "slot_id": "tier2:ps",
+      "script": "Arab",
+      "region": "Central & South Asia",
+      "country": "Afghanistan",
+      "modality": "type"
+    },
+    "N288": {
+      "tier": "1.b",
+      "language_id": "vi",
+      "language_name": "Vietnamese (Quốc ngữ & Chữ Nôm)",
+      "slot_id": "vi-type-quocngu-news"
+    },
+    "N289": {
+      "tier": "2",
+      "subgroup": "un_national",
+      "language_id": "so",
+      "language_name": "Somali",
+      "script": "Latn",
+      "region": "Africa",
+      "country": "Somalia",
+      "modality": "print",
+      "slot_id": "tier2:so"
+    },
     "N29": {
       "tier": "2",
       "subgroup": "top_40",
       "language_id": "ml",
       "language_name": "Malayalam",
       "slot_id": "t2-top40-ml"
+    },
+    "N290": {
+      "tier": "1.b",
+      "subgroup": "core_world",
+      "language_id": "id-ms",
+      "language_name": "Indonesian / Malay (incl. Jawi)",
+      "slot_id": "id-ms-hw-jawi-ms",
+      "script": "Arab",
+      "region": "Southeast Asia",
+      "country": "Brunei / Indonesia",
+      "modality": "handwriting"
+    },
+    "N291": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "ofo",
+      "language_name": "Ofo",
+      "script": "Latn",
+      "region": "North America",
+      "country": "United States",
+      "modality": "type"
+    },
+    "N292": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "ciw",
+      "language_name": "Ojibwe",
+      "script": "Latn",
+      "region": "North America",
+      "country": "Canada",
+      "modality": "type"
+    },
+    "N293": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "yao",
+      "language_name": "Yao",
+      "script": "Latn",
+      "region": "Africa",
+      "country": "Tanzania",
+      "modality": "print"
+    },
+    "N294": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "mhq",
+      "language_name": "Mandan",
+      "script": "Latn",
+      "region": "North America",
+      "country": "United States",
+      "modality": "type"
+    },
+    "N295": {
+      "tier": "3",
+      "subgroup": "global_breadth",
+      "language_id": "iba",
+      "language_name": "Iban",
+      "script": "Latn",
+      "region": "Southeast Asia",
+      "country": "Malaysia",
+      "modality": "print"
     },
     "N3": {
       "tier": "1.a",
@@ -13807,315 +14132,6 @@
       "language_id": "el",
       "language_name": "Greek (Ancient / Byzantine / Modern)",
       "slot_id": "el-hw-papyri-byzantine"
-    },
-    "N276": {
-      "tier": "1.a",
-      "language_id": "bn",
-      "language_name": "Bengali",
-      "slot_id": "bn-type-periodical"
-    },
-    "N280": {
-      "tier": "2",
-      "subgroup": "top_40",
-      "language_id": "jv",
-      "language_name": "Javanese",
-      "slot_id": "t2-top40-jv",
-      "script": "Arab",
-      "region": "Southeast Asia",
-      "country": "Indonesia",
-      "modality": "print"
-    },
-    "N279": {
-      "tier": "1.a",
-      "language_id": "bn",
-      "language_name": "Bengali",
-      "slot_id": "bn-type-early-19c-serampore"
-    },
-    "N281": {
-      "tier": "1.a",
-      "language_id": "nl",
-      "language_name": "Dutch",
-      "slot_id": "nl-hw-20c-cursive"
-    },
-    "L165": {
-      "tier": "1.a",
-      "language_id": "pt",
-      "language_name": "Portuguese",
-      "slot_id": "pt-hw-20c-cursive",
-      "status": "covered",
-      "note": "14p BNP/E3 1915-1935 Fernando Pessoa archival handwritten notebook & loose-leaf manuscripts (cceh/pessoa-corpus, CC BY 4.0)."
-    },
-    "L166": {
-      "tier": "1.a",
-      "language_id": "nl",
-      "language_name": "Dutch",
-      "slot_id": "nl-hw-medieval-bastarda"
-    },
-    "L167": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "minangkabau",
-      "language_name": "Minangkabau",
-      "script": "Latn",
-      "region": "Southeast Asia",
-      "country": "Indonesia",
-      "modality": "print"
-    },
-    "L168": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "kuz",
-      "language_name": "Kunza (Likan-Antai)",
-      "script": "Latn",
-      "region": "Latin America",
-      "country": "Chile",
-      "modality": "print"
-    },
-    "N282": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "tlingit",
-      "language_name": "Tlingit",
-      "script": "Latn",
-      "region": "North America",
-      "country": "United States",
-      "modality": "type"
-    },
-    "L169": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "madurese",
-      "language_name": "Madurese",
-      "script": "Latn",
-      "region": "Southeast Asia",
-      "country": "Indonesia",
-      "modality": "print"
-    },
-    "L170": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "piv",
-      "language_name": "Pileni (Vaeakau-Taumako)",
-      "script": "Latn",
-      "region": "Oceania",
-      "country": "Solomon Islands",
-      "modality": "print"
-    },
-    "N284": {
-      "tier": "1.b",
-      "language_id": "syc",
-      "slot_id": "syc-hw-serto-west",
-      "language_name": "Classical Syriac"
-    },
-    "N283": {
-      "tier": "1.b",
-      "subgroup": "tier1_language_depth",
-      "language_id": "syc",
-      "language_name": "Classical Syriac",
-      "slot_id": "syc-hw-estrangela",
-      "script": "Syrc",
-      "region": "Middle East",
-      "country": "Syria",
-      "modality": "handwriting"
-    },
-    "L171": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "ilocano",
-      "language_name": "Ilocano",
-      "script": "Latn",
-      "region": "Southeast Asia",
-      "country": "Philippines",
-      "modality": "print"
-    },
-    "L172": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "zoq",
-      "language_name": "Tapijulapa Zoque",
-      "script": "Latn",
-      "region": "Latin America",
-      "country": "Mexico",
-      "modality": "handwriting"
-    },
-    "L173": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "alle1238",
-      "language_name": "Allentiac",
-      "script": "Latn",
-      "region": "Latin America",
-      "country": "Argentina",
-      "modality": "print"
-    },
-    "N285": {
-      "tier": "1.b",
-      "language_id": "pl",
-      "language_name": "Polish",
-      "slot_id": "pl-hw-19c"
-    },
-    "N258": {
-      "tier": "1.b",
-      "language_id": "hu",
-      "slot_id": null,
-      "region": "Europe",
-      "note": "Depth expansion: A Tett (1915, ed. Kassák Lajos, issues 1–2, 23 pages, Tier 2 external-human-unreviewed, dHUpla / OSZK DBK; cleared 2026-12-24)."
-    },
-    "L174": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "otomi",
-      "language_name": "Otomí (Hñähñu)",
-      "script": "Latn",
-      "region": "Latin America",
-      "country": "Mexico",
-      "modality": "handwriting"
-    },
-    "N286": {
-      "tier": "1.a",
-      "subgroup": "tier1_language_depth",
-      "language_id": "ru",
-      "language_name": "Russian",
-      "slot_id": "ru-hw-muscovite-skoropis",
-      "script": "Cyrs",
-      "region": "Europe",
-      "country": "Russia",
-      "modality": "handwriting"
-    },
-    "N287": {
-      "tier": "2",
-      "subgroup": "top_40",
-      "language_id": "ps",
-      "language_name": "Pashto",
-      "slot_id": "tier2:ps",
-      "script": "Arab",
-      "region": "Central & South Asia",
-      "country": "Afghanistan",
-      "modality": "type"
-    },
-    "N289": {
-      "tier": "2",
-      "subgroup": "un_national",
-      "language_id": "so",
-      "language_name": "Somali",
-      "script": "Latn",
-      "region": "Africa",
-      "country": "Somalia",
-      "modality": "print",
-      "slot_id": "tier2:so"
-    },
-    "N288": {
-      "tier": "1.b",
-      "language_id": "vi",
-      "language_name": "Vietnamese (Quốc ngữ & Chữ Nôm)",
-      "slot_id": "vi-type-quocngu-news"
-    },
-    "N290": {
-      "tier": "1.b",
-      "subgroup": "core_world",
-      "language_id": "id-ms",
-      "language_name": "Indonesian / Malay (incl. Jawi)",
-      "slot_id": "id-ms-hw-jawi-ms",
-      "script": "Arab",
-      "region": "Southeast Asia",
-      "country": "Brunei / Indonesia",
-      "modality": "handwriting"
-    },
-    "L175": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "cak",
-      "language_name": "Kaqchikel Maya",
-      "script": "Latn",
-      "region": "Latin America",
-      "country": "Guatemala",
-      "modality": "print"
-    },
-    "N291": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "ofo",
-      "language_name": "Ofo",
-      "script": "Latn",
-      "region": "North America",
-      "country": "United States",
-      "modality": "type"
-    },
-    "L176": {
-      "tier": "3",
-      "language_id": "ulawa",
-      "language_name": "Ulawa (Sa'a-Ulawa)",
-      "region": "Oceania"
-    },
-    "L177": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "ona",
-      "language_name": "Selk'nam (Ona)",
-      "script": "Latn",
-      "region": "Latin America",
-      "country": "Argentina",
-      "modality": "print"
-    },
-    "N292": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "ciw",
-      "language_name": "Ojibwe",
-      "script": "Latn",
-      "region": "North America",
-      "country": "Canada",
-      "modality": "type"
-    },
-    "N293": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "yao",
-      "language_name": "Yao",
-      "script": "Latn",
-      "region": "Africa",
-      "country": "Tanzania",
-      "modality": "print"
-    },
-    "L178": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "arn",
-      "language_name": "Mapudungun",
-      "script": "Latn",
-      "region": "Latin America",
-      "country": "Chile",
-      "modality": "print"
-    },
-    "N294": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "mhq",
-      "language_name": "Mandan",
-      "script": "Latn",
-      "region": "North America",
-      "country": "United States",
-      "modality": "type"
-    },
-    "L179": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "aar",
-      "language_name": "Afar (with Saho, Nara, Beja, Fur, Agaw, Gumuz, Tigre, Amharic)",
-      "script": "Latn",
-      "region": "Africa",
-      "country": "Ethiopia",
-      "modality": "print"
-    },
-    "N295": {
-      "tier": "3",
-      "subgroup": "global_breadth",
-      "language_id": "iba",
-      "language_name": "Iban",
-      "script": "Latn",
-      "region": "Southeast Asia",
-      "country": "Malaysia",
-      "modality": "print"
     }
   },
   "updated_date": "2026-12-25",
