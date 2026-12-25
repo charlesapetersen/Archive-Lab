@@ -48043,6 +48043,14 @@
     "pages": 15
    },
    {
+    "stratum": "N302",
+    "language": "Georgian",
+    "script": "Geor",
+    "era": "1936",
+    "kind": "1936 Tbilisi printed historical biography in Georgian Mkhedruli preserving 19c orthography",
+    "pages": 12
+   },
+   {
     "stratum": "N31",
     "language": "Kannada",
     "script": "Knda",
@@ -229023,14 +229031,70 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N302",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1936 Tbilisi printed edition preserving 19th-century Georgian Mkhedruli prose orthography",
+     "script": "Georgian (Mkhedruli)",
+     "languages": "Georgian",
+     "kind": "20th-century printed book (Georgian Mkhedruli historical biography)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 12,
+     "countries": [
+      "GE"
+     ],
+     "place": "Tbilisi, Georgia",
+     "place_precision": "provenance",
+     "place_basis": "Platon Ioseliani, Cxovreba Giorgi Mecametisa, ed. Akaki Gatserelia (Tbilisi, 1936; NPLG Iverieli dspace.nplg.gov.ge/handle/1234/65059).",
+     "lon": 44.79,
+     "lat": 41.72,
+     "x": 587.21,
+     "y": 121.94,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Fills Tier 1.b slot ka-type-mkhedruli (1880-1940 Georgian Mkhedruli printed book). 12 crisp, footnote-free, illustration-free pages (printed pp. 24-28, 36-37, 39-41, 44-45; PDF pp. 64-68, 76-77, 79-81, 84-85; 23,304 total chars, 12 archaic chars). Native 300 DPI embedded RGB JPEGs (762x1201 px) + ka.wikisource revid 74958 (publish_image: false). Tier 2 reference (external-human-unreviewed).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dspace.nplg.gov.ge/handle/1234/65059"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ka.wikisource.org/w/index.php?oldid=74958"
+      }
+     ],
+     "licences": [
+      "1936 Georgian printed edition (NPLG Iverieli digital library); ka.wikisource.org CC BY-SA 4.0"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 476,
-    "captured_pages": 12435,
+    "captured_strata": 477,
+    "captured_pages": 12447,
     "frozen_pages": 895,
-    "extension_pages": 11545,
-    "total_pages": 12440,
+    "extension_pages": 11557,
+    "total_pages": 12452,
     "local_ready": 153,
     "open_ready": 24,
     "cloud_leads": 68,
@@ -229106,9 +229170,9 @@
     }
    },
    "totals": {
-    "live_strata": 473,
+    "live_strata": 474,
     "base_strata": 15,
-    "ext_strata": 458,
+    "ext_strata": 459,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
@@ -229125,7 +229189,7 @@
      "1.b": {
       "total": 21,
       "complete": 3,
-      "covered_slots": 75,
+      "covered_slots": 77,
       "total_slots": 114
      }
     },
@@ -239588,8 +239652,8 @@
       ],
       "headroom_note": "Western Yiddish Vaybertaytsh (E11 0.886) strong.",
       "material_strategy": "Western Yiddish Vaybertaytsh is covered (E11); add Eastern Yiddish 20c newspaper/book (square Hebrew type) or cursive correspondence.",
-      "covered_slots": 3,
-      "open_slots": 2,
+      "covered_slots": 4,
+      "open_slots": 1,
       "total_slots": 5,
       "complete": false,
       "slots": [
@@ -239735,36 +239799,44 @@
         "fill_likelihood_note": null
        },
        {
-        "tries": [
-         {
-          "date": "2026-12-24",
-          "reason": "Searched HeOCR/hocrgen, figshare YidTakNL, Transkribus Yiddish models, Wikisource page namespace, a letters site and facsimile editions: no downloadable page-aligned Yiddish-script transcription of 19th-20th century handwriting.",
-          "reopen": "A published page-aligned Yiddish-script transcription of 19th-20th century letters or diaries with scans (a named-editor edition or a validated Wikisource index)."
-         }
-        ],
         "slot_id": "yi-hw-19c-20c-cursive",
         "title": "19c\u201320c Eastern Yiddish handwritten correspondence, memoirs & notebooks",
         "modality": "handwriting",
         "format_note": "letters & memoirs",
         "script": "Hebr",
         "period": "1870\u20131955",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N300",
+          "origin": "ext",
+          "pages": 15,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
         "lead": "YIVO / Ringelblum Archive / USHMM / Zenodo",
         "notes": "Major 19c\u201320c Eastern European & diaspora Yiddish archival handwriting.",
-        "attempts": 1,
+        "attempts": null,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": null,
+        "fill_likelihood_label": null,
+        "fill_likelihood_note": null
        }
       ],
-      "strata_count": 3,
-      "pages_total": 91,
+      "strata_count": 4,
+      "pages_total": 106,
       "gemini_scored": 1,
       "codex_sol_scored": 1,
       "claude_scored": 0,
@@ -239788,8 +239860,8 @@
       ],
       "headroom_note": "Asomtavruli stone frozen. Bookhands and Mkhedruli remain open.",
       "material_strategy": "Keep Asomtavruli stone, medieval bookhands and later Mkhedruli print and handwriting in distinct slots.",
-      "covered_slots": 2,
-      "open_slots": 4,
+      "covered_slots": 3,
+      "open_slots": 3,
       "total_slots": 6,
       "complete": false,
       "slots": [
@@ -239830,32 +239902,40 @@
         "fill_likelihood_note": null
        },
        {
-        "tries": [
-         {
-          "date": "2026-12-24",
-          "reason": "ka.wikisource has two Index files (1832 newspaper, membership form); wikisource.org Georgian Page namespace hits (1854 Kartlis Tskhovreba, 1964 Pechevi, a US Constitution) showed no proofread pages; web searches of Zenodo, Hugging Face (synthetic and raw web text only) and TITUS/GNC found no scan paired with human text.",
-          "reopen": "A human-typed or proofread 19th or early 20th century Georgian printed book with 10 or more pages tied to scans, such as proofread pages in the wikisource.org index of the 1854 Chubinov Kartlis Tskhovreba."
-         }
-        ],
         "slot_id": "ka-type-mkhedruli",
         "title": "19c\u2013early 20c Georgian Mkhedruli printed book",
         "modality": "type",
         "format_note": "printed book",
         "script": "Geor",
         "period": "1880\u20131940",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N302",
+          "origin": "ext",
+          "pages": 12,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 0,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": null,
+          "best_local_reader": null,
+          "verdict": "frozen_unscored"
+         }
+        ],
         "lead": "Open: Georgian Wikisource (ka.wikisource) ProofreadPage / National Parliamentary Library of Georgia",
         "notes": "Top missing Tier 1.b script.",
-        "attempts": 1,
+        "attempts": null,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~40\u201350%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; moderate chance on remaining attempts."
+        "fill_likelihood": null,
+        "fill_likelihood_label": null,
+        "fill_likelihood_note": null
        },
        {
         "slot_id": "ka-hw-nuskhuri",
@@ -239983,8 +240063,8 @@
         "fill_likelihood_note": "1 of 3 search attempts exhausted; moderate chance on remaining attempts."
        }
       ],
-      "strata_count": 2,
-      "pages_total": 40,
+      "strata_count": 3,
+      "pages_total": 52,
       "gemini_scored": 0,
       "codex_sol_scored": 0,
       "claude_scored": 0,
@@ -251287,6 +251367,17 @@
      "slot_id": "yi-hw-19c-20c-cursive",
      "modality": "handwriting",
      "script": "Hebr"
+    },
+    "N302": {
+     "tier": "1.b",
+     "subgroup": "recommended_scholarly",
+     "language_id": "ka",
+     "language_name": "Georgian",
+     "script": "Geor",
+     "region": "Western Asia",
+     "country": "Georgia",
+     "modality": "type",
+     "slot_id": "ka-type-mkhedruli"
     }
    }
   }
