@@ -1,0 +1,452 @@
+{
+  "stratum": "N281",
+  "draw_sha256": "1c4c6a79d83330654d4188b9737e7c1bc7af333a37401999fcab8cb2ee85b841",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1094,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "dev-00000-of-00003",
+      "clarysse",
+      "clarysse/27_corrected"
+    ],
+    [
+      "dev-00000-of-00003",
+      "clarysse",
+      "clarysse/10_corrected"
+    ],
+    [
+      "dev-00000-of-00003",
+      "clarysse",
+      "clarysse/26_corrected"
+    ],
+    [
+      "dev-00000-of-00003",
+      "clarysse",
+      "clarysse/32_corrected"
+    ],
+    [
+      "dev-00000-of-00003",
+      "clarysse",
+      "clarysse/16_corrected"
+    ],
+    [
+      "test-00000-of-00003",
+      "clarysse",
+      "clarysse/12_corrected"
+    ],
+    [
+      "test-00000-of-00003",
+      "clarysse",
+      "clarysse/25_corrected"
+    ],
+    [
+      "test-00000-of-00003",
+      "clarysse",
+      "clarysse/36_corrected"
+    ],
+    [
+      "test-00000-of-00003",
+      "clarysse",
+      "clarysse/31_corrected"
+    ],
+    [
+      "test-00000-of-00003",
+      "clarysse",
+      "clarysse/19_corrected"
+    ],
+    [
+      "test-00000-of-00003",
+      "clarysse",
+      "clarysse/15_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/04_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/05_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/03_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/06_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/08_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/09_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/07_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/11_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/13_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/14_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/18_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/17_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/20_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/22_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/23_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/24_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/29_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/28_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/33_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/34_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/30_corrected"
+    ],
+    [
+      "train-00051-of-00101",
+      "clarysse",
+      "clarysse/35_corrected"
+    ]
+  ],
+  "text_identifier_hits": 0,
+  "text_identifier_samples": [],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 190,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 33,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 46800,
+  "heldout_matches": [
+    [
+      "dev-00000-of-00003.parquet",
+      162,
+      "p10",
+      "perceptual",
+      0,
+      8,
+      0.9999
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      172,
+      "p32",
+      "perceptual",
+      0,
+      6,
+      0.9998
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      177,
+      "p16",
+      "perceptual",
+      0,
+      5,
+      0.9999
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      155,
+      "p12",
+      "perceptual",
+      0,
+      10,
+      0.9999
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      165,
+      "p36",
+      "perceptual",
+      2,
+      4,
+      0.9998
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      180,
+      "p15",
+      "perceptual",
+      3,
+      5,
+      0.9999
+    ]
+  ],
+  "heldout_borderline_count": 54,
+  "heldout_borderline_top": [
+    [
+      "test-00000-of-00003.parquet",
+      175,
+      "p18",
+      "borderline",
+      8,
+      76,
+      0.9894
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      155,
+      "p13",
+      "borderline",
+      7,
+      55,
+      0.9715
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      156,
+      "p29",
+      "borderline",
+      8,
+      80,
+      0.9629
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      177,
+      "p20",
+      "borderline",
+      8,
+      83,
+      0.953
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      175,
+      "p16",
+      "borderline",
+      7,
+      69,
+      0.9526
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      155,
+      "p15",
+      "borderline",
+      3,
+      59,
+      0.9519
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      180,
+      "p12",
+      "borderline",
+      2,
+      50,
+      0.9513
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      156,
+      "p30",
+      "borderline",
+      7,
+      79,
+      0.951
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      167,
+      "p29",
+      "borderline",
+      5,
+      87,
+      0.9491
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      170,
+      "p29",
+      "borderline",
+      4,
+      84,
+      0.9465
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      172,
+      "p33",
+      "borderline",
+      4,
+      86,
+      0.9435
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      172,
+      "p30",
+      "borderline",
+      6,
+      86,
+      0.9419
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      170,
+      "p33",
+      "borderline",
+      5,
+      85,
+      0.9376
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      172,
+      "p34",
+      "borderline",
+      4,
+      93,
+      0.936
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      167,
+      "p30",
+      "borderline",
+      4,
+      88,
+      0.9348
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      170,
+      "p34",
+      "borderline",
+      5,
+      88,
+      0.9306
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      167,
+      "p33",
+      "borderline",
+      6,
+      80,
+      0.9301
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      160,
+      "p33",
+      "borderline",
+      6,
+      69,
+      0.9225
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      167,
+      "p32",
+      "borderline",
+      6,
+      88,
+      0.9208
+    ],
+    [
+      "dev-00000-of-00003.parquet",
+      167,
+      "p34",
+      "borderline",
+      6,
+      87,
+      0.9196
+    ]
+  ],
+  "peak_rss_mb": 49.17,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "dutch_language_records": 6278
+}

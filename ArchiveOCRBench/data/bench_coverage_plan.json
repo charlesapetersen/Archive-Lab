@@ -3617,10 +3617,12 @@
             "format_note": "letters & notebooks",
             "script": "Latn",
             "period": "1915–1975",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N281"
+            ],
+            "status_hint": "covered",
             "lead": "NIOD / Dutch digital archives / Zenodo",
-            "notes": "Modern 20c Dutch pen cursive.",
+            "notes": "Modern 20c Dutch pen cursive. Filled 2026-12-24 by N281 (20 two-page prose spreads / 40 diary pages, Dagboek Ernest Clarysse Oct 1914 - Apr 1915, Europeana 1914-1918 contribution 18715 CC BY-SA 3.0 scans + Zenodo 13769222 CC0 manually validated PageXML, 880 lines / 28,096 chars; scoped CHURRO-DS overlap exclusion — exclude every CHURRO-DS-trained model from scoring N281).",
             "tries": [
               {
                 "date": "2026-12-24",
@@ -10973,6 +10975,12 @@
       "language_id": "bn",
       "language_name": "Bengali",
       "slot_id": "bn-type-early-19c-serampore"
+    },
+    "N281": {
+      "tier": "1.a",
+      "language_id": "nl",
+      "language_name": "Dutch",
+      "slot_id": "nl-hw-20c-cursive"
     }
   },
   "updated_date": "2026-12-24",
