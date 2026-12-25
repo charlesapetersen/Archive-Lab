@@ -108,6 +108,7 @@
     "l159_nheengatu_o_selvagem_1876.py": "dc8ae36a6059e43f81c6d89a7de1ec55fdbf5b10f60c8a7bcafbbec2acb1c0ad",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
     "l160_en_doddington_1756.py": "d698b6e388bde7372a9500ed2d7f954b98cd30f3155609c3ca0dde5ff986deef",
+    "l161_en_defoe_chimera_1720.py": "4860850a527bb524b85ddacc7d48d0bbf084a2e7a8d259ab9d90222e709cc05c",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
@@ -1194,6 +1195,15 @@
       "publisher_work": "https://github.com/textcreationpartnership/K032959.000",
       "review_evidence": "Tier 1: ECCO-TCP Phase 1 (K032959.000, CC0 1.0) is a keyed diplomatic transcription with Oxford/Michigan editorial proofreading of samples (APEX keying). 13 body pages selected deterministically (frame >= 3, at most 1 <gap reason=\"illegible\"/>): 6 zero-gap pages (printed pp. 4, 17, 21, 24, 27, 29) and 7 single-letter-gap pages (printed pp. 7, 16, 18, 19, 20, 23, 31) where the single <gap> element is omitted deterministically without completion (<0.07% of chars per affected page). Extracted deterministically by l160_en_doddington_1756.py from the pinned XML; native 1-bit CCITT bitonal frames extracted losslessly via pdfimages -png from CW0124634151.pdf (Gale citation sheet on PDF page 32 excluded). Sample images were viewed only to check legibility, degradation (bleed-through, speckling, broken type), and 1:1 alignment. No text authored, checked, or corrected by an LLM or against the scans.",
       "sha256": "91e55b1a30e6d5cdeac03410fcbf82e8f35469a8602ee041b96cda4ca16e80dd",
+      "url_field": "reference_url"
+    },
+    "L161": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Text Creation Partnership (ECCO-TCP Phase I, CC0) / Gale ECCO (microfilm images).",
+      "publisher_work": "https://github.com/TextCreationPartnership/K050274.000",
+      "review_evidence": "Tier 1: ECCO-TCP Phase I (K050274.000, CC0 1.0 Universal) provides human-keyed diplomatic transcriptions preserving original 18th-century long-s (ſ) and printer spelling/typos (711 long-s chars across the 30-page draw). All 30 selected <body> <pb> pages have >=500 chars and zero <gap>/<note>/<unclear>/<figure>/<table>/<list>/<item>/<floatingText>/<expan>/<am>/<ex>/<add>/<del>/non-EOLhyphen <g> tags; 25 contain numeric financial figures. Extracted deterministically by l161_en_defoe_chimera_1720.py from the pinned XML (fa49706b3f0375fe557f8022069fbbf4204d0bff90d437ca9d7c723011e394b9) and Gale ECCO microfilm PDF (d4650878c1920edeb0f8ffe58a8b282c7c28550763c64f48f2a05c1ecd9b8a70). Visual inspection of title page and frames 3, 20, 31, and 72 confirmed authentic 1720 degraded microfilm speckle/breakup, 1-to-1 alignment, and fidelity to printer typos (e.g. prodigiouſlp, Pnblick on f003). No text authored, checked, or corrected by an LLM.",
+      "sha256": "5fbebef512ce59162683724801ed4bcc920bd27aa86c1b3c94913927fcf4c628",
       "url_field": "reference_url"
     },
     "L17": {
