@@ -8012,6 +8012,11 @@
                 "date": "2026-12-24",
                 "reason": "Coptic SCRIPTORIUM Bohairic corpora (keyed or OCRed from printed editions), Hugging Face/web search for Bohairic manuscript HTR sets (SCAM and its leaves are Sahidic; nomikos model card names no manuscripts), Vatican digital-edition search",
                 "reopen": "A page- or line-diplomatic transcription of a non-scriptural Bohairic manuscript with matching page images. Checked 2026-12-24: kkkamur07/nomikos training-pipeline release card (coptic-manuscript-htr) is Sahidic CLM 359 only (no images). Unchecked: whether Evelyn-White 1926 (monasteriesofwdi01evel, 34 MB PDF on IA) has >=10 Bohairic plates paired with Unicode text elsewhere (none found on GitHub)."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Checked Evelyn-White 1926 (monasteriesofwdi01evel_djvu.txt List of Plates: mostly parchment; only ~5 paper plates incl. Appendix I XXIV B), CoptOT/BCEP VMR API (312 Bohairic Euchologia = 0 transcribed even w/ includePrivateTranscriptions=ALL; bo 3003L/3005L lectionaries = 1/0 published transcribed pages; bo 3000L-3015L = 0), Zenodo API (9 bohairic hits, no MS GT), Hugging Face (0 bohairic/copto-arabic datasets), Figshare API (CSLA/articles only), paths-erc/coptic-texts (Middle Egypt CMCL text-only), IA (inventories/Kircher 1643 print). NAKALA returned HTTP 503; GitHub search API rate-limited (403).",
+                "reopen": "A >=10-page non-scriptural or bilingual 13c-19c Bohairic Coptic paper manuscript with page-aligned diplomatic transcription (e.g., when BCEP publishes transcriptions for its 312 Euchologia, or a diplomatic Copto-Arabic scala/colophon/hagiography facsimile+text dataset appears on NAKALA/GitHub/Zenodo)."
               }
             ],
             "live_tries": [
