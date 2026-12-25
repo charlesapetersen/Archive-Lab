@@ -1594,7 +1594,14 @@
             "lead": "RAN Archive / Tsiolkovsky / Vernadsky / Miklouho-Maclay / Russian Wikisource & Wikimedia Commons digitized scholarly notebooks with editorial transcriptions",
             "notes": "Autonomous substitute for ru-hw-19c-imperial-admin (2026-12-25). Distinct from existing strata: Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), civil cursive correspondence (ru-hw-19c-cursive / N317), Old Believer poluustav (ru-hw-old-believer-pomorskii), and retired Imperial admin registers (ru-hw-19c-imperial-admin): handwritten scientific/technical field notebooks and drafts with diagrams, abbreviations, and marginalia.",
             "substituted_from": "ru-hw-19c-imperial-admin",
-            "distinct_from": "Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), civil cursive correspondence (ru-hw-19c-cursive / N317), Old Believer poluustav (ru-hw-old-believer-pomorskii), and retired Imperial admin registers (ru-hw-19c-imperial-admin): handwritten scientific/technical field notebooks and drafts with diagrams, abbreviations, and marginalia."
+            "distinct_from": "Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), civil cursive correspondence (ru-hw-19c-cursive / N317), Old Believer poluustav (ru-hw-old-believer-pomorskii), and retired Imperial admin registers (ru-hw-19c-imperial-admin): handwritten scientific/technical field notebooks and drafts with diagrams, abbreviations, and marginalia.",
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Try 1/3: swept ARRAN (book-1533.pdf Tsiolkovsky Album is 1933 typescript with minor pencil edits + © 2021, not handwriting; 26 printed catalog hits), Zenodo (CyrillicHist 23449078 is 11c-16c masks only), HF (tsiolkovsky-papers text-only; Limerencii/rustensai modern essays, no license), Commons/ru.wikisource (<=4 loose Album pages, rest printed), IA, GitHub, OpenAlex, LOC (403), Prozhito API (404). No open >=10p handwritten paired Russian scientific/expedition notebook found.",
+                "reopen": "Open-licensed >=10p handwritten 1800-1940 Russian scientific/engineering/expedition notebook with page-aligned editorial transcription (e.g., ARRAN/RANAR/RGO/Miklouho-Maclay/Vernadsky/Mendeleev exhibition or archival facsimile)."
+              }
+            ]
           },
           {
             "slot_id": "ru-hw-muscovite-skoropis",
