@@ -31,7 +31,7 @@ public enum PreservationCopy {
     }
 
     public enum Format: String, Codable, Sendable {
-        case jpeg, heic, png, tiff, pdf
+        case jpeg, heic, png, tiff, pdf, jp2, cr2, bmp
 
         public init?(extension suffix: String) {
             switch suffix.lowercased() {
@@ -40,6 +40,9 @@ public enum PreservationCopy {
             case "png": self = .png
             case "tif", "tiff": self = .tiff
             case "pdf": self = .pdf
+            case "jp2": self = .jp2
+            case "cr2": self = .cr2
+            case "bmp": self = .bmp
             default: return nil
             }
         }

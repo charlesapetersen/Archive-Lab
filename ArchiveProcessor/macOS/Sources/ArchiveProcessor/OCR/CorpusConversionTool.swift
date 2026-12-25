@@ -1,4 +1,4 @@
-#if DEBUG
+#if DEBUG || CORPUS_CONVERSION_TOOL
 import ArchiveCore
 import CoreGraphics
 import CoreImage
@@ -12,6 +12,10 @@ import VisionOCRKit
 /// Offline command used by the scoped corpus conversion scripts. Runs before SwiftUI or saved app state loads.
 enum CorpusConversionTool {
     static func run(_ command: String, input: String) async throws {
+        if command == "assemble-stream" {
+            assembleStream()
+            return
+        }
         let data = try Data(contentsOf: URL(fileURLWithPath: input))
         let decoder = JSONDecoder()
         let result: Data
@@ -32,6 +36,56 @@ enum CorpusConversionTool {
         default: throw Failure.invalidRequest
         }
         FileHandle.standardOutput.write(result)
+    }
+
+    private struct StreamReply: Encodable {
+        let ok: Bool
+        let operationID: UUID?
+        let receipt: Receipt?
+        let error: String?
+    }
+
+    private struct StreamReady: Encodable {
+        let ready: Bool
+    }
+
+    private static func assembleStream() {
+        let decoder = JSONDecoder()
+        let encoder = JSONEncoder()
+        if var readyData = try? encoder.encode(StreamReady(ready: true)) {
+            readyData.append(0x0A)
+            FileHandle.standardOutput.write(readyData)
+        }
+        while let line = readLine() {
+            let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.isEmpty { continue }
+            autoreleasepool {
+                let data = Data(trimmed.utf8)
+                var opID: UUID?
+                if let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                   let rawID = obj["operationID"] as? String {
+                    opID = UUID(uuidString: rawID)
+                }
+                let reply: StreamReply
+                do {
+                    let filing = try decoder.decode(Filing.self, from: data)
+                    opID = filing.operationID
+                    let receipt = try assemble(filing)
+                    reply = StreamReply(ok: true, operationID: filing.operationID, receipt: receipt, error: nil)
+                } catch {
+                    reply = StreamReply(ok: false, operationID: opID, receipt: nil, error: "\(error)")
+                }
+                let encoded: Data
+                if let payload = try? encoder.encode(reply) {
+                    encoded = payload
+                } else {
+                    encoded = Data("{\"ok\":false,\"error\":\"failed to encode StreamReply\"}".utf8)
+                }
+                var out = encoded
+                out.append(0x0A)
+                FileHandle.standardOutput.write(out)
+            }
+        }
     }
 
     private enum Failure: Error { case invalidRequest, classification, sourceChanged, invalidPDF, incompleteCatalogue }
@@ -137,6 +191,8 @@ enum CorpusConversionTool {
         let model: String
         let cluster: String
         let photographed: Bool
+        let rotationDegrees: Int?
+        let pdfImageMB: Double?
     }
 
     private struct Filing: Decodable {
@@ -231,9 +287,11 @@ enum CorpusConversionTool {
             let part = pages.count == 1 ? output : work.appendingPathComponent("part-\(index).pdf")
             let reading = ImportedReading(source: page.cluster, model: page.model, preset: nil,
                                           precision: nil, job: nil, kind: page.kind)
-            let result = OCRResult(text: page.text, classification: nil, errorMessage: nil, errorCode: nil, imported: reading)
+            let result = OCRResult(text: page.text, classification: nil, rotationDegrees: page.rotationDegrees ?? 0,
+                                   errorMessage: nil, errorCode: nil, imported: reading)
             let written = try generator.generateOutput(imageURL: URL(fileURLWithPath: page.image), result: result,
-                model: model, outputURL: part, pageKind: PageKindName(rawValue: page.kind)?.headerKind,
+                model: model, outputURL: part, pdfImageMB: page.pdfImageMB ?? 0,
+                pageKind: PageKindName(rawValue: page.kind)?.headerKind,
                 textLayer: .init(placeHandOnImage: true, straighten: false), photographed: page.photographed,
                 catalogueIdentity: pages.count == 1 ? identity : nil, deferNoteLinks: pages.count > 1)
             guard written.imagePage == .embedded else { throw Failure.invalidPDF }
