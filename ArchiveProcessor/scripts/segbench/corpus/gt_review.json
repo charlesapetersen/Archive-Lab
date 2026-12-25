@@ -399,6 +399,7 @@
     "n334_ru_rychkov_field_notebook.py": "89effce79b569dfba3fd1bfecb24e8d67e0ea1a30413eb8bc715c2fe8b9df702",
     "n335_fr_sarthe_1829_tables.py": "378d16e14ff0a6bdd25711cc47734b05c6f4c823a1d8715dd6544d0f15c45769",
     "n336_ja_tohoku_ephemera.py": "2c694b9772a4986a3d3dc252c2f9af82c3c8166bdbcd6405d9adafbac6462b03",
+    "n337_arc_elephantine_papyri.py": "2f6a6ed4fa542855bb9d4c248828843741c03cf4d742cbbf02083c3edbc8f24b",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
@@ -4398,6 +4399,16 @@
       "publisher": "Tohoku University Archives — Koichi Sugiyama Collection (Zenodo 25528414 v1.2.0 Set A, published 2026-12-23, CC0-1.0)",
       "review_evidence": "12 visually verified postwar Japanese student-movement and university-bulletin archival ephemera pages (1969-1976; 497 lines, 11,685 chars; Koichi Sugiyama Collection, Set A of Zenodo 25528414 v1.2.0, published 2026-12-23, CC0-1.0 dataset & images with third-party rights reserved -> publish_image=false). Range-extracted from images.zip with exact SHA-256 verification against metadata.csv, resized to 2048px max long edge (JPEG q88, RGB). Inline markup tags stripped, NFC normalized, historical forms preserved, explicit per-page block reading order verified visually (printed main document first, handwritten collector note last), lines sorted top-to-bottom (horizontal) or right-to-left (vertical; sugiyamako-07-0045 block 10 overridden to horizontal). 3 visually verified annotator typos fixed (sugiyamako-05-0064 東北大堂->東北大学, sugiyamako-06-0049 46-11-2->46-7-2, sugiyamako-05-0070 40-12-15->44-12-15). Pinned CHURRO-DS cbeaba69 audit (fast index, held-out perceptual checked): 0 metadata hits, 0/495 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches, 0/66 intradraw matches, 0 manifest duplicates.",
       "sha256": "630a12718add211a7eed82212240bdbaa90e29225377dc071cbc020a6fb4e6ba",
+      "url_field": "reference_url"
+    },
+    "N337": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "brill.com",
+      "notes": "12 crisp, single-sided Recto 5th-century BCE Elephantine Imperial Aramaic documentary papyri (4 letters, 1 historical/military report referencing Cambyses, 5 account/ration lists, 1 Egyptian-Aramaic name list, 1 emmer memorandum; 74 lines, 835 visible chars; publish_image=false). Extracted natively via pdfimages, composite Recto+Verso plates cropped to Recto only and visually inspected on contact sheet. Diplomatic visible-only logical RTL Unicode GT (Hebrew square codepoints U+05D0-U+05EA + Imperial Aramaic numerals U+10858-U+1085D).",
+      "publisher": "Brill (Leiden, 2022) — James D. Moore, New Aramaic Papyri from Elephantine in Berlin (doi:10.1163/9789004505568; CC BY-NC-ND 4.0; Ägyptisches Museum und Papyrussammlung, Berlin)",
+      "review_evidence": "12 visually inspected single-sided Recto 5c BCE Elephantine Imperial Aramaic papyri from Moore (Brill 2022, CC BY-NC-ND 4.0, publish_image=false): P.23148, P.23149, P.23150, P.23151, P.23967 (Cambyses report), P.23923 Frags. a/b/d/e, P.23924, P.23926, P.23928. All composite plates cropped strictly to Recto; zero Verso bleed, zero headers/captions. Visible-only diplomatic transcriptions verified line-by-line against pdftotext -layout logical RTL extraction.",
+      "script_sha256": "2f6a6ed4fa542855bb9d4c248828843741c03cf4d742cbbf02083c3edbc8f24b",
+      "sha256": "716ab226aa163a19996b6241df8ab6b9f7020117564102c9cb50987b2f6b6a65",
       "url_field": "reference_url"
     },
     "N34": {
