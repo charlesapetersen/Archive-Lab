@@ -3067,10 +3067,12 @@
             "format_note": "printed book",
             "script": "Beng",
             "period": "1800–1860",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N279"
+            ],
+            "status_hint": "covered",
             "lead": "British Library EAP / Internet Archive / Wikisource Bengali",
-            "notes": "Archaic early Bengali movable type distinct from late-19c standardized print (N11).",
+            "notes": "Filled 2026-12-24 by N279 (15 secular ancient-history pages, 11,077 pure Bengali chars, John Clark Marshman, Purabritter Sankshep Bibaran, Serampore Press, 1833; British Library Two Centuries of Indian Print + Bengali Wikisource ProofreadPage level-3).",
             "tries": [
               {
                 "date": "2026-12-24",
@@ -10918,6 +10920,12 @@
       "region": "Southeast Asia",
       "country": "Indonesia",
       "modality": "print"
+    },
+    "N279": {
+      "tier": "1.a",
+      "language_id": "bn",
+      "language_name": "Bengali",
+      "slot_id": "bn-type-early-19c-serampore"
     }
   },
   "updated_date": "2026-12-24",
