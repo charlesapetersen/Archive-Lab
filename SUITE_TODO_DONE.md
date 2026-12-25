@@ -26379,3 +26379,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 
 - 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead la-eebo-a03836-hume-1605 (EEBO-TCP silently expands macron abbreviations; not faithful to the page); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-hume -->
 - 2026-12-24 · §bench · `W52.bench-expand-acquire-2` slice (standing, stays open): froze N259 (Móricz Zsigmond, Tükör 1914, 19 Hungarian handwritten pages, Tier 1).  <!-- /W52.bench-expand-acquire-2-20261224-n259 -->
+
+- 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead oceania-paradisec-ac2-unua-capell (supplied texts are respelled linguistic re-editions, not page transcriptions; only 10 page images); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-unua -->
