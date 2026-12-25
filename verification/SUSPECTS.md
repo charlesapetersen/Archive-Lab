@@ -5118,9 +5118,10 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsInterviews.swift:468-491, 753-776` (`CollectionInterviewAnswers.init(resolver:own:)`, `apply(to:now:)`). Exposed by `c8df5f6fa`.
 - **Would confirm it:** a `SettingsLayersTestDriver` test where `general` has `measuredShares = ["printed": 100]` and `languages = ["en"]`, `project` replaces `"en"` with `"he"`, enables `hasHistoricalHebrewHandwriting`, clears `measuredShares`, and saves; reopening `project` drops `languages` to `[]` and `geminiEffort()` to `.low`, and opening a child collection disagrees with `resolveAll()`.
 - **Would clear it:** resolve `mixGroup` from the nearest layer that answered any `mixGroup` key (and persist an explicit cleared-mix state when a lower layer clears an inherited mix) so reopening the layer and opening a child collection agree with `resolveAll()`.
-- **Status:** Open (queued as `W49.proc-s431-verify`, `(agent: !gemini)`).
+- **Status:** Verified & fixed · `W49.proc-s431-verify` (2026-12-25).
 - **History:**
   - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+  - 2026-12-25 W49.proc-s431-verify · Codex gpt-6.2-sol — Seven scratch regression failures on unpatched `89c4daf4d`. Fixed by resolving the writing group at the nearest layer with any answer and storing explicit mix clears. The settings layers, interviews, and sheet smoke tests passed.
 
 
 ### S-432 · `LocalModelSupervisor.acquire` does not wait for `settingUpEnvironment`, and `runtimeInstalled` flips `true` before `uv pip install` finishes

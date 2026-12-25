@@ -579,7 +579,17 @@ struct SettingsResolver: Sendable {
     }
 
     private func resolvedEntry(_ key: SettingsKey) -> (SettingsLayer, SettingsEntry)? {
-        for layer in [collection, project, general].compactMap({ $0 }) {
+        let layers = [collection, project, general].compactMap { $0 }
+        let mixGroup = CollectionInterviewAnswers.mixGroup
+        if mixGroup.contains(key) {
+            // A writing answer belongs with the rest of the mix from its own layer.
+            // Older layers that saved writing details alone also override the inherited group.
+            guard let layer = layers.first(where: { layer in
+                mixGroup.contains { layer.entry($0) != nil }
+            }), let entry = layer.entry(key) else { return nil }
+            return (layer, entry)
+        }
+        for layer in layers {
             if let entry = layer.entry(key) { return (layer, entry) }
         }
         return nil

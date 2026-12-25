@@ -2,6 +2,12 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-25) — Clearing inherited document kinds erased writing answers
+
+- A Project that clears the inherited document kinds keeps its languages and handwriting settings.
+  Child Collections inherit the same writing answers that appear in their run records.
+  (accepted: S-431, fixed by W49.proc-s431-verify)
+
 ## FIXED (2026-12-25) — Printed endnote links on worn or tightly cropped scans
 
 - Repeated chapter Notes headers keep continuation notes in the original chapter block. A chapter

@@ -465,18 +465,10 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
         noTraining = r.resolve(.noTraining).value.bool ?? noTraining
         verticalText = r.resolve(.verticalText).value.bool ?? verticalText
         diplomaticSpelling = r.resolve(.diplomaticSpelling).value.bool ?? diplomaticSpelling
-        // The mix group is read from the one layer that answered the mix.
         let mix = r.resolve(.mix)
-        func group(_ key: SettingsKey) -> SettingsValue? {
-            let v = r.resolve(key)
-            return mix.layer == nil || (v.layer == mix.layer && v.layerName == mix.layerName) ? v.value : nil
-        }
-        languages = group(.languages)?.strings ?? []
-        (periodFrom, periodTo) = Self.parsePeriod(group(.period)?.string ?? "")
-        let hebrewFlag = r.resolve(.historicalHebrewHandwriting)
-        hasHistoricalHebrewHandwriting = (hebrewFlag.layer == own?.kind
-            ? hebrewFlag.value
-            : group(.historicalHebrewHandwriting))?.bool == true
+        languages = r.resolve(.languages).value.strings ?? []
+        (periodFrom, periodTo) = Self.parsePeriod(r.resolve(.period).value.string ?? "")
+        hasHistoricalHebrewHandwriting = r.resolve(.historicalHebrewHandwriting).value.bool == true
         let ranked = (r.resolve(.priorities).value.strings ?? []).compactMap(SettingsPriority.init(rawValue:))
         let w = r.resolve(.weights)
         let stored = w.layer == r.resolve(.priorities).layer ? w.value.numbers ?? [:] : [:]
@@ -484,7 +476,7 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
         weights = Dictionary(uniqueKeysWithValues: order.enumerated().map { i, p in
             (p, ranked.contains(p) ? stored[p.rawValue] ?? (i < SettingsSolver.weights.count ? SettingsSolver.weights[i] : 0) : 0)
         })
-        for s in group(.scripts)?.strings ?? [] {
+        for s in r.resolve(.scripts).value.strings ?? [] {
             guard let (script, share) = CollectionScript.stored(s) else { continue }
             if script.isLatinForm { latinForms.insert(script) }
             else if let share, share > 0 { scriptShares[script] = share }
@@ -495,7 +487,7 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
                 unmeasuredShares = shares.filter { Self.unmeasuredKinds.contains($0.key) }
             } else {
                 // Recover the kinds and shares older interviews stored only as scoring weights.
-                let strata = group(.strata)?.numbers ?? [:]
+                let strata = r.resolve(.strata).value.numbers ?? [:]
                 let nonLatin = min(99.999, routedScriptTotal)
                 let unscale = 100 / (100 - nonLatin)
                 measuredShares = n.filter { Self.measuredKinds.contains($0.key) }.mapValues { $0 * unscale }
@@ -758,8 +750,9 @@ struct CollectionInterviewAnswers: Equatable, Sendable {
                 || mixInheritedFrom != nil
             let mixSource: SettingsSource
             if let m = measurement, !given { mixSource = .measured(m.date, sample: m.sample) } else { mixSource = .setByUser(now) }
-            if mix.isEmpty && strata.isEmpty {
-                // Nothing measured or given anywhere: the built-in mix, not an empty one.
+            let clearedMix = correctedMix || mixInheritedFrom != nil || layer.entry(.mix) != nil
+            if mix.isEmpty && strata.isEmpty && !clearedMix {
+                // Writing details alone can leave the mix unspecified.
                 layer.reset(.mix); layer.reset(.strata)
             } else {
                 layer.setDocumentMix(mix, kinds: documentKindShares, source: mixSource)

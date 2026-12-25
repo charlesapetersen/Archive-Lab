@@ -43,6 +43,7 @@ enum SettingsLayersTestDriver {
         values()
         resolution(root)
         hebrewHandwritingInheritance()
+        clearedInheritedMix()
         money()
         solverInputs()
         documentWrites(root)
@@ -515,6 +516,56 @@ enum SettingsLayersTestDriver {
               && untickedReopened.writingProfile.geminiEffort() == .low
               && untickedResolver.resolve(.historicalHebrewHandwriting).value == SettingsValue.bool(false)
               && untickedResolver.resolveAll()[SettingsKey.historicalHebrewHandwriting.rawValue]?.value == SettingsValue.bool(false))
+    }
+
+    private static func clearedInheritedMix() {
+        var generalAnswers = CollectionInterviewAnswers()
+        generalAnswers.toggleLanguage("en")
+        generalAnswers.measuredShares = ["printed": 100]
+        generalAnswers.touch(.mix)
+        var general = SettingsLayer(kind: .general, name: "General")
+        generalAnswers.apply(to: &general, now: day)
+
+        var project = SettingsLayer(kind: .project, name: "Hebrew Letters")
+        var resolver = SettingsResolver(general: general, project: project)
+        var answers = CollectionInterviewAnswers(resolver: resolver, own: project)
+        eq("S-431 the project starts with the inherited mix", answers.measuredShares, ["printed": 100])
+        answers.toggleLanguage("en")
+        answers.toggleLanguage("he")
+        answers.hasHistoricalHebrewHandwriting = true
+        answers.touch(.historicalHebrewHandwriting)
+        answers.measuredShares = [:]
+        answers.mixInheritedFrom = nil
+        answers.correctedMix = true
+        answers.touch(.mix)
+        answers.apply(to: &project, now: day)
+        resolver.project = project
+
+        let reopened = CollectionInterviewAnswers(resolver: resolver, own: project)
+        eq("S-431 the saved project keeps Hebrew", reopened.languages, ["he"])
+        eq("S-431 the saved project keeps Medium effort", reopened.writingProfile.geminiEffort(), .medium)
+        eq("S-431 the saved project keeps the cleared mix", reopened.measuredShares, [:])
+        eq("S-431 the cleared mix is recorded at the project", resolver.resolve(.mix).layer, .project)
+        let child = SettingsLayer(kind: .collection, name: "Letters")
+        resolver.collection = child
+        let inherited = CollectionInterviewAnswers(resolver: resolver, own: child)
+        let recorded = resolver.resolveAll()
+        eq("S-431 child languages match the run record", inherited.languages,
+           recorded[SettingsKey.languages.rawValue]?.value.strings ?? [])
+        eq("S-431 child handwriting matches the run record", inherited.hasHistoricalHebrewHandwriting,
+           recorded[SettingsKey.historicalHebrewHandwriting.rawValue]?.value.bool ?? false)
+        eq("S-431 the child inherits Medium effort", inherited.writingProfile.geminiEffort(), .medium)
+        eq("S-431 the solver falls back to the built-in mix", resolver.answers(pages: 10).mix, SettingsAnswers().mix)
+
+        // Older saved layers kept the writing answers but dropped the empty mix and strata entries.
+        project.reset(.mix)
+        project.reset(.strata)
+        resolver.project = project
+        let older = CollectionInterviewAnswers(resolver: resolver, own: child)
+        eq("S-431 older saved writing answers still route Medium", older.writingProfile.geminiEffort(), .medium)
+        eq("S-431 an older saved layer does not inherit General's kinds", older.measuredShares, [:])
+        eq("S-431 the older layer's run record uses the built-in mix",
+           resolver.resolveAll()[SettingsKey.mix.rawValue]?.value, SettingsKey.mix.defaultValue)
     }
 
     /// The snapshot rides in the pending run and batch, survives a write and a read, and changes neither fingerprint.
