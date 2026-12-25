@@ -1,0 +1,56 @@
+{
+ "report": "bench-corpus/ext-vision-20261225-b17.md",
+ "runtime": "Apple Vision VNRecognizeTextRequest, system default revision, macOS 27.2.1 (26B131)",
+ "settings": {
+  "recognition": "accurate",
+  "language": "automatic",
+  "language_correction": true,
+  "input": "whole frozen page",
+  "text_order": "observation order; right-to-left columns for ['E18', 'L103', 'N65']"
+ },
+ "input_draw_sha256": {
+  "N297": "6051ec36bb4534d451c2031983ad9468ab18b50a7871c6a0335c791930215a10"
+ },
+ "runner_sha256": "7fcea7ffc5c2f287f1dcb775d5f9edf17060856635fb9932f4ca0619605db7cc",
+ "timing": {
+  "N297": {
+   "pages": 12,
+   "wall_seconds": 2.56
+  }
+ },
+ "gt_tier": {
+  "N297": 1
+ },
+ "skipped_strata": [],
+ "real_spend_usd": 0,
+ "colab_units": 0,
+ "bootstrap": {
+  "unit": "page",
+  "iterations": 10000,
+  "seed": 52
+ },
+ "paired_vision_minus_paddle": {},
+ "rows": [
+  {
+   "stratum": "N297",
+   "reader": "Apple Vision",
+   "setting": "Automatic language (macOS 27.2.1)",
+   "pages": 12,
+   "with_text": 12,
+   "nes": 0.7985088454820121,
+   "word_f1": 0.7120629414926473,
+   "chars_read": 18124,
+   "truth_chars": 21510,
+   "terms_found": 0,
+   "terms": 0,
+   "nes_ci95": [
+    0.7791452363889326,
+    0.8190907080708931
+   ],
+   "word_f1_ci95": [
+    0.6623083136829863,
+    0.7582848467559727
+   ]
+  }
+ ]
+}

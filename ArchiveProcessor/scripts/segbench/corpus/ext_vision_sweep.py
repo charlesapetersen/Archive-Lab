@@ -307,7 +307,10 @@ def locate_all(rows: list[dict]) -> list[tuple[dict, Path, Path]]:
         for dirpath, dirnames, filenames in os.walk(top, followlinks=True):
             dirnames[:] = [d for d in dirnames if d not in B.SKIP_DIRS and not d.startswith('.')]
             for name in filenames:
-                by_stem[os.path.splitext(name)[0]].append(Path(dirpath) / name)
+                path = Path(dirpath) / name
+                by_stem[os.path.splitext(name)[0]].append(path)
+                if name.endswith('.gt.txt'):
+                    by_stem[name[:-len('.gt.txt')]].append(path)
     out, lost = [], []
     for r in rows:
         image, text = B.find(r, by_stem.get(B.slug(r), []) + by_stem.get(r['page_id'], []))
