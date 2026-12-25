@@ -283,6 +283,44 @@ class FreezeStratumTests(unittest.TestCase):
             self.assertFalse((local_kept / "N199").exists())
             self.assertFalse((archive_kept / "N199").exists())
 
+    def test_rejects_embedded_truth_builder_before_mutating(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            stage, _ = _make_stage(root)
+            idx = _make_local_index(root, ["0" * 64])
+            fix = _make_repo_fixtures(root)
+            local_kept = root / "local-kept"
+            archive_kept = root / "archive-kept"
+            bad_builder = root / "bad_n999.py"
+            bad_builder.write_text(
+                'DOCS = [{"page_id": "p1", "text": "Embedded historical page text literal exceeding forty characters."}]\n',
+                encoding="utf-8",
+            )
+            meta = _sample_meta()
+            meta["gt_review"]["script"] = "bad_n999.py"
+
+            with mock.patch.object(fs, "HERE", root):
+                with self.assertRaisesRegex(ValueError, "embedded ground-truth literal"):
+                    fs.freeze_stratum(
+                        stage,
+                        meta,
+                        local_index_root=idx,
+                        archive_root=root / "offline",
+                        expected_shards=1,
+                        skip_heldout_perceptual=True,
+                        local_kept_root=local_kept,
+                        archive_kept_root=archive_kept,
+                        manifest_path=fix["manifest"],
+                        base_manifest_path=fix["base_manifest"],
+                        gt_review_path=fix["gt_review"],
+                        registry_path=fix["registry"],
+                        coverage_plan_path=fix["plan"],
+                        skip_index_meta=True,
+                        skip_validation=True,
+                    )
+            self.assertFalse((local_kept / "N199").exists())
+            self.assertEqual(fix["manifest"].read_text(encoding="utf-8"), "")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -74,8 +74,223 @@ def verify_readme(text):
         raise ValueError('review changed corpus README for external ground truth provenance')
 
 
+EMBEDDED_TRUTH_KEYS = frozenset({
+    'text', 'truth', 'transcription', 'transcriptions', 'lines',
+    'diplomatic', 'reading', 'gt', 'ground_truth', 'page_text', 'body',
+})
+
+ALLOWED_LITERAL_NAMES = frozenset({
+    'convention', 'contamination', 'licence', 'license',
+    'prompt', 'prompts', 'user_prompt', 'system_prompt',
+    'note', 'notes', 'description', 'collection', 'kind', 'era',
+    'query', 'graphql_query', 'sql', 'header', 'footer',
+    'html', 'css', 'template', 'help', 'epilog', 'usage',
+    'message', 'msg', 'reason', 'summary', 'title', 'subtitle',
+})
+
+MANUAL_TRANSCRIPTION_RE = re.compile(
+    r'\b(?:keyed|typed|transcribed|copied|entered|digitized)\s+manually\b'
+    r'|\b(?:keyed|typed|transcribed|copied|entered|digitized)\s+(?:directly\s+)?from\s+'
+    r'(?:the\s+)?(?:\d+\s*dpi\s+)?(?:printed\s+)?'
+    r'(?:scans?|images?|plates?|pages?|photos?|photographs?|facsimiles?)\b'
+    r'|\bhand\s*(?:keyed|typed|transcribed)\s+from\s+'
+    r'(?:the\s+)?(?:\d+\s*dpi\s+)?(?:printed\s+)?'
+    r'(?:scans?|images?|plates?|pages?|photos?|photographs?|facsimiles?)\b'
+    r'|\b(?:agent|llm|codex|gpt|claude|gemini|model)\s+'
+    r'(?:authored|checked|corrected|edited|transcribed|keyed|typed|generated)\b'
+    r'|\bself\s*pinned\b',
+    re.I,
+)
+
+EXTERNAL_TEXT_ATTRS = frozenset({
+    'read_text', 'read_bytes', 'read', 'readline', 'readlines',
+    'load', 'loads', 'parse', 'fromstring', 'fromstringlist',
+    'extractfile', 'extractall', 'urlopen', 'post',
+    'execute', 'fetchall', 'fetchone', 'get_text', 'text_content',
+    'decompress', 'fetch', 'fetch_json', 'fetch_text',
+    'fetch_wikitext', 'fetch_page', 'download', 'get_page_text',
+    'parse_xml', 'parse_tei', 'parse_pagexml',
+    'read_jsonl', 'read_json', 'read_csv', 'read_xml', 'read_table',
+    'get_object', 'select', 'find_all',
+})
+
+EXTERNAL_TEXT_MODULES = frozenset({
+    'zipfile', 'tarfile', 'gzip', 'bz2', 'lzma', 'sqlite3', 'csv',
+    'urllib', 'requests', 'httpx', 'bs4', 'lxml', 'mwclient',
+    'fitz', 'pypdf', 'pdfplumber', 'pypdfium2', 'pyarrow', 'xml',
+    'extract_wikisource', 'extract_tei', 'extract_pagexml', 'extract_htr_united',
+    'archive_org', 'wikisource', 'subprocess', 'datasets', 'huggingface_hub',
+    'clean_print', 'clean_print_b3', 'clean_print_wiki',
+    'l99_rarotonga_jps_iro',
+})
+
+EXTERNAL_TEXT_NAMES = frozenset({
+    'open', 'urlopen', 'read_jsonl', 'fetch', 'fetch_json', 'fetch_text',
+    'fetch_wikitext', 'download', 'parse_xml', 'parse_tei', 'parse_pagexml',
+})
+
+
+def _collect_docstrings(tree):
+    docs = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            if (node.body and isinstance(node.body[0], ast.Expr)
+                    and isinstance(node.body[0].value, ast.Constant)
+                    and isinstance(node.body[0].value.value, str)):
+                docs.add(id(node.body[0].value))
+    return docs
+
+
+def _build_parent_map(tree):
+    parents = {}
+    for parent in ast.walk(tree):
+        for child in ast.iter_child_nodes(parent):
+            parents[id(child)] = parent
+    return parents
+
+
+def _enclosing_label(node, parents):
+    """Return lowercase target/key name if node is assigned to or stored under a literal key."""
+    cur = node
+    for _ in range(4):
+        parent = parents.get(id(cur))
+        if parent is None:
+            return None
+        if isinstance(parent, ast.Assign):
+            for tgt in parent.targets:
+                if isinstance(tgt, ast.Name):
+                    return tgt.id.lower()
+                if isinstance(tgt, ast.Attribute):
+                    return tgt.attr.lower()
+        elif isinstance(parent, ast.AnnAssign) and isinstance(parent.target, ast.Name):
+            return parent.target.id.lower()
+        elif isinstance(parent, ast.keyword) and parent.arg:
+            return parent.arg.lower()
+        elif isinstance(parent, ast.Dict):
+            for k, v in zip(parent.keys, parent.values):
+                if v is cur and isinstance(k, ast.Constant) and isinstance(k.value, str):
+                    return k.value.lower()
+        cur = parent
+    return None
+
+
+def _is_allowed_literal_context(node, parents):
+    cur = node
+    for _ in range(5):
+        lbl = _enclosing_label(cur, parents)
+        if lbl is not None and (lbl in ALLOWED_LITERAL_NAMES or lbl.endswith(('_prompt', '_prompts', '_note', '_notes', '_query', '_sql', '_template', '_html'))):
+            return True
+        parent = parents.get(id(cur))
+        if parent is None:
+            break
+        cur = parent
+    return False
+
+
+def _is_image_open(call):
+    if isinstance(call.func, ast.Attribute) and call.func.attr == 'open':
+        owner = call.func.value
+        if isinstance(owner, ast.Name) and owner.id in {'Image', 'PIL'}:
+            return True
+    return False
+
+
+def _is_stratum_builder(tree):
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            if node.value in {'truth_sha256', 'source-pairs.jsonl'}:
+                return True
+    return False
+
+
+def _has_external_text_source(tree):
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                top = alias.name.split('.')[0]
+                if top in EXTERNAL_TEXT_MODULES or alias.name in EXTERNAL_TEXT_MODULES:
+                    return True
+        elif isinstance(node, ast.ImportFrom):
+            mod = (node.module or '').split('.')[0]
+            if mod in EXTERNAL_TEXT_MODULES or (node.module or '') in EXTERNAL_TEXT_MODULES:
+                return True
+        elif isinstance(node, ast.Call):
+            if _is_image_open(node):
+                continue
+            if isinstance(node.func, ast.Name) and node.func.id in EXTERNAL_TEXT_NAMES:
+                return True
+            if isinstance(node.func, ast.Attribute):
+                if node.func.attr in EXTERNAL_TEXT_ATTRS:
+                    return True
+                if node.func.attr == 'open':
+                    return True
+    return False
+
+
+def _check_manual_disclosure(source, name):
+    text = source.decode('utf-8', errors='replace') if isinstance(source, (bytes, bytearray)) else source
+    norm = re.sub(r'[\s\-]+', ' ', unicodedata.normalize('NFKC', text))
+    match = MANUAL_TRANSCRIPTION_RE.search(norm)
+    if match:
+        raise ValueError(f'{name}: manual-transcription disclosure rejected ({match.group(0)!r})')
+
+
+def _check_embedded_truth(tree, name):
+    docs = _collect_docstrings(tree)
+    parents = _build_parent_map(tree)
+    for node in ast.walk(tree):
+        # 1. Dict entries keyed by truth-like names holding literal page text or line sequences.
+        if isinstance(node, ast.Dict):
+            for k, v in zip(node.keys, node.values):
+                if isinstance(k, ast.Constant) and isinstance(k.value, str) and k.value.lower() in EMBEDDED_TRUTH_KEYS:
+                    if isinstance(v, ast.Constant) and isinstance(v.value, str):
+                        if len(v.value) >= 40 or ('\n' in v.value and len(v.value) >= 25):
+                            raise ValueError(f'{name}: embedded ground-truth literal under key {k.value!r} (line {node.lineno})')
+                    elif isinstance(v, (ast.List, ast.Tuple)):
+                        str_elts = [e.value for e in v.elts if isinstance(e, ast.Constant) and isinstance(e.value, str)]
+                        if len(str_elts) >= 2 and sum(len(s) for s in str_elts) >= 80:
+                            raise ValueError(f'{name}: embedded ground-truth sequence under key {k.value!r} (line {node.lineno})')
+                    elif (isinstance(v, ast.Call) and isinstance(v.func, ast.Attribute) and v.func.attr == 'join'
+                          and len(v.args) == 1 and isinstance(v.args[0], (ast.List, ast.Tuple))):
+                        str_elts = [e.value for e in v.args[0].elts if isinstance(e, ast.Constant) and isinstance(e.value, str)]
+                        if len(str_elts) >= 2 and sum(len(s) for s in str_elts) >= 80:
+                            raise ValueError(f'{name}: embedded ground-truth join under key {k.value!r} (line {node.lineno})')
+
+        # 2. Direct assignments to truth-like variable names holding long/multiline literals.
+        if isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            val = node.value
+            if isinstance(val, ast.Constant) and isinstance(val.value, str):
+                for tgt in targets:
+                    if isinstance(tgt, ast.Name) and tgt.id.lower() in EMBEDDED_TRUTH_KEYS:
+                        if len(val.value) >= 200 or ('\n' in val.value and len(val.value) >= 80):
+                            raise ValueError(f'{name}: embedded ground-truth literal assigned to {tgt.id!r} (line {node.lineno})')
+
+        # 3. Joined line-block literals ("\n".join([...]) / " ".join([...])) outside allowed metadata/prompt fields.
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == 'join'
+                and isinstance(node.func.value, ast.Constant) and node.func.value.value in ('\n', '\r\n', ' ')
+                and len(node.args) == 1 and isinstance(node.args[0], (ast.List, ast.Tuple))):
+            if not _is_allowed_literal_context(node, parents):
+                str_elts = [e.value for e in node.args[0].elts if isinstance(e, ast.Constant) and isinstance(e.value, str)]
+                if len(str_elts) >= 3 and sum(len(s) for s in str_elts) >= 150:
+                    raise ValueError(f'{name}: embedded multiline text literal via join() (line {node.lineno})')
+
+        # 4. Large non-docstring multiline string literals outside allowed metadata/prompt/query/template fields.
+        if (isinstance(node, ast.Constant) and isinstance(node.value, str)
+                and id(node) not in docs and '\n' in node.value and len(node.value) >= 250):
+            if not _is_allowed_literal_context(node, parents):
+                # Allow boilerplate newspaper masthead format templates (e.g., "{issue}") and SQL/GraphQL queries.
+                s = node.value.lstrip()
+                if not (s.startswith(('SELECT ', 'query(', '<!doctype html', '<html')) or ('{' in s and '}' in s)):
+                    raise ValueError(f'{name}: embedded multiline page-text literal ({len(node.value)} chars, line {node.lineno})')
+
+
 def check_builder(source, name):
-    """Refuse the original directory interface even if someone updates a module pin."""
+    """Refuse local reference dirs, embedded ground truth, and manual disclosures."""
+    basename = Path(name).name
+    is_test_file = basename.startswith('test_') and basename.endswith('.py')
+    if not is_test_file:
+        _check_manual_disclosure(source, name)
     tree = ast.parse(source, filename=name)
     for node in ast.walk(tree):
         if isinstance(node, ast.Call) and getattr(node.func, 'attr', '') == 'add_argument':
@@ -90,6 +305,10 @@ def check_builder(source, name):
                 raise ValueError(f'{name}: local reference directory read')
         if isinstance(node, ast.Name) and node.id in {'CORRECTIONS', 'SCAN_CORRECTIONS', 'SCAN_READINGS'}:
             raise ValueError(f'{name}: local transcription corrections')
+    if not is_test_file:
+        _check_embedded_truth(tree, name)
+        if _is_stratum_builder(tree) and not _has_external_text_source(tree):
+            raise ValueError(f'{name}: stratum builder must read truth deterministically from an external file/archive/API payload')
 
 
 # Operational eval, planning, reporting, and cluster helpers that never build or mutate GT/manifests.

@@ -211,8 +211,9 @@ step finder-tags              env PYTHONDONTWRITEBYTECODE=1 bash "$ROOT/ArchiveP
 step_skippable fixture-scripts bash "$ROOT/ArchiveReader/scripts/test-fixture-scripts.sh"
 
 
-# Offline, no third-party packages or source downloads. Check both published inventories.
+# Offline, no third-party packages or source downloads. Check both published inventories and builder GT guards.
 step benchmark-ground-truth python3 -m unittest discover -s "$ROOT/ArchiveOCRBench" -p test_gt_publication.py
+step benchmark-gt-integrity env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s "$ROOT/ArchiveProcessor/scripts/segbench/corpus" -p test_gt_integrity.py
 # W52.bench-index-guards: ArchiveOCR-Index v1.0 prompt-contract and table-scorer unit tests (pure stdlib, offline).
 # test_strata_index_meta.py stays in weekly W52.bench-expand-hygiene until cluster-audit hardens new-language handling.
 step benchmark-prompt-contract env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s "$ROOT/ArchiveProcessor/scripts/segbench/corpus" -p test_prompt_contract.py

@@ -179,3 +179,78 @@ class GroundTruthTests(unittest.TestCase):
         self.assertEqual(len(bilingual), 7)
         for row in bilingual:
             self.assertRegex(row['german_reference_url'], r'^https://de\.wikisource\.org/wiki/Special:PermanentLink/\d+$')
+
+    def test_n235_like_embedded_truth_builder_rejected_by_all_guards(self):
+        # 1. Manual-transcription disclosures (docstrings, comments, conventions, code).
+        disclosures = (
+            '"""Truth keyed manually from the 200 DPI scans."""',
+            'CONVENTION = "Transcribed from scans of printed pages."',
+            '# typed from images directly',
+            'NOTE = "hand-keyed from 200 DPI scans"',
+            '# Gemini transcribed each deed',
+            '# self-pinned in gt_review.json',
+        )
+        for src in disclosures:
+            with self.subTest(disclosure=src), self.assertRaisesRegex(ValueError, 'manual-transcription'):
+                gt.check_builder(src, 'n999_fake.py')
+
+        # 2. Embedded page-text literals in dicts, joins, assignments, and multiline strings.
+        embedded_cases = (
+            'DOCS = [{"page_id": "p1", "text": "This is a full line of embedded Arabic or Latin ground truth."}]',
+            'DOCS = [{"page_id": "p1", "lines": ["First line of transcription here with enough chars.", "Second line of transcription here with enough chars."]}]',
+            'DOCS = [{"page_id": "p1", "body": "\\n".join(["Line one of embedded page text here.", "Line two of embedded page text here.", "Line three of embedded page text here."])}]',
+            'PAGES = ["\\n".join(["Alpha beta gamma delta epsilon zeta eta theta iota kappa.", "Lambda mu nu xi omicron pi rho sigma tau upsilon phi chi.", "Psi omega one two three four five six seven eight nine ten."])]',
+            'truth = "A" * 10\n' + 'truth = """' + ('First line of transcribed page text.\n' * 4) + '"""',
+            'RAW = """\n' + ('Line of embedded page transcription text here.\n' * 7) + '"""',
+        )
+        for src in embedded_cases:
+            with self.subTest(case=src[:45]), self.assertRaisesRegex(ValueError, 'embedded'):
+                gt.check_builder(src, 'n999_fake.py')
+
+        # 3. Stratum builder with no external text/archive/API read (N235 pattern: Image.open + sha256 only).
+        n235_no_io = """
+from pathlib import Path
+from PIL import Image
+import common as corpus
+
+def stage(pdf_path: Path, plates_dir: Path, out_dir: Path) -> None:
+    digest = corpus.sha256(pdf_path)
+    with Image.open(plates_dir / "p-1.png") as im:
+        im.save(out_dir / "p1.jpg")
+    row = {"source": "fake", "page_id": "p1", "truth_sha256": digest, "truth_lines": 1, "truth_chars": 10}
+    corpus.write_jsonl(out_dir / "source-pairs.jsonl", [row])
+"""
+        with self.assertRaisesRegex(ValueError, 'external file/archive/API payload'):
+            gt.check_builder(n235_no_io, 'n999_no_io.py')
+
+    def test_valid_external_builder_and_allowed_metadata_pass(self):
+        good_builder = """
+\"\"\"Extract truth deterministically from a pinned external TEI archive.\"\"\"
+from pathlib import Path
+import xml.etree.ElementTree as ET
+import common as corpus
+
+CONVENTION = \"\"\"
+Line-by-line transcription extracted from the published TEI XML archive.
+Editorial tags stripped; original spelling preserved.
+University of Auckland JPS manually keyed HTML edition.
+Nothing is read from or corrected against the scans.
+\"\"\"
+
+PROMPTS = {
+    "default": (
+        "Transcribe this entire historical page verbatim.\\n"
+        "Preserve original spelling, punctuation, and line breaks.\\n"
+        "Do not modernize or summarize any text on the page.\\n"
+        "Include marginalia only if clearly part of the main text block."
+    )
+}
+
+def stage(xml_path: Path, out_dir: Path) -> None:
+    tree = ET.parse(xml_path)
+    text = "".join(tree.getroot().itertext())
+    (out_dir / "p1.txt").write_text(text, encoding="utf-8")
+    row = {"source": "tei", "page_id": "p1", "truth_sha256": corpus.sha256(out_dir / "p1.txt")}
+    corpus.write_jsonl(out_dir / "source-pairs.jsonl", [row])
+"""
+        gt.check_builder(good_builder, 'n999_good_tei.py')

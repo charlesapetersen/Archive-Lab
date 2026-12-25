@@ -300,6 +300,12 @@ def freeze_stratum(
             raise ValueError("meta.gt_review requires non-empty url_field")
         if not (gt_cfg.get("host") or gt_cfg.get("hosts_by_source")):
             raise ValueError("meta.gt_review requires host or hosts_by_source")
+        script_name = gt_cfg.get("script")
+        if script_name:
+            script_path = HERE / script_name
+            if not script_path.is_file():
+                raise FileNotFoundError(f"meta.gt_review script not found: {script_path}")
+            gt.check_builder(script_path.read_bytes(), script_name)
 
     archive_mounted = False
     if archive_kept_root is not None:
