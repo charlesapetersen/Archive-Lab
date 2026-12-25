@@ -3283,6 +3283,30 @@ function cpBadge(label, variant = "") {
   return node("span", label, "cp-badge" + (variant ? " " + variant : ""));
 }
 
+function cpAttemptsCell(row) {
+  if (row.attempts == null) return dash;
+  const maxN = row.max_attempts || 3;
+  const wrap = node("span");
+  wrap.append(document.createTextNode(`${row.attempts}/${maxN}`));
+  if (row.is_held) wrap.append(document.createTextNode(" "), cpBadge("Held", "is-sat"));
+  else if (row.has_known_source) wrap.append(document.createTextNode(" "), cpBadge("Lead", "is-t1"));
+  return wrap;
+}
+
+function cpLikelihoodCell(row) {
+  if (!row.fill_likelihood_label) return dash;
+  const variant = row.fill_likelihood === "high" || row.fill_likelihood === "moderate_high"
+    ? "is-covered"
+    : row.fill_likelihood === "moderate"
+      ? "is-sat"
+      : row.fill_likelihood === "very_low"
+        ? "is-stop"
+        : "is-open";
+  const badge = cpBadge(row.fill_likelihood_label, variant);
+  if (row.fill_likelihood_note) badge.title = row.fill_likelihood_note;
+  return badge;
+}
+
 function cpFormatNes(v) {
   return v == null ? dash : ratioPct(v);
 }
@@ -3433,6 +3457,8 @@ function buildTier1Drawer(lang) {
       if (sl.hard_flag) wrap.append(cpBadge("Hard", "is-stop"));
       return wrap;
     }],
+    ["Attempts", sl => cpAttemptsCell(sl), true],
+    ["Est. Likelihood", sl => cpLikelihoodCell(sl)],
     ["Strata", sl => {
       if (!sl.strata || !sl.strata.length) return dash;
       const wrap = node("div");
@@ -3463,6 +3489,7 @@ function buildTier1Drawer(lang) {
     }, true],
   ];
   drawer.append(tableUI(slotCols, lang.slots || [], {label: `${lang.name} coverage plan slots`}));
+  drawer.append(node("p", "Attempts counts failed search sessions against the 3-attempt cap; Est. Likelihood is a rough heuristic based on prior attempts, modality (type vs. handwriting), and whether a candidate lead is in hand.", "note"));
   return drawer;
 }
 
@@ -3652,6 +3679,8 @@ function renderTier2Section() {
         if (r.covered_via === "tier2") return cpBadge("Covered via Tier 2", "is-covered");
         return cpBadge("Uncovered", "is-open");
       }],
+      ["Attempts", r => cpAttemptsCell(r), true],
+      ["Est. Likelihood", r => cpLikelihoodCell(r)],
       ["Strata", r => {
         if (!r.live_strata || !r.live_strata.length) return dash;
         const wrap = node("div");
@@ -3677,6 +3706,8 @@ function renderTier2Section() {
         }
         return wrap;
       }],
+      ["Attempts", r => cpAttemptsCell(r), true],
+      ["Est. Likelihood", r => cpLikelihoodCell(r)],
       ["Strata", r => {
         if (!r.live_strata || !r.live_strata.length) return dash;
         const wrap = node("div");

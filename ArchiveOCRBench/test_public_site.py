@@ -1152,8 +1152,27 @@ class PublicPageTests(unittest.TestCase):
                 self.assertNotIn("lead", sl)
                 self.assertNotIn("notes", sl)
                 self.assertNotIn("format_note", sl)
+                self.assertNotIn("tries", sl)
+                self.assertNotIn("held", sl)
+                self.assertNotIn("known_source", sl)
+                if sl["status"] == "open":
+                    self.assertIsInstance(sl.get("attempts"), int)
+                    self.assertGreaterEqual(sl["attempts"], 0)
+                    self.assertTrue(sl.get("fill_likelihood"))
+                    self.assertTrue(sl.get("fill_likelihood_label"))
+                else:
+                    self.assertIsNone(sl.get("attempts"))
+                    self.assertIsNone(sl.get("fill_likelihood"))
         for entry in cp_pub["tier2"]["top_40_languages"] + cp_pub["tier2"]["un_national_languages"]:
             self.assertNotIn("lead", entry)
+            self.assertNotIn("tries", entry)
+            self.assertNotIn("held", entry)
+            if not entry["covered"]:
+                self.assertIsInstance(entry.get("attempts"), int)
+                self.assertTrue(entry.get("fill_likelihood_label"))
+            else:
+                self.assertIsNone(entry.get("attempts"))
+                self.assertIsNone(entry.get("fill_likelihood"))
         # Synthetic unfamiliar-source probe: arbitrary archive/shelfmark in internal prose must never reach public JSON.
         sentinel = "Bibliotheque Imaginaire Shelfmark MS-99999"
         synthetic = json.loads(json.dumps(cp_int))
@@ -1179,10 +1198,12 @@ class PublicPageTests(unittest.TestCase):
         self.assertIn("Coverage Progress", self.global_html)
         self.assertIn("World’s 40 Largest", self.global_html)
         self.assertIn("Other UN-Recognized National", self.global_html)
+        self.assertIn("Est. Likelihood", self.global_html)
         bench_root = Path(__file__).resolve().parent
         site_html = (bench_root / "site/index.html").read_text()
         self.assertIn('id="site-tab-progress"', site_html)
         self.assertIn('id="site-panel-progress"', site_html)
+        self.assertIn("Est. Likelihood", site_html)
 
     def test_extension_holdout_sealing_all_public_html(self):
         # W46.p26-bench-sealing-scoring-and-progress (P26-10): sealed extension holdout

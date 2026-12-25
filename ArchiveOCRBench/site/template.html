@@ -2904,6 +2904,23 @@ if (PB?.coverage_progress) {
     return w;
   };
   const cpTag = (label, cls = '') => cpEl('span', label, 'cp-badge' + (cls ? ' ' + cls : ''));
+  const cpAttemptsCell = r => {
+    if (r.attempts == null) return '—';
+    const wrap = cpEl('span');
+    wrap.append(document.createTextNode(`${r.attempts}/${r.max_attempts || 3}`));
+    if (r.is_held) wrap.append(document.createTextNode(' '), cpTag('Held', 'is-sat'));
+    else if (r.has_known_source) wrap.append(document.createTextNode(' '), cpTag('Lead', 'is-t1'));
+    return wrap;
+  };
+  const cpLikelihoodCell = r => {
+    if (!r.fill_likelihood_label) return '—';
+    const cls = (r.fill_likelihood === 'high' || r.fill_likelihood === 'moderate_high') ? 'is-covered'
+      : r.fill_likelihood === 'moderate' ? 'is-sat'
+      : r.fill_likelihood === 'very_low' ? 'is-stop' : 'is-open';
+    const b = cpTag(r.fill_likelihood_label, cls);
+    if (r.fill_likelihood_note) b.title = r.fill_likelihood_note;
+    return b;
+  };
   const cpCloudTxt = r => {
     const parts = [];
     if (r.gemini_scored) parts.push(`Gemini ${r.gemini_scored}`);
@@ -2983,7 +3000,7 @@ if (PB?.coverage_progress) {
         const sub = cpEl('div', null, 'tbl');
         const stbl = cpEl('table');
         const sh = stbl.createTHead().insertRow();
-        ['Slot', 'Modality', 'Script', 'Period', 'Status', 'Strata', 'Gemini', 'Sol', 'Claude', 'Local', 'Notes / Lead'].forEach((h, i) => sh.append(cpEl('th', h, i >= 6 && i <= 9 ? 'num' : '')));
+        ['Slot', 'Modality', 'Script', 'Period', 'Status', 'Attempts', 'Est. Likelihood', 'Strata', 'Gemini', 'Sol', 'Claude', 'Local', 'Notes / Lead'].forEach((h, i) => sh.append(cpEl('th', h, (i === 5 || (i >= 8 && i <= 11)) ? 'num' : '')));
         const sb = stbl.createTBody();
         (lang.slots || []).forEach(sl => {
           const r = sb.insertRow();
@@ -2994,6 +3011,12 @@ if (PB?.coverage_progress) {
           const stc = r.insertCell();
           stc.append(sl.status === 'covered' ? cpTag('Covered', 'is-covered') : cpTag('Open', 'is-open'));
           if (sl.saturated) stc.append(cpTag('Saturated', 'is-sat'));
+          const attC = r.insertCell(); attC.className = 'num';
+          const attVal = cpAttemptsCell(sl);
+          if (attVal instanceof Node) attC.append(attVal); else attC.textContent = attVal;
+          const likC = r.insertCell();
+          const likVal = cpLikelihoodCell(sl);
+          if (likVal instanceof Node) likC.append(likVal); else likC.textContent = likVal;
           const stList = r.insertCell();
           if (sl.strata?.length) sl.strata.forEach(s => stList.append(cpEl('span', `${s.stratum}(${s.pages}p)`, 'cp-chip')));
           else stList.textContent = '—';
@@ -3036,12 +3059,14 @@ if (PB?.coverage_progress) {
       renderSimpleTable('site-cp-t2-table', [
         ['#', r => r.rank, true], ['Language', r => r.name], ['Script', r => r.script], ['Region', r => r.region],
         ['Coverage', r => r.covered_via === 'tier1' ? cpTag('Covered via Tier 1', 'is-t1') : r.covered_via === 'tier2' ? cpTag('Covered via Tier 2', 'is-covered') : cpTag('Uncovered', 'is-open')],
+        ['Attempts', cpAttemptsCell, true], ['Est. Likelihood', cpLikelihoodCell],
         ['Strata', r => (r.live_strata || []).join(', ') || '—'], ['Cloud', cpCloudTxt, true], ['Local', cpLocalTxt, true],
       ], list);
     } else {
       renderSimpleTable('site-cp-t2-table', [
         ['Language', r => r.name], ['Polities', r => (r.polities || []).join(', ')], ['Script', r => r.script], ['Region', r => r.region],
         ['Coverage', r => r.covered ? cpTag('Covered via Tier 2', 'is-covered') : cpTag(r.priority ? 'Uncovered · Priority' : 'Uncovered', r.priority ? 'is-sat' : 'is-open')],
+        ['Attempts', cpAttemptsCell, true], ['Est. Likelihood', cpLikelihoodCell],
         ['Strata', r => (r.live_strata || []).join(', ') || '—'], ['Cloud', cpCloudTxt, true], ['Local', cpLocalTxt, true], ['Lead', r => r.lead || '—'],
       ], list);
     }

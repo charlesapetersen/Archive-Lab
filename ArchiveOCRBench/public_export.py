@@ -775,7 +775,7 @@ def export_coverage_progress(cp):
         }
 
     def clean_slot(sl):
-        # Strictly omit internal `lead`, `notes`, and `format_note` on public/.
+        # Strictly omit internal `lead`, `notes`, `format_note`, raw `tries` prose, `held` lead IDs, and `known_source` URLs on public/.
         return {
             "slot_id": sl["slot_id"],
             "title": sanitize_text(sl.get("title") or ""),
@@ -785,6 +785,8 @@ def export_coverage_progress(cp):
             "status": sl.get("status") or "open",
             "saturated": bool(sl.get("saturated")),
             "hard_flag": bool(sl.get("hard_flag")),
+            **select(sl, "attempts", "max_attempts", "is_held", "has_known_source",
+                     "fill_likelihood", "fill_likelihood_label", "fill_likelihood_note"),
             "strata": [clean_stratum(st) for st in sl.get("strata", [])],
         }
 
@@ -840,7 +842,9 @@ def export_coverage_progress(cp):
             "live_strata": list(entry.get("live_strata") or []),
             "covered": bool(entry.get("covered")),
             "covered_via": entry.get("covered_via"),
-            **select(entry, "strata_count", "pages_total", "gemini_scored", "codex_sol_scored",
+            **select(entry, "attempts", "max_attempts", "is_held", "fill_likelihood",
+                     "fill_likelihood_label", "fill_likelihood_note",
+                     "strata_count", "pages_total", "gemini_scored", "codex_sol_scored",
                      "claude_scored", "cloud_scored", "local_scored", "best_cloud_nes", "best_local_nes"),
         }
 
@@ -854,7 +858,9 @@ def export_coverage_progress(cp):
             "priority": bool(entry.get("priority")),
             "live_strata": list(entry.get("live_strata") or []),
             "covered": bool(entry.get("covered")),
-            **select(entry, "strata_count", "pages_total", "gemini_scored", "codex_sol_scored",
+            **select(entry, "attempts", "max_attempts", "is_held", "fill_likelihood",
+                     "fill_likelihood_label", "fill_likelihood_note",
+                     "strata_count", "pages_total", "gemini_scored", "codex_sol_scored",
                      "claude_scored", "cloud_scored", "local_scored", "best_cloud_nes", "best_local_nes"),
         }
 

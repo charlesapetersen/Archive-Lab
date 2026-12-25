@@ -3171,12 +3171,82 @@ def build_coverage_progress(built: dict) -> dict:
         }
 
     # Enrich Tier 1 languages & slots
+    max_tries = int((raw.get("policy") or {}).get("max_tries", 3))
+
+    def _estimate_fill_likelihood(
+        tries_n: int,
+        *,
+        covered: bool,
+        modality: str = "type",
+        has_known_source: bool = False,
+        is_held: bool = False,
+        is_tier2: bool = False,
+    ) -> dict:
+        """Compute attempt counts and a very rough fill-likelihood heuristic for an open gap."""
+        if covered:
+            return {
+                "attempts": None,
+                "max_attempts": max_tries,
+                "is_held": False,
+                "has_known_source": False,
+                "fill_likelihood": None,
+                "fill_likelihood_label": None,
+                "fill_likelihood_note": None,
+            }
+        if has_known_source:
+            code, label = "high", "High (~70%)"
+            note = "Candidate source logged; awaiting verification."
+        elif is_held:
+            code, label = "moderate", "Moderate (~50%)"
+            note = "Candidate lead held for manual follow-up."
+        elif tries_n >= max_tries:
+            code, label = "very_low", "Very low (<10%)"
+            note = f"Exhausted {tries_n}/{max_tries} search attempts without a qualifying source."
+        elif tries_n == 0:
+            if modality == "handwriting" or is_tier2:
+                code, label = "moderate_high", "Mod–High (~60%)"
+                note = "Untried gap; historical handwriting and rare-language sources are harder to locate than print."
+            else:
+                code, label = "high", "High (~80%)"
+                note = "Untried print/type gap; most untried print slots fill on the first search."
+        elif tries_n == 1:
+            if modality == "handwriting" or is_tier2:
+                code, label = "moderate", "Moderate (~30–40%)"
+                note = f"1 of {max_tries} search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+            else:
+                code, label = "moderate", "Moderate (~40–50%)"
+                note = f"1 of {max_tries} search attempts exhausted; moderate chance on remaining attempts."
+        else:
+            if modality == "handwriting" or is_tier2:
+                code, label = "low", "Low (~10–20%)"
+                note = f"{tries_n} of {max_tries} search attempts exhausted; prior searches found no qualifying source."
+            else:
+                code, label = "low", "Low (~15–25%)"
+                note = f"{tries_n} of {max_tries} search attempts exhausted; prior searches found no qualifying source."
+        return {
+            "attempts": tries_n,
+            "max_attempts": max_tries,
+            "is_held": bool(is_held),
+            "has_known_source": bool(has_known_source),
+            "fill_likelihood": code,
+            "fill_likelihood_label": label,
+            "fill_likelihood_note": note,
+        }
+
     t1_by_id: dict[str, dict] = {}
     for lang in raw["tier1"]["languages"]:
         lang_strata: list[dict] = []
         for sl in lang["slots"]:
             enriched_st = [_enrich_stratum(st["stratum"], st) for st in sl.get("strata", [])]
             sl["strata"] = enriched_st
+            sl.update(_estimate_fill_likelihood(
+                len(sl.get("tries") or []),
+                covered=(sl.get("status") == "covered"),
+                modality=str(sl.get("modality") or "type"),
+                has_known_source=bool(sl.get("known_source")),
+                is_held=bool(sl.get("held")),
+                is_tier2=False,
+            ))
             lang_strata.extend(enriched_st)
         lang.update(_summarize_strata(lang_strata))
         t1_by_id[lang["id"]] = lang
@@ -3202,10 +3272,22 @@ def build_coverage_progress(built: dict) -> dict:
         else:
             st_rows = [_enrich_stratum(s) for s in entry.get("live_strata", [])]
             entry.update(_summarize_strata(st_rows))
+        entry.update(_estimate_fill_likelihood(
+            len(entry.get("tries") or []),
+            covered=bool(entry.get("covered")),
+            is_held=bool(entry.get("held")),
+            is_tier2=True,
+        ))
 
     for entry in raw["tier2"]["un_national_languages"]:
         st_rows = [_enrich_stratum(s) for s in entry.get("live_strata", [])]
         entry.update(_summarize_strata(st_rows))
+        entry.update(_estimate_fill_likelihood(
+            len(entry.get("tries") or []),
+            covered=bool(entry.get("covered")),
+            is_held=bool(entry.get("held")),
+            is_tier2=True,
+        ))
 
     # Enrich Tier 3 strata + build region & script breakdowns
     t3_outside_set = set(raw["tier3"].get("scripts_outside_t1_t2", []))
