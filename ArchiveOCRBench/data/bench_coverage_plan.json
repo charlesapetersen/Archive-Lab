@@ -7327,6 +7327,11 @@
                 "date": "2026-12-24",
                 "reason": "Checked Zenodo API, Hugging Face API, HTR-United catalog.json (138 entries; only 1936-1958 EHRI Dataset includes hun), GitHub API, Internet Archive, Wikimedia Commons, dHUpla (OSZK), and tmk.nytud.hu. Zenodo 18225775 (ELTE Arany) is restricted/0 files/19c; 18277764 is synthetic; SKRIPTOR SSPT1 (11218527) is print/type and SSM1 (11109087) is embargoed. dHUpla Teleki (1796) has 2550x3213 manuscript scans + line zones but is ©In Copyright and explicitly modernized (not betűhív/diplomatic). TMK is normalized text-only. Hungaricana returned HTTP 403 to script access.",
                 "reopen": "An open-licensed set of >=10 scanned 1550-1790 Hungarian handwritten archival/chancery pages with independent diplomatic (betűhív) human transcription: check Hungaricana/MNL in a browser, Monasterium.net Hungarian-language early modern charters, or public Transkribus/OSZK/ELTE exports when released."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Try 2/3: checked Zenodo new queries (Prizmic 2026-12-24 Teleki cipher records 25615165/25615167 contain no manuscript images in zips; all are enciphered diplomatic letters), DECODE (de-crypt.org/decrypt-web/ 4826/4818/648: 2-4pp number-cipher letters), Monasterium.net (HTTP 403; MNL holdings pre-1526), Wikimedia Commons, hu.wikisource.org (only 3 19c/20c print Index: books), dhupla.hu root (7 collections, none 1550-1790 open/diplomatic), ELTE-DH/nytud/SZTAKI-HLT/HF, omagyarkorpusz.nytud.hu (pre-1526 text-only), nyelvemlekek.oszk.hu (timeout), and Internet Archive. No open >=10p 1550-1790 Hungarian cursive pair found.",
+                "reopen": "Check Hungaricana/MNL in a browser (403 to script access), real-r.mtak.hu directly (302 on simple search), e-manuscripta/ONB/Manuscriptorium for 1550-1790 Hungarian cursive with diplomatic transcriptions, or new ELTE/OSZK/Transkribus public exports."
               }
             ],
             "live_tries": [
