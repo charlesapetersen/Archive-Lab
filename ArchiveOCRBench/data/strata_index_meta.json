@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 439,
-    "tier1_strata": 328,
-    "clusters_total": 1501,
-    "pages_total": 11289,
+    "strata_total": 440,
+    "tier1_strata": 329,
+    "clusters_total": 1502,
+    "pages_total": 11304,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -83,6 +83,7 @@
       "Niuean|Latn",
       "Nuguria / Takuu / Nukumanu / English|Latn",
       "Nukuoro / English|Latn",
+      "Ofo|Latn",
       "Old East Slavic (Old Novgorod dialect)|Cyrs",
       "Old Georgian|Geor",
       "Old Nubian|Copt",
@@ -135,18 +136,18 @@
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 376,
-      "unmapped_pending_audit": 205
+      "unmapped_pending_audit": 206
     },
     "by_eligibility_clusters": {
       "eligible": 903,
       "excluded": 376,
-      "pending": 222
+      "pending": 223
     },
     "by_convention_flags_status": {
-      "pending_audit": 1501
+      "pending_audit": 1502
     },
     "by_difficulty_rating": {
-      "pending": 1501
+      "pending": 1502
     }
   },
   "strata": {
@@ -4265,6 +4266,15 @@
         "N290:indeks-syair-sultan-abdul-muluk-o-df7f25"
       ]
     },
+    "N291": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N291:dorsey-swanton-1912-ofo"
+      ]
+    },
     "N30": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -5161,15 +5171,6 @@
         "N99:staatliche-museen-zu-berlin-berlp-ecc289",
         "N99:staatliche-museen-zu-berlin-berlp-eda1b9",
         "N99:staatliche-museen-zu-berlin-berlp-fa97c5"
-      ]
-    },
-    "N291": {
-      "gt_tier": "Tier 1",
-      "gt_origin": "external-human-verified",
-      "pages": 15,
-      "cluster_count": 1,
-      "source_cluster_ids": [
-        "N291:dorsey-swanton-1912-ofo"
       ]
     }
   },
@@ -41054,6 +41055,38 @@
       ],
       "fineweb2_below_100m": true
     },
+    "N291:dorsey-swanton-1912-ofo": {
+      "source_cluster_id": "N291:dorsey-swanton-1912-ofo",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Ofo|Latn."
+      },
+      "stratum": "N291",
+      "gt_tier": "Tier 1",
+      "page_count": 15,
+      "script_family": "Latn",
+      "lang_script_family": "ofo_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Ofo|Latn"
+      ]
+    },
     "N30:odia-wikisource": {
       "source_cluster_id": "N30:odia-wikisource",
       "category": "1_historical_print_complex_layout",
@@ -52035,38 +52068,6 @@
         "grc_Grek"
       ],
       "fineweb2_below_100m": true
-    },
-    "N291:dorsey-swanton-1912-ofo": {
-      "source_cluster_id": "N291:dorsey-swanton-1912-ofo",
-      "category": "unmapped_pending_audit",
-      "acquisition_medium": "unknown",
-      "degradation_rating": "pending",
-      "difficulty_rating": "pending",
-      "convention_flags": {
-        "include_running_heads": false,
-        "include_folios": false,
-        "include_marginalia": false,
-        "include_footnotes": false,
-        "join_line_wrap_hyphens": null,
-        "expand_abbreviations": false,
-        "include_deletions": null
-      },
-      "convention_flags_status": "pending_audit",
-      "exposure_status": "none_known",
-      "eligibility": {
-        "status": "pending",
-        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Ofo|Latn."
-      },
-      "stratum": "N291",
-      "gt_tier": "Tier 1",
-      "page_count": 15,
-      "script_family": "Latn",
-      "lang_script_family": "ofo_Latn",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Ofo|Latn"
-      ]
     }
   }
 }
