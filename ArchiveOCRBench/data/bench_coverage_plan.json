@@ -3318,6 +3318,11 @@
                 "date": "2026-12-24",
                 "reason": "Searched HF/Zenodo/GitHub for Modi and Mahajani manuscript datasets: historyHulk/MoDeTrans pairs Modi images with Devanagari transliterations (violates original-script Unicode rule); MODI-HChar (Mendeley) is isolated characters only.",
                 "reopen": "An open Modi or Mahajani prose archival dataset paired with original-script Unicode transcriptions (not Devanagari transliteration)."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Web/arXiv/HF/Zenodo/Mendeley/Kaggle/GitHub/BL-EAP/Transkribus sweep for 19c-early 20c Mahajani (U+11150-U+1117F) or Modi (U+11600-U+1165F) commercial-archival prose cursive with original-script Unicode transcriptions found nothing ready to freeze. MODI-HHDoc (Mendeley Data, Deshmukh & Kolhe) holds 3,350 historical handwritten Modi document images without Unicode Modi GT. MoDeTrans (historyHulk/MoDeTrans, arXiv:2503.13060) pairs 2,043 Modi document images (incl. 924 from MODI-HHDoc) with Devanagari transliterations only (violates original-script Unicode rule). MODI-HChar/MODI-HDC/MODI Lipi Matra (Mendeley/Kaggle) are isolated character sets. UniLipi (IIIT Hyderabad IHDIA, arXiv:2608.28195, github.com/ihdia/unilipi) includes Modi in its 13 scripts but portal marks datasets/checkpoints/code 'Coming Soon'. Shreeshrii/tesstrain-modi (GitHub) is synthetic Aksharamukha+font Tesseract training data, not historical handwriting. British Library EAP/IOR (e.g. Mss Eur F126/46 Lewis Pelly Papers for Mahajani, Persian & Marathi Modi records) and Rajasthan State Archives (Bikaner)/RORI hold physical or image-only archival records without open >=10-page Unicode transcriptions. No open Mahajani prose archival HTR dataset found on HF/Mendeley/Zenodo/Kaggle/Transkribus/eScriptorium/HTR-United.",
+                "reopen": "UniLipi (ihdia.iiit.ac.in/unilipi, arXiv:2608.28195) releases its Modi real manuscript dataset with native transcriptions, or an open Modi/Mahajani prose archival dataset paired with original-script Unicode (U+11600-U+1165F or U+11150-U+1117F) transcriptions (>=10 pages) is published."
               }
             ]
           }
