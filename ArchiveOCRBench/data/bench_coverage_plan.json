@@ -4162,6 +4162,11 @@
                 "date": "2026-12-24",
                 "reason": "Web search in English and Tamil for transcribed palm-leaf leaves: THPLMD (no text), CICT Tirukkural (heavily mirrored classic), EAP458 deeds (images only), Tamil University deed editions (plate content unconfirmed).",
                 "reopen": "A Tamil-script transcription of at least 10 non-classical leaves with images: check whether Tamil University's Tiruchirappalli District palm-leaf documents (1991, tamildigitallibrary.in book 386) reproduces the leaves, or a TamilEx/EFEO diplomatic transcription of a little-printed manuscript."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Verified TVA_BOK_0000386 (Tamil University 1991 Tiruchirapalli palm-leaf deeds): IA copy has mismatched 1973 algae PDF; TDL direct PDF (135 pp, 45 MB) is the real book with printed Tamil transcriptions and English summaries but no photographic palm-leaf plates. Swept HF API (0 Tamil palm-leaf GT; Backkh/PalmLeaf-VQA is English metadata VQA), Zenodo API (0 Tamil palm-leaf HTR datasets), GitHub API (21 repos: synthetic/character sets or OCR-free classification), ta.wikisource ns250 (only printed books on manuscriptology), and Transkribus/EFEO/IFP web results (no open >=10p non-scriptural page-aligned Tamil palm-leaf GT pack).",
+                "reopen": "A Tamil-script diplomatic transcription paired with >=10 real non-classical palm-leaf scan images (e.g. a library-held facsimile deed edition with plates, or a newly released IFP/EFEO/DHARMA/TST/CICT non-Tirukkural HTR ground-truth pack)."
               }
             ]
           },
