@@ -6150,6 +6150,11 @@
                 "date": "2026-12-24",
                 "reason": "Searched id.wikisource for handwritten letters; web search for HTR ground-truth sets, facsimile editions of letters and diaries, and Leiden/Cornell/Malaysian collections. Only the access-restricted NIOD War Letters set holds human-transcribed Malay handwriting, with an unstated Malay page count.",
                 "reopen": "NIOD data steward access showing at least 10 Malay/Indonesian pages, or another page-aligned Indonesian/Malay Latin-script handwritten deposit or facsimile edition"
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Try 2/3 (2026-12-25): discovered id.wikisource uses ns=102 Indeks / ns=104 Halaman (missed in try 1), screened all 104 TDKGM (Museum Tamansiswa Dewantara Kirti Griya) Indeks pages (119 Halaman, 100 Q3/Q4) and visually inspected all 76 unique Q3/Q4 PDFs. Found 2 genuine handwritten 20c Latin-script Indonesian pages (01.218 (2 2) Soekarno 1967 note L4; 01.237 Soetarwo Wirjoprodjo 1960 letter L3 — logged in fallback_candidates); remaining ~74 Q3/Q4 TDKGM PDFs are 1945-1965 typewritten letters/decrees/telegrams (some with handwritten signatures/marginalia). Checked Buku Catatan Tahun 1952 (4 L3 printed front-matter pages), Buku Harian S. Nasrudin (14p L0), all 336 ms.wikisource ns=252 Indeks pages, Wikimedia Commons categories (847 TDKGM files total), AWM55/NAA/NEFIS/FromThePage/Zooniverse/Khastara/ANRI, source_harvest (Gado2 only), HF/Zenodo/IA APIs. Nothing meets the 10-page floor.",
+                "reopen": "More of the 847 TDKGM files in Commons Category:Letters from Tamansiswa Dewantara Kirti Griya Museum library proofread on id.wikisource (>=8 additional handwritten pages), or Buku Harian S. Nasrudin proofread if handwritten, or NIOD War Letters steward access with >=10 Malay/Indonesian pages"
               }
             ],
             "live_tries": [
@@ -6183,6 +6188,15 @@
                 "outcome": "none_found",
                 "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
                 "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
+              }
+            ],
+            "fallback_candidates": [
+              {
+                "group": "C",
+                "pages": "2",
+                "tier": "Tier 1",
+                "source": "id.wikisource / Museum Tamansiswa Dewantara Kirti Griya (TDKGM 01.218 (2 2) Soekarno handwritten note 1967-07-01, level 4; TDKGM 01.237 Soetarwo Wirjoprodjo cursive letter 1960-12-22, level 3; visually verified handwritten Latin-script Indonesian)",
+                "url": "https://id.wikisource.org/wiki/Halaman:TDKGM_01.237_Surat_dari_Soedjarwo_Wirjoprojo_berisi_ucapan_selamat_atas_penganugerahan_Bintang_Mahaputera_I_kepada_Ki_Hadjar_Dewantara.pdf/1"
               }
             ]
           }
