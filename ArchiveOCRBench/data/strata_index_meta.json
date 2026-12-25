@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 450,
-    "tier1_strata": 332,
-    "clusters_total": 1512,
-    "pages_total": 11445,
+    "strata_total": 451,
+    "tier1_strata": 333,
+    "clusters_total": 1513,
+    "pages_total": 11460,
     "unmapped_language_script_pairs": [
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
@@ -137,7 +137,7 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 166,
+      "1_historical_print_complex_layout": 167,
       "2_degraded_microfilm": 14,
       "3_tables_ledgers": 4,
       "4_historical_handwriting_cursive": 187,
@@ -147,15 +147,15 @@
       "unmapped_pending_audit": 208
     },
     "by_eligibility_clusters": {
-      "eligible": 903,
+      "eligible": 904,
       "excluded": 383,
       "pending": 226
     },
     "by_convention_flags_status": {
-      "pending_audit": 1512
+      "pending_audit": 1513
     },
     "by_difficulty_rating": {
-      "pending": 1512
+      "pending": 1513
     }
   },
   "strata": {
@@ -1347,6 +1347,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L180:gutenberg-20205-yucatec-maya-chic-7d115b"
+      ]
+    },
+    "L181": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L181:commons-malagasy-parker-1883"
       ]
     },
     "L19": {
@@ -14459,6 +14468,37 @@
         "yua_Latn"
       ],
       "fineweb2_below_100m": true
+    },
+    "L181:commons-malagasy-parker-1883": {
+      "source_cluster_id": "L181:commons-malagasy-parker-1883",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1883 (late 19th-century printed Malagasy grammar, syntax & proverb analysis))."
+      },
+      "stratum": "L181",
+      "gt_tier": "Tier 1",
+      "page_count": 15,
+      "script_family": "Latn",
+      "lang_script_family": "plt_Latn",
+      "fineweb2_pairs": [
+        "plt_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "L19:livingstone-bambarre-diary": {
       "source_cluster_id": "L19:livingstone-bambarre-diary",
