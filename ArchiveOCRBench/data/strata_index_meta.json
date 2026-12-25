@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 527,
+    "strata_total": 528,
     "tier1_strata": 349,
-    "clusters_total": 1665,
-    "pages_total": 12390,
+    "clusters_total": 1677,
+    "pages_total": 12402,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -176,6 +176,7 @@
       "Yiddish|Hebr",
       "Yine|Latn",
       "de|Latn",
+      "el|Grek",
       "he|Hebr"
     ],
     "by_category_clusters": {
@@ -186,19 +187,19 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 9,
-      "excluded_atlas_only": 466,
+      "excluded_atlas_only": 478,
       "unmapped_pending_audit": 215
     },
     "by_eligibility_clusters": {
       "eligible": 950,
-      "excluded": 466,
+      "excluded": 478,
       "pending": 249
     },
     "by_convention_flags_status": {
-      "pending_audit": 1665
+      "pending_audit": 1677
     },
     "by_difficulty_rating": {
-      "pending": 1665
+      "pending": 1677
     }
   },
   "strata": {
@@ -5237,6 +5238,26 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N35:codex-suprasliensis"
+      ]
+    },
+    "N350": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 12,
+      "source_cluster_ids": [
+        "N350:p-l-bat-37-gwu-g-512",
+        "N350:p-l-bat-37-p-brit-lib-3057-recto",
+        "N350:p-l-bat-37-p-ctybr-inv-1243-qua-recto",
+        "N350:p-l-bat-37-p-fay-inv-346-recto",
+        "N350:p-l-bat-37-p-giss-inv-269-recto",
+        "N350:p-l-bat-37-p-marshall-university-recto",
+        "N350:p-l-bat-37-p-vindob-g-2142-stud-p-62d76f",
+        "N350:p-l-bat-37-p-vindob-g-26586-recto",
+        "N350:p-l-bat-37-p-vindob-g-26593-recto",
+        "N350:p-l-bat-37-p-vindob-g-27698-recto",
+        "N350:p-l-bat-37-p-vindob-g-27698-verso",
+        "N350:p-l-bat-37-p-vindob-g-4-recto-sb-vi-9598"
       ]
     },
     "N37": {
@@ -49936,6 +49957,414 @@
         "chu_Cyrs"
       ],
       "fineweb2_below_100m": true
+    },
+    "N350:p-l-bat-37-gwu-g-512": {
+      "source_cluster_id": "N350:p-l-bat-37-gwu-g-512",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N350",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "el_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "el|Grek"
+      ]
+    },
+    "N350:p-l-bat-37-p-brit-lib-3057-recto": {
+      "source_cluster_id": "N350:p-l-bat-37-p-brit-lib-3057-recto",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N350",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "el_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "el|Grek"
+      ]
+    },
+    "N350:p-l-bat-37-p-ctybr-inv-1243-qua-recto": {
+      "source_cluster_id": "N350:p-l-bat-37-p-ctybr-inv-1243-qua-recto",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N350",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "el_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "el|Grek"
+      ]
+    },
+    "N350:p-l-bat-37-p-fay-inv-346-recto": {
+      "source_cluster_id": "N350:p-l-bat-37-p-fay-inv-346-recto",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N350",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "el_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "el|Grek"
+      ]
+    },
+    "N350:p-l-bat-37-p-giss-inv-269-recto": {
+      "source_cluster_id": "N350:p-l-bat-37-p-giss-inv-269-recto",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N350",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "el_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "el|Grek"
+      ]
+    },
+    "N350:p-l-bat-37-p-marshall-university-recto": {
+      "source_cluster_id": "N350:p-l-bat-37-p-marshall-university-recto",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N350",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "el_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "el|Grek"
+      ]
+    },
+    "N350:p-l-bat-37-p-vindob-g-2142-stud-p-62d76f": {
+      "source_cluster_id": "N350:p-l-bat-37-p-vindob-g-2142-stud-p-62d76f",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N350",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "el_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "el|Grek"
+      ]
+    },
+    "N350:p-l-bat-37-p-vindob-g-26586-recto": {
+      "source_cluster_id": "N350:p-l-bat-37-p-vindob-g-26586-recto",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N350",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "el_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "el|Grek"
+      ]
+    },
+    "N350:p-l-bat-37-p-vindob-g-26593-recto": {
+      "source_cluster_id": "N350:p-l-bat-37-p-vindob-g-26593-recto",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N350",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "el_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "el|Grek"
+      ]
+    },
+    "N350:p-l-bat-37-p-vindob-g-27698-recto": {
+      "source_cluster_id": "N350:p-l-bat-37-p-vindob-g-27698-recto",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N350",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "el_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "el|Grek"
+      ]
+    },
+    "N350:p-l-bat-37-p-vindob-g-27698-verso": {
+      "source_cluster_id": "N350:p-l-bat-37-p-vindob-g-27698-verso",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N350",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "el_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "el|Grek"
+      ]
+    },
+    "N350:p-l-bat-37-p-vindob-g-4-recto-sb-vi-9598": {
+      "source_cluster_id": "N350:p-l-bat-37-p-vindob-g-4-recto-sb-vi-9598",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N350",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Grek",
+      "lang_script_family": "el_Grek",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "el|Grek"
+      ]
     },
     "N37:gaguritan-balangtamak": {
       "source_cluster_id": "N37:gaguritan-balangtamak",
