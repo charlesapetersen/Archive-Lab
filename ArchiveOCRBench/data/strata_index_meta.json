@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 426,
-    "tier1_strata": 322,
-    "clusters_total": 1473,
-    "pages_total": 11132,
+    "strata_total": 428,
+    "tier1_strata": 324,
+    "clusters_total": 1475,
+    "pages_total": 11158,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -33,6 +33,7 @@
       "Chinese (Classical)|Hant",
       "Classical Chinese / Old Korean (Hanja / Idu)|Hani",
       "Classical Chinese|Hant",
+      "Classical Syriac|Syrc",
       "Cook Islands Māori (Rarotongan)|Latn",
       "Corsican|Latn",
       "Dharug (Sydney language) with English|Latn",
@@ -44,6 +45,7 @@
       "Gamilaraay / Darkinyung / English|Latn",
       "Haida|Latn",
       "Hiligaynon|Latn",
+      "Ilocano|Latn",
       "Imperial Aramaic|Hebr",
       "Indonesian / Malay|Latn",
       "Javanese|Arab",
@@ -126,18 +128,18 @@
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 345,
-      "unmapped_pending_audit": 200
+      "unmapped_pending_audit": 202
     },
     "by_eligibility_clusters": {
       "eligible": 911,
       "excluded": 345,
-      "pending": 217
+      "pending": 219
     },
     "by_convention_flags_status": {
-      "pending_audit": 1473
+      "pending_audit": 1475
     },
     "by_difficulty_rating": {
-      "pending": 1473
+      "pending": 1475
     }
   },
   "strata": {
@@ -1239,6 +1241,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L170:jps-pileni-ray-1921"
+      ]
+    },
+    "L171": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L171:ilocano-wikisource-gaerlan-1909"
       ]
     },
     "L19": {
@@ -4106,6 +4117,15 @@
         "N282:swanton-1909-tlingit"
       ]
     },
+    "N283": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 11,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N283:vat-sir-135-syc-estrangela"
+      ]
+    },
     "N284": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -5020,15 +5040,6 @@
         "N99:staatliche-museen-zu-berlin-berlp-ecc289",
         "N99:staatliche-museen-zu-berlin-berlp-eda1b9",
         "N99:staatliche-museen-zu-berlin-berlp-fa97c5"
-      ]
-    },
-    "N283": {
-      "gt_tier": "Tier 1",
-      "gt_origin": "external-human-verified",
-      "pages": 11,
-      "cluster_count": 1,
-      "source_cluster_ids": [
-        "N283:vat-sir-135-syc-estrangela"
       ]
     }
   },
@@ -13899,6 +13910,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Pileni (Vaeakau-Taumako) / English|Latn"
+      ]
+    },
+    "L171:ilocano-wikisource-gaerlan-1909": {
+      "source_cluster_id": "L171:ilocano-wikisource-gaerlan-1909",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Ilocano|Latn."
+      },
+      "stratum": "L171",
+      "gt_tier": "Tier 1",
+      "page_count": 15,
+      "script_family": "Latn",
+      "lang_script_family": "ilocano_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Ilocano|Latn"
       ]
     },
     "L19:livingstone-bambarre-diary": {
@@ -39974,6 +40017,38 @@
         "Tlingit|Latn"
       ]
     },
+    "N283:vat-sir-135-syc-estrangela": {
+      "source_cluster_id": "N283:vat-sir-135-syc-estrangela",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Classical Syriac|Syrc."
+      },
+      "stratum": "N283",
+      "gt_tier": "Tier 1",
+      "page_count": 11,
+      "script_family": "Syrc",
+      "lang_script_family": "classical-syriac_Syrc",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Classical Syriac|Syrc"
+      ]
+    },
     "N284:syc-serto-vat147-1234": {
       "source_cluster_id": "N284:syc-serto-vat147-1234",
       "category": "5_pre_modern_paleography",
@@ -51017,38 +51092,6 @@
         "grc_Grek"
       ],
       "fineweb2_below_100m": true
-    },
-    "N283:vat-sir-135-syc-estrangela": {
-      "source_cluster_id": "N283:vat-sir-135-syc-estrangela",
-      "category": "unmapped_pending_audit",
-      "acquisition_medium": "library_iiif",
-      "degradation_rating": "pending",
-      "difficulty_rating": "pending",
-      "convention_flags": {
-        "include_running_heads": false,
-        "include_folios": false,
-        "include_marginalia": false,
-        "include_footnotes": false,
-        "join_line_wrap_hyphens": null,
-        "expand_abbreviations": false,
-        "include_deletions": null
-      },
-      "convention_flags_status": "pending_audit",
-      "exposure_status": "none_known",
-      "eligibility": {
-        "status": "pending",
-        "reason": "Pending FineWeb-2 audit for Classical Syriac|Syrc."
-      },
-      "stratum": "N283",
-      "gt_tier": "Tier 1",
-      "page_count": 11,
-      "script_family": "Syrc",
-      "lang_script_family": "syc_Syrc",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Classical Syriac|Syrc"
-      ]
     }
   }
 }
