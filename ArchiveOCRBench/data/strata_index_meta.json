@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 398,
-    "tier1_strata": 301,
-    "clusters_total": 1392,
-    "pages_total": 10612,
+    "strata_total": 399,
+    "tier1_strata": 302,
+    "clusters_total": 1393,
+    "pages_total": 10642,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -56,6 +56,7 @@
       "Lycian|Lyci",
       "Makhuwa|Latn",
       "Malay|Latn",
+      "Manipuri|Mtei",
       "Marquesan|Latn",
       "Menominee and English|Latn",
       "Mixtec and Spanish|Latn",
@@ -109,18 +110,18 @@
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 132,
       "excluded_atlas_only": 304,
-      "unmapped_pending_audit": 188
+      "unmapped_pending_audit": 189
     },
     "by_eligibility_clusters": {
       "eligible": 888,
       "excluded": 304,
-      "pending": 200
+      "pending": 201
     },
     "by_convention_flags_status": {
-      "pending_audit": 1392
+      "pending_audit": 1393
     },
     "by_difficulty_rating": {
-      "pending": 1392
+      "pending": 1393
     }
   },
   "strata": {
@@ -3766,6 +3767,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N267:atmo-jarring-prov351"
+      ]
+    },
+    "N268": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N268:sarvam-indic-ocr-bench-mni"
       ]
     },
     "N27": {
@@ -36600,6 +36610,38 @@
         "chg_Arab"
       ],
       "fineweb2_below_100m": true
+    },
+    "N268:sarvam-indic-ocr-bench-mni": {
+      "source_cluster_id": "N268:sarvam-indic-ocr-bench-mni",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Manipuri|Mtei."
+      },
+      "stratum": "N268",
+      "gt_tier": "Tier 1",
+      "page_count": 30,
+      "script_family": "Mtei",
+      "lang_script_family": "manipuri_Mtei",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Manipuri|Mtei"
+      ]
     },
     "N27:0": {
       "source_cluster_id": "N27:0",

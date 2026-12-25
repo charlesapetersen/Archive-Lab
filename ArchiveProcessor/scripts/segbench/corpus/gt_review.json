@@ -283,6 +283,7 @@
     "n264_sindhi_hellosindh.py": "f4ff33dc5c84c2cd2612a1df4d17a5ff9ee98fea5d5c9d4466d24b87a8acd3e5",
     "n265_bugis_lontara_nusaaksara.py": "1f6069d3c1a5ccacd0faddca12450cbecae901fdd4929101cc67de2256259080",
     "n266_pali_pathnirvana.py": "1f2ab5103ae26aa54da169e63f755f3ac8b51371c77224a04e6f60a37079fdef",
+    "n268_manipuri_sarvam.py": "3e07d860b2a81d7b660a6d47e13afb968744ccbb724a22c4ed947e2c3c412477",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
@@ -3211,6 +3212,15 @@
       "review_evidence": "Nineteen strictly clean full-page folio sides (all valid JPEGs in Archive-It 20260916124811id_ across ff. 3a-18b medical handbook body; f. 19a onward return 470-byte HTML placeholders in that snapshot) from Lund University Library MS Jarring Prov. 351 (Handbook of Medicine, coarse Khotan paper, early 20th c. / receipt dated 1331/1912-13, acquired in Kashghar 1929), paired with ATMO's CC BY-SA 4.0 diplomatic Perso-Arabic TEI P5 transcription by Gülnar Eziz and Akbar Amat (pinned XML SHA-256 3512c320c1872e4155b54a63eeff7d91cfbcb83e4643b5eb97ce1621d8a0a883). Extracted deterministically by atmo_jarring_prov351.py; zero add/del/gap/unclear/side-margin annotations, zero Latin editorial leaks, zero U+FFFD, >=10 lines and >=400 chars per page. Visual inspection of prov351_3a and prov351_3b confirmed legible rubricated medical text on Khotan paper matching line 1 verbatim. Distinct manuscript from N118 (Prov. 9 tales), N122 (Prov. 24 dream/victory book), and N176 (Prov. 328 Tadhkira), and outside the ocr-wp exposed list (Prov. 2, 3, 4, 5).",
       "sha256": "9d83731c9e2402fd6e4c2cf1ebaf8cdd50cef2d57dc04cecc358a33f96a5e5f1",
       "url_field": "reference_url"
+    },
+    "N268": {
+      "gt_origin": "external-human-verified",
+      "host": "huggingface.co",
+      "publisher": "Sarvam AI (sarvamai/indic-ocr-bench, Apache 2.0)",
+      "review": "Visual check of 6 sample blocks (mni_204, mni_191, mni_179, mni_7, mni_87, mni_103) confirmed crisp Meitei Mayek print matching Unicode ground truth; draw pinned by SHA-256.",
+      "sha256": "e2641828785390d2e7be45f4379e1b36f566228a1921b7c0f917b1ca2c47094e",
+      "source_kind": "Double-reviewed human expert ground truth on real printed Manipuri (Meitei Mayek) book and newspaper text-block crops from sarvamai/indic-ocr-bench official test split.",
+      "url_field": "item_url"
     },
     "N27": {
       "gt_origin": "external-human-verified",
