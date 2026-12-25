@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 415,
-    "tier1_strata": 314,
-    "clusters_total": 1429,
-    "pages_total": 10975,
+    "strata_total": 416,
+    "tier1_strata": 315,
+    "clusters_total": 1430,
+    "pages_total": 10987,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -46,6 +46,7 @@
       "Hiligaynon|Latn",
       "Imperial Aramaic|Hebr",
       "Indonesian / Malay|Latn",
+      "Javanese|Arab",
       "Jewish Babylonian Aramaic|Hebr",
       "K'iche' and Spanish|Latn",
       "Kapampangan|Latn",
@@ -119,18 +120,18 @@
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 328,
-      "unmapped_pending_audit": 195
+      "unmapped_pending_audit": 196
     },
     "by_eligibility_clusters": {
       "eligible": 889,
       "excluded": 328,
-      "pending": 212
+      "pending": 213
     },
     "by_convention_flags_status": {
-      "pending_audit": 1429
+      "pending_audit": 1430
     },
     "by_difficulty_rating": {
-      "pending": 1429
+      "pending": 1430
     }
   },
   "strata": {
@@ -3974,6 +3975,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N278:nusaaksara-ban-bali-print"
+      ]
+    },
+    "N280": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N280:nusaaksara-jav-pegon-kitab"
       ]
     },
     "N29": {
@@ -38485,6 +38495,38 @@
         "ban_Bali"
       ],
       "fineweb2_below_100m": true
+    },
+    "N280:nusaaksara-jav-pegon-kitab": {
+      "source_cluster_id": "N280:nusaaksara-jav-pegon-kitab",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Javanese|Arab."
+      },
+      "stratum": "N280",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Arab",
+      "lang_script_family": "javanese_Arab",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Javanese|Arab"
+      ]
     },
     "N29:malayalam-wikisource": {
       "source_cluster_id": "N29:malayalam-wikisource",
