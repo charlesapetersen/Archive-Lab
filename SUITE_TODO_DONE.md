@@ -26371,3 +26371,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
 - 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead islamic-holograph-mss-56044 (catalogue tables, no 10 aligned image-and-text pages); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-holograph -->
 
 - 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead islamic-sources-transmission-63346 (editions have no matching manuscript images); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-transmission -->
+
+- 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead islamic-yahuda-mss-24837 (catalogue, no page transcriptions); nothing frozen. · §bench <!-- /W52.bench-expand-acquire-3-20261224-yahuda -->
