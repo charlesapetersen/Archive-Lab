@@ -43939,6 +43939,14 @@
     "pages": 13
    },
    {
+    "stratum": "L174",
+    "language": "Otom\u00ed (H\u00f1\u00e4h\u00f1u)",
+    "script": "Latn",
+    "era": "17th century (c. 1632)",
+    "kind": "Colonial indigenous historical annals & calendar manuscript in early Franciscan Otom\u00ed with pictograms",
+    "pages": 12
+   },
+   {
     "stratum": "L19",
     "language": "English",
     "script": "Latn",
@@ -47289,6 +47297,102 @@
     "era": "c. 10th\u201313th century CE",
     "kind": "Handwritten midrash leaf (Cairo Genizah)",
     "pages": 14
+   },
+   {
+    "stratum": "N258",
+    "language": "Hungarian",
+    "script": "Latn",
+    "era": "1915 CE",
+    "kind": "Printed periodical (A Tett no. 1 \u2014 A szoci\u00e1ldemokr\u00e1cia v\u00e1lasz\u00faton)",
+    "pages": 2
+   },
+   {
+    "stratum": "N258",
+    "language": "Hungarian",
+    "script": "Latn",
+    "era": "1915 CE",
+    "kind": "Printed periodical (A Tett no. 1 \u2014 Az \u00f6r\u00f6mh\u00f6z)",
+    "pages": 1
+   },
+   {
+    "stratum": "N258",
+    "language": "Hungarian",
+    "script": "Latn",
+    "era": "1915 CE",
+    "kind": "Printed periodical (A Tett no. 1 \u2014 Fejfa)",
+    "pages": 2
+   },
+   {
+    "stratum": "N258",
+    "language": "Hungarian",
+    "script": "Latn",
+    "era": "1915 CE",
+    "kind": "Printed periodical (A Tett no. 1 \u2014 Keresztel\u0151re)",
+    "pages": 2
+   },
+   {
+    "stratum": "N258",
+    "language": "Hungarian",
+    "script": "Latn",
+    "era": "1915 CE",
+    "kind": "Printed periodical (A Tett no. 1 \u2014 Novella \u00e9s egy\u00e9b k\u00eds\u00e9rletek)",
+    "pages": 3
+   },
+   {
+    "stratum": "N258",
+    "language": "Hungarian",
+    "script": "Latn",
+    "era": "1915 CE",
+    "kind": "Printed periodical (A Tett no. 1 \u2014 N\u00e9h\u00e1ny gorombas\u00e1g az igazs\u00e1g nev\u00e9ben)",
+    "pages": 1
+   },
+   {
+    "stratum": "N258",
+    "language": "Hungarian",
+    "script": "Latn",
+    "era": "1915 CE",
+    "kind": "Printed periodical (A Tett no. 1 \u2014 Remy de Gourmont)",
+    "pages": 1
+   },
+   {
+    "stratum": "N258",
+    "language": "Hungarian",
+    "script": "Latn",
+    "era": "1915 CE",
+    "kind": "Printed periodical (A Tett no. 1 \u2014 Saint-Merry muzsikusa)",
+    "pages": 2
+   },
+   {
+    "stratum": "N258",
+    "language": "Hungarian",
+    "script": "Latn",
+    "era": "1915 CE",
+    "kind": "Printed periodical (A Tett no. 2 \u2014 (Carlo D. Carra anarkhistatemet\u00e9s c\u00edm\u0171 k\u00e9pe al\u00e1))",
+    "pages": 3
+   },
+   {
+    "stratum": "N258",
+    "language": "Hungarian",
+    "script": "Latn",
+    "era": "1915 CE",
+    "kind": "Printed periodical (A Tett no. 2 \u2014 A j\u00e1t\u00e9koskedv\u0171 \u00f6reg\u00far)",
+    "pages": 2
+   },
+   {
+    "stratum": "N258",
+    "language": "Hungarian",
+    "script": "Latn",
+    "era": "1915 CE",
+    "kind": "Printed periodical (A Tett no. 2 \u2014 Cs\u00f3ktrambulin r\u00e9t\u00f3ra)",
+    "pages": 2
+   },
+   {
+    "stratum": "N258",
+    "language": "Hungarian",
+    "script": "Latn",
+    "era": "1915 CE",
+    "kind": "Printed periodical (A Tett no. 2 \u2014 \u00daj irodalmi lehet\u0151s\u00e9gek)",
+    "pages": 2
    },
    {
     "stratum": "N259",
@@ -61379,6 +61483,34 @@
     ]
    },
    {
+    "stratum": "L159",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.5475914924183706,
+    "word_f1": 0.7152499418361038,
+    "chars_read": 8885,
+    "truth_chars": 8801,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.48748829958644674,
+     0.6055275254916591
+    ],
+    "word_f1_ci95": [
+     0.6824999244227489,
+     0.7499805338419732
+    ],
+    "median_nes": 0.5596072931276297,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.5475914924183706,
+    "non_cap_word_f1": 0.7152499418361038,
+    "wall_seconds": 16.45,
+    "report": "bench-corpus/ext-mc148-paddle-r100-auto-20261224.md"
+   },
+   {
     "stratum": "L16",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -61594,6 +61726,34 @@
     ]
    },
    {
+    "stratum": "L160",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.9542552443662503,
+    "word_f1": 0.8602125134352749,
+    "chars_read": 15770,
+    "truth_chars": 15628,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9495048924036096,
+     0.9589093008042918
+    ],
+    "word_f1_ci95": [
+     0.8486758194770101,
+     0.8723911773792937
+    ],
+    "median_nes": 0.952146375791696,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9542552443662503,
+    "non_cap_word_f1": 0.8602125134352749,
+    "wall_seconds": 17.83,
+    "report": "bench-corpus/ext-mc148-paddle-r100-auto-20261224.md"
+   },
+   {
     "stratum": "L161",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -61613,6 +61773,34 @@
      0.818952146248007,
      0.8428213830136262
     ]
+   },
+   {
+    "stratum": "L161",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.9603983254202659,
+    "word_f1": 0.8728425006164675,
+    "chars_read": 26431,
+    "truth_chars": 26159,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9566208475220825,
+     0.963347360139046
+    ],
+    "word_f1_ci95": [
+     0.8643476533381035,
+     0.8805876001049001
+    ],
+    "median_nes": 0.9635514018691589,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9603983254202659,
+    "non_cap_word_f1": 0.8728425006164675,
+    "wall_seconds": 217.84,
+    "report": "bench-corpus/ext-mc148-paddle-r100-auto-20261224.md"
    },
    {
     "stratum": "L162",
@@ -61636,6 +61824,34 @@
     ]
    },
    {
+    "stratum": "L162",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.923162269099391,
+    "word_f1": 0.6969546346800793,
+    "chars_read": 16465,
+    "truth_chars": 16495,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9092386997575236,
+     0.933537049104333
+    ],
+    "word_f1_ci95": [
+     0.677934200439264,
+     0.7161348084755103
+    ],
+    "median_nes": 0.9237472766884531,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.923162269099391,
+    "non_cap_word_f1": 0.6969546346800793,
+    "wall_seconds": 20.49,
+    "report": "bench-corpus/ext-mc148-paddle-r100-auto-20261224.md"
+   },
+   {
     "stratum": "L163",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -61655,6 +61871,34 @@
      0.6976428295455114,
      0.7261517602078578
     ]
+   },
+   {
+    "stratum": "L163",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.9347555679904357,
+    "word_f1": 0.7587696305481515,
+    "chars_read": 27048,
+    "truth_chars": 26847,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9292943059460613,
+     0.9399060177242535
+    ],
+    "word_f1_ci95": [
+     0.7427099105040328,
+     0.7742874123219099
+    ],
+    "median_nes": 0.9364589759407773,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9347555679904357,
+    "non_cap_word_f1": 0.7587696305481515,
+    "wall_seconds": 27.67,
+    "report": "bench-corpus/ext-mc148-paddle-r100-auto-20261224.md"
    },
    {
     "stratum": "L164",
@@ -82714,6 +82958,34 @@
     "report": "bench-corpus/ext-mc131-paddle-r100-auto-20261224-n201-n205.md"
    },
    {
+    "stratum": "N205",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "r200",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.6863717627970913,
+    "word_f1": 0.7062499970868782,
+    "chars_read": 71710,
+    "truth_chars": 43048,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6339067574600583,
+     0.7179827066130847
+    ],
+    "word_f1_ci95": [
+     0.6558808400191745,
+     0.7363017482653805
+    ],
+    "median_nes": 0.7052631578947368,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.7097631480375464,
+    "non_cap_word_f1": 0.7292041449124628,
+    "wall_seconds": 1206.28,
+    "report": "bench-corpus/ext-mc155-qari-ocr-v03-2b-r200-20261224.md"
+   },
+   {
     "stratum": "N206",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -84744,6 +85016,34 @@
     "report": "bench-corpus/ext-mc141-paddle-r100-auto-20261224.md"
    },
    {
+    "stratum": "N234",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "r200",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.03391690558173317,
+    "word_f1": 0.0,
+    "chars_read": 113130,
+    "truth_chars": 7620,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.01653008321445831,
+     0.059183308747735856
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.015568468369696276,
+    "cap_pages": 10,
+    "error_pages": 0,
+    "non_cap_nes": 0.06291366099652644,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 861.33,
+    "report": "bench-corpus/ext-mc146-qari-ocr-v03-2b-r200-20261224-n234-n250-n252-n256.md"
+   },
+   {
     "stratum": "N236",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -85668,6 +85968,34 @@
     "report": "bench-corpus/ext-mc141-paddle-r100-auto-20261224.md"
    },
    {
+    "stratum": "N250",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "r200",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.4445967371074137,
+    "word_f1": 0.2792147309697537,
+    "chars_read": 10967,
+    "truth_chars": 9530,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.37117644458026483,
+     0.5170866763718532
+    ],
+    "word_f1_ci95": [
+     0.2517864875694436,
+     0.31479211667805324
+    ],
+    "median_nes": 0.5463336019339242,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.4445967371074137,
+    "non_cap_word_f1": 0.2792147309697537,
+    "wall_seconds": 551.59,
+    "report": "bench-corpus/ext-mc146-qari-ocr-v03-2b-r200-20261224-n234-n250-n252-n256.md"
+   },
+   {
     "stratum": "N251",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -85792,6 +86120,34 @@
     "non_cap_word_f1": 0.07441170497952754,
     "wall_seconds": 108.58,
     "report": "bench-corpus/ext-mc141-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "N252",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "r200",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.07460906599284943,
+    "word_f1": 0.0014814814814814816,
+    "chars_read": 83951,
+    "truth_chars": 11045,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.05031190028899503,
+     0.10773296809039504
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0044444444444444444
+    ],
+    "median_nes": 0.0643582988332706,
+    "cap_pages": 9,
+    "error_pages": 0,
+    "non_cap_nes": 0.20954907161803715,
+    "non_cap_word_f1": 0.014814814814814815,
+    "wall_seconds": 459.66,
+    "report": "bench-corpus/ext-mc146-qari-ocr-v03-2b-r200-20261224-n234-n250-n252-n256.md"
    },
    {
     "stratum": "N253",
@@ -85988,6 +86344,34 @@
     "non_cap_word_f1": 0.10167305214455452,
     "wall_seconds": 73.5,
     "report": "bench-corpus/ext-mc143-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "N256",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "r200",
+    "pages": 11,
+    "with_text": 11,
+    "nes": 0.09533460727388432,
+    "word_f1": 0.0033948379521659424,
+    "chars_read": 92035,
+    "truth_chars": 15982,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.08675379498884106,
+     0.10289331054126398
+    ],
+    "word_f1_ci95": [
+     0.00015362753005338555,
+     0.008301924489740703
+    ],
+    "median_nes": 0.10235816814764187,
+    "cap_pages": 10,
+    "error_pages": 0,
+    "non_cap_nes": 0.10922330097087374,
+    "non_cap_word_f1": 0.008264462809917356,
+    "wall_seconds": 671.47,
+    "report": "bench-corpus/ext-mc146-qari-ocr-v03-2b-r200-20261224-n234-n250-n252-n256.md"
    },
    {
     "stratum": "N257",
@@ -86318,6 +86702,34 @@
     ]
    },
    {
+    "stratum": "N260",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.02248718735327532,
+    "word_f1": 0.0011665017065553378,
+    "chars_read": 217186,
+    "truth_chars": 27706,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.011607889519986325,
+     0.036762206526609234
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.00261252822093737
+    ],
+    "median_nes": 0.018673960199943385,
+    "cap_pages": 28,
+    "error_pages": 0,
+    "non_cap_nes": 0.1466517794786235,
+    "non_cap_word_f1": 0.0041928721174004195,
+    "wall_seconds": 433.36,
+    "report": "bench-corpus/ext-mc148-paddle-r100-auto-20261224.md"
+   },
+   {
     "stratum": "N262",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -86337,6 +86749,34 @@
      0.9394241287025034,
      0.9529756266186595
     ]
+   },
+   {
+    "stratum": "N262",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.9669078587218204,
+    "word_f1": 0.9241268789659947,
+    "chars_read": 14796,
+    "truth_chars": 14768,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9611286373737387,
+     0.9717305111942994
+    ],
+    "word_f1_ci95": [
+     0.9128223071611306,
+     0.9347630343194567
+    ],
+    "median_nes": 0.968079539508111,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9669078587218204,
+    "non_cap_word_f1": 0.9241268789659947,
+    "wall_seconds": 186.9,
+    "report": "bench-corpus/ext-mc148-paddle-r100-auto-20261224.md"
    },
    {
     "stratum": "N263",
@@ -86360,6 +86800,34 @@
     ]
    },
    {
+    "stratum": "N263",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.9595886594275844,
+    "word_f1": 0.8194086165263866,
+    "chars_read": 17644,
+    "truth_chars": 17494,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9456663699725251,
+     0.9704155723199875
+    ],
+    "word_f1_ci95": [
+     0.7904378323218879,
+     0.8483574866026127
+    ],
+    "median_nes": 0.9707495429616088,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9595886594275844,
+    "non_cap_word_f1": 0.8194086165263866,
+    "wall_seconds": 38.73,
+    "report": "bench-corpus/ext-mc148-paddle-r100-auto-20261224.md"
+   },
+   {
     "stratum": "N264",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -86379,6 +86847,62 @@
      0.4231341035480247,
      0.5399112460264172
     ]
+   },
+   {
+    "stratum": "N264",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.7082741258243992,
+    "word_f1": 0.3947770795874784,
+    "chars_read": 12274,
+    "truth_chars": 11518,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6018491391822836,
+     0.7928869500953225
+    ],
+    "word_f1_ci95": [
+     0.29661643121649833,
+     0.4813150561856894
+    ],
+    "median_nes": 0.7888501742160279,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7082741258243992,
+    "non_cap_word_f1": 0.3947770795874784,
+    "wall_seconds": 216.09,
+    "report": "bench-corpus/ext-mc151-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "N264",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "r200",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.4503307891944098,
+    "word_f1": 0.29927037764350606,
+    "chars_read": 35128,
+    "truth_chars": 11518,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.34478228381220916,
+     0.5346016031482567
+    ],
+    "word_f1_ci95": [
+     0.22473426408521793,
+     0.3685490359884333
+    ],
+    "median_nes": 0.5285234899328859,
+    "cap_pages": 2,
+    "error_pages": 0,
+    "non_cap_nes": 0.5216682433932426,
+    "non_cap_word_f1": 0.34284283482069244,
+    "wall_seconds": 281.2,
+    "report": "bench-corpus/ext-mc155-qari-ocr-v03-2b-r200-20261224.md"
    },
    {
     "stratum": "N265",
@@ -86402,6 +86926,34 @@
     ]
    },
    {
+    "stratum": "N265",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.025970983172689317,
+    "word_f1": 0.000947509467734159,
+    "chars_read": 109778,
+    "truth_chars": 7160,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.010336793276244038,
+     0.05278036637436924
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.002395119705405687
+    ],
+    "median_nes": 0.01539190149183045,
+    "cap_pages": 12,
+    "error_pages": 0,
+    "non_cap_nes": 0.17647058823529416,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 232.92,
+    "report": "bench-corpus/ext-mc151-paddle-r100-auto-20261224.md"
+   },
+   {
     "stratum": "N266",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -86421,6 +86973,34 @@
      0.02443593378382649,
      0.04837912784335421
     ]
+   },
+   {
+    "stratum": "N266",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.038036026317535214,
+    "word_f1": 0.02488055885578978,
+    "chars_read": 174647,
+    "truth_chars": 35584,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.028578381470126906,
+     0.0481395409621761
+    ],
+    "word_f1_ci95": [
+     0.00890414662420343,
+     0.043977168861906384
+    ],
+    "median_nes": 0.034065934065934056,
+    "cap_pages": 23,
+    "error_pages": 0,
+    "non_cap_nes": 0.0619371841760357,
+    "non_cap_word_f1": 0.09891594798388378,
+    "wall_seconds": 448.97,
+    "report": "bench-corpus/ext-mc151-paddle-r100-auto-20261224.md"
    },
    {
     "stratum": "N267",
@@ -86444,6 +87024,62 @@
     ]
    },
    {
+    "stratum": "N267",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 19,
+    "with_text": 19,
+    "nes": 0.3243791244942216,
+    "word_f1": 0.026655638495975215,
+    "chars_read": 38550,
+    "truth_chars": 8784,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.24968938957296882,
+     0.39139135914193196
+    ],
+    "word_f1_ci95": [
+     0.015852348291681,
+     0.0388024345068676
+    ],
+    "median_nes": 0.39433962264150946,
+    "cap_pages": 3,
+    "error_pages": 0,
+    "non_cap_nes": 0.3795888375394241,
+    "non_cap_word_f1": 0.03165357071397057,
+    "wall_seconds": 277.65,
+    "report": "bench-corpus/ext-mc151-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "N267",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "r200",
+    "pages": 19,
+    "with_text": 19,
+    "nes": 0.1351190794802936,
+    "word_f1": 0.002514739241598885,
+    "chars_read": 78075,
+    "truth_chars": 8784,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.09361405394366146,
+     0.1747020674310191
+    ],
+    "word_f1_ci95": [
+     0.0009343741971840323,
+     0.004281456293592874
+    ],
+    "median_nes": 0.1810406272273699,
+    "cap_pages": 7,
+    "error_pages": 0,
+    "non_cap_nes": 0.20172527389251838,
+    "non_cap_word_f1": 0.0035857166179230557,
+    "wall_seconds": 330.1,
+    "report": "bench-corpus/ext-mc155-qari-ocr-v03-2b-r200-20261224.md"
+   },
+   {
     "stratum": "N268",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -86465,6 +87101,34 @@
     ]
    },
    {
+    "stratum": "N268",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.008834277186252978,
+    "word_f1": 0.0,
+    "chars_read": 190995,
+    "truth_chars": 9673,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.005864465111070705,
+     0.012276802749992126
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.007819181429444155,
+    "cap_pages": 26,
+    "error_pages": 0,
+    "non_cap_nes": 0.01470955100419713,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 445.44,
+    "report": "bench-corpus/ext-mc151-paddle-r100-auto-20261224.md"
+   },
+   {
     "stratum": "N269",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -86484,6 +87148,34 @@
      0.528419468733767,
      0.5924854412793075
     ]
+   },
+   {
+    "stratum": "N269",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 28,
+    "with_text": 28,
+    "nes": 0.8319208880085451,
+    "word_f1": 0.7085994443827716,
+    "chars_read": 17438,
+    "truth_chars": 15382,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8091945308495746,
+     0.8538458384886198
+    ],
+    "word_f1_ci95": [
+     0.6759859620942403,
+     0.7381269650396473
+    ],
+    "median_nes": 0.830110497237569,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8319208880085451,
+    "non_cap_word_f1": 0.7085994443827716,
+    "wall_seconds": 138.12,
+    "report": "bench-corpus/ext-mc151-paddle-r100-auto-20261224.md"
    },
    {
     "stratum": "N27",
@@ -86673,6 +87365,62 @@
      0.06664306701216623,
      0.10876643302145571
     ]
+   },
+   {
+    "stratum": "N270",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "Google Colab T4, vLLM 0.31.0, greedy, max_new_tokens 8192",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.38718219539444565,
+    "word_f1": 0.06525892112276627,
+    "chars_read": 46819,
+    "truth_chars": 6177,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.31880053811515097,
+     0.4513941012000673
+    ],
+    "word_f1_ci95": [
+     0.045796908561746924,
+     0.08478029201181238
+    ],
+    "median_nes": 0.4674157303370786,
+    "cap_pages": 3,
+    "error_pages": 0,
+    "non_cap_nes": 0.42937402146020204,
+    "non_cap_word_f1": 0.07247412778178182,
+    "wall_seconds": 95.94,
+    "report": "bench-corpus/ext-mc151-paddle-r100-auto-20261224.md"
+   },
+   {
+    "stratum": "N270",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "r200",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.17030577850192716,
+    "word_f1": 0.014514545364663598,
+    "chars_read": 29577,
+    "truth_chars": 6177,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.14680246066273445,
+     0.19265136279934508
+    ],
+    "word_f1_ci95": [
+     0.004595485949036678,
+     0.02664148621357623
+    ],
+    "median_nes": 0.16597938144329893,
+    "cap_pages": 2,
+    "error_pages": 0,
+    "non_cap_nes": 0.18189203414417812,
+    "non_cap_word_f1": 0.015551298604996712,
+    "wall_seconds": 606.5,
+    "report": "bench-corpus/ext-mc155-qari-ocr-v03-2b-r200-20261224.md"
    },
    {
     "stratum": "N271",
@@ -86883,6 +87631,34 @@
      0.08090103141472232,
      0.13085077137866566
     ]
+   },
+   {
+    "stratum": "N280",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "r200",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.08611592012040303,
+    "word_f1": 0.017534898691629372,
+    "chars_read": 91376,
+    "truth_chars": 21045,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.06619090150305025,
+     0.11870437255114008
+    ],
+    "word_f1_ci95": [
+     0.007511713629364136,
+     0.03476447313521285
+    ],
+    "median_nes": 0.07529182879377427,
+    "cap_pages": 11,
+    "error_pages": 0,
+    "non_cap_nes": 0.2533864541832669,
+    "non_cap_word_f1": 0.10772833723653395,
+    "wall_seconds": 483.7,
+    "report": "bench-corpus/ext-mc155-qari-ocr-v03-2b-r200-20261224.md"
    },
    {
     "stratum": "N281",
@@ -138194,11 +138970,11 @@
      "y": 257.43,
      "best_cloud": null,
      "best_local": {
-      "nes": 51.98,
-      "reader": "Apple Vision",
+      "nes": 54.76,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 51.98,
+      "nes_strict": 54.76,
       "answered_pages": 12,
       "refused_pages": 0,
       "pages_scored": 12,
@@ -138221,6 +138997,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 54.76,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 54.76,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 51.98,
         "reader": "Apple Vision",
@@ -138676,11 +139464,11 @@
      "y": 92.9,
      "best_cloud": null,
      "best_local": {
-      "nes": 89.19,
-      "reader": "Apple Vision",
+      "nes": 95.43,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 89.19,
+      "nes_strict": 95.43,
       "answered_pages": 13,
       "refused_pages": 0,
       "pages_scored": 13,
@@ -138703,6 +139491,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 95.43,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 95.43,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 89.19,
         "reader": "Apple Vision",
@@ -138767,11 +139567,11 @@
      "y": 92.9,
      "best_cloud": null,
      "best_local": {
-      "nes": 93.52,
-      "reader": "Apple Vision",
+      "nes": 96.04,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 93.52,
+      "nes_strict": 96.04,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -138794,6 +139594,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 96.04,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.04,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 93.52,
         "reader": "Apple Vision",
@@ -138858,11 +139670,11 @@
      "y": 92.9,
      "best_cloud": null,
      "best_local": {
-      "nes": 90.78,
-      "reader": "Apple Vision",
+      "nes": 92.32,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 90.78,
+      "nes_strict": 92.32,
       "answered_pages": 15,
       "refused_pages": 0,
       "pages_scored": 15,
@@ -138885,6 +139697,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 92.32,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 92.32,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 90.78,
         "reader": "Apple Vision",
@@ -138950,11 +139774,11 @@
      "y": 92.18,
      "best_cloud": null,
      "best_local": {
-      "nes": 91.7,
-      "reader": "Apple Vision",
+      "nes": 93.48,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 91.7,
+      "nes_strict": 93.48,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -138977,6 +139801,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 93.48,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 93.48,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 91.7,
         "reader": "Apple Vision",
@@ -187061,6 +187897,18 @@
         "metric": "strict"
        },
        {
+        "nes": 68.64,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 68.64,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 95.52,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -192511,6 +193359,18 @@
         "metric": "strict"
        },
        {
+        "nes": 3.39,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 3.39,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 23.85,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -195253,6 +196113,18 @@
         "metric": "strict"
        },
        {
+        "nes": 44.46,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 44.46,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 66.84,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -195610,6 +196482,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 21.88,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 7.46,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 7.46,
         "answered_pages": 10,
         "refused_pages": 0,
         "pages_scored": 10,
@@ -196098,6 +196982,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 34.76,
+        "answered_pages": 11,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 9.53,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 9.53,
         "answered_pages": 11,
         "refused_pages": 0,
         "pages_scored": 11,
@@ -196738,6 +197634,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 2.25,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 2.25,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 3.55,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -196945,6 +197853,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 96.69,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.69,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 97.46,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -197056,11 +197976,11 @@
      "y": 293.76,
      "best_cloud": null,
      "best_local": {
-      "nes": 95.17,
-      "reader": "Apple Vision",
+      "nes": 95.96,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 95.17,
+      "nes_strict": 95.96,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -197083,6 +198003,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 95.96,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 95.96,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 95.17,
         "reader": "Apple Vision",
@@ -197174,6 +198106,30 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 70.83,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 70.83,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 45.03,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 45.03,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 80.71,
         "reader": "Apple Vision",
@@ -197310,6 +198266,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 2.6,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 2.6,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 19.6,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -197400,6 +198368,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 3.8,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 3.8,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 8.47,
         "reader": "Apple Vision",
@@ -197608,6 +198588,30 @@
       "cloud": [],
       "local": [
        {
+        "nes": 32.44,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 32.44,
+        "answered_pages": 19,
+        "refused_pages": 0,
+        "pages_scored": 19,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 13.51,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 13.51,
+        "answered_pages": 19,
+        "refused_pages": 0,
+        "pages_scored": 19,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 52.73,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -197719,7 +198723,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1900_present",
@@ -197742,12 +198746,35 @@
      "x": 718.42,
      "y": 172.85,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 0.88,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 0.88,
+      "answered_pages": 30,
+      "refused_pages": 0,
+      "pages_scored": 30,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 0.88,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 0.88,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 9.48,
         "reader": "Apple Vision",
@@ -197764,7 +198791,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "30 longest semantic text-block PNG crops from sarvamai/indic-ocr-bench official test split (Apache 2.0; 11,513 chars, double-reviewed by human experts). First Meitei Mayek (Mtei) and Manipuri stratum in ArchiveOCRBench. Sealed holdout; publish_image=false.",
      "source_links": [
       {
@@ -197928,11 +198955,11 @@
      "y": 92.9,
      "best_cloud": null,
      "best_local": {
-      "nes": 73.4,
-      "reader": "Apple Vision",
+      "nes": 83.19,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 73.4,
+      "nes_strict": 83.19,
       "answered_pages": 28,
       "refused_pages": 0,
       "pages_scored": 28,
@@ -197956,6 +198983,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 83.19,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 83.19,
+        "answered_pages": 28,
+        "refused_pages": 0,
+        "pages_scored": 28,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 73.4,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -197971,7 +199010,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "verdict": "awaiting_cloud",
      "note": "Tier 3 Celtic / Welsh breadth (cy-type-17c-print). 28 clean pages (18,866 truth chars) of degraded 1658 Bodleian 1-bit CCITT microfilm (roman + italic + long-s + heavy speckle/show-through + marginalia), 65 years after N255 (1593 poetic treatise, Huntington copy) and ~220+ years before N34 (late 19th c. Drych yr Amseroedd). ProQuest EEBO scans + CC0 EEBO-TCP TEI XML (A64662.xml); publish_image: false.",
      "source_links": [
       {
@@ -198269,6 +199308,30 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 38.72,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 38.72,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 17.03,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 17.03,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 52.95,
         "reader": "Apple Vision",
@@ -222070,6 +223133,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 8.61,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 8.61,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 33.42,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -223814,20 +224889,172 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N258",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "central_eastern_europe",
+     "region_label": "Central & Eastern Europe",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1915 CE (issues 1\u20132)",
+     "script": "Latn",
+     "languages": "Hungarian",
+     "kind": "Printed avant-garde periodical (prose and verse)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 23,
+     "countries": [
+      "HU"
+     ],
+     "place": "Budapest",
+     "place_precision": "provenance",
+     "place_basis": "A Tett (1915\u20131916, ed. Kass\u00e1k Lajos), published in Budapest; digitized by OSZK DBK on dhupla.hu.",
+     "lon": 19.0402,
+     "lat": 47.4979,
+     "x": 524.27,
+     "y": 104.75,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "23 clean pages (778 lines, 38,986 chars) from issues 1\u20132 of Kass\u00e1k Lajos's avant-garde periodical A Tett (1915, Budapest). Tier 2 external-human-unreviewed institutional TEI edition (dHUpla / OSZK DBK, cleared 2026-12-24).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dhupla.hu/text/o:atett-1.tei.1"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dhupla.hu/text/o:atett-1.tei.2"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dhupla.hu/text/o:atett-1.tei.3"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dhupla.hu/text/o:atett-1.tei.4"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dhupla.hu/text/o:atett-1.tei.5"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dhupla.hu/text/o:atett-1.tei.6"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dhupla.hu/text/o:atett-1.tei.7"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dhupla.hu/text/o:atett-1.tei.8"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dhupla.hu/text/o:atett-2.tei.11"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dhupla.hu/text/o:atett-2.tei.12"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dhupla.hu/text/o:atett-2.tei.13"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://dhupla.hu/text/o:atett-2.tei.15"
+      }
+     ],
+     "licences": [
+      "Digital edition and periodical facsimiles published on dhupla.hu by MNMKK National Sz\u00e9ch\u00e9nyi Library Digital Humanities Centre (OSZK DBK); research bench copy kept outside published site (publish_image: false)."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L174",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "mesoamerica",
+     "region_label": "Mesoamerica",
+     "era": "1500_1750",
+     "era_label": "1500\u20131750 (Early Modern)",
+     "period_detail": "c. 1632",
+     "script": "Latn",
+     "languages": "Otom\u00ed (H\u00f1\u00e4h\u00f1u)",
+     "kind": "Colonial indigenous historical annals & calendar manuscript in early Franciscan Otom\u00ed with pictograms",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 12,
+     "countries": [
+      "MX"
+     ],
+     "place": "Huichapan, Hidalgo, Mexico",
+     "place_precision": "provenance",
+     "place_basis": "C\u00f3dice de Huichapan, Convento Franciscano de San Mateo Huichapan (Hidalgo, Mexico), c. 1632; BNAH Testimonios Pictogr\u00e1ficos 35-60 (INAH).",
+     "lon": -99.6503,
+     "lat": 20.3742,
+     "x": 224.59,
+     "y": 186.32,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 3 Mesoamerica (Otom\u00ed / H\u00f1\u00e4h\u00f1u, new language). 12 visually verified high-res INAH folio scans (BNAH 35-60) paired with David Charles Wright Carr's 2015 diplomatic paleography PDF. publish_image=false.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://repositorio.inah.gob.mx/o-53547"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.researchgate.net/publication/266260206_El_Codice_de_Huichapan"
+      }
+     ],
+     "licences": [
+      "Scans: Instituto Nacional de Antropolog\u00eda e Historia (INAH / BNAH, Mexico, repositorio.inah.gob.mx/o-53547). Transcription: \u00a9 2001 David Charles Wright Carr (2015 revision, ResearchGate; benchmark evaluation only, text NOT redistributed in git)."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 449,
-    "captured_pages": 12085,
+    "captured_strata": 451,
+    "captured_pages": 12120,
     "frozen_pages": 895,
-    "extension_pages": 11195,
-    "total_pages": 12090,
+    "extension_pages": 11230,
+    "total_pages": 12125,
     "local_ready": 153,
     "open_ready": 19,
     "cloud_leads": 68,
     "both_struggle": 176,
     "awaiting_local": 0,
-    "awaiting_cloud": 10
+    "awaiting_cloud": 11
    }
   },
   "coverage_progress": {
@@ -223897,13 +225124,13 @@
     }
    },
    "totals": {
-    "live_strata": 446,
+    "live_strata": 448,
     "base_strata": 15,
-    "ext_strata": 431,
+    "ext_strata": 433,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 408
+    "local_any_scored": 409
    },
    "tier1": {
     "summary": {
@@ -227670,7 +228897,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 3,
+          "local_readers": 4,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.9634,
@@ -228252,7 +229479,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.2385,
@@ -228477,7 +229704,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.3453,
@@ -228513,7 +229740,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.5485,
@@ -230378,7 +231605,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.6684,
@@ -237707,6 +238934,39 @@
         "reopen": "At least 10 scanned pages with independent human-checked Yoruba text, for example a library-supplied scholarly edition."
        }
       ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "SearchWorks holds Barber (2026) Much Matter in a Penny Paper: Early Yoruba Print Culture in Lagos 1910-1930 (in00001439054) and Olunlade (10175587); verify if facsimiles+transcriptions in Live Try 2 + check HathiTrust/JSTOR.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (Online-only)",
+         "Project MUSE (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
+        "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (specialist/native-script)",
+         "Cambridge Core (Stanford EZproxy)",
+         "PARADISEC"
+        ],
+        "outcome": "none_found",
+        "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
+        "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
+       }
+      ],
       "live_strata": [],
       "covered": false,
       "covered_via": null,
@@ -237752,6 +239012,39 @@
         "date": "2026-12-24",
         "reason": "Northcote Thomas 1913-14 Igbo texts and the 1923 CMS dictionary turned up only as scans, the Crowther primer is partly scripture with no transcription found, and ig.wikisource.org only redirects to the multilingual Wikisource already screened.",
         "reopen": "At least 10 scanned pages with independent human-checked Igbo text, for example revised level 4 Wikisource pages or a library-supplied scholarly edition."
+       }
+      ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "SearchWorks returned Ogbalu Omenala Igbo (7913720, 64 pp. \u2014 print only, no digital GT) and Emenyonu literary history; Brill proxy returned none. Check HathiTrust / Ebook Central / JSTOR in Live Try 2.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (Online-only)",
+         "Project MUSE (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
+        "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (specialist/native-script)",
+         "Cambridge Core (Stanford EZproxy)",
+         "PARADISEC"
+        ],
+        "outcome": "none_found",
+        "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
+        "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
        }
       ],
       "live_strata": [],
@@ -237971,6 +239264,18 @@
       "handed_off": [
        "uz-bukhara-inqilabining-tarikhi-2010"
       ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "already_in_clickthroughs",
+        "reason": "Already logged uz-bukhara-inqilabining-tarikhi-2010; SearchWorks/Brill proxy returned secondary Bukhara geography/history works. Check HathiTrust / CrossAsia in Live Try 2.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       }
+      ],
       "live_strata": [],
       "covered": false,
       "covered_via": null,
@@ -238023,6 +239328,39 @@
        "url": "https://github.com/yhan818/Pashto-Dataset/tree/d9be05c704ec43c20dbecec4968d69784452ae61",
        "evidence": "Scarce-material fallback (exhausted 3/3): Han & Rychlik Pashto-Dataset non-Qur'an pages (azu_acku_bp173_4_ray62_1381 pg001-004 + bp189 pg011) \u2014 5 pages with manual transcription (Tier 1, Group B; verify full-page line coverage)."
       },
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "Searched Stanford SearchWorks and De Gruyter Brill (Stanford EZproxy); no qualifying >=10p facsimile+transcription edition found on Live Try 1.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (Online-only)",
+         "Project MUSE (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
+        "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (specialist/native-script)",
+         "Cambridge Core (Stanford EZproxy)",
+         "PARADISEC"
+        ],
+        "outcome": "none_found",
+        "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
+        "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
+       }
+      ],
       "live_strata": [],
       "covered": false,
       "covered_via": null,
@@ -238756,6 +240094,39 @@
         "reopen": "Check wikisource.org Category:\u041a\u044b\u0440\u0433\u044b\u0437\u0447\u0430 for proofread scan-backed pages."
        }
       ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "SearchWorks returned printed Kyrgyz folklore/textbooks (11749665, 11112396, no paired digital GT); Brill proxy returned Uyghur Buddhism only. Check HathiTrust / Ebook Central in Live Try 2.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (Online-only)",
+         "Project MUSE (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
+        "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (specialist/native-script)",
+         "Cambridge Core (Stanford EZproxy)",
+         "PARADISEC"
+        ],
+        "outcome": "none_found",
+        "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
+        "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
+       }
+      ],
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -238811,6 +240182,18 @@
         "url": "https://wikisource.org/"
        }
       ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "already_in_clickthroughs",
+        "reason": "Already has requested lead tg-ayni-intellectual-revolution; SearchWorks also holds Tar\u012bkh-i Badakhsh\u0101n (504954, 1959, 127 pp. facsimiles).",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       }
+      ],
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -238857,6 +240240,39 @@
         "date": "2026-12-24",
         "reason": "Multilingual Wikisource (empty Turkmen category), Internet Archive Turkmen catalogue records 1800-1995 by title, and web searches for transcribed manuscript or periodical facsimiles.",
         "reopen": "At least 10 scanned historical pages with independent human text in the original script; Russian and Turkish Wikisource are still unread."
+       }
+      ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "SearchWorks returned Ottoman Turkish hits matching 'T\u00fcrkmen' author name; Brill proxy returned none. Check HathiTrust / Ebook Central for Turkmen literary/historical editions in Live Try 2.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (Online-only)",
+         "Project MUSE (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
+        "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (specialist/native-script)",
+         "Cambridge Core (Stanford EZproxy)",
+         "PARADISEC"
+        ],
+        "outcome": "none_found",
+        "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
+        "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
        }
       ],
       "live_strata": [],
@@ -238907,6 +240323,39 @@
         "reopen": "A release transcribing every line on at least 10 pages, or a proofread scanned edition."
        }
       ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "SearchWorks returned 17c Turkish-Persian Book of Judith (14639087, scriptural) and manuscript catalogues; Brill proxy returned none. Check HathiTrust / Ebook Central in Live Try 2.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (Online-only)",
+         "Project MUSE (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
+        "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (specialist/native-script)",
+         "Cambridge Core (Stanford EZproxy)",
+         "PARADISEC"
+        ],
+        "outcome": "none_found",
+        "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
+        "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
+       }
+      ],
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -238955,6 +240404,19 @@
         "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
        }
       ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "lead_logged",
+        "lead_id": "mn-altan-kurdun-mongolian-chronicle",
+        "reason": "Stanford SearchWorks holds Altan k\u00fcrd\u00fcn mingyan geges\u00fct\u00fc bi\u010dig (1319890, 1958, 125 pp. traditional Mongolian facsimiles), Bolur toli (1319848), and Erdeni-yin erike (2012950); logged mn-altan-kurdun-mongolian-chronicle.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       }
+      ],
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -239001,6 +240463,19 @@
         "date": "2026-12-24",
         "reason": "2026-12-24 screen: Hugging Face releases, Pappim, Digital Library of Lao Manuscripts (search level).",
         "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+       }
+      ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "lead_logged",
+        "lead_id": "lo-jaengsawang-anisong-2022",
+        "reason": "Stanford SearchWorks holds Jaengsawang (2022) Anisong Manuscripts: Lan Na and Lao Traditions (14369721, 525 pp., color facsimiles); logged lo-jaengsawang-anisong-2022.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
        }
       ],
       "live_strata": [],
@@ -239124,6 +240599,19 @@
         "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
        }
       ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "lead_logged",
+        "lead_id": "dz-bhutan-writing-print-2021",
+        "reason": "Stanford SearchWorks holds Writing and Print Culture of Bhutan (in00000338697, 2021, 255 pp. color facsimiles) and National Council Rules of Procedure 2014 (14004176, Dzongkha/English); logged dz-bhutan-writing-print-2021.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       }
+      ],
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -239170,6 +240658,39 @@
         "date": "2026-12-24",
         "reason": "2026-12-24 third screen: harvest list (no candidates), Hugging Face datasets, web search; no real scans with original-script human text.",
         "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+       }
+      ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "SearchWorks returned Cain Dhivehi grammar (4378598, 69 pp.); Brill proxy returned Maldivian literary studies. Check HathiTrust / Ebook Central / PARADISEC in Live Try 2.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (Online-only)",
+         "Project MUSE (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
+        "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (specialist/native-script)",
+         "Cambridge Core (Stanford EZproxy)",
+         "PARADISEC"
+        ],
+        "outcome": "none_found",
+        "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
+        "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
        }
       ],
       "live_strata": [],
@@ -239225,6 +240746,39 @@
        "url": "https://wikisource.org/wiki/Index:Akhriski_Fududa.djvu",
        "evidence": "Scarce-material fallback (exhausted 3/3): 1909 Somali Akhriski Fududa on multilingual Wikisource \u2014 6 Page: entries (Tier 2, Group B)."
       },
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "SearchWorks holds Schleicher Somali-Texte (2381643, 1900) and Saeed Somali (13025582 online); open-web known_source Akhriski Fududa already logged. Check HathiTrust in Live Try 2.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (Online-only)",
+         "Project MUSE (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
+        "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (specialist/native-script)",
+         "Cambridge Core (Stanford EZproxy)",
+         "PARADISEC"
+        ],
+        "outcome": "none_found",
+        "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
+        "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
+       }
+      ],
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -239272,6 +240826,29 @@
         "date": "2026-12-24",
         "reason": "Kinyarwanda/Kirundi third search (2026-12-24): multilingual Wikisource categories hold only anthem pages; Internet Archive Menard grammar is a Google scan with no human transcription; no page-aligned dataset or edition found",
         "reopen": "A published diplomatic transcription keyed to page scans of pre-2000 Kinyarwanda or Kirundi material"
+       }
+      ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "SearchWorks holds Nkejabahizi Rukinamubikomeye (8788604) and Rugamba Chansons rwandaises (4702187); Brill proxy returned none. Check HathiTrust / JSTOR / Ebook Central in Live Try 2.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (Online-only)",
+         "Project MUSE (Stanford EZproxy)"
+        ],
+        "outcome": "lead_logged",
+        "lead_id": "rw-constitution-1978-kinyarwanda",
+        "reason": "Found online Stanford / Project MUSE resource on Live Try 2; logged rw-constitution-1978-kinyarwanda in W52.bench-expand-clickthroughs/.",
+        "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
        }
       ],
       "live_strata": [],
@@ -239327,6 +240904,39 @@
        "url": "https://github.com/BetaMasaheft/Manuscripts",
        "evidence": "Scarce-material fallback (exhausted 3/3): Beta Masaheft BLorient2263.xml & ESmr001.xml (xml:lang='ti') \u2014 1-2 <pb> edition divs (Tier 1, Group C)."
       },
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "SearchWorks returned modern Tigrinya proverbs (in00000098881, 14153879 \u2014 no digital GT pair) and Tigre grammars; open-web known_source Beta Masaheft already logged. Check HathiTrust / Ebook Central in Live Try 2.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (Online-only)",
+         "Project MUSE (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
+        "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (specialist/native-script)",
+         "Cambridge Core (Stanford EZproxy)",
+         "PARADISEC"
+        ],
+        "outcome": "none_found",
+        "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
+        "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
+       }
+      ],
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -239519,6 +241129,29 @@
         "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
        }
       ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "none_found",
+        "reason": "SearchWorks holds Hall Haitian Creole: Grammar, Texts, Vocabulary (44646, 1953) and 1-page MS (vp403sw8742); Brill proxy returned none. Check HathiTrust / Project MUSE / JSTOR in Live Try 2.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       },
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks (Online-only)",
+         "Project MUSE (Stanford EZproxy)"
+        ],
+        "outcome": "lead_logged",
+        "lead_id": "ht-vodou-songs-muse",
+        "reason": "Found online Stanford / Project MUSE resource on Live Try 2; logged ht-vodou-songs-muse in W52.bench-expand-clickthroughs/.",
+        "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+       }
+      ],
       "live_strata": [],
       "covered": false,
       "strata_count": 0,
@@ -239569,6 +241202,18 @@
       ],
       "handed_off": [
        "gn-guarinihape-tecocue-2016"
+      ],
+      "live_tries": [
+       {
+        "date": "2026-12-24",
+        "portals": [
+         "Stanford SearchWorks",
+         "De Gruyter Brill (Stanford EZproxy)"
+        ],
+        "outcome": "already_in_clickthroughs",
+        "reason": "Already logged gn-guarinihape-tecocue-2016; SearchWorks also holds Orantin (2025) Les pr\u00eaches du labeur: missions j\u00e9suites du Paraguay (in00001004115, 388 pp. facsimiles \u2014 inspect in Live Try 2) and AILLA check pending in Live Try 3.",
+        "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+       }
       ],
       "live_strata": [],
       "covered": false,
@@ -241074,7 +242719,7 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
       "best_local_nes": 0.0355,
@@ -241092,7 +242737,7 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
       "best_local_nes": 0.9746,
@@ -241110,12 +242755,12 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": null,
-      "best_local_reader": null,
-      "verdict": "frozen_unscored"
+      "best_local_nes": 0.0088,
+      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "verdict": "both_struggle"
      },
      {
       "stratum": "N270",
@@ -241128,7 +242773,7 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 3,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
       "best_local_nes": 0.5295,
@@ -245071,6 +246716,23 @@
      "language_id": "pl",
      "language_name": "Polish",
      "slot_id": "pl-hw-19c"
+    },
+    "N258": {
+     "tier": "1.b",
+     "language_id": "hu",
+     "slot_id": null,
+     "region": "Europe",
+     "note": "Depth expansion: A Tett (1915, ed. Kass\u00e1k Lajos, issues 1\u20132, 23 pages, Tier 2 external-human-unreviewed, dHUpla / OSZK DBK; cleared 2026-12-24)."
+    },
+    "L174": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "otomi",
+     "language_name": "Otom\u00ed (H\u00f1\u00e4h\u00f1u)",
+     "script": "Latn",
+     "region": "Latin America",
+     "country": "Mexico",
+     "modality": "handwriting"
     }
    }
   }
