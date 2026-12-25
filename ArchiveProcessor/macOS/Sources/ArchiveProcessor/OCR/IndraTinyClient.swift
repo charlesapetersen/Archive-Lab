@@ -1,4 +1,5 @@
 import Foundation
+import ProcessorCore
 
 /// W52.proc-local-indra-tiny-baseline — bundled Datalab Indra Tiny (`datalab-to/indra-tiny`, Apache-2.0)
 /// as a zero-download, completely offline printed-Latin page reader running on CPU via Core ML.
@@ -46,6 +47,9 @@ struct IndraTinyClient: Sendable {
         }
         do {
             let page = try await engine.recognize(imageURL: imageURL)
+            if !page.lines.isEmpty {
+                CPUPageGeometryCache.shared.store(.from(page), for: imageURL, rotation: 0)
+            }
             let trimmed = page.text.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !trimmed.isEmpty else {
                 return OCRResult(

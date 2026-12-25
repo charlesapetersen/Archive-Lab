@@ -84,6 +84,9 @@ struct VisionClient: Sendable {
         }
         switch await recognition(imageURL: imageURL, checkVertical: true, onRecognition: onRecognition) {
         case .snapshot(let snapshot):
+            if !snapshot.lines.isEmpty {
+                CPUPageGeometryCache.shared.store(.from(snapshot), for: imageURL, rotation: rotationDegrees)
+            }
             let verticalColumns = await resolveVerticalColumns(snapshot, imageURL: imageURL)
             return Self.result(snapshot, verticalColumns: verticalColumns, settings: settings)
         case .imageLoadFailed: throw OCRError.imageLoadFailed

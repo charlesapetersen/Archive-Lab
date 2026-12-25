@@ -17,6 +17,10 @@ struct PageInput: Sendable {
     /// The same page at the other long edges the approach's voters were measured at (`ApproachSpec.longEdges`):
     /// the 2B beside a cloud partner reads 1,024 px pages, the partner 1,600.
     var otherSizes: [Int: Data] = [:]
+    /// W52.proc-local-cpu-shadow-evidence — Cached fast CPU line/layout/reading-order geometry (Indra Tiny or
+    /// Apple Vision) supplied as shadow evidence ahead of VLM segmentation. Nil falls back to plain-text shadow
+    /// extraction from `text`.
+    var shadowGeometry: CPUPageGeometry? = nil
 
     func image(longEdge: Int, primary: Int) -> Data {
         longEdge == primary ? jpeg : otherSizes[longEdge] ?? jpeg
@@ -348,6 +352,16 @@ struct WindowSegmentation: Sendable {
     let answered: [WindowKey: WindowAnswer]
     /// Windows that failed twice; the gaps only they covered are flagged with confidence 0.
     let failed: [WindowKey]
+    /// W52.proc-local-cpu-shadow-evidence — Shadow-gating telemetry for this segmentation run.
+    let shadowTelemetry: SegmentationShadowEvidence.Telemetry?
+
+    init(proposals: [GapProposal], answered: [WindowKey: WindowAnswer], failed: [WindowKey],
+         shadowTelemetry: SegmentationShadowEvidence.Telemetry? = nil) {
+        self.proposals = proposals
+        self.answered = answered
+        self.failed = failed
+        self.shadowTelemetry = shadowTelemetry
+    }
 }
 
 enum WindowSegmenterError: Error {
@@ -369,6 +383,11 @@ struct WindowSegmenter: Sendable {
     /// The pause before a failed window's one retry, so a burst of 5xx or overload does not fail both tries.
     /// The API route's `NetworkSession` call is non-idempotent and does not retry 5xx itself.
     var retryDelay: Duration = .seconds(20)
+    /// W52.proc-local-cpu-shadow-evidence — When true, skip all-fixed windows and dynamically defer redundant
+    /// overlapping windows backed by CPU continuation shadow evidence, promoting them automatically if any
+    /// primary window fails, disagrees (`.new`), or falls at/below `approach.level`. Defaults to `false`
+    /// (shadow-only telemetry) until held-out runs that actually skip deferred windows confirm zero regression.
+    var shadowGatingEnabled: Bool = false
 
     /// `onAnswer` is given every window answered so far each time one more lands, so the caller can keep them
     /// one window at a time and a crash mid-run costs only the windows in flight
@@ -382,15 +401,83 @@ struct WindowSegmenter: Sendable {
         }
         let n = pages.count
         let windows = WindowLayout.windows(pageCount: n, pages: approach.windowPages, stride: approach.windowStride)
+        let geometries = pages.map { $0.shadowGeometry ?? CPUPageGeometry(plainText: $0.text) }
+        let fixedGaps = n >= 2 ? (0..<(n - 1)).map { photoKinds[$0] != nil || photoKinds[$0 + 1] != nil } : []
+        let gapEvidence = SegmentationShadowEvidence.gapEvidence(pages: geometries, fixedGaps: fixedGaps)
+        let schedule = SegmentationShadowEvidence.planWindows(windows: windows, evidence: gapEvidence)
+
         var answered = prior
         var failed: [WindowKey] = []
 
-        // Every (voter, window) not already answered, voters in approach order, windows in stream order.
-        var jobs: [(WindowVoter, Range<Int>)] = []
+        let wave1Windows = shadowGatingEnabled ? schedule.primary : windows
+        var wave1Jobs: [(WindowVoter, Range<Int>)] = []
         for v in approach.voters {
-            for w in windows where answered[key(v, w, n)] == nil { jobs.append((v, w)) }
+            for w in wave1Windows where answered[key(v, w, n)] == nil { wave1Jobs.append((v, w)) }
         }
+        try await runWindowWave(jobs: wave1Jobs, pages: pages, approach: approach,
+                                answered: &answered, failed: &failed, onAnswer: onAnswer)
 
+        var promotedCount = 0
+        if shadowGatingEnabled && !schedule.deferred.isEmpty {
+            var wave2Jobs: [(WindowVoter, Range<Int>)] = []
+            for v in approach.voters {
+                let promoted = SegmentationShadowEvidence.windowsToPromote(
+                    deferred: schedule.deferred,
+                    evidence: gapEvidence,
+                    primaryVotes: { gap in
+                        var out: [(isNew: Bool, confidence: Double)] = []
+                        for w in schedule.primary where w.lowerBound <= gap && gap < w.upperBound - 1 {
+                            if let ans = answered[key(v, w, n)], let vote = ans.votes[gap + 1] {
+                                out.append((isNew: vote.decision == .new, confidence: vote.confidence))
+                            }
+                        }
+                        return out
+                    },
+                    confidenceLevel: approach.level
+                )
+                for w in promoted where answered[key(v, w, n)] == nil {
+                    wave2Jobs.append((v, w))
+                }
+            }
+            promotedCount = wave2Jobs.count
+            if !wave2Jobs.isEmpty {
+                try await runWindowWave(jobs: wave2Jobs, pages: pages, approach: approach,
+                                        answered: &answered, failed: &failed, onAnswer: onAnswer)
+            }
+        }
+        try Task.checkCancellation()
+
+        let voterCount = max(1, approach.voters.count)
+        let totalDeferred = schedule.deferred.count * voterCount
+        let telemetry = SegmentationShadowEvidence.Telemetry(
+            totalWindows: windows.count * voterCount,
+            skippedFixedWindows: shadowGatingEnabled ? schedule.skippedFixed.count * voterCount : 0,
+            deferredWindows: totalDeferred,
+            promotedWindows: shadowGatingEnabled ? promotedCount : totalDeferred,
+            skippedShadowWindows: shadowGatingEnabled ? max(0, totalDeferred - promotedCount) : 0
+        )
+
+        let verdicts = approach.voters.map { v in
+            WindowCombiner.voterVerdicts(
+                pageCount: n, windows: windows,
+                answers: Dictionary(uniqueKeysWithValues: windows.compactMap { w in
+                    answered[key(v, w, n)].map { (w, $0) }
+                }))
+        }
+        let proposals = WindowCombiner.flaggingTextless(
+            WindowCombiner.proposals(photoKinds: photoKinds, voters: verdicts, rule: approach.rule,
+                                     level: approach.level),
+            texts: pages.map(\.text), approach: approach)
+        return WindowSegmentation(proposals: proposals, answered: answered,
+                                  failed: failed.sorted { ($0.voter, $0.start) < ($1.voter, $1.start) },
+                                  shadowTelemetry: telemetry)
+    }
+
+    private func runWindowWave(jobs: [(WindowVoter, Range<Int>)], pages: [PageInput], approach: ApproachSpec,
+                               answered: inout [WindowKey: WindowAnswer], failed: inout [WindowKey],
+                               onAnswer: (@Sendable ([WindowKey: WindowAnswer]) async -> Void)?) async throws {
+        guard !jobs.isEmpty else { return }
+        let n = pages.count
         var limit: (Date?, String)?
         var pause: (Date?, String)?
         var fatal: String?
@@ -454,21 +541,6 @@ struct WindowSegmenter: Sendable {
         if let (reset, message) = pause {
             throw WindowSegmenterError.paused(reset: reset, message: message, answered: answered)
         }
-        try Task.checkCancellation()
-
-        let verdicts = approach.voters.map { v in
-            WindowCombiner.voterVerdicts(
-                pageCount: n, windows: windows,
-                answers: Dictionary(uniqueKeysWithValues: windows.compactMap { w in
-                    answered[key(v, w, n)].map { (w, $0) }
-                }))
-        }
-        let proposals = WindowCombiner.flaggingTextless(
-            WindowCombiner.proposals(photoKinds: photoKinds, voters: verdicts, rule: approach.rule,
-                                     level: approach.level),
-            texts: pages.map(\.text), approach: approach)
-        return WindowSegmentation(proposals: proposals, answered: answered,
-                                  failed: failed.sorted { ($0.voter, $0.start) < ($1.voter, $1.start) })
     }
 
     private func key(_ v: WindowVoter, _ w: Range<Int>, _ n: Int) -> WindowKey {

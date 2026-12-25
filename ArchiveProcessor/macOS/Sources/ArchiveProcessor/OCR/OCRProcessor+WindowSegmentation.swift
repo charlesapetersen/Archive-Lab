@@ -661,10 +661,13 @@ extension OCRProcessor {
         // A single-page PDF input was converted to a temporary JPEG for OCR; the windows read that image.
         let urls = pages.urls.map { pdfToImageMap[$0] ?? $0 }
         let texts = pages.fileIndices.map { jobs[$0].result?.text ?? "" }
+        let rotations = pages.fileIndices.map { jobs[$0].result?.rotationDegrees ?? 0 }
         let longEdge = spec.thumbnailLongEdgePx, otherEdges = spec.otherLongEdges
         let loaded: [PageInput?] = await Task.detached(priority: .userInitiated) {
-            zip(urls, texts).map { url, text in
+            zip(zip(urls, texts), rotations).map { pair, rotation in
+                let (url, text) = pair
                 guard var page = Self.windowPage(url: url, text: text, longEdge: longEdge) else { return nil }
+                page.shadowGeometry = CPUPageGeometryCache.shared.geometry(for: url, rotation: rotation)
                 for edge in otherEdges {
                     guard let other = Self.windowPage(url: url, text: text, longEdge: edge) else { return nil }
                     page.otherSizes[edge] = other.jpeg
@@ -706,6 +709,12 @@ extension OCRProcessor {
                     await self?.saveWindowProgress(answered, counting: keys)
                 }
             guard persistWindowSegmentationProgress(windows: result.answered) else { return nil }
+            if let shadow = result.shadowTelemetry {
+                NSLog("ArchiveProcessor: segmentation CPU shadow telemetry (gating=%@): total=%d skippedFixed=%d deferred=%d promoted=%d skippedShadow=%d",
+                      shadow.windowsSaved > 0 ? "active" : "shadow",
+                      shadow.totalWindows, shadow.skippedFixedWindows, shadow.deferredWindows,
+                      shadow.promotedWindows, shadow.skippedShadowWindows)
+            }
             return result.proposals
         } catch WindowSegmenterError.usageLimit(let reset, let message, let answered) {
             guard persistWindowSegmentationProgress(windows: answered) else { return nil }

@@ -14,6 +14,13 @@ extension PrintedNoteLinks {
         }.sorted { precedes($0.box, $1.box) }
     }
 
+    /// Converts cached fast CPU geometry (Indra Tiny, Apple Vision, or TextLayer) into `PrintedNoteLinks.Line`s
+    /// so note linking reuses already-computed CPU line passes without a duplicate Vision `.accurate` read
+    /// (W52.proc-local-cpu-shadow-evidence).
+    static func lines(from geometry: CPUPageGeometry) -> [Line] {
+        geometry.printedNoteLines
+    }
+
     /// Accurate Vision reads headings and note text (skipped when `cachedLines` is reused from OCR/TextLayer).
     /// Fast Vision locates individual superscript characters. Capped at 280 DPI / 3,200 px.
     static func read(_ page: CGPDFPage, index: Int, cachedLines: [Line]? = nil, findNotes: Bool = true,

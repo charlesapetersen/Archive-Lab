@@ -836,6 +836,8 @@ def plan_2d_tiles(
     frame: Sequence[float] = (0.0, 0.0, 1.0, 1.0),
     max_tile_px: int = V2_MAX_PIXELS,
     factor: int = QWEN25_FACTOR,
+    prune_empty_tiles: bool = False,
+    empty_tile_pad: float = 0.005,
 ) -> list[dict[str, Any]]:
     """Split each detected column into overlapping 2D tiles at native 300 DPI <= max_tile_px."""
     sw, sh = int(scan_size[0]), int(scan_size[1])
@@ -1009,6 +1011,14 @@ def plan_2d_tiles(
                     next_iy0 = v_bands[row_idx + 1][0]
                     oy1 = 0.5 * (next_iy0 + iy1) / sh
 
+                owner_box = [ox0, oy0, ox1, oy1]
+                if prune_empty_tiles:
+                    ev_owner = _from_local(owner_box, frame_box)
+                    bx0, by0 = ev_owner[0] - empty_tile_pad, ev_owner[1] - empty_tile_pad
+                    bx1, by1 = ev_owner[2] + empty_tile_pad, ev_owner[3] + empty_tile_pad
+                    if not any(b[2] > bx0 and b[0] < bx1 and b[3] > by0 and b[1] < by1 for _, b in raw_lines):
+                        continue
+
                 tiles.append(
                     {
                         "tile_id": len(tiles),
@@ -1016,7 +1026,7 @@ def plan_2d_tiles(
                         "row_index": row_idx,
                         "h_index": h_idx,
                         "box": [ix0 / sw, ty0, ix1 / sw, ty1],
-                        "owner_box": [ox0, oy0, ox1, oy1],
+                        "owner_box": owner_box,
                         "crop_bounds": [ix0, iy0, ix1, iy1],
                         "pixel_width": ix1 - ix0,
                         "pixel_height": iy1 - iy0,
