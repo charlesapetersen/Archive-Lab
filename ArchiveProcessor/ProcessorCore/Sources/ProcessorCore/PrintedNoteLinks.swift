@@ -1230,7 +1230,7 @@ public enum PrintedNoteLinks {
                 // First check for a spanning/centered opener across both columns.
                 let spanningHit = page.lines.indices.first { j in
                     let line = page.lines[j]
-                    return (0.05...0.65).contains(line.box.minY)
+                    return (0.03...0.65).contains(line.box.minY)
                         && isOpenerHeading(line.text)
                         && isSpanningHeadingLine(line, at: j, in: page.lines, splitX: splitX)
                 }
@@ -1253,7 +1253,7 @@ public enum PrintedNoteLinks {
                 for (ci, col) in cols.enumerated() {
                     guard let hitIdx = col.lines.indices.first(where: { j in
                         let line = col.lines[j]
-                        return (0.05...0.75).contains(line.box.minY)
+                        return (0.03...0.75).contains(line.box.minY)
                             && isOpenerHeading(line.text)
                             && isolatedOpener(j, in: col.lines)
                     }) else { continue }
@@ -1278,7 +1278,7 @@ public enum PrintedNoteLinks {
             let lines = page.lines
             let hits = lines.indices.filter { j in
                 let line = lines[j]
-                guard (0.05...0.65).contains(line.box.minY), isOpenerHeading(line.text) else { return false }
+                guard (0.03...0.65).contains(line.box.minY), isOpenerHeading(line.text) else { return false }
                 return isolatedOpener(j, in: lines)
             }
             guard let hitIdx = hits.first else { continue }
@@ -1352,18 +1352,42 @@ public enum PrintedNoteLinks {
     }
 
     private static func detectBodyChapters(in bodyLogical: [LogicalPage]) -> [Chapter] {
-        bodyLogical.enumerated().compactMap { offset, lp -> Chapter? in
+        var headerCounts: [String: Int] = [:]
+        for lp in bodyLogical {
+            let keys = Set(lp.page.lines.filter { $0.box.minY < 0.12 }.map { stripFolioFromHeading($0.text) })
+            for k in keys where !k.isEmpty { headerCounts[k, default: 0] += 1 }
+        }
+        let runningHeaders = Set(headerCounts.filter { $0.value >= 3 }.keys)
+
+        let detected: [Chapter] = bodyLogical.enumerated().compactMap { offset, lp -> Chapter? in
             let lines = lp.page.lines
             let medH = medianHeight(lines)
             for i in lines.indices {
                 let line = lines[i]
-                guard (0.06...0.52).contains(line.box.minY), isolated(i, in: lines) else { continue }
+                guard (0.03...0.52).contains(line.box.minY) else { continue }
+                let before = i == 0 ? line.box.minY : line.box.minY - lines[i - 1].box.maxY
+                let hasLargeTitleBelow = medH.map { h in
+                    lines.indices.contains(i + 1) && lines[i + 1].box.height > h * 1.35
+                } ?? false
+                let isIso = isolated(i, in: lines) || (before >= line.box.height * 0.45 && hasLargeTitleBelow)
+                guard isIso else { continue }
+                if line.box.minY < 0.11, !hasLargeTitleBelow {
+                    let stripped = stripFolioFromHeading(line.text)
+                    if runningHeaders.contains(stripped) { continue }
+                    if let (secKey, _) = sectionHeading(line.text),
+                       case .named = secKey,
+                       hasTrailingFolio(line.text) || stripped != titleKey(line.text) {
+                        continue
+                    }
+                }
                 if let (key, title) = sectionHeading(line.text), !insideProse(i, in: lines) {
                     let fullTitle = title.isEmpty ? nextTitleLines(after: i, in: lines, medianHeight: medH) : title
                     return Chapter(key: key, title: fullTitle, startLogical: offset, isBareNumberOpener: false)
                 }
                 // Bare numeral / Roman / word opener ("1", "I", "ONE") directly above a larger-font title line.
-                if let bareNum = bareChapterOpener(line.text),
+                if line.box.minY >= 0.06,
+                   isolated(i, in: lines),
+                   let bareNum = bareChapterOpener(line.text),
                    let medH,
                    lines.indices.contains(i + 1),
                    lines[i + 1].box.height > medH * 1.15,
@@ -1377,6 +1401,84 @@ public enum PrintedNoteLinks {
             }
             return nil
         }
+        return fillMissingNumberedChapters(detected, in: bodyLogical)
+    }
+
+    /// On worn scans OCR can drop a lone decorative chapter numeral while preserving the large display title
+    /// and its matching running header on subsequent pages. When detected numbered chapters leave an exact
+    /// gap (e.g. missing 1..3 before 4, or 6..9 between 5 and 10), recover those openers only if the count
+    /// of display-title pages corroborated by following running headers matches the missing count exactly.
+    private static func fillMissingNumberedChapters(
+        _ detected: [Chapter],
+        in bodyLogical: [LogicalPage]
+    ) -> [Chapter] {
+        let numbered: [(num: Int, start: Int)] = detected.compactMap { ch in
+            if case .numbered(let n) = ch.key { return (n, ch.startLogical) }
+            return nil
+        }
+        guard numbered.count >= 2 else { return detected }
+        // Require strictly increasing chapter numbers so we only fill clean gaps.
+        guard zip(numbered, numbered.dropFirst()).allSatisfy({ $0.num < $1.num && $0.start < $1.start }) else {
+            return detected
+        }
+        let occupied = Set(detected.map(\.startLogical))
+        func displayTitleOpener(at offset: Int, before limit: Int) -> String? {
+            guard !occupied.contains(offset) else { return nil }
+            let lines = bodyLogical[offset].page.lines
+            guard let first = lines.first, let medH = medianHeight(lines) else { return nil }
+            guard (0.12...0.38).contains(first.box.minY),
+                  first.box.height >= medH * 1.75 else { return nil }
+            // Title must be separated from body text below (either directly or after a second title line).
+            var lastTitleIdx = 0
+            if lines.count > 1, lines[1].box.height >= medH * 1.5 { lastTitleIdx = 1 }
+            let rawTitle = lines[0...lastTitleIdx].map(\.text).joined(separator: " ")
+            let title = titleKey(rawTitle)
+            guard !title.isEmpty,
+                  !isOpenerHeading(rawTitle),
+                  !isStopSectionHeading(rawTitle),
+                  sectionHeading(rawTitle) == nil,
+                  bareChapterOpener(rawTitle) == nil else { return nil }
+            let afterGap = lastTitleIdx + 1 < lines.count
+                ? lines[lastTitleIdx + 1].box.minY - lines[lastTitleIdx].box.maxY
+                : 1 - lines[lastTitleIdx].box.maxY
+            guard afterGap >= first.box.height * 0.9 else { return nil }
+            // Corroborate against running headers on the next 1..2 pages strictly before the next detected chapter.
+            let nextRange = (offset + 1)..<min(limit, offset + 3)
+            let corroborated = nextRange.contains { ni in
+                bodyLogical[ni].page.lines.contains { ln in
+                    ln.box.minY < 0.10 && stripFolioFromHeading(ln.text) == title
+                }
+            }
+            return corroborated ? title : nil
+        }
+
+        var additions: [Chapter] = []
+        // Leading gap (1..<firstNum), starting after any preceding named front-matter chapter (e.g. Preface).
+        if let first = numbered.first, first.num > 1 {
+            let afterNamed = detected.filter { $0.startLogical < first.start }.map(\.startLogical).max().map { $0 + 1 } ?? 0
+            let cands = (afterNamed..<first.start).compactMap { idx in
+                displayTitleOpener(at: idx, before: first.start).map { (idx, $0) }
+            }
+            if cands.count == first.num - 1 {
+                for (k, (idx, title)) in cands.enumerated() {
+                    additions.append(Chapter(key: .numbered(k + 1), title: title, startLogical: idx, isBareNumberOpener: false))
+                }
+            }
+        }
+        // Interior gaps between consecutive detected numbered chapters.
+        for (a, b) in zip(numbered, numbered.dropFirst()) where b.num - a.num > 1 {
+            let needed = b.num - a.num - 1
+            let cands = ((a.start + 1)..<b.start).compactMap { idx in
+                displayTitleOpener(at: idx, before: b.start).map { (idx, $0) }
+            }
+            if cands.count == needed {
+                for (k, (idx, title)) in cands.enumerated() {
+                    additions.append(Chapter(key: .numbered(a.num + k + 1), title: title, startLogical: idx, isBareNumberOpener: false))
+                }
+            }
+        }
+        guard !additions.isEmpty else { return detected }
+        return (detected + additions).sorted { $0.startLogical < $1.startLogical }
     }
 
     /// Loose line spacing can make every line of a paragraph pass the isolation test.
@@ -1543,8 +1645,13 @@ public enum PrintedNoteLinks {
             let hits = bodyNums.filter { backSet.contains($0) }.count
             let ratio = Double(hits) / Double(bodyNums.count)
             score += 4.0 * ratio
-            if let bMax = bodyNums.max(), let nMax = backSet.max(), bMax > nMax + 3 {
-                score -= 0.5 * Double(bMax - nMax - 3)
+            if let nMax = backSet.max() {
+                let overshoot = bodyNums.filter { $0 > nMax + 3 }.count
+                if overshoot > 0 {
+                    // Bounded ratio penalty: a single noisy OCR outlier (e.g. 998 on a worn scan)
+                    // must not wipe out an explicit Chapter N == Chapter N alignment.
+                    score -= 4.0 * Double(overshoot) / Double(bodyNums.count)
+                }
             }
         }
         return score > 0 ? score : negInf
@@ -2082,7 +2189,8 @@ public enum PrintedNoteLinks {
                         break
                     }
                     let allowBare = preferBare && line.box.minX <= leftMargin + 0.045
-                    if let site = anchor(line, in: col, allowRaised: true, allowBare: allowBare)
+                    if let site = anchor(line, in: col, allowRaised: true, allowBare: allowBare,
+                                         allowOCRDigitConfusions: true)
                         ?? hangingNumberAnchor(at: j, in: col.lines, leftMargin: leftMargin) {
                         sites.append((lp.page, site))
                     }
@@ -2102,6 +2210,7 @@ public enum PrintedNoteLinks {
         preferBare: Bool
     ) -> [NoteBlock] {
         var blocks: [NoteBlock] = []
+        var pendingLeadingOne: (Page, Site)?
         for (i, lp) in backLogical.enumerated() {
             let cols: [Page]
             if i == 0 && openerColumn != nil {
@@ -2117,28 +2226,48 @@ public enum PrintedNoteLinks {
                 let minY: CGFloat
                 if i == 0 {
                     if let openerColumn {
-                        minY = (ci == openerColumn) ? openerY + 0.005 : 0.08
+                        minY = (ci == openerColumn) ? openerY + 0.005 : 0.065
                     } else {
                         minY = openerY + 0.005
                     }
                 } else {
-                    minY = 0.08
+                    minY = 0.065
                 }
                 let xs = col.lines.map(\.box.minX).sorted()
                 let leftMargin = xs.isEmpty ? 0.0 : xs[xs.count / 10]
                 for j in col.lines.indices {
                     let line = col.lines[j]
                     guard line.box.midY >= minY, line.box.midY <= 0.96 else { continue }
+                    if line.box.minY < 0.09, isOpenerHeading(line.text) { continue }
                     let headingIsolated = col.lines.count == 1 || isolated(j, in: col.lines)
                     if isStopSectionHeading(line.text), headingIsolated { return blocks }
-                    if headingIsolated,
+                    let beforeGap = j == 0 ? line.box.minY : line.box.minY - col.lines[j - 1].box.maxY
+                    let tightNotesHeading = line.box.width < 0.45
+                        && beforeGap >= line.box.height * 0.95
+                        && (j + 1 == col.lines.count
+                            || col.lines[j + 1].box.minY >= line.box.maxY - line.box.height * 0.15)
+                    if headingIsolated || tightNotesHeading,
                        let (secKey, secTitle) = notesHeading(line.text, chapters: chapters) {
                         blocks.append(NoteBlock(key: secKey, title: secTitle))
+                        pendingLeadingOne = nil
                     } else if !blocks.isEmpty {
                         let allowBare = preferBare || line.box.minX <= leftMargin + 0.045
-                        if let site = anchor(line, in: col, allowRaised: true, allowBare: allowBare)
+                        if let site = anchor(line, in: col, allowRaised: true, allowBare: allowBare,
+                                             allowOCRDigitConfusions: true)
                             ?? hangingNumberAnchor(at: j, in: col.lines, leftMargin: leftMargin) {
+                            if let pending = pendingLeadingOne {
+                                if blocks[blocks.count - 1].sites.isEmpty, site.label.number == 2 {
+                                    blocks[blocks.count - 1].sites.append(pending)
+                                }
+                                pendingLeadingOne = nil
+                            }
                             blocks[blocks.count - 1].sites.append((lp.page, site))
+                        } else if blocks[blocks.count - 1].sites.isEmpty,
+                                  pendingLeadingOne == nil,
+                                  let firstOne = ocrLeadingOneAnchor(line) {
+                            // On worn/1-bit scans Vision often reads leading "1." as "I." or "l." at the
+                            // start of a chapter's Notes block; keep pending and confirm only if note 2 follows.
+                            pendingLeadingOne = (lp.page, firstOne)
                         }
                     }
                 }
@@ -2156,10 +2285,10 @@ public enum PrintedNoteLinks {
 
     private static func notesHeading(_ text: String, chapters: [Chapter]) -> (SectionKey, String)? {
         var cleaned = text.lowercased().trimmingCharacters(in: .whitespaces)
-        // Strip leading "Notes to/for/on " and trailing "(pp. 12-45)" page spans.
-        cleaned = cleaned.replacing(#/^notes\s+(?:to|for|on)\s+/#, with: "")
+        // Strip leading "Notes to/for/on [the] " and trailing "(pp. 12-45)" page spans.
+        cleaned = cleaned.replacing(#/^notes\s+(?:to|for|on)\s+(?:the\s+)?/#, with: "")
         cleaned = cleaned.replacing(#/\s*\(?\s*p{1,2}\.?\s*[0-9]+(?:\s*[-–—]\s*[0-9]+)?\s*\)?$/#, with: "")
-        if let (key, title) = sectionHeading(cleaned) {
+        if let (key, title) = sectionHeading(cleaned, allowOCRDigitConfusions: true) {
             return (key, title)
         }
         // Bare numbered heading ("1. Early History") matching a body chapter title.
@@ -2179,12 +2308,12 @@ public enum PrintedNoteLinks {
         return nil
     }
 
-    private static func sectionHeading(_ text: String) -> (SectionKey, String)? {
+    private static func sectionHeading(_ text: String, allowOCRDigitConfusions: Bool = false) -> (SectionKey, String)? {
         let key = titleKey(text)
         // Numbered chapters: Chapter / Ch. / Chap. / Chapitre / Kapitel
         if key.hasPrefix("ch") || key.hasPrefix("kapitel"),
-           let match = key.wholeMatch(of: #/(?:chapter|chap|ch|chapitre|kapitel)\s+([a-z]+|[1-9][0-9]?)(?:\s+(.+))?/#),
-           let number = chapterNumber(String(match.1)) {
+           let match = key.wholeMatch(of: #/(?:chapter|chap|ch|chapitre|kapitel)\s+([a-z0-9]+)(?:\s+(.+))?/#),
+           let number = chapterNumber(String(match.1), allowOCRDigitConfusions: allowOCRDigitConfusions) {
             return (.numbered(number), match.2.map(String.init) ?? "")
         }
         // Named front/back sections
@@ -2210,14 +2339,32 @@ public enum PrintedNoteLinks {
         return chapterNumber(key)
     }
 
-    private static func chapterNumber(_ s: String) -> Int? {
+    private static func chapterNumber(_ s: String, allowOCRDigitConfusions: Bool = false) -> Int? {
         if let n = Int(s), (1...99).contains(n) { return n }
         let words = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
                      "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
                      "eighteen", "nineteen", "twenty"]
         let romans = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii",
                       "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix", "xx"]
-        return (words.firstIndex(of: s) ?? romans.firstIndex(of: s)).map { $0 + 1 }
+        if let idx = words.firstIndex(of: s) ?? romans.firstIndex(of: s) {
+            return idx + 1
+        }
+        guard allowOCRDigitConfusions else { return nil }
+        // Single-character OCR digit confusions after an explicit "Chapter " prefix (e.g. "CHAPTER S" -> 5).
+        if s == "s" { return 5 }
+        if s == "l" { return 1 }
+        if s.count == 2, s.contains(where: \.isNumber) {
+            let mapped = String(s.map { ch -> Character in
+                switch ch {
+                case "i", "l": return "1"
+                case "o": return "0"
+                case "s": return "5"
+                default: return ch
+                }
+            })
+            if let n = Int(mapped), (1...99).contains(n) { return n }
+        }
+        return nil
     }
 
     private static func titleKey(_ text: String) -> String {
@@ -2238,10 +2385,19 @@ public enum PrintedNoteLinks {
         return set.count == 1 ? set.first : nil
     }
 
+    /// Recover a leading "1." misread as "I." or "l." at the very start of a Notes chapter block on worn scans.
+    private static func ocrLeadingOneAnchor(_ line: Line) -> Site? {
+        let text = line.text.trimmingCharacters(in: .whitespaces)
+        guard text.prefixMatch(of: #/[Il][.)]\s+\S/#) != nil,
+              let label = Label("1") else { return nil }
+        return Site(label: label, box: line.box)
+    }
+
     /// `preferring` settles a disagreement between the line's text label and a raised label at its start: when
     /// exactly one of the two is a body marker above (W52.proc-note-link-def-and-router: Vision drops a leading
     /// digit, "6 Mathematically" under a raised 26, or misreads the raised one, 24 over "28 With"), that one wins.
     private static func anchor(_ line: Line, in page: Page, allowRaised: Bool, allowBare: Bool = false,
+                               allowOCRDigitConfusions: Bool = false,
                                preferring: Set<Label>? = nil) -> Site? {
         let text = line.text.trimmingCharacters(in: .whitespaces)
         func resolved(_ label: Label) -> Site? {
@@ -2263,6 +2419,11 @@ public enum PrintedNoteLinks {
         // W49.proc-endnote-neon-fixes (A3): tolerate missing space after "."/")" ("18.SE") and ":" separator ("18: Smith").
         if let match = text.prefixMatch(of: #/([1-9][0-9]{0,2})[.)]\s*\S|([1-9][0-9]{0,2}):\s+\S|([*†‡§])\s*\S/#),
            let label = Label(match.1 ?? match.2 ?? match.3 ?? "") {
+            return resolved(label)
+        }
+        if allowOCRDigitConfusions,
+           let match = text.prefixMatch(of: #/[Il]([0-9]{1,2})[.)]\s*\S/#),
+           let label = Label("1" + match.1) {
             return resolved(label)
         }
         if allowBare {
