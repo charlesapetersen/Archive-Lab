@@ -3702,6 +3702,11 @@
                 "date": "2026-12-24",
                 "reason": "Try 2: searched Matenadaran, Digilib, Gallica/BnF, HTR-United, Nakala, HAL, Zenodo (Vidal-Gorène / Calfa / DeLiCaTe / DMHP / DALiH), FDR Hamburg, Wikimedia Commons, and Internet Archive. Matenadaran MS 2679 (981 CE) is non-scriptural but bolorgir; MS 7729 (Msho Charentir, 1200–1202) has only select Wikimedia photos without aligned transcriptions; Album of Armenian Paleography (2002) is copyrighted; DeLiCaTe / Hs. Or. 15246 and Graz MS 2058/2 are biblical/scriptural palimpsests; HTR-United has no Armenian datasets; Zenodo 16355337 (Index of Digitized Armenian Manuscripts v3.0) is metadata-only; calfa-co/datalab-dulaurier Gallica IIIF returns 403; nomikos-project is already used in N61. No >=10-page non-scriptural 9c–12c Erkat'agir manuscript with scans and page-aligned human transcription found.",
                 "reopen": "A non-scriptural 9c–12c Armenian Erkat'agir manuscript (e.g., homiliary, chronicle, patristic commentary, or hagiography) with at least 10 openly accessible page scans and matching page-aligned human Armenian transcription."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Try 3: checked source_harvest (--gap returned no unseen candidates), hy.wikisource.org (encyclopedia entries and modern editions only), all calfa-co/calfa-ai/Chahan Vidal-Gorene GitHub/HF/Zenodo releases (inscriptions OCR, manuscript catalogues, newspaper pipelines, NLP models, and 19c Dulaurier copies; no Erkat'agir HTR GT), Digital Bodleian / DigiVatLib / ONB Viewer (scans/catalogues without paired human transcriptions), and Internet Archive full-text Erkat'agir searches (catalogues and secondary literature only). No >=10-page non-scriptural 9c-12c Erkat'agir manuscript with open scans and page-aligned human transcription found.",
+                "reopen": "An open HTR ground-truth release or aligned scholarly facsimile+diplomatic transcription for >=10 pages of one non-scriptural 9c-12c Armenian Erkat'agir manuscript (e.g., homiliary, chronicle, patristic commentary, or hagiography)."
               }
             ]
           },
