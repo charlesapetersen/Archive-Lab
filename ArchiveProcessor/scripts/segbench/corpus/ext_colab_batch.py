@@ -99,6 +99,13 @@ SCRIPT_SPECIALISTS: dict[str, tuple[str, str]] = {
     'Copt': ('coptic-all-calamari', 'T4-std'),
 }
 
+# Specialists whose prompt/training is restricted to specific languages.
+# `urdu-nastaliq-qwen3vl-2b` (`b6-spec-urdu-nastaliq.candidates.json`) uses an Urdu-specific prompt
+# ("Read all the Urdu text in this image exactly as written."), so do not offer it for Persian Aran strata (e.g. N246).
+SPECIALIST_LANGUAGES: dict[str, frozenset[str]] = {
+    'urdu-nastaliq-qwen3vl-2b': frozenset({'Urdu'}),
+}
+
 # Verified T4-compatible specialists that normally target L4 (for opt-in `colab-job submit --fallback-gpu`).
 # Excludes `bandit-ocr` (explicit `dtype: bfloat16`), `bdrc-tibetan-ocr` (unverified on T4),
 # and `urdu-nastaliq-qwen3vl-2b` (OOM'd on 15.6 GiB T4 VRAM in b205c/154456; `--high-mem` only adds CPU RAM).
@@ -583,11 +590,14 @@ def compute_plan(
                 'ready': is_ready,
             })
 
-        # Rank 200: matching script specialist when none scored yet and not excluded by contamination
+        # Rank 200: matching script specialist when none scored yet and not excluded by contamination/language scope
         spec = SCRIPT_SPECIALISTS.get(meta['script'])
         if spec and not cov[s]['specialist']:
             spec_reader, spec_gpu = spec
-            if (s, spec_reader) in SPECIALIST_PILOT_HOLDS:
+            allowed_langs = SPECIALIST_LANGUAGES.get(spec_reader)
+            if allowed_langs is not None and meta['language'] not in allowed_langs:
+                pass
+            elif (s, spec_reader) in SPECIALIST_PILOT_HOLDS:
                 pilot_holds_active.append(f'{s}:{spec_reader}')
             elif (s, spec_reader) in COLAB_EXPOSURE_HOLDS:
                 exposure_holds_active.append(f'{s}:{spec_reader}')

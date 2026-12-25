@@ -525,6 +525,16 @@ class ExtColabBatchPlanTests(unittest.TestCase):
         )
         self.assertEqual(ecb._classify_reader('Surya 0.5 (Colab T4)')[0], 'challenger')
 
+    def test_compute_plan_scopes_urdu_nastaliq_to_urdu(self):
+        manifest = [
+            {'stratum': 'N10', 'language': 'Urdu', 'script': 'Aran', 'contamination': ''},
+            {'stratum': 'N246', 'language': 'Persian', 'script': 'Aran', 'contamination': ''},
+        ]
+        _, items = ecb.compute_plan(manifest, [], set())
+        spec_pairs = {(it['stratum'], it['reader']) for it in items if it['rank'] == ecb.RANK_SPECIALIST}
+        self.assertIn(('N10', 'urdu-nastaliq-qwen3vl-2b'), spec_pairs)
+        self.assertNotIn(('N246', 'urdu-nastaliq-qwen3vl-2b'), spec_pairs)
+
 
 if __name__ == '__main__':
     unittest.main()
