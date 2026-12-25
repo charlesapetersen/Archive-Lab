@@ -1,21 +1,22 @@
 {
   "id": "central-asia-manchu-manchu-hu",
-  "stratum": "unassigned",
+  "stratum": "mnc-type-qing-woodblock (Tier 3 Central/East Asia — Manchu script)",
   "language_script": "Manchu (Manchu script), Qing-period manuscripts, prints and inscriptions",
   "title": "Manc.hu Reader: Manchu facsimiles with manual transcriptions (Fresco Sam-Sin and Léon Rodenburg, with Leiden University)",
   "url": "https://manc.hu/en",
   "access": "web-ui",
-  "blocker": "The reader needs a browser, probably a free sign-up. The API (https://docs.manc.hu/developers/introduction) needs client credentials requested by email from support@manc.hu.",
+  "blocker": "Resolved 2026-12-24: signed into Manc.hu and downloaded Strange Tales of Liaozhai - fascicle 01 (1810, https://manc.hu/en/tools/reader/text/124051/liyoo%20jai%20jy%20i%20bithe): 36 MB 99-page Staatsbibliothek zu Berlin facsimile PDF (liaozhai_fasc01_PPN3308101262.pdf) + 95-page page-by-page Manchu Unicode (U+1800-U+18AF) and Mollendorff transliteration JSON (liaozhai_fasc01_transcription.json) into ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/central-asia-manchu-manchu-hu/.",
   "what_to_download": "Sign in, pick texts that have a facsimile and at least 10 pages in all (documents or manuscripts first), and save each facsimile PDF and the print view with the Manchu-script transcription to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/central-asia-manchu-manchu-hu/.",
   "pre_vet": {
-    "confirmed_plates_ge_10": null,
-    "confirmed_original_script": null,
-    "text_layer_type": null,
+    "confirmed_plates_ge_10": true,
+    "confirmed_original_script": true,
+    "text_layer_type": "native_digital",
     "ill_page_range": null,
     "provider": "Manc.hu"
   },
-  "status": "pending",
+  "status": "downloaded",
   "added_by": "W52.bench-expand-acquire-5",
   "added_date": "2026-12-24",
-  "notes": "Why it is likely to pass: search summaries of the site and of a University of Michigan article (which returned HTTP 403 when fetched directly) say 344 texts, manual transcriptions vetted by the site managers, and a print option for the Manchu transcription separately from the transliteration. Check first: the transcription is Manchu Unicode and not only romanization; it matches the facsimile page by page; no terms forbid this use. Freezing still needs all five pre-freeze checks. No Manchu stratum was found in the manifest on 2026-12-24."
+  "notes": "Why it is likely to pass: search summaries of the site and of a University of Michigan article (which returned HTTP 403 when fetched directly) say 344 texts, manual transcriptions vetted by the site managers, and a print option for the Manchu transcription separately from the transliteration. Check first: the transcription is Manchu Unicode and not only romanization; it matches the facsimile page by page; no terms forbid this use. Freezing still needs all five pre-freeze checks. No Manchu stratum was found in the manifest on 2026-12-24. Verified 2026-12-24: liaozhai_fasc01_PPN3308101262.pdf has 99 facsimile pages; liaozhai_fasc01_transcription.json has 95 transcribed pages in Manchu Unicode (U+1800-U+18AF) alongside Mollendorff transliteration (43,286 chars). IMPORTANT FREEZE NOTE: Manc.hu's client-side Manchu renderer has a JS prototype bug on the substring 'at' (injecting 'function at() { [native code] }' on 22 of 95 pages); 73 pages are 100% clean Manchu Unicode with zero bug occurrences — select exclusively from those 73 clean pages during freeze.",
+  "bucket": "ready"
 }

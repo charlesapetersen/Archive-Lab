@@ -1,21 +1,22 @@
 {
   "id": "americas-otomi-codice-huichapan",
-  "stratum": null,
+  "stratum": "americas-otomi-huichapan-1632 (Tier 3 Latin America — Otomi / Hnahnu)",
   "language_script": "Otomí / Hñähñu (Latin, early colonial Franciscan orthography)",
   "title": "Códice de Huichapan (c. 1632, BNAH Testimonios Pictográficos 35–60) + Wright-Carr paleographic transcription / Ecker (2001) UNAM edition",
   "url": "https://www.researchgate.net/publication/266260206_El_Codice_de_Huichapan",
   "access": "waf-clickthrough",
-  "blocker": "ResearchGate PDF download requires interactive browser / login; INAH Mediateca / Códices portal scans need manual verification of resolution and folio count; Ecker (2001) UNAM volume is print/library-held (ISBN 978-9683690050).",
+  "blocker": "Resolved 2026-12-24: downloaded David Charles Wright Carr's 41-page born-digital diplomatic paleographic transcription PDF (El-Codice-de-Huichapan_Wright-Carr_2015.pdf, Microsoft Word 2013 native text) from ResearchGate + 17 full-resolution (~2130x3000, ~4.7 MB each) INAH photographic folio JPGs (codice_1137.jpg..codice_1153.jpg) from https://repositorio.inah.gob.mx/o-53547 into ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/americas-otomi-codice-huichapan/.",
   "what_to_download": "Download David Charles Wright Carr's PDF 'El Códice de Huichapan: Notas introductorias y versión paleográfica' from ResearchGate (or locate Ecker 2001, UNAM IIA, ISBN 968-36-9005-X), plus >=10–30 folio scans of Section 1 (alphabetic Otomí annals of Huichapan, 1539–1618 / 1629–1632) from INAH Mediateca / codices.inah.gob.mx (BNAH Testimonios Pictográficos 35-60) or Reyes Retana (1992) facsimile. Save to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/americas-otomi-codice-huichapan/",
   "pre_vet": {
-    "confirmed_plates_ge_10": null,
+    "confirmed_plates_ge_10": true,
     "confirmed_original_script": true,
-    "text_layer_type": null,
+    "text_layer_type": "native_digital",
     "ill_page_range": null,
     "provider": "ResearchGate (Wright-Carr) / INAH Mediateca / UNAM IIA (Ecker 2001, ISBN 968-36-9005-X)"
   },
-  "status": "pending",
+  "status": "downloaded",
   "added_by": "W52.bench-expand-acquire-5",
   "added_date": "2026-12-24",
-  "notes": "Tier 3 Latin America lead for Otomí (Hñähñu, not yet covered in ArchiveOCRBench). The manuscript has 34 leaves (68 pages) completed c. 1632, attributed to indigenous scribe Juan de San Francisco. Section 1 consists of continuous alphabetic annals in early colonial Otomí (non-scriptural). Before freezing, verify: (1) >=10 complete high-resolution folio scans of Section 1 are retrievable from INAH (or facsimile), (2) Wright-Carr's or Ecker's transcription preserves diplomatic early-colonial orthography per folio without modernizing spelling, (3) text layer is clean extractable Unicode (native PDF or verifiable), and (4) Check 1/exposure screening against CHURRO-DS and specialist models."
+  "notes": "Tier 3 Latin America lead for Otomí (Hñähñu, not yet covered in ArchiveOCRBench). The manuscript has 34 leaves (68 pages) completed c. 1632, attributed to indigenous scribe Juan de San Francisco. Section 1 consists of continuous alphabetic annals in early colonial Otomí (non-scriptural). Before freezing, verify: (1) >=10 complete high-resolution folio scans of Section 1 are retrievable from INAH (or facsimile), (2) Wright-Carr's or Ecker's transcription preserves diplomatic early-colonial orthography per folio without modernizing spelling, (3) text layer is clean extractable Unicode (native PDF or verifiable), and (4) Check 1/exposure screening against CHURRO-DS and specialist models. Verified 2026-12-24: codice_1137.jpg matches Folio 1 recto/pagina 1 ('Animemoria eguardianes... Padre fray alonso rengel...') verbatim against Wright-Carr's 2015 diplomatic paleography PDF. 17 high-res folios staged under folios/ (codice_1137.jpg..codice_1153.jpg) plus El-Codice-de-Huichapan_Wright-Carr_2015.pdf (41 pp.) and Codice-de-Huichapan_Wright-Carr_235219124.pdf (7 pp.).",
+  "bucket": "ready"
 }
