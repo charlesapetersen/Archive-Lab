@@ -7738,6 +7738,11 @@
           "date": "2026-12-24",
           "reason": "Zero unseen source_harvest.py candidates for tier3:Southeast Asia. Web searches across Hugging Face, Zenodo, GitHub, Wikisource, and Internet Archive for Philippine (Ilocano, Waray, Pangasinan, Maranao, Tausug), mainland SE Asian (Mon, Shan, Karen, Hmong, Cham), and Indonesian/Borneo/Timor (Madurese, Makassarese, Banjar, Sasak, Tetum, Iban, Rejang, Lampung) scripts found no new open page-aligned human transcription paired with >=10 historical scans. Checked phucsd/Cham-OCR (no public HF dataset), Nguyen et al. Cham corpus HAL-05532337 (no public download), and haohaaorg/shan-ocr-training-data (synthetic lines). NusaAksara/NusaAksara (already used for N265 Bugis Lontara) still has unchecked subsets (Lampung/Rejang/Sundanese/Balinese/Incung/Pegon/Jawi).",
           "reopen": "Inspect remaining NusaAksara/NusaAksara parquet subsets in a session with direct HF access or targeted fetch-job, or reopen when a new open original-script page-level SE Asian dataset (e.g. Cham, Mon, Shan, Rejang, Lampung, Makassarese, Ilocano) is released."
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "Resolved Try 1 NusaAksara reopen trigger via hf CLI: checked remaining Jawi (Tier 1 Malay; mixed Hidayah al-Salikin lithograph, modern typeset Bunga Rampai, and school exam) and Jawa (modern Panjebar Semangat magazine with untranscribed Latin transliteration on most pages). Swept SE Asian Wikisources (bjn/shn/gor/bug/war 404); inspected min.wikisource Index_Validated and remaining unexamined works (Anggun/Magek/Siti Kalasun 2021 born-digital Indonesian; Siti Sjamsiah pp. 15/25 failed GT check with rubber-stamped OCR; Si Umbuik Mudo and Balkis level-4 show OCR errors; Adat mendirikan Panghoeloe Oendika 1890 dual-script Jawi+Latin MS shows pervasive amateur Jawi misreadings). Checked MonDevHub/MonCorpusCollection (text-only; specialist janakhpon/monocr noted) and otpayt02/s-gaw-karen-ocr (synthetic, PDFs excluded).",
+          "reopen": "Reopen when a non-Tier-1/2 SE Asian dataset with verified original-script page-level human transcriptions and >=10 historical scans is published (or check remaining min.wikisource works such as PDIKM 707/724 1926-1935 periodicals once proofread)."
         }
       ],
       "Oceania": [
