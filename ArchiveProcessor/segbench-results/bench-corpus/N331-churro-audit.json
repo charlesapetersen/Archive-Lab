@@ -1,0 +1,101 @@
+{
+  "stratum": "N331",
+  "draw_sha256": "89fbce996edc86361c8c30b41ed74531314943d23f4c752ea3de36a2951a4d5f",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 113,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 10,
+  "text_identifier_samples": [
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_238"
+    ],
+    [
+      "train-00096-of-00101",
+      "magazine",
+      "magazine/kmnt002-006"
+    ],
+    [
+      "train-00097-of-00101",
+      "magazine",
+      "magazine/kmnt010-040"
+    ],
+    [
+      "train-00097-of-00101",
+      "magazine",
+      "magazine/kmnt015-013"
+    ],
+    [
+      "train-00097-of-00101",
+      "magazine",
+      "magazine/kmnt019-043"
+    ],
+    [
+      "train-00097-of-00101",
+      "magazine",
+      "magazine/kmnt024-051"
+    ],
+    [
+      "train-00097-of-00101",
+      "magazine",
+      "magazine/kmnt025-049"
+    ],
+    [
+      "train-00097-of-00101",
+      "magazine",
+      "magazine/kmnt026-062"
+    ],
+    [
+      "train-00097-of-00101",
+      "magazine",
+      "magazine/kmnt027-024"
+    ],
+    [
+      "train-00097-of-00101",
+      "magazine",
+      "magazine/kmnt026-063"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 41.42,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "japanese_language_records": 2846
+}

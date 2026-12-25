@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 507,
+    "strata_total": 508,
     "tier1_strata": 346,
-    "clusters_total": 1620,
-    "pages_total": 12147,
+    "clusters_total": 1621,
+    "pages_total": 12159,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -179,19 +179,19 @@
       "4_historical_handwriting_cursive": 188,
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 428,
+      "excluded_atlas_only": 429,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 947,
-      "excluded": 428,
+      "excluded": 429,
       "pending": 245
     },
     "by_convention_flags_status": {
-      "pending_audit": 1620
+      "pending_audit": 1621
     },
     "by_difficulty_rating": {
-      "pending": 1620
+      "pending": 1621
     }
   },
   "strata": {
@@ -5869,6 +5869,15 @@
         "N99:staatliche-museen-zu-berlin-berlp-ecc289",
         "N99:staatliche-museen-zu-berlin-berlp-eda1b9",
         "N99:staatliche-museen-zu-berlin-berlp-fa97c5"
+      ]
+    },
+    "N331": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N331:ja-kanpo-1889-electoral-tables"
       ]
     }
   },
@@ -56474,6 +56483,35 @@
         "grc_Grek"
       ],
       "fineweb2_below_100m": true
+    },
+    "N331:ja-kanpo-1889-electoral-tables": {
+      "source_cluster_id": "N331:ja-kanpo-1889-electoral-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "print",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N331",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Jpan",
+      "lang_script_family": "Japanese|Jpan",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false
     }
   }
 }
