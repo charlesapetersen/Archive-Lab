@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 506,
+    "strata_total": 507,
     "tier1_strata": 346,
-    "clusters_total": 1619,
-    "pages_total": 12135,
+    "clusters_total": 1620,
+    "pages_total": 12147,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -179,19 +179,19 @@
       "4_historical_handwriting_cursive": 188,
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 427,
+      "excluded_atlas_only": 428,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 947,
-      "excluded": 427,
+      "excluded": 428,
       "pending": 245
     },
     "by_convention_flags_status": {
-      "pending_audit": 1619
+      "pending_audit": 1620
     },
     "by_difficulty_rating": {
-      "pending": 1619
+      "pending": 1620
     }
   },
   "strata": {
@@ -4998,6 +4998,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N33:gurmukhi-wikisource"
+      ]
+    },
+    "N330": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N330:zenodo-24510659-es-peru-outpatient-forms"
       ]
     },
     "N34": {
@@ -45576,6 +45585,37 @@
         "hin_Guru"
       ],
       "fineweb2_below_100m": true
+    },
+    "N330:zenodo-24510659-es-peru-outpatient-forms": {
+      "source_cluster_id": "N330:zenodo-24510659-es-peru-outpatient-forms",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N330",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "spa_Latn",
+      "fineweb2_pairs": [
+        "spa_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N34:welsh-wikisource": {
       "source_cluster_id": "N34:welsh-wikisource",

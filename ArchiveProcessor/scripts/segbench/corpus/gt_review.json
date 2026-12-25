@@ -389,7 +389,10 @@
     "n323_ru_uspenskii_poluustav_1541_1552.py": "4927c6e57bd7bae68b6111cb94d9bb9d5969f163ed431d4569d31437e77da5d8",
     "n325_uk_sylosni_kultury_1933.py": "0c068f2d672e2015a5b68c21b2b1e90f311d4dd2933bba8067712a9fc19de111",
     "n327_zh_jingbao_1920_1930.py": "194401df99dd19e6bc27d5cb54d43f4901b6007102ba5d19038ef48969e0712e",
+    "n328_ar_sufi_kawakib_1730.py": "e2a1934edca947d27eee73566a34ae9137131bfd1dc9d0dad7486d00b4854af2",
+    "n329_ja_tohoku_complex_layout.py": "0a1a0969692672f69fa97969a9469d3243b4e594b921cf2727c554450ed3e92e",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
+    "n330_es_peru_outpatient_forms.py": "494c57e5c1d957d65e2a81bea355f5f65636d61395be2ae5303333abe6897d05",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
@@ -507,8 +510,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n328_ar_sufi_kawakib_1730.py": "e2a1934edca947d27eee73566a34ae9137131bfd1dc9d0dad7486d00b4854af2"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4302,12 +4304,37 @@
       "track": "breadth",
       "url_field": "reference_url"
     },
+    "N328": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ar.wikisource.org",
+      "notes": "Public Domain ca. 1730 Arabic manuscript astronomical star-catalog tables (Library of Congress copy of Abd al-Rahman al-Sufi's Kitab Suwar al-Kawakib al-Thabita; publish_image=false). Arabic Wikisource ProofreadPage q=3 (تصنيف:صححت) structured wikitable transcriptions across 12 visually inspected, unclipped, watermark-free pages (218 rows, 16,684 chars, 248 lines) with 4 visually verified diplomatic fixes on PDF p. 42. Preserves <noinclude>-wrapped repeated table headers/closers on pp. 57, 260, and 309, Abjad numerals and ؛ zero markers. Includes structured tables.json sidecar for ArchiveOCR-Index Cat 3 (Tables & Ledgers, non-Latin Arab script family).",
+      "publisher": "Library of Congress (Abd al-Rahman al-Sufi, Kitab Suwar al-Kawakib al-Thabita, MS copy ca. 1730 CE after the 1417 Samarkand MS tradition; Public Domain scan on Wikimedia Commons; proofread q=3 on Arabic Wikisource)",
+      "script_sha256": "e2a1934edca947d27eee73566a34ae9137131bfd1dc9d0dad7486d00b4854af2",
+      "sha256": "2c41096a5a42c0527266d97b1748ff2cd2fff6d10cc21c093546974b2e1707e9",
+      "url_field": "reference_url"
+    },
+    "N329": {
+      "gt_origin": "external-human-verified",
+      "host": "doi.org",
+      "publisher": "Tohoku University Archives (Shumpei Katakura, Zenodo 25528414 v1.2.0)",
+      "review_evidence": "Twelve visually verified mixed vertical+horizontal printed/mimeographed Japanese archival pages (1976-1980, Showa 51-55) across 9 distinct archival items in the Hitoshi Goto and Koichi Sugiyama collections (CC0 1.0, published 2026-12-23 on Zenodo — zero pre-training exposure). Fills Tier 4 track complex-layout-marginalia (ArchiveOCR-Index Cat 1). Includes two-tier vertical broadsheets, Akahata extra edition with white-on-black horizontal banner + vertical boxed headline + horizontal masthead, sideways pasted newspaper clipping (Kahoku Shinpo), and bordered horizontal chronologies with vertical marginal titles. Zero overlap with N175 (single-column horizontal print) or N178 (handwriting). Inline tatechuyoko tags (【...|縦中横】) deterministically unwrapped; Check 1 visual fix applied on sugiyamako-11-0059 banner (金大中氏株殺 -> 金大中氏抹殺); dipole-faithful 専間委 retained on sugiyamako-08-0059_L. Full-resolution RGB JPEG (q=92) matching img_info pixel dimensions; exact stage_a == stage_b determinism. Clean against CHURRO-DS (all 107 shards, 99,491 records, 28,080 held-out perceptual pairs; 0 hits, 0 borderline).",
+      "sha256": "6bf826339ba6bcae85eadedbe67bbc0cd0913290ef94e84224bdc3070ed7b523",
+      "url_field": "reference_url"
+    },
     "N33": {
       "gt_origin": "external-human-verified",
       "host": "pa.wikisource.org",
       "publisher": "Hindustani Wikisource contributors",
       "review_evidence": "40 Punjabi/Gurmukhi Wikisource VALIDATED (level 4, two-contributor) pages of Sabha Shingar (1896) from the pinned indic_wikisource snapshot, mechanically verified for quality==VALIDATED.",
       "sha256": "972c3a6e89a1eae22271189ebac6ef321e5a1f2f38c834a2443f3820dd487055",
+      "url_field": "reference_url"
+    },
+    "N330": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "doi.org",
+      "publisher": "Vega Montes, Yauri Alcahuaman & Castañeda (2026, Zenodo DOI 10.5281/zenodo.24510659, CC BY 4.0)",
+      "review_evidence": "12 full-page captures (6 flatbed 300 dpi scans + 6 EXIF-transposed handheld Samsung Galaxy A35 5G phone photographs; 260 lines, 10,723 chars) of printed Peruvian primary care outpatient forms (NTS N.° 139-MINSA/2018/DGAIN, Annex 5) across 12 distinct synthetic patients and 4 facilities (P.S. Masín, C.S. Rahuapampa, C.S. Chavín, C.S. San Marcos; 3 patients per facility). Exact machine-authored UTF-8 NFC reference text from `referencia_texto/` (zero OCR errors, zero brackets, zero tabs). Published 2026-11-24 (post-CHURRO-DS; audited via freeze_stratum.py). Note: synthetic single-layout machine-filled forms with fictitious persons/IDs (no handwriting or stamps); resized to max long edge 2048 px (JPEG q88, RGB). Visually inspected 2 flatbed scans (C01, C03) and 3 phone photographs (C02 raw, C04 & C11 EXIF-transposed upright). Conservatively held as publish_image=false.",
+      "sha256": "f4ec22a9dd944d6ec5fb8881fc7ce414acb5ec8671bd737802f38588789626c3",
       "url_field": "reference_url"
     },
     "N34": {
@@ -4849,23 +4876,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N328": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "ar.wikisource.org",
-      "notes": "Public Domain ca. 1730 Arabic manuscript astronomical star-catalog tables (Library of Congress copy of Abd al-Rahman al-Sufi's Kitab Suwar al-Kawakib al-Thabita; publish_image=false). Arabic Wikisource ProofreadPage q=3 (تصنيف:صححت) structured wikitable transcriptions across 12 visually inspected, unclipped, watermark-free pages (218 rows, 16,684 chars, 248 lines) with 4 visually verified diplomatic fixes on PDF p. 42. Preserves <noinclude>-wrapped repeated table headers/closers on pp. 57, 260, and 309, Abjad numerals and ؛ zero markers. Includes structured tables.json sidecar for ArchiveOCR-Index Cat 3 (Tables & Ledgers, non-Latin Arab script family).",
-      "publisher": "Library of Congress (Abd al-Rahman al-Sufi, Kitab Suwar al-Kawakib al-Thabita, MS copy ca. 1730 CE after the 1417 Samarkand MS tradition; Public Domain scan on Wikimedia Commons; proofread q=3 on Arabic Wikisource)",
-      "script_sha256": "e2a1934edca947d27eee73566a34ae9137131bfd1dc9d0dad7486d00b4854af2",
-      "sha256": "2c41096a5a42c0527266d97b1748ff2cd2fff6d10cc21c093546974b2e1707e9",
-      "url_field": "reference_url"
-    },
-    "N329": {
-      "gt_origin": "external-human-verified",
-      "host": "doi.org",
-      "publisher": "Tohoku University Archives (Shumpei Katakura, Zenodo 25528414 v1.2.0)",
-      "review_evidence": "Twelve visually verified mixed vertical+horizontal printed/mimeographed Japanese archival pages (1976-1980, Showa 51-55) across 9 distinct archival items in the Hitoshi Goto and Koichi Sugiyama collections (CC0 1.0, published 2026-12-23 on Zenodo — zero pre-training exposure). Fills Tier 4 track complex-layout-marginalia (ArchiveOCR-Index Cat 1). Includes two-tier vertical broadsheets, Akahata extra edition with white-on-black horizontal banner + vertical boxed headline + horizontal masthead, sideways pasted newspaper clipping (Kahoku Shinpo), and bordered horizontal chronologies with vertical marginal titles. Zero overlap with N175 (single-column horizontal print) or N178 (handwriting). Inline tatechuyoko tags (【...|縦中横】) deterministically unwrapped; Check 1 visual fix applied on sugiyamako-11-0059 banner (金大中氏株殺 -> 金大中氏抹殺); dipole-faithful 専間委 retained on sugiyamako-08-0059_L. Full-resolution RGB JPEG (q=92) matching img_info pixel dimensions; exact stage_a == stage_b determinism. Clean against CHURRO-DS (all 107 shards, 99,491 records, 28,080 held-out perceptual pairs; 0 hits, 0 borderline).",
-      "sha256": "6bf826339ba6bcae85eadedbe67bbc0cd0913290ef94e84224bdc3070ed7b523",
       "url_field": "reference_url"
     }
   }
