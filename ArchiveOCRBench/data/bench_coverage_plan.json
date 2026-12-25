@@ -1590,7 +1590,9 @@
             "format_note": "Handwritten scientific/engineering/expedition notebooks, technical drafts, sketches & marginal calculations (non-literary, non-canonical)",
             "script": "Cyrl",
             "period": "1800–1940",
-            "strata": [],
+            "strata": [
+              "N334"
+            ],
             "lead": "RAN Archive / Tsiolkovsky / Vernadsky / Miklouho-Maclay / Russian Wikisource & Wikimedia Commons digitized scholarly notebooks with editorial transcriptions",
             "notes": "Autonomous substitute for ru-hw-19c-imperial-admin (2026-12-25). Distinct from existing strata: Distinct from medieval OCS uncial (N35), Novgorod birchbark (N184), Muscovite/18c skoropis (N286, N2), printed pre-reform/grazhdanka/newspaper strata (E7, N80, L130, N211), Soviet print (L129), civil cursive correspondence (ru-hw-19c-cursive / N317), Old Believer poluustav (ru-hw-old-believer-pomorskii), and retired Imperial admin registers (ru-hw-19c-imperial-admin): handwritten scientific/technical field notebooks and drafts with diagrams, abbreviations, and marginalia.",
             "substituted_from": "ru-hw-19c-imperial-admin",
@@ -1606,7 +1608,8 @@
                 "reason": "Try 2/3: checked prozhito.org (/archive/, /page/terms-of-use/: non-commercial use only and copy-return clause; /api/v1/ & /api/documents/ return 404), tsiolkovsky.org (927-URL sitemap: Album PDF is same 1933 typescript with pencil edits, 1966 PDF is archival inventory, sun-radiation PDFs are printed brochure/Wikisource), e-heritage.ru (connection refused), ar.rgo.ru (Empty page), elib.rgo.ru (403), gmik.ru (search TLS timeout), ranar.spb.ru & isaran.ru (0 direct PDF links to 1800-1940 handwritten notebooks; recent Ad fontes facsimile is 1946 printed proofs), IA advancedsearch (0 paired HW notebooks), Commons API (0 hits for Mendeleev/Vernadsky/Przhevalsky manuscript/diary). No open >=10p handwritten paired Russian scientific/expedition notebook found.",
                 "reopen": "Open-licensed >=10p handwritten 1800-1940 Russian scientific/engineering/expedition notebook with page-aligned editorial transcription, or Stanford SearchWorks / ILL facsimile scan if try 3/3 web sweep also fails."
               }
-            ]
+            ],
+            "status_hint": "covered"
           },
           {
             "slot_id": "ru-hw-muscovite-skoropis",
@@ -14756,6 +14759,17 @@
       "region": "North America",
       "country": "United States",
       "modality": "mixed"
+    },
+    "N334": {
+      "tier": "1.a",
+      "subgroup": "tier1_language_depth",
+      "language_id": "ru",
+      "language_name": "Russian",
+      "slot_id": "ru-hw-19c-20c-scientific-notes",
+      "script": "Cyrl",
+      "region": "Europe",
+      "country": "Russia",
+      "modality": "handwriting"
     }
   },
   "updated_date": "2026-12-25",

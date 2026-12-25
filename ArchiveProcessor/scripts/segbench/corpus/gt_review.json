@@ -393,7 +393,10 @@
     "n329_ja_tohoku_complex_layout.py": "0a1a0969692672f69fa97969a9469d3243b4e594b921cf2727c554450ed3e92e",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
     "n330_es_peru_outpatient_forms.py": "494c57e5c1d957d65e2a81bea355f5f65636d61395be2ae5303333abe6897d05",
+    "n331_ja_kanpo_1889_tables.py": "7afebcdb3b0831fbf49e1cecc172cb89106b724f4a4ba46a59d23762e374e038",
     "n332_ar_jazzar_library_register.py": "51d359dfd9a51e5bdeaf95196e85d5df5e362e3df8cce34f8c9d1bee4d9679fd",
+    "n333_en_funsd_forms.py": "0cc9e1584a65f3216462880fc56fbc08e45e3e09b53a244b8f29903ad4a4e1e9",
+    "n334_ru_rychkov_field_notebook.py": "89effce79b569dfba3fd1bfecb24e8d67e0ea1a30413eb8bc715c2fe8b9df702",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
@@ -511,9 +514,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n331_ja_kanpo_1889_tables.py": "7afebcdb3b0831fbf49e1cecc172cb89106b724f4a4ba46a59d23762e374e038",
-    "n333_en_funsd_forms.py": "0cc9e1584a65f3216462880fc56fbc08e45e3e09b53a244b8f29903ad4a4e1e9"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4342,12 +4343,40 @@
       "sha256": "f4ec22a9dd944d6ec5fb8881fc7ce414acb5ec8671bd737802f38588789626c3",
       "url_field": "reference_url"
     },
+    "N331": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ja.wikisource.org",
+      "notes": "Public Domain 1889-02-11 (Meiji 22) Japanese Official Gazette (Kanpo Gogai, NDL2944926) House of Representatives Election Law Appendix electoral apportionment tables (publish_image=false). Japanese Wikisource ProofreadPage q=3 structured wikitable transcriptions across 12 visually inspected, unclipped vertical right-to-left letterpress pages (PDF pp. 32, 33, 34, 35, 37, 39, 41, 43, 45, 47, 48, 49; 12 tables, 535 rows, 4,318 chars, 513 lines) with 1 visually verified diplomatic fix on PDF p. 49 (北大隈郡 -> 北大隅郡). Preserves kyujitai kanji; IVS variation selectors stripped; CJK compatibility ideographs NFC-normalized. Includes structured tables.json sidecar for ArchiveOCR-Index Cat 3 (Tables & Ledgers, non-Latin Jpan script family).",
+      "publisher": "Government of Japan / National Diet Library (NDL2944926, Kanpo Gogai 1889-02-11; Public Domain scan on Wikimedia Commons; proofread q=3 on Japanese Wikisource)",
+      "script_sha256": "7afebcdb3b0831fbf49e1cecc172cb89106b724f4a4ba46a59d23762e374e038",
+      "sha256": "89fbce996edc86361c8c30b41ed74531314943d23f4c752ea3de36a2951a4d5f",
+      "url_field": "reference_url",
+      "review_evidence": "Public Domain 1889-02-11 (Meiji 22) Japanese Official Gazette (Kanpo Gogai, NDL2944926) House of Representatives Election Law Appendix electoral apportionment tables (publish_image=false). Japanese Wikisource ProofreadPage q=3 structured wikitable transcriptions across 12 visually inspected, unclipped vertical right-to-left letterpress pages (PDF pp. 32, 33, 34, 35, 37, 39, 41, 43, 45, 47, 48, 49; 12 tables, 535 rows, 4,318 chars, 513 lines) with multi-level rowspan (2-10) and colspan (2-3) braced hierarchy spanning 20 prefectures, structured tables.json sidecar, IVS variation selectors stripped, CJK compatibility ideographs NFC-normalized (preserving kyujitai kanji), p. 49 layout tags cleaned, and 1 visually verified diplomatic fix on PDF p. 49 (北大隈郡 -> 北大隅郡). Tier 2 reference (external-human-unreviewed). Pinned CHURRO-DS cbeaba69 audit (41.42 MB peak RSS): 0 metadata hits, 10 generic text hits, 0/113 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches, 0/66 intradraw matches, 0 manifest duplicates."
+    },
     "N332": {
       "gt_origin": "external-human-unreviewed",
       "host": "doi.org",
       "publisher": "Aljoumani, Burak & Hirschler (eds., 2025, Brill DOI 10.1163/9789004720527, CC BY-NC-ND 4.0)",
       "review_evidence": "12 single-page manuscript inventory register captures (cropped from 6 high-res two-page opening spreads, ~253 ppi, 770x1890 px avg; 304 structured book-register cards across 314 lines, 18,886 chars) of the 1804-1805 (1219 AH) al-Jazzar Mosque waqf library inventory in Acre, Ottoman Palestine (Brill 2025, Open Access CC BY-NC-ND 4.0). Covers secular scholarly sections: History (pp. 56-57), History & Lexicography (pp. 60-61), Medicine (pp. 62-63), Astronomy/Geometry/Arithmetic/Occult (pp. 64-65), Astronomy/Chemistry & Persian books (pp. 66-67), and Persian & Ottoman Turkish books (pp. 68-69). Visually inspected spreads and cropped single pages folio56, folio62, folio67, and folio69 against Said Aljoumani's 2025 scholarly edition (doi:10.1163/9789004720527_028) — exact card-for-card alignment, zero scripture/canonical text. Brill PDF font extraction artifacts (bidi controls, tatweel, kerning splits, duplicate harakat, footnote superscripts, running entry numbers) cleaned deterministically. Held as publish_image=false (CC BY-NC-ND 4.0 non-commercial evaluation only).",
       "sha256": "6fae957301987146a8c19c42664c924fe9c33f525816b5b8b39e2f2a4ffbe7a0",
+      "url_field": "reference_url"
+    },
+    "N333": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "huggingface.co",
+      "notes": "12 distinct archival US scanned form templates from the official FUNSD test split (1988-1999: fax cover sheet, progress report with handwritten marginalia, legal case form, coupon registration form with handwritten entries & signature, sweepstakes winner form, records retention form, lab sample sheet, purchase requisition grid with checkboxes & handwritten order/signature, conference registration form, RJRT change request F-1001 with checkboxes & signatures, Massachusetts Form CPF 22 campaign finance report, magazine insertion order; publish_image=false). Reading-order text reconstructed from human-annotated FUNSD word boxes grouped into horizontal rows (y_tol=11 in 0..1000 space), rotated right-margin Bates stamps appended last. Tier 2 reference (external-human-unreviewed: minor published FUNSD tokenization quirks preserved, cursive signatures excluded per FUNSD scheme).",
+      "publisher": "FUNSD (Jaume, Ekenel & Thiran, ICDAR 2019; arXiv:1905.13538); RVL-CDIP / UCSF Truth Tobacco Industry Documents (HF mirror nielsr/funsd)",
+      "sha256": "41ec0360d90c816601526eacd238a0b37327d66bba8d8f9e693897886f1a0764",
+      "url_field": "reference_url",
+      "review_evidence": "12 distinct archival US scanned form templates (1988-1999) from the official FUNSD test split (Jaume, Ekenel & Thiran, ICDAR 2019; arXiv:1905.13538; RVL-CDIP / UCSF Truth Tobacco Industry Documents, mirrored at nielsr/funsd, parquet SHA-256 268d70be5399a5f5066b3cf6e47f2952f6ebc104fed453f8497564ecc07bb055; publish_image=false): fax cover sheet, progress report with handwritten marginalia, asbestos litigation case form, coupon registration form with handwritten entries and signature, sweepstakes winner form, records retention reconciliation form, laboratory sample sheet, purchase requisition grid with checkboxes and handwritten order number/signature, conference registration form, RJRT change request F-1001 with checkboxes and signatures, Massachusetts Form CPF 22 campaign finance report (blackletter masthead, seal, expenditure table), and magazine insertion order (boxed warning, two-column instructions). Reading-order text reconstructed from human-annotated FUNSD word boxes via n333_en_funsd_forms.py (y_tol=11 in 0..1000 normalized coords, left-to-right per row; rotated right-margin Bates stamps appended last). Tier 2 reference (external-human-unreviewed; cursive signatures excluded per FUNSD scheme, minor published tokenization quirks preserved, UTF-8 NFC, zero PUA/U+FFFD). Pinned CHURRO-DS cbeaba69 audit (46.73 MB peak RSS, fast index): 0 metadata hits, 0 generic text hits, 0/521 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches, 0/66 intradraw matches, 0 manifest duplicates."
+    },
+    "N334": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.fdr.uni-hamburg.de",
+      "publisher": "Däbritz, Gusev & Stoynova (2026, Universität Hamburg FDR 22291, INEL Evenki Corpus v2.1, CC BY-NC-SA 4.0); scans IOM RAS Coll. 49 inv. 1 item 6v",
+      "review_evidence": "12 single-column pre-reform Russian handwritten field-notebook pages (folios 286, 287, 289, 292, 293, 294, 295, 296, 297, 298, 299, 300; 213 lines, 6,982 chars) cropped cleanly from the right-hand Russian column of K. M. Rychkov's July 1912 Siberian expedition notebook (IOM RAS 49_1_6v.pdf, 2100x1666 embedded JPEGs, SHA-256 b3532123ecb3ff546dd7be7301c7b283b8c0bba6aa76c5cae758d9b1dac37232). Note: PDF p.11 is a duplicate scan of folio 286 in IOM RAS's PDF; folios 287-300 map to PDF pp. 12-25 (verified by reading folio headers). Ground truth extracted verbatim from the diplomatic `ltr` tier of the CC BY-NC-SA 4.0 INEL Evenki Corpus v2.1 (Universität Hamburg FDR 22291, evenki-2.1-lite.zip SHA-256 3dc76ca2e2b82f0071685b27d0c9c309cd163c7893019f1b4024b5f218904747), zero [?] and zero ((...)) uncertainty markers. Visually verified crops f287, f292, f295, f296, and f300 against `ltr` line boundaries; unclipped left margin (x0=0.722..0.725). Pinned CHURRO-DS cbeaba69 audit (107 shards, 99,491 records, 132.22 MB RSS, fast_index_used=true): 0 metadata hits, 0/257 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches, 0/66 intradraw matches, 0 manifest duplicates. Tier 2 reference (external-human-unreviewed; publish_image=false). Exclude achimrabus/crnn-ctc-russian & Transkribus model 45595 (INEL-trained).",
+      "script_sha256": "89effce79b569dfba3fd1bfecb24e8d67e0ea1a30413eb8bc715c2fe8b9df702",
+      "sha256": "0016457bc633edb7cba63f9e47c7e55273df83aec02bcd0a4b8bb9629180a052",
       "url_field": "reference_url"
     },
     "N34": {
@@ -4890,25 +4919,6 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
-    },
-    "N331": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "ja.wikisource.org",
-      "notes": "Public Domain 1889-02-11 (Meiji 22) Japanese Official Gazette (Kanpo Gogai, NDL2944926) House of Representatives Election Law Appendix electoral apportionment tables (publish_image=false). Japanese Wikisource ProofreadPage q=3 structured wikitable transcriptions across 12 visually inspected, unclipped vertical right-to-left letterpress pages (PDF pp. 32, 33, 34, 35, 37, 39, 41, 43, 45, 47, 48, 49; 12 tables, 535 rows, 4,318 chars, 513 lines) with 1 visually verified diplomatic fix on PDF p. 49 (北大隈郡 -> 北大隅郡). Preserves kyujitai kanji; IVS variation selectors stripped; CJK compatibility ideographs NFC-normalized. Includes structured tables.json sidecar for ArchiveOCR-Index Cat 3 (Tables & Ledgers, non-Latin Jpan script family).",
-      "publisher": "Government of Japan / National Diet Library (NDL2944926, Kanpo Gogai 1889-02-11; Public Domain scan on Wikimedia Commons; proofread q=3 on Japanese Wikisource)",
-      "script_sha256": "7afebcdb3b0831fbf49e1cecc172cb89106b724f4a4ba46a59d23762e374e038",
-      "sha256": "89fbce996edc86361c8c30b41ed74531314943d23f4c752ea3de36a2951a4d5f",
-      "url_field": "reference_url",
-      "review_evidence": "Public Domain 1889-02-11 (Meiji 22) Japanese Official Gazette (Kanpo Gogai, NDL2944926) House of Representatives Election Law Appendix electoral apportionment tables (publish_image=false). Japanese Wikisource ProofreadPage q=3 structured wikitable transcriptions across 12 visually inspected, unclipped vertical right-to-left letterpress pages (PDF pp. 32, 33, 34, 35, 37, 39, 41, 43, 45, 47, 48, 49; 12 tables, 535 rows, 4,318 chars, 513 lines) with multi-level rowspan (2-10) and colspan (2-3) braced hierarchy spanning 20 prefectures, structured tables.json sidecar, IVS variation selectors stripped, CJK compatibility ideographs NFC-normalized (preserving kyujitai kanji), p. 49 layout tags cleaned, and 1 visually verified diplomatic fix on PDF p. 49 (北大隈郡 -> 北大隅郡). Tier 2 reference (external-human-unreviewed). Pinned CHURRO-DS cbeaba69 audit (41.42 MB peak RSS): 0 metadata hits, 10 generic text hits, 0/113 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches, 0/66 intradraw matches, 0 manifest duplicates."
-    },
-    "N333": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "huggingface.co",
-      "notes": "12 distinct archival US scanned form templates from the official FUNSD test split (1988-1999: fax cover sheet, progress report with handwritten marginalia, legal case form, coupon registration form with handwritten entries & signature, sweepstakes winner form, records retention form, lab sample sheet, purchase requisition grid with checkboxes & handwritten order/signature, conference registration form, RJRT change request F-1001 with checkboxes & signatures, Massachusetts Form CPF 22 campaign finance report, magazine insertion order; publish_image=false). Reading-order text reconstructed from human-annotated FUNSD word boxes grouped into horizontal rows (y_tol=11 in 0..1000 space), rotated right-margin Bates stamps appended last. Tier 2 reference (external-human-unreviewed: minor published FUNSD tokenization quirks preserved, cursive signatures excluded per FUNSD scheme).",
-      "publisher": "FUNSD (Jaume, Ekenel & Thiran, ICDAR 2019; arXiv:1905.13538); RVL-CDIP / UCSF Truth Tobacco Industry Documents (HF mirror nielsr/funsd)",
-      "sha256": "41ec0360d90c816601526eacd238a0b37327d66bba8d8f9e693897886f1a0764",
-      "url_field": "reference_url",
-      "review_evidence": "12 distinct archival US scanned form templates (1988-1999) from the official FUNSD test split (Jaume, Ekenel & Thiran, ICDAR 2019; arXiv:1905.13538; RVL-CDIP / UCSF Truth Tobacco Industry Documents, mirrored at nielsr/funsd, parquet SHA-256 268d70be5399a5f5066b3cf6e47f2952f6ebc104fed453f8497564ecc07bb055; publish_image=false): fax cover sheet, progress report with handwritten marginalia, asbestos litigation case form, coupon registration form with handwritten entries and signature, sweepstakes winner form, records retention reconciliation form, laboratory sample sheet, purchase requisition grid with checkboxes and handwritten order number/signature, conference registration form, RJRT change request F-1001 with checkboxes and signatures, Massachusetts Form CPF 22 campaign finance report (blackletter masthead, seal, expenditure table), and magazine insertion order (boxed warning, two-column instructions). Reading-order text reconstructed from human-annotated FUNSD word boxes via n333_en_funsd_forms.py (y_tol=11 in 0..1000 normalized coords, left-to-right per row; rotated right-margin Bates stamps appended last). Tier 2 reference (external-human-unreviewed; cursive signatures excluded per FUNSD scheme, minor published tokenization quirks preserved, UTF-8 NFC, zero PUA/U+FFFD). Pinned CHURRO-DS cbeaba69 audit (46.73 MB peak RSS, fast index): 0 metadata hits, 0 generic text hits, 0/521 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches, 0/66 intradraw matches, 0 manifest duplicates."
     }
   }
 }
