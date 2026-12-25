@@ -417,7 +417,9 @@
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n350_el_plbat37_greek_papyri.py": "1dafa2d572bc9343341859d00c961f5c479552c2b7ccb02ce3fb66769d443f66",
     "n351_ru_sbornik_1898_tables.py": "463dae3c65b909ba31b0f996565bc6ac7689314cf0b1d59030c6d450f058e3ae",
+    "n353_zh_npm_caoshu_letters.py": "f5761f4b9abbc10e6928fda8eda3c99ad43a53e172aeaf7eb6cee5c86230a07b",
     "n354_zh_npm_song_letters.py": "77a550fa48c6d6665b874715547c59224546ceeaeb808204ec8a4abd5c123448",
+    "n355_en_caxton_mirrour_1481.py": "c2f3f36bdee69c95a8995f398e95bc4130854072ed3f4b0db73657e12f7331ed",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
     "n38_sinhala_acts.py": "2afe3d730f028f9c6b3853ac594b3d87224e4b57da09f878660eed6bcc3c0f02",
@@ -533,8 +535,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n353_zh_npm_caoshu_letters.py": "f5761f4b9abbc10e6928fda8eda3c99ad43a53e172aeaf7eb6cee5c86230a07b"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4591,6 +4592,16 @@
       "sha256": "a972bf2ba65496b1a4d54a4bc0f1c4ec7be26fcef03d83643421d375b10cd1ac",
       "url_field": "reference_url"
     },
+    "N353": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "commons.wikimedia.org",
+      "note": "Tier 1.a zh-hw-caoshu-cursive (14 single-leaf Ming/Qing grass-script & running-grass private letters: 10 pure 草書 + 4 行草書 across 9 authors from National Palace Museum Taipei Open Data, CC BY 4.0). Tightly cropped to remove museum plaques, stickers & color charts. Zero overlap with N349.",
+      "publisher": "National Palace Museum, Taipei (Open Data 書畫類, CC BY 4.0; archived via bookget-py on Wikimedia Commons).",
+      "review_evidence": "Inspected n353_zh_npm_caoshu_letters.py (SHA-256 f5761f4b9abbc10e6928fda8eda3c99ad43a53e172aeaf7eb6cee5c86230a07b): deterministic pdftotext extractor for NPM Open Data 釋文（各記錄） field + Pillow tight sheet cropper, zero AI/LLM transcription calls. Visually inspected all 14 cropped 300 ppi leaves (contact_sheet.jpg, recrop_check.jpg, p12 single check). 14 leaves (10 pure 草書 + 4 行草書), 1,351 chars, zero □ missing-char markers, zero overlap with N349, publish_image=false, licence_permits_images=true. Clean CHURRO-DS cbeaba69 audit (87.38 MB peak RSS, fast_index_used=true, 5,179 Chinese records, 0 metadata hits, 1 generic text hit m5hisdoc/image_459, 0/31 passage hits, 0/99,491 image SHA-256 hits, 0/32,760 held-out perceptual matches, 0/91 intradraw matches, 0 manifest duplicates). Dual-mirrored 29/29 files (49,700,549 B) SHA-256 verified to ~/Models and /Volumes/Archive Test (draw_sha256=1ac2f93719423cfe0a52dd60670a647b5c54f56faac0f97493ea20984bc4fbac).",
+      "script_sha256": "f5761f4b9abbc10e6928fda8eda3c99ad43a53e172aeaf7eb6cee5c86230a07b",
+      "sha256": "1ac2f93719423cfe0a52dd60670a647b5c54f56faac0f97493ea20984bc4fbac",
+      "url_field": "edition_url"
+    },
     "N354": {
       "gt_origin": "external-human-unreviewed",
       "host": "commons.wikimedia.org",
@@ -4599,6 +4610,16 @@
       "review_evidence": "Inspected n354_zh_npm_song_letters.py (SHA-256 77a550fa48c6d6665b874715547c59224546ceeaeb808204ec8a4abd5c123448): deterministic pdftotext extractor for NPM Open Data 釋文（各記錄） field + Pillow tight sheet cropper, zero AI/LLM transcription calls. Visually inspected all 15 cropped 300 ppi leaves (contact_cropped.jpg, contact_fixed6.jpg, contact_fixed5.jpg) plus zoomed leaf boundaries for the 3 two-leaf letters (ye_mengding_241_04, chen_cun_241_10, zhang_xiaobo_248_10). 15 leaves, 10 authors, 1,658 chars, publish_image=false (mirror check pending release; source CC BY 4.0). Clean CHURRO-DS cbeaba69 audit (93.25 MB peak RSS, fast_index_used=true, 0 metadata hits, 0/44 passage hits, 0/99,491 image SHA-256 hits, 0/35,100 held-out perceptual matches, 0/105 intradraw matches, 0 manifest duplicates; text_identifier_hits=8 are short 2-char author substrings in 5,179 unrelated Chinese records). Dual-mirrored 31/31 files (55,483,694 B) SHA-256 verified to ~/Models and /Volumes/Archive Test (draw_sha256=8263f43a2cbe82808bad45394b1e0fc2bd20327806a3a89fd7235b01d1062a6c).",
       "script_sha256": "77a550fa48c6d6665b874715547c59224546ceeaeb808204ec8a4abd5c123448",
       "sha256": "8263f43a2cbe82808bad45394b1e0fc2bd20327806a3a89fd7235b01d1062a6c",
+      "url_field": "edition_url"
+    },
+    "N355": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "cudl.lib.cam.ac.uk",
+      "note": "Tier 1.a en-type-incunabula-15c: 12 clean single-column pure-prose folio pages (19,737 chars) from William Caxton's Myrrour of the Worlde (Westminster, 1481, STC 24762), spanning signatures b through m. Secular medieval science/encyclopedia (astronomy, geography, natural philosophy, seven liberal arts). Images: CUDL Inc.2.J.1.1[3494] private local eval only (publish_image=false). GT: EEBO-TCP Phase I A68843 diplomatic original-spelling transcription with combining abbreviation macrons/tildes (U+0304) and virgules (/) preserved; Tironian et encoded as '&' per TCP convention. Two pixel-verified micro-corrections applied (p21 12r line 2: cest->eest; p33 18r line 1: prepend cross-page 'nes ').",
+      "publisher": "Cambridge University Library (Inc.2.J.1.1[3494], CUDL IIIF, CC-BY-NC, publish_image=false); transcription by EEBO-TCP Phase I A68843 (University of Michigan / Oxford, CC0 1.0 Public Domain).",
+      "review_evidence": "Inspected n355_en_caxton_mirrour_1481.py (SHA-256 c2f3f36bdee69c95a8995f398e95bc4130854072ed3f4b0db73657e12f7331ed): deterministic EEBO-TCP TEI-XML parser for A68843.xml (STC 24762, CC0) paired with CUDL IIIF images (Inc.2.J.1.1[3494]), with no AI/LLM transcription calls. Visually verified all 12 fetched page scans in-session against extracted TCP text; confirmed exact 1:1 edition/page match, single-column bastarda blackletter prose, no woodcuts, and applied two micro-corrections (p21 cest->eest; p33 prepend 'nes '). Tier 2 reference (external-human-unreviewed).",
+      "script_sha256": "c2f3f36bdee69c95a8995f398e95bc4130854072ed3f4b0db73657e12f7331ed",
+      "sha256": "1afe9a9560d323fafc64d63f7194453f32022dfd73b60cb8aefea9f37493e045",
       "url_field": "edition_url"
     },
     "N37": {
@@ -5125,16 +5146,6 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
-    },
-    "N353": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "commons.wikimedia.org",
-      "note": "Tier 1.a zh-hw-caoshu-cursive (14 single-leaf Ming/Qing grass-script & running-grass private letters: 10 pure 草書 + 4 行草書 across 9 authors from National Palace Museum Taipei Open Data, CC BY 4.0). Tightly cropped to remove museum plaques, stickers & color charts. Zero overlap with N349.",
-      "publisher": "National Palace Museum, Taipei (Open Data 書畫類, CC BY 4.0; archived via bookget-py on Wikimedia Commons).",
-      "review_evidence": "Inspected n353_zh_npm_caoshu_letters.py (SHA-256 f5761f4b9abbc10e6928fda8eda3c99ad43a53e172aeaf7eb6cee5c86230a07b): deterministic pdftotext extractor for NPM Open Data 釋文（各記錄） field + Pillow tight sheet cropper, zero AI/LLM transcription calls. Visually inspected all 14 cropped 300 ppi leaves (contact_sheet.jpg, recrop_check.jpg, p12 single check). 14 leaves (10 pure 草書 + 4 行草書), 1,351 chars, zero □ missing-char markers, zero overlap with N349, publish_image=false, licence_permits_images=true. Clean CHURRO-DS cbeaba69 audit (87.38 MB peak RSS, fast_index_used=true, 5,179 Chinese records, 0 metadata hits, 1 generic text hit m5hisdoc/image_459, 0/31 passage hits, 0/99,491 image SHA-256 hits, 0/32,760 held-out perceptual matches, 0/91 intradraw matches, 0 manifest duplicates). Dual-mirrored 29/29 files (49,700,549 B) SHA-256 verified to ~/Models and /Volumes/Archive Test (draw_sha256=1ac2f93719423cfe0a52dd60670a647b5c54f56faac0f97493ea20984bc4fbac).",
-      "script_sha256": "f5761f4b9abbc10e6928fda8eda3c99ad43a53e172aeaf7eb6cee5c86230a07b",
-      "sha256": "1ac2f93719423cfe0a52dd60670a647b5c54f56faac0f97493ea20984bc4fbac",
-      "url_field": "edition_url"
     }
   }
 }
