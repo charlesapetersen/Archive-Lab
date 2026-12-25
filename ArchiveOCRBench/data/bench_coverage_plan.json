@@ -1260,62 +1260,17 @@
             "distinct_from": "Distinct from el-type-polytonic (E8, 1850-1930 single-column narrative polytonic book, G=0.9741 saturated) and el-type-modern-news (N214, 1920-1985 Modern Greek newspaper): dense multi-tier classical commentary, apparatus criticus, scholia, or mixed Greek-Latin lexicon layout."
           },
           {
-            "slot_id": "el-hw-majuscule-late-ant",
-            "title": "4c–9c CE Late Antique Greek Majuscule / Uncial non-scriptural codex",
+            "slot_id": "el-hw-byz-documentary-charters",
+            "title": "10c–15c CE Byzantine & South Italian Greek documentary charters, monastic acts, or legal deeds",
             "modality": "handwriting",
-            "format_note": "parchment codex",
+            "format_note": "Manuscript chancery/notarial Greek cursive charters, monastic acts, land-deeds, and legal registers (distinct from literary minuscule codices and Egyptian papyri).",
             "script": "Grek",
-            "period": "350–850 CE",
+            "period": "10c–15c CE",
             "strata": [],
-            "status_hint": "open",
-            "lead": "Pinakes / BNF / Bodleian / Austrian National Library",
-            "notes": "Non-scriptural classical/patristic/medical uncial hand distinct from documentary papyri and Byzantine minuscule.",
-            "tries": [
-              {
-                "date": "2026-12-23",
-                "reason": "The Greek majuscule slice and dead-ends.jsonl document scans without an extractable witness-specific Greek edition and literary fragments without a verified scan/text mapping.",
-                "reopen": "A scholarly original-script transcription with an extractable text layer is aligned to at least 10 distinct eligible scan units from a non-scriptural Greek majuscule parchment codex dated 350–850 CE."
-              },
-              {
-                "date": "2026-12-24",
-                "reason": "Try 2 searched DCLP/papyri/idp.data (59678.xml for Vat. gr. 1288 has empty edition div), DigiVatLib (Vat. gr. 1288, Vat. gr. 1666), source_harvest hits (DANS 10.17026/dans-xk3-dabp scriptural; Harthotes 10.18150/osu6fa documentary papyri), Zenodo API (12755706 synthetic; 8102662/22850225/17909605 10c-15c minuscule), and Hugging Face Datasets API (0 majuscule codex sets).",
-                "reopen": "An open-licensed, non-scriptural 350-850 CE Greek majuscule/uncial parchment codex with >=10 distinct scanned folio sides paired with an extractable, witness-specific, page-aligned human Greek transcription (and low online text exposure)."
-              }
-            ],
-            "live_tries": [
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks",
-                  "De Gruyter Brill (Stanford EZproxy)"
-                ],
-                "outcome": "none_found",
-                "reason": "SearchWorks returned biblical NT facsimiles (Jerusalem 90104, Sinai 1413841 — scriptural, excluded) and Kenyon Greek Papyri (1290871); Brill proxy returned Codex Climaci Rescriptus Psalms (scriptural). Need non-scriptural majuscule codex album in Live Try 2.",
-                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
-              },
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks (Online-only)",
-                  "Project MUSE (Stanford EZproxy)"
-                ],
-                "outcome": "none_found",
-                "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
-                "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
-              },
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks (specialist/native-script)",
-                  "Cambridge Core (Stanford EZproxy)",
-                  "PARADISEC"
-                ],
-                "outcome": "lead_logged",
-                "lead_id": "el-traditio-greek-uncial-loc",
-                "reason": "Found targeted Stanford / Cambridge Core edition on Live Try 3; logged el-traditio-greek-uncial-loc in W52.bench-expand-clickthroughs/.",
-                "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
-              }
-            ]
+            "lead": "Actes de l'Athos / Patmos / South Italian Greek charters (Trinchera / Guillou / Cusa) / Zenodo / HTR-United / Gallica",
+            "notes": "Autonomous substitute for el-hw-majuscule-late-ant (2026-12-25). Distinct from existing strata: el-hw-byz-min (N3/N73 literary minuscule codices), el-hw-palaeologan-scholarly (N135 scholarly cursive), el-hw-papyri-hellenistic/byzantine (Egyptian papyri), el-hw-postbyz-16c-18c (16c-18c post-Byzantine cursive)",
+            "substituted_from": "el-hw-majuscule-late-ant",
+            "distinct_from": "el-hw-byz-min (N3/N73 literary minuscule codices), el-hw-palaeologan-scholarly (N135 scholarly cursive), el-hw-papyri-hellenistic/byzantine (Egyptian papyri), el-hw-postbyz-16c-18c (16c-18c post-Byzantine cursive)"
           },
           {
             "slot_id": "el-hw-palaeologan-scholarly",
@@ -14645,6 +14600,100 @@
       },
       "lead": "Anemi / BSB / First1KGreek / Internet Archive",
       "format_note": "printed book"
+    },
+    {
+      "id": "el-hw-majuscule-late-ant",
+      "language_id": "el",
+      "title": "4c–9c CE Late Antique Greek Majuscule / Uncial non-scriptural codex",
+      "modality": "handwriting",
+      "script": "Grek",
+      "period": "350–850 CE",
+      "date": "2026-12-25",
+      "reason": "el-hw-majuscule-late-ant hit max_tries=3 with no open-licensed >=10p non-scriptural 350-850 CE Greek majuscule/uncial codex paired with an extractable witness-specific page-aligned human Greek transcription; substituted 1-for-1 in Greek handwriting with medieval documentary charters/monastic acts.",
+      "reopen": "An open-licensed, non-scriptural 350-850 CE Greek majuscule/uncial parchment codex with >=10 distinct scanned folio sides paired with an extractable, witness-specific, page-aligned human Greek transcription (and low online text exposure).",
+      "tries": [
+        {
+          "date": "2026-12-23",
+          "reason": "The Greek majuscule slice and dead-ends.jsonl document scans without an extractable witness-specific Greek edition and literary fragments without a verified scan/text mapping.",
+          "reopen": "A scholarly original-script transcription with an extractable text layer is aligned to at least 10 distinct eligible scan units from a non-scriptural Greek majuscule parchment codex dated 350–850 CE."
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "Try 2 searched DCLP/papyri/idp.data (59678.xml for Vat. gr. 1288 has empty edition div), DigiVatLib (Vat. gr. 1288, Vat. gr. 1666), source_harvest hits (DANS 10.17026/dans-xk3-dabp scriptural; Harthotes 10.18150/osu6fa documentary papyri), Zenodo API (12755706 synthetic; 8102662/22850225/17909605 10c-15c minuscule), and Hugging Face Datasets API (0 majuscule codex sets).",
+          "reopen": "An open-licensed, non-scriptural 350-850 CE Greek majuscule/uncial parchment codex with >=10 distinct scanned folio sides paired with an extractable, witness-specific, page-aligned human Greek transcription (and low online text exposure)."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 3/3 exhausted non-scriptural 350-850 CE Greek majuscule/uncial codices: PatristicTextArchive/GreekHTR (BBAW), HTR-United, Transkribus Greek_Ancient-Majuscule (scriptural: Codex Bezae, BnF Grec 17, Alexandrinus), Sinai Palimpsests Project / NT.VMR (images/scriptural focus), Zenodo (10c-15c minuscule: Vat. gr. 2228/Phil. gr. 130, EPARCHOS Add. 6791, Chrysostom homilies), and major secular codices (Vat. gr. 1291 Ptolemy, Par. gr. 510, Par. gr. 923, Par. gr. 2179, Vat. gr. 2306 Strabo) yield no open-licensed >=10p witness-specific page-aligned human Greek transcription.",
+          "reopen": "An open-licensed, non-scriptural 350-850 CE Greek majuscule/uncial parchment codex with >=10 distinct scanned folio sides paired with an extractable, witness-specific, page-aligned human Greek transcription (and low online text exposure)."
+        }
+      ],
+      "replaced_by": "el-hw-byz-documentary-charters",
+      "previous_slot": {
+        "slot_id": "el-hw-majuscule-late-ant",
+        "title": "4c–9c CE Late Antique Greek Majuscule / Uncial non-scriptural codex",
+        "modality": "handwriting",
+        "format_note": "parchment codex",
+        "script": "Grek",
+        "period": "350–850 CE",
+        "strata": [],
+        "status_hint": "open",
+        "lead": "Pinakes / BNF / Bodleian / Austrian National Library",
+        "notes": "Non-scriptural classical/patristic/medical uncial hand distinct from documentary papyri and Byzantine minuscule.",
+        "tries": [
+          {
+            "date": "2026-12-23",
+            "reason": "The Greek majuscule slice and dead-ends.jsonl document scans without an extractable witness-specific Greek edition and literary fragments without a verified scan/text mapping.",
+            "reopen": "A scholarly original-script transcription with an extractable text layer is aligned to at least 10 distinct eligible scan units from a non-scriptural Greek majuscule parchment codex dated 350–850 CE."
+          },
+          {
+            "date": "2026-12-24",
+            "reason": "Try 2 searched DCLP/papyri/idp.data (59678.xml for Vat. gr. 1288 has empty edition div), DigiVatLib (Vat. gr. 1288, Vat. gr. 1666), source_harvest hits (DANS 10.17026/dans-xk3-dabp scriptural; Harthotes 10.18150/osu6fa documentary papyri), Zenodo API (12755706 synthetic; 8102662/22850225/17909605 10c-15c minuscule), and Hugging Face Datasets API (0 majuscule codex sets).",
+            "reopen": "An open-licensed, non-scriptural 350-850 CE Greek majuscule/uncial parchment codex with >=10 distinct scanned folio sides paired with an extractable, witness-specific, page-aligned human Greek transcription (and low online text exposure)."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 3/3 exhausted non-scriptural 350-850 CE Greek majuscule/uncial codices: PatristicTextArchive/GreekHTR (BBAW), HTR-United, Transkribus Greek_Ancient-Majuscule (scriptural: Codex Bezae, BnF Grec 17, Alexandrinus), Sinai Palimpsests Project / NT.VMR (images/scriptural focus), Zenodo (10c-15c minuscule: Vat. gr. 2228/Phil. gr. 130, EPARCHOS Add. 6791, Chrysostom homilies), and major secular codices (Vat. gr. 1291 Ptolemy, Par. gr. 510, Par. gr. 923, Par. gr. 2179, Vat. gr. 2306 Strabo) yield no open-licensed >=10p witness-specific page-aligned human Greek transcription.",
+            "reopen": "An open-licensed, non-scriptural 350-850 CE Greek majuscule/uncial parchment codex with >=10 distinct scanned folio sides paired with an extractable, witness-specific, page-aligned human Greek transcription (and low online text exposure)."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "SearchWorks returned biblical NT facsimiles (Jerusalem 90104, Sinai 1413841 — scriptural, excluded) and Kenyon Greek Papyri (1290871); Brill proxy returned Codex Climaci Rescriptus Psalms (scriptural). Need non-scriptural majuscule codex album in Live Try 2.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          },
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks (Online-only)",
+              "Project MUSE (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
+            "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+          },
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks (specialist/native-script)",
+              "Cambridge Core (Stanford EZproxy)",
+              "PARADISEC"
+            ],
+            "outcome": "lead_logged",
+            "lead_id": "el-traditio-greek-uncial-loc",
+            "reason": "Found targeted Stanford / Cambridge Core edition on Live Try 3; logged el-traditio-greek-uncial-loc in W52.bench-expand-clickthroughs/.",
+            "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
+          }
+        ]
+      },
+      "lead": "Pinakes / BNF / Bodleian / Austrian National Library",
+      "format_note": "parchment codex"
     }
   ]
 }
