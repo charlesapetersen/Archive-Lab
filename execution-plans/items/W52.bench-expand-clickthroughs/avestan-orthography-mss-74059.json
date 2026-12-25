@@ -14,13 +14,13 @@
     "ill_page_range": null,
     "provider": "Brill (Stanford Libraries)"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "interactive-goal-2026-12-24",
   "added_date": "2026-12-24",
-  "notes": "Downloaded 2026-12-24 via Stanford Brill proxy: 460 pp., 148 embedded manuscript plates, 1,891 Avestan & Arabic Unicode chars covering Avestan manuscript orthography.",
+  "notes": "Downloaded 2026-12-24 via Stanford Brill proxy: 460 pp., 148 embedded images, 1,905 Arabic Unicode chars. Dropped 2026-12-24 (W52.bench-expand-acquire-1): 0 Avestan Unicode chars (U+10B00..U+10B3F) and 0 Pahlavi Unicode chars across all 460 pages (Latin transliteration only); Appendix 3 (Images 19–51, book pp. 359–371 / PDF pp. 388–400) holds untranscribed manuscript illuminations with shelfmark captions only, most remaining images are inline glyph snippets (<200 px) or 2–8 line variant crops, and the 1,905 Arabic chars are inline Persian transliteration citations/tables (chiefly PDF pp. 84–91). Fails Gates 1 and 2.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-24",
-    "summary": "Scans/plates and target-script text present: 1 files (37.1 MB), 460 PDF pp. (47 pp. w/ 148 imgs), 0 img files, 768,803 text chars [Latin 99% (605,291), Greek 0% (2,369), Arabic 0% (1,779)]."
+    "summary": "Dropped: 0 Avestan/Pahlavi Unicode chars (Latin transliteration only); Appendix 3 images are untranscribed illuminations; 1,905 Arabic chars are inline Persian citations/tables."
   }
 }
