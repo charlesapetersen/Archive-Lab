@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 457,
+    "strata_total": 458,
     "tier1_strata": 334,
-    "clusters_total": 1519,
-    "pages_total": 11530,
+    "clusters_total": 1520,
+    "pages_total": 11545,
     "unmapped_language_script_pairs": [
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
@@ -149,19 +149,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 388,
+      "excluded_atlas_only": 389,
       "unmapped_pending_audit": 210
     },
     "by_eligibility_clusters": {
       "eligible": 904,
-      "excluded": 388,
+      "excluded": 389,
       "pending": 227
     },
     "by_convention_flags_status": {
-      "pending_audit": 1519
+      "pending_audit": 1520
     },
     "by_difficulty_rating": {
-      "pending": 1519
+      "pending": 1520
     }
   },
   "strata": {
@@ -4449,6 +4449,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N30:odia-wikisource"
+      ]
+    },
+    "N300": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N300:zenodo-17602362-vilne-yiddish-htr"
       ]
     },
     "N31": {
@@ -41826,6 +41835,38 @@
         "ory_Orya"
       ],
       "fineweb2_below_100m": false
+    },
+    "N300:zenodo-17602362-vilne-yiddish-htr": {
+      "source_cluster_id": "N300:zenodo-17602362-vilne-yiddish-htr",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N300",
+      "gt_tier": "Tier 2",
+      "page_count": 15,
+      "script_family": "Hebr",
+      "lang_script_family": "yiddish_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yiddish|Hebr"
+      ]
     },
     "N31:kannada-wikisource": {
       "source_cluster_id": "N31:kannada-wikisource",

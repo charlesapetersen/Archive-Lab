@@ -342,6 +342,7 @@
     "n298_malay_jawi_or3346.py": "9671c2eb553a58b511767ce3ee93f6ae4e151082da0475d2b050bf1e95bb662f",
     "n299_clallam_gibbs_1863.py": "c29eff4936ebaaa962fbc6b7f85932ad48f82860946a4522a9fb7d8a7e82da2b",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
+    "n300_yi_vilne_htr.py": "97bfd8c96ac6839f39a2674ed7fff7e890b15bd18216ed0c40e3fdd775a3ca60",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
@@ -1453,6 +1454,22 @@
       "publisher": "McCalla & Stavely (Philadelphia, 1871; Transactions of the American Philosophical Society; Internet Archive arawacklanguageo00brinrich) & Project Gutenberg #31273",
       "review_evidence": "11 clean printed linguistic grammar, paradigm, and comparative vocabulary pages (printed pp. 1–8 and 12–14; PDF pp. 9–16 and 20–22; 35,473 chars, 672 lines) from Daniel G. Brinton, M.D., The Arawack Language of Guiana in its Linguistic and Ethnological Relations (Philadelphia, 1871). First Arawakan-family stratum (ISO 639-3 arw). Rendered at 150 DPI from public-domain PDF arawacklanguageo00brinrich.pdf; ground truth extracted deterministically by l182_arawack_brinton_1871.py (stage1 == stage2, source-pairs.jsonl SHA-256 bc5a71b62e11769d2c7921cbe14b952ded53eb9523324f708c30a33b1c80ac04) with footnotes reattached deterministically to their original printed pages and PG's [Greek: poiêtai] placeholder on p. 8 converted to visually verified ποιηται. Visually inspected all 11 pages against the 1871 letterpress scans. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 25,740 held-out perceptual pairs, 58.25 MB peak RSS; 0 Arawak/metadata/passage/SHA/held-out/intradraw matches; 1 unrelated bare-numeric text_identifier_hit europeana/00008332).",
       "sha256": "05d135cd3102165e22a59eb589ee64af822970fbf01a84ce33c3d99b8e8fd242",
+      "url_field": "reference_url"
+    },
+    "L183": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "McCalla & Stavely (Philadelphia, 1886; University of Texas / Internet Archive notesonmanguean00bringoog) & Project Gutenberg #53936",
+      "review_evidence": "13 clean printed linguistic vocabulary, verb paradigm, phrase, and toponym pages (printed pp. 10–22; PDF pp. 17–29; 15,626 chars, 488 lines) from Daniel G. Brinton, M.D., Notes on the Mangue; an extinct dialect formerly spoken in Nicaragua (Philadelphia: McCalla & Stavely, 1886). First Mangue/Chorotega (ISO 639-3 mom, Glottolog chor1273, extinct Oto-Manguean Chiapanec–Mangue branch) and first Nicaraguan indigenous language stratum in ArchiveOCRBench. Rendered at 150 DPI from public-domain PDF notesonmanguean00bringoog.pdf; ground truth extracted deterministically by l183_mangue_brinton_1886.py (stage1 == stage2, source-pairs.jsonl SHA-256 aa34c80b935961b42bcb4f2df153731eb5bd3a51d56c50f4f7cefb492dcc25ec) with two visually verified page-break shifts restored ('Koi piro' -> p. 19; 'Naci ñamu' -> p. 20) and two diplomatic reading fixes ('à la muerte' on p. 19; 'zumu' on p. 20), preserving authentic 1886 diacritics, superscripts, and Greek chi (χ) in Chiapanec comparative forms (pp. 11, 13). Visually verified scans against the 1886 letterpress pages. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 30,420 held-out perceptual pairs, 75.16 MB peak RSS; 0 Mangue/metadata/passage/SHA/held-out/intradraw matches; 143 unrelated text substring hits).",
+      "sha256": "62f336972f4ce6637f1a0e9adccf0f2d142d6ceef222fd91190cf8015d8e481a",
+      "url_field": "reference_url"
+    },
+    "L184": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "D. G. Brinton (Philadelphia, 1883; Library of Aboriginal American Literature No. III; Internet Archive gueguencecomedyb00brin) & Project Gutenberg #40559",
+      "review_evidence": "12 clean printed comedy-ballet dialogue pages (printed even pp. 6–28; PDF pp. 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94; 10,496 chars, 252 lines) from Daniel G. Brinton, M.D., The Güegüence; A Comedy Ballet in the Nahuatl-Spanish Dialect of Nicaragua (Philadelphia: D. G. Brinton, 1883). First Nicaraguan Nahuatl-Spanish dramatic/folkloric dialect stratum (ISO 639-3 nhn/ppl + spa, Glottolog pipi1250; UNESCO Intangible Cultural Heritage El Güegüence / Macho-Ratón). Rendered at 150 DPI from public-domain PDF gueguencecomedyb00brin.pdf; ground truth extracted deterministically by l184_gueguence_brinton_1883.py (stage1 == stage2, source-pairs.jsonl SHA-256 dada488eb467b6f1ab364ddf8414bd8630294ae3eb8f7fbead4f8a92c49263ad) with running page numbers stripped, superscript abbreviation tags flattened (Capn, Algl, Mor, Gobor, Gobr), hyphenated p. 26->28 break restored (deposi- / tarios.), and three visually verified diplomatic reading fixes (paltechùa on p. 6; Mr ? on p. 18; sè los comió on p. 20). Visually verified all 12 scans against the 1883 letterpress pages. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs, 79.45 MB peak RSS; 0 Nahuatl/metadata/passage/SHA/held-out/intradraw matches; 139 unrelated text substring hits). Canonical gt_integrity.draw_digest: 7af0daa40d18fa28e4e53719542c60247f9f46999f644bdf8d96fe6c65437519.",
+      "sha256": "7af0daa40d18fa28e4e53719542c60247f9f46999f644bdf8d96fe6c65437519",
       "url_field": "reference_url"
     },
     "L19": {
@@ -3806,6 +3823,15 @@
       "sha256": "b121c121dd8fa668b471dc0ec4163592ae583d8932bd5b6072fc7f356d584348",
       "url_field": "reference_url"
     },
+    "N300": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "doi.org",
+      "publisher": "Sergii Gurbych, Vilnius University (CAPADHY project) — Zenodo 10.5281/zenodo.17602362 (CC-BY-4.0)",
+      "review_evidence": "15 interwar Eastern Yiddish cursive handwritten pages (1914-1935, 360 lines, 22,681 chars, zero unusual characters) drawn across 7 distinct archival document clusters from 3 repositories: YIVO RG 4 (New York: #7 Chernigov, #26 Eyner fun folk, #192 Ben-Tikvah, #206 Z. Gitelman), National Library of Lithuania (Vilnius: WWI memoirs), and CDIAK Lviv Fond 342 (Ahwa Zionist Youth correspondence, 1935). Manually corrected eScriptorium PAGE-XML Unicode transcriptions ordered top-to-bottom by TextRegion min-y (fixing out-of-order address headers such as 242_69_7). Visually inspected 6 representative pages (20240508_143939213.jpg, 242-1-64-14.jpg, page_Gitelman10.png, 20250303_161033367.jpg, 3607_page10.png, page_10.png). Kept conservatively at Tier 2 (external-human-unreviewed). Note: Zenodo metadata and README.txt state CC-BY-4.0 (HTML description footer notes CC-BY-NC-SA 4.0); publish_image=false. Companion Kraken model vilne_yiddish_8a.mlmodel (doi:10.5281/zenodo.18368111) was trained on this dataset and is exposed/excluded. Deterministic builder n300_yi_vilne_htr.py verified (stage1 == stage2). HF specialist search found johnlockejrr/pylaia-yiddish_synth_pytorch_2 (PyLaia synthetic Yiddish HTR) and itayinbar/Mishkefet-v1 (Hebrew cursive CNN+ViT+CTC). Clean pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows): 0 metadata hits, 0 passage hits (879 anchors), 0 image SHA-256 hits (incl. source ZIP), 0 intradraw matches (105 pairs), 0 heldout perceptual matches (35,100 pairs; 2 ultra-low-corr borderline max 0.0746), 0 manifest duplicates.",
+      "sha256": "54ffb74e57f6c6535748101c156d0705f950da9db793c3cfcdb02605bf96ce56",
+      "source_url": "https://zenodo.org/records/17602362",
+      "url_field": "reference_url"
+    },
     "N31": {
       "gt_origin": "external-human-verified",
       "host": "kn.wikisource.org",
@@ -4369,22 +4395,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "L183": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "www.gutenberg.org",
-      "publisher": "McCalla & Stavely (Philadelphia, 1886; University of Texas / Internet Archive notesonmanguean00bringoog) & Project Gutenberg #53936",
-      "review_evidence": "13 clean printed linguistic vocabulary, verb paradigm, phrase, and toponym pages (printed pp. 10–22; PDF pp. 17–29; 15,626 chars, 488 lines) from Daniel G. Brinton, M.D., Notes on the Mangue; an extinct dialect formerly spoken in Nicaragua (Philadelphia: McCalla & Stavely, 1886). First Mangue/Chorotega (ISO 639-3 mom, Glottolog chor1273, extinct Oto-Manguean Chiapanec–Mangue branch) and first Nicaraguan indigenous language stratum in ArchiveOCRBench. Rendered at 150 DPI from public-domain PDF notesonmanguean00bringoog.pdf; ground truth extracted deterministically by l183_mangue_brinton_1886.py (stage1 == stage2, source-pairs.jsonl SHA-256 aa34c80b935961b42bcb4f2df153731eb5bd3a51d56c50f4f7cefb492dcc25ec) with two visually verified page-break shifts restored ('Koi piro' -> p. 19; 'Naci ñamu' -> p. 20) and two diplomatic reading fixes ('à la muerte' on p. 19; 'zumu' on p. 20), preserving authentic 1886 diacritics, superscripts, and Greek chi (χ) in Chiapanec comparative forms (pp. 11, 13). Visually verified scans against the 1886 letterpress pages. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 30,420 held-out perceptual pairs, 75.16 MB peak RSS; 0 Mangue/metadata/passage/SHA/held-out/intradraw matches; 143 unrelated text substring hits).",
-      "sha256": "62f336972f4ce6637f1a0e9adccf0f2d142d6ceef222fd91190cf8015d8e481a",
-      "url_field": "reference_url"
-    },
-    "L184": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "www.gutenberg.org",
-      "publisher": "D. G. Brinton (Philadelphia, 1883; Library of Aboriginal American Literature No. III; Internet Archive gueguencecomedyb00brin) & Project Gutenberg #40559",
-      "review_evidence": "12 clean printed comedy-ballet dialogue pages (printed even pp. 6–28; PDF pp. 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94; 10,496 chars, 252 lines) from Daniel G. Brinton, M.D., The Güegüence; A Comedy Ballet in the Nahuatl-Spanish Dialect of Nicaragua (Philadelphia: D. G. Brinton, 1883). First Nicaraguan Nahuatl-Spanish dramatic/folkloric dialect stratum (ISO 639-3 nhn/ppl + spa, Glottolog pipi1250; UNESCO Intangible Cultural Heritage El Güegüence / Macho-Ratón). Rendered at 150 DPI from public-domain PDF gueguencecomedyb00brin.pdf; ground truth extracted deterministically by l184_gueguence_brinton_1883.py (stage1 == stage2, source-pairs.jsonl SHA-256 dada488eb467b6f1ab364ddf8414bd8630294ae3eb8f7fbead4f8a92c49263ad) with running page numbers stripped, superscript abbreviation tags flattened (Capn, Algl, Mor, Gobor, Gobr), hyphenated p. 26->28 break restored (deposi- / tarios.), and three visually verified diplomatic reading fixes (paltechùa on p. 6; Mr ? on p. 18; sè los comió on p. 20). Visually verified all 12 scans against the 1883 letterpress pages. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs, 79.45 MB peak RSS; 0 Nahuatl/metadata/passage/SHA/held-out/intradraw matches; 139 unrelated text substring hits). Canonical gt_integrity.draw_digest: 7af0daa40d18fa28e4e53719542c60247f9f46999f644bdf8d96fe6c65437519.",
-      "sha256": "7af0daa40d18fa28e4e53719542c60247f9f46999f644bdf8d96fe6c65437519",
       "url_field": "reference_url"
     }
   }

@@ -1,0 +1,170 @@
+{
+  "stratum": "N300",
+  "draw_sha256": "54ffb74e57f6c6535748101c156d0705f950da9db793c3cfcdb02605bf96ce56",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 879,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 176,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "europeana",
+      "europeana/00674234"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-fin",
+      "newseye-fin/576458_0002_23676306"
+    ],
+    [
+      "dev-00001-of-00003",
+      "newseye-swe",
+      "newseye-swe/1457-4829_1821-10-03_40_61-gt2"
+    ],
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674589"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00675430"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00675463"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00675458"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00675460"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/beatus_amphitheatrum_1614_page_724"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_beobachtungen_1826_page_4"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_arbeitgeber0668_1870_page_5"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00674297"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00674317"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00674402"
+    ],
+    [
+      "train-00022-of-00101",
+      "europeana",
+      "europeana/00674417"
+    ],
+    [
+      "train-00023-of-00101",
+      "fondue-art",
+      "fondue-art/german_1884_basel_aebi_1884_basel_pdf_page_10"
+    ],
+    [
+      "train-00023-of-00101",
+      "fondue-art",
+      "fondue-art/german_1886_bern_lini_1886_bern_pdf_page_14"
+    ],
+    [
+      "train-00023-of-00101",
+      "fraktur",
+      "fraktur/thlblb_1866_00004"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0414"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0572"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 105,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 35100,
+  "heldout_matches": [],
+  "heldout_borderline_count": 2,
+  "heldout_borderline_top": [
+    [
+      "test-00002-of-00003.parquet",
+      1053,
+      "12_page_Gitelman10",
+      "borderline",
+      5,
+      107,
+      0.0746
+    ],
+    [
+      "test-00000-of-00003.parquet",
+      162,
+      "12_page_Gitelman10",
+      "borderline",
+      5,
+      110,
+      -0.037
+    ]
+  ],
+  "peak_rss_mb": 191.94,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "yiddish_language_records": 4
+}
