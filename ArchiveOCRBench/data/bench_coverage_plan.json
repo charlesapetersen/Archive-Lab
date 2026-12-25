@@ -4069,6 +4069,11 @@
                 "date": "2026-12-24",
                 "reason": "Harvest list for the gap (six Hugging Face/GitHub Urdu sets: synthetic, news or undescribed), web searches for Dakani/classical Urdu manuscript ground truth and facsimile editions, arXiv 2611.01635 (UNHD, modern handwriting); no released 18th-19th century page set with human text found.",
                 "reopen": "10+ pages of an 18th-19th century Urdu or Dakani literary manuscript with a human original-script transcription (dataset or facsimile edition) appear."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Checked OpenITI MAKHZAN v2026.1.2 metadata TSV (Zenodo 19861912, 1,497 rows: all 74 Urdu rows across 8 docs are 1921-1990 publication (kitabat), 0 18c-19c MSS), arXiv:2606.19139 UKHD (13,213 lines, not publicly released yet — upon publication/request only), vettedlance/urdu-nastaliq-1908-eval-sample (1908 lithographed dictionary), Zenodo 13997483 (Marsiya TEI presentation only, no dataset), ur.wikisource.org (0 Index: ProofreadPage books), and IA McGillLibrary-rbsc_blackerwood_folioMSBWIvanow0232-16925 (Mir Hasan Masnavi-i Badr-i Munir / Sihr-ul-Bayan, 1258 AH/1842 CE, 159p crisp PD Indian Nastaliq) vs ur.wikisource.org/wiki/سحر_البیان (34,716 chars): visually checked n005, n006, n010, n020, n025 and found systematic 19c scribal orthography differences (ہی/ہے، سی/سے، کی/کے، نی/نے، اونہیں/انہیں، joined postpositions), omitted couplets (n020 skips 1 couplet), and variant/reordered lines (n025) because Wikisource comes from a different printed edition — inadmissible under Check 5 without witness-keyed human GT.",
+                "reopen": "Public release of UKHD (arXiv:2606.19139) with verified 18c-19c literary pages, or a witness-keyed human transcription of a digitized 18c-19c Urdu/Dakani MS such as McGill MS BW Ivanow 0232 (1842 Masnavi-i Badr-i Munir) or MS BW Ivanow 0237 (1854 Daftar-i Parishan-i Nasikh)."
               }
             ]
           },
