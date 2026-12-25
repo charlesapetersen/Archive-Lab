@@ -4981,6 +4981,15 @@
       "source_cluster_ids": [
         "L168:commons-schuller-kunza-1907"
       ]
+    },
+    "N282": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N282:swanton-1909-tlingit"
+      ]
     }
   },
   "clusters": {
@@ -50809,6 +50818,38 @@
         "grc_Grek"
       ],
       "fineweb2_below_100m": true
+    },
+    "N282:swanton-1909-tlingit": {
+      "source_cluster_id": "N282:swanton-1909-tlingit",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": false,
+        "include_folios": false,
+        "include_marginalia": false,
+        "include_footnotes": false,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": false,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Tlingit|Latn."
+      },
+      "stratum": "N282",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "tlingit_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Tlingit|Latn"
+      ]
     }
   }
 }
