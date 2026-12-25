@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 443,
-    "tier1_strata": 329,
-    "clusters_total": 1505,
-    "pages_total": 11346,
+    "strata_total": 444,
+    "tier1_strata": 330,
+    "clusters_total": 1506,
+    "pages_total": 11358,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -127,6 +127,7 @@
       "Upper Sorbian|Latn",
       "West Uvean (Fagauvea) / English|Latn",
       "Yanesha|Latn",
+      "Yao|Latn",
       "Yasawa (Western Fijian) / Bau Fijian / English|Latn",
       "Yiddish|Hebr",
       "Yine|Latn"
@@ -139,18 +140,18 @@
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 379,
-      "unmapped_pending_audit": 206
+      "unmapped_pending_audit": 207
     },
     "by_eligibility_clusters": {
       "eligible": 903,
       "excluded": 379,
-      "pending": 223
+      "pending": 224
     },
     "by_convention_flags_status": {
-      "pending_audit": 1505
+      "pending_audit": 1506
     },
     "by_difficulty_rating": {
-      "pending": 1505
+      "pending": 1506
     }
   },
   "strata": {
@@ -4303,6 +4304,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N292:long-1791-thwaites-1904-ojibwe"
+      ]
+    },
+    "N293": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N293:digihub-yao-maples-1888"
       ]
     },
     "N30": {
@@ -41211,6 +41221,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Ojibwe|Latn"
+      ]
+    },
+    "N293:digihub-yao-maples-1888": {
+      "source_cluster_id": "N293:digihub-yao-maples-1888",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Yao|Latn."
+      },
+      "stratum": "N293",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "yao_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Yao|Latn"
       ]
     },
     "N30:odia-wikisource": {

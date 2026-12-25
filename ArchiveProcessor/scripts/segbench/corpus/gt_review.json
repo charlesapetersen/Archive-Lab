@@ -326,6 +326,8 @@
     "n289_so_akhriski_fududa.py": "27b27294a51feee770fdb06e765043de9220c713ddeef93a28e1beca5dcb9f21",
     "n290_id_ms_hw_jawi_ms.py": "3e36fd2ff1d3537a516ca477f4fda1ab2ac8c1cd48f29fcfb828dd8240940190",
     "n291_ofo_dorsey_swanton_1912.py": "37672d5c5166c80ab1c8e36f2546536ef4cbb2573e9a6f777556485b6ea1a7cf",
+    "n292_ojibwe_long_1904.py": "25c20429e58f32591d8995d2ef29ed068cd935699211ec626cd9e249175167f9",
+    "n293_yao_maples_1888.py": "8c66e717148964dee343bd0f7622abf5d0942479eb307227805c343f8a9178a4",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
@@ -447,8 +449,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n292_ojibwe_long_1904.py": "25c20429e58f32591d8995d2ef29ed068cd935699211ec626cd9e249175167f9"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -4253,6 +4254,14 @@
       "publisher": "Arthur H. Clark Co. (Cleveland, 1904; Internet Archive earlywesterntrav02thwauoft) & Project Gutenberg #75593 (released 2025-03-11)",
       "review_evidence": "16 crisp, footnote-free two-column Chippeway–English vocabulary pages (pp. 289–304; 11,454 total chars, 312 Ojibwe phonetic acute/stress markers) from John Long's 1791 vocabulary reprinted in Thwaites (ed.), Early Western Travels 1748–1846, Vol. II (1904). Rendered at 300 DPI from public-domain PDF earlywesterntrav02thwauoft.pdf (offset PDF p. = printed p. + 6), scaled to 2,000 px longer edge (RGB JPEG q=92). Ground truth extracted deterministically by n292_ojibwe_long_1904.py (SHA-256 25c20429e58f...) from human-proofread PG #75593 (released 2025-03-11). Visually spot-checked pp. 289, 290, 293, 300, and 304 against the scans; applied verified Check 1 typo fix on p. 293 (Cwween -> Cáwween) and normalized PGDP ´ (U+00B4) to printed right single quote ’ (U+2019). Clean CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows; 0 Ojibwe records, 0 metadata hits, 0 passage hits across 435 anchors, 0 image SHA hits, 0 intradraw matches, 0 held-out perceptual hits across 37,440 pairs; 8 unrelated English text_identifier hits; peak RSS 52.95 MB).",
       "sha256": "efb6fa987599d4a6c076473f682c3396dec8f9040da675e70796758820ac7747",
+      "url_field": "reference_url"
+    },
+    "N293": {
+      "gt_origin": "external-human-verified",
+      "host": "en.wikisource.org",
+      "publisher": "Universities' Mission Press, Zanzibar (1888, Digi-Hub BV045290969) & English Wikisource (Index:Yao-English vocabulary - Maples - 1888.pdf, proofread by Treebitt)",
+      "review_evidence": "12 consecutive proofread (level 3) two-column Yao-English vocabulary pages (printed pp. 1–12, scan pp. 17–28, letters A through CHINY; 18,216 total chars, mean 1,518.0 chars/page) from Chauncy Maples (ed.), Yao-English Vocabulary (Zanzibar, 1888). Public-domain Digi-Hub IIIF scans (1200x1972 RGB JPEG) paired with English Wikisource human-proofread text extracted deterministically by n293_yao_maples_1888.py. Visually spot-checked pp. 17, 18, 20, 22, and 27 against the 1888 letterpress scans; applied verified Check 1 typo fixes on p. 17 (son in low -> son in law) and p. 27 (Chinjila ku, -> Chinjila ku-,). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs; 0 Yao/metadata/passage/SHA/held-out/intradraw matches).",
+      "sha256": "9483666eef8a6a8967cf0ec2eb58fd030097114192d5878f2af835936b7385fb",
       "url_field": "reference_url"
     }
   }
