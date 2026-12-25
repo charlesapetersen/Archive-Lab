@@ -415,6 +415,8 @@
     "n348_de_hgaf_forms.py": "a0fd7a9eb8f873d4f895e8c9f5e36e394fde41cd9b741a5c985044ec1a9e0455",
     "n349_zh_npm_qing_letters.py": "e57fcf5c3dd5a3e06824ba4d8cb64bd9a511ce208969499e79fde27021eb1971",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
+    "n350_el_plbat37_greek_papyri.py": "1dafa2d572bc9343341859d00c961f5c479552c2b7ccb02ce3fb66769d443f66",
+    "n351_ru_sbornik_1898_tables.py": "463dae3c65b909ba31b0f996565bc6ac7689314cf0b1d59030c6d450f058e3ae",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
     "n38_sinhala_acts.py": "2afe3d730f028f9c6b3853ac594b3d87224e4b57da09f878660eed6bcc3c0f02",
@@ -530,8 +532,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n350_el_plbat37_greek_papyri.py": "1dafa2d572bc9343341859d00c961f5c479552c2b7ccb02ce3fb66769d443f66"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4546,9 +4547,9 @@
       "note": "Tier 1 (external-human-verified): human-verified ink ground truth from HGAF v1.0.0 (Zenodo 22934701, published 2026-09-24, CC BY 4.0). 12 distinct participants (doc_id 1..89 step 8; 4 simple delimited Layout A, 4 compact tabular Layout B, 4 unboxed open Layout C; 220 lines, 4,319 chars). Synthetic Faker/LLM field contents (zero real PII); real 300 dpi scanned paper forms filled in by hand; cropped above Unterschrift so 100% of visible ink and print is covered by GT. publish_image=false.",
       "publisher": "Kalmbach, Bast & Wagner (2026-09-24), HGAF v1.0.0 (Zenodo 22934701, CC BY 4.0)",
       "review_evidence": "Inspected n348_de_hgaf_forms.py (SHA-256 a0fd7a9eb8f873d4f895e8c9f5e36e394fde41cd9b741a5c985044ec1a9e0455): deterministic ZIP/JSON parser reading HGAF v1.0.0 (Zenodo 22934701, CC BY 4.0, published 2026-09-24, MD5 f3600ccf3bf16d464362e399390ddb54, SHA-256 4ecb6fedd39dd2efba930633618a009660f98baf8ce2204b0c68584266edbf90) with zero AI/LLM transcription calls. Visually inspected raw 300 dpi scans (A-001, A-025, B-009, B-020, C-017, C-040) and cropped outputs (A-049, B-057, B-081, C-089): zero clipped Kommentar lines, zero leaked Unterschrift signatures; selected Studiengang checkbox normalized to X (note B-057 uses a checkmark). Post-CHURRO-DS release; clean CHURRO-DS cbeaba69 audit (N348-churro-audit.json, 0 hits). Dual-mirrored to ~/Models and /Volumes/Archive Test/Models kept/N348/.",
+      "script_sha256": "a0fd7a9eb8f873d4f895e8c9f5e36e394fde41cd9b741a5c985044ec1a9e0455",
       "sha256": "46e46efa4f7bf21ad2514b988d61e1d47e1ea74f5daf4311bbe8179d28a6d604",
-      "url_field": "reference_url",
-      "script_sha256": "a0fd7a9eb8f873d4f895e8c9f5e36e394fde41cd9b741a5c985044ec1a9e0455"
+      "url_field": "reference_url"
     },
     "N349": {
       "gt_origin": "external-human-unreviewed",
@@ -4566,6 +4567,26 @@
       "publisher": "Corpus Cyrillo-Methodianum Helsingiense",
       "review_evidence": "40 manuscript sides of Codex Suprasliensis (Ljubljana Cod. Kop. 2) paired with the named scholarly Corpus Cyrillo-Methodianum Helsingiense edition (based on Sergei Severyanov’s edition, University of Helsinki, CC BY 1.0).",
       "sha256": "5d1481fe701fa9e3a5fde686b3ee79cf8f5d011fe7d919ebd911f8f439b21c07",
+      "url_field": "reference_url"
+    },
+    "N350": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "brill.com",
+      "notes": "12 visually inspected Roman & Byzantine Greek documentary papyrus plates from P. L. Bat. 37 (Brill 2021, ed. Stolk & van Loon; 7,705 chars, 266 lines) across 6 collections (GWU, EES/BL, ÖNB Vienna, Yale Beinecke, Marshall Univ., UB Giessen). Includes tax ledger (P. Marshall Univ. recto, 3 cols), land register (P. Brit. Lib. 3057 recto, 3 cols), list of ousiai (P. Fay. inv. 346 recto), contracts, deposition, and letters. Private evaluation only (publish_image=false, licence_permits_images=false).",
+      "publisher": "Koninklijke Brill NV (P. L. Bat. 37, ISBN 978-90-04-43900-9)",
+      "review_evidence": "All 12 native grayscale plates extracted via pdfimages and visually inspected for legibility and unclipped content. Visible-only diplomatic Greek Unicode GT extracted deterministically by n350_el_plbat37_greek_papyri.py; assertions passed for zero PUA, zero brackets/parens, zero Latin words, and zero apparatus/translation leakage. Tier 2 external-human-unreviewed; publish_image=false.",
+      "script_sha256": "1dafa2d572bc9343341859d00c961f5c479552c2b7ccb02ce3fb66769d443f66",
+      "sha256": "933f0463a10b7a0710a830af050d015f9ade7caf0c454fe79e3dd1a57e1faf6d",
+      "url_field": "item_url"
+    },
+    "N351": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ru.wikisource.org",
+      "notes": "Public Domain 1898 Imperial Russian military document collection (Mikhail Gazenkampf, ed., Sbornik materialov po russko-turetskoi voine 1877-78 gg. Vyp. 2, St. Petersburg, 1898; Wikimedia Commons DjVu, publish_image=false). Russian Wikisource ProofreadPage q=3 pre-reform Cyrillic diplomatic transcriptions across 12 visually inspected, unclipped, upright tabular schedule pages (DjVu pp. 10, 39, 62, 83, 84, 85, 109, 128, 156, 176, 195, 414; 29 tables, 331 rows, 18,557 chars, 379 lines) covering order-of-battle, billeting, troop-movement schedules, Danube flotilla rosters, household-count quartering tables, and foreign correspondents listings with nested curly braces ({/}), dot leaders, ditto marks, pre-reform Cyrillic (ѣ, і, ѳ, ъ), Roman numerals, and mixed Cyrillic/Latin names on p. 176. Includes structured tables.json sidecar (SHA-256: a7dd55d6f66028c3fb9f989513e0d8e9c02a0eacc005f12afb6fdf96b0af50ba) for ArchiveOCR-Index Cat 3 (Tables & Ledgers; first Cyrl cluster).",
+      "publisher": "St. Petersburg, 1898 (Public Domain on Wikimedia Commons; proofread q=3 on Russian Wikisource)",
+      "review_evidence": "Twelve visually inspected 1898 pre-reform Cyrillic printed military tabular schedule pages (DjVu pp. 10, 39, 62, 83, 84, 85, 109, 128, 156, 176, 195, 414; 29 tables, 331 rows, 18,557 chars, 379 lines; all q=3 on ru.wikisource.org). Zero leaked wiki/XML/separator artifacts asserted. Verified diplomatic fix on p. 10 removes two stray copy-paste lines absent from the 1898 scan. {{roman|N}} converted to printed Roman numerals; {{нп}}/{{fsp}} mapped to spaces; {{ДефисН}} mapped to hyphen. Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 11 Russian records, fast index, 86.89 MB peak RSS): 0 metadata hits, 4 generic text hits, 0/652 passage hits, 0/99,491 exact image SHA-256 hits (incl. source DjVu SHA-256), 0/28,080 held-out perceptual matches (2 unrelated borderline), 0/66 intradraw matches, 0 manifest duplicates.",
+      "script_sha256": "463dae3c65b909ba31b0f996565bc6ac7689314cf0b1d59030c6d450f058e3ae",
+      "sha256": "a972bf2ba65496b1a4d54a4bc0f1c4ec7be26fcef03d83643421d375b10cd1ac",
       "url_field": "reference_url"
     },
     "N37": {
@@ -5092,16 +5113,6 @@
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
       "url_field": "reference_url"
-    },
-    "N350": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "brill.com",
-      "notes": "12 visually inspected Roman & Byzantine Greek documentary papyrus plates from P. L. Bat. 37 (Brill 2021, ed. Stolk & van Loon; 7,705 chars, 266 lines) across 6 collections (GWU, EES/BL, ÖNB Vienna, Yale Beinecke, Marshall Univ., UB Giessen). Includes tax ledger (P. Marshall Univ. recto, 3 cols), land register (P. Brit. Lib. 3057 recto, 3 cols), list of ousiai (P. Fay. inv. 346 recto), contracts, deposition, and letters. Private evaluation only (publish_image=false, licence_permits_images=false).",
-      "publisher": "Koninklijke Brill NV (P. L. Bat. 37, ISBN 978-90-04-43900-9)",
-      "review_evidence": "All 12 native grayscale plates extracted via pdfimages and visually inspected for legibility and unclipped content. Visible-only diplomatic Greek Unicode GT extracted deterministically by n350_el_plbat37_greek_papyri.py; assertions passed for zero PUA, zero brackets/parens, zero Latin words, and zero apparatus/translation leakage. Tier 2 external-human-unreviewed; publish_image=false.",
-      "script_sha256": "1dafa2d572bc9343341859d00c961f5c479552c2b7ccb02ce3fb66769d443f66",
-      "sha256": "933f0463a10b7a0710a830af050d015f9ade7caf0c454fe79e3dd1a57e1faf6d",
-      "url_field": "item_url"
     }
   }
 }
