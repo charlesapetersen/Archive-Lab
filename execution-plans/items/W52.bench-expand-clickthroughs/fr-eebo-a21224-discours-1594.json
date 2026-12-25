@@ -14,13 +14,13 @@
     "ill_page_range": null,
     "provider": "ProQuest EEBO (Stanford Libraries) + EEBO-TCP (CC0)"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "interactive-goal-2026-12-24",
   "added_date": "2026-12-24",
-  "notes": "Downloaded 2026-12-24 via Stanford ProQuest EEBO + GitHub TextCreationPartnership/A21224: 16 spreads (32 printed 16c French pages, biographical pamphlet) paired with 67 KB CC0 human-keyed TEI XML.",
+  "notes": "Downloaded 2026-12-24 via Stanford ProQuest EEBO + GitHub TextCreationPartnership/A21224: 16 spreads (32 printed 16c French pages, biographical pamphlet) paired with 67 KB CC0 human-keyed TEI XML. Dropped 2026-12-24 (W52.bench-expand-acquire-4): fails Check 4's strong-cloud print cap. French print already has well over two strata (E4a, L20, L24, L43, L66 among them), cloud readers scoring about 95-99 on them. The 16c period is not otherwise held in French print, so the cap is the only ground. Cache kept.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-24",
-    "summary": "Scans/plates and target-script text present: 2 files (2.1 MB), 16 PDF pp. (16 pp. w/ 16 imgs), 0 img files, 37,924 text chars [Latin 100% (36,136)]."
+    "summary": "Dropped: French print is over the two-stratum cap (Check 4). Scans/plates and target-script text present: 2 files (2.1 MB), 16 PDF pp. (16 pp. w/ 16 imgs), 0 img files, 37,924 text chars [Latin 100% (36,136)]."
   }
 }
