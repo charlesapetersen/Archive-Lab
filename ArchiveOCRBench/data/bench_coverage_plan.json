@@ -2605,10 +2605,12 @@
             "format_note": "letters/diaries",
             "script": "Hant",
             "period": "1800–1940",
-            "strata": [],
-            "status_hint": "open",
-            "lead": "Open: Academia Sinica / Harvard Yenching / HF Chinese-HTR verified handwriting sets",
-            "notes": "High scholarly demand for vertical cursive reading.",
+            "strata": [
+              "N349"
+            ],
+            "status_hint": "covered",
+            "lead": "",
+            "notes": "High scholarly demand for vertical cursive reading. Covered by N349 (13 single-leaf Qing dynasty semi-cursive & cursive letters, NPM Taipei CC BY 4.0).",
             "tries": [
               {
                 "date": "2026-12-24",
@@ -2641,12 +2643,7 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Project MUSE EZproxy + HTR-United): swept muse-jhu-edu.stanford.idm.oclc.org and HTR-United catalog for Qing/Republican Chinese letters & semi-cursive manuscripts (no additional paired facsimile+transcription editions)."
               }
-            ],
-            "status": "covered",
-            "covered_by": [
-              "N349"
-            ],
-            "stratum": "N349"
+            ]
           },
           {
             "slot_id": "zh-type-nom-neighbor",
