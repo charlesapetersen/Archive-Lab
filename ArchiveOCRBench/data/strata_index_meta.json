@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 535,
-    "tier1_strata": 349,
-    "clusters_total": 1685,
-    "pages_total": 12491,
+    "strata_total": 537,
+    "tier1_strata": 350,
+    "clusters_total": 1691,
+    "pages_total": 12518,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -182,25 +182,25 @@
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 165,
-      "2_degraded_microfilm": 32,
+      "2_degraded_microfilm": 37,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 9,
-      "excluded_atlas_only": 486,
+      "excluded_atlas_only": 487,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 950,
-      "excluded": 486,
-      "pending": 249
+      "excluded": 487,
+      "pending": 254
     },
     "by_convention_flags_status": {
-      "pending_audit": 1685
+      "pending_audit": 1691
     },
     "by_difficulty_rating": {
-      "pending": 1685
+      "pending": 1691
     }
   },
   "strata": {
@@ -5323,6 +5323,28 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N358:en-mercurius-publicus-1660"
+      ]
+    },
+    "N359": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N359:kn-srstivyapara-1921-tables"
+      ]
+    },
+    "N360": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 15,
+      "cluster_count": 5,
+      "source_cluster_ids": [
+        "N360:ehri-online-editions-begrenzte-fl-09c616",
+        "N360:ehri-online-editions-begrenzte-fl-33357a",
+        "N360:ehri-online-editions-begrenzte-fl-702723",
+        "N360:ehri-online-editions-begrenzte-fl-8a89f2",
+        "N360:ehri-online-editions-begrenzte-fl-d72650"
       ]
     },
     "N37": {
@@ -50693,6 +50715,204 @@
       "lang_script_family": "eng_Latn",
       "fineweb2_pairs": [
         "eng_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N359:kn-srstivyapara-1921-tables": {
+      "source_cluster_id": "N359:kn-srstivyapara-1921-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N359",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Knda",
+      "lang_script_family": "kan_Knda",
+      "fineweb2_pairs": [
+        "kan_Knda"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N360:ehri-online-editions-begrenzte-fl-09c616": {
+      "source_cluster_id": "N360:ehri-online-editions-begrenzte-fl-09c616",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N360",
+      "gt_tier": "Tier 1",
+      "page_count": 7,
+      "script_family": "Latn",
+      "lang_script_family": "slk_Latn",
+      "fineweb2_pairs": [
+        "slk_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N360:ehri-online-editions-begrenzte-fl-33357a": {
+      "source_cluster_id": "N360:ehri-online-editions-begrenzte-fl-33357a",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N360",
+      "gt_tier": "Tier 1",
+      "page_count": 4,
+      "script_family": "Latn",
+      "lang_script_family": "slk_Latn",
+      "fineweb2_pairs": [
+        "slk_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N360:ehri-online-editions-begrenzte-fl-702723": {
+      "source_cluster_id": "N360:ehri-online-editions-begrenzte-fl-702723",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N360",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "slk_Latn",
+      "fineweb2_pairs": [
+        "slk_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N360:ehri-online-editions-begrenzte-fl-8a89f2": {
+      "source_cluster_id": "N360:ehri-online-editions-begrenzte-fl-8a89f2",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N360",
+      "gt_tier": "Tier 1",
+      "page_count": 2,
+      "script_family": "Latn",
+      "lang_script_family": "slk_Latn",
+      "fineweb2_pairs": [
+        "slk_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N360:ehri-online-editions-begrenzte-fl-d72650": {
+      "source_cluster_id": "N360:ehri-online-editions-begrenzte-fl-d72650",
+      "category": "2_degraded_microfilm",
+      "acquisition_medium": "direct_scan",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Degraded/microfilm candidate pending two-rater §3.3 impairment rating."
+      },
+      "stratum": "N360",
+      "gt_tier": "Tier 1",
+      "page_count": 1,
+      "script_family": "Latn",
+      "lang_script_family": "slk_Latn",
+      "fineweb2_pairs": [
+        "slk_Latn"
       ],
       "fineweb2_below_100m": false
     },

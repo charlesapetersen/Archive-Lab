@@ -425,6 +425,7 @@
     "n358_en_mercurius_publicus_1660.py": "f0560cfd104bce5fe6fa3f6ac43103491868c2c2bdd8c04dbbff08950a448c01",
     "n359_kn_srstivyapara_1921_tables.py": "d80c87394ce74cad2457fab5de4aa74a510c44552e069bc35c38beda2bf4360f",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
+    "n360_ehri_slovak_degraded.py": "0e0607bbee2cf90ed3181418d8bcbcf48e5886181ea86c54d979944afa3caa76",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
     "n38_sinhala_acts.py": "2afe3d730f028f9c6b3853ac594b3d87224e4b57da09f878660eed6bcc3c0f02",
     "n39_tagalog_print.py": "1ff94791171b64502895f5677e1689bd4a4062fdc67c1386cdaad081abdcd7a3",
@@ -4664,6 +4665,16 @@
       "review_evidence": "Twelve visually inspected 1921 Kannada printed tabular pages (DjVu pp. 7, 9, 21, 39, 45, 46, 54, 59, 67, 72, 78, 80; 14 tables, 118 rows, 12,610 chars, 177 lines; kn.wikisource.org q=4). Zero leaked wiki/XML/markup artifacts asserted. Two verified diplomatic fixes (p.59 stray '<', p.80 erroneous copy-paste phrase). Running headers/spacing templates stripped; NFC-normalized. CHURRO-DS cbeaba69 clean (107 shards / 99,491 rows, 0 Kannada records, 2 script-regex records, fast index, 54.59 MB peak RSS): 0 metadata hits, 1 generic text hit, 0/287 passage hits, 0/99,491 exact image SHA-256 hits (incl. source DjVu SHA-256), 0/28,080 held-out perceptual matches (1 unrelated borderline), 0/66 intradraw matches, 0 manifest duplicates.",
       "script_sha256": "d80c87394ce74cad2457fab5de4aa74a510c44552e069bc35c38beda2bf4360f",
       "sha256": "1b9324cf429ff9feae3249490af013293459b0443597bc45fc8ad50bcddd6325",
+      "url_field": "reference_url"
+    },
+    "N360": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "note": "Tier 1 (external-human-verified): edited human transcriptions in ALTO v4 XML from EHRI Multilingual Dataset (FloChiff/ehri-dataset, data/slovak, CC BY 4.0). 15 full single-page scans across 5 distinct 1938 Slovak administrative/police archival typescripts (BeGrenzte Flucht; 395 lines, 18,367 chars). Visually verified prominent verso bleed-through/show-through, yellowed thin paper, faded typewriter ribbon impressions, and red/pencil archival underlines. publish_image=false.",
+      "publisher": "EHRI Multilingual Dataset (European Holocaust Research Infrastructure / Floriane Chiffoleau et al.; FloChiff/ehri-dataset, CC BY 4.0)",
+      "review_evidence": "Inspected n360_ehri_slovak_degraded.py (SHA-256 0e0607bbee2cf90ed3181418d8bcbcf48e5886181ea86c54d979944afa3caa76): deterministic ALTO v4 XML parser reading 15 Slovak pages from FloChiff/ehri-dataset (CC BY 4.0) sorted by (VPOS, HPOS), NFC-normalized, zero AI/LLM transcription calls. Visually inspected 5/5 distinct documents (EHRI-BF-19380409_SK_01, 19380420_SK_01, 19380421e_SK_02, 19380423_SK_01, 19380906_SK_01): verified prominent verso bleed-through/show-through, faded impressions, yellowed thin paper, and letterhead on 19380906_SK_01. Spot-checked EHRI-BF-19380409_SK_01 lines against scan; minor source-XML diacritic quirks retained verbatim. Clean CHURRO-DS cbeaba69 audit (0 hits across all checks, 0 held-out matches).",
+      "script_sha256": "0e0607bbee2cf90ed3181418d8bcbcf48e5886181ea86c54d979944afa3caa76",
+      "sha256": "f7610cdac47b80974b934f5703cc1d0f0f6cd419aeadf92e1ad367ae890e602a",
       "url_field": "reference_url"
     },
     "N37": {
