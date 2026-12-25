@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 456,
+    "strata_total": 457,
     "tier1_strata": 334,
-    "clusters_total": 1518,
-    "pages_total": 11518,
+    "clusters_total": 1519,
+    "pages_total": 11530,
     "unmapped_language_script_pairs": [
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
@@ -87,6 +87,7 @@
       "Mizo|Latn",
       "Moriori|Latn",
       "Nahuatl and Spanish|Latn",
+      "Nahuatl-Spanish (Nicaraguan)|Latn",
       "Nahuatl|Latn",
       "Nheengatu|Latn",
       "Niuean|Latn",
@@ -148,19 +149,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 387,
+      "excluded_atlas_only": 388,
       "unmapped_pending_audit": 210
     },
     "by_eligibility_clusters": {
       "eligible": 904,
-      "excluded": 387,
+      "excluded": 388,
       "pending": 227
     },
     "by_convention_flags_status": {
-      "pending_audit": 1518
+      "pending_audit": 1519
     },
     "by_difficulty_rating": {
-      "pending": 1518
+      "pending": 1519
     }
   },
   "strata": {
@@ -1379,6 +1380,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L183:gutenberg-53936-mangue-brinton-1886"
+      ]
+    },
+    "L184": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L184:gutenberg-40559-gueguence-brinton-1883"
       ]
     },
     "L19": {
@@ -14612,6 +14622,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Mangue (Chorotega)|Latn"
+      ]
+    },
+    "L184:gutenberg-40559-gueguence-brinton-1883": {
+      "source_cluster_id": "L184:gutenberg-40559-gueguence-brinton-1883",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L184",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "nahuatl-spanish-n-8963ff_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Nahuatl-Spanish (Nicaraguan)|Latn"
       ]
     },
     "L19:livingstone-bambarre-diary": {
