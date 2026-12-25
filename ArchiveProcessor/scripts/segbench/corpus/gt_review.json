@@ -106,6 +106,7 @@
     "l156_sco_montgomerie_1597.py": "673a9cc05642da47f6b21c9f0da788c43730c30602e5701bdd185ba18cf090cc",
     "l157_yucatec_xiu_bolles.py": "e9f17e50fc20b73fc9027fb75442a009abbd73632752c98ae3a713d93990f63b",
     "l15_danish_parish.py": "977de567034821b6a36ded658b9245f7e9361816f99876639d7c3586338b45dd",
+    "l160_en_doddington_1756.py": "d698b6e388bde7372a9500ed2d7f954b98cd30f3155609c3ca0dde5ff986deef",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
@@ -1174,6 +1175,15 @@
       "publisher": "CIESAS Amoxcalli",
       "review_evidence": "40 folio sides (24 BnF Mexicain 265, 16 BnF Mexicain 243) paired with named scholarly paleography transcriptions from the CIESAS Amoxcalli digital edition.",
       "sha256": "f583b747d36ac4cba263205d047c1a99fab11828c3633bf5463e9bdc66a95440",
+      "url_field": "reference_url"
+    },
+    "L160": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Text Creation Partnership (ECCO-TCP Phase 1, CC0) / Gale ECCO microfilm via Stanford Libraries (images).",
+      "publisher_work": "https://github.com/textcreationpartnership/K032959.000",
+      "review_evidence": "Tier 1: ECCO-TCP Phase 1 (K032959.000, CC0 1.0) is a keyed diplomatic transcription with Oxford/Michigan editorial proofreading of samples (APEX keying). 13 body pages selected deterministically (frame >= 3, at most 1 <gap reason=\"illegible\"/>): 6 zero-gap pages (printed pp. 4, 17, 21, 24, 27, 29) and 7 single-letter-gap pages (printed pp. 7, 16, 18, 19, 20, 23, 31) where the single <gap> element is omitted deterministically without completion (<0.07% of chars per affected page). Extracted deterministically by l160_en_doddington_1756.py from the pinned XML; native 1-bit CCITT bitonal frames extracted losslessly via pdfimages -png from CW0124634151.pdf (Gale citation sheet on PDF page 32 excluded). Sample images were viewed only to check legibility, degradation (bleed-through, speckling, broken type), and 1:1 alignment. No text authored, checked, or corrected by an LLM or against the scans.",
+      "sha256": "91e55b1a30e6d5cdeac03410fcbf82e8f35469a8602ee041b96cda4ca16e80dd",
       "url_field": "reference_url"
     },
     "L17": {
