@@ -2013,7 +2013,13 @@
             "status_hint": "open",
             "lead": "CSIC (Documentos arábigo-granadinos / Al-Maktaba) / BNE / Archivo Histórico Nacional / Zenodo / HTR-United",
             "notes": "Distinct medieval Western Islamic Iberian/Andalusī tradition (separate from 18c–19c Maghrebi scholarly treatises N40/N53, Mashriqi naskh N153, and Mamluk chancery N234). Substituted 1-for-1 for retired ar-hw-sudani-west-africa (try 3/3).",
-            "tries": []
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Try 1/3 (2026-12-25): screened source_harvest.py (12 general/scriptural/previously-seen hits incl. IO Islamic 635 Zenodo 5732285, AraMS-28k, VML-MOC, MiDRASH), Zenodo, Hugging Face, GitHub/HTR-United, HAL, CSIC, and archive.org. Verified RASAM-1/2 (17c-19c BULAC Maghribi; N40=MS.ARA.609), TariMa (18c-19c North African; N53), ai-forever/MAS (Naskh/Ta'liq/Nastaliq only), HAAM (Muharaf/MOJ-DB masks), WrIHAM (writer ID, no text GT), and IRHAS/Aljamiado (Romance in Arab script, covered by L155). Identified 4 strong facsimile+edition leads for Try 2/fetch-job/Stanford check: (1) Gonzalez Palencia (1926-1930) Los mozarabes de Toledo (4 vols, 12c-13c Iberian Arabic legal deeds with plates & transcriptions; PDFs reported on archivo.toledo.es / realacademiatoledo.es); (2) Ribera & Asin Palacios (1912) Manuscritos arabes y aljamiados (archive.org/details/manuscritosarabe00ribeuoft, 10-18 plates; check Arabic vs Aljamiado ratio); (3) Alarcon y Santon (1940) Archivo de la Corona de Aragon Arabic diplomatic docs (13c-15c incl. Nasrid Granada); (4) Seco de Lucena (1961) Documentos arabigo-granadinos (in copyright, Stanford/ILL candidate).",
+                "reopen": "Fetch & inspect Gonzalez Palencia Los mozarabes de Toledo PDFs (archivo.toledo.es / realacademiatoledo.es) and archive.org/details/manuscritosarabe00ribeuoft plate counts, or locate an open >=10p Andalusi/Nasrid Arabic HTR dataset or facsimile+transcription edition."
+              }
+            ]
           },
           {
             "slot_id": "ar-hw-persianate-indian-nastaliq",
