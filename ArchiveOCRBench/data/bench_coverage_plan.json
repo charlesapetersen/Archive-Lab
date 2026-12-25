@@ -2317,11 +2317,14 @@
             "format_note": "letters, chronicles, diwan, or community records",
             "script": "Hebr",
             "period": "1600–1900",
-            "strata": [],
+            "strata": [
+              "N343"
+            ],
             "lead": "Ktiv (NLI) / BL Oriental / Bodleian / Ben-Zvi Institute / Zenodo / Internet Archive",
             "notes": "Autonomous substitute for he-hw-medieval-semicursive (2026-12-25). Distinct from existing strata: Distinct from Ashkenazi/Sephardi medieval semi-cursive, Italian Renaissance Hebrew, early-modern Amsterdam/Frankfurt Ashkenazi pinkasim (N55), medieval Cairo Genizah documentary/literary (N51/N59/N64/N257), Qumran (N213), ostraca, and incantation bowls.",
             "substituted_from": "he-hw-medieval-semicursive",
-            "distinct_from": "Distinct from Ashkenazi/Sephardi medieval semi-cursive, Italian Renaissance Hebrew, early-modern Amsterdam/Frankfurt Ashkenazi pinkasim (N55), medieval Cairo Genizah documentary/literary (N51/N59/N64/N257), Qumran (N213), ostraca, and incantation bowls."
+            "distinct_from": "Distinct from Ashkenazi/Sephardi medieval semi-cursive, Italian Renaissance Hebrew, early-modern Amsterdam/Frankfurt Ashkenazi pinkasim (N55), medieval Cairo Genizah documentary/literary (N51/N59/N64/N257), Qumran (N213), ostraca, and incantation bowls.",
+            "status_hint": "covered"
           },
           {
             "slot_id": "he-hw-judean-desert-papyri",
@@ -14800,6 +14803,17 @@
       "language_id": "ru",
       "language_name": "Russian",
       "slot_id": "ru-hw-18c-literary-faircopy"
+    },
+    "N343": {
+      "tier": "1.a",
+      "language_id": "he",
+      "language_name": "Hebrew (+ Aramaic / Judaeo-Arabic)",
+      "script": "Hebr",
+      "slot_id": "he-hw-yemenite-oriental-17c-19c",
+      "subgroup": "core",
+      "modality": "handwriting",
+      "region": "Middle East",
+      "country": "Egypt"
     }
   },
   "updated_date": "2026-12-25",
