@@ -540,7 +540,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n361_ch_valais_census_1870.py": "ca9b8926cea430e77fe77a1797968e448ec44db555692bf97bd8d341b8720604"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -5200,6 +5201,16 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N361": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "github.com",
+      "note": "Tier 2 (external-human-unreviewed): 12 real pre-printed 1870 Swiss federal census Form A sheets filled in by hand (17,173 chars, 173 lines) from Archives de l'État du Valais / Valais Time Machine (PonteIneptique/valais-recensement, CC0 1.0 Universal, publish_image=false). 8/12 pages present in CHURRO-DS train split (0 in dev/test); exclude CHURRO-3B and CHURRO-DS-trained models from scoring.",
+      "publisher": "Archives de l'État du Valais / Valais Time Machine (PonteIneptique/valais-recensement)",
+      "review_evidence": "Inspected n361_ch_valais_census_1870.py (SHA-256 ca9b8926cea430e77fe77a1797968e448ec44db555692bf97bd8d341b8720604): deterministic JPEG/NFC-text stager combining verbatim pre-printed Form A template text with human-transcribed ALTO XML handwritten entries (deskewed row clustering, visually verified on Conthey_273, Bourg-St-Pierre_055, Orsieres_186, Volleges_070, Herens_St-Martin_067, Sion_Saviese_164). Fixed 3 ALTO placeholders/typos (1<> -> 12, <> -> 2, Genoud Pierre Français -> Genoud Pierre François). Historical spellings and ditto marks preserved verbatim.",
+      "script_sha256": "ca9b8926cea430e77fe77a1797968e448ec44db555692bf97bd8d341b8720604",
+      "sha256": "ce6c5b9852a7efc97c2215d6ee3606888f8a598c522e6c8f39577309b585f47f",
       "url_field": "reference_url"
     }
   }
