@@ -5844,8 +5844,10 @@
             "format_note": "newspaper",
             "script": "Latn",
             "period": "1915–1965",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N288"
+            ],
+            "status_hint": "covered",
             "lead": "Gallica Indochina / National Library of Vietnam / British Library EAP",
             "notes": "Dense multi-column Vietnamese press with heavy stacked diacritics.",
             "tries": [
@@ -5896,7 +5898,8 @@
                 "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
                 "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
               }
-            ]
+            ],
+            "note": "Filled on try 2/3 by N288 (20 strictly clean pages: 10 Phong Hóa 1932–1936 Hanoi 3-column + 10 Phụ Nữ Tân Văn 1929–1934 Saigon 2-column, 99,291 chars, GiangLuu/historical-vietnamese-newspaper-ocr released 2026-12-24, manually corrected)."
           },
           {
             "slot_id": "vi-hw-nom-kaishu",
@@ -13921,6 +13924,12 @@
       "region": "Africa",
       "country": "Somalia",
       "modality": "print"
+    },
+    "N288": {
+      "tier": "1.b",
+      "language_id": "vi",
+      "language_name": "Vietnamese (Quốc ngữ & Chữ Nôm)",
+      "slot_id": "vi-type-quocngu-news"
     }
   },
   "updated_date": "2026-12-24",

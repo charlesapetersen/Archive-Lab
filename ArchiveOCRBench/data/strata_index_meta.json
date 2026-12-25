@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 436,
-    "tier1_strata": 327,
-    "clusters_total": 1494,
-    "pages_total": 11240,
+    "strata_total": 437,
+    "tier1_strata": 328,
+    "clusters_total": 1496,
+    "pages_total": 11260,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -127,7 +127,7 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 164,
+      "1_historical_print_complex_layout": 166,
       "2_degraded_microfilm": 14,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 187,
@@ -137,15 +137,15 @@
       "unmapped_pending_audit": 205
     },
     "by_eligibility_clusters": {
-      "eligible": 901,
+      "eligible": 903,
       "excluded": 371,
       "pending": 222
     },
     "by_convention_flags_status": {
-      "pending_audit": 1494
+      "pending_audit": 1496
     },
     "by_difficulty_rating": {
-      "pending": 1494
+      "pending": 1496
     }
   },
   "strata": {
@@ -4213,6 +4213,16 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N287:acku-pashto-dataset"
+      ]
+    },
+    "N288": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 20,
+      "cluster_count": 2,
+      "source_cluster_ids": [
+        "N288:phu-nu-tan-van-htm",
+        "N288:tuan-20bao-20phong-20hoa-htm"
       ]
     },
     "N289": {
@@ -40731,6 +40741,68 @@
       "unmapped_language_scripts": [
         "Pashto|Arab"
       ]
+    },
+    "N288:phu-nu-tan-van-htm": {
+      "source_cluster_id": "N288:phu-nu-tan-van-htm",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1929 CE)."
+      },
+      "stratum": "N288",
+      "gt_tier": "Tier 1",
+      "page_count": 10,
+      "script_family": "Latn",
+      "lang_script_family": "vie_Latn",
+      "fineweb2_pairs": [
+        "vie_Latn"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N288:tuan-20bao-20phong-20hoa-htm": {
+      "source_cluster_id": "N288:tuan-20bao-20phong-20hoa-htm",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (1932 CE)."
+      },
+      "stratum": "N288",
+      "gt_tier": "Tier 1",
+      "page_count": 10,
+      "script_family": "Latn",
+      "lang_script_family": "vie_Latn",
+      "fineweb2_pairs": [
+        "vie_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N289:wikisource-so-akhriski-fududa": {
       "source_cluster_id": "N289:wikisource-so-akhriski-fududa",

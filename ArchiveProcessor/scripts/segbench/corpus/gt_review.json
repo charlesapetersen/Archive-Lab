@@ -441,7 +441,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n288_vi_quocngu_news.py": "869297d9bb6e171622f30498587396c62455740e0d3f071610e16de9c59166ae"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -4184,6 +4185,15 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N288": {
+      "gt_origin": "external-human-verified",
+      "host": "huggingface.co",
+      "publisher": "GiangLuu/historical-vietnamese-newspaper-ocr (CC BY-NC 4.0 project contributions; scans courtesy of Huỳnh Chiếu Đẳng, Quán Ven Đường – Kho Sách Xưa)",
+      "publisher_work": "https://huggingface.co/datasets/GiangLuu/historical-vietnamese-newspaper-ocr",
+      "review_evidence": "Tier 1: 20 balanced strictly clean pages (10 Phong Hóa 1932–1936 Hanoi 3-column weekly + 10 Phụ Nữ Tân Văn 1929–1934 Saigon 2-column weekly; 99,291 chars; 20 distinct issues; 12 from release test split + 8 crisp dev pages) from GiangLuu/historical-vietnamese-newspaper-ocr (released 2026-12-24; dev.parquet SHA-256 23a0dbb0ff6a2a05f8a7e23a5f18143dcfdeb453dbb59650a3047a10a0f5224c; test.parquet SHA-256 cff62aedefecd152e710706d2caf0870a75bec36c3dad9e6764165be9ecd513f). Manually reviewed by a Vietnamese-speaking annotator preserving historical spelling, diacritics, hyphens, punctuation, headings, captions, and ads in reading order; zero `[...]` or `[reconstructed]` brackets. Built deterministically by n288_vi_quocngu_news.py (byte-for-byte reproducible, source-pairs.jsonl SHA-256 f80f13d44983019db1c529f2b1479ef4dc1b1e16351909f0586692130cc02951). Visually verified PH_185_p002, PH_001_p010, PNTV_059_p013_L, and PNTV_061_p017 against the scans (noted decorative unaccented woodblock headline 'CONG VIEC TRONG BEP' on PNTV_061_p017 and drop-cap 'O' for 'Ở' on PH_185_p002). Pinned CHURRO-DS cbeaba69 audit clean (n288-vi-quocngu-news-churro-audit.json, 107 shards / 99,491 rows, peak RSS 90.8 MB: 0 metadata/text/passage/SHA/intradraw/held-out/manifest hits).",
+      "sha256": "9c27d0836e35cb7e0dd8545758cfd11b54cf8f5c8e82ee99abe41b8d3b0621aa",
       "url_field": "reference_url"
     }
   }
