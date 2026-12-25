@@ -338,6 +338,7 @@
     "n296_chinook_gibbs_1863.py": "4b260dcd9c56cb270039a8c83c4cc9cd1dc81fe48b867c43e739161a41d83a02",
     "n297_awa_jayasi_padmavat_1924.py": "339a104f76dfcb0237aba85f802598a13546aacca768f8446773a0c66eb921b0",
     "n298_malay_jawi_or3346.py": "9671c2eb553a58b511767ce3ee93f6ae4e151082da0475d2b050bf1e95bb662f",
+    "n299_clallam_gibbs_1863.py": "c29eff4936ebaaa962fbc6b7f85932ad48f82860946a4522a9fb7d8a7e82da2b",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
@@ -3785,6 +3786,15 @@
       "review_evidence": "10 handwritten 19th-century Malay Jawi syair manuscript pages (Abdullah bin Abdul Kadir Munsyi, Syair Singapura Terbakar / Syair Kampung Gelam Terbakar, Leiden Cod. Or. 3346, H. N. van der Tuuk bequest, 1847; http://hdl.handle.net/1887.1/item:2058230, CC BY 4.0). PDF p. 3 (Q4 validated by Hadithfajri) and PDF pp. 5-13 (Q3 proofread by PeaceSeekers / Hakimi97 / Hadithfajri); PDF p. 4 skipped as blank verso of folio 1r. 14,927 chars, 281 lines of ruled two-column Jawi syair couplets plus section headings and prose colophon. Visually inspected PDF pp. 3, 4, 5, 6, 9, 13: crisp handwritten Jawi with folded crease, minor show-through, and authentic Jawi characters (ڤ/ڠ/ݢ/ڽ/چ). Kept conservatively at Tier 2 (external-human-unreviewed). n298_malay_jawi_or3346.py is deterministic (stage1 == stage2; gt_integrity.check_builder PASS; gt_integrity.draw_digest c592c1e163a25d73ddabf487105d60889d1a8a1365d5accd52f581d65aba5f60). CHURRO-DS 107-shard audit (cbeaba69) clean (153.92 MB peak RSS): 0 metadata hits, 0 passage hits (583 anchors), 0/99,491 image SHA-256 hits (incl. source PDF SHA-256), 0/23,400 heldout perceptual matches (5 low-corr borderline, max 0.497), 0 intradraw matches, 0 manifest duplicates, 1 unrelated bare-numeric text_identifier_hit (impact/00530393).",
       "sha256": "0d6b492f580fc412c076ffab9056143824394f97099faee3e6348556a577a96d",
       "source_url": "https://commons.wikimedia.org/wiki/File:Collective_volume_with_texts_in_Malay,_Or._3346.pdf",
+      "url_field": "reference_url"
+    },
+    "N299": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "notes": "12 consecutive two-column Clallam–English vocabulary and local nomenclature pages (pp. 9–20; 16,990 chars, 681 phonetic markers). First Salishan-family stratum. Kept conservatively at Tier 2 (PGDP).",
+      "publisher": "Project Gutenberg #22228 (PGDP; all 12 pages visually inspected against 1863 Cramoisy Press scans)",
+      "sha256": "7eb13443099b55822970bb542bac4d55db45efa2e4c6099e10f68541911e9cd4",
+      "tier": 2,
       "url_field": "reference_url"
     },
     "N30": {
