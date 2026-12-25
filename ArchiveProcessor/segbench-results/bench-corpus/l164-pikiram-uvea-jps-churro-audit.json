@@ -1,0 +1,161 @@
+{
+  "stratum": "L164",
+  "draw_sha256": "fa9c3f3632137dd26cec964483a3a4749636eaa13a1eaaaab207e4cb885215e7",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1174,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 344,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00673304"
+    ],
+    [
+      "test-00000-of-00003",
+      "arletta",
+      "arletta/0850_2. MA#17871-0005_proc_rewrite"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00673321"
+    ],
+    [
+      "test-00001-of-00003",
+      "europeana",
+      "europeana/00673327"
+    ],
+    [
+      "test-00001-of-00003",
+      "gado",
+      "gado/Realisten_0032"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehler_woerterbuch03_1798_page_588"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_tiefe_1853_page_3"
+    ],
+    [
+      "train-00016-of-00101",
+      "dta",
+      "dta/kuernberger_amerikamuede_1855_page_184"
+    ],
+    [
+      "train-00016-of-00101",
+      "dta",
+      "dta/lassalle_steuer_1863_page_53"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_auswanderer16_1848_page_3"
+    ],
+    [
+      "train-00019-of-00101",
+      "dta",
+      "dta/nn_auswanderer24_1848_page_3"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_719"
+    ],
+    [
+      "train-00023-of-00101",
+      "germany",
+      "germany/Koelnische_Zeitung_1866-06_1866-09_0299"
+    ],
+    [
+      "train-00024-of-00101",
+      "ocr-data",
+      "ocr-data/YAZXAAAAcAAJ_646"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_575"
+    ],
+    [
+      "train-00037-of-00101",
+      "fondue-cat",
+      "fondue-cat/Katabase_1887_bovet_bpt6k6325943w_1887_bovet_bpt6k6325943w_gt_0090"
+    ],
+    [
+      "train-00038-of-00101",
+      "impact",
+      "impact/00529542"
+    ],
+    [
+      "train-00038-of-00101",
+      "impact",
+      "impact/00531032"
+    ],
+    [
+      "train-00038-of-00101",
+      "impact",
+      "impact/00531036"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_184"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 120,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 2,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 37440,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "dev-00000-of-00003.parquet",
+      285,
+      "v31-p97",
+      "borderline",
+      6,
+      97,
+      0.1026
+    ]
+  ],
+  "peak_rss_mb": 62.41,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "kapingamarangi_west_uvean_language_records": 0
+}
