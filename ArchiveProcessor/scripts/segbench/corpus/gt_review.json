@@ -3357,6 +3357,15 @@
       "source_kind": "Double-reviewed human expert ground truth on genuine photographed/scanned Maithili (Devanagari) printed book prose fiction and dialogue text-block crops from sarvamai/indic-ocr-bench official test split.",
       "url_field": "item_url"
     },
+    "N277": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "bichitra.jdvu.ac.in",
+      "publisher": "School of Cultural Texts and Records, Jadavpur University (Bichitra: Online Tagore Variorum; manuscript held at Rabindra-Bhavana, Santiniketan)",
+      "publisher_work": "https://bichitra.jdvu.ac.in/manuscript/manuscript_viewer.php?manid=563&mname=BMSF_005",
+      "review_evidence": "Tier 2 reference: Bichitra: Online Tagore Variorum (SCTR, Jadavpur University, funded by Ministry of Culture, Govt. of India) provides human Bengali Unicode transcriptions alongside manuscript images; page-level independent double-review sign-off is undocumented. All 13 selected pages (folios 9, 10, 11, 18, 21, 28, 34, 42, 55, 57, 58, 66, 78; image index = folio + 4) were individually viewed to verify authentic Bengali handwriting, unwatermarked scans, and exact folio-to-transcript alignment. Printed clipping f092 and printed proof f088 were excluded. Cleaning deterministically dropped the editorial *আকাশপ্রদীপ header line, stripped the insertion brace on f011 and paragraph mark ∟ on f066, and removed crossed-out <মোর> (f018) and <করি> (f078). No reference text was authored or rewritten by an LLM.",
+      "sha256": "2236511c05983547f814833c3b0ed3d0cb0773151f2ac86aa289a19d652d75a6",
+      "url_field": "reference_url"
+    },
     "N29": {
       "gt_origin": "external-human-verified",
       "host": "ml.wikisource.org",

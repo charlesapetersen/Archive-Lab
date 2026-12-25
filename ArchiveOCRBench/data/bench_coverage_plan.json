@@ -3027,10 +3027,12 @@
             "format_note": "manuscript / letters",
             "script": "Beng",
             "period": "1850–1950",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N277"
+            ],
+            "status_hint": "covered",
             "lead": "Open: Bangla HTR open datasets / British Library EAP / Bichitra Tagore Archive (check human GT)",
-            "notes": "Top Bengali gap since print is saturated.",
+            "notes": "Filled 2026-12-24 by N277 (13 visually verified pure-Bengali handwritten leaves, Rabindranath Tagore BMSF_005, Bichitra / Rabindra-Bhavana, Santiniketan, 1938–1939; Tier 2 reference).",
             "tries": [
               {
                 "date": "2026-12-24",
@@ -10870,6 +10872,13 @@
       "region": "South Asia",
       "country": "India",
       "modality": "print"
+    },
+    "N277": {
+      "tier": "1.a",
+      "language_id": "bn",
+      "language_name": "Bengali",
+      "slot_id": "bn-hw-manuscript",
+      "note": "1938–1939 Rabindranath Tagore handwritten Bengali literary manuscript (BMSF_005, Bichitra / Rabindra-Bhavana, Santiniketan); 13 visually verified pure-Bengali leaves, Tier 2 reference."
     }
   },
   "updated_date": "2026-12-24",
