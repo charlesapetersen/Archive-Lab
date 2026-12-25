@@ -1029,6 +1029,19 @@
                 "reason": "Zenodo, Hugging Face dataset and GitHub repository searches for uncial / onciale / palaeography terms; la.wikisource search; checked for a digital text of Omont's 1886 edition of Corbie Gregory of Tours (BnF lat. 17655, script not verified): none found.",
                 "reopen": "A human transcription following one uncial or half-uncial non-scriptural witness, with scans, for 10 or more sides; or a human-corrected digital text of Omont 1886 after confirming BnF lat. 17655 is uncial."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "la-lowe-cla-uncial",
+                "reason": "Stanford SearchWorks holds Lowe Codices Latini Antiquiores (2212003, 12 vols.) and Prou Manuel de paléographie (821206/1977686, 23 phototypes + transcriptions); logged la-lowe-cla-uncial. De Gruyter Brill proxy returned secondary studies only.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -1071,6 +1084,19 @@
                 "date": "2026-12-24",
                 "reason": "Try 3 (2026-12-24): Screened Zenodo (14006129/23529724 Beneventana Vat. lat. 5845 weights only; 12802085 ViGOTHIC WP2 report only), HTR-United/GitHub (Becerro Galicano is Caroline, not Visigothic), CATMuS/medieval (line-cropped; Uncial/Visigothic 0 rows), monasterium.net (no indexed Benevento/Cava/Montecassino/Leon CEI transcriptions), BL Add MS 47676 (Collectio Gaudenziana: BEIC/Capitularia metadata, Volterra edits only 14 chapters), Lex Visigothorum/Liber Iudiciorum, Escorial R.II.18/Emilianense/Albeldense/Roda, and Chronica Casinensis/Codice Diplomatico series. No open >=10-side image+diplomatic transcription pair found.",
                 "reopen": "Click-through lead latin-beneventan-ursus-casanatense-1086 yields images, Christof Rolker/Transkribus publishes the 55-page Vat. lat. 5845 CATMuS GT XML, or an open >=10-side Beneventan/Visigothic PAGE/ALTO/TEI pack appears."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "la-lowe-scriptura-beneventana",
+                "reason": "Stanford SearchWorks holds Lowe Scriptura Beneventana (2298200, 2 vols., 100 Beneventan facsimile plates); logged la-lowe-scriptura-beneventana. Also holds Beatus facsimiles (3381908) and Códice Albeldense (14447534).",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -1241,6 +1267,19 @@
                 "reason": "Try 2 (2026-12-24): Pogretra (Zenodo 4774200) is 19c classical commentaries; GRPOLY-DB/Polyton-DB cover 1838-1977 plus synthetic lines; CLLG-ACDC (HAL 2026) is distantly supervised line crops and CLLG/CLLG-synth-* is synthetic (old-ancient-greek-print-dataset Zenodo 22098097/24186361 remains restricted); open-greek/byzantine-early-modern-corpus and CLARIN:EL Early Modern Greek (1520-1646) are text-only; AthDGC (Anemi) is a PROIEL treebank workflow without a released Venetian print page-GT benchmark; no open-licensed >=10-page diplomatic page-aligned 1500-1790 Venetian/Aldine imprint found. Side note for el-hw-postbyz-16c-18c: HeptaTAX (github.com/StergiosCha/HeptaTAX) covers 16c Heptanesian notarial acts (handwritten).",
                 "reopen": "A non-scriptural 1500-1790 Venetian/Aldine-style Greek imprint has >=10 distinct scanned pages and independently published, edition-specific, page-aligned Greek transcription (e.g., if CLLG old-ancient-greek-print-dataset opens, or Anagnosis II / AthDGC / a Venetian print HTR project releases page-level GT XML)."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "el-barker-aldus-greek-type",
+                "reason": "Stanford SearchWorks holds Barker Aldus Manutius Greek Script & Type (2334024/203500) and Staikos (11816477); logged el-barker-aldus-greek-type. Brill proxy returned secondary chapters only.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -1264,6 +1303,18 @@
                 "date": "2026-12-24",
                 "reason": "Try 2 searched DCLP/papyri/idp.data (59678.xml for Vat. gr. 1288 has empty edition div), DigiVatLib (Vat. gr. 1288, Vat. gr. 1666), source_harvest hits (DANS 10.17026/dans-xk3-dabp scriptural; Harthotes 10.18150/osu6fa documentary papyri), Zenodo API (12755706 synthetic; 8102662/22850225/17909605 10c-15c minuscule), and Hugging Face Datasets API (0 majuscule codex sets).",
                 "reopen": "An open-licensed, non-scriptural 350-850 CE Greek majuscule/uncial parchment codex with >=10 distinct scanned folio sides paired with an extractable, witness-specific, page-aligned human Greek transcription (and low online text exposure)."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned biblical NT facsimiles (Jerusalem 90104, Sinai 1413841 — scriptural, excluded) and Kenyon Greek Papyri (1290871); Brill proxy returned Codex Climaci Rescriptus Psalms (scriptural). Need non-scriptural majuscule codex album in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -1303,6 +1354,18 @@
                 "reason": "No open-licensed >=10-page 16c-18c post-Byzantine Greek cursive dataset with page-aligned human transcription found: mkons/DMC-Lexi Xiropotamou 93 (16c) lacks images, Vat. gr. 2228/Phil. gr. 130 (14c) and GreekHTR (9c-12c) are earlier, Stavronikita 79 still lacks a published abbreviation key, CLARIN:EL 1520-1646 is text-only, and dimodis Moresinos (Xiropotamou 202) shows excerpts/prologue samples only.",
                 "reopen": "An open-licensed >=10-page 16c-18c post-Byzantine Greek cursive set has extractable page-aligned scholarly Unicode text (e.g., Stavronikita 79 code table released, or Xiropotamou 93 images paired with mkons/DMC-Lexi)."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Allen Abbreviations (2195369) and papyri/NT volumes; Brill proxy returned Byzantinische Zeitschrift notices only. Check Brepols / Ebook Central / JSTOR in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -1326,6 +1389,18 @@
                 "date": "2026-12-24",
                 "reason": "Try 2 checked 1821.digitalarchive.gr (24 institutions sampled: scans with summaries, no diplomatic transcriptions), paligenesia.parliament.gr (HTTP 503), Zenodo API (no 1820-1975 Modern Greek cursive/correspondence dataset), HF Datasets API (only medieval/EPARCHOS/printed OCR), el.wikisource (all 439 Index pages: printed editions only), Cavafy Archive (403 on terms, no blanket CC/bulk download), Wikimedia Commons, Internet Archive, Venizelos Foundation (links to raw HTTP IP), and Transkribus 19th century Greek 8.0 (prints only). No eligible >=10-page transcribed handwritten set verified. See 20261224-W52.bench-expand-acquire-4-el-hw-modern-19c-20c-try2.md.",
                 "reopen": "An open-licensed 1820-1975 Modern Greek handwritten correspondence or archival cursive source with >=10 complete manuscript scan pages paired with downloadable, page-aligned scholarly Greek text (e.g. publisher-supported Kolokotronis Archive access, a Greek crosswalk for Kapodistrias, or a newly released HTR/PAGE-XML dataset)."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned secondary catalogues (San Zanipolo 9645421, Martin Crusius 4811857); Brill proxy returned no 19c-20c Modern Greek letter facsimiles. Check JSTOR / MUSE / HathiTrust in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -1458,6 +1533,19 @@
                 "reason": "Searched the Finnish National Archives' Hugging Face ArchXAI release, Zenodo, Russian Wikisource scan indexes, and Russian and English web search for pre-reform manuscript page datasets. ArchXAI's Cyrillic training repository held only a 70-byte README; the Habr Manuscript OCR project has not released its governor-report pages; the manuscript indexes seen on Wikisource were single famous autographs.",
                 "reopen": "Ten complete 1820-1920 manuscript pages with human page transcripts, for example once Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data holds files with a documented human transcription method."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "ru-yokoyama-peasant-letters-2014",
+                "reason": "Stanford SearchWorks holds Yokoyama Pis'ma russkikh krest'ian (11063691, 2014, 2 vols. facsimiles + diplomatic transcriptions); logged ru-yokoyama-peasant-letters-2014.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -1531,6 +1619,19 @@
                 "reason": "Try 2: Zenodo HTR/ground-truth searches, the Rabus Old Cyrillic model record (training text from VMC, Suprasliensis and Cyril of Jerusalem; no page-and-transcript deposit found), Russian diplomatic/facsimile edition searches, Russian Wikisource Page/Index search, and the SKAT hagiography corpus (project pages returned HTTP 410) gave no page-aligned source.",
                 "reopen": "A deposit of page images with historical-Cyrillic transcription for a 1350-1600 East Slavic poluustav witness (e.g. VMC ground truth behind the Rabus models), or SKAT coming back with folio-keyed transcriptions of manuscripts whose page scans are online."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "ru-tikhomirov-paleografiia",
+                "reason": "Stanford SearchWorks holds Tikhomirov & Murav'ev Russkaia paleografiia (693231, 287 pp. facsimiles + transcriptions; 1449482) and Chaev (1502248); logged ru-tikhomirov-paleografiia.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -1565,7 +1666,20 @@
               "date": "2026-12-24",
               "url": "https://www.research.unipd.it/handle/11577/3423622",
               "evidence": "Scarce-material fallback (exhausted 3/3): Rosa Santa (2012), Lettere diplomatiche inedite della Russia alla Serenissima — 3 manuscript photographs paired with scholarly transcriptions (Tier 1, Group C)."
-            }
+            },
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "ru-tikhomirov-paleografiia",
+                "reason": "Stanford SearchWorks holds Tikhomirov & Murav'ev Russkaia paleografiia (693231, multi-stratum album with 15c-17c Muscovite Skoropis plates + transcriptions); linked to ru-tikhomirov-paleografiia alongside open-web known_source Rosa Santa 2012.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
+            ]
           },
           {
             "slot_id": "ru-hw-20c-soviet-cursive",
@@ -1588,6 +1702,19 @@
                 "date": "2026-12-24",
                 "reason": "Second screen checked Gelfand Archive (scans only; Russian text in print books), Presidential Library prlib.ru Khvalovskaya diary (scans only), Judaica Center Kyiv (catalogue of 2,200 WWII letters), Blavatnik Archive (metadata/translations), Transkribus public Russian 20c models (weights only; MultiHTR models include Prozhito/Memorial), ArchXAI HF model (dataset repo still an empty stub), Prozhito GitHub/HF derivatives (text-only NER), modern datasets (school_notebooks_RU, HWR200, HKR, Limerencii, Kaggle SHIFT Lab — contemporary/prompted, not Soviet-era archival), and the 2025/2026 Imperial-era HTR paper (pre-1918). No >=10-page post-1918 Soviet cursive notebook/letter set with open page-keyed human transcriptions found.",
                 "reopen": "An open, post-1918 Soviet-era Russian cursive diary, notebook, or letter deposit with >=10 complete scanned pages and independently published, human-reviewed, original-script Russian text keyed to scan/folio IDs (with work-level overlap cleared against MultiHTR/Prozhito/Memorial/ArchXAI models)."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "ru-dokumenty-velikogo-oktiabria-1967",
+                "reason": "Stanford SearchWorks holds Dokumenty velikogo Oktiabria (2451328, 1967, 24 facsimile leaves + text); logged ru-dokumenty-velikogo-oktiabria-1967.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -1782,6 +1909,18 @@
                 "reason": "Arabic Wikisource search for lithograph index or page sets (namespaces 104/106), and web searches for Arabic lithograph ground-truth datasets and Fez lithograph transcriptions: none found. Penn Libraries' digitized Fez lithographs are scans with no published transcription.",
                 "reopen": "Ten non-canonical Arabic lithograph pages with a published human-reviewed transcription of that printing, clear of electronic-text exposure."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned only Anderson/Barta 1870 Mandingo letter facsimile (14898981, 14p online — check for West African Arabic!) and unrelated items; Brill proxy returned no 19c Arabic lithograph editions. Check HathiTrust / CrossAsia in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -1828,6 +1967,18 @@
                 "tier": "Tier 1",
                 "source": "OpenITI MAKHZAN v2026.1.2 Doc ID 3216 (BSB Cod.arab. 1071, date 900, Kufic — 1 page)",
                 "url": "https://zenodo.org/records/19861912"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks/Brill proxy returned Qur'an/epigraphy studies (Ghaznavid Qur'ans — scriptural) and secondary chapters; check Grohmann / Déroche Arabic paleography albums on SearchWorks + Ebook Central in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -1897,6 +2048,18 @@
                 "source": "Lange (1987) Borno chronicle (2 plates — logged in clickthroughs: ar-lange-1987-borno-chronicle)",
                 "url": ""
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks holds Le trésor des manuscrits de Timbuktu (12414247, 166 pp. facsimiles — verify if Arabic transcriptions included) and Anderson/Barta 1870 Mandingo Arabic letter facsimile (14898981, online); Lange 1987 already logged in clickthroughs.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -1929,6 +2092,18 @@
                 "tier": "Tier 1",
                 "source": "OpenITI MAKHZAN v2026.1.2 (Docs 59, 1511, 3196, 3225, 3316, 3332, 4060, 2312)",
                 "url": "https://zenodo.org/records/19861912"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Walters calligraphy albums (W.671/W.668, no paired transcriptions); Brill proxy returned secondary notes only. Check SearchWorks for Indo-Islamic Arabic manuscript editions + Ebook Central in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -1967,6 +2142,18 @@
                 "date": "2026-12-24",
                 "reason": "W52.bench-expand-acquire-4 2026-12-24: known source archive.org/details/wathayiq-uthmania fails Check 5: an image-only scan of a printed book, so its Appendix 1 transcriptions exist as text only through OCR. English and Arabic web searches found catalogues and studies, no confirmed facsimile+digital Arabic text pairing; archive.org/details/2019_20200317 (Hebron court documents, 2019) not opened, its page does not say it has facsimiles.",
                 "reopen": "A born-digital or hand-keyed Arabic transcription of at least 10 facsimile court-record pages (e.g. a born-digital PDF of the Milad study, or confirmation that the Hebron compilation pairs originals with typed text), or released HTR ground truth"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Ottoman Kazan/Darıca Turkish archival facsimile editions (6719391, 12435249); Brill proxy returned Pre-Modern Arabic Documents (10.1515/9783112248140, online — inspect in Live Try 2 for Ottoman-era Arab sijillat!).",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -2147,6 +2334,19 @@
                 "source": "Princeton Geniza Project (pgp-text rev 43092628) — 8 zero-bracket Aramaic canvases (7 docs)",
                 "url": "https://geniza.princeton.edu/"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "he-beit-arie-specimens-medieval-hebrew",
+                "reason": "Stanford SearchWorks holds Beit-Arié & Engel Specimens of Mediaeval Hebrew Scripts (216352) and Codices hebraicis litteris exarati (5337723); logged he-beit-arie-specimens-medieval-hebrew.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -2170,6 +2370,19 @@
                 "date": "2026-12-24",
                 "reason": "Directly inspected HTR-United catalog.json (all 138 entries; only BiblIA is Hebrew MS), HeOCR datasets (34 datasets; modern handwriting/print/newspapers/N55 Pinkas only), Zenodo API (BiblIA 5167263 11c Italian rabbinic, Italian_01.mlmodel 5468573 weights, Pinkas 3569694 = N55 Frankfurt Ashkenazi, MiDRASH 17734473 machine output, LEV Corpus 24074204 metadata catalogue only), and Pinkasim Project/digital portals; LoC Hebraic MS 147 (Moses Provencal 1552) has no published human transcription found paired with page images.",
                 "reopen": "A human-edited Hebrew-Unicode transcription (>=10 pages, page-aligned) of a non-canonical 1350-1600 Italian-script manuscript (e.g. a communal pinkas, letters, responsa, or Moses Provencal MS 147) with accessible page images."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "he-beit-arie-specimens-medieval-hebrew",
+                "reason": "Stanford SearchWorks holds Beit-Arié Specimens (216352) and Perani Italian Genizah (5815904, 359 pp., facsimiles); linked to multi-source lead he-beit-arie-specimens-medieval-hebrew.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -2210,6 +2423,18 @@
                 "tier": "Tier 1",
                 "source": "Ahmed (2020) Algerian Judaeo-Arabic Prize Papers (logged in clickthroughs: he-ahmed-2020-algerian-prize-papers)",
                 "url": ""
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned 0 hits for Sephardic cursive Solitreo; Brill proxy returned Rabbinical Literature in Yiddish and Ladino (secondary). Check JSTOR / Project MUSE / SearchWorks Ladino manuscript facsimiles in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -2375,6 +2600,19 @@
                 "reason": "Second screen checked Hugging Face (hf datasets ls for chinese manuscript/qing/handwriting/historical chinese/xingshu/chinese ocr/guji/traditional chinese ocr: ZihCiLin Lo Chia-Lun already dead-ended as gated 921 text crops, JIA244601 cropped patches, DreamGuestAI/hanji woodblock OCR, calfa-ai/chiknowpo medieval line crops), CHDAC-2022 (Pazhou Lab competition registration portal only; mostly printed/woodblock books), CASIA-AHCDB (gated non-commercial academic application; Siku Quanshu kaishu and Buddhist scriptures), Hoover Institution / Academia Historica / Harvard-Yenching (reading-room/copyright restrictions or printed CC BY-NC-ND gazetteers, no bulk open handwritten GT), Transkribus (general 'Test model Chinese' only, no public downloadable Qing/Republican MS GT), and zh.wikisource Index: Koseinikki (航西日記 is Japanese author Mori Ogai's printed Ogai zenshu vol. 35).",
                 "reopen": "Open downloadable >=10-page Qing/Republican semi-cursive Chinese manuscript/letters set with full-page images and page-aligned human transcriptions."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "zh-pang-xu-zhai-qing-letters-2016",
+                "reason": "Stanford East Asia Library holds Pang xu zhai cang Qing chao ming xian shou zha (13255169, 6 vols. color facsimiles + 6 transcription booklets), Rong Geng (11836787), and Da zhen chi du (13971241); logged zh-pang-xu-zhai-qing-letters-2016.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -2478,6 +2716,18 @@
                 "source": "Brill HO4 chinese-epistolary-letters-26948 Ch. 11 (already downloaded in clickthroughs)",
                 "url": ""
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "Stanford East Asia Library holds Qing dai Jiangnan Arsenal archives (15072246, 4 vols. facsimiles — verify paired transcriptions in Live Try 2); Brill proxy returned secondary chapters.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -2502,6 +2752,18 @@
                 "reason": "Screened source_harvest (jarda-c75-1762 unrelated photo; zenodo 14452717 woodblock print), Zenodo API (Chu, Chen-Yu series 24442957/24442795/24444315/24441551/24725679/24763689/25113080/25113178 all explicitly AI-read without human proofreading), GitHub/arXiv APIs (kentang2017/bimai-ocr is model-only with no released gold_test40 GT; zxl4gemini/caoshu-trace workbench only; jinwan1994/HanInpaint-Dataset glyph inpainting), and web leads (JIA244601 single-line crops per dead-end line 681; JieZi/MegaHan97K single-char; ICDAR 2019 HDRC genealogy records; Harvard Dataverse and openmuseum.tw HTTP 403). Found specialist model kinyeah/BiMai-Chaoshu-OCR (Apache-2.0, Qwen3-VL-8B-Instruct LoRA/GGUF). See slice note.",
                 "reopen": "Find an open downloadable >=10-page 1600-1940 Chinese grass-script (caoshu) archival letter, diary, or draft dataset with independent human-verified page-aligned transcriptions and clear image licensing, or a published facsimile+transcription scholarly edition for click-through/ILL."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Sun Guoting Shupu (810582, canonical calligraphy) and Yu Youren (9761674); check Stanford East Asia Library for non-canonical Ming/Qing caoshu letter facsimiles + CrossAsia in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -2517,7 +2779,19 @@
             "handed_off": [
               "zh-tian-contract-documents"
             ],
-            "notes": "Local historical land deeds, contracts, and popular manuscripts with non-standard abbreviated characters."
+            "notes": "Local historical land deeds, contracts, and popular manuscripts with non-standard abbreviated characters.",
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "already_in_clickthroughs",
+                "reason": "Already has pending lead zh-tian-contract-documents; SearchWorks also holds Ming Qing wen shu (14203406, 8 vols. facsimiles) and Song land deeds (in00000111419).",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
+            ]
           },
           {
             "slot_id": "zh-hw-20c-pen-cursive",
@@ -2549,6 +2823,18 @@
                 "tier": "Tier 1",
                 "source": "1980 Chinese-Indonesian Mingshu destiny manuscript (Zenodo 25078596, CC BY 4.0, 2 folded sheets)",
                 "url": "https://zenodo.org/records/25078596"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned English letters from China (10095018); Brill proxy returned secondary chapters. Check East Asia Library Chinese-title queries + CrossAsia in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -2798,6 +3084,18 @@
                 "source": "OpenITI MAKHZAN v2026.1.2 (Docs 38, 47_10100, 79, 3341 — non-canonical classical Nastaliq)",
                 "url": "https://zenodo.org/records/19861912"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks holds Al-Mukhtārāt min al-rasā'il (14029501, 2019, 658 pp. — verify if facsimile edition in Live Try 2) and Bodleian Omar Khayyam (canonical, excluded).",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -2884,6 +3182,18 @@
                 "date": "2026-12-24",
                 "reason": "Harvard Women's Worlds in Qajar Iran (qajarwomen.org) lists early-20c (1900-1925) correspondence with Persian transcriptions (e.g. items 13331, 13247, 1021B10), but connections from this host hung in fetch-job and failed with URLError Errno 54 (Connection reset by peer) in urllib; Harvard copyright requires permission for redistribution (publish_image: false). Other leads ruled out: MR3z4/persian-handwriting-ocr (already dead-ended: noisy unverified course notes), Khayyam (arXiv:2406.01025, form-filled isolated words/letters/digits, not archival letters/notebooks), Reza2kn/persian-handwriting-pages-369k (synthetic composed pages), HPMD saeed5959 (classical poetry/prose manuscripts, not 20c everyday Tahriri), POH-Db (online writepad strokes), qdl.qa (1900-1950 scans with English summaries/automated OCR, no verified Persian transcripts). Yale Ghassem Ghani MS 235 is already recorded for 19c fa-hw-qajar-pahlavi-admin.",
                 "reopen": "Browser/off-host access to qajarwomen.org (items 13331, 13247, 1021B10 and browse 'View All Items with a Transcription' filtered 1900-1925, verifying original-script diplomatic transcription and rights for publish_image: false), or a newly published open 20c Persian handwritten letter/diary dataset with verified full-page Unicode GT."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks and Brill proxy returned no 20c Persian Tahriri letter facsimile editions. Check HathiTrust / Ebook Central / JSTOR in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -2983,6 +3293,18 @@
                 "reason": "Checked HF (moganai/TurkishOCR-Bench has 29 resmi_eski + 26 taranmis/rg_* Official Gazette pages with Markdown GT, but dated 2000-2002 rather than 1935-1980; ek_* are 15 PD books; morfagen/galimuna ResmiGazete start 2005+), GitHub (metunlp/ocrturk is 180 modern PDF pages), Turkronicles (text corpus only), and Gaste Arsivi/Cumhuriyet e-arsiv (no open API or human-verified GT export). No 1935-1980 Latin-script Turkish newspaper page-image GT set found.",
                 "reopen": "A dataset release or Wikisource index provides 10+ 1935-1980 Latin-script Turkish newspaper pages with human-verified ground truth text."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks holds Cyprus Turkish newspaper pamphlets (microform, no GT) and secondary press histories; Brill proxy returned secondary chapters. Check HathiTrust / JSTOR in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -3006,6 +3328,18 @@
                 "date": "2026-12-24",
                 "reason": "Checked HF (OttomanNLP/ottoman-turkish-printed-pages + koras0ff/OttomanOCR-search are 62 books with model OCR, not newspapers or human GT; benchmark-test-images has hidden Latin GT; no takvim/servet/ceride/tercuman/tanin/ikdam/mecmua GT sets), Zenodo (22756789 OttomanPageSeg is layout masks only; bestmatch searches returned no Ottoman Arabic-script newspaper GT), tr.wikisource.org Dizin ns=252 (Servet-i Funun, Hazine-i Funun, Hakimiyet-i Milliye are Latin-script transcriptions with arab=0; Ikdam/Yeni Mecmua have 0 Sayfa pages), multilingual wikisource Category:Ottoman & Incubator Ws/ota (0 newspapers), and source_harvest.py --gap (modern Republican PDFs only).",
                 "reopen": "An open-license dataset or Wikisource index releases 10+ 1860-1928 Arabic-script Ottoman newspaper/periodical page images paired with human-verified original Arabic-script text."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned secondary studies of Ottoman press (Hanımlara mahsûs gazete 10402456); Brill proxy returned secondary studies. Check HathiTrust / CrossAsia in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -3061,6 +3395,19 @@
                 "source": "CahidArda/ferman-1851 (1851 Feraset-i Serife Berati)",
                 "url": "https://github.com/CahidArda/ferman-1851"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "tr-osmanli-fermanlari-divani",
+                "reason": "Stanford SearchWorks holds Osmanlı fermanları (6272867, 408 pp. facsimiles), Tak (2018, 12863836), and 130 original Ottoman archival documents (5625811); De Gruyter Brill online holds Handbook of Ottoman-Turkish Diplomatics (10.1515/9783110812695); logged tr-osmanli-fermanlari-divani.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -3093,6 +3440,18 @@
                 "tier": "Tier 1",
                 "source": "OpenITI MAKHZAN v2026.1.2 (5 Ottoman taliq: Leipzig Cod. Turc. 104 + Leiden Or. 1076; +3 nastaliq)",
                 "url": "https://zenodo.org/records/19861912"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Velkov watermarks (6785633) and TYPARABIC print; Brill proxy returned secondary chapters. Check SearchWorks for Ottoman kadı sicilleri / fetva facsimile editions in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -3129,6 +3488,18 @@
                 "tier": "Tier 2",
                 "source": "tr.wikisource Dizin:Cemal Gursel'den Ethem Menderes'e mektup.pdf (3 handwritten pages)",
                 "url": "https://tr.wikisource.org/"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "already_in_clickthroughs",
+                "reason": "Already has requested lead tr-afetinan-medeni-bilgiler-1969; SearchWorks also holds Kadıoğlu (2017, 12688040, 387 pp. facsimiles of Istanbul Univ. archival documents).",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -3247,6 +3618,18 @@
                 "reason": "Web/arXiv/GitHub/HF/Mendeley/IA/EAP sweep for pre-19c/early 19c Bengali puthi manuscript (1650-1840) HTR or diplomatic facsimile+transcription datasets found nothing ready to freeze. UniLipi (IIIT Hyderabad, ICDAR 2026, ihdia.iiit.ac.in/unilipi) covers 13 historical Indic scripts incl. Bengali but marks code/datasets/checkpoints 'Coming Soon'. British Library EAP (eap.bl.uk) holds Bengali puthi images only with no native TEI/XML transcriptions. PALM-LAY is layout-only and excludes Bengali text GT. Internet Archive holds catalogues and 20c print editions (Srikrishnakirtan, Charyapada), not diplomatic facsimile+transcription editions of 1650-1840 puthis. Transkribus/eScriptorium/HTR-United/Zenodo hold early Bengali print (Two Centuries of Indian Print, 1713-1914) and modern volunteer handwriting (BN-HTRd, Lekhok-VLM, Bongabdo), not pre-19c puthi handwriting. Also noted: Bangla Handwritten Dolil Dataset (Mendeley, 653 land-deed images, no transcription confirmed) and arXiv:2611.38024 (confidential government Khatian land records, unreleased) — both belong to colonial/admin leads, not puthi.",
                 "reopen": "UniLipi (ihdia.iiit.ac.in/unilipi) releases its real Bengali historical manuscript line/page dataset with native transcriptions, or another documented puthi HTR set / named-editor diplomatic facsimile+transcription edition (>=10 pages) is published."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks holds Bangladesh National Museum Sanskrit/Bengali MS catalogue (in00000408830, 2 vols. color facsimiles — verify transcription pairing in Live Try 2); Brill proxy returned Caryāpada article.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -3270,6 +3653,18 @@
                 "date": "2026-12-24",
                 "reason": "Try 2: searched HF, Zenodo, Mendeley, BL EAP/IOR, WBSA, arXiv for 1820-1910 handwritten Bengali administrative records (deeds, petitions, zamindari, depositions, khatians). Found KhatianDoc (arXiv:2609.03597, RaiyanKhaan/KhatianDoc: 107 handwritten RS Khatian tabular land records, post-1956 era, Ana-Ganda base-16 QA benchmark) and arXiv:2611.38024 (130k khatian pages, proprietary AI Geolab). Modern HTR sets (BN-HTRd, Bongabdo, Lekhok-VLM, BanglaWriting, Boise State) are contemporary volunteer writing; Bangla Dolil (doi:10.17632/yk3c3xy9vm) is images only; WBSA, BL IOR Mss Eur G37, and EAP922 have no published >=10p Bengali-script human transcription.",
                 "reopen": "a human-transcribed >=10-page set of 1820-1910 Bengali-script handwritten administrative records (petitions, depositions, zamindari deeds, or CS khatians) with page images"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Tagore letters in English translation (10736449, 3501721); Brill proxy returned none. Check HathiTrust / JSTOR / Ebook Central for Bengali colonial document facsimiles in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -3356,6 +3751,18 @@
                 "reason": "Try 2: searched HF, GitHub, Zenodo, Archive.org, Wikimedia Commons, Gandhi Heritage Portal, Hindi Wikisource, Abhilekh Patal, and BL EAP. vriti2003/AnciDev and vriti2003/MOE-Tesseract are ancient Devanagari manuscripts rather than 1880-1960 Hindi letters/essays; Parimal Hindi (500 continuous paragraph pages) has no public download found; c3rl/IIIT-INDIC-HW-WORDS-Hindi is word-level crops; hari31416/hindi-english-line-ocr is printed line-level; Archive.org Gurukul Kangri handwritten Hindi essays, BL EAP880/EAP1153/EAP1247, and NAI Abhilekh Patal private papers have scans without open page-aligned transcriptions; GHP/hi.wikisource carry printed Sampoorna Gandhi Vangmaya and Gujarati Madhpudo, while Wikimedia Commons holds only isolated single-letter scans.",
                 "reopen": "Open full-page scans of 1880-1960 handwritten Hindi letters, drafts, or essays (>=10 pages) paired with verified Devanagari transcriptions."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Ottoman Hindî Mahmûd (false positive) and Urdu Teraha māsā; Brill proxy returned secondary chapters. Check HathiTrust / JSTOR in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -3394,6 +3801,18 @@
                 "reason": "Swept hi.wikisource Index namespace (570 pages, 92 keyword matches): found कविवचनसुधा.djvu (1906, Bharat Jeevan Press, Kashi; Type=book, Author रामकृष्ण वर्मा; 85/85 sampled pages flagged शोधित q=3, not yet visually audited) before hitting HTTP 429 on hi.wikisource.org (stopped Wikimedia per 429 rule). Pivoted to HF, Zenodo, GitHub, and OpenAlex (429): no early-mid 20c Hindi newspaper/periodical ground-truth dataset found. Visually inspected all 228 Hindi blocks in sarvamai/indic-ocr-bench test-00000-of-00002.parquet (contact sheets hi_00..09): modern digital textbooks plus aged scanned bilingual dictionaries/lexicons/proverbs (hin_52..152), not periodicals/newspapers; recorded those scanned reference blocks as an off-list find. hari31416/hindi-english-line-ocr v4 is 30 books (1882-1950) with VLM-seeded lines.",
                 "reopen": "Visually audit hi.wikisource कविवचनसुधा.djvu (1906, 85p q=3) and स्वदेश.pdf once Wikimedia 429 clears, or locate 10+ independently human-verified pages of an early-mid 20c Hindi newspaper/periodical (e.g., British Library EAP, Rekhta, or scholarly facsimile)."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned 0 hits for Hindi newspapers microfilm; Brill proxy returned secondary articles. Check HathiTrust / ProQuest / South Asia Archive in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -3417,6 +3836,18 @@
                 "date": "2026-12-24",
                 "reason": "Searched Zenodo API, GitHub API, HF datasets, HTR-United (0/138 matches), and web for Grantha, Śāradā, Newari/Pracalit, Jaina, and Nandinagari full-page Sanskrit MS datasets with original-script Unicode GT: Zenodo 25291470 (Rajarapu et al., 2026-12-17, Devanagari printed + Śāradā handwritten; mirrored by berkimren/sanskrit-manuscript-word-regions-yoloseg) is word-region polygons only; Zenodo 25418102 (Serbaeva 2026-12-19, Newārī Palaeography KSV) is 1,542 isolated akṣara cliplets with transliteration (CC BY-NC 4.0); Zenodo 17268040 is O'Neill's presentation PDF revisiting 6967421 (already N75/CHURRO-overlapping); tadad/midf-egangotri-sanskrit removed its 3 Śāradā volumes on 2026-10-04; Shreeshrii/kraken_grantha is synthetic Noto_Sans_Grantha lines; HordesOfGhost/Newari-OCR has no page-level GT corpus; Mendeley Grantha palm-leaf sets are isolated characters; varunbhoyar/indic-historical-manuscripts is synthetic.",
                 "reopen": "Release of a non-CHURRO-overlapping Grantha, Śāradā, Newari, Nandinagari, or Jaina Sanskrit manuscript dataset with 10+ real full-page scans and original-script Unicode transcriptions."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned 0 hits for Sharada Sanskrit manuscripts facsimiles; Brill proxy returned none. Check SearchWorks for Grantha / Newari / Jaina Sanskrit facsimile albums + CrossAsia in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -3447,6 +3878,18 @@
                 "reason": "Try 3 (concurrent with acquire-1): searched HF (remiai3 synthetic captchas, HassamGani/HandWritingBench), GitHub (notofonts/kaithi, Open-Typography-Foundation, RishiRaj22/DevanagariToKaithi), Zenodo/Mendeley/Kaggle/Figshare/OSF/Dataverse/arXiv, BHASHINI Sanrakshan/Bihar (private/restricted datasets), Archive.org (Grierson Handbook/LSI use Devanagari/Roman transliteration), Wikisource/Wikimedia Commons/kaithi.org, and BL EAP/Abhilekh Patal (scans only). No open >=10-page Kaithi Unicode (U+11080..U+110CF) manuscript dataset found.",
                 "reopen": "Public release of an open Kaithi administrative/legal manuscript dataset (e.g. from BHASHINI Sanrakshan / Bihar State Archives / academic HTR project) with page images and original-script Kaithi Unicode (U+11080..U+110CF) transcriptions."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned 0 hits for Kaithi script; Brill proxy returned none. Check HathiTrust (Grierson Handbook to the Kaithi Character!) & JSTOR in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -3470,6 +3913,19 @@
                 "date": "2026-12-24",
                 "reason": "Web/arXiv/HF/Zenodo/Mendeley/Kaggle/GitHub/BL-EAP/Transkribus sweep for 19c-early 20c Mahajani (U+11150-U+1117F) or Modi (U+11600-U+1165F) commercial-archival prose cursive with original-script Unicode transcriptions found nothing ready to freeze. MODI-HHDoc (Mendeley Data, Deshmukh & Kolhe) holds 3,350 historical handwritten Modi document images without Unicode Modi GT. MoDeTrans (historyHulk/MoDeTrans, arXiv:2503.13060) pairs 2,043 Modi document images (incl. 924 from MODI-HHDoc) with Devanagari transliterations only (violates original-script Unicode rule). MODI-HChar/MODI-HDC/MODI Lipi Matra (Mendeley/Kaggle) are isolated character sets. UniLipi (IIIT Hyderabad IHDIA, arXiv:2608.28195, github.com/ihdia/unilipi) includes Modi in its 13 scripts but portal marks datasets/checkpoints/code 'Coming Soon'. Shreeshrii/tesstrain-modi (GitHub) is synthetic Aksharamukha+font Tesseract training data, not historical handwriting. British Library EAP/IOR (e.g. Mss Eur F126/46 Lewis Pelly Papers for Mahajani, Persian & Marathi Modi records) and Rajasthan State Archives (Bikaner)/RORI hold physical or image-only archival records without open >=10-page Unicode transcriptions. No open Mahajani prose archival HTR dataset found on HF/Mendeley/Zenodo/Kaggle/Transkribus/eScriptorium/HTR-United.",
                 "reopen": "UniLipi (ihdia.iiit.ac.in/unilipi, arXiv:2608.28195) releases its Modi real manuscript dataset with native transcriptions, or an open Modi/Mahajani prose archival dataset paired with original-script Unicode (U+11600-U+1165F or U+11150-U+1117F) transcriptions (>=10 pages) is published."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "sa-hi-tanjore-modi-documents-1983",
+                "reason": "Stanford SearchWorks holds The Moḍī documents from Tanjore in Danish collections (1526381, 1983, 386 pp., facsimiles); logged sa-hi-tanjore-modi-documents-1983.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -3567,6 +4023,19 @@
                 "date": "2026-12-24",
                 "reason": "Searched Zenodo, HuggingFace, GitHub, HTR-United, Transkribus, and institutional portals for open >=10p medieval Portuguese Gothic/chancery manuscript HTR GT (1250-1490) distinct from baseline L5 (iForal, 26p). Checked: Arch-W/iForal-Dataset (67 charters, 180p, CC BY 4.0, same dataset as L5) and bastos-01/iforal-extended-dataset (layout-only YOLOv8 extension); TraPrInq Portuguese Handwriting 16th-19th c. (Zenodo 13986218, post-medieval; already L64/L153); CATMuS/medieval, CREMMA, Alcar-HOME, Himanis, e-NDP, and magistermilitum/tridis_v2 (Latin/French/Spanish/Italian, no Portuguese medieval subset identified); feup-infolab/archmine (EPISA ArchMine Torre do Tombo tooling, no medieval GT dataset); HelenaSabel/DIGA (v0.1-beta Galician-Portuguese lyric TEI prototype); CIPM/BITAGAP/Philobiblon (text/biblio corpora without aligned facsimile GT); DMP/Chancelarias Regias (print/digital transcriptions without open aligned facsimile+GT). Found RUTTER project Zenodo 10.5281/zenodo.8367562 ('Este livro e de rotear', Valentim Fernandes MS BSB Cod. hisp. 27, 1506-1510, ff. 292r-315r) — recorded as an off-list find since it postdates 1490.",
                 "reopen": "An open >=10-page medieval Portuguese Gothic/chancery manuscript dataset (1250-1490) distinct from iForal/L5 with human-verified diplomatic transcription paired with page images is released (or owner authorizes drawing additional non-L5 charters from Arch-W/iForal-Dataset)."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "pt-nunes-album-paleografia",
+                "reason": "Stanford SearchWorks holds Nunes Álbum de paleografia portuguesa (518777) and Álbum de paleografia e diplomática portuguesas (1143568) plus online Paleografía II (14222397); logged pt-nunes-album-paleografia.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -3850,6 +4319,18 @@
                 "reason": "Try 3: checked source_harvest (--gap returned no unseen candidates), hy.wikisource.org (encyclopedia entries and modern editions only), all calfa-co/calfa-ai/Chahan Vidal-Gorene GitHub/HF/Zenodo releases (inscriptions OCR, manuscript catalogues, newspaper pipelines, NLP models, and 19c Dulaurier copies; no Erkat'agir HTR GT), Digital Bodleian / DigiVatLib / ONB Viewer (scans/catalogues without paired human transcriptions), and Internet Archive full-text Erkat'agir searches (catalogues and secondary literature only). No >=10-page non-scriptural 9c-12c Erkat'agir manuscript with open scans and page-aligned human transcription found.",
                 "reopen": "An open HTR ground-truth release or aligned scholarly facsimile+diplomatic transcription for >=10 pages of one non-scriptural 9c-12c Armenian Erkat'agir manuscript (e.g., homiliary, chronicle, patristic commentary, or hagiography)."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Walters W.537 Gospels (scriptural, excluded); Brill proxy returned 0 hits. Check SearchWorks for Stone/Kouymjian Album of Armenian Paleography under alternate catalog headings + JSTOR/MUSE in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -3892,6 +4373,19 @@
                 "date": "2026-12-24",
                 "reason": "Try 3: checked source_harvest (--gap returned no unseen candidates), Kaggle (Mashtots v2 isolated letters only), Zenodo (Dulaurier stamps/seals, metadata indices, PP-OCRv6 model, Hamparsum musical notation notebooks, 20c traditional music songbooks), Hugging Face (nomikos-project [N61], armvectores school dictation out of period, OCR/HTR model weights only), GitHub (only calfa-co/datalab-dulaurier [N241]), Wikimedia Commons categories (Armenian manuscripts / Letters in Armenian), BL EAP (no Armenian handwritten letter/diary HTR pairs), UCLA Caro Minasian Collection (medieval-19c ecclesiastical/literary MSS without aligned transcriptions), NAASR David Atamian Journals (13 vols, multilingual archival digitization project, no open scan+Armenian-transcript release), Mekhitarist Venice/Vienna (catalog OCR & 1794-1920 press), AGBU Nubar, and Yerevan literary museums (Tumanyan/Charents/Abovian/Nalbandian/Literature & Art). No >=10-page open 1860-1965 Armenian Shghagir correspondence/diary scan+verbatim Armenian transcription pair found.",
                 "reopen": "Public release of an open-licensed 1860-1965 Armenian Shghagir cursive letter/diary dataset with page-aligned verbatim Armenian transcriptions (e.g., NAASR David Atamian Journals, Mshak readers' letters corpus, AGBU Nubar or Yerevan literary museum digital repository)."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "hy-sarkisian-hmayil-2024",
+                "reason": "Stanford SearchWorks holds Sarkisian (2024) Early-Eighteenth-Century Hmayil (in00001187905, color facsimiles + Armenian transcription); logged hy-sarkisian-hmayil-2024 (verify hand/period; also search 19c-20c Shghagir letters in Live Try 2).",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -4032,6 +4526,18 @@
                 "tier": "Tier 1",
                 "source": "nomikos-project/syriac-manuscript-htr (Alqosh NDS MS 65, CC BY 4.0 — note: East Syriac literary, not archival Garshuni)",
                 "url": "https://huggingface.co/datasets/nomikos-project/syriac-manuscript-htr"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks holds Garshuni catalogues (Harrak 9446685, Petrosyan 2025 in00001144483, Charfet in00001490180 — check plate+transcription density in Live Try 2); Brill proxy returned Shuwayr press chapter.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -4188,6 +4694,18 @@
             ],
             "handed_off": [
               "ur-iqbal-caudhari-letters-1998"
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "already_in_clickthroughs",
+                "reason": "Already has requested lead ur-iqbal-caudhari-letters-1998; SearchWorks/Brill proxy returned no additional Urdu letter facsimile editions.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -4226,6 +4744,19 @@
                 "reason": "Checked OpenITI MAKHZAN v2026.1.2 metadata TSV (Zenodo 19861912, 1,497 rows: all 74 Urdu rows across 8 docs are 1921-1990 publication (kitabat), 0 18c-19c MSS), arXiv:2606.19139 UKHD (13,213 lines, not publicly released yet — upon publication/request only), vettedlance/urdu-nastaliq-1908-eval-sample (1908 lithographed dictionary), Zenodo 13997483 (Marsiya TEI presentation only, no dataset), ur.wikisource.org (0 Index: ProofreadPage books), and IA McGillLibrary-rbsc_blackerwood_folioMSBWIvanow0232-16925 (Mir Hasan Masnavi-i Badr-i Munir / Sihr-ul-Bayan, 1258 AH/1842 CE, 159p crisp PD Indian Nastaliq) vs ur.wikisource.org/wiki/سحر_البیان (34,716 chars): visually checked n005, n006, n010, n020, n025 and found systematic 19c scribal orthography differences (ہی/ہے، سی/سے، کی/کے، نی/نے، اونہیں/انہیں، joined postpositions), omitted couplets (n020 skips 1 couplet), and variant/reordered lines (n025) because Wikisource comes from a different printed edition — inadmissible under Check 5 without witness-keyed human GT.",
                 "reopen": "Public release of UKHD (arXiv:2606.19139) with verified 18c-19c literary pages, or a witness-keyed human transcription of a digitized 18c-19c Urdu/Dakani MS such as McGill MS BW Ivanow 0232 (1842 Masnavi-i Badr-i Munir) or MS BW Ivanow 0237 (1854 Daftar-i Parishan-i Nasikh)."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "ur-teraha-masa-2020",
+                "reason": "Stanford SearchWorks holds Akram Qut̤bī Teraha māsā (14783653, 2020, 30 pp. manuscript facsimile plates); logged ur-teraha-masa-2020.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -4249,6 +4780,18 @@
                 "date": "2026-12-24",
                 "reason": "Swept source_harvest (only undated/printed/synthetic Urdu OCR repos), Urdu HTR benchmarks (PUCIT-OHUL/MANUU/MMU-OCR-21/UROCR/UPTI 2.0: modern writers, printed fonts, or synthetic), NAI Mutiny Papers/Abhilekh Patal & Farooqui Besieged (English only), BL IO Islamic/EAP & Punjab Archives (image-only/physical), and eScriptorium/Transkribus (no open Urdu Shikasta GT).",
                 "reopen": "A page-aligned human Urdu-script transcription or key for the 1857 Delhi Mutiny Papers, the 1869/1884 ICS Collection of Urdu Petitions (Kitab Majmu'ah-yi 'Ara'iz), or a digitized BL/Punjab Archives/NAI court-hand collection."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned 0 hits for Shikasta Persian Urdu; Brill proxy returned Chandar Bhan secondary chapters. Check SearchWorks for 'shikastah' / Mughal epistolography + HathiTrust in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -4319,6 +4862,18 @@
                 "reason": "Verified TVA_BOK_0000386 (Tamil University 1991 Tiruchirapalli palm-leaf deeds): IA copy has mismatched 1973 algae PDF; TDL direct PDF (135 pp, 45 MB) is the real book with printed Tamil transcriptions and English summaries but no photographic palm-leaf plates. Swept HF API (0 Tamil palm-leaf GT; Backkh/PalmLeaf-VQA is English metadata VQA), Zenodo API (0 Tamil palm-leaf HTR datasets), GitHub API (21 repos: synthetic/character sets or OCR-free classification), ta.wikisource ns250 (only printed books on manuscriptology), and Transkribus/EFEO/IFP web results (no open >=10p non-scriptural page-aligned Tamil palm-leaf GT pack).",
                 "reopen": "A Tamil-script diplomatic transcription paired with >=10 real non-classical palm-leaf scan images (e.g. a library-held facsimile deed edition with plates, or a newly released IFP/EFEO/DHARMA/TST/CICT non-Tirukkural HTR ground-truth pack)."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Tamil palm-leaf catalogues (12274797) and secondary studies; Brill proxy returned none. Check HathiTrust / JSTOR / Ebook Central in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -4357,6 +4912,18 @@
                 "reason": "Checked new angles: source_harvest --gap (only Kaggle AncientScriptNet/Sanskrit-Tamil classification sets), Kerala State Archives Mathilakom Rekhakal/churuna (catalog refs only, no online leaf images+text), BL EAP1294 & EAP1056 (images+metadata only, no full-page GT), MIRA ERC project (CSMC Hamburg/EFEO, active, no open page-aligned corpus), Shreeshrii/kraken_grantha (verified synthetic Noto_Sans_Grantha via GitHub API), Mendeley cpr8r8m2v9.1 (character crops only), Tamil Digital Library & CICT (monographs/catalogs/OCR tool; no non-scriptural page-aligned human GT).",
                 "reopen": "Open page-aligned output from the MIRA ERC Manipravalam project (CSMC Hamburg/EFEO) or EAP1294/Mathilakom Rekhakal with leaf images and diplomatic Tamil/Grantha/Vatteluttu Unicode transcriptions."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned 0 hits for Vatteluttu Grantha; Brill proxy returned Kerala literary culture chapter. Check SearchWorks for 'Vatteluttu' / 'Epigraphia Indica' + HathiTrust in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -4385,6 +4952,18 @@
                 "date": "2026-12-24",
                 "reason": "Try 3: searched GitHub/Transkribus/eScriptorium/HTR-United, Mendeley Data/Figshare/Kaggle/OSF (only modern isolated char/word sets uTHCD, IIIT-Indic-HW-Words, Tamil-Handwritten-Character-Corpus, stone inscriptions, and palm-leaf THPLMD/Mendeley 20c), BL EAP paper collections (EAP689 Sivaganga/Ramacami Tevar diaries 1916-1946, EAP1160 zamin/petition registers, EAP314/EAP458 DATAH agrarian history 1650-1950, EAP971 Jaffna — all image-only without paired page-aligned Tamil transcriptions), Franckesche Stiftungen/Halle (Hallesche Berichte are printed German translations; 102 Tamil MSS lack open transcriptions), Wikimedia Commons Subramanya Bharathi (few isolated samples <10p), and RMRL/tamildigitallibrary.in/tamilvu.org/projectmadurai.org (catalogues, printed books, e-texts). No >=10p open 19c-20c Tamil paper cursive scan+human-transcription pair found.",
                 "reopen": "An open >=10-page 19c-20c Tamil paper cursive letter, petition, or diary dataset with page-aligned human Tamil transcriptions (e.g. a transcription release for BL EAP689/EAP1160/EAP314/EAP458/EAP971, or a scholarly facsimile edition printing plates beside Tamil transcriptions)."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Stephen (2024, in00001188443, facsimiles — verify if Tamil paper cursive) and unrelated music; Brill proxy returned none. Check HathiTrust / JSTOR in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -4489,6 +5068,19 @@
                 "reason": "Checked new angles: impactcentre/groundtruth-pol (CC-BY 3.0, 4,682 PAGE XMLs across 30 16c-18c Old Polish works incl. Zbior_rytmow_FT 1752, Oekonomika_FT, Ceremonie_FT 1610, Diariusz_FT, Nowe_nowiny_z_Czech_FT — XMLs are ABBYY FineReader 9.0 exports with literal 0xefbfbd replacement bytes and MUFI PUA chars, and the matching .tif images host dl.psnc.pl returns HTTP 403 while HF PiotrSty/impact-psnc-polish-ocr returns HTTP 401), source_harvest --gap (RepOD doi:10.18150/i2ehkx API non-JSON; pl.wikisource undated titles), pl.wikisource ns=102 Indeks API (HTTP 429 rate limit), archive.org (6,935 Polish 1540-1780 scans with ABBYY OCR only, 0 IMPACT GT mirrors), KorBa 2.0 (CQL search only), and Transkribus Polish Schwabacher (1616 Jakub Sliwski/Franciszek Cezary PyLaia model only, no open GT export).",
                 "reopen": "Open access to matching .tif/.jpg scans for impactcentre/groundtruth-pol (with clean UTF-8/verified transcriptions) or PiotrSty/impact-psnc-polish-ocr, or another 1540-1780 Old Polish blackletter/antiqua edition with >=10 scanned pages and verified human transcriptions."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "pl-polonia-typographica-16c",
+                "reason": "Stanford SearchWorks holds Polonia typographica saeculi sedecimi (487806, 16c Polish print facsimile portfolios); logged pl-polonia-typographica-16c.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -4533,6 +5125,18 @@
                 "date": "2026-12-24",
                 "reason": "Checked new angles: source_harvest --gap (0 unseen); HF IHPAN/LightOnOCR-2-1B-htr-polish-1 (LoRA only, 860 20c Polish MS pages kept private) and HF datasets (0 handwritten); GitHub (only freezer3/otwarte-metryki old parish registers); FloChiff/ehri-dataset data/polish (15 TIFF+ALTO XML confirmed typewritten, not cursive); Zenodo 21209241 Sloboda 1942 testimony (95 KB transcription PDF only, no scans) and 14517103 Osiecka (analysis PDF only); pl.wikisource Indeks: (ns=102) sweep (new find Memoriał 1980 rękopis.pdf has 11p but is untranscribed Postęp=do przepisania; 1944-1945 indexes are printed laws/books); Transkribus Polski Bizon/Wieszcz (models only); Kaggle PHCD (modern isolated chars).",
                 "reopen": "Open downloadable >=10p page-aligned 1935-1975 Polish everyday cursive letters, diaries or notebooks with human transcriptions (e.g. if IHPAN releases its 860-page MS corpus, Memoriał 1980 is transcribed, or a Polona/Szukaj w Archiwach/ŻIH/RepOD/Zenodo GT set appears)."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned medieval Polish codices (Behem 214529, Kazania gnieźnieńskie 2032330) and music tablatures; Brill proxy returned no 20c Polish handwritten letter facsimiles. Check Ebook Central / HathiTrust in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -4603,6 +5207,18 @@
                 "reason": "Second search: Vietnamese-language search for imaged and transcribed wartime letters/diaries, English search for historical HTR sets; VietHTR, 5CD-AI and HANDS-VNOnDB are modern writing, NomNaOCR is Han-Nom not quoc ngu, war letters/diaries collections found no page images paired with transcription",
                 "reopen": "A library or archive edition that prints page facsimiles of 1920-1975 quoc ngu handwriting beside a human transcription (>=10 pages)"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned British Library Vietnamese collection overview (in00000206914) and Luc Van Tien (11848767); Brill proxy returned none. Check HathiTrust / Gallica browser in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -4630,6 +5246,18 @@
                 "tier": "Tier 2",
                 "source": "vi.wikisource periodical scans (Nam Phong, Cuu Quoc, Gia Dinh bao, Cong bao — q=3/4)",
                 "url": "https://vi.wikisource.org/"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks holds microform Hanoi newspapers (6713793-5, no paired GT); Brill proxy returned none. Check Gallica browser / HathiTrust in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -4668,6 +5296,19 @@
                 "date": "2026-12-24",
                 "reason": "Sample pages of the other 13 documents in nom-ocr-data e1a8556 show woodblock print only (no newer revision); web searches for village/EAP219 land documents, Vietnamese-language edition queries, manuscript datasets incl. QVan-30B and Kieu manuscript editions found no eligible semi-cursive pages with human Nom-character transcription",
                 "reopen": ">=10 pages of 1750-1920 semi-cursive Nom manuscript (not a widely mirrored classic) with scans and an independent human character transcription, e.g. Nguyen Nam's forthcoming Vatican Borg. tonch. transcriptions"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "vi-brill-vernacular-han-nom-2024",
+                "reason": "De Gruyter Brill (Stanford EZproxy) holds Vernacular Chinese-Character Manuscripts from East and Southeast Asia (10.1515/9783111382746, 2024, full online access; print SearchWorks in00000170011); logged vi-brill-vernacular-han-nom-2024.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -4756,6 +5397,18 @@
                 "source": "OpenITI MAKHZAN v2026.1.2 (~5 Malay Jawi manuscript pages)",
                 "url": "https://zenodo.org/records/19861912"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks holds Aceh Cod. Or. 2222 facsimile (6555815, 1995) and Peacock (2024, in00000104514, color facsimiles); verify Jawi transcription pairing in Live Try 2 + check PARADISEC/CrossAsia.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -4789,6 +5442,18 @@
                 "reason": "FromThePage Mulaika Jawi project (Sulu letters, 30 scans): only about 8 text pages and the quoted transcriptions are romanised; Malay Wikisource title search showed no letters; LoC Farquhar letters offer romanisation and translation; no HF/Zenodo letter set seen in web search",
                 "reopen": "At least 10 handwritten Jawi letter pages with a page-aligned Jawi-script transcription: check A Jawi Sourcebook, Sarakata 'Surat-Surat dari Aceh' editions (ML 447), and St Petersburg 17c-18c Malay letter editions for Jawi-text (not rumi) transcriptions"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned no Malay Jawi letter facsimile albums; Brill proxy returned 14th c. Tanjung Tanah Malay Code (10.1355/9789814459754, online — check as off-list find!). Check Gallop Golden Letters on SearchWorks in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -4807,6 +5472,18 @@
                 "date": "2026-12-24",
                 "reason": "Searched id.wikisource for handwritten letters; web search for HTR ground-truth sets, facsimile editions of letters and diaries, and Leiden/Cornell/Malaysian collections. Only the access-restricted NIOD War Letters set holds human-transcribed Malay handwriting, with an unstated Malay page count.",
                 "reopen": "NIOD data steward access showing at least 10 Malay/Indonesian pages, or another page-aligned Indonesian/Malay Latin-script handwritten deposit or facsimile edition"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned 1958 Indonesian gamelan letters online (in00000454178 — verify if paired transcription in Live Try 2); Brill proxy returned none.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -4872,6 +5549,18 @@
                 "reason": "Web search for Mambo Leo, Habari za Mwezi and Msimulizi page transcriptions: only Msimulizi 1888-1896 has a corrected text, outside this slot's dates",
                 "reopen": "A page-aligned, human-edited transcription of 10+ pages of a 1915-1965 Swahili periodical"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks holds Kresse/Mazrui Guidance (Uwongozi): First Swahili Islamic Newspaper (13656514 ONLINE + 11898462 print — inspect online text vs facsimiles in Live Try 2) and Mashairi ya Mambo Leo (2386848).",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -4890,6 +5579,18 @@
                 "date": "2026-12-24",
                 "reason": "Web search for 1910-1975 Latin-script Swahili handwriting with transcription: only catalogues and facsimiles (SOAS)",
                 "reopen": "A digital edition pairing 10+ handwritten Swahili pages with page-level transcription"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Indigenous Textual Cultures (13681967, secondary); Brill proxy returned none. Check HathiTrust / JSTOR / Ebook Central in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -5002,7 +5703,19 @@
             ],
             "status_hint": "open",
             "lead": "National Library of Korea / Korean modern archives",
-            "notes": "Modern 20c Korean pen cursive."
+            "notes": "Modern 20c Korean pen cursive.",
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "already_in_clickthroughs",
+                "reason": "Already has pending lead ko-nmkl-cho-yonhyon-scrapbook-letters; SearchWorks returned English diplomatic letters only.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
+            ]
           },
           {
             "slot_id": "ko-hw-silla-mokgan",
@@ -5080,6 +5793,18 @@
                 "reason": "yi.wikisource has 0 ProofreadPage Index/Page entries (ns=104/106). No open standalone 1905-1950 Yiddish newspaper OCR GT dataset found on GitHub/HF/Zenodo.",
                 "reopen": "An open-licensed 1905-1950 Eastern Yiddish multi-column newspaper set with >=10 full-page scans and human transcriptions."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks holds microform Yiddish newspapers (Kultur 4763734, Idishe arbayter velt 3047505, no paired human transcription); Brill proxy returned secondary studies. Check HathiTrust / JSTOR in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -5112,6 +5837,18 @@
                 "date": "2026-12-24",
                 "reason": "Searched HeOCR/hocrgen, figshare YidTakNL, Transkribus Yiddish models, Wikisource page namespace, a letters site and facsimile editions: no downloadable page-aligned Yiddish-script transcription of 19th-20th century handwriting.",
                 "reopen": "A published page-aligned Yiddish-script transcription of 19th-20th century letters or diaries with scans (a named-editor edition or a validated Wikisource index)."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Debora Vogel collected letters (13964913, printed translation) and Judaica auction catalogues; Brill proxy returned secondary studies. Check YIVO / HathiTrust / Ebook Central in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -5163,6 +5900,18 @@
                 "reason": "ka.wikisource has two Index files (1832 newspaper, membership form); wikisource.org Georgian Page namespace hits (1854 Kartlis Tskhovreba, 1964 Pechevi, a US Constitution) showed no proofread pages; web searches of Zenodo, Hugging Face (synthetic and raw web text only) and TITUS/GNC found no scan paired with human text.",
                 "reopen": "A human-typed or proofread 19th or early 20th century Georgian printed book with 10 or more pages tied to scans, such as proofread pages in the wikisource.org index of the 1854 Chubinov Kartlis Tskhovreba."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned medieval manuscript facsimiles (N Sin 50 4771408, Gippert 13344562) rather than 19c-20c Mkhedruli printed books. Check HathiTrust / Ebook Central in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -5196,6 +5945,19 @@
                 "reason": "Searched Georgian Wikisource archival transcriptions (no scans), Wikimedia Commons charter images (too small, no shelfmarks), eScriptorium Zenodo article, National Archives and Georgian-Persian document pages",
                 "reopen": "A source with legible scans of at least ten Mkhedruli sides and independent human text for the same documents: check the 2019/2021 Kartli-Kakheti documentary volumes and the Georgian Historical Documents Corpus for facsimiles"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "ka-gippert-georgische-handschriften-2018",
+                "reason": "Stanford SearchWorks holds Gippert Georgische Handschriften (13344562, 2018, color facsimiles) and N Sin 50 (4771408); logged ka-gippert-georgische-handschriften-2018.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -5215,6 +5977,18 @@
                 "reason": "Harvest list (no candidates); web searches in English and Georgian for handwritten-letter datasets and digital or facsimile editions; Hugging Face and Zenodo APIs; Georgian Wikisource index files; Wikisource and Commons search; Wardrops' Collection and Schuchardt Archive pages",
                 "reopen": "A named set of at least 10 scanned 19th-20th century Georgian handwritten pages with independent human transcription: check the Schuchardt Archive letter search filtered to Georgian, the Wardrop Georgian correspondence, and facsimile autograph editions held by the National Parliamentary Library"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Tarsaidze papers (4089045, physical boxes, no paired transcript) and English Georgian-era books. Check HathiTrust / JSTOR in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -5233,6 +6007,18 @@
                 "date": "2026-12-24",
                 "reason": "ka.wikisource has two Index files only (an 1832 newspaper already held, and a membership form).",
                 "reopen": "A human-transcribed Georgian newspaper of 1900-1955 with 10 or more page images."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Gabounia Georgian newspaper reader (4014212, 1995 textbook, verify if facsimiles vs re-typeset). Check HathiTrust / ProQuest in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -5311,6 +6097,18 @@
                 "reason": "Two printed editions fail original-script fidelity (Panashenko 1974 replaces historical letters; Kamanin 1899 prints о/от for ѡ/ѿ, and only 4 of its uk.wikisource pages exist). No Ukrainian/Ruthenian skoropys HTR dataset found.",
                 "reopen": "A diplomatic edition or HTR dataset of 16c-18c Ukrainian skoropys with page scans that keeps the original letters, or 10+ proofread uk.wikisource pages of manuscript text."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned 0 hits for ukrainska paleohrafiia; Brill proxy returned linguistic studies only. Check broader Cyrillic/Ruthenian SearchWorks + HathiTrust + JSTOR in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -5329,6 +6127,18 @@
                 "date": "2026-12-24",
                 "reason": "Web search for Ukrainian 19c handwriting ground truth, Zenodo dataset query, Ukrainian Wikisource search for manuscript indexes, crowdsourced-transcription and correspondence-edition searches. RUKOPYS archive pages are 1919-1935 (already N60); no public release of the MultiHTR Shevchenko/Kvitka ground truth found in the paper pages read.",
                 "reopen": "A public release of the MultiHTR / Vernadsky ground truth (or another edition) with at least 10 pages of 19th-century Ukrainian handwriting aligned page by page with a human transcription; prefer non-canonical writers."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Zapasko Ukrainska rukopysna knyha (3361095, art/book history) and Ustiyanovych album (10327551); no verified 19c letter facsimile+transcription set yet. Check HathiTrust / Ebook Central in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -5450,6 +6260,18 @@
                 "reason": "HaCzech, PERO Handwriting Adaptation (Zenodo 15309315) and CzechHWR: line crops or unreleased; Zenodo Czech handwriting deposits found are medieval Bible sets; Zenodo 11673242 is a model without ground truth; Czech Wikisource search showed no handwritten scan index; Europeana Transcribathon lists Czech items but no reviewed cursive diary/letter set of 10+ pages was confirmed (status filters need a browser)",
                 "reopen": "On europeana.transcribathon.eu filter Czech + Completed and find handwritten diaries or letters with 10+ pages of manual (not HTR) reviewed text; or a named-editor edition pairing Czech 1840-1965 cursive facsimiles with transcription"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Monumenta palaeographica Bohemiae (824834, medieval) and Old Czech Bibles; Brill proxy returned no 19c-20c Czech cursive editions. Check HathiTrust / Ebook Central in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           }
         ],
@@ -5522,6 +6344,19 @@
                 "source": "hu.wikisource Index:Bessenyei Gyorgy - Agis tragediaja 1772.djvu (3 q=3 pages)",
                 "url": "https://hu.wikisource.org/"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "hu-rmny-1473-1600",
+                "reason": "Stanford SearchWorks holds Régi magyarországi nyomtatványok 1473–1600 (2271702, 928 pp., facsimiles); logged hu-rmny-1473-1600.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -5540,6 +6375,18 @@
                 "date": "2026-12-24",
                 "reason": "Checked Zenodo API, Hugging Face API, HTR-United catalog.json (138 entries; only 1936-1958 EHRI Dataset includes hun), GitHub API, Internet Archive, Wikimedia Commons, dHUpla (OSZK), and tmk.nytud.hu. Zenodo 18225775 (ELTE Arany) is restricted/0 files/19c; 18277764 is synthetic; SKRIPTOR SSPT1 (11218527) is print/type and SSM1 (11109087) is embargoed. dHUpla Teleki (1796) has 2550x3213 manuscript scans + line zones but is ©In Copyright and explicitly modernized (not betűhív/diplomatic). TMK is normalized text-only. Hungaricana returned HTTP 403 to script access.",
                 "reopen": "An open-licensed set of >=10 scanned 1550-1790 Hungarian handwritten archival/chancery pages with independent diplomatic (betűhív) human transcription: check Hungaricana/MNL in a browser, Monasterium.net Hungarian-language early modern charters, or public Transkribus/OSZK/ELTE exports when released."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Magyar művelődéstörténeti lexikon (5827346, encyclopedia) only; Brill proxy returned no 16c-18c Hungarian chancery facsimile editions. Check dHUpla / Ebook Central / JSTOR in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -5635,6 +6482,18 @@
                 "reason": "source_harvest had no unseen candidates; searched web, Zenodo, Hugging Face, GitHub (DeLORo/ROCC), Transkribus (Burlacu & Rabus 2021), Arhivele Naționale (descopera.arhivelenationale.ro), biblacad.ro, digibuc.ro, biblioteca-digitala.ro, and ro.wikisource.org. No open downloadable 10+ page archival/chancery manuscript corpus with page-aligned original Cyrillic Unicode transcriptions found (DeLORo/ROCC lacks public corpus download and focuses on Latin transliteration; scholarly editions transliterate to Latin; ro.wikisource only has short texts like 1-leaf Scrisoarea lui Neacșu).",
                 "reopen": "Open downloadable page-aligned Romanian Cyrillic manuscript corpus in original Cyrillic Unicode (e.g., ROCC/Transkribus release with Cyrillic GT, or a scholarly Cyrillic-edition facsimile volume with >=10 plates)."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned 0 hits for paleografia romaneasca; Brill proxy returned no Romanian Cyrillic facsimile editions. Check English/French SearchWorks queries + HathiTrust in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -5653,6 +6512,18 @@
                 "date": "2026-12-24",
                 "reason": "Searched Zenodo, Hugging Face, GitHub/HTR-United, Kaggle, Transkribus Model Hub, Wikimedia Commons, ro.wikisource.org, digibuc.ro, biblacad.ro, digitool.bibnat.ro, dspace.bcucluj.ro, biblioteca-digitala.ro, europeana.eu, and transcribathon.eu. No open-licensed, downloadable, page-aligned 1870-1965 Romanian Latin-script cursive correspondence/drafts dataset with paired human transcriptions found. Kaggle mariuspenteliuc/rts-ocr is 1833-1864 Romanian Transitional Script (hybrid Cyrillic-Latin, already logged). biblacad.ro documents Mihai Eminescu's 46 volumes (~14,000-15,478 pp.) and EMI text-image DB project plus Alecsandri/Caragiale/Creanga/Maiorescu archives, without bulk open export. europeana.eu lists MNLR correspondence (Rebreanu, Pillat, Galaction, Macedonski, Zamfirescu, Iosif, Ibraileanu) and transcribathon.eu lists 1917 Romanian WWI items interactively, without bulk paired GT. ro.wikisource.org hosts Eminescu-Micle and Creanga-Eminescu letters as text-only (no ProofreadPage scans).",
                 "reopen": "An open-licensed set of >=10 scanned 1870-1965 Romanian Latin-script cursive handwritten pages (letters/drafts/diaries) with page-aligned human transcriptions: check Transcribathon.eu Romanian WWI/19c-20c stories interactively, biblacad.ro EMI virtual library / BCU Iasi PROEM if open facsimile+text pairs are exported, Europeana MNLR items with paired transcriptions, or future HTR-United/Zenodo Romanian Latin cursive releases."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned 0 hits for scrisori manuscris; Brill proxy returned no 19c-20c Romanian cursive editions. Check HathiTrust / Ebook Central in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -5890,6 +6761,18 @@
                 "reason": "Web search for page-level 1920-1980 Amharic print ground truth: only line/word datasets (HHD-Ethiopic, Fidel)",
                 "reopen": "A page-aligned, human-edited original-script transcription of a scanned Amharic book, 10+ pages"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks holds Ullendorff Amharic Chrestomathy (2383441) and Eadie Amharic Reader (21151, 1924, 278 pp. — check if clean 20c Amharic print with online HathiTrust pair in Live Try 2).",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -5928,6 +6811,18 @@
                 "source": "Beta Masaheft EMML1832 TEI (Archives of Hayq documentary additions, 7 clean sides)",
                 "url": "https://github.com/BetaMasaheft/Manuscripts"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "already_in_clickthroughs",
+                "reason": "Already handed off gez-bnf-abb247-physiologus (11 folios); SearchWorks also holds Bandlet of Righteousness (1500248, 67 plates) and Uhlig Introduction to Ethiopian Palaeography (347514).",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -5943,7 +6838,19 @@
               "africa-amharic-rulers-letters"
             ],
             "lead": "British Library EAP / SOAS / Ethiopian National Archives",
-            "notes": "Cursive epistolary and diplomatic Amharic paper hands distinct from 20c book-style N41."
+            "notes": "Cursive epistolary and diplomatic Amharic paper hands distinct from 20c book-style N41.",
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "already_in_clickthroughs",
+                "reason": "Already has requested lead africa-amharic-rulers-letters (confirmed in SearchWorks 1633769); SearchWorks also holds Acta Aethiopica vol. IV (in00001153535, 2021).",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
+            ]
           }
         ],
         "headroom_note": "Both Ge'ez MSS (N14 0.740, N67 0.929) and Amharic MS (N41 0.698) are strong!"
@@ -6036,6 +6943,19 @@
                 "reason": "Coptic SCRIPTORIUM Bohairic corpora (keyed or OCRed from printed editions), Hugging Face/web search for Bohairic manuscript HTR sets (SCAM and its leaves are Sahidic; nomikos model card names no manuscripts), Vatican digital-edition search",
                 "reopen": "A page- or line-diplomatic transcription of a non-scriptural Bohairic manuscript with matching page images. Checked 2026-12-24: kkkamur07/nomikos training-pipeline release card (coptic-manuscript-htr) is Sahidic CLM 359 only (no images). Unchecked: whether Evelyn-White 1926 (monasteriesofwdi01evel, 34 MB PDF on IA) has >=10 Bohairic plates paired with Unicode text elsewhere (none found on GitHub)."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "cop-miroshnikov-st-george-2024",
+                "reason": "Stanford SearchWorks holds Miroshnikov (2024) Coptic Versions of the Martyrdom of Saint George (in00000421687, Bohairic/Sahidic/Fayyumic edition + color plates); logged cop-miroshnikov-st-george-2024.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           }
         ],
@@ -6085,6 +7005,18 @@
                 "reason": "Checked Zenodo API (samut thai, samut khoi, thai manuscript, thai handwritten, thai HTR, ใบลาน, สมุดไทย), Hugging Face Datasets API, GitHub API, HTR-United catalog.json (138 entries, 0 Thai), Thai Wikisource Index NS 252, Internet Archive API, Wikimedia Commons categories, and institutional portals (National Library of Thailand digital.nlt.go.th, Vajirayana, British Library EAP, DREAMSEA/CrossAsia, thaimanuscripts.de). HF fwgpiyawudk/RapeepornChamchong_Thai_Handwritten_Scripts_from_Ancient_Manuscripts returns HTTP 401 Unauthorized (gated/private); thanapatchara/khom-samut-character-refs is empty (.gitattributes only); iapp/thai_handwriting_dataset and sivakorn-su/thai-handwriting-textdisjoint-v1 are modern crowdsourced sentences (BEST2019 + Wang); typhoon-ai/ThaiOCRBench is a modern multi-task VLM benchmark; finema-lab/thai-ocr-corrected-test-progress is a boolean review table only. Thai Wikisource NS 252 has only a single 1-page autograph letter (ดัชนี:จดหมาย ร.๘ ถึงสมเด็จย่า (๑๐-๒๑).jpg); IA 19SiameseManuscriptss is a single image with no transcription; IA 20240216_20240216_1639 is a 2024 PDF with auto-OCR only. Wellcome Collection Thai MS images on Commons lack paired transcriptions. No open-licensed >=10-page 1800-1940 Thai handwritten samut thai dataset with human diplomatic transcriptions found.",
                 "reopen": "An open-licensed set of >=10 scanned 1800-1940 Thai handwritten samut thai / folding-book manuscript pages with independent original-script human transcription: e.g. if fwgpiyawudk/RapeepornChamchong_Thai_Handwritten_Scripts_from_Ancient_Manuscripts becomes publicly accessible, or if NLT / BL EAP / DREAMSEA / Mahasarakham University releases page-aligned diplomatic GT."
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned Asian manuscript survey (11515414); Brill proxy returned 0 hits. Check HathiTrust / CrossAsia / Ebook Central in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -6118,6 +7050,18 @@
                 "source": "th.wikisource ดัชนี:สยามรัฐเปลี่ยนแปลงการปกครองฯ (๑) - ๒๔๗๕.pdf (4 pages)",
                 "url": "https://th.wikisource.org/"
               }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks returned English Bangkok Post and Chinese Sing Thai Wan Pao; Brill proxy returned none. Check HathiTrust / ProQuest in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              }
             ]
           },
           {
@@ -6136,6 +7080,19 @@
                 "date": "2026-12-24",
                 "reason": "Harvest list plus English and Thai web searches for Tham (Lanna, Khun, Lu) and Khom manuscripts with page-aligned original-script text; only printed type, Thai-script transcriptions or images without text",
                 "reopen": "An edition with 10+ manuscript facsimile pages matched to Tham or Khom-script text (check Peltier editions in a library; retry lanna-manuscripts.efeo.fr)"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "lead_logged",
+                "lead_id": "lo-jaengsawang-anisong-2022",
+                "reason": "Stanford SearchWorks holds Jaengsawang (2022) Anisong Manuscripts: Lan Na and Lao Traditions (14369721, 525 pp., color facsimiles); linked to multi-source lead lo-jaengsawang-anisong-2022.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           },
@@ -6164,6 +7121,18 @@
                 "tier": "Tier 2",
                 "source": "th.wikisource จดหมายถึงพจน์ เภกะนันท์ (๑๙๗๐).pdf (1 ProofreadPage handwritten letter)",
                 "url": "https://th.wikisource.org/"
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-24",
+                "portals": [
+                  "Stanford SearchWorks",
+                  "De Gruyter Brill (Stanford EZproxy)"
+                ],
+                "outcome": "none_found",
+                "reason": "SearchWorks and Brill proxy returned no 20c Thai cursive letter/draft facsimile sets. Check HathiTrust / CrossAsia in Live Try 2.",
+                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
             ]
           }
@@ -6497,6 +7466,18 @@
             "reason": "Web search for a proofread 19th-century Yoruba transcription found only scans and raw OCR (Crowther 1843 dictionary and grammar, Bowen); this adds to 17 earlier search notes.",
             "reopen": "At least 10 scanned pages with independent human-checked Yoruba text, for example a library-supplied scholarly edition."
           }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "SearchWorks holds Barber (2026) Much Matter in a Penny Paper: Early Yoruba Print Culture in Lagos 1910-1930 (in00001439054) and Olunlade (10175587); verify if facsimiles+transcriptions in Live Try 2 + check HathiTrust/JSTOR.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
         ]
       },
       {
@@ -6523,6 +7504,18 @@
             "date": "2026-12-24",
             "reason": "Northcote Thomas 1913-14 Igbo texts and the 1923 CMS dictionary turned up only as scans, the Crowther primer is partly scripture with no transcription found, and ig.wikisource.org only redirects to the multilingual Wikisource already screened.",
             "reopen": "At least 10 scanned pages with independent human-checked Igbo text, for example revised level 4 Wikisource pages or a library-supplied scholarly edition."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "SearchWorks returned Ogbalu Omenala Igbo (7913720, 64 pp. — print only, no digital GT) and Emenyonu literary history; Brill proxy returned none. Check HathiTrust / Ebook Central / JSTOR in Live Try 2.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
           }
         ]
       },
@@ -6608,6 +7601,18 @@
         ],
         "handed_off": [
           "uz-bukhara-inqilabining-tarikhi-2010"
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "already_in_clickthroughs",
+            "reason": "Already logged uz-bukhara-inqilabining-tarikhi-2010; SearchWorks/Brill proxy returned secondary Bukhara geography/history works. Check HathiTrust / CrossAsia in Live Try 2.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
         ]
       },
       {
@@ -6640,7 +7645,19 @@
           "date": "2026-12-24",
           "url": "https://github.com/yhan818/Pashto-Dataset/tree/d9be05c704ec43c20dbecec4968d69784452ae61",
           "evidence": "Scarce-material fallback (exhausted 3/3): Han & Rychlik Pashto-Dataset non-Qur'an pages (azu_acku_bp173_4_ray62_1381 pg001-004 + bp189 pg011) — 5 pages with manual transcription (Tier 1, Group B; verify full-page line coverage)."
-        }
+        },
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "Searched Stanford SearchWorks and De Gruyter Brill (Stanford EZproxy); no qualifying >=10p facsimile+transcription edition found on Live Try 1.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
+        ]
       },
       {
         "rank": 40,
@@ -6941,6 +7958,18 @@
             "reason": "2026-12-24: el-kitep textbooks are AI-corrected OCR; short search found no human-edited page-aligned text.",
             "reopen": "Check wikisource.org Category:Кыргызча for proofread scan-backed pages."
           }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "SearchWorks returned printed Kyrgyz folklore/textbooks (11749665, 11112396, no paired digital GT); Brill proxy returned Uyghur Buddhism only. Check HathiTrust / Ebook Central in Live Try 2.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
         ]
       },
       {
@@ -6977,6 +8006,18 @@
             "source": "Multilingual Wikisource Namunai adabiyoti tojik (Cyrillic index, pp. 3-7)",
             "url": "https://wikisource.org/"
           }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "already_in_clickthroughs",
+            "reason": "Already has requested lead tg-ayni-intellectual-revolution; SearchWorks also holds Tarīkh-i Badakhshān (504954, 1959, 127 pp. facsimiles).",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
         ]
       },
       {
@@ -7005,6 +8046,18 @@
             "date": "2026-12-24",
             "reason": "Multilingual Wikisource (empty Turkmen category), Internet Archive Turkmen catalogue records 1800-1995 by title, and web searches for transcribed manuscript or periodical facsimiles.",
             "reopen": "At least 10 scanned historical pages with independent human text in the original script; Russian and Turkish Wikisource are still unread."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "SearchWorks returned Ottoman Turkish hits matching 'Türkmen' author name; Brill proxy returned none. Check HathiTrust / Ebook Central for Turkmen literary/historical editions in Live Try 2.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
           }
         ]
       },
@@ -7035,6 +8088,18 @@
             "reason": "2026-12-24: LocalDoc azerbaijani-htr-benchmark screened; pages only partly transcribed.",
             "reopen": "A release transcribing every line on at least 10 pages, or a proofread scanned edition."
           }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "SearchWorks returned 17c Turkish-Persian Book of Judith (14639087, scriptural) and manuscript catalogues; Brill proxy returned none. Check HathiTrust / Ebook Central in Live Try 2.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
         ]
       },
       {
@@ -7064,6 +8129,19 @@
             "reason": "2026-12-24 screen: Hugging Face, multilingual Wikisource, EAP and Cambridge project listings. No historical full pages with text.",
             "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
           }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "lead_logged",
+            "lead_id": "mn-altan-kurdun-mongolian-chronicle",
+            "reason": "Stanford SearchWorks holds Altan kürdün mingyan gegesütü bičig (1319890, 1958, 125 pp. traditional Mongolian facsimiles), Bolur toli (1319848), and Erdeni-yin erike (2012950); logged mn-altan-kurdun-mongolian-chronicle.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
         ]
       },
       {
@@ -7092,6 +8170,19 @@
             "date": "2026-12-24",
             "reason": "2026-12-24 screen: Hugging Face releases, Pappim, Digital Library of Lao Manuscripts (search level).",
             "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "lead_logged",
+            "lead_id": "lo-jaengsawang-anisong-2022",
+            "reason": "Stanford SearchWorks holds Jaengsawang (2022) Anisong Manuscripts: Lan Na and Lao Traditions (14369721, 525 pp., color facsimiles); logged lo-jaengsawang-anisong-2022.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
           }
         ]
       },
@@ -7152,6 +8243,19 @@
             "reason": "2026-12-24 third screen: harvest list (no candidates), Hugging Face datasets, web search; no real scans with original-script human text.",
             "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
           }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "lead_logged",
+            "lead_id": "dz-bhutan-writing-print-2021",
+            "reason": "Stanford SearchWorks holds Writing and Print Culture of Bhutan (in00000338697, 2021, 255 pp. color facsimiles) and National Council Rules of Procedure 2014 (14004176, Dzongkha/English); logged dz-bhutan-writing-print-2021.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
         ]
       },
       {
@@ -7180,6 +8284,18 @@
             "date": "2026-12-24",
             "reason": "2026-12-24 third screen: harvest list (no candidates), Hugging Face datasets, web search; no real scans with original-script human text.",
             "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "SearchWorks returned Cain Dhivehi grammar (4378598, 69 pp.); Brill proxy returned Maldivian literary studies. Check HathiTrust / Ebook Central / PARADISEC in Live Try 2.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
           }
         ]
       },
@@ -7215,7 +8331,19 @@
           "date": "2026-12-24",
           "url": "https://wikisource.org/wiki/Index:Akhriski_Fududa.djvu",
           "evidence": "Scarce-material fallback (exhausted 3/3): 1909 Somali Akhriski Fududa on multilingual Wikisource — 6 Page: entries (Tier 2, Group B)."
-        }
+        },
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "SearchWorks holds Schleicher Somali-Texte (2381643, 1900) and Saeed Somali (13025582 online); open-web known_source Akhriski Fududa already logged. Check HathiTrust in Live Try 2.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
+        ]
       },
       {
         "id": "rw",
@@ -7244,6 +8372,18 @@
             "date": "2026-12-24",
             "reason": "Kinyarwanda/Kirundi third search (2026-12-24): multilingual Wikisource categories hold only anthem pages; Internet Archive Menard grammar is a Google scan with no human transcription; no page-aligned dataset or edition found",
             "reopen": "A published diplomatic transcription keyed to page scans of pre-2000 Kinyarwanda or Kirundi material"
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "SearchWorks holds Nkejabahizi Rukinamubikomeye (8788604) and Rugamba Chansons rwandaises (4702187); Brill proxy returned none. Check HathiTrust / JSTOR / Ebook Central in Live Try 2.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
           }
         ]
       },
@@ -7279,7 +8419,19 @@
           "date": "2026-12-24",
           "url": "https://github.com/BetaMasaheft/Manuscripts",
           "evidence": "Scarce-material fallback (exhausted 3/3): Beta Masaheft BLorient2263.xml & ESmr001.xml (xml:lang='ti') — 1-2 <pb> edition divs (Tier 1, Group C)."
-        }
+        },
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "SearchWorks returned modern Tigrinya proverbs (in00000098881, 14153879 — no digital GT pair) and Tigre grammars; open-web known_source Beta Masaheft already logged. Check HathiTrust / Ebook Central in Live Try 2.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
+        ]
       },
       {
         "id": "st-tn-zu",
@@ -7367,6 +8519,18 @@
             "reason": "Third search (web: 19th-century digitized texts, Gutenberg, Wikisource, Distributed Proofreaders) found no page-aligned human transcription of a Creole work.",
             "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
           }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "SearchWorks holds Hall Haitian Creole: Grammar, Texts, Vocabulary (44646, 1953) and 1-page MS (vp403sw8742); Brill proxy returned none. Check HathiTrust / Project MUSE / JSTOR in Live Try 2.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
         ]
       },
       {
@@ -7399,6 +8563,18 @@
         ],
         "handed_off": [
           "gn-guarinihape-tecocue-2016"
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "already_in_clickthroughs",
+            "reason": "Already logged gn-guarinihape-tecocue-2016; SearchWorks also holds Orantin (2025) Les prêches du labeur: missions jésuites du Paraguay (in00001004115, 388 pp. facsimiles — inspect in Live Try 2) and AILLA check pending in Live Try 3.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          }
         ]
       },
       {

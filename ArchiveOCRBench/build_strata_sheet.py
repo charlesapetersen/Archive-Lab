@@ -276,6 +276,8 @@ def build_rows(
                 "attempts": tries_n,
                 "max_attempts": max_tries,
                 "tries": tries,
+                "live_tries": sl.get("live_tries") or [],
+                "live_attempts": len(sl.get("live_tries") or []),
                 **lik,
                 "strata": st_details,
                 "strata_count": len(st_details),
@@ -332,6 +334,8 @@ def build_rows(
             "attempts": tries_n,
             "max_attempts": max_tries,
             "tries": tries,
+            "live_tries": entry.get("live_tries") or [],
+            "live_attempts": len(entry.get("live_tries") or []),
             **lik,
             "strata": st_details,
             "strata_count": len(st_details),
@@ -387,6 +391,8 @@ def build_rows(
             "attempts": tries_n,
             "max_attempts": max_tries,
             "tries": tries,
+            "live_tries": entry.get("live_tries") or [],
+            "live_attempts": len(entry.get("live_tries") or []),
             **lik,
             "strata": st_details,
             "strata_count": len(st_details),
@@ -430,6 +436,8 @@ def build_rows(
             "attempts": 0,
             "max_attempts": max_tries,
             "tries": [],
+            "live_tries": [],
+            "live_attempts": 0,
             "fill_likelihood": None,
             "fill_likelihood_label": None,
             "fill_likelihood_pct": -1,
@@ -469,6 +477,8 @@ def build_rows(
             "attempts": len(tries),
             "max_attempts": max_tries,
             "tries": tries,
+            "live_tries": rg.get("live_tries") or [],
+            "live_attempts": len(rg.get("live_tries") or []),
             "fill_likelihood": None,
             "fill_likelihood_label": None,
             "fill_likelihood_pct": -1,
@@ -776,7 +786,8 @@ const COLUMNS = [
   { key: "modality", label: "Modality", cls: "col-narrow" },
   { key: "script", label: "Script & Period" },
   { key: "status_sort", label: "Status", cls: "col-narrow" },
-  { key: "attempts", label: "Tries", cls: "col-tries", title: "Recorded search attempts / max attempts" },
+  { key: "attempts", label: "Tries", cls: "col-tries", title: "Recorded engine search attempts / max attempts" },
+  { key: "live_attempts", label: "Live", cls: "col-tries", title: "Recorded live-session (Stanford / login portal / debug Chrome) attempts" },
   { key: "fill_likelihood_pct", label: "Likelihood", cls: "col-narrow", title: "Rough heuristic likelihood of finding a qualifying source with more attempts" },
   { key: "detail_count", label: "Leads, Manual Follow-Ups & Attempt Log" },
   { key: "pages_total", label: "Strata / Pages", num: true, cls: "col-narrow" },
@@ -862,6 +873,7 @@ function filteredRows() {
     if (state.status === "held" && r.status !== "held") return false;
     if (state.status === "exhausted" && r.status !== "exhausted") return false;
     if (state.status === "short_covered" && !isShortCovered(r)) return false;
+    if (state.status === "needs_live" && !(["open", "held", "exhausted"].includes(r.status) && (r.live_attempts || 0) === 0)) return false;
     if (state.status === "covered" && r.status !== "covered") return false;
     if (state.status === "retired" && r.status !== "retired") return false;
     if (state.modality !== "all" && r.modality.toLowerCase() !== state.modality) return false;
@@ -996,6 +1008,22 @@ function renderDetailCell(r) {
     td.append(b);
   }
 
+  if (r.live_tries && r.live_tries.length) {
+    const det = el("details", null, "tries-details");
+    if (state.expandAll) det.open = true;
+    det.append(el("summary", `Live-session attempts (${r.live_tries.length} Stanford/portal ${r.live_tries.length === 1 ? "try" : "tries"})`));
+    r.live_tries.forEach((t, idx) => {
+      const te = el("div", null, "try-entry");
+      te.append(el("span", `Live ${idx + 1} · ${t.date || "?"} `, "try-date"));
+      if (t.outcome) te.append(badge(t.outcome, t.outcome === "lead_logged" ? "is-covered" : t.outcome === "already_in_clickthroughs" ? "is-held" : "is-open"), document.createTextNode(" "));
+      if (t.lead_id) te.append(el("code", t.lead_id), document.createTextNode(" · "));
+      if (t.portals && t.portals.length) te.append(el("em", `[${t.portals.join(", ")}] `));
+      appendLinkedText(te, t.reason || "");
+      det.append(te);
+    });
+    td.append(det);
+  }
+
   if (r.tries && r.tries.length) {
     const det = el("details", null, "tries-details");
     if (state.expandAll) det.open = true;
@@ -1036,6 +1064,7 @@ function renderAll() {
     ["held", `Held · Manual Follow-up (${all.filter(r => r.status === "held").length})`],
     ["exhausted", `Exhausted 3/3 (${all.filter(r => r.status === "exhausted").length})`],
     ["short_covered", `Short (<10p) (${all.filter(isShortCovered).length})`],
+    ["needs_live", `Needs Live Try (${all.filter(r => ["open", "held", "exhausted"].includes(r.status) && (r.live_attempts || 0) === 0).length})`],
     ["covered", `Covered (${all.filter(r => r.status === "covered").length})`],
   ], "status");
 
@@ -1107,6 +1136,14 @@ function renderAll() {
       if (r.attempts > 0) tdAtt.title = `${r.attempts} failed attempt(s) before covering`;
     } else {
       tdAtt.textContent = `${r.attempts}/${r.max_attempts}`;
+    }
+
+    const tdLive = tr.insertCell();
+    tdLive.className = "col-tries";
+    if (r.status === "covered") {
+      tdLive.textContent = (r.live_attempts || 0) > 0 ? `${r.live_attempts}p` : "—";
+    } else {
+      tdLive.textContent = `${r.live_attempts || 0}/3`;
     }
 
     const tdLik = tr.insertCell();
