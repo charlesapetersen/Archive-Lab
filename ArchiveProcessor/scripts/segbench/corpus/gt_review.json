@@ -279,6 +279,7 @@
     "n260_santali_wikisource.py": "44e18bab9de9eae45bc2d3dbc122fcd9519a31eefa993430990041a5305c9452",
     "n262_mizo_wikisource.py": "cedff35e99ae8e933752b6977f34fd8c90b03122c0a02aebb2faffc1380741e0",
     "n263_emakhuwa_macua.py": "7672dfc725e253c03cf2a756f597588f1a01cb1132c64db81230aec030540fef",
+    "n264_sindhi_hellosindh.py": "f4ff33dc5c84c2cd2612a1df4d17a5ff9ee98fea5d5c9d4466d24b87a8acd3e5",
     "n26_coptic_print.py": "1e242baac3012ab2da638c9421a429c753f6257b05afe3d3edcd57594fbd7deb",
     "n27_ticha_zapotec.py": "bf866ca7079b5d11dee5ae272dc7cb2d9156101d6cc2ba498f099255fcf98f3b",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
@@ -3099,16 +3100,16 @@
     "N254": {
       "gt_origin": "external-human-verified",
       "host": "cal.huc.edu",
-      "review_evidence": "25 lowest-lacuna Sasanian-era (c. 4th–7th c. CE) Jewish Babylonian Aramaic incantation bowls from Aramaic Bowl Spells Vol. 1 (MS 1927/1928/1929/2053 series). Colour photographic plates extracted from Brill PDF (892x892 / 1299x1293 RGB JPEG, zero line drawings); reference text from CAL file 70701 (human-edited Hebrew square script Unicode, editorial brackets/dots/combining marks stripped). Visually verified JBA 55 and JBA 62.",
       "publisher": "Brill (Shaked, Ford, & Bhayro, 2013) / Comprehensive Aramaic Lexicon (CAL file 70701)",
+      "review_evidence": "25 lowest-lacuna Sasanian-era (c. 4th–7th c. CE) Jewish Babylonian Aramaic incantation bowls from Aramaic Bowl Spells Vol. 1 (MS 1927/1928/1929/2053 series). Colour photographic plates extracted from Brill PDF (892x892 / 1299x1293 RGB JPEG, zero line drawings); reference text from CAL file 70701 (human-edited Hebrew square script Unicode, editorial brackets/dots/combining marks stripped). Visually verified JBA 55 and JBA 62.",
       "sha256": "e364c4c7b023215670a3f46978c28c61178e74f0262ec0dc1470379f3321d1bd",
       "url_field": "reference_url"
     },
     "N255": {
       "gt_origin": "external-human-verified",
       "host": "github.com",
-      "review_evidence": "23 single-page crops (23,128 truth chars, 275 lines) of William Midleton, Bardhoniaeth, neu brydydhiaeth, y llyfr kyntaf (London, 1593; STC 17914 / EEBO-TCP A07530). 400 ppi ProQuest EEBO microfilm two-page spreads split on vertical gutter line (ProQuest footer cropped), scaled to 2,000 px longer edge; paired with CC0 human-keyed EEBO-TCP TEI XML body (front/marginal notes excluded, EOL hyphens joined, combining macrons preserved, NFC normalized). Visually verified a3r, p004, p016, and p017.",
       "publisher": "ProQuest EEBO (Huntington Library copy, microfilm 437:05) / EEBO-TCP (CC0)",
+      "review_evidence": "23 single-page crops (23,128 truth chars, 275 lines) of William Midleton, Bardhoniaeth, neu brydydhiaeth, y llyfr kyntaf (London, 1593; STC 17914 / EEBO-TCP A07530). 400 ppi ProQuest EEBO microfilm two-page spreads split on vertical gutter line (ProQuest footer cropped), scaled to 2,000 px longer edge; paired with CC0 human-keyed EEBO-TCP TEI XML body (front/marginal notes excluded, EOL hyphens joined, combining macrons preserved, NFC normalized). Visually verified a3r, p004, p016, and p017.",
       "sha256": "acc0bc010cbeb5f37293970ed7c85e505b32ec273e8ee708312f10fe1baa84d8",
       "url_field": "reference_url"
     },
@@ -3170,6 +3171,15 @@
       "publisher_work": "https://aclanthology.org/2024.emnlp-main.824/",
       "review_evidence": "Tier 2: the paper (section 4.2) says Google Vision output was corrected by hand with two volunteers who reviewed the text against the images. It gives no transcription standard or second review, and the text does not keep printed line breaks or always the printed accents, so it is not counted as a verified diplomatic transcription. Extracted deterministically by n263_emakhuwa_macua.py from the parquet at a pinned revision and SHA-256; drawn by reference length and a fixed seed. No text authored, checked or corrected by an LLM; an agent viewed two crops to judge legibility and the transcription's conventions and changed nothing.",
       "sha256": "8ffb9d2a123e2f819fb600aee7c1bd5b410a59148bb3f67dfa49bf6826f5062d",
+      "url_field": "reference_url"
+    },
+    "N264": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "huggingface.co",
+      "publisher": "Hello Sindh (hellosindh/Sindhi-OCR-Benchmark); books credited to Sindh Salamat and Sindh.org.",
+      "publisher_work": "https://huggingface.co/datasets/hellosindh/Sindhi-OCR-Benchmark",
+      "review_evidence": "Tier 2: 12 black-on-white printed full_page images with human-entered Sindhi transcripts from metadata.csv (no multi-reviewer validation declared). Extracted deterministically by n264_sindhi_hellosindh.py from pinned metadata.csv SHA-256; images were viewed only to verify legibility, script alignment and layout (which excluded hs17, glossy/red covers hs15/hs26, title page hs16, and short snippets under 400 chars). No text authored, checked or corrected by an LLM.",
+      "sha256": "24834516c02e6405a05ecc00bc80c253bbaa636c62d32be3d456d0320641e86f",
       "url_field": "reference_url"
     },
     "N27": {
