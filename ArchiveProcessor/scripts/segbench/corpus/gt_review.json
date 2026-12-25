@@ -379,6 +379,8 @@
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
     "n320_awadhi_padmavat_1924.py": "211ac871ce533de6e0689631665615bef5e0fad1ed8eaac3973d450e33f5b7e7",
     "n321_uk_javorskyj_skoropys_1691_1698.py": "17579852c587ded34e4509451b38b761322d4f3c20c999fb84f01c70e2c4b7ad",
+    "n322_lahndi_shabad_kosh_2019.py": "6431b336dc2246e8e43fbdd48c3469fd7afa7f19b64ad6b7882ec065fe38177e",
+    "n323_ru_uspenskii_poluustav_1541_1552.py": "4927c6e57bd7bae68b6111cb94d9bb9d5969f163ed431d4569d31437e77da5d8",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
@@ -497,8 +499,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n322_lahndi_shabad_kosh_2019.py": "6431b336dc2246e8e43fbdd48c3469fd7afa7f19b64ad6b7882ec065fe38177e"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4187,6 +4188,24 @@
       "sha256": "3751decc24d74e4180208fdee8760e233f4baffd612e92471896067d9317c97d",
       "url_field": "reference_url"
     },
+    "N322": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "pa.wikisource.org",
+      "notes": "CC BY-SA 4.0 2019 Kotkapura printed dictionary (Wikimedia VRT PermissionTicket 2019081610002196); Wikimedia Commons PDF scans (publish_image=false, licence_permits_images=true); Punjabi Wikisource ProofreadPage q=4 (pp. 22, 24, 26) and q=3 (pp. 40-190) human-proofread text with 5 deterministic Check 5 scan-verified punctuation/diacritic fixes.",
+      "publisher": "Arorbans Sabha (Regd.), Kotkapura (Faridkot, Punjab, India, July 2019) — Harnam Singh 'Harlaaj', Lahindi Panjabi de Chugwein Shabdan da 'Shabad-Kosh'; digitized on Wikimedia Commons & proofread (q=3/4) on Punjabi Wikisource",
+      "review_evidence": "12 spread-out, crisp Lahnda (Western Punjabi / Saraiki) dictionary pages in Gurmukhi script (PDF pp. 22, 24, 26, 40, 60, 80, 100, 120, 140, 160, 180, 190; printed pp. 18-186; 14,002 chars, 405 lines) paired with 960px-wide RGB JPEGs rendered from the 438 DPI CC BY-SA 4.0 PDF (zero embedded text layer; PDF SHA-256 d40ef5503c1540b46adc468cc1e73f2d08251e5b0857fcede5e72a24efb88ba4). Extracted deterministically by n322_lahndi_shabad_kosh_2019.py (stage1 == stage2; script SHA-256 6431b336dc2246e8e43fbdd48c3469fd7afa7f19b64ad6b7882ec065fe38177e; source-pairs.jsonl SHA-256 cf1688f7f4b4561c1feeaff8b60c2becfcebba8f209d2851f9a11c705983c602) from Punjabi Wikisource q=4 (pp. 22, 24, 26) and q=3 (pp. 40-190) revisions with 5 visually verified Check 5 fixes (p024 colon, p026 closing paren and nukta, p060 tippi, p100 colon, p120 quotes). Visually inspected rendered PNGs for cover, title, intro, and dictionary pp. 22, 24, 26, 40, 60, 80, 100, 120, 140, 160, 180, 190. First Lahnda (ISO 639-3: lah) stratum and only second Gurmukhi (Guru) stratum in ArchiveOCRBench; secular lexicography (Check 1 pass). Clean pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 39.09 MB peak RSS): 0 Lahnda records, 0 Gurmukhi script_regex records, 0 metadata hits, 0 text identifier hits, 0 passage hits (288 anchors), 0 image SHA-256 hits, 0 intradraw matches (66 pairs, 8 borderline from shared page frame), 0 held-out perceptual matches (28,080 pairs, 0 borderline), 0 manifest duplicates.",
+      "script_sha256": "6431b336dc2246e8e43fbdd48c3469fd7afa7f19b64ad6b7882ec065fe38177e",
+      "sha256": "fd676d84dbe2d79c1305b3e481a243105a0788bd2f9e2f23a57083bf89a6a36b",
+      "url_field": "reference_url"
+    },
+    "N323": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "huggingface.co",
+      "publisher": "wjbmattingly/wjbmattingly-old-church-slavonic-mixed (HF auto-gated); State Historical Museum (GIM, Moscow) Sin. 992/994/995",
+      "review_evidence": "12 visually verified 16th-century Muscovite poluustav (semi-uncial) open manuscript spreads (49,107 chars, 1,961 lines; Velikie Minei Chetii, Uspenskii spisok, 1541-1552, GIM Sin. 992 March [3 spreads], Sin. 994 May [5 spreads], Sin. 995 June [4 spreads]) from HF dataset wjbmattingly/wjbmattingly-old-church-slavonic-mixed (click-through lead ru-wjbmattingly-ocs-poluustav). Excluded 08_Usp_Mai_Sin_994-0529 (half-transcribed right page only) and 15_Usp_Mai_Sin_994-0272 (3 mid-line U+00AC markers). Unmodified 3999x2250 RGB JPEGs (publish_image=false). Diplomatic historical-Cyrillic Unicode cleaned strictly of CRLF, trailing whitespace, and editorial line-end U+00AC break markers. Deterministic builder n323_ru_uspenskii_poluustav_1541_1552.py (source-pairs.jsonl SHA-256 7be0ca67d5f3afff2350aab9c5ef07d97189d345bc7961d236d81f8a5460d555). Clean pinned CHURRO-DS cbeaba69 audit (99.25 MB peak RSS): 11 Russian records, 0 metadata hits, 24 generic false-positive text identifier hits, 0/1,814 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches (14 borderline), 0/66 intradraw matches (19 borderline), 0 manifest duplicates.",
+      "sha256": "4de80dad66fb705002c0b1e7faec0743c82a83b0c3df3b12f6cb684b638418b8",
+      "url_field": "reference_url"
+    },
     "N33": {
       "gt_origin": "external-human-verified",
       "host": "pa.wikisource.org",
@@ -4734,16 +4753,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N322": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "pa.wikisource.org",
-      "notes": "CC BY-SA 4.0 2019 Kotkapura printed dictionary (Wikimedia VRT PermissionTicket 2019081610002196); Wikimedia Commons PDF scans (publish_image=false, licence_permits_images=true); Punjabi Wikisource ProofreadPage q=4 (pp. 22, 24, 26) and q=3 (pp. 40-190) human-proofread text with 5 deterministic Check 5 scan-verified punctuation/diacritic fixes.",
-      "publisher": "Arorbans Sabha (Regd.), Kotkapura (Faridkot, Punjab, India, July 2019) — Harnam Singh 'Harlaaj', Lahindi Panjabi de Chugwein Shabdan da 'Shabad-Kosh'; digitized on Wikimedia Commons & proofread (q=3/4) on Punjabi Wikisource",
-      "review_evidence": "12 spread-out, crisp Lahnda (Western Punjabi / Saraiki) dictionary pages in Gurmukhi script (PDF pp. 22, 24, 26, 40, 60, 80, 100, 120, 140, 160, 180, 190; printed pp. 18-186; 14,002 chars, 405 lines) paired with 960px-wide RGB JPEGs rendered from the 438 DPI CC BY-SA 4.0 PDF (zero embedded text layer; PDF SHA-256 d40ef5503c1540b46adc468cc1e73f2d08251e5b0857fcede5e72a24efb88ba4). Extracted deterministically by n322_lahndi_shabad_kosh_2019.py (stage1 == stage2; script SHA-256 6431b336dc2246e8e43fbdd48c3469fd7afa7f19b64ad6b7882ec065fe38177e; source-pairs.jsonl SHA-256 cf1688f7f4b4561c1feeaff8b60c2becfcebba8f209d2851f9a11c705983c602) from Punjabi Wikisource q=4 (pp. 22, 24, 26) and q=3 (pp. 40-190) revisions with 5 visually verified Check 5 fixes (p024 colon, p026 closing paren and nukta, p060 tippi, p100 colon, p120 quotes). Visually inspected rendered PNGs for cover, title, intro, and dictionary pp. 22, 24, 26, 40, 60, 80, 100, 120, 140, 160, 180, 190. First Lahnda (ISO 639-3: lah) stratum and only second Gurmukhi (Guru) stratum in ArchiveOCRBench; secular lexicography (Check 1 pass). Clean pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 39.09 MB peak RSS): 0 Lahnda records, 0 Gurmukhi script_regex records, 0 metadata hits, 0 text identifier hits, 0 passage hits (288 anchors), 0 image SHA-256 hits, 0 intradraw matches (66 pairs, 8 borderline from shared page frame), 0 held-out perceptual matches (28,080 pairs, 0 borderline), 0 manifest duplicates.",
-      "script_sha256": "6431b336dc2246e8e43fbdd48c3469fd7afa7f19b64ad6b7882ec065fe38177e",
-      "sha256": "fd676d84dbe2d79c1305b3e481a243105a0788bd2f9e2f23a57083bf89a6a36b",
       "url_field": "reference_url"
     }
   }

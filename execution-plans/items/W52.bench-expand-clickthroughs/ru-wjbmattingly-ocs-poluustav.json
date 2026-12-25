@@ -7,13 +7,15 @@
   "access": "manual-gate",
   "blocker": "Auto-gated Hugging Face dataset (resolved 2026-12-25 via authenticated account charlesapetersen).",
   "what_to_download": "20 full-page ('granularity=page') manuscript images + diplomatic historical-Cyrillic Unicode .txt pairs saved in ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/ru-wjbmattingly-ocs-poluustav/ (14 pages from 1541-1552 Muscovite Uspenskii spisok Sin. 992/994/995).",
-  "status": "downloaded",
+  "status": "frozen",
   "added_by": "live-session-retired-open-sweep",
   "added_date": "2026-12-25",
-  "notes": "Downloaded 2026-12-25: 20 full-page manuscript pairs (~1 MB/page, 1,050-6,147 diplomatic historical-Cyrillic Unicode chars/page), including 14 distinct pages of Usp_Maerz_Sin_992 / Usp_Mai_Sin_994 / Usp_Juni_Sin_995 (1541-1552 Muscovite poluustav).",
+  "notes": "Downloaded 2026-12-25: 20 full-page manuscript pairs (~1 MB/page, 1,050-6,147 diplomatic historical-Cyrillic Unicode chars/page), including 14 distinct pages of Usp_Maerz_Sin_992 / Usp_Mai_Sin_994 / Usp_Juni_Sin_995 (1541-1552 Muscovite poluustav).\nFrozen as N323 (12 visually verified spreads, 49,107 chars, 1,961 lines, publish_image=false; fulfills retired Tier 1.a slot ru-hw-poluustav-14c-16c) on 2026-12-25.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "done",
     "checked_date": "2026-12-25",
     "summary": "Scans/plates and target-script text present: 40 files (18.7 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 20 img files, 53,496 text chars [Cyrillic 100% (47,940), Vertical 0% (77)]."
-  }
+  },
+  "frozen_stratum": "N323",
+  "frozen_date": "2026-12-25"
 }
