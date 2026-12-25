@@ -9098,6 +9098,11 @@
             "date": "2026-12-23",
             "reason": "2 earlier search notes in dead-ends.jsonl name Tajik without a usable source, the latest being 20261223-W52.bench-expand-strata-asia-mena-open-slot-dataset-sweep.md.",
             "reopen": "At least 10 scanned pages with independent human text in the original script, not listed in dead-ends.jsonl."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 3/3 (2026-12-25): source_harvest empty; HF TajikNLPWorld/tajik-ocr is synthetic poetry renders; Zenodo 25051047 (CA-OCR-Bench) is summary PDF only with no dataset link; GitHub tajik ocr/htr repos are app/skill stubs; Wikisource Index:Намунаи адабиёти тоҷик кириллӣ Садриддин Айнӣ.pdf (2010) still has only 6 level=3 pages (pp. 1-3 short frontmatter, ~3-4 substantive pages, already in fallback_candidates); IA taj-mem (154 items) and Lahuti are machine OCR only. Stanford ILL #459937/#459938 (tg-ayni-intellectual-revolution) remains in flight.",
+            "reopen": "Public release of CA-OCR-Bench (Zenodo 25051047), another >=10p real-scan Tajik Cyrillic set with independent human text, or arrival of Stanford ILL #459937/#459938."
           }
         ],
         "fallback_candidates": [
