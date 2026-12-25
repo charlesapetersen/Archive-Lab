@@ -143,6 +143,7 @@
     "l191_maguindanao_cartilla_1887.py": "1a1b2e055e15ebf3d0756c0ce7406d54d7ccc244f4570003c3b55be853f5d566",
     "l192_mohawk_hale_1883.py": "7bea55adfa12aea81809a7c85d4236bcb56ea66ec03c077d33f1d1b8c362163d",
     "l193_pangasinan_noli_1963.py": "fbf3e74a57dc0c7d8a16c8b1f018a3bda8dc0fbf53b3082019f9818b97127540",
+    "l194_ottawa_blackbird_1887.py": "9894a08ff5970bd430140d5bab11ed4043a82990fcffffdf634d1f48293af1fa",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
     "l21_hassall_letterbook.py": "7d8ea82ed9d2f5ae5650f09b881a359f0d0e3c7549afaa82b6cfa92b905f745a",
@@ -1580,6 +1581,16 @@
       "publisher": "Republic of the Philippines / José Rizal National Centennial Commission (Manila, 1963; NHCP scan via multilingual Wikisource) & Wikisource",
       "review_evidence": "12 consecutive prose pages opening Chapter 1 (Tekap 1: Sakey a Doipo, PDF pp. 25–36 = printed pp. 1–12; 24,684 chars, 119 lines) from José Protacio Rizal, Agmoak Didiwiten (Noli – Pangasinan), ed. José Rizal National Centennial Commission (Manila: Republic of the Philippines, 1963). First Pangasinan (ISO 639-3 pag, Glottolog pang1290, Austronesian / Northern Luzon) stratum in ArchiveOCRBench. Rendered at 150 DPI from NHCP PDF hosted on multilingual Wikisource (SHA-256 878ded2cca58a5ce3beaebf98013ec97192589835778f7ebe436e6bc0cce3585). Ground truth extracted deterministically by l193_pangasinan_noli_1963.py from pinned Wikisource ProofreadPage level-4 revisions (stage1 == stage2, source-pairs.jsonl SHA-256 87afb5bc586668f009685c8461056c556412696e2a2bd41b966d2e285c28afc7) with visually verified Check 5 typo fixes on pp. 25, 26, 27, 28, 30, and 35. Visually inspected all 12/12 rendered pages. Zero CHURRO-DS cbeaba69 overlap.",
       "sha256": "b6b22a8ac8d107bc519841fe8dc1ddff4f053b86376167bcffed4980cc6bf65b",
+      "url_field": "reference_url"
+    },
+    "L194": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "notes": "12 consecutive crisp 100% secular Ottawa/Odawa (otw) grammar, vocabulary, and everyday dialogue pages (printed pp. 117-128; PDF pp. 125-136) from Andrew J. Blackbird, History of the Ottawa and Chippewa Indians of Michigan (1887). Kept conservatively at Tier 2.",
+      "publisher": "Project Gutenberg #6988 (visually checked against 1887 Ypsilanti scans)",
+      "review_evidence": "12 consecutive crisp secular Ottawa/Odawa (ISO 639-3: otw, Central Algonquian) grammar, vocabulary, and dialogue pages (printed pp. 117-128; PDF pp. 125-136; 17,587 total chars, 410 lines) from Andrew J. Blackbird, History of the Ottawa and Chippewa Indians of Michigan (Ypsilanti, MI: Ypsilantian Job Printing House, 1887; IA historyofottawac00blac, PDF SHA-256 4b8a81f5a2737c8558c0a14c0cf3b03215e1e98f35fc7a569bf831cb66137840) paired with Project Gutenberg #6988 (TXT SHA-256 1097a0c7614f7da25ccf6e5cae8e35517c4b536a75ba4c54fa3833c0d3e188c5). All 12 scans visually inspected; Check 1 fixes applied on pp. 119-120; trailing editor note on p. 128 and earlier Ch. XIV religious translations excluded. HF specialist search: 0 models for ottawa/odawa/chippewa/anishinaabe OCR/HTR.",
+      "sha256": "ea9668648ce22094f98d5093f2666e962637b0eadc2f4c489ab95a962d5eb459",
+      "tier": 2,
       "url_field": "reference_url"
     },
     "L20": {
