@@ -1,0 +1,21 @@
+{
+  "id": "south-asia-saraiki-ocr-themohal",
+  "stratum": "tier3:South Asia",
+  "language_script": "Saraiki (Shahmukhi / Perso-Arabic script, Jataki dialect, ISO 639-3: skr)",
+  "title": "themohal/saraiki-ocr-general-dataset (Hugging Face, CC-BY-4.0)",
+  "url": "https://huggingface.co/datasets/themohal/saraiki-ocr-general-dataset",
+  "access": "hf-manual-gate",
+  "blocker": "Hugging Face dataset is manually gated (`gated: manual`). Repo metadata shows 1.23 GB parquet (`data/train-00000-of-00001.parquet`), `license: cc-by-4.0`, `language: skr`, `size_categories: n<1K`, `task_categories: image-to-text`, last modified 2026-09-19.",
+  "what_to_download": "Request manual access on Hugging Face for themohal/saraiki-ocr-general-dataset; once approved, download data/train-00000-of-00001.parquet and README.md to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/south-asia-saraiki-ocr-themohal/. Inspect whether images are genuine scanned/photographed Saraiki pages or synthetic renders, check ground-truth quality and provenance, and check CHURRO-DS overlap.",
+  "pre_vet": {
+    "confirmed_plates_ge_10": null,
+    "confirmed_original_script": true,
+    "text_layer_type": "hf_gated_parquet",
+    "ill_page_range": null,
+    "provider": "Hugging Face (themohal)"
+  },
+  "status": "pending",
+  "added_by": "W52.bench-expand-acquire-2",
+  "added_date": "2026-12-24",
+  "notes": "Found during tier3:South Asia pass 2. All 22 Eighth Schedule Indian languages are already covered in ArchiveOCRBench (most recently N270 Kashmiri, N271 Dogri, N274 Bodo, N275 Maithili from sarvamai/indic-ocr-bench). Saraiki (skr, Shahmukhi) has no stratum yet. Note: themohal also hosts a separate synthetic dataset (themohal/saraiki-synthetic-ocr-dataset), so verify that general-dataset contains genuine real scans/photos before freezing."
+}

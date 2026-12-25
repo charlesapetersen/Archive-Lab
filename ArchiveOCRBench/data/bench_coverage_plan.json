@@ -7622,6 +7622,13 @@
           "reason": "Zero unseen source_harvest.py candidates for tier3:North America. Web searches across Hugging Face, Zenodo, GitHub, arXiv, and digital archives for Wright et al. (2026) Lakota OCR (arXiv:2610.25440, no public dataset release indexed yet), DEKoMix-P Mixtec grammars (FU Berlin, no public raw XML+scan release indexed), Yale Indian Papers Project / NNRC (predominantly English colonial petitions), Inuktitut/Plains Cree UCAS syllabics (tools/FSTs/text-only Hansard, no >=10p scan+GT set), Atuagagdliutit/Kalaallisut (scans without public GT dataset), and Beinecke Mi'kmaq hieroglyphic liturgy (Check 1 caution, no plain-text pair) found no new open >=10-page original-script scan+human-transcription set. Confirmed Codice de Huichapan, George Sword Lakota ledger, Rijhwani Kwak'wala, and Boas Tsimshian are already queued or logged.",
           "reopen": "Reopen if Wright et al. (arXiv:2610.25440) release their gold Lakota archival page transcriptions, if DEKoMix-P publishes Mixtec TEI-XML paired with scans, or when a new open >=10-page North American Indigenous scan+human-transcription set appears."
         }
+      ],
+      "South Asia": [
+        {
+          "date": "2026-12-24",
+          "reason": "Confirmed all 22 Eighth Schedule languages already covered (incl. N268/N270/N271/N274/N275 from sarvamai/indic-ocr-bench). Screened source_harvest (0 unseen), 37 HF queries (filed manual-gate lead south-asia-saraiki-ocr-themohal; downloaded and visually rejected vriti31/AnciDev due to binarized line bleed and GT typos), 16 Zenodo API queries (3 text/article/bbox-only hits), and Indic Wikisources (HTTP 429 on 13/14).",
+          "reopen": "Manual access granted for themohal/saraiki-ocr-general-dataset (verified real scans), Wikisource 429 clears for Indic non-Eighth-Schedule Index search, or a >=10p scan+human-GT dataset appears for Saraiki/Balochi/Bhojpuri/Sylheti/Garo/Kokborok/Mundari/Gondi/Prakrit/Sharada/Tirhuta/Lepcha/Limbu."
+        }
       ]
     }
   },
