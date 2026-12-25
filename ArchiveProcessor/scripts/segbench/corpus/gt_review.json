@@ -503,7 +503,8 @@
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
     "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "l202_noongar_moore_1842.py": "4f24bd28c2cbc47d927ff014cfd3a4d8f860ed30dcf48826cc1fcb1947ddeda6"
+    "l202_noongar_moore_1842.py": "4f24bd28c2cbc47d927ff014cfd3a4d8f860ed30dcf48826cc1fcb1947ddeda6",
+    "l204_bontoc_jenks_1905.py": "1de728f8048ef64bb8c3a9fab269e03ca6b4109cf4c93c2b78b6bbbe326803b0"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4802,6 +4803,14 @@
       "publisher": "Front-Justice Project (Burnel, Gille Levenson, Vitali, 2025, Zenodo 10.5281/zenodo.15836210, CC-BY 4.0 annotations)",
       "review_evidence": "12 full-page WWI French military court council (Conseil de guerre) pre-printed Formule n° 16 forms filled in by hand with purple rubber stamps and cursive ink entries (475 lines, 38,068 chars; 1914-1919, 4e armée dossiers 11_J_75(2)/76/77/78/79 and 10e armée dossier 11_J_185). Tier 4 forms-mixed-ephemera benchmark format stratum (medium: ledger_form, publish_image=false because images belong to the Front-Justice project while annotations are CC-BY 4.0). Images resized to 2048px max long edge (JPEG q88, RGB). ALTO-XML SegmOnto lines normalized to NFC, caret superscript markup stripped (N^o->N°, M^e->Me, 8^e->8e), and 8 verified printed-boilerplate OCR/keying typos corrected after visual inspection of 11_J_78_0002.jpg, 11_J_79_0005.jpg, and 11_J_185_0095.jpg. Selected only ultra-clean pages (0 '+' signature placeholders, 0 '⟦⟧' brackets). Published 2025-07-07 (post-CHURRO-DS).",
       "sha256": "2c78b008a688e44a887c2bc607c6078653f0c28c48e223a1a6f0286faa037870",
+      "url_field": "reference_url"
+    },
+    "L204": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "Bureau of Public Printing (Manila, 1905; Internet Archive University of Michigan scan atf7589.0001.001.umich.edu) & Project Gutenberg #3308",
+      "review_evidence": "12 consecutive crisp ruled bilingual vocabulary table pages (printed pp. 236–247; IA leaves 389–400; 19,980 chars, 677 lines) from Albert Ernest Jenks, The Bontoc Igorot (Manila, 1905). First Bontoc Igorot (ISO 639-3 bnc, Glottolog bont1247, Northern Luzon / Cordillera) stratum in ArchiveOCRBench. All 12 pages visually inspected: sharp 1905 Manila Bureau of Public Printing typography with ruled boxes, full phonetic diacritics (â, æ, ñ, û, ü, Ĕ, ĕ, Ĭ, ĭ, ū, ŭ, ′), no clipping or watermarks. Ground truth extracted deterministically from Project Gutenberg #3308 HTML by l204_bontoc_jenks_1905.py, splitting p. 246 and p. 247, retaining p. 247 Eleventh row, restoring 'i-sang′' prime and 'li′-fo' hyphen, and restoring original footnotes 1 and 2.",
+      "sha256": "bcd713553740caa7fdffcb1c16425de980d1bb8c5a72f3fac3715e2d68eb68ac",
       "url_field": "reference_url"
     }
   }

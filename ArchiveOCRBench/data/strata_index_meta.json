@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 499,
+    "strata_total": 500,
     "tier1_strata": 343,
-    "clusters_total": 1606,
-    "pages_total": 12045,
+    "clusters_total": 1607,
+    "pages_total": 12057,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -36,6 +36,7 @@
       "Balochi|Arab",
       "Bikol|Latn",
       "Bodo|Deva",
+      "Bontoc Igorot (Central Bontok) / English|Latn",
       "Brahui|Latn",
       "Braj Bhasha|Deva",
       "Buginese|Bugi",
@@ -177,19 +178,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 423,
+      "excluded_atlas_only": 424,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 946,
-      "excluded": 423,
+      "excluded": 424,
       "pending": 237
     },
     "by_convention_flags_status": {
-      "pending_audit": 1606
+      "pending_audit": 1607
     },
     "by_difficulty_rating": {
-      "pending": 1606
+      "pending": 1607
     }
   },
   "strata": {
@@ -1611,6 +1612,15 @@
         "L203:ehri-online-editions-ih-fond-301-75b902",
         "L203:ehri-online-editions-ih-fond-301-78837f",
         "L203:ehri-online-editions-ih-fond-301-ca2fa3"
+      ]
+    },
+    "L204": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L204:bontoc-jenks-1905"
       ]
     },
     "L21": {
@@ -15931,6 +15941,38 @@
         "pol_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L204:bontoc-jenks-1905": {
+      "source_cluster_id": "L204:bontoc-jenks-1905",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L204",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "bontoc-igorot-cen-eb37fb_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Bontoc Igorot (Central Bontok) / English|Latn"
+      ]
     },
     "L21:32225996": {
       "source_cluster_id": "L21:32225996",
