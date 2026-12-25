@@ -1,0 +1,6 @@
+# 2026-12-24 — Backfill `review_evidence` on 8 `gt_review.json` entries & refresh `ArchiveOCRBench`
+
+- **Fixed `gt_review.json` publication blocker:** Eight existing strata (`N268`, `N270`, `N271`, `N273`, `N274`, `N275`, `N278`, `N280`) carried their full recorded review provenance under `review` (`N268`, `N270`, `N271`, `N274`, `N275`) or `note` (`N273`, `N278`, `N280`) instead of `review_evidence`. Copied each entry's existing text verbatim into `review_evidence` (original keys retained; zero changes to `sha256`, `gt_origin`, or ground truth).
+- **Verification:** `test_gt_publication.PublicationTests.test_hybrid_gt_tiers_and_review_evidence` passed immediately; the generated site/panel outputs are rebuilt in the follow-up decoupled commit via `ArchiveOCRBench/rebuild_generated.py` so `test_reviewed_corpus_matches_site_and_scores` catches up with `mc145`, `mc146` (`N154`, `N159`, `N161`, `N171`), and the newly frozen strata (`N275`–`N280`).
+- **Colab status snapshot:** 3 running (`dc2573` `mc146` qari at `64/162` + `3/3` pilot, `N217` at `8/20`; `8415ec` `mc148` paddle retrying L4; `551eb9` `mc151` paddle retrying T4), 10 queued. `autoqueue --json`: 0 ready packs (`N279`/`N280` 27p `r100` waiting, `L149` 40p `r300` waiting, `N271` `not_ready`). Balance: 2199.21 CU.
+- **No ground truth, app code, or Colab queue modified.** Real API spend `$0`.

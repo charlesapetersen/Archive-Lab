@@ -3289,7 +3289,8 @@
       "review": "Visual check of 6 sample blocks (mni_204, mni_191, mni_179, mni_7, mni_87, mni_103) confirmed crisp Meitei Mayek print matching Unicode ground truth; draw pinned by SHA-256.",
       "sha256": "e2641828785390d2e7be45f4379e1b36f566228a1921b7c0f917b1ca2c47094e",
       "source_kind": "Double-reviewed human expert ground truth on real printed Manipuri (Meitei Mayek) book and newspaper text-block crops from sarvamai/indic-ocr-bench official test split.",
-      "url_field": "item_url"
+      "url_field": "item_url",
+      "review_evidence": "Visual check of 6 sample blocks (mni_204, mni_191, mni_179, mni_7, mni_87, mni_103) confirmed crisp Meitei Mayek print matching Unicode ground truth; draw pinned by SHA-256."
     },
     "N269": {
       "gt_origin": "external-human-verified",
@@ -3315,7 +3316,8 @@
       "review": "Visual check of 10 sample blocks (kas_153, kas_37, kas_14, kas_138, kas_122, kas_235, kas_53, kas_165, kas_45, kas_28, kas_160, kas_157) caught and excluded synthetic born-digital 2021 exam-notice renders; final 30 blocks all have 0% pure-white synthetic background and are genuine scanned Kashmiri Perso-Arabic Nastaliq book/poetry/prose pages; draw pinned by SHA-256.",
       "sha256": "cc134e1de8c6a6c2b296b6e7cb5b39393cae77937237ce3fae09d7756dd3e60c",
       "source_kind": "Double-reviewed human expert ground truth on genuine photographed/scanned Kashmiri (Perso-Arabic Nastaliq) book pages, poetry, literary criticism, cultural essays, and calligraphic/handwritten prose text-block crops from sarvamai/indic-ocr-bench official test split.",
-      "url_field": "item_url"
+      "url_field": "item_url",
+      "review_evidence": "Visual check of 10 sample blocks (kas_153, kas_37, kas_14, kas_138, kas_122, kas_235, kas_53, kas_165, kas_45, kas_28, kas_160, kas_157) caught and excluded synthetic born-digital 2021 exam-notice renders; final 30 blocks all have 0% pure-white synthetic background and are genuine scanned Kashmiri Perso-Arabic Nastaliq book/poetry/prose pages; draw pinned by SHA-256."
     },
     "N271": {
       "gt_origin": "external-human-verified",
@@ -3324,7 +3326,8 @@
       "review": "Visual contact-sheet check of all 30 selected blocks plus rejected candidates (doi_1, doi_4, doi_10, doi_11, doi_64 synthetic UI/caption renders; doi_300, doi_301, doi_302 Gita commentary excluded). Final 30 blocks all have 0% pure-white synthetic background and are genuine scanned Dogri Devanagari printed book prose, drama, essays, and verse couplets; draw pinned by SHA-256.",
       "sha256": "7d72c8d52e3bcd024f0ec734aba19826f32a3ef78e9f45304c084e1a84b1c424",
       "source_kind": "Double-reviewed human expert ground truth on genuine photographed/scanned Dogri (Devanagari) book pages, prose fiction, dramatic dialogue, essays, and verse couplet text-block crops from sarvamai/indic-ocr-bench official test split.",
-      "url_field": "item_url"
+      "url_field": "item_url",
+      "review_evidence": "Visual contact-sheet check of all 30 selected blocks plus rejected candidates (doi_1, doi_4, doi_10, doi_11, doi_64 synthetic UI/caption renders; doi_300, doi_301, doi_302 Gita commentary excluded). Final 30 blocks all have 0% pure-white synthetic background and are genuine scanned Dogri Devanagari printed book prose, drama, essays, and verse couplets; draw pinned by SHA-256."
     },
     "N272": {
       "gt_origin": "external-human-verified",
@@ -3341,7 +3344,8 @@
       "publisher": "NusaAksara (Adilazuarda et al., ACL 2025)",
       "script_sha256": "191ba3c94709d841465af49d43ea6d28124cca142e6e61aa556fd0ac15b76cc1",
       "sha256": "94cc20881e899685ba837218663bbc4bfa3e20478b7c34969ccc0b27d06e4ce2",
-      "url_field": "reference_url"
+      "url_field": "reference_url",
+      "review_evidence": "Tier 1 (external-human-verified, peer-reviewed ACL 2025 dataset paper). 18 full prose pages in Unicode Aksara Sunda (Sund) across Béntang Hariring, Budak Teuneung, Catetan Poéan Réré, Kaparigelan, and Panduan Baca Tulis Aksara Sunda. Exact 1:1 polygon-to-line match; script charts and word-drill pages excluded. publish_image=false (private benchmark storage)."
     },
     "N274": {
       "gt_origin": "external-human-verified",
@@ -3350,7 +3354,8 @@
       "review": "Visual contact-sheet check of all 30 selected blocks plus rejected candidates (synthetic digital renders, trifold brochure templates brx_77/88/89/90, and COVID notice duplicates brx_125..160 excluded). Final 30 blocks from brx_164..219 in test-00000-of-00002.parquet are genuine scanned Bodo Devanagari printed prose books with aged paper texture; draw pinned by SHA-256.",
       "sha256": "3ad30097727657ea2ac1727e211fe9416440a3c0306c7bf07cf2605be5945c4e",
       "source_kind": "Double-reviewed human expert ground truth on genuine photographed/scanned Bodo (Devanagari) printed book prose fiction and dialogue text-block crops from sarvamai/indic-ocr-bench official test split.",
-      "url_field": "item_url"
+      "url_field": "item_url",
+      "review_evidence": "Visual contact-sheet check of all 30 selected blocks plus rejected candidates (synthetic digital renders, trifold brochure templates brx_77/88/89/90, and COVID notice duplicates brx_125..160 excluded). Final 30 blocks from brx_164..219 in test-00000-of-00002.parquet are genuine scanned Bodo Devanagari printed prose books with aged paper texture; draw pinned by SHA-256."
     },
     "N275": {
       "gt_origin": "external-human-verified",
@@ -3359,7 +3364,8 @@
       "review": "Visual contact-sheet check of all 279 Maithili candidates in test-00001-of-00002.parquet (contact sheets 04-09 inspected). Excluded synthetic exam/COVID notices (mai_181..196), tiny fragments (min_side < 30 px), and Hindi-dialogue-heavy blocks (mai_249, mai_254). Final 30 blocks from mai_197..279 are genuine scanned Maithili Devanagari printed prose fiction and dialogue with aged paper texture; draw pinned by SHA-256.",
       "sha256": "e4b21cfd83a6212c4f173717fed83023d893d9698fad90421a120d2024758caa",
       "source_kind": "Double-reviewed human expert ground truth on genuine photographed/scanned Maithili (Devanagari) printed book prose fiction and dialogue text-block crops from sarvamai/indic-ocr-bench official test split.",
-      "url_field": "item_url"
+      "url_field": "item_url",
+      "review_evidence": "Visual contact-sheet check of all 279 Maithili candidates in test-00001-of-00002.parquet (contact sheets 04-09 inspected). Excluded synthetic exam/COVID notices (mai_181..196), tiny fragments (min_side < 30 px), and Hindi-dialogue-heavy blocks (mai_249, mai_254). Final 30 blocks from mai_197..279 are genuine scanned Maithili Devanagari printed prose fiction and dialogue with aged paper texture; draw pinned by SHA-256."
     },
     "N276": {
       "gt_origin": "external-human-unreviewed",
@@ -3385,7 +3391,8 @@
       "publisher": "NusaAksara (Adilazuarda et al., ACL 2025)",
       "script_sha256": "0760e62ecb8f4c2993f079a66b7ff54769d4e494f89485fa1498e2e2e514c8ca",
       "sha256": "9104fa542aa97e54588f2d1a3abb34a850d501314c912992c96e0efc2163e1ea",
-      "url_field": "reference_url"
+      "url_field": "reference_url",
+      "review_evidence": "Tier 1 (external-human-verified, peer-reviewed ACL 2025 dataset paper). 15 consecutive printed Balinese literary prose pages (Bali_2..16, 20,427 pure Unicode Balinese chars, book pp. 7-139) paired with upstream +5 offset full-page JPEGs (image_Bali_7..21.jpg) and Bali_7..21 segmentation boxes; verified pixel-for-pixel (0.9991-1.0000 normalized cross-correlation) and 15/15 exact box counts. Bali_0/1 (Tables of Contents with Latin roman numerals) and Bali_17 (unverified image pair) excluded. publish_image=false (private benchmark storage)."
     },
     "N279": {
       "gt_origin": "external-human-unreviewed",
@@ -3402,7 +3409,8 @@
       "publisher": "NusaAksara (Adilazuarda et al., ACL 2025)",
       "script_sha256": "cfe013c6d5d0dcd176b087168d08e7f781e9c27b1db4e62918472a203fdc73ea",
       "sha256": "a480050d0a95b07343e5609f333f0ed23c245c7d6da8675e1df6e5ae706066ff",
-      "url_field": "reference_url"
+      "url_field": "reference_url",
+      "review_evidence": "Tier 1 (external-human-verified, peer-reviewed ACL 2025 dataset paper). 12 printed Javanese Pegon kitab kuning pages (Pegon_0,1,3..7,10..13,15; 23,981 pure Unicode Arabic/Pegon chars, book pp. 5-257) pairing Arabic base text, diagonal makna gandul interlinear glosses, and bottom-block Pegon prose commentary. 12/12 exact box-count matches (61-75 boxes each), no page-ID offset; top-center standalone page numbers visually verified and excluded from truth. Pegon_2/14 missing from data config, Pegon_8/9 (prayer intentions) and Pegon_16..18 (syllabary primers) excluded. publish_image=false (private benchmark storage)."
     },
     "N29": {
       "gt_origin": "external-human-verified",
