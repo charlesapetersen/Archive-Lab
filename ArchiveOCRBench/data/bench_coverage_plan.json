@@ -1097,6 +1097,14 @@
                 "lead_id": "la-lowe-scriptura-beneventana",
                 "reason": "Stanford SearchWorks holds Lowe Scriptura Beneventana (2298200, 2 vols., 100 Beneventan facsimile plates); logged la-lowe-scriptura-beneventana. Also holds Beatus facsimiles (3381908) and Códice Albeldense (14447534).",
                 "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 2 (Brill EZproxy + HF/IA): swept brill-com.stanford.idm.oclc.org (Corpus Iuris Civilis in the Middle Ages, Companion to Sardinian History — secondary monographs without Beneventan/Visigothic facsimile editions), HF (0 Beneventan/Visigothic HTR datasets), and archive.org (Lowe's 1914 Beneventan Script textbook only, not the folio plates); active Stanford scan request #460039 (Lowe Scriptura Beneventana) remains pending."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 3 (Project MUSE EZproxy): swept muse-jhu-edu.stanford.idm.oclc.org (Kairouan Manuscript Cultures, Religious Women in Early Carolingian Francia — no paired Beneventan/Visigothic full-page facsimile+transcription editions)."
               }
             ]
           },
@@ -1975,6 +1983,10 @@
                 "lead_id": "ar-gotha-palaeographische-1844",
                 "reason": "Found online Stanford / Project MUSE resource on Live Try 2; logged ar-gotha-palaeographische-1844 in W52.bench-expand-clickthroughs/.",
                 "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 3 (Brill EZproxy + HF/IA): swept brill-com.stanford.idm.oclc.org (The Qur'an and Its Handwritten Transmission, Codex Sinaiticus Arabicus, Pauline Epistles — all scriptural, ineligible under Check 1), HF (0 non-scriptural Early Abbasid/Broken Kufic datasets), and archive.org (Tashkent Kufic Qur'an — scriptural); existing lead ar-gotha-palaeographische-1844 remains logged."
               }
             ]
           },
@@ -2042,6 +2054,20 @@
                 "date": "2026-12-25",
                 "reason": "Try 3/3 (2026-12-25): verified prior Gaspar Remiro 1907 hand-off (1242a47a3, no IA mirror; 1911 has 6 plates, Seco de Lucena 1961 has 8 plates & in copyright). Probed CALD (cald.irht.cnrs.fr, IRHT Sentinel Guard outage) and PARES Cartas Arabes (ACA, HTTP 403; Alarcon y Santon 1940 has no open PDF). Checked Hoenerbach (1965, in copyright, no open PDF), Gunzburg (1896 Ibn Quzman, no IA PDF), Moritz (1905, pre-11c & Qur'an plates), and Zenodo/HF/GitHub/CSIC sweeps (only RASAM 1/2 17c-19c, TariMa 18c-19c, AraMS-28k, IRHAS Aljamiado). Kept open (not retired) pending click-through ar-gaspar-remiro-escrituras-granada-1907 and live_tries.",
                 "reopen": "Human click-through download of ar-gaspar-remiro-escrituras-granada-1907 (HathiTrust harvard.32044019842427), CALD returning online, or live-session search via Stanford/EZproxy (e.g. Hoenerbach 1965, Alarcon y Santon 1940, or Pre-Modern Arabic Documents Brill F-eaef95f8)."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 1 (Brill EZproxy): swept brill-com.stanford.idm.oclc.org for Andalusi/Nasrid/Granada Arabic documentary & manuscript editions (Mamluk Cairo Crossroads, Nasrid Kingdom of Granada, Companion to Islamic Granada — historical monographs without >=10p paired facsimile+transcription editions)."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 2 (Project MUSE EZproxy): swept muse-jhu-edu.stanford.idm.oclc.org (From Muslim to Christian Granada, In Good Faith: Arabic Translation in Early Modern Spain — secondary scholarship only, no Andalusi Arabic manuscript facsimiles)."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 3 (Zenodo + HF + Internet Archive): swept Zenodo (museum object photos & Bijapur MS only), HF (0 Andalusi/Nasrid Arabic HTR sets), and archive.org (19c Spanish catalogue without full-page paired facsimiles+transcriptions)."
               }
             ]
           },
@@ -2161,6 +2187,20 @@
                 "date": "2026-12-25",
                 "reason": "W52.bench-expand-acquire-3 2026-12-25 try 3/3: checked unopened try-2 leads and broadened sweeps. (1) Sussex Figshare 7263131 3rd PDF (pb_ks_ksl_019340220-0055ac.pdf, 92,621 bytes) downloaded & verified via pdfinfo/pdftotext: 1p Word doc containing English translation only (Jiryes to Suleiman, 1934), no Arabic transcription. (2) Nakala Fonds Roux-Alkunki: MS 119 (10.34847/nkl.23cbl3t3) catalogue confirms incomplete fragments only; MS 195a (10.34847/nkl.b84da673, Lettres cherifiennes) API returned HTTP 503 during live check (plate count unverified). (3) Khazaaen.org returns HTTP 403 to direct programmatic fetch; public search shows community ephemera/diaries/letters with no known bulk open page+Arabic-GT dataset. (4) HF/Zenodo/GitHub/IA/web sweeps: amjad-awad/Arabic-Handwritten-Text-Recognition-Dataset (457p, ungated) README confirms re-upload of Muharaf (already N1); MBZUAI/DuwatBench is calligraphic/stylized scripts (55% Thuluth); Zenodo 21800019 (SAQR) is modern synthetic-to-real line crops; Zenodo 6855441 (HHD_v0_2) is isolated Hebrew chars; Zenodo 17643901 (Hammer-Purgstall) is 1790s-1850s mainly German; IA 1900-1975 Arabic handwritten queries return 0 personal-letter/diary/notebook hits (only Ibn Sina editions / English diaries); Fihris.org/Nassour is the Muharaf/ScribeArabic ecosystem; U4RASD/omar-al-saleh-manuscripts-full remains gated=manual (segments is gated=auto, line crops). Reached max_tries=3 with no open >=10p 1900-1975 page+Arabic-GT source.",
                 "reopen": "HF manual access approved for ar-omar-al-saleh-memoir-1951-1965 (U4RASD/omar-al-saleh-manuscripts-full), or a newly published open 1900-1975 Arabic letter/diary/notebook dataset pairing page scans with human Arabic-script transcriptions (unverified: Nakala MS 195a 10.34847/nkl.b84da673 once API recovers from HTTP 503; Khazaaen.org individual items via browser)."
+              }
+            ],
+            "live_tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 1 (Brill EZproxy): swept brill-com.stanford.idm.oclc.org for 20c Arabic letters/diaries/notebooks (Islamic Sufi Networks 1880-1940, Piety of Learning, Multiglossia in Judeo-Arabic — scholarly essays without >=10p paired 20c Arabic manuscript facsimiles+transcriptions)."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 2 (Project MUSE EZproxy): swept muse-jhu-edu.stanford.idm.oclc.org (English literary correspondence only, 0 20c Arabic handwritten letter/diary facsimile editions)."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 3 (Zenodo + HF + Internet Archive): inspected Zenodo 21453896 (Muharaf PageXML — already covered by N1, not distinct) & 21627021 (HAAM ancient manuscripts), HF (0 distinct 20c Arabic full-page letter/notebook sets), and archive.org (0 qualifying 20c Arabic facsimile editions)."
               }
             ]
           },
@@ -4687,6 +4727,14 @@
                 "lead_id": "hy-sarkisian-hmayil-2024",
                 "reason": "Stanford SearchWorks holds Sarkisian (2024) Early-Eighteenth-Century Hmayil (in00001187905, color facsimiles + Armenian transcription); logged hy-sarkisian-hmayil-2024 (verify hand/period; also search 19c-20c Shghagir letters in Live Try 2).",
                 "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 2 (Brill EZproxy + HF/IA): swept brill-com.stanford.idm.oclc.org (Armenian Philology in the Modern Era — secondary essays) and inspected HF tetrak/armenian-ocr-crops (CC-BY-SA-4.0, EasyOCR line/word crops, not full-page 19c-20c Shghagir correspondence) and archive.org (0 hits); active Stanford scan request #460035 (Sarkisian 2024 Hmayil) remains pending."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 3 (Project MUSE EZproxy): swept muse-jhu-edu.stanford.idm.oclc.org (Port Cities and Printers — print history only, 0 Armenian Shghagir cursive letter/diary facsimile editions)."
               }
             ]
           },
@@ -5375,6 +5423,10 @@
                 "lead_id": "ta-desideri-tamil-papers-muse",
                 "reason": "Found online Stanford / Project MUSE resource on Live Try 2; logged ta-desideri-tamil-papers-muse in W52.bench-expand-clickthroughs/.",
                 "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Live Try 3 (Brill EZproxy + HF/IA): swept brill-com.stanford.idm.oclc.org (Writing Tamil Catholicism, European Encounter with Hinduism — secondary monographs without >=10p paired Tamil cursive facsimiles), HF (0 Tamil paper cursive full-page OCR datasets), and archive.org (0 qualifying Tamil cursive facsimile editions); existing lead ta-desideri-tamil-papers-muse remains logged."
               }
             ]
           }
@@ -8716,6 +8768,14 @@
             "outcome": "already_in_clickthroughs",
             "reason": "Already logged uz-bukhara-inqilabining-tarikhi-2010; SearchWorks/Brill proxy returned secondary Bukhara geography/history works. Check HathiTrust / CrossAsia in Live Try 2.",
             "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Brill EZproxy + HF/IA): swept brill-com.stanford.idm.oclc.org (Al-Rabghuzi, Visions of Justice, Kashgar Revisited — no Uzbek full-page facsimile+transcription edition), inspected HF abduazizovanozima7/uzbek-ocr-dataset (unattributed upload_dataset.zip with no README/license/provenance), and archive.org (scriptural Qur'an items only); active Stanford scan request #460042 remains pending."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Project MUSE EZproxy): swept muse-jhu-edu.stanford.idm.oclc.org (Manuscript Studies Yazdi Zafarnama article — Persian illuminated MS, not Uzbek); no additional online Uzbek facsimile+transcription sources."
           }
         ]
       },
@@ -9170,6 +9230,14 @@
             "outcome": "already_in_clickthroughs",
             "reason": "Already has requested lead tg-ayni-intellectual-revolution; SearchWorks also holds Tarīkh-i Badakhshān (504954, 1959, 127 pp. facsimiles).",
             "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Brill EZproxy + HF/IA): swept brill-com.stanford.idm.oclc.org (Early Persian Lexicography, Handbook of Jewish Languages — no Tajik facsimiles), inspected HF TajikNLPWorld/tajik-ocr (gated synthetic Cyrillic dataset), and archive.org (scriptural/Sanskrit false positives); active Stanford paired scan requests #459937 & #459938 (Ayni 1918 MS + edition) remain pending."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Project MUSE EZproxy): swept muse-jhu-edu.stanford.idm.oclc.org (Persian poetry/history monographs only, 0 Tajik paired facsimile+transcription volumes)."
           }
         ]
       },
@@ -9336,6 +9404,14 @@
             "lead_id": "mn-altan-kurdun-mongolian-chronicle",
             "reason": "Stanford SearchWorks holds Altan kürdün mingyan gegesütü bičig (1319890, 1958, 125 pp. traditional Mongolian facsimiles), Bolur toli (1319848), and Erdeni-yin erike (2012950); logged mn-altan-kurdun-mongolian-chronicle.",
             "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Brill EZproxy + HF/IA): swept brill-com.stanford.idm.oclc.org (Secret History of the Mongols Vol. 3 Supplement, Dictionary of Sonom Gara — scholarly apparatus without full-page Mongolian facsimiles), inspected HF Oyussi/mongolian_ocr_texts (150x63 single-word/phrase crops, not full pages), and archive.org (English translations/studies only); active Stanford scan request #460031 remains pending."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Project MUSE EZproxy): swept muse-jhu-edu.stanford.idm.oclc.org (0 Mongolian script facsimile+transcription editions)."
           }
         ]
       },
@@ -9378,6 +9454,14 @@
             "lead_id": "lo-jaengsawang-anisong-2022",
             "reason": "Stanford SearchWorks holds Jaengsawang (2022) Anisong Manuscripts: Lan Na and Lao Traditions (14369721, 525 pp., color facsimiles); logged lo-jaengsawang-anisong-2022.",
             "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Brill EZproxy + HF/IA): swept brill-com.stanford.idm.oclc.org (Inscribed Copies, Transfer of Buddhism — no Lao facsimile editions), inspected HF Banchert/LAO-OCR-DATASET (empty README-only repo) & LaligenceLab/LaoOCRBench (gated synthetic text-line crops), and archive.org (0 hits); active Stanford scan request #460032 (Jaengsawang 2022) remains pending."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Project MUSE EZproxy): swept muse-jhu-edu.stanford.idm.oclc.org (Spirits of the Place — ethnographic study, 0 Lao manuscript/print facsimile+transcription editions)."
           }
         ]
       },
@@ -9450,6 +9534,14 @@
             "lead_id": "dz-bhutan-writing-print-2021",
             "reason": "Stanford SearchWorks holds Writing and Print Culture of Bhutan (in00000338697, 2021, 255 pp. color facsimiles) and National Council Rules of Procedure 2014 (14004176, Dzongkha/English); logged dz-bhutan-writing-print-2021.",
             "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Brill EZproxy + HF/IA): swept brill-com.stanford.idm.oclc.org (Tibetan Printing, Languages of the Himalayas — secondary studies without >=10p paired Dzongkha facsimiles), HF (0 Dzongkha OCR datasets), and archive.org (English corporate/hydro PDFs only); active Stanford scan request #460033 (Writing and Print Culture of Bhutan) remains pending."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Project MUSE EZproxy): swept muse-jhu-edu.stanford.idm.oclc.org (Kingdom of the Thunder Dragon — English monograph, 0 Dzongkha facsimile+transcription editions)."
           }
         ]
       },
@@ -9634,6 +9726,10 @@
             "lead_id": "rw-constitution-1978-kinyarwanda",
             "reason": "Found online Stanford / Project MUSE resource on Live Try 2; logged rw-constitution-1978-kinyarwanda in W52.bench-expand-clickthroughs/.",
             "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Brill EZproxy + HF/IA): swept brill-com.stanford.idm.oclc.org (After Rwanda — English study), HF (0 Kinyarwanda/Kirundi OCR datasets), and archive.org (Wikipedia dumps only); existing lead rw-constitution-1978-kinyarwanda remains logged."
           }
         ]
       },
@@ -9807,6 +9903,10 @@
             "lead_id": "ht-vodou-songs-muse",
             "reason": "Found online Stanford / Project MUSE resource on Live Try 2; logged ht-vodou-songs-muse in W52.bench-expand-clickthroughs/.",
             "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Brill EZproxy + HF/IA): swept brill-com.stanford.idm.oclc.org (Languages in Contact — linguistics essays), HF (0 Haitian Creole OCR datasets), and archive.org (borrowing-restricted Haitian Creole newspaper reader only); existing lead ht-vodou-songs-muse remains logged."
           }
         ]
       },
@@ -9851,6 +9951,14 @@
             "outcome": "already_in_clickthroughs",
             "reason": "Already logged gn-guarinihape-tecocue-2016; SearchWorks also holds Orantin (2025) Les prêches du labeur: missions jésuites du Paraguay (in00001004115, 388 pp. facsimiles — inspect in Live Try 2) and AILLA check pending in Live Try 3.",
             "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 2 (Brill EZproxy + HF/IA): swept brill-com.stanford.idm.oclc.org (Guarani Linguistics in the 21st Century, Trade and Finance in Global Missions — secondary studies without >=10p paired Guarani facsimiles), HF (0 Guarani OCR datasets), and archive.org (Portuguese/Wikipedia PDFs only); active Stanford scan request #460041 remains pending."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Live Try 3 (Project MUSE EZproxy): swept muse-jhu-edu.stanford.idm.oclc.org (Spanish-Guarani Relations in Early Colonial Paraguay — English monograph, 0 Guarani facsimile+transcription editions)."
           }
         ]
       },
