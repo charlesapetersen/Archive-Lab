@@ -1,4 +1,5 @@
 #if DEBUG // W40.a5: a test driver/contract, compiled out of Release
+import ArchiveCore
 import Foundation
 import AppKit
 import PDFKit
@@ -146,7 +147,7 @@ enum ProcessingHistoryTestDriver {
             localAgentDisplayName: localAgent.provenanceDisplayName,
             localAgentModelName: localAgent.provenanceModelName
         )
-        let pdfText = PDFDocument(url: output)?.page(at: 1)?.string ?? ""
+        let pdfText = PDFHeaderParser.extract(output)?.processingHeader ?? ""
         let extractedText = PDFTextExtractor.extract(from: output).text
         check("Local Agent PDF provenance names the CLI and still round-trips its body",
               pdfResult == .embedded

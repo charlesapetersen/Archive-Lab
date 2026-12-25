@@ -337,8 +337,8 @@ struct PDFGenerator {
             return ("the compressed page is not the image's size", nil, .init())
         }
         do {
-            let noteLinks = try SearchableArchival.write([page], pageHeaders: [header], pageRoles: [.searchable],
-                                                         to: url, budget: budget,
+            let noteLinks = try SearchableArchival.write([page], pageHeaders: [header], pageRoles: [.searchable], to: url,
+                                                         budget: budget,
                                                          catalogueIdentity: catalogueIdentity,
                                                          linkPrintedNotes: linkPrintedNotes, linkPrintedNavigation: linkPrintedNavigation,
                                                          noteScans: [0: noteScan].compactMapValues { $0 })

@@ -1806,7 +1806,7 @@ extension LiveCaptureRecoveryTestDriver {
         let p29InitialURL = p29Writer.staged.first { $0.groupId == "P29" }?.pdfURLs.first
         func p29HasLocalProvenance(_ url: URL?) -> Bool {
             guard let url else { return false }
-            let header = PDFDocument(url: url)?.page(at: 1)?.string ?? ""
+            let header = PDFHeaderParser.extract(url)?.processingHeader ?? ""
             let body = PDFTextExtractor.extract(from: url).text ?? ""
             return header.contains("Local CLI Agent (claude) \u{00B7} p29-local-model")
                 && !header.contains("P29 Gateway")

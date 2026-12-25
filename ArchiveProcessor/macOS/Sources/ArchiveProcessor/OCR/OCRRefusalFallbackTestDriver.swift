@@ -1,5 +1,6 @@
 #if DEBUG // W40.a5: a test driver/contract, compiled out of Release
 import AppKit
+import ArchiveCore
 import Foundation
 import PDFKit
 import ProcessorCore
@@ -139,10 +140,10 @@ enum OCRRefusalFallbackTestDriver {
         }
         check("secondReader survives a reclassification (`with`)",
               r.with(classification: .documentContinuation, rotationDegrees: 90).secondReader == r.secondReader)
-        // The PDF's page-2 header names the model that wrote the text, in the header's usual provenance line.
+        // The PDF's processing header names the model that wrote the text, in the header's usual provenance line.
         let pdfURL = root.appendingPathComponent("page.pdf")
         _ = try? PDFGenerator().generate(imageURL: image, result: r, model: gemini[0], outputURL: pdfURL)
-        let header = PDFDocument(url: pdfURL)?.page(at: 1)?.string ?? ""
+        let header = PDFHeaderParser.extract(pdfURL)?.processingHeader ?? ""
         check("the PDF header credits the second reader, not Gemini",
               header.contains("Anthropic \u{00B7} \(LLMModel.anthropicModels[0].displayName)")
               && !header.contains(gemini[0].displayName))
@@ -192,7 +193,7 @@ enum OCRRefusalFallbackTestDriver {
               qwenPage > 0 && r.secondReader?.estimatedCost.map { abs($0 - qwenPage) < 1e-12 } == true
               && OCRRefusalFallback.pageCostRange(imageScale: 1).contains(qwenPage))
         _ = try? PDFGenerator().generate(imageURL: image, result: r, model: gemini[0], outputURL: pdfURL)
-        let qwenHeader = PDFDocument(url: pdfURL)?.page(at: 1)?.string ?? ""
+        let qwenHeader = PDFHeaderParser.extract(pdfURL)?.processingHeader ?? ""
         check("the PDF header credits OpenRouter's Qwen3.6 27B, not Gemini",
               qwenHeader.contains("OpenRouter \u{00B7} \(qwenModel.displayName)") && !qwenHeader.contains(gemini[0].displayName))
         // OpenRouter's provider failure (a 200 with an in-body error) is not text: the next route reads the page.
@@ -423,7 +424,7 @@ enum OCRRefusalFallbackTestDriver {
               && r.secondReader?.firstCode == LocalAgentVerification.recitationCode && r.errorCode == nil
               && calls.filter { $0.contains("anthropic") }.count == 1 && !calls.contains { $0.contains("generativelanguage") })
         _ = try? PDFGenerator().generate(imageURL: image, result: r, model: gemini[0], outputURL: pdfURL)
-        let agyHeader = PDFDocument(url: pdfURL)?.page(at: 1)?.string ?? ""
+        let agyHeader = PDFHeaderParser.extract(pdfURL)?.processingHeader ?? ""
         check("the PDF header credits the second reader, not the Antigravity CLI",
               agyHeader.contains("Anthropic \u{00B7} \(LLMModel.anthropicModels[0].displayName)")
               && !agyHeader.contains(agy.provenanceDisplayName))

@@ -23,8 +23,8 @@ ALLOW=(
   # W42.int-s5: generated pages use the Quartz PDF/A writer or the stream-preserving writer for a compressed
   # searchable page. Merges use the stream-preserving writer when available and stage on the destination volume.
   "pdfwrite${SEP}macOS/Sources/ArchiveProcessor/OCR/PDFGenerator.swift${SEP}let noteLinks = try Self.writeArchival(pdfDocument, to: outputURL, pageHeaders: pageHeaders,"
-  "pdfwrite${SEP}macOS/Sources/ArchiveProcessor/OCR/PDFGenerator.swift${SEP}let noteLinks = try SearchableArchival.write([page], pageHeaders: [header], to: url, budget: budget,"
-  "pdfwrite${SEP}macOS/Sources/ArchiveProcessor/OCR/PDFGenerator.swift${SEP}try writeArchival(document, to: url, pageHeaders: pageHeaders, catalogueIdentity: catalogueIdentity)"
+  "pdfwrite${SEP}macOS/Sources/ArchiveProcessor/OCR/PDFGenerator.swift${SEP}let noteLinks = try SearchableArchival.write([page], pageHeaders: [header], pageRoles: [.searchable], to: url,"
+  "pdfwrite${SEP}macOS/Sources/ArchiveProcessor/OCR/PDFGenerator.swift${SEP}try writeArchival(document, to: url, pageHeaders: pageHeaders, pageRoles: pageRoles,"
   "pdfwrite${SEP}macOS/Sources/ArchiveProcessor/OCR/PDFGenerator.swift${SEP}return try SearchableArchival.write(sourcePDFs,"
   # Preserve glyphless OCR streams through a private, same-volume intermediary. Check its
   # page count, extracted text and font before the stream-preserving writer prepares the final PDF/A.

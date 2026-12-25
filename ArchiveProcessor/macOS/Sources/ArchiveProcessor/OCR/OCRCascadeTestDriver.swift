@@ -1,5 +1,6 @@
 #if DEBUG // W40.a5: a test driver/contract, compiled out of Release
 import AppKit
+import ArchiveCore
 import Foundation
 import PDFKit
 
@@ -136,7 +137,7 @@ enum OCRCascadeTestDriver {
         }
         let pdfURL = root.appendingPathComponent("page.pdf")
         _ = try? PDFGenerator().generate(imageURL: image, result: r, model: qwen, outputURL: pdfURL)
-        let header = PDFDocument(url: pdfURL)?.page(at: 1)?.string ?? ""
+        let header = PDFHeaderParser.extract(pdfURL)?.processingHeader ?? ""
         check("the PDF header credits the escalation route, not the first reader",
               header.contains("Anthropic \u{00B7} \(claude.displayName)") && !header.contains(qwen.displayName))
 

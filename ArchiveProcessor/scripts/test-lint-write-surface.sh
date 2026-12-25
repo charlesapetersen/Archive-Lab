@@ -205,7 +205,7 @@ SWIFT
 expect 1 'a stream-preserving write in a new file fails' 'PlantedSearchableWrite.swift:2:'
 
 fresh_tree
-/usr/bin/perl -0pi -e 's/try SearchableArchival\.write\(\[page\], pageHeaders: \[header\], to: url,/try SearchableArchival.write([page], pageHeaders: [header], to: changedURL,/' \
+/usr/bin/perl -0pi -e 's/try SearchableArchival\.write\(\[page\], pageHeaders: \[header\], pageRoles: \[\.searchable\], to: url,/try SearchableArchival.write([page], pageHeaders: [header], pageRoles: [.searchable], to: changedURL,/' \
   "$SCRATCH/$SRC/OCR/PDFGenerator.swift"
 expect 2 'a changed audited stream-preserving write is stale' 'STALE write allowance'
 

@@ -1,5 +1,6 @@
 #if DEBUG // W40.a5: a test driver/contract, compiled out of Release
 import AppKit
+import ArchiveCore
 import CoreText
 import Foundation
 import PDFKit
@@ -242,9 +243,10 @@ enum PageReaderTestDriver {
         let saved = try? PDFGenerator().generateOutput(imageURL: page, result: reopened, model: LLMProvider.gemini.models[0],
                                                       outputURL: output, textLayer: nil)
         let pageText = PDFDocument(url: output)?.page(at: 1)?.string
+        let header = PDFHeaderParser.extract(output)?.processingHeader
         check("4 scratch PDF records the original reader and corrector and keeps the corrected text",
-              saved != nil && pageText?.contains("Gemini ·") == true
-                && pageText?.contains("Qwen3.6 27B image correction (OpenRouter)") == true
+              saved != nil && header?.contains("Gemini ·") == true
+                && header?.contains("Qwen3.6 27B image correction (OpenRouter)") == true
                 && pageText?.contains("A memorandum.") == true)
         let messages = current.correctionBody?["messages"] as? [[String: Any]]
         let parts = messages?.first?["content"] as? [[String: Any]]

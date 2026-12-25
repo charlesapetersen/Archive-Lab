@@ -1,5 +1,6 @@
 #if DEBUG // W40.a5: a test driver/contract, compiled out of Release
 import AppKit
+import ArchiveCore
 import Foundation
 import PDFKit
 
@@ -359,7 +360,8 @@ enum RetryBackendTestDriver {
         guard let outputURL = processor.outputURLMap[source], let document = PDFDocument(url: outputURL) else {
             return ""
         }
-        return document.string ?? ""
+        // Provenance lives in the PDF's metadata, the reading on Page 2.
+        return [PDFHeaderParser.extract(outputURL)?.processingHeader, document.string].compactMap { $0 }.joined(separator: "\n")
     }
 
     private static func finish(_ results: [String]) {
