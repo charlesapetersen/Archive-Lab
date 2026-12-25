@@ -309,6 +309,7 @@
     "n280_pegon_kitab_nusaaksara.py": "cfe013c6d5d0dcd176b087168d08e7f781e9c27b1db4e62918472a203fdc73ea",
     "n281_clarysse_diary.py": "d8e0ad8dc595a559cd4704c2f6139f3c6710ee32c9198ea0070cf65853e23a0d",
     "n282_tlingit_swanton_1909.py": "ff098d83b349a79812610fe26e0fe2f5320c3977a0a687b95a63647d4a44b6f1",
+    "n284_syc_serto_vat147.py": "c6fc542896fbaf649a554c6b67e879070778004befe00668af4c0cd9c8c90009",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
@@ -1281,12 +1282,40 @@
       "sha256": "88f920c397394cb5fa2e546231a798a008984fd09d0e7845621d442ea99d87c8",
       "url_field": "reference_url"
     },
+    "L168": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "es.wikisource.org",
+      "publisher": "Spanish Wikisource (es.wikisource.org) ProofreadPage contributors over Wikimedia Commons File:Vocabularios y nuevos materiales para el estudio de la lengua de los indios Licán-Antai.djvu (Rodolfo R. Schuller, Santiago, 1907)",
+      "review_evidence": "15 clean two-column vocabulary pages (DjVu pp. 25, 26, 28-33, 35, 38-43; printed pp. 27, 28, 30-35, 37, 40-45) from section II (El Glosario de la lengua atacameña, 1896), all at Spanish Wikisource ProofreadPage quality 3 (Proofread, single reviewer) — therefore Tier 2 (external-human-unreviewed). Visually spot-checked against native 955x1500 DjVu renders of pp. 1, 25, 30, 35; zero footnotes, zero errata/sic/ilegible markers. l168_kunza_schuller_1907.py only removes table chrome/brace templates, joins cells per row preserving ejective apostrophes and ditto marks, and NFC-normalizes.",
+      "sha256": "9384e3dc6d493d48bb70c21ab30897e701ecafbe774c19251fbf5fbe06aa2f9f",
+      "source_url": "https://es.wikisource.org/wiki/%C3%8Dndice:Vocabularios_y_nuevos_materiales_para_el_estudio_de_la_lengua_de_los_indios_Lic%C3%A1n-Antai.djvu",
+      "url_field": "reference_url"
+    },
+    "L169": {
+      "gt_origin": "external-human-verified",
+      "host": "mad.wikisource.org",
+      "note": "Tier 3 Southeast Asia (Madurese, new language). 15 validated (level-4) pages of Pangghellăr Bhoeddhi (c. 1915–1922, KB/Delpher MMKB31:037617000 via Wikimedia Commons). publish_image=false.",
+      "publisher": "Madurese Wikisource (mad.wikisource.org ProofreadPage level 4)",
+      "review_evidence": "15 quality-4 validated Madurese prose pages (22,479 chars) from W. Keizer (trans. M. Wirjo-Wijoto), Pangghellăr Bhoeddhi Djilid I–II (Rijswijk: Blankwaardt & Schoonhoven; KB/Delpher MMKB31:037617000, Leiden UB Br P 97-1823/1824, accession stamp 23. 3. '22; PDF SHA-1 b0b866e962a364566091379ae46072557b458e43). Visual spot-check of title pages (p. 7, p. 155) and body pages (pp. 160, 161, 162, 163, 165, 174, 176, 180) confirms crisp letterpress and faithful retroflex/diacritic transcription (ă, ḍ, ṭ, è, í, „…“). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 0 Madurese records): 0/99,491 image SHA-256 hits, 0/870 passage hits, 0/35,100 heldout dev/test perceptual matches (0 borderline), 0/105 intra-draw matches (0 borderline), 0 metadata hits, 0 manifest duplicates, 6 generic text hits (unrelated historical VOC/Dutch text).",
+      "script_sha256": "cba8fbe2e25710e71e72714973a696a5e8d3481cec26d58c8a9b7f2169b29bbe",
+      "sha256": "97990e5e0e8f10ad213700fc5075b47ac08edbd83fcf92b50e1b08312fc06af1",
+      "url_field": "reference_url"
+    },
     "L17": {
       "gt_origin": "external-human-verified",
       "host": "emandulo.apc.uct.ac.za",
       "publisher": "IsiXIT via EMANDULO",
       "review_evidence": "40 interior pages of Imvo Zabantsundu (1884–1885) paired with the IsiXhosa Intellectual Traditions Digital Archive edition (Jacques P. de Wet, Amandla Ngwendu and Jonathan Schoots; RAIL 2023 peer-reviewed paper, aclanthology.org/2023.rail-1.7/) curated on EMANDULO.",
       "sha256": "34f79bf0bb65e54e5ec5fee97df53aac2732a6f42d4ad987af0faf0e24b106d1",
+      "url_field": "reference_url"
+    },
+    "L170": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "web.archive.org",
+      "publisher": "University of Auckland Library, Journal of the Polynesian Society Digital Archive (Wayback captures)",
+      "review_evidence": "The University of Auckland library documents manual transcription of original page images, TEI markup and institutional editing during assembly. Page-level second review is undocumented, so this is Tier 2. No reference text was authored or corrected for this draw; l170_pileni_jps_ray.py only joins table cells and NFC-normalizes the keyed text.",
+      "sha256": "d0de222e5b6ff89d4560554020c61ec8457bd92145b5d4321fdbcdcf2d3212c8",
+      "source_url": "https://www.auckland.ac.nz/assets/about-us/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
       "url_field": "reference_url"
     },
     "L19": {
@@ -3456,6 +3485,23 @@
       "sha256": "1c4c6a79d83330654d4188b9737e7c1bc7af333a37401999fcab8cb2ee85b841",
       "url_field": "reference_url"
     },
+    "N282": {
+      "gt_origin": "external-human-verified",
+      "host": "www.gutenberg.org",
+      "publisher": "Smithsonian Institution / Bureau of American Ethnology (1909, Internet Archive tlingitmythstext00swanrich) & Project Gutenberg Distributed Proofreaders (#78871, 2026-06-14)",
+      "review_evidence": "12 full, footnote-free interlinear Tlingit–English printed pages (pp. 253, 257, 260, 262, 265, 268, 269, 270, 271, 272, 277, 278; 34,007 total chars, 9,761 Tlingit chars, mean 2,833.9 chars/page) from Swanton 1909 Tlingit Myths and Texts (BAE Bulletin 39). Rendered at 300 DPI from public-domain PDF tlingitmythstext00swanrich.pdf (offset PDF p. = printed p. + 14), scaled to 2,000 px longer edge (RGB JPEG q=92). Ground truth extracted deterministically by n282_tlingit_swanton_1909.py from human-proofread PGDP eBook #78871 HTML using visually verified English anchors and phrase indices (compensating for PGDP split-paragraph page shifts); top English free-translation prose, blank line, then Tlingit Boasian line + English gloss line; NFC normalized with trailing newline; running headers, marginal line numbers, and p. 257 printer signature line excluded. Visually inspected all 12 pages (p253, p257, p260, p262, p265, p268, p269, p270, p271, p272, p277, p278). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs, 54.66 MB peak RSS; 0 Tlingit records, 0 metadata/passage/SHA/held-out/intradraw matches).",
+      "sha256": "3918d04126e3419d8e94d6ac9a7d78ded47aed087793c8418f3fc50dfb46d36e",
+      "url_field": "reference_url"
+    },
+    "N284": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Digital Syriac Corpus 474 (srophe/syriac-corpus; transcribed by Michael Oez, encoded by James E. Walters; CC BY 4.0)",
+      "publisher_work": "https://syriaccorpus.org/474",
+      "review_evidence": "Tier 1: human TEI transcription of Vatican Library Vat. sir. 147 (Moshe bar Kepha, On the Soul, c. 1234 CE West Syriac Serto) from Digital Syriac Corpus 474.xml (TEI SHA-256 c72400f9e81f0866203bfc56e003c170facf9a3591dca4203f214a65baef0bf2, transcribed by Michael Oez, encoded by James E. Walters, CC BY 4.0). Extracted deterministically by n284_syc_serto_vat147.py using <pb> folio boundaries (15 ultra-clean folios f.45r-f.80r with zero notes, zero Arabic codepoints, zero editorial brackets/ellipses, zero Latin). Paired with Vatican IIIF scans (canvas_idx = 2*folio + 6/7); folio numbers and line starts/ends verified visually on f45r, f64r (red chapter rubric), and f80r. Note: TEI revisionDesc is UncorrectedTranscription.",
+      "sha256": "a2ab04dc7acf3eadb48841858876aae2382991c3d9873d6b3d252193d0ee1891",
+      "url_field": "reference_url"
+    },
     "N29": {
       "gt_origin": "external-human-verified",
       "host": "ml.wikisource.org",
@@ -4035,42 +4081,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "L168": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "es.wikisource.org",
-      "publisher": "Spanish Wikisource (es.wikisource.org) ProofreadPage contributors over Wikimedia Commons File:Vocabularios y nuevos materiales para el estudio de la lengua de los indios Licán-Antai.djvu (Rodolfo R. Schuller, Santiago, 1907)",
-      "review_evidence": "15 clean two-column vocabulary pages (DjVu pp. 25, 26, 28-33, 35, 38-43; printed pp. 27, 28, 30-35, 37, 40-45) from section II (El Glosario de la lengua atacameña, 1896), all at Spanish Wikisource ProofreadPage quality 3 (Proofread, single reviewer) — therefore Tier 2 (external-human-unreviewed). Visually spot-checked against native 955x1500 DjVu renders of pp. 1, 25, 30, 35; zero footnotes, zero errata/sic/ilegible markers. l168_kunza_schuller_1907.py only removes table chrome/brace templates, joins cells per row preserving ejective apostrophes and ditto marks, and NFC-normalizes.",
-      "sha256": "9384e3dc6d493d48bb70c21ab30897e701ecafbe774c19251fbf5fbe06aa2f9f",
-      "source_url": "https://es.wikisource.org/wiki/%C3%8Dndice:Vocabularios_y_nuevos_materiales_para_el_estudio_de_la_lengua_de_los_indios_Lic%C3%A1n-Antai.djvu",
-      "url_field": "reference_url"
-    },
-    "N282": {
-      "gt_origin": "external-human-verified",
-      "host": "www.gutenberg.org",
-      "publisher": "Smithsonian Institution / Bureau of American Ethnology (1909, Internet Archive tlingitmythstext00swanrich) & Project Gutenberg Distributed Proofreaders (#78871, 2026-06-14)",
-      "review_evidence": "12 full, footnote-free interlinear Tlingit–English printed pages (pp. 253, 257, 260, 262, 265, 268, 269, 270, 271, 272, 277, 278; 34,007 total chars, 9,761 Tlingit chars, mean 2,833.9 chars/page) from Swanton 1909 Tlingit Myths and Texts (BAE Bulletin 39). Rendered at 300 DPI from public-domain PDF tlingitmythstext00swanrich.pdf (offset PDF p. = printed p. + 14), scaled to 2,000 px longer edge (RGB JPEG q=92). Ground truth extracted deterministically by n282_tlingit_swanton_1909.py from human-proofread PGDP eBook #78871 HTML using visually verified English anchors and phrase indices (compensating for PGDP split-paragraph page shifts); top English free-translation prose, blank line, then Tlingit Boasian line + English gloss line; NFC normalized with trailing newline; running headers, marginal line numbers, and p. 257 printer signature line excluded. Visually inspected all 12 pages (p253, p257, p260, p262, p265, p268, p269, p270, p271, p272, p277, p278). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs, 54.66 MB peak RSS; 0 Tlingit records, 0 metadata/passage/SHA/held-out/intradraw matches).",
-      "sha256": "3918d04126e3419d8e94d6ac9a7d78ded47aed087793c8418f3fc50dfb46d36e",
-      "url_field": "reference_url"
-    },
-    "L169": {
-      "gt_origin": "external-human-verified",
-      "host": "mad.wikisource.org",
-      "note": "Tier 3 Southeast Asia (Madurese, new language). 15 validated (level-4) pages of Pangghellăr Bhoeddhi (c. 1915–1922, KB/Delpher MMKB31:037617000 via Wikimedia Commons). publish_image=false.",
-      "publisher": "Madurese Wikisource (mad.wikisource.org ProofreadPage level 4)",
-      "review_evidence": "15 quality-4 validated Madurese prose pages (22,479 chars) from W. Keizer (trans. M. Wirjo-Wijoto), Pangghellăr Bhoeddhi Djilid I–II (Rijswijk: Blankwaardt & Schoonhoven; KB/Delpher MMKB31:037617000, Leiden UB Br P 97-1823/1824, accession stamp 23. 3. '22; PDF SHA-1 b0b866e962a364566091379ae46072557b458e43). Visual spot-check of title pages (p. 7, p. 155) and body pages (pp. 160, 161, 162, 163, 165, 174, 176, 180) confirms crisp letterpress and faithful retroflex/diacritic transcription (ă, ḍ, ṭ, è, í, „…“). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 0 Madurese records): 0/99,491 image SHA-256 hits, 0/870 passage hits, 0/35,100 heldout dev/test perceptual matches (0 borderline), 0/105 intra-draw matches (0 borderline), 0 metadata hits, 0 manifest duplicates, 6 generic text hits (unrelated historical VOC/Dutch text).",
-      "script_sha256": "cba8fbe2e25710e71e72714973a696a5e8d3481cec26d58c8a9b7f2169b29bbe",
-      "sha256": "97990e5e0e8f10ad213700fc5075b47ac08edbd83fcf92b50e1b08312fc06af1",
-      "url_field": "reference_url"
-    },
-    "L170": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "web.archive.org",
-      "publisher": "University of Auckland Library, Journal of the Polynesian Society Digital Archive (Wayback captures)",
-      "review_evidence": "The University of Auckland library documents manual transcription of original page images, TEI markup and institutional editing during assembly. Page-level second review is undocumented, so this is Tier 2. No reference text was authored or corrected for this draw; l170_pileni_jps_ray.py only joins table cells and NFC-normalizes the keyed text.",
-      "sha256": "d0de222e5b6ff89d4560554020c61ec8457bd92145b5d4321fdbcdcf2d3212c8",
-      "source_url": "https://www.auckland.ac.nz/assets/about-us/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
       "url_field": "reference_url"
     }
   }

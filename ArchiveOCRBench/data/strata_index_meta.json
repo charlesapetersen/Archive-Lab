@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 425,
-    "tier1_strata": 321,
-    "clusters_total": 1472,
-    "pages_total": 11117,
+    "strata_total": 426,
+    "tier1_strata": 322,
+    "clusters_total": 1473,
+    "pages_total": 11132,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -123,21 +123,21 @@
       "2_degraded_microfilm": 14,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 197,
-      "5_pre_modern_paleography": 416,
+      "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 345,
       "unmapped_pending_audit": 200
     },
     "by_eligibility_clusters": {
-      "eligible": 910,
+      "eligible": 911,
       "excluded": 345,
       "pending": 217
     },
     "by_convention_flags_status": {
-      "pending_audit": 1472
+      "pending_audit": 1473
     },
     "by_difficulty_rating": {
-      "pending": 1472
+      "pending": 1473
     }
   },
   "strata": {
@@ -1233,8 +1233,8 @@
       ]
     },
     "L170": {
-      "gt_tier": "unrated",
-      "gt_origin": "missing",
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
       "pages": 12,
       "cluster_count": 1,
       "source_cluster_ids": [
@@ -4104,6 +4104,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N282:swanton-1909-tlingit"
+      ]
+    },
+    "N284": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N284:syc-serto-vat147-1234"
       ]
     },
     "N29": {
@@ -13870,10 +13879,10 @@
       "exposure_status": "none_known",
       "eligibility": {
         "status": "excluded",
-        "reason": "Non-Tier-1 (unrated); retained in Historian Atlas."
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
       },
       "stratum": "L170",
-      "gt_tier": "unrated",
+      "gt_tier": "Tier 2",
       "page_count": 12,
       "script_family": "Latn",
       "lang_script_family": "pileni-vaeakau-ta-b8b590_Latn",
@@ -39955,6 +39964,37 @@
       "unmapped_language_scripts": [
         "Tlingit|Latn"
       ]
+    },
+    "N284:syc-serto-vat147-1234": {
+      "source_cluster_id": "N284:syc-serto-vat147-1234",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (c. 1234 CE West Syriac (Serto) manuscript)."
+      },
+      "stratum": "N284",
+      "gt_tier": "Tier 1",
+      "page_count": 15,
+      "script_family": "Syrc",
+      "lang_script_family": "syc_Syrc",
+      "fineweb2_pairs": [
+        "syc_Syrc"
+      ],
+      "fineweb2_below_100m": true
     },
     "N29:malayalam-wikisource": {
       "source_cluster_id": "N29:malayalam-wikisource",
