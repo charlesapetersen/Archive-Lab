@@ -635,6 +635,7 @@ two-contributor portals, and Wikisource Validated level-4 pages) and Tier 2 (`ex
 single-proofreader Proofread level-3 pages, mixed proofread/validated strata, and human-edited obscure-script editions
 lacking documented review, disclosed per stratum). The [ground truth audit](../ArchiveProcessor/segbench-results/bench-corpus/gt-audit.md)
 lists the retained sources and explains the exclusions. The build checks provenance before generating either site.
+See the [paired replay on N171](../ArchiveProcessor/segbench-results/bench-corpus/ext-mc146-qari-ocr-v03-2b-r200-20261224-n161-n171.md#n171-paired-replay-of-an-output-limit-fallback) for a diagnostic of switching readers at the output limit.
 Detailed tables open below their charts. By default the photograph chart includes scores of 75% and higher,
 or 60% and higher for handwriting. The model table always includes the full range for the selected
 material. For a timed open model with no cloud service price, the public page estimates the rental cost per
