@@ -3696,6 +3696,9 @@ def main():
     built["note_link_fresh_endnotes"] = table_after(
         (RESULTS / "note-link-def-and-router.md").read_text(), "## Completed fresh-book comparisons"
     )
+    built["note_link_endnote_layouts"] = table_after(
+        (RESULTS / "note-link-endnote-layouts.md").read_text(), "## Sealed panel by book"
+    )
     vision_gap_placement = RESULTS / "place-print-vision-hybrid.json"
     if vision_gap_placement.exists():
         built["vision_gap_placement"] = json.loads(vision_gap_placement.read_text())["summary"]

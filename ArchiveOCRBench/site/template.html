@@ -428,6 +428,11 @@ footer p { font-size: 13px; }
       <p class="note" id="note-link-fresh-endnote-count"></p>
       <p class="note">An exact link lands on the corresponding Notes entry. The control has no reference links and produced zero links in all four arms. <a href="../../ArchiveProcessor/segbench-results/note-link-def-and-router.md">Results and measurement card</a></p>
     </div>
+    <div id="note-link-endnote-layouts" hidden>
+      <h3>Two-column Notes and Notes after each essay</h3>
+      <div class="tbl"><table><thead><tr><th scope="col">Work</th><th scope="col">Reference links</th><th scope="col">Vision, before</th><th scope="col">Vision, after</th><th scope="col">Local model, before</th><th scope="col">Local model, after</th><th scope="col">Gated model, before</th><th scope="col">Gated model, after</th></tr></thead><tbody id="note-link-endnote-layout-rows"></tbody></table></div>
+      <p class="note">Exact links before and after a change to the matching step alone, on the same saved page readings. These are development books, so the figures do not predict accuracy on an unseen book, and no two-column Notes section has been scored. <a href="../../ArchiveProcessor/segbench-results/note-link-endnote-layouts.md">Results and measurement card</a></p>
+    </div>
   </section>
   <section class="panel" id="note-link-vlm-pilot" aria-labelledby="note-link-vlm-title" hidden>
     <div class="head"><h2 id="note-link-vlm-title">Finding printed note references from page images</h2><span class="meta">81 development pages · 5 works · 144 reference markers</span></div>
@@ -1795,6 +1800,20 @@ if (freshEndnotes?.length) {
   document.getElementById('note-link-fresh-endnote-count').textContent =
     `${freshEndnotes.length} of 7 completed book comparisons`;
   document.getElementById('note-link-fresh-endnotes').hidden = false;
+}
+
+const endnoteLayouts = DATA.note_link_endnote_layouts;
+if (endnoteLayouts?.length) {
+  const rows = document.getElementById('note-link-endnote-layout-rows');
+  for (const [work, ...values] of endnoteLayouts) {
+    const row = rows.insertRow();
+    const label = document.createElement('th');
+    label.scope = 'row';
+    label.textContent = work;
+    row.append(label);
+    for (const value of values) row.insertCell().textContent = value;
+  }
+  document.getElementById('note-link-endnote-layouts').hidden = false;
 }
 
 const noteLinkPilot = DATA.note_link_vlm_pilot;

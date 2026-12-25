@@ -636,6 +636,10 @@ checks the surrounding lines before taking a prose mention of a chapter as a new
 [Cached Vision replay](segbench-results/note-link-6plus1-eval.md#deterministic-swift-follow-up)
 (accepted: fixed in W52.proc-note-link-def-and-router)
 
+## Two-column Notes and per-essay Notes are not yet scored on fresh books (2026-12-24)
+
+- Two-column Notes sections and Notes after each essay or chapter now produce links. The measured gain comes from development books, and two-column Notes has only unit tests, so accuracy on an unseen book is unknown. [Results](segbench-results/note-link-endnote-layouts.md) (queued: W52.note-link-endnote-layouts-fresh)
+
 ## Experimental LoRA-400 boxes miss printed note glyphs (2026-12-06)
 
 The cached model found 98/98 labels on the right page. With the corrected matcher, its raw boxes produced 86 wrong clicks and zero exact links on the scored pages. The development scorer's same-page/off-page check can count a misplaced click with the wrong note destination as correct. The follow-up uses exact click and destination scoring and tests high-resolution glyph recovery. [Localization plan](../execution-plans/items/W52.proc-note-link-vlm-localize.md) (queued: W52.proc-note-link-vlm-localize)
