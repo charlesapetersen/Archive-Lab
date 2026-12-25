@@ -43891,12 +43891,28 @@
     "pages": 15
    },
    {
+    "stratum": "L169",
+    "language": "Madurese",
+    "script": "Latn",
+    "era": "Early 20th century (c. 1915\u20131922)",
+    "kind": "Printed Madurese schoolbook prose reader, colonial orthography (retroflex & vowel diacritics)",
+    "pages": 15
+   },
+   {
     "stratum": "L17",
     "language": "isiXhosa",
     "script": "Latn",
     "era": "19th century (1884\u20131885)",
     "kind": "Newspaper",
     "pages": 40
+   },
+   {
+    "stratum": "L170",
+    "language": "Pileni (Vaeakau-Taumako) / English",
+    "script": "Latn",
+    "era": "1921",
+    "kind": "printed two-column comparative vocabulary",
+    "pages": 12
    },
    {
     "stratum": "L19",
@@ -47449,6 +47465,14 @@
     "era": "1915",
     "kind": "20c everyday Dutch cursive handwritten diary notebook (two-page spread)",
     "pages": 7
+   },
+   {
+    "stratum": "N282",
+    "language": "Tlingit",
+    "script": "Latn",
+    "era": "1909 (early 20th-century ethnographic print, Boasian phonetic Latin)",
+    "kind": "Early 20th-century printed book (interlinear Tlingit\u2013English, letterpress)",
+    "pages": 12
    },
    {
     "stratum": "N29",
@@ -56425,6 +56449,34 @@
    },
    {
     "stratum": "L102",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.9605737895445141,
+    "word_f1": 0.880076088949063,
+    "chars_read": 143733,
+    "truth_chars": 145790,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.941363078743201,
+     0.9737228195805607
+    ],
+    "word_f1_ci95": [
+     0.8700800589355261,
+     0.8882721322278425
+    ],
+    "median_nes": 0.9731517203369814,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9605737895445141,
+    "non_cap_word_f1": 0.880076088949063,
+    "wall_seconds": 31.2,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L102",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 15,
@@ -56619,6 +56671,34 @@
    },
    {
     "stratum": "L104",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.815139734042277,
+    "word_f1": 0.5803206728760057,
+    "chars_read": 11201,
+    "truth_chars": 12059,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7990814036315255,
+     0.8311606029775425
+    ],
+    "word_f1_ci95": [
+     0.556916535413156,
+     0.6022322509897973
+    ],
+    "median_nes": 0.8218390804597702,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.815139734042277,
+    "non_cap_word_f1": 0.5803206728760057,
+    "wall_seconds": 58.48,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L104",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 20,
@@ -56782,6 +56862,34 @@
      "copyright_refusal": 10
     },
     "report": "bench-corpus/ext-l106-helium-20261223.md"
+   },
+   {
+    "stratum": "L106",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.9384984159259222,
+    "word_f1": 0.8008701357491939,
+    "chars_read": 19755,
+    "truth_chars": 19840,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9185760078919012,
+     0.9549895046699834
+    ],
+    "word_f1_ci95": [
+     0.7887738297646737,
+     0.8135440647705272
+    ],
+    "median_nes": 0.9497568881685575,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9384984159259222,
+    "non_cap_word_f1": 0.8008701357491939,
+    "wall_seconds": 37.68,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L106",
@@ -56951,6 +57059,34 @@
    },
    {
     "stratum": "L108",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 25,
+    "with_text": 25,
+    "nes": 0.8164605868777233,
+    "word_f1": 0.45796745138545497,
+    "chars_read": 13394,
+    "truth_chars": 13527,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8025378006758933,
+     0.8302297877490551
+    ],
+    "word_f1_ci95": [
+     0.4170494273689296,
+     0.49672635361431616
+    ],
+    "median_nes": 0.8209366391184573,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8164605868777233,
+    "non_cap_word_f1": 0.45796745138545497,
+    "wall_seconds": 44.5,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L108",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 25,
@@ -57114,6 +57250,34 @@
      "ok": 15
     },
     "report": "bench-corpus/ext-l110-helium-20261223.md"
+   },
+   {
+    "stratum": "L110",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.247046778985564,
+    "word_f1": 0.19725323717390297,
+    "chars_read": 109509,
+    "truth_chars": 11814,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.14486767301052947,
+     0.3473071294574478
+    ],
+    "word_f1_ci95": [
+     0.11396819334500326,
+     0.278891301143777
+    ],
+    "median_nes": 0.2715894868585732,
+    "cap_pages": 5,
+    "error_pages": 0,
+    "non_cap_nes": 0.3543211870852684,
+    "non_cap_word_f1": 0.29119610750971103,
+    "wall_seconds": 56.52,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L110",
@@ -57283,6 +57447,34 @@
    },
    {
     "stratum": "L112",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 22,
+    "with_text": 22,
+    "nes": 0.2030430280554694,
+    "word_f1": 0.13495960525021236,
+    "chars_read": 273461,
+    "truth_chars": 18631,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.11485210429770933,
+     0.29839820113025745
+    ],
+    "word_f1_ci95": [
+     0.07242601300965207,
+     0.20436291244513757
+    ],
+    "median_nes": 0.0545207199665132,
+    "cap_pages": 12,
+    "error_pages": 0,
+    "non_cap_nes": 0.40899758045035395,
+    "non_cap_word_f1": 0.2809012505943087,
+    "wall_seconds": 81.56,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L112",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 22,
@@ -57446,6 +57638,34 @@
      "ok": 20
     },
     "report": "bench-corpus/ext-l114-helium-20261223.md"
+   },
+   {
+    "stratum": "L114",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.7680807323931964,
+    "word_f1": 0.6402332041197422,
+    "chars_read": 27844,
+    "truth_chars": 16289,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6719179661378216,
+     0.8406943624616081
+    ],
+    "word_f1_ci95": [
+     0.5549485584956216,
+     0.7115407664904525
+    ],
+    "median_nes": 0.8191933240611962,
+    "cap_pages": 2,
+    "error_pages": 0,
+    "non_cap_nes": 0.826488825341511,
+    "non_cap_word_f1": 0.6815627536350326,
+    "wall_seconds": 72.4,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L114",
@@ -57625,6 +57845,34 @@
      "ok": 10
     },
     "report": "bench-corpus/ext-l116-helium-20261223.md"
+   },
+   {
+    "stratum": "L116",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.7451158337675996,
+    "word_f1": 0.6364197025254021,
+    "chars_read": 6731,
+    "truth_chars": 7071,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6507015966943708,
+     0.8154479944465105
+    ],
+    "word_f1_ci95": [
+     0.6010359304320161,
+     0.6747298297915407
+    ],
+    "median_nes": 0.787192118226601,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7451158337675996,
+    "non_cap_word_f1": 0.6364197025254021,
+    "wall_seconds": 36.2,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L116",
@@ -57817,6 +58065,34 @@
      "ok": 13
     },
     "report": "bench-corpus/ext-l118-helium-20261223.md"
+   },
+   {
+    "stratum": "L118",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.9574692005406834,
+    "word_f1": 0.958350323372179,
+    "chars_read": 14878,
+    "truth_chars": 14580,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9471166546493468,
+     0.9657783007825299
+    ],
+    "word_f1_ci95": [
+     0.94340845378618,
+     0.9714526199967106
+    ],
+    "median_nes": 0.9633357296908699,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9574692005406834,
+    "non_cap_word_f1": 0.958350323372179,
+    "wall_seconds": 42.45,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L118",
@@ -58086,6 +58362,34 @@
    },
    {
     "stratum": "L120",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.8754287518283324,
+    "word_f1": 0.7616481541183217,
+    "chars_read": 6296,
+    "truth_chars": 6766,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8312980923303144,
+     0.9176729130189191
+    ],
+    "word_f1_ci95": [
+     0.7149687382459178,
+     0.8084862808189899
+    ],
+    "median_nes": 0.89198606271777,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8754287518283324,
+    "non_cap_word_f1": 0.7616481541183217,
+    "wall_seconds": 33.39,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L120",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 10,
@@ -58181,6 +58485,34 @@
      0.337293152057824,
      0.5134492332531364
     ]
+   },
+   {
+    "stratum": "L122",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.9090098251283285,
+    "word_f1": 0.8445637928141971,
+    "chars_read": 8387,
+    "truth_chars": 8354,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8655768331791286,
+     0.9487157846653183
+    ],
+    "word_f1_ci95": [
+     0.7761840223698595,
+     0.9040478200248847
+    ],
+    "median_nes": 0.9340753424657534,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9090098251283285,
+    "non_cap_word_f1": 0.8445637928141971,
+    "wall_seconds": 8.08,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L122",
@@ -58316,6 +58648,34 @@
    },
    {
     "stratum": "L125",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 11,
+    "with_text": 11,
+    "nes": 0.9679586205692261,
+    "word_f1": 0.9691907204745451,
+    "chars_read": 16567,
+    "truth_chars": 16428,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9557073482570787,
+     0.9797144694779619
+    ],
+    "word_f1_ci95": [
+     0.9582615373356305,
+     0.9779604538144057
+    ],
+    "median_nes": 0.9718670076726342,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9679586205692261,
+    "non_cap_word_f1": 0.9691907204745451,
+    "wall_seconds": 35.91,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L125",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 11,
@@ -58427,6 +58787,34 @@
    },
    {
     "stratum": "L127",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.960575475757538,
+    "word_f1": 0.8460106831970425,
+    "chars_read": 48236,
+    "truth_chars": 48106,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.952587702141527,
+     0.9667999960879509
+    ],
+    "word_f1_ci95": [
+     0.8316829180160241,
+     0.8598393353606344
+    ],
+    "median_nes": 0.9662113587347232,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.960575475757538,
+    "non_cap_word_f1": 0.8460106831970425,
+    "wall_seconds": 26.49,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L127",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 30,
@@ -58522,6 +58910,34 @@
      0.8925570653979863,
      0.9122390190372299
     ]
+   },
+   {
+    "stratum": "L129",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.989784839841601,
+    "word_f1": 0.9666577305438496,
+    "chars_read": 34419,
+    "truth_chars": 34385,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9856201455468742,
+     0.9932607288896255
+    ],
+    "word_f1_ci95": [
+     0.9582337553197882,
+     0.9745474704625721
+    ],
+    "median_nes": 0.993421052631579,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.989784839841601,
+    "non_cap_word_f1": 0.9666577305438496,
+    "wall_seconds": 24.24,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L129",
@@ -58914,6 +59330,34 @@
    },
    {
     "stratum": "L132",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.983785676231231,
+    "word_f1": 0.9672317482972533,
+    "chars_read": 30530,
+    "truth_chars": 30349,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9797112474960087,
+     0.986905916322338
+    ],
+    "word_f1_ci95": [
+     0.9613901013206103,
+     0.9726631541618443
+    ],
+    "median_nes": 0.9859943977591037,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.983785676231231,
+    "non_cap_word_f1": 0.9672317482972533,
+    "wall_seconds": 84.39,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L132",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 30,
@@ -59012,6 +59456,34 @@
    },
    {
     "stratum": "L134",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.7359046324915424,
+    "word_f1": 0.5599969906750016,
+    "chars_read": 24306,
+    "truth_chars": 27057,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6701502587712449,
+     0.775856069606236
+    ],
+    "word_f1_ci95": [
+     0.5233375341636372,
+     0.5914889116626504
+    ],
+    "median_nes": 0.7709302325581395,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7359046324915424,
+    "non_cap_word_f1": 0.5599969906750016,
+    "wall_seconds": 23.31,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L134",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 12,
@@ -59107,6 +59579,34 @@
      0.20942655563938897,
      0.25434267970208746
     ]
+   },
+   {
+    "stratum": "L136",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.8858716895242609,
+    "word_f1": 0.619659547009139,
+    "chars_read": 24456,
+    "truth_chars": 25642,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8744467645624443,
+     0.8961214186054229
+    ],
+    "word_f1_ci95": [
+     0.580335689921111,
+     0.6542999036221949
+    ],
+    "median_nes": 0.8902575587905935,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8858716895242609,
+    "non_cap_word_f1": 0.619659547009139,
+    "wall_seconds": 23.3,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L136",
@@ -59254,6 +59754,34 @@
      0.02935553985970594,
      0.09920426733393199
     ]
+   },
+   {
+    "stratum": "L139",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.46969811068386863,
+    "word_f1": 0.18855136019082072,
+    "chars_read": 47877,
+    "truth_chars": 9380,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.2849074420246286,
+     0.6332917240744932
+    ],
+    "word_f1_ci95": [
+     0.09223034860762787,
+     0.29729758414269136
+    ],
+    "median_nes": 0.6094032549728752,
+    "cap_pages": 3,
+    "error_pages": 0,
+    "non_cap_nes": 0.6516232674421818,
+    "non_cap_word_f1": 0.26874662635053337,
+    "wall_seconds": 26.55,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L139",
@@ -59502,6 +60030,34 @@
    },
    {
     "stratum": "L140",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 36,
+    "with_text": 36,
+    "nes": 0.3685165459789351,
+    "word_f1": 0.6005327478115393,
+    "chars_read": 26024,
+    "truth_chars": 26181,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.3239816087881513,
+     0.42382343148214585
+    ],
+    "word_f1_ci95": [
+     0.5821976738617292,
+     0.6185108472069782
+    ],
+    "median_nes": 0.32608695652173914,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.3685165459789351,
+    "non_cap_word_f1": 0.6005327478115393,
+    "wall_seconds": 20.23,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L140",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 36,
@@ -59677,6 +60233,34 @@
    },
    {
     "stratum": "L143",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.9685498756966658,
+    "word_f1": 0.9740789520321813,
+    "chars_read": 27563,
+    "truth_chars": 26770,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9164018740190387,
+     0.9959355700806028
+    ],
+    "word_f1_ci95": [
+     0.9471788759360673,
+     0.9894283136462574
+    ],
+    "median_nes": 0.9954545454545455,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9685498756966658,
+    "non_cap_word_f1": 0.9740789520321813,
+    "wall_seconds": 21.78,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L143",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 15,
@@ -59772,6 +60356,34 @@
      0.9474992997282281,
      0.965441879211835
     ]
+   },
+   {
+    "stratum": "L145",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 16,
+    "with_text": 16,
+    "nes": 0.8187855855515503,
+    "word_f1": 0.9442274217523482,
+    "chars_read": 28804,
+    "truth_chars": 26935,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7058343215841278,
+     0.9196430162461415
+    ],
+    "word_f1_ci95": [
+     0.8883386699854469,
+     0.9830281898325525
+    ],
+    "median_nes": 0.9434482758620689,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8187855855515503,
+    "non_cap_word_f1": 0.9442274217523482,
+    "wall_seconds": 23.23,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L145",
@@ -59873,6 +60485,34 @@
    },
    {
     "stratum": "L147",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 11,
+    "with_text": 11,
+    "nes": 0.31420779459367854,
+    "word_f1": 0.32240554809989985,
+    "chars_read": 34391,
+    "truth_chars": 15523,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.2227734411489288,
+     0.42566073113027225
+    ],
+    "word_f1_ci95": [
+     0.22558192560960208,
+     0.4456956009915878
+    ],
+    "median_nes": 0.22582990065422825,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.31420779459367854,
+    "non_cap_word_f1": 0.32240554809989985,
+    "wall_seconds": 15.97,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L147",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "vllm-ocr-ext, greedy, max_new_tokens=8192, reduce=plain",
     "pages": 11,
@@ -59968,6 +60608,34 @@
      0.5572329468458193,
      0.5969254714167745
     ]
+   },
+   {
+    "stratum": "L149",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.9644505321918968,
+    "word_f1": 0.793627727873212,
+    "chars_read": 29845,
+    "truth_chars": 29675,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9608668765976182,
+     0.9678014697694465
+    ],
+    "word_f1_ci95": [
+     0.7702422179910251,
+     0.8161276434110224
+    ],
+    "median_nes": 0.967020023557126,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9644505321918968,
+    "non_cap_word_f1": 0.793627727873212,
+    "wall_seconds": 93.65,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L15",
@@ -71005,6 +71673,34 @@
    },
    {
     "stratum": "L84",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.6889832201470596,
+    "word_f1": 0.32918967412722394,
+    "chars_read": 35831,
+    "truth_chars": 39059,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6774725363949486,
+     0.7006697672503042
+    ],
+    "word_f1_ci95": [
+     0.302995237555055,
+     0.3555646346648907
+    ],
+    "median_nes": 0.687758945386064,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.6889832201470596,
+    "non_cap_word_f1": 0.32918967412722394,
+    "wall_seconds": 70.62,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L84",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 20,
@@ -71168,6 +71864,34 @@
      "ok": 20
     },
     "report": "bench-corpus/ext-l86-helium-20261223.md"
+   },
+   {
+    "stratum": "L86",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.3426228752776851,
+    "word_f1": 0.19075899144427783,
+    "chars_read": 177130,
+    "truth_chars": 40994,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.23709152852112333,
+     0.44314733807560025
+    ],
+    "word_f1_ci95": [
+     0.12620254307347029,
+     0.25195442234399057
+    ],
+    "median_nes": 0.48659003831417624,
+    "cap_pages": 8,
+    "error_pages": 0,
+    "non_cap_nes": 0.5317217224177674,
+    "non_cap_word_f1": 0.3062253158002304,
+    "wall_seconds": 70.62,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L86",
@@ -71337,6 +72061,34 @@
    },
    {
     "stratum": "L88",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 25,
+    "with_text": 25,
+    "nes": 0.739438606840416,
+    "word_f1": 0.6529876073116132,
+    "chars_read": 14391,
+    "truth_chars": 13144,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6721971176529138,
+     0.7979325145476285
+    ],
+    "word_f1_ci95": [
+     0.5730566538044302,
+     0.7169447304971891
+    ],
+    "median_nes": 0.7851002865329513,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.739438606840416,
+    "non_cap_word_f1": 0.6529876073116132,
+    "wall_seconds": 64.4,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L88",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 25,
@@ -71500,6 +72252,34 @@
      "ok": 20
     },
     "report": "bench-corpus/ext-l90-helium-20261223.md"
+   },
+   {
+    "stratum": "L90",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.74560513663368,
+    "word_f1": 0.4252119702005279,
+    "chars_read": 42871,
+    "truth_chars": 44625,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7187513554347846,
+     0.762493837538434
+    ],
+    "word_f1_ci95": [
+     0.4074225903758932,
+     0.4433281321732655
+    ],
+    "median_nes": 0.7600700525394045,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.74560513663368,
+    "non_cap_word_f1": 0.4252119702005279,
+    "wall_seconds": 50.42,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L90",
@@ -71669,6 +72449,34 @@
    },
    {
     "stratum": "L92",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.8412376686970839,
+    "word_f1": 0.7207399607785057,
+    "chars_read": 35483,
+    "truth_chars": 20680,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7517426679366326,
+     0.8912881121966991
+    ],
+    "word_f1_ci95": [
+     0.6736647026212842,
+     0.7543577673214898
+    ],
+    "median_nes": 0.884588318085855,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.883391505471889,
+    "non_cap_word_f1": 0.7405585878451834,
+    "wall_seconds": 51.52,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L92",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 20,
@@ -71832,6 +72640,34 @@
      "ok": 20
     },
     "report": "bench-corpus/ext-l94-hydrogen-20261223.md"
+   },
+   {
+    "stratum": "L94",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.548653698357482,
+    "word_f1": 0.773805592731581,
+    "chars_read": 24800,
+    "truth_chars": 17963,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.48577669758347286,
+     0.5920456543587089
+    ],
+    "word_f1_ci95": [
+     0.7457096395515574,
+     0.8013111547203937
+    ],
+    "median_nes": 0.5923344947735192,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.5744542955149382,
+    "non_cap_word_f1": 0.7747717848812105,
+    "wall_seconds": 56.89,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L94",
@@ -72001,6 +72837,34 @@
    },
    {
     "stratum": "L97",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 36,
+    "with_text": 36,
+    "nes": 0.8356444648772199,
+    "word_f1": 0.6138246684651437,
+    "chars_read": 31238,
+    "truth_chars": 29037,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7693256304105603,
+     0.893930087687238
+    ],
+    "word_f1_ci95": [
+     0.5713659209451643,
+     0.6525672677502319
+    ],
+    "median_nes": 0.9396621078037007,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8356444648772199,
+    "non_cap_word_f1": 0.6138246684651437,
+    "wall_seconds": 102.41,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "L97",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 36,
@@ -72164,6 +73028,34 @@
      "ok": 14
     },
     "report": "bench-corpus/ext-l99-helium-20261223.md"
+   },
+   {
+    "stratum": "L99",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 14,
+    "with_text": 14,
+    "nes": 0.9797678387607568,
+    "word_f1": 0.9828691207692881,
+    "chars_read": 27149,
+    "truth_chars": 26817,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9717486639450491,
+     0.9868628428538082
+    ],
+    "word_f1_ci95": [
+     0.9786191017675488,
+     0.9872505629186946
+    ],
+    "median_nes": 0.9792171804641496,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9797678387607568,
+    "non_cap_word_f1": 0.9828691207692881,
+    "wall_seconds": 35.73,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "L99",
@@ -74843,6 +75735,34 @@
    },
    {
     "stratum": "N116",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 5,
+    "nes": 0.01286334435043423,
+    "word_f1": 0.0,
+    "chars_read": 4655,
+    "truth_chars": 2271,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.0022018738966181005,
+     0.025625185746284956
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.0,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.013347737444444934,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 70.22,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N116",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 20,
@@ -74938,6 +75858,34 @@
      0.09195148767790712,
      0.11199844437564538
     ]
+   },
+   {
+    "stratum": "N118",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 24,
+    "with_text": 24,
+    "nes": 0.5870026084414999,
+    "word_f1": 0.16049863949384544,
+    "chars_read": 31332,
+    "truth_chars": 17279,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.5215364590130344,
+     0.6355644969806438
+    ],
+    "word_f1_ci95": [
+     0.133970809071755,
+     0.1889981153488047
+    ],
+    "median_nes": 0.6363636363636364,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.611576250033387,
+    "non_cap_word_f1": 0.16739949152075467,
+    "wall_seconds": 61.25,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N118",
@@ -75248,6 +76196,34 @@
    },
    {
     "stratum": "N120",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 23,
+    "with_text": 12,
+    "nes": 0.04107923758907741,
+    "word_f1": 0.005840989177364382,
+    "chars_read": 1276,
+    "truth_chars": 19007,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.016637250026467505,
+     0.06773562845973116
+    ],
+    "word_f1_ci95": [
+     0.002198097122820288,
+     0.009875168596815082
+    ],
+    "median_nes": 0.0,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.04107923758907741,
+    "non_cap_word_f1": 0.005840989177364382,
+    "wall_seconds": 74.48,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N120",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 23,
@@ -75371,6 +76347,34 @@
      0.0851711034851668,
      0.11681513092647795
     ]
+   },
+   {
+    "stratum": "N122",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.6243803162920378,
+    "word_f1": 0.18485706652148517,
+    "chars_read": 30049,
+    "truth_chars": 18452,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.5762235019961172,
+     0.6584765018204087
+    ],
+    "word_f1_ci95": [
+     0.15981967385282342,
+     0.21195846759614792
+    ],
+    "median_nes": 0.6444141689373297,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.6447051430030821,
+    "non_cap_word_f1": 0.19089437326134695,
+    "wall_seconds": 104.74,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N122",
@@ -75500,6 +76504,34 @@
    },
    {
     "stratum": "N124",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 11,
+    "with_text": 11,
+    "nes": 0.027567970719312537,
+    "word_f1": 0.0037039398625343736,
+    "chars_read": 123632,
+    "truth_chars": 9391,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.010318978459120876,
+     0.05852526447648881
+    ],
+    "word_f1_ci95": [
+     7.743534148985597e-05,
+     0.010638180035107808
+    ],
+    "median_nes": 0.011974728181016747,
+    "cap_pages": 10,
+    "error_pages": 0,
+    "non_cap_nes": 0.17647058823529416,
+    "non_cap_word_f1": 0.037914691943127965,
+    "wall_seconds": 40.47,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N124",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 11,
@@ -75623,6 +76655,34 @@
      0.11901278052908716,
      0.1428706851348717
     ]
+   },
+   {
+    "stratum": "N127",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 14,
+    "with_text": 14,
+    "nes": 0.7170485709309469,
+    "word_f1": 0.5165874689093343,
+    "chars_read": 15772,
+    "truth_chars": 12289,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6190364564895459,
+     0.7782073221263701
+    ],
+    "word_f1_ci95": [
+     0.4429406512008164,
+     0.5726838678398292
+    ],
+    "median_nes": 0.760122230710466,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.7625977617018589,
+    "non_cap_word_f1": 0.5478408036218171,
+    "wall_seconds": 55.66,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N127",
@@ -75780,6 +76840,34 @@
    },
    {
     "stratum": "N129",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 16,
+    "with_text": 16,
+    "nes": 0.5973100344242479,
+    "word_f1": 0.287787190936765,
+    "chars_read": 7111,
+    "truth_chars": 5399,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.5401817272235513,
+     0.6473529313618424
+    ],
+    "word_f1_ci95": [
+     0.2458596918903484,
+     0.3270456794578247
+    ],
+    "median_nes": 0.6291666666666667,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.5973100344242479,
+    "non_cap_word_f1": 0.287787190936765,
+    "wall_seconds": 47.36,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N129",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 16,
@@ -75903,6 +76991,34 @@
     "non_cap_word_f1": 0.0,
     "wall_seconds": 282.33,
     "report": "bench-corpus/ext-mc108-indic-ocr-09b-r200-20261223.md"
+   },
+   {
+    "stratum": "N131",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 13,
+    "with_text": 11,
+    "nes": 0.029918829638842515,
+    "word_f1": 0.002341468908521325,
+    "chars_read": 67653,
+    "truth_chars": 13455,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.01946473118832476,
+     0.040471799717924035
+    ],
+    "word_f1_ci95": [
+     0.0001512744875576734,
+     0.005571428571428571
+    ],
+    "median_nes": 0.028627195836044228,
+    "cap_pages": 8,
+    "error_pages": 0,
+    "non_cap_nes": 0.019418559606006226,
+    "non_cap_word_f1": 0.0035714285714285713,
+    "wall_seconds": 38.48,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N131",
@@ -76032,6 +77148,34 @@
    },
    {
     "stratum": "N133",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 19,
+    "with_text": 19,
+    "nes": 0.5010372417232162,
+    "word_f1": 0.05704818741037129,
+    "chars_read": 14398,
+    "truth_chars": 12394,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.42358869968102353,
+     0.5620708762523129
+    ],
+    "word_f1_ci95": [
+     0.042103701758092096,
+     0.07383105378595824
+    ],
+    "median_nes": 0.5442073170731707,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.5265126491438643,
+    "non_cap_word_f1": 0.059267863539057636,
+    "wall_seconds": 58.39,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N133",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 19,
@@ -76158,6 +77302,34 @@
    },
    {
     "stratum": "N135",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 18,
+    "with_text": 18,
+    "nes": 0.0021209312954972364,
+    "word_f1": 0.0007949252497934039,
+    "chars_read": 284,
+    "truth_chars": 104897,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.0005594528343593073,
+     0.004038714319679337
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.002025580347081361
+    ],
+    "median_nes": 0.0,
+    "cap_pages": 5,
+    "error_pages": 0,
+    "non_cap_nes": 2.388949752970463e-05,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 42.17,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N135",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 18,
@@ -76253,6 +77425,34 @@
      0.2669630261193427,
      0.3238148765797412
     ]
+   },
+   {
+    "stratum": "N138",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 24,
+    "with_text": 24,
+    "nes": 0.11502822373887116,
+    "word_f1": 0.14458504081620469,
+    "chars_read": 4717,
+    "truth_chars": 32404,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.10203554383268724,
+     0.13107770713294184
+    ],
+    "word_f1_ci95": [
+     0.12763149938488785,
+     0.16471465310844727
+    ],
+    "median_nes": 0.11131725417439708,
+    "cap_pages": 24,
+    "error_pages": 0,
+    "non_cap_nes": 0.0,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 96.79,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N138",
@@ -76665,6 +77865,34 @@
    },
    {
     "stratum": "N140",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 2,
+    "nes": 0.0009306409130816484,
+    "word_f1": 0.0,
+    "chars_read": 894,
+    "truth_chars": 720,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.0,
+     0.0022877210585726783
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.0,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.0009306409130816484,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 39.76,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N140",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "Colab T4 Standard vLLM greedy 8192 tokens",
     "pages": 10,
@@ -76760,6 +77988,34 @@
      0.3915780590556963,
      0.46049231363511306
     ]
+   },
+   {
+    "stratum": "N146",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 11,
+    "with_text": 11,
+    "nes": 0.7395199019141128,
+    "word_f1": 0.2662268457376658,
+    "chars_read": 9288,
+    "truth_chars": 9571,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7141391812077337,
+     0.7663890319368482
+    ],
+    "word_f1_ci95": [
+     0.22703934938110637,
+     0.3073216205144141
+    ],
+    "median_nes": 0.7403685092127303,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7395199019141128,
+    "non_cap_word_f1": 0.2662268457376658,
+    "wall_seconds": 25.77,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N146",
@@ -76886,6 +78142,34 @@
      0.0,
      0.0
     ]
+   },
+   {
+    "stratum": "N148",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 8,
+    "nes": 0.0001972386587771213,
+    "word_f1": 0.0,
+    "chars_read": 3366,
+    "truth_chars": 170,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.0,
+     0.000591715976331364
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.0,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.0001972386587771213,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 36.79,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N148",
@@ -77293,6 +78577,34 @@
    },
    {
     "stratum": "N150",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 23,
+    "with_text": 23,
+    "nes": 0.9940951131975477,
+    "word_f1": 0.9826185296153035,
+    "chars_read": 18409,
+    "truth_chars": 18390,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9929523951075017,
+     0.9952333712887012
+    ],
+    "word_f1_ci95": [
+     0.9781240336829454,
+     0.9867032472471073
+    ],
+    "median_nes": 0.9947033898305084,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9940951131975477,
+    "non_cap_word_f1": 0.9826185296153035,
+    "wall_seconds": 24.83,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N150",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "8k whole-page",
     "pages": 23,
@@ -77391,6 +78703,34 @@
    },
    {
     "stratum": "N152",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 2,
+    "nes": 0.0,
+    "word_f1": 0.0,
+    "chars_read": 149,
+    "truth_chars": 169,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.0,
+     0.0
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.0,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.0,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 8.32,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N152",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "8k whole-page",
     "pages": 10,
@@ -77486,6 +78826,34 @@
      0.19358811387183214,
      0.25917875677845414
     ]
+   },
+   {
+    "stratum": "N154",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.7646350246860241,
+    "word_f1": 0.4801022033717019,
+    "chars_read": 8083,
+    "truth_chars": 8037,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7075409629977651,
+     0.8020694472424296
+    ],
+    "word_f1_ci95": [
+     0.4401325073865445,
+     0.5172638045591352
+    ],
+    "median_nes": 0.7953110910730388,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7646350246860241,
+    "non_cap_word_f1": 0.4801022033717019,
+    "wall_seconds": 31.57,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N154",
@@ -77628,6 +78996,34 @@
    },
    {
     "stratum": "N156",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.9225392303319524,
+    "word_f1": 0.7890517277580662,
+    "chars_read": 29565,
+    "truth_chars": 28912,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9007672009941802,
+     0.9397274318731723
+    ],
+    "word_f1_ci95": [
+     0.7703115907597501,
+     0.8068668550288208
+    ],
+    "median_nes": 0.9356405585913783,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9225392303319524,
+    "non_cap_word_f1": 0.7890517277580662,
+    "wall_seconds": 67.2,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N156",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 20,
@@ -77736,6 +79132,34 @@
     "truth_chars": 8342,
     "terms_found": 0,
     "terms": 0
+   },
+   {
+    "stratum": "N158",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.7605476617489171,
+    "word_f1": 0.3650381841748414,
+    "chars_read": 6856,
+    "truth_chars": 6906,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.742064372100282,
+     0.7793814062831428
+    ],
+    "word_f1_ci95": [
+     0.3356986230156158,
+     0.4021549732896939
+    ],
+    "median_nes": 0.7592397043294614,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7605476617489171,
+    "non_cap_word_f1": 0.3650381841748414,
+    "wall_seconds": 33.6,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N158",
@@ -78067,6 +79491,34 @@
    },
    {
     "stratum": "N160",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.8681885498931975,
+    "word_f1": 0.8259721764341708,
+    "chars_read": 28267,
+    "truth_chars": 24964,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.841765143129937,
+     0.8943042265625666
+    ],
+    "word_f1_ci95": [
+     0.8052295630579694,
+     0.8467474896217525
+    ],
+    "median_nes": 0.9009259259259259,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8681885498931975,
+    "non_cap_word_f1": 0.8259721764341708,
+    "wall_seconds": 102.97,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N160",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "8k whole-page",
     "pages": 30,
@@ -78193,6 +79645,34 @@
    },
    {
     "stratum": "N162",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 15,
+    "with_text": 15,
+    "nes": 0.10718911319818442,
+    "word_f1": 0.040554583168963224,
+    "chars_read": 210098,
+    "truth_chars": 9705,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.029867990232290625,
+     0.20312486388402146
+    ],
+    "word_f1_ci95": [
+     0.005467939939513789,
+     0.08625902464391515
+    ],
+    "median_nes": 0.020778415258179583,
+    "cap_pages": 11,
+    "error_pages": 0,
+    "non_cap_nes": 0.349988630011261,
+    "non_cap_word_f1": 0.14759404830159678,
+    "wall_seconds": 48.76,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N162",
     "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
     "setting": "8k whole-page",
     "pages": 15,
@@ -78288,6 +79768,34 @@
      0.0,
      0.0
     ]
+   },
+   {
+    "stratum": "N164",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 40,
+    "with_text": 8,
+    "nes": 0.002623806539372925,
+    "word_f1": 0.0,
+    "chars_read": 3166,
+    "truth_chars": 847,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.00043394477868816117,
+     0.005723732581103968
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.0,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.002623806539372925,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 121.28,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N164",
@@ -78417,6 +79925,34 @@
    },
    {
     "stratum": "N167",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.7303856273357853,
+    "word_f1": 0.38963400113910845,
+    "chars_read": 50141,
+    "truth_chars": 40294,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6751111408483287,
+     0.7638275347634224
+    ],
+    "word_f1_ci95": [
+     0.3523604546296775,
+     0.4187933338243559
+    ],
+    "median_nes": 0.7607573149741824,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.7542263487106505,
+    "non_cap_word_f1": 0.4029434614427664,
+    "wall_seconds": 78.75,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N167",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 30,
@@ -78512,6 +80048,34 @@
      0.8597453626165342,
      0.8951094419776428
     ]
+   },
+   {
+    "stratum": "N169",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 31,
+    "with_text": 31,
+    "nes": 0.9541709955456572,
+    "word_f1": 0.8459535872775312,
+    "chars_read": 148588,
+    "truth_chars": 148312,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9384591235098914,
+     0.9652689203762537
+    ],
+    "word_f1_ci95": [
+     0.8365414479395654,
+     0.8545576791834213
+    ],
+    "median_nes": 0.9657416267942583,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9541709955456572,
+    "non_cap_word_f1": 0.8459535872775312,
+    "wall_seconds": 154.07,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N169",
@@ -78641,6 +80205,34 @@
    },
    {
     "stratum": "N172",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 11,
+    "with_text": 11,
+    "nes": 0.9428538737439994,
+    "word_f1": 0.8125293328762013,
+    "chars_read": 50600,
+    "truth_chars": 50793,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9206735655140489,
+     0.9636167829418576
+    ],
+    "word_f1_ci95": [
+     0.73596770698869,
+     0.8789680220542109
+    ],
+    "median_nes": 0.9539877300613497,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9428538737439994,
+    "non_cap_word_f1": 0.8125293328762013,
+    "wall_seconds": 19.58,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N172",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 11,
@@ -78739,6 +80331,34 @@
    },
    {
     "stratum": "N174",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.5700861439820988,
+    "word_f1": 0.46691334742874585,
+    "chars_read": 23453,
+    "truth_chars": 19284,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.5196103165712247,
+     0.6084582292128021
+    ],
+    "word_f1_ci95": [
+     0.4239607482922368,
+     0.5024538782454032
+    ],
+    "median_nes": 0.592737978410206,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.5886388286781713,
+    "non_cap_word_f1": 0.48198447160668,
+    "wall_seconds": 152.66,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N174",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 30,
@@ -78834,6 +80454,34 @@
      0.05179740012712157,
      0.0916233712486192
     ]
+   },
+   {
+    "stratum": "N176",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 11,
+    "with_text": 10,
+    "nes": 0.04494129779346579,
+    "word_f1": 0.006550280394665691,
+    "chars_read": 118564,
+    "truth_chars": 4743,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.010095554252075877,
+     0.10678588614281229
+    ],
+    "word_f1_ci95": [
+     0.00022727235343762556,
+     0.018866524334231867
+    ],
+    "median_nes": 0.012315532434441057,
+    "cap_pages": 9,
+    "error_pages": 0,
+    "non_cap_nes": 0.17096774193548386,
+    "non_cap_word_f1": 0.033707865168539325,
+    "wall_seconds": 56.18,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N176",
@@ -79012,6 +80660,34 @@
    },
    {
     "stratum": "N179",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 11,
+    "with_text": 8,
+    "nes": 0.029365151609337562,
+    "word_f1": 0.00011323151741103555,
+    "chars_read": 90015,
+    "truth_chars": 9908,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.013997597690899284,
+     0.046461155356205125
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.00027691203088704946
+    ],
+    "median_nes": 0.016775327814812058,
+    "cap_pages": 8,
+    "error_pages": 0,
+    "non_cap_nes": 0.0,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 43.74,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N179",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 11,
@@ -79135,6 +80811,34 @@
      0.02185357928692037,
      0.04074770327064926
     ]
+   },
+   {
+    "stratum": "N181",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 27,
+    "with_text": 27,
+    "nes": 0.1959187946422421,
+    "word_f1": 0.09203700722215861,
+    "chars_read": 17715,
+    "truth_chars": 37889,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.14208525232569238,
+     0.26285566797829335
+    ],
+    "word_f1_ci95": [
+     0.058307970480586974,
+     0.13178007467546798
+    ],
+    "median_nes": 0.146606334841629,
+    "cap_pages": 24,
+    "error_pages": 0,
+    "non_cap_nes": 0.5614149460555227,
+    "non_cap_word_f1": 0.2659683831699941,
+    "wall_seconds": 132.96,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N181",
@@ -79264,6 +80968,34 @@
    },
    {
     "stratum": "N183",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 27,
+    "with_text": 27,
+    "nes": 0.1930962510895165,
+    "word_f1": 0.23771817543351628,
+    "chars_read": 8053,
+    "truth_chars": 40582,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.15136661430813236,
+     0.2379062416925873
+    ],
+    "word_f1_ci95": [
+     0.1902455625612122,
+     0.28562395998008133
+    ],
+    "median_nes": 0.189640035118525,
+    "cap_pages": 27,
+    "error_pages": 0,
+    "non_cap_nes": 0.0,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 113.96,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N183",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 27,
@@ -79359,6 +81091,34 @@
      0.47659666087478353,
      0.5211297345422342
     ]
+   },
+   {
+    "stratum": "N185",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 36,
+    "with_text": 36,
+    "nes": 0.9670936818829641,
+    "word_f1": 0.8856238338660405,
+    "chars_read": 43858,
+    "truth_chars": 43699,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9635879739702715,
+     0.970517065563534
+    ],
+    "word_f1_ci95": [
+     0.8758164587301436,
+     0.8956753247186922
+    ],
+    "median_nes": 0.9691780821917808,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9670936818829641,
+    "non_cap_word_f1": 0.8856238338660405,
+    "wall_seconds": 34.67,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N185",
@@ -79460,6 +81220,34 @@
    },
    {
     "stratum": "N187",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 24,
+    "with_text": 24,
+    "nes": 0.29749253321395863,
+    "word_f1": 0.6163804715689138,
+    "chars_read": 102719,
+    "truth_chars": 114131,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.2418248889754704,
+     0.3662281539841343
+    ],
+    "word_f1_ci95": [
+     0.492168850652659,
+     0.7290607088459873
+    ],
+    "median_nes": 0.25252425262324296,
+    "cap_pages": 10,
+    "error_pages": 0,
+    "non_cap_nes": 0.3314513571061636,
+    "non_cap_word_f1": 0.8207649231901806,
+    "wall_seconds": 112.0,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N187",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 24,
@@ -79558,6 +81346,34 @@
    },
    {
     "stratum": "N190",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 36,
+    "with_text": 36,
+    "nes": 0.9664856823745421,
+    "word_f1": 0.8554603204112495,
+    "chars_read": 38270,
+    "truth_chars": 37952,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9592940600608889,
+     0.9715217775749159
+    ],
+    "word_f1_ci95": [
+     0.8455504102856715,
+     0.8649713025159291
+    ],
+    "median_nes": 0.9698848538529672,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9664856823745421,
+    "non_cap_word_f1": 0.8554603204112495,
+    "wall_seconds": 25.62,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N190",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 36,
@@ -79604,6 +81420,34 @@
      0.00935797797211075,
      0.08568959897676565
     ]
+   },
+   {
+    "stratum": "N191",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 24,
+    "with_text": 24,
+    "nes": 0.7882413352800289,
+    "word_f1": 0.8684678803920582,
+    "chars_read": 5163,
+    "truth_chars": 3783,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7036877733143349,
+     0.8507111535534756
+    ],
+    "word_f1_ci95": [
+     0.7858582887333873,
+     0.9215502508265302
+    ],
+    "median_nes": 0.8380566801619433,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7882413352800289,
+    "non_cap_word_f1": 0.8684678803920582,
+    "wall_seconds": 65.07,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N191",
@@ -79831,6 +81675,34 @@
    },
    {
     "stratum": "N195",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.40966087317739336,
+    "word_f1": 0.18411267936493822,
+    "chars_read": 73614,
+    "truth_chars": 10517,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.2582383042424817,
+     0.548978000957357
+    ],
+    "word_f1_ci95": [
+     0.09395209302004084,
+     0.27343319577608716
+    ],
+    "median_nes": 0.4681440443213296,
+    "cap_pages": 3,
+    "error_pages": 0,
+    "non_cap_nes": 0.5582713753056616,
+    "non_cap_word_f1": 0.25886589797607573,
+    "wall_seconds": 49.0,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N195",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 10,
@@ -79929,6 +81801,34 @@
    },
    {
     "stratum": "N197",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 36,
+    "with_text": 36,
+    "nes": 0.9861557454801684,
+    "word_f1": 0.9384252063153102,
+    "chars_read": 44085,
+    "truth_chars": 44028,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9814949180267352,
+     0.9892922822167753
+    ],
+    "word_f1_ci95": [
+     0.929518074225954,
+     0.9466982161817837
+    ],
+    "median_nes": 0.9887714663143989,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9861557454801684,
+    "non_cap_word_f1": 0.9384252063153102,
+    "wall_seconds": 88.6,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N197",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 36,
@@ -80024,6 +81924,34 @@
      0.6757913966752858,
      0.7526493896419671
     ]
+   },
+   {
+    "stratum": "N199",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.8506571268585823,
+    "word_f1": 0.5960006448029203,
+    "chars_read": 4779,
+    "truth_chars": 4546,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.8225036768815928,
+     0.877532966184198
+    ],
+    "word_f1_ci95": [
+     0.5321065958415299,
+     0.6648191293358118
+    ],
+    "median_nes": 0.8599397590361446,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.8506571268585823,
+    "non_cap_word_f1": 0.5960006448029203,
+    "wall_seconds": 49.0,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N199",
@@ -80403,6 +82331,34 @@
    },
    {
     "stratum": "N201",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 35,
+    "with_text": 35,
+    "nes": 0.7214034410268,
+    "word_f1": 0.48419010512914146,
+    "chars_read": 32976,
+    "truth_chars": 20465,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6750845249686934,
+     0.7512068469876614
+    ],
+    "word_f1_ci95": [
+     0.4478532057911024,
+     0.5126524220237799
+    ],
+    "median_nes": 0.7419354838709677,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.7415424799914228,
+    "non_cap_word_f1": 0.4976808348814252,
+    "wall_seconds": 119.11,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N201",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 35,
@@ -80498,6 +82454,34 @@
      0.12344481537248003,
      0.1855468978807159
     ]
+   },
+   {
+    "stratum": "N203",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 24,
+    "with_text": 24,
+    "nes": 0.620290659678256,
+    "word_f1": 0.5435007625420335,
+    "chars_read": 25269,
+    "truth_chars": 22088,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.5497112357106998,
+     0.6889205327565989
+    ],
+    "word_f1_ci95": [
+     0.4919894389481403,
+     0.5952622711339862
+    ],
+    "median_nes": 0.6150740242261103,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.620290659678256,
+    "non_cap_word_f1": 0.5435007625420335,
+    "wall_seconds": 107.62,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N203",
@@ -80599,6 +82583,34 @@
    },
    {
     "stratum": "N205",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.9634364844256438,
+    "word_f1": 0.9098555903370483,
+    "chars_read": 43147,
+    "truth_chars": 43048,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.959575513382164,
+     0.9672801212333572
+    ],
+    "word_f1_ci95": [
+     0.8987282910367187,
+     0.9207206636836811
+    ],
+    "median_nes": 0.9640018700327255,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9634364844256438,
+    "non_cap_word_f1": 0.9098555903370483,
+    "wall_seconds": 88.71,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
+   },
+   {
+    "stratum": "N205",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 30,
@@ -80694,6 +82706,34 @@
      0.0155346111931881,
      0.03396224750438084
     ]
+   },
+   {
+    "stratum": "N207",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.15831801096627102,
+    "word_f1": 0.028538279851960596,
+    "chars_read": 76656,
+    "truth_chars": 101818,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.10543046806385839,
+     0.20366595017852945
+    ],
+    "word_f1_ci95": [
+     0.012080048559096886,
+     0.04656502878314485
+    ],
+    "median_nes": 0.21087934560327193,
+    "cap_pages": 8,
+    "error_pages": 0,
+    "non_cap_nes": 0.0917959569365322,
+    "non_cap_word_f1": 0.04083232693131793,
+    "wall_seconds": 41.18,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N207",
@@ -86676,6 +88716,34 @@
      "ok": 40
     },
     "report": "bench-corpus/ext-n38-helium-20261220.md"
+   },
+   {
+    "stratum": "N38",
+    "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+    "setting": "Whole page, greedy (8,192 tok cap)",
+    "pages": 40,
+    "with_text": 40,
+    "nes": 0.08323362835910637,
+    "word_f1": 0.012575446048196978,
+    "chars_read": 285387,
+    "truth_chars": 57368,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.07220301132863303,
+     0.09520129266026599
+    ],
+    "word_f1_ci95": [
+     0.009666494387499834,
+     0.016150152140313963
+    ],
+    "median_nes": 0.07457021656619778,
+    "cap_pages": 36,
+    "error_pages": 0,
+    "non_cap_nes": 0.17544057443391559,
+    "non_cap_word_f1": 0.03844103825203958,
+    "wall_seconds": 420.24,
+    "report": "bench-corpus/ext-lo-73strata-20261224-sherlock.md"
    },
    {
     "stratum": "N38",
@@ -124651,11 +126719,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 31.41,
-      "reader": "Apple Vision",
+      "nes": 96.06,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 31.41,
+      "nes_strict": 96.06,
       "answered_pages": 15,
       "refused_pages": 0,
       "pages_scored": 15,
@@ -124663,11 +126731,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 31.41,
-      "reader": "Apple Vision",
+      "nes": 96.06,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 31.41,
+      "nes_strict": 96.06,
       "answered_pages": 15,
       "refused_pages": 0,
       "pages_scored": 15,
@@ -124691,6 +126759,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 96.06,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.06,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 23.3,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -124718,8 +126798,8 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 61.78,
-     "verdict": "cloud_leads",
+     "cloud_local_gap": -2.87,
+     "verdict": "local_ready",
      "note": "15 GT-status pages from four issues of Acci\u00f3n Libertaria (Havana, 1924), in the named GRESEL-UNED scholarly release DOI 10.5281/zenodo.21076010. PAGE XML and scans paired by METS sequence and PAGE image name and dimensions. UNED declares CC BY 4.0 for the edition and public-domain scans. Exclude adapted PressMint layout checkpoints trained on the GRESEL Cuba material.",
      "source_links": [
       {
@@ -125113,11 +127193,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 68.95,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 81.51,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 68.95,
+      "nes_strict": 81.51,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -125125,11 +127205,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 62.8,
-      "reader": "Apple Vision",
+      "nes": 81.51,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 62.8,
+      "nes_strict": 81.51,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -125153,6 +127233,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 81.51,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 81.51,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 68.95,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -125180,8 +127272,8 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 14.95,
-     "verdict": "cloud_leads",
+     "cloud_local_gap": 2.39,
+     "verdict": "local_ready",
      "note": "20 Castilian Gothic parchment folio sides (35r\u201347v, 341 lines) of the Fuero de B\u00e9jar. OSTA FBE, HSMS-0007, transcribed by Mar\u00eda Nieves S\u00e1nchez, Mar\u00eda Teresa Herrera and Mar\u00eda Purificaci\u00f3n Zab\u00eda, documented in Gago Jover (2015), Scriptum Digital 4, p. 21, then released CC BY-NC-SA 4.0. Paired by exact folio labels with publisher's 2019 facsimile, ISBN 978-84-92909-88-9. Publisher scans stay private. Source text and scan PDF pinned by SHA-256. Exclude readers known to have trained on FBE or the facsimile.",
      "source_links": [
       {
@@ -125756,11 +127848,11 @@
      "y": 92.9,
      "best_cloud": null,
      "best_local": {
-      "nes": 82.34,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 93.85,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 82.34,
+      "nes_strict": 93.85,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -125768,11 +127860,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 78.61,
-      "reader": "Apple Vision",
+      "nes": 93.85,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 78.61,
+      "nes_strict": 93.85,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -125796,6 +127888,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 93.85,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 93.85,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 82.34,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -125824,7 +127928,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "awaiting_cloud",
+     "verdict": "local_ready",
      "note": "",
      "source_links": [
       {
@@ -126054,11 +128158,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 72.38,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 81.65,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 72.38,
+      "nes_strict": 81.65,
       "answered_pages": 25,
       "refused_pages": 0,
       "pages_scored": 25,
@@ -126066,11 +128170,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 54.82,
-      "reader": "Apple Vision",
+      "nes": 81.65,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 54.82,
+      "nes_strict": 81.65,
       "answered_pages": 25,
       "refused_pages": 0,
       "pages_scored": 25,
@@ -126094,6 +128198,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 81.65,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 81.65,
+        "answered_pages": 25,
+        "refused_pages": 0,
+        "pages_scored": 25,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 72.38,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -126121,7 +128237,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 15.28,
+     "cloud_local_gap": 6.01,
      "verdict": "cloud_leads",
      "note": "25 manuscript folio sides of an eighteenth-century K'iche'-Spanish vocabulary (IAI Berlin Y 2997 [8]). Diplomatic transcription by Michael D\u00fcrr and Frauke Sachse (eds.), Diccionario k'iche' de Berl\u00edn, 2017. Pages with any square-bracket editorial markup are skipped. Scans and edition are openly online, so exposure cannot be excluded. Private use.",
      "source_links": [
@@ -126396,11 +128512,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 15.64,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 24.7,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 15.64,
+      "nes_strict": 24.7,
       "answered_pages": 15,
       "refused_pages": 0,
       "pages_scored": 15,
@@ -126408,11 +128524,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 8.63,
-      "reader": "Apple Vision",
+      "nes": 24.7,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 8.63,
+      "nes_strict": 24.7,
       "answered_pages": 15,
       "refused_pages": 0,
       "pages_scored": 15,
@@ -126436,6 +128552,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 24.7,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 24.7,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 15.64,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -126463,7 +128591,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 36.04,
+     "cloud_local_gap": 26.98,
      "verdict": "both_struggle",
      "note": "15 single-sheet royal letters and orders in letra cortesana, paired with named municipal archive transcriptions from the 2018 Laminario. The public exhibit and a 2012 scholarly volume predate the indexed edition. Private scans and references.",
      "source_links": [
@@ -126935,6 +129063,18 @@
       ],
       "local": [
        {
+        "nes": 20.3,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 20.3,
+        "answered_pages": 22,
+        "refused_pages": 0,
+        "pages_scored": 22,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 13.04,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
         "scope": "stratum",
@@ -127236,11 +129376,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 62.48,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 76.81,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 62.48,
+      "nes_strict": 76.81,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -127248,11 +129388,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 51.01,
-      "reader": "Apple Vision",
+      "nes": 76.81,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 51.01,
+      "nes_strict": 76.81,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -127276,6 +129416,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 76.81,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 76.81,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 62.48,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -127303,7 +129455,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 26.94,
+     "cloud_local_gap": 12.61,
      "verdict": "cloud_leads",
      "note": "20 pages from 17 peninsular depositions, surgeons' certificates and household inventories, 1720s\u20131820s, in the University of Granada's ODE diplomatic edition. Private scans and references.",
      "source_links": [
@@ -127650,11 +129802,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 55.0,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 74.51,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 55.0,
+      "nes_strict": 74.51,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -127662,11 +129814,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 41.4,
-      "reader": "Apple Vision",
+      "nes": 74.51,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 41.4,
+      "nes_strict": 74.51,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -127715,6 +129867,18 @@
         "metric": "strict"
        },
        {
+        "nes": 74.51,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 74.51,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 41.4,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -127729,7 +129893,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 35.96,
+     "cloud_local_gap": 16.45,
      "verdict": "cloud_leads",
      "note": "Ten single sides from eight Vincenzo Bellini autograph letters. One writer, several recipients. The draw includes the author's transcribed deletions and additions.",
      "source_links": [
@@ -128040,11 +130204,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 95.37,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 95.75,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 95.37,
+      "nes_strict": 95.75,
       "answered_pages": 13,
       "refused_pages": 0,
       "pages_scored": 13,
@@ -128052,11 +130216,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 95.08,
-      "reader": "Apple Vision",
+      "nes": 95.75,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 95.08,
+      "nes_strict": 95.75,
       "answered_pages": 13,
       "refused_pages": 0,
       "pages_scored": 13,
@@ -128093,6 +130257,18 @@
       ],
       "local": [
        {
+        "nes": 95.75,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 95.75,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 95.37,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
         "scope": "stratum",
@@ -128119,7 +130295,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 0.11,
+     "cloud_local_gap": -0.27,
      "verdict": "local_ready",
      "note": "Late twentieth-century original Latin-script print with numbered examples and glosses.",
      "source_links": [
@@ -128666,11 +130842,11 @@
      "y": 117.17,
      "best_cloud": null,
      "best_local": {
-      "nes": 75.72,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 87.54,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 75.72,
+      "nes_strict": 87.54,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -128678,11 +130854,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 68.52,
-      "reader": "Apple Vision",
+      "nes": 87.54,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 68.52,
+      "nes_strict": 87.54,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -128706,6 +130882,18 @@
         "metric": "strict"
        },
        {
+        "nes": 87.54,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 87.54,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 68.52,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -128721,7 +130909,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "awaiting_cloud",
+     "verdict": "local_ready",
      "note": "Tier 1 scholarly edition. Ten full manuscript sides in Italian cursive from five witnesses, with six sides written in the seventeenth century. The draw excludes MEDUSA 0.2 as an independent reader because the model's synthetic training used this edition with undisclosed record coverage.",
      "source_links": [
       {
@@ -128949,11 +131137,11 @@
      "y": 108.27,
      "best_cloud": null,
      "best_local": {
-      "nes": 78.7,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 90.9,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 78.7,
+      "nes_strict": 90.9,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -128961,11 +131149,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 70.01,
-      "reader": "Apple Vision",
+      "nes": 90.9,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 70.01,
+      "nes_strict": 90.9,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -128989,6 +131177,18 @@
         "metric": "strict"
        },
        {
+        "nes": 90.9,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 90.9,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 70.01,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -129004,7 +131204,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "awaiting_cloud",
+     "verdict": "local_ready",
      "note": "Ten manuscript sides from seven personal and wartime letters in the De Gasperi national edition, four writing hands.",
      "source_links": [
       {
@@ -129475,11 +131675,11 @@
      "y": 289.85,
      "best_cloud": null,
      "best_local": {
-      "nes": 94.46,
-      "reader": "Apple Vision",
+      "nes": 96.8,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 94.46,
+      "nes_strict": 96.8,
       "answered_pages": 11,
       "refused_pages": 0,
       "pages_scored": 11,
@@ -129487,11 +131687,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 94.46,
-      "reader": "Apple Vision",
+      "nes": 96.8,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 94.46,
+      "nes_strict": 96.8,
       "answered_pages": 11,
       "refused_pages": 0,
       "pages_scored": 11,
@@ -129508,6 +131708,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 87.6,
+        "answered_pages": 11,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 96.8,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.8,
         "answered_pages": 11,
         "refused_pages": 0,
         "pages_scored": 11,
@@ -129732,11 +131944,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 94.17,
-      "reader": "Apple Vision",
+      "nes": 96.06,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 94.17,
+      "nes_strict": 96.06,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -129766,6 +131978,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 96.26,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 96.06,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.06,
         "answered_pages": 30,
         "refused_pages": 0,
         "pages_scored": 30,
@@ -130099,11 +132323,11 @@
      "y": 68.09,
      "best_cloud": null,
      "best_local": {
-      "nes": 97.51,
-      "reader": "Apple Vision",
+      "nes": 98.98,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 97.51,
+      "nes_strict": 98.98,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -130111,11 +132335,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 97.51,
-      "reader": "Apple Vision",
+      "nes": 98.98,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 97.51,
+      "nes_strict": 98.98,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -130132,6 +132356,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 95.25,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 98.98,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 98.98,
         "answered_pages": 30,
         "refused_pages": 0,
         "pages_scored": 30,
@@ -130999,11 +133235,11 @@
      "y": 97.11,
      "best_cloud": null,
      "best_local": {
-      "nes": 96.1,
-      "reader": "Apple Vision",
+      "nes": 98.38,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 96.1,
+      "nes_strict": 98.38,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -131011,11 +133247,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 96.1,
-      "reader": "Apple Vision",
+      "nes": 98.38,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 96.1,
+      "nes_strict": 98.38,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -131032,6 +133268,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 95.68,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 98.38,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 98.38,
         "answered_pages": 30,
         "refused_pages": 0,
         "pages_scored": 30,
@@ -131461,11 +133709,11 @@
      "y": 91.0,
      "best_cloud": null,
      "best_local": {
-      "nes": 55.95,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 73.59,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 55.95,
+      "nes_strict": 73.59,
       "answered_pages": 12,
       "refused_pages": 0,
       "pages_scored": 12,
@@ -131473,11 +133721,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 45.78,
-      "reader": "Apple Vision",
+      "nes": 73.59,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 45.78,
+      "nes_strict": 73.59,
       "answered_pages": 12,
       "refused_pages": 0,
       "pages_scored": 12,
@@ -131494,6 +133742,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 55.95,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 73.59,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 73.59,
         "answered_pages": 12,
         "refused_pages": 0,
         "pages_scored": 12,
@@ -131711,11 +133971,11 @@
      "y": 195.0,
      "best_cloud": null,
      "best_local": {
-      "nes": 70.07,
-      "reader": "Apple Vision",
+      "nes": 88.59,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 70.07,
+      "nes_strict": 88.59,
       "answered_pages": 40,
       "refused_pages": 0,
       "pages_scored": 40,
@@ -131723,11 +133983,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 70.07,
-      "reader": "Apple Vision",
+      "nes": 88.59,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 70.07,
+      "nes_strict": 88.59,
       "answered_pages": 40,
       "refused_pages": 0,
       "pages_scored": 40,
@@ -131751,6 +134011,18 @@
         "metric": "strict"
        },
        {
+        "nes": 88.59,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 88.59,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 70.07,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -131766,7 +134038,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "verdict": "local_ready",
      "note": "40 manuscript sides of the anonymous 16th-century Mixtec grammar in the Biblioteca Cervantina (Monterrey), from Michael D\u00fcrr's 2025 edition (Biblioteca Antropol\u00f3gica Americana 2, ch. IV). Mixtec and Spanish mixed; Spanish is a large share. References expand the manuscript's abbreviations and use the editor's modernized word division. 230 of 264 grammar sides were eligible. Edition and facsimile are openly online, so model exposure cannot be excluded. Private use.",
      "source_links": [
       {
@@ -132028,11 +134300,11 @@
      "y": 185.45,
      "best_cloud": null,
      "best_local": {
-      "nes": 29.4,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 46.97,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 29.4,
+      "nes_strict": 46.97,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -132040,21 +134312,33 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 19.06,
-      "reader": "Apple Vision",
+      "nes": 46.97,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 19.06,
-      "answered_pages": 9,
+      "nes_strict": 46.97,
+      "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
-      "completion": 0.9,
+      "completion": 1.0,
       "metric": "strict"
      },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 46.97,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 46.97,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 29.4,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -132598,11 +134882,11 @@
      "y": 182.6,
      "best_cloud": null,
      "best_local": {
-      "nes": 34.85,
-      "reader": "Apple Vision",
+      "nes": 36.85,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 34.85,
+      "nes_strict": 36.85,
       "answered_pages": 36,
       "refused_pages": 0,
       "pages_scored": 36,
@@ -132610,11 +134894,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 34.85,
-      "reader": "Apple Vision",
+      "nes": 36.85,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 34.85,
+      "nes_strict": 36.85,
       "answered_pages": 36,
       "refused_pages": 0,
       "pages_scored": 36,
@@ -132625,6 +134909,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 36.85,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 36.85,
+        "answered_pages": 36,
+        "refused_pages": 0,
+        "pages_scored": 36,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 33.56,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -133079,11 +135375,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 95.28,
-      "reader": "Apple Vision",
+      "nes": 96.85,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 95.28,
+      "nes_strict": 96.85,
       "answered_pages": 15,
       "refused_pages": 0,
       "pages_scored": 15,
@@ -133094,6 +135390,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 96.85,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.85,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 97.04,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -133441,6 +135749,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 81.88,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 81.88,
+        "answered_pages": 16,
+        "refused_pages": 0,
+        "pages_scored": 16,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 89.6,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
         "scope": "stratum",
@@ -133747,6 +136067,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 31.42,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 31.42,
+        "answered_pages": 11,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 64.11,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
         "scope": "stratum",
@@ -133949,11 +136281,11 @@
      "y": 110.65,
      "best_cloud": null,
      "best_local": {
-      "nes": 91.36,
-      "reader": "Apple Vision",
+      "nes": 96.45,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 91.36,
+      "nes_strict": 96.45,
       "answered_pages": 40,
       "refused_pages": 0,
       "pages_scored": 40,
@@ -133961,11 +136293,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 91.36,
-      "reader": "Apple Vision",
+      "nes": 96.45,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 91.36,
+      "nes_strict": 96.45,
       "answered_pages": 40,
       "refused_pages": 0,
       "pages_scored": 40,
@@ -133976,6 +136308,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 96.45,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.45,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 91.36,
         "reader": "Apple Vision",
@@ -160245,11 +162589,11 @@
      "y": 92.9,
      "best_cloud": null,
      "best_local": {
-      "nes": 43.67,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 68.9,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 43.67,
+      "nes_strict": 68.9,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -160257,11 +162601,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 35.97,
-      "reader": "Apple Vision",
+      "nes": 68.9,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 35.97,
+      "nes_strict": 68.9,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -160272,6 +162616,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 68.9,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 68.9,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 43.67,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -160666,11 +163022,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 16.9,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 34.26,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 16.9,
+      "nes_strict": 34.26,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -160678,11 +163034,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 16.0,
-      "reader": "Apple Vision",
+      "nes": 34.26,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 16.0,
+      "nes_strict": 34.26,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -160706,6 +163062,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 34.26,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 34.26,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 16.9,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -160733,7 +163101,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 52.06,
+     "cloud_local_gap": 34.7,
      "verdict": "both_struggle",
      "note": "Twenty held-out medieval English royal Court Hand cases (48,359 chars, 427 lines) across CP40 Common Pleas, JUST1 Eyre, and KB27 King's Bench (AALT / TNA; arXiv:2605.00977, cross-checked by two specialist paleographers). Abbreviated legal Latin; fills en-hw-court-hand. Sealed holdout; publish_image=false.",
      "source_links": [
@@ -161276,11 +163644,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 66.48,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 73.94,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 66.48,
+      "nes_strict": 73.94,
       "answered_pages": 25,
       "refused_pages": 0,
       "pages_scored": 25,
@@ -161288,11 +163656,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 60.45,
-      "reader": "Apple Vision",
+      "nes": 73.94,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 60.45,
+      "nes_strict": 73.94,
       "answered_pages": 25,
       "refused_pages": 0,
       "pages_scored": 25,
@@ -161316,6 +163684,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 73.94,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 73.94,
+        "answered_pages": 25,
+        "refused_pages": 0,
+        "pages_scored": 25,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 66.48,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -161343,7 +163723,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 13.0,
+     "cloud_local_gap": 5.54,
      "verdict": "cloud_leads",
      "note": "Twenty-five pages of Dharug alongside contemporary English glosses, using the proofed unedited transcript.",
      "source_links": [
@@ -162057,11 +164437,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 28.16,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 74.56,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 28.16,
+      "nes_strict": 74.56,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -162069,11 +164449,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 17.93,
-      "reader": "Apple Vision",
+      "nes": 74.56,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 17.93,
+      "nes_strict": 74.56,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -162097,6 +164477,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 74.56,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 74.56,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 28.16,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -162124,7 +164516,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 56.49,
+     "cloud_local_gap": 10.09,
      "verdict": "cloud_leads",
      "note": "SBB Ms. germ. fol. 1045 (Inzigkofen, Swabia; Zenodo 17978574, Nicole Eichenberger 2025-12-18, CC BY 4.0); 20 consecutive single-region Bastarda folios (fol. 2v\u201312r, 906 lines, 55,054 chars); CHURRO-DS cbeaba69 audit clean.",
      "source_links": [
@@ -162675,11 +165067,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 66.46,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 84.12,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 66.46,
+      "nes_strict": 84.12,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -162687,11 +165079,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 44.71,
-      "reader": "Apple Vision",
+      "nes": 84.12,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 44.71,
+      "nes_strict": 84.12,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -162728,6 +165120,18 @@
         "metric": "strict"
        },
        {
+        "nes": 84.12,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 84.12,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 44.71,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -162742,7 +165146,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 28.35,
+     "cloud_local_gap": 10.69,
      "verdict": "cloud_leads",
      "note": "Twenty complete handwritten Hawaiian royal chant (mele) pages (MS pp. 33\u201361, 26,848 chars) from G-Book 11 (Hawai\u02bbi State Archives MFL 42, 1855\u20131874), paired with the human-transcribed, four-vetter Mo\u02bbopono Hawai\u02bbinui\u0101kea edition (CONTENTdm p16093coll6/748). Tier 1 external-human-verified; inline ASCII search glosses stripped deterministically. Distinct from L14 (Fornander print) and L44 (Ali\u02bbi letters prose). Sealed holdout; publish_image=false.",
      "source_links": [
@@ -163198,6 +165602,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 54.87,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 54.87,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 62.05,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -163681,6 +166097,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 83.56,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 83.56,
+        "answered_pages": 36,
+        "refused_pages": 0,
+        "pages_scored": 36,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 86.29,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -164227,11 +166655,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 96.97,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 97.98,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 96.97,
+      "nes_strict": 97.98,
       "answered_pages": 14,
       "refused_pages": 0,
       "pages_scored": 14,
@@ -164239,11 +166667,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 96.69,
-      "reader": "Apple Vision",
+      "nes": 97.98,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 96.69,
+      "nes_strict": 97.98,
       "answered_pages": 14,
       "refused_pages": 0,
       "pages_scored": 14,
@@ -164267,6 +166695,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 97.98,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 97.98,
+        "answered_pages": 14,
+        "refused_pages": 0,
+        "pages_scored": 14,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 96.97,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -164294,7 +166734,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 0.56,
+     "cloud_local_gap": -0.45,
      "verdict": "local_ready",
      "note": "Fourteen unclipped single-column Cook Islands M\u0101ori pages (Vol. 25 No. 4 pp. 131, 133, 135, 137; Vol. 26 No. 1 pp. 1, 3, 5, 7, 9; Vol. 26 No. 2 pp. 45\u201347, 49, 51; 34,074 chars). University of Auckland JPS HTML (via Wayback Machine) paired with Internet Archive scans (pdf_page = print_page + 16). Private evaluation (publish_image=false). Tier 2 reference (independent proofreading undocumented).",
      "source_links": [
@@ -169324,6 +171764,18 @@
         "metric": "strict"
        },
        {
+        "nes": 1.29,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 1.29,
+        "answered_pages": 5,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 0.25,
+        "metric": "strict"
+       },
+       {
         "nes": 6.69,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
         "scope": "stratum",
@@ -169597,6 +172049,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 58.7,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 58.7,
+        "answered_pages": 24,
+        "refused_pages": 0,
+        "pages_scored": 24,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 11.18,
         "reader": "QARI-OCR v0.3 2B (Colab T4)",
@@ -170483,6 +172947,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 4.11,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 4.11,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 23,
+        "completion": 0.5217,
+        "metric": "strict"
+       },
+       {
         "nes": 6.98,
         "reader": "QARI-OCR v0.3 2B (Colab T4)",
         "scope": "stratum",
@@ -170673,11 +173149,11 @@
      "y": 131.82,
      "best_cloud": null,
      "best_local": {
-      "nes": 60.65,
-      "reader": "Apple Vision",
+      "nes": 62.44,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 60.65,
+      "nes_strict": 62.44,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -170685,11 +173161,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 60.65,
-      "reader": "Apple Vision",
+      "nes": 62.44,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 60.65,
+      "nes_strict": 62.44,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -170706,6 +173182,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 44.79,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 62.44,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 62.44,
         "answered_pages": 30,
         "refused_pages": 0,
         "pages_scored": 30,
@@ -171115,6 +173603,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 2.76,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 2.76,
+        "answered_pages": 11,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 15.88,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
         "scope": "stratum",
@@ -171377,11 +173877,11 @@
      "y": 195.36,
      "best_cloud": null,
      "best_local": {
-      "nes": 57.16,
-      "reader": "Apple Vision",
+      "nes": 71.7,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 57.16,
+      "nes_strict": 71.7,
       "answered_pages": 14,
       "refused_pages": 0,
       "pages_scored": 14,
@@ -171389,11 +173889,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 57.16,
-      "reader": "Apple Vision",
+      "nes": 71.7,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 57.16,
+      "nes_strict": 71.7,
       "answered_pages": 14,
       "refused_pages": 0,
       "pages_scored": 14,
@@ -171404,6 +173904,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 71.7,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 71.7,
+        "answered_pages": 14,
+        "refused_pages": 0,
+        "pages_scored": 14,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 47.51,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -171696,11 +174208,11 @@
      "y": 133.08,
      "best_cloud": null,
      "best_local": {
-      "nes": 58.69,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 59.73,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 58.69,
+      "nes_strict": 59.73,
       "answered_pages": 16,
       "refused_pages": 0,
       "pages_scored": 16,
@@ -171708,11 +174220,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 42.64,
-      "reader": "Apple Vision",
+      "nes": 59.73,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 42.64,
+      "nes_strict": 59.73,
       "answered_pages": 16,
       "refused_pages": 0,
       "pages_scored": 16,
@@ -171729,6 +174241,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 58.69,
+        "answered_pages": 16,
+        "refused_pages": 0,
+        "pages_scored": 16,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 59.73,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 59.73,
         "answered_pages": 16,
         "refused_pages": 0,
         "pages_scored": 16,
@@ -171985,6 +174509,18 @@
         "metric": "strict"
        },
        {
+        "nes": 2.99,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 2.99,
+        "answered_pages": 11,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 0.8462,
+        "metric": "strict"
+       },
+       {
         "nes": 0.74,
         "reader": "IndicOCR-0.9B (Colab T4)",
         "scope": "stratum",
@@ -172202,6 +174738,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 50.1,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 50.1,
+        "answered_pages": 19,
+        "refused_pages": 0,
+        "pages_scored": 19,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 37.68,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -172449,6 +174997,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 0.21,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 0.21,
+        "answered_pages": 18,
+        "refused_pages": 0,
+        "pages_scored": 18,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 10.12,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -172714,6 +175274,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 11.5,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 11.5,
+        "answered_pages": 24,
+        "refused_pages": 0,
+        "pages_scored": 24,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 44.35,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -173177,6 +175749,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 0.09,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 0.09,
+        "answered_pages": 2,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 0.2,
+        "metric": "strict"
+       },
+       {
         "nes": 1.92,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
         "scope": "stratum",
@@ -173482,6 +176066,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 73.95,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 73.95,
+        "answered_pages": 11,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 63.89,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -173928,6 +176524,18 @@
         "refused_pages": 0,
         "pages_scored": 10,
         "completion": 0.6,
+        "metric": "strict"
+       },
+       {
+        "nes": 0.02,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 0.02,
+        "answered_pages": 8,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 0.8,
         "metric": "strict"
        },
        {
@@ -174463,11 +177071,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 98.08,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 99.41,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 98.08,
+      "nes_strict": 99.41,
       "answered_pages": 23,
       "refused_pages": 0,
       "pages_scored": 23,
@@ -174475,11 +177083,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 91.29,
-      "reader": "Apple Vision",
+      "nes": 99.41,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 91.29,
+      "nes_strict": 99.41,
       "answered_pages": 23,
       "refused_pages": 0,
       "pages_scored": 23,
@@ -174503,6 +177111,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 99.41,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 99.41,
+        "answered_pages": 23,
+        "refused_pages": 0,
+        "pages_scored": 23,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 98.08,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -174530,7 +177150,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 0.15,
+     "cloud_local_gap": -1.18,
      "verdict": "local_ready",
      "note": "Tier 1 reference from independently validated Breton Wikisource pages.",
      "source_links": [
@@ -174783,6 +177403,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 0.0,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 0.0,
+        "answered_pages": 2,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 0.2,
+        "metric": "strict"
+       },
        {
         "nes": 0.0,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -175106,11 +177738,11 @@
      "y": 145.1,
      "best_cloud": null,
      "best_local": {
-      "nes": 69.78,
-      "reader": "Apple Vision",
+      "nes": 76.46,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 69.78,
+      "nes_strict": 76.46,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -175118,11 +177750,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 69.78,
-      "reader": "Apple Vision",
+      "nes": 76.46,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 69.78,
+      "nes_strict": 76.46,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -175133,6 +177765,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 76.46,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 76.46,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 50.41,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -175173,7 +177817,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "verdict": "awaiting_cloud",
      "note": "One manuscript of a Persian biographical work, with manually transcribed text in the original script. Tier 2 reference (vetted by a second person; scholarly review undocumented).",
      "source_links": [
       {
@@ -175377,11 +178021,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 73.98,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 92.25,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 73.98,
+      "nes_strict": 92.25,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -175389,11 +178033,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 57.94,
-      "reader": "Apple Vision",
+      "nes": 92.25,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 57.94,
+      "nes_strict": 92.25,
       "answered_pages": 20,
       "refused_pages": 0,
       "pages_scored": 20,
@@ -175430,6 +178074,18 @@
         "metric": "strict"
        },
        {
+        "nes": 92.25,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 92.25,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 57.94,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -175444,8 +178100,8 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 25.49,
-     "verdict": "cloud_leads",
+     "cloud_local_gap": 7.22,
+     "verdict": "local_ready",
      "note": "Twenty holograph pages of a scholarly Latin treatise, one hand.",
      "source_links": [
       {
@@ -175683,11 +178339,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 65.39,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "nes": 76.05,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 65.39,
+      "nes_strict": 76.05,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -175695,11 +178351,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 45.65,
-      "reader": "Apple Vision",
+      "nes": 76.05,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 45.65,
+      "nes_strict": 76.05,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -175723,6 +178379,18 @@
        }
       ],
       "local": [
+       {
+        "nes": 76.05,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 76.05,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 65.39,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
@@ -175750,7 +178418,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 19.42,
+     "cloud_local_gap": 8.76,
      "verdict": "cloud_leads",
      "note": "",
      "source_links": [
@@ -176401,6 +179069,18 @@
       ],
       "local": [
        {
+        "nes": 86.82,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 86.82,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 89.55,
         "reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
         "scope": "stratum",
@@ -176748,6 +179428,18 @@
         "metric": "strict"
        },
        {
+        "nes": 10.72,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 10.72,
+        "answered_pages": 15,
+        "refused_pages": 0,
+        "pages_scored": 15,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 34.31,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -177063,6 +179755,18 @@
         "refused_pages": 0,
         "pages_scored": 40,
         "completion": 0.85,
+        "metric": "strict"
+       },
+       {
+        "nes": 0.26,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 0.26,
+        "answered_pages": 8,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 0.2,
         "metric": "strict"
        },
        {
@@ -177508,11 +180212,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 24.3,
-      "reader": "Apple Vision",
+      "nes": 73.04,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 24.3,
+      "nes_strict": 73.04,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -177529,6 +180233,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 69.25,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 73.04,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 73.04,
         "answered_pages": 30,
         "refused_pages": 0,
         "pages_scored": 30,
@@ -177886,11 +180602,11 @@
      "y": 93.86,
      "best_cloud": null,
      "best_local": {
-      "nes": 68.18,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 95.42,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 68.18,
+      "nes_strict": 95.42,
       "answered_pages": 31,
       "refused_pages": 0,
       "pages_scored": 31,
@@ -177898,11 +180614,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 27.37,
-      "reader": "Apple Vision",
+      "nes": 95.42,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 27.37,
+      "nes_strict": 95.42,
       "answered_pages": 31,
       "refused_pages": 0,
       "pages_scored": 31,
@@ -177913,6 +180629,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 95.42,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 95.42,
+        "answered_pages": 31,
+        "refused_pages": 0,
+        "pages_scored": 31,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 68.18,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -177941,7 +180669,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "verdict": "local_ready",
      "note": "Tier 2 reference (human transcription without documented review).",
      "source_links": [
       {
@@ -178152,11 +180880,11 @@
      "y": 100.78,
      "best_cloud": null,
      "best_local": {
-      "nes": 78.54,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 94.29,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 78.54,
+      "nes_strict": 94.29,
       "answered_pages": 11,
       "refused_pages": 0,
       "pages_scored": 11,
@@ -178164,11 +180892,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 59.0,
-      "reader": "Apple Vision",
+      "nes": 94.29,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 59.0,
+      "nes_strict": 94.29,
       "answered_pages": 11,
       "refused_pages": 0,
       "pages_scored": 11,
@@ -178179,6 +180907,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 94.29,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 94.29,
+        "answered_pages": 11,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 78.54,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -178207,7 +180947,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "awaiting_cloud",
+     "verdict": "local_ready",
      "note": "Tier 2 reference (human transcription without documented review).",
      "source_links": [
       {
@@ -178421,6 +181161,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 57.01,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 57.01,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 60.18,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -178779,6 +181531,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 4.49,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 4.49,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 0.9091,
+        "metric": "strict"
+       },
        {
         "nes": 37.38,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -179224,6 +181988,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 2.94,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 2.94,
+        "answered_pages": 8,
+        "refused_pages": 0,
+        "pages_scored": 11,
+        "completion": 0.7273,
+        "metric": "strict"
+       },
+       {
         "nes": 2.16,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
         "scope": "stratum",
@@ -179514,6 +182290,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 19.59,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 19.59,
+        "answered_pages": 27,
+        "refused_pages": 0,
+        "pages_scored": 27,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 22.32,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
         "scope": "stratum",
@@ -179732,6 +182520,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 19.31,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 19.31,
+        "answered_pages": 27,
+        "refused_pages": 0,
+        "pages_scored": 27,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 50.59,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -179972,11 +182772,11 @@
      "y": 80.63,
      "best_cloud": null,
      "best_local": {
-      "nes": 91.0,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 96.71,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 91.0,
+      "nes_strict": 96.71,
       "answered_pages": 36,
       "refused_pages": 0,
       "pages_scored": 36,
@@ -179984,11 +182784,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 84.5,
-      "reader": "Apple Vision",
+      "nes": 96.71,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 84.5,
+      "nes_strict": 96.71,
       "answered_pages": 36,
       "refused_pages": 0,
       "pages_scored": 36,
@@ -179999,6 +182799,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 96.71,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.71,
+        "answered_pages": 36,
+        "refused_pages": 0,
+        "pages_scored": 36,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 91.0,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -180027,7 +182839,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "open_ready",
+     "verdict": "local_ready",
      "note": "36 validated (Wikisource level 4) pages of Danish Fraktur from three books printed in Copenhagen, 1779, 1789 and 1866. Books, not newspapers.",
      "source_links": [
       {
@@ -180380,11 +183192,11 @@
      "y": 90.77,
      "best_cloud": null,
      "best_local": {
-      "nes": 10.23,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 29.75,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 10.23,
+      "nes_strict": 29.75,
       "answered_pages": 24,
       "refused_pages": 0,
       "pages_scored": 24,
@@ -180392,11 +183204,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 5.24,
-      "reader": "Apple Vision",
+      "nes": 29.75,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 5.24,
+      "nes_strict": 29.75,
       "answered_pages": 24,
       "refused_pages": 0,
       "pages_scored": 24,
@@ -180407,6 +183219,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 29.75,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 29.75,
+        "answered_pages": 24,
+        "refused_pages": 0,
+        "pages_scored": 24,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 10.23,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -180722,11 +183546,11 @@
      "y": 97.82,
      "best_cloud": null,
      "best_local": {
-      "nes": 92.93,
-      "reader": "Apple Vision",
+      "nes": 96.65,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 92.93,
+      "nes_strict": 96.65,
       "answered_pages": 36,
       "refused_pages": 0,
       "pages_scored": 36,
@@ -180734,11 +183558,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 92.93,
-      "reader": "Apple Vision",
+      "nes": 96.65,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 92.93,
+      "nes_strict": 96.65,
       "answered_pages": 36,
       "refused_pages": 0,
       "pages_scored": 36,
@@ -180749,6 +183573,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 96.65,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.65,
+        "answered_pages": 36,
+        "refused_pages": 0,
+        "pages_scored": 36,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 81.9,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -180988,11 +183824,34 @@
       "completion": 1.0,
       "metric": "strict"
      },
-     "best_app_local": null,
+     "best_app_local": {
+      "nes": 78.82,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 78.82,
+      "answered_pages": 24,
+      "refused_pages": 0,
+      "pages_scored": 24,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 78.82,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 78.82,
+        "answered_pages": 24,
+        "refused_pages": 0,
+        "pages_scored": 24,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 88.93,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -181643,6 +184502,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 40.97,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 40.97,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 25.83,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
         "scope": "stratum",
@@ -182014,11 +184885,11 @@
      "y": 104.75,
      "best_cloud": null,
      "best_local": {
-      "nes": 97.24,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 98.62,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 97.24,
+      "nes_strict": 98.62,
       "answered_pages": 36,
       "refused_pages": 0,
       "pages_scored": 36,
@@ -182026,11 +184897,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 96.29,
-      "reader": "Apple Vision",
+      "nes": 98.62,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 96.29,
+      "nes_strict": 98.62,
       "answered_pages": 36,
       "refused_pages": 0,
       "pages_scored": 36,
@@ -182041,6 +184912,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 98.62,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 98.62,
+        "answered_pages": 36,
+        "refused_pages": 0,
+        "pages_scored": 36,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 97.24,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -182420,6 +185303,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 85.07,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 85.07,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 62.39,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -183314,11 +186209,11 @@
      "y": 140.01,
      "best_cloud": null,
      "best_local": {
-      "nes": 54.1,
-      "reader": "Apple Vision",
+      "nes": 72.14,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 54.1,
+      "nes_strict": 72.14,
       "answered_pages": 35,
       "refused_pages": 0,
       "pages_scored": 35,
@@ -183326,11 +186221,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 54.1,
-      "reader": "Apple Vision",
+      "nes": 72.14,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 54.1,
+      "nes_strict": 72.14,
       "answered_pages": 35,
       "refused_pages": 0,
       "pages_scored": 35,
@@ -183341,6 +186236,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 72.14,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 72.14,
+        "answered_pages": 35,
+        "refused_pages": 0,
+        "pages_scored": 35,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 42.34,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -183672,11 +186579,11 @@
      "y": 79.2,
      "best_cloud": null,
      "best_local": {
-      "nes": 36.64,
-      "reader": "Apple Vision",
+      "nes": 62.03,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 36.64,
+      "nes_strict": 62.03,
       "answered_pages": 24,
       "refused_pages": 0,
       "pages_scored": 24,
@@ -183684,11 +186591,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 36.64,
-      "reader": "Apple Vision",
+      "nes": 62.03,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 36.64,
+      "nes_strict": 62.03,
       "answered_pages": 24,
       "refused_pages": 0,
       "pages_scored": 24,
@@ -183699,6 +186606,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 62.03,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 62.03,
+        "answered_pages": 24,
+        "refused_pages": 0,
+        "pages_scored": 24,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 29.84,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -184002,11 +186921,11 @@
      "y": 156.98,
      "best_cloud": null,
      "best_local": {
-      "nes": 95.52,
-      "reader": "Apple Vision",
+      "nes": 96.34,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 95.52,
+      "nes_strict": 96.34,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -184014,11 +186933,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 95.52,
-      "reader": "Apple Vision",
+      "nes": 96.34,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 95.52,
+      "nes_strict": 96.34,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -184029,6 +186948,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 96.34,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 96.34,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 85.92,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -184409,11 +187340,11 @@
      "y": 121.95,
      "best_cloud": null,
      "best_local": {
-      "nes": 9.44,
-      "reader": "Apple Vision",
+      "nes": 15.83,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 9.44,
+      "nes_strict": 15.83,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -184421,11 +187352,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 9.44,
-      "reader": "Apple Vision",
+      "nes": 15.83,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 9.44,
+      "nes_strict": 15.83,
       "answered_pages": 10,
       "refused_pages": 0,
       "pages_scored": 10,
@@ -184436,6 +187367,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 15.83,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 15.83,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 9.34,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
@@ -199709,11 +202652,11 @@
       "metric": "strict"
      },
      "best_local": {
-      "nes": 8.18,
-      "reader": "Apple Vision",
+      "nes": 8.32,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 8.18,
+      "nes_strict": 8.32,
       "answered_pages": 40,
       "refused_pages": 0,
       "pages_scored": 40,
@@ -199721,11 +202664,11 @@
       "metric": "strict"
      },
      "best_app_local": {
-      "nes": 8.18,
-      "reader": "Apple Vision",
+      "nes": 8.32,
+      "reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 8.18,
+      "nes_strict": 8.32,
       "answered_pages": 40,
       "refused_pages": 0,
       "pages_scored": 40,
@@ -199774,6 +202717,18 @@
       ],
       "local": [
        {
+        "nes": 8.32,
+        "reader": "LightOnOCR-3-4B (Sherlock L40S)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 8.32,
+        "answered_pages": 40,
+        "refused_pages": 0,
+        "pages_scored": 40,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 4.68,
         "reader": "PaddleOCR-VL-1.6 (Colab T4)",
         "scope": "stratum",
@@ -199812,7 +202767,7 @@
       ]
      },
      "parent_stratum": null,
-     "cloud_local_gap": 90.35,
+     "cloud_local_gap": 90.21,
      "verdict": "cloud_leads",
      "note": "Forty pages from forty Sri Lankan acts, paired with manually corrected Sinhala transcriptions. The map pin anchors Sri Lanka at Colombo.",
      "source_links": [
@@ -219974,20 +222929,245 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N282",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1909 (early 20th-century ethnographic print, Boasian phonetic Latin)",
+     "script": "Latin",
+     "languages": "Tlingit, English",
+     "kind": "Early 20th-century printed book (interlinear Tlingit\u2013English, Boasian phonetic Latin)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 12,
+     "countries": [
+      "US"
+     ],
+     "place": "Sitka, Southeast Alaska (printed Washington, D.C.)",
+     "place_precision": "provenance",
+     "place_basis": "John R. Swanton, Tlingit Myths and Texts (Smithsonian Institution, BAE Bulletin 39, Washington, D.C.: Government Printing Office, 1909; Internet Archive tlingitmythstext00swanrich).",
+     "lon": -135.33,
+     "lat": 57.0531,
+     "x": 183.97,
+     "y": 76.58,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 3 North America Indigenous breadth (Tlingit, tli, Na-Dene family, Boasian phonetic Latin). Companion volume to N272 (Swanton 1905 Haida). 12 crisp footnote-free interlinear pages (pp. 253, 257, 260, 262, 265, 268, 269, 270, 271, 272, 277, 278; 34,007 total chars, 9,761 Tlingit chars). Public-domain 1909 scan + human-proofread PGDP #78871 HTML (2026-06-14 release; publish_image: false). Clean CHURRO-DS cbeaba69 audit (54.66 MB peak RSS).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/tlingitmythstext00swanrich"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.gutenberg.org/cache/epub/78871/pg78871-images.html"
+      }
+     ],
+     "licences": [
+      "Public domain (1909 U.S. Government Printing Office, NOT_IN_COPYRIGHT on Internet Archive); publish_image=false per ArchiveOCRBench image policy. Ground truth: Project Gutenberg eBook #78871 (Charlene Taylor, Bryan Ness, A Marshall & PGDP, released 2026-06-14), public domain / Project Gutenberg License."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L169",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "se_asia_other",
+     "region_label": "Southeast Asia & Other",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "c. 1915\u20131922",
+     "script": "Latin (colonial Madurese orthography)",
+     "languages": "Madurese",
+     "kind": "Printed Madurese schoolbook prose reader",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 15,
+     "countries": [
+      "ID",
+      "NL"
+     ],
+     "place": "Madura Island (Pamekasan regional anchor)",
+     "place_precision": "regional_anchor",
+     "place_basis": "Madurese schoolbook reader adapted by M. Wirjo-Wijoto (Hollandsch-Inlandsche school, Situbondo) and printed in Rijswijk, Netherlands (c. 1915\u20131922); regional anchor placed on Madura Island.",
+     "lon": 113.48,
+     "lat": -7.05,
+     "x": 775.93,
+     "y": 269.32,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "KB/Delpher MMKB31:037617000 (Leiden UB Br P 97-1823/1824); 15 validated mad.wikisource.org pages (Djilid I p. 114, Djilid II pp. 8\u201398), colonial orthography with retroflex & vowel diacritics. publish_image=false.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://mad.wikisource.org/wiki/Index:Pangghellar_Bhoeddhi.pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=4145"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=2091"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=2095"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=2099"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=2111"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=2115"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=2119"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=2123"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=2152"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=2163"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=2190"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=2195"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=3763"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=4101"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://mad.wikisource.org/w/index.php?oldid=4167"
+      }
+     ],
+     "licences": [
+      "Scan: Koninklijke Bibliotheek / Universitaire Bibliotheken Leiden via Wikimedia Commons (CC BY-SA 4.0 listed on Commons; early 20th-century Dutch East Indies textbook). Transcription: Madurese Wikisource contributors (CC BY-SA 4.0)."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L170",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "oceania",
+     "region_label": "Oceania",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1921",
+     "script": "Latin",
+     "languages": "Pileni (Vaeakau-Taumako) / English",
+     "kind": "printed two-column comparative vocabulary of a Polynesian outlier language in a learned journal",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 12,
+     "countries": [
+      "SB"
+     ],
+     "place": "Pileni, Reef Islands, Temotu Province, Solomon Islands",
+     "place_precision": "regional_anchor",
+     "place_basis": "Sidney H. Ray, Polynesian Linguistics IV: Polynesian Languages of the Santa Cruz Archipelago. V.\u2014A Vocabulary of the Pileni Language, JPS vol. 30, no. 2 (1921), pp. 104, 106, 109-118.",
+     "lon": 166.22,
+     "lat": -10.3,
+     "x": 912.33,
+     "y": 279.16,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (manually keyed by the University of Auckland digital archive; page-level second review undocumented).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://www.jps.auckland.ac.nz/document/?wid=1120"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://web.archive.org/web/20180212080413id_/http://www.jps.auckland.ac.nz/document/?wid=1120"
+      }
+     ],
+     "licences": [
+      "Printed 1921, public domain in the United States by age; manually keyed edition from the University of Auckland JPS digital archive, held out and not republished"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 440,
-    "captured_pages": 11968,
+    "captured_strata": 443,
+    "captured_pages": 12007,
     "frozen_pages": 895,
-    "extension_pages": 11078,
-    "total_pages": 11973,
-    "local_ready": 143,
-    "open_ready": 20,
-    "cloud_leads": 71,
-    "both_struggle": 179,
+    "extension_pages": 11117,
+    "total_pages": 12012,
+    "local_ready": 153,
+    "open_ready": 19,
+    "cloud_leads": 68,
+    "both_struggle": 176,
     "awaiting_local": 0,
-    "awaiting_cloud": 13
+    "awaiting_cloud": 10
    }
   },
   "coverage_progress": {
@@ -220054,9 +223234,9 @@
     }
    },
    "totals": {
-    "live_strata": 437,
+    "live_strata": 440,
     "base_strata": 15,
-    "ext_strata": 422,
+    "ext_strata": 425,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
@@ -220433,12 +223613,12 @@
           "gemini_nes": 0.0,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.0,
           "best_cloud_reader": null,
-          "best_local_nes": 0.8234,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-          "verdict": "awaiting_cloud"
+          "best_local_nes": 0.9385,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
+          "verdict": "local_ready"
          }
         ],
         "lead": "EEBO-TCP / Internet Archive blackletter books paired with double-keyed TCP XML",
@@ -220462,11 +223642,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.4367,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "best_local_nes": 0.689,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "both_struggle"
          }
         ],
@@ -220491,11 +223671,11 @@
           "gemini_nes": 0.6896,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.6896,
           "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-          "best_local_nes": 0.169,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "best_local_nes": 0.3426,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "both_struggle"
          }
         ],
@@ -220854,11 +224034,11 @@
           "gemini_nes": 0.8465,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.8465,
           "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-          "best_local_nes": 0.2816,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "best_local_nes": 0.7456,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "cloud_leads"
          }
         ],
@@ -221468,12 +224648,12 @@
           "gemini_nes": 0.9319,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.9319,
           "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-          "best_local_nes": 0.3141,
-          "best_local_reader": "Apple Vision",
-          "verdict": "cloud_leads"
+          "best_local_nes": 0.9606,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
+          "verdict": "local_ready"
          }
         ],
         "lead": "",
@@ -221497,12 +224677,12 @@
           "gemini_nes": 0.839,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.839,
           "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-          "best_local_nes": 0.6895,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-          "verdict": "cloud_leads"
+          "best_local_nes": 0.8151,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
+          "verdict": "local_ready"
          }
         ],
         "lead": "",
@@ -221526,11 +224706,11 @@
           "gemini_nes": 0.5168,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.5168,
           "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-          "best_local_nes": 0.1564,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "best_local_nes": 0.247,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "both_struggle"
          }
         ],
@@ -221555,7 +224735,7 @@
           "gemini_nes": 0.6557,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.6557,
           "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
           "best_local_nes": 0.2366,
@@ -221584,11 +224764,11 @@
           "gemini_nes": 0.8942,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.8942,
           "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-          "best_local_nes": 0.6248,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "best_local_nes": 0.7681,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "cloud_leads"
          }
         ],
@@ -221759,11 +224939,11 @@
           "gemini_nes": 0.9096,
           "codex_sol_nes": 0.8934,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.9096,
           "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-          "best_local_nes": 0.55,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "best_local_nes": 0.7451,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "cloud_leads"
          }
         ],
@@ -221875,12 +225055,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.7572,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
-          "verdict": "awaiting_cloud"
+          "best_local_nes": 0.8754,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
+          "verdict": "local_ready"
          }
         ],
         "lead": "",
@@ -221904,12 +225084,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.787,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
-          "verdict": "awaiting_cloud"
+          "best_local_nes": 0.909,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
+          "verdict": "local_ready"
          }
         ],
         "lead": "",
@@ -222265,11 +225445,11 @@
           "gemini_nes": null,
           "codex_sol_nes": 0.8481,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.8481,
           "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
-          "best_local_nes": 0.6539,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+          "best_local_nes": 0.7605,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "cloud_leads"
          }
         ],
@@ -222294,12 +225474,12 @@
           "gemini_nes": null,
           "codex_sol_nes": 0.9947,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": 0.9947,
           "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
-          "best_local_nes": 0.7398,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
-          "verdict": "cloud_leads"
+          "best_local_nes": 0.9225,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
+          "verdict": "local_ready"
          }
         ],
         "lead": "EMLO / Bullinger Digital / Zenodo",
@@ -222594,7 +225774,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.1012,
@@ -222977,11 +226157,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.9751,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.9898,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "local_ready"
          }
         ],
@@ -223139,7 +226319,7 @@
       "local_scored": 8,
       "best_gemini_nes": 0.9711,
       "best_cloud_nes": 0.9719,
-      "best_local_nes": 0.9751
+      "best_local_nes": 0.9898
      },
      {
       "id": "ar",
@@ -223206,11 +226386,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.9552,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.9634,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "local_ready"
          },
          {
@@ -223450,7 +226630,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.3431,
@@ -223762,7 +226942,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.4829,
@@ -223817,7 +226997,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 3,
+          "local_readers": 4,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.8977,
@@ -223896,7 +227076,7 @@
       "local_scored": 24,
       "best_gemini_nes": 0.9888,
       "best_cloud_nes": 0.9943,
-      "best_local_nes": 0.956
+      "best_local_nes": 0.9634
      },
      {
       "id": "he",
@@ -224109,11 +227289,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.1023,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+          "best_local_nes": 0.2975,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "both_struggle"
          }
         ],
@@ -224317,7 +227497,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": null,
@@ -224465,7 +227645,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.8893,
@@ -225039,11 +228219,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.541,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.7214,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "both_struggle"
          }
         ],
@@ -225181,12 +228361,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 3,
+          "local_readers": 4,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.6978,
-          "best_local_reader": "Apple Vision",
-          "verdict": "both_struggle"
+          "best_local_nes": 0.7646,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
+          "verdict": "awaiting_cloud"
          }
         ],
         "lead": "BnF / Bodleian / Staatsbibliothek zu Berlin / OpenITI",
@@ -225465,7 +228645,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 3,
+          "local_readers": 4,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.8268,
@@ -226552,11 +229732,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.5595,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+          "best_local_nes": 0.7359,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "both_struggle"
          }
         ],
@@ -226701,6 +229881,16 @@
           "date": "2026-12-24",
           "reason": "Searched Hugging Face, GitHub, and Zenodo for 9c-12c non-scriptural Erkat'agir (uncial) Armenian MS datasets with open transcriptions. Found nomikos-project/armenian-manuscript-htr (already used in N61) and calfa-co/datalab-dulaurier (19c Orientalist cursive/Dulaurier hand, not Erkat'agir). Nothing qualified.",
           "reopen": "At least 10 pages of one non-scriptural 9c-12c Erkat'agir manuscript with scans and human transcription."
+         },
+         {
+          "date": "2026-12-24",
+          "reason": "Try 2: searched Matenadaran, Digilib, Gallica/BnF, HTR-United, Nakala, HAL, Zenodo (Vidal-Gor\u00e8ne / Calfa / DeLiCaTe / DMHP / DALiH), FDR Hamburg, Wikimedia Commons, and Internet Archive. Matenadaran MS 2679 (981 CE) is non-scriptural but bolorgir; MS 7729 (Msho Charentir, 1200\u20131202) has only select Wikimedia photos without aligned transcriptions; Album of Armenian Paleography (2002) is copyrighted; DeLiCaTe / Hs. Or. 15246 and Graz MS 2058/2 are biblical/scriptural palimpsests; HTR-United has no Armenian datasets; Zenodo 16355337 (Index of Digitized Armenian Manuscripts v3.0) is metadata-only; calfa-co/datalab-dulaurier Gallica IIIF returns 403; nomikos-project is already used in N61. No >=10-page non-scriptural 9c\u201312c Erkat'agir manuscript with scans and page-aligned human transcription found.",
+          "reopen": "A non-scriptural 9c\u201312c Armenian Erkat'agir manuscript (e.g., homiliary, chronicle, patristic commentary, or hagiography) with at least 10 openly accessible page scans and matching page-aligned human Armenian transcription."
+         },
+         {
+          "date": "2026-12-24",
+          "reason": "Try 3: checked source_harvest (--gap returned no unseen candidates), hy.wikisource.org (encyclopedia entries and modern editions only), all calfa-co/calfa-ai/Chahan Vidal-Gorene GitHub/HF/Zenodo releases (inscriptions OCR, manuscript catalogues, newspaper pipelines, NLP models, and 19c Dulaurier copies; no Erkat'agir HTR GT), Digital Bodleian / DigiVatLib / ONB Viewer (scans/catalogues without paired human transcriptions), and Internet Archive full-text Erkat'agir searches (catalogues and secondary literature only). No >=10-page non-scriptural 9c-12c Erkat'agir manuscript with open scans and page-aligned human transcription found.",
+          "reopen": "An open HTR ground-truth release or aligned scholarly facsimile+diplomatic transcription for >=10 pages of one non-scriptural 9c-12c Armenian Erkat'agir manuscript (e.g., homiliary, chronicle, patristic commentary, or hagiography)."
          }
         ],
         "slot_id": "hy-hw-erkatagir",
@@ -226751,6 +229941,11 @@
           "date": "2026-12-24",
           "reason": "Searched GitHub, HF, Zenodo, Houshamadyan, BL EAP, Wikimedia Commons, Internet Archive, and hy.wikisource.org for 19c-20c Armenian Shghagir everyday cursive correspondence & diaries (1860-1965) with open scan+transcription pairs. Inspected calfa-co/datalab-dulaurier (Apache 2.0, 42 PAGE XMLs across 11 BnF manuscripts of 19c Dulaurier/student copies of medieval Classical Armenian historiography): Gallica IIIF returned HTTP 403 Forbidden to fetch-job (no bypass attempted), GT expands abbreviations in [...], and content is scholarly copies rather than everyday correspondence/diaries. Houshamadyan ODA/Voices has scans with translations rather than diplomatic Armenian transcriptions; BL EAP180/EAP613 are 19c-20c print/newspapers; armvectores/handwritten_text is contemporary 6th-grade dictation sheets (out of period); Mshak letters project (hrayrzh.com) has no open dataset; Zenodo 10548599 is stamps/seals only; Zenodo 6894290/16355337 is metadata index only; nomikos-project/armenian-manuscript-htr is already used in N61.",
           "reopen": "Open mirror or browser click-through of BnF Dulaurier Gallica images (if acceptable with bracketed abbreviation expansions noted) or release of Mshak/Mekhitarist/Houshamadyan cursive letter transcriptions."
+         },
+         {
+          "date": "2026-12-24",
+          "reason": "Second screen checked Houshamadyan /arm/oda/ Armenian pages directly (abrazian-collection-arg, chamichian-collection-usa, nounia-yeramian-coll-gr, piraniancollectionargentine \u2014 fetched via fetch-job; contain editorial summaries/captions of 1913-1920 letters rather than full verbatim Armenian transcriptions, and Houshamadyan e.V. copyright restricts republishing), opendata.am (only armvectores/handwritten_text 6th-grade dictation, out of period), calfa-co/calfa-ai repos & Zenodo (only datalab-dulaurier [N241], epigraphy, print OCR, and metadata indices), anialoyan/capstone-htr & AraksyaG/armenian-htr-frontend (synthetic/Wikipedia word crops), HTR-United/eScriptorium/Transkribus (no public 19c-20c Armenian cursive GT dataset), arar.sci.am/digilib.aua.am/haygirk.nla.am (printed letter collections, not cursive scans), GAT Museum (no open scan+transcript dataset), UCLA Berekian archive & LOC David Atamian diaries (physical/unpaired), and genocide-museum.am (missionary diaries in European languages or unaligned). No >=10-page open 1860-1965 Shghagir correspondence/diary scan+Armenian-transcript pair found.",
+          "reopen": "Public release of an open-licensed 1860-1965 Armenian Shghagir cursive letter/diary dataset with page-aligned verbatim Armenian transcriptions (e.g., Mshak readers' letters corpus, GAT Museum digital repository, or open mirror of digitized Nubar/UCLA Berekian/LOC Atamian diaries with Armenian transcriptions)."
          }
         ],
         "slot_id": "hy-hw-shghagir-20c",
@@ -226784,11 +229979,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.0944,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.1583,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "both_struggle"
          }
         ],
@@ -227213,11 +230408,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 3,
+          "local_readers": 4,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.5716,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.717,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "both_struggle"
          },
          {
@@ -227340,7 +230535,7 @@
       "local_scored": 4,
       "best_gemini_nes": 0.9403,
       "best_cloud_nes": 0.9403,
-      "best_local_nes": 0.5716
+      "best_local_nes": 0.717
      },
      {
       "id": "ta",
@@ -228574,7 +231769,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.0216,
@@ -228655,7 +231850,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.0192,
@@ -228885,11 +232080,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.9293,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.9665,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "local_ready"
          }
         ],
@@ -229015,11 +232210,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.961,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.9838,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "local_ready"
          }
         ],
@@ -229152,7 +232347,7 @@
       "local_scored": 5,
       "best_gemini_nes": 0.9613,
       "best_cloud_nes": 0.9613,
-      "best_local_nes": 0.9627
+      "best_local_nes": 0.9838
      },
      {
       "id": "hu",
@@ -229219,11 +232414,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.9724,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+          "best_local_nes": 0.9862,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "local_ready"
          }
         ],
@@ -229311,7 +232506,7 @@
       "local_scored": 3,
       "best_gemini_nes": 0.9106,
       "best_cloud_nes": 0.9106,
-      "best_local_nes": 0.9724
+      "best_local_nes": 0.9862
      },
      {
       "id": "ro",
@@ -229552,7 +232747,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.2232,
@@ -229581,7 +232776,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.5059,
@@ -229727,12 +232922,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.91,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
-          "verdict": "open_ready"
+          "best_local_nes": 0.9671,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
+          "verdict": "local_ready"
          }
         ],
         "lead": "Royal Danish Library (Det Kgl. Bibliotek) / Mediestream",
@@ -229785,11 +232980,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.3664,
-          "best_local_reader": "Apple Vision",
+          "best_local_nes": 0.6203,
+          "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
           "verdict": "both_struggle"
          }
         ],
@@ -229806,7 +233001,7 @@
       "local_scored": 5,
       "best_gemini_nes": 0.9637,
       "best_cloud_nes": 0.9637,
-      "best_local_nes": 0.9667
+      "best_local_nes": 0.9671
      },
      {
       "id": "gez-am",
@@ -230091,7 +233286,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 3,
+          "local_readers": 4,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.1328,
@@ -230526,7 +233721,7 @@
       "cloud_scored": 12,
       "local_scored": 24,
       "best_cloud_nes": 0.9943,
-      "best_local_nes": 0.956
+      "best_local_nes": 0.9634
      },
      {
       "rank": 7,
@@ -230611,7 +233806,7 @@
       "cloud_scored": 4,
       "local_scored": 8,
       "best_cloud_nes": 0.9719,
-      "best_local_nes": 0.9751
+      "best_local_nes": 0.9898
      },
      {
       "rank": 10,
@@ -230637,7 +233832,7 @@
       "cloud_scored": 1,
       "local_scored": 4,
       "best_cloud_nes": 0.9403,
-      "best_local_nes": 0.5716
+      "best_local_nes": 0.717
      },
      {
       "rank": 11,
@@ -231027,7 +234222,7 @@
       "local_scored": 2,
       "best_gemini_nes": 0.9548,
       "best_cloud_nes": 0.9548,
-      "best_local_nes": 0.9537
+      "best_local_nes": 0.9575
      },
      {
       "rank": 25,
@@ -231684,7 +234879,7 @@
       "local_scored": 1,
       "best_gemini_nes": 0.9853,
       "best_cloud_nes": 0.9853,
-      "best_local_nes": 0.0818
+      "best_local_nes": 0.0832
      },
      {
       "id": "mg",
@@ -232001,7 +235196,7 @@
       "local_scored": 1,
       "best_gemini_nes": null,
       "best_cloud_nes": null,
-      "best_local_nes": 0.5869
+      "best_local_nes": 0.5973
      },
      {
       "id": "kk",
@@ -232821,7 +236016,7 @@
       "local_scored": 3,
       "best_gemini_nes": null,
       "best_cloud_nes": null,
-      "best_local_nes": 0.9446
+      "best_local_nes": 0.968
      }
     ]
    },
@@ -232901,8 +236096,8 @@
       }
      ]
     },
-    "strata_count": 71,
-    "unique_languages": 60,
+    "strata_count": 73,
+    "unique_languages": 62,
     "unique_language_names": [
      "Assamese",
      "Balinese",
@@ -232949,12 +236144,14 @@
      "Old Spanish",
      "Old Tupi (Tupinamb\u00e1)",
      "Papiamentu",
+     "Pileni (Vaeakau-Taumako)",
      "Quechua (Quichua)",
      "Santali",
      "South Australian Aboriginal languages",
      "St. Lawrence Island Yupik",
      "Sundanese",
      "Tahitian",
+     "Tlingit",
      "Tulu",
      "Tundra Nenets",
      "Venetian",
@@ -232976,7 +236173,7 @@
      "South Asia",
      "Southeast Asia"
     ],
-    "distinct_countries": 33,
+    "distinct_countries": 34,
     "country_names": [
      "Australia",
      "Brazil",
@@ -233006,6 +236203,7 @@
      "Peru",
      "Philippines",
      "Senegal",
+     "Solomon Islands",
      "Spain",
      "United Kingdom (Wales)",
      "United States",
@@ -233696,11 +236894,11 @@
       "gemini_nes": 0.7948,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 2,
+      "local_readers": 3,
       "best_cloud_nes": 0.7948,
       "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-      "best_local_nes": 0.6648,
-      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "best_local_nes": 0.7394,
+      "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "verdict": "cloud_leads"
      },
      {
@@ -233714,11 +236912,11 @@
       "gemini_nes": 0.9481,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 2,
+      "local_readers": 3,
       "best_cloud_nes": 0.9481,
       "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-      "best_local_nes": 0.6646,
-      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "best_local_nes": 0.8412,
+      "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "verdict": "cloud_leads"
      },
      {
@@ -233732,7 +236930,7 @@
       "gemini_nes": 0.6792,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 2,
+      "local_readers": 3,
       "best_cloud_nes": 0.6792,
       "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
       "best_local_nes": 0.6205,
@@ -233750,11 +236948,11 @@
       "gemini_nes": 0.9753,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 2,
+      "local_readers": 3,
       "best_cloud_nes": 0.9753,
       "best_cloud_reader": "Gemini Helium (Low, Antigravity subscription)",
-      "best_local_nes": 0.9697,
-      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "best_local_nes": 0.9798,
+      "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "verdict": "local_ready"
      },
      {
@@ -233822,11 +237020,11 @@
       "gemini_nes": null,
       "codex_sol_nes": 0.9823,
       "claude_nes": null,
-      "local_readers": 2,
+      "local_readers": 3,
       "best_cloud_nes": 0.9823,
       "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
-      "best_local_nes": 0.9808,
-      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "best_local_nes": 0.9941,
+      "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "verdict": "local_ready"
      },
      {
@@ -233840,7 +237038,7 @@
       "gemini_nes": null,
       "codex_sol_nes": 0.9607,
       "claude_nes": null,
-      "local_readers": 2,
+      "local_readers": 3,
       "best_cloud_nes": 0.9607,
       "best_cloud_reader": "GPT-6.2 Sol (Codex subscription)",
       "best_local_nes": 0.9626,
@@ -233858,7 +237056,7 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 3,
+      "local_readers": 4,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
       "best_local_nes": 0.7819,
@@ -233894,11 +237092,11 @@
       "gemini_nes": 0.8766,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 2,
+      "local_readers": 3,
       "best_cloud_nes": 0.8766,
       "best_cloud_reader": "Gemini 4 Hydrogen (Low, Antigravity subscription)",
-      "best_local_nes": 0.7238,
-      "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4 Standard)",
+      "best_local_nes": 0.8165,
+      "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "verdict": "cloud_leads"
      },
      {
@@ -233948,7 +237146,7 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 3,
+      "local_readers": 4,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
       "best_local_nes": 0.5923,
@@ -233966,11 +237164,11 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 3,
+      "local_readers": 4,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": 0.6065,
-      "best_local_reader": "Apple Vision",
+      "best_local_nes": 0.6244,
+      "best_local_reader": "LightOnOCR-3-4B (Sherlock L40S)",
       "verdict": "both_struggle"
      },
      {
@@ -233984,7 +237182,7 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 3,
+      "local_readers": 4,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
       "best_local_nes": 0.2832,
@@ -234314,12 +237512,48 @@
       "best_local_nes": null,
       "best_local_reader": null,
       "verdict": "frozen_unscored"
+     },
+     {
+      "stratum": "N282",
+      "language": "Tlingit",
+      "script": "Latn",
+      "region": "North America",
+      "country": "United States",
+      "origin": "ext",
+      "pages": 12,
+      "gemini_nes": null,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": null,
+      "best_cloud_reader": null,
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "frozen_unscored"
+     },
+     {
+      "stratum": "L170",
+      "language": "Pileni (Vaeakau-Taumako)",
+      "script": "Latn",
+      "region": "Oceania",
+      "country": "Solomon Islands",
+      "origin": "ext",
+      "pages": 12,
+      "gemini_nes": null,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": null,
+      "best_cloud_reader": null,
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "frozen_unscored"
      }
     ],
     "by_region": [
      {
       "region": "Oceania",
-      "strata_count": 19,
+      "strata_count": 20,
       "languages": [
        "Cook Islands M\u0101ori (Rarotongan)",
        "Dharug",
@@ -234331,6 +237565,7 @@
        "M\u0101ori",
        "NSW Aboriginal dialects",
        "Ngarla",
+       "Pileni (Vaeakau-Taumako)",
        "South Australian Aboriginal languages",
        "Tahitian",
        "Victorian Aboriginal languages",
@@ -234343,6 +237578,7 @@
        "French Polynesia",
        "New Caledonia",
        "New Zealand",
+       "Solomon Islands",
        "United States (Hawaii)",
        "Vanuatu"
       ],
@@ -234352,7 +237588,7 @@
      },
      {
       "region": "North America",
-      "strata_count": 12,
+      "strata_count": 13,
       "languages": [
        "Cherokee",
        "Classical Nahuatl",
@@ -234362,6 +237598,7 @@
        "Menominee",
        "Nahuatl",
        "St. Lawrence Island Yupik",
+       "Tlingit",
        "Wendat (Huron)",
        "Yucatec Maya"
       ],
@@ -234582,7 +237819,7 @@
      {
       "script": "Latn",
       "outside_t1_t2": false,
-      "strata_count": 51,
+      "strata_count": 53,
       "languages": [
        "Bikol",
        "Breton",
@@ -234618,11 +237855,13 @@
        "Ngarla",
        "Old Tupi (Tupinamb\u00e1)",
        "Papiamentu",
+       "Pileni (Vaeakau-Taumako)",
        "Quechua (Quichua)",
        "South Australian Aboriginal languages",
        "St. Lawrence Island Yupik",
        "Sundanese",
        "Tahitian",
+       "Tlingit",
        "Venetian",
        "Victorian Aboriginal languages",
        "Welsh",
@@ -238030,6 +241269,36 @@
      "script": "Latn",
      "region": "Latin America",
      "country": "Chile",
+     "modality": "print"
+    },
+    "N282": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "tlingit",
+     "language_name": "Tlingit",
+     "script": "Latn",
+     "region": "North America",
+     "country": "United States",
+     "modality": "type"
+    },
+    "L169": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "madurese",
+     "language_name": "Madurese",
+     "script": "Latn",
+     "region": "Southeast Asia",
+     "country": "Indonesia",
+     "modality": "print"
+    },
+    "L170": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "piv",
+     "language_name": "Pileni (Vaeakau-Taumako)",
+     "script": "Latn",
+     "region": "Oceania",
+     "country": "Solomon Islands",
      "modality": "print"
     }
    }
