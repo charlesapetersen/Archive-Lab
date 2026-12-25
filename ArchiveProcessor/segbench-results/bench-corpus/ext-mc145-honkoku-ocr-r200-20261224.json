@@ -1,0 +1,70 @@
+{
+  "report": "bench-corpus/ext-mc145-honkoku-ocr-r200-20261224.md",
+  "pack_name": "mc145-honkoku-ocr-r200-20261224",
+  "candidate": "honkoku-ocr",
+  "model": "yuta1984/honkoku-ocr",
+  "revision": "b0bc83884980826b884a2cfde5ca4275b7d911db",
+  "versions": {
+    "onnxruntime": null,
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "vllm": null
+  },
+  "runtime": "Google Colab T4, vLLM None, torch 2.14.1+cu130, transformers 5.24.1",
+  "settings": {
+    "adapter": "honkoku",
+    "greedy": false,
+    "max_new_tokens": 0,
+    "max_model_len": 2048,
+    "reduce": "honkoku-rtmdet-lines",
+    "prompt_sha256": "9a6a9e4d52b7e05c341a31eb888f33d944096bdc5601857950c4aa45d778a608"
+  },
+  "input_manifest_sha256": "179d0ec4bec21d172ab5ae5ba154eb2d3fbf125d5745e2e0d049448d30fed046",
+  "timing": {
+    "pages": 40,
+    "load_seconds": 31.233,
+    "wall_seconds": 254.594,
+    "counts": {
+      "ok": 40,
+      "cap": 0,
+      "error": 0,
+      "pilot_passed": 3
+    }
+  },
+  "bootstrap": {
+    "unit": "page",
+    "iterations": 10000,
+    "seed": 52
+  },
+  "real_spend_usd": 0,
+  "rows": [
+    {
+      "stratum": "N236",
+      "reader": "Honkoku-OCR (Colab T4)",
+      "setting": "r200",
+      "pages": 40,
+      "with_text": 40,
+      "nes": 0.853733062758794,
+      "word_f1": 0.8868855683351171,
+      "chars_read": 18416,
+      "truth_chars": 17320,
+      "terms_found": 0,
+      "terms": 0,
+      "nes_ci95": [
+        0.8053393750508062,
+        0.8923534559123045
+      ],
+      "word_f1_ci95": [
+        0.8501776931969726,
+        0.9161692480546918
+      ],
+      "median_nes": 0.8979166666666667,
+      "cap_pages": 0,
+      "error_pages": 0,
+      "non_cap_nes": 0.853733062758794,
+      "non_cap_word_f1": 0.8868855683351171,
+      "wall_seconds": 254.18,
+      "report": "bench-corpus/ext-mc145-honkoku-ocr-r200-20261224.md"
+    }
+  ]
+}
