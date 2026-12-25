@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 516,
+    "strata_total": 517,
     "tier1_strata": 346,
-    "clusters_total": 1629,
-    "pages_total": 12255,
+    "clusters_total": 1630,
+    "pages_total": 12267,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -158,6 +158,7 @@
       "Tikopia / English|Latn",
       "Tlingit|Latn",
       "Tongan / English|Latn",
+      "Traditional Chinese|Hant",
       "Tuamotuan (Paumotuan) / English|Latn",
       "Tulu|Knda",
       "Tundra Nenets (with Swedish/Russian glosses)|Latn+Cyrl",
@@ -183,19 +184,19 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 6,
-      "excluded_atlas_only": 436,
+      "excluded_atlas_only": 437,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 948,
-      "excluded": 436,
+      "excluded": 437,
       "pending": 245
     },
     "by_convention_flags_status": {
-      "pending_audit": 1629
+      "pending_audit": 1630
     },
     "by_difficulty_rating": {
-      "pending": 1629
+      "pending": 1630
     }
   },
   "strata": {
@@ -5101,6 +5102,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N34:welsh-wikisource"
+      ]
+    },
+    "N340": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N340:zh-ntl-tw-1954-election-tables"
       ]
     },
     "N35": {
@@ -48574,6 +48584,40 @@
         "cym_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "N340:zh-ntl-tw-1954-election-tables": {
+      "source_cluster_id": "N340:zh-ntl-tw-1954-election-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N340",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Hant",
+      "lang_script_family": "traditional-chinese_Hant",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Traditional Chinese|Hant"
+      ]
     },
     "N35:codex-suprasliensis": {
       "source_cluster_id": "N35:codex-suprasliensis",

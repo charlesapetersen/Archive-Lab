@@ -403,6 +403,7 @@
     "n338_zh_lingyan_ge_prefaces.py": "abfb0e2672913e98af780e57f78eb14197e99994f4ae58b4d91030967750f539",
     "n339_ar_quseir_docs.py": "4ddd420b95dd11568863abe28c912e899129d145079d2c78c5f30bc7e1cfa4ff",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
+    "n340_zh_ntl_tw_1954_tables.py": "9edbbcdb50ed275f8e1044e031c3c1be9eff7c3e5b816077d693549f47e55f5d",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
@@ -4425,8 +4426,8 @@
     "N339": {
       "gt_origin": "external-human-unreviewed",
       "host": "brill.com",
-      "publisher": "Brill (Leiden)",
       "notes": "12 crisp, single-sided 13th-century CE (7th c. AH) al-Qusayr al-Qadim Arabic documentary business letters, shipping notes, and delivery lists (91 lines, 3,066 Arabic chars; publish_image=false). Extracted natively via pdfimages from Andreas Kaplony, Fünfundzwanzig arabische Geschäftsdokumente aus dem Rotmeer-Hafen al-Quṣayr al-Qadīm (7./13. Jh.) [P.QuseirArab. ii] (Leiden: Brill, 2014; ISBN 978-90-04-27960-5). Tf. 19 cropped to remove museum tag '1027' and Tf. 23a cropped to remove scale bar; all 12 staged plates visually inspected on contact sheet. Logical RTL Unicode Arabic (U+0600-U+06FF, NFC) verified line-by-line against rendered Brill edition pages; all Amiri PUA ligatures and presentation forms decoded, editorial brackets/apparatus stripped.",
+      "publisher": "Brill (Leiden)",
       "script_sha256": "4ddd420b95dd11568863abe28c912e899129d145079d2c78c5f30bc7e1cfa4ff",
       "sha256": "8c9f19a07ec7631c5ea5ddcf72d055847c9b84483b32ff2e13c4b53385596a42",
       "url_field": "reference_url",
@@ -4438,6 +4439,15 @@
       "publisher": "Welsh Wikisource contributors",
       "review_evidence": "40 pinned Welsh Wikisource level 4 (Validated, two-contributor) revisions of Robert Jones’s Drych yr Amseroedd, mechanically verified for <pagequality level=\"4\"> on every leaf.",
       "sha256": "a50a532ff92db3f144a4aeb60cf66d6e877c51b06395ec5bf9d96f2d406fc3bd",
+      "url_field": "reference_url"
+    },
+    "N340": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "zh.wikisource.org",
+      "notes": "Public Domain 1954 Taiwan provincial and county election supervision report (臺灣省第二屆臨時省議會議員各縣市縣市長選舉監察工作總報告; NTL-31111003609250 on Wikimedia Commons, publish_image=false). Chinese Wikisource ProofreadPage q=3 structured wikitable transcriptions across 12 visually inspected, unclipped, modern-watermark-free letterpress pages (PDF pp. 11-13, 23-30, 32; 12 tables, 182 rows, 10,318 chars, 188 lines) covering all 6 numbered statistical tables: vertical Traditional Chinese tables with Chinese numerals, two-panel side-by-side layout (p. 13), and landscape Arabic-numeral summary sheets (p. 30 rotated 90 deg CCW upright, faint red physical library ownership stamp over blank header corner; p. 32 already upright 24x26 3-level nested header table). Diplomatic transcription: {{校|printed|corrected}} keeps printed text; {{漏字|omitted}} dropped (e.g. p. 13 新 縣小組, p. 30 高雄市 14 ,478); {{UnO|char|code}} keeps original Unicode char. Includes structured tables.json sidecar for ArchiveOCR-Index Cat 3 (Tables & Ledgers, first Hant script family cluster).",
+      "publisher": "臺灣省縣市選舉監察委員會 (Taipei, Nov. 1954); National Taiwan Library scan (Public Domain on Wikimedia Commons; proofread q=3 on Chinese Wikisource)",
+      "review_evidence": "Twelve visually inspected, unclipped, modern-watermark-free 1954 Traditional Chinese letterpress statistical table pages from NTL-31111003609250 (PDF pp. 11-13, 23-30, 32; 12 tables, 182 rows, 10,318 chars, 188 lines; p. 30 rotated 90 deg CCW upright and re-inspected). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 5,179 Chinese records, fast index used): 0/243 passage hits, 0/99,491 exact image SHA-256 hits (including source PDF SHA-256), 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches, 0 manifest duplicates, 0 metadata/text identifier hits.",
+      "sha256": "793dceadc75a8577ff38e6673c4e1349164efa410ee63928ac7fe50c783fff8b",
       "url_field": "reference_url"
     },
     "N35": {
