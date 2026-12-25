@@ -3007,6 +3007,13 @@
                 "reason": "Already has pending lead zh-tian-contract-documents; SearchWorks also holds Ming Qing wen shu (14203406, 8 vols. facsimiles) and Song land deeds (in00000111419).",
                 "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
+            ],
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Try 1/3 (open repositories & portals): checked source_harvest (CHI-KNOW-PO/Zenodo 14452717 woodblock, Gado2 newspapers, lucasjin/chinese_ocr_llava), Zenodo API (8 EN/ZH queries: no primary deed/contract HTR set), HuggingFace API (14 queries; Kukai-7/ming-qing-ledgers is secondary tabular data from 2022 Amurskaya papers, not primary scans; Lo Chia-luen gated; DreamGuestAI/hanji woodblock; legal QA/synthetic), GitHub API (et28335/chinese-land-deeds covers Pitt EAL.2011.01 but ships no images and explicitly states transcriptions are AI-assisted), HTR-United (only CHI-KNOW-PO), data.gov.tw (0 hits for 古文書/古契書/地契/淡新檔案/契約), arXiv API (0 relevant datasets), and web leads for Columbia, Harvard-Yenching, BL EAP (no mainland Huizhou/Ming-Qing deed projects on eap.bl.uk), Brill/De Gruyter/OpenEdition, Academia Sinica/NTU, Kyoto, IA, and Stanford SearchWorks. Wikimedia Commons/zh.wikisource returned HTTP 429 during sweep (unchecked).",
+                "reopen": "Open downloadable >=10-page Ming-Qing vernacular/commercial deed, contract, or popular jianzi manuscript set with page-aligned human diplomatic transcriptions, or a verified scholarly facsimile+transcription edition (e.g. Huizhou/Shicang/Qingshui River contracts or Pitt/Stanford Chinese land deeds) cleared for click-through/ILL; also retry Wikimedia Commons/zh.wikisource without 429."
+              }
             ]
           },
           {
