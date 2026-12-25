@@ -14,10 +14,10 @@
     "ill_page_range": null,
     "provider": "Brill (Stanford Libraries)"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "interactive-goal-2026-12-24",
   "added_date": "2026-12-24",
-  "notes": "Downloaded 2026-12-24 via Stanford Brill proxy: 354 pp., 21 embedded images, 128,853 Hebrew Unicode chars of Cairo Genizah Hebrew Ben Sira (non-canonical in Jewish tradition / deuterocanonical wisdom text; note for ingest worker to verify non-scripture eligibility).",
+  "notes": "Downloaded 2026-12-24 via Stanford Brill proxy: 354 pp., 21 embedded images, 128,853 Hebrew Unicode chars of Cairo Genizah Hebrew Ben Sira (non-canonical in Jewish tradition / deuterocanonical wisdom text; note for ingest worker to verify non-scripture eligibility). Dropped 2026-12-24 (W52.bench-expand-acquire-3): Ben Sira is Catholic/Orthodox deuterocanonical scripture and its Hebrew is freely mirrored (sefaria.org/Ben_Sira, bensira.org), failing pre-freeze check 1; the 354-page PDF also has no manuscript plates (embedded images are small figures and glyphs). Cache kept.",
   "triage": {
     "bucket": "ready",
     "checked_date": "2026-12-24",
