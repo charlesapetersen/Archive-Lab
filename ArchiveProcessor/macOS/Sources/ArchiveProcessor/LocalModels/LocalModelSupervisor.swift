@@ -208,6 +208,9 @@ final class LocalModelSupervisor: ObservableObject {
     @Published private(set) var downloadFraction: Double?
     /// A removal is deleting files: installs and reads wait for it.
     private var removing = false
+#if DEBUG
+    private var standInConversionCancelledOnce: Set<Model> = []
+#endif
 
     private final class NoRedirects: NSObject, URLSessionTaskDelegate {
         func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
@@ -532,6 +535,26 @@ final class LocalModelSupervisor: ObservableObject {
         if ProcessorUITestConfiguration.standsInManagedDownload {
             if ProcessInfo.processInfo.arguments.contains("-APUITestOfflineDownload") {
                 throw URLError(.notConnectedToInternet)
+            }
+            if ProcessInfo.processInfo.arguments.contains("-APUITestManagedDownloadConvert"),
+               let bits = model.quantizeBits, bits > 0 {
+                report(1.0)
+                reportFinishing(.waitingForReading)
+                releaseInstallSlot()
+                try await withExclusiveInstallTurn(started: started, converting: root.appending(path: "env").path) {
+                    reportFinishing(.preparing)
+                    if !standInConversionCancelledOnce.contains(model) {
+                        standInConversionCancelledOnce.insert(model)
+                        try await Task.sleep(for: .seconds(24 * 3600))
+                        throw CancellationError()
+                    }
+                    try await Task.sleep(for: .milliseconds(300))
+                }
+                try Task.checkCancellation()
+                guard started == generation else { throw Failure.stopped }
+                try FileManager.default.createDirectory(at: try weightsRoot(model), withIntermediateDirectories: true)
+                try markInstalled(model)
+                return
             }
             let simulatesReadingWait = ProcessInfo.processInfo.arguments.contains("-APUITestManagedDownloadReadingWait")
             for percent in 1...(simulatesReadingWait ? 6 : 50) {

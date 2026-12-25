@@ -1585,6 +1585,52 @@ final class ProcessorUITests: XCTestCase {
         XCTAssertTrue(cancel.waitForNonExistence(timeout: 5))
     }
 
+    func testChurroConversionCancelAndRetryInSettings() {
+        relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestManagedOCR",
+                         "-APUITestManagedDownloadDiskSpace", "-APUITestManagedDownloadConvert"])
+        element("ap.advisor.cancel").click()
+        openSettings("Models")
+        app.showIndividualModels()
+        let download = element("ap.managedOCR.download.churro-3b")
+        XCTAssertTrue(download.waitForExistence(timeout: 5))
+        scrollUntilHittable(download, in: app.settingsWindow)
+        download.click()
+
+        let sheet = element("ap.models.ncTermsSheet")
+        XCTAssertTrue(sheet.waitForExistence(timeout: 5))
+        let accept = element("ap.models.ncTermsAccept")
+        let confirm = element("ap.models.ncTermsDownload")
+        accept.click()
+        XCTAssertTrue(confirm.isEnabled)
+        confirm.click()
+        XCTAssertTrue(sheet.waitForNonExistence(timeout: 5))
+
+        // First attempt enters conversion (.preparing); cancel it in Settings › Models › Advanced.
+        let cancel = app.settingsWindow.buttons["ap.managedOCR.cancel.churro-3b"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 8))
+        let preparingLabel = app.settingsWindow.staticTexts["Preparing CHURRO-3B for this Mac…"].firstMatch
+        XCTAssertTrue(preparingLabel.waitForExistence(timeout: 8),
+                      "CHURRO-3B row should show conversion/preparing state")
+        attachScreenshot("churro-conversion-active")
+        scrollUntilHittable(cancel, in: app.settingsWindow)
+        cancel.click()
+        XCTAssertTrue(cancel.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(download.waitForExistence(timeout: 8), "Download button should return after cancelling conversion")
+        attachScreenshot("churro-conversion-cancelled")
+
+        // Retry after cancel: completes conversion and transitions to installed (Remove…).
+        scrollUntilHittable(download, in: app.settingsWindow)
+        download.click()
+        if sheet.waitForExistence(timeout: 2) {
+            accept.click()
+            confirm.click()
+            XCTAssertTrue(sheet.waitForNonExistence(timeout: 5))
+        }
+        let remove = app.settingsWindow.buttons["ap.managedOCR.remove.churro-3b"].firstMatch
+        XCTAssertTrue(remove.waitForExistence(timeout: 12), "Retrying CHURRO-3B after conversion cancel should finish install")
+        attachScreenshot("churro-conversion-retry-installed")
+    }
+
     func testWizardAllLocalModelsRecommendQwen9ForMixedPages() {
         relaunch(extra: ["-APUITestGeneralInterview", "-APUITestFreshReader", "-APUITestManagedOCR"])
         app.advanceAdvisor(to: "measure")
