@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 420,
-    "tier1_strata": 318,
-    "clusters_total": 1467,
-    "pages_total": 11048,
+    "strata_total": 421,
+    "tier1_strata": 319,
+    "clusters_total": 1468,
+    "pages_total": 11063,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -67,6 +67,7 @@
       "Marquesan|Latn",
       "Menominee and English|Latn",
       "Middle Dutch|Latn",
+      "Minangkabau|Latn",
       "Mixtec and Spanish|Latn",
       "Mizo|Latn",
       "Moriori|Latn",
@@ -121,18 +122,18 @@
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 343,
-      "unmapped_pending_audit": 197
+      "unmapped_pending_audit": 198
     },
     "by_eligibility_clusters": {
       "eligible": 910,
       "excluded": 343,
-      "pending": 214
+      "pending": 215
     },
     "by_convention_flags_status": {
-      "pending_audit": 1467
+      "pending_audit": 1468
     },
     "by_difficulty_rating": {
-      "pending": 1467
+      "pending": 1468
     }
   },
   "strata": {
@@ -1189,6 +1190,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L166:bsb-cgm102-dietsche-catoen"
+      ]
+    },
+    "L167": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 15,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L167:min-wikisource-kabar-si-oemboet-m-053ef9"
       ]
     },
     "L17": {
@@ -13672,6 +13682,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Middle Dutch|Latn"
+      ]
+    },
+    "L167:min-wikisource-kabar-si-oemboet-m-053ef9": {
+      "source_cluster_id": "L167:min-wikisource-kabar-si-oemboet-m-053ef9",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Minangkabau|Latn."
+      },
+      "stratum": "L167",
+      "gt_tier": "Tier 1",
+      "page_count": 15,
+      "script_family": "Latn",
+      "lang_script_family": "minangkabau_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Minangkabau|Latn"
       ]
     },
     "L17:index-html": {
