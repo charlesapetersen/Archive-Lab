@@ -376,5 +376,67 @@ final class PrintedNoteLinkEndnoteLayoutsTests: XCTestCase {
         XCTAssertEqual(essay2.count, 3)
         XCTAssertTrue(essay2.allSatisfy { $0.note.minY > 0.42 })
     }
+
+    func testEditedVolumeStartingOnRectoTakesEssayTitlesFromOddFolios() {
+        // Verso = author, recto = essay title, and the scan's first page (position 0) is a recto.
+        func leaf(_ index: Int, _ header: String, _ markers: [String]) -> NoteLinks.Page {
+            page(index, [line(header, y: 0.05, x: 0.28, width: 0.44, height: 0.012),
+                         line("\(index + 1)", y: 0.93, x: 0.49, width: 0.02, height: 0.012)]
+                    + bodyLines(from: 0.14, to: 0.85),
+                 markers: markers.enumerated().map { site($1, y: 0.25 + CGFloat($0) * 0.15) })
+        }
+        let body = [
+            leaf(0, "THE COLONIAL ARCHIVE", ["1"]), leaf(1, "JANE EXAMPLE", ["2"]),
+            leaf(2, "THE COLONIAL ARCHIVE", ["3"]), leaf(3, "JANE EXAMPLE", []),
+            leaf(4, "FRONTIER TRADE NETWORKS", ["1"]), leaf(5, "JOHN SAMPLE", ["2"]),
+            leaf(6, "FRONTIER TRADE NETWORKS", ["3"]), leaf(7, "JOHN SAMPLE", []),
+        ]
+        let back = page(8, [
+            line("NOTES", y: 0.08, x: 0.44, width: 0.12, height: 0.015),
+            line("The Colonial Archive", y: 0.15, x: 0.30, width: 0.40, height: 0.015),
+            line("1. Archive note one.", y: 0.21, height: 0.014),
+            line("2. Archive note two.", y: 0.25, height: 0.014),
+            line("3. Archive note three.", y: 0.29, height: 0.014),
+            line("Frontier Trade Networks", y: 0.40, x: 0.30, width: 0.40, height: 0.015),
+            line("1. Frontier note one.", y: 0.46, height: 0.014),
+            line("2. Frontier note two.", y: 0.50, height: 0.014),
+            line("3. Frontier note three.", y: 0.54, height: 0.014),
+        ])
+        let links = NoteLinks.find(in: body + [back])
+        XCTAssertEqual(links.map(\.source), [0, 1, 2, 4, 5, 6])
+        XCTAssertEqual(links.map(\.note.minY), [0.21, 0.25, 0.29, 0.46, 0.50, 0.54])
+    }
+
+    func testStrayNotesHeadingInBodyDoesNotSuppressBackmatterLinks() {
+        let stray = page(2, bodyLines(from: 0.12, to: 0.40)
+            + [line("Notes", y: 0.50, x: 0.44, width: 0.12)] + bodyLines(from: 0.58, to: 0.85))
+        let notes = page(4, [line("NOTES", y: 0.12, x: 0.44, width: 0.12, height: 0.015)]
+            + (1...4).map { line("\($0). Citation \($0).", y: 0.18 + CGFloat($0) * 0.04, height: 0.015) })
+        let book = [bodyPage(0, ["1", "2"]), bodyPage(1, ["3", "4"]), stray, bodyPage(3, []), notes]
+        XCTAssertEqual(NoteLinks.find(in: book).map { [$0.source, $0.target] }, [[0, 4], [0, 4], [1, 4], [1, 4]])
+    }
+
+    func testCenteredNotesHeadingLevelWithFolioKeepsLeftColumnNotes() {
+        let left = (0..<8).map { n in
+            line(n % 2 == 0 ? "\(n / 2 + 1). Left column note." : "continued citation text",
+                 y: 0.16 + CGFloat(n) * 0.03, x: 0.08, width: 0.38, height: 0.014)
+        }
+        let right = (0..<8).map { n in
+            line(n % 2 == 0 ? "\(n / 2 + 5). Right column note." : "continued citation text",
+                 y: 0.16 + CGFloat(n) * 0.03, x: 0.54, width: 0.38, height: 0.014)
+        }
+        let notes = page(2, [line("232", y: 0.08, x: 0.08, width: 0.03, height: 0.012),
+                             line("NOTES", y: 0.08, x: 0.46, width: 0.10, height: 0.015)] + left + right)
+        let book = [bodyPage(0, ["1", "2", "3", "4"]), bodyPage(1, ["5", "6", "7", "8"]), notes]
+        XCTAssertEqual(NoteLinks.find(in: book).count, 8)
+    }
+
+    func testOffCenterTableCellsLeavePageSingleColumn() {
+        let table = (0..<8).flatMap { n -> [NoteLinks.Line] in
+            let y = 0.60 + CGFloat(n) * 0.03
+            return [line("Label", y: y, x: 0.10, width: 0.17), line("Value of the row", y: y, x: 0.29, width: 0.55)]
+        }
+        XCTAssertTrue(page(0, bodyLines(from: 0.12, to: 0.55) + table).isSingleColumn)
+    }
 }
 #endif

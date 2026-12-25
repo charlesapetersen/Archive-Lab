@@ -76,15 +76,18 @@ public enum PrintedNoteLinks {
                 }
             }
             // Academic 2-column layouts and 2-column Notes sections often have narrow gutters (0.012-0.035).
-            // A table's cells can sit as close, so these need more rows.
-            var narrowSplitRows = 0
+            // A table's cells or a line OCR broke in two can sit as close, so these need more rows and one
+            // shared gutter near the middle of the page.
+            var narrowGutters: [CGFloat] = []
             for (i, line) in lines.enumerated() where line.box.width >= 0.16 {
                 for next in lines.dropFirst(i + 1) {
-                    if next.box.minY >= line.box.maxY { break }
-                    let gap = max(line.box.minX - next.box.maxX, next.box.minX - line.box.maxX)
-                    if next.box.width >= 0.16, (0.012..<0.035).contains(gap) {
-                        narrowSplitRows += 1
-                        if narrowSplitRows == 5 { return false }
+                    if next.box.minY > line.box.midY { break }
+                    let (left, right) = line.box.minX < next.box.minX ? (line.box, next.box) : (next.box, line.box)
+                    let middle = (left.maxX + right.minX) / 2
+                    if next.box.width >= 0.16, (0.012..<0.035).contains(right.minX - left.maxX),
+                       (0.36...0.64).contains(middle) {
+                        narrowGutters.append(middle)
+                        if narrowGutters.filter({ abs($0 - middle) <= 0.03 }).count == 5 { return false }
                         break
                     }
                 }
@@ -370,6 +373,17 @@ public enum PrintedNoteLinks {
         let straddles = line.box.minX < splitX - 0.01 && line.box.maxX > splitX + 0.01
         let centered = abs(line.box.midX - splitX) <= 0.05
         guard straddles || centered else { return false }
+        // A folio printed level with the heading is not a sibling column.
+        let isFolio: (Line) -> Bool = { other in
+            let text = other.text.trimmingCharacters(in: .whitespaces)
+            return other.box.width < 0.08 && (other.box.minY < 0.12 || other.box.maxY > 0.90)
+                && (1...4).contains(text.count) && Int(text) != nil
+        }
+        if lines.indices.contains(where: { $0 != index && isFolio(lines[$0]) }) {
+            let kept = lines.indices.filter { $0 == index || !isFolio(lines[$0]) }
+            guard let position = kept.firstIndex(of: index) else { return false }
+            return isSpanningHeadingLine(line, at: position, in: kept.map { lines[$0] }, splitX: splitX)
+        }
         let hasRowSibling = lines.indices.contains { j in
             guard j != index else { return false }
             let other = lines[j]
@@ -677,8 +691,16 @@ public enum PrintedNoteLinks {
         if let ranged, !ranged.links.isEmpty {
             return ranged
         }
-        if let articles = articleEndnotes(in: pages),
-           !articles.links.isEmpty || !articles.backmatterScopes.isEmpty { return articles }
+        let articles = articleEndnotes(in: pages)
+        if let articles, !articles.links.isEmpty { return articles }
+        let backmatter = backmatterEndnotes(isTwoUp: isTwoUp, logical: logical, ranged: ranged)
+        // Per-essay sections that linked nothing still say where to look for markers, but never displace a
+        // backmatter that did link: one stray "Notes" heading in the body looks like a second section.
+        if backmatter?.links.isEmpty ?? true, let articles, !articles.backmatterScopes.isEmpty { return articles }
+        return backmatter
+    }
+
+    private static func backmatterEndnotes(isTwoUp: Bool, logical: [LogicalPage], ranged: Endnotes?) -> Endnotes? {
         guard let opener = findBackmatterOpener(in: logical, isTwoUp: isTwoUp) else { return ranged }
         let startLogical = opener.logicalIdx
         let openerY = opener.openerY
@@ -1424,7 +1446,11 @@ public enum PrintedNoteLinks {
         if !odd.isEmpty && even.isEmpty { return odd }
         if !even.isEmpty && odd.isEmpty { return even }
         // Both parities vary (e.g. verso = author, recto = essay title); recto is standard for essay titles.
-        return odd
+        // Recto pages carry odd folios, whichever position the scan starts at.
+        let folioVotes = bodyLogical.enumerated().compactMap { index, lp in
+            pageFolio(in: lp.page).map { $0 % 2 == index % 2 }
+        }
+        return folioVotes.filter { $0 }.count * 2 >= folioVotes.count ? odd : even
     }
 
     /// W49.proc-endnote-neon-fixes (P1.5): O(M*K) Needleman-Wunsch Run-DP chapter aligner.
