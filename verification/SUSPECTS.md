@@ -5109,3 +5109,159 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **History:**
   - 2026-12-25 W50.beta4-h-proc-delta-audit — raised (S2; cross-family audit of `0c29f7290`).
   - 2026-12-25 W50.beta4-h-fix-notelink-s427-s430 (Codex gpt-6.2-sol) — reproduced in `PrintedNoteLinkLowQualityTests`. The baseline let a division title either crowd out two corroborated chapter openers or take a missing chapter number. The regression covers part, book, volume and section labels with complete and incomplete corroboration.
+
+
+### S-431 · `CollectionInterviewAnswers` drops child-layer writing answers and disagrees with `resolveAll` when a lower layer saves with an empty mix under an ancestor `.mix`
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** `c8df5f6fa` moved `.historicalHebrewHandwriting` into `CollectionInterviewAnswers.mixGroup` and read it via `hebrewFlag.layer == own?.kind ? hebrewFlag.value : group(.historicalHebrewHandwriting)`. However, `apply(to:now:)` resets `.mix` and `.strata` whenever `mix.isEmpty && strata.isEmpty` while still writing `.scripts`, `.period`, `.languages`, and `.historicalHebrewHandwriting` to `layer`. When an ancestor (e.g. General) has `.mix` and a Project saves with Hebrew + `historicalHebrewHandwriting = true` after deselecting document kinds (`mix.isEmpty`), reopening that Project resolves `r.resolve(.mix)` to General so `group(.languages)` compares `.project == .general` (false) and wipes `languages`, `scripts`, and `period` to empty — hiding the Hebrew toggle and dropping `geminiEffort()` to `.low` — while any child Collection under that Project falls back to `group(.historicalHebrewHandwriting)` and sees `false`/`.low` even though `SettingsResolver.resolveAll()` resolves `languages = ["he"]` and `historicalHebrewHandwriting = true`.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Settings/SettingsInterviews.swift:468-491, 753-776` (`CollectionInterviewAnswers.init(resolver:own:)`, `apply(to:now:)`). Exposed by `c8df5f6fa`.
+- **Would confirm it:** a `SettingsLayersTestDriver` test where `general` has `measuredShares = ["printed": 100]` and `languages = ["en"]`, `project` replaces `"en"` with `"he"`, enables `hasHistoricalHebrewHandwriting`, clears `measuredShares`, and saves; reopening `project` drops `languages` to `[]` and `geminiEffort()` to `.low`, and opening a child collection disagrees with `resolveAll()`.
+- **Would clear it:** resolve `mixGroup` from the nearest layer that answered any `mixGroup` key (and persist an explicit cleared-mix state when a lower layer clears an inherited mix) so reopening the layer and opening a child collection agree with `resolveAll()`.
+- **Status:** Open (queued as `W49.proc-s431-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+
+
+### S-432 · `LocalModelSupervisor.acquire` does not wait for `settingUpEnvironment`, and `runtimeInstalled` flips `true` before `uv pip install` finishes
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** `63c9d3975` serialized `uv` setup against quantized conversion via `settingUpEnvironment`, but `acquire(_:)` waits only on `busy || (stage.map { $0.model != model } ?? false)` and ignores `settingUpEnvironment`. On a Mac with an external/portable weights store and no local runtime yet, `runtimeInstalled` checks only `isExecutableFile("env/bin/python")` (with no ready sentinel), flipping `true` as soon as `uv venv` finishes while `uv pip install mlx-vlm==0.7.4` is still running — letting a concurrent read enter `worker(for:)`, launch `LocalModelWorker.py serve` against a half-built venv, fail with `.start`, and poison `stage?.loadFailed = true`. Even on an existing standard venv, `needsPackages` (`!compactRuntimeInstalled`) is `true` on every non-compact install, so `uv pip install` runs concurrently with `acquire`/`worker(for:)`.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/LocalModelSupervisor.swift:102-105, 542-570, 642-660, 1046-1052, 1102-1146` (`runtimeInstalled`, `install(_:step:)`, `acquire(_:)`, `worker(for:wanted:)`). Incomplete S-426 fix in `63c9d3975`.
+- **Would confirm it:** a `LocalModelSupervisorContract` test whose `uv` stub creates `env/bin/python` and pauses inside `pip install` while an already-present external-store model calls `read`/`withEndpoint`, observing `worker(for:)` spawn and fail with `.start` before `uv` exits.
+- **Would clear it:** make `acquire(_:)` wait while `settingUpEnvironment` targets the active `python` environment, and gate `runtimeInstalled` on a completion sentinel (matching `compactRuntimeInstalled`).
+- **Status:** Open (queued as `W49.proc-s432-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+
+
+### S-433 · `LocalAIProgress` vanishes during CHURRO-3B wait/conversion and flips MiniCPM backwards to `"Preparing software · about 2.62 GB left"`
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** `ea670fde0` calls `releaseInstallSlot()` right after CHURRO-3B finishes staging, setting `installingModel = nil` and `downloadFraction = nil`. Although `ManagedLocalOCR.states[.churro3B]` stays `.installing("Waiting…"/ "Preparing…", nil)` and `SettingsLocalAI` still mounts `LocalAIProgress`, `LocalAIProgress` renders only `if let model = supervisor.installingModel` — so CHURRO-3B's progress row vanishes completely from both Process Files and Settings › Models for the entire reading-stage wait and conversion phase. Conversely, when MiniCPM (`preparingCompact == true`) waits for a reading stage, `installingModel` stays set while `downloadFraction = nil`, causing `LocalAIProgress.row` to compute `remainingMB = 2621` and flip backwards from `"Downloading · 99% · about 26 MB left"` to `"MiniCPM-OCR 1.0 · Preparing software · about 2.62 GB left"`.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/LocalModels/LocalModelSupervisor.swift:494-502, 598-616` (`releaseInstallSlot`, `install(_:step:)`); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Views/LocalAIProgress.swift:29-31, 54-74` (`body`, `row(_:mb:fraction:suffix:)`); `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/LocalAIPlan.swift:105-110`. Introduced by `ea670fde0`.
+- **Would confirm it:** a unit/UI test inspecting `LocalAIProgress` state when CHURRO-3B is in `.waitingForReading`/`.preparing` (no row rendered while `installingModel == nil` and `inventory.busy == true`) and when MiniCPM enters `.waitingForReading` (`downloadFraction == nil` renders `"Preparing software · about 2.62 GB left"`).
+- **Would clear it:** surface active waiting/preparing models in `LocalAIProgress` with their real phase text and a spinner (no `"Preparing software"` + full-size remaining regression).
+- **Status:** Open (queued as `W49.proc-s432-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+
+
+### S-434 · Live Capture Rotate & re-run (`retryFailed(groupIds:rotation:)`) still passes no `preparedRotation` to `ocrTask` / `performOCRCall`
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** `d8a4579cc` (S-418) passed Rotate & re-run's explicit turn as `preparedRotation` in Process Files `OCRProcessor.retryOne`, so Indra Tiny and managed local readers read an upright copy even when `rotationMode == .off` or detection disagreed. Live Capture's sibling path (`LiveCaptureProcessor.retryFailed(groupIds:rotation:)`) stores `groupRotationOverride[gid] = rotation` and re-ingests photos through `photoIngested` -> `Self.ocrTask` -> `OCRProcessor.performOCRCall` without passing `preparedRotation` on either the primary call or local fallbacks, so Indra Tiny and managed local readers still read the unrotated original photo and `finalizeSegment` overwrites `rotationDegrees` only after OCR finishes.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/Capture/LiveCaptureProcessor.swift:1133, 1278-1289, 2408-2446` (`retryFailed(groupIds:rotation:)`, `photoIngested(_:)`, `ocrTask(...)`). Missed by S-418 in `d8a4579cc`.
+- **Would confirm it:** a Live Capture test calling `retryFailed(groupIds: [gid], rotation: 270)` on a 90°-rotated printed fixture under Indra Tiny with `rotationMode == .off`, observing Indra Tiny still fails/misreads the sideways image instead of receiving an upright copy.
+- **Would clear it:** thread `groupRotationOverride[photo.groupId]` as `preparedRotation` into `LiveCaptureProcessor.ocrTask(...)` and both `OCRProcessor.performOCRCall` invocations inside it (Tier-2 review required for `Capture/`).
+- **Status:** Open (queued as `W49.proc-s434-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+
+
+### S-435 · Process Files Rotate & re-run (`retryOne(..., rotation:)`) ignores the user's explicit turn for Apple Vision (reusing stale `rotation: 0` cache) and other non-local readers
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** `d8a4579cc` (S-418) handed `retryOne`'s explicit `rotation` into `performOCRCall` as `preparedRotation`, but `performOCRCallUntracked` creates an upright copy only when `needsUprightCopy` is `true` (Indra Tiny or local MLX gateways). For default Apple Vision, `readURL` stays the unrotated `imageURL` and `PageReaders.reader` constructs `VisionClient(settings: visionSettings)` with `rotationDegrees: 0`. Because the initial pass already cached `(imageURL, rotation: 0, profile)` in `PageVisionCache.shared`, clicking Rotate & re-run returns the exact stale cached `rotation: 0` reading or error without running Vision at the user's chosen turn; `OnDeviceModelClient`, cloud models, local agents, and remote gateways also read the unrotated photo.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+Pipeline.swift:4679-4725` (`retryOne`); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+OCR.swift:2545-2568` (`performOCRCallUntracked`); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/PageReaders.swift:75-85` (`reader`, `visionReader`). Incomplete S-418 fix in `d8a4579cc`.
+- **Would confirm it:** a `RotationRuleTestDriver` test running `retryOne(index: 0, outputDirectory:, rotation: 270)` on a 90°-rotated fixture under Apple Vision after an initial pass, observing `PageVisionCache.shared.statistics` reuses the `rotation: 0` entry and never computes a `rotation: 270` pass.
+- **Would clear it:** pass the forced rotation turn to `VisionClient(rotationDegrees:)` (and supply an upright copy when an explicit Rotate & re-run turn is requested for non-local / on-device readers).
+- **Status:** Open (queued as `W49.proc-s434-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+
+
+### S-436 · Subscription-CLI and remote-gateway routed-pick fallback overwrites the primary error when the fallback also returns no text
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** `d8a4579cc` (S-425) fixed the free-run local-fallback branch (`L2612-2649`) to preserve the primary reader's error and `errorCode` and name both readers when the fallback also returns `text == nil`. Immediately above it (`L2586-2606`), the sibling fallback for subscription-CLI routed picks (`agentRouted`) and remote-gateway local-model picks (`localGatewayRoute != nil && !gatewayConfig.isLocalModel`) still unconditionally executes `networkResult = reading` even when `reading.text == nil`, discarding the primary routed reader's error and `errorCode`.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/OCRProcessor+OCR.swift:2586-2606` (`performOCRCallUntracked`). Drift from S-425 in `d8a4579cc`.
+- **Would confirm it:** a `performOCRCall` test using a remote gateway + routed local MLX override where both return `text: nil` with distinct error messages, asserting `result.errorMessage` contains the primary local error (currently dropped).
+- **Would clear it:** when `reading.text == nil`, preserve the primary `errorCode` and combine both readers' error messages just like lines 2622–2644.
+- **Status:** Open (queued as `W49.proc-s434-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S3; verified directly at `2e02cefb2`).
+
+
+### S-437 · `ScannedPDFReaderRoute.pageHasInk(_:)` flags solid-black blank frames as inked non-Latin pages, and `.extractText` notes mention a text layer
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** `ScannedPDFReaderRoute.pageHasInk(_:)` computes 90th-percentile luminance `bg`, clamps `let cutoff = max(0, bg - 18)`, and sums `for level in 0...cutoff { ink += hist[level] }`. On a uniform solid-black blank frame or dark scanner cover (`bg < 18`, e.g. `bg == 0`), clamping to `0` makes `0...0` count `bg` itself (`hist[0] == total`), so `pageHasInk` returns `true` and reports `"1 page had no printed Latin text"` on an all-black blank page. In addition, `ScannedPDFEngine.readPages` appends `"… was/were left without a text layer."` even in `.extractText` mode where no PDF or text layer is written.
+- **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFReaderRoute.swift:378-409` (`pageHasInk(_:)`); `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFEngine.swift:793-798, 847` (`readPages`, `writeText`). Introduced by `d8a4579cc`.
+- **Would confirm it:** a unit test passing a uniform black `CGImage` (`pixels = [UInt8](repeating: 0, ...)`) to `ScannedPDFReaderRoute.pageHasInk(_:)` (returns `true`), and an `.extractText` Indra Tiny run on a non-Latin page checking `outcome.notes`.
+- **Would clear it:** guard `guard bg >= 18 else { return false }` in `pageHasInk(_:)` and adjust the note wording when `outputMode == .extractText`.
+- **Status:** Open (queued as `W49.proc-s434-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S3; verified directly at `2e02cefb2`).
+
+
+### S-438 · `PrintedNoteLinks.splitLogicalPages` misclassifies every 4+ page 2-column book or article as a 2-up facing-page spread (`isTwoUp = true`), causing silent zero-link drops
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** `de30038f8`/`dff89ec4c` widened `Page.isSingleColumn` to detect narrow-gutter (`0.012..<0.035`) academic 2-column pages and added `splitNotesColumns` for 2-column Notes layouts. However, `splitLogicalPages(in:)` still sets `isTwoUp = true` whenever `pages.count >= 4` and `splitColumns(in: $0).count == 2` on at least half of the pages — treating each 2-column physical page as two independent facing pages (`slot = 2*scanSlot`, `2*scanSlot + 1`). On any 4+ page 2-column article or book: (1) wide spanning headings (`width > 0.55`) are dropped by `splitColumns`; (2) centered `"NOTES"` lands solely in `cols[1]`, and because `isTwoUp == true`, `findBackmatterOpener` skips its spanning-heading check, placing the entire left column of Notes into `bodyLogical` (aborting `linkSingleSequence()` with 0 links whenever `firstNum > 3`, or losing the left column); (3) `splitNotesColumns` returns `[page]` immediately when `isTwoUp == true`; and (4) `pageRangeEndnotes`/`inlineRangeEndnotes` receive 1 printed folio per 2 logical slots so `folio - slot` drifts and fails folio alignment on books of `>= 8` pages.
+- **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:64-96, 349-369, 397-444, 625-665, 1253` (`Page.isSingleColumn`, `splitColumns(in:)`, `splitNotesColumns(in:isTwoUp:isSpanning:)`, `splitLogicalPages(in:)`, `findBackmatterOpener(in:isTwoUp:)`). Exposed by `de30038f8`/`dff89ec4c`.
+- **Would confirm it:** a `PrintedNoteLinksTests` unit test with a 4-page 2-column article (3 two-column body pages + 1 two-column Notes page with centered `"NOTES"`, notes 1–4 in left column and 5–8 in right column) or an 8-page 2-column book with 1 folio/page and `"Notes to pp. …"` headings; `PrintedNoteLinks.find(in:)` returns `[]`.
+- **Would clear it:** distinguish 2-up facing-page spreads from 1-up 2-column single pages in `splitLogicalPages(in:)` (e.g., via independent per-half folios/running headers or landscape page aspect ratio from `toPDF`) rather than equating `splitColumns.count == 2` with `isTwoUp`.
+- **Status:** Open (queued as `W49.proc-s438-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S1; verified directly at `2e02cefb2`).
+
+
+### S-439 · `BibliographyCitationLinks.parseEntries` indexes split `cols[0].lines` using an unsplit `page.lines` index (`openerLine`), dropping entries on 2-column pages
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** `BibliographyCitationLinks.bibliographyOpener(in:)` returns `openerLine` as an index into the unsplit `pages[start].lines` array. `parseEntries` then calls `PrintedNoteLinks.splitColumns(in: page)` — which now splits narrow-gutter (`0.012..<0.035`) academic 2-column pages after `de30038f8`/`dff89ec4c` — and applies `let drop = (i == start && cIdx == 0) ? openerLine + 1 : 0` to `cols[0].lines`. When `"References"` is centered (`midX >= splitX`, landing in `cols[1]`) below a running header (`openerLine = 1`), `cols[0]` drops its first 2 lines (losing the first left-column entry); when `"References"` starts mid-page in the left column, `openerLine + 1` overshoots into or past `cols[0].lines`, dropping the entire left column of bibliography entries; when it starts in the right column, `cols[0]` (body text) is parsed as bibliography entries.
+- **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/BibliographyCitationLinks.swift:77-91, 107-115` (`bibliographyOpener(in:)`, `parseEntries(in:start:openerLine:)`). Exposed by `de30038f8`/`dff89ec4c`.
+- **Would confirm it:** a unit test calling `BibliographyCitationLinks.find(in:)` on a narrow-gutter (`0.02`) 2-column paper whose References page has a running header and centered `"References"` (`openerLine = 1, midX = 0.50`) above 2-column references, observing citations to the first left-column entry return 0 links.
+- **Would clear it:** locate the bibliography opener in split-column coordinates (`openerY` / `openerColumn`, matching `PrintedNoteLinks`) instead of indexing `cols[0].lines` with an unsplit `page.lines` index.
+- **Status:** Open (queued as `W49.proc-s438-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+
+
+### S-440 · `inlineRangeEndnotes` treats flush-left wrapped note citations ending in `(p. N)` / `(pp. lo-hi)` as section headings, dropping chapters and emitting wrong cross-chapter links
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** `inlineRangeEndnotes` treats any line with `site == nil` whose trimmed text matches `inlinePageRange` (ending in `(p. N)` or `(pp. lo-hi)`) as a new Notes section heading whenever `headingIsolated || (startsLikeHeading && line.box.minX <= leftMargin + 0.03)` — with no vertical-gap (`beforeGap`) check and `startsLikeHeading` matching any leading uppercase letter or `(`. A flush-left wrapped continuation line of a normal citation such as `"Oxford University Press (pp. 125-138)"` or `"(pp. 250-265)"` spawns a bogus section block, and line 2258 (`rng.lowerBound < prev.range.lowerBound`) then silently skips every subsequent real chapter heading with a lower starting page. If the bogus span overlaps a later chapter's body folios that carry markers `1, 2, 3…`, `inlineRangeEndnotes` emits wrong cross-chapter links — and because `backmatterEndnotes` runs `inlineRangeEndnotes` before `noteBlocks` and returns whenever `!inlineRanged.links.isEmpty`, three non-decreasing wrapped citations in a regular chaptered book can preempt the real chapter matcher.
+- **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:807-818, 2158-2177, 2248-2265` (`backmatterEndnotes`, `inlinePageRange(_:)`, `inlineRangeEndnotes(...)`). Introduced by `2e02cefb2`.
+- **Would confirm it:** a `PrintedNoteLinksTests` unit test where a flush-left wrapped line directly below note 2 (`minX == leftMargin`, normal line spacing) reads `"University Press (pp. 15-20)"` before real `"Chapter 1 (pp. 10-14)"` and `"Chapter 2 (pp. 15-20)"`, observing Chapter 1 dropped and Chapter 2's markers wrongly linked to the earlier block's notes.
+- **Would clear it:** require vertical isolation (`beforeGap`) or heading typography for inline-range headings, validate ranges against verified body folios, prevent a single outlier range from locking out lower subsequent headings, and avoid preempting when explicit `noteBlocks` match `chapters`.
+- **Status:** Open (queued as `W49.proc-s440-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S1; verified directly at `2e02cefb2`).
+
+
+### S-441 · `inlineRangeEndnotes` indexes `linkedByBlock` by `populatedBlocks` index while reading by `blockScopes` index, corrupting `BackmatterScope.linked` when any block is skipped
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** In `inlineRangeEndnotes`, the `for (blockIdx, block) in populatedBlocks.enumerated()` loop has three `continue` exits (`slice.isEmpty`, `notes.isEmpty`, `!(firstNum <= 3 || continuesPrevious)`) before `blockScopes.append(...)`. `CandidateLink` stores `blockIndex: blockIdx` (index in `populatedBlocks`), and `linkedByBlock` is keyed by `cand.blockIndex`, but lines 2363–2365 construct `result.backmatterScopes` using `blockScopes.enumerated().map { idx, info in ... linked: linkedByBlock[idx] ?? [] }`. Whenever any block is skipped (e.g. a Roman-folio introduction or a block whose notes 1–3 were dropped), every later block `k` gets block `k - 1`'s `linked` pairs — causing `scopedTargets` to suppress legitimate unlinked VLM targets on later chapters and re-queue already-linked targets on the first kept block.
+- **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:2297-2366` (`inlineRangeEndnotes(...)`). Introduced by `2e02cefb2`.
+- **Would confirm it:** a unit test calling `PrintedNoteLinks.unlinkedTargets(in:)` / `backmatterRouting(in:)` on an inline-range book where block 0 hits `continue` (e.g. starts at note 4 or has an unmatched folio span) and blocks 1–3 have mixed linked/unlinked notes, observing block 1's already-linked labels still appear as unlinked and block 2's unlinked labels are suppressed.
+- **Would clear it:** record `let scopeIndex = blockScopes.count` before `blockScopes.append` and store `scopeIndex` in `CandidateLink.blockIndex`.
+- **Status:** Open (queued as `W49.proc-s440-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+
+
+### S-442 · Verso running headers with folios at `y = 0.06..0.09` are misparsed as bare/hanging note anchors in `inlineRangeEndnotes` and `noteBlocks`
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** Both `inlineRangeEndnotes` and `noteBlocks` set continuation-page `minY = 0.065` and `allowBare = preferBare || line.box.minX <= leftMargin + 0.045`. On a verso continuation page with a running header at `y = 0.060, h = 0.014` (`midY = 0.067 >= 0.065`, `minX == leftMargin`): (1) `inlineRangeEndnotes` has no `isFolio(_:beside:)` guard at all, so a detached verso folio `"242"` beside `"NOTES"` / `"BOOK TITLE"` matches `hangingNumberAnchor` and a Vision-merged `"242 BOOK TITLE"` matches `anchor(allowBare: true)`, setting `prevMaxNoteNum = 242` at the end of the block and causing `firstNum <= 3 || continuesPrevious` to silently drop every remaining continuously-numbered block in the book; (2) `noteBlocks`'s `isFolio(_:beside:)` guard (added in `60ae586b1`) checks only detached folios beside `isOpenerHeading` or `notesHeading`, missing detached folios beside book/author running headers and Vision-merged `"242 Book Title"` / `"242 Notes to Chapter 2"` lines (emitting phantom definition `"242"` and failing to recognize the merged chapter header).
+- **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:2237-2264, 2620-2644` (`inlineRangeEndnotes(...)`, `noteBlocks(...)`). Introduced by `60ae586b1`/`2e02cefb2`.
+- **Would confirm it:** (a) a continuous-numbering inline-range unit test with detached `"242"` beside `"NOTES"` (or merged `"242 Book Title"`) at `y = 0.060` on block 0's continuation page, observing blocks 1 and 2 emit 0 links; (b) a `noteBlocks` test with `"242 Book Title"` at `y = 0.060`, observing `backmatterRouting` reports phantom definition `"242"`.
+- **Would clear it:** exclude top-of-page running-header-band lines (`i > 0 && line.box.minY < 0.09`) from bare/hanging note anchor parsing (or guard all folio-led top lines regardless of sibling text), and strip leading/trailing folios before `notesHeading` on continuation-top lines.
+- **Status:** Open (queued as `W49.proc-s440-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S2; verified directly at `2e02cefb2`).
+
+
+### S-443 · `backmatterEndnotes` drops `inlineRanged` on two zero-link fallbacks, and `linkSingleSequence()`/`articleEndnotes()` omit `isPlateCaptionPage` and `isPlausibleBodyMarker`
+
+- **Raised:** 2026-12-25 · W49.proc-arch-review · Gemini Neon (High) at `2e02cefb2`.
+- **Suspected behaviour:** Two minor parity omissions from `2e02cefb2`: (1) when `inlineRangeEndnotes` parses `>= 3` inline-range blocks with per-essay `backmatterScopes` but links 0 markers (Vision missed body markers), `backmatterEndnotes` preserves `inlineRanged` on lines 822 and 941 (`inlineRanged ?? ranged ?? ...`), but omits `inlineRanged ??` on lines 833 (`if blocks.isEmpty { return ranged ?? singleAttempt }`) and 893 (`if aligned.isEmpty { ... return ranged ?? result }`), discarding per-essay VLM routing scopes when any body chapter heading was detected; (2) `2e02cefb2` added `isPlateCaptionPage` and `isPlausibleBodyMarker` to chaptered `backmatterEndnotes`, `pageRangeEndnotes`, and `inlineRangeEndnotes`, but omitted both guards in `linkSingleSequence()` and `articleEndnotes()`.
+- **Where:** `ArchiveProcessor/ProcessorCore/Sources/ProcessorCore/PrintedNoteLinks.swift:751, 761, 781, 833, 893, 1090` (`backmatterEndnotes`, `linkSingleSequence`, `articleEndnotes`). Introduced by `2e02cefb2`.
+- **Would confirm it:** (a) an inline-range book with 0 Vision markers and 1 body `"Introduction"` heading whose Notes headings don't match `notesHeading`, observing `backmatterRouting(in:)` returns `mappedDefinitions == 0`; (b) a continuous-numbering or per-essay test with a `"Plate 6."` caption page or microscopic dust-speck marker matching an endnote, observing a spurious link emitted.
+- **Would clear it:** return `inlineRanged ?? ranged ?? ...` on lines 833 and 893, and apply `isPlateCaptionPage` and `isPlausibleBodyMarker` in `linkSingleSequence()` and `articleEndnotes()`.
+- **Status:** Open (queued as `W49.proc-s440-verify`, `(agent: !gemini)`).
+- **History:**
+  - 2026-12-25 W49.proc-arch-review — raised (S3; verified directly at `2e02cefb2`).
