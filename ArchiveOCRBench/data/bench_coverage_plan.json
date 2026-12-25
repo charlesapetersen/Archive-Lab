@@ -1015,8 +1015,10 @@
             "format_note": "parchment codex",
             "script": "Latn",
             "period": "400–800 CE",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N313"
+            ],
+            "status_hint": "covered",
             "lead": "Open: e-codices / BNF Gallica / Vatican DigiVatLib (non-scriptural) + clickthrough if needed",
             "notes": "Fills pre-Caroline hand if feasible.",
             "tries": [
@@ -14510,6 +14512,12 @@
       "language_id": "el",
       "language_name": "Greek (Ancient / Byzantine / Modern)",
       "slot_id": "el-type-early-modern-venice"
+    },
+    "N313": {
+      "tier": "1.a",
+      "language_id": "la",
+      "language_name": "Latin",
+      "slot_id": "la-hw-uncial-late-ant"
     }
   },
   "updated_date": "2026-12-25",

@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 474,
-    "tier1_strata": 337,
-    "clusters_total": 1538,
-    "pages_total": 11729,
+    "strata_total": 475,
+    "tier1_strata": 338,
+    "clusters_total": 1539,
+    "pages_total": 11741,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -158,21 +158,21 @@
       "2_degraded_microfilm": 14,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 187,
-      "5_pre_modern_paleography": 417,
+      "5_pre_modern_paleography": 418,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 402,
       "unmapped_pending_audit": 212
     },
     "by_eligibility_clusters": {
-      "eligible": 907,
+      "eligible": 908,
       "excluded": 402,
       "pending": 229
     },
     "by_convention_flags_status": {
-      "pending_audit": 1538
+      "pending_audit": 1539
     },
     "by_difficulty_rating": {
-      "pending": 1538
+      "pending": 1539
     }
   },
   "strata": {
@@ -4624,6 +4624,15 @@
         "N312:gt-commentaries-ocr",
         "N312:sophoclesplaysa05campgoog",
         "N312:urn-nbn-de-bvb-12-bsb10234118-7"
+      ]
+    },
+    "N313": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N313:ecodices-csg-0730-edictus-rothari"
       ]
     },
     "N32": {
@@ -42623,6 +42632,37 @@
       "lang_script_family": "ell_Grek",
       "fineweb2_pairs": [
         "ell_Grek"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N313:ecodices-csg-0730-edictus-rothari": {
+      "source_cluster_id": "N313:ecodices-csg-0730-edictus-rothari",
+      "category": "5_pre_modern_paleography",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Pre-modern paleography (670-700 CE)."
+      },
+      "stratum": "N313",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "lat_Latn",
+      "fineweb2_pairs": [
+        "lat_Latn"
       ],
       "fineweb2_below_100m": false
     },
