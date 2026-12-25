@@ -1,0 +1,91 @@
+{
+  "stratum": "N292",
+  "draw_sha256": "fc26bc649e8ffcf8b2a000a32b1d4017da491473b96f01cbccc056c47b6652f6",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 435,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 8,
+  "text_identifier_samples": [
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_95"
+    ],
+    [
+      "train-00058-of-00101",
+      "bln",
+      "bln/3200810276"
+    ],
+    [
+      "train-00090-of-00101",
+      "hooker",
+      "hooker/JDH_2_16_32_003"
+    ],
+    [
+      "train-00090-of-00101",
+      "hooker",
+      "hooker/JDH_2_16_36_003"
+    ],
+    [
+      "train-00090-of-00101",
+      "hooker",
+      "hooker/JDH_2_16_37_006"
+    ],
+    [
+      "train-00090-of-00101",
+      "hooker",
+      "hooker/JDH_2_16_37_007"
+    ],
+    [
+      "train-00090-of-00101",
+      "hooker",
+      "hooker/JDH_2_16_56_001"
+    ],
+    [
+      "train-00090-of-00101",
+      "hooker",
+      "hooker/JDH_2_16_79_003"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 120,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 13,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 37440,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 52.95,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "ojibwe_language_records": 0
+}
