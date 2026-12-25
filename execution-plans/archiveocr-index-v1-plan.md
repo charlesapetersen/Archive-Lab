@@ -204,7 +204,7 @@ Neither Layer A nor Layer B blocks strata acquisition, metadata work, tables sca
 | I13 | `W52.bench-index-freeze` | S | `bench` | `I01`, `I06`, `I09`, `I11`, `I12`, Strata Gate | Lock 15×10 clusters, canonical prompts, seed, main & private manifest SHA-256s |
 | I14 | `W52.bench-index-layer-a-sheet-prep` | S | `bench` | `I13` | Build 60-page Layer A mechanical audit Apps Script sheet + `(needs you)` Daemon Report |
 | I15 | `W52.bench-index-layer-a-fold` | XS | `bench` | `I14`, Gate B | Record defects (≤5/60) and repair systematic convention causes |
-| I16a | `W52.bench-index-eval-sherlock-wave1` | S | `bench` `(cluster: sherlock)` | `I03`, `I00a` | Prep early Wave 1 multi-GPU H100 + Gemma 4 / Mistral pass over verified stable clusters |
+| I16a | `W52.bench-index-eval-sherlock-wave1` | S | `bench` `(cluster: sherlock)` | `I03` *(Wave 1b also `I00a`)* | Incremental pre-freeze Sherlock passes (Wave 1a proven 1-GPU models now; Wave 1b `4× H100` after `I00a`) on standard every-other-day Sherlock cadence over ready Cat 1/4/5/6 + Cat 2 candidates + Cat 3, keyed by `(image_sha256, prompt_sha256)` |
 | I16 | `W52.bench-index-eval-sherlock` | S | `bench` `(cluster: sherlock)` | `I13` | Prep delta open-weight ECI-linked vLLM pack (skips `I16a` cached pairs); plain `plan-edit.sh hold` for Duo submit |
 | I17 | `W52.bench-index-eval-colab` | S | `bench` `(cluster: colab)` `(uses: light,long-clock)` | `I13` | Run remaining open-weight & specialist models; write under `segbench-results/archiveocr-index/` |
 | I18 | `W52.bench-index-eval-final` | M | `bench` `(uses: light,paid,long-clock)` | `I15`, `I16`, `I17` | Run proprietary ECI-linked models + single private-set pass (within `$25–$50` est. API / late-stage or EOW subscriptions) |
