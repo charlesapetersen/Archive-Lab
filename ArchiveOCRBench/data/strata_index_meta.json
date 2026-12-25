@@ -18,15 +18,16 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 452,
+    "strata_total": 453,
     "tier1_strata": 334,
-    "clusters_total": 1514,
-    "pages_total": 11472,
+    "clusters_total": 1515,
+    "pages_total": 11483,
     "unmapped_language_script_pairs": [
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
       "Allentiac and Spanish|Latn",
+      "Arawak (Lokono)|Latn",
       "Asháninka|Latn",
       "Awadhi|Deva",
       "Bactrian|Grek",
@@ -144,19 +145,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 383,
+      "excluded_atlas_only": 384,
       "unmapped_pending_audit": 210
     },
     "by_eligibility_clusters": {
       "eligible": 904,
-      "excluded": 383,
+      "excluded": 384,
       "pending": 227
     },
     "by_convention_flags_status": {
-      "pending_audit": 1514
+      "pending_audit": 1515
     },
     "by_difficulty_rating": {
-      "pending": 1514
+      "pending": 1515
     }
   },
   "strata": {
@@ -1357,6 +1358,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L181:commons-malagasy-parker-1883"
+      ]
+    },
+    "L182": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 11,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L182:gutenberg-31273-arawack-brinton-1871"
       ]
     },
     "L19": {
@@ -14509,6 +14519,38 @@
         "plt_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L182:gutenberg-31273-arawack-brinton-1871": {
+      "source_cluster_id": "L182:gutenberg-31273-arawack-brinton-1871",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L182",
+      "gt_tier": "Tier 2",
+      "page_count": 11,
+      "script_family": "Latn",
+      "lang_script_family": "arawak-lokono_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Arawak (Lokono)|Latn"
+      ]
     },
     "L19:livingstone-bambarre-diary": {
       "source_cluster_id": "L19:livingstone-bambarre-diary",

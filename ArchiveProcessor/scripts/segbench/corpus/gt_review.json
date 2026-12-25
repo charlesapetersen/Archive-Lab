@@ -457,7 +457,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "l182_arawack_brinton_1871.py": "97047f8283cf08e36c3bf269784abdc3078b979acfbb55c06d0d5fea69e48f13"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -4338,6 +4339,14 @@
       "publisher": "Trübner & Co., London (1883, Wikimedia Commons DjVu) & English Wikisource (Index:A Concise Grammar of the Malagasy Language.djvu, Progress=V, quality level 3)",
       "review_evidence": "15 clean, zero-table, zero-footnote, human-proofread (level 3) bilingual Malagasy–English grammar pages (DjVu pp. 48–54, 62–65, 67–70; printed pp. 44–50, 58–61, 63–66; 18,424 total chars, mean 1,228.3 chars/page) from G. W. Parker, A Concise Grammar of the Malagasy Language (London: Trübner & Co., 1883; SHA-1 ec9ac7b2cc583ced9ff4284f2d94a34c4b0a9bc5). Public-domain Wikimedia Commons DjVu renders (1280x2042 / 1280x1990 RGB JPEG) paired with English Wikisource human-proofread text extracted deterministically by l181_malagasy_parker_1883.py (SHA-256 d85b60fd7a58...). Visually spot-checked pp. 48, 52, 54, 63, 69, and 70 against the 1883 letterpress scans; applied verified Check 1 typo fix on p. 48 ('inbàlopòlo' -> 'imbàlopòlo'). Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 35,100 held-out perceptual pairs; 0 Malagasy/metadata/passage/SHA/held-out/intradraw matches; 365 unrelated European mentions; peak RSS 153.23 MB).",
       "sha256": "7ad70202b827c098a46308e990341a53c2db95dea8dd9812668d88148ae0e7a8",
+      "url_field": "reference_url"
+    },
+    "L182": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "McCalla & Stavely (Philadelphia, 1871; Transactions of the American Philosophical Society; Internet Archive arawacklanguageo00brinrich) & Project Gutenberg #31273",
+      "review_evidence": "11 clean printed linguistic grammar, paradigm, and comparative vocabulary pages (printed pp. 1–8 and 12–14; PDF pp. 9–16 and 20–22; 35,473 chars, 672 lines) from Daniel G. Brinton, M.D., The Arawack Language of Guiana in its Linguistic and Ethnological Relations (Philadelphia, 1871). First Arawakan-family stratum (ISO 639-3 arw). Rendered at 150 DPI from public-domain PDF arawacklanguageo00brinrich.pdf; ground truth extracted deterministically by l182_arawack_brinton_1871.py (stage1 == stage2, source-pairs.jsonl SHA-256 bc5a71b62e11769d2c7921cbe14b952ded53eb9523324f708c30a33b1c80ac04) with footnotes reattached deterministically to their original printed pages and PG's [Greek: poiêtai] placeholder on p. 8 converted to visually verified ποιηται. Visually inspected all 11 pages against the 1871 letterpress scans. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 25,740 held-out perceptual pairs, 58.25 MB peak RSS; 0 Arawak/metadata/passage/SHA/held-out/intradraw matches; 1 unrelated bare-numeric text_identifier_hit europeana/00008332).",
+      "sha256": "05d135cd3102165e22a59eb589ee64af822970fbf01a84ce33c3d99b8e8fd242",
       "url_field": "reference_url"
     }
   }
