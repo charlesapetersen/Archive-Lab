@@ -156,6 +156,7 @@
     "l203_ehri_polish_degraded.py": "6b1c0d301daffbb5cd2c4f521098b67f7a26dd8e85163caf1548801370b0f3d5",
     "l204_bontoc_jenks_1905.py": "1de728f8048ef64bb8c3a9fab269e03ca6b4109cf4c93c2b78b6bbbe326803b0",
     "l205_lassberg_letters_htr.py": "d571612b570dcd2a6d8f817dcc6e5b0a55bf7957f6e3312307e0cf141a53d059",
+    "l206_de_onb_newseye_degraded.py": "296127aa33a4c855a13f1dab0d856fb43c0c7a90f8949117df94a14b98b404d1",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
     "l21_hassall_letterbook.py": "7d8ea82ed9d2f5ae5650f09b881a359f0d0e3c7549afaa82b6cfa92b905f745a",
     "l23_cartas_brasileiras.py": "1254346ff35d8fb93ce9036126dfc4c5ef9743eeb2a5095000764b50e61b3007",
@@ -1726,6 +1727,16 @@
       "publisher": "Digital Humanities, University of Bern (dh-unibe/lassberg-letters-htr, Hugging Face)",
       "review_evidence": "18 full-page 19th-century German handwritten letter scans (predominantly Kurrent with occasional Lateinschrift headers; 9 distinct letters/hands, 333 lines, 20,326 chars incl. newlines) from the document-level Common-32 test split of dh-unibe/lassberg-letters-htr (data/test-00000-of-00001.parquet, SHA-256 e8b01c33c7f5cd6e0c8d7026739c58cfd1ebd1cc6d8cec1dc852f95ff3e0f99c, CC-BY-4.0 compilation; scans credited to Swiss and German holding archives, conservatively held as publish_image=false, licence_permits_images=false). Fixed non-text selection rule: test split, width >= 1700 px (excludes low-res 785-1296 px scans), max 4 pages per letter (doc_id). All 18 pages use text_cleaned with zero editorial brackets, zero tabs, NFC UTF-8, preserving historical spelling and line-break marker U+00AC. Visual inspection verified on 6 diverse letters (K 2911,107 p001, K 2911,110 p001, K 2911,17 p001, lassberg-letter-0077 p001, lassberg-letter-0892 p001, lassberg-letter-2921 p001). Deterministic builder l205_lassberg_letters_htr.py (stage1 == stage2, draw_sha256 8ed756c558dc4fcd0c61270c2b07d3860cc94d99f91ba16343c76a533524cd4f). Exclude any model fine-tuned on dh-unibe/lassberg-letters-htr or the Lassberg Transkribus project.",
       "sha256": "8ed756c558dc4fcd0c61270c2b07d3860cc94d99f91ba16343c76a533524cd4f",
+      "url_field": "reference_url"
+    },
+    "L206": {
+      "gt_origin": "external-human-verified",
+      "host": "raw.githubusercontent.com",
+      "publisher": "Österreichische Nationalbibliothek (ÖNB Library Labs) / NewsEye READ & Mannheim University Library (Jan Kamlah, Thomas Schmidt et al.)",
+      "publisher_work": "https://github.com/UB-Mannheim/AustrianNewspapers",
+      "review_evidence": "13 full single-page scans across 4 distinct Austrian German Fraktur newspapers (1864–1933: Arbeiter-Zeitung 2p, Innsbrucker Nachrichten 5p, Illustrierte Kronen-Zeitung 2p, Neue Freie Presse 4p) from NewsEye / READ ValidationSet_ONB_Newseye_GT_M1+ (Zenodo DOI 10.5281/zenodo.3387369, CC BY 4.0) paired with OCR-D Ground Truth Level 2 v2.0.0 PAGE XML from UB-Mannheim/AustrianNewspapers (pinned commit c493b6903dbb6657d1be064f9fc1bfe49c282ba3, CC BY 4.0; 10 named transcribers/QC reviewers). Visually inspected 2026-12-25: confirmed aged browned/yellowed newsprint, bleed-through, foxing/stains, dark scan borders, and 1-bit microfilm-style speckle with eroded dense Fraktur strokes (acquired for tier4:degraded-microfilm / ArchiveOCR-Index Cat 2). Extracted deterministically via l206_de_onb_newseye_degraded.py in exact ReadingOrder/OrderedGroup sequence (missing=0 on all 13 pages; 5,016 lines, 177,203 chars; NFC; faithful ſ, ß, ⸗, ꝛ, fractions, pointing indices). Acknowledged CHURRO-DS cbeaba69 upstream overlap (newseye-aus: 112/3163 passage hits, 1 held-out dev exact-pixel match ONB_krz_19330701_010 in dev-00000-of-00003.parquet, 0 image-byte SHA-256 hits). Exclude CHURRO-DS-trained models (CHURRO-3B), NewsEye/ONB readers, and austriannewspapers.mlmodel (Zenodo 7933402).",
+      "sha256": "39c7539f6c73001a8ed0b3a8ac7afdfb58dde7a5fa87534dfa6918617c007064",
+      "track": "depth",
       "url_field": "reference_url"
     },
     "L21": {
