@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 424,
+    "strata_total": 425,
     "tier1_strata": 321,
-    "clusters_total": 1471,
-    "pages_total": 11105,
+    "clusters_total": 1472,
+    "pages_total": 11117,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -88,6 +88,7 @@
       "Ottoman Turkish|Arab",
       "Ottoman Turkish|Arabic",
       "Pali|Sinh",
+      "Pileni (Vaeakau-Taumako) / English|Latn",
       "Primitive Irish|Ogam",
       "Rennellese (Mo-ngiki, Mo-ngava) / English|Latn",
       "Romanian|Cyrl",
@@ -124,19 +125,19 @@
       "4_historical_handwriting_cursive": 197,
       "5_pre_modern_paleography": 416,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 344,
+      "excluded_atlas_only": 345,
       "unmapped_pending_audit": 200
     },
     "by_eligibility_clusters": {
       "eligible": 910,
-      "excluded": 344,
+      "excluded": 345,
       "pending": 217
     },
     "by_convention_flags_status": {
-      "pending_audit": 1471
+      "pending_audit": 1472
     },
     "by_difficulty_rating": {
-      "pending": 1471
+      "pending": 1472
     }
   },
   "strata": {
@@ -1229,6 +1230,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "L17:index-html"
+      ]
+    },
+    "L170": {
+      "gt_tier": "unrated",
+      "gt_origin": "missing",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L170:jps-pileni-ray-1921"
       ]
     },
     "L19": {
@@ -13840,6 +13850,38 @@
         "xho_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "L170:jps-pileni-ray-1921": {
+      "source_cluster_id": "L170:jps-pileni-ray-1921",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (unrated); retained in Historian Atlas."
+      },
+      "stratum": "L170",
+      "gt_tier": "unrated",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "pileni-vaeakau-ta-b8b590_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Pileni (Vaeakau-Taumako) / English|Latn"
+      ]
     },
     "L19:livingstone-bambarre-diary": {
       "source_cluster_id": "L19:livingstone-bambarre-diary",

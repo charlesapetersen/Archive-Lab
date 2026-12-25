@@ -118,6 +118,7 @@
     "l168_kunza_schuller_1907.py": "2d1445563a2e5f3db1a19138c87c4b5b250f3342ef665cfde90362ada58dfae7",
     "l169_madurese_pangghellar_1915.py": "cba8fbe2e25710e71e72714973a696a5e8d3481cec26d58c8a9b7f2169b29bbe",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
+    "l170_pileni_jps_ray.py": "a0a6042afb78aa6eff4c35db95b64fa1eb55d4122f7465d14473140f8419c5fc",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
@@ -4061,6 +4062,17 @@
       "review_evidence": "15 quality-4 validated Madurese prose pages (22,479 chars) from W. Keizer (trans. M. Wirjo-Wijoto), Pangghellăr Bhoeddhi Djilid I–II (Rijswijk: Blankwaardt & Schoonhoven; KB/Delpher MMKB31:037617000, Leiden UB Br P 97-1823/1824, accession stamp 23. 3. '22; PDF SHA-1 b0b866e962a364566091379ae46072557b458e43). Visual spot-check of title pages (p. 7, p. 155) and body pages (pp. 160, 161, 162, 163, 165, 174, 176, 180) confirms crisp letterpress and faithful retroflex/diacritic transcription (ă, ḍ, ṭ, è, í, „…“). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 0 Madurese records): 0/99,491 image SHA-256 hits, 0/870 passage hits, 0/35,100 heldout dev/test perceptual matches (0 borderline), 0/105 intra-draw matches (0 borderline), 0 metadata hits, 0 manifest duplicates, 6 generic text hits (unrelated historical VOC/Dutch text).",
       "script_sha256": "cba8fbe2e25710e71e72714973a696a5e8d3481cec26d58c8a9b7f2169b29bbe",
       "sha256": "97990e5e0e8f10ad213700fc5075b47ac08edbd83fcf92b50e1b08312fc06af1",
+      "url_field": "reference_url"
+    }
+  },
+  "draws": {
+    "L170": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "web.archive.org",
+      "publisher": "University of Auckland Library, Journal of the Polynesian Society Digital Archive (Wayback captures)",
+      "review_evidence": "The University of Auckland library documents manual transcription of original page images, TEI markup and institutional editing during assembly. Page-level second review is undocumented, so this is Tier 2. No reference text was authored or corrected for this draw; l170_pileni_jps_ray.py only joins table cells and NFC-normalizes the keyed text.",
+      "sha256": "d0de222e5b6ff89d4560554020c61ec8457bd92145b5d4321fdbcdcf2d3212c8",
+      "source_url": "https://www.auckland.ac.nz/assets/about-us/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
       "url_field": "reference_url"
     }
   }
