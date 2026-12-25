@@ -7077,16 +7077,16 @@
             "status_hint": "open",
             "lead": "PERO-OCR / Kramerius / Zenodo Czech HTR",
             "notes": "Modern Czech handwriting with full diacritics.",
-            "known_source": {
-              "date": "2026-12-24",
-              "url": "https://korespondencejanacek.musicologica.cz/",
-              "evidence": "Joint critical edition (Masaryk University + Moravian Museum in Brno) of ~14,000–15,000 outgoing and incoming letters, postcards, and telegrams of Leoš Janáček (1870s–1928), pairing complete manuscript facsimiles with scholarly diplomatic transcriptions in original Czech. Free registration required to access records; held on click-through lead cs-janacek-correspondence-musicologica. Unchecked behind login: download resolution, export format, and exact image terms. Secondary unconfirmed leads on Europeana Transcribathon: Czech WWI diaries PH007, PH031, PH050, PH345."
-            },
             "tries": [
               {
                 "date": "2026-12-24",
                 "reason": "HaCzech, PERO Handwriting Adaptation (Zenodo 15309315) and CzechHWR: line crops or unreleased; Zenodo Czech handwriting deposits found are medieval Bible sets; Zenodo 11673242 is a model without ground truth; Czech Wikisource search showed no handwritten scan index; Europeana Transcribathon lists Czech items but no reviewed cursive diary/letter set of 10+ pages was confirmed (status filters need a browser)",
                 "reopen": "On europeana.transcribathon.eu filter Czech + Completed and find handwritten diaries or letters with 10+ pages of manual (not HTR) reviewed text; or a named-editor edition pairing Czech 1840-1965 cursive facsimiles with transcription"
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Try 2/3: cleared stale known_source (cs-janacek-correspondence-musicologica dropped as Brno reading-room only); probed Europeana Transcribathon Czech WWI diaries PH007/PH031/PH050/PH051/PH056/PH345 (CSR shells, archive-api.transcribathon.eu returns HTTP 401 without browser login); swept Zenodo API (only medieval Bibles, TextBite PERO OCR, PERO layout), HF API (0 Czech cursive sets), LINDAT DSpace 7 API (only HaCzech line crops), Internet Archive (only printed Rukopis Kralodvorsky), historicka-korespondence.cz (aloismusil.htf.cuni.cz HTTP 502), kh-dopisy (text corpus only), and NLN critical editions (copyrighted/EduID).",
+                "reopen": "In an authenticated browser session inspect Europeana Transcribathon PH007/PH031/PH050/PH051/PH056/PH345 for >=10 completed manual (non-HTR) pages, or check aloismusil.htf.cuni.cz once back online, or locate an open 1840-1965 Czech cursive letter/diary facsimile+transcription edition."
               }
             ],
             "live_tries": [
