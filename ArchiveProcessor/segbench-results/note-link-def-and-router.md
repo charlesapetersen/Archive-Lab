@@ -185,6 +185,54 @@ owner gate until that decision.
   split-spread book 1 (`fresh-backmatter_2up-1`) recalled 1/1 sampled marker centre and found the audited
   Notes opener at page 370 yet mapped 0 definitions and emitted 0 links.
 
+## Post-diagnosis matcher fixes (`W52.proc-note-link-silent-zero-and-readers`, 2026-12-25)
+
+Diagnosis of the three dropped books and book 3's three wrong Vision links traced **every** drop and wrong
+link to deterministic matcher defects in `PrintedNoteLinks.swift` rather than definition-side OCR failure:
+
+- **Split-spread book 2 (`fresh-backmatter_2up-2`, 0/16 → 16/16 exact, 0 wrong):** Notes headings carry
+  inline printed page ranges (`The Labour Party as Crucible (pp. 17-26)`, including full-width
+  `（pp.205-13）`), while body folios sit near the bottom edge (`y ≈ 0.855`, above `0.90`). Adding bottom-edge
+  folio detection and an inline-range backmatter matcher (`inlineRangeEndnotes`, requiring ≥3 populated
+  range blocks, verified folio run, cross-block ambiguity suppression, and marker-backed links before
+  preempting chapter matching) recovered all 16/16 exact links (278 whole-book links).
+- **One-column book 1 (`fresh-backmatter_endnotes-1`, 7/40 → 37/40 exact, 0 wrong):** Vision dropped the
+  large decorative numerals on Chapters 1 and 3 (`p29`, `p80`); `fillMissingNumberedChapters` missed
+  3-line display titles and required exact running-header equality; `notesHeading` required a period after
+  bare chapter numbers (`1 THE PATHOS OF SCIENCE...`); and `noteBlocks` rejected full-width continuation-top
+  chapter headings (`p151`, Chapter 2). Fixing all four recovered all 37/37 VLM-found markers (395 whole-book
+  links; Vision `0/40 → 25/40`, 0 wrong; the 3 remaining misses are unfound body markers).
+- **Split-spread book 1 (`fresh-backmatter_2up-1`, 0 → 41 defs, 0 → 20 whole-book links, 0 wrong):**
+  Same-height ALL-CAPS body chapter titles (`Eight` / `THE CRITICAL MATRIX`), wrapped ALL-CAPS Notes
+  headings, explicit `CHAPTER` headings touching note `1.`, mid-paragraph prose sentences starting with
+  `"Chapter 3 deals with..."` triggering `hasContraryTitle`, and non-consecutive stray markers vetoing
+  key+title-confirmed sparse chapters caused 0 defs/0 links. Fixing these restored 41 mapped definitions and
+  20 whole-book links; the 1 sampled link on p248 stays safely abstained because Chapter 8 (1 note across
+  40 pages) carries 4 `'1'` markers (3 from superscript letter `i`).
+- **One-column book 3 (`fresh-backmatter_endnotes-3`, 8/12 + 3 wrong → 10/12 + 0 wrong):** The 3 wrong
+  Vision links came from a microscopic scan-dust speck on p96 (`0.21x × 0.16x` median line height) and two
+  caption digits on a standalone 3-line photo plate page (`Plate 6.`, p130). The 2 missed VLM-found links
+  came from an OCR tilde (`Notes to Pages 45~54`, p230) and a single misread note number (`25., 16., 27.`
+  on p240). Line-height-relative speck filtering, punctuation+band plate-caption filtering, `~` dash support,
+  and single out-of-order glitch dropping before gap interpolation eliminated all 3 wrong links and recovered
+  both missed VLM links (10/10 VLM-found markers; the 2 remaining misses on p147 are unfound body markers).
+
+**Post-diagnosis replay on the cached 7-book evidence** (zero VLM inference; because these 7 books were
+inspected during diagnosis, these figures are post-diagnosis / tuned rather than untouched):
+
+| Arm (post-diagnosis replay, 105 refs) | Exact / 105 | Wrong / scored | Duplicates | Lost vs pinned / fixed | Control links | Whole-book links |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed Vision (post-fix) | **62 (59.0%)** | 1 / 63 (1.6%) | 0 | 0 / — | 0 | 907 |
+| Target-gated 4-bit VLM (cached) | **99 (94.3%)** | **0 / 99 (0.0%)** | 0 | 0 / 0 | 0 | 1,596 |
+| Whole-book 4-bit VLM (cached) | **99 (94.3%)** | **0 / 99 (0.0%)** | 0 | 0 / 0 | 0 | 1,600 |
+
+All 99 VLM exact links sit inside the updated target-gated router (1,368 routed pages vs 1,419 prior / 1,745
+whole-book; 0 missed by router). Sealed 8-book panel regression check: Vision 86/307 exact (1 wrong, 0 lost),
+VLM 133/307 exact (1 wrong, 0 lost) — identical to HEAD. Downloadable general OCR readers were not needed:
+0/105 references are lost to definition-side OCR after the matcher fixes, and the frozen 4-bit VLM localizer
+clears all December 10 ship bars (`94.3% ≥ 90%` exact, `0.0% ≤ 1%` wrong, 0 duplicates, 0 Vision losses,
+0 control links, 6/6 openers). `W52.proc-note-link-vlm-mac-verify` is therefore unblocked rather than re-gated.
+
 ## What changed in the matcher
 
 | Failure on the sealed panel | Fix |

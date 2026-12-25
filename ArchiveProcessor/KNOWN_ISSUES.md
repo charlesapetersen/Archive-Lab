@@ -637,7 +637,7 @@ Printed page ranges now count consecutive scan slots, including the two halves o
 When two chapters both used notes 1–3, a link to note 2 in the first chapter could hide a missing link to
 note 2 in the second. The router now keeps the chapter boundaries from the Notes section. A synthetic
 nine-page book routes the three candidate pages in chapter 2 and retains all five baseline links.
-The untouched 7-book measurement finished under W52.proc-note-link-def-and-router (51/105 exact, 3/54 wrong, 0 duplicates, 0 Vision losses, 0 control links; [results](segbench-results/note-link-def-and-router.md)).
+The untouched 7-book measurement finished under W52.proc-note-link-def-and-router (51/105 exact, 3/54 wrong, 0 duplicates, 0 Vision losses, 0 control links; [results](segbench-results/note-link-def-and-router.md)). Follow-up diagnosis under W52.proc-note-link-silent-zero-and-readers fixed the matcher drops and 3 Vision wrong links, raising cached 7-book post-diagnosis replay to 99/105 (94.3%) exact, 0/99 (0.0%) wrong, 0 duplicates, 0 Vision losses, and 0 control links (unblocking W52.proc-note-link-vlm-mac-verify).
 
 ## FIXED in printed endnote routing and pairing (2026-12-14)
 

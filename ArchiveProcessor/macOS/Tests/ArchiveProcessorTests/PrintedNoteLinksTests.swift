@@ -541,4 +541,173 @@ final class PrintedNoteLinksTests: XCTestCase {
         XCTAssertEqual(links.map(\.marker.minY), [0.26, 0.26, 0.32, 0.38, 0.44])
         XCTAssertEqual(links.map(\.note.minY), [0.22, 0.30, 0.22, 0.26, 0.22])
     }
+
+    // MARK: - W52.proc-note-link-silent-zero-and-readers regressions
+
+    func testInlinePageRangeNotesHeadingsLinkWithBottomFolios() {
+        var pages: [PrintedNoteLinks.Page] = []
+        // 6 body pages with bottom folios at y = 0.855 (just above 0.90) spanning three essays.
+        for idx in 0..<6 {
+            let folio = idx + 1
+            let mks: [PrintedNoteLinks.Site] = switch folio {
+            case 1: [marker("1", at: 0.30), marker("2", at: 0.50)]
+            case 3: [marker("1", at: 0.30), marker("45", at: 0.45), marker("2", at: 0.60)]
+            case 5: [marker("1", at: 0.30), marker("2", at: 0.50)]
+            default: []
+            }
+            pages.append(page(idx, [
+                line("Running Header", at: 0.05),
+                line("Body paragraph text on page \(folio) with enough characters for median height.", at: 0.30),
+                line("Another full body line on page \(folio) to anchor the prose geometry.", at: 0.50),
+                PrintedNoteLinks.Line(text: "\(folio)", box: CGRect(x: 0.80, y: 0.855, width: 0.03, height: 0.015)),
+            ], markers: mks))
+        }
+        let notes = page(6, [
+            line("Notes", at: 0.08),
+            line("First Essay (pp. 1-2)", at: 0.16, x: 0.08),
+            line("1 First note of essay one.", at: 0.20, x: 0.08),
+            line("2 Second note of essay one.", at: 0.24, x: 0.08),
+            line("Second Essay (pp. 3-4)", at: 0.34, x: 0.08),
+            line("1 First note of essay two.", at: 0.38, x: 0.08),
+            line("2 Second note of essay two.", at: 0.42, x: 0.08),
+            line("Third Essay （pp.5-6）", at: 0.52, x: 0.08),
+            line("1 First note of essay three.", at: 0.56, x: 0.08),
+            line("2 Second note of essay three.", at: 0.60, x: 0.08),
+        ])
+        let links = PrintedNoteLinks.find(in: pages + [notes])
+        XCTAssertEqual(links.count, 6)
+        XCTAssertEqual(links.map(\.source), [0, 0, 2, 2, 4, 4])
+        XCTAssertEqual(links.map(\.note.minY), [0.20, 0.24, 0.38, 0.42, 0.56, 0.60])
+    }
+
+    func testBareNumberedNotesHeadingsAndMultiLineDisplayTitleRecovery() {
+        // Chapter 1 dropped its bare numeral "1" on a 3-line display title; Chapter 2 has bare "2".
+        let ch1Opener = page(0, [
+            PrintedNoteLinks.Line(text: "EUGENIC TECHNOLOGIES OF", box: CGRect(x: 0.15, y: 0.19, width: 0.60, height: 0.029)),
+            PrintedNoteLinks.Line(text: "NATIONAL IMPROVEMENT,", box: CGRect(x: 0.15, y: 0.22, width: 0.60, height: 0.048)),
+            PrintedNoteLinks.Line(text: "1918-1933", box: CGRect(x: 0.15, y: 0.27, width: 0.25, height: 0.030)),
+            line("This chapter concentrates on practical applications of the theory.", at: 0.42),
+            line("A second line of prose to set the median body line height cleanly.", at: 0.46),
+            line("A third line of prose so medianHeight reflects the body font size.", at: 0.50),
+            line("A fourth line of prose continuing the opening paragraph of chapter one.", at: 0.54),
+        ], markers: [marker("1", at: 0.42), marker("2", at: 0.46)])
+        let ch1Cont = page(1, [
+            line("EUGENIC TECHNOLOGIES OF NATIONAL IMPROVEMENT", at: 0.05),
+            line("Continuing the first chapter with a corroborating running header.", at: 0.20),
+        ])
+        let ch2Opener = page(2, [
+            PrintedNoteLinks.Line(text: "2", box: CGRect(x: 0.15, y: 0.09, width: 0.03, height: 0.030)),
+            PrintedNoteLinks.Line(text: "WAR: THE WORLD'S ONLY HYGIENE, 1914-1918", box: CGRect(x: 0.15, y: 0.14, width: 0.65, height: 0.032)),
+            line("Second chapter prose begins here with two endnote references.", at: 0.30),
+            line("Another line of second chapter prose to establish median height.", at: 0.34),
+        ], markers: [marker("1", at: 0.30), marker("2", at: 0.34)])
+        let ch3Opener = page(3, [
+            PrintedNoteLinks.Line(text: "3", box: CGRect(x: 0.15, y: 0.09, width: 0.03, height: 0.030)),
+            PrintedNoteLinks.Line(text: "EUGENICS AND BIOPOLITICS", box: CGRect(x: 0.15, y: 0.14, width: 0.55, height: 0.032)),
+            line("Third chapter prose keeps the numbered sequence corroborated.", at: 0.30),
+        ])
+        let notes1 = page(4, [
+            line("NOTES", at: 0.08),
+            line("1 EUGENIC TECHNOLOGIES OF NATIONAL IMPROVEMENT", at: 0.20, x: 0.14),
+            line("1 Gentile, The Myth of National Regeneration, 26.", at: 0.26, x: 0.12),
+            line("2 Turda, The Nation as Object, 413.", at: 0.30, x: 0.12),
+        ])
+        // Top-of-page full-width chapter heading right below the NOTES running header.
+        let notes2 = page(5, [
+            PrintedNoteLinks.Line(text: "NOTES", box: CGRect(x: 0.80, y: 0.052, width: 0.08, height: 0.014)),
+            PrintedNoteLinks.Line(text: "2 WAR: THE WORLD'S ONLY HYGIENE, 1914-1918", box: CGRect(x: 0.14, y: 0.082, width: 0.72, height: 0.026)),
+            line("1 Soloway, Demography and Degeneration, 138.", at: 0.13, x: 0.12),
+            line("2 Howard, The First World War, 122.", at: 0.17, x: 0.12),
+        ])
+        let links = PrintedNoteLinks.find(in: [ch1Opener, ch1Cont, ch2Opener, ch3Opener, notes1, notes2])
+        XCTAssertEqual(links.count, 4)
+        XCTAssertEqual(links.map(\.source), [0, 0, 2, 2])
+        XCTAssertEqual(links.map(\.target), [4, 4, 5, 5])
+    }
+
+    func testAllCapsBareChapterOpenerProseGuardAndSparseChapterAlignment() {
+        let ch1 = page(0, [
+            line("One", at: 0.08),
+            line("THE CRITICAL MATRIX", at: 0.13),
+            line("Chapter 2 deals with the constraints that bear upon the constitution of worlds.", at: 0.24),
+            line("In the inspired world, persons have no hold over the powers that raise them.", at: 0.28),
+            line("A stray superscript number in a sparse chapter should not veto a confirmed match.", at: 0.32),
+        ], markers: [marker("1", at: 0.28), marker("10", at: 0.32), marker("12", at: 0.34)])
+        let ch2 = page(1, [
+            line("Two", at: 0.08),
+            line("POLITICAL ORDERS", at: 0.13),
+            line("This second chapter discusses political orders in detail across two notes.", at: 0.24),
+            line("And here is the second reference in the same chapter.", at: 0.28),
+        ], markers: [marker("1", at: 0.24), marker("2", at: 0.28)])
+        let notes = page(2, [
+            line("NOTES", at: 0.08),
+            PrintedNoteLinks.Line(text: "CHAPTER ONE: THE CRITICAL MATRIX", box: CGRect(x: 0.20, y: 0.20, width: 0.55, height: 0.024)),
+            PrintedNoteLinks.Line(text: "1. The italicized terms come from the corpus of manuals.", box: CGRect(x: 0.14, y: 0.223, width: 0.78, height: 0.022)),
+            PrintedNoteLinks.Line(text: "CHAPTER TWO: POLITICAL ORDERS", box: CGRect(x: 0.20, y: 0.34, width: 0.55, height: 0.024)),
+            PrintedNoteLinks.Line(text: "1. First note of political orders.", box: CGRect(x: 0.14, y: 0.363, width: 0.70, height: 0.022)),
+            PrintedNoteLinks.Line(text: "2. Second note of political orders.", box: CGRect(x: 0.14, y: 0.395, width: 0.70, height: 0.022)),
+        ])
+        let links = PrintedNoteLinks.find(in: [ch1, ch2, notes])
+        XCTAssertEqual(links.count, 3)
+        XCTAssertEqual(links.map(\.source), [0, 1, 1])
+        XCTAssertEqual(links.map(\.note.minY), [0.223, 0.363, 0.395])
+    }
+
+    func testPageRangeTildeSingleGlitchSpeckAndPlateCaptionGuards() {
+        var pages: [PrintedNoteLinks.Page] = []
+        for idx in 0..<5 {
+            let folio = idx + 50
+            let mks: [PrintedNoteLinks.Site] = switch folio {
+            case 52: [
+                marker("25", at: 0.30),
+                marker("26", at: 0.40),
+                marker("27", at: 0.50),
+                // Microscopic scan-dust speck (< 0.25x × 0.22x medH) must be ignored.
+                PrintedNoteLinks.Site(label: PrintedNoteLinks.Label("24")!, box: CGRect(x: 0.78, y: 0.60, width: 0.003, height: 0.004)),
+            ]
+            default: []
+            }
+            pages.append(page(idx, [
+                line("\(folio) / Chapter Heading", at: 0.05),
+                line("Normal body prose line with standard height for folio \(folio).", at: 0.30),
+                line("Second body prose line to establish median height cleanly.", at: 0.40),
+                line("Third body prose line on page \(folio) with another reference.", at: 0.50),
+            ], markers: mks))
+        }
+        // Standalone photo-plate page (folio resolves to 55 via neighbors) must emit zero links.
+        let plate = page(5, [
+            line("Plate 6. Governor-elect Jerry Brown in Los Angeles on election night,", at: 0.73),
+            line("November 5, 1974. Photo courtesy of Sacramento Bee.", at: 0.76),
+        ], markers: [marker("25", at: 0.73), marker("27", at: 0.74)])
+        let notes0 = page(6, [
+            line("NOTES", at: 0.14),
+            line("200 / Notes to Pages 50~51", at: 0.05),
+            line("1. Early note on page fifty.", at: 0.22, x: 0.14),
+        ])
+        let notes1 = page(7, [
+            line("201 / Notes to Pages 52~54", at: 0.05),
+            line("24. Walters, interview with the author.", at: 0.20, x: 0.14),
+            line("25. Los Angeles Times, August 17, 2011.", at: 0.24, x: 0.14),
+            // OCR misread "26." as "16." between 25 and 27: single-glitch drop + interpolation recovers 26.
+            line("16. George Skelton, interview with the author.", at: 0.28, x: 0.14),
+            line("27. Peter Schrag, interview with the author.", at: 0.32, x: 0.14),
+        ])
+        let notes2 = page(8, [
+            line("202 / Notes to Pages 55-58", at: 0.05),
+            line("25. Note on page fifty-five.", at: 0.20, x: 0.14),
+            line("27. Another note on page fifty-five.", at: 0.24, x: 0.14),
+        ])
+        let links = PrintedNoteLinks.find(in: pages + [plate, notes0, notes1, notes2])
+        XCTAssertEqual(links.map(\.source), [2, 2, 2], "speck on p2 and plate on p5 must emit zero links")
+        XCTAssertEqual(links.map(\.note.minY), [0.24, 0.28, 0.32], "tilde range + 25/16/27 glitch interpolation must land on 25, 26, 27")
+
+        // A short prose page starting with "Figure 2 shows..." at the top is NOT a plate caption and keeps its links.
+        let shortProse = page(5, [
+            line("55 / Discussion", at: 0.05),
+            line("Figure 2 shows the distribution of responses across regions.", at: 0.14),
+            line("These findings corroborate the earlier archival estimates.", at: 0.18),
+        ], markers: [marker("25", at: 0.14), marker("27", at: 0.18)])
+        let proseLinks = PrintedNoteLinks.find(in: pages + [shortProse, notes0, notes1, notes2])
+        XCTAssertEqual(proseLinks.filter { $0.source == 5 }.count, 2, "short prose page opening with 'Figure 2 shows' must keep its links")
+    }
 }
