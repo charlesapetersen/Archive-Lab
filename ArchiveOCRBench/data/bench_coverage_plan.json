@@ -1273,7 +1273,14 @@
             "lead": "Actes de l'Athos / Patmos / South Italian Greek charters (Trinchera / Guillou / Cusa) / Zenodo / HTR-United / Gallica",
             "notes": "Autonomous substitute for el-hw-majuscule-late-ant (2026-12-25). Distinct from existing strata: el-hw-byz-min (N3/N73 literary minuscule codices), el-hw-palaeologan-scholarly (N135 scholarly cursive), el-hw-papyri-hellenistic/byzantine (Egyptian papyri), el-hw-postbyz-16c-18c (16c-18c post-Byzantine cursive)",
             "substituted_from": "el-hw-majuscule-late-ant",
-            "distinct_from": "el-hw-byz-min (N3/N73 literary minuscule codices), el-hw-palaeologan-scholarly (N135 scholarly cursive), el-hw-papyri-hellenistic/byzantine (Egyptian papyri), el-hw-postbyz-16c-18c (16c-18c post-Byzantine cursive)"
+            "distinct_from": "el-hw-byz-min (N3/N73 literary minuscule codices), el-hw-palaeologan-scholarly (N135 scholarly cursive), el-hw-papyri-hellenistic/byzantine (Egyptian papyri), el-hw-postbyz-16c-18c (16c-18c post-Byzantine cursive)",
+            "tries": [
+              {
+                "date": "2026-12-25",
+                "reason": "Try 1/3 (2026-12-25, search_web): no open-licensed >=10p 10c-15c Byzantine/South Italian Greek documentary charter dataset with paired images + full diplomatic transcriptions found across Zenodo (literary/homiletic codices only), GitHub/HTR-United/HF, Pandektis/SearchCulture, ByzAD, Monasterium, Nakala, ÖAW Patriarchal Register, Athos Digital Heritage, IA/MDZ (Trinchera/Cusa/Spata/Miklosich/Dölger), Commons, or el.wikisource.",
+                "reopen": "Direct check of pandektis.ekt.gr/monasterium.net APIs for downloadable full Greek transcriptions paired with charter images; public release of ByzAD/ÖAW Patriarchal Register/Archives de l'Athos XML; or a digitized Dölger (1931/1948) plate+transcription portfolio."
+              }
+            ]
           },
           {
             "slot_id": "el-hw-palaeologan-scholarly",
