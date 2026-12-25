@@ -15,6 +15,7 @@ target's groups in `splits`, the table `phase2_metadata.py build` reads.
 
     python3 phase2_segment.py plan    [--state STAGE1] [--stage2 STAGE2] [--kit KIT] [--out STAGE3]
     python3 phase2_segment.py run     [--limit WINDOWS] [--kind KIND] [--models A,B,C] [--concurrency 1|2]
+    python3 phase2_segment.py import  --results DIR   # windows answered on Sherlock (`*.jsonl`)
     python3 phase2_segment.py summary [--out STAGE3]
 """
 
@@ -400,6 +401,15 @@ def finish_ready(conn: sqlite3.Connection, targets: list[Target], answers_for) -
     return count
 
 
+# A window already answered keeps its answer, whichever route gets there second.
+SAVE_WINDOW = """
+INSERT INTO windows VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT (window_key) DO UPDATE SET
+    model=excluded.model, status=excluded.status, attempts=excluded.attempts, answer_json=excluded.answer_json,
+    raw_reply=excluded.raw_reply, error=excluded.error, wall_seconds=excluded.wall_seconds, updated_at=excluded.updated_at
+WHERE windows.status!='ok'
+"""
+
+
 def family(model: str) -> str:
     return "gemini" if model.startswith("gemini") else "other"
 
@@ -412,9 +422,12 @@ class Session:
         self.linked = link_twins(self.targets, self.reader.text)
         self.conn = open_db(stage3)
         self.lock_path = stage3 / "segmentation.lock"
-        self.ok = {k: json.loads(a) for k, a in self.conn.execute(
-            "SELECT window_key, answer_json FROM windows WHERE status='ok'")}
+        self.ok = self.answered()
         self.keys: dict[tuple[str, int, int], str] = {}
+
+    def answered(self) -> dict[str, dict]:
+        return {k: json.loads(a) for k, a in self.conn.execute(
+            "SELECT window_key, answer_json FROM windows WHERE status='ok'")}
 
     def job(self, strip: Strip, a: int, b: int) -> tuple[str, str]:
         prompt = build_prompt(strip, a, b, self.reader.text)
@@ -536,11 +549,7 @@ def run(s: Session, scratch: Path, *, limit: int | None = None, kind: str | None
                     continue
                 counts[status] += 1
                 tried[key] = tried.get(key, 0) + 1
-                s.conn.execute("INSERT INTO windows VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT (window_key) DO UPDATE SET "
-                               "model=excluded.model, status=excluded.status, attempts=excluded.attempts, "
-                               "answer_json=excluded.answer_json, raw_reply=excluded.raw_reply, error=excluded.error, "
-                               "wall_seconds=excluded.wall_seconds, updated_at=excluded.updated_at "
-                               "WHERE windows.status!='ok'",
+                s.conn.execute(SAVE_WINDOW,
                                (key, model, status, tried[key], json.dumps(answer) if answer else None, raw, error,
                                 round(wall, 1), time.time()))
                 s.conn.commit()
@@ -553,6 +562,62 @@ def run(s: Session, scratch: Path, *, limit: int | None = None, kind: str | None
     return {"windows": len(jobs), **counts, "stopped": stop, "targetsDone": finished_targets,
             "targets": len(s.targets), "givenUp": s.given_up(s.pending(kind)),
             "quotaResets": {k: time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(v)) for k, v in paused.items()}}
+
+
+def import_windows(s: Session, results: Path) -> dict:
+    """Store window replies answered elsewhere. A window's key covers its prompt and images, so a reply to text that
+    changed since is left out, and each reply is parsed again here. Importing twice changes nothing."""
+    import method_window as W
+    files = sorted(results.rglob("*.jsonl")) if results.is_dir() else [results]
+    if not files:
+        raise SystemExit(f"no *.jsonl in {results}")
+    lock = s.lock_path.open("w")
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    s.ok = s.answered()                                   # as it stands under the lock
+    wanted = {s.keys[strip.key, a, b]: (a, b) for strip, a, b in s.pending()}
+    tried, counts, bad = s.attempts(), Counter(), {}
+    for file in files:
+        for line in file.read_text(encoding="utf-8", errors="replace").split("\n"):
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line)
+                key, raw, error, wall = rec["window_key"], rec.get("raw_reply"), rec.get("error"), rec.get("wall_seconds")
+                if not (isinstance(key, str) and isinstance(raw, str | None) and isinstance(wall, int | float | None)):
+                    raise TypeError("not a reply")
+            except (ValueError, KeyError, TypeError, AttributeError):   # cut off mid-write; that window is asked again
+                counts["unreadable-line"] += 1
+                continue
+            if not raw and not error:                       # a request row, not a reply
+                counts["not-a-reply"] += 1
+                continue
+            if key in s.ok:
+                counts["already-answered"] += 1
+                continue
+            if key not in wanted:
+                counts["not-needed"] += 1
+                continue
+            a, b = wanted[key]
+            answer, error = None, str(error)[:400] if error else None
+            if raw:
+                try:
+                    answer = json.loads(json.dumps(W.parse_answer(raw, list(range(a + 1, b + 1)))))
+                    error = None
+                except (W.ParseError, KeyError, TypeError, ValueError, AttributeError) as exc:
+                    error = str(exc)[:400]
+            status = "ok" if answer else "parse-error" if raw else "call-error"
+            s.conn.execute(SAVE_WINDOW, (key, str(rec.get("model") or "unreported"), status, max(tried.get(key, 0), 1),
+                                         json.dumps(answer) if answer else None, raw, error,
+                                         wall, time.time()))
+            counts[status] += 1
+            if answer:
+                s.ok[key] = answer
+                bad.pop(key, None)
+            else:
+                bad[key] = error
+    s.conn.commit()
+    done = finish_ready(s.conn, s.targets, s.answers_for)
+    return {**counts, "failed": bad, "targetsDone": done, "targets": len(s.targets), "windowsLeft": len(s.pending())}
 
 
 def plan(s: Session) -> dict:
@@ -584,16 +649,19 @@ def summary(stage3: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("plan", "run", "summary"))
+    parser.add_argument("command", choices=("plan", "run", "import", "summary"))
     parser.add_argument("--state", type=Path, default=DEFAULT_STAGE1)
     parser.add_argument("--stage2", type=Path, default=DEFAULT_STAGE2)
     parser.add_argument("--kit", type=Path, default=DEFAULT_KIT)
     parser.add_argument("--out", type=Path, default=DEFAULT_STAGE3)
+    parser.add_argument("--results", type=Path, help="import: a results file, or a folder of them")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--kind", choices=(SPLIT_RUN, NEW_FOLDER))
     parser.add_argument("--models", default=",".join(MODELS))
     parser.add_argument("--concurrency", type=int, default=MAX_WORKERS)
     args = parser.parse_args()
+    if args.command == "import" and not (args.results and args.results.exists()):
+        parser.error("import needs --results")
     os.umask(0o077)
     out = private_destination(args.out)
     if args.command == "summary":
@@ -602,6 +670,9 @@ def main() -> None:
     session = Session(args.state, args.stage2, args.kit, out)
     if args.command == "plan":
         print(json.dumps(plan(session), indent=1))
+        return
+    if args.command == "import":
+        print(json.dumps(import_windows(session, args.results), indent=1))
         return
     with tempfile.TemporaryDirectory(prefix="phase2-segment-") as scratch:
         print(json.dumps(run(session, Path(scratch), limit=args.limit, kind=args.kind,

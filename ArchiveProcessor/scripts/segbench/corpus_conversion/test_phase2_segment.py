@@ -214,6 +214,72 @@ class Phase2SegmentTest(unittest.TestCase):
         self.assertEqual(reader.image(sha), new)
         self.assertTrue(reader.image(old["packedSHA256"]))
 
+    def answered_elsewhere(self):
+        """Every window's reply as a Sherlock result row, from a run on a second copy of the store."""
+        s = PS.Session(self.fx.state, self.fx.stage2, self.fx.kit, self.fx.out.parent / "elsewhere")
+        PS.run(s, self.fx.scratch, call=self.model)
+        return [{"window_key": k, "model": "Qwen/Q", "status": "ok", "answer_json": "not read", "raw_reply": raw,
+                 "error": None, "wall_seconds": 1.0}
+                for k, raw in s.conn.execute("SELECT window_key, raw_reply FROM windows ORDER BY window_key")]
+
+    def results(self, *files):
+        folder = self.fx.out.parent / "results"
+        folder.mkdir(exist_ok=True)
+        for n, rows in enumerate(files):
+            (folder / f"windows-shard-{n}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        return folder
+
+    def test_import_gives_the_same_groups_as_a_run_and_twice_changes_nothing(self):
+        rows = self.answered_elsewhere()
+        folder = self.results(rows[::2], rows[1::2] + [{**rows[0], "window_key": "f" * 64}])
+        res = PS.import_windows(self.fx.session(), folder)
+        self.assertEqual((res["ok"], res["not-needed"], res["targetsDone"], res["windowsLeft"]), (len(rows), 1, 3, 0))
+        self.assertEqual(self.splits()["run-1"][0],
+                         [["r1", "r2"], ["r3"], ["r4"], ["r5"], ["r6"], ["r7"], ["r8", "r9", "r10"]])
+        again = PS.import_windows(self.fx.session(), folder)
+        self.assertEqual((again["already-answered"], again.get("ok", 0), again["targetsDone"]), (len(rows), 0, 3))
+
+    def test_import_keeps_earlier_answers_and_leaves_a_bad_reply_to_be_asked_again(self):
+        rows = self.answered_elsewhere()
+        PS.run(self.fx.session(), self.fx.scratch, limit=1, call=self.model)
+        session = self.fx.session()
+        kept = next(iter(session.ok))
+        bad = next(r for r in rows if r["window_key"] != kept)
+        good = bad["raw_reply"]
+        bad["raw_reply"] = good[:-20]
+        res = PS.import_windows(session, self.results(rows))
+        self.assertEqual((res["already-answered"], res["parse-error"], res["windowsLeft"]), (1, 1, 1))
+        self.assertEqual(list(res["failed"]), [bad["window_key"]])
+        self.assertLess(res["targetsDone"], 3)
+        models = dict(session.conn.execute("SELECT window_key, model FROM windows"))
+        self.assertEqual((models[kept], models[bad["window_key"]]), (PS.MODELS[0], "Qwen/Q"))
+        for _ in range(PS.ATTEMPTS):      # reading the same bad reply again is not another attempt
+            PS.import_windows(self.fx.session(), self.fx.out.parent / "results")
+        self.calls.clear()
+        self.assertEqual(PS.run(self.fx.session(), self.fx.scratch, call=self.model)["targetsDone"], 3)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_import_skips_a_cut_off_line_and_refuses_an_empty_folder(self):
+        with self.assertRaisesRegex(SystemExit, "no \\*.jsonl"):
+            PS.import_windows(self.fx.session(), self.results())
+        rows = self.answered_elsewhere()
+        folder = self.results(rows)
+        (folder / "a-first.jsonl").write_text('{"window_key": ["x"], "raw_reply": "y"}\n[1]\n'
+                                              + json.dumps({"window_key": rows[0]["window_key"], "raw_reply": {}}) + "\n"
+                                              + json.dumps({"window_key": rows[0]["window_key"], "prompt": "p"}) + "\n"
+                                              + '{"window_key": "ab')
+        res = PS.import_windows(self.fx.session(), folder)
+        self.assertEqual((res["unreadable-line"], res["not-a-reply"], res["ok"], res["windowsLeft"]), (4, 1, len(rows), 0))
+        self.assertNotIn("call-error", res)
+
+    def test_import_leaves_out_replies_to_text_that_changed(self):
+        rows = self.answered_elsewhere()
+        with sqlite3.connect(self.fx.stage2 / "ocr.sqlite") as conn:
+            conn.execute("UPDATE pages SET checker_text='changed' WHERE packed_sha256=?", (self.fx.sha["r1"],))
+        res = PS.import_windows(self.fx.session(), self.results(rows))
+        self.assertGreater(res["not-needed"], 0)
+        self.assertNotIn("run-1", self.splits())
+
     def test_metadata_build_takes_the_documents(self):
         PS.run(self.fx.session(), self.fx.scratch, call=self.model)
         PM.build_segments(self.fx.state / "phase2-manifest.json", self.fx.kit, self.fx.out)

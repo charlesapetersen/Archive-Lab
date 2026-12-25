@@ -872,6 +872,25 @@ def read_colab_replies(results: Path) -> dict[str, list[dict]]:
     return _parse_replies(blobs)
 
 
+def results_route(results: Path) -> str:
+    """Where the replies were made: Colab's built-in model unless the nearest `run.json` above them names another."""
+    if results.is_dir():
+        names = {p.relative_to(results): p for p in results.rglob("*") if p.is_file()}
+        texts = {n: p.read_text(encoding="utf-8") for n, p in names.items() if n.name == "run.json"}
+    else:
+        with zipfile.ZipFile(results) as archive:
+            names = {Path(n): n for n in archive.namelist()}
+            texts = {n: archive.read(raw).decode("utf-8") for n, raw in names.items() if n.name == "run.json"}
+    routes = set()
+    for name in names:
+        if name.name.startswith("replies-") and name.suffix == ".jsonl":
+            text = next((texts[d / "run.json"] for d in name.parents if d / "run.json" in texts), "{}")
+            routes.add(str(json.loads(text).get("route") or "google.colab.ai"))
+    if len(routes) > 1:
+        raise SystemExit(f"{results} mixes routes {sorted(routes)}; import each run on its own")
+    return routes.pop() if routes else "google.colab.ai"
+
+
 def _parse_replies(blobs: list[bytes]) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = defaultdict(list)
     for blob in blobs:
@@ -925,7 +944,7 @@ def _judge_replies(stage3: Path, stage2: Path, pack_dir: Path, replies: dict[str
 def import_colab_pack(stage3: Path, stage2: Path, pack_dir: Path, results: Path) -> dict:
     """Store the replies. A segment already answered keeps its answer, so importing twice changes nothing."""
     counts: Counter = Counter()
-    replies = read_colab_replies(results)
+    replies, route = read_colab_replies(results), results_route(results)
     with closing(sqlite3.connect(stage3 / "metadata.sqlite")) as conn:
         queued = {r[0] for r in conn.execute("SELECT segment_id FROM segments")}
         done = {r[0] for r in conn.execute("SELECT segment_id FROM results WHERE status IN ('ok', 'empty-text')")}
@@ -939,7 +958,7 @@ def import_colab_pack(stage3: Path, stage2: Path, pack_dir: Path, results: Path)
                 continue
             model = str(rec.get("model") or "unreported")
             rows.append(
-                (seg_id, rec["request_sha256"], f"google.colab.ai:{model}", model, status, rec.get("text"),
+                (seg_id, rec["request_sha256"], f"{route}:{model}", model, status, rec.get("text"),
                  None if norm is None else json.dumps(norm, sort_keys=True, ensure_ascii=False), error, time.time())
             )
         conn.executemany(SAVE_RESULT, rows)

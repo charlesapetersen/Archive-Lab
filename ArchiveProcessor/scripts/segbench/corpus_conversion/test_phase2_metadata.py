@@ -352,6 +352,26 @@ class ColabPackTest(unittest.TestCase):
         again = PM.import_colab_pack(self.stage3, self.stage2, self.pack, zipped)
         self.assertEqual((again["already-answered"], again.get("ok", 0)), (20, 0))
 
+    def test_import_names_the_route_the_run_reports(self):
+        self.export()
+        zipped = Path(self.notebook(FakeAI(reply_for), everything=True))
+        self.assertEqual(PM.results_route(zipped), "google.colab.ai")
+        folder = self.tmp / "elsewhere"
+        shutil.unpack_archive(zipped, folder, "zip")
+        for old in folder.rglob("run.json"):
+            old.unlink()
+        (folder / "run.json").write_text(json.dumps({"route": "sherlock-vllm"}))
+        PM.import_colab_pack(self.stage3, self.stage2, self.pack, folder)
+        with closing(sqlite3.connect(self.stage3 / "metadata.sqlite")) as conn:
+            routes = {r[0].partition(":")[0] for r in conn.execute("SELECT route FROM results")}
+        self.assertEqual(routes, {"sherlock-vllm"})
+        (folder / "run.json").rename(folder / "elsewhere.json")      # one run says its route, the one beside it does not
+        (folder / "more").mkdir()
+        (folder / "more" / "run.json").write_text(json.dumps({"route": "sherlock-vllm"}))
+        (folder / "more" / "replies-0.jsonl").write_text("")
+        with self.assertRaisesRegex(SystemExit, "mixes routes"):
+            PM.results_route(folder)
+
     def test_restart_after_a_disconnect_keeps_saved_answers(self):
         self.export()
 
