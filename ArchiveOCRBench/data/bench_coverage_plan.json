@@ -7844,6 +7844,11 @@
                 "date": "2026-12-24",
                 "reason": "Web search for 14th-16th c. Ge'ez page-level ground truth: Gunda Gunde images carry no transcriptions; DHQ 17.3 transcriptions are unreleased line data; no open facsimile edition of early charters or hagiography seen",
                 "reopen": "A public, human-made original-script transcription of 10+ pages of a non-scriptural 1350-1580 Ge'ez codex with page images"
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Checked BNFabb247.xml directly (<origDate notBefore=1800 notAfter=1888/>: 19c, 12 sides/22 <pb> per col, 10,877 Ethiopic chars, Gallica ark:/12148/btv1b100878765 — does not match 1350-1580 early hand); checked Hamburg FDR API (10039 concept record, files=0; 9784/1512/14070/17928/17933 files=0); Zenodo API (4893456 Golden Gospel of Ham metadata zip, biblical); GitHub bookbreakdown/geez-lab (AI-generated Opus/Sonnet readings, not human GT); HF Nexuss0781/Geez-OCR-Dataset (empty repo); IA advancedsearch (only printed catalogues, gospels, 18c-20c MSS, or Budge 1906 BM Or. 723 printed Ethiopic+English with machine OCR); Nakala API 503; GitHub search API 403 after 1st query; OpenAlex OA search (no 14c-16c facsimile+Ethiopic GT).",
+                "reopen": "A public, human-made original-script Ge'ez transcription of 10+ pages of a non-scriptural 1350-1580 codex paired with open page scans (e.g., an open-access diplomatic edition or Beta Masaheft TEI file with 1350-1580 origDate, >=10 <pb> sides, and non-403 IIIF scans)."
               }
             ],
             "handed_off": [
