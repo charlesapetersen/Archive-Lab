@@ -4200,6 +4200,11 @@
                 "date": "2026-12-24",
                 "reason": "Web (English, Tamil), GitHub, Hugging Face, Zenodo: no real Vatteluttu or Tamil-Grantha manuscript pages with original-script human text. ChargingTrex benchmark lists Vatteluttu as a gap and its manipravalam items are not real manuscripts; TST (BnF/Hamburg) transcribes paratexts only; copper-plate editions are inscriptions, not manuscripts.",
                 "reopen": "A page-aligned Tamil-script (with Grantha) edition of a non-scriptural Vatteluttu or manipravalam manuscript, e.g. Kerala State Archives churuna records published with leaf images."
+              },
+              {
+                "date": "2026-12-24",
+                "reason": "Checked new angles: source_harvest --gap (only Kaggle AncientScriptNet/Sanskrit-Tamil classification sets), Kerala State Archives Mathilakom Rekhakal/churuna (catalog refs only, no online leaf images+text), BL EAP1294 & EAP1056 (images+metadata only, no full-page GT), MIRA ERC project (CSMC Hamburg/EFEO, active, no open page-aligned corpus), Shreeshrii/kraken_grantha (verified synthetic Noto_Sans_Grantha via GitHub API), Mendeley cpr8r8m2v9.1 (character crops only), Tamil Digital Library & CICT (monographs/catalogs/OCR tool; no non-scriptural page-aligned human GT).",
+                "reopen": "Open page-aligned output from the MIRA ERC Manipravalam project (CSMC Hamburg/EFEO) or EAP1294/Mathilakom Rekhakal with leaf images and diplomatic Tamil/Grantha/Vatteluttu Unicode transcriptions."
               }
             ]
           },
