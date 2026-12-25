@@ -1532,7 +1532,12 @@
                 "reason": "Stanford SearchWorks holds Yokoyama Pis'ma russkikh krest'ian (11063691, 2014, 2 vols. facsimiles + diplomatic transcriptions); logged ru-yokoyama-peasant-letters-2014.",
                 "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
               }
-            ]
+            ],
+            "known_source": {
+              "date": "2026-12-25",
+              "url": "https://huggingface.co/datasets/Rahvusarhiiv/ru_handwriting_complete",
+              "evidence": "National Archives of Estonia (Rahvusarhiiv / ArchXAI) released Rahvusarhiiv/ru_handwriting_complete (created 2026-11-27, updated 2026-12-01, CC0-1.0, 1,834 full-page handwritten Russian archival images paired with full PAGE XML and ALTO XML, document_title, AIS_reference, page_number; Russian.parquet 3,108,497,396 bytes). Fetch job submitted to ~/Library/Caches/ArchiveSuiteRehearsal/ru-hw-rahvusarhiiv-complete/. Inspect orthography (README of companion ru_handwriting_recognition warns some transcripts follow modern orthography) and prefer 1820-1920 narrative/letter/diary pages with exact scan-to-text orthography match."
+            }
           },
           {
             "slot_id": "ru-type-modern-post1918",
