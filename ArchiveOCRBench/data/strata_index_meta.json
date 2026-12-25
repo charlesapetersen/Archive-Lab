@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 472,
-    "tier1_strata": 336,
-    "clusters_total": 1534,
-    "pages_total": 11705,
+    "strata_total": 473,
+    "tier1_strata": 337,
+    "clusters_total": 1537,
+    "pages_total": 11717,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -154,7 +154,7 @@
       "Yine|Latn"
     ],
     "by_category_clusters": {
-      "1_historical_print_complex_layout": 167,
+      "1_historical_print_complex_layout": 170,
       "2_degraded_microfilm": 14,
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 187,
@@ -164,15 +164,15 @@
       "unmapped_pending_audit": 212
     },
     "by_eligibility_clusters": {
-      "eligible": 904,
+      "eligible": 907,
       "excluded": 401,
       "pending": 229
     },
     "by_convention_flags_status": {
-      "pending_audit": 1534
+      "pending_audit": 1537
     },
     "by_difficulty_rating": {
-      "pending": 1534
+      "pending": 1537
     }
   },
   "strata": {
@@ -4604,6 +4604,17 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N310:ia-aleutianindianen00leec-pg10040"
+      ]
+    },
+    "N312": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 3,
+      "source_cluster_ids": [
+        "N312:gt-commentaries-ocr",
+        "N312:sophoclesplaysa05campgoog",
+        "N312:urn-nbn-de-bvb-12-bsb10234118-7"
       ]
     },
     "N32": {
@@ -42481,6 +42492,99 @@
       "unmapped_language_scripts": [
         "Central Alaskan Yup'ik|Latn"
       ]
+    },
+    "N312:gt-commentaries-ocr": {
+      "source_cluster_id": "N312:gt-commentaries-ocr",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (19c classical philology print (1894))."
+      },
+      "stratum": "N312",
+      "gt_tier": "Tier 1",
+      "page_count": 2,
+      "script_family": "Grek",
+      "lang_script_family": "ell_Grek",
+      "fineweb2_pairs": [
+        "ell_Grek"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N312:sophoclesplaysa05campgoog": {
+      "source_cluster_id": "N312:sophoclesplaysa05campgoog",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (19c classical philology print (1896))."
+      },
+      "stratum": "N312",
+      "gt_tier": "Tier 1",
+      "page_count": 4,
+      "script_family": "Grek",
+      "lang_script_family": "ell_Grek",
+      "fineweb2_pairs": [
+        "ell_Grek"
+      ],
+      "fineweb2_below_100m": false
+    },
+    "N312:urn-nbn-de-bvb-12-bsb10234118-7": {
+      "source_cluster_id": "N312:urn-nbn-de-bvb-12-bsb10234118-7",
+      "category": "1_historical_print_complex_layout",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "Historical print or complex layout (19c classical philology print (1835))."
+      },
+      "stratum": "N312",
+      "gt_tier": "Tier 1",
+      "page_count": 6,
+      "script_family": "Grek",
+      "lang_script_family": "ell_Grek",
+      "fineweb2_pairs": [
+        "ell_Grek"
+      ],
+      "fineweb2_below_100m": false
     },
     "N32:telugu-wikisource": {
       "source_cluster_id": "N32:telugu-wikisource",

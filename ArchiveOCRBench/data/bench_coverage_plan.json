@@ -1253,11 +1253,14 @@
             "format_note": "Dense multi-tier commentary, apparatus criticus, scholia, or Greek-Latin bilingual reference typography",
             "script": "Grek",
             "period": "1820-1925",
-            "strata": [],
+            "strata": [
+              "N312"
+            ],
             "lead": "Pogretra (Zenodo 4774200 / OGLP) / AjaxMultiCommentary GT-commentaries-OCR / Internet Archive",
             "notes": "Autonomous substitute for el-type-early-modern-venice (2026-12-25). Distinct from existing strata: Distinct from el-type-polytonic (E8, 1850-1930 single-column narrative polytonic book, G=0.9741 saturated) and el-type-modern-news (N214, 1920-1985 Modern Greek newspaper): dense multi-tier classical commentary, apparatus criticus, scholia, or mixed Greek-Latin lexicon layout.",
             "substituted_from": "el-type-early-modern-venice",
-            "distinct_from": "Distinct from el-type-polytonic (E8, 1850-1930 single-column narrative polytonic book, G=0.9741 saturated) and el-type-modern-news (N214, 1920-1985 Modern Greek newspaper): dense multi-tier classical commentary, apparatus criticus, scholia, or mixed Greek-Latin lexicon layout."
+            "distinct_from": "Distinct from el-type-polytonic (E8, 1850-1930 single-column narrative polytonic book, G=0.9741 saturated) and el-type-modern-news (N214, 1920-1985 Modern Greek newspaper): dense multi-tier classical commentary, apparatus criticus, scholia, or mixed Greek-Latin lexicon layout.",
+            "status_hint": "filled"
           },
           {
             "slot_id": "el-hw-byz-documentary-charters",
@@ -14463,6 +14466,17 @@
       "script": "Latn",
       "region": "North America",
       "country": "United States",
+      "modality": "type"
+    },
+    "N312": {
+      "tier": "1.a",
+      "subgroup": "1.a",
+      "language_id": "el",
+      "language_name": "Greek (Ancient / Byzantine / Modern)",
+      "slot_id": "el-type-19c-commentary-apparatus",
+      "script": "Grek",
+      "region": "Europe",
+      "country": "Germany",
       "modality": "type"
     }
   },
