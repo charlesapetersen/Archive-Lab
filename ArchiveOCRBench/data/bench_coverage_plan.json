@@ -3463,10 +3463,12 @@
             "format_note": "letters & notebooks",
             "script": "Latn",
             "period": "1915–1975",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L165"
+            ],
+            "status_hint": "covered",
             "lead": "BNDigital Brasil / Arquivo Nacional / Zenodo",
-            "notes": "Modern 20c Portuguese/Brazilian pen cursive.",
+            "notes": "Modern 20c Portuguese/Brazilian pen cursive. Covered by L165 (14p BNP/E3 1915-1935 Fernando Pessoa archival handwritten notebook & loose-leaf manuscripts, cceh/pessoa-corpus CC BY 4.0).",
             "tries": [
               {
                 "date": "2026-12-24",
@@ -10981,6 +10983,14 @@
       "language_id": "nl",
       "language_name": "Dutch",
       "slot_id": "nl-hw-20c-cursive"
+    },
+    "L165": {
+      "tier": "1.a",
+      "language_id": "pt",
+      "language_name": "Portuguese",
+      "slot_id": "pt-hw-20c-cursive",
+      "status": "covered",
+      "note": "14p BNP/E3 1915-1935 Fernando Pessoa archival handwritten notebook & loose-leaf manuscripts (cceh/pessoa-corpus, CC BY 4.0)."
     }
   },
   "updated_date": "2026-12-24",

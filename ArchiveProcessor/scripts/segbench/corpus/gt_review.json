@@ -112,6 +112,7 @@
     "l162_it_militia_thoscana_1597.py": "7f4d9c73845fe9901f5f89813e3a99b89718e5cd71dc771b32f2ea68834cefbf",
     "l163_es_valdes_1586.py": "72391b9d2224369818f5ae4724ee9109c89e7f3c0cfe44d820a324d8e94c6b1d",
     "l164_pikiram_uvea_jps.py": "269feb17551e1a7038cf28a7c540b8eb700a107e9aaf10c7e9029d3b796e557a",
+    "l165_pt_pessoa_20c.py": "7e3e489a1595a544212aef6a9177d58afd8d8c313c68d7c5d64589596d25e402",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
@@ -1244,6 +1245,15 @@
       "review_evidence": "The University of Auckland library documents manual transcription of original page images, TEI markup and institutional editing during assembly. Page-level second review is undocumented, so this is Tier 2. No reference text was authored or corrected for this draw; l164_pikiram_uvea_jps.py only joins table cells, drops footnote numbers and places keyed footnotes on their citing pages.",
       "sha256": "fa9c3f3632137dd26cec964483a3a4749636eaa13a1eaaaab207e4cb885215e7",
       "source_url": "https://www.auckland.ac.nz/assets/about-us/the-university/official-publications/uninews/2009/uoa_news_issue_20_2009.pdf#page=4",
+      "url_field": "reference_url"
+    },
+    "L165": {
+      "gt_origin": "external-human-verified",
+      "host": "github.com",
+      "publisher": "IELT NOVA Lisbon & Cologne Center for eHumanities (cceh/pessoa-corpus, Pedro Sepúlveda et al., Zenodo 10.5281/zenodo.10050917)",
+      "review_evidence": "Fourteen clean single-image handwritten early 20c Portuguese manuscript pages (1915-1935, 5,032 chars; BNP/E3 archival editorial lists, publication plans, and notebook drafts; all RGB JPEGs min side >= 962 px) from cceh/pessoa-corpus doc.zip (corpus C2.1.1, CC BY 4.0, DOI 10.5281/zenodo.10050917). Scholar-verified diplomatic TEI/XML with zero <gap>, zero <unclear>, zero <del>, zero <add>, zero <metamark function=ditto> (48C-22 omits 8 marginal checkmarks; 48I-9r has 3 empty <supplied/> tags). All 14 pages visually inspected on contact sheets (excluding typewritten 48-9r/170r and printed headers). Non-scriptural archival lists/notes. CHURRO-DS pinned audit in L165-churro-audit.json. Exclude any model trained on pessoadigital.pt / pessoa-corpus.",
+      "script_sha256": "7e3e489a1595a544212aef6a9177d58afd8d8c313c68d7c5d64589596d25e402",
+      "sha256": "52733509dfc27c86d27842b5a21af7be0ac4fb3fee8bb9f561640d887cae8347",
       "url_field": "reference_url"
     },
     "L17": {
