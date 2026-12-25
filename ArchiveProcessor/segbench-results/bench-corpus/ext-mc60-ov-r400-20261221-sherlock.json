@@ -70,28 +70,57 @@
       "reader": "OvisOCR3 (Sherlock L40S)",
       "setting": "Whole page, greedy (8,192 tok cap)",
       "pages": 40,
-      "with_text": 31,
-      "nes": 0.2411867241960489,
-      "word_f1": 0.1706222111118769,
-      "chars_read": 7820,
-      "truth_chars": 26269,
+      "with_text": 40,
+      "nes": 0.6112088938334146,
+      "word_f1": 0.38172844969621716,
+      "chars_read": 67578,
+      "truth_chars": 31832,
       "terms_found": 0,
       "terms": 0,
       "nes_ci95": [
-        0.1537237564931207,
-        0.3356190738802438
+        0.5407277034140342,
+        0.6744480252105334
       ],
       "word_f1_ci95": [
-        0.11131005117683797,
-        0.2358385076898967
+        0.32581371244976437,
+        0.4363652051794789
       ],
-      "median_nes": 0.10558252427184467,
-      "cap_pages": 19,
-      "error_pages": 9,
-      "non_cap_nes": 0.6371418579554732,
-      "non_cap_word_f1": 0.41828399183614406,
+      "median_nes": 0.6504093207324161,
+      "cap_pages": 3,
+      "error_pages": 0,
+      "non_cap_nes": 0.659463669588219,
+      "non_cap_word_f1": 0.4124769272504965,
       "wall_seconds": 61.68,
-      "report": "bench-corpus/ext-mc60-ov-r400-20261221-sherlock.md"
+      "report": "bench-corpus/ext-mc60-ov-r400-20261221-sherlock.md",
+      "uncapped_baseline": {
+        "with_text": 31,
+        "nes": 0.2411867241960489,
+        "word_f1": 0.1706222111118769,
+        "chars_read": 7820,
+        "truth_chars": 26269,
+        "nes_ci95": [
+          0.1537237564931207,
+          0.3356190738802438
+        ],
+        "word_f1_ci95": [
+          0.11131005117683797,
+          0.2358385076898967
+        ],
+        "median_nes": 0.10558252427184467,
+        "cap_pages": 19,
+        "error_pages": 9,
+        "non_cap_nes": 0.6371418579554732,
+        "non_cap_word_f1": 0.41828399183614406
+      },
+      "max_pixels_fallback": {
+        "applied": true,
+        "max_pixels": 8294400,
+        "retried_pages": 28,
+        "batch": "20261224-233558",
+        "job": "57014920",
+        "pack": "ovisocr3-max-pixels-retry-20261224",
+        "report": "bench-corpus/ovisocr3-max-pixels-retry-20261224.md"
+      }
     },
     {
       "stratum": "N91",

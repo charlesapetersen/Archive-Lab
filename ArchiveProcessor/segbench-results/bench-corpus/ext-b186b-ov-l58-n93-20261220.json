@@ -43,27 +43,56 @@
       "setting": "ovisocr3 vLLM T4-hm",
       "pages": 40,
       "with_text": 40,
-      "nes": 0.5405468286315426,
-      "word_f1": 0.258707039656664,
-      "chars_read": 44076,
-      "truth_chars": 21245,
+      "nes": 0.5693403630243188,
+      "word_f1": 0.2674162979585818,
+      "chars_read": 44648,
+      "truth_chars": 25461,
       "terms_found": 0,
       "terms": 0,
       "nes_ci95": [
-        0.47459663164839727,
-        0.5948207220894586
+        0.5168852750559734,
+        0.6111676339580969
       ],
       "word_f1_ci95": [
-        0.2225255793196803,
-        0.29411711031521737
+        0.23432558396175546,
+        0.29996047919935026
       ],
-      "median_nes": 0.6087533156498675,
-      "cap_pages": 4,
+      "median_nes": 0.6098159883688667,
+      "cap_pages": 2,
       "error_pages": 0,
-      "non_cap_nes": 0.5978365848457459,
-      "non_cap_word_f1": 0.2830871165441179,
+      "non_cap_nes": 0.5976851779009608,
+      "non_cap_word_f1": 0.2806955077622799,
       "wall_seconds": 574.83,
-      "report": "bench-corpus/ext-b186b-ov-l58-n93-20261220.md"
+      "report": "bench-corpus/ext-b186b-ov-l58-n93-20261220.md",
+      "uncapped_baseline": {
+        "with_text": 40,
+        "nes": 0.5405468286315426,
+        "word_f1": 0.258707039656664,
+        "chars_read": 44076,
+        "truth_chars": 21245,
+        "nes_ci95": [
+          0.47459663164839727,
+          0.5948207220894586
+        ],
+        "word_f1_ci95": [
+          0.2225255793196803,
+          0.29411711031521737
+        ],
+        "median_nes": 0.6087533156498675,
+        "cap_pages": 4,
+        "error_pages": 0,
+        "non_cap_nes": 0.5978365848457459,
+        "non_cap_word_f1": 0.2830871165441179
+      },
+      "max_pixels_fallback": {
+        "applied": true,
+        "max_pixels": 8294400,
+        "retried_pages": 4,
+        "batch": "20261224-233558",
+        "job": "57014920",
+        "pack": "ovisocr3-max-pixels-retry-20261224",
+        "report": "bench-corpus/ovisocr3-max-pixels-retry-20261224.md"
+      }
     },
     {
       "stratum": "N93",

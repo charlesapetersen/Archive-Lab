@@ -43,27 +43,56 @@
       "setting": "Whole page, greedy (8,192 tok cap)",
       "pages": 22,
       "with_text": 22,
-      "nes": 0.030962310417627217,
-      "word_f1": 0.004554195287885531,
-      "chars_read": 134874,
-      "truth_chars": 47458,
+      "nes": 0.02587791482629627,
+      "word_f1": 0.004529316432792671,
+      "chars_read": 205870,
+      "truth_chars": 59051,
       "terms_found": 0,
       "terms": 0,
       "nes_ci95": [
-        0.02128944268838345,
-        0.04088905565866791
+        0.015837918503251672,
+        0.03797316662192684
       ],
       "word_f1_ci95": [
-        0.0019067750540067547,
-        0.007594486700124487
+        0.0018842811216594722,
+        0.007574395169130777
       ],
-      "median_nes": 0.03544026306174641,
-      "cap_pages": 14,
+      "median_nes": 0.024773354720937613,
+      "cap_pages": 12,
       "error_pages": 0,
-      "non_cap_nes": 0.007183401396316388,
-      "non_cap_word_f1": 0.012052159384388516,
+      "non_cap_nes": 0.0060665931682326365,
+      "non_cap_word_f1": 0.009641727507510812,
       "wall_seconds": 123.03,
-      "report": "bench-corpus/ext-b51-ov-n55-n59-n65-20261219-sherlock.md"
+      "report": "bench-corpus/ext-b51-ov-n55-n59-n65-20261219-sherlock.md",
+      "uncapped_baseline": {
+        "with_text": 22,
+        "nes": 0.030962310417627217,
+        "word_f1": 0.004554195287885531,
+        "chars_read": 134874,
+        "truth_chars": 47458,
+        "nes_ci95": [
+          0.02128944268838345,
+          0.04088905565866791
+        ],
+        "word_f1_ci95": [
+          0.0019067750540067547,
+          0.007594486700124487
+        ],
+        "median_nes": 0.03544026306174641,
+        "cap_pages": 14,
+        "error_pages": 0,
+        "non_cap_nes": 0.007183401396316388,
+        "non_cap_word_f1": 0.012052159384388516
+      },
+      "max_pixels_fallback": {
+        "applied": true,
+        "max_pixels": 8294400,
+        "retried_pages": 14,
+        "batch": "20261224-233558",
+        "job": "57014920",
+        "pack": "ovisocr3-max-pixels-retry-20261224",
+        "report": "bench-corpus/ovisocr3-max-pixels-retry-20261224.md"
+      }
     },
     {
       "stratum": "N59",

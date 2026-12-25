@@ -43,27 +43,56 @@
       "setting": "vLLM greedy, 8192 tok, bfloat16",
       "pages": 40,
       "with_text": 40,
-      "nes": 0.319978055824856,
-      "word_f1": 0.4560535671366959,
-      "chars_read": 711613,
-      "truth_chars": 636417,
+      "nes": 0.31122990933850897,
+      "word_f1": 0.4512473351789158,
+      "chars_read": 832149,
+      "truth_chars": 737655,
       "terms_found": 0,
       "terms": 0,
       "nes_ci95": [
-        0.2931938235881421,
-        0.3461344764105963
+        0.28372800311484014,
+        0.33827429426902844
       ],
       "word_f1_ci95": [
-        0.3815637752292963,
-        0.5269348400371581
+        0.37190690687377603,
+        0.5283868235539311
       ],
-      "median_nes": 0.3170962694556535,
-      "cap_pages": 23,
+      "median_nes": 0.31134835790028664,
+      "cap_pages": 20,
       "error_pages": 0,
-      "non_cap_nes": 0.3501476055660918,
-      "non_cap_word_f1": 0.6005549447134289,
+      "non_cap_nes": 0.3415661221111582,
+      "non_cap_word_f1": 0.6026145600841696,
       "wall_seconds": 805.55,
-      "report": "bench-corpus/ext-b1a-ov-20261217.md"
+      "report": "bench-corpus/ext-b1a-ov-20261217.md",
+      "uncapped_baseline": {
+        "with_text": 40,
+        "nes": 0.319978055824856,
+        "word_f1": 0.4560535671366959,
+        "chars_read": 711613,
+        "truth_chars": 636417,
+        "nes_ci95": [
+          0.2931938235881421,
+          0.3461344764105963
+        ],
+        "word_f1_ci95": [
+          0.3815637752292963,
+          0.5269348400371581
+        ],
+        "median_nes": 0.3170962694556535,
+        "cap_pages": 23,
+        "error_pages": 0,
+        "non_cap_nes": 0.3501476055660918,
+        "non_cap_word_f1": 0.6005549447134289
+      },
+      "max_pixels_fallback": {
+        "applied": true,
+        "max_pixels": 8294400,
+        "retried_pages": 18,
+        "batch": "20261224-233558",
+        "job": "57014920",
+        "pack": "ovisocr3-max-pixels-retry-20261224",
+        "report": "bench-corpus/ovisocr3-max-pixels-retry-20261224.md"
+      }
     },
     {
       "stratum": "E17",
@@ -155,27 +184,56 @@
       "setting": "vLLM greedy, 8192 tok, bfloat16",
       "pages": 40,
       "with_text": 40,
-      "nes": 0.028194522521245064,
+      "nes": 0.030549471116907246,
       "word_f1": 0.0,
-      "chars_read": 242641,
-      "truth_chars": 25779,
+      "chars_read": 448943,
+      "truth_chars": 28826,
       "terms_found": 0,
       "terms": 0,
       "nes_ci95": [
-        0.019448092637426515,
-        0.040388784499215125
+        0.01850468527604541,
+        0.04524217876486102
       ],
       "word_f1_ci95": [
         0.0,
         0.0
       ],
-      "median_nes": 0.022600528324038693,
-      "cap_pages": 38,
+      "median_nes": 0.017180977004692843,
+      "cap_pages": 36,
       "error_pages": 0,
-      "non_cap_nes": 0.16943418951116695,
+      "non_cap_nes": 0.15411255511900032,
       "non_cap_word_f1": 0.0,
       "wall_seconds": 723.02,
-      "report": "bench-corpus/ext-b1a-ov-20261217.md"
+      "report": "bench-corpus/ext-b1a-ov-20261217.md",
+      "uncapped_baseline": {
+        "with_text": 40,
+        "nes": 0.028194522521245064,
+        "word_f1": 0.0,
+        "chars_read": 242641,
+        "truth_chars": 25779,
+        "nes_ci95": [
+          0.019448092637426515,
+          0.040388784499215125
+        ],
+        "word_f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "median_nes": 0.022600528324038693,
+        "cap_pages": 38,
+        "error_pages": 0,
+        "non_cap_nes": 0.16943418951116695,
+        "non_cap_word_f1": 0.0
+      },
+      "max_pixels_fallback": {
+        "applied": true,
+        "max_pixels": 8294400,
+        "retried_pages": 38,
+        "batch": "20261224-233558",
+        "job": "57014920",
+        "pack": "ovisocr3-max-pixels-retry-20261224",
+        "report": "bench-corpus/ovisocr3-max-pixels-retry-20261224.md"
+      }
     },
     {
       "stratum": "N25",

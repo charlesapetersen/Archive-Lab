@@ -43,27 +43,56 @@
       "setting": "vLLM greedy, 8192 tok, bfloat16",
       "pages": 40,
       "with_text": 40,
-      "nes": 0.8939611687137041,
-      "word_f1": 0.9228737999788921,
-      "chars_read": 48579,
-      "truth_chars": 46521,
+      "nes": 0.9064198711839403,
+      "word_f1": 0.9440169413323527,
+      "chars_read": 62670,
+      "truth_chars": 58609,
       "terms_found": 0,
       "terms": 0,
       "nes_ci95": [
-        0.8159785628028725,
-        0.9569702531797505
+        0.8363155528889654,
+        0.9605654344474844
       ],
       "word_f1_ci95": [
-        0.8539938969768095,
-        0.9711924310754613
+        0.893339423549022,
+        0.9732667146735796
       ],
-      "median_nes": 0.9814207650273225,
-      "cap_pages": 2,
+      "median_nes": 0.9802086322219459,
+      "cap_pages": 1,
       "error_pages": 0,
-      "non_cap_nes": 0.9366375286786983,
-      "non_cap_word_f1": 0.9676319261918155,
+      "non_cap_nes": 0.92854893220001,
+      "non_cap_word_f1": 0.9670746659909872,
       "wall_seconds": 163.6,
-      "report": "bench-corpus/ext-b3-ovlo-20261217.md"
+      "report": "bench-corpus/ext-b3-ovlo-20261217.md",
+      "uncapped_baseline": {
+        "with_text": 40,
+        "nes": 0.8939611687137041,
+        "word_f1": 0.9228737999788921,
+        "chars_read": 48579,
+        "truth_chars": 46521,
+        "nes_ci95": [
+          0.8159785628028725,
+          0.9569702531797505
+        ],
+        "word_f1_ci95": [
+          0.8539938969768095,
+          0.9711924310754613
+        ],
+        "median_nes": 0.9814207650273225,
+        "cap_pages": 2,
+        "error_pages": 0,
+        "non_cap_nes": 0.9366375286786983,
+        "non_cap_word_f1": 0.9676319261918155
+      },
+      "max_pixels_fallback": {
+        "applied": true,
+        "max_pixels": 8294400,
+        "retried_pages": 2,
+        "batch": "20261224-233558",
+        "job": "57014920",
+        "pack": "ovisocr3-max-pixels-retry-20261224",
+        "report": "bench-corpus/ovisocr3-max-pixels-retry-20261224.md"
+      }
     },
     {
       "stratum": "E4",

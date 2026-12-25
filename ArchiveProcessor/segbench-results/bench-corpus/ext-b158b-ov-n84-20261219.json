@@ -42,28 +42,57 @@
       "reader": "OvisOCR3 (Colab T4)",
       "setting": "ovisocr3 vLLM T4-hm",
       "pages": 32,
-      "with_text": 23,
-      "nes": 0.017576318539946113,
-      "word_f1": 0.0009225466342254664,
-      "chars_read": 1899,
-      "truth_chars": 24616,
+      "with_text": 32,
+      "nes": 0.02295801857076585,
+      "word_f1": 8.64533571941518e-05,
+      "chars_read": 194304,
+      "truth_chars": 29373,
       "terms_found": 0,
       "terms": 0,
       "nes_ci95": [
-        0.009089550830100847,
-        0.027739027651127898
+        0.0145233104508629,
+        0.032464139579460816
       ],
       "word_f1_ci95": [
         0.0,
-        0.002539537712895377
+        0.00023237388850818943
       ],
-      "median_nes": 0.0066006600660065695,
-      "cap_pages": 17,
-      "error_pages": 9,
-      "non_cap_nes": 0.022273790699251023,
+      "median_nes": 0.011804766498184072,
+      "cap_pages": 16,
+      "error_pages": 0,
+      "non_cap_nes": 0.02305895170230607,
       "non_cap_word_f1": 0.0,
       "wall_seconds": 672.12,
-      "report": "bench-corpus/ext-b158b-ov-n84-20261219.md"
+      "report": "bench-corpus/ext-b158b-ov-n84-20261219.md",
+      "uncapped_baseline": {
+        "with_text": 23,
+        "nes": 0.017576318539946113,
+        "word_f1": 0.0009225466342254664,
+        "chars_read": 1899,
+        "truth_chars": 24616,
+        "nes_ci95": [
+          0.009089550830100847,
+          0.027739027651127898
+        ],
+        "word_f1_ci95": [
+          0.0,
+          0.002539537712895377
+        ],
+        "median_nes": 0.0066006600660065695,
+        "cap_pages": 17,
+        "error_pages": 9,
+        "non_cap_nes": 0.022273790699251023,
+        "non_cap_word_f1": 0.0
+      },
+      "max_pixels_fallback": {
+        "applied": true,
+        "max_pixels": 8294400,
+        "retried_pages": 26,
+        "batch": "20261224-233558",
+        "job": "57014920",
+        "pack": "ovisocr3-max-pixels-retry-20261224",
+        "report": "bench-corpus/ovisocr3-max-pixels-retry-20261224.md"
+      }
     }
   ]
 }

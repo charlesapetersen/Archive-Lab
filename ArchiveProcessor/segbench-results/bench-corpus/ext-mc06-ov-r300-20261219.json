@@ -98,56 +98,114 @@
       "reader": "OvisOCR3 (Colab T4)",
       "setting": "ovisocr3 vLLM T4-hm",
       "pages": 39,
-      "with_text": 36,
-      "nes": 0.8139672181917863,
-      "word_f1": 0.8044632474038426,
-      "chars_read": 85197,
-      "truth_chars": 114639,
+      "with_text": 39,
+      "nes": 0.9470279387950519,
+      "word_f1": 0.9297766953499501,
+      "chars_read": 143012,
+      "truth_chars": 138114,
       "terms_found": 0,
       "terms": 0,
       "nes_ci95": [
-        0.7037323472158463,
-        0.9088277855321215
+        0.9118141950063144,
+        0.9721376293929952
       ],
       "word_f1_ci95": [
-        0.7009763912185004,
-        0.8925834374884772
+        0.9127297755740624,
+        0.9460834602169089
       ],
-      "median_nes": 0.9634369287020109,
-      "cap_pages": 3,
-      "error_pages": 3,
-      "non_cap_nes": 0.9436808497984285,
-      "non_cap_word_f1": 0.9259931440081468,
+      "median_nes": 0.969790593889461,
+      "cap_pages": 1,
+      "error_pages": 0,
+      "non_cap_nes": 0.9485164286596358,
+      "non_cap_word_f1": 0.9301200607710998,
       "wall_seconds": 646.03,
-      "report": "bench-corpus/ext-mc06-ov-r300-20261219.md"
+      "report": "bench-corpus/ext-mc06-ov-r300-20261219.md",
+      "uncapped_baseline": {
+        "with_text": 36,
+        "nes": 0.8139672181917863,
+        "word_f1": 0.8044632474038426,
+        "chars_read": 85197,
+        "truth_chars": 114639,
+        "nes_ci95": [
+          0.7037323472158463,
+          0.9088277855321215
+        ],
+        "word_f1_ci95": [
+          0.7009763912185004,
+          0.8925834374884772
+        ],
+        "median_nes": 0.9634369287020109,
+        "cap_pages": 3,
+        "error_pages": 3,
+        "non_cap_nes": 0.9436808497984285,
+        "non_cap_word_f1": 0.9259931440081468
+      },
+      "max_pixels_fallback": {
+        "applied": true,
+        "max_pixels": 8294400,
+        "retried_pages": 6,
+        "batch": "20261224-233558",
+        "job": "57014920",
+        "pack": "ovisocr3-max-pixels-retry-20261224",
+        "report": "bench-corpus/ovisocr3-max-pixels-retry-20261224.md"
+      }
     },
     {
       "stratum": "E21",
       "reader": "OvisOCR3 (Colab T4)",
       "setting": "ovisocr3 vLLM T4-hm",
       "pages": 30,
-      "with_text": 25,
-      "nes": 0.6528110508250243,
-      "word_f1": 0.38731914488902563,
-      "chars_read": 14646,
-      "truth_chars": 21525,
+      "with_text": 30,
+      "nes": 0.7451750185366938,
+      "word_f1": 0.41459852679199877,
+      "chars_read": 36091,
+      "truth_chars": 26180,
       "terms_found": 0,
       "terms": 0,
       "nes_ci95": [
-        0.5407360047858472,
-        0.7511355731129299
+        0.6853688663504219,
+        0.7852462450275988
       ],
       "word_f1_ci95": [
-        0.314160464386367,
-        0.45353536213727985
+        0.36070479046090914,
+        0.46526725562082
       ],
-      "median_nes": 0.7906976744186046,
-      "cap_pages": 0,
-      "error_pages": 5,
-      "non_cap_nes": 0.7833732609900292,
-      "non_cap_word_f1": 0.46478297386683076,
+      "median_nes": 0.7902329299351216,
+      "cap_pages": 1,
+      "error_pages": 0,
+      "non_cap_nes": 0.769405232909493,
+      "non_cap_word_f1": 0.4285738844458194,
       "wall_seconds": 389.25,
-      "report": "bench-corpus/ext-mc06-ov-r300-20261219.md"
+      "report": "bench-corpus/ext-mc06-ov-r300-20261219.md",
+      "uncapped_baseline": {
+        "with_text": 25,
+        "nes": 0.6528110508250243,
+        "word_f1": 0.38731914488902563,
+        "chars_read": 14646,
+        "truth_chars": 21525,
+        "nes_ci95": [
+          0.5407360047858472,
+          0.7511355731129299
+        ],
+        "word_f1_ci95": [
+          0.314160464386367,
+          0.45353536213727985
+        ],
+        "median_nes": 0.7906976744186046,
+        "cap_pages": 0,
+        "error_pages": 5,
+        "non_cap_nes": 0.7833732609900292,
+        "non_cap_word_f1": 0.46478297386683076
+      },
+      "max_pixels_fallback": {
+        "applied": true,
+        "max_pixels": 8294400,
+        "retried_pages": 5,
+        "batch": "20261224-233558",
+        "job": "57014920",
+        "pack": "ovisocr3-max-pixels-retry-20261224",
+        "report": "bench-corpus/ovisocr3-max-pixels-retry-20261224.md"
+      }
     },
     {
       "stratum": "E27",

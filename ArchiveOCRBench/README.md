@@ -393,6 +393,10 @@ Part 1 shows the [full OvisOCR3 comparison](../ArchiveProcessor/segbench-results
 on 96 owner photographs and 895 public pages, with cached local baselines and the matched newspaper crop
 comparison. The [18-photo pilot](../ArchiveProcessor/segbench-results/bench-corpus/ovisocr3-owner-photo-pilot.md)
 remains available under the full comparison.
+For extension strata, OvisOCR3 runs uncapped by default and retries only errored/capped above-limit pages
+(`>8,294,400 px`, `2880x2880`) once with flat `mm_processor_kwargs.max_pixels=8294400` (Option C, 2026-12-24);
+original uncapped figures remain under `uncapped_baseline` in each updated report JSON
+([paired retry report](../ArchiveProcessor/segbench-results/bench-corpus/ovisocr3-max-pixels-retry-20261224.md)).
 Part 7 shows the [local newspaper crop pilot](../ArchiveProcessor/segbench-results/bench-corpus/paddleocr-newspaper-crop-pilot.md)
 on the one public scan that capped in both whole-page Inkling runs.
 

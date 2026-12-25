@@ -99,55 +99,113 @@
       "setting": "Whole page, greedy (8,192 tok cap)",
       "pages": 40,
       "with_text": 40,
-      "nes": 0.10334605129682042,
-      "word_f1": 0.02646603222569806,
-      "chars_read": 4591,
-      "truth_chars": 30743,
+      "nes": 0.5093520750054796,
+      "word_f1": 0.10772722463009485,
+      "chars_read": 55103,
+      "truth_chars": 37539,
       "terms_found": 0,
       "terms": 0,
       "nes_ci95": [
-        0.09644372044027873,
-        0.11007982334330273
+        0.45759173756605553,
+        0.5576180619192045
       ],
       "word_f1_ci95": [
-        0.01919023250446405,
-        0.034289707267891135
+        0.08420819947623955,
+        0.13214087764098525
       ],
-      "median_nes": 0.1045454545454545,
-      "cap_pages": 40,
+      "median_nes": 0.5168724379338308,
+      "cap_pages": 2,
       "error_pages": 0,
-      "non_cap_nes": 0.0,
-      "non_cap_word_f1": 0.0,
+      "non_cap_nes": 0.5347021660937327,
+      "non_cap_word_f1": 0.11319068020918137,
       "wall_seconds": 75.64,
-      "report": "bench-corpus/ext-mc15-ov-r400-20261219-sherlock.md"
+      "report": "bench-corpus/ext-mc15-ov-r400-20261219-sherlock.md",
+      "uncapped_baseline": {
+        "with_text": 40,
+        "nes": 0.10334605129682042,
+        "word_f1": 0.02646603222569806,
+        "chars_read": 4591,
+        "truth_chars": 30743,
+        "nes_ci95": [
+          0.09644372044027873,
+          0.11007982334330273
+        ],
+        "word_f1_ci95": [
+          0.01919023250446405,
+          0.034289707267891135
+        ],
+        "median_nes": 0.1045454545454545,
+        "cap_pages": 40,
+        "error_pages": 0,
+        "non_cap_nes": 0.0,
+        "non_cap_word_f1": 0.0
+      },
+      "max_pixels_fallback": {
+        "applied": true,
+        "max_pixels": 8294400,
+        "retried_pages": 40,
+        "batch": "20261224-233558",
+        "job": "57014920",
+        "pack": "ovisocr3-max-pixels-retry-20261224",
+        "report": "bench-corpus/ovisocr3-max-pixels-retry-20261224.md"
+      }
     },
     {
       "stratum": "N78",
       "reader": "OvisOCR3 (Sherlock L40S)",
       "setting": "Whole page, greedy (8,192 tok cap)",
       "pages": 40,
-      "with_text": 32,
-      "nes": 0.03746225898146387,
-      "word_f1": 0.005319776710886218,
-      "chars_read": 2673,
-      "truth_chars": 59216,
+      "with_text": 40,
+      "nes": 0.5117290543486457,
+      "word_f1": 0.05093776978239524,
+      "chars_read": 101040,
+      "truth_chars": 70510,
       "terms_found": 0,
       "terms": 0,
       "nes_ci95": [
-        0.02799398868359949,
-        0.04738886769800216
+        0.4525186682822655,
+        0.563005198568769
       ],
       "word_f1_ci95": [
-        0.002580956664813579,
-        0.008675579385730237
+        0.04112041474390565,
+        0.060774691505071386
       ],
-      "median_nes": 0.03721374045801529,
-      "cap_pages": 32,
-      "error_pages": 8,
-      "non_cap_nes": 0.0,
-      "non_cap_word_f1": 0.0,
+      "median_nes": 0.577286381076388,
+      "cap_pages": 5,
+      "error_pages": 0,
+      "non_cap_nes": 0.5778696840906141,
+      "non_cap_word_f1": 0.057622803071758176,
       "wall_seconds": 67.03,
-      "report": "bench-corpus/ext-mc15-ov-r400-20261219-sherlock.md"
+      "report": "bench-corpus/ext-mc15-ov-r400-20261219-sherlock.md",
+      "uncapped_baseline": {
+        "with_text": 32,
+        "nes": 0.03746225898146387,
+        "word_f1": 0.005319776710886218,
+        "chars_read": 2673,
+        "truth_chars": 59216,
+        "nes_ci95": [
+          0.02799398868359949,
+          0.04738886769800216
+        ],
+        "word_f1_ci95": [
+          0.002580956664813579,
+          0.008675579385730237
+        ],
+        "median_nes": 0.03721374045801529,
+        "cap_pages": 32,
+        "error_pages": 8,
+        "non_cap_nes": 0.0,
+        "non_cap_word_f1": 0.0
+      },
+      "max_pixels_fallback": {
+        "applied": true,
+        "max_pixels": 8294400,
+        "retried_pages": 40,
+        "batch": "20261224-233558",
+        "job": "57014920",
+        "pack": "ovisocr3-max-pixels-retry-20261224",
+        "report": "bench-corpus/ovisocr3-max-pixels-retry-20261224.md"
+      }
     }
   ]
 }

@@ -42,28 +42,57 @@
       "reader": "OvisOCR3 (Colab T4)",
       "setting": "ovisocr3 vLLM T4-hm",
       "pages": 34,
-      "with_text": 31,
-      "nes": 0.0999036831407481,
-      "word_f1": 1.4294903866771496e-05,
-      "chars_read": 38074,
-      "truth_chars": 8501,
+      "with_text": 34,
+      "nes": 0.11149285700911372,
+      "word_f1": 4.262311451534588e-05,
+      "chars_read": 73742,
+      "truth_chars": 10341,
       "terms_found": 0,
       "terms": 0,
       "nes_ci95": [
-        0.07069115226183371,
-        0.12883844838655123
+        0.08359407348051001,
+        0.139608427471394
       ],
       "word_f1_ci95": [
         0.0,
-        4.288471160031449e-05
+        0.00011357443967926615
       ],
-      "median_nes": 0.10563380281690138,
+      "median_nes": 0.11452762923351156,
       "cap_pages": 9,
-      "error_pages": 3,
-      "non_cap_nes": 0.14806270838979574,
+      "error_pages": 0,
+      "non_cap_nes": 0.1496533592937469,
       "non_cap_word_f1": 0.0,
       "wall_seconds": 1052.06,
-      "report": "bench-corpus/ext-b176b-ov-n90-20261220.md"
+      "report": "bench-corpus/ext-b176b-ov-n90-20261220.md",
+      "uncapped_baseline": {
+        "with_text": 31,
+        "nes": 0.0999036831407481,
+        "word_f1": 1.4294903866771496e-05,
+        "chars_read": 38074,
+        "truth_chars": 8501,
+        "nes_ci95": [
+          0.07069115226183371,
+          0.12883844838655123
+        ],
+        "word_f1_ci95": [
+          0.0,
+          4.288471160031449e-05
+        ],
+        "median_nes": 0.10563380281690138,
+        "cap_pages": 9,
+        "error_pages": 3,
+        "non_cap_nes": 0.14806270838979574,
+        "non_cap_word_f1": 0.0
+      },
+      "max_pixels_fallback": {
+        "applied": true,
+        "max_pixels": 8294400,
+        "retried_pages": 8,
+        "batch": "20261224-233558",
+        "job": "57014920",
+        "pack": "ovisocr3-max-pixels-retry-20261224",
+        "report": "bench-corpus/ovisocr3-max-pixels-retry-20261224.md"
+      }
     }
   ]
 }
