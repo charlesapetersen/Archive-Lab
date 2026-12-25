@@ -2108,62 +2108,17 @@
             "notes": "Arabic documents from the Ottoman-era Cairo Genizah. Individual court records, official letters and merchants’ correspondence form a separate draw from bound provincial court registers."
           },
           {
-            "slot_id": "ar-hw-ottoman-chancery-sijill",
-            "title": "17c–19c Ottoman-era Arab provincial court/chancery Dīwānī & Ruqʿa (sijillāt)",
+            "slot_id": "ar-hw-20c-personal-letters-notebooks",
+            "title": "20c Arabic personal letters, diaries & administrative notebooks",
             "modality": "handwriting",
-            "format_note": "court register & deed",
+            "format_note": "personal letter, diary & notebook",
             "script": "Arab",
-            "period": "1650–1915",
+            "period": "1900–1975",
             "strata": [],
-            "status_hint": "covered",
-            "lead": "Ottoman Arab sijill editions / HMML / British Library EAP",
-            "notes": "Sharia court registers (sijillāt), waqf deeds, and provincial petitions distinct from modern Levantine N1.",
-            "tries": [
-              {
-                "date": "2026-12-24",
-                "reason": "2026-12-24: searched Zenodo/HF/HTR-United HTR sets, facsimile editions of Ottoman Arabic court documents (English and Arabic queries); MAKHZAN Ottoman pages are Turkish literary/research manuscripts, ISAM register editions give Latin transliteration, no Arabic facsimile+text pairing confirmed",
-                "reopen": "An Arabic court-record or chancery edition with at least 10 facsimile pages beside Arabic-script text (check Khalidi Library and Hebron/Tripoli sharia court hujaj publications in hand), or a released HTR ground truth of 17th-19th century Arabic sijill hands"
-              },
-              {
-                "date": "2026-12-24",
-                "reason": "W52.bench-expand-acquire-4 2026-12-24: known source archive.org/details/wathayiq-uthmania fails Check 5: an image-only scan of a printed book, so its Appendix 1 transcriptions exist as text only through OCR. English and Arabic web searches found catalogues and studies, no confirmed facsimile+digital Arabic text pairing; archive.org/details/2019_20200317 (Hebron court documents, 2019) not opened, its page does not say it has facsimiles.",
-                "reopen": "A born-digital or hand-keyed Arabic transcription of at least 10 facsimile court-record pages (e.g. a born-digital PDF of the Milad study, or confirmation that the Hebron compilation pairs originals with typed text), or released HTR ground truth"
-              }
-            ],
-            "live_tries": [
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks",
-                  "De Gruyter Brill (Stanford EZproxy)"
-                ],
-                "outcome": "none_found",
-                "reason": "SearchWorks returned Ottoman Kazan/Darıca Turkish archival facsimile editions (6719391, 12435249); Brill proxy returned Pre-Modern Arabic Documents (10.1515/9783112248140, online — inspect in Live Try 2 for Ottoman-era Arab sijillat!).",
-                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
-              },
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks (Online-only)",
-                  "Project MUSE (Stanford EZproxy)"
-                ],
-                "outcome": "none_found",
-                "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
-                "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
-              },
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks (specialist/native-script)",
-                  "Cambridge Core (Stanford EZproxy)",
-                  "PARADISEC"
-                ],
-                "outcome": "lead_logged",
-                "lead_id": "ar-jerusalem-sijill-2014",
-                "reason": "Found targeted Stanford / Cambridge Core edition on Live Try 3; logged ar-jerusalem-sijill-2014 in W52.bench-expand-clickthroughs/.",
-                "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
-              }
-            ]
+            "lead": "QDL correspondence / Khazaaen / Zenodo / Internet Archive / HF Arabic HTR sets",
+            "notes": "Autonomous substitute for ar-hw-ottoman-chancery-sijill (2026-12-25). Distinct from existing strata: N1 (19c-20c Levantine everyday cursive Muharaf), N252 (1800 Gotha merchant correspondence), N195 (Ottoman Egypt Genizah documentary)",
+            "substituted_from": "ar-hw-ottoman-chancery-sijill",
+            "distinct_from": "N1 (19c-20c Levantine everyday cursive Muharaf), N252 (1800 Gotha merchant correspondence), N195 (Ottoman Egypt Genizah documentary)"
           },
           {
             "slot_id": "ar-type-maghreb-letterpress-19c",
@@ -15427,6 +15382,100 @@
       },
       "lead": "RSL/NLR digital Old Believer collections / Wikimedia Commons / Internet Archive Pomorian poluustav manuscripts with scholarly editions",
       "format_note": "Handwritten Old Believer semi-uncial (poluustav) polemical/historical/miscellany folios (non-scriptural); excludes musical kryuki-only leaves"
+    },
+    {
+      "id": "ar-hw-ottoman-chancery-sijill",
+      "language_id": "ar",
+      "title": "17c–19c Ottoman-era Arab provincial court/chancery Dīwānī & Ruqʿa (sijillāt)",
+      "modality": "handwriting",
+      "script": "Arab",
+      "period": "1650–1915",
+      "date": "2026-12-25",
+      "reason": "Exhausted 3/3 standard tries and 3/3 live-session tries on ar-hw-ottoman-chancery-sijill (N235 was previously withdrawn for agent-typed GT from an image-only scan; Zenodo 19824934 has 4 images across 488 pp.; Zenodo 17517181 has 20 born-digital Jerusalem hujaj editions with 0 facsimile images; IA items are untranscribed or OCR'd scans). Substituting 1-for-1 with a distinct non-saturated Arabic handwriting slot (no handwriting->type downgrade).",
+      "reopen": "Open release of born-digital/PAGE-XML Arabic transcriptions paired with >=10 scanned Ottoman-era Arab provincial court/sijill pages (e.g. if ar-jerusalem-sijill-2014 or Brill F-eaef95f8 yields matched plates+digital Arabic text, or an HTR ground-truth dataset is published).",
+      "tries": [
+        {
+          "date": "2026-12-24",
+          "reason": "2026-12-24: searched Zenodo/HF/HTR-United HTR sets, facsimile editions of Ottoman Arabic court documents (English and Arabic queries); MAKHZAN Ottoman pages are Turkish literary/research manuscripts, ISAM register editions give Latin transliteration, no Arabic facsimile+text pairing confirmed",
+          "reopen": "An Arabic court-record or chancery edition with at least 10 facsimile pages beside Arabic-script text (check Khalidi Library and Hebron/Tripoli sharia court hujaj publications in hand), or a released HTR ground truth of 17th-19th century Arabic sijill hands"
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "W52.bench-expand-acquire-4 2026-12-24: known source archive.org/details/wathayiq-uthmania fails Check 5: an image-only scan of a printed book, so its Appendix 1 transcriptions exist as text only through OCR. English and Arabic web searches found catalogues and studies, no confirmed facsimile+digital Arabic text pairing; archive.org/details/2019_20200317 (Hebron court documents, 2019) not opened, its page does not say it has facsimiles.",
+          "reopen": "A born-digital or hand-keyed Arabic transcription of at least 10 facsimile court-record pages (e.g. a born-digital PDF of the Milad study, or confirmation that the Hebron compilation pairs originals with typed text), or released HTR ground truth"
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "W52.bench-expand-acquire-5 2026-12-25: try 3/3 across Zenodo API (6 queries), HF Datasets API (7 queries), OpenAlex API (2 queries), GitHub API (3 queries), IA API (3 EN/AR queries), and 3 web searches (EN/AR + ASCTS/QDL/BL EAP). Zenodo 19824934 (Wagner 2021, CC-BY 4.0) has only imageCount=4 across 488 pp. Zenodo 17517181 (Capomaccio 2025, CC-BY 4.0) has born-digital Arabic editions of 20 Jerusalem sharia court hujaj but 0 facsimile images in PDF (2 logos only). IA 1_20251201_20251201_1130 (Nazareth register 1) is an untranscribed scan; IA 16601750 (Tripoli study) and kaoikaprophe_20180113_2201 (Osmanli Belgelerinde Cezayir) are OCR'd scans, not born-digital paired plates. Note: N235 (wathayiq-uthmania) was previously withdrawn (4ea882684) for agent-typed GT.",
+          "reopen": "Open release of born-digital/PAGE-XML Arabic transcriptions paired with >=10 scanned Ottoman-era Arab provincial court/sijill pages (e.g. if ar-jerusalem-sijill-2014 or Brill F-eaef95f8 yields matched plates+digital Arabic text, or an HTR ground-truth dataset is published)."
+        }
+      ],
+      "replaced_by": "ar-hw-20c-personal-letters-notebooks",
+      "previous_slot": {
+        "slot_id": "ar-hw-ottoman-chancery-sijill",
+        "title": "17c–19c Ottoman-era Arab provincial court/chancery Dīwānī & Ruqʿa (sijillāt)",
+        "modality": "handwriting",
+        "format_note": "court register & deed",
+        "script": "Arab",
+        "period": "1650–1915",
+        "strata": [],
+        "status_hint": "covered",
+        "lead": "Ottoman Arab sijill editions / HMML / British Library EAP",
+        "notes": "Sharia court registers (sijillāt), waqf deeds, and provincial petitions distinct from modern Levantine N1.",
+        "tries": [
+          {
+            "date": "2026-12-24",
+            "reason": "2026-12-24: searched Zenodo/HF/HTR-United HTR sets, facsimile editions of Ottoman Arabic court documents (English and Arabic queries); MAKHZAN Ottoman pages are Turkish literary/research manuscripts, ISAM register editions give Latin transliteration, no Arabic facsimile+text pairing confirmed",
+            "reopen": "An Arabic court-record or chancery edition with at least 10 facsimile pages beside Arabic-script text (check Khalidi Library and Hebron/Tripoli sharia court hujaj publications in hand), or a released HTR ground truth of 17th-19th century Arabic sijill hands"
+          },
+          {
+            "date": "2026-12-24",
+            "reason": "W52.bench-expand-acquire-4 2026-12-24: known source archive.org/details/wathayiq-uthmania fails Check 5: an image-only scan of a printed book, so its Appendix 1 transcriptions exist as text only through OCR. English and Arabic web searches found catalogues and studies, no confirmed facsimile+digital Arabic text pairing; archive.org/details/2019_20200317 (Hebron court documents, 2019) not opened, its page does not say it has facsimiles.",
+            "reopen": "A born-digital or hand-keyed Arabic transcription of at least 10 facsimile court-record pages (e.g. a born-digital PDF of the Milad study, or confirmation that the Hebron compilation pairs originals with typed text), or released HTR ground truth"
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "W52.bench-expand-acquire-5 2026-12-25: try 3/3 across Zenodo API (6 queries), HF Datasets API (7 queries), OpenAlex API (2 queries), GitHub API (3 queries), IA API (3 EN/AR queries), and 3 web searches (EN/AR + ASCTS/QDL/BL EAP). Zenodo 19824934 (Wagner 2021, CC-BY 4.0) has only imageCount=4 across 488 pp. Zenodo 17517181 (Capomaccio 2025, CC-BY 4.0) has born-digital Arabic editions of 20 Jerusalem sharia court hujaj but 0 facsimile images in PDF (2 logos only). IA 1_20251201_20251201_1130 (Nazareth register 1) is an untranscribed scan; IA 16601750 (Tripoli study) and kaoikaprophe_20180113_2201 (Osmanli Belgelerinde Cezayir) are OCR'd scans, not born-digital paired plates. Note: N235 (wathayiq-uthmania) was previously withdrawn (4ea882684) for agent-typed GT.",
+            "reopen": "Open release of born-digital/PAGE-XML Arabic transcriptions paired with >=10 scanned Ottoman-era Arab provincial court/sijill pages (e.g. if ar-jerusalem-sijill-2014 or Brill F-eaef95f8 yields matched plates+digital Arabic text, or an HTR ground-truth dataset is published)."
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "SearchWorks returned Ottoman Kazan/Darıca Turkish archival facsimile editions (6719391, 12435249); Brill proxy returned Pre-Modern Arabic Documents (10.1515/9783112248140, online — inspect in Live Try 2 for Ottoman-era Arab sijillat!).",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          },
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks (Online-only)",
+              "Project MUSE (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
+            "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+          },
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks (specialist/native-script)",
+              "Cambridge Core (Stanford EZproxy)",
+              "PARADISEC"
+            ],
+            "outcome": "lead_logged",
+            "lead_id": "ar-jerusalem-sijill-2014",
+            "reason": "Found targeted Stanford / Cambridge Core edition on Live Try 3; logged ar-jerusalem-sijill-2014 in W52.bench-expand-clickthroughs/.",
+            "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
+          }
+        ]
+      },
+      "lead": "Ottoman Arab sijill editions / HMML / British Library EAP",
+      "format_note": "court register & deed"
     }
   ],
   "tier4": {
