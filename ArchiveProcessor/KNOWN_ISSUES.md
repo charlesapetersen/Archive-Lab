@@ -2,6 +2,12 @@
 
 Tracked bugs we've chosen to come back to later. Each entry has enough context to resume cold.
 
+## FIXED (2026-12-25) — Scanned PDFs labelled printed pages as handwritten
+
+- When a reading cannot be matched to a printed scan, its companion text pages and the completion
+  summary refer to the source page by number. Handwritten readings keep their handwritten headers.
+  (accepted: S-444, fixed by W50.beta4-h-fix-s444-unaligned-printed-label)
+
 ## FIXED (2026-12-25) — Local model reads and progress during installation
 
 - Managed reads wait while their Python environment installs packages. A ready environment has completed

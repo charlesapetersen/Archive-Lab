@@ -18,14 +18,16 @@ public enum CompressedDocument {
         case succeeded, failed, cancelled
     }
 
-    /// One handwritten page's reading, published on a page of its own after that page (hw-qwen).
+    /// A reading published on its own page after the source page.
     public struct TextPage: Sendable, Equatable {
         /// 1-based page of the source the reading belongs to.
         public let page: Int
         public let text: String
-        public init(page: Int, text: String) {
+        public let handwritten: Bool
+        public init(page: Int, text: String, handwritten: Bool = true) {
             self.page = page
             self.text = text
+            self.handwritten = handwritten
         }
     }
 
@@ -207,7 +209,9 @@ public enum CompressedDocument {
             if let twice = zip(kept, kept.dropFirst()).first(where: { $0.page == $1.page }) {
                 throw Failure.textPagesInvalid("page \(twice.0.page) has two readings")
             }
-            hostTextPages = kept.map { SearchableWriter.TextPage(page: $0.page, text: $0.text) }
+            hostTextPages = kept.map {
+                SearchableWriter.TextPage(page: $0.page, text: $0.text, handwritten: $0.handwritten)
+            }
         }
         SearchablePDF.makeSearchablePDF(
             file: file, output: output, rebuild: rebuild, rebuildMode: rebuildMode, password: password,

@@ -35,7 +35,7 @@ extension ScannedPDFProcessor {
         self.init(
             resolveRoute: { tag in
 #if DEBUG
-                if let route = ProcessorUITestConfiguration.scannedPDFSlowReaderRoute { return route }
+                if let route = ProcessorUITestConfiguration.scannedPDFTestReaderRoute { return route }
 #endif
                 return try ScannedPDFReaderRoute.resolve(tag, defaults: defaults,
                                                          apiKeyLookup: apiKeyLookup).asRunRoute()

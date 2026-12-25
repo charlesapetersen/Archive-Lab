@@ -247,6 +247,8 @@ final class ScannedPDFEngineTests: XCTestCase {
         let handDoc = try XCTUnwrap(PDFDocument(url: try XCTUnwrap(handOutcome.output)))
         XCTAssertEqual(handDoc.pageCount, 3, "scan, its text page, the born-digital page")
         XCTAssertTrue((handDoc.page(at: 1)?.string ?? "").contains("treasurer"))
+        XCTAssertTrue((handDoc.page(at: 1)?.string ?? "").contains("Text of the handwritten page"))
+        XCTAssertTrue(handOutcome.message.contains("handwritten page 1 is followed"), handOutcome.message)
 
         let other = try document("other.pdf")
         let words = "Zebras quietly juggle seven xylophones beneath violet umbrellas tonight"
@@ -256,6 +258,9 @@ final class ScannedPDFEngineTests: XCTestCase {
         let otherDoc = try XCTUnwrap(PDFDocument(url: try XCTUnwrap(otherOutcome.output)))
         XCTAssertEqual(otherDoc.pageCount, 3)
         XCTAssertTrue((otherDoc.page(at: 1)?.string ?? "").contains("xylophones"))
+        XCTAssertTrue((otherDoc.page(at: 1)?.string ?? "").contains("Text of page 1 of the original"))
+        XCTAssertFalse(otherOutcome.message.contains("handwritten"), otherOutcome.message)
+        XCTAssertTrue(otherOutcome.message.contains("page 1 is followed by a page of its text"), otherOutcome.message)
         XCTAssertNotNil(otherOutcome.notes.first { $0.hasPrefix("Page 1 could not be matched") }, "\(otherOutcome.notes)")
     }
 

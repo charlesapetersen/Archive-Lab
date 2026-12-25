@@ -429,8 +429,14 @@ enum ProcessorUITestConfiguration {
     /// W49.proc-s368-verify: `-APUITestScannedPDFSlowReader` reads every Scanned PDFs page with a stand-in reader, not
     /// a real one: page 1 at once, page 2 after 15 seconds and any later page after 300 (cancellable), so a UI test can
     /// act while the two-page sample reads and stop the six-page one with page 1 journalled. No model, key or network.
-    static var scannedPDFSlowReaderRoute: ScannedPDFRunRoute? {
-        guard isActive, arguments.contains("-APUITestScannedPDFSlowReader") else { return nil }
+    static var scannedPDFTestReaderRoute: ScannedPDFRunRoute? {
+        guard isActive else { return nil }
+        if arguments.contains("-APUITestScannedPDFUnplacedReader") {
+            return ScannedPDFRunRoute(name: "UI test reader", builtIn: false, pageReader: { _, _ in
+                ScannedPDFPageReading(text: "Zebras quietly juggle seven xylophones beneath violet umbrellas tonight")
+            })
+        }
+        guard arguments.contains("-APUITestScannedPDFSlowReader") else { return nil }
         return ScannedPDFRunRoute(name: "UI test reader", builtIn: false, pageReader: { _, page in
             if page > 1 { try await Task.sleep(for: .seconds(page == 2 ? 15 : 300)) }
             return ScannedPDFPageReading(text: "Scratch page \(page)")

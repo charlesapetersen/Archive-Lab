@@ -13974,7 +13974,7 @@ do {
     // Longer than the tallest page PDF allows.
     let long = (1...4000).map { "word\($0) of a long letter," }.joined(separator: " ")
     let pages = [SearchableWriter.TextPage(page: 2, text: "Dear Fred: I am glad to hear the article is to be reprinted."),
-                 SearchableWriter.TextPage(page: 4, text: long)]
+                 SearchableWriter.TextPage(page: 4, text: long, handwritten: false)]
     let text = dir.appendingPathComponent("t.pdf"), out = dir.appendingPathComponent("out.pdf")
     check("the qpdf call keeps the file whole and puts each text page after its own page",
           SearchableWriter.textPageArguments(pages, counts: [1, 2], file: source, pageCount: 4, text: text, to: out)
@@ -13990,7 +13990,7 @@ do {
                                                        scratch: dir, to: out, using: qpdf)) ?? -1
     let doc = PDFDocument(url: out)
     let boxes = (0..<(doc?.pageCount ?? 0)).compactMap { doc?.page(at: $0)?.bounds(for: .mediaBox).size }
-    check("two handwritten pages gain three text pages, the long reading running on to a second",
+    check("two source pages gain three text pages, the long reading running on to a second",
           added == 3 && doc?.pageCount == 7, "added \(added), pages \(doc?.pageCount ?? -1)")
     check("…each page in its place and its size, the turned page still turned",
           boxes.count == 7 && boxes[0] == sizes[0] && boxes[1] == sizes[1] && boxes[3] == sizes[2]
@@ -14002,7 +14002,8 @@ do {
     check("…the reading is found where its text page is, its header naming the page and the reader",
           found == [2] && lastWord == [6] && doc?.page(at: 2)?.string?.contains("handwritten page before this one, page 2 of the original") == true
               && doc?.page(at: 2)?.string?.contains("LightOnOCR-3") == true
-              && doc?.page(at: 6)?.string?.hasPrefix("Text of the handwritten page 4 of the original, continued:") == true,
+              && doc?.page(at: 5)?.string?.hasPrefix("Text of page 4 of the original, as LightOnOCR-3 read it.") == true
+              && doc?.page(at: 6)?.string?.hasPrefix("Text of page 4 of the original, continued:") == true,
           "\(found ?? []) \(lastWord ?? [])")
     let entry = doc?.outlineRoot?.child(at: 0)
     check("…and the outline still names the turned page, now the fourth",
@@ -14026,9 +14027,9 @@ do {
               == "Dear Fred\nI am glad & well \n| a |\nSo long",
           Recogniser.modelText("# Dear Fred\n**I am** glad &amp; well<|end_of_query|>\n| a |\n|---|---|\nSo long")
               .debugDescription)
-    check("the success line says which handwritten pages have one",
-          SearchablePDF.textPageSummary([3]) == "handwritten page 3 is followed by a page of its text"
-              && SearchablePDF.textPageSummary([2, 5]).hasPrefix("2 handwritten pages (2, 5)"))
+    check("the success line names handwriting only when every listed page is handwritten",
+          SearchablePDF.textPageSummary([pages[0]]) == "handwritten page 2 is followed by a page of its text"
+              && SearchablePDF.textPageSummary(pages) == "2 pages (2, 4) are each followed by a page of their text")
 }
 }  // end of section
 

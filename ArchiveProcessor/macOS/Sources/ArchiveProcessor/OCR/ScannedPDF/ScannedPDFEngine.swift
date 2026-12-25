@@ -594,7 +594,8 @@ enum ScannedPDFEngine {
                     if !page.reading.handwritten { unplaced.append(page.number) }
                 }
                 if page.reading.handwritten || page.aligned == nil {
-                    textPages.append(CompressedDocument.TextPage(page: page.number, text: text))
+                    textPages.append(CompressedDocument.TextPage(page: page.number, text: text,
+                                                                 handwritten: page.reading.handwritten))
                     let name = page.reading.readerName ?? request.readerName
                     if !name.isEmpty, !textPageReaders.contains(name) { textPageReaders.append(name) }
                 }

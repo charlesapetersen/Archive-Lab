@@ -2085,10 +2085,17 @@ public enum SearchableWriter {
 // MARK: - Text pages (hw-qwen)
 
 extension SearchableWriter {
-    /// One handwritten page's text page: the page it follows, counted from 1, and the reading.
+    /// A companion reading and the 1-based source page it follows.
     struct TextPage: Equatable {
         let page: Int
         let text: String
+        let handwritten: Bool
+
+        init(page: Int, text: String, handwritten: Bool = true) {
+            self.page = page
+            self.text = text
+            self.handwritten = handwritten
+        }
     }
 
     /// The text page's layout, borrowed from Archive Suite's (`PDFGenerator.makeTextPage`): a
@@ -2101,14 +2108,19 @@ extension SearchableWriter {
     static let textPageMargin: CGFloat = 54
 
     /// The words on a text page above the reading.
-    static func textPageHeader(page: Int, reader: String) -> String {
-        "Text of the handwritten page before this one, page \(page) of the original, as \(reader) read it. "
+    static func textPageHeader(_ page: TextPage, reader: String) -> String {
+        guard page.handwritten else {
+            return "Text of page \(page.page) of the original, as \(reader) read it. "
+                + "The reading could not be matched to the words on the scan.\n\n"
+        }
+        return "Text of the handwritten page before this one, page \(page.page) of the original, as \(reader) read it. "
             + "Its words are not placed on that page's image, which keeps Vision's own text.\n\n"
     }
 
     /// The words above a reading that runs on to another text page.
-    static func textPageContinued(page: Int) -> String {
-        "Text of the handwritten page \(page) of the original, continued:\n\n"
+    static func textPageContinued(_ page: TextPage) -> String {
+        let description = page.handwritten ? "the handwritten page" : "page"
+        return "Text of \(description) \(page.page) of the original, continued:\n\n"
     }
 
     /// Writes `pages`' text pages, in order, to one PDF at `url`, and returns the text drawn on
@@ -2153,8 +2165,7 @@ extension SearchableWriter {
             var rest = page.text.trimmingCharacters(in: .whitespacesAndNewlines) as NSString
             var these: [String] = []
             while rest.length > 0 {
-                let header = these.isEmpty ? textPageHeader(page: page.page, reader: reader)
-                    : textPageContinued(page: page.page)
+                let header = these.isEmpty ? textPageHeader(page, reader: reader) : textPageContinued(page)
                 let text = NSMutableAttributedString(string: header, attributes: headerAttributes)
                 text.append(NSAttributedString(string: rest as String, attributes: bodyAttributes))
                 let setter = CTFramesetterCreateWithAttributedString(text as CFAttributedString)
@@ -2246,8 +2257,7 @@ extension SearchableWriter {
             at = page.page + before
             let read = (at..<(at + these.count)).compactMap { out.page(at: $0)?.string }.joined()
             // What was drawn reads back, and what was drawn, its headers aside, is the whole reading.
-            let headers = these.indices.map { $0 == 0 ? textPageHeader(page: page.page, reader: reader)
-                                                      : textPageContinued(page: page.page) }
+            let headers = these.indices.map { $0 == 0 ? textPageHeader(page, reader: reader) : textPageContinued(page) }
             guard searchableLetters(read) == searchableLetters(these.joined()),
                   zip(these, headers).allSatisfy({ $0.hasPrefix($1) }),
                   searchableLetters(zip(these, headers).map { String($0.dropFirst($1.count)) }.joined())

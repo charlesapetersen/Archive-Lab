@@ -5277,9 +5277,11 @@ only once a failing test or a scripted run on scratch data reproduces it (phase 
 - **Where:** `ArchiveProcessor/macOS/Sources/ArchiveProcessor/OCR/ScannedPDF/ScannedPDFEngine.swift:594-606` (`writeSearchable`), `packages/VisionOCRKit/Sources/VisionOCRKit/SearchableWriter.swift:2104-2112` (`textPageHeader`, `textPageContinued`), `packages/VisionOCRKit/Sources/VisionOCRKit/SearchablePDF.swift:1580-1585` (`textPageSummary`).
 - **Would confirm it:** a failing-first unit test in `ScannedPDFEngineTests` / `VisionOCRKit` where a non-handwritten (`handwritten == false`) page has `aligned == nil`, asserting neither the written PDF's companion text-page header nor the completion summary calls the page `"handwritten"`.
 - **Would clear it:** distinguish handwritten vs unaligned-printed companion text pages in `CompressedDocument.TextPage` / `SearchableWriter.textPageHeader` and `SearchablePDF.textPageSummary` (e.g., `"Text of page \(page) of the original, as \(reader) read it"` / `"N pages (...) are each followed by a page of their text"` when not handwritten).
-- **Status:** Queued as `W50.beta4-h-fix-s444-unaligned-printed-label` `(agent: !gemini)` (failing-test-first fix).
+- **Status:** Fixed by `W50.beta4-h-fix-s444-unaligned-printed-label`. Companion headers preserve the source
+  page's classification. The completion summary uses neutral wording for printed or mixed sets.
 - **History:**
   - 2026-12-25 W50.beta4-h-proc-vm-and-sanitizers — raised and reproduced in Tart VM (`beta4-h-proc-3`, `040.png`, S2).
+  - 2026-12-25 Codex gpt-6.2-sol reproduced both labels in a failing scratch PDF test against `4547e9a51`.
 
 
 ### S-445 · `ReOCRPreservationCheck` rejects `.real` ↔ `.integer` PDF numeric equivalence after `qpdf --update-from-json`, causing `PDFNoteLinkWriter` to drop all printed note links on `ScannedPDFEngine` PDFs with whole-number `MediaBox`

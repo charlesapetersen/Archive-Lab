@@ -737,7 +737,7 @@ enum SearchablePDF {
         var outlineNote: String?
         // C48. Set when the page labels and title could not be written.
         var infoNote: String?
-        // hw-qwen. Which handwritten pages were given a text page.
+        // Which source pages were given a companion text page.
         var textPageNote: String?
 
         // Read the expected page count now, while everything still exists. The
@@ -1504,7 +1504,7 @@ enum SearchablePDF {
                     }
                     finished = withText
                     published = expected + added
-                    textPageNote = Self.textPageSummary(textPages.map(\.page))
+                    textPageNote = Self.textPageSummary(textPages)
                 }
                 // C47. Last, so no later rewrite unpacks it again.
                 control.adopting { register in
@@ -1513,7 +1513,7 @@ enum SearchablePDF {
             }
             // A text page needs qpdf to put it in its place; without it the reading would be lost.
             if !textPages.isEmpty && JBIG2.merger == nil {
-                report(.failed, "The handwritten pages' text pages need qpdf, which this copy of the app "
+                report(.failed, "Companion text pages need qpdf, which this copy of the app "
                     + "cannot find; nothing was written.")
                 return
             }
@@ -1577,11 +1577,12 @@ enum SearchablePDF {
 
     /// hw-qwen. The success line's word on the text pages, so a reader of the file knows why
     /// it has more pages than the original.
-    static func textPageSummary(_ pages: [Int]) -> String {
-        let list = pages.prefix(10).map(String.init).joined(separator: ", ") + (pages.count > 10 ? ", …" : "")
+    static func textPageSummary(_ pages: [SearchableWriter.TextPage]) -> String {
+        let list = pages.prefix(10).map { String($0.page) }.joined(separator: ", ") + (pages.count > 10 ? ", …" : "")
+        let description = pages.allSatisfy(\.handwritten) ? "handwritten page" : "page"
         return pages.count == 1
-            ? "handwritten page \(list) is followed by a page of its text"
-            : "\(pages.count) handwritten pages (\(list)) are each followed by a page of their text"
+            ? "\(description) \(list) is followed by a page of its text"
+            : "\(pages.count) \(description)s (\(list)) are each followed by a page of their text"
     }
 
     /// A note when the searchable copy came out **larger** than the original.

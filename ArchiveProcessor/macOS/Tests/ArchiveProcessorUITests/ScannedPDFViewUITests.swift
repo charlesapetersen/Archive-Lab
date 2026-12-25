@@ -434,6 +434,30 @@ final class ScannedPDFViewUITests: XCTestCase {
         XCTAssertTrue(cancel.waitForNonExistence(timeout: 30), app.debugDescription)
     }
 
+    func testUnplacedPrintedReadingUsesNeutralCompletionLabel() {
+        let app = launch(reset: true, extra: ["-APUITestScannedPDFUnplacedReader"])
+        defer { app.terminate() }
+
+        let workspacePicker = element(app, "ap.workspace.picker")
+        XCTAssertTrue(workspacePicker.waitForExistence(timeout: 30), app.debugDescription)
+        workspacePicker.radioButtons["Scanned PDFs"].firstMatch.click()
+        let wizard = element(app, "ap.scannedPDF.wizard")
+        XCTAssertTrue(wizard.waitForExistence(timeout: 15), app.debugDescription)
+        element(app, "ap.scannedPDF.wizard.cancel").click()
+        XCTAssertTrue(wizard.waitForNonExistence(timeout: 10))
+
+        element(app, "ap.scannedPDF.chooseFiles").click()
+        let start = element(app, "ap.scannedPDF.start")
+        XCTAssertTrue(start.isEnabled, app.debugDescription)
+        start.click()
+
+        let summary = app.staticTexts.containing(NSPredicate(
+            format: "value CONTAINS %@", "2 pages (1, 2) are each followed by a page of their text")).firstMatch
+        XCTAssertTrue(summary.waitForExistence(timeout: 60), app.debugDescription)
+        XCTAssertFalse(label(summary).contains("handwritten"), label(summary))
+        takeShot(app, name: "s444-unplaced-printed-summary")
+    }
+
     func testCancellingResumeAtSpendingPromptKeepsResumeAvailable() {
         let app = launch(reset: true, extra: ["-APUITestScannedPDFReaderFixture", "spending",
                                               "-APUITestStandInKey", "Gemini", "-APUITestScannedPDFSlowReader"],
