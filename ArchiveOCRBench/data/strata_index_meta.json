@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 523,
+    "strata_total": 524,
     "tier1_strata": 348,
-    "clusters_total": 1641,
-    "pages_total": 12341,
+    "clusters_total": 1653,
+    "pages_total": 12353,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -174,7 +174,8 @@
       "Yao|Latn",
       "Yasawa (Western Fijian) / Bau Fijian / English|Latn",
       "Yiddish|Hebr",
-      "Yine|Latn"
+      "Yine|Latn",
+      "he|Hebr"
     ],
     "by_category_clusters": {
       "1_historical_print_complex_layout": 165,
@@ -184,19 +185,19 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 7,
-      "excluded_atlas_only": 443,
+      "excluded_atlas_only": 455,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 949,
-      "excluded": 443,
+      "excluded": 455,
       "pending": 249
     },
     "by_convention_flags_status": {
-      "pending_audit": 1641
+      "pending_audit": 1653
     },
     "by_difficulty_rating": {
-      "pending": 1641
+      "pending": 1653
     }
   },
   "strata": {
@@ -5170,6 +5171,26 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N345:uk-transport-1932"
+      ]
+    },
+    "N346": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 12,
+      "source_cluster_ids": [
+        "N346:princeton-geniza-project-bl-nli-b-0e0242",
+        "N346:princeton-geniza-project-cul-cul-258e4b",
+        "N346:princeton-geniza-project-cul-cul-3072f4",
+        "N346:princeton-geniza-project-cul-t-s-13j4-23",
+        "N346:princeton-geniza-project-cul-t-s-6j2-34",
+        "N346:princeton-geniza-project-jts-ena-4045-16",
+        "N346:princeton-geniza-project-jts-ena-66053d",
+        "N346:princeton-geniza-project-jts-ena-8e455f",
+        "N346:princeton-geniza-project-jts-ena-ns-31-7",
+        "N346:princeton-geniza-project-jts-ena-ns-56-6",
+        "N346:princeton-geniza-project-jts-jts-f230f2",
+        "N346:princeton-geniza-project-nlr-aiu-61b49b"
       ]
     },
     "N35": {
@@ -49040,6 +49061,414 @@
         "ukr_Cyrl"
       ],
       "fineweb2_below_100m": false
+    },
+    "N346:princeton-geniza-project-bl-nli-b-0e0242": {
+      "source_cluster_id": "N346:princeton-geniza-project-bl-nli-b-0e0242",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N346",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "he_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "he|Hebr"
+      ]
+    },
+    "N346:princeton-geniza-project-cul-cul-258e4b": {
+      "source_cluster_id": "N346:princeton-geniza-project-cul-cul-258e4b",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N346",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "he_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "he|Hebr"
+      ]
+    },
+    "N346:princeton-geniza-project-cul-cul-3072f4": {
+      "source_cluster_id": "N346:princeton-geniza-project-cul-cul-3072f4",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N346",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "he_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "he|Hebr"
+      ]
+    },
+    "N346:princeton-geniza-project-cul-t-s-13j4-23": {
+      "source_cluster_id": "N346:princeton-geniza-project-cul-t-s-13j4-23",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N346",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "he_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "he|Hebr"
+      ]
+    },
+    "N346:princeton-geniza-project-cul-t-s-6j2-34": {
+      "source_cluster_id": "N346:princeton-geniza-project-cul-t-s-6j2-34",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N346",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "he_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "he|Hebr"
+      ]
+    },
+    "N346:princeton-geniza-project-jts-ena-4045-16": {
+      "source_cluster_id": "N346:princeton-geniza-project-jts-ena-4045-16",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N346",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "he_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "he|Hebr"
+      ]
+    },
+    "N346:princeton-geniza-project-jts-ena-66053d": {
+      "source_cluster_id": "N346:princeton-geniza-project-jts-ena-66053d",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N346",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "he_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "he|Hebr"
+      ]
+    },
+    "N346:princeton-geniza-project-jts-ena-8e455f": {
+      "source_cluster_id": "N346:princeton-geniza-project-jts-ena-8e455f",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N346",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "he_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "he|Hebr"
+      ]
+    },
+    "N346:princeton-geniza-project-jts-ena-ns-31-7": {
+      "source_cluster_id": "N346:princeton-geniza-project-jts-ena-ns-31-7",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N346",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "he_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "he|Hebr"
+      ]
+    },
+    "N346:princeton-geniza-project-jts-ena-ns-56-6": {
+      "source_cluster_id": "N346:princeton-geniza-project-jts-ena-ns-56-6",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N346",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "he_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "he|Hebr"
+      ]
+    },
+    "N346:princeton-geniza-project-jts-jts-f230f2": {
+      "source_cluster_id": "N346:princeton-geniza-project-jts-jts-f230f2",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N346",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "he_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "he|Hebr"
+      ]
+    },
+    "N346:princeton-geniza-project-nlr-aiu-61b49b": {
+      "source_cluster_id": "N346:princeton-geniza-project-nlr-aiu-61b49b",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N346",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "he_Hebr",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "he|Hebr"
+      ]
     },
     "N35:codex-suprasliensis": {
       "source_cluster_id": "N35:codex-suprasliensis",
