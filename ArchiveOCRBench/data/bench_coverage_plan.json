@@ -1284,6 +1284,11 @@
                 "date": "2026-12-25",
                 "reason": "Try 1/3 (2026-12-25, search_web): no open-licensed >=10p 10c-15c Byzantine/South Italian Greek documentary charter dataset with paired images + full diplomatic transcriptions found across Zenodo (literary/homiletic codices only), GitHub/HTR-United/HF, Pandektis/SearchCulture, ByzAD, Monasterium, Nakala, ÖAW Patriarchal Register, Athos Digital Heritage, IA/MDZ (Trinchera/Cusa/Spata/Miklosich/Dölger), Commons, or el.wikisource.",
                 "reopen": "Direct check of pandektis.ekt.gr/monasterium.net APIs for downloadable full Greek transcriptions paired with charter images; public release of ByzAD/ÖAW Patriarchal Register/Archives de l'Athos XML; or a digitized Dölger (1931/1948) plate+transcription portfolio."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Try 2/3 (2026-12-25, search_web + Pandektis OAI-PMH probe): Dölger 1948 text PDF is ABBYY OCR only (per acquire-3); live Pandektis OAI-PMH endpoint (pandektis.ekt.gr/pandektis-oai/request, set hdl_10442_9046, 5,009 records) exposes summaries + incipits in pandektis:dc, and sample Patmos Autokratorika.pdf (10442/124854, 10442/125116) downloaded via /pandektis/bitstream/ are bitmap-only Acrobat PDFWriter 4.05 files (no text layer/fonts, 1-bit stencil images) paired with 350x265px Photoshop web-thumbnail JPEGs (PAT_A_59_1.jpg). typika.fr (ByzAD) returned HTTP 500; SearchCulture aggregator URL returned 404. No open-licensed >=10p 10c-15c Byzantine/South Italian Greek charter corpus with human-encoded Unicode text + legible images found across Zenodo, GitHub, Nakala, HAL, ÖAW, or Italian regional archives (Cusa/Spata/Trinchera/Pergamene di Puglia).",
+                "reopen": "Browser download of Helios 1980 Patmos vols A/B (el-patmos-byzantine-charters clickthrough) or vol C (2016) if text layer is human-encoded Unicode; human-encoded Greek diplomatic edition aligned to Dölger 1948 plate PDF; or public TEI/PAGE-XML release from ÖAW Patriarchal Register, Archives de l'Athos, or South Italian Greek charter projects."
               }
             ]
           },
