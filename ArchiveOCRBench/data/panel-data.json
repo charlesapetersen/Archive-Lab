@@ -48035,6 +48035,14 @@
     "pages": 40
    },
    {
+    "stratum": "N300",
+    "language": "Yiddish",
+    "script": "Hebr",
+    "era": "1914-1935",
+    "kind": "20th-century interwar Eastern Yiddish handwritten correspondence & memoirs",
+    "pages": 15
+   },
+   {
     "stratum": "N31",
     "language": "Kannada",
     "script": "Knda",
@@ -116394,7 +116402,7 @@
     "Coptic Calamari (CopticScriptorium)": "Model terms not found",
     "ZihCiLin Chinese TrOCR": "Weight licence unstated",
     "Hausa Ajami v12": "Weight licence unconfirmed; writes Latin-script Hausa",
-    "Vilne Yiddish Hand 1": "Terms not checked",
+    "Vilne Yiddish Hand 1": "CC-BY-NC-SA-4.0 (vilne_yiddish_8a.mlmodel, doi:10.5281/zenodo.18368111); EXPOSED/EXCLUDED on N300 \u2014 trained on the Vilne Yiddish Handwritten Dataset (doi:10.5281/zenodo.17602362), the source dataset of N300.",
     "TRIDIS": "Trained on L7's source, and below CHURRO-3B there",
     "dh-unibe qwen3.5-4b-german-xix-v2": "Possible training overlap; below the Mannheim model on the same pages",
     "Qari-OCR 4B": "8.6% on N1",
@@ -228961,14 +228969,68 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N300",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "central_eastern_europe",
+     "region_label": "Central & Eastern Europe",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1914-1935",
+     "script": "Hebrew (Eastern Yiddish cursive)",
+     "languages": "Yiddish",
+     "kind": "20th-century interwar Eastern Yiddish handwritten correspondence & memoirs",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 15,
+     "countries": [
+      "LT",
+      "PL",
+      "UA"
+     ],
+     "place": "Vilnius / Eastern Poland / Lviv",
+     "place_precision": "regional_anchor",
+     "place_basis": "Interwar Eastern Yiddish youth autobiographies, WWI memoirs, and Zionist correspondence from Vilnius (NLL, YIVO Vilna archive), Lviv (CDIAK Fond 342), and Eastern Poland (Targowiska, Tartak\u00f3w, \u015awi\u0119ciany, W\u0142oc\u0142awek). Pin anchors Vilnius (GeoNames 593116).",
+     "lon": 25.2798,
+     "lat": 54.68916,
+     "x": 536.23,
+     "y": 83.53,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (external-human-unreviewed; Zenodo 10.5281/zenodo.17602362, Sergii Gurbych / Vilnius University, CC-BY-4.0). 15 multi-writer interwar Eastern Yiddish cursive handwritten pages (360 lines, 22,681 chars) across YIVO RG 4, NLL Vilnius, and CDIAK Lviv Fond 342. Closes Tier 1.b slot yi-hw-19c-20c-cursive. Companion Kraken model vilne_yiddish_8a.mlmodel (doi:10.5281/zenodo.18368111) is exposed/excluded.",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://doi.org/10.5281/zenodo.17602362"
+      }
+     ],
+     "licences": [
+      "CC-BY-4.0 (Zenodo metadata & README; HTML description footer notes CC-BY-NC-SA 4.0)"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 475,
-    "captured_pages": 12420,
+    "captured_strata": 476,
+    "captured_pages": 12435,
     "frozen_pages": 895,
-    "extension_pages": 11530,
-    "total_pages": 12425,
+    "extension_pages": 11545,
+    "total_pages": 12440,
     "local_ready": 153,
     "open_ready": 24,
     "cloud_leads": 68,
@@ -229044,9 +229106,9 @@
     }
    },
    "totals": {
-    "live_strata": 472,
+    "live_strata": 473,
     "base_strata": 15,
-    "ext_strata": 457,
+    "ext_strata": 458,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
@@ -239837,6 +239899,11 @@
           "date": "2026-12-24",
           "reason": "Searched Georgian Wikisource archival transcriptions (no scans), Wikimedia Commons charter images (too small, no shelfmarks), eScriptorium Zenodo article, National Archives and Georgian-Persian document pages",
           "reopen": "A source with legible scans of at least ten Mkhedruli sides and independent human text for the same documents: check the 2019/2021 Kartli-Kakheti documentary volumes and the Georgian Historical Documents Corpus for facsimiles"
+         },
+         {
+          "date": "2026-12-25",
+          "reason": "Try 2/3 empty pass: searched HTR/OCR repos (Zenodo, Hugging Face, GitHub/HTR-United \u2014 only Grundik/abkhaz-mkhedruli-dataset-paddle 1938-1954 Abkhaz print and irskhirtladze/georgian-synthetic-ocr, no medieval/early modern Mkhedruli manuscript GT), dspace.nplg.gov.ge Iverieli (Kartuli Istoriuli Sabutebi Vol I 1984 1234/324943, Vol II 2013 1234/1674319, Vol IV 2016 1234/552687, Kakabadze 1913 1234/524040 & 1234/524174, electronic album 1234/8834 without paired diplomatic text, Danelia & Sarjveladze 1997 paleography 1234/431862), BnF Gallica (Geor. 10 btv1b10099889x Vepkhistqaosani, Geor. 13 btv1b10093321w Omaniani 1782, Geor. 15 btv1b10093323s Baramiani 1769 \u2014 high-res Mkhedruli scans without matching open diplomatic text; critical editions of Omaniani/Baramiani not digitized open-access, and Vepkhistqaosani varies across witnesses and is heavily memorized), Bodleian Digital.Bodleian/Wardrop (no indexed Georgian IIIF results), TITUS (critical texts only, no scans), archive.org (Brosset 1849-1851 French translations/reports only), and 2019/2021 Kartli-Kakheti documentary volumes (Scribd login-gated / print edition).",
+          "reopen": "Locate an open page-aligned diplomatic transcription of >=10 legible 13c-18c Mkhedruli sides: check Danelia & Sarjveladze (1997, dspace.nplg.gov.ge/handle/1234/431862) plates, BnF Gallica Geor. 13 (Omaniani 1782) or Geor. 15 (Baramiani 1769) if a matching edition becomes available, or a physical/electronic Kartli-Kakheti documentary facsimile volume."
          }
         ],
         "slot_id": "ka-hw-mkhedruli-early",
@@ -239851,13 +239918,13 @@
         "strata": [],
         "lead": "National Center of Manuscripts / Georgian National Archives",
         "notes": "Historical secular/chancery Mkhedruli paleography.",
-        "attempts": 1,
+        "attempts": 2,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": "low",
+        "fill_likelihood_label": "Low (~10\u201320%)",
+        "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        },
        {
         "tries": [
@@ -251212,6 +251279,14 @@
      "region": "Latin America",
      "country": "Nicaragua",
      "modality": "print"
+    },
+    "N300": {
+     "tier": "1.b",
+     "language_id": "yi",
+     "language_name": "Yiddish",
+     "slot_id": "yi-hw-19c-20c-cursive",
+     "modality": "handwriting",
+     "script": "Hebr"
     }
    }
   }
