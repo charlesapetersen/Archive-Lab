@@ -51,6 +51,7 @@
     "gurna_coptic_ostraca.py": "b2ca3b5bde9ca251a51711a0d2e11e1cb12cd4ec4f0373156e6e9a2d6dd5ca34",
     "hathaway_genizah.py": "69d5b0fb0b0d30fadc40bb659a5d1eadefb3436c6aa1ac999d331a5eefc19bdc",
     "hil_wikisource_talikala.py": "e5bdd8dcaa48b90e22db4a8438c5c9490d7d1c469b3b9b3bc2781fc99fd724d1",
+    "hu_dhupla_moricz_tukor.py": "e1b7ee42277ce73d9804999bd7103b0887916f67656837d5a8fc336275e57657",
     "iedc_bactrian.py": "dadfc9be193a24f178719bd8088e88ccbd647e5e6ebf4f5294b44e7cce4f0c91",
     "iedc_tukharistan.py": "712e3224be861b99697ca82730df527f47ffeb951b61c673feec3c1a0696913f",
     "iip_hebrew_epigraphy.py": "22a85e5f22fe444ead99f96951e73180b300825d4c3a18cbbcc74519b2419d65",
@@ -3102,6 +3103,14 @@
       "publisher": "Brill (Anna Busa, The Art of Compilation: Midrash Pirqa de-Rabbenu ha-Qadosh in Popular Anthologies from the Cairo Genizah, 2026)",
       "review_evidence": "14 manuscript plates paired with the named scholar's diplomatic transcription of the same folio side (414 lines, 12983 Hebrew characters), in a Brill monograph based on a doctoral dissertation. Truth is cut deterministically from the born-digital appendix by n257_genizah_pirqa.py; line numbers, lacuna dots, trace marks, line fillers and editorial brackets removed, reconstructed or corrected letters inside brackets kept. Pairing checked by comparing each plate with the start and end of its section; no text was edited. Source PDF sha256 5cea761e937d6e39cc861007539e674159d989a977cf08cf719ceddb1802d334.",
       "sha256": "6fe410d7d9f1b10da63072142c5b4cbaaf2e69674b1dfb1760cf765d19644ed5",
+      "url_field": "reference_url"
+    },
+    "N259": {
+      "gt_origin": "external-human-verified",
+      "host": "dhupla.hu",
+      "publisher": "Petőfi Literary Museum (PIM), dHUpla: Móricz Zsigmond, Tükör 1914, ed. Cséve Anna",
+      "review_evidence": "19 pencil notebook pages of Móricz Zsigmond, Tükör 1914 (Petőfi Literary Museum), from the dHUpla digital source edition (2021). The edition names Cséve Anna as editor, Cséve Anna and Modor Bálint as preparers for press, Füzi Péter as transcriber and Modor Bálint as proofreader. Text extracted deterministically by hu_dhupla_moricz_tukor.py from the edition HTML, split at its per-image page breaks; images IMAGE00001-30, excluding pages with gaps, unclear readings or under 150 non-space characters. The editor's abbreviation expansions are kept as the edition prints them. Exposure: the edition text is public on dhupla.hu; the 2004 Holmi selection from the Tükör (checked by page fetch) showed none of the sampled phrases. CHURRO-DS cbeaba69 audit: no identifier, passage, image or held-out hits. Specialist search: a TrOCR Hungarian HTR paper (F1000Research 15-181, trained on synthetic data and János Arany) and Transkribus dHUpla/OSZK literary models; exclude any model trained on dHUpla Hungarian literary manuscripts.",
+      "sha256": "53e8e387d72bb98dbbe2c8b0f356bc67b23fb5cf3cce870d19ff08e473eccb80",
       "url_field": "reference_url"
     },
     "N26": {
