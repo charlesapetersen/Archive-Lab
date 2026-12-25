@@ -135,6 +135,7 @@
     "l183_mangue_brinton_1886.py": "9a62693e1ec5c23e9fbc257ff5cd5ae4627f67136d2e6e93782aa2fd90a2b6f0",
     "l184_gueguence_brinton_1883.py": "fe259c0c287f4a206e96b1fee08b5ab8a1e2e7784fd04b8fccb02bed0436b958",
     "l185_heve_smith_1861.py": "78eabd33f43ec6d95a61f17925581a0c85bd11814a37a7b0c756cc6b53e10b4a",
+    "l186_abipon_dobrizhoffer_1822.py": "96fdeb9d58446263b5b6e825e83b3bbc0916669f6e5a0cf3b4bfb5e6cc1ec626",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
     "l20_baissac_mauritian_creole.py": "f4452b7a59e3706ff28489fda8ab4e5ea83ad24587f016325d5258552d844735",
     "l21_hassall_letterbook.py": "7d8ea82ed9d2f5ae5650f09b881a359f0d0e3c7549afaa82b6cfa92b905f745a",
@@ -1486,6 +1487,14 @@
       "publisher": "Cramoisy Press (New York, 1861; Internet Archive grammaticalsketc00smit) & Project Gutenberg #14419",
       "review_evidence": "10 clean printed linguistic grammar, declension, pronoun, verb morphology, syntax, and numeral pages (printed pp. 9-10, 12-13, 18-23; PDF pp. 15-16, 18-19, 24-29; 25,561 chars, 525 lines) from Buckingham Smith (ed. and trans.), A Grammatical Sketch of the Heve Language (New York: Cramoisy Press, 1861; Shea's Library of American Linguistics, Vol. III). First Heve/Eudeve (ISO 639-3 eud, Glottolog eude1234, extinct Uto-Aztecan Opata-Eudeve branch, Sonora, Mexico) stratum in ArchiveOCRBench. Excludes p. 11 and pp. 14-17 (curly-brace tables), p. 24 (Lord's Prayer example), and pp. 25+ (PG #14419 lacks page markers after p. 25). Rendered at 150 DPI from public-domain PDF grammaticalsketc00smit.pdf; ground truth extracted deterministically by l185_heve_smith_1861.py (stage1 == stage2, source-pairs.jsonl SHA-256 ee099f6c2d0f347cfa0d00ddae22c0606bf472325461f025d6d906b7a33f63d2, draw_digest cc698761bb421d1811ad64b1cb80341f6e8fe913deecc5e88e5d571d897924e4) with visually verified page-break adjustments (split 'expressing' across p. 9/p. 10; trimmed shifted p. 14 demonstrative table after 'No more appear to exist' on p. 13) and one diplomatic reading fix on p. 21 ('betzégnai' -> 'betzéguai'). Visually inspected all 10 rendered pages. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 23,400 held-out perceptual pairs; 0 Heve/passage/SHA/held-out/intradraw matches; 1 unrelated metadata substring hit).",
       "sha256": "d918e8904a0ce1dbca4dad2abf34b6f88ffb5c939b510c9e3e1087eb3ca6f607",
+      "url_field": "reference_url"
+    },
+    "L186": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "www.gutenberg.org",
+      "publisher": "John Murray (London, 1822; Internet Archive accountofabipone02dobr_1) & Project Gutenberg #50621",
+      "review_evidence": "12 clean printed indigenous language description, syntax, verb morphology, derivations, synonym lists, and particles pages (printed pp. 167, 177-179, 184, 186-187, 189-190, 197-199; PDF pp. 177, 187-189, 194, 196-197, 199-200, 207-209; 15,206 chars, 343 lines) from Martin Dobrizhoffer (trans. Sara Coleridge), An Account of the Abipones, an Equestrian People of Paraguay, Vol. II (London: John Murray, 1822). First Abipón (ISO 639-3 axb, Glottolog abip1241, extinct Guaicuruan language of the Gran Chaco, Argentina/Paraguay) stratum in ArchiveOCRBench. Excludes p. 171 (shifted page boundary in PG #50621), table pages (pp. 162, 166, 172), and religious/low-Abipón narrative pages. Rendered at 150 DPI from public-domain PDF accountofabipone02dobr_1.pdf; ground truth extracted deterministically by l186_abipon_dobrizhoffer_1822.py (stage1 == stage2, source-pairs.jsonl SHA-256 e7cb02a8e0907543db60ab8069acda5b93abe737a3e8806dd618f1bb7ca47429) with visually verified diplomatic fixes (normalized PG's ř/Ř U+0159/U+0158 back to the 1822 print's r̂/R̂, 66 occurrences across 10 pages, and fixed p. 198 'Origeenu' -> 'Origeena'). Visually inspected all 12 rendered pages. Clean CHURRO-DS cbeaba69 audit (107 shards, 99,491 rows, 28,080 held-out perceptual pairs; 0 Abipón/passage/SHA/held-out/intradraw matches; 3 unrelated BnF ARK substring hits for '50621' and 1 unrelated 1791 German text hit).",
+      "sha256": "192d27399e3d4bd1b5ca3cdacacf3a0f7a1656f2a8945647bf66bc7ba4b882ff",
       "url_field": "reference_url"
     },
     "L19": {

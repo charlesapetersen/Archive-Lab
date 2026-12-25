@@ -1,0 +1,72 @@
+{
+  "stratum": "L186",
+  "draw_sha256": "192d27399e3d4bd1b5ca3cdacacf3a0f7a1656f2a8945647bf66bc7ba4b882ff",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 569,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [
+    [
+      "train-00049-of-00101",
+      "tapus",
+      "tapus/12148-btv1b525062185_0_4a125_default"
+    ],
+    [
+      "train-00049-of-00101",
+      "tapus",
+      "tapus/12148-btv1b525062185_1_14b3a_default"
+    ],
+    [
+      "train-00049-of-00101",
+      "tapus",
+      "tapus/12148-btv1b525062185_3_eac6a_default"
+    ]
+  ],
+  "text_identifier_hits": 1,
+  "text_identifier_samples": [
+    [
+      "train-00018-of-00101",
+      "dta",
+      "dta/moritz_erfahrungsseelenkunde0802_1791_page_34"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 36.3,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "abipon_abip_n_guaicuru_language_records": 0
+}
