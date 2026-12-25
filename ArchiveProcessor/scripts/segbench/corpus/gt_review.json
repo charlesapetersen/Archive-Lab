@@ -407,6 +407,7 @@
     "n340_zh_ntl_tw_1954_tables.py": "9edbbcdb50ed275f8e1044e031c3c1be9eff7c3e5b816077d693549f47e55f5d",
     "n341_de_semper_proofs.py": "5c582eb07fdd39b0e34e5ccfd099561ea7e30f474b7e5862f4d886eecc71d44b",
     "n342_ru_labelle_1758.py": "78c1e72b448c0e41fd18a31bfb8d318fbc6c189fb7de5b76c73ef108da54f1c6",
+    "n343_he_bl6356_cairo_pinkas.py": "5fa11c8299d9dd2afd6d7af4efad4bfe8f0ddd6549a436110fcec9668aad7016",
     "n345_uk_transport_1932.py": "f1f10aa046ee579684780140ba7daf5b515727208cb821965b2c33c7665369df",
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
@@ -524,8 +525,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n343_he_bl6356_cairo_pinkas.py": "5fa11c8299d9dd2afd6d7af4efad4bfe8f0ddd6549a436110fcec9668aad7016"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4484,6 +4484,24 @@
       "sha256": "1f77eab9d13697327c33f340fa065a0ecc0bbf688f32bc0c60bfabf5d17bad47",
       "url_field": "reference_url"
     },
+    "N343": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "geniza.princeton.edu",
+      "note": "Tier 1 external scholarly digital edition: Matthew Dudley (2025), Princeton Geniza Project, transcribing British Library MS Or. 6356 (1683 CE Cairo Rabbanite Beit Din pinkas). 12 full single-folio sides (518 lines, 40,990 chars), zero [...] lacunae; inline Latin/Arabic parenthetical editorial glosses and (!) sic markers stripped. publish_image=false (NLI IIIF scans).",
+      "publisher": "Matthew Dudley (2025), Princeton Geniza Project; NLI IIIF / British Library Or. 6356",
+      "review_evidence": "Twelve full single-folio pages (f04r, f05r, f05v, f06r, f06v, f07r, f07v, f08r, f09r, f14r, f14v, f15r; 518 lines, 40,990 chars; 1349–1446 x 2048 px RGB JPEG q88) from British Library Or. 6356 (Cairo Rabbanite Beit Din pinkas, 1683 CE / 5443 AM, scribe Shelomo b. Shemuel Somekh ha-Kohen). Visually inspected f04r, f05r, f06v, and f14r side-by-side with Matthew Dudley's 2025 diplomatic Hebrew transcriptions on PGP. Clean CHURRO-DS cbeaba69 audit (72.8 MB RSS, fast index, held-out perceptual checked): 0 metadata hits, 0 text hits, 0/1,517 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches, 0/66 intra-draw matches, 0 manifest duplicates.",
+      "script_sha256": "5fa11c8299d9dd2afd6d7af4efad4bfe8f0ddd6549a436110fcec9668aad7016",
+      "sha256": "8ff96c9ea93c742ed618670bb786e6c433003f58f68d6d13bd36b860841e3d2e",
+      "url_field": "reference_url"
+    },
+    "N344": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "cal.huc.edu",
+      "note": "Tier 1.a he-hw-judean-desert-papyri (13 single-document Early Roman Judean Desert documentary papyri, 55/56–134/135 CE: Mur.18/23/27, 5/6Hev 7/8/10/42/50/53/55/56/63, XHev/Se 8a). Visible-only logical RTL Unicode Hebrew transcriptions from CAL; images are IAA multispectral/PAM plates for private eval only (publish_image=false).",
+      "publisher": "Comprehensive Aramaic Lexicon (CAL, Hebrew Union College) — Archival subtext=50; images © Israel Antiquities Authority (Leon Levy Dead Sea Scrolls Digital Library, publish_image=false).",
+      "sha256": "11bb68025d2a013917bad8e6a26a9f0466ec80c16080b7e608bec11a0a0aa78c",
+      "url_field": "edition_url"
+    },
     "N345": {
       "gt_origin": "external-human-unreviewed",
       "host": "uk.wikisource.org",
@@ -5025,16 +5043,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N343": {
-      "gt_origin": "external-human-unreviewed",
-      "host": "geniza.princeton.edu",
-      "note": "Tier 1 external scholarly digital edition: Matthew Dudley (2025), Princeton Geniza Project, transcribing British Library MS Or. 6356 (1683 CE Cairo Rabbanite Beit Din pinkas). 12 full single-folio sides (518 lines, 40,990 chars), zero [...] lacunae; inline Latin/Arabic parenthetical editorial glosses and (!) sic markers stripped. publish_image=false (NLI IIIF scans).",
-      "publisher": "Matthew Dudley (2025), Princeton Geniza Project; NLI IIIF / British Library Or. 6356",
-      "review_evidence": "Twelve full single-folio pages (f04r, f05r, f05v, f06r, f06v, f07r, f07v, f08r, f09r, f14r, f14v, f15r; 518 lines, 40,990 chars; 1349–1446 x 2048 px RGB JPEG q88) from British Library Or. 6356 (Cairo Rabbanite Beit Din pinkas, 1683 CE / 5443 AM, scribe Shelomo b. Shemuel Somekh ha-Kohen). Visually inspected f04r, f05r, f06v, and f14r side-by-side with Matthew Dudley's 2025 diplomatic Hebrew transcriptions on PGP. Clean CHURRO-DS cbeaba69 audit (72.8 MB RSS, fast index, held-out perceptual checked): 0 metadata hits, 0 text hits, 0/1,517 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches, 0/66 intra-draw matches, 0 manifest duplicates.",
-      "script_sha256": "5fa11c8299d9dd2afd6d7af4efad4bfe8f0ddd6549a436110fcec9668aad7016",
-      "sha256": "8ff96c9ea93c742ed618670bb786e6c433003f58f68d6d13bd36b860841e3d2e",
       "url_field": "reference_url"
     }
   }

@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 522,
+    "strata_total": 523,
     "tier1_strata": 348,
-    "clusters_total": 1638,
-    "pages_total": 12328,
+    "clusters_total": 1641,
+    "pages_total": 12341,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -184,19 +184,19 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 7,
-      "excluded_atlas_only": 440,
+      "excluded_atlas_only": 443,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 949,
-      "excluded": 440,
+      "excluded": 443,
       "pending": 249
     },
     "by_convention_flags_status": {
-      "pending_audit": 1638
+      "pending_audit": 1641
     },
     "by_difficulty_rating": {
-      "pending": 1638
+      "pending": 1641
     }
   },
   "strata": {
@@ -5150,6 +5150,17 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N343:pgp-bl-or-6356-cairo-pinkas-1683"
+      ]
+    },
+    "N344": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 13,
+      "cluster_count": 3,
+      "source_cluster_ids": [
+        "N344:israel-antiquities-authority-leon-86f9da",
+        "N344:israel-antiquities-authority-leon-c12098",
+        "N344:israel-antiquities-authority-leon-fcc366"
       ]
     },
     "N345": {
@@ -48897,6 +48908,105 @@
         "heb_Hebr"
       ],
       "fineweb2_below_100m": false
+    },
+    "N344:israel-antiquities-authority-leon-86f9da": {
+      "source_cluster_id": "N344:israel-antiquities-authority-leon-86f9da",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N344",
+      "gt_tier": "Tier 2",
+      "page_count": 3,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N344:israel-antiquities-authority-leon-c12098": {
+      "source_cluster_id": "N344:israel-antiquities-authority-leon-c12098",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N344",
+      "gt_tier": "Tier 2",
+      "page_count": 1,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
+    },
+    "N344:israel-antiquities-authority-leon-fcc366": {
+      "source_cluster_id": "N344:israel-antiquities-authority-leon-fcc366",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N344",
+      "gt_tier": "Tier 2",
+      "page_count": 9,
+      "script_family": "Hebr",
+      "lang_script_family": "arc_Hebr",
+      "fineweb2_pairs": [
+        "arc_Hebr"
+      ],
+      "fineweb2_below_100m": true
     },
     "N345:uk-transport-1932": {
       "source_cluster_id": "N345:uk-transport-1932",
