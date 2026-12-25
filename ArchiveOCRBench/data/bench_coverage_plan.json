@@ -6561,6 +6561,11 @@
                 "date": "2026-12-24",
                 "reason": "yi.wikisource has 0 ProofreadPage Index/Page entries (ns=104/106). No open standalone 1905-1950 Yiddish newspaper OCR GT dataset found on GitHub/HF/Zenodo.",
                 "reopen": "An open-licensed 1905-1950 Eastern Yiddish multi-column newspaper set with >=10 full-page scans and human transcriptions."
+              },
+              {
+                "date": "2026-12-25",
+                "reason": "Checked Jochre 3/jochre-yiddish-corpus (books, already frozen as N147), DiJeSt gtmodel (Hebrew HaZefirah/HaMeorer/Hed Hamizrach + 51p Yiddish Vaybertaytsh, not 20c newspapers), NLI JPress (Veridian UI + IIIF images with API key, no open bulk human-corrected Yiddish newspaper GT), OmiLab (pilot was Hebrew HaZefirah), L'Dor V'Dor AI Lab (closed Transkribus models only), LoC Chronicling America (Yidishes Tageblatt/Der Morgen Zshurnal/Der Tog have legacy automated OCR only), HF Datasets (synthetic line pairs, ASR, text-only LLMs/PPCHY), Zenodo (PP-OCRv6/Party models, MiDRASH Geniza, Europeana Latin-script newspapers), HeOCR, FromThePage (private USHMM diaries), and shund.org (catalog/text without paired full-page scans).",
+                "reopen": "An open-licensed 1905-1950 Eastern Yiddish multi-column newspaper set with >=10 full-page scans and human transcriptions (original-script Hebrew Unicode)."
               }
             ],
             "live_tries": [
