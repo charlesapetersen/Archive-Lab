@@ -376,8 +376,10 @@
             "format_note": "scientific/tabular",
             "script": "Latn",
             "period": "1830–1920",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N362"
+            ],
+            "status_hint": "covered",
             "lead": "Royal Society / BHL / Internet Archive",
             "notes": "",
             "live_tries": [
@@ -393,7 +395,8 @@
                 "date": "2026-12-25",
                 "reason": "Live Try 3 (Zenodo + Hugging Face): swept Zenodo (YALTAi 6814770, Anglo-Norman Floire et Blancheflor 17093715 text-only) & HF for new English historical/Scots/maritime/census full-page corpora."
               }
-            ]
+            ],
+            "stratum": "N362"
           },
           {
             "slot_id": "en-type-19c-legal-statutes",
@@ -21465,6 +21468,13 @@
       "region": "Europe",
       "country": "Switzerland",
       "modality": "mixed"
+    },
+    "N362": {
+      "tier": "1.a",
+      "language_id": "en",
+      "language_name": "English",
+      "slot_id": "en-type-19c-scientific-tabular",
+      "note": "12 clean octavo pages (37,120 chars, 78 lines) from Proceedings of the Royal Society of London Vol. I (1832; Volta, Young, Woodhouse math, Mushet table, Herschel Saturn table, Davy, Groombridge astronomy, Smithson). 10/12 q=4 + 2/12 q=3 Wikisource ProofreadPage."
     }
   },
   "updated_date": "2026-12-25",

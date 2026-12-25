@@ -1,0 +1,161 @@
+{
+  "stratum": "N362",
+  "draw_sha256": "2948c05a930003cf62c65436000e26e539629d0ba00a81a518951d822cfeb20e",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 1466,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 47,
+  "text_identifier_samples": [
+    [
+      "train-00000-of-00101",
+      "impact",
+      "impact/00663629"
+    ],
+    [
+      "train-00005-of-00101",
+      "dta",
+      "dta/blumenbach_beytraege02_1811_page_12"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehler_woerterbuch03_1798_page_210"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/haller_anfangsgruende01_1759_page_344"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_beobachtungen_1826_page_4"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_kosmos04_1858_page_601"
+    ],
+    [
+      "train-00024-of-00101",
+      "newseye-aus",
+      "newseye-aus/ONB_ibn_19110701_017"
+    ],
+    [
+      "train-00035-of-00101",
+      "finlam",
+      "finlam/train_335"
+    ],
+    [
+      "train-00036-of-00101",
+      "finlam",
+      "finlam/train_95"
+    ],
+    [
+      "train-00038-of-00101",
+      "laliberte",
+      "laliberte/test_165"
+    ],
+    [
+      "train-00039-of-00101",
+      "laliberte",
+      "laliberte/train_1853"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_2373"
+    ],
+    [
+      "train-00040-of-00101",
+      "laliberte",
+      "laliberte/train_304"
+    ],
+    [
+      "train-00041-of-00101",
+      "laliberte",
+      "laliberte/train_3804"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_4085"
+    ],
+    [
+      "train-00042-of-00101",
+      "laliberte",
+      "laliberte/train_437"
+    ],
+    [
+      "train-00043-of-00101",
+      "laliberte",
+      "laliberte/train_5400"
+    ],
+    [
+      "train-00045-of-00101",
+      "laliberte",
+      "laliberte/train_7665"
+    ],
+    [
+      "train-00046-of-00101",
+      "newseye-fre",
+      "newseye-fre/19150115_1-0004"
+    ],
+    [
+      "train-00058-of-00101",
+      "bln",
+      "bln/3200810284"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "dev-00001-of-00003.parquet",
+      520,
+      "p027_djvu047",
+      "borderline",
+      5,
+      97,
+      0.6274
+    ]
+  ],
+  "peak_rss_mb": 46.47,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "english_language_records": 5943
+}
