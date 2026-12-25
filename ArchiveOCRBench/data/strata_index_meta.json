@@ -5050,6 +5050,15 @@
       "source_cluster_ids": [
         "L172:es-wikisource-zoque-berendt-1862"
       ]
+    },
+    "L173": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 13,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "L173:es-wikisource-allentiac-valdivia-1607"
+      ]
     }
   },
   "clusters": {
@@ -51132,6 +51141,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Tapijulapa Zoque and Spanish|Latn"
+      ]
+    },
+    "L173:es-wikisource-allentiac-valdivia-1607": {
+      "source_cluster_id": "L173:es-wikisource-allentiac-valdivia-1607",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "L173",
+      "gt_tier": "Tier 2",
+      "page_count": 13,
+      "script_family": "Latn",
+      "lang_script_family": "allentiac_Latn",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Allentiac and Spanish|Latn"
       ]
     }
   }
