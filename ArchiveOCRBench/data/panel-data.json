@@ -43955,6 +43955,22 @@
     "pages": 16
    },
    {
+    "stratum": "L176",
+    "language": "Ulawa (Sa'a-Ulawa) / English",
+    "script": "Latn",
+    "era": "1913",
+    "kind": "printed descriptive grammar, paradigms, and specimen narrative",
+    "pages": 15
+   },
+   {
+    "stratum": "L177",
+    "language": "Selk'nam (Ona) and Spanish",
+    "script": "Latn",
+    "era": "1900",
+    "kind": "early 20th-century two-column printed bilingual Spanish\u2013Selk'nam (Ona) dictionary (Chonan)",
+    "pages": 11
+   },
+   {
     "stratum": "L19",
     "language": "English",
     "script": "Latn",
@@ -47889,6 +47905,14 @@
     "era": "1912 (early 20th-century ethnographic print, Boasian phonetic Latin)",
     "kind": "Early 20th-century printed book (two-column Ofo dictionary, letterpress)",
     "pages": 15
+   },
+   {
+    "stratum": "N292",
+    "language": "Ojibwe",
+    "script": "Latn",
+    "era": "1904 reprint of 1791 vocabulary (early 20th-century letterpress)",
+    "kind": "Early 20th-century printed book (two-column Ojibwe vocabulary, letterpress)",
+    "pages": 16
    },
    {
     "stratum": "N30",
@@ -85594,6 +85618,34 @@
     "report": "bench-corpus/ext-n237-n251-indic-r200-20261224.md"
    },
    {
+    "stratum": "N237",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.241125115134621,
+    "word_f1": 0.0,
+    "chars_read": 19580,
+    "truth_chars": 17782,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.2216930988202995,
+     0.25501809736960607
+    ],
+    "word_f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "median_nes": 0.2506811989100818,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.24854270275460386,
+    "non_cap_word_f1": 0.0,
+    "wall_seconds": 108.65,
+    "report": "bench-corpus/ext-mc152-paddle-r100-requeue-20261224b.md"
+   },
+   {
     "stratum": "N238",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -85832,6 +85884,34 @@
     ]
    },
    {
+    "stratum": "N240",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 19,
+    "with_text": 19,
+    "nes": 0.2832902524794247,
+    "word_f1": 0.42591709377906745,
+    "chars_read": 2855,
+    "truth_chars": 3010,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.215789319697577,
+     0.3538038016669876
+    ],
+    "word_f1_ci95": [
+     0.36736872362297057,
+     0.4856100532726276
+    ],
+    "median_nes": 0.2806122448979592,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.2832902524794247,
+    "non_cap_word_f1": 0.42591709377906745,
+    "wall_seconds": 227.83,
+    "report": "bench-corpus/ext-mc152-paddle-r100-requeue-20261224b.md"
+   },
+   {
     "stratum": "N241",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -85851,6 +85931,34 @@
      0.0010299058569069154,
      0.0036018146152644375
     ]
+   },
+   {
+    "stratum": "N241",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.022572940487675497,
+    "word_f1": 0.0015478979905955332,
+    "chars_read": 574818,
+    "truth_chars": 34479,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.011142354025724107,
+     0.03661047258677185
+    ],
+    "word_f1_ci95": [
+     0.0005365995929148157,
+     0.0027372151421892793
+    ],
+    "median_nes": 0.008487581822167911,
+    "cap_pages": 25,
+    "error_pages": 0,
+    "non_cap_nes": 0.0922003219267293,
+    "non_cap_word_f1": 0.0069170135400325695,
+    "wall_seconds": 459.65,
+    "report": "bench-corpus/ext-mc152-paddle-r100-requeue-20261224b.md"
    },
    {
     "stratum": "N242",
@@ -85874,6 +85982,34 @@
     ]
    },
    {
+    "stratum": "N242",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 20,
+    "with_text": 20,
+    "nes": 0.490140298369119,
+    "word_f1": 0.26824367147537653,
+    "chars_read": 166382,
+    "truth_chars": 133181,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.3906900413141428,
+     0.5930824242038026
+    ],
+    "word_f1_ci95": [
+     0.18864381407526548,
+     0.35123973535030284
+    ],
+    "median_nes": 0.5054039448797623,
+    "cap_pages": 9,
+    "error_pages": 0,
+    "non_cap_nes": 0.6591784418443373,
+    "non_cap_word_f1": 0.37675202737325253,
+    "wall_seconds": 357.5,
+    "report": "bench-corpus/ext-mc152-paddle-r100-requeue-20261224b.md"
+   },
+   {
     "stratum": "N243",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -85893,6 +86029,34 @@
      0.9266256783489242,
      0.9595457939324559
     ]
+   },
+   {
+    "stratum": "N243",
+    "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+    "setting": "ext-vllm-t4-greedy",
+    "pages": 14,
+    "with_text": 14,
+    "nes": 0.9810425348651843,
+    "word_f1": 0.9487004217311544,
+    "chars_read": 13988,
+    "truth_chars": 13917,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.9769911771613252,
+     0.9846010427809146
+    ],
+    "word_f1_ci95": [
+     0.9308514735632129,
+     0.965617978026019
+    ],
+    "median_nes": 0.9838882921589689,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.9810425348651843,
+    "non_cap_word_f1": 0.9487004217311544,
+    "wall_seconds": 21.98,
+    "report": "bench-corpus/ext-mc152-paddle-r100-requeue-20261224b.md"
    },
    {
     "stratum": "N244",
@@ -194365,6 +194529,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 24.11,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 24.11,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 78.97,
         "reader": "Indic-OCR 0.9B (Colab T4)",
         "scope": "stratum",
@@ -195146,7 +195322,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-unreviewed",
      "gt_tier": "Tier 2",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "east_asia",
      "region_label": "East Asia",
      "era": "1500_1750",
@@ -195169,12 +195345,35 @@
      "x": 789.94,
      "y": 134.9,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 28.33,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 28.33,
+      "answered_pages": 19,
+      "refused_pages": 0,
+      "pages_scored": 19,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 28.33,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 28.33,
+        "answered_pages": 19,
+        "refused_pages": 0,
+        "pages_scored": 19,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 0.91,
         "reader": "Apple Vision",
@@ -195191,7 +195390,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "19 letters (19 distinct writers, 301 columns, 3,010 chars). Tier 2 reference (AKS KOSTMA choseo XML readings; reviewer not documented). Closes ko-hw-joseon-hanja slot.",
      "source_links": [
       {
@@ -195339,6 +195538,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 2.26,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 2.26,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 7.55,
         "reader": "Apple Vision",
@@ -195575,6 +195786,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 49.01,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 49.01,
+        "answered_pages": 20,
+        "refused_pages": 0,
+        "pages_scored": 20,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 73.61,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -195638,11 +195861,11 @@
      "y": 170.55,
      "best_cloud": null,
      "best_local": {
-      "nes": 97.68,
-      "reader": "Apple Vision",
+      "nes": 98.1,
+      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 97.68,
+      "nes_strict": 98.1,
       "answered_pages": 14,
       "refused_pages": 0,
       "pages_scored": 14,
@@ -195665,6 +195888,18 @@
      "score_details": {
       "cloud": [],
       "local": [
+       {
+        "nes": 98.1,
+        "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 98.1,
+        "answered_pages": 14,
+        "refused_pages": 0,
+        "pages_scored": 14,
+        "completion": 1.0,
+        "metric": "strict"
+       },
        {
         "nes": 97.68,
         "reader": "Apple Vision",
@@ -226631,18 +226866,276 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "L176",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "oceania",
+     "region_label": "Oceania",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1913",
+     "script": "Latin",
+     "languages": "Ulawa (Sa'a-Ulawa) / English",
+     "kind": "printed descriptive grammar, paradigms, and specimen narrative of a Southeast Solomonic language in a learned journal",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 15,
+     "countries": [
+      "SB"
+     ],
+     "place": "Ulawa Island, Makira-Ulawa Province, Solomon Islands",
+     "place_precision": "regional_anchor",
+     "place_basis": "Rev. W. G. Ivens, Grammar of the language of Ulawa, Solomon Islands, JPS vol. 22 (1913), pp. 31, 33, 96-102, 134-136, 219, 222, 223.",
+     "lon": 161.96,
+     "lat": -9.8,
+     "x": 901.45,
+     "y": 277.64,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (manually keyed by the University of Auckland digital archive; page-level second review undocumented).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://web.archive.org/web/20180205004425id_/http://www.jps.auckland.ac.nz/document//Volume_22_1913/Volume_22%2C_No._85/Grammar_of_the_language_of_Ulawa%2C_Solomon_Islands%2C_by_W._G._Ivens%2C_p_28-35/p1"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://web.archive.org/web/20171013231359id_/http://www.jps.auckland.ac.nz/document//Volume_22_1913/Volume_22%2C_No._86/Grammar_of_the_language_of_Ulawa%2C_Solomon_Islands%2C_by_W._G._Ivens%2C_p_96-103/p1"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://web.archive.org/web/20180213150711id_/http://www.jps.auckland.ac.nz/document//Volume_22_1913/Volume_22%2C_No._87/Grammar_of_the_language_of_Ulawa%2C_Solomon_Islands%2C_by_W._G._Ivens%2C_p_134-140/p1"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://web.archive.org/web/20180207211340id_/http://www.jps.auckland.ac.nz/document//Volume_22_1913/Volume_22%2C_No._88/Grammar_of_the_language_of_Ulawa%2C_Solomon_Islands%2C_by_W._G._Ivens%2C_p_219-224/p1"
+      }
+     ],
+     "licences": [
+      "Printed 1913, public domain in the United States by age; manually keyed edition from the University of Auckland JPS digital archive, held out and not republished"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L177",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "south_america",
+     "region_label": "South America",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "c. 1900",
+     "script": "Latin",
+     "languages": "Selk'nam (Ona) / Spanish",
+     "kind": "early 20th-century two-column printed bilingual Spanish\u2013Selk'nam (Ona) dictionary (Chonan)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 11,
+     "countries": [
+      "AR",
+      "CL"
+     ],
+     "place": "R\u00edo Grande, Tierra del Fuego, Argentina (printed in Buenos Aires)",
+     "place_precision": "regional_anchor",
+     "place_basis": "Jos\u00e9 Mar\u00eda Beauvoir, Peque\u00f1o diccionario del idioma fueguino-ona con su correspondiente castellano (Buenos Aires: Escuela Tipogr\u00e1fica Salesiana, c. 1900; Academia Argentina de Letras; Wikidata Q51883986).",
+     "lon": -67.7,
+     "lat": -53.79,
+     "x": 328.5,
+     "y": 409.83,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 2 reference (Spanish Wikisource ProofreadPage quality 3 Proofread; kept conservatively at Tier 2 external-human-unreviewed; 11 clean pages selected out of 36 proofread pages, excluding clipped p. 10, <ref> pp. 11\u201312/35, Cyrillic homoglyphs p. 19, and minor Wikisource markup typos pp. 16/20/21/24/27/28/30/34/36).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf?page=13"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1263520"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf?page=14"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1263594"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf?page=15"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1263595"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf?page=17"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1263516"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf?page=18"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1263515"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf?page=22"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1263599"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf?page=23"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1263601"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf?page=25"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1263649"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf?page=26"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1263661"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf?page=29"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1263939"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://commons.wikimedia.org/wiki/File:Peque%C3%B1o_diccionario_del_idioma_fueguino-ona_-_Jos%C3%A9_Mar%C3%ADa_Beauvoir.pdf?page=31"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://es.wikisource.org/wiki/Special:PermanentLink/1263942"
+      }
+     ],
+     "licences": [
+      "c. 1900 Buenos Aires imprint (author d. 1930), public domain via Wikimedia Commons and Academia Argentina de Letras; Spanish Wikisource transcription CC BY-SA 4.0"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N292",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1904 reprint of 1791 vocabulary (early 20th-century letterpress, Latin with stress/acute marks)",
+     "script": "Latin",
+     "languages": "Ojibwe (Chippeway), English",
+     "kind": "Early 20th-century printed book (two-column Chippeway\u2013English vocabulary table)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 16,
+     "countries": [
+      "CA",
+      "US"
+     ],
+     "place": "Lake Superior / Northern Great Lakes fur-trade region (printed Cleveland, Ohio, 1904; original London, 1791)",
+     "place_precision": "regional_anchor",
+     "place_basis": "John Long, Voyages and Travels of an Indian Interpreter and Trader (London, 1791), reprinted in Reuben Gold Thwaites (ed.), Early Western Travels 1748\u20131846, Vol. II (Cleveland: Arthur H. Clark Co., 1904; Internet Archive earlywesterntrav02thwauoft).",
+     "lon": -87.0,
+     "lat": 48.0,
+     "x": 278.3,
+     "y": 103.26,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 3 North America Indigenous breadth (Ojibwe / Chippeway, ciw, Algonquian family). 16 crisp, footnote-free two-column Chippeway\u2013English vocabulary pages (pp. 289\u2013304; 11,454 total chars, 312 phonetic acute/stress markers). Public-domain 1904 scan (earlywesterntrav02thwauoft.pdf) + Project Gutenberg #75593 (released 2025-03-11; publish_image: false). Tier 2 reference (Project Gutenberg transcription; independent proofreading undocumented). Visually spot-checked pp. 289, 290, 293, 300, 304; fixed p. 293 typo Cwween -> C\u00e1wween and normalized PGDP acute-as-break \u00b4 to printed \u2019 (U+2019). Clean CHURRO-DS cbeaba69 audit (52.95 MB peak RSS).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/earlywesterntrav02thwauoft"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.gutenberg.org/files/75593/75593-h/75593-h.htm"
+      }
+     ],
+     "licences": [
+      "Public domain (1904 Arthur H. Clark Co. reprint of 1791 London edition); publish_image=false per ArchiveOCRBench image policy. Ground truth: Project Gutenberg #75593 (released 2025-03-11; public domain)."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 458,
-    "captured_pages": 12194,
+    "captured_strata": 461,
+    "captured_pages": 12236,
     "frozen_pages": 895,
-    "extension_pages": 11304,
-    "total_pages": 12199,
+    "extension_pages": 11346,
+    "total_pages": 12241,
     "local_ready": 153,
     "open_ready": 23,
     "cloud_leads": 68,
-    "both_struggle": 177,
+    "both_struggle": 178,
     "awaiting_local": 0,
     "awaiting_cloud": 11
    }
@@ -226714,13 +227207,13 @@
     }
    },
    "totals": {
-    "live_strata": 455,
+    "live_strata": 458,
     "base_strata": 15,
-    "ext_strata": 440,
+    "ext_strata": 443,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 414
+    "local_any_scored": 415
    },
    "tier1": {
     "summary": {
@@ -234921,7 +235414,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.0755,
@@ -237014,12 +237507,12 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": null,
-          "best_local_reader": null,
-          "verdict": "frozen_unscored"
+          "best_local_nes": 0.2833,
+          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+          "verdict": "both_struggle"
          }
         ],
         "lead": "Kyujanggak / Jangseogak / Korean Classics DB",
@@ -237856,7 +238349,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 1,
+          "local_readers": 2,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.7361,
@@ -242996,6 +243489,11 @@
        "date": "2026-12-24",
        "reason": "source_harvest returned 0 unseen candidates; web sweep across Tok Pisin (UCSD Wantok Niuspepa), Tuvaluan (BL EAP005/EAP110), Samoan (eVols O le Sulu Samoa), Marquesan/Tuamotuan archival papers, Wikisource, Zenodo, and Hugging Face found only embedded-OCR PDFs, image-only scans, or catalog-only manuscripts.",
        "reopen": "Reopen with a known Nyingarn item ID or a >=10-page open Pacific/Oceanic scan set paired with independent human-proofread original-script transcriptions."
+      },
+      {
+       "date": "2026-12-25",
+       "reason": "Swept cached JPS vols 1-33 (Aniwa pp. 41-45+93-97 only ~8-9 clean text pp.; Funafuti 1912 & Makura 1896 only ~3-4 pp.; Williams 1893 Niue overlaps L143; Leuaniua overlaps L150; remaining vocabularies already frozen), en.ws/mul.ws Index: across 20 Pacific languages (0 native-language proofread works), Zenodo/HF Pacific datasets (lexical CSVs only), and PARADISEC (login-gated); Wayback CDX for JPS Vol 41 Lau returned HTTP 503.",
+       "reopen": "Reopen when Wayback CDX serves JPS Vol 41-42 Lau vocabulary page scans (or another >=10-page uncovered Oceanic scan+human-text pair, or an owner-approved PARADISEC login fetch)."
       }
      ],
      "Latin America": [
@@ -243015,6 +243513,11 @@
        "date": "2026-12-24",
        "reason": "Checked source_harvest (0 unseen), Figshare (17 queries, 0 relevant), OSF (10 queries, 0 relevant), tr/ru/zh Wikisource ns=106 (0 target-language Index works), and multilingual Wikisource extra queries (2 Crimean Tatar PDFs with 1 Not proofread page each; 429 on kalmyk). Harvard Dataverse 403, Nakala 503, heiDATA non-JSON. Web-screened CEToM Tocharian (no bulk GT), Science Data Bank Manchu (word crops), Karakalpak/Bashkir Tesseract repos (synthetic/weights), Bactrian/Khotanese editions (Latin transliteration).",
        "reopen": "Release of ManjugisunTranscript 242p Manchu GT, >=10 proofread pages on Crimean Tatar (Tohtar\u011faz\u0131 1910 / Baharevi\u010d-Odaba\u0161 1926) or Old Tatar Wikisource Index works, or a folio-aligned original-script Unicode scholarly edition for Tocharian/Sogdian/Khotanese/Old Turkic/Oirat/Tangut."
+      },
+      {
+       "date": "2026-12-25",
+       "reason": "Checked ODADS Digital Archive of Dungan Studies (69 Primary Source PDFs, 0 paired transcription files), HF API (25 Central Asian/Siberian queries: lab-ii/sakha-ocr 401, lab-ii/sakha-ocr-synth synthetic, treoa/turkic-ocr-generated-data synthetic, failed09/bashkir-trocr-base weights only, chagatai-project/ocr 401), Zenodo API (15 unseen language queries: balti/ladakhi/sibe/xibe/chuvash/sakha/yakut/buryat/tuvan/dungan/evenki/wakhi/shughni/altun yaruk \u2014 papers only), and web-screened Old Uyghur Altun Yaruk Sudur (DergiPark, no public dataset) and Dai Matsui Old Uigur Administrative Orders (book, likely Latin transliteration). sah/ba/cv/os.wikisource.org returned HTTP 429 immediately (Rule 8 stop). Found langdoc/unified-northern-alphabet-ocr (Fenno-Ugrica UNA 1930s primers: Tundra Nenets already frozen; Kildin Saami, Northern Mansi, Northern Selkup are Uralic/North Eurasia rather than Central Asia).",
+       "reopen": "Public release of Old Uyghur Altun Yaruk Sudur annotated dataset, CA-OCR-Bench (Zenodo 25051047), ManjugisunTranscript 242p Manchu GT, un-gating of chagatai-project/ocr or lab-ii/sakha-ocr, or >=10 proofread pages on sah/crh/old-tatar Wikisource Index works."
       }
      ],
      "North America": [
@@ -243037,8 +243540,8 @@
       }
      ]
     },
-    "strata_count": 76,
-    "unique_languages": 65,
+    "strata_count": 78,
+    "unique_languages": 67,
     "unique_language_names": [
      "Allentiac",
      "Assamese",
@@ -243084,12 +243587,14 @@
      "Newar (Nepal Bhasa)",
      "Ngarla",
      "Ofo",
+     "Ojibwe",
      "Old Spanish",
      "Old Tupi (Tupinamb\u00e1)",
      "Papiamentu",
      "Pileni (Vaeakau-Taumako)",
      "Quechua (Quichua)",
      "Santali",
+     "Selk'nam (Ona)",
      "South Australian Aboriginal languages",
      "St. Lawrence Island Yupik",
      "Sundanese",
@@ -244289,7 +244794,7 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 2,
+      "local_readers": 3,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
       "best_local_nes": 0.7897,
@@ -244547,6 +245052,42 @@
       "best_local_nes": null,
       "best_local_reader": null,
       "verdict": "frozen_unscored"
+     },
+     {
+      "stratum": "L177",
+      "language": "Selk'nam (Ona)",
+      "script": "Latn",
+      "region": "Latin America",
+      "country": "Argentina",
+      "origin": "ext",
+      "pages": 11,
+      "gemini_nes": null,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": null,
+      "best_cloud_reader": null,
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "frozen_unscored"
+     },
+     {
+      "stratum": "N292",
+      "language": "Ojibwe",
+      "script": "Latn",
+      "region": "North America",
+      "country": "Canada",
+      "origin": "ext",
+      "pages": 16,
+      "gemini_nes": null,
+      "codex_sol_nes": null,
+      "claude_nes": null,
+      "local_readers": 0,
+      "best_cloud_nes": null,
+      "best_cloud_reader": null,
+      "best_local_nes": null,
+      "best_local_reader": null,
+      "verdict": "frozen_unscored"
      }
     ],
     "by_region": [
@@ -244587,7 +245128,7 @@
      },
      {
       "region": "North America",
-      "strata_count": 14,
+      "strata_count": 15,
       "languages": [
        "Cherokee",
        "Classical Nahuatl",
@@ -244597,6 +245138,7 @@
        "Menominee",
        "Nahuatl",
        "Ofo",
+       "Ojibwe",
        "St. Lawrence Island Yupik",
        "Tlingit",
        "Wendat (Huron)",
@@ -244614,7 +245156,7 @@
      },
      {
       "region": "Latin America",
-      "strata_count": 11,
+      "strata_count": 12,
       "languages": [
        "Allentiac",
        "French Guianese Creole",
@@ -244626,6 +245168,7 @@
        "Old Tupi (Tupinamb\u00e1)",
        "Papiamentu",
        "Quechua (Quichua)",
+       "Selk'nam (Ona)",
        "Tapijulapa Zoque"
       ],
       "countries": [
@@ -244823,7 +245366,7 @@
      {
       "script": "Latn",
       "outside_t1_t2": false,
-      "strata_count": 56,
+      "strata_count": 58,
       "languages": [
        "Allentiac",
        "Bikol",
@@ -244859,10 +245402,12 @@
        "Nahuatl",
        "Ngarla",
        "Ofo",
+       "Ojibwe",
        "Old Tupi (Tupinamb\u00e1)",
        "Papiamentu",
        "Pileni (Vaeakau-Taumako)",
        "Quechua (Quichua)",
+       "Selk'nam (Ona)",
        "South Australian Aboriginal languages",
        "St. Lawrence Island Yupik",
        "Sundanese",
@@ -248446,6 +248991,32 @@
      "script": "Latn",
      "region": "North America",
      "country": "United States",
+     "modality": "type"
+    },
+    "L176": {
+     "tier": "3",
+     "language_id": "ulawa",
+     "language_name": "Ulawa (Sa'a-Ulawa)",
+     "region": "Oceania"
+    },
+    "L177": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "ona",
+     "language_name": "Selk'nam (Ona)",
+     "script": "Latn",
+     "region": "Latin America",
+     "country": "Argentina",
+     "modality": "print"
+    },
+    "N292": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "ciw",
+     "language_name": "Ojibwe",
+     "script": "Latn",
+     "region": "North America",
+     "country": "Canada",
      "modality": "type"
     }
    }
