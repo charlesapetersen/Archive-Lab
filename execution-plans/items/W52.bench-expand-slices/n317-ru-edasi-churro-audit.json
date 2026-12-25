@@ -1,0 +1,188 @@
+{
+  "stratum": "N317",
+  "draw_sha256": "5f51e838b6db90de1aeecc1a385743e24539e7b622ee8e1c860928c8a5368897",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 378,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 35,
+  "text_identifier_samples": [
+    [
+      "test-00000-of-00003",
+      "lidi",
+      "lidi/PirroLigorio_Ja_III_3_020a"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675231"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675230"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675236"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675238"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675248"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675247"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675252"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675255"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675270"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675271"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675290"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675272"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675276"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675275"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675282"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675291"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675294"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675299"
+    ],
+    [
+      "train-00069-of-00101",
+      "europeana",
+      "europeana/00675298"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 0,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 4,
+  "heldout_borderline_top": [
+    [
+      "test-00002-of-00003.parquet",
+      1071,
+      "eraf_62_1_212_p102",
+      "borderline",
+      6,
+      126,
+      0.2058
+    ],
+    [
+      "test-00001-of-00003.parquet",
+      650,
+      "eraf_62_1_212_p102",
+      "borderline",
+      6,
+      122,
+      0.1121
+    ],
+    [
+      "dev-00002-of-00003.parquet",
+      1068,
+      "eraf_62_1_212_p102",
+      "borderline",
+      6,
+      118,
+      0.0598
+    ],
+    [
+      "dev-00001-of-00003.parquet",
+      659,
+      "eraf_62_3_1_p053",
+      "borderline",
+      5,
+      119,
+      0.0305
+    ]
+  ],
+  "peak_rss_mb": 202.61,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "russian_language_records": 11
+}

@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 478,
+    "strata_total": 479,
     "tier1_strata": 340,
-    "clusters_total": 1578,
-    "pages_total": 11792,
+    "clusters_total": 1579,
+    "pages_total": 11804,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -160,19 +160,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 436,
       "6_underrepresented_languages_scripts": 153,
-      "excluded_atlas_only": 403,
+      "excluded_atlas_only": 404,
       "unmapped_pending_audit": 212
     },
     "by_eligibility_clusters": {
       "eligible": 946,
-      "excluded": 403,
+      "excluded": 404,
       "pending": 229
     },
     "by_convention_flags_status": {
-      "pending_audit": 1578
+      "pending_audit": 1579
     },
     "by_difficulty_rating": {
-      "pending": 1578
+      "pending": 1579
     }
   },
   "strata": {
@@ -4696,6 +4696,15 @@
         "N316:staatliche-museen-zu-berlin-berlp-a1b2af",
         "N316:staatliche-museen-zu-berlin-berlp-a247ee",
         "N316:staatliche-museen-zu-berlin-berlp-e4c9d6"
+      ]
+    },
+    "N317": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N317:search"
       ]
     },
     "N32": {
@@ -43937,6 +43946,37 @@
         "grc_Grek"
       ],
       "fineweb2_below_100m": true
+    },
+    "N317:search": {
+      "source_cluster_id": "N317:search",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N317",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Cyrl",
+      "lang_script_family": "rus_Cyrl",
+      "fineweb2_pairs": [
+        "rus_Cyrl"
+      ],
+      "fineweb2_below_100m": false
     },
     "N32:telugu-wikisource": {
       "source_cluster_id": "N32:telugu-wikisource",

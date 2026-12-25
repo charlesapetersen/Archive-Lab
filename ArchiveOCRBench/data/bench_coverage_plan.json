@@ -1498,8 +1498,10 @@
             "format_note": "letters/diaries",
             "script": "Cyrl",
             "period": "1820–1920",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N317"
+            ],
+            "status_hint": "covered",
             "lead": "Open: Prozhito / Russian archival HTR open datasets (Zenodo/HF) with verified transcripts",
             "notes": "Bridges gap between 18c skoropis and modern print.",
             "tries": [
@@ -14479,6 +14481,17 @@
       "language_id": "el",
       "language_name": "Greek (Ancient / Byzantine / Modern)",
       "slot_id": "el-hw-wooden-mummy-labels"
+    },
+    "N317": {
+      "tier": "1.a",
+      "subgroup": "tier1_language_depth",
+      "language_id": "ru",
+      "language_name": "Russian",
+      "slot_id": "ru-hw-19c-cursive",
+      "script": "Cyrl",
+      "region": "Europe",
+      "country": "Russia",
+      "modality": "handwriting"
     }
   },
   "updated_date": "2026-12-25",

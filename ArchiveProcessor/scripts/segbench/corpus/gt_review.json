@@ -364,6 +364,7 @@
     "n314_hu_zrinyi_syrenaia_1651.py": "af2de1955df69aa591f759a7f1240ca5505beade37e39827799d4ebd267c6350",
     "n315_berlpap_dclp_greek_literary_papyri.py": "2d5313782984ad31a24cf3243434ec26c64633445f86d95cb5afac036ca172d2",
     "n316_berlpap_greek_wooden_mummy_labels.py": "027ff3994e3b3fc732bc2cde765d0f4eb30f60b3cb99d05d19001148f84230ce",
+    "n317_ru_edasi_cursive_1934_1937.py": "e4ce1d32aa642166dd205f8c2feb3e9d6105a761dac3864ab8affe0038dfe6fa",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
     "n33_gurmukhi_print.py": "b7d662419780ee4f0aeb39de34cb29aef2a208bd9b23fc2ede250569fd600602",
@@ -4038,6 +4039,14 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "20 single-side, single-textpart, non-forgery 1st–4th c. CE Greek wooden mummy labels (73 lines, 1,117 diplomatic Greek Unicode chars; 100% BMP pure Greek alphabetic text, 0 Latin, 0 PUA, 0 non-BMP, cb=0; source-pairs.jsonl SHA-256 ed2c64e26fda606288cbc63ec931a7922e66b5403e2f7706c060151d8f6a902c). Deterministic Leiden-stripped extraction via n316_berlpap_greek_wooden_mummy_labels.py (SHA-256 027ff3994e3b3fc732bc2cde765d0f4eb30f60b3cb99d05d19001148f84230ce). Visual contact-sheet QC over top 26 single-image Berlpap DDbDP-paired wooden labels excluded tm40274 (faint), tm40409 (faint/worn), tm40280 (edge-clipped bottom lines), tm40454 (tiny vertical portrait text), tm40159 (faint vertical), and tm40161 (non-BMP U+10175 half-year symbol). Mix of inked and carved/incised hands on wood (including tabula ansata funerary tags). Clean pinned CHURRO-DS cbeaba69 audit (0 metadata hits, 0 passage hits, 0/99,491 image SHA-256 hits, 0/46,800 held-out perceptual matches, 0/190 intradraw matches, 0 manifest duplicates).",
       "sha256": "16f84df0d555889c951c2c7400843c6381e72cbdaab3b620192e6fb5f1f29c07",
+      "url_field": "reference_url"
+    },
+    "N317": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "huggingface.co",
+      "publisher": "National Archives of Estonia (Rahvusarhiiv) ArchXAI; HF Rahvusarhiiv/ru_handwriting_complete (CC0-1.0)",
+      "review_evidence": "12 clean, diverse-hand, pure-Russian handwritten civil cursive letters and statements (9,948 chars, 287 lines; 8+ writers, ink and pencil, plain and lined paper; post-1918 modern Russian orthography matching the scans) drawn from ERAF.62.3.1 (10 pages, 1934-1935) and ERAF.62.1.212 (2 pages, 1937) inside Rahvusarhiiv/ru_handwriting_complete (commit b64a63e1f81112cf35e9cf7f3a7cdadd8100ee6a, created 2026-11-27, CC0-1.0; Russian.parquet 3,108,477,131 bytes, SHA-256 195a2b32a8681afcc713dbab807c4c581c3ad866dfd0c9ff306248615ae78805). Pre-1918 EAA.* files in the same parquet were NOT selected because their PAGE XML transcripts normalize yat/decimal-i to e/i while keeping hard sign. Unmodified PAGE XML <TextLine>/<TextEquiv><Unicode> extraction in <ReadingOrder> order, zero scan-based edits; occasional transcriber typos retained verbatim, so conservatively Tier 2 (external-human-unreviewed) with publish_image=false. Clean pinned CHURRO-DS cbeaba69 audit (202.61 MB peak RSS): 11 Russian records, 0 metadata hits, 35 generic substring text_identifier_hits (e.g., Italian 'edasi'/'vedasi'), 0/378 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches (4 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates. Note: Kansallisarkisto/cyrillic-large-handwritten was developed in the same ArchXAI project and should be treated as potentially exposed.",
+      "sha256": "e38d5905c345fd7c345ce245d93e52a8f317847a0dd833aa7141e17f2cc46921",
       "url_field": "reference_url"
     },
     "N32": {
