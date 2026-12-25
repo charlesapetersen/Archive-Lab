@@ -302,6 +302,22 @@ class TriageClickthroughsTests(unittest.TestCase):
             self.assertIn("`needs_pair` | 1", md_text)
             self.assertIn("`drop` | 1", md_text)
 
+    def test_machine_ocr_text_layer_stays_needs_pair(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_root = pathlib.Path(tmp)
+            lead_dir = cache_root / "ocr-only"
+            lead_dir.mkdir()
+            for i in range(12):
+                (lead_dir / f"p{i:02d}.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+            (lead_dir / "ocr.txt").write_text("Kosraean dictionary entry " * 200, encoding="utf-8")
+            lead = {"id": "ocr-only", "language_script": "Kosraean (Latin)"}
+
+            def bucket(pre_vet: dict) -> str:
+                return tc.triage_lead(lead | {"pre_vet": pre_vet}, cache_root, {})["bucket"]
+
+            self.assertEqual(bucket({}), "ready")
+            self.assertEqual(bucket({"text_layer_type": "ocr"}), "needs_pair")
+
 
 if __name__ == "__main__":
     unittest.main()

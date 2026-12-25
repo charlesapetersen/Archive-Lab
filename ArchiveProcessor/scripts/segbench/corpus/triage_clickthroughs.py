@@ -749,6 +749,11 @@ def triage_lead(
         else:
             reason = f"Neither >={min_pages} usable scans nor target-script text layer: {base_metrics}."
 
+    # A raw-OCR text layer can never be reference text (Check 5), however much of it there is.
+    if bucket == "ready" and (lead.get("pre_vet") or {}).get("text_layer_type") == "ocr":
+        bucket = "needs_pair"
+        reason = f"Text layer is machine OCR; needs a human-checked reference text: {base_metrics}."
+
     return {
         "id": lead_id,
         "bucket": bucket,
