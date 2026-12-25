@@ -12,8 +12,8 @@
   "added_date": "2026-12-25",
   "notes": "Downloaded 2026-12-25: Downloaded main.zip from HTR-United/lectaurep-repertoires.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-25",
-    "summary": "Scans/plates and target-script text present: 670 files (803.3 MB), 0 PDF pp. (0 pp. w/ 0 imgs), 225 img files, 536,552 text chars [Latin 100% (442,071)]."
+    "summary": "CHURRO-DS contamination (pinned release cbeaba69179d5de122fbbc9e97b2a7d97942f688): 207 of 218 pages (95%) of HTR-United/lectaurep-repertoires appear directly in CHURRO-DS (train-00055-of-00101: 206 repertoires pages; test-00000-of-00003: 1 repertoires page DAFANCH96_048MIC07648_L-0; plus 8 related mariages hits across train/dev/test). Tested 12 clean 8-region pages (header + col_1..col_7, 0 XXX, 42,183 chars, 1,944 lines) with churro_audit_stream.py: 215 metadata_identifier_hits and 92 passage_hits. Even the 11 unindexed stems come from the exact same registers/volumes already in CHURRO-DS (e.g. DAFANCH96_048MIC06488, 07655, FRAN_0187_16410). Dropped 2026-12-25 by W52.bench-expand-acquire-1 to keep ArchiveOCRBench / ArchiveOCR-Index Cat 3 uncontaminated."
   }
 }
