@@ -1625,6 +1625,91 @@ class BenchProgressUnitTests(unittest.TestCase):
             with mock.patch.object(pathlib.Path, "unlink", side_effect=FileNotFoundError("gone")):
                 self.assertEqual(bp.release_lease("W52.bench-expand-acquire-1", state_dir=state_dir), [])
 
+    def test_tier3_region_rotation_ranks_by_failed_passes_first(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            plan_path, bench = self._make_fixture(root)
+            data = json.loads(plan_path.read_text(encoding="utf-8"))
+            # Exhaust Tier 1 and Tier 2 so auto claim picks Tier 3 directly.
+            data["tier1"]["languages"][1]["slots"][1]["strata"] = ["N10"]
+            for key in ("top_40_languages", "un_national_languages"):
+                for entry in data["tier2"][key]:
+                    if not entry.get("tier1_ref") and not entry.get("strata"):
+                        entry["strata"] = ["N25"]
+            plan_path.write_text(json.dumps(data), encoding="utf-8")
+            state_dir = root / "state"
+
+            # Sub-Saharan Africa has 0 strata, North America has 1 -> SSA goes first.
+            state = bp.build_state(plan_path, bench)
+            self.assertEqual(bp.pick_next(state, "tier3")["priority_region"], "Sub-Saharan Africa")
+            auto0 = bp.preview_next_auto(state, state_dir=state_dir)
+            self.assertEqual(auto0["priority_region"], "Sub-Saharan Africa")
+            self.assertNotIn("earlier_tries", auto0)
+
+            # Record one empty search on SSA via CLI -> both tier3 and auto rotate to North America.
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = bp.main([
+                    "--plan", str(plan_path),
+                    "--record-try", "tier3:Sub-Saharan Africa",
+                    "--reason", "searched catalogs",
+                    "--reopen", "new regional archive",
+                ])
+            self.assertEqual(rc, 0)
+            self.assertIn("1 failed try recorded", out.getvalue())
+
+            state = bp.build_state(plan_path, bench)
+            pick_t3 = bp.pick_next(state, "tier3")
+            self.assertEqual(pick_t3["priority_region"], "North America")
+            self.assertEqual(pick_t3["current_region_strata"], 1)
+            claimed = bp.claim_next(
+                None, "W52.bench-expand-acquire-1",
+                plan_path=plan_path, bench_dir=bench, clickthroughs_dir=root / "no-ct",
+                state_dir=state_dir,
+            )
+            self.assertEqual(claimed["chosen_tier"], "tier3")
+            self.assertEqual(claimed["priority_region"], "North America")
+            bp.release_lease("W52.bench-expand-acquire-1", state_dir=state_dir)
+
+            # After North America also fails once, tie breaks back to SSA (0 strata < 1) with earlier_tries.
+            self.assertEqual(
+                bp.record_try(plan_path, "tier3:North America", "empty pass", "new scan", "2026-12-24"),
+                1,
+            )
+            state = bp.build_state(plan_path, bench)
+            again = bp.pick_next(state, "tier3")
+            self.assertEqual(again["priority_region"], "Sub-Saharan Africa")
+            self.assertEqual(len(again["earlier_tries"]), 1)
+            self.assertEqual(again["earlier_tries"][0]["reason"], "searched catalogs")
+
+            # Unknown Tier 3 region is rejected.
+            with self.assertRaises(SystemExit):
+                bp.record_try(plan_path, "tier3:Atlantis", "looked", "found", "2026-12-24")
+
+            # Audit accepts valid region_tries, warns on unlisted region, errors on bad entry / wrong type.
+            ok_audit = bp.audit_plan(plan_path, bench)
+            self.assertTrue(ok_audit["ok"])
+            self.assertEqual(ok_audit["warnings"], [])
+
+            data = json.loads(plan_path.read_text(encoding="utf-8"))
+            data["tier3"]["region_tries"]["Unknown"] = [{"date": "2026-12-24", "reason": "x", "reopen": "y"}]
+            plan_path.write_text(json.dumps(data), encoding="utf-8")
+            warn_audit = bp.audit_plan(plan_path, bench)
+            self.assertTrue(warn_audit["ok"])
+            self.assertTrue(any("tier3:Unknown" in w for w in warn_audit["warnings"]))
+
+            data["tier3"]["region_tries"]["North America"] = [{"date": "2026-12-24", "reason": "x", "reopen": ""}]
+            plan_path.write_text(json.dumps(data), encoding="utf-8")
+            bad_entry = bp.audit_plan(plan_path, bench)
+            self.assertFalse(bad_entry["ok"])
+            self.assertTrue(any("tier3:North America" in e for e in bad_entry["errors"]))
+
+            data["tier3"]["region_tries"] = ["not-a-dict"]
+            plan_path.write_text(json.dumps(data), encoding="utf-8")
+            bad_type = bp.audit_plan(plan_path, bench)
+            self.assertFalse(bad_type["ok"])
+            self.assertTrue(any("region_tries must be a dict" in e for e in bad_type["errors"]))
+
     def test_live_plan_has_effort_controller_policy(self) -> None:
         plan = json.loads(bp.DEFAULT_PLAN.read_text(encoding="utf-8"))
         pol = plan["policy"]

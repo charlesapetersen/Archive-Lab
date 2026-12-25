@@ -17,7 +17,7 @@ CLI flags:
   --release-lease WORKER_TAG   Release any active gap lease held by WORKER_TAG.
   --effort-status              Show effective tier weights, rolling wall-clock effort, deficits, and leases.
   --record-try GAP --reason R --reopen C
-                               Log one failed search for a gap (a slot id, or tier2:<language id>).
+                               Log one failed search for a gap (a slot id, tier2:<language id>, or tier3:<region>).
   --substitute-gap OLD_SLOT_ID Replace a tried-out Tier 1 slot 1-for-1 with a new in-language slot.
   --next-cloud-eow claude|codex
                                Prioritize unscored strata for EOW sweep
@@ -449,6 +449,11 @@ def build_state(
     t3_countries = sorted({x["country"] for x in t3_live})
     t3_scripts = sorted({x["script"] for x in t3_live})
     t3_scripts_outside = sorted(s for s in t3_scripts if s not in TIER12_CORE_SCRIPTS)
+    t3_region_tries = {
+        r: list(v)
+        for r, v in (plan["tier3"].get("region_tries") or {}).items()
+        if isinstance(v, list)
+    }
 
     # --- Scoring coverage across all live strata ---
     gemini_scored = sum(1 for st in live_strata if best_gemini_score(scores.get(st, {})) is not None)
@@ -483,6 +488,7 @@ def build_state(
         },
         "tier3": {
             "priority_regions": plan["tier3"].get("priority_regions", []),
+            **({"region_tries": t3_region_tries} if t3_region_tries else {}),
             "strata_count": len(t3_live),
             "unique_languages": len(t3_langs),
             "unique_language_names": t3_langs,
@@ -1088,6 +1094,32 @@ def measure_recent_effort(
     }
 
 
+def _select_tier3_region(
+    state: dict[str, Any],
+    regions: list[str],
+    requested_tier: str,
+) -> tuple[str, dict[str, Any]]:
+    """Pick the Tier 3 region with the fewest failed passes, breaking ties by frozen strata."""
+    region_counts = collections.Counter(x["region"] for x in state["tier3"]["strata"])
+    region_tries = state["tier3"].get("region_tries") or {}
+    best_region = min(
+        regions,
+        key=lambda r: (len(region_tries.get(r) or []), region_counts.get(r, 0)),
+    )
+    earlier = region_tries.get(best_region) or []
+    item: dict[str, Any] = {
+        "requested_tier": requested_tier,
+        "selected_tier": "3",
+        "rolled_over": False,
+        "priority_region": best_region,
+        "current_region_strata": region_counts.get(best_region, 0),
+        "lead": f"Pick an open smaller/indigenous world language in {best_region} (outside Tier 1/2).",
+    }
+    if earlier:
+        item["earlier_tries"] = list(earlier)
+    return best_region, item
+
+
 def _choose_auto_target(
     state: dict[str, Any],
     eff: dict[str, Any],
@@ -1106,7 +1138,6 @@ def _choose_auto_target(
         for n, item in tier_own_gaps(state, "tier2")
         if n < mt and f"tier2:{item['language_id']}" not in leased_gap_ids
     ]
-    region_counts = collections.Counter(x["region"] for x in state["tier3"]["strata"])
     priorities = state["tier3"]["priority_regions"] or ["Sub-Saharan Africa", "Central Asia", "Oceania"]
     unleased_regions = [r for r in priorities if f"tier3:{r}" not in leased_gap_ids]
 
@@ -1147,15 +1178,7 @@ def _choose_auto_target(
         item = dict(min(t2_unclaimed, key=lambda pair: pair[0])[1])
         lease_key = f"tier2:{item['language_id']}"
     else:
-        best_region = min(unleased_regions, key=lambda r: region_counts.get(r, 0))
-        item = {
-            "requested_tier": "auto",
-            "selected_tier": "3",
-            "rolled_over": False,
-            "priority_region": best_region,
-            "current_region_strata": region_counts.get(best_region, 0),
-            "lead": f"Pick an open smaller/indigenous world language in {best_region} (outside Tier 1/2).",
-        }
+        best_region, item = _select_tier3_region(state, unleased_regions, "auto")
         lease_key = f"tier3:{best_region}"
 
     item["requested_tier"] = "auto"
@@ -1803,17 +1826,9 @@ def pick_next(state: dict[str, Any], requested_tier: str) -> dict[str, Any]:
         return {**pick_next(state, "tier3"), "requested_tier": requested_tier, "rolled_over": True}
 
     # tier3
-    region_counts = collections.Counter(x["region"] for x in state["tier3"]["strata"])
     priorities = state["tier3"]["priority_regions"] or ["Sub-Saharan Africa", "Central Asia", "Oceania"]
-    best_region = min(priorities, key=lambda r: region_counts.get(r, 0))
-    return {
-        "requested_tier": requested_tier,
-        "selected_tier": "3",
-        "rolled_over": False,
-        "priority_region": best_region,
-        "current_region_strata": region_counts.get(best_region, 0),
-        "lead": f"Pick an open smaller/indigenous world language in {best_region} (outside Tier 1/2).",
-    }
+    _, item = _select_tier3_region(state, priorities, requested_tier)
+    return item
 
 
 def next_cloud_eow(state: dict[str, Any], provider: str, limit: int = 20) -> list[dict[str, Any]]:
@@ -2004,6 +2019,18 @@ def audit_plan(
             if load_lead(clickthroughs_dir, lead_id) is None:
                 errors.append(f"{name} handed_off names a missing or unreadable click-through lead: {lead_id}")
 
+    if "region_tries" in plan["tier3"]:
+        rt = plan["tier3"]["region_tries"]
+        t3_priorities = set(plan["tier3"].get("priority_regions") or ["Sub-Saharan Africa", "Central Asia", "Oceania"])
+        if not isinstance(rt, dict):
+            errors.append("tier3.region_tries must be a dict mapping priority region to a list of tries")
+        else:
+            for region, tries in rt.items():
+                if region not in t3_priorities:
+                    warnings.append(f"tier3:{region} region_tries names a region outside priority_regions")
+                if not isinstance(tries, list) or not all(filled(t, "date", "reason", "reopen") for t in tries):
+                    errors.append(f"tier3:{region} tries needs a list of entries, each with date, reason and reopen")
+
     seen_ids: set[str] = set()
     for lang in plan["tier1"]["languages"]:
         lid = lang["id"]
@@ -2063,16 +2090,28 @@ def format_summary(state: dict[str, Any]) -> str:
 
 
 def record_try(plan_path: pathlib.Path, gap: str, reason: str, reopen: str, today: str) -> int:
-    """Append one failed search to a gap in the plan under an exclusive plan lock and return its try count."""
+    """Append one failed search to a gap or Tier 3 priority region under an exclusive plan lock and return its try count."""
     if not reason.strip() or not reopen.strip():
         raise SystemExit("--record-try needs --reason (what was searched) and --reopen (what would settle it).")
     with _plan_lock(plan_path):
         plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        note = {"date": today, "reason": reason.strip(), "reopen": reopen.strip()}
+        if gap.startswith("tier3:"):
+            region = gap[len("tier3:"):]
+            priorities = plan["tier3"].get("priority_regions") or ["Sub-Saharan Africa", "Central Asia", "Oceania"]
+            if region not in priorities:
+                raise SystemExit(
+                    f"No Tier 3 priority region {region!r}; expected one of: {', '.join(priorities)}."
+                )
+            region_tries = plan["tier3"].setdefault("region_tries", {})
+            region_tries.setdefault(region, []).append(note)
+            _atomic_write_text(plan_path, json.dumps(plan, indent=2, ensure_ascii=False) + "\n")
+            return len(region_tries[region])
         entries = {sl["slot_id"]: sl for lang in plan["tier1"]["languages"] for sl in lang["slots"]}
         entries.update({f"tier2:{e['id']}": e for key in ("top_40_languages", "un_national_languages") for e in plan["tier2"][key]})
         if gap not in entries:
-            raise SystemExit(f"No gap {gap!r}: give a Tier 1 slot id or tier2:<language id>.")
-        entries[gap].setdefault("tries", []).append({"date": today, "reason": reason.strip(), "reopen": reopen.strip()})
+            raise SystemExit(f"No gap {gap!r}: give a Tier 1 slot id, tier2:<language id>, or tier3:<region>.")
+        entries[gap].setdefault("tries", []).append(note)
         _atomic_write_text(plan_path, json.dumps(plan, indent=2, ensure_ascii=False) + "\n")
         return len(tries_of(entries[gap]))
 
