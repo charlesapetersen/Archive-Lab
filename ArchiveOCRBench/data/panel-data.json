@@ -44059,12 +44059,28 @@
     "pages": 11
    },
    {
+    "stratum": "L189",
+    "language": "Brahui",
+    "script": "Latn",
+    "era": "1874",
+    "kind": "19th-century printed synoptical grammar with morphological paradigms (Brahui / Brahoe in Latin transcription with English glosses)",
+    "pages": 10
+   },
+   {
     "stratum": "L19",
     "language": "English",
     "script": "Latn",
     "era": "19th century (1870)",
     "kind": "Handwritten field diary",
     "pages": 40
+   },
+   {
+    "stratum": "L190",
+    "language": "Mutsun",
+    "script": "Latn",
+    "era": "1861",
+    "kind": "19th-century printed grammar of Mutsun (Southern Costanoan / Ohlone, California) with Spanish commentary and Mutsun examples",
+    "pages": 11
    },
    {
     "stratum": "L20",
@@ -81964,6 +81980,34 @@
    },
    {
     "stratum": "N175",
+    "reader": "Honkoku-OCR (Colab T4)",
+    "setting": "RTMDet-S 1280px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 98p",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.08224742697305729,
+    "word_f1": 0.6440177381394807,
+    "chars_read": 8230,
+    "truth_chars": 7950,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.07651704049699692,
+     0.08757711292329722
+    ],
+    "word_f1_ci95": [
+     0.5411774908948557,
+     0.7181599248204122
+    ],
+    "median_nes": 0.08586232420429307,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.08224742697305729,
+    "non_cap_word_f1": 0.6440177381394807,
+    "wall_seconds": 210.97,
+    "report": "bench-corpus/ext-mc140-honkoku-ocr-r200-20261224c.md"
+   },
+   {
+    "stratum": "N175",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 10,
@@ -82164,6 +82208,34 @@
      0.2694849067202324,
      0.835685061460898
     ]
+   },
+   {
+    "stratum": "N178",
+    "reader": "Honkoku-OCR (Colab T4)",
+    "setting": "RTMDet-S 1280px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 98p",
+    "pages": 10,
+    "with_text": 10,
+    "nes": 0.2741393118786892,
+    "word_f1": 0.6169092250686918,
+    "chars_read": 6802,
+    "truth_chars": 7358,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.1250181972824373,
+     0.4325616735295271
+    ],
+    "word_f1_ci95": [
+     0.5141732492925698,
+     0.708255488569766
+    ],
+    "median_nes": 0.09456740442655931,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.2741393118786892,
+    "non_cap_word_f1": 0.6169092250686918,
+    "wall_seconds": 142.53,
+    "report": "bench-corpus/ext-mc140-honkoku-ocr-r200-20261224c.md"
    },
    {
     "stratum": "N178",
@@ -83308,6 +83380,34 @@
    },
    {
     "stratum": "N196",
+    "reader": "Honkoku-OCR (Colab T4)",
+    "setting": "RTMDet-S 1280px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 98p",
+    "pages": 35,
+    "with_text": 35,
+    "nes": 0.6221906061782188,
+    "word_f1": 0.7269838010099128,
+    "chars_read": 5120,
+    "truth_chars": 4703,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.5598859243119709,
+     0.6800117478537753
+    ],
+    "word_f1_ci95": [
+     0.6830702533854699,
+     0.7676405548153031
+    ],
+    "median_nes": 0.6829268292682926,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.6221906061782188,
+    "non_cap_word_f1": 0.7269838010099128,
+    "wall_seconds": 135.51,
+    "report": "bench-corpus/ext-mc140-honkoku-ocr-r200-20261224c.md"
+   },
+   {
+    "stratum": "N196",
     "reader": "PaddleOCR-VL-1.6 (Colab T4)",
     "setting": "Colab raw page read, greedy",
     "pages": 35,
@@ -83431,6 +83531,34 @@
      0.0,
      0.0
     ]
+   },
+   {
+    "stratum": "N198",
+    "reader": "Honkoku-OCR (Colab T4)",
+    "setting": "RTMDet-S 1280px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 98p",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.6838804431931743,
+    "word_f1": 0.8194517491229318,
+    "chars_read": 3150,
+    "truth_chars": 3306,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.6043113564461867,
+     0.7610526884463055
+    ],
+    "word_f1_ci95": [
+     0.7736886741033847,
+     0.8643965704110231
+    ],
+    "median_nes": 0.7,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.6838804431931743,
+    "non_cap_word_f1": 0.8194517491229318,
+    "wall_seconds": 75.19,
+    "report": "bench-corpus/ext-mc140-honkoku-ocr-r200-20261224c.md"
    },
    {
     "stratum": "N198",
@@ -83835,6 +83963,34 @@
      0.004258633809717401,
      0.01564303658730903
     ]
+   },
+   {
+    "stratum": "N200",
+    "reader": "Honkoku-OCR (Colab T4)",
+    "setting": "RTMDet-S 1280px + honkoku-ocr (ConvNeXtV2-Base + RoBERTa), 98p",
+    "pages": 30,
+    "with_text": 30,
+    "nes": 0.38630148673507425,
+    "word_f1": 0.5678634439617346,
+    "chars_read": 4324,
+    "truth_chars": 3949,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.3568623310651449,
+     0.4144260602343364
+    ],
+    "word_f1_ci95": [
+     0.5335801578924462,
+     0.5972264969425792
+    ],
+    "median_nes": 0.3776978417266187,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.38630148673507425,
+    "non_cap_word_f1": 0.5678634439617346,
+    "wall_seconds": 115.59,
+    "report": "bench-corpus/ext-mc140-honkoku-ocr-r200-20261224c.md"
    },
    {
     "stratum": "N200",
@@ -89986,6 +90142,34 @@
     ]
    },
    {
+    "stratum": "N290",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "r200",
+    "pages": 13,
+    "with_text": 13,
+    "nes": 0.21122076782952842,
+    "word_f1": 0.11459869688431275,
+    "chars_read": 20409,
+    "truth_chars": 8417,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.18340031512928892,
+     0.23833167949930936
+    ],
+    "word_f1_ci95": [
+     0.06991127806499528,
+     0.15983857154041947
+    ],
+    "median_nes": 0.22461538461538466,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.22002672455645833,
+    "non_cap_word_f1": 0.12359853328583827,
+    "wall_seconds": 287.0,
+    "report": "bench-corpus/ext-n290-n309-qari-r200-20261225b.md"
+   },
+   {
     "stratum": "N291",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -90110,6 +90294,34 @@
      0.942097034232502,
      0.9556304273564563
     ]
+   },
+   {
+    "stratum": "N297",
+    "reader": "IndicOCR-0.9B (Colab T4)",
+    "setting": "vLLM, max_new_tokens 8192, max_model_len 16384, plain",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.7528573638785424,
+    "word_f1": 0.5339936181329306,
+    "chars_read": 18067,
+    "truth_chars": 17091,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.7058183205646388,
+     0.7950326047823509
+    ],
+    "word_f1_ci95": [
+     0.46037636463469417,
+     0.5984188245867926
+    ],
+    "median_nes": 0.8001776198934281,
+    "cap_pages": 0,
+    "error_pages": 0,
+    "non_cap_nes": 0.7528573638785424,
+    "non_cap_word_f1": 0.5339936181329306,
+    "wall_seconds": 54.56,
+    "report": "bench-corpus/ext-mc159-indic-ocr-09b-r200-20261225.md"
    },
    {
     "stratum": "N298",
@@ -90571,6 +90783,34 @@
     ]
    },
    {
+    "stratum": "N307",
+    "reader": "IndicOCR-0.9B (Colab T4)",
+    "setting": "vLLM, max_new_tokens 8192, max_model_len 16384, plain",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.8697978291987895,
+    "word_f1": 0.7925708036362158,
+    "chars_read": 27562,
+    "truth_chars": 20607,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.808865276135727,
+     0.9108053660689167
+    ],
+    "word_f1_ci95": [
+     0.7528884696156594,
+     0.8239408558424337
+    ],
+    "median_nes": 0.8977871443624869,
+    "cap_pages": 1,
+    "error_pages": 0,
+    "non_cap_nes": 0.8967643503494759,
+    "non_cap_word_f1": 0.8093317443685204,
+    "wall_seconds": 55.59,
+    "report": "bench-corpus/ext-mc159-indic-ocr-09b-r200-20261225.md"
+   },
+   {
     "stratum": "N308",
     "reader": "Apple Vision",
     "setting": "Automatic language (macOS 27.2.1)",
@@ -90590,6 +90830,34 @@
      0.6628132505155059,
      0.7094872769122464
     ]
+   },
+   {
+    "stratum": "N309",
+    "reader": "QARI-OCR v0.3 2B (Colab T4)",
+    "setting": "r200",
+    "pages": 12,
+    "with_text": 12,
+    "nes": 0.24920318586283388,
+    "word_f1": 0.08892430695924863,
+    "chars_read": 62887,
+    "truth_chars": 18946,
+    "terms_found": 0,
+    "terms": 0,
+    "nes_ci95": [
+     0.17002712608006787,
+     0.32341390805945247
+    ],
+    "word_f1_ci95": [
+     0.06722776743267529,
+     0.11027974574095928
+    ],
+    "median_nes": 0.31980252331322,
+    "cap_pages": 5,
+    "error_pages": 0,
+    "non_cap_nes": 0.3613995177089678,
+    "non_cap_word_f1": 0.11245197745331371,
+    "wall_seconds": 273.6,
+    "report": "bench-corpus/ext-n290-n309-qari-r200-20261225b.md"
    },
    {
     "stratum": "N31",
@@ -187461,6 +187729,18 @@
         "metric": "strict"
        },
        {
+        "nes": 8.22,
+        "reader": "Honkoku-OCR (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 8.22,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 92.13,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -187873,6 +188153,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 83.07,
+        "answered_pages": 10,
+        "refused_pages": 0,
+        "pages_scored": 10,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 27.41,
+        "reader": "Honkoku-OCR (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 27.41,
         "answered_pages": 10,
         "refused_pages": 0,
         "pages_scored": 10,
@@ -190717,11 +191009,11 @@
      "y": 142.06,
      "best_cloud": null,
      "best_local": {
-      "nes": 33.23,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 62.22,
+      "reader": "Honkoku-OCR (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 33.23,
+      "nes_strict": 62.22,
       "answered_pages": 35,
       "refused_pages": 0,
       "pages_scored": 35,
@@ -190739,6 +191031,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 33.23,
+        "answered_pages": 35,
+        "refused_pages": 0,
+        "pages_scored": 35,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 62.22,
+        "reader": "Honkoku-OCR (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 62.22,
         "answered_pages": 35,
         "refused_pages": 0,
         "pages_scored": 35,
@@ -191196,11 +191500,11 @@
      "y": 142.06,
      "best_cloud": null,
      "best_local": {
-      "nes": 22.87,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 68.39,
+      "reader": "Honkoku-OCR (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 22.87,
+      "nes_strict": 68.39,
       "answered_pages": 13,
       "refused_pages": 0,
       "pages_scored": 13,
@@ -191218,6 +191522,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 22.87,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 68.39,
+        "reader": "Honkoku-OCR (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 68.39,
         "answered_pages": 13,
         "refused_pages": 0,
         "pages_scored": 13,
@@ -192057,11 +192373,11 @@
      "y": 140.04,
      "best_cloud": null,
      "best_local": {
-      "nes": 14.21,
-      "reader": "PaddleOCR-VL-1.6 (Colab T4)",
+      "nes": 38.63,
+      "reader": "Honkoku-OCR (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 14.21,
+      "nes_strict": 38.63,
       "answered_pages": 30,
       "refused_pages": 0,
       "pages_scored": 30,
@@ -192079,6 +192395,18 @@
         "scope": "stratum",
         "parent_stratum": null,
         "nes_strict": 14.21,
+        "answered_pages": 30,
+        "refused_pages": 0,
+        "pages_scored": 30,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
+        "nes": 38.63,
+        "reader": "Honkoku-OCR (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 38.63,
         "answered_pages": 30,
         "refused_pages": 0,
         "pages_scored": 30,
@@ -207975,6 +208303,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 21.12,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 21.12,
+        "answered_pages": 13,
+        "refused_pages": 0,
+        "pages_scored": 13,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 32.88,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -208766,7 +209106,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1900_present",
@@ -208789,16 +209129,40 @@
      "x": 690.34,
      "y": 171.34,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 75.29,
+      "reader": "IndicOCR-0.9B (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 75.29,
+      "answered_pages": 12,
+      "refused_pages": 0,
+      "pages_scored": 12,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 75.29,
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 75.29,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "awaiting_cloud",
      "note": "Tier 3 South Asia breadth (Awadhi, awa, distinct Indo-Aryan language of Northern India; first Awadhi stratum in ArchiveOCRBench; original-script Devanagari Unicode). 12 consecutive proofread full-density verse pages (printed pp. 108\u2013119 / DjVu pp. 290\u2013301; 21,510 total chars, mean 1,792.5 chars/page). Public-domain 1924 Wikimedia Commons DjVu scans (1200x1837\u20131921 RGB JPEG) + quality-level-3 Hindi Wikisource proofread text (publish_image: false). Clean CHURRO-DS cbeaba69 audit.",
      "source_links": [
       {
@@ -232373,11 +232737,11 @@
      "y": 166.51,
      "best_cloud": null,
      "best_local": {
-      "nes": 58.67,
-      "reader": "Apple Vision",
+      "nes": 86.98,
+      "reader": "IndicOCR-0.9B (Colab T4)",
       "scope": "stratum",
       "parent_stratum": null,
-      "nes_strict": 58.67,
+      "nes_strict": 86.98,
       "answered_pages": 12,
       "refused_pages": 0,
       "pages_scored": 12,
@@ -232401,6 +232765,18 @@
       "cloud": [],
       "local": [
        {
+        "nes": 86.98,
+        "reader": "IndicOCR-0.9B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 86.98,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       },
+       {
         "nes": 58.67,
         "reader": "Apple Vision",
         "scope": "stratum",
@@ -232416,7 +232792,7 @@
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "both_struggle",
+     "verdict": "open_ready",
      "note": "12 two-column Rajasthani (Dhundhari / State of Jeypore) dictionary pages (1898, Allahabad Mission Press) paired with DSAL (University of Chicago, updated March 2023) human-keyed Devanagari Unicode transcriptions (CC BY-NC-ND 2.0 internal noncommercial evaluation; publish_image=false). First Rajasthani stratum in ArchiveOCRBench.",
      "source_links": [
       {
@@ -232821,7 +233197,7 @@
      "corpus": "extension",
      "gt_origin": "external-human-verified",
      "gt_tier": "Tier 1",
-     "status": "frozen_unscored",
+     "status": "scored",
      "region": "south_asia",
      "region_label": "South Asia",
      "era": "1900_present",
@@ -232844,16 +233220,40 @@
      "x": 647.5,
      "y": 156.62,
      "best_cloud": null,
-     "best_local": null,
+     "best_local": {
+      "nes": 24.92,
+      "reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "scope": "stratum",
+      "parent_stratum": null,
+      "nes_strict": 24.92,
+      "answered_pages": 12,
+      "refused_pages": 0,
+      "pages_scored": 12,
+      "completion": 1.0,
+      "metric": "strict"
+     },
      "best_app_local": null,
      "score_scope": "stratum",
      "score_details": {
       "cloud": [],
-      "local": []
+      "local": [
+       {
+        "nes": 24.92,
+        "reader": "QARI-OCR v0.3 2B (Colab T4)",
+        "scope": "stratum",
+        "parent_stratum": null,
+        "nes_strict": 24.92,
+        "answered_pages": 12,
+        "refused_pages": 0,
+        "pages_scored": 12,
+        "completion": 1.0,
+        "metric": "strict"
+       }
+      ]
      },
      "parent_stratum": null,
      "cloud_local_gap": null,
-     "verdict": "frozen_unscored",
+     "verdict": "both_struggle",
      "note": "12 spotless Balochi Nastaliq printed book pages (156 paras, 24,152 chars) from Balochi Academy NLP Ecosystem / Thaheer Production Balochi OCR Ground Truth Dataset v1.0 via shah-bakhsh/BalDataset BalOCR-Dataset-v2.zip (CC BY 4.0, publish_image=false). First Balochi (bal) stratum in ArchiveOCRBench. Note: shah-bakhsh/BalOCR trained on academy_ocr_v1 train split must not be scored as unseen.",
      "source_links": [
       {
@@ -233067,20 +233467,208 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "L189",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "south_asia",
+     "region_label": "South Asia",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1874",
+     "script": "Latin",
+     "languages": "Brahui",
+     "kind": "19th-century printed synoptical grammar with morphological paradigms (Brahui / Brahoe in Latin transcription with English glosses)",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 10,
+     "countries": [
+      "PK"
+     ],
+     "place": "Kalat, Balochistan, Pakistan (printed in London)",
+     "place_precision": "regional_anchor",
+     "place_basis": "Henry Walter Bellew, From the Indus to the Tigris (London: Tr\u00fcbner & Co., 1874, Appendix A, pp. 473-482; Internet Archive fromindustotigr00bellgoog).",
+     "lon": 66.59,
+     "lat": 29.0258,
+     "x": 647.11,
+     "y": 160.11,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "First Brahui (ISO 639-3 brh, Dravidian, Balochistan / South Asia) stratum in ArchiveOCRBench; 10 crisp footnote-free grammar and paradigm pages (pp. 473-482 / PDF pp. 484-493, 20,024 chars, 673 lines), dual-mirrored. Tier 2 reference (external-human-unreviewed; Project Gutenberg #74127 transcription with visually verified diplomatic fixes).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/fromindustotigr00bellgoog/page/n483/mode/1up"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.gutenberg.org/ebooks/74127.txt.utf-8"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/fromindustotigr00bellgoog/page/n484/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/fromindustotigr00bellgoog/page/n485/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/fromindustotigr00bellgoog/page/n486/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/fromindustotigr00bellgoog/page/n487/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/fromindustotigr00bellgoog/page/n488/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/fromindustotigr00bellgoog/page/n489/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/fromindustotigr00bellgoog/page/n490/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/fromindustotigr00bellgoog/page/n491/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/fromindustotigr00bellgoog/page/n492/mode/1up"
+      }
+     ],
+     "licences": [
+      "1874 Tr\u00fcbner & Co. publication (public domain; Google Books / Internet Archive) and Project Gutenberg eBook #74127 (public domain in the USA)"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "L190",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "west_europe_americas",
+     "region_label": "Western Europe & Americas",
+     "era": "1750_1900",
+     "era_label": "1750\u20131900 (18th\u201319th c.)",
+     "period_detail": "1861 Cramoisy Press letterpress (printed from 1816 Mission San Juan Bautista manuscript)",
+     "script": "Latin",
+     "languages": "Mutsun (Southern Costanoan / Ohlone), Spanish",
+     "kind": "19th-century printed grammar of Mutsun (Southern Costanoan / Ohlone, California) with Spanish commentary and Mutsun examples",
+     "medium": "print",
+     "medium_label": "Print",
+     "pages": 11,
+     "countries": [
+      "US"
+     ],
+     "place": "Mission San Juan Bautista, California (printed New York, 1861)",
+     "place_precision": "regional_anchor",
+     "place_basis": "Felipe Arroyo de la Cuesta, Extracto de la gramatica mutsun (Nueva-York: Cramoisy Press, 1861; Internet Archive extractodelagram00arro).",
+     "lon": -121.538,
+     "lat": 36.8455,
+     "x": 183.01,
+     "y": 136.54,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 3 North America Indigenous breadth (first Mutsun / Ohlone / Costanoan stratum, ISO 639-3 css, Alta California). 11 consecutive crisp single-column pages (pp. 38-48 / PDF pp. 48-58, 28,054 chars, 70 lines). Public-domain 1861 scan (extractodelagram00arro.pdf) + Project Gutenberg #11081 (publish_image: false). Tier 2 reference (Check 1 verified against all 11 scans; NFC normalized).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/extractodelagram00arro/page/n47/mode/1up"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://www.gutenberg.org/ebooks/11081"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/extractodelagram00arro/page/n48/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/extractodelagram00arro/page/n49/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/extractodelagram00arro/page/n50/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/extractodelagram00arro/page/n51/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/extractodelagram00arro/page/n52/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/extractodelagram00arro/page/n53/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/extractodelagram00arro/page/n54/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/extractodelagram00arro/page/n55/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/extractodelagram00arro/page/n56/mode/1up"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://archive.org/details/extractodelagram00arro/page/n57/mode/1up"
+      }
+     ],
+     "licences": [
+      "Public domain (1861 Cramoisy Press publication; US copyright expired); Project Gutenberg #11081."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 489,
-    "captured_pages": 12586,
+    "captured_strata": 491,
+    "captured_pages": 12607,
     "frozen_pages": 895,
-    "extension_pages": 11696,
-    "total_pages": 12591,
+    "extension_pages": 11717,
+    "total_pages": 12612,
     "local_ready": 174,
-    "open_ready": 22,
+    "open_ready": 23,
     "cloud_leads": 68,
     "both_struggle": 197,
     "awaiting_local": 0,
-    "awaiting_cloud": 13
+    "awaiting_cloud": 14
    }
   },
   "coverage_progress": {
@@ -233150,13 +233738,13 @@
     }
    },
    "totals": {
-    "live_strata": 486,
+    "live_strata": 488,
     "base_strata": 15,
-    "ext_strata": 471,
+    "ext_strata": 473,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
-    "local_any_scored": 456
+    "local_any_scored": 458
    },
    "tier1": {
     "summary": {
@@ -233169,7 +233757,7 @@
      "1.b": {
       "total": 21,
       "complete": 4,
-      "covered_slots": 79,
+      "covered_slots": 80,
       "total_slots": 114
      }
     },
@@ -239029,7 +239617,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.9213,
@@ -239065,11 +239653,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.3323,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+          "best_local_nes": 0.6222,
+          "best_local_reader": "Honkoku-OCR (Colab T4)",
           "verdict": "both_struggle"
          }
         ],
@@ -239101,11 +239689,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.2287,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+          "best_local_nes": 0.6839,
+          "best_local_reader": "Honkoku-OCR (Colab T4)",
           "verdict": "both_struggle"
          }
         ],
@@ -239137,11 +239725,11 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
-          "best_local_nes": 0.1421,
-          "best_local_reader": "PaddleOCR-VL-1.6 (Colab T4)",
+          "best_local_nes": 0.3863,
+          "best_local_reader": "Honkoku-OCR (Colab T4)",
           "verdict": "both_struggle"
          }
         ],
@@ -239173,7 +239761,7 @@
           "gemini_nes": null,
           "codex_sol_nes": null,
           "claude_nes": null,
-          "local_readers": 2,
+          "local_readers": 3,
           "best_cloud_nes": null,
           "best_cloud_reader": null,
           "best_local_nes": 0.8307,
@@ -244744,8 +245332,8 @@
       ],
       "headroom_note": "Latin-script historical print well covered (N66 0.964, L54 0.954).",
       "material_strategy": "Two Latin-script Romanian print strata are saturated (N66, L54). Optional historical **Romanian Cyrillic** (pre-1860) would add genuine script diversity.",
-      "covered_slots": 2,
-      "open_slots": 2,
+      "covered_slots": 3,
+      "open_slots": 1,
       "total_slots": 4,
       "complete": false,
       "slots": [
@@ -244869,41 +245457,49 @@
         "fill_likelihood_note": "2 of 3 search attempts exhausted; prior searches found no qualifying source."
        },
        {
-        "tries": [
-         {
-          "date": "2026-12-24",
-          "reason": "Searched Zenodo, Hugging Face, GitHub/HTR-United, Kaggle, Transkribus Model Hub, Wikimedia Commons, ro.wikisource.org, digibuc.ro, biblacad.ro, digitool.bibnat.ro, dspace.bcucluj.ro, biblioteca-digitala.ro, europeana.eu, and transcribathon.eu. No open-licensed, downloadable, page-aligned 1870-1965 Romanian Latin-script cursive correspondence/drafts dataset with paired human transcriptions found. Kaggle mariuspenteliuc/rts-ocr is 1833-1864 Romanian Transitional Script (hybrid Cyrillic-Latin, already logged). biblacad.ro documents Mihai Eminescu's 46 volumes (~14,000-15,478 pp.) and EMI text-image DB project plus Alecsandri/Caragiale/Creanga/Maiorescu archives, without bulk open export. europeana.eu lists MNLR correspondence (Rebreanu, Pillat, Galaction, Macedonski, Zamfirescu, Iosif, Ibraileanu) and transcribathon.eu lists 1917 Romanian WWI items interactively, without bulk paired GT. ro.wikisource.org hosts Eminescu-Micle and Creanga-Eminescu letters as text-only (no ProofreadPage scans).",
-          "reopen": "An open-licensed set of >=10 scanned 1870-1965 Romanian Latin-script cursive handwritten pages (letters/drafts/diaries) with page-aligned human transcriptions: check Transcribathon.eu Romanian WWI/19c-20c stories interactively, biblacad.ro EMI virtual library / BCU Iasi PROEM if open facsimile+text pairs are exported, Europeana MNLR items with paired transcriptions, or future HTR-United/Zenodo Romanian Latin cursive releases."
-         }
-        ],
         "slot_id": "ro-hw-latn-19c-20c",
         "title": "Late 19c\u201320c Romanian Latin-script cursive correspondence & drafts",
         "modality": "handwriting",
         "format_note": "letters & drafts",
         "script": "Latn",
         "period": "1870\u20131965",
-        "status": "open",
+        "status": "covered",
         "saturated": false,
         "hard_flag": false,
-        "strata": [],
+        "strata": [
+         {
+          "stratum": "N308",
+          "origin": "ext",
+          "pages": 14,
+          "gemini_nes": null,
+          "codex_sol_nes": null,
+          "claude_nes": null,
+          "local_readers": 1,
+          "best_cloud_nes": null,
+          "best_cloud_reader": null,
+          "best_local_nes": 0.9166,
+          "best_local_reader": "Apple Vision",
+          "verdict": "local_ready"
+         }
+        ],
         "lead": "Biblioteca Digital\u0103 a Bucure\u0219tilor / Romanian Academy Library",
         "notes": "Modern Romanian Latin-script cursive with diacritics.",
-        "attempts": 1,
+        "attempts": null,
         "max_attempts": 3,
         "is_held": false,
         "has_known_source": false,
-        "fill_likelihood": "moderate",
-        "fill_likelihood_label": "Moderate (~30\u201340%)",
-        "fill_likelihood_note": "1 of 3 search attempts exhausted; remaining chances taper for handwriting/rare-language gaps."
+        "fill_likelihood": null,
+        "fill_likelihood_label": null,
+        "fill_likelihood_note": null
        }
       ],
-      "strata_count": 3,
-      "pages_total": 94,
+      "strata_count": 4,
+      "pages_total": 108,
       "gemini_scored": 2,
       "codex_sol_scored": 0,
       "claude_scored": 0,
       "cloud_scored": 2,
-      "local_scored": 3,
+      "local_scored": 4,
       "best_gemini_nes": 0.9637,
       "best_cloud_nes": 0.9782,
       "best_local_nes": 0.9937
@@ -249559,6 +250155,11 @@
        "date": "2026-12-25",
        "reason": "Swept cached JPS vols 1-33 (Aniwa pp. 41-45+93-97 only ~8-9 clean text pp.; Funafuti 1912 & Makura 1896 only ~3-4 pp.; Williams 1893 Niue overlaps L143; Leuaniua overlaps L150; remaining vocabularies already frozen), en.ws/mul.ws Index: across 20 Pacific languages (0 native-language proofread works), Zenodo/HF Pacific datasets (lexical CSVs only), and PARADISEC (login-gated); Wayback CDX for JPS Vol 41 Lau returned HTTP 503.",
        "reopen": "Reopen when Wayback CDX serves JPS Vol 41-42 Lau vocabulary page scans (or another >=10-page uncovered Oceanic scan+human-text pair, or an owner-approved PARADISEC login fetch)."
+      },
+      {
+       "date": "2026-12-25",
+       "reason": "Swept Project Gutenberg catalog (13+12 queries; Guppy 1887 PG#42388 Mono-Alu vocab only 5 pp. 180-184, Mathews 1901 PG#21866 Gundungurra only 9 pp.), en.ws Awabakal djvu (grammar/lexicon q1, only 1 Minyung q3 page), es.ws Chamorro 1865 djvu (only title page q4), fr.ws Livre: Gaussin 1853 (2 q1 pp.), de.ws Seite: (German articles only); source_harvest returned 0 unseen candidates.",
+       "reopen": "Reopen when a >=10-page non-scriptural Oceania/Pacific scan set paired with independent human-proofread text is surfaced (e.g. from Project Gutenberg, Wikisource q3/q4, or an owner-approved PARADISEC/Nyingarn fetch)."
       }
      ],
      "Latin America": [
@@ -251328,12 +251929,12 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 1,
+      "local_readers": 2,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": 0.5867,
-      "best_local_reader": "Apple Vision",
-      "verdict": "both_struggle"
+      "best_local_nes": 0.8698,
+      "best_local_reader": "IndicOCR-0.9B (Colab T4)",
+      "verdict": "open_ready"
      },
      {
       "stratum": "N309",
@@ -251346,12 +251947,12 @@
       "gemini_nes": null,
       "codex_sol_nes": null,
       "claude_nes": null,
-      "local_readers": 0,
+      "local_readers": 1,
       "best_cloud_nes": null,
       "best_cloud_reader": null,
-      "best_local_nes": null,
-      "best_local_reader": null,
-      "verdict": "frozen_unscored"
+      "best_local_nes": 0.2492,
+      "best_local_reader": "QARI-OCR v0.3 2B (Colab T4)",
+      "verdict": "both_struggle"
      }
     ],
     "by_region": [
@@ -255555,6 +256156,25 @@
      "subgroup": "global_breadth",
      "language_id": "esu",
      "language_name": "Central Alaskan Yup'ik",
+     "script": "Latn",
+     "region": "North America",
+     "country": "United States",
+     "modality": "type"
+    },
+    "L189": {
+     "tier": "3",
+     "language_id": "brh",
+     "language_name": "Brahui",
+     "region": "South Asia",
+     "country": "Pakistan",
+     "modality": "print",
+     "script": "Latn"
+    },
+    "L190": {
+     "tier": "3",
+     "subgroup": "global_breadth",
+     "language_id": "css",
+     "language_name": "Mutsun",
      "script": "Latn",
      "region": "North America",
      "country": "United States",
