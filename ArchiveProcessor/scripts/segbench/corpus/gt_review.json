@@ -113,6 +113,7 @@
     "l163_es_valdes_1586.py": "72391b9d2224369818f5ae4724ee9109c89e7f3c0cfe44d820a324d8e94c6b1d",
     "l164_pikiram_uvea_jps.py": "269feb17551e1a7038cf28a7c540b8eb700a107e9aaf10c7e9029d3b796e557a",
     "l165_pt_pessoa_20c.py": "7e3e489a1595a544212aef6a9177d58afd8d8c313c68d7c5d64589596d25e402",
+    "l166_nl_dietsche_catoen.py": "172ab640554428697e18392258eb4a07eb28eda1fd589e1ec8c4faf33eab70ae",
     "l16_nahua_records.py": "5da4ec90cfffc3c406cceaaeceef84aa86564d89a6767fc44783d5199462a00e",
     "l17_imvo_newspaper.py": "c9ff926c39ce87769a9ff354bf245203e3a388ce982005e6bb88e4489ac98ab4",
     "l19_livingstone_diary.py": "5bb9c17c976084e22b879889fbede47770134d636375e91d162b7d2f2ef7155f",
@@ -1255,6 +1256,15 @@
       "script_sha256": "7e3e489a1595a544212aef6a9177d58afd8d8c313c68d7c5d64589596d25e402",
       "sha256": "52733509dfc27c86d27842b5a21af7be0ac4fb3fee8bb9f561640d887cae8347",
       "url_field": "reference_url"
+    },
+    "L166": {
+      "gt_origin": "external-human-verified",
+      "host": "zenodo.org",
+      "notes": "Expanded medieval nasal-bar abbreviations (<choice>/<expan>) per TEI XML; original 14c Middle Dutch orthography, capitalization, punctuation, and Roman numeral (.j.) preserved verbatim. Non-scriptural secular didactic verse (Disticha Catonis).",
+      "publisher": "Sofie Moors / controlcorpus-v1 (Zenodo 15064631, based on F. van Buuren 1998), paired with Munich BSB Cod. germ. 102 (MDZ bsb00088340)",
+      "review_evidence": "All 12 parchment folios (1r–6v, 233 lines, 6,587 chars) visually spot-checked against BSB MDZ IIIF scans (1r, 3v, 6v); xml_M.xml SHA-256 pinned; zero <gap>/<unclear>/<supplied>/<del>/<add>/<sic>/<corr> tags; deterministic <expan> extraction; CHURRO-DS audit 0/267 anchors.",
+      "sha256": "b961512844ca3e3e177a05c72d26fe322e8fa127a71801de7fd109d6f5d90de7",
+      "url_field": "edition_url"
     },
     "L17": {
       "gt_origin": "external-human-verified",

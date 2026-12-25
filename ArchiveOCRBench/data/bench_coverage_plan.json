@@ -3572,10 +3572,12 @@
             "format_note": "manuscript codex",
             "script": "Latn",
             "period": "1350–1500",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "L166"
+            ],
+            "status_hint": "covered",
             "lead": "DBNL / KB / Zenodo Dutch HTR",
-            "notes": "Medieval Dutch vernacular bookhand and charters.",
+            "notes": "Filled 2026-12-24 by L166 (12 complete parchment pages, ff. 1r–6v, 233 lines, 6,587 chars, Dietsche Catoen, Munich BSB Cod. germ. 102 / MDZ bsb00088340, East Flanders 1375–1400, Gothic littera textualis; Sofie Moors controlcorpus-v1 Zenodo 15064631 xml_M.xml).",
             "tries": [
               {
                 "date": "2026-12-24",
@@ -10991,6 +10993,12 @@
       "slot_id": "pt-hw-20c-cursive",
       "status": "covered",
       "note": "14p BNP/E3 1915-1935 Fernando Pessoa archival handwritten notebook & loose-leaf manuscripts (cceh/pessoa-corpus, CC BY 4.0)."
+    },
+    "L166": {
+      "tier": "1.a",
+      "language_id": "nl",
+      "language_name": "Dutch",
+      "slot_id": "nl-hw-medieval-bastarda"
     }
   },
   "updated_date": "2026-12-24",
