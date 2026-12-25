@@ -19,7 +19,7 @@
   ],
   "summary": {
     "strata_total": 431,
-    "tier1_strata": 325,
+    "tier1_strata": 324,
     "clusters_total": 1478,
     "pages_total": 11195,
     "unmapped_language_script_pairs": [
@@ -126,15 +126,15 @@
       "1_historical_print_complex_layout": 164,
       "2_degraded_microfilm": 14,
       "3_tables_ledgers": 3,
-      "4_historical_handwriting_cursive": 198,
+      "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 347,
+      "excluded_atlas_only": 358,
       "unmapped_pending_audit": 202
     },
     "by_eligibility_clusters": {
-      "eligible": 912,
-      "excluded": 347,
+      "eligible": 901,
+      "excluded": 358,
       "pending": 219
     },
     "by_convention_flags_status": {
@@ -3647,8 +3647,8 @@
       ]
     },
     "N238": {
-      "gt_tier": "Tier 1",
-      "gt_origin": "external-human-verified",
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
       "pages": 16,
       "cluster_count": 11,
       "source_cluster_ids": [
@@ -35751,7 +35751,7 @@
     },
     "N238:kiss-j-c3-b3zsef-erd-c5-91s-ren-c-46eda9": {
       "source_cluster_id": "N238:kiss-j-c3-b3zsef-erd-c5-91s-ren-c-46eda9",
-      "category": "4_historical_handwriting_cursive",
+      "category": "excluded_atlas_only",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -35767,11 +35767,11 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "eligible",
-        "reason": "Post-1500 historical handwriting/cursive (1901 CE)."
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
       },
       "stratum": "N238",
-      "gt_tier": "Tier 1",
+      "gt_tier": "Tier 2",
       "page_count": 1,
       "script_family": "Latn",
       "lang_script_family": "hun_Latn",
@@ -35782,7 +35782,7 @@
     },
     "N238:pkelv-5239-142-tei": {
       "source_cluster_id": "N238:pkelv-5239-142-tei",
-      "category": "4_historical_handwriting_cursive",
+      "category": "excluded_atlas_only",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -35798,11 +35798,11 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "eligible",
-        "reason": "Post-1500 historical handwriting/cursive (1901 CE)."
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
       },
       "stratum": "N238",
-      "gt_tier": "Tier 1",
+      "gt_tier": "Tier 2",
       "page_count": 1,
       "script_family": "Latn",
       "lang_script_family": "hun_Latn",
@@ -35813,7 +35813,7 @@
     },
     "N238:pkelv-5239-144-1-tei": {
       "source_cluster_id": "N238:pkelv-5239-144-1-tei",
-      "category": "4_historical_handwriting_cursive",
+      "category": "excluded_atlas_only",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -35829,11 +35829,11 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "eligible",
-        "reason": "Post-1500 historical handwriting/cursive (1902 CE)."
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
       },
       "stratum": "N238",
-      "gt_tier": "Tier 1",
+      "gt_tier": "Tier 2",
       "page_count": 1,
       "script_family": "Latn",
       "lang_script_family": "hun_Latn",
@@ -35844,7 +35844,7 @@
     },
     "N238:pkelv-5239-160-tei": {
       "source_cluster_id": "N238:pkelv-5239-160-tei",
-      "category": "4_historical_handwriting_cursive",
+      "category": "excluded_atlas_only",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -35860,11 +35860,11 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "eligible",
-        "reason": "Post-1500 historical handwriting/cursive (1902 CE)."
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
       },
       "stratum": "N238",
-      "gt_tier": "Tier 1",
+      "gt_tier": "Tier 2",
       "page_count": 1,
       "script_family": "Latn",
       "lang_script_family": "hun_Latn",
@@ -35875,7 +35875,7 @@
     },
     "N238:pkelv-5239-175-tei": {
       "source_cluster_id": "N238:pkelv-5239-175-tei",
-      "category": "4_historical_handwriting_cursive",
+      "category": "excluded_atlas_only",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -35891,11 +35891,11 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "eligible",
-        "reason": "Post-1500 historical handwriting/cursive (1901 CE)."
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
       },
       "stratum": "N238",
-      "gt_tier": "Tier 1",
+      "gt_tier": "Tier 2",
       "page_count": 1,
       "script_family": "Latn",
       "lang_script_family": "hun_Latn",
@@ -35906,7 +35906,7 @@
     },
     "N238:pkelv-5239-185-tei": {
       "source_cluster_id": "N238:pkelv-5239-185-tei",
-      "category": "4_historical_handwriting_cursive",
+      "category": "excluded_atlas_only",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -35922,11 +35922,11 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "eligible",
-        "reason": "Post-1500 historical handwriting/cursive (1902 CE)."
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
       },
       "stratum": "N238",
-      "gt_tier": "Tier 1",
+      "gt_tier": "Tier 2",
       "page_count": 1,
       "script_family": "Latn",
       "lang_script_family": "hun_Latn",
@@ -35937,7 +35937,7 @@
     },
     "N238:pkelv-5239-253-tei": {
       "source_cluster_id": "N238:pkelv-5239-253-tei",
-      "category": "4_historical_handwriting_cursive",
+      "category": "excluded_atlas_only",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -35953,11 +35953,11 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "eligible",
-        "reason": "Post-1500 historical handwriting/cursive (1902 CE)."
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
       },
       "stratum": "N238",
-      "gt_tier": "Tier 1",
+      "gt_tier": "Tier 2",
       "page_count": 1,
       "script_family": "Latn",
       "lang_script_family": "hun_Latn",
@@ -35968,7 +35968,7 @@
     },
     "N238:pkelv-5239-66-1-tei": {
       "source_cluster_id": "N238:pkelv-5239-66-1-tei",
-      "category": "4_historical_handwriting_cursive",
+      "category": "excluded_atlas_only",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -35984,11 +35984,11 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "eligible",
-        "reason": "Post-1500 historical handwriting/cursive (1901 CE)."
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
       },
       "stratum": "N238",
-      "gt_tier": "Tier 1",
+      "gt_tier": "Tier 2",
       "page_count": 2,
       "script_family": "Latn",
       "lang_script_family": "hun_Latn",
@@ -35999,7 +35999,7 @@
     },
     "N238:pkelv-5239-68-tei": {
       "source_cluster_id": "N238:pkelv-5239-68-tei",
-      "category": "4_historical_handwriting_cursive",
+      "category": "excluded_atlas_only",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -36015,11 +36015,11 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "eligible",
-        "reason": "Post-1500 historical handwriting/cursive (1902 CE)."
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
       },
       "stratum": "N238",
-      "gt_tier": "Tier 1",
+      "gt_tier": "Tier 2",
       "page_count": 2,
       "script_family": "Latn",
       "lang_script_family": "hun_Latn",
@@ -36030,7 +36030,7 @@
     },
     "N238:pkelv-5239-93-tei": {
       "source_cluster_id": "N238:pkelv-5239-93-tei",
-      "category": "4_historical_handwriting_cursive",
+      "category": "excluded_atlas_only",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -36046,11 +36046,11 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "eligible",
-        "reason": "Post-1500 historical handwriting/cursive (1902 CE)."
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
       },
       "stratum": "N238",
-      "gt_tier": "Tier 1",
+      "gt_tier": "Tier 2",
       "page_count": 1,
       "script_family": "Latn",
       "lang_script_family": "hun_Latn",
@@ -36061,7 +36061,7 @@
     },
     "N238:szalay-fruzina-kiss-j-c3-b3zsefhe-f669b3": {
       "source_cluster_id": "N238:szalay-fruzina-kiss-j-c3-b3zsefhe-f669b3",
-      "category": "4_historical_handwriting_cursive",
+      "category": "excluded_atlas_only",
       "acquisition_medium": "unknown",
       "degradation_rating": "pending",
       "difficulty_rating": "pending",
@@ -36077,11 +36077,11 @@
       "convention_flags_status": "pending_audit",
       "exposure_status": "none_known",
       "eligibility": {
-        "status": "eligible",
-        "reason": "Post-1500 historical handwriting/cursive (1901 CE)."
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
       },
       "stratum": "N238",
-      "gt_tier": "Tier 1",
+      "gt_tier": "Tier 2",
       "page_count": 4,
       "script_family": "Latn",
       "lang_script_family": "hun_Latn",

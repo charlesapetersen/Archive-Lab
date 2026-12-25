@@ -283,7 +283,7 @@
     "n233_sv_folke_cursive.py": "34cf01461b302fb923b8f8dc063c9cd7e80c800ab8d357cbc54cf768735a7db4",
     "n234_mamluk_chancery_documents.py": "065f2bb9ca90c35e6ffee42e87e2be9296747cd42c81d0076c19a48e4140090a",
     "n236_ja_shoso_zatsuwa.py": "fec16f2cf91f2c96bed5285629cfd719814f0734124ed6678a30ab9d615799f6",
-    "n238_hu_dhupla_letters.py": "6cb789c03f1cb5698e208a62e3d4c9d57fdcc1ed3821128cad7cafc609610861",
+    "n238_hu_dhupla_letters.py": "1342b57f3158a51321375f4bb1637726fca254dcf88e7db77722e39e9b226052",
     "n241_hy_dulaurier_microfilm.py": "bfe6ff17c4c942e6b627dfcebe5c78c3622d90e3d9f0494782ea7a433d542a17",
     "n242_cs_sspt1_morawske_nowiny.py": "f18285c2377733e68e2dd8ed9f276ae0749ce58b7c94a0b40dae0480adda5084",
     "n24_nandisena_pyo.py": "8ac5115de4bfdedefd49d3a7995df805ee0b6516d7ab9c4c012c5ac66c83eda6",
@@ -314,6 +314,7 @@
     "n282_tlingit_swanton_1909.py": "ff098d83b349a79812610fe26e0fe2f5320c3977a0a687b95a63647d4a44b6f1",
     "n283_syc_vat_sir_135.py": "cb315c3135a94757600b67c5dfdb9fd36461d5c9219e9e62484144110ef52457",
     "n284_syc_serto_vat147.py": "c6fc542896fbaf649a554c6b67e879070778004befe00668af4c0cd9c8c90009",
+    "n285_pl_szweda_gryps1.py": "14ffbfe226454e077782ee47a1b3ba561d7b5a9ca43a77d8b935cb846cc3a5d6",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
@@ -435,8 +436,7 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
-    "n285_pl_szweda_gryps1.py": "14ffbfe226454e077782ee47a1b3ba561d7b5a9ca43a77d8b935cb846cc3a5d6"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
   },
   "readme_sha256": "b96143dc853a08848f5665220d5c1a09fcbd9748a45fb7eec76702fbc5fb41c9",
   "strata": {
@@ -3140,11 +3140,11 @@
       "url_field": "reference_url"
     },
     "N238": {
-      "gt_origin": "external-human-verified",
+      "gt_origin": "external-human-unreviewed",
       "host": "dhupla.hu",
       "publisher": "MNMKK National Széchényi Library Digital Humanities Centre (OSZK DBK) & Petőfi Literary Museum (PIM) — Kiss József levelezése",
-      "review_evidence": "Sixteen clean single-side 19c–20c Hungarian cursive correspondence leaves (c. 1900–1902 CE, 1900_present): 282 lines, 8,257 chars across 10 distinct correspondents from dHUpla Kiss József levelezése (PKELV.5239.* + Szalay Fruzina + Kiss József–Erdős Renée). Diplomatic transcriptions extracted from the paired TEI-derived HTML editions (#facs_N pagebreaks & linebreaks), NFC-normalized preserving historical Hungarian orthography (cz, ugy, etc.); editorial tooltip expansions (div.corr), notes (div.note), labels (span.vm_label), [sic!] markers (div.noteicon.sup), and soft hyphens (¬) stripped. Strict cleanliness gate: zero gaps/lacunae, zero unclear readings, zero brackets/chevrons, >=5 lines, >=150 non-space chars, Hungarian only (French poem PKELV.5239.185_tei facs_3 excluded). Visual inspection of thumbnails (PKELV.5239.142_a.jpg, Kiss József–Erdős Renée) confirmed legible cursive ink and line-by-line fidelity. Byte-for-byte reproducible (stage1 == stage2 = 39c7471fed9b72b8395415c6b92f6ba31955cf09eabe0afb6e0bf3ad36f7526b). Pinned CHURRO-DS cbeaba69 audit (N238-churro-audit.json, 107 shards / 99,491 rows, peak RSS 237.3 MB): 0 metadata hits, 0/307 passage hits, 0/99,491 exact image SHA-256 hits, 0/120 intra-draw matches (0 borderline), 0 manifest duplicates, 0/37,440 held-out perceptual matches (0 borderline). Exclude the Transkribus Hungarian HTR model trained on the József Kiss correspondence corpus.",
-      "sha256": "6e0fd3ab04b001c398a3a5e9b70f97452eee175b9c1f8be1ef7dc1a046dc4dd3",
+      "review_evidence": "Sixteen clean single-side 19c–20c Hungarian cursive correspondence leaves (c. 1900–1902 CE, 1900_present): 282 lines, 8,257 chars across 10 distinct correspondents from dHUpla Kiss József levelezése (PKELV.5239.* + Szalay Fruzina + Kiss József–Erdős Renée). Diplomatic transcriptions extracted from the paired TEI-derived HTML editions (#facs_N pagebreaks & linebreaks), NFC-normalized preserving historical Hungarian orthography (cz, ugy, etc.); editorial tooltip expansions (div.corr), notes (div.note), labels (span.vm_label), [sic!] markers (div.noteicon.sup), and soft hyphens (¬) stripped. Strict cleanliness gate: zero gaps/lacunae, zero unclear readings, zero brackets/chevrons, >=5 lines, >=150 non-space chars, Hungarian only (French poem PKELV.5239.185_tei facs_3 excluded). Visual inspection of thumbnails (PKELV.5239.142_a.jpg, Kiss József–Erdős Renée) confirmed legible cursive ink and line-by-line fidelity. Byte-for-byte reproducible (stage1 == stage2 = 39c7471fed9b72b8395415c6b92f6ba31955cf09eabe0afb6e0bf3ad36f7526b). Pinned CHURRO-DS cbeaba69 audit (N238-churro-audit.json, 107 shards / 99,491 rows, peak RSS 237.3 MB): 0 metadata hits, 0/307 passage hits, 0/99,491 exact image SHA-256 hits, 0/120 intra-draw matches (0 borderline), 0 manifest duplicates, 0/37,440 held-out perceptual matches (0 borderline). Exclude the Transkribus Hungarian HTR model trained on the József Kiss correspondence corpus. Relabelled from Tier 1 to Tier 2 (external-human-unreviewed) on 2026-12-24 (owner walkthrough Decision 3, Option B) for consistency with institutional human-encoded digital source editions lacking a named issue editor or documented checking/proofreading procedure.",
+      "sha256": "a10e09bc173478060df021f2be3e1192b235b99ed1e1e46f5e018a91d4ac19fd",
       "url_field": "reference_url"
     },
     "N24": {
@@ -3542,6 +3542,15 @@
       "publisher_work": "https://syriaccorpus.org/474",
       "review_evidence": "Tier 1: human TEI transcription of Vatican Library Vat. sir. 147 (Moshe bar Kepha, On the Soul, c. 1234 CE West Syriac Serto) from Digital Syriac Corpus 474.xml (TEI SHA-256 c72400f9e81f0866203bfc56e003c170facf9a3591dca4203f214a65baef0bf2, transcribed by Michael Oez, encoded by James E. Walters, CC BY 4.0). Extracted deterministically by n284_syc_serto_vat147.py using <pb> folio boundaries (15 ultra-clean folios f.45r-f.80r with zero notes, zero Arabic codepoints, zero editorial brackets/ellipses, zero Latin). Paired with Vatican IIIF scans (canvas_idx = 2*folio + 6/7); folio numbers and line starts/ends verified visually on f45r, f64r (red chapter rubric), and f80r. Note: TEI revisionDesc is UncorrectedTranscription.",
       "sha256": "a2ab04dc7acf3eadb48841858876aae2382991c3d9873d6b3d252193d0ee1891",
+      "url_field": "reference_url"
+    },
+    "N285": {
+      "gt_origin": "external-human-verified",
+      "host": "tei.nplp.pl",
+      "publisher": "IBL PAN TEI Panorama (Patriotyzm i pamięć w wybranych egodokumentach, 2023; CC BY 4.0 texts; Archiwum Państwowego Muzeum Auschwitz-Birkenau scans)",
+      "publisher_work": "https://tei.nplp.pl/documents/1751",
+      "review_evidence": "Tier 1: scholarly human TEI-XML transcription of Fr. Konrad Szweda's Gryps nr 1 (March 1942, KL Auschwitz, v1813 SHA-256 7b02142328d868b833cd68e0300e083104b559c82975d1518c75b320c481d5603) aligned 1-to-1 with 13 archival JPEG scans in v1814 (SHA-256 1569d94622bdc75e0895621ef4cd51a98d9e7830e88db7adb0e4ae7272f252aa; div 6 empty, skipped). Extracted deterministically by n285_pl_szweda_gryps1.py stripping modern editorial <note>, <desc>, HTML comments, and <mod rendition='adding'> expansions so GT matches the handwritten ink. Visually verified on p01, p07, and p14: authentic faint 1942 graphite cursive on lined paper matching XML line-for-line; minor source typos noted (p07 '0 Boże' for 'O Boże', p14 'Krawczykom' for 'Krafczykom' and omitted 'vos' before 'omnipotens Deus').",
+      "sha256": "33e5eb47ab09918178bf53e1f58e178b1de277c3c9a7957965113bc0bb039740",
       "url_field": "reference_url"
     },
     "N29": {
@@ -4123,15 +4132,6 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
-      "url_field": "reference_url"
-    },
-    "N285": {
-      "gt_origin": "external-human-verified",
-      "host": "tei.nplp.pl",
-      "publisher": "IBL PAN TEI Panorama (Patriotyzm i pamięć w wybranych egodokumentach, 2023; CC BY 4.0 texts; Archiwum Państwowego Muzeum Auschwitz-Birkenau scans)",
-      "publisher_work": "https://tei.nplp.pl/documents/1751",
-      "review_evidence": "Tier 1: scholarly human TEI-XML transcription of Fr. Konrad Szweda's Gryps nr 1 (March 1942, KL Auschwitz, v1813 SHA-256 7b02142328d868b833cd68e0300e083104b559c82975d1518c75b320c481d5603) aligned 1-to-1 with 13 archival JPEG scans in v1814 (SHA-256 1569d94622bdc75e0895621ef4cd51a98d9e7830e88db7adb0e4ae7272f252aa; div 6 empty, skipped). Extracted deterministically by n285_pl_szweda_gryps1.py stripping modern editorial <note>, <desc>, HTML comments, and <mod rendition='adding'> expansions so GT matches the handwritten ink. Visually verified on p01, p07, and p14: authentic faint 1942 graphite cursive on lined paper matching XML line-for-line; minor source typos noted (p07 '0 Boże' for 'O Boże', p14 'Krawczykom' for 'Krafczykom' and omitted 'vos' before 'omnipotens Deus').",
-      "sha256": "33e5eb47ab09918178bf53e1f58e178b1de277c3c9a7957965113bc0bb039740",
       "url_field": "reference_url"
     }
   }

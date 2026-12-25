@@ -299,7 +299,7 @@ def build_stage(cache_dir: Path, stage_dir: Path) -> dict[str, Any]:
             "item_url": it["item_url"],
             "image_url": it["image_url"],
             "reference_url": it["item_url"],
-            "gt_tier": "external-human-verified",
+            "gt_tier": "external-human-unreviewed",
             "licence": LICENCE,
             "licence_permits_images": False,
             "publish_image": False,
