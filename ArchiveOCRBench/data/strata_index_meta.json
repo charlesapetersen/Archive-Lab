@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 528,
+    "strata_total": 529,
     "tier1_strata": 349,
-    "clusters_total": 1677,
-    "pages_total": 12402,
+    "clusters_total": 1678,
+    "pages_total": 12414,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -187,19 +187,19 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 9,
-      "excluded_atlas_only": 478,
+      "excluded_atlas_only": 479,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 950,
-      "excluded": 478,
+      "excluded": 479,
       "pending": 249
     },
     "by_convention_flags_status": {
-      "pending_audit": 1677
+      "pending_audit": 1678
     },
     "by_difficulty_rating": {
-      "pending": 1677
+      "pending": 1678
     }
   },
   "strata": {
@@ -5258,6 +5258,15 @@
         "N350:p-l-bat-37-p-vindob-g-27698-recto",
         "N350:p-l-bat-37-p-vindob-g-27698-verso",
         "N350:p-l-bat-37-p-vindob-g-4-recto-sb-vi-9598"
+      ]
+    },
+    "N351": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N351:ru-sbornik-1898-tables"
       ]
     },
     "N37": {
@@ -50365,6 +50374,39 @@
       "unmapped_language_scripts": [
         "el|Grek"
       ]
+    },
+    "N351:ru-sbornik-1898-tables": {
+      "source_cluster_id": "N351:ru-sbornik-1898-tables",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N351",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Cyrl",
+      "lang_script_family": "rus_Cyrl",
+      "fineweb2_pairs": [
+        "rus_Cyrl"
+      ],
+      "fineweb2_below_100m": false
     },
     "N37:gaguritan-balangtamak": {
       "source_cluster_id": "N37:gaguritan-balangtamak",
