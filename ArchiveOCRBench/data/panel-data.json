@@ -49011,12 +49011,52 @@
     "pages": 14
    },
    {
+    "stratum": "N327",
+    "language": "Chinese",
+    "script": "Hant",
+    "era": "1920\u20131930",
+    "kind": "Degraded historical lithographic newspaper on microfilm",
+    "pages": 10
+   },
+   {
+    "stratum": "N328",
+    "language": "Arabic",
+    "script": "Arab",
+    "era": "ca. 1730 manuscript copy (Islamicate astronomical table tradition)",
+    "kind": "18th-century handwritten Arabic star-catalog tables (ca. 1730, Library of Congress MS)",
+    "pages": 12
+   },
+   {
+    "stratum": "N329",
+    "language": "Japanese",
+    "script": "Jpan",
+    "era": "1976-1980",
+    "kind": "Complex-layout mixed vertical+horizontal printed/mimeographed broadsheets, two-tier vertical bulletins, newspaper extra, pasted clipping, and bordered chronologies",
+    "pages": 12
+   },
+   {
     "stratum": "N33",
     "language": "Hindustani",
     "script": "Guru",
     "era": "1896",
     "kind": "Book print",
     "pages": 40
+   },
+   {
+    "stratum": "N330",
+    "language": "Spanish",
+    "script": "Latn",
+    "era": "2026 (synthetic printed medical outpatient forms, scanned & photographed)",
+    "kind": "Printed Peruvian outpatient care form (photo, synthetic machine-filled; NTS 139-MINSA/2018/DGAIN)",
+    "pages": 6
+   },
+   {
+    "stratum": "N330",
+    "language": "Spanish",
+    "script": "Latn",
+    "era": "2026 (synthetic printed medical outpatient forms, scanned & photographed)",
+    "kind": "Printed Peruvian outpatient care form (scan, synthetic machine-filled; NTS 139-MINSA/2018/DGAIN)",
+    "pages": 6
    },
    {
     "stratum": "N34",
@@ -240476,14 +240516,379 @@
      "has_sample": false,
      "sample_url": null,
      "sample_image_url": null
+    },
+    {
+     "id": "N327",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "east_asia",
+     "region_label": "East Asia",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "April 1920 (issues 130\u2013137) & April 1930 (issues 1328, 1330)",
+     "script": "Hant",
+     "languages": "Chinese (Traditional)",
+     "kind": "Degraded historical lithographic newspaper on microfilm",
+     "medium": "newspaper",
+     "medium_label": "Newspapers",
+     "pages": 10,
+     "countries": [
+      "CN"
+     ],
+     "place": "Shanghai, China",
+     "place_precision": "provenance",
+     "place_basis": "Published in Shanghai; digitized from Shanghai Library 1986 microfilm by Heidelberg ECPO.",
+     "lon": 121.4737,
+     "lat": 31.2304,
+     "x": 782.8,
+     "y": 153.45,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "tier4:degraded-microfilm (ArchiveOCR-Index Cat 2, second Hani microfilm cluster alongside N173). Acknowledged CHURRO-DS upstream overlap (79 passage hits, 66 ecpo metadata hits; zero image-byte or held-out perceptual matches). Uses Heidelberg ECPO original deposit directly (never CHURRO-DS). Exclude CHURRO-DS-trained models (including CHURRO-3B) and any ECPO-trained reader. Held out (microfilm scans kept privately under ECPO reproduction terms).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/hcts-hra/ecpo-data/tree/752d0aef78efe416045f21b976d36c2aeed00c3b/jingbao-textGT/1920/04"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://github.com/hcts-hra/ecpo-data/blob/752d0aef78efe416045f21b976d36c2aeed00c3b/jingbao-textGT/1920/04/jb_0130_1920-04-06_0002%2B0003.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://github.com/hcts-hra/ecpo-data/blob/752d0aef78efe416045f21b976d36c2aeed00c3b/jingbao-textGT/1920/04/jb_0131_1920-04-09_0002%2B0003.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://github.com/hcts-hra/ecpo-data/blob/752d0aef78efe416045f21b976d36c2aeed00c3b/jingbao-textGT/1920/04/jb_0132_1920-04-12_0002%2B0003.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://github.com/hcts-hra/ecpo-data/blob/752d0aef78efe416045f21b976d36c2aeed00c3b/jingbao-textGT/1920/04/jb_0134_1920-04-18_0002%2B0003.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://github.com/hcts-hra/ecpo-data/blob/752d0aef78efe416045f21b976d36c2aeed00c3b/jingbao-textGT/1920/04/jb_0136_1920-04-24_0002%2B0003.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://github.com/hcts-hra/ecpo-data/blob/752d0aef78efe416045f21b976d36c2aeed00c3b/jingbao-textGT/1920/04/jb_0137_1920-04-27_0002%2B0003.xml"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://github.com/hcts-hra/ecpo-data/tree/752d0aef78efe416045f21b976d36c2aeed00c3b/jingbao-textGT/1930/04"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://github.com/hcts-hra/ecpo-data/blob/752d0aef78efe416045f21b976d36c2aeed00c3b/jingbao-textGT/1930/04/jb_1328_1930-04-18_0002%2B0003.xml"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://github.com/hcts-hra/ecpo-data/blob/752d0aef78efe416045f21b976d36c2aeed00c3b/jingbao-textGT/1930/04/jb_1330_1930-04-24_0002%2B0003.xml"
+      }
+     ],
+     "licences": [
+      "ECPO transcription and layout annotations CC BY 4.0. Shanghai Library 1986 microfilm scans kept privately under ECPO reproduction terms."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N328",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "mena",
+     "region_label": "Middle East & North Africa",
+     "era": "1500_1750",
+     "era_label": "1500\u20131750 (Early Modern)",
+     "period_detail": "ca. 1730 manuscript copy (Islamicate astronomical star-catalog tables after 1417 Samarkand tradition)",
+     "script": "Arab",
+     "languages": "Arabic",
+     "kind": "Handwritten Arabic astronomical star-catalog tables (al-Sufi, ca. 1730)",
+     "medium": "handwriting",
+     "medium_label": "Handwriting",
+     "pages": 12,
+     "countries": [
+      "IR",
+      "UZ"
+     ],
+     "place": "Samarkand (copy tradition; exact copy place unknown)",
+     "place_precision": "regional_anchor",
+     "place_basis": "Library of Congress MS ca. 1730 copy of 1417 Timurid Samarkand MS prepared for Ulugh Beg",
+     "lon": 66.96,
+     "lat": 39.65,
+     "x": 641.75,
+     "y": 128.13,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Library of Congress MS copy ca. 1730 of Abd al-Rahman al-Sufi's Kitab Suwar al-Kawakib al-Thabita (12 visually inspected Arabic star-catalog table pages, 218 rows, tables.json sidecar; ar.wikisource q=3 with 4 fixes on p. 42). Tier 2 reference (external-human-unreviewed: single-pass Wikisource q=3 proofread text; independent second-pass proofreading undocumented).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0641\u0647\u0631\u0633:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0635\u0641\u062d\u0629:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf/42"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0635\u0641\u062d\u0629:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf/57"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0635\u0641\u062d\u0629:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf/260"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0635\u0641\u062d\u0629:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf/289"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0635\u0641\u062d\u0629:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf/309"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0635\u0641\u062d\u0629:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf/317"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0635\u0641\u062d\u0629:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf/318"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0635\u0641\u062d\u0629:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf/334"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0635\u0641\u062d\u0629:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf/335"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0635\u0641\u062d\u0629:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf/336"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0635\u0641\u062d\u0629:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf/340"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://ar.wikisource.org/wiki/\u0635\u0641\u062d\u0629:\u0643\u062a\u0627\u0628_\u0627\u0644\u0643\u0648\u0627\u0643\u0628_\u0627\u0644\u062b\u0627\u0628\u062a\u0629_\u0644\u0644\u0635\u0648\u0641\u064a_\u0645\u062a\u0628\u0648\u0639\u064b\u0627_\u0628\u0623\u0642\u0648\u0627\u0644_\u0645\u0623\u062b\u0648\u0631\u0629_\u0648\u0639\u062c\u0627\u0626\u0628_\u0627\u0644\u062e\u0644\u0642_\u0644\u0644\u0642\u0632\u0648\u064a\u0646\u064a_(\u0645\u0643\u062a\u0628\u0629_\u0627\u0644\u0643\u0646\u063a\u0631\u0633).pdf/341"
+      }
+     ],
+     "licences": [
+      "Public Domain (Library of Congress manuscript scan; ar.wikisource CC BY-SA 4.0 text)"
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N329",
+     "corpus": "extension",
+     "gt_origin": "external-human-verified",
+     "gt_tier": "Tier 1",
+     "status": "frozen_unscored",
+     "region": "east_asia",
+     "region_label": "East Asia",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "1976-1980 (Showa 51-55)",
+     "script": "Jpan",
+     "languages": "Japanese",
+     "kind": "Complex-layout mixed vertical+horizontal printed/mimeographed broadsheets, two-tier vertical bulletins, newspaper extra, pasted clipping, and bordered chronologies",
+     "medium": "newspaper",
+     "medium_label": "Newspapers",
+     "pages": 12,
+     "countries": [
+      "JP"
+     ],
+     "place": "Sendai, Japan",
+     "place_precision": "provenance",
+     "place_basis": "Produced and archived at Tohoku University, Sendai, Japan; published via ToUDA and Zenodo 25528414 v1.2.0 (2026-12-23).",
+     "lon": 140.8694,
+     "lat": 38.2682,
+     "x": 822.27,
+     "y": 132.27,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 4 complex-layout-marginalia (ArchiveOCR-Index Cat 1). Zero overlap with N175 (horizontal single-column print) or N178 (handwriting).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://touda.tohoku.ac.jp/collection/database/archives/12050040000004"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.25528414#annotations/gotohito-01-0002-00003.json"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://touda.tohoku.ac.jp/collection/database/archives/12050040000023"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.25528414#annotations/gotohito-01-0006--0001.json"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.25528414#annotations/gotohito-01-0006--0002.json"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.25528414#annotations/gotohito-01-0006--0003.json"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.25528414#annotations/gotohito-01-0006--0004.json"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://touda.tohoku.ac.jp/collection/database/archives/12020130000412"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.25528414#annotations/sugiyamako-08-0008.json"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://touda.tohoku.ac.jp/collection/database/archives/12020130000430"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.25528414#annotations/sugiyamako-08-0059_L.json"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.25528414#annotations/sugiyamako-08-0059_R.json"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.25528414#annotations/sugiyamako-08-0060_R.json"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://touda.tohoku.ac.jp/collection/database/archives/12020130000566"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.25528414#annotations/sugiyamako-11-0035.json"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://touda.tohoku.ac.jp/collection/database/archives/12020130000586"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.25528414#annotations/sugiyamako-11-0059.json"
+      },
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://touda.tohoku.ac.jp/collection/database/archives/12020130000619"
+      },
+      {
+       "label": "Reference transcription \u2197",
+       "url": "https://doi.org/10.5281/zenodo.25528414#annotations/sugiyamako-12-0037.json"
+      }
+     ],
+     "licences": [
+      "CC0 1.0 (images and annotations, to the extent of rights held by Tohoku University; third-party rights unaffected)."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
+    },
+    {
+     "id": "N330",
+     "corpus": "extension",
+     "gt_origin": "external-human-unreviewed",
+     "gt_tier": "Tier 2",
+     "status": "frozen_unscored",
+     "region": "south_america",
+     "region_label": "South America",
+     "era": "1900_present",
+     "era_label": "1900\u2013Present (20th\u201321st c.)",
+     "period_detail": "2026 (synthetic printed Peruvian outpatient care forms, scanned & photographed)",
+     "script": "Latin",
+     "languages": "Spanish",
+     "kind": "Printed Peruvian outpatient care forms (6 flatbed 300 dpi scans + 6 handheld phone photographs; synthetic machine-filled NTS 139-MINSA/2018/DGAIN Annex 5)",
+     "medium": "ledger_form",
+     "medium_label": "Ledgers & Forms",
+     "pages": 12,
+     "countries": [
+      "PE"
+     ],
+     "place": "Huari, \u00c1ncash, Peru",
+     "place_precision": "provenance",
+     "place_basis": "Four first-level health facilities of the Conchucos Sur health network in Huari Province, \u00c1ncash Region, Peru (Mas\u00edn, Rahuapampa, Chav\u00edn, San Marcos).",
+     "lon": -77.1764,
+     "lat": -9.3547,
+     "x": 279.09,
+     "y": 276.3,
+     "best_cloud": null,
+     "best_local": null,
+     "best_app_local": null,
+     "score_scope": "stratum",
+     "score_details": {
+      "cloud": [],
+      "local": []
+     },
+     "parent_stratum": null,
+     "cloud_local_gap": null,
+     "verdict": "frozen_unscored",
+     "note": "Tier 4 forms-mixed-ephemera (Zenodo 10.5281/zenodo.24510659, published 2026-11-24, CC BY 4.0, publish_image=false). 12 pages across 12 distinct synthetic patients and 4 facilities (260 lines, 10,723 chars): 6 flatbed 300 dpi scans + 6 EXIF-transposed handheld phone photos. Exact machine-authored UTF-8 NFC reference text (zero OCR errors). Tier 2 external-human-unreviewed reference (synthetic single-layout machine-filled forms; no handwriting or stamps).",
+     "source_links": [
+      {
+       "label": "Original archive / source \u2197",
+       "url": "https://doi.org/10.5281/zenodo.24510659"
+      }
+     ],
+     "licences": [
+      "CC BY 4.0 \u2014 J. A. Vega Montes, A. J. Yauri Alcahuaman, and P. Casta\u00f1eda (2026), Synthetic corpus of paper-based outpatient care forms from Peruvian primary care (v1.0), Zenodo DOI 10.5281/zenodo.24510659. All patients and personal identifiers are fictitious."
+     ],
+     "has_sample": false,
+     "sample_url": null,
+     "sample_image_url": null
     }
    ],
    "summary": {
-    "captured_strata": 521,
-    "captured_pages": 12991,
+    "captured_strata": 525,
+    "captured_pages": 13037,
     "frozen_pages": 895,
-    "extension_pages": 12101,
-    "total_pages": 12996,
+    "extension_pages": 12147,
+    "total_pages": 13042,
     "local_ready": 187,
     "open_ready": 23,
     "cloud_leads": 68,
@@ -240557,9 +240962,9 @@
     "exhausted_rolls_to": "tier4"
    },
    "totals": {
-    "live_strata": 518,
+    "live_strata": 522,
     "base_strata": 15,
-    "ext_strata": 503,
+    "ext_strata": 507,
     "gemini_scored": 209,
     "codex_sol_scored": 61,
     "claude_scored": 1,
@@ -263484,6 +263889,41 @@
      "region": "Europe",
      "country": "Belgium / France / Germany / Austria / Netherlands / United Kingdom",
      "modality": "mixed"
+    },
+    "N327": {
+     "tier": "1.a",
+     "language_id": "zh",
+     "language_name": "Chinese",
+     "slot_id": "zh-type-republican-news",
+     "tier4_track": "degraded-microfilm"
+    },
+    "N328": {
+     "tier": "4",
+     "subgroup": "tier4_tables_ledgers",
+     "track_id": "tables-ledgers",
+     "language_id": "ar",
+     "language_name": "Arabic",
+     "script": "Arab",
+     "region": "MENA",
+     "country": "Middle East / Central Asia",
+     "modality": "handwriting"
+    },
+    "N329": {
+     "tier": "4",
+     "track_id": "complex-layout-marginalia",
+     "language_id": "ja",
+     "language_name": "Japanese"
+    },
+    "N330": {
+     "tier": "4",
+     "subgroup": "benchmark_formats",
+     "track_id": "forms-mixed-ephemera",
+     "language_id": "es",
+     "language_name": "Spanish",
+     "script": "Latn",
+     "region": "Latin America",
+     "country": "Peru",
+     "modality": "type"
     }
    }
   }
