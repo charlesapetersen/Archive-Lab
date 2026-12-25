@@ -14,13 +14,13 @@
     "ill_page_range": null,
     "provider": "ProQuest EEBO (Stanford Libraries) + EEBO-TCP (CC0)"
   },
-  "status": "downloaded",
+  "status": "dropped",
   "added_by": "interactive-goal-2026-12-24",
   "added_date": "2026-12-24",
-  "notes": "Downloaded 2026-12-24 via Stanford ProQuest EEBO + GitHub TextCreationPartnership/A14168: 24 spreads (48 printed Italian Renaissance pages, secular political treatise on Rome, Naples, and Tuscany) paired with 95 KB CC0 human-keyed TEI XML. Directly targets open Tier 1.a slot it-type-15c-17c-print.",
+  "notes": "Downloaded 2026-12-24 via Stanford ProQuest EEBO + GitHub TextCreationPartnership/A14168: 24 spreads (48 printed Italian Renaissance pages, secular political treatise on Rome, Naples, and Tuscany) paired with 95 KB CC0 human-keyed TEI XML. Directly targets open Tier 1.a slot it-type-15c-17c-print. Dropped 2026-12-24 (W52.bench-expand-acquire-4): fails Check 4's strong-cloud print cap. Italian already has three printed strata (E25, L82, L117), and L117 (1600 Venetian print) holds the it-type-15c-17c-print slot, so it is not open. Cache kept.",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-24",
-    "summary": "Scans/plates and target-script text present: 2 files (4.8 MB), 24 PDF pp. (24 pp. w/ 24 imgs), 0 img files, 52,845 text chars [Latin 100% (49,974)]."
+    "summary": "Dropped: Italian print is over the two-stratum cap (Check 4). Scans/plates and target-script text present: 2 files (4.8 MB), 24 PDF pp. (24 pp. w/ 24 imgs), 0 img files, 52,845 text chars [Latin 100% (49,974)]."
   }
 }
