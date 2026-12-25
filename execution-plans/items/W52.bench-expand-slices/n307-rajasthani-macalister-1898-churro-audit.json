@@ -1,0 +1,162 @@
+{
+  "stratum": "N307",
+  "draw_sha256": "5c267ad0199d3cf96f10566a31cc85ccda8d03d7a7e0901b65f09602ced7ea0c",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 795,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 23,
+  "text_identifier_samples": [
+    [
+      "dev-00001-of-00003",
+      "europeana",
+      "europeana/00674531"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehema_feldapotheke_1688_page_33"
+    ],
+    [
+      "train-00010-of-00101",
+      "dta",
+      "dta/gehler_woerterbuch03_1798_page_762"
+    ],
+    [
+      "train-00014-of-00101",
+      "dta",
+      "dta/humboldt_salzwerkskunde_1792_page_43"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_183"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_465"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_504"
+    ],
+    [
+      "train-00015-of-00101",
+      "dta",
+      "dta/kerl_metallurgische_1866_page_66"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_78"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_czernowitzer2277_1911_page_6"
+    ],
+    [
+      "train-00028-of-00101",
+      "salamanca",
+      "salamanca/W0014_page212"
+    ],
+    [
+      "train-00031-of-00101",
+      "codea",
+      "codea/CODEA-0242"
+    ],
+    [
+      "train-00035-of-00101",
+      "europeana",
+      "europeana/00674782"
+    ],
+    [
+      "train-00044-of-00101",
+      "laliberte",
+      "laliberte/train_7106"
+    ],
+    [
+      "train-00046-of-00101",
+      "laliberte",
+      "laliberte/val_224"
+    ],
+    [
+      "train-00052-of-00101",
+      "voc",
+      "voc/NL-HaNA_1.04.02_8973_0133"
+    ],
+    [
+      "train-00065-of-00101",
+      "newseye-swe",
+      "newseye-swe/0356-0724_1877_01_18_pr-00004"
+    ],
+    [
+      "train-00065-of-00101",
+      "newseye-swe",
+      "newseye-swe/0785-398X_1865_05_20_pr-00004"
+    ],
+    [
+      "train-00067-of-00101",
+      "impact",
+      "impact/00538337"
+    ],
+    [
+      "train-00068-of-00101",
+      "impact",
+      "impact/00538526"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 36,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 1,
+  "heldout_borderline_top": [
+    [
+      "test-00000-of-00003.parquet",
+      69,
+      "p16",
+      "borderline",
+      5,
+      98,
+      0.1678
+    ]
+  ],
+  "peak_rss_mb": 91.98,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "rajasthani_language_records": 0,
+  "script_regex_records": 933
+}

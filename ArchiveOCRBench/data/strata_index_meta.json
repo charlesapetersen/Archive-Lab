@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 464,
-    "tier1_strata": 334,
-    "clusters_total": 1526,
-    "pages_total": 11613,
+    "strata_total": 465,
+    "tier1_strata": 335,
+    "clusters_total": 1527,
+    "pages_total": 11625,
     "unmapped_language_script_pairs": [
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
@@ -110,6 +110,7 @@
       "Pashto|Arab",
       "Pileni (Vaeakau-Taumako) / English|Latn",
       "Primitive Irish|Ogam",
+      "Rajasthani (Dhundhari)|Deva",
       "Rennellese (Mo-ngiki, Mo-ngava) / English|Latn",
       "Romanian|Cyrl",
       "Russian|Cyrs",
@@ -152,18 +153,18 @@
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
       "excluded_atlas_only": 395,
-      "unmapped_pending_audit": 210
+      "unmapped_pending_audit": 211
     },
     "by_eligibility_clusters": {
       "eligible": 904,
       "excluded": 395,
-      "pending": 227
+      "pending": 228
     },
     "by_convention_flags_status": {
-      "pending_audit": 1526
+      "pending_audit": 1527
     },
     "by_difficulty_rating": {
-      "pending": 1526
+      "pending": 1527
     }
   },
   "strata": {
@@ -4505,6 +4506,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N305:oszk-mek-27673-zrinyi-syrenaia-1651"
+      ]
+    },
+    "N307": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N307:macalister-1898-jeypore"
       ]
     },
     "N308": {
@@ -42081,6 +42091,38 @@
         "hun_Latn"
       ],
       "fineweb2_below_100m": false
+    },
+    "N307:macalister-1898-jeypore": {
+      "source_cluster_id": "N307:macalister-1898-jeypore",
+      "category": "unmapped_pending_audit",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "pending",
+        "reason": "Unmapped (language, script) pair(s) pending FineWeb-2 audit: Rajasthani (Dhundhari)|Deva."
+      },
+      "stratum": "N307",
+      "gt_tier": "Tier 1",
+      "page_count": 12,
+      "script_family": "Deva",
+      "lang_script_family": "rajasthani-dhundhari_Deva",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Rajasthani (Dhundhari)|Deva"
+      ]
     },
     "N308:europeana-nistor-6191": {
       "source_cluster_id": "N308:europeana-nistor-6191",
