@@ -26356,3 +26356,5 @@ Claude Fable 5.1 reviewed the 12 Processor source commits after `423d76d49` (all
   <!-- /W52.bench-expand-acquire-1-20261224-vangogh-drop -->
 - 2026-12-24 · §Benchmarks · W52.bench-expand-acquire-3 slice (standing item, stays open): dropped the downloaded lead `hebrew-genizah-ben-sira-68844` (deuterocanonical scripture with freely mirrored Hebrew text, and no manuscript plates); nothing frozen. No tried-gap recorded, since this was a ready lead.  <!-- /W52.bench-expand-acquire-3-20261224-ben-sira -->
 - 2026-12-24 · §bench · `W52.bench-expand-acquire-2` slice (standing, stays open): dropped ready lead `hebrew-scribal-practices-judean-72931` (plates have English captions, no transcription); nothing frozen. Record: `execution-plans/items/W52.bench-expand-slices/20261224-acquire-2-tov-scribal-practices.md`.  <!-- /W52.bench-expand-acquire-2-20261224-tov -->
+
+- 2026-12-24 W52.bench-expand-acquire-3 slice: dropped lead hebrew-genizah-sefer-tagin-56898 (no deterministic faithful per-image reference). · §bench <!-- /W52.bench-expand-acquire-3-20261224-sefer-tagin -->
