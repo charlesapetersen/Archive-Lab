@@ -343,6 +343,7 @@
     "n299_clallam_gibbs_1863.py": "c29eff4936ebaaa962fbc6b7f85932ad48f82860946a4522a9fb7d8a7e82da2b",
     "n29_malayalam_print.py": "a7f259f9a7a44f52e19037c637f00069a169254077c93f232e9e56ddac613afc",
     "n300_yi_vilne_htr.py": "97bfd8c96ac6839f39a2674ed7fff7e890b15bd18216ed0c40e3fdd775a3ca60",
+    "n302_georgian_ioseliani_1936.py": "0c95e24dfbc7ad53cd75081a16716360601d3cc579de0c75b9d575c13a0e1bfd",
     "n30_odia_print.py": "bb4c10aade05e14dec9a12da903b5dc8ed4254818150db630c3d51f28e9d68ae",
     "n31_kannada_print.py": "e6c4c451fc9ab2ea6f4f8d5bc50b03dfec03bd9bc17e7a571ee4b6d6b2827051",
     "n32_telugu_print.py": "d6a7a6109c54d11e2de397a4cdf51a78e15550678a8d4189adcbdb0d4b41ac84",
@@ -3830,6 +3831,15 @@
       "review_evidence": "15 interwar Eastern Yiddish cursive handwritten pages (1914-1935, 360 lines, 22,681 chars, zero unusual characters) drawn across 7 distinct archival document clusters from 3 repositories: YIVO RG 4 (New York: #7 Chernigov, #26 Eyner fun folk, #192 Ben-Tikvah, #206 Z. Gitelman), National Library of Lithuania (Vilnius: WWI memoirs), and CDIAK Lviv Fond 342 (Ahwa Zionist Youth correspondence, 1935). Manually corrected eScriptorium PAGE-XML Unicode transcriptions ordered top-to-bottom by TextRegion min-y (fixing out-of-order address headers such as 242_69_7). Visually inspected 6 representative pages (20240508_143939213.jpg, 242-1-64-14.jpg, page_Gitelman10.png, 20250303_161033367.jpg, 3607_page10.png, page_10.png). Kept conservatively at Tier 2 (external-human-unreviewed). Note: Zenodo metadata and README.txt state CC-BY-4.0 (HTML description footer notes CC-BY-NC-SA 4.0); publish_image=false. Companion Kraken model vilne_yiddish_8a.mlmodel (doi:10.5281/zenodo.18368111) was trained on this dataset and is exposed/excluded. Deterministic builder n300_yi_vilne_htr.py verified (stage1 == stage2). HF specialist search found johnlockejrr/pylaia-yiddish_synth_pytorch_2 (PyLaia synthetic Yiddish HTR) and itayinbar/Mishkefet-v1 (Hebrew cursive CNN+ViT+CTC). Clean pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows): 0 metadata hits, 0 passage hits (879 anchors), 0 image SHA-256 hits (incl. source ZIP), 0 intradraw matches (105 pairs), 0 heldout perceptual matches (35,100 pairs; 2 ultra-low-corr borderline max 0.0746), 0 manifest duplicates.",
       "sha256": "54ffb74e57f6c6535748101c156d0705f950da9db793c3cfcdb02605bf96ce56",
       "source_url": "https://zenodo.org/records/17602362",
+      "url_field": "reference_url"
+    },
+    "N302": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "ka.wikisource.org",
+      "notes": "12 clean, footnote-free Georgian Mkhedruli printed pages (pp. 24-28, 36-37, 39-41, 44-45; 23,304 chars) from Platon Ioseliani, Cxovreba Giorgi Mecametisa (Tbilisi, 1936). Fills Tier 1.b slot ka-type-mkhedruli. Kept conservatively at Tier 2 (minor transcriber slips vs print preserved untouched, e.g. p. 25 'საუკთესოჲსა საჭლმისა', p. 39 'მქადაგებელთაგან', p. 44 'ამასვე').",
+      "publisher": "Georgian Wikisource (revid 74958, started 2012-07-06 by Giako; visually checked against NPLG Iverieli 1936 image-only PDF)",
+      "sha256": "a5a24e0a6e6f7efe6cd767f1ae1bd6fe36008a105c84d33b580323fd1ba0d646",
+      "tier": 2,
       "url_field": "reference_url"
     },
     "N31": {

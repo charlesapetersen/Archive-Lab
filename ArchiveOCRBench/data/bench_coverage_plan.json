@@ -6704,8 +6704,10 @@
             "format_note": "printed book",
             "script": "Geor",
             "period": "1880–1940",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N302"
+            ],
+            "status_hint": "covered",
             "lead": "Open: Georgian Wikisource (ka.wikisource) ProofreadPage / National Parliamentary Library of Georgia",
             "notes": "Top missing Tier 1.b script.",
             "tries": [
@@ -14284,6 +14286,17 @@
       "slot_id": "yi-hw-19c-20c-cursive",
       "modality": "handwriting",
       "script": "Hebr"
+    },
+    "N302": {
+      "tier": "1.b",
+      "subgroup": "recommended_scholarly",
+      "language_id": "ka",
+      "language_name": "Georgian",
+      "script": "Geor",
+      "region": "Western Asia",
+      "country": "Georgia",
+      "modality": "type",
+      "slot_id": "ka-type-mkhedruli"
     }
   },
   "updated_date": "2026-12-25",

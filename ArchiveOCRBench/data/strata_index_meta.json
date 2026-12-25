@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 458,
+    "strata_total": 459,
     "tier1_strata": 334,
-    "clusters_total": 1520,
-    "pages_total": 11545,
+    "clusters_total": 1521,
+    "pages_total": 11557,
     "unmapped_language_script_pairs": [
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
@@ -49,6 +49,7 @@
       "Fulfulde|Arab",
       "Futuna-Aniwa (Aniwan) / English|Latn",
       "Gamilaraay / Darkinyung / English|Latn",
+      "Georgian|Geor",
       "Haida|Latn",
       "Hiligaynon|Latn",
       "Iban (Sea Dayak) and English|Latn",
@@ -149,19 +150,19 @@
       "4_historical_handwriting_cursive": 187,
       "5_pre_modern_paleography": 417,
       "6_underrepresented_languages_scripts": 133,
-      "excluded_atlas_only": 389,
+      "excluded_atlas_only": 390,
       "unmapped_pending_audit": 210
     },
     "by_eligibility_clusters": {
       "eligible": 904,
-      "excluded": 389,
+      "excluded": 390,
       "pending": 227
     },
     "by_convention_flags_status": {
-      "pending_audit": 1520
+      "pending_audit": 1521
     },
     "by_difficulty_rating": {
-      "pending": 1520
+      "pending": 1521
     }
   },
   "strata": {
@@ -4458,6 +4459,15 @@
       "cluster_count": 1,
       "source_cluster_ids": [
         "N300:zenodo-17602362-vilne-yiddish-htr"
+      ]
+    },
+    "N302": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N302:nplg-dspace-1234-65059-1936"
       ]
     },
     "N31": {
@@ -41866,6 +41876,38 @@
       "fineweb2_below_100m": false,
       "unmapped_language_scripts": [
         "Yiddish|Hebr"
+      ]
+    },
+    "N302:nplg-dspace-1234-65059-1936": {
+      "source_cluster_id": "N302:nplg-dspace-1234-65059-1936",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N302",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Geor",
+      "lang_script_family": "georgian_Geor",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Georgian|Geor"
       ]
     },
     "N31:kannada-wikisource": {
