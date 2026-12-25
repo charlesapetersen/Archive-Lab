@@ -1,0 +1,151 @@
+{
+  "stratum": "N328",
+  "draw_sha256": "2c41096a5a42c0527266d97b1748ff2cd2fff6d10cc21c093546974b2e1707e9",
+  "release": "cbeaba69179d5de122fbbc9e97b2a7d97942f688",
+  "inventory_source": "local_index",
+  "inventory_root": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index",
+  "fast_index_used": true,
+  "shards": 107,
+  "split_rows": {
+    "dev": 1170,
+    "test": 1170,
+    "train": 97151
+  },
+  "anchors": 485,
+  "anchor_len": 48,
+  "anchor_stride": 20,
+  "metadata_identifier_hits": [],
+  "text_identifier_hits": 236,
+  "text_identifier_samples": [
+    [
+      "dev-00000-of-00003",
+      "castilian",
+      "castilian/38"
+    ],
+    [
+      "dev-00000-of-00003",
+      "gado",
+      "gado/Mani_0012"
+    ],
+    [
+      "dev-00002-of-00003",
+      "impact",
+      "impact/00423629"
+    ],
+    [
+      "dev-00002-of-00003",
+      "safavi",
+      "safavi/98"
+    ],
+    [
+      "dev-00002-of-00003",
+      "muharaf",
+      "muharaf/Oussani2018-0284"
+    ],
+    [
+      "dev-00002-of-00003",
+      "safavi",
+      "safavi/45"
+    ],
+    [
+      "dev-00002-of-00003",
+      "safavi",
+      "safavi/120"
+    ],
+    [
+      "test-00000-of-00003",
+      "domingue",
+      "domingue/42"
+    ],
+    [
+      "test-00001-of-00003",
+      "fondue-es-print-19",
+      "fondue-es-print-19/antonio_jose_valdes_delirio_1816_Delirio I, en La prensa argentina 18 jun 1816_page-0006"
+    ],
+    [
+      "test-00002-of-00003",
+      "safavi",
+      "safavi/61"
+    ],
+    [
+      "test-00002-of-00003",
+      "safavi",
+      "safavi/93"
+    ],
+    [
+      "train-00007-of-00101",
+      "dta",
+      "dta/bruemmer_lexikon04_1913_page_152"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_1362608_1789_page_3"
+    ],
+    [
+      "train-00012-of-00101",
+      "dta",
+      "dta/hc_1390109_1789_page_4"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_conversationslexikon02_1854_page_70"
+    ],
+    [
+      "train-00020-of-00101",
+      "dta",
+      "dta/nn_nrhz083_1848_page_4"
+    ],
+    [
+      "train-00030-of-00101",
+      "aldicam",
+      "aldicam/ALDICAM-0005"
+    ],
+    [
+      "train-00030-of-00101",
+      "aldicam",
+      "aldicam/ALDICAM-0436"
+    ],
+    [
+      "train-00030-of-00101",
+      "aldicam",
+      "aldicam/ALDICAM-0555"
+    ],
+    [
+      "train-00030-of-00101",
+      "castilian",
+      "castilian/47"
+    ]
+  ],
+  "passage_hits": [],
+  "passage_hit_count": 0,
+  "image_byte_sha256_checked": 99491,
+  "image_byte_sha256_hits": [],
+  "intradraw_pairs": 66,
+  "intradraw_matches": [],
+  "intradraw_borderline_count": 3,
+  "manifest_duplicates": {
+    "image": [],
+    "truth": [],
+    "page_id": []
+  },
+  "heldout_perceptual_skipped": false,
+  "heldout_perceptual": {
+    "checked": true,
+    "skipped": false,
+    "source": "precomputed_cache",
+    "cache_dir": "/Users/cp1/Library/Caches/ArchiveSuiteRehearsal/churro-index"
+  },
+  "heldout_pages": {
+    "dev": 1170,
+    "test": 1170
+  },
+  "heldout_pairs": 28080,
+  "heldout_matches": [],
+  "heldout_borderline_count": 0,
+  "heldout_borderline_top": [],
+  "peak_rss_mb": 61.64,
+  "method": "All 107 pinned shards (99,491 records) audited locally via churro_audit_stream.py (precomputed fast index) against verified metadata/text snapshots and image-SHA-256 receipts on local internal-SSD index; NFKD alnum-folded 48-char passage anchors (stride 20).",
+  "arabic_language_records": 2367
+}
