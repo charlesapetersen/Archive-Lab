@@ -18,10 +18,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 397,
-    "tier1_strata": 300,
-    "clusters_total": 1391,
-    "pages_total": 10593,
+    "strata_total": 398,
+    "tier1_strata": 301,
+    "clusters_total": 1392,
+    "pages_total": 10612,
     "unmapped_language_script_pairs": [
       "Ahaggar Tamahaq (Tuareg) with French glosses|Tfng+Latn",
       "Algonquin|Latn",
@@ -107,20 +107,20 @@
       "3_tables_ledgers": 3,
       "4_historical_handwriting_cursive": 176,
       "5_pre_modern_paleography": 416,
-      "6_underrepresented_languages_scripts": 131,
+      "6_underrepresented_languages_scripts": 132,
       "excluded_atlas_only": 304,
       "unmapped_pending_audit": 188
     },
     "by_eligibility_clusters": {
-      "eligible": 887,
+      "eligible": 888,
       "excluded": 304,
       "pending": 200
     },
     "by_convention_flags_status": {
-      "pending_audit": 1391
+      "pending_audit": 1392
     },
     "by_difficulty_rating": {
-      "pending": 1391
+      "pending": 1392
     }
   },
   "strata": {
@@ -3750,6 +3750,24 @@
         "N265:nusaaksara-bug-lontara"
       ]
     },
+    "N266": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 30,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N266:pathnirvana-bjt-pali-test"
+      ]
+    },
+    "N267": {
+      "gt_tier": "Tier 1",
+      "gt_origin": "external-human-verified",
+      "pages": 19,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N267:atmo-jarring-prov351"
+      ]
+    },
     "N27": {
       "gt_tier": "Tier 1",
       "gt_origin": "external-human-verified",
@@ -4680,15 +4698,6 @@
         "N99:staatliche-museen-zu-berlin-berlp-ecc289",
         "N99:staatliche-museen-zu-berlin-berlp-eda1b9",
         "N99:staatliche-museen-zu-berlin-berlp-fa97c5"
-      ]
-    },
-    "N266": {
-      "gt_tier": "Tier 2",
-      "gt_origin": "external-human-unreviewed",
-      "pages": 30,
-      "cluster_count": 1,
-      "source_cluster_ids": [
-        "N266:pathnirvana-bjt-pali-test"
       ]
     }
   },
@@ -36529,6 +36538,69 @@
         "Buginese|Bugi"
       ]
     },
+    "N266:pathnirvana-bjt-pali-test": {
+      "source_cluster_id": "N266:pathnirvana-bjt-pali-test",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N266",
+      "gt_tier": "Tier 2",
+      "page_count": 30,
+      "script_family": "Sinh",
+      "lang_script_family": "pali_Sinh",
+      "fineweb2_pairs": [],
+      "fineweb2_below_100m": false,
+      "unmapped_language_scripts": [
+        "Pali|Sinh"
+      ]
+    },
+    "N267:atmo-jarring-prov351": {
+      "source_cluster_id": "N267:atmo-jarring-prov351",
+      "category": "6_underrepresented_languages_scripts",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "eligible",
+        "reason": "FineWeb-2 <100M words (chg_Arab)."
+      },
+      "stratum": "N267",
+      "gt_tier": "Tier 1",
+      "page_count": 19,
+      "script_family": "Arab",
+      "lang_script_family": "chg_Arab",
+      "fineweb2_pairs": [
+        "chg_Arab"
+      ],
+      "fineweb2_below_100m": true
+    },
     "N27:0": {
       "source_cluster_id": "N27:0",
       "category": "6_underrepresented_languages_scripts",
@@ -48085,38 +48157,6 @@
         "grc_Grek"
       ],
       "fineweb2_below_100m": true
-    },
-    "N266:pathnirvana-bjt-pali-test": {
-      "source_cluster_id": "N266:pathnirvana-bjt-pali-test",
-      "category": "excluded_atlas_only",
-      "acquisition_medium": "unknown",
-      "degradation_rating": "pending",
-      "difficulty_rating": "pending",
-      "convention_flags": {
-        "include_running_heads": false,
-        "include_folios": false,
-        "include_marginalia": null,
-        "include_footnotes": null,
-        "join_line_wrap_hyphens": false,
-        "expand_abbreviations": null,
-        "include_deletions": null
-      },
-      "convention_flags_status": "pending_audit",
-      "exposure_status": "none_known",
-      "eligibility": {
-        "status": "excluded",
-        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
-      },
-      "stratum": "N266",
-      "gt_tier": "Tier 2",
-      "page_count": 30,
-      "script_family": "Sinh",
-      "lang_script_family": "pali_Sinh",
-      "fineweb2_pairs": [],
-      "fineweb2_below_100m": false,
-      "unmapped_language_scripts": [
-        "Pali|Sinh"
-      ]
     }
   }
 }

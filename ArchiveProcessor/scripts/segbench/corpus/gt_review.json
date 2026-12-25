@@ -2,6 +2,7 @@
   "modules": {
     "asia_wikisource_verse.py": "ee0e127c401805a7cf8ddd5d9d731d959c55b05d8cf1de72b6d69a798eb37391",
     "atmo_jarring_prov24.py": "436277d66e7d3c6ca97ef7350e333506ae22ad72d63149b8023f22c399b4033a",
+    "atmo_jarring_prov351.py": "da3407df78bbbf70105b24634cdbfc865b9ebc96ebf056ba212d9d796a757294",
     "atmo_jarring_prov9.py": "5bd822fd0b327232c1694ce4cc63168419fe48c65d48ead04fea0c94bb9b39a5",
     "bawit_clackson.py": "888c2bc8d9cd57bef936d6642567efaf5c9e41973871cfe3b6f21f5800ac47a4",
     "bdrc_tibetan_subsets.py": "d3d8098a7ec63a4b4047279b6147656f75470a4ab4d21da72b4250ed2aa45fd9",
@@ -3200,6 +3201,15 @@
       "publisher_work": "https://huggingface.co/datasets/pathnirvana/sinhala-pali-ocr",
       "review_evidence": "Tier 2: 30 full-page Pali scans in Sinhala script (10 evenly spaced pages each from held-out BJT test volumes 12, 29 and 47; crop=None, prompt=None, no **bold** markdown markup, >=700 chars). Human-entered Unicode Pali text from tipitaka.lk aligned to printed lines; dataset card notes ~1-2% character differences vs physical print. Extracted deterministically by n266_pali_pathnirvana.py from pinned test-00000-of-00001.parquet SHA-256; three sample pages (bjt/12/218, bjt/29/180, bjt/47/192) were visually inspected for legibility, script alignment and layout. No text authored, checked or corrected by an LLM.",
       "sha256": "b5a369f29050595068c8df8526558fe11063636581878e3d35c687bcc91a9e22",
+      "url_field": "reference_url"
+    },
+    "N267": {
+      "gt_origin": "external-human-verified",
+      "host": "wayback.archive-it.org",
+      "publisher": "ATMO — Annotated Turki Manuscripts from the Jarring Collection Online (Lund University Library)",
+      "publisher_work": "https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/manuscripts/Jarring_Prov_351.transcript.xml",
+      "review_evidence": "Nineteen strictly clean full-page folio sides (all valid JPEGs in Archive-It 20260916124811id_ across ff. 3a-18b medical handbook body; f. 19a onward return 470-byte HTML placeholders in that snapshot) from Lund University Library MS Jarring Prov. 351 (Handbook of Medicine, coarse Khotan paper, early 20th c. / receipt dated 1331/1912-13, acquired in Kashghar 1929), paired with ATMO's CC BY-SA 4.0 diplomatic Perso-Arabic TEI P5 transcription by Gülnar Eziz and Akbar Amat (pinned XML SHA-256 3512c320c1872e4155b54a63eeff7d91cfbcb83e4643b5eb97ce1621d8a0a883). Extracted deterministically by atmo_jarring_prov351.py; zero add/del/gap/unclear/side-margin annotations, zero Latin editorial leaks, zero U+FFFD, >=10 lines and >=400 chars per page. Visual inspection of prov351_3a and prov351_3b confirmed legible rubricated medical text on Khotan paper matching line 1 verbatim. Distinct manuscript from N118 (Prov. 9 tales), N122 (Prov. 24 dream/victory book), and N176 (Prov. 328 Tadhkira), and outside the ocr-wp exposed list (Prov. 2, 3, 4, 5).",
+      "sha256": "9d83731c9e2402fd6e4c2cf1ebaf8cdd50cef2d57dc04cecc358a33f96a5e5f1",
       "url_field": "reference_url"
     },
     "N27": {
