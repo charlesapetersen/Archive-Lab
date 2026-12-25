@@ -19,10 +19,10 @@
     "1_historical_print_complex_layout"
   ],
   "summary": {
-    "strata_total": 524,
+    "strata_total": 525,
     "tier1_strata": 348,
-    "clusters_total": 1653,
-    "pages_total": 12353,
+    "clusters_total": 1654,
+    "pages_total": 12365,
     "unmapped_language_script_pairs": [
       "Abipón|Latn",
       "Afar / Saho / Nara / Beja / Fur / Agaw / Gumuz / Tigre / Amharic|Latn",
@@ -185,19 +185,19 @@
       "5_pre_modern_paleography": 456,
       "6_underrepresented_languages_scripts": 133,
       "7_marginalia_mixed_layout": 9,
-      "excluded_atlas_only": 455,
+      "excluded_atlas_only": 456,
       "unmapped_pending_audit": 214
     },
     "by_eligibility_clusters": {
       "eligible": 950,
-      "excluded": 455,
+      "excluded": 456,
       "pending": 248
     },
     "by_convention_flags_status": {
-      "pending_audit": 1653
+      "pending_audit": 1654
     },
     "by_difficulty_rating": {
-      "pending": 1653
+      "pending": 1654
     }
   },
   "strata": {
@@ -5191,6 +5191,15 @@
         "N346:princeton-geniza-project-jts-ena-ns-56-6",
         "N346:princeton-geniza-project-jts-jts-f230f2",
         "N346:princeton-geniza-project-nlr-aiu-61b49b"
+      ]
+    },
+    "N347": {
+      "gt_tier": "Tier 2",
+      "gt_origin": "external-human-unreviewed",
+      "pages": 12,
+      "cluster_count": 1,
+      "source_cluster_ids": [
+        "N347:de-heinsberg-1863"
       ]
     },
     "N35": {
@@ -49469,6 +49478,39 @@
       "unmapped_language_scripts": [
         "he|Hebr"
       ]
+    },
+    "N347:de-heinsberg-1863": {
+      "source_cluster_id": "N347:de-heinsberg-1863",
+      "category": "excluded_atlas_only",
+      "acquisition_medium": "unknown",
+      "degradation_rating": "pending",
+      "difficulty_rating": "pending",
+      "convention_flags": {
+        "include_running_heads": null,
+        "include_folios": null,
+        "include_marginalia": null,
+        "include_footnotes": null,
+        "join_line_wrap_hyphens": null,
+        "expand_abbreviations": null,
+        "include_deletions": null
+      },
+      "convention_flags_status": "pending_audit",
+      "has_marginalia": false,
+      "has_mixed_print_hw": false,
+      "exposure_status": "none_known",
+      "eligibility": {
+        "status": "excluded",
+        "reason": "Non-Tier-1 (Tier 2); retained in Historian Atlas."
+      },
+      "stratum": "N347",
+      "gt_tier": "Tier 2",
+      "page_count": 12,
+      "script_family": "Latn",
+      "lang_script_family": "deu_Latn",
+      "fineweb2_pairs": [
+        "deu_Latn"
+      ],
+      "fineweb2_below_100m": false
     },
     "N35:codex-suprasliensis": {
       "source_cluster_id": "N35:codex-suprasliensis",
