@@ -417,6 +417,7 @@
     "n34_welsh_print.py": "b2e74e2cc6e17accdb0dd3b4e5e1a0417280be224d1727c22c4512f620e31c24",
     "n350_el_plbat37_greek_papyri.py": "1dafa2d572bc9343341859d00c961f5c479552c2b7ccb02ce3fb66769d443f66",
     "n351_ru_sbornik_1898_tables.py": "463dae3c65b909ba31b0f996565bc6ac7689314cf0b1d59030c6d450f058e3ae",
+    "n354_zh_npm_song_letters.py": "77a550fa48c6d6665b874715547c59224546ceeaeb808204ec8a4abd5c123448",
     "n35_suprasliensis.py": "3da8fd851fdd90c293af78d6ea527f129fa15e2667c3682d8dac3de7d574677c",
     "n37_balangtamak.py": "cbde55af6a613a68658adc6aeddcc78567448589151ea32436a265c1878b0def",
     "n38_sinhala_acts.py": "2afe3d730f028f9c6b3853ac594b3d87224e4b57da09f878660eed6bcc3c0f02",
@@ -4589,6 +4590,16 @@
       "script_sha256": "463dae3c65b909ba31b0f996565bc6ac7689314cf0b1d59030c6d450f058e3ae",
       "sha256": "a972bf2ba65496b1a4d54a4bc0f1c4ec7be26fcef03d83643421d375b10cd1ac",
       "url_field": "reference_url"
+    },
+    "N354": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "commons.wikimedia.org",
+      "note": "Tier 1.a zh-hw-song-letters-chidu (15 single-leaf Song dynasty semi-cursive, cursive & running-regular brush letter sheets across 10 authors from National Palace Museum Taipei Open Data, CC BY 4.0). Tightly cropped to remove album mounts, external title slips, museum plaques & color charts.",
+      "publisher": "National Palace Museum, Taipei (Open Data 書畫類, CC BY 4.0; archived via bookget-py on Wikimedia Commons Category:宋賢牋牘 & Category:宋人牋牘).",
+      "review_evidence": "Inspected n354_zh_npm_song_letters.py (SHA-256 77a550fa48c6d6665b874715547c59224546ceeaeb808204ec8a4abd5c123448): deterministic pdftotext extractor for NPM Open Data 釋文（各記錄） field + Pillow tight sheet cropper, zero AI/LLM transcription calls. Visually inspected all 15 cropped 300 ppi leaves (contact_cropped.jpg, contact_fixed6.jpg, contact_fixed5.jpg) plus zoomed leaf boundaries for the 3 two-leaf letters (ye_mengding_241_04, chen_cun_241_10, zhang_xiaobo_248_10). 15 leaves, 10 authors, 1,658 chars, publish_image=false (mirror check pending release; source CC BY 4.0). Clean CHURRO-DS cbeaba69 audit (93.25 MB peak RSS, fast_index_used=true, 0 metadata hits, 0/44 passage hits, 0/99,491 image SHA-256 hits, 0/35,100 held-out perceptual matches, 0/105 intradraw matches, 0 manifest duplicates; text_identifier_hits=8 are short 2-char author substrings in 5,179 unrelated Chinese records). Dual-mirrored 31/31 files (55,483,694 B) SHA-256 verified to ~/Models and /Volumes/Archive Test (draw_sha256=8263f43a2cbe82808bad45394b1e0fc2bd20327806a3a89fd7235b01d1062a6c).",
+      "script_sha256": "77a550fa48c6d6665b874715547c59224546ceeaeb808204ec8a4abd5c123448",
+      "sha256": "8263f43a2cbe82808bad45394b1e0fc2bd20327806a3a89fd7235b01d1062a6c",
+      "url_field": "edition_url"
     },
     "N37": {
       "gt_origin": "external-human-unreviewed",

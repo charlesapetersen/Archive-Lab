@@ -5535,11 +5535,14 @@
             "format_note": "letters/epistles (chidu/jiandu)",
             "script": "Hant",
             "period": "960-1279 CE",
-            "strata": [],
+            "strata": [
+              "N354"
+            ],
             "lead": "Wikimedia Commons NPM Taipei Open Data (CC BY 4.0): Category:宋賢牋牘 (NPM-故書000241, 20p), Category:宋人牋牘 (NPM-故書000248, 27p), Category:宋人尺牘 (NPM-贈書000337, 5p), Category:宋人法書 (NPM-故書000243..000246, 185p); embedded institutional 釋文 (same pipeline as N349).",
             "notes": "Autonomous substitute for zh-hw-song-land-deeds (2026-12-25). Distinct from existing strata: Distinct from N212 (Tang-Song Dunhuang manuscript bookhand xiejingti, religious/literary scrolls) and N349 (Qing dynasty 1800-1940 chidu brush letters, 700-800 years later).",
             "substituted_from": "zh-hw-song-land-deeds",
-            "distinct_from": "Distinct from N212 (Tang-Song Dunhuang manuscript bookhand xiejingti, religious/literary scrolls) and N349 (Qing dynasty 1800-1940 chidu brush letters, 700-800 years later)."
+            "distinct_from": "Distinct from N212 (Tang-Song Dunhuang manuscript bookhand xiejingti, religious/literary scrolls) and N349 (Qing dynasty 1800-1940 chidu brush letters, 700-800 years later).",
+            "stratum": "N354"
           },
           {
             "slot_id": "zh-hw-caoshu-cursive",
@@ -21395,6 +21398,12 @@
       "language_id": "zh",
       "language_name": "Chinese (Classical / Modern)",
       "slot_id": "zh-hw-caoshu-cursive"
+    },
+    "N354": {
+      "tier": "1.a",
+      "language_id": "zh",
+      "language_name": "Chinese (Classical / Modern)",
+      "slot_id": "zh-hw-song-letters-chidu"
     }
   },
   "updated_date": "2026-12-25",
