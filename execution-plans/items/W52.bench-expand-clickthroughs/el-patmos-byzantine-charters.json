@@ -8,19 +8,19 @@
   "blocker": "Helios catalogues both PDFs as open access. Both publisher file requests returned HTTP 403 in the fetch queue.",
   "what_to_download": "Open the Helios records for A (7361) and B (7359) in a browser. Save any available publisher files to ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/el-patmos-byzantine-charters/. Check for human-encoded Unicode text before intake. Match at least 10 distinct original or contemporary Greek charter images from the printed plates or Pandektis records to their diplomatic transcriptions by shelfmark and edition number. If the books supply scan-only text, check whether the publisher can supply an authorized human-encoded edition or whether the same witnesses are available in TLG 5315 through permitted access.",
   "pre_vet": {
-    "confirmed_plates_ge_10": null,
+    "confirmed_plates_ge_10": false,
     "confirmed_original_script": true,
-    "text_layer_type": null,
+    "text_layer_type": "ocr_embedded",
     "ill_page_range": null,
     "provider": "Helios, National Hellenic Research Foundation"
   },
-  "notes": "Era Vranoussi edited vol. A, Imperial Documents, with plates (https://helios.eie.gr/helios/handle/10442/7361). Maria Nystazopoulou-Pelekidou edited vol. B, Documents of Public Officials, 1073–1288 (https://helios.eie.gr/helios/handle/10442/7359). Pandektis catalogues 107 Byzantine Patmos documents with images on individual records. TLG lists 81 works as Acta Monasterii Patmi (5315). The expected draw is at least 10 distinct charters across those holdings. Exact page alignment, downloadable image quality and machine-readable reference provenance remain to be verified. See 20261225-W52.bench-expand-acquire-3-el-hw-byz-documentary-charters-source.md.\nDownloaded 2026-12-25 via Helios EIE browser session: b020011.pdf (Vol. A, 52 MB, 600 pp., 600 img pp.) and b020021.pdf (Vol. B, 32 MB, 340 pp., 340 img pp.) into ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/el-patmos-byzantine-charters/.",
-  "status": "downloaded",
+  "notes": "Era Vranoussi edited vol. A, Imperial Documents, with plates (https://helios.eie.gr/helios/handle/10442/7361). Maria Nystazopoulou-Pelekidou edited vol. B, Documents of Public Officials, 1073–1288 (https://helios.eie.gr/helios/handle/10442/7359). Pandektis catalogues 107 Byzantine Patmos documents with images on individual records. TLG lists 81 works as Acta Monasterii Patmi (5315). The expected draw is at least 10 distinct charters across those holdings. Exact page alignment, downloadable image quality and machine-readable reference provenance remain to be verified. See 20261225-W52.bench-expand-acquire-3-el-hw-byz-documentary-charters-source.md.\nDownloaded 2026-12-25 via Helios EIE browser session: b020011.pdf (Vol. A, 52 MB, 600 pp., 600 img pp.) and b020021.pdf (Vol. B, 32 MB, 340 pp., 340 img pp.) into ~/Library/Caches/ArchiveSuiteRehearsal/clickthroughs/el-patmos-byzantine-charters/.\nDropped 2026-12-25 (W52.bench-expand-acquire-2): verified both PDFs are text-only scans with NO charter photographic plates (Vol. A colophon PDF p. 596 states phototypic plates were printed separately by Melissa, 1980; Vol. A contains only 1 inline word crop on PDF p. 229 and Vol. B only 3 maps on PDF pp. 322–324) and carry dirty embedded 2008 Adobe Acrobat 8.0 OCR (Producer: 'Adobe Acrobat 8.0 Image Conversion Plug-in'; e.g. 'ΕΚΑΟΣΙΣ' for 'ΕΚΔΟΣΙΣ', stripped polytonic accents/breathings). Slot el-hw-byz-documentary-charters was already retired at 3/3 tries in f3e49cd5a and replaced by el-hw-wooden-mummy-labels (frozen as N316).",
+  "status": "dropped",
   "added_by": "W52.bench-expand-acquire-3",
   "added_date": "2026-12-25",
   "triage": {
-    "bucket": "ready",
+    "bucket": "drop",
     "checked_date": "2026-12-25",
-    "summary": "Scans/plates and target-script text present: 2 files (88.3 MB), 940 PDF pp. (940 pp. w/ 940 imgs), 0 img files, 2,138,994 text chars [Greek 96% (1,726,077), Latin 4% (80,726)]."
+    "summary": "Text-only scanned editions with NO charter photographic plates (Vol. A colophon PDF p. 596: plates printed separately by Melissa 1980; only 1 inline word crop in Vol. A p. 229 and 3 maps in Vol. B pp. 322-324) and embedded 2008 Adobe Acrobat 8.0 OCR (stripped polytonic Greek, errors like ΕΚΑΟΣΙΣ). Dropped."
   }
 }
