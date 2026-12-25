@@ -2025,70 +2025,17 @@
             ]
           },
           {
-            "slot_id": "ar-hw-sudani-west-africa",
-            "title": "17c–19c West African / Sūdānī (Timbuktu / Sahelian) Arabic manuscript",
+            "slot_id": "ar-hw-andalusi-iberian",
+            "title": "11c–15c Andalusī / Nasrid Iberian Arabic legal, archival & scholarly manuscript",
             "modality": "handwriting",
-            "format_note": "scholarly & archival MS",
+            "format_note": "Andalusī round bookhand and notarial/chancery cursive (non-scriptural)",
             "script": "Arab",
-            "period": "1650–1910",
+            "period": "1000–1500",
             "strata": [],
             "status_hint": "open",
-            "lead": "HMML / British Library EAP / Library of Congress Timbuktu / Zenodo",
-            "notes": "Major distinct regional manuscript tradition across Timbuktu, Kano, and Sokoto archives.",
-            "tries": [
-              {
-                "date": "2026-12-24",
-                "reason": "2026-12-24 search: no released page-aligned verified Sudani-hand text found; OpenITI MAKHZAN has 3 sudani pages; a 2023 JATIT HTR paper reports a set with no release found; LoC Omar ibn Said has no published Arabic transcription found",
-                "reopen": "a released page-aligned Sudani/West African Arabic HTR set or edition with at least ten pages"
-              },
-              {
-                "date": "2026-12-24",
-                "reason": "2026-12-24 second search: editions pairing facsimiles with typed Arabic and a 2025-26 HTR release search; no usable page-aligned Sudani-hand Arabic text found (Lange 1987 Borno chronicle prints 65 pp. of Arabic with only 2 plates on the listing)",
-                "reopen": "a released page-aligned Sudani/West African Arabic HTR set, or an edition with at least ten manuscript pages beside matching typed Arabic"
-              }
-            ],
-            "fallback_candidates": [
-              {
-                "group": "C",
-                "pages": "2",
-                "tier": "Tier 1",
-                "source": "Lange (1987) Borno chronicle (2 plates — logged in clickthroughs: ar-lange-1987-borno-chronicle)",
-                "url": ""
-              }
-            ],
-            "live_tries": [
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks",
-                  "De Gruyter Brill (Stanford EZproxy)"
-                ],
-                "outcome": "none_found",
-                "reason": "SearchWorks holds Le trésor des manuscrits de Timbuktu (12414247, 166 pp. facsimiles — verify if Arabic transcriptions included) and Anderson/Barta 1870 Mandingo Arabic letter facsimile (14898981, online); Lange 1987 already logged in clickthroughs.",
-                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
-              },
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks (Online-only)",
-                  "Project MUSE (Stanford EZproxy)"
-                ],
-                "outcome": "none_found",
-                "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
-                "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
-              },
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks (specialist/native-script)",
-                  "Cambridge Core (Stanford EZproxy)",
-                  "PARADISEC"
-                ],
-                "outcome": "none_found",
-                "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
-                "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
-              }
-            ]
+            "lead": "CSIC (Documentos arábigo-granadinos / Al-Maktaba) / BNE / Archivo Histórico Nacional / Zenodo / HTR-United",
+            "notes": "Distinct medieval Western Islamic Iberian/Andalusī tradition (separate from 18c–19c Maghrebi scholarly treatises N40/N53, Mashriqi naskh N153, and Mamluk chancery N234). Substituted 1-for-1 for retired ar-hw-sudani-west-africa (try 3/3).",
+            "tries": []
           },
           {
             "slot_id": "ar-hw-persianate-indian-nastaliq",
@@ -15342,6 +15289,77 @@
       },
       "lead": "Kansallisarkisto/ArchXAI_Cyrillic_htr_training_data (Hugging Face README, ungated Dec 2026 release from National Archives of Finland / Estonia / Latvia Interreg ArchXAI project)",
       "format_note": "archival administrative & parish registers (pre-1918 Cyrillic cursive)"
+    },
+    {
+      "id": "ar-hw-sudani-west-africa",
+      "language_id": "ar",
+      "title": "17c–19c West African / Sūdānī (Timbuktu / Sahelian) Arabic manuscript",
+      "modality": "handwriting",
+      "script": "Arab",
+      "period": "1650–1910",
+      "date": "2026-12-25",
+      "reason": "ar-hw-sudani-west-africa reached try 3/3 (plus 3/3 live-session tries) with no open-licensed >=10p Arabic-language West African/Sudani manuscript dataset or facsimile+transcription edition. (N161 from Zenodo 20392539 al-Wangari Library Timbuktu remains in Tier 3 breadth pending owner question.)",
+      "reopen": "An open-licensed >=10p Arabic-language West African / Sudani (Timbuktu, Sokoto, Borno, Senegambia, or Chinguetti) manuscript deposit pairing unwatermarked page images with page-aligned diplomatic Arabic transcriptions.",
+      "tries": [
+        {
+          "date": "2026-12-24",
+          "reason": "2026-12-24 search: no released page-aligned verified Sudani-hand text found; OpenITI MAKHZAN has 3 sudani pages; a 2023 JATIT HTR paper reports a set with no release found; LoC Omar ibn Said has no published Arabic transcription found",
+          "reopen": "a released page-aligned Sudani/West African Arabic HTR set or edition with at least ten pages"
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "2026-12-24 second search: editions pairing facsimiles with typed Arabic and a 2025-26 HTR release search; no usable page-aligned Sudani-hand Arabic text found (Lange 1987 Borno chronicle prints 65 pp. of Arabic with only 2 plates on the listing)",
+          "reopen": "a released page-aligned Sudani/West African Arabic HTR set, or an edition with at least ten manuscript pages beside matching typed Arabic"
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Third engine search (with all 3 live-session tries already exhausted 2026-12-24) screened source_harvest.py, Zenodo API (bestmatch & mostrecent across 10+ regional/Ajami queries), Hugging Face Datasets API (9 regional/script queries), GitHub API & SakeenaB/ajami-htr (stacked ensemble on Fulfulde/Hausa Ajami Zenodo 20392539), OpenAlex 2022-2026 (Wolof Ajami 10.63317/4pz98ojeeqpw; Fulfulde/Hausa 10.1007/978-3-032-04627-7_36 = Zenodo 20392539; OpenITI MAKHZAN 10.5334/johd.465 = 3 Sudani pages; ATHAAR arxiv.2611.08091 medieval scientific Arabic), and Internet Archive API (EN & AR queries). Verified F-878d6672 (Anderson 1870 Appendix, narrativeofjourn00ande) carries only Blyden's English translation of the 1868 Mandingo Arabic letter with no Arabic transcription. No open-licensed >=10p Arabic-language Sudani/West African manuscript dataset or facsimile+transcription edition found.",
+          "reopen": "An open-licensed >=10p Arabic-language West African / Sudani (Timbuktu, Sokoto, Borno, Senegambia, or Chinguetti) manuscript deposit pairing unwatermarked page images with page-aligned diplomatic Arabic transcriptions."
+        }
+      ],
+      "fallback_candidates": [
+        {
+          "group": "C",
+          "pages": "2",
+          "tier": "Tier 1",
+          "source": "Lange (1987) Borno chronicle (2 plates — logged in clickthroughs: ar-lange-1987-borno-chronicle)",
+          "url": ""
+        }
+      ],
+      "live_tries": [
+        {
+          "date": "2026-12-24",
+          "portals": [
+            "Stanford SearchWorks",
+            "De Gruyter Brill (Stanford EZproxy)"
+          ],
+          "outcome": "none_found",
+          "reason": "SearchWorks holds Le trésor des manuscrits de Timbuktu (12414247, 166 pp. facsimiles — verify if Arabic transcriptions included) and Anderson/Barta 1870 Mandingo Arabic letter facsimile (14898981, online); Lange 1987 already logged in clickthroughs.",
+          "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+        },
+        {
+          "date": "2026-12-24",
+          "portals": [
+            "Stanford SearchWorks (Online-only)",
+            "Project MUSE (Stanford EZproxy)"
+          ],
+          "outcome": "none_found",
+          "reason": "Searched Stanford SearchWorks (Online-only filter) and Project MUSE (Stanford EZproxy); returned secondary scholarship or unaligned texts without >=10p facsimile+original-script transcription. Proceed to Live Try 3 (regional portals, Brepols/CrossAsia/PARADISEC/AILLA, and deep native-script SearchWorks).",
+          "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+        },
+        {
+          "date": "2026-12-24",
+          "portals": [
+            "Stanford SearchWorks (specialist/native-script)",
+            "Cambridge Core (Stanford EZproxy)",
+            "PARADISEC"
+          ],
+          "outcome": "none_found",
+          "reason": "Live Try 3 searched specialist author/native-script Stanford SearchWorks queries, Cambridge Core (Stanford EZproxy), and PARADISEC; no qualifying >=10p facsimile+original-script edition located across all 3 live-session tries. Eligible for ILL/archive-specific acquisition or scarce-material fallback once engine tries reach 3/3.",
+          "reopen": "Reopen if a dedicated facsimile+transcription critical edition, paleography album, or Stanford-subscribed primary-source collection is identified."
+        }
+      ],
+      "replaced_by": "ar-hw-andalusi-iberian"
     }
   ],
   "tier4": {
