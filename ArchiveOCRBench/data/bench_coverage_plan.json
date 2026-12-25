@@ -2645,81 +2645,17 @@
             ]
           },
           {
-            "slot_id": "zh-hw-kaishu-ms",
-            "title": "Ming/Qing formal regular-script (kaishu) archival memorials & copied books",
+            "slot_id": "zh-hw-song-land-deeds",
+            "title": "Song dynasty (10c–13c) excavated land deeds & commercial contracts",
             "modality": "handwriting",
-            "format_note": "archival memorial / MS",
             "script": "Hant",
-            "period": "1500–1911",
+            "period": "10c–13c",
             "strata": [],
-            "status_hint": "open",
-            "lead": "Academia Sinica / National Palace Museum / Harvard-Yenching",
-            "notes": "Formal brush-written kaishu / guange-ti memorials (dangan) and manuscript books (chaoben).",
-            "tries": [
-              {
-                "date": "2026-12-24",
-                "reason": "Checked ByteDance/AncientDoc (HF, CC0-1.0, arXiv:2509.09731: Qwen2.5-VL-72B pre-annotated with incomplete proofreading — 乾坤正切序 is on shidianguji.com and hallucinates 4 solar terms on page_13; 军事布营法规 21 pp. is an unmirrored late-Qing kaishu manuscript but label.csv contains VLM typos 兩/雨, 曰/日, 己/已, 蓬/達, 鄣/解, 但/坦, 者/看 and omissions), beibeifeng/openguji-rare-gazetteers-ocr (dual-engine AI OCR PaddleOCR-VL-1.8 + Qwen3-VL-8B), zh.wikisource Index: manuscript hits (争玉板/明史鈔略 unproofread q1; CU3783374 度支部清理財政處檔案 8 pp. and Koseinikki 9 pp. below 10-page floor), Zenodo Chinese/English queries (Chu Chen-Yu AI-assisted unreviewed series incl. 24812456/24440278; 18549723 unattributed zip; 23678708 <10 zh pages, no images; 14452717 woodblock), and Academia Sinica/NPM (scans/catalogs only, no open page-aligned human GT). See slice note and dead-ends.jsonl.",
-                "reopen": "Find an open downloadable >=10-page Ming/Qing formal regular-script (kaishu) archival memorial or copied-book manuscript dataset with independent human-verified page-aligned transcriptions (or independently transcribe >=10 pages of 军事布营法规 from ByteDance/AncientDoc)."
-              },
-              {
-                "date": "2026-12-24",
-                "reason": "Screened JIA244601/Handwritten-Historical-Archive-Image-Dataset-of-Modern-China_1840_1949 (HF, MIT: 9,452 real images, but 1919-1949 Republican era and single-line/column crops, not full-page Ming/Qing), hiuyi/Ancient-Bench (HF gated institutional form), SCUT-DLVCLab/HisDoc1B & HCIILAB/M5HisDoc (gated behind institutional stamp + recent publications), GoThereGit/EvaHan (registration-gated; ENC-PSL/evahan-ultraglyph is synthetic lines), zh.wikisource Index: additional hits (南詔蒙段野史 mostly q1, 雲南縣誌 8 pp. Republican, 封神真形圖 3-4 char portrait captions only), HF/Zenodo API sweeps (kaishu/ming/qing/chaoben/guji/memorial), and NTU/NPM portals (scan/metadata/login only, no open bulk page-aligned human GT). See slice note and dead-ends.jsonl.",
-                "reopen": "Find an open downloadable >=10-page Ming/Qing formal regular-script (kaishu) archival memorial or copied-book dataset with independent human-verified page-aligned transcriptions (or independently transcribe >=10 pages of 军事布营法规 from ByteDance/AncientDoc, or hand off a verified library facsimile+transcription volume on try 3)."
-              }
-            ],
-            "fallback_candidates": [
-              {
-                "group": "B",
-                "pages": "9",
-                "tier": "Tier 1",
-                "source": "zh.wikisource Index:Koseinikki (航西日記).pdf (9/9 q=4)",
-                "url": "https://zh.wikisource.org/wiki/Index:Koseinikki_(%E8%88%AA%E8%A5%BF%E6%97%A5%E8%A8%98).pdf"
-              },
-              {
-                "group": "B",
-                "pages": "8",
-                "tier": "Tier 1/2",
-                "source": "zh.wikisource Index:CU3783374 度支部清理財政處檔案.pdf (6 q=4, 2 other)",
-                "url": "https://zh.wikisource.org/"
-              },
-              {
-                "group": "B",
-                "pages": "8",
-                "tier": "Tier 2",
-                "source": "zh.wikisource Index:NLC403-312001079881-79489 雲南縣誌 (7 q=3, 1 q=4)",
-                "url": "https://zh.wikisource.org/"
-              },
-              {
-                "group": "B",
-                "pages": "<=9",
-                "tier": "Tier 1",
-                "source": "Brill HO4 chinese-epistolary-letters-26948 Ch. 11 (already downloaded in clickthroughs)",
-                "url": ""
-              }
-            ],
-            "live_tries": [
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks",
-                  "De Gruyter Brill (Stanford EZproxy)"
-                ],
-                "outcome": "none_found",
-                "reason": "Stanford East Asia Library holds Qing dai Jiangnan Arsenal archives (15072246, 4 vols. facsimiles — verify paired transcriptions in Live Try 2); Brill proxy returned secondary chapters.",
-                "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
-              },
-              {
-                "date": "2026-12-24",
-                "portals": [
-                  "Stanford SearchWorks (Online-only)",
-                  "Project MUSE (Stanford EZproxy)"
-                ],
-                "outcome": "lead_logged",
-                "lead_id": "zh-qing-palace-memorials-db",
-                "reason": "Found online Stanford / Project MUSE resource on Live Try 2; logged zh-qing-palace-memorials-db in W52.bench-expand-clickthroughs/.",
-                "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
-              }
-            ]
+            "lead": "Stanford East Asia Library (SearchWorks in00000111419, Chu tu Song dai mai di quan ji shi, 2022, 2 vols.)",
+            "notes": "Autonomous substitute for zh-hw-kaishu-ms (2026-12-25). Distinct from existing strata: zh-hw-vernacular-deeds (Ming–Qing), N212 (Tang–Song Dunhuang literary/administrative MSS), N191 (woodblock print)",
+            "substituted_from": "zh-hw-kaishu-ms",
+            "distinct_from": "zh-hw-vernacular-deeds (Ming–Qing), N212 (Tang–Song Dunhuang literary/administrative MSS), N191 (woodblock print)",
+            "source_find": "F-133efbc1"
           },
           {
             "slot_id": "zh-hw-caoshu-cursive",
@@ -15863,6 +15799,119 @@
       },
       "lead": "Ktiv (NLI) / Biblioteca Palatina / Zenodo",
       "format_note": "manuscript codex"
+    },
+    {
+      "id": "zh-hw-kaishu-ms",
+      "language_id": "zh",
+      "title": "Ming/Qing formal regular-script (kaishu) archival memorials & copied books",
+      "modality": "handwriting",
+      "script": "Hant",
+      "period": "1500–1911",
+      "date": "2026-12-25",
+      "reason": "Retired zh-hw-kaishu-ms at 3/3 tries (no open downloadable >=10p Ming/Qing kaishu archival memorial/copied-book dataset with independent human-verified page-aligned Unicode GT; ICDAR2019HDRC_1 is login-gated on TC-11 and 軍事佈營法規 is mirrored on shidianguji.com). Promoted open off-list find F-133efbc1 1-for-1 (handwriting->handwriting).",
+      "reopen": "Download >=20 paired Qing kaishu palace memorial scans + human transcriptions from Stanford-subscribed SearchWorks 10426872 (zh-qing-palace-memorials-db), or register on tc11.cvc.uab.es to download ICDAR2019HDRC_1 (note: structured family records, not palace memorials).",
+      "tries": [
+        {
+          "date": "2026-12-24",
+          "reason": "Checked ByteDance/AncientDoc (HF, CC0-1.0, arXiv:2509.09731: Qwen2.5-VL-72B pre-annotated with incomplete proofreading — 乾坤正切序 is on shidianguji.com and hallucinates 4 solar terms on page_13; 军事布营法规 21 pp. is an unmirrored late-Qing kaishu manuscript but label.csv contains VLM typos 兩/雨, 曰/日, 己/已, 蓬/達, 鄣/解, 但/坦, 者/看 and omissions), beibeifeng/openguji-rare-gazetteers-ocr (dual-engine AI OCR PaddleOCR-VL-1.8 + Qwen3-VL-8B), zh.wikisource Index: manuscript hits (争玉板/明史鈔略 unproofread q1; CU3783374 度支部清理財政處檔案 8 pp. and Koseinikki 9 pp. below 10-page floor), Zenodo Chinese/English queries (Chu Chen-Yu AI-assisted unreviewed series incl. 24812456/24440278; 18549723 unattributed zip; 23678708 <10 zh pages, no images; 14452717 woodblock), and Academia Sinica/NPM (scans/catalogs only, no open page-aligned human GT). See slice note and dead-ends.jsonl.",
+          "reopen": "Find an open downloadable >=10-page Ming/Qing formal regular-script (kaishu) archival memorial or copied-book manuscript dataset with independent human-verified page-aligned transcriptions (or independently transcribe >=10 pages of 军事布营法规 from ByteDance/AncientDoc)."
+        },
+        {
+          "date": "2026-12-24",
+          "reason": "Screened JIA244601/Handwritten-Historical-Archive-Image-Dataset-of-Modern-China_1840_1949 (HF, MIT: 9,452 real images, but 1919-1949 Republican era and single-line/column crops, not full-page Ming/Qing), hiuyi/Ancient-Bench (HF gated institutional form), SCUT-DLVCLab/HisDoc1B & HCIILAB/M5HisDoc (gated behind institutional stamp + recent publications), GoThereGit/EvaHan (registration-gated; ENC-PSL/evahan-ultraglyph is synthetic lines), zh.wikisource Index: additional hits (南詔蒙段野史 mostly q1, 雲南縣誌 8 pp. Republican, 封神真形圖 3-4 char portrait captions only), HF/Zenodo API sweeps (kaishu/ming/qing/chaoben/guji/memorial), and NTU/NPM portals (scan/metadata/login only, no open bulk page-aligned human GT). See slice note and dead-ends.jsonl.",
+          "reopen": "Find an open downloadable >=10-page Ming/Qing formal regular-script (kaishu) archival memorial or copied-book dataset with independent human-verified page-aligned transcriptions (or independently transcribe >=10 pages of 军事布营法规 from ByteDance/AncientDoc, or hand off a verified library facsimile+transcription volume on try 3)."
+        },
+        {
+          "date": "2026-12-25",
+          "reason": "Try 3/3: checked ICDAR2019HDRC_1 (FamilySearch Chinese family records, CC BY-NC-SA 3.0, PAGE-XML) — verified via fetch-job that both file_down endpoints return 'You have to be logged to download files' and no open HF/Zenodo/Kaggle mirror exists; checked 軍事佈營法規 (the last ByteDance/AncientDoc kaishu MS candidate) — confirmed mirrored on shidianguji.com (Check 1 exposure, compounding Try 1 GT rejection); swept ModelScope/OpenXLab/ICDAR/HTR-United/cneud/ocr-gt and Stanford SearchWorks. No open downloadable >=10p Ming/Qing kaishu archival memorial/copied-book dataset with independent human-verified page-aligned Unicode GT. Existing click-through lead zh-qing-palace-memorials-db (SearchWorks 10426872) remains pending for Stanford-subscribed NPM database retrieval.",
+          "reopen": "Download >=20 paired Qing kaishu palace memorial scans + human transcriptions from Stanford-subscribed SearchWorks 10426872 (zh-qing-palace-memorials-db), or register on tc11.cvc.uab.es to download ICDAR2019HDRC_1 (note: structured family records, not palace memorials)."
+        }
+      ],
+      "replaced_by": "zh-hw-song-land-deeds",
+      "previous_slot": {
+        "slot_id": "zh-hw-kaishu-ms",
+        "title": "Ming/Qing formal regular-script (kaishu) archival memorials & copied books",
+        "modality": "handwriting",
+        "format_note": "archival memorial / MS",
+        "script": "Hant",
+        "period": "1500–1911",
+        "strata": [],
+        "status_hint": "open",
+        "lead": "Academia Sinica / National Palace Museum / Harvard-Yenching",
+        "notes": "Formal brush-written kaishu / guange-ti memorials (dangan) and manuscript books (chaoben).",
+        "tries": [
+          {
+            "date": "2026-12-24",
+            "reason": "Checked ByteDance/AncientDoc (HF, CC0-1.0, arXiv:2509.09731: Qwen2.5-VL-72B pre-annotated with incomplete proofreading — 乾坤正切序 is on shidianguji.com and hallucinates 4 solar terms on page_13; 军事布营法规 21 pp. is an unmirrored late-Qing kaishu manuscript but label.csv contains VLM typos 兩/雨, 曰/日, 己/已, 蓬/達, 鄣/解, 但/坦, 者/看 and omissions), beibeifeng/openguji-rare-gazetteers-ocr (dual-engine AI OCR PaddleOCR-VL-1.8 + Qwen3-VL-8B), zh.wikisource Index: manuscript hits (争玉板/明史鈔略 unproofread q1; CU3783374 度支部清理財政處檔案 8 pp. and Koseinikki 9 pp. below 10-page floor), Zenodo Chinese/English queries (Chu Chen-Yu AI-assisted unreviewed series incl. 24812456/24440278; 18549723 unattributed zip; 23678708 <10 zh pages, no images; 14452717 woodblock), and Academia Sinica/NPM (scans/catalogs only, no open page-aligned human GT). See slice note and dead-ends.jsonl.",
+            "reopen": "Find an open downloadable >=10-page Ming/Qing formal regular-script (kaishu) archival memorial or copied-book manuscript dataset with independent human-verified page-aligned transcriptions (or independently transcribe >=10 pages of 军事布营法规 from ByteDance/AncientDoc)."
+          },
+          {
+            "date": "2026-12-24",
+            "reason": "Screened JIA244601/Handwritten-Historical-Archive-Image-Dataset-of-Modern-China_1840_1949 (HF, MIT: 9,452 real images, but 1919-1949 Republican era and single-line/column crops, not full-page Ming/Qing), hiuyi/Ancient-Bench (HF gated institutional form), SCUT-DLVCLab/HisDoc1B & HCIILAB/M5HisDoc (gated behind institutional stamp + recent publications), GoThereGit/EvaHan (registration-gated; ENC-PSL/evahan-ultraglyph is synthetic lines), zh.wikisource Index: additional hits (南詔蒙段野史 mostly q1, 雲南縣誌 8 pp. Republican, 封神真形圖 3-4 char portrait captions only), HF/Zenodo API sweeps (kaishu/ming/qing/chaoben/guji/memorial), and NTU/NPM portals (scan/metadata/login only, no open bulk page-aligned human GT). See slice note and dead-ends.jsonl.",
+            "reopen": "Find an open downloadable >=10-page Ming/Qing formal regular-script (kaishu) archival memorial or copied-book dataset with independent human-verified page-aligned transcriptions (or independently transcribe >=10 pages of 军事布营法规 from ByteDance/AncientDoc, or hand off a verified library facsimile+transcription volume on try 3)."
+          },
+          {
+            "date": "2026-12-25",
+            "reason": "Try 3/3: checked ICDAR2019HDRC_1 (FamilySearch Chinese family records, CC BY-NC-SA 3.0, PAGE-XML) — verified via fetch-job that both file_down endpoints return 'You have to be logged to download files' and no open HF/Zenodo/Kaggle mirror exists; checked 軍事佈營法規 (the last ByteDance/AncientDoc kaishu MS candidate) — confirmed mirrored on shidianguji.com (Check 1 exposure, compounding Try 1 GT rejection); swept ModelScope/OpenXLab/ICDAR/HTR-United/cneud/ocr-gt and Stanford SearchWorks. No open downloadable >=10p Ming/Qing kaishu archival memorial/copied-book dataset with independent human-verified page-aligned Unicode GT. Existing click-through lead zh-qing-palace-memorials-db (SearchWorks 10426872) remains pending for Stanford-subscribed NPM database retrieval.",
+            "reopen": "Download >=20 paired Qing kaishu palace memorial scans + human transcriptions from Stanford-subscribed SearchWorks 10426872 (zh-qing-palace-memorials-db), or register on tc11.cvc.uab.es to download ICDAR2019HDRC_1 (note: structured family records, not palace memorials)."
+          }
+        ],
+        "fallback_candidates": [
+          {
+            "group": "B",
+            "pages": "9",
+            "tier": "Tier 1",
+            "source": "zh.wikisource Index:Koseinikki (航西日記).pdf (9/9 q=4)",
+            "url": "https://zh.wikisource.org/wiki/Index:Koseinikki_(%E8%88%AA%E8%A5%BF%E6%97%A5%E8%A8%98).pdf"
+          },
+          {
+            "group": "B",
+            "pages": "8",
+            "tier": "Tier 1/2",
+            "source": "zh.wikisource Index:CU3783374 度支部清理財政處檔案.pdf (6 q=4, 2 other)",
+            "url": "https://zh.wikisource.org/"
+          },
+          {
+            "group": "B",
+            "pages": "8",
+            "tier": "Tier 2",
+            "source": "zh.wikisource Index:NLC403-312001079881-79489 雲南縣誌 (7 q=3, 1 q=4)",
+            "url": "https://zh.wikisource.org/"
+          },
+          {
+            "group": "B",
+            "pages": "<=9",
+            "tier": "Tier 1",
+            "source": "Brill HO4 chinese-epistolary-letters-26948 Ch. 11 (already downloaded in clickthroughs)",
+            "url": ""
+          }
+        ],
+        "live_tries": [
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks",
+              "De Gruyter Brill (Stanford EZproxy)"
+            ],
+            "outcome": "none_found",
+            "reason": "Stanford East Asia Library holds Qing dai Jiangnan Arsenal archives (15072246, 4 vols. facsimiles — verify paired transcriptions in Live Try 2); Brill proxy returned secondary chapters.",
+            "reopen": "Run Live Try 2 (ProQuest Ebook Central, Project MUSE, HathiTrust Stanford SSO, JSTOR) and Live Try 3 (regional login portals / deep native-script SearchWorks)."
+          },
+          {
+            "date": "2026-12-24",
+            "portals": [
+              "Stanford SearchWorks (Online-only)",
+              "Project MUSE (Stanford EZproxy)"
+            ],
+            "outcome": "lead_logged",
+            "lead_id": "zh-qing-palace-memorials-db",
+            "reason": "Found online Stanford / Project MUSE resource on Live Try 2; logged zh-qing-palace-memorials-db in W52.bench-expand-clickthroughs/.",
+            "reopen": "Run Live Try 3 across regional login portals (PARADISEC, AILLA, CrossAsia, Gallica browser) and deep native-script Stanford SearchWorks."
+          }
+        ]
+      },
+      "lead": "Academia Sinica / National Palace Museum / Harvard-Yenching",
+      "format_note": "archival memorial / MS"
     }
   ],
   "tier4": {
