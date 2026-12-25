@@ -493,7 +493,8 @@
     "trmmili_lycian_stone.py": "570dabf7e906a79a9b4ac892f8d63766d8715fa04b031b7d9b3204dee251c31b",
     "vec_wikisource_verse.py": "34330ff837498f1053c4b0abfe30fb673a95d54d28c6605a0609684acc8233c9",
     "yucatec_caste_war.py": "36f79d10b401b9d1336874588a9464f6676cb0d3591903fbb2bd88e8f0f55055",
-    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb"
+    "zretry.py": "7273922c9a7e207ccbe7de9bf656f631cd28733e66a3c07a5699ee38edfb8eeb",
+    "n321_uk_javorskyj_skoropys_1691_1698.py": "17579852c587ded34e4509451b38b761322d4f3c20c999fb84f01c70e2c4b7ad"
   },
   "readme_sha256": "072ca0410b2d08a31df42244e07171e53da29d11e5ccc5bef10a4d3ee1ba22f1",
   "strata": {
@@ -4694,6 +4695,14 @@
       "publisher_work": "https://berlpap.smb.museum/",
       "review_evidence": "Forty dated 1st–4th century CE (47–315 CE) Roman-period documentary Greek papyri (979 lines, 31,629 chars; 1,798–8,808 × 1,968–6,526 px full-res museum photographs from 11 Arsinoite/Fayum sites) from Berlpap + DDbDP EpiDoc XML (papyri/idp.data, CC BY 3.0) with deterministic Leiden stripping. Visual contact-sheet QC excluded tm28210, tm14404, tm9067, tm8981, tm9355, tm8892 (40–80% masked/conservation overlays), tm20076 (charred/carbonized), and tm9345 (large central lacuna holes). Pinned CHURRO-DS cbeaba69 audit (107 shards / 99,491 rows, 434 Greek records, 1,964 script-regex records, peak RSS 3,188.45 MB): 0/99,491 exact image SHA-256 hits, 0/1,239 passage hits, 0/93,600 heldout dev/test perceptual matches (0 borderline), 0/780 intra-draw matches (0 borderline), 0 manifest duplicates, 26 unrelated metadata hits (all 3rd c. BCE Zenon papyri p_cair_zen_* matching generic 'papyri' regex), and 54 generic text hits.",
       "sha256": "efc438e9e462527af974024021505030343ad799f0281ecde691f43f0b807690",
+      "url_field": "reference_url"
+    },
+    "N321": {
+      "gt_origin": "external-human-unreviewed",
+      "host": "doi.org",
+      "publisher": "Brill Open Access (Studies in Slavic Literature and Poetics, 2025, CC BY-NC 4.0); RGIA f. 834, op. 2, d. 1592 a/b/v",
+      "review_evidence": "12 clean, full-page 17th-century Ukrainian/Ruthenian skoropys autograph sermon leaves (27,459 chars, 325 lines; 1691-1698, Kyiv Cave Monastery) extracted from Stefan Javorskyjs Sermons 1691-1698 (Brogi, Yaremenko et al. eds., Brill 2025, ISBN 978-90-04-73756-3, CC BY-NC 4.0, SearchWorks in00001167662). Plates are unmodified embedded RGB JPEGs (768 px wide, 645-832 px tall; publish_image=false because plates carry RGIA permission notices). Transcriptions follow Yaremenkos diplomatic Cyrillic edition (pp. 361-363), preserving historical graphemes, titlos, payeroks, and autograph Latin/Polish words; cleaned strictly of typesetter artifacts (running headers, footnotes, superscript callouts, line-break hyphens, pypdf spacing around combining titlos). Verified all 12 folio boundaries against manuscript images. Clean pinned CHURRO-DS cbeaba69 audit (148.06 MB peak RSS): 0 Ukrainian records, 0 metadata hits, 352 generic rgia substring text_identifier_hits, 0/1,073 passage hits, 0/99,491 image SHA-256 hits, 0/28,080 held-out perceptual matches (0 borderline), 0/66 intradraw matches (0 borderline), 0 manifest duplicates.",
+      "sha256": "3751decc24d74e4180208fdee8760e233f4baffd612e92471896067d9317c97d",
       "url_field": "reference_url"
     }
   }

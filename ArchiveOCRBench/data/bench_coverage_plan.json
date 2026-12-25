@@ -6871,8 +6871,10 @@
             "format_note": "archival manuscript",
             "script": "Cyrl",
             "period": "1560–1780",
-            "strata": [],
-            "status_hint": "open",
+            "strata": [
+              "N321"
+            ],
+            "status_hint": "covered",
             "lead": "Central State Historical Archives of Ukraine / Vernadsky Library",
             "notes": "Distinct Ukrainian/Ruthenian early modern chancery paleography.",
             "tries": [
@@ -14583,6 +14585,17 @@
       "region": "South Asia",
       "country": "India",
       "modality": "print"
+    },
+    "N321": {
+      "tier": "1.b",
+      "subgroup": "tier1_language_depth",
+      "language_id": "uk",
+      "language_name": "Ukrainian",
+      "slot_id": "uk-hw-cossack-skoropys",
+      "script": "Cyrl",
+      "region": "Europe",
+      "country": "Ukraine",
+      "modality": "handwriting"
     }
   },
   "updated_date": "2026-12-25",
